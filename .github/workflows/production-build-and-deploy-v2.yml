@@ -124,9 +124,6 @@ jobs:
       - name: Executing remote commands
         uses: appleboy/ssh-action@master
         with:
-          host: ${{ secrets.STAGING_HOST }}
-          username: ${{ secrets.STAGING_USERNAME }}
-          password: ${{ secrets.STAGING_PASSWORD }}
           command_timeout: 30m
           port: 22
           debug: true
@@ -151,9 +148,6 @@ jobs:
       - name: Executing remote commands
         uses: appleboy/ssh-action@master
         with:
-          host: ${{ secrets.STAGING_HOST }}
-          username: ${{ secrets.STAGING_USERNAME }}
-          password: ${{ secrets.STAGING_PASSWORD }}
           script_stop: true
           command_timeout: 30m
           port: 22
@@ -183,9 +177,6 @@ jobs:
       - name: Executing remote commands
         uses: appleboy/ssh-action@master
         with:
-          host: ${{ secrets.STAGING_HOST }}
-          username: ${{ secrets.STAGING_USERNAME }}
-          password: ${{ secrets.STAGING_PASSWORD }}
           script_stop: true
           command_timeout: 30m
           port: 22
@@ -215,9 +206,6 @@ jobs:
       - name: Executing remote commands
         uses: appleboy/ssh-action@master
         with:
-          host: ${{ secrets.STAGING_HOST }}
-          username: ${{ secrets.STAGING_USERNAME }}
-          password: ${{ secrets.STAGING_PASSWORD }}
           script_stop: true
           command_timeout: 30m
           port: 22
@@ -247,9 +235,6 @@ jobs:
       - name: Executing remote commands
         uses: appleboy/ssh-action@master
         with:
-          host: ${{ secrets.STAGING_HOST }}
-          username: ${{ secrets.STAGING_USERNAME }}
-          password: ${{ secrets.STAGING_PASSWORD }}
           script_stop: true
           command_timeout: 30m
           port: 22
@@ -279,9 +264,6 @@ jobs:
       - name: Executing remote commands
         uses: appleboy/ssh-action@master
         with:
-          host: ${{ secrets.STAGING_HOST }}
-          username: ${{ secrets.STAGING_USERNAME }}
-          password: ${{ secrets.STAGING_PASSWORD }}
           script_stop: true
           command_timeout: 30m
           port: 22
@@ -311,9 +293,6 @@ jobs:
       - name: Executing remote commands
         uses: appleboy/ssh-action@master
         with:
-          host: ${{ secrets.STAGING_HOST }}
-          username: ${{ secrets.STAGING_USERNAME }}
-          password: ${{ secrets.STAGING_PASSWORD }}
           script_stop: true
           command_timeout: 30m
           port: 22
@@ -343,9 +322,6 @@ jobs:
       - name: Executing remote commands
         uses: appleboy/ssh-action@master
         with:
-          host: ${{ secrets.STAGING_HOST }}
-          username: ${{ secrets.STAGING_USERNAME }}
-          password: ${{ secrets.STAGING_PASSWORD }}
           command_timeout: 30m
           port: 22
           debug: true
@@ -380,9 +356,6 @@ jobs:
       - name: Deploy
         uses: appleboy/ssh-action@master
         with:
-          host: ${{ secrets.PRODUCTION_HOST }}
-          username: ${{ secrets.PRODUCTION_USERNAME }}
-          key: ${{ secrets.PRODUCTION_SSH_KEY }}
           passphrase: ${{ secrets.PRODUCTION_SSH_PASSPHRASE }}
           script_stop: true
           command_timeout: 30m
@@ -484,9 +457,6 @@ jobs:
       - name: Tag current builds
         uses: appleboy/ssh-action@master
         with:
-          host: ${{ secrets.STAGING_HOST }}
-          username: ${{ secrets.STAGING_USERNAME }}
-          password: ${{ secrets.STAGING_PASSWORD }}
           command_timeout: 30m
           port: 22
           debug: true
