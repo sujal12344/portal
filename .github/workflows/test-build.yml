@@ -6,6 +6,8 @@ jobs:
   build-web:
     name: Build production image for web
     runs-on: self-hosted
+    permissions:
+      packages: write
     steps:
       -
         name: Checkout
@@ -28,5 +30,6 @@ jobs:
         uses: docker/build-push-action@v4
         with:
           context: .
+          platforms: linux/amd64
           push: true
           tags: ghcr.io/waves-ducks-core/waves-ducks:latest
