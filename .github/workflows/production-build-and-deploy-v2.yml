@@ -146,7 +146,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: Executing remote commands
-        uses: appleboy/ssh-action@master
+        uses: actions/checkout@v3
         with:
           script_stop: true
           command_timeout: 30m
@@ -174,7 +174,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: Executing remote commands
-        uses: appleboy/ssh-action@master
+        uses: actions/checkout@v3
         with:
           script_stop: true
           command_timeout: 30m
@@ -203,7 +203,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: Executing remote commands
-        uses: appleboy/ssh-action@master
+        uses: actions/checkout@v3
         with:
           script_stop: true
           command_timeout: 30m
@@ -232,7 +232,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: Executing remote commands
-        uses: appleboy/ssh-action@master
+        uses: actions/checkout@v3
         with:
           script_stop: true
           command_timeout: 30m
@@ -261,7 +261,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: Executing remote commands
-        uses: appleboy/ssh-action@master
+        uses: actions/checkout@v3
         with:
           script_stop: true
           command_timeout: 30m
@@ -290,7 +290,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: Executing remote commands
-        uses: appleboy/ssh-action@master
+        uses: actions/checkout@v3
         with:
           script_stop: true
           command_timeout: 30m
@@ -319,7 +319,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: Executing remote commands
-        uses: appleboy/ssh-action@master
+        uses: actions/checkout@v3
         with:
           command_timeout: 30m
           port: 22
@@ -353,7 +353,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: Deploy
-        uses: appleboy/ssh-action@master
+        uses: actions/checkout@v3
         with:
           passphrase: ${{ secrets.PRODUCTION_SSH_PASSPHRASE }}
           script_stop: true
@@ -454,7 +454,7 @@ jobs:
             sudo docker push $REPO/ducks-image-service:v${{ github.run_number }};
 
       - name: Tag current builds
-        uses: appleboy/ssh-action@master
+        uses: actions/checkout@v3
         with:
           host: ${{ secrets.STAGING_HOST }}
           username: ${{ secrets.STAGING_USERNAME }}
