@@ -1,0 +1,22 @@
+@import 'src/styles/colors'
+@import 'src/styles/mixins'
+
+.inner
+    display: flex
+    align-items: center
+    background: #292F3C
+.text
+    color: #AAAEB4 !important
+
+@include mediaRapture('desktop')
+    .root
+        padding: 0 pxvh(24)
+        margin-top: pxvh(20)
+    .inner
+        border-radius: pxvh(12)
+        padding: pxvh(8) pxvh(18)
+    .text
+        width: pxvh(230)
+    input
+        width: pxvh(24)
+        height: pxvh(24)

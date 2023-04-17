@@ -1,0 +1,14 @@
+@import 'src/styles/mixins';
+
+.container {
+    display: flex;
+    min-height: 100vh;
+
+    @include media_1024() {
+        display: block;
+    }
+}
+
+.content {
+    flex: 1;
+}

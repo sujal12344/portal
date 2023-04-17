@@ -1,0 +1,23 @@
+.gm-style .gm-style-iw-c {
+    background: #583dfb !important;
+    border-radius: 24px;
+    padding: 12px 16px !important;
+}
+
+.gm-style-iw-d {
+    overflow: auto !important;
+    color: var(--color-yellow);
+}
+
+.gm-style .gm-style-iw-t::after {
+    top: 100%;
+    width: 50px;
+    box-shadow: none;
+    transform: translate(-50%, 0);
+    background: url('./assets/tooltip-arrow.svg') no-repeat center top !important;
+}
+
+.gm-style .gm-ui-hover-effect {
+    top: -2px !important;
+    right: 0 !important;
+}

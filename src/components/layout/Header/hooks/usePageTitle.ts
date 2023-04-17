@@ -1,0 +1,37 @@
+import { useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+
+import { ROUTES } from '$/constants';
+
+const TITLES = {
+    [ROUTES.FARM]: 'header.farm',
+    [ROUTES.MARKETPLACE_OFFERS]: 'header.marketplace',
+    [ROUTES.MARKETPLACE_BIDS]: 'header.my_bids',
+    [ROUTES.HATCH_DUCK]: 'header.hatch_duck',
+    [ROUTES.HATCH_DUCKLING]: 'header.hatch_duckling',
+    [ROUTES.BREEDING]: 'header.breeding',
+    [ROUTES.COLLECTIVE_FARMS]: 'header.collective_farms',
+    [ROUTES.GUIDE]: 'header.guide',
+    [ROUTES.RAFFLE]: 'header.raffle',
+    [ROUTES.BALANCE]: 'header.balance',
+    [ROUTES.REFERRALS]: 'header.referrals',
+    [ROUTES.HISTORY]: 'header.history',
+    [ROUTES.SETTINGS]: 'header.settings',
+    [ROUTES.BUY_EGG]: 'header.buy_egg',
+    [ROUTES.BUY_EGG_DEPOSIT]: 'header.buy_egg',
+    [ROUTES.BUY_EGG_EXCHANGES]: 'header.buy_egg',
+    [ROUTES.ADMIN_HUNT_CAUGHT_EGGS]: 'header.admin_hunt_caught_eggs',
+    [ROUTES.MARKETPLACE_RENT]: 'header.marketplace_rent',
+};
+
+const CUSTOM_PAGE_TITLE = 'pageTitle';
+
+const usePageTitle = (): string => {
+    const { t } = useTranslation();
+    const { search, pathname } = useLocation();
+    const customPageTitle = new URLSearchParams(search).get(CUSTOM_PAGE_TITLE);
+
+    return customPageTitle || t(TITLES[pathname]);
+};
+
+export default usePageTitle;

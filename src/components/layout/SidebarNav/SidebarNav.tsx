@@ -1,0 +1,69 @@
+import React, { FC } from 'react';
+import { generatePath } from 'react-router';
+
+import ROUTES from '$/constants/routes';
+import useWindowSize from '$/hooks/useWindowSize';
+import useAuth from '$/hooks/useAuth';
+import useFeatureFlag from '$/hooks/features/useFeatureFlag';
+
+import SidebarNavItem from './SidebarNavItem';
+import MetaVerseBtn from '../MetaVerseBtn';
+import icoPortfolio from './img/portfolio.svg';
+import icoMarketplace from './img/marketplace.svg';
+import icoRentalplace from './img/rentalplace.svg';
+import icoMyBids from './img/my-bids.png';
+import icoIncubator from './img/incubator.svg';
+import icoDuckling from './img/duckling.svg';
+import icoBreeding from './img/breeding.svg';
+import icoCollectiveFarms from './img/collective-farms.svg';
+import icoGuide from './img/guide.svg';
+import icoLottery from './img/lottery.svg';
+import icoBuyEgg from './img/buy-egg.svg';
+import st from './SidebarNav.module.scss';
+
+interface IProps {
+    className?: string;
+}
+
+const SidebarNav: FC<IProps> = ({ className }) => {
+    const { isAuth, userAddress } = useAuth();
+    const { isTablet } = useWindowSize();
+    const isRentEnabled = useFeatureFlag('RENT_ENABLED');
+
+    return (
+        <nav className={className}>
+            {isAuth && (
+                <SidebarNavItem
+                    path={generatePath(ROUTES.FARM, { address: userAddress })}
+                    textKey="sidebar.nav.portfolio"
+                    icon={icoPortfolio}
+                />
+            )}
+            <SidebarNavItem path={ROUTES.MARKETPLACE_OFFERS} textKey="sidebar.nav.marketplace" icon={icoMarketplace} />
+            {isRentEnabled && (
+                <SidebarNavItem
+                    path={ROUTES.MARKETPLACE_RENT}
+                    textKey="sidebar.nav.marketplace_rent"
+                    icon={icoRentalplace}
+                    imageClassName={st.rentalplaceImage}
+                />
+            )}
+            {isAuth && <SidebarNavItem path={ROUTES.MARKETPLACE_BIDS} textKey="sidebar.nav.my_bids" icon={icoMyBids} />}
+            <SidebarNavItem path={ROUTES.HATCH_DUCK} textKey="sidebar.nav.hatch_duck" icon={icoIncubator} />
+            <SidebarNavItem path={ROUTES.HATCH_DUCKLING} textKey="sidebar.nav.hatch_duckling" icon={icoDuckling} />
+            {isAuth && <SidebarNavItem path={ROUTES.BREEDING} textKey="sidebar.nav.breeding" icon={icoBreeding} />}
+            <SidebarNavItem
+                path={ROUTES.COLLECTIVE_FARMS}
+                textKey="header.collective_farms"
+                icon={icoCollectiveFarms}
+            />
+            <SidebarNavItem path={ROUTES.GUIDE} textKey="sidebar.nav.guide" icon={icoGuide} />
+            <SidebarNavItem path={ROUTES.BUY_EGG} textKey="sidebar.nav.buy_egg" icon={icoBuyEgg} />
+            <SidebarNavItem path={ROUTES.RAFFLE} textKey="sidebar.nav.raffle" icon={icoLottery} isNew />
+
+            {!isTablet && <MetaVerseBtn />}
+        </nav>
+    );
+};
+
+export default SidebarNav;

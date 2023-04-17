@@ -1,0 +1,165 @@
+import { TFunction } from 'react-i18next';
+
+import { Worlds } from '$shared/enums';
+
+import ducksService from '$/services/api/ducks';
+import { getOrderByTypes, Tabs } from '$/components/old-pages/Portfolio/misc';
+
+export const ITEMS_PER_PAGE = 12;
+
+export const getItemsPerPage = ({ activeTab }: { activeTab: number }): number => {
+    switch (activeTab) {
+        case Tabs.Artefacts: {
+            return 1000;
+        }
+
+        case Tabs.Rebirths: {
+            return 4;
+        }
+
+        default: {
+            return ITEMS_PER_PAGE;
+        }
+    }
+};
+
+interface IGetItemsOnPage {
+    currentPage: number;
+    items: any[];
+    t: TFunction;
+    itemsPerPage: number;
+    orderBy: string;
+    orderByAsc: boolean;
+}
+
+export const getItemsOnPage = (data: IGetItemsOnPage): any[] => {
+    const { currentPage = 1, items = [], t, itemsPerPage, orderBy, orderByAsc } = data;
+
+    const startPosition = (currentPage - 1) * itemsPerPage;
+    const endPosition = startPosition + itemsPerPage;
+    const orderDirectionValues = orderByAsc ? [-1, 1] : [1, -1];
+
+    items.sort((a: any, b: any) => {
+        switch (orderBy) {
+            case getOrderByTypes(t).rarity: {
+                if (a.rarity > b.rarity) {
+                    return orderDirectionValues[0];
+                }
+
+                if (a.rarity < b.rarity) {
+                    return orderDirectionValues[1];
+                }
+
+                return 0;
+            }
+
+            case getOrderByTypes(t).eggProduction: {
+                const aEggProduction = parseFloat(a.eggProduction);
+                const bEggProduction = parseFloat(b.eggProduction);
+
+                if (aEggProduction > bEggProduction) {
+                    return orderDirectionValues[0];
+                }
+
+                if (aEggProduction < bEggProduction) {
+                    return orderDirectionValues[1];
+                }
+
+                return 0;
+            }
+
+            case getOrderByTypes(t).name: {
+                const aDuckDetails = ducksService.getDuckParametersFromGenotype(a.name).duckDetails;
+                const bDuckDetails = ducksService.getDuckParametersFromGenotype(b.name).duckDetails;
+
+                if (aDuckDetails.name > bDuckDetails.name) {
+                    return orderDirectionValues[0];
+                }
+
+                if (aDuckDetails.name < bDuckDetails.name) {
+                    return orderDirectionValues[1];
+                }
+
+                return 0;
+            }
+
+            case getOrderByTypes(t).genes: {
+                const aGenes = a.name.split('-')[1];
+                const bGenes = b.name.split('-')[1];
+
+                if (aGenes > bGenes) {
+                    return orderDirectionValues[0];
+                }
+
+                if (aGenes < bGenes) {
+                    return orderDirectionValues[1];
+                }
+
+                return 0;
+            }
+
+            case getOrderByTypes(t).generation: {
+                const aGeneration = a.name.split('-')[2][0];
+                const bGeneration = b.name.split('-')[2][0];
+
+                if (aGeneration > bGeneration) {
+                    return orderDirectionValues[0];
+                }
+
+                if (aGeneration < bGeneration) {
+                    return orderDirectionValues[1];
+                }
+
+                return 0;
+            }
+
+            case getOrderByTypes(t).color: {
+                const aGeneration = a.name.split('-')[2][1];
+                const bGeneration = b.name.split('-')[2][1];
+
+                if (aGeneration > bGeneration) {
+                    return orderDirectionValues[0];
+                }
+
+                if (aGeneration < bGeneration) {
+                    return orderDirectionValues[1];
+                }
+
+                return 0;
+            }
+
+            default: {
+                if (a.issueTimestamp > b.issueTimestamp) {
+                    return orderDirectionValues[0];
+                }
+
+                if (a.issueTimestamp < b.issueTimestamp) {
+                    return orderDirectionValues[1];
+                }
+
+                return 0;
+            }
+        }
+    });
+
+    return items.slice(startPosition, endPosition);
+};
+
+interface IGetDucksForSelectedPerch {
+    items: any;
+    selectDuckForPerchColor: string | null;
+}
+
+export const getDucksForSelectedPerch = ({ items, selectDuckForPerchColor }: IGetDucksForSelectedPerch): any[] =>
+    items[Tabs.AllDucks].filter(({ onSale, onFarming, inWars, name, world }) => {
+        const generation = name.split('-')[2][0];
+        const color = name.split('-')[2][1];
+
+        return (
+            !onSale &&
+            !onFarming &&
+            !inWars &&
+            world !== Worlds.Metarace &&
+            (color === selectDuckForPerchColor || generation === 'J')
+        );
+    });

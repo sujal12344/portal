@@ -1,0 +1,32 @@
+@import 'src/styles/mixins';
+
+.spinner {
+    @include circle(30);
+    animation: spinning-animation 1.3s infinite linear;
+    border: 3px solid;
+    flex: none;
+    margin: auto;
+}
+
+.white {
+    border-color: $color-white;
+}
+
+.blue {
+    border-color: $color-blue;
+}
+
+.white,
+.blue {
+    border-top-color: transparent;
+}
+
+@keyframes spinning-animation {
+    from {
+        @include rotate(0);
+    }
+
+    to {
+        @include rotate(360);
+    }
+}

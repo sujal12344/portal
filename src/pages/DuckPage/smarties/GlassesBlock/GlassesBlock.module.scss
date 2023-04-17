@@ -1,0 +1,16 @@
+@import 'src/styles/mixins';
+
+.perchImageContainer {
+    @include circle(100);
+    @include f-center();
+    background-color: $color-white-blue;
+    margin-bottom: 20px;
+}
+
+.perchTitle {
+    margin-bottom: 10px;
+}
+
+.noPerchText {
+    color: $color-light-red;
+}

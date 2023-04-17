@@ -1,0 +1,63 @@
+@import '/src/styles/mixins';
+
+.table {
+    width: 100%;
+}
+
+.td {
+    padding: 0 10px;
+    height: 37px;
+    font-size: $s-font-size;
+
+    &:first-child {
+        padding-left: 20px;
+    }
+
+    &:last-child {
+        width: 1px;
+        padding-right: 20px;
+    }
+}
+
+.th {
+    font-family: 'Druk Cond Cy', sans-serif;
+    font-weight: 700;
+    color: var(--color-yellow);
+    font-size: $l-font-size;
+    text-transform: uppercase;
+}
+
+.index {
+    display: flex;
+    align-items: center;
+    font-family: 'Druk Cond Cy', sans-serif;
+    font-weight: 700;
+    color: $color-white;
+    font-size: $l-font-size;
+    text-transform: uppercase;
+}
+
+.crown {
+    font-size: $s-font-size;
+    margin-left: 6px;
+}
+
+.egg {
+    height: 20px;
+    vertical-align: baseline;
+}
+
+.isHighlight {
+    background-color: transparentize($color-yellow, 0.8);
+}
+
+.isCurrentUser {
+    position: sticky;
+    top: 0;
+    bottom: 0;
+    background-color: #141414;
+
+    & .td {
+        color: var(--color-yellow);
+    }
+}

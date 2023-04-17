@@ -1,0 +1,157 @@
+import type { NftName } from '../../../cache-common/types';
+import { configService } from '../../../cache-common/ConfigService';
+
+import { fetchCollectiveFarmAddresses } from './node-services';
+import { getShareTokensForCF } from './collective-farm-services';
+import IndexedSet from '../structures/IndexedSet';
+import nftsRepository from '../repositories/nfts';
+import ducksRepository from '../repositories/ducks';
+import DappModel from '../../../cache-common/models/dapps';
+import { unique } from '../utils/lists';
+
+class LocalCache {
+    protected _knownAddresses: Record<addressId, addressId>;
+
+    lastIssuedDuckNumber: number = 0;
+    collectiveFarmAddresses: addressId[] = [];
+
+    protected indexedNfts = new IndexedSet<{ owner: addressId; name: NftName; assetId: nftId }>();
+
+    collectiveFarmByShareAssetId = new Map<assetId, addressId>();
+
+    dAppsToCache = [
+        configService.getValue('ORACLE_ADDRESS'),
+        configService.getValue('INCUBATOR_DAPP_ADDRESS'),
+        configService.getValue('LOOT_BOXES_DAPP_ADDRESS'),
+        configService.getValue('AUCTION_DAPP_ADDRESS'),
+        configService.getValue('COUPONS_DAPP_ADDRESS'),
+        configService.getValue('BREEDER_DAPP_ADDRESS'),
+        configService.getValue('FARMING_DAPP_ADDRESS'),
+        configService.getValue('REFERRAL_DAPP_ADDRESS'),
+        configService.getValue('REBIRTH_DAPP_ADDRESS'),
+        configService.getValue('BABY_DUCKS_DAPP_ADDRESS'),
+        configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS'),
+        configService.getValue('COLLECTIVE_FARMS_MASTER_ADDRESS'),
+        configService.getValue('MARKETPLACE_PROXY_ADDRESS'),
+        configService.getValue('GAME_DAPP_ADDRESS'),
+        configService.getValue('COMMUNITY_DUCK_DAPP_ADDRESS'),
+        configService.getValue('PUZZLE_POOL1'),
+        configService.getValue('PUZZLE_POOL2'),
+        configService.getValue('METARACE_DAPP_ADDRESS'),
+        configService.getValue('NEW_HUNT_DAPP_ADDRESS'),
+        configService.getValue('WEARABLES_DAPP_ADDRESS'),
+        configService.getValue('ACCOUNT_BOOSTER_DAPP_ADDRESS'),
+        configService.getValue('MEGA_DUCK_HOUSE_DAPP_ADDRESS'),
+        configService.getValue('DUCK_HOUSE_DAPP_ADDRESS'),
+        configService.getValue('SDUCK_DAPP_ADDRESS'),
+        configService.getValue('OPENSEA_GATEWAY_DAPP_ADDRESS'),
+        configService.getValue('RENT_DAPP_ADDRESS'),
+    ];
+
+    issuingDApps = [
+        configService.getValue('INCUBATOR_DAPP_ADDRESS'),
+        configService.getValue('BREEDER_DAPP_ADDRESS'),
+        configService.getValue('BABY_DUCKS_DAPP_ADDRESS'),
+        configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS'),
+        configService.getValue('REBIRTH_DAPP_ADDRESS'),
+        configService.getValue('LOOT_BOXES_DAPP_ADDRESS'),
+        configService.getValue('GAME_DAPP_ADDRESS'),
+        configService.getValue('METARACE_DAPP_ADDRESS'),
+        configService.getValue('NEW_HUNT_DAPP_ADDRESS'),
+    ];
+
+    stakingDApps = [
+        configService.getValue('AUCTION_DAPP_ADDRESS'),
+        configService.getValue('FARMING_DAPP_ADDRESS'),
+        configService.getValue('GAME_DAPP_ADDRESS'),
+        configService.getValue('METARACE_DAPP_ADDRESS'),
+        configService.getValue('NEW_HUNT_DAPP_ADDRESS'),
+        configService.getValue('WEARABLES_DAPP_ADDRESS'),
+        configService.getValue('ACCOUNT_BOOSTER_DAPP_ADDRESS'),
+        configService.getValue('MEGA_DUCK_HOUSE_DAPP_ADDRESS'),
+        configService.getValue('DUCK_HOUSE_DAPP_ADDRESS'),
+        configService.getValue('SDUCK_DAPP_ADDRESS'),
+        configService.getValue('OPENSEA_GATEWAY_DAPP_ADDRESS'),
+        configService.getValue('RENT_DAPP_ADDRESS'),
+    ];
+
+    async setup({ currentNftHeight }: { currentNftHeight: number }): Promise<void> {
+        const [dapps, collectiveFarmAddresses, nftCache] = await Promise.all([
+            DappModel.find({}).lean(),
+            fetchCollectiveFarmAddresses(),
+            nftsRepository.getForCache(),
+        ]);
+        this.dAppsToCache = unique([...this.dAppsToCache, ...dapps.map(({ address }) => address)]);
+        this.issuingDApps = unique([
+            ...this.issuingDApps,
+            ...dapps.filter(({ issuer }) => issuer).map(({ address }) => address),
+        ]);
+        this.stakingDApps = unique([
+            ...this.stakingDApps,
+            ...dapps.filter(({ locker }) => locker).map(({ address }) => address),
+        ]);
+        this.collectiveFarmAddresses = collectiveFarmAddresses;
+        const [tokens, lastIssuedDuckNumber] = await Promise.all([
+            getShareTokensForCF(collectiveFarmAddresses),
+            ducksRepository.getLastIssuedNumber(currentNftHeight),
+        ]);
+        this.lastIssuedDuckNumber = lastIssuedDuckNumber;
+        tokens.forEach((collectiveFarm, tokenId) => this.collectiveFarmByShareAssetId.set(tokenId, collectiveFarm));
+        nftCache.forEach((nft) => this.indexedNfts.add(nft));
+    }
+
+    get knownAddresses(): Record<string, string> {
+        if (!this._knownAddresses) {
+            this._knownAddresses = [...this.dAppsToCache, ...this.collectiveFarmAddresses].reduce(
+                (res, address) => ({ ...res, [address]: address }),
+                {},
+            );
+        }
+
+        return this._knownAddresses;
+    }
+
+    isKnownNft = (assetId: nftId): boolean => {
+        return this.indexedNfts.has({ assetId });
+    };
+
+    getNftNameByAssetId = (assetId: assetId): NftName | undefined => {
+        const [entry] = this.indexedNfts.get({ assetId }) ?? [];
+
+        return entry?.name;
+    };
+
+    getNftByName = (name: NftName, owner: addressId): nftId | undefined => {
+        const [entry] = this.indexedNfts.get({ owner, name }) ?? [];
+
+        return entry?.assetId;
+    };
+
+    saveNft(assetId: nftId, owner: addressId, name: NftName): void {
+        this.indexedNfts.add({ assetId, name, owner });
+    }
+
+    removeNft(assetId: nftId): void {
+        setTimeout(() => {
+            this.indexedNfts.delete({ assetId });
+        }, 500);
+    }
+
+    transferNft(assetId: nftId, newOwner: addressId): void {
+        const [entry] = this.indexedNfts.get({ assetId }) ?? [];
+        this.indexedNfts.delete({ assetId });
+        this.indexedNfts.add({ ...entry, owner: newOwner });
+    }
+
+    isIssuingContract(address: string | undefined): boolean {
+        return this.issuingDApps.includes(address);
+    }
+
+    isStakingContract(address: string | undefined): boolean {
+        return this.stakingDApps.includes(address);
+    }
+}
+
+const localCache = new LocalCache();
+
+export default localCache;

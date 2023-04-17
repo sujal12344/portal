@@ -1,0 +1,198 @@
+@import 'src/styles/mixins';
+
+.container {
+    border-top: 1px solid $border-color;
+    color: $color-white;
+    padding: 20px $desktop-padding;
+
+    @include media_1024() {
+        padding: 20px $mobile-padding;
+        margin-bottom: 120px;
+    }
+}
+
+.item {
+    position: relative;
+    transition: background-color 0.2s linear;
+    will-change: background-color;
+    border-radius: 20px;
+    display: flex;
+    align-items: flex-start;
+    padding: 20px 20px 0 10px;
+    margin-right: -5px;
+
+    @include media_1024() {
+        display: block;
+        margin: 0 -$mobile-padding;
+        padding: 20px $mobile-padding 0;
+
+        & + & {
+            margin-top: 10px;
+        }
+    }
+
+    &:hover {
+        background-color: $color-dark-gray;
+    }
+
+    &.loading {
+        opacity: 0.4;
+    }
+}
+
+.spinner {
+    position: absolute;
+    left: 150px;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+}
+
+.title {
+    font-size: $s-font-size;
+    flex: none;
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    width: 200px;
+    padding: 5px 0 0 25px;
+
+    @include media_1024() {
+        width: auto;
+        line-height: 20px;
+        padding-top: 0;
+        margin-bottom: 5px;
+    }
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+}
+
+.ico {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    left: 0;
+    object-fit: cover;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    line-height: 40px;
+    padding-bottom: 20px;
+
+    @include media_1024() {
+        display: block;
+        padding-bottom: 15px;
+    }
+
+    & + & {
+        transition: max-height 0.25s linear, padding 0.25s linear;
+        will-change: max-height, padding;
+        overflow: hidden;
+        position: relative;
+        max-height: 0;
+        padding: 0;
+
+        &::before {
+            content: '';
+            background-color: rgba(255, 255, 255, 0.2);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+        }
+
+        .item:hover & {
+            max-height: 85px;
+            padding: 20px 0;
+
+            @include media_1024() {
+                max-height: 70px;
+                padding: 10px 0;
+            }
+        }
+    }
+}
+
+.balance {
+    letter-spacing: -0.2px;
+}
+
+.rub,
+.usd {
+    display: inline-block;
+
+    @include media_1024() {
+        font-size: $l-font-size;
+        line-height: 40px;
+    }
+}
+
+.rub {
+    margin-right: 10px;
+}
+
+.usd {
+    opacity: 0.3;
+}
+
+.tag {
+    font-size: 11px;
+    margin-left: 12px;
+
+    @include media_1024() {
+        display: block;
+        width: fit-content;
+        margin: 5px 0 0;
+    }
+}
+
+.controls {
+    display: flex;
+    margin-left: auto;
+
+    @include media_1024() {
+        display: block;
+        margin-top: 10px;
+    }
+}
+
+.mobileControls {
+    transition: max-height 0.25s linear, padding 0.25s linear;
+    will-change: max-height, padding;
+    overflow: hidden;
+    max-height: 0;
+    padding-bottom: 0;
+
+    .item:hover & {
+        max-height: 200px;
+        padding-bottom: 10px;
+    }
+}
+
+.btn {
+    opacity: 0;
+
+    & + & {
+        margin-left: 10px;
+
+        @include media_1024() {
+            margin: 10px 0 0;
+        }
+    }
+
+    .item:hover & {
+        opacity: 1;
+    }
+}
+
+.mainAction {
+    &:hover {
+        background-color: $color-dark;
+    }
+}

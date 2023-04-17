@@ -1,0 +1,10 @@
+@import 'src/styles/mixins';
+
+.stats {
+    display: flex;
+    padding: 22px 20px 28px;
+
+    @include media_768() {
+        padding: 20px $mobile-padding;
+    }
+}

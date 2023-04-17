@@ -1,0 +1,25 @@
+import { useQuery } from 'react-query';
+
+import { CommonCollectiveFarms } from '$shared/services/prices-and-balance';
+
+import pricesBalanceService from '$/services/api/prices-and-balance';
+
+interface UseCommonCollectiveFarms {
+    isLoading: boolean;
+    farms: CommonCollectiveFarms[];
+}
+
+const useCommonCollectiveFarms = (): UseCommonCollectiveFarms => {
+    const { isLoading, data: farms = [] } = useQuery(
+        'common-collective-farms-data',
+        () => pricesBalanceService.getCommonCollectiveFarms(),
+        { staleTime: Infinity },
+    );
+
+    return {
+        isLoading,
+        farms,
+    };
+};
+
+export default useCommonCollectiveFarms;

@@ -1,0 +1,146 @@
+import express from 'express';
+
+import { apiEntityResolver, apiListResolver, isSort } from '../domain/api';
+import { getUsersDucks } from '../services/ducks-services';
+import {
+    getUserItems,
+    getEmptyPerches,
+    getUserMantles,
+    getUserRaceSuites,
+    getUserArGlasses,
+} from '../services/items-serices';
+import keysService from '../services/keys-service';
+import { getUsersDucklings } from '../services/ducklings-services';
+import getQueryParams from '../utils/getQueryParams';
+
+const addressesRouter = express.Router();
+
+addressesRouter.get('/addresses/:address/ducks', (req, res) => {
+    const { address } = req.params;
+
+    return apiListResolver(() => {
+        const { on, unlocked, rentedByMe, sort, size, page } = getQueryParams(req.query, {
+            on: { type: 'string[]' },
+            unlocked: { type: 'boolean' },
+            rentedByMe: { type: 'boolean' },
+            includeExtinct: { type: 'boolean' },
+            sort: { type: isSort },
+            size: { type: 'number' },
+            page: { type: 'number' },
+        });
+
+        return getUsersDucks(address, { on, unlocked, rentedByMe }, sort, { page, size });
+    }, res);
+});
+
+addressesRouter.get('/addresses/:address/ducklings', (req, res) => {
+    const { address } = req.params;
+
+    return apiListResolver(() => {
+        const { sort, page, size } = getQueryParams(req.query, {
+            sort: { type: isSort },
+            size: { type: 'number' },
+            page: { type: 'number' },
+        });
+
+        return getUsersDucklings(address, sort, { page, size });
+    }, res);
+});
+
+addressesRouter.get('/addresses/:address/ar-glasses', (req, res) => {
+    const { address } = req.params;
+
+    return apiListResolver(() => {
+        const { onlyAvailable, sort, page, size } = getQueryParams(req.query, {
+            onlyAvailable: { type: 'boolean' },
+            sort: { type: isSort },
+            size: { type: 'number' },
+            page: { type: 'number' },
+        });
+
+        return getUserArGlasses(address, { onlyAvailable }, sort, { page, size });
+    }, res);
+});
+
+addressesRouter.get('/addresses/:address/race-suites', (req, res) => {
+    const { address } = req.params;
+
+    return apiListResolver(() => {
+        const { onlyAvailable, sort, page, size } = getQueryParams(req.query, {
+            onlyAvailable: { type: 'boolean' },
+            sort: { type: isSort },
+            size: { type: 'number' },
+            page: { type: 'number' },
+        });
+
+        return getUserRaceSuites(address, { onlyAvailable }, sort, { page, size });
+    }, res);
+});
+
+addressesRouter.get('/addresses/:address/mantles', (req, res) => {
+    const { address } = req.params;
+
+    return apiListResolver(() => {
+        const { onlyAvailable, sort, page, size } = getQueryParams(req.query, {
+            onlyAvailable: { type: 'boolean' },
+            sort: { type: isSort },
+            size: { type: 'number' },
+            page: { type: 'number' },
+        });
+
+        return getUserMantles(address, { onlyAvailable }, sort, { page, size });
+    }, res);
+});
+
+addressesRouter.get('/addresses/:address/items', (req, res) => {
+    const { address } = req.params;
+
+    return apiListResolver(() => {
+        const { onlyAvailable, sort, page, size } = getQueryParams(req.query, {
+            onlyAvailable: { type: 'boolean' },
+            sort: { type: isSort },
+            size: { type: 'number' },
+            page: { type: 'number' },
+        });
+
+        return getUserItems(address, { onlyAvailable }, sort, { page, size });
+    }, res);
+});
+
+addressesRouter.get('/addresses/:address/empty-perches', async (req, res) => {
+    const { address } = req.params;
+
+    return apiEntityResolver(async () => {
+        const emptyPerches = await getEmptyPerches(address);
+
+        return { entity: emptyPerches };
+    }, res);
+});
+
+addressesRouter.get('/addresses/data/:address', async (req, res) => {
+    const { address } = req.params;
+    let response;
+    if (req.query.matches) {
+        response = await keysService.getMatches(address, req.query.matches.toString());
+    } else if (req.query.key) {
+        response = await keysService.getByKeys(address, req.query.key as string | string[]);
+        if (!response) {
+            response = [];
+        }
+    } else {
+        response = await keysService.getFullState(address);
+    }
+    res.json(response);
+});
+
+addressesRouter.get('/addresses/data/:address/:key', async (req, res) => {
+    const { address, key } = req.params;
+    const valueByKey = await keysService.getByKey(address, key);
+    if (valueByKey) {
+        res.json(valueByKey);
+    } else {
+        res.status(404).json({});
+    }
+});
+
+export default addressesRouter;

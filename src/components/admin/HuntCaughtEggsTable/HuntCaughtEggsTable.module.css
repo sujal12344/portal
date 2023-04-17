@@ -1,0 +1,99 @@
+.json {
+    color: var(--color-white);
+}
+
+.tableContainer {
+    position: relative;
+    max-width: calc(100vw - 100px);
+    margin-bottom: 200px;
+    color: var(--color-white);
+}
+
+.tr:nth-child(even) {
+    background-color: var(--color-grey-800);
+}
+
+.tr:nth-child(odd) {
+    background-color: var(--color-dark-gray);
+}
+
+.th {
+    padding: 5px 10px;
+    white-space: nowrap;
+}
+
+.th.eggOnMap,
+.th.screenshot {
+    width: 360px;
+}
+
+.td {
+    padding: 20px;
+    border: solid var(--color-grey-dark);
+}
+
+.pre {
+    max-width: 600px;
+    color: var(--color-white);
+}
+
+.yellow {
+    color: var(--color-yellow);
+}
+
+.string {
+    color: var(--color-yellow);
+}
+
+.number {
+    color: var(--color-green);
+}
+
+.boolean,
+.null {
+    color: var(--color-pink);
+}
+
+.key {
+    color: var(--color-light-blue);
+}
+
+.distance {
+    display: flex;
+    justify-content: center;
+}
+
+.meters {
+    margin-left: 5px;
+    color: var(--gray-light);
+}
+
+.tableFixed thead {
+    position: sticky;
+    position: -webkit-sticky;
+    z-index: 999;
+    top: 0;
+    color: #fff;
+    background-color: var(--gray-dark);
+}
+
+.tableFixed thead th {
+    position: sticky;
+    position: -webkit-sticky;
+    z-index: 999;
+    top: 0;
+    color: #fff;
+    background-color: var(--gray-dark);
+}
+
+.fetching {
+    opacity: 0.4;
+}
+
+.spinner {
+    position: absolute;
+    z-index: 1000;
+    top: 85px;
+    right: 0;
+    left: 0;
+}

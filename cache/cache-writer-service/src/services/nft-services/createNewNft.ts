@@ -1,0 +1,104 @@
+import { configService } from '../../../../cache-common/ConfigService';
+import type { AssetStateUpdate, ParsedTransaction } from '../../types';
+import { getChangedAsset, getNftType } from '../../domain/nfts';
+import { findDataEntryByKey, getNewOwnerOfAsset } from '../../domain/filters';
+import { getDuckColor, getDuckGeneration, getGenesTemplate, isDuck, isDuckling } from '../../domain/ducks';
+import { getInvocation } from '../../domain/updates';
+import nftsRepository from '../../repositories/nfts';
+import ducksRepository from '../../repositories/ducks';
+import DucksAchievementsProcessor from '../achievements/DucksAchievementsProcessor';
+import DucklingsProcessor from '../ducklings/DucklingsProcessor';
+import localCache from '../local-cache';
+import setDucksParentingRelations from './setDucksParentingRelations';
+import setDucklingsParentingRelations from './setDucklingsParentingRelations';
+import getDucksParents from './getDucksParents';
+
+const INCUBATOR_DAPP_ADDRESS = configService.getValue('INCUBATOR_DAPP_ADDRESS');
+const BREEDER_DAPP_ADDRESS = configService.getValue('BREEDER_DAPP_ADDRESS');
+const BREEDING_BABY_DUCKS_DAPP_ADDRESS = configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS');
+
+const achievementsProcessor = DucksAchievementsProcessor.getInstance();
+const ducklingsProcessor = DucklingsProcessor.getInstance();
+
+const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: AssetStateUpdate) => {
+    const { id: originTransactionId, height: issueHeight, timestamp: createdAt } = transaction;
+    const { name, assetId, issuer } = getChangedAsset(assetStateUpdate);
+    const type = getNftType(name);
+    const owner =
+        type === 'ACCESS'
+            ? findDataEntryByKey(`accessItem_${assetId}_owner`, transaction.stateUpdates.dataEntries).value
+            : getNewOwnerOfAsset(transaction.stateUpdates.balances, assetId);
+    const ifInvokedBy = getInvocation(transaction.invokeMethod);
+
+    localCache.saveNft(assetId, owner, name);
+
+    await nftsRepository.upsertOne({
+        assetId,
+        issueHeight,
+        issuer,
+        name,
+        type,
+        createdAt,
+        originTransactionId,
+    });
+    await nftsRepository.setOwner(assetId, owner);
+
+    if (isDuck({ name })) {
+        const genesTemplate = getGenesTemplate(name);
+        const color = getDuckColor(name);
+        const generation = getDuckGeneration(name);
+        const genotype = `${genesTemplate}-${generation}`;
+        const issueNumber = localCache.lastIssuedDuckNumber + 1;
+        const finishDuckHatching = ifInvokedBy(INCUBATOR_DAPP_ADDRESS, BREEDER_DAPP_ADDRESS)
+            .methods('finishDuckHatching', 'finishDuckHatchingAdmin', 'finishDuckHatchingItems', 'generateDuck')
+            .get();
+        const startHatchingTxId = finishDuckHatching.args[0]?.toString();
+        const grownFrom = finishDuckHatching
+            ? ducklingsProcessor.getAssetByGrowTx(startHatchingTxId) ??
+              finishDuckHatching.payments.find(({ assetId }) =>
+                  localCache.getNftNameByAssetId(assetId).startsWith('BABY-'),
+              )?.assetId
+            : null;
+        const parents = startHatchingTxId ? await getDucksParents(transaction, startHatchingTxId, grownFrom) : [];
+
+        await ducksRepository.upsertDuckProps({
+            assetId,
+            color,
+            genotype,
+            generation,
+            genesTemplate,
+            issueNumber,
+            grownFrom,
+        });
+        await setDucksParentingRelations(parents, assetId);
+
+        localCache.lastIssuedDuckNumber = issueNumber;
+
+        await achievementsProcessor.processNewDuck({
+            assetId,
+            color,
+            name,
+            generation,
+            genesTemplate,
+            issuer,
+            issueHeight,
+            issueNumber,
+            createdAt,
+            grownFrom,
+            parents,
+        });
+    }
+
+    if (isDuckling({ name })) {
+        const finishDuckBreeding = ifInvokedBy(BREEDING_BABY_DUCKS_DAPP_ADDRESS).methods('issueDuckling').get();
+        const parents = finishDuckBreeding
+            ? transaction.invokeMethod.payments.map(({ assetId }) => assetId).filter(localCache.isKnownNft)
+            : [];
+        await setDucklingsParentingRelations(
+            parents.map((assetId) => ({ assetId, name: localCache.getNftNameByAssetId(assetId) })),
+            assetId,
+        );
+    }
+};
+
+export default createNewNft;

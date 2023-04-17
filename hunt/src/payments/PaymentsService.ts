@@ -1,0 +1,42 @@
+import { broadcast, massTransfer, waitForTx } from '@waves/waves-transactions';
+
+import { configService } from '../config/ConfigService';
+import { log } from '../utils';
+import sentryLoggerService, { SentryLoggingTags } from '../LoggerService';
+
+const HUNT_TRANSFER_SEED = configService.getValue('HUNT_TRANSFER_SEED');
+
+class PaymentsService {
+    async massTransferSpices(batch: { address: string; amount: number }[]) {
+        try {
+            const massTransferTx = massTransfer(
+                {
+                    transfers: batch.map((item) => {
+                        return {
+                            recipient: item.address,
+                            amount: item.amount,
+                        };
+                    }),
+                    assetId: configService.getValue('SPICE_ASSET_ID'),
+                },
+                HUNT_TRANSFER_SEED,
+            );
+            await broadcast(massTransferTx, configService.getValue('NODE_URL'));
+            await waitForTx(massTransferTx.id, { apiBase: configService.getValue('NODE_URL') });
+        } catch (e) {
+            log('[ERROR][TRANSFER SPICE]', e, batch);
+            sentryLoggerService.captureException(e, {
+                tags: {
+                    [SentryLoggingTags.PAYMENT_JOB]: true,
+                },
+                extra: {
+                    batch,
+                    message: 'Cannot transfer SPICE',
+                },
+            });
+            throw new Error(e);
+        }
+    }
+}
+
+export const paymentsService = new PaymentsService();

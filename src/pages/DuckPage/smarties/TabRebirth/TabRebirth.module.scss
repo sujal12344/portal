@@ -1,0 +1,10 @@
+@import 'src/styles/mixins';
+
+.title,
+.text {
+    margin-bottom: 20px;
+}
+
+.text {
+    font-size: $font-size;
+}

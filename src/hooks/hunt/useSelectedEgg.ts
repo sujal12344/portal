@@ -1,0 +1,21 @@
+import { useRecoilState } from 'recoil';
+import { useMemo } from 'react';
+
+import { HuntEgg } from '$shared/types';
+
+import { selectedEggIdAtom } from '$/pages/DuckHuntMapPage/state';
+
+import useWebSocketHuntService from '../useWebSocketHuntService';
+
+const useSelectedEgg = (): [HuntEgg | null, any] => {
+    const [selectedEggId, setSelectedEggId] = useRecoilState(selectedEggIdAtom);
+    const { eggs } = useWebSocketHuntService();
+    const selectedEgg = useMemo(
+        () => (selectedEggId ? eggs.find(({ id }) => id === selectedEggId) ?? null : null),
+        [selectedEggId, eggs],
+    );
+
+    return [selectedEgg, setSelectedEggId];
+};
+
+export default useSelectedEgg;

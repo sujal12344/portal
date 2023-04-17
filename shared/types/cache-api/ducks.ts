@@ -1,0 +1,30 @@
+import type { Pagination } from '../api';
+import type { Connection, Lock, CommonNft } from './common';
+import type { Auction } from './auctions';
+
+export interface Duck extends CommonNft {
+    oldRarity: number;
+    rarity: number;
+    canBreed: boolean;
+    offspring?: duckId;
+    grownFrom?: ducklingId;
+    name: `DUCK-${string}-${string}`;
+    type: 'DUCK';
+    issueNumber: number;
+    achievements: string[];
+    parents: duckId[];
+    exists: boolean;
+    auction: Auction;
+    connections: Connection[];
+    locks: Lock[];
+}
+
+export interface DucksFilters extends Pagination {
+    canBreed?: boolean;
+}
+
+export interface UserDucksFilters extends Pagination {
+    on?: addressId | addressId[];
+    unlocked?: boolean;
+    rentedByMe?: boolean;
+}

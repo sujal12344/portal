@@ -1,0 +1,22 @@
+@import '/src/styles/mixins';
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    z-index: 10;
+}
+
+.balance {
+    @include radius(100);
+    background: var(--color-yellow);
+    color: var(--color-black);
+    text-align: center;
+    line-height: 1;
+    min-width: 140px;
+    padding: 10px 15px;
+}

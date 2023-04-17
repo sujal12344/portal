@@ -1,0 +1,29 @@
+@import 'src/styles/mixins';
+@import 'src/styles/colors';
+
+.header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    z-index: 2;
+    pointer-events: none;
+    height: $header-height;
+    padding: 0 $desktop-padding;
+
+    @include media_768() {
+        padding: 0 $mobile-padding;
+    }
+}
+
+.title {
+    color: $color-white;
+}
+
+.actions {
+    pointer-events: all;
+    margin-left: auto;
+}
+
+.toastContainer {
+    pointer-events: all;
+}

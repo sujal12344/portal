@@ -1,0 +1,41 @@
+.root {
+    display: grid;
+    gap: 20px;
+}
+
+.progressStats {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: space-between;
+}
+
+.eggIcon {
+    margin-left: 4px;
+    vertical-align: baseline;
+}
+
+.progressBarWrap {
+    position: relative;
+    height: 10px;
+    background: linear-gradient(90deg, var(--color-yellow) 0%, #ff7246 135.65%);
+    border-radius: 37px;
+    overflow: hidden;
+}
+
+.progressBar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    background: #454551;
+}
+
+.skillsWrap {
+    display: grid;
+    gap: 10px;
+}
+
+.levelUpButton {
+    margin-top: 10px;
+}

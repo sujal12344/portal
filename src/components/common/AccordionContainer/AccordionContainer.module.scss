@@ -1,0 +1,32 @@
+@import '/src/styles/mixins';
+
+.layout {
+    display: flex;
+    gap: 1px;
+    background: $light-gray;
+    min-height: calc(100vh - #{$header-height});
+    border-top: 1px solid $light-gray;
+}
+
+.summaries {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    background: $gray-dark;
+
+    @include media_768() {
+        max-width: none;
+    }
+}
+
+.content {
+    flex: 1;
+    background: $gray-dark;
+}
+
+.contentInner {
+    position: sticky;
+    top: 0;
+    height: 100%;
+}

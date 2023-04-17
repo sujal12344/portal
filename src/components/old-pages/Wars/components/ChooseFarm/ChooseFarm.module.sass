@@ -1,0 +1,34 @@
+@import 'src/styles/colors'
+@import 'src/styles/mixins'
+
+.root
+    display: flex
+    position: relative
+    align-items: center
+    flex-direction: column
+    justify-content: center
+    &:before
+        content: ''
+        height: 100%
+        position: absolute
+        background: url(../../../../../assets/svg/farmEmpty.svg) no-repeat center/contain
+.title
+    position: relative
+.text
+    position: relative
+.action
+    position: relative
+
+@include mediaRapture('desktop')
+    .root
+        height: pxvh(424)
+        &:before
+            width: pxvh(282)
+    .root .title
+        margin-top: pxvh(62)
+    .root .text
+        margin-top: pxvh(4)
+    .root .action
+        margin-top: pxvh(24)
+        padding: 0 pxvh(24)
+

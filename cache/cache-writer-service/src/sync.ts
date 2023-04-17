@@ -1,0 +1,46 @@
+import { AccountsApi } from 'waves-grpc-services-client';
+
+import { FIRST_DUCKS_BLOCK, FIRST_EGG_BLOCK } from './constants';
+import startCollectiveFarmsSync from './sync/collective-farms-sync';
+import startDataStateSync from './sync/data-state-sync';
+import startMainCacheSync from './sync/main-sync';
+import { startNftsSync } from './sync/nfts-sync';
+import startTransactionsSync from './sync/transactions-sync';
+import { log, withDate } from './services/logger';
+import localCache from './services/local-cache';
+import DucksAchievementsProcessor from './services/achievements/DucksAchievementsProcessor';
+import DucklingsProcessor from './services/ducklings/DucklingsProcessor';
+import { blockchainCursor, nftsBlockchainCursor, txsBlockchainCursor } from './services/locator';
+import { fetchBlockchainHeight } from './services/node-services';
+import { setupLocks } from './services/nft-services';
+
+const achievementsProcessor = DucksAchievementsProcessor.getInstance();
+const ducklingsProcessor = DucklingsProcessor.getInstance();
+
+const startSync = async () => {
+    const accountsApi = new AccountsApi({ log: { level: 'error', format: withDate } });
+
+    const [currentHeight, currentNftHeight, currentTxHeight] = await Promise.all([
+        blockchainCursor.setup({ getDefaultHeight: async () => (await fetchBlockchainHeight()) - 3 }),
+        nftsBlockchainCursor.setup({ getDefaultHeight: () => FIRST_DUCKS_BLOCK }),
+        txsBlockchainCursor.setup({ getDefaultHeight: () => FIRST_EGG_BLOCK }),
+    ]);
+
+    await localCache.setup({ currentNftHeight });
+    await Promise.all([
+        achievementsProcessor.setup({ currentHeight: currentNftHeight }),
+        ducklingsProcessor.setup({ currentHeight: currentNftHeight }),
+        setupLocks({ currentHeight: currentNftHeight }),
+    ]);
+    const addressesToCache = [...localCache.dAppsToCache, ...localCache.collectiveFarmAddresses];
+
+    log('Setup success');
+
+    await startMainCacheSync({ from: currentHeight });
+    await startNftsSync({ from: currentNftHeight });
+    await startTransactionsSync({ from: currentTxHeight });
+
+    await Promise.all([startCollectiveFarmsSync(), startDataStateSync(accountsApi, addressesToCache)]);
+};
+
+export default startSync;

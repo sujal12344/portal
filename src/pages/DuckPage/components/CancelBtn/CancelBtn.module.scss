@@ -1,0 +1,13 @@
+@import 'src/styles/mixins';
+
+.cancelBtn {
+    @include hover-color(rgba(255, 255, 255, 0.3), $color-white);
+    font-size: $m-font-size;
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+
+    &:hover {
+        text-decoration: none;
+    }
+}

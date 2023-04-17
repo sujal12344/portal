@@ -1,0 +1,44 @@
+@import 'src/styles/mixins';
+
+.sorting {
+    @include radius();
+    display: flex;
+    align-items: baseline;
+    position: relative;
+    padding: 17px 20px;
+
+    &.opened {
+        @include top-radius();
+        background-color: $color-dark-2;
+    }
+}
+
+.text {
+    color: $color-muted;
+    white-space: nowrap;
+    margin-right: 0.3em;
+}
+
+.dropdown {
+    position: static;
+}
+
+.current {
+    width: 100%;
+}
+
+.options {
+    @include bottom-radius();
+    min-width: 100%;
+    margin-top: 0;
+
+    &::after {
+        background-color: $light-gray;
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 20px;
+        right: 20px;
+        height: 1px;
+    }
+}

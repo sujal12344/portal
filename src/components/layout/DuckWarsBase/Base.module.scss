@@ -1,0 +1,26 @@
+@import 'src/styles/mixins';
+
+.bg {
+    background: url('../../../assets/img/bg.svg') no-repeat;
+    background-size: cover;
+}
+
+.wrap {
+    flex: 1;
+}
+
+.main {
+    border: solid $border-color;
+    border-width: 0 1px;
+    display: block;
+    min-height: 100vh;
+
+    @include media_1024() {
+        display: flex;
+    }
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+}

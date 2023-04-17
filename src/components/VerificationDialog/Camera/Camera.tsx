@@ -1,0 +1,96 @@
+import { useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { attempt, sleep } from '$shared/utils';
+
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import Button from '$/components/common/Button';
+import { showErrorMessage } from '$/services/utils';
+
+import classes from './Camera.module.css';
+
+const Camera = ({ onConfirm, loading }: { loading: boolean; onConfirm: (image: string) => void }): JSX.Element => {
+    const videoElement = useRef<HTMLVideoElement | any>(null);
+    const rootElement = useRef<any>(null);
+    const currentStream = useRef<any>(null);
+    const { t } = useTranslation();
+
+    const getBoundaries = (): DOMRect => rootElement.current.getBoundingClientRect();
+
+    const play = useEffectiveCallback(async (): Promise<void> => {
+        currentStream?.current?.getVideoTracks()[0].stop();
+
+        if (!navigator.mediaDevices?.getUserMedia) {
+            throw new Error('Webcam is not supported');
+        }
+
+        try {
+            currentStream.current = await navigator.mediaDevices.getUserMedia({
+                audio: false,
+                video: {
+                    ...getBoundaries(),
+                    facingMode: 'user',
+                },
+            });
+
+            await attempt(async () => currentStream.current, {
+                interAttemptsSleepTime: 1000,
+                isResultSatisfies: (stream) => !!stream?.active,
+            });
+        } catch (e: any) {
+            if (e.name === 'OverconstrainedError') {
+                throw new Error('Device does not support camera');
+            }
+            if (e.name === 'AbortError') {
+                throw new Error('You have aborted camera');
+            }
+            if (e.name === 'NotAllowedError') {
+                throw new Error('Access to the camera is required');
+            }
+
+            throw new Error(e.message);
+        }
+
+        await sleep(300);
+
+        if (videoElement.current) {
+            videoElement.current.srcObject = currentStream.current;
+        }
+
+        await videoElement?.current?.play();
+    });
+
+    useEffect(() => {
+        play().catch((e: any) => showErrorMessage(t, e.message, e));
+    }, [play, t]);
+
+    const takeSnapshot = (video) => {
+        const width = video.offsetWidth;
+        const height = video.offsetHeight;
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const context = canvas.getContext('2d');
+        context!.drawImage(video, 0, 0, width, height);
+
+        return canvas.toDataURL('image/jpeg', 0.2);
+    };
+
+    const onConfirmPress = useEffectiveCallback(() => {
+        const image = takeSnapshot(videoElement.current);
+        onConfirm(image);
+    });
+
+    return (
+        <div ref={rootElement} className={classes.root}>
+            <video className={classes.webcam} ref={videoElement} muted autoPlay playsInline />
+            <div className={classes.button}>
+                <Button disabled={loading} onClick={onConfirmPress}>
+                    {loading ? 'Checking...' : 'Take a photo'}
+                </Button>
+            </div>
+        </div>
+    );
+};
+
+export default Camera;

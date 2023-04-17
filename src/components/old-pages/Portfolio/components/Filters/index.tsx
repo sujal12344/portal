@@ -1,0 +1,97 @@
+import React, { Dispatch, FC, SetStateAction } from 'react';
+import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
+import classNames from 'classnames';
+
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { StateInterface } from '$/store/interface';
+import Sorting from '$/components/Sorting';
+import TabsMenu from '$/components/TabsMenu';
+import Dropdown from '$/components/Dropdown';
+import { Tabs } from '$/components/old-pages/Portfolio/misc';
+
+import {
+    DUCK_TABS,
+    DUCKLING_TABS,
+    DUCK_STATUS_ITEMS,
+    DUCKLING_STATUS_ITEMS,
+    getSortItems,
+    getTypesItems,
+} from './config';
+import st from './Filters.module.scss';
+
+interface IProps {
+    isASC: boolean;
+    activeTab: number;
+    address: string | null;
+    className?: string;
+    items: { [index: number]: Array<Record<string, unknown>> };
+    orderBy: string;
+    setActiveTab: Dispatch<SetStateAction<number>>;
+    setOrderBy: Dispatch<SetStateAction<string>>;
+}
+
+const getTab = (activeTab: number) => {
+    const isDuck = DUCK_TABS.includes(activeTab);
+    const isDuckling = DUCKLING_TABS.includes(activeTab);
+
+    if (isDuck) {
+        return { isDuck, isDuckling, finalActiveTab: Tabs.AllDucks };
+    }
+    if (isDuckling) {
+        return { isDuck, isDuckling, finalActiveTab: Tabs.BabyDucks };
+    }
+    return { isDuck, isDuckling, finalActiveTab: activeTab };
+};
+
+const Filters: FC<IProps> = (props) => {
+    const { isASC, activeTab, address, className, items, orderBy, setActiveTab, setOrderBy } = props;
+
+    const { auth } = useSelector((state: StateInterface) => state);
+    const { t } = useTranslation();
+
+    const isCurrentUserPage = address === auth.address;
+
+    const { isDuck, isDuckling, finalActiveTab } = getTab(activeTab);
+
+    const handleFilter = useEffectiveCallback(({ currentTarget: { name } }) => setActiveTab(Number(name)));
+    const handleSort = useEffectiveCallback(({ currentTarget: { name } }) => setOrderBy(name));
+
+    return (
+        <div className={classNames(st.filters, className)}>
+            <TabsMenu
+                className={st.tabs}
+                items={getTypesItems({ isCurrentUserPage, items, t })}
+                current={finalActiveTab}
+                onChange={setActiveTab}
+            />
+
+            {isDuck && (
+                <div className={st.sidebar}>
+                    <Dropdown rightSide current={String(activeTab)} items={DUCK_STATUS_ITEMS} onClick={handleFilter} />
+
+                    <Sorting
+                        isASC={isASC}
+                        rightSide
+                        current={orderBy || t('marketplace.order_by.hatch_date')}
+                        items={getSortItems({ t })}
+                        onClick={handleSort}
+                    />
+                </div>
+            )}
+
+            {isDuckling && (
+                <div className={st.sidebar}>
+                    <Dropdown
+                        rightSide
+                        current={String(activeTab)}
+                        items={DUCKLING_STATUS_ITEMS}
+                        onClick={handleFilter}
+                    />
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default Filters;

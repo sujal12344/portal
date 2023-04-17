@@ -1,0 +1,28 @@
+@import 'src/styles/app/common/variables';
+
+.links {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.iconBtn {
+    margin-top: 20px;
+    background: $gray-dark;
+
+    & + & {
+        margin-top: 12px;
+    }
+}
+
+.iconBtnImg {
+    width: 100px;
+    height: 100px;
+    padding: 15px;
+}
+
+.iconEgg {
+    padding: 28px 20px 20px;
+}

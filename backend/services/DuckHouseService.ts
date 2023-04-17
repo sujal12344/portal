@@ -1,0 +1,17 @@
+import { getAddress } from '$shared/domain/constants';
+import CommonDuckHouseService from '$shared/services/duck-house';
+
+import helperService from './HelperService';
+import assetsService from './AssetsService';
+import productionService from './ProductionService';
+
+class BackendDuckHouseService extends CommonDuckHouseService {
+    helperService = helperService;
+
+    assetsService = assetsService;
+
+    productionService = productionService;
+}
+
+export const duckHouseService = new BackendDuckHouseService(getAddress('DUCK_HOUSE_DAPP'), 'ART-HOUSE');
+export const megaDuckHouseService = new BackendDuckHouseService(getAddress('MEGA_DUCK_HOUSE_DAPP'), 'ART-BIGHOUSE');

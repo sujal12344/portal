@@ -1,0 +1,47 @@
+@import '/src/styles/mixins';
+
+.right {
+    justify-content: center;
+    align-items: center;
+
+    @include media_768() {
+        margin-bottom: 10px;
+    }
+}
+
+.duck {
+    width: 100%;
+}
+
+.termins {
+    display: flex;
+
+    @include media_768() {
+        justify-content: center;
+    }
+}
+
+.col {
+    display: flex;
+    flex-direction: column;
+
+    & + & {
+        margin-left: 20px;
+    }
+}
+
+.dt {
+    &::after {
+        content: '—';
+        margin: 0 10px;
+    }
+}
+
+.dt,
+.dd {
+    display: inline-block;
+}
+
+.gene:nth-child(10) {
+    opacity: 1;
+}

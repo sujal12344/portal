@@ -1,0 +1,28 @@
+@import 'src/styles/colors'
+@import 'src/styles/mixins'
+
+.root
+    position: relative
+    margin: 0 auto
+.preloader
+    background: transparent !important
+.tabs
+    border: 0 !important
+    justify-content: center
+.tab
+    color: rgba(#fff, 0.5)
+@include mediaRapture('desktop')
+    .root
+        width: pxvh(572)
+        margin-top: pxvh(4)
+        border-radius: pxvh(16)
+        padding: pxvh(20) pxvh(28)
+    .empty
+        text-align: center
+        h2
+            font-size: pxvh(18) !important
+            line-height: 1.25 !important
+            letter-spacing: 0 !important
+        a
+            margin-top: pxvh(16) !important
+            padding: 0 pxvh(24) !important

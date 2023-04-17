@@ -1,0 +1,76 @@
+@import '/src/styles/mixins';
+
+.summary {
+    text-align: left;
+    transition: background 0.2s;
+
+    &:not(.alwaysOpen):hover {
+        background: $color-grey-800;
+    }
+
+    &:not(.alwaysOpen).isOpen {
+        background: var(--color-yellow);
+    }
+
+    &.hidden {
+        display: none;
+    }
+}
+
+.title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    min-height: 80px;
+    font-size: $l-font-size;
+    transition: color 0.2s;
+    color: transparentize($color-white, 0.7);
+    text-decoration: none;
+
+    &:hover {
+        color: transparentize($color-white, 0.7);
+        text-decoration: none;
+    }
+
+    &:focus-visible {
+        color: var(--color-yellow);
+    }
+
+    .isOpen:not(.alwaysOpen) & {
+        color: $color-dark;
+    }
+
+    .alwaysOpen & {
+        color: $color-white;
+        cursor: auto;
+    }
+
+    @include media_768() {
+        min-height: 66px;
+        font-size: $m-font-size;
+
+        &:not(.external)::after {
+            content: url('./../../../assets/svg/arrow.svg');
+            line-height: 0;
+            opacity: 0.3;
+            transition: opacity 0.2s, filter 0.2s, transform 0.2s;
+
+            .isOpen & {
+                opacity: 1;
+                filter: invert(100%);
+                transform: scaleY(-1);
+            }
+        }
+
+        .alwaysOpen &::after {
+            content: '';
+        }
+    }
+
+    &.external {
+        &::after {
+            content: '\2197';
+        }
+    }
+}

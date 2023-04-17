@@ -1,0 +1,12 @@
+@import '/src/styles/mixins';
+
+.input {
+    @include radius(20px);
+    width: 100%;
+    max-width: 600px;
+    border: 0;
+    padding: 20px;
+    text-align: left;
+    color: $color-white;
+    background-color: $color-grey-800;
+}

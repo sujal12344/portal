@@ -1,0 +1,32 @@
+@import 'src/styles/mixins';
+
+.welcomeView {
+    border-top: 1px solid $border-color;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 40px $desktop-padding 20px;
+
+    @include media($s-mobile) {
+        padding: 0 $mobile-padding 10px;
+    }
+}
+
+.title {
+    color: $color-white;
+    font-size: $xl-font-size;
+    text-align: center;
+    margin-bottom: 40px;
+
+    @include media_768() {
+        font-size: $l-font-size;
+    }
+}
+
+.link {
+    max-width: 400px;
+
+    & + & {
+        margin-top: 10px;
+    }
+}

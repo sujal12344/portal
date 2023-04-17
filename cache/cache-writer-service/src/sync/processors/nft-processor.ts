@@ -1,0 +1,32 @@
+import { configService } from '../../../../cache-common/ConfigService';
+
+import type { ParsedTransaction } from '../../types';
+import { checkScriptInvocation } from '../../domain/updates';
+import { hasAssetBurn, hasNewAsset } from '../../domain/nfts';
+import { burnNft, createNewNft, removeNft } from '../../services/nft-services';
+import localCache from '../../services/local-cache';
+
+const REBIRTH_DAPP_ADDRESS = configService.getValue('REBIRTH_DAPP_ADDRESS');
+
+const processNfts = async (transactions: ParsedTransaction[]) => {
+    for (const transaction of transactions) {
+        const hasInvocationOf = checkScriptInvocation(transaction.invokeMethod);
+
+        for (const assetStateUpdate of transaction.stateUpdates.assets) {
+            if (hasNewAsset(assetStateUpdate) && localCache.isIssuingContract(transaction.invokeMethod?.dApp)) {
+                await createNewNft(transaction, assetStateUpdate);
+            }
+            if (hasAssetBurn(assetStateUpdate)) {
+                await burnNft(assetStateUpdate);
+            }
+        }
+
+        if (hasInvocationOf(REBIRTH_DAPP_ADDRESS).methods('initRebirth')) {
+            for (const assetId of transaction.nftsTransfers.toAddress(REBIRTH_DAPP_ADDRESS)) {
+                await removeNft(assetId);
+            }
+        }
+    }
+};
+
+export default processNfts;

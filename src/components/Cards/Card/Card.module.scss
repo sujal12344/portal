@@ -1,0 +1,58 @@
+@import 'src/styles/mixins';
+
+.card {
+    @include radius();
+    color: $text-color;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transform: translateZ(0);
+}
+
+.link {
+    @include hover-color(inherit, inherit);
+    @include transitions(background-color);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    &:hover {
+        text-decoration: none;
+    }
+
+    .card:hover & {
+        background-color: transparentize($color-black, 0.9%);
+    }
+}
+
+.imageContainer {
+    @include f-center();
+    position: relative;
+    height: 220px;
+    margin-bottom: 20px;
+}
+
+.img {
+    max-height: 100%;
+}
+
+.content {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    flex: 1;
+    padding: 0 20px 20px;
+}
+
+.secondSection {
+    border-top: 1px solid transparentize($color-black, 0.8);
+    padding: 20px;
+}
+
+.footer {
+    @include transitions(background-color);
+
+    .card:hover & {
+        background-color: transparentize($color-black, 0.9%);
+    }
+}

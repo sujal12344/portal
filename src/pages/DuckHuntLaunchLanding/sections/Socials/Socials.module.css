@@ -1,0 +1,20 @@
+.wrapper {
+    background-image: linear-gradient(to bottom, #554fc0, #141414 30%, #141414 100%);
+}
+
+.container {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 100px 20px 100px;
+    justify-content: center;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px 60px;
+}
+
+@media (max-width: 768px) {
+    .wrapper {
+        background-image: linear-gradient(to bottom, #554fc0, #141414 50%, #141414 100%);
+    }
+}

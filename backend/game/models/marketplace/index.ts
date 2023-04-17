@@ -1,0 +1,87 @@
+import { Model, Schema } from 'mongoose';
+import { cacheMongoose } from '../../../models/mongo';
+
+// TODO: Maybe referencing through 'this' could help eliminate this suppression
+/* eslint-disable @typescript-eslint/no-use-before-define */
+
+const lru: { ttl: number; data: any[] } = {
+    ttl: 0,
+    data: null,
+};
+const TTL = 2 * 60e3;
+
+interface IMarketplace {
+    ducks: any[];
+    items: any[];
+    updatedAt: number;
+}
+
+// eslint-disable-next-line no-undef
+interface IMarketplaceDocument extends IMarketplace, Document {}
+
+interface IMarketplaceModel extends Model<IMarketplaceDocument> {
+    set: (data: any[]) => Promise<void>;
+    get: () => Promise<any>;
+    getFromCache: () => Promise<any[]>;
+}
+
+const MarketplaceSchema = new Schema<IMarketplaceDocument>(
+    {
+        ducks: { type: Schema.Types.Array } as any,
+        items: { type: Schema.Types.Array } as any,
+        updatedAt: { type: Schema.Types.Date } as any,
+    },
+    { strict: false },
+);
+
+MarketplaceSchema.statics.set = async (data: { ducks: any[]; items: any[] }) => {
+    const document = await MarketplaceModel.findOne({});
+    if (document) {
+        document.ducks = data.ducks;
+        document.items = data.items;
+        document.updatedAt = Date.now();
+        await document.save();
+    } else {
+        await MarketplaceModel.create({ ducks: data, updatedAt: Date.now() } as any);
+    }
+};
+
+MarketplaceSchema.statics.get = async (): Promise<any[]> => MarketplaceModel.findOne({}).then((d: any) => d.toJSON());
+
+MarketplaceSchema.statics.getFromCache = async (): Promise<any[]> => {
+    if (!lru.data || !lru.data.length || !lru.ttl || lru.ttl > Date.now()) {
+        const ducks = await MarketplaceModel.get();
+        lru.ttl = Date.now() + TTL;
+        lru.data = ducks;
+        return ducks;
+    }
+    return lru.data;
+};
+
+const MarketplaceModel = cacheMongoose.model<IMarketplaceDocument, IMarketplaceModel>(
+    'MarketplaceCache',
+    MarketplaceSchema,
+);
+
+export default MarketplaceModel;
+
+// export default class MarketplaceModel {
+//     public static async set(data: Array<any>): Promise<void> {
+//         const document = await cacheMongoose.db.collection(MARKETPLACE_COLLECTION).findOne({});
+//         await cacheMongoose.db.collection(MARKETPLACE_COLLECTION).insertMany(data);
+//     }
+//
+//     public static get(): Promise<Array<any>> {
+//         return cacheMongoose.db.collection(MARKETPLACE_COLLECTION).find({}).toArray();
+//     }
+//
+//     public static async getFromCache(): Promise<Array<any>> {
+//         if (!lru.data || !lru.data.length || !lru.ttl || lru.ttl > Date.now()) {
+//             const ducks = await this.get()
+//             lru.ttl = Date.now() + TTL
+//             lru.data = ducks
+//             return ducks
+//         }
+//         return lru.data
+//     }
+// }

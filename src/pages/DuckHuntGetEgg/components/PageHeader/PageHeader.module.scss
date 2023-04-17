@@ -1,0 +1,16 @@
+@import '/src/styles/mixins';
+
+.container {
+    padding: 80px 20px 30px;
+    text-align: center;
+}
+
+.backLink {
+    display: block;
+    margin-right: auto;
+    color: var(--color-yellow);
+}
+
+.text {
+    margin-top: 20px;
+}

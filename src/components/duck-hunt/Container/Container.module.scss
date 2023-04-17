@@ -1,0 +1,28 @@
+@import '/src/styles/mixins';
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 768px;
+    margin: 0 auto;
+    color: $color-white;
+}
+
+.desktopWrapper {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #5b55d1;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: radial-gradient(50% 50% at 50% 50%, #000000 0%, #5b55d1 100%);
+        transform: rotate(45deg);
+        transform-origin: center center;
+    }
+}

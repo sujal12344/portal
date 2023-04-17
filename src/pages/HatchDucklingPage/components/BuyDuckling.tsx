@@ -1,0 +1,65 @@
+import React from 'react';
+import { generatePath } from 'react-router';
+import { useTranslation } from 'react-i18next';
+import { useHistory } from 'react-router-dom';
+
+import { toEggs } from '$shared/domain/amounts';
+
+import { ROUTES } from '$/constants';
+import Button from '$/components/common/Button';
+import { formatCryptoCurrency } from '$/services/currencies';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+
+import st from '../HatchDucklingPage.module.scss';
+
+const BuyDuckling = (): JSX.Element => {
+    const { t } = useTranslation();
+    const { authType, userAddress } = useAuth();
+    const { data: ducklingInitialPrice } = useOracleStaticValue('ducklingPrice');
+    const { discountedPrice: ducklingPrice } = useDiscountedPrice(ducklingInitialPrice);
+    const history = useHistory();
+
+    const buyDuckling = useEffectiveCallback(async () => {
+        if (ducklingPrice == null) {
+            showErrorMessage(t, `Duckling's price doesn't found`);
+            return;
+        }
+
+        try {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.buyDuckling,
+                authType,
+                ducklingPrice,
+            );
+            await waitForTransaction();
+            showSuccessMessage(t, 'ducklings.hatch_success');
+            history.push(generatePath(ROUTES.DUCKLINGS, { address: userAddress }));
+        } catch (e: any) {
+            transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
+        }
+    });
+
+    return (
+        <div className={st.block}>
+            {ducklingPrice != null ? (
+                <Button fluid size="biggest" color="yellow" onClick={buyDuckling}>
+                    {ducklingPrice === 0
+                        ? t('hatch_duckling.buy_free')
+                        : t('hatch_duckling.buy', {
+                              price: formatCryptoCurrency(toEggs(ducklingPrice), 'EGG'),
+                          })}
+                </Button>
+            ) : (
+                'Error: duckling price is not defined'
+            )}
+        </div>
+    );
+};
+
+export default BuyDuckling;

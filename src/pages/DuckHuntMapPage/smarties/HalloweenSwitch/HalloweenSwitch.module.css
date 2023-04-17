@@ -1,0 +1,6 @@
+.root {
+    position: absolute;
+    top: 105px;
+    left: 50%;
+    transform: translateX(-50%);
+}

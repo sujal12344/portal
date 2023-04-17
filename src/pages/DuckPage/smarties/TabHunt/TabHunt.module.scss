@@ -1,0 +1,43 @@
+@import 'src/styles/mixins';
+
+.content {
+    padding: 0 20px 20px;
+}
+
+.container {
+    margin-bottom: 20px;
+}
+
+.block {
+    margin-bottom: 10px;
+}
+
+.textBlock {
+    padding: 20px 0;
+    border: solid transparentize($color-white, 0.8);
+    border-width: 1px 0;
+}
+
+.btn {
+    @include media_768 {
+        font-size: $font-size;
+    }
+}
+
+.warningText {
+    margin-top: 22px;
+}
+
+.lockedContainer {
+    padding-bottom: 20px;
+}
+
+.link {
+    display: block;
+    width: fit-content;
+    margin-top: 15px;
+
+    & + & {
+        margin-top: 10px;
+    }
+}

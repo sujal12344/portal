@@ -1,0 +1,69 @@
+@import 'src/styles/mixins';
+
+.metaVerseBtn {
+    @include square($nav-width);
+    display: block;
+    position: relative;
+    background: no-repeat
+        conic-gradient(
+            from 179.98deg at 50% 50%,
+            #be70bc -9.99deg,
+            #fcb822 63.08deg,
+            #3fc675 136.5deg,
+            #21275f 201.47deg,
+            #be70bc 350.01deg,
+            #fcb822 423.08deg
+        );
+
+    &:hover {
+        text-decoration: none;
+
+        @include large-then-mobile() {
+            &::after {
+                background-color: transparentize($color-dark, 0.5);
+            }
+        }
+    }
+
+    @include media_1024() {
+        @include f-center();
+        background: no-repeat url('./img/bg.jpg') 50% / cover;
+        width: 100%;
+    }
+
+    &::before {
+        @include abs-center();
+        @include triangle('right', 15, 26);
+        content: '';
+        z-index: 1;
+
+        @include media_1024() {
+            content: none;
+        }
+    }
+
+    &::after {
+        @include abs-overlay();
+        transition: background-color 0.15s linear;
+        will-change: background-color;
+        content: '';
+        backdrop-filter: blur(20px);
+    }
+}
+
+.mobileMetaVerseBtn {
+    @include f-center();
+    width: 100%;
+    height: $header-height;
+}
+
+.btnText {
+    color: $color-white;
+    position: relative;
+    z-index: 1;
+    display: none;
+
+    @include media_1024() {
+        display: block;
+    }
+}

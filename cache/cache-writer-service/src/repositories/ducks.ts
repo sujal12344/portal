@@ -1,0 +1,136 @@
+import {
+    type DuckProps,
+    type DuckConnection,
+    DuckConnectionModel,
+    DuckPropsModel,
+    NftsModel,
+} from '../../../cache-common/models';
+import type { LocalCacheDuck } from '../types';
+
+const ducksRepository = {
+    getLastIssuedNumber: async (fromHeight: number) => {
+        const [duck] = await NftsModel.aggregate([
+            { $match: { type: 'DUCK', issueHeight: { $lt: fromHeight } } },
+            { $sort: { issueHeight: -1 } },
+            { $limit: 20 },
+            {
+                $lookup: {
+                    from: 'duck-props',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'props',
+                },
+            },
+            { $unwind: { path: '$props', preserveNullAndEmptyArrays: true } },
+            { $sort: { 'props.issueNumber': -1 } },
+        ]).exec();
+
+        return duck?.props?.issueNumber ?? 0;
+    },
+
+    getUntilHeight: async (height: number): Promise<LocalCacheDuck[]> => {
+        return NftsModel.aggregate([
+            { $match: { type: 'DUCK', issueHeight: { $lt: height } } },
+            {
+                $lookup: {
+                    from: 'duck-props',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'props',
+                },
+            },
+            { $unwind: { path: '$props', preserveNullAndEmptyArrays: true } },
+            { $sort: { 'props.issueNumber': -1 } },
+            {
+                $project: {
+                    assetId: 1,
+                    issueHeight: 1,
+                    issuer: 1,
+                    name: 1,
+                    createdAt: 1,
+                    color: '$props.color',
+                    generation: '$props.generation',
+                    genesTemplate: '$props.genesTemplate',
+                    issueNumber: '$props.issueNumber',
+                    parents: '$props.parents',
+                    grownFrom: '$props.grownFrom',
+                },
+            },
+        ]).exec();
+    },
+
+    addAchievements: async (assetId, achievements: string[]): Promise<void> => {
+        await DuckPropsModel.updateOne({ assetId }, { $addToSet: { achievements } }).exec();
+    },
+
+    upsertDuckConnection: async (connection: { duckId: string; assetId: string; type: string }): Promise<void> => {
+        await DuckConnectionModel.updateOne(
+            { duckId: connection.duckId, assetId: connection.assetId },
+            { $set: connection },
+            { upsert: true },
+        ).exec();
+    },
+
+    upsertDuckProps: async ({
+        assetId,
+        generation,
+        color,
+        genesTemplate,
+        genotype,
+        offspring = null,
+        excluded = false,
+        grownFrom,
+        issueNumber,
+        achievements = [],
+        parents = [],
+    }: { assetId: string } & Partial<DuckProps>): Promise<void> => {
+        await DuckPropsModel.updateOne(
+            { assetId },
+            {
+                $set: {
+                    genotype,
+                    generation,
+                    color,
+                    genesTemplate,
+                    offspring,
+                    excluded,
+                    grownFrom,
+                    issueNumber,
+                    achievements,
+                    parents,
+                },
+            },
+            { upsert: true },
+        ).exec();
+    },
+
+    setParentingRelations: async (assetId: string, offspring: string): Promise<void> => {
+        await DuckPropsModel.updateOne({ assetId }, { $set: { offspring } }, { upsert: true }).exec();
+        await DuckPropsModel.updateOne({ assetId: offspring }, { $addToSet: { parents: assetId } }).exec();
+    },
+
+    removeOne: async (assetId: string): Promise<void> => {
+        await DuckPropsModel.updateOne({ assetId }, { $set: { excluded: true } }).exec();
+    },
+
+    removeConnection: async (connection: Partial<DuckConnection>) => {
+        return DuckConnectionModel.deleteMany(connection).exec();
+    },
+
+    updateProductivity: async (data: Array<{ genotype: string; productivity: number }> = []) => {
+        if (data.length === 0) {
+            return;
+        }
+
+        const updateParams = data.map(({ genotype, productivity }) => ({
+            updateMany: {
+                filter: { genotype },
+                update: { $set: { productivity } },
+            },
+        }));
+
+        await DuckPropsModel.bulkWrite(updateParams);
+    },
+};
+
+export default ducksRepository;

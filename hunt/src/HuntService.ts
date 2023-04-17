@@ -1,0 +1,318 @@
+import { base58Encode, stringToBytes } from '@waves/ts-lib-crypto';
+import {
+    BlockchainUpdates,
+    type BlockchainUpdated,
+    type _waves_events_BlockchainUpdated_Append,
+    type IUpdatesListener,
+    type LogLevel,
+} from 'waves-grpc-services-client';
+
+import { ContractDataUpdate } from './types';
+import { LocationTypesEnum } from './config/types';
+import { configService } from './config/ConfigService';
+import sentryLoggerService, { SentryLoggingTags } from './LoggerService';
+import { AuthorizationException, RequestException } from './structures/exceptions';
+import { getRandomValue, randomFromSeed, getRandomInteger, log, getTimeDiffInHours, measureTimeSpent } from './utils';
+import { move, getMaxRadius } from './domain/locations';
+import { transformDataEntryUpdates } from './domain/blockchain';
+import userLocationsService from './services/user-locations';
+import rewardsService from './RewardsService';
+import goldenEggRepository from './repository/golden-eggs';
+import appConfigService from './AppConfigService';
+import cheatsRepository from './repository/cheats';
+import apiService from './ApiService';
+import huntDucksRepository from './repository/hunt-ducks';
+import userService from './UserService';
+import blockchainService from './services/blockchain';
+import ducksInGameService from './services/ducks-in-game';
+import duckCapacityStorage from './contracts-storages/duck-capacity';
+import ropeStorage from './contracts-storages/rope';
+import babyDucksStorage from './contracts-storages/baby-ducks';
+import huntStorage from './contracts-storages/hunt';
+import accountBoostersStorage from './contracts-storages/account-boosters';
+import gameParamsServices from './services/game-params';
+import ducksStorage from './local-storages/ducks';
+import rentalDucksStorage from './local-storages/rental-ducks';
+
+const HUNT_DAPP_ADDRESS = configService.getValue('HUNT_DAPP');
+
+const buBuilder = BlockchainUpdates.builder()
+    .buAddress(configService.getValue('GRPC_URL'))
+    .logLevel('error')
+    .logFormat((level: LogLevel, ...args: unknown[]) => [
+        `[${new Date().toISOString()}][${level.toUpperCase()}]`,
+        ...args,
+    ])
+    .label('BU');
+
+export class HuntService {
+    async tick() {
+        await this.updateDucksParams();
+        await this.generateEggs();
+        await this.generateEggVirtualLocations();
+    }
+
+    async start() {
+        await this.tick();
+        await this.subscribeToGRPC().catch((e) => {
+            log('[ERROR][START GRPC STREAM]', e);
+            sentryLoggerService.captureException(e, {
+                tags: { [SentryLoggingTags.BU]: true },
+                extra: {
+                    message: `Cannot start gRPC stream listener for the height: ${blockchainService.currentHeight - 3}`,
+                },
+            });
+        });
+    }
+
+    streamUpdateHandler = async (value: BlockchainUpdated) => {
+        if (!value.height) {
+            return;
+        }
+        if (value.update === 'append') {
+            try {
+                await this.parseUpdate(value.append);
+            } catch (e) {
+                sentryLoggerService.captureException(e, {
+                    tags: { [SentryLoggingTags.BU]: true },
+                    extra: {
+                        update: value,
+                        message: `[${SentryLoggingTags.BU}] Cannot process update`,
+                    },
+                });
+            }
+        }
+
+        if (blockchainService.currentHeight < value.height) {
+            log(`[${SentryLoggingTags.BU}] New height: ${value.height}, starting jobs`);
+            blockchainService.currentHeight = value.height;
+            await this.tick();
+        }
+    };
+
+    async parseUpdate(append: _waves_events_BlockchainUpdated_Append | null | undefined) {
+        if (append == null) {
+            return;
+        }
+        let ducksShouldBeUpdated = false;
+        await userService.processTransactionMetadata(append.transactions_metadata);
+
+        const dataEntries =
+            append.transaction_state_updates?.reduce(
+                (acc: ContractDataUpdate[], item) =>
+                    acc.concat(item.data_entries ? transformDataEntryUpdates(item.data_entries) : []),
+                [],
+            ) ?? [];
+
+        duckCapacityStorage.parseUpdates(dataEntries);
+        ropeStorage.parseUpdates(dataEntries);
+        babyDucksStorage.parseUpdates(dataEntries);
+        huntStorage.parseUpdates(dataEntries);
+        accountBoostersStorage.parseUpdates(dataEntries);
+        rentalDucksStorage.parseUpdates(dataEntries);
+
+        for (const { address } of dataEntries) {
+            if (!address) {
+                continue;
+            }
+            ducksShouldBeUpdated = ducksShouldBeUpdated || address === HUNT_DAPP_ADDRESS;
+        }
+
+        if (ducksShouldBeUpdated) {
+            await ducksStorage.syncWithContract();
+        }
+    }
+
+    async updateDucksParams() {
+        const { start, logTime } = measureTimeSpent();
+        start('[HUNT SERVICE] starting ducks params update');
+        await ducksInGameService.updateLocations();
+        logTime((spent) => ['[HUNT SERVICE] finished ducks params update in', spent.fromLast, 'seconds']);
+    }
+
+    private subscribeToGRPC(): Promise<IUpdatesListener> {
+        const isMasterProcess = process.env.pm_id ? parseInt(process.env.pm_id, 10) === 0 : true;
+
+        if (!isMasterProcess) {
+            return;
+        }
+
+        return buBuilder
+            .from(blockchainService.currentHeight - 3)
+            .onData(this.streamUpdateHandler)
+            .build()
+            .start();
+    }
+
+    async generateEggs() {
+        try {
+            const blockchainEntropyHeader = await blockchainService.getEntropyBlockHeader();
+
+            await ducksStorage.each(async (duck) => {
+                try {
+                    const totalCapacity = gameParamsServices.getDuckTotalCapacity(duck);
+                    const duckLaidEggs = await goldenEggRepository.getDuckLaidEggsCount(duck);
+                    if (totalCapacity - duckLaidEggs <= 0) {
+                        return;
+                    }
+                    const laidLast24h = await goldenEggRepository.getDuckLaidEggsLast24h(duck);
+                    const duckProductivityPerDay = gameParamsServices.getDuckDailyLimit(duck);
+                    if (duckProductivityPerDay - laidLast24h.length <= 0) {
+                        return;
+                    }
+                    const timeCoefficient =
+                        laidLast24h.length === 0
+                            ? 0.5
+                            : getTimeDiffInHours(laidLast24h[0].createdAt, new Date()) / (24 * 2);
+                    const layProbability =
+                        ((duckProductivityPerDay - laidLast24h.length) / (duckProductivityPerDay + 1)) *
+                        timeCoefficient;
+                    const layRangeOffsets = (1 - layProbability) / 2;
+                    const layRange = [layRangeOffsets, 1 - layRangeOffsets];
+                    const randomValue = getRandomValue(duck.owner + duck.assetId, blockchainEntropyHeader, 3);
+                    if (randomValue < layRange[0] || randomValue > layRange[1]) {
+                        return;
+                    }
+                    const randomCoefficient = randomFromSeed({
+                        seed: getRandomInteger(duck.owner + duck.assetId, blockchainEntropyHeader, 4),
+                        min: 0.5,
+                        max: 1,
+                    });
+                    const validityLengthMs = Math.round(
+                        25 * Math.pow(duck.huntPower, 0.75 * randomCoefficient) * 60 * 1000,
+                    );
+                    let pathPercentage = (Date.now() - blockchainEntropyHeader.timestamp) / 40_000;
+                    if (pathPercentage > 100) pathPercentage = 100;
+
+                    if (!duck.nextLocation || !duck.currentLocation) {
+                        return;
+                    }
+
+                    const coordinates: [number, number] = [...duck.nextLocation.coordinates];
+                    const location = {
+                        type: LocationTypesEnum.Point,
+                        coordinates,
+                    };
+                    const virtualLocations = [location];
+                    await goldenEggRepository.create({
+                        eggId: `${duck.owner}-${duck.assetId}-${blockchainEntropyHeader.height}-${blockchainEntropyHeader.VRF}`,
+                        createdByDuckId: duck.assetId,
+                        createdByUserAddress: duck.owner,
+                        createdAt: new Date(),
+                        validTill: new Date(Date.now() + validityLengthMs),
+                        opened: false,
+                        location,
+                        virtualLocations,
+                        virtualLocationsMultiPoint: {
+                            type: LocationTypesEnum.MultiPoint,
+                            coordinates: [coordinates],
+                        },
+                    });
+                } catch (e) {
+                    sentryLoggerService.captureException(e, {
+                        extra: {
+                            message: `Cannot generate GoldenEggs for duck ${duck.assetId}`,
+                        },
+                    });
+                }
+            });
+        } catch (e) {
+            log('[ERROR][GENERATE EGGS]', e);
+            sentryLoggerService.captureException(e, {
+                extra: {
+                    message: `Cannot generate ducks`,
+                },
+            });
+        }
+    }
+
+    async generateEggVirtualLocations() {
+        const { start, logTime } = measureTimeSpent();
+        start('[HUNT SERVICE] start generating eggs virtual locations...');
+        const eggMinDistance = appConfigService.getEggMinDistance();
+        const [eggsWithoutVirtualLocations, lastActiveUsers, entropyBlockHeader] = await Promise.all([
+            goldenEggRepository.getEggsWithoutVirtualLocations(),
+            userLocationsService.getLastActiveUsers(),
+            blockchainService.getEntropyBlockHeader(),
+        ]);
+        logTime((spent) => [
+            '[HUNT SERVICE] got',
+            eggsWithoutVirtualLocations.length,
+            'eggs without virtual locations in',
+            spent.fromLast,
+            'seconds',
+        ]);
+
+        if (lastActiveUsers.length === 0) {
+            log('No last active users found, skipping virtual locations generation');
+            return;
+        }
+        for (const egg of eggsWithoutVirtualLocations) {
+            let virtualLocationsCount = egg.virtualLocations.length;
+
+            for (let locationIndex = virtualLocationsCount; locationIndex < 6; locationIndex++) {
+                const userLocationToAdd = lastActiveUsers.getNext({ avoidAddress: egg.createdByUserAddress });
+                const duck = ducksStorage.get(egg.createdByDuckId);
+
+                const radiusInMeters = duck ? getMaxRadius(duck.huntPower, duck.name) : 5000;
+                const seed = base58Encode(stringToBytes(locationIndex + egg.eggId + userLocationToAdd.deviceId));
+                const angle = randomFromSeed({
+                    seed: getRandomInteger(seed, entropyBlockHeader, 0),
+                    min: 0,
+                    max: 360,
+                });
+                const distance = randomFromSeed({
+                    seed: getRandomInteger(seed, entropyBlockHeader, 1),
+                    min: eggMinDistance,
+                    max: radiusInMeters,
+                });
+
+                egg.virtualLocations.push({
+                    type: LocationTypesEnum.Point,
+                    coordinates: move(userLocationToAdd.location.coordinates, distance, angle),
+                });
+            }
+            await goldenEggRepository.setVirtualLocations(egg.eggId, egg.virtualLocations);
+        }
+    }
+
+    async isRopeEnabledForUser(userAddress: string | undefined, deviceId?: string | undefined): Promise<boolean> {
+        if (!userAddress || userAddress === 'unknown') {
+            return false;
+        }
+
+        return rewardsService.canUserOpenEgg(userAddress, deviceId);
+    }
+
+    async unlockRequest(duckId: string, address: string) {
+        const duck = await apiService.getOneDuckDetails(duckId);
+        if (!duck || duck.owner !== address) {
+            throw new AuthorizationException('Forbidden', 'You cannot request unlock');
+        }
+        await huntDucksRepository.setDuckUnlockRequest(duckId);
+    }
+
+    async isUnlockAllowed(duckId: string): Promise<boolean> {
+        const huntDuck = await huntDucksRepository.getDuck(duckId);
+
+        if (!huntDuck) {
+            throw new RequestException('Bad Request', "Can't find a duck to unlock", {
+                meta: { duckId: huntDuck.assetId },
+            });
+        }
+
+        const unlockRequestDelay = appConfigService.getDuckUnlockRequestDelay();
+        const isAccountCheater = await cheatsRepository.isAddressSubmittedCheater(huntDuck.owner);
+
+        if (isAccountCheater) {
+            throw new AuthorizationException('Unauthorized', 'Account suspended', {
+                meta: { address: huntDuck.owner },
+            });
+        }
+
+        return huntDuck?.unlockRequestAt && huntDuck.unlockRequestAt.getTime() + unlockRequestDelay < Date.now();
+    }
+}
+
+const huntService = new HuntService();
+export default huntService;

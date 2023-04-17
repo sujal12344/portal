@@ -1,0 +1,34 @@
+import express from 'express';
+
+import DECIMALS from '$shared/domain/decimals';
+import { logError } from '$shared/services/log';
+import { httpClientErrorHandler } from '$shared/domain/exceptions';
+
+import exchangersService from '../services/ExchangersService';
+import BadRequestException from '../exceptions/BadRequestException';
+
+const pricesRouter = express.Router();
+
+pricesRouter.get('/prices/:ofAsset/:inAsset?', async (req, res) => {
+    const { ofAsset, inAsset = 'USDT' } = req.params;
+
+    if (!exchangersService.isKnownAsset(ofAsset)) {
+        return httpClientErrorHandler(new BadRequestException(`${ofAsset} is unsupported asset`), res);
+    }
+    if (!exchangersService.isKnownAsset(inAsset)) {
+        return httpClientErrorHandler(new BadRequestException(`${inAsset} is unsupported asset`), res);
+    }
+    try {
+        const price = ofAsset === inAsset ? DECIMALS[inAsset] : await exchangersService.getPrice(ofAsset, inAsset);
+
+        res.status(200).json({
+            price,
+            decimals: DECIMALS[inAsset],
+        });
+    } catch (e) {
+        logError(e, '[ERROR][GET PRICE]');
+        httpClientErrorHandler(e, res);
+    }
+});
+
+export default pricesRouter;

@@ -1,0 +1,37 @@
+@import '/src/styles/mixins';
+
+.cards {
+    justify-content: center;
+    margin: 0;
+    grid-template-columns: auto;
+}
+
+.cardsWrapper {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 980px;
+    width: 100%;
+    margin: -20px 0 0 -20px;
+
+    @include media_768() {
+        margin: 0;
+    }
+}
+
+.card {
+    margin: 20px 0 0 20px;
+
+    @include media_768() {
+        margin: 0;
+
+        & + & {
+            margin-top: 20px;
+        }
+    }
+}
+
+.message {
+    margin: 55px auto;
+    max-width: 460px;
+}

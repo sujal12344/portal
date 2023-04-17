@@ -1,0 +1,30 @@
+import { FC, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
+import cn from 'classnames';
+
+import { useFilters } from '../../hooks';
+import { EStrategies } from '../../types';
+import st from './StrategyItem.module.scss';
+
+interface IProps {
+    type: EStrategies;
+}
+
+const StrategyItem: FC<IProps> = ({ children, type }) => {
+    const { t } = useTranslation();
+    const { currentParam, handleChangeParam } = useFilters('strategy');
+
+    const handleClick = useCallback((slug) => () => handleChangeParam(slug), [handleChangeParam]);
+
+    return (
+        <div className={cn(st.item, { [st.active]: currentParam === type })}>
+            <button type="button" className={st.btn} onClick={handleClick(type)}>
+                {t(`marketplace.strategies.${type}.title`)}
+            </button>
+
+            <div className={st.content}>{children}</div>
+        </div>
+    );
+};
+
+export default StrategyItem;

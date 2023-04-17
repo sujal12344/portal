@@ -1,0 +1,21 @@
+@import '/src/styles/mixins';
+
+.modal {
+    background-color: $color-white;
+    color: $color-black;
+    text-align: center;
+    padding: 36px 40px;
+}
+
+.overlay {
+    background-color: transparentize($color-black, 0.9);
+}
+
+.text {
+    margin: 20px 0 45px;
+}
+
+.button {
+    margin-top: 20px;
+    font-size: $m-font-size;
+}

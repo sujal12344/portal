@@ -1,0 +1,75 @@
+@import '/src/styles/mixins';
+
+.button {
+    @include f-center();
+    display: inline-flex;
+    height: 40px;
+    padding: 8px;
+    border-radius: 50px;
+    background-color: $color-dark-gray;
+    font-size: $s-font-size;
+    color: $color-white;
+    line-height: 0;
+    transition: background-color 0.2s, color 0.2s;
+
+    &:hover,
+    &:focus {
+        background-color: rgba($color-white, 0.2);
+    }
+
+    & + & {
+        margin-left: 10px;
+    }
+}
+
+.container {
+    position: relative;
+}
+
+.controls {
+    position: absolute;
+    z-index: 1;
+    bottom: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 30px;
+
+    .isHidden & {
+        opacity: 0;
+        visibility: hidden;
+        padding: 0;
+        height: 0;
+        overflow: hidden;
+    }
+
+    @include media_768() {
+        display: none;
+    }
+}
+
+.control {
+    @include square(60);
+    @include f-center();
+}
+
+.next {
+    transform: rotate(180deg);
+}
+
+.yellow {
+    width: auto;
+    padding: 0 18px;
+    background-color: var(--color-yellow);
+    color: $color-black;
+    font-size: $l-font-size;
+
+    &:hover,
+    &:focus {
+        background-color: darken($color-yellow, 20);
+    }
+
+    .next {
+        margin-left: 10px;
+    }
+}

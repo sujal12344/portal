@@ -1,0 +1,21 @@
+@import 'src/styles/colors'
+@import 'src/styles/mixins'
+
+.root
+    width: 100%
+    overflow: hidden
+    position: relative
+    background: no-repeat center/cover
+.inner
+    top: 0
+    left: 50%
+    display: block
+    position: absolute
+    transform: translateX(-50%)
+
+@include mediaRapture('desktop')
+    .root
+        height: pxvh(560)
+    .inner
+        height: pxvh(560)
+        width: pxvh(1440)

@@ -1,0 +1,60 @@
+@import 'src/styles/mixins';
+@import 'src/styles/colors';
+
+.player {
+    @include f-center();
+}
+
+.audio {
+    display: none;
+}
+
+.play {
+    @include square(36);
+    transition: transform 0.3s $bounceEasing;
+    background: no-repeat url('./img/play.svg') 50% / contain;
+    position: relative;
+    margin-right: -12px;
+
+    &:hover {
+        transform: scale(1.05);
+    }
+
+    .playing & {
+        background-image: url('./img/pause.svg');
+    }
+
+    .large & {
+        @include square(57);
+    }
+}
+
+.track {
+    @include radius(5);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border: 2px solid $color-white;
+    height: 27px;
+    padding: 0 12px 0 18px;
+
+    .large & {
+        height: 42px;
+    }
+
+    &::after {
+        content: '';
+        background: no-repeat url('./img/player_eq_idle.svg') 50% / contain;
+        width: 121px;
+        height: 15px;
+
+        .playing & {
+            background-image: url('./img/player_eq_animated.svg');
+        }
+
+        .large & {
+            width: 192px;
+            height: 24px;
+        }
+    }
+}

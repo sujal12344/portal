@@ -1,0 +1,25 @@
+.root {
+    display: grid;
+    align-items: flex-end;
+    justify-content: center;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 20px;
+    max-width: 100%;
+    flex: 0 1 calc(50% - 5px);
+    border-radius: 20px;
+    background-color: hsla(0, 0%, 0%, 0.5);
+    color: #fff;
+    padding: 20px;
+}
+
+.row {
+    flex-basis: 100%;
+}
+
+@media screen and (max-width: 425px) {
+    .root {
+        flex-basis: 100%;
+        grid-auto-flow: row;
+    }
+}

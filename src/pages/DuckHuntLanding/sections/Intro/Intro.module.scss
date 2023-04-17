@@ -1,0 +1,30 @@
+@import '/src/styles/mixins';
+
+.button {
+    font-size: $m-font-size;
+    background: $color-violet;
+}
+
+.transparent {
+    background: transparent;
+}
+
+.footer {
+    flex: 1;
+    position: relative;
+    background: linear-gradient(0deg, #141414 19.25%, rgba(0, 0, 0, 0) 100%);
+    padding: 50px 0;
+}
+
+.timerBlock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 320px;
+    height: 88px;
+    background: var(--color-yellow);
+    border-radius: 20px;
+    color: rgba(25, 32, 46, 0.5);
+    margin: auto;
+}

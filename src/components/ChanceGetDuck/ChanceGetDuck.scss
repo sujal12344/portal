@@ -1,0 +1,39 @@
+@import 'src/styles/bootstrap/mixins';
+@import 'src/styles/bootstrap/functions';
+@import 'src/styles/bootstrap/variables';
+@import 'src/styles/app/common/variables';
+
+.chance-get-duck {
+    display: block;
+    margin: auto;
+    padding: 50px 25px;
+    @include media-breakpoint-down(md) {
+        padding: 20px 0px;
+        width: 100%;
+    }
+    &__rarity-probability-table {
+        display: flex;
+        width: 100%;
+    }
+
+    &__rarity-probability-table {
+        .chance-get-duck__rarity_probability_diagram {
+            width: 50%;
+            padding-top: 50px;
+            padding-right: 50px;
+            @include media-breakpoint-down(lg) {
+                display: none;
+            }
+        }
+        .chance-get-duck__rarity_probability_table {
+            width: 50%;
+            @include media-breakpoint-down(md) {
+                width: 100%;
+            }
+        }
+    }
+
+    &__genotype-rarity_probability_table {
+        display: block;
+    }
+}

@@ -1,0 +1,8 @@
+.increaseLink {
+    color: var(--color-yellow);
+    margin-left: 5px;
+}
+
+.increaseLink:hover {
+    text-decoration: none;
+}

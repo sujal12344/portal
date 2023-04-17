@@ -1,0 +1,12 @@
+@import '/src/styles/mixins';
+
+.container {
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+
+    @include media_768() {
+        width: 100%;
+        border-bottom: 1px solid $light-gray;
+    }
+}

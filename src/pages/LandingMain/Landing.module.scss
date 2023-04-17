@@ -1,0 +1,30 @@
+@import 'src/styles/mixins';
+@import 'src/styles/app/common/variables';
+
+.section {
+  padding: 30px;
+}
+
+.title {
+  font-size: $xxl-font-size;
+  text-align: center;
+
+  @include media_768() {
+    font-size: $xl-font-size;
+  }
+}
+
+.text {
+  margin-top: 20px;
+  font-size: $l-font-size;
+  line-height: 1.33;
+  text-align: center;
+
+  @include media_768() {
+    font-size: $font-size;
+  }
+}
+
+.button {
+  letter-spacing: 0.5px;
+}

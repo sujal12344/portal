@@ -1,0 +1,48 @@
+@import 'bootstrap/mixins';
+
+:root {
+    --color-white: #ffffff;
+    --color-light-gray: #f2f5f7;
+    --color-gray: #aaaeb4;
+    --color-dark-gray: #626771;
+    --color-black: #19202e;
+
+    --color-blue-400: #3377ff;
+    --color-blue-600: #0055ff;
+    --color-blue-700: #0047d6;
+}
+
+@mixin typo-button() {
+    font-size: 16px;
+    line-height: (24/16);
+    font-weight: bold;
+}
+
+.card-actions__button-container {
+    display: flex;
+    align-items: center;
+    flex: 1 0;
+    white-space: nowrap;
+    @include media-breakpoint-up(md) {
+        margin-left: 8px;
+    }
+}
+
+.card__button {
+    @include typo-button;
+    border: none !important;
+    outline: none !important;
+    color: #fff;
+    background: var(--color-blue-600);
+    padding: 12px 24px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    outline-color: red;
+    width: 100%;
+}
+
+.card__button-gray {
+    background: var(--color-dark-gray);
+}

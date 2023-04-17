@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <base href="%PUBLIC_URL%/" />
+        <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="theme-color" content="#000000" />
+
+        <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/img/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/img/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/img/favicon-16x16.png" />
+
+        <title>{{title}}</title>
+        <meta content="{{description}}" name="description" />
+        <meta property="og:title" content="{{title}}" />
+        <meta property="og:description" content="{{description}}" />
+        <meta property="og:image" content="{{preview_image}}" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="twitter:title" content="{{title}}" />
+        <meta property="twitter:description" content="{{description}}" />
+        <meta property="twitter:image" content="{{preview_image}}" />
+        <meta property="twitter:summary_large_image" content="{{preview_image}}" />
+
+        <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    </head>
+
+    <body>
+        <div id="app"></div>
+        <script>
+            window.isProd = '%NODE_ENV%' !== 'development';
+            const addGoogleAdSense = () => {
+                const scriptElement = document.createElement('script');
+                scriptElement.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9048390391266556';
+                scriptElement.crossOrigin = 'anonymous';
+                document.head.appendChild(scriptElement);
+            }
+            const addGoogleTagManager = () => {
+                const scriptElement = document.createElement('script');
+                scriptElement.src = 'https://www.googletagmanager.com/gtag/js?id=UA-202537264-1';
+                scriptElement.crossOrigin = 'anonymous';
+                document.body.appendChild(scriptElement);
+            }
+
+            if (window.isProd) {
+                addGoogleAdSense();
+                addGoogleTagManager();
+                
+                ;(function (w, d, s, l, i) {
+                    w[l] = w[l] || []
+                    w[l].push({
+                        'gtm.start': new Date().getTime(),
+                        event: 'gtm.js',
+                    })
+                    var f = d.getElementsByTagName(s)[0],
+                        j = d.createElement(s),
+                        dl = l != 'dataLayer' ? '&l=' + l : ''
+                    j.async = true
+                    j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl
+                    f.parentNode.insertBefore(j, f)
+                })(window, document, 'script', 'dataLayer', 'GTM-N35JJFC')
+            }
+        </script>
+        <script defer>
+            if (window.isProd) {
+                window.dataLayer = window.dataLayer || []
+    
+                function gtag() {
+                    dataLayer.push(arguments)
+                }
+    
+                gtag('js', new Date())
+                var custom_map = {
+                    'dimension2': 'address'
+                }
+                try {
+                    var authData = JSON.parse(window.localStorage.getItem('angle-store-key'))
+                    if (!authData.address) throw new Error()
+                    gtag('config', 'UA-202537264-1', { user_id: authData.address, custom_map })
+                } catch (e) {
+                    gtag('config', 'UA-202537264-1', { custom_map })
+                }
+            }
+        </script>
+    </body>
+</html>

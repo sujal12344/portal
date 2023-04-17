@@ -1,0 +1,12 @@
+@import 'src/styles/mixins';
+
+.backLink {
+    @include hover-color($color-dark, $color-blue);
+    transition: color 0.2s linear;
+    font-size: $l-font-size;
+    line-height: 25px;
+
+    &:hover {
+        text-decoration: none;
+    }
+}

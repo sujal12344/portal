@@ -1,0 +1,35 @@
+@import 'src/styles/mixins';
+
+.marketplace {
+    color: $color-white;
+    display: flex;
+    min-height: 100vh;
+    margin-top: -$header-height;
+
+    @include media_768() {
+        display: block;
+    }
+}
+
+.content {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    padding: $header-height $desktop-padding $desktop-padding;
+    margin-top: -14px;
+
+    @include media_768() {
+        margin-top: 0;
+        padding-top: 6px;
+    }
+}
+
+.tabs {
+    margin-bottom: 30px;
+
+    @include media_768() {
+        margin: 0 auto 15px;
+    }
+}

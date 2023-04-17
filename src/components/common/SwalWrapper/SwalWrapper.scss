@@ -1,0 +1,26 @@
+.swal-modal-footer-blue-center {
+    .swal-footer {
+        text-align: center;
+        margin-bottom: 20px;
+
+        .swal-button-container {
+            .swal-button {
+                background: #145af5;
+                border-radius: 8px;
+                color: white;
+                font-size: 18px;
+                font-style: normal;
+                font-weight: bold;
+                letter-spacing: 0;
+                text-align: center;
+                line-height: 2;
+                min-width: 160px;
+                max-width: 100%;
+
+                &::first-letter {
+                    text-transform: uppercase;
+                }
+            }
+        }
+    }
+}

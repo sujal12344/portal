@@ -1,0 +1,45 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(http-equiv="X-UA-Compatible" content="IE=edge")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        title Document
+        style
+            include style-achievements.css
+    body
+        .header
+            .header__left
+                include includes/logotext.pug
+                .header__left__name {{name}} (\#{{number}})
+            .header__right
+                .header__right__top {{price}} WAVES
+                .header__right__bottom {{priceInUsd}}
+        .content
+            .content__left
+                button(style="background: #{{breedColor}}").breed {{breedStatusText}}
+                button(style="background: #{{rarityColor}}").rarity Rarity: {{rarity}}%
+                .content-group
+                    .content-group__label EGG TO CLAIM
+                    .content-group__content {{eggProduction}}
+                        include includes/egg.pug
+            .content__center
+                img(src="data:image/svg+xml;base64, {{substrateSVG}}")
+                img(class="content__center__duck", src="data:image/svg+xml;base64, {{duckSVG}}")
+            .content__right
+                span(style="display: {{achievementsStatus}}")
+                    .content-group
+                        .content-group__label EGG ACHIEVEMENTS
+                        .content-group__content(style="display: {{achievement0Status}}")
+                            img(src="data:image/png;base64, {{achievement0ImageSVG}}")
+                            span {{achievement0Name}}
+                        .content-group__content(style="display: {{achievement1Status}}")
+                            img(src="data:image/png;base64, {{achievement1ImageSVG}}")
+                            span {{achievement1Name}}
+                        .content-group__content(style="display: {{achievement2Status}}")
+                            img(src="data:image/png;base64, {{achievement2ImageSVG}}")
+                            span {{achievement2Name}}
+
+                span(style="display: {{noAchievementsStatus}}")
+                    .content-group
+                        .content-group__label NO ACHIEVEMENTS

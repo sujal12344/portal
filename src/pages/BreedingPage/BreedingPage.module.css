@@ -1,0 +1,11 @@
+.wrapper {
+    display: grid;
+    gap: 30px;
+    max-width: 800px;
+    margin: auto auto 60px;
+}
+
+.ducksCardWrapper {
+    justify-content: space-between;
+    gap: 42px;
+}

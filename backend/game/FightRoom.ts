@@ -1,0 +1,880 @@
+import http from 'http';
+import { Client, Delayed, Room } from '@colyseus/core';
+import type {
+    Gameplay,
+    GameplayAction,
+    GameplayAvailableMoves,
+    GameplayMove,
+    GameplayPlayer,
+    GameplayTransactionType,
+    GameplayTurnState,
+} from '$shared/types';
+import { isAddress } from '$shared/domain/guards';
+import { checkIsWhitelisted } from '$shared/domain/whitelist';
+import { calculateDamage, calculateDefencePointsCount, calculateHeal } from '$shared/domain/gameplay';
+import { BASE_HP, MAX_ROUND, ROUND_DURATION, SIGN_GAME_TIMEOUT } from '$shared/constants';
+import { GameplayActionType, GameplayEvents, WarsSignError } from '$shared/enums';
+import { shuffle } from '$shared/utils';
+import { getCardsByGene, MOVE_DUMMY } from './cards';
+import FightGameplaySchema, {
+    AvailableMovesSchema,
+    GameplayMoveSchema,
+    GameplayPlayerMoveSchema,
+    GameplayPlayerSchema,
+    GameplayRoundResultSchema,
+    GameplayRoundSchema,
+} from './FightGameplaySchema';
+import { CycledCollection } from './CycledCollection';
+import PlayerModel, { IPlayerDocument } from './models/player';
+import GameModel, { IGameDocument } from './models/game';
+import MatchModel from './models/match';
+import SignGameService from './SignGameService';
+import PlayersOnline from './meta/PlayersOnline';
+import DuckModel, { IDuckDocument } from './models/duck';
+import { verifyAuthentication } from '../middlewares/authGuard';
+import verifyCaptcha from './api/Captcha/verifyCaptcha';
+import lapService from '../services/LapService';
+import { setCacheData } from '../../backend/cache';
+// import { basicLog } from '$shared/services/log/logging';
+
+interface Player {
+    model: GameplayPlayer;
+    sessionId: string;
+    move: GameplayPlayerMoveSchema;
+}
+
+export default class FightRoom extends Room<FightGameplaySchema> {
+    maxClients = 2;
+
+    gameDocument: IGameDocument;
+
+    playersMovesDecks: Map<string, CycledCollection<GameplayMove>>;
+
+    finishRoundTimeout: Delayed;
+
+    isSignStage = false;
+
+    isTestRoom = false;
+
+    hasOpponentBeenSuspended = false;
+
+    isConnectionProblem = false;
+
+    transactions: GameplayTransactionType[];
+
+    winnerEarned = 0;
+
+    isMatchingProcessStarted = false;
+
+    async onCreate(options: any): Promise<void> {
+        // basicLog('ON CREATE START');
+
+        try {
+            if (options.secret !== 'from_matchmaking') {
+                throw new Error('Invalid fightroom secret, illegal create attempt detected');
+            }
+
+            this.isTestRoom = !!options.isTestRoom;
+            this.clock.start();
+            this.setPatchRate(null);
+            this.setState(new FightGameplaySchema(this.roomId));
+            this.setSimulationInterval(() => {}, 1000);
+            this.gameDocument = await GameModel.findOne({ _id: options.fightId, isActive: true }, { _id: true }).exec();
+            if (!this.gameDocument) {
+                throw new Error(`Game ${options.fightId} is not active`);
+            }
+
+            this.clock.setTimeout(() => {
+                if (this.state.players.size < 2) {
+                    this.isConnectionProblem = true;
+                    this.clients.forEach(async (client) => {
+                        client.leave(4444, 'The opponent did not connect');
+                    });
+                }
+            }, 61_000);
+
+            // basicLog('ON CREATE FINISHED');
+        } catch (e) {
+            console.error('Error occurred in onCreate', e);
+            throw e;
+        }
+    }
+
+    async onAuth(client: Client, options: any, _request: http.IncomingMessage): Promise<boolean> {
+        // basicLog('ON AUTH START');
+        const address = verifyAuthentication(options.s, options.k, options.t);
+
+        try {
+            if (!options.fightId) {
+                throw new Error('Missing fightroom fightId, invalid authentication attempt');
+            }
+            if (!isAddress(address)) {
+                throw new Error(`Invalid address: ${address}, invalid authentication attempt`);
+            }
+            if (this.state.players.has(client.sessionId)) {
+                throw new Error(
+                    `Player already in fightroom by sessionId: ${client.sessionId}, invalid authentication attempt`,
+                );
+            }
+            if (Array.from(this.state.players.values()).some(({ id }) => id === address)) {
+                throw new Error(`Player already in fightroom by address: ${address}, invalid authentication attempt`);
+            }
+            if (!checkIsWhitelisted(address)) {
+                await verifyCaptcha(options.verifications, true);
+            }
+
+            // basicLog('ON AUTH FINISHED');
+            return true;
+        } catch (e) {
+            console.error('Error occurred in onAuth', e);
+            throw e;
+        }
+    }
+
+    async onJoin(client: Client, options?: any, _auth?: any): Promise<void> {
+        // basicLog('ON JOIN START');
+
+        try {
+            if (this.state.players.size >= 2) {
+                throw new Error('Fightroom is already full');
+            }
+
+            const address = verifyAuthentication(options.s, options.k, options.t);
+            if (!isAddress(address)) {
+                throw new Error(`Invalid address: ${address}, invalid join attempt`);
+            }
+
+            // basicLog(`Player joined ${address}`, this.roomId);
+            const playerDuck = await DuckModel.GetRentedDuck(address);
+            if (!playerDuck) {
+                throw new Error(`Player ${address} has no duck, invalid join attempt`);
+            }
+            const dbPlayer = await PlayerModel.findOne(
+                { address },
+                // eslint-disable-next-line no-underscore-dangle
+                { [`state.${this.gameDocument._id}`]: true },
+            ).exec();
+            // eslint-disable-next-line no-underscore-dangle
+            const playerFarm = dbPlayer.state[this.gameDocument._id].selectedFarm;
+            this.state.players[client.sessionId] = new GameplayPlayerSchema(address, playerFarm, playerDuck);
+            await PlayersOnline.incr();
+
+            if (this.state.players.size === 2 && !this.isMatchingProcessStarted) {
+                this.isMatchingProcessStarted = true;
+                if (this.isTestRoom) {
+                    this.startGame();
+                } else {
+                    await this.lock();
+                    this.isSignStage = true;
+                    this.waitForSign().then(
+                        () => {
+                            this.startGame();
+                        },
+                        () => {
+                            this.onSignError(WarsSignError.Timeout);
+                        },
+                    );
+                }
+            }
+            // basicLog('ON JOIN FINISHED');
+        } catch (e) {
+            console.error('Error occurred in onJoin', e);
+            throw e;
+        }
+    }
+
+    async waitForSign(): Promise<void> {
+        this.broadcastPatch();
+        this.broadcast(GameplayEvents.WAIT_FOR_SIGN);
+        let unsubscribe: any;
+        const waitPromise = new Promise<void>((resolve, reject) => {
+            this.transactions = new Array<GameplayTransactionType>();
+            unsubscribe = this.onMessage(GameplayEvents.SIGNED, (client, txData) => {
+                const player = this.state.players.get(client.sessionId);
+                if (!player.signed) {
+                    if (SignGameService.checkTransactionIsValid(this.state, txData.transaction)) {
+                        player.signed = true;
+                        this.transactions.push(txData.transaction);
+                        if (this.transactions.length === 2) {
+                            SignGameService.signTransactions(
+                                this.roomId,
+                                this.transactions,
+                                txData.unHashedPlayersData,
+                            ).then(
+                                () => resolve(),
+                                () => reject(),
+                            );
+                        }
+                    } else {
+                        console.error(
+                            `Player ${
+                                this.state.players.get(client.sessionId)?.id
+                            } has invalid sign data in waitForSign`,
+                        );
+                    }
+                }
+            });
+        });
+        const timeoutPromise = new Promise<void>((resolve, reject) =>
+            this.clock.setTimeout(() => {
+                reject();
+            }, SIGN_GAME_TIMEOUT),
+        );
+        await Promise.race([waitPromise, timeoutPromise]);
+
+        if (unsubscribe) {
+            unsubscribe();
+        }
+    }
+
+    async signGameOver(): Promise<void> {
+        const state: Gameplay = this.state;
+        this.onMessage(GameplayEvents.SIGNED, (client, txData) => {
+            if (!SignGameService.checkTransactionIsValid(state, txData.transaction)) {
+                throw new Error(
+                    `Player ${this.state.players.get(client.sessionId)?.id} has invalid sign data in signGameOver`,
+                );
+            }
+            SignGameService.signGameOverTransaction(state.id, txData.transaction, txData.unHashedPlayersData);
+        });
+    }
+
+    async onSignError(signError: WarsSignError): Promise<void> {
+        let message = '';
+
+        // Unnecessary logic for now, but might be useful later
+        // let addressMatch: string | undefined;
+        // this.transactions.forEach((transaction) => {
+        //     addressMatch = transaction.publicKeys.find((key) => {
+        //         const addressFromPublicKey = address({ publicKey: key });
+        //         return addressFromPublicKey === playerAddress;
+        //     });
+        // });
+
+        if (signError === WarsSignError.NotSigned) {
+            message = "Your opponent didn't sign the game, please try finding a new game.";
+        } else {
+            message =
+                'The signing process timed out, the game has not been mutually signed during this time. Please try finding a new game.';
+        }
+
+        this.broadcastPatch();
+        this.broadcast(GameplayEvents.SIGN_ERROR, message);
+    }
+
+    async onLeaveActiveGame(playerAddress: string): Promise<void> {
+        const message = 'Your opponent left the game, please try finding a new game.';
+        this.hasOpponentBeenSuspended = true;
+        await setCacheData(`SUSPENDED_${playerAddress}`, Date.now(), 15 * 60_000);
+        this.broadcastPatch();
+        this.broadcast(GameplayEvents.LEFT_GAME_IN_PROGRESS, message);
+    }
+
+    async onLeave(client: Client): Promise<void> {
+        // basicLog('ON LEAVE START');
+        await PlayersOnline.decr();
+        const player = this.state.players.get(client.sessionId);
+        if (player) {
+            await DuckModel.UnlockDuck(player.duck.assetId, player.id).catch((e) =>
+                console.error('Error occurred in UnlockDuck', e),
+            );
+            if (this.isSignStage) {
+                await this.onSignError(WarsSignError.NotSigned);
+            } else {
+                // eslint-disable-next-line no-lonely-if
+                if (!this.hasOpponentBeenSuspended && !this.state.winner && !this.isConnectionProblem) {
+                    await this.onLeaveActiveGame(player.id);
+                }
+
+                // if (!consented || this.state.players.size === 2 || this.state.winner) {
+                //     try {
+                //         const reconnectedClient = await this.allowReconnection(client, ROUND_DURATION);
+                //         this.broadcastPatch();
+                //         if (this.state?.winner) {
+                //             reconnectedClient.send(GameplayEvents.GAME_OVER, { winner: this.state.winner });
+                //         } else {
+                //             reconnectedClient.send(GameplayEvents.START_GAME, this.state.startedAt);
+                //             await PlayersOnline.incr();
+                //         }
+                //     } catch (e) {
+                //         console.error('ON_LEAVE', e);
+                //     }
+                // } else {
+                //     setTimeout(() => this.onLeaveActiveGame());
+                // }
+            }
+        }
+        // basicLog('ON LEAVE FINISHED');
+    }
+
+    onDispose(): void {
+        // basicLog(`DISPOSED FIGHTROOM: ${this.gameDocument.id}`);
+    }
+
+    startGame(): void {
+        this.isSignStage = false;
+        this.playersMovesDecks = this.initPlayerMovesDeck();
+        this.state.startedAt = Date.now();
+        this.nextRound();
+
+        if (!this.isTestRoom) {
+            this.onMessage(GameplayEvents.MAKE_TURN, (client: Client, turnState: GameplayTurnState) =>
+                this.makeTurnHandler(client, turnState),
+            );
+            this.broadcastPatch();
+            this.broadcast(GameplayEvents.START_GAME, this.state.startedAt);
+        }
+    }
+
+    nextRound(): void {
+        this.state.currentRound = this.state.rounds?.length || 0;
+        const round = new GameplayRoundSchema();
+        const prevRound = this.state.currentRound > 0 ? this.state.rounds[this.state.currentRound - 1] : null;
+        this.playersMovesDecks.forEach((deck, playerId) => {
+            const player = this.state.players.get(playerId);
+            round.availableMoves.set(
+                playerId,
+                new AvailableMovesSchema(deck, playerId, player.cardTurnsFrozen, prevRound) as GameplayAvailableMoves,
+            );
+            round.results.set(playerId, new GameplayRoundResultSchema());
+        });
+        const roundDuration = this.state.currentRound === 0 ? ROUND_DURATION + 10e3 : ROUND_DURATION;
+        round.finishIn = Date.now() + roundDuration;
+        this.finishRoundTimeout = this.clock.setTimeout(() => {
+            this.finishRoundTimeout = null;
+            this.calculateRound();
+        }, roundDuration);
+        this.state.rounds.push(round);
+    }
+
+    initPlayerMovesDeck(): Map<string, CycledCollection<GameplayMove>> {
+        const deck = new Map<string, CycledCollection<GameplayMove>>();
+        this.state.players.forEach((player, sessionId) => {
+            deck.set(sessionId, new CycledCollection(shuffle(getCardsByGene(player.duck))));
+        });
+        return deck;
+    }
+
+    tryGetMove(client: Client, turnState: GameplayTurnState): GameplayMove {
+        try {
+            const round = this.state.rounds[this.state.currentRound];
+            const availableMoves = round.availableMoves.get(client.sessionId).moves;
+            const selectedMove =
+                availableMoves.find(({ key }) => key === turnState.selectedMove.key) ||
+                new GameplayMoveSchema(MOVE_DUMMY);
+
+            if (round.playersMoves.has(client.sessionId)) {
+                throw new Error('Turn already made');
+            }
+            const player = this.state.players.get(client.sessionId);
+            const isValid = Array.from(selectedMove.actions.entries()).every(([actionType, actionData]) =>
+                actionType === GameplayActionType.Defense
+                    ? turnState.targets[actionType]?.length ===
+                      calculateDefencePointsCount(
+                          actionData.count || 0,
+                          player.duck.rarity,
+                          player.duck.achievements.a.length,
+                          player.bonusShield,
+                      )
+                    : actionData.count === turnState.targets[actionType]?.length,
+            );
+
+            return isValid ? selectedMove : void 0;
+        } catch (e) {
+            console.error('Error occurred in tryGetMove', e);
+            return void 0;
+        }
+    }
+
+    makeTurnHandler(client: Client, turnState: GameplayTurnState): void {
+        const move = this.tryGetMove(client, turnState);
+        if (move) {
+            const round = this.state.rounds[this.state.currentRound];
+            round.playersMoves.set(client.sessionId, new GameplayPlayerMoveSchema(move, turnState));
+
+            if (round.playersMoves.size === 2) {
+                this.calculateRound();
+            }
+        }
+    }
+
+    getPlayersFromState(round: GameplayRoundSchema): Player[] {
+        const players = Array.from(this.state.players.entries()).map(([sessionId, model]) => ({
+            model,
+            sessionId,
+            move: round.playersMoves.get(sessionId),
+        }));
+        return players;
+    }
+
+    canPlayerMove(player: Player): boolean {
+        const canMove = player.move && !player.model.turnsFrozen;
+        return canMove;
+    }
+
+    isPlayerJackpotDuck(player: Player): boolean {
+        return player.model.duck.name.endsWith('-JU');
+    }
+
+    selectMoveByKey(player: Player, round: GameplayRoundSchema): GameplayMove {
+        const availableMoves = round.availableMoves.get(player.sessionId).moves;
+        const selectedMove =
+            availableMoves.find(({ key }) => key === player.move.moveKey) || new GameplayMoveSchema(MOVE_DUMMY);
+        return selectedMove;
+    }
+
+    canPlayerDeflect(attacker: Player, defender: Player, round: GameplayRoundSchema): boolean {
+        let canDeflect = false;
+        if (this.canPlayerMove(defender)) {
+            const selectedMove = this.selectMoveByKey(defender, round);
+            canDeflect = selectedMove.actions.get(GameplayActionType.Deflect) && !this.isPlayerJackpotDuck(attacker);
+        }
+        return canDeflect;
+    }
+
+    performBonusShields(player: Player, round: GameplayRoundSchema): Player {
+        const copyPlayer = player;
+        const selectedMove = this.selectMoveByKey(player, round);
+        const bonusShieldAction = selectedMove.actions.get(GameplayActionType.Bonus_Shield);
+        if (bonusShieldAction) {
+            const factor = bonusShieldAction?.factor || 0;
+            copyPlayer.model.bonusShield += factor;
+        }
+        return copyPlayer;
+    }
+
+    performFreeze(attacker: Player, defender: Player, round: GameplayRoundSchema): Player {
+        const copyDefender = defender;
+        const selectedMove = this.selectMoveByKey(attacker, round);
+        const freezeAction = selectedMove.actions.get(GameplayActionType.Freeze);
+        copyDefender.model.turnsFrozen += freezeAction?.factor || 0;
+        return copyDefender;
+    }
+
+    performFreezeCard(attacker: Player, defender: Player, round: GameplayRoundSchema): Player {
+        const copyDefender = defender;
+        const selectedMove = this.selectMoveByKey(attacker, round);
+        const freezeAction = selectedMove.actions.get(GameplayActionType.Freeze_Card);
+
+        if (freezeAction) {
+            copyDefender.model.cardTurnsFrozen += freezeAction?.factor || 0;
+        }
+
+        return copyDefender;
+    }
+
+    performHeals(attacker: Player, defender: Player, round: GameplayRoundSchema): any[] {
+        const copyAttacker = attacker;
+        const copyDefender = defender;
+        const copyRound = round;
+        const selectedMove = this.selectMoveByKey(attacker, round);
+        const healAction = selectedMove.actions.get(GameplayActionType.Heal);
+        const healEnemyAction = selectedMove.actions.get(GameplayActionType.HealEnemy);
+
+        if (healAction) {
+            const heal = calculateHeal(
+                healAction.factor,
+                attacker.model.duck.rarity,
+                Math.min(attacker.model.duck.achievements.a.length, 1),
+            );
+            const realHeal = Math.min(BASE_HP - attacker.model.hp, heal);
+            copyAttacker.model.hp = Math.min(BASE_HP, attacker.model.hp + heal);
+
+            if (realHeal > 0) {
+                copyRound.results.get(attacker.sessionId).Heal = `${realHeal}`;
+            } else {
+                copyRound.results.get(attacker.sessionId).Heal = 'NULL';
+            }
+        }
+
+        if (healEnemyAction) {
+            const heal = calculateHeal(
+                healEnemyAction.factor,
+                attacker.model.duck.rarity,
+                Math.min(attacker.model.duck.achievements.a.length, 1),
+            );
+            const realHeal = Math.min(BASE_HP - defender.model.hp, heal);
+            copyDefender.model.hp = Math.min(BASE_HP, defender.model.hp + heal);
+
+            if (realHeal > 0) {
+                copyRound.results.get(attacker.sessionId).HealEnemy = `${realHeal}`;
+            } else {
+                copyRound.results.get(attacker.sessionId).HealEnemy = 'NULL';
+            }
+        }
+
+        return [copyAttacker, copyDefender, copyRound];
+    }
+
+    calculateWeightedDamage(
+        attacker: Player,
+        attackAction: GameplayAction,
+        reflectOpponentAction: GameplayAction,
+        notBlockedAttacks: number,
+    ): number[] {
+        let factor = 0;
+        let damage = 0;
+        let reflectDamage = 0;
+
+        if (reflectOpponentAction) {
+            if (reflectOpponentAction.factor) {
+                factor = reflectOpponentAction.factor;
+            }
+            reflectDamage =
+                (calculateDamage(attackAction.factor, attacker.model.duck.rarity) * notBlockedAttacks) / (10 / factor);
+        }
+
+        damage =
+            (calculateDamage(attackAction.factor, attacker.model.duck.rarity) * notBlockedAttacks) /
+            (10 / (10 - factor));
+        return [damage, reflectDamage];
+    }
+
+    performAttacks(attacker: Player, defender: Player, round: GameplayRoundSchema): any[] {
+        const copyAttacker = attacker;
+        const copyDefender = defender;
+        const copyRound = round;
+        const selectedMoveAttacker = this.selectMoveByKey(attacker, round);
+        const attackAction = selectedMoveAttacker.actions.get(GameplayActionType.Attack);
+        const pierceAction = selectedMoveAttacker.actions.get(GameplayActionType.Piercing_Attack);
+        let reflectOpponentAction: GameplayAction;
+        if (defender.move) {
+            const selectedMoveDefender = this.selectMoveByKey(defender, round);
+            reflectOpponentAction = selectedMoveDefender.actions.get(GameplayActionType.Reflect);
+        }
+
+        if (attackAction) {
+            const attackPlayerAction = attacker.move.actions.find(({ type }) => type === GameplayActionType.Attack);
+            const defenseOpponentAction =
+                defender.move && defender.move.actions.find(({ type }) => type === GameplayActionType.Defense);
+            const playerAttackTargets = attackPlayerAction?.targets || [];
+            const opponentDefenseTargets = defenseOpponentAction?.targets || [];
+            const notBlockedAttacks = pierceAction
+                ? playerAttackTargets.length
+                : playerAttackTargets.filter((target) => opponentDefenseTargets.indexOf(target) === -1).length;
+
+            if (notBlockedAttacks) {
+                const [damage, reflectDamage] = this.calculateWeightedDamage(
+                    attacker,
+                    attackAction,
+                    reflectOpponentAction,
+                    notBlockedAttacks,
+                );
+                copyDefender.model.hp = Math.max(0, defender.model.hp - damage);
+                copyRound.results.get(attacker.sessionId).Attack = `${damage}`;
+
+                copyAttacker.model.hp = Math.max(0, attacker.model.hp - reflectDamage);
+                copyRound.results.get(defender.sessionId).Attack = `${reflectDamage}`;
+            } else {
+                copyRound.results.get(attacker.sessionId).Attack = 'NULL';
+            }
+        }
+
+        return [copyAttacker, copyDefender, copyRound];
+    }
+
+    subtractRoundEffects(player1: Player, player2: Player): Player[] {
+        const copyPlayer1 = player1;
+        const copyPlayer2 = player2;
+
+        if (copyPlayer1.model.turnsFrozen) {
+            copyPlayer1.model.turnsFrozen -= 1;
+        }
+
+        if (copyPlayer2.model.turnsFrozen) {
+            copyPlayer2.model.turnsFrozen -= 1;
+        }
+
+        if (copyPlayer1.model.bonusShield) {
+            copyPlayer1.model.bonusShield -= 1;
+        }
+
+        if (copyPlayer2.model.bonusShield) {
+            copyPlayer2.model.bonusShield -= 1;
+        }
+
+        if (copyPlayer1.model.cardTurnsFrozen) {
+            copyPlayer1.model.cardTurnsFrozen -= 1;
+        }
+
+        if (copyPlayer2.model.cardTurnsFrozen) {
+            copyPlayer2.model.cardTurnsFrozen -= 1;
+        }
+
+        return [copyPlayer1, copyPlayer2];
+    }
+
+    isGameOver(): boolean {
+        const gameOver =
+            this.state.currentRound >= MAX_ROUND || Array.from(this.state.players.values()).some(({ hp }) => hp <= 0);
+        return gameOver;
+    }
+
+    setWinner(player1: Player, player2: Player): void {
+        if (player1.model.hp > player2.model.hp) {
+            this.state.winner = player1.sessionId;
+        } else if (player1.model.hp < player2.model.hp) {
+            this.state.winner = player2.sessionId;
+        } else {
+            // eslint-disable-next-line no-lonely-if
+            if (player1.model.duck.issueHeight > player2.model.duck.issueHeight) {
+                this.state.winner = player2.sessionId;
+            } else if (player1.model.duck.issueHeight < player2.model.duck.issueHeight) {
+                this.state.winner = player1.sessionId;
+            } else {
+                this.state.winner = 'NOBODY';
+            }
+        }
+    }
+
+    endGame(player1: Player, player2: Player): void {
+        this.setWinner(player1, player2);
+        this.state.finishedAt = Date.now();
+
+        if (!this.isTestRoom) {
+            this.saveMatch()
+                .then(async () => {
+                    await this.signGameOver().catch((e) => console.error('Error signing GameOver:', e));
+                    this.broadcastPatch();
+                    this.broadcast(GameplayEvents.GAME_OVER, {
+                        winner: this.state.winner,
+                        winnerEarned: this.winnerEarned,
+                    });
+                    this.clock.setTimeout(() => this.disconnect(), 60e3);
+                })
+                .catch((e) => console.error('Error saving match:', e));
+        }
+    }
+
+    applyMissedMoves(player1: Player, player2: Player): void {
+        [player1, player2].forEach((player) => {
+            if (!player.move) {
+                const client = this.clients.find(({ sessionId }) => sessionId === player.sessionId);
+                if (client) {
+                    client.send(GameplayEvents.MISSED_MOVE, { currentRound: this.state.currentRound });
+                }
+            }
+        });
+    }
+
+    startNextRound(player1: Player, player2: Player): void {
+        if (!this.isTestRoom) {
+            this.broadcastPatch();
+        }
+        this.nextRound();
+        if (!this.isTestRoom) {
+            this.broadcastPatch();
+            this.broadcast(GameplayEvents.NEXT_ROUND, this.state.currentRound);
+        }
+
+        this.applyMissedMoves(player1, player2);
+    }
+
+    calculateRound(): void {
+        if (this.finishRoundTimeout) {
+            this.finishRoundTimeout.clear();
+        }
+
+        let round = this.state.rounds[this.state.currentRound];
+        let [player1, player2] = this.getPlayersFromState(round);
+        [player1, player2] = this.subtractRoundEffects(player1, player2);
+
+        const canPlayer1Deflect = this.canPlayerDeflect(player2, player1, round);
+        const canPlayer2Deflect = this.canPlayerDeflect(player1, player2, round);
+        const canPlayer1Move = this.canPlayerMove(player1);
+        const canPlayer2Move = this.canPlayerMove(player2);
+
+        if (canPlayer1Move && !canPlayer2Deflect) {
+            [player1, player2, round] = this.performAttacks(player1, player2, round);
+            [player1, player2, round] = this.performHeals(player1, player2, round);
+
+            if (!this.isPlayerJackpotDuck(player2)) {
+                player2 = this.performFreeze(player1, player2, round);
+                player2 = this.performFreezeCard(player1, player2, round);
+            }
+
+            player1 = this.performBonusShields(player1, round);
+        }
+
+        if (canPlayer2Move && !canPlayer1Deflect) {
+            [player2, player1, round] = this.performAttacks(player2, player1, round);
+            [player2, player1, round] = this.performHeals(player2, player1, round);
+
+            if (!this.isPlayerJackpotDuck(player1)) {
+                player1 = this.performFreeze(player2, player1, round);
+                player1 = this.performFreezeCard(player2, player1, round);
+            }
+
+            player2 = this.performBonusShields(player2, round);
+        }
+
+        round.finishedAt = Date.now();
+
+        if (this.isGameOver()) {
+            this.endGame(player1, player2);
+        } else {
+            this.startNextRound(player1, player2);
+        }
+    }
+
+    async buildUpdatePlayerPromise(
+        playerDoc: IPlayerDocument,
+        key: string,
+        playerEarned: number,
+        playerWinsFactor: number,
+    ): Promise<void> {
+        return playerDoc
+            .updateOne({
+                $inc: {
+                    [`state.${this.gameDocument.id}.${key}`]: 1,
+                    [`state.${this.gameDocument.id}.earned`]: playerEarned,
+                    [`state.${this.gameDocument.id}.winsFactor`]: playerWinsFactor,
+                },
+            })
+            .exec()
+            .catch((e) => console.error('Error updating playerDoc:', e));
+    }
+
+    async buildUpdateDuckPromise(
+        duckDoc: IDuckDocument,
+        key: string,
+        duckEarned: number,
+        duckWinsFactor: number,
+    ): Promise<void> {
+        return duckDoc
+            .updateOne({
+                $inc: {
+                    [`stats.${this.gameDocument.id}.${key}`]: 1,
+                    [`stats.${this.gameDocument.id}.games`]: 1,
+                    [`stats.${this.gameDocument.id}.earned`]: duckEarned,
+                    [`stats.${this.gameDocument.id}.winsFactor`]: duckWinsFactor,
+                },
+            })
+            .exec()
+            .catch((e) => console.error('Error updating duckDoc:', e));
+    }
+
+    async buildUpdateGamePromise(
+        playerId: string,
+        roundFactorIdx: number,
+        winsFactor: number,
+        playerIsWinner: boolean,
+        playerEarned: number,
+    ): Promise<any> {
+        const selectedFarmKey = `state.${this.gameDocument.id}.selectedFarm`;
+        const player = await PlayerModel.findOne(
+            { address: playerId },
+            { [selectedFarmKey]: true },
+            { lean: true },
+        ).exec();
+        const farmContract = player.state[this.gameDocument.id].selectedFarm;
+        return GameModel.updateOne(
+            { _id: this.gameDocument.id },
+            {
+                $inc: {
+                    [`winsFactors.${roundFactorIdx}`]: winsFactor,
+                    [`farmsStats.${farmContract}.games`]: 1,
+                    [`farmsStats.${farmContract}.wins`]: playerIsWinner ? 1 : 0,
+                    [`farmsStats.${farmContract}.earned`]: playerEarned,
+                },
+            },
+        )
+            .exec()
+            .catch((e) => console.error('Error updating GameModel:', e));
+    }
+
+    async buildCreateMatchPromise(): Promise<any> {
+        return MatchModel.create({
+            match: this.state.toJSON(),
+            gameId: this.gameDocument.id,
+            winnerEarned: this.winnerEarned,
+            _gv: 1,
+        }).catch((e) => console.error('Error creating MatchModel:', e));
+    }
+
+    async buildMatchRelatedPromises(game: IGameDocument): Promise<Array<Promise<any>>> {
+        return Array.from(this.state.players.entries()).map(async ([sessionId, player]) => {
+            const roundFactorIdx = Math.round(Date.now() / (30 * 60e3));
+            const gameWinsFactor = game.winsFactors[roundFactorIdx] || 0;
+            const gameBudget = game.budget / 12;
+            const [playerDoc, duckDoc] = await Promise.all([
+                PlayerModel.FindOrCreate(player.id, { state: false }),
+                DuckModel.findOne({ assetId: player.duck.assetId }, { stats: false }).exec(),
+            ]);
+            let key: string;
+            let playerIsWinner = false;
+            let winsFactor = 0;
+            let playerEarned = 0;
+            let duckEarned = 0;
+            let playerWinsFactor = 0;
+            let duckWinsFactor = 0;
+
+            if (this.state.winner === sessionId) {
+                key = 'wins';
+                playerIsWinner = true;
+            } else if (this.state.winner === 'NOBODY') {
+                key = 'draw';
+            } else {
+                key = 'loses';
+            }
+
+            if (playerIsWinner) {
+                duckWinsFactor = 10 * duckDoc.lvl;
+                winsFactor += duckWinsFactor;
+                duckEarned = lapService.calculatePrize(
+                    game.base,
+                    game.coefficient,
+                    game.subSum,
+                    gameBudget,
+                    gameWinsFactor + winsFactor,
+                    10 * duckDoc.lvl,
+                );
+                playerWinsFactor = 10 + duckDoc.lvl;
+                winsFactor += playerWinsFactor;
+                playerEarned = lapService.calculatePrize(
+                    game.base,
+                    game.coefficient,
+                    game.subSum,
+                    gameBudget,
+                    gameWinsFactor + winsFactor,
+                    10 + duckDoc.lvl,
+                );
+                this.winnerEarned = playerEarned;
+            }
+
+            return [
+                this.buildUpdatePlayerPromise(playerDoc, key, playerEarned, playerWinsFactor),
+                this.buildUpdateDuckPromise(duckDoc, key, duckEarned, duckWinsFactor),
+                this.buildUpdateGamePromise(player.id, roundFactorIdx, winsFactor, playerIsWinner, playerEarned),
+            ];
+        });
+    }
+
+    async saveMatch(): Promise<void> {
+        if (this.state.winner !== 'NOBODY') {
+            await GameModel.updateOne(
+                { _id: this.gameDocument.id },
+                {
+                    $inc: { wins: 1 },
+                },
+            ).exec();
+        }
+
+        const game = await GameModel.findOne(
+            { _id: this.gameDocument.id },
+            {
+                base: true,
+                coefficient: true,
+                subSum: true,
+                budget: true,
+                wins: true,
+                winsFactors: true,
+                winsFactor: true,
+            },
+            { lean: true },
+        ).exec();
+
+        const promises = await this.buildMatchRelatedPromises(game);
+        await Promise.all([...promises, this.buildCreateMatchPromise()]);
+    }
+}

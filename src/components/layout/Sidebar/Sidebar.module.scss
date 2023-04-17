@@ -1,0 +1,79 @@
+@import 'src/styles/mixins';
+
+.sidebar {
+    background-color: $color-dark-gray;
+    width: $nav-width;
+
+    @include media_1024() {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+    }
+}
+
+.navContainer {
+    @include hide-scroll();
+    @include scroll-touch();
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding-right: 30px;
+    margin-right: -30px;
+
+    @include media_1024() {
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        height: auto;
+        padding-right: 0;
+        margin-right: 0;
+    }
+}
+
+.sidebarContent {
+    @include media_1024() {
+        display: flex;
+    }
+}
+
+.techLinks {
+    padding-top: 24px;
+    margin-top: auto;
+
+    @include media_1024() {
+        border-left: 1px solid $border-color;
+        display: flex;
+        margin-top: initial;
+        padding-top: 0;
+    }
+}
+
+.scrollerContainer {
+    padding: 0;
+}
+
+.actions {
+    position: relative;
+
+    @include media_1024() {
+        margin-right: 10px;
+    }
+}
+
+.balanceWidget {
+    @include media_1024() {
+        position: relative;
+
+        &::after {
+            border-right: 1px solid $border-color;
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 0;
+        }
+    }
+}

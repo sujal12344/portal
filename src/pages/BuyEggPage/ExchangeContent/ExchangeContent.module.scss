@@ -1,0 +1,10 @@
+@import '/src/styles/mixins';
+
+.list {
+    padding: 20px;
+
+    @include media_768() {
+        width: 100%;
+        border-bottom: 1px solid $light-gray;
+    }
+}

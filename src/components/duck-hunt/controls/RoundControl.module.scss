@@ -1,0 +1,23 @@
+@import '/src/styles/mixins';
+
+.avatar {
+    @include square(40);
+    @include f-center();
+    @include radius(100);
+    background: var(--color-yellow);
+    color: var(--color-black);
+    text-align: center;
+    line-height: 1;
+    margin: 5px auto;
+    font-size: 24px;
+}
+
+.avatarBlock {
+    text-align: center;
+}
+
+.disabled {
+    opacity: 0.4;
+    user-select: none;
+    pointer-events: none;
+}

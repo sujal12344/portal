@@ -1,0 +1,25 @@
+.section {
+    padding: 0 20px 40px;
+}
+
+.title {
+    @media (min-width: 768px) {
+        font-size: 48px;
+    }
+}
+
+.text {
+    margin: 20px auto 40px;
+    max-width: 320px;
+}
+
+.button {
+    font-size: 20px;
+    width: 300px;
+    margin: 0 auto 40px;
+}
+
+.img {
+    display: block;
+    margin: 0 auto;
+}

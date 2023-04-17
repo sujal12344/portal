@@ -1,0 +1,88 @@
+@import 'src/styles/colors';
+
+.btn-group-toggle {
+    .btn {
+        background: $color-grey-dark;
+        color: white !important;
+        font-size: 14px;
+        font-weight: bold;
+        line-height: 30px;
+        border: 0 !important;
+        padding-left: 20px;
+        padding-right: 20px;
+        border-radius: 8px;
+        transition: 0.3s;
+
+        &:hover {
+            background: lighten($color-grey-dark, 10%) !important;
+        }
+
+        &:active {
+            background: darken($color-grey-dark, 10%);
+        }
+    }
+
+    .btn.btn-round {
+        font-size: 17px;
+        margin-right: 8px;
+        border-radius: 48px !important;
+        padding: 4px 12px;
+        margin-top: 10px;
+        font-weight: 400;
+        line-height: 25px;
+        background: transparent !important;
+        border: 2px solid #ffffff !important;
+        transition: 0.3s;
+        min-width: 72px;
+
+        &:hover {
+            background: $color-yellow !important;
+            border: 2px solid $color-yellow !important;
+            color: #141414 !important;
+        }
+
+        &:active {
+            background: $color-yellow !important;
+            border: 2px solid $color-yellow !important;
+            color: #141414 !important;
+        }
+    }
+
+    .btn.btn-round:last-child {
+        margin-right: 0px;
+    }
+
+    .active {
+        background: $color-blue !important;
+
+        &:hover {
+            background: lighten($color-blue, 10%) !important;
+        }
+
+        &:active {
+            background: darken($color-blue, 10%) !important;
+        }
+    }
+
+    .active.btn-round {
+        background: $color-yellow !important;
+        border: 2px solid $color-yellow !important;
+        color: #141414 !important;
+
+        &:hover {
+            background: lighten($color-yellow, 10%) !important;
+            border: 2px solid $color-yellow !important;
+            color: #141414 !important;
+        }
+
+        &:active {
+            background: $color-yellow !important;
+            border: 2px solid $color-yellow !important;
+            color: #141414 !important;
+        }
+    }
+}
+
+.btn-group-round {
+    flex-wrap: wrap;
+}

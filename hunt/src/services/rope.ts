@@ -1,0 +1,164 @@
+import * as geolib from 'geolib';
+
+import { IGoldenEgg, RopeStatusEnum, TLocation } from '../config/types';
+import huntDiscountsRepository from '../repository/hunt-discounts';
+import rewardsService from '../RewardsService';
+import appConfigService from '../AppConfigService';
+import huntService from '../HuntService';
+import userLocationsService from './user-locations';
+import goldenEggRepository from '../repository/golden-eggs';
+import { AuthorizationException } from '../structures/exceptions';
+import goldenEggsServices from './golden-eggs';
+
+interface RopeOptions {
+    ownerLastLocation: TLocation;
+    isRopeEnabledForUser: boolean;
+    discount: number;
+    ropeMaxPrice: number;
+    ropeMaxDistance: number;
+    ropeMinDistance: number;
+}
+
+interface RopeStatusAndPrice {
+    ropeStatus: RopeStatusEnum;
+    ropePrice: number;
+    distance: number;
+}
+
+const DEFAULT_ROPE_STATUS_AND_PRICE: RopeStatusAndPrice = {
+    ropeStatus: RopeStatusEnum.NotAvailable,
+    ropePrice: 0,
+    distance: 0,
+};
+
+const isRopeEnabledForUser = async (
+    userAddress: string | undefined,
+    deviceId?: string | undefined,
+): Promise<boolean> => {
+    if (!userAddress || userAddress === 'unknown') {
+        return false;
+    }
+
+    return rewardsService.canUserOpenEgg(userAddress, deviceId);
+};
+
+const getRopeOptions = async (options: {
+    userAddress: string;
+    ownerLastLocation: TLocation;
+    isRopeEnabledForUser: boolean;
+}): Promise<RopeOptions> => {
+    const ropeMaxPrice = appConfigService.getRopeMaxPrice();
+    const ropeMaxDistance = appConfigService.getRopeMaxDistance();
+    const ropeMinDistance = appConfigService.getEggOpeningDistance();
+    const discount = await huntDiscountsRepository.getRopeDiscount(options.userAddress);
+
+    return {
+        ownerLastLocation: options.ownerLastLocation,
+        isRopeEnabledForUser: options.isRopeEnabledForUser,
+        discount,
+        ropeMaxPrice,
+        ropeMaxDistance,
+        ropeMinDistance,
+    };
+};
+
+const calcRopeStatusAndPrice = (
+    egg: IGoldenEgg & { currentDistance?: number },
+    { ropeMaxPrice, ropeMaxDistance, ropeMinDistance, ownerLastLocation, isRopeEnabledForUser, discount }: RopeOptions,
+): RopeStatusAndPrice => {
+    if (!isRopeEnabledForUser) {
+        return {
+            ropeStatus: RopeStatusEnum.NotAvailable,
+            ropePrice: 0,
+            distance: 0,
+        };
+    }
+
+    const currentDistance =
+        egg?.currentDistance ||
+        Math.min(
+            ...egg.virtualLocationsMultiPoint?.coordinates.map((coordinates) =>
+                geolib.getDistance(
+                    {
+                        latitude: coordinates[1],
+                        longitude: coordinates[0],
+                    },
+                    {
+                        latitude: ownerLastLocation.coordinates[1],
+                        longitude: ownerLastLocation.coordinates[0],
+                    },
+                ),
+            ),
+        );
+
+    let ropeStatus: RopeStatusEnum = RopeStatusEnum.Available;
+
+    if (currentDistance > ropeMaxDistance) {
+        ropeStatus = RopeStatusEnum.ComeCloserToRope;
+    }
+
+    if (currentDistance < ropeMinDistance) {
+        ropeStatus = RopeStatusEnum.NotAvailable;
+    }
+
+    const price = ropeMaxPrice * Math.pow((currentDistance - ropeMinDistance) / ropeMaxDistance, 0.6) * (1 - discount);
+
+    return {
+        ropeStatus,
+        ropePrice: parseFloat(price.toFixed(4)),
+        distance: currentDistance,
+    };
+};
+
+const getRopePrice = async (eggId: string, addressId: string): Promise<RopeStatusAndPrice> => {
+    const isRopeEnabledForUser = await huntService.isRopeEnabledForUser(addressId);
+
+    if (!isRopeEnabledForUser) {
+        return DEFAULT_ROPE_STATUS_AND_PRICE;
+    }
+
+    const maxEggVisibilityDistance = appConfigService.getOtherEggsMaxVisibleDistance();
+    const maxEggsQuantity = appConfigService.getOtherEggsMaxQuantity();
+
+    const eggFilter = {
+        validTill: {
+            $gt: new Date(),
+        },
+        opened: false,
+    };
+
+    const ownerLastLocation = await userLocationsService.getDuckOwnerLastLocationCached(addressId);
+
+    if (!ownerLastLocation) {
+        throw new AuthorizationException('Forbidden', 'User has no saved location');
+    }
+
+    const { userEggs, otherPlayerEggs } = await goldenEggsServices.getEggsForUser(addressId, {
+        filters: eggFilter,
+        maxDistance: maxEggVisibilityDistance,
+        limit: maxEggsQuantity,
+    });
+
+    const egg = [...userEggs, ...otherPlayerEggs].find((egg) => egg.eggId === eggId);
+
+    if (!egg) {
+        return DEFAULT_ROPE_STATUS_AND_PRICE;
+    }
+
+    const ropeOptions = await getRopeOptions({
+        userAddress: addressId,
+        ownerLastLocation,
+        isRopeEnabledForUser: true,
+    });
+
+    return calcRopeStatusAndPrice(egg, ropeOptions);
+};
+
+const ropeService = {
+    getRopeOptions,
+    calcRopeStatusAndPrice,
+    isRopeEnabledForUser,
+    getRopePrice,
+};
+
+export default ropeService;

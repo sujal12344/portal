@@ -1,0 +1,91 @@
+import { useMemo } from 'react';
+import { generatePath, useHistory } from 'react-router';
+import { useTranslation } from 'react-i18next';
+
+import type { ICachedMarketplaceDuck } from '$shared/types';
+import { roundAmount } from '$shared/domain/amounts';
+import DECIMALS from '$shared/domain/decimals';
+
+import { ROUTES } from '$/constants';
+import { formatCurrency, showErrorMessage, showSuccessMessage } from '$/services/utils';
+import { authService } from '$/services/authentication';
+import transactionService from '$/services/api/transaction';
+import { useEggPrice } from '$/hooks/exchangers/prices';
+import { useEggBalance } from '$/hooks/balances/useBalance';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useAuth from '$/hooks/useAuth';
+import HuntDuck from '$/components/Cards/HuntDuck';
+
+interface Props {
+    duck: ICachedMarketplaceDuck;
+    className?: string;
+    disabled?: boolean;
+}
+
+const HuntDuckOnSale = ({ duck, disabled, className }: Props): JSX.Element => {
+    const history = useHistory();
+    const { t } = useTranslation();
+    const { data: eggBalance = 0 } = useEggBalance();
+    const { data: eggPrice = 0 } = useEggPrice();
+    const { authType } = useAuth();
+
+    const { assetId, instantPrice, auctionId } = duck.auction;
+
+    const amount = useMemo(() => roundAmount(instantPrice / DECIMALS['EGG'], 'EGG'), [instantPrice]);
+    const path = useMemo(() => generatePath(ROUTES.HUNT_DUCK, { nftId: assetId }), [assetId]);
+    const price = useMemo(
+        () => ({
+            amount,
+            cryptoType: 'EGG',
+            inDollars: formatCurrency(amount * eggPrice),
+        }),
+        [amount, eggPrice],
+    );
+
+    const handleBuy = useEffectiveCallback(async () => {
+        try {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.instantBuy,
+                authType,
+                auctionId,
+                assetId,
+                instantPrice,
+                true,
+            );
+            await waitForTransaction();
+            showSuccessMessage(t, 'duckpage.auction.bought_instantly');
+
+            history.push(ROUTES.HUNT_NEED_DUCK_MY_DUCKS);
+        } catch (e: any) {
+            showErrorMessage(t, e.message, e);
+        }
+    });
+
+    const handleClick = useEffectiveCallback(async () => {
+        if (instantPrice > eggBalance) {
+            history.push(ROUTES.HUNT_GET_EGG, {
+                missingEggs: roundAmount((instantPrice - eggBalance) / DECIMALS.EGG, 'EGG'),
+            });
+        } else {
+            await handleBuy();
+        }
+    });
+
+    return (
+        <HuntDuck
+            isAuth
+            withoutAuth
+            withoutGeneration
+            className={className}
+            key={assetId}
+            disabled={disabled}
+            params={duck}
+            to={path}
+            onClick={handleClick}
+            buttonSize="big"
+            price={price}
+        />
+    );
+};
+
+export default HuntDuckOnSale;

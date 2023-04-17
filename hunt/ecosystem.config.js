@@ -1,0 +1,22 @@
+module.exports = [
+    {
+        script: '/app/build/index.js',
+        name: 'duck-hunt',
+        env: {
+            NODE_ENV: process.env.NODE_ENV || 'production',
+        },
+        output: './logs/out.log',
+        error: './logs/error.log',
+        log: './logs/combined.log',
+    },
+    {
+        script: '/app/build/worker/index.js',
+        name: 'duck-hunt-worker',
+        env: {
+            NODE_ENV: process.env.NODE_ENV || 'production',
+        },
+        output: './logs/out.log',
+        error: './logs/error.log',
+        log: './logs/combined.log',
+    },
+];

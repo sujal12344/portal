@@ -1,0 +1,39 @@
+import type { DuckAchievements } from '$shared/types';
+import CommonScanService from '$shared/services/scan';
+import { chunkUpBy, urlString } from '$shared/utils';
+
+import { SCAN_URL } from '$/constants';
+
+import helperService from '../helper';
+
+class FrontendScanService extends CommonScanService {
+    SCAN_URL = SCAN_URL;
+
+    helperService = helperService;
+
+    fetchAchievementsForDucks = async <T extends { assetId: string }>(
+        ducks: T[],
+    ): Promise<Record<duckId, DuckAchievements>> => {
+        const batchedNfts = chunkUpBy(50, ducks);
+
+        const results = await Promise.all(
+            batchedNfts.map((batch) => {
+                const idsWithSeparator = batch.map((nft) => nft.assetId).join(',');
+
+                return this.helperService.http.get<Record<duckId, DuckAchievements>>(
+                    urlString(`${this.SCAN_URL}/achievements`, { ids: idsWithSeparator }),
+                );
+            }),
+        );
+
+        return results.reduce(
+            (res: Record<duckId, DuckAchievements>, { data }) => ({
+                ...res,
+                ...data,
+            }),
+            {},
+        );
+    };
+}
+
+export default FrontendScanService;

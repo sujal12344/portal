@@ -1,0 +1,60 @@
+@import 'src/styles/mixins';
+@import 'src/styles/colors';
+
+.ducksSvg {
+    width: 100%;
+    max-width: 1440px;
+    height: 100%;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.duckImg {
+    max-height: 100%;
+}
+
+.duck {
+    transition: 0.4s opacity, 1s transform;
+    will-change: opacity, transform;
+    object-fit: contain;
+}
+
+.ducksRow {
+    position: absolute;
+    display: flex;
+    left: 0;
+    width: 100%;
+    transition: transform 1s;
+    will-change: transform;
+}
+
+.ducksInnerRow {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 auto;
+    transition: 1s;
+}
+
+.duckShadow {
+    @include abs-center();
+    border-radius: 50%;
+    box-shadow: 0 -10px 15vh 10vh var(--color-yellow);
+    height: 15%;
+    width: 5%;
+    transform: scale(1);
+    transition: transform 1s;
+    will-change: transform;
+    z-index: -1;
+
+    &.hidden {
+        transform: scale(0);
+    }
+}
+
+.duckMain {
+    @include abs-center();
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}

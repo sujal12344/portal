@@ -1,0 +1,34 @@
+@import '/src/styles/mixins';
+
+.converter,
+.text {
+    margin-bottom: 40px;
+
+    @include media_768() {
+        margin-bottom: 20px;
+    }
+}
+
+.text {
+    @include media_768() {
+        margin: 40px 0;
+        font-size: $l-font-size;
+        line-height: 31px;
+    }
+}
+
+.button {
+    font-size: $l-font-size;
+
+    &.pending {
+        @include pending(5s, $color-blue);
+    }
+
+    & + & {
+        margin-top: 20px;
+    }
+
+    @include media_768() {
+        height: 60px;
+    }
+}

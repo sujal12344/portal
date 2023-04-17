@@ -1,0 +1,18 @@
+@import 'src/styles/mixins';
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.toggleBtn {
+    @include hover-color(#737884, $color-white);
+    font-size: $s-font-size;
+}
+
+.checkbox {
+    & + & {
+        margin-top: 10px;
+    }
+}

@@ -1,0 +1,112 @@
+@import 'src/styles/mixins';
+@import 'src/styles/colors';
+
+.container {
+    border-top: 1px solid $border-color;
+    color: $color-white;
+    padding: 20px $desktop-padding;
+
+    @include media_1024() {
+        padding: 20px $mobile-padding;
+    }
+}
+
+.header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    padding-bottom: 10px;
+
+    @include media_1024() {
+        display: none;
+    }
+}
+
+.item {
+    width: 200px;
+
+    @include media_1024() {
+        width: auto;
+    }
+}
+
+.operation {
+    flex: 1;
+
+    @include media_1024() {
+        flex-wrap: wrap;
+        opacity: 0.3;
+        flex: none;
+        width: 100%;
+        margin-top: 5px;
+    }
+}
+
+.row {
+    transition: background-color 0.2s linear;
+    will-change: background-color;
+    color: $color-white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 65px;
+    padding: 0 $desktop-padding;
+    margin: 0 -#{$desktop-padding};
+
+    @include media_1024() {
+        font-size: $s-font-size;
+        height: auto;
+        padding: 12px $mobile-padding;
+    }
+
+    &:hover {
+        background-color: $color-dark-gray;
+        color: $color-white;
+        text-decoration: none;
+    }
+}
+
+.icon {
+    height: 20px;
+    margin-right: 5px;
+
+    @include media_1024() {
+        margin-left: 16px;
+    }
+}
+
+.dateCell {
+    transition: opacity 0.2s linear;
+    will-change: opacity;
+    opacity: 0.3;
+    white-space: nowrap;
+
+    @include media_1024() {
+        text-align: right;
+    }
+
+    .row:hover & {
+        opacity: 1;
+    }
+}
+
+.date {
+    margin-left: 25px;
+
+    @include media_1024() {
+        display: block;
+        margin-top: 5px;
+    }
+}
+
+.mobileWrapper {
+    display: flex;
+    align-items: center;
+    width: calc(100% - 200px);
+
+    @include media_1024() {
+        flex-wrap: wrap;
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+}

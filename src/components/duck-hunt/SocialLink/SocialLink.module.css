@@ -1,0 +1,32 @@
+.link {
+    display: inline-block;
+    font-size: 100px;
+    line-height: 1;
+    text-transform: uppercase;
+    font-family: 'Druk Cond Cy', sans-serif;
+    font-weight: 1000;
+}
+
+.green {
+    color: #6eba71;
+}
+
+.green:hover {
+    color: #6eba71;
+}
+
+.violet {
+    color: #c27ee1;
+}
+
+.violet:hover {
+    color: #c27ee1;
+}
+
+.blue {
+    color: #6a8fd6;
+}
+
+.blue:hover {
+    color: #6a8fd6;
+}

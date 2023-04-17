@@ -1,0 +1,46 @@
+@import '/src/styles/mixins';
+
+$offset-x: 80px;
+$offset-y: 50px;
+
+.list {
+    --offset-x: 80px;
+    --offset-y: 50px;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    margin: #{-$offset-y + 40px} 0 0 #{-$offset-x};
+
+    @include media_768() {
+        @include hide-scroll();
+        margin: 0;
+        scroll-snap-type: x mandatory;
+        padding: 0 25vw;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow: auto;
+        width: 100vw;
+        max-width: none;
+    }
+}
+
+.tooltip {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% + 20px);
+    transform: translateX(-50%);
+    padding: 12px;
+    border-radius: 50px;
+    color: $color-white;
+    background-color: $color-blue;
+    font-size: $s-font-size;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s opacity, 0.2s visibility;
+    width: max-content;
+
+    .showHint & {
+        opacity: 1;
+        visibility: visible;
+    }
+}

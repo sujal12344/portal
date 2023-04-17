@@ -1,0 +1,34 @@
+@import 'src/styles/mixins';
+@import 'src/styles/fonts';
+
+.artefact {
+    background-color: $color-dark-gray;
+    color: $color-white;
+    flex: 1 0 320px;
+    max-width: 400px;
+}
+
+.cover {
+    height: 170px;
+}
+
+.button {
+    border-top: 1px solid transparentize($color-white, 0.8);
+}
+
+.titleContainer {
+    display: flex;
+    align-items: center;
+}
+
+.stockLeft {
+    color: $color-yellow;
+    font-size: $s-font-size;
+}
+
+.title {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    min-width: 0;
+}

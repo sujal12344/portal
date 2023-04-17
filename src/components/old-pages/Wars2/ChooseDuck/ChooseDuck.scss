@@ -1,0 +1,322 @@
+$duckWidth: 280px;
+
+@mixin tag($bg, $marginRight: 0, $marginLeft: 0) {
+    background: $bg;
+    color: white;
+    margin-right: $marginRight;
+    margin-left: $marginLeft;
+    padding: 1px 6px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.choose-duck {
+    min-height: 150vh;
+    background: radial-gradient(100% 45.12% at 50% 50%, #d0f4fd 0%, #83cbee 30.73%, #19202e 93.95%), #c4c4c4;
+    @media (max-width: 900px) {
+        background: radial-gradient(100% 45.12% at 50% 40%, #d0f4fd 0%, #83cbee 30.73%, #19202e 93.95%), #c4c4c4;
+    }
+
+    &__locked {
+        z-index: 1;
+        color: #fff;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        position: absolute;
+        cursor: not-allowed;
+        align-items: center;
+        justify-content: center;
+        background: rgba(#000, 0.8);
+        font-size: 17px;
+        line-height: 30px;
+        border-radius: 10px;
+        letter-spacing: -0.4px;
+    }
+
+    &__captcha {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 96px;
+        h2 {
+            font-size: 24px;
+            line-height: 30px;
+            text-align: center;
+            font-weight: normal;
+            letter-spacing: -0.4px;
+            margin-bottom: 26px;
+        }
+    }
+
+    &__refresh {
+        border: 0;
+        outline: 0;
+        width: 28px;
+        height: 27px;
+        display: block;
+        cursor: pointer;
+        margin-right: 10px;
+        background: url('./assets/refresh.svg') no-repeat center/contain;
+        transition: transform 300ms ease;
+        &:hover {
+            transform: rotate(40deg);
+        }
+    }
+
+    &__duck-wars-logo {
+        width: 100%;
+
+        &__img {
+            width: 680px;
+            max-width: 100%;
+            display: block;
+            margin: auto;
+        }
+    }
+
+    &-info {
+        background: #292f3c;
+        max-width: 555px;
+        border-radius: 20px;
+        display: grid;
+        grid-template-columns: auto auto auto auto auto;
+        column-gap: 15px;
+        justify-items: center;
+
+        &__el {
+            text-align: center;
+            &__title {
+                font-size: 13px;
+                color: #646871;
+            }
+
+            &__value {
+                font-size: 20px;
+                color: white;
+
+                img {
+                    height: 19px;
+                    margin-top: -4px;
+                    margin-left: 5px;
+                }
+            }
+        }
+
+        @media (max-width: 1175px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        @media (max-width: 400px) {
+            grid-template-columns: repeat(1, 1fr);
+        }
+    }
+
+    &__mid-text {
+        font-size: 24px;
+        color: white;
+        text-align: center;
+    }
+
+    &__automatically-join {
+        font-size: 13px;
+        color: white;
+        text-align: center;
+        opacity: 0.4;
+        margin: auto;
+        display: block;
+
+        input {
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0);
+            color: black;
+            appearance: none;
+            border: 1px solid whitesmoke;
+            position: relative;
+            left: -2px;
+            top: 2px;
+
+            &:checked {
+                appearance: auto;
+            }
+        }
+    }
+
+    &__ducks {
+        display: grid;
+        grid-template-columns: repeat(4, $duckWidth);
+        justify-content: center;
+        column-gap: 1em;
+        row-gap: 1em;
+        @media (max-width: 1300px) {
+            grid-template-columns: repeat(3, $duckWidth);
+        }
+        @media (max-width: 1000px) {
+            grid-template-columns: repeat(2, $duckWidth);
+        }
+        @media (max-width: 777px) {
+            grid-template-columns: repeat(2, $duckWidth);
+        }
+        @media (max-width: 600px) {
+            grid-template-columns: repeat(1, $duckWidth);
+        }
+
+        &__card {
+            border: 0;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+
+            &__cover {
+                position: relative;
+                min-height: $duckWidth;
+                min-width: $duckWidth;
+                max-height: $duckWidth;
+                max-width: $duckWidth;
+                background: no-repeat center/cover;
+                background-size: contain;
+                @media (max-width: 1200px) {
+                    height: 200px;
+                }
+                @media (max-width: 550px) {
+                    height: 300px;
+                }
+
+                &__rb {
+                    position: absolute;
+                    right: 10px;
+                    bottom: 15px;
+                    display: flex;
+                }
+
+                &__lb {
+                    position: absolute;
+                    left: 10px;
+                    bottom: 15px;
+                    display: flex;
+                }
+
+                &__rt {
+                    position: absolute;
+                    right: 10px;
+                    top: 15px;
+                    display: flex;
+                }
+                &__lt {
+                    position: absolute;
+                    left: 10px;
+                    top: 15px;
+                    display: flex;
+                }
+
+                &__rarity {
+                    @include tag(#a367d5);
+                }
+
+                &__number {
+                    @include tag(#474747, 3px);
+                }
+
+                &__name {
+                    @include tag(#474747);
+                }
+
+                &__achievement {
+                    width: 30px;
+                    height: 30px;
+                    margin-right: 5px;
+                }
+
+                &__lvl {
+                    @include tag(#427fe7, 3px);
+                }
+
+                &__proc {
+                    @include tag(#427fe7);
+                }
+            }
+
+            &__content-title {
+                font-size: 14px;
+                display: flex;
+                justify-content: space-between;
+                font-weight: bold;
+                color: white;
+
+                span {
+                    max-width: 65%;
+                    @media (min-width: 1600px) {
+                        max-width: 60%;
+                    }
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                    height: 1.4em;
+                    white-space: nowrap;
+                }
+            }
+
+            &__content {
+                display: flex;
+                justify-content: space-between;
+                font-size: 14px;
+
+                &__title {
+                }
+
+                &__space {
+                    flex-grow: 1;
+                    min-height: 100%;
+                    background: url("data:image/svg+xml,%3Csvg width='2' height='2' viewBox='0 0 2 2' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1H80' stroke='%23353B47' stroke-linecap='round' stroke-dasharray='0.1 2'/%3E%3C/svg%3E");
+                    background-size: 4px;
+                    background-repeat-y: no-repeat;
+                    background-position: bottom;
+                    height: 17px;
+                    margin-right: 2px;
+                    margin-left: 2px;
+                }
+
+                &__value {
+                    color: white;
+                }
+            }
+
+            .btn {
+                background: #3a3f51;
+                min-width: calc(100% - 2rem);
+                max-width: calc(100% - 2rem);
+                border-radius: 11px;
+                color: white;
+
+                &:hover {
+                    background: #2a2e3b;
+                }
+            }
+        }
+    }
+
+    &__tabs {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        @media (max-width: 500px) {
+            flex-direction: column;
+        }
+
+        &__tab {
+            cursor: pointer;
+            font-size: 24px;
+            color: white;
+            opacity: 0.5;
+            padding-right: 10px;
+            padding-left: 10px;
+        }
+
+        .active {
+            opacity: 1;
+        }
+    }
+}

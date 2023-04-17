@@ -1,0 +1,25 @@
+@import 'src/styles/mixins';
+
+.icon {
+    flex: none;
+}
+
+.xs {
+    @include square(12);
+}
+
+.small {
+    @include square(16);
+}
+
+.middle {
+    @include square(20);
+}
+
+.default {
+    @include square(24);
+}
+
+.large {
+    @include square(40);
+}

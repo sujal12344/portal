@@ -1,0 +1,1417 @@
+{
+    "header": {
+        "farm": "农场",
+        "marketplace": "市场",
+        "hatch_duck": "Hatch a duck",
+        "hatch_duckling": "Hatch a duckling",
+        "breeding": "哺育鸭子",
+        "collective_farms": "集体农场",
+        "guide": "Guide",
+        "balance": "Balance",
+        "referrals": "Referrals",
+        "history": "History",
+        "settings": "Settings",
+        "copy_address": "Copy address",
+        "connect_wallet": "连接钱包",
+        "copy_referral_link": "复制邀请链接",
+        "logout": "登出",
+        "search_placeholder": "Paste user address and hit Enter"
+    },
+    "login": {
+        "title": "连接钱包",
+        "wx_email_name": "Email",
+        "wx_email_description": "你在Waves Exchange的邮箱账户",
+        "wx_seed_name": "种子钱包",
+        "keeper_not_installed": "未安装",
+        "keeper_link": "Waves Keeper登陆",
+        "when_register": "当你在Waves Duck上注册账户时，Waves.Exchange账户也会同步创建。",
+        "description": "连接你的<br/> Waves钱包，以查看你现有的鸭子，或孵化、哺育新鸭子。\n选择你认为方便的方式：",
+        "wx_seed_description": "你在Waves Exchange的种子钱包账户",
+        "keeper_description": "在你的浏览器上添加"
+    },
+    "user_page": {
+        "APY": "APY",
+        "last_payment": "Last payment",
+        "total_paid": "Total paid",
+        "estimated_reward": "Est. dividends per year",
+        "deposit": "Buy with crypto",
+        "buy": "Buy",
+        "invest_EGG": "Invest EGG",
+        "swap": "Swap",
+        "balance": "Balance",
+        "history": "History",
+        "amount": "Amount",
+        "token": "Token",
+        "operation": "Operation",
+        "time_and_date": "Time and date",
+        "invest": "Invest",
+        "buy_with_crypto": "Buy with crypto",
+        "buy_with_card": "Buy with bank card"
+    },
+    "duckcraft": {
+        "steps": {
+            "one": "1. Join Waves Ducks Minecraft server and get assigned one of the available ducks",
+            "tow": "2. Earn XP in any Mincraft way during 2-hour rounds",
+            "three": "3. Convert your Minecraft XP into Duck Food",
+            "four": "4. Receive EGG at the end of a round depending on collected Duck Food"
+        },
+        "server_address": "Server Address",
+        "full_guide": "Full Guide",
+        "rule": "NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG."
+    },
+    "metaverse": {
+        "cards": {
+            "wars": {
+                "description": "Tactical card battles"
+            },
+            "minecraft": {
+                "description": "Explore the Minecraft landscapes"
+            },
+            "metarace": {
+                "description": "Crazy crypto 3D races"
+            }
+        },
+        "btn": {
+            "play": "Play",
+            "coming_soon": "Coming soon"
+        }
+    },
+    "news": {
+        "title": "What's new",
+        "allUpdates": "All updates",
+        "items": {
+            "birthday": {
+                "title": "A Year with Waves Ducks!",
+                "text": "Today is the day! Just a year ago, Waves Ducks was revealed to the public, which announced the start of our ducky journey. Let’s get a bit nostalgic, remember how it all started and prepare for the celebration events!",
+                "link": {
+                    "text": "Know more",
+                    "href": "https://medium.com/wavesprotocol/a-year-with-waves-ducks-5ec7dd2ff764"
+                }
+            }
+        }
+    },
+    "portfolio": {
+        "items": "Items",
+        "error_during_hatch": "孵化过程出现错误：",
+        "no_ducks_yet": "你账户中没有任何鸭子...",
+        "not_enough_egg": "可用购买栖息地的EGG代币不足",
+        "perch_bought": "恭喜你成功购买了一个栖息地！",
+        "sent_to_farming": "你成功地将{{duckName}}送去挖矿咯！",
+        "sent_to_wars": "You have successfully sent {{duckName}} to Duck Wars!",
+        "duck_cloned": "You have successfully cloned {{duckName}}!",
+        "duck_dressed": "You have successfully dressed {{duckName}}!",
+        "no_free_ducks": "There are no free ducks to send to the Duck Wars!",
+        "invitation_link_copied": "Invitation link copied to clipboard",
+        "successfully_claimed_egg": "提取EGG代币成功！",
+        "transaction_link": "这里可以查看所有交易记录",
+        "farming_power": "EGG产量",
+        "egg_to_claim": "可提取EGG",
+        "ducks_number": "鸭子数量",
+        "ducks_price": "矿产市值",
+        "buy_perch": {
+            "title": "购买栖息地",
+            "preview_ducks": "具有同样背景色的鸭子",
+            "description": "你可以把和栖息地一样背景颜色的鸭子放上去下蛋。鸭子稀有度越高，下蛋产量越高。",
+            "select_color": "选择颜色",
+            "color_warning": "请注意，鸭子只能放在和自己背景颜色一样的栖息地上！",
+            "price": "价格",
+            "your_balance": "余额",
+            "buy_btn": "购买"
+        },
+        "tabs": {
+            "all": "全部鸭子",
+            "all_status": "All states",
+            "on_farming": "挖款中",
+            "on_sale": "出售中",
+            "reborn": "Reborn",
+            "artefacts": "Items",
+            "rebirths": "Rebirths",
+            "baby_ducks": "Ducklings",
+            "free_mantles": "Mantles",
+            "ducks_in_wars": "In Duck Wars",
+            "empty_perches": "可用栖息地",
+            "+reborn": "Reborn"
+        },
+        "no_empty_perches": "目前没有可用栖息地...",
+        "no_free_mantles": "There are no free mantles...",
+        "buy_a_perch": "购买新栖息地",
+        "buy_a_mantle": "Mantle",
+        "buy_a_loot_box": "Loot Box",
+        "buy_a_perch_btn": "购买",
+        "you_bought_mantle": "Congratulations, you have successfully bought a new mantle!",
+        "you_bought_loot_box": "Congratulations, you have successfully bought a loot box!",
+        "buy_a_mantle_btn": "Buy for {{mantlePrice}} $EGG",
+        "buy_a_loot_box_btn": "Buy for {{lootBoxPrice}} $EGG",
+        "buy_perch_desc": "为了使鸭子挖矿，你需要购买一个栖息地，并把鸭子放在栖息地上。",
+        "buy_mantle_desc": "To send a duck to Duck Wars",
+        "buy_loot_box_desc": "Get one of the random items and boost your ducks",
+        "select_duck_for_farming": "选择用于挖矿的鸭子",
+        "select_duck_for_wars": "Select a Duck to put mantle on",
+        "no_duck_with_same_color": "你现在没有和该栖息地背景颜色一致的鸭子。",
+        "no_proper_duck": "You have no proper duck for the item.",
+        "tooltips": {
+            "farming_power": "栖息地上的鸭子可下蛋数量（月）。月预期总下蛋数量： {{perMonthProduction}}",
+            "egg_to_claim": "鸭子挖矿产出可提取的EGG代币数量",
+            "number_of_referrals": "通过你的邀请链接孵化鸭子或购买栖息地的用户数。点击复制邀请链接",
+            "referrals_rewards": "通过邀请获得的EGG代币奖励（5%的孵化鸭子和购买栖息地奖励）",
+            "ducks_count": "你正在挖矿中的鸭子总数",
+            "farm_capitalization": "你农场中所有鸭子预计总花费。市场价格是通过交易市场中最近3笔具有同样稀有度且具有哺育能力的鸭子平均成交价格进行计算的。"
+        },
+        "free": "免费方式",
+        "fast": "快捷方式",
+        "tip": "提示",
+        "you_have_no_ducks": "你还没有鸭子",
+        "you_have_no_ducks_and_eggs": "你还没有鸭子和EGG代币",
+        "common_ways_to_get_egg": "常见的获取EGG代币方法：",
+        "take_part_in_rounds": "参与社交轮游戏获得EGG",
+        "take_part_in_rounds_description": "边玩边赚最有趣的方式：加入我们的电报群，第一时间获得我们正在进行中的游戏消息；完成任务社交任务，获得EGG代币奖励。",
+        "buy_egg_on_swop": "在Swop.fi上购买EGG",
+        "buy_egg_on_swop_description": "你可以试用WAVES或XTN在Swop.fi自动做市商上购买EGG代币。",
+        "hatch_duck": "花费EGG最好的方式是孵化更多鸭子！",
+        "hatch_duck_description": "鸭子越多 -> 哺育的选项越多 -> 稀有度越高 -> 挖矿奖励越高",
+        "breed_ducks": "哺育鸭子，征服世界！",
+        "breed_ducks_description": "你有 {{breedableDucksCount}}只可以互相哺育的鸭子。哺育可以让你免费获得一只新鸭子，聪明如你，一定要记得搭配好，这样才能获得具有更独特的基因型的鸭子！ ",
+        "find_pair": "为你的单身鸭子找个伴侣",
+        "find_pair_description": "你目前有一只可以哺育的鸭子，也许是时候在市场为它找个伴侣进行哺育了？",
+        "start_farming": "你有可以生产EGG代币的鸭子",
+        "buy_egg_from_exchange": "Buy EGG with Bank Card",
+        "buy_egg_from_description": "Create an account at Waves.Exchange, confirm your identity with our trusted verification partners, and pay with your debit or credit card.",
+        "start_farming_description": "你现在有稀有度不错的鸭子还没有参与挖矿，购买一个栖息地，让它开始生产吧！",
+        "empty": {
+            "title": "You have no ducks yet",
+            "buy": "Buy a duck",
+            "hatch": "Hatch a duck",
+            "raise": "Raise a duckling",
+            "metaverse": "Explore the Metaverse",
+            "guide": "Read the guide",
+            "guide_link": "https://help.wavesducks.com/en/articles/5876844-waves-ducks-overview"
+        },
+        "referral_link_copied": "邀请链接已复制",
+        "number_of_referrals": "# 来自推荐",
+        "referrals_rewards": "推荐奖励",
+        "cards": {
+            "on_sale": "On sale",
+            "in_wars": "In Duck Wars",
+            "on_farming": "On farming",
+            "claim": "Claim {{claim}} EGG",
+            "stake": "Stake"
+        }
+    },
+    "hatch_duck": {
+        "p1": "Ducks are unique NFTs, collectible items serving as a source of passive or active income. Each duck has a set of genes determining their rarity, farming power and abilities within the Metaverse’s worlds.",
+        "p2_pink": "Newly-hatched ducks are mainly used to get a rarer duck through breeding. ",
+        "p2_white": "There are 4 first-generation ducks available in the incubator, all of which have 8 genes of one kind. The probability of each duck hatching is 25%. The background color also plays a role and is selected randomly.",
+        "links": {
+            "about_ducks": {
+                "title": "About ducks",
+                "link": "https://help.wavesducks.com/en/articles/5824695-everything-about-ducks"
+            },
+            "get_strong_duck": {
+                "title": "How to get a strong duck",
+                "link": "https://help.wavesducks.com/en/articles/5929959-how-to-get-strong-duck"
+            }
+        },
+        "buttons": {
+            "hatch": "Hatch a duck for ",
+            "buy": "Buy a Duck"
+        }
+    },
+    "hatch_duckling": {
+        "steps": {
+            "0": "A duckling can be raised into a valuable NFT duck, which require less EGG than hatching",
+            "1": "You will also need the duckling to participate in some games",
+            "2": "A duckling turns into an NFT duck after you provide feed equal to 100 SPICE",
+            "3": "The amount of feed available for purchase is limited and equals to your Metaverse games earnings"
+        },
+        "full_guide": "Full Guide",
+        "feed_limit": {
+            "title": "Current Feed Limit",
+            "action": "Increase"
+        },
+        "egg_balance": {
+            "title": "EGG Balance",
+            "action": "Buy"
+        },
+        "feed": {
+            "title": "Feed and get duckling",
+            "action": "Start to grow"
+        },
+        "messages": {
+            "has_nothing": "To feed the duckling you need to<br /> <span className={st.red}>increase your current feed limit</span> by<br /> getting reward in any Metaverse<br /> game and <span className={st.red}>get some EGG</span>",
+            "has_only_egg_balance": "To feed the duckling you need to<br /> <span className={st.red}>increase your current feed limit</span> by<br /> getting reward in any Metaverse game",
+            "has_only_feed_limit": "To feed the duckling you need<br /> <span className={st.red}>to get some EGG</span>"
+        }
+    },
+    "referrals": {
+        "title": "Get 5% of all $EGG tokens spent by your referrals on hatching ducks or purchasing perches",
+        "copy_link": "Copy my referral link",
+        "link_copied": "Your referral link was copied to the clipboard",
+        "joined_referrals": "Joined referrals",
+        "hatched_ducks": "Hatched ducks",
+        "perches": "Perches",
+        "total_referrals_purchases": "Total referrals purchases",
+        "reward": "Your reward"
+    },
+    "duck": {
+        "rarity": "稀有度： ",
+        "genotype": "基因型",
+        "no_ducks_yet": "你账户中没有任何鸭子...",
+        "title": "鸭子钱包",
+        "Farming ": "具有相同基因和颜色的鸭子",
+        "btn": {
+            "on_sal": "On sale",
+            "wars": "In Duck Wars",
+            "farming": "On farming",
+            "stake": "Use",
+            "claim": "Claim {{claim}} EGG"
+        }
+    },
+    "baby_duck": {
+        "right_now": "Right now",
+        "turn_into_duck": "Can turn into duck!",
+        "current_level": "Current level",
+        "btn": {
+            "turn": "Turn into duck",
+            "feed": "Feed"
+        }
+    },
+    "incubator": {
+        "title": "孵化器",
+        "description": "在这里你可以孵化新的创世鸭",
+        "alert": "你可以使用的你EGG代币来创建新的NFT创世鸭。目前你可以随机得到具有4种不同背景颜色的4种鸭子类型（Druck, Drama Queen, Ō Sensei和Cough Duck）之一 。在接下来的几周中，下一个基因型的鸭子将会被解锁。",
+        "hatching": {
+            "success_message": "哟嚯，你获得新鸭子了！",
+            "hatch_confirmation": "孵化鸭子",
+            "available_balance": "可用余额",
+            "start_hatch_btn": "好的，请孵化！",
+            "confirmation_text": "你需要发送 {{duckPrice}}的EGG代币来孵化新鸭子。孵化过程需要大约两个块高（2分钟）。现在开始孵化吗？",
+            "hatching_started_title": "孵化已开始！",
+            "hatching_started_text": "嘿，新鸭子正在孵化的路上，等待两分钟你就可以领取它了！",
+            "hatching_canceled_title": "已取消",
+            "hatching_canceled_text": "我们知道了，你现在还不想要新鸭子:)",
+            "hatch_btn_text": "花费{{lastDuckPriceFormatted}}个EGG孵化鸭子",
+            "loading": "Loading..."
+        },
+        "claim": {
+            "claim_btn_ready": "领取鸭子"
+        }
+    },
+    "breeding": {
+        "description": "选择两只鸭子来哺育新的独特鸭。<br/>作为哺育结果，父母鸭将变成不能哺育新鸭的绝育鸭",
+        "no_ducks_start": "你至少需要两只鸭子来进行哺育。赚取更多EGG代币！ ",
+        "go_to_hatching": "孵化更多鸭子",
+        "select_parent_ducks": "选择父母鸭",
+        "select_parent_description": "作为孵化结果，你可以获得一只新鸭子，父母鸭将绝育。",
+        "duck_one_to_breed": "选择#1鸭子进行哺育",
+        "duck_two_to_breed": "选择#2鸭子进行哺育",
+        "start_confirmation_text": "被选择用于哺育的鸭子将变成绝育鸭，并且不能再次被用于哺育。",
+        "start_hatch_btn": "好的，开始哺育！",
+        "breeding_started_title": "哺育已开始！",
+        "breeding_started_text": "嘿，新鸭子正在哺育中！等待两分钟你就可以领取它了！",
+        "preview": "预览",
+        "breeding_in_progress": "哺育进行中...",
+        "breed": "已哺育"
+    },
+    "perch": {
+        "perch": "Perch",
+        "put_duck": "Put a duck in it to farm EGG",
+        "select_duck": "Select a Duck",
+        "select_duck_alt": "Empty perch with a color"
+    },
+    "duckpage": {
+        "send_btn": "发送{{duckName}}",
+        "lock_in_game": "Send to the Duck Wars",
+        "upgrade_mantle": "Upgrade mantle",
+        "send_text": "请注意，你将一种失去玩转NFT的方式",
+        "send_placeholder": "复制接收人'Waves地址",
+        "token_sent": "代币转账成功",
+        "place_a_bid": "出价",
+        "highest_bid": "最高出价",
+        "confirm_auction_cancel": "你确定要取消当前竞拍吗？取消之后你将不能接收任何出价！",
+        "confirm_auction_cancel_btn": "是的，取消竞拍！",
+        "auction": {
+            "started": "竞拍已成功开始！",
+            "currency_change_warning": "Please note that trading currency for ducks was changed to EGG!",
+            "canceled": "竞拍已取消！",
+            "bid_placed": "你已成功出价！",
+            "bought_instantly": "恭喜你成功购买该NFT！",
+            "canceled_auction": "你已成功取消竞拍！",
+            "canceled_bid": "你已取消出价！",
+            "accept_highest": "接收最高价",
+            "previous_auctions": "历史竞拍",
+            "current_auction": "当前竞拍",
+            "buyout_price": "出售价格",
+            "buy_now": "现在购买",
+            "no_bids_yet": "现在还没有出价...",
+            "fee_warning": "交易的{{ feeAmount }}%将作为费用被合约收取 ",
+            "bid_accepted": "你已成功接收出价！",
+            "initial_price_description": "可出价最小数值",
+            "buyout_price_description": "按照该价格出价的用户可以不经过你的许可直接购买该鸭子。",
+            "comment_label": "备注 (可选)",
+            "comment_description": "向你的潜在买家描述下该鸭子哪里与众不同吧！"
+        },
+        "no_bids": "无出价",
+        "farming": {
+            "removed_from_farming": "你已将该鸭子移出挖矿。",
+            "successfully_claimed_egg": "领取鸭蛋成功！"
+        },
+        "start_auction": "开始竞拍",
+        "loading_data": "正在从区块链网络下载数据，请耐心等待30秒左右。",
+        "rebirth": "重生"
+    },
+    "rebirth": {
+        "progress": "Rebirth in progress",
+        "gates": "Rebirth gates for a duck",
+        "started": "Rebirth started",
+        "finished": "Rebirth finished",
+        "claim_the_result": "Click on the button below to see rebirth result",
+        "claim_btn_text": "Claim",
+        "congratulations": "Congratulations!",
+        "sorry": "We are sorry...",
+        "sorry_text": "Your duck flew away and left you only its immense gratitude",
+        "congratulations_text": "Your duck was successfully reborn and you received the following – ",
+        "duckling": "Baby Duck (20% growth level)",
+        "phoenix": "Free Jackpot {{duckName}} Duck",
+        "incubator": "Free Genesis {{duckName}} Duck",
+        "perch": "Free {{color}} Perch",
+        "go_to_my_farm": "Go to my farm",
+        "close": "Close",
+        "loading": "Loading..."
+    },
+    "marketplace": {
+        "loading_data": "正在从区块链网络下载数据，请耐心等待30秒左右。",
+        "sort_by": "排序：",
+        "background_color": "背景色",
+        "select_all": "全选",
+        "unselect_all": "全不选",
+        "generations": "代际",
+        "artefactTypes": "Types",
+        "breeding": "哺育",
+        "can_breed": "可哺育",
+        "sterile": "绝育",
+        "duck_item": {
+            "sell_for": "Sell for",
+            "initial_price": "初始价格",
+            "initial_price_description": "设置一个竞拍最低初始价",
+            "buyout_price": "出售价格",
+            "ducks_with_same_genes": "具有相同基因型的鸭子",
+            "same_by_gene_and_color": "具有相同基因和颜色的鸭子",
+            "egg_production": "EGG产量 (月)",
+            "highest_bid": "最高出价",
+            "your_bid": "你的出价",
+            "place_bid": "出价",
+            "buy_now": "现在购买"
+        },
+        "background_colors": {
+            "yellow": "黄",
+            "blue": "蓝",
+            "red": "红",
+            "green": "绿",
+            "jackpot": "头奖"
+        },
+        "tab_names": {
+            "ducks": "Ducks",
+            "items": "Items",
+            "my_bids": "我的出价",
+            "all_offers": "所有出价"
+        },
+        "no_ducks_by_filters": "当前过滤选项中无可选鸭子",
+        "order_by": {
+            "rarity": "稀有度",
+            "highest_bid": "最高出价",
+            "buyout_price": "出售价格",
+            "initial_price": "初始价格",
+            "egg_production": "EGG产量",
+            "generation": "代际",
+            "color": "背景色",
+            "name": "名称",
+            "genes": "基因",
+            "hatch_date": "孵化数据"
+        },
+        "has_genes": {
+            "title": "基因属性",
+            "elon": "A (Elon)",
+            "satoshi": "B (Satoshi)",
+            "doge": "C (Doge)",
+            "bogdanoff": "D (Bogdanoff)",
+            "chad": "E (Chad)",
+            "harold": "F (Harold)",
+            "pepe": "G (Pepe)",
+            "el_risitas": "H (El Risitas)",
+            "druck": "I (Druck)",
+            "drama_queen": "K (Drama Queen)",
+            "o_sensei": "L (Ō Sensei)",
+            "puking_cat": "M (Cough Duck)"
+        },
+        "has_achievements": {
+            "title": "成就状态",
+            "yes": "Yes",
+            "no": "No"
+        },
+        "bids": "Bids",
+        "description": "这里你可以看到所有正在出售中的鸭子",
+        "trading_chat": "Traders chat in Telegram",
+        "trading_chat_link": "https://t.me/ducks_market?ref=wavesducks.com"
+    },
+    "settings": {
+        "address": "Wallet Address",
+        "language": "Language",
+        "other": "Other settings",
+        "btn": "Go to Waves Exchange"
+    },
+    "common": {
+        "breed_later": "Breed later",
+        "can_breed": "Can breed",
+        "sterile": "Sterile",
+        "cancel": "取消",
+        "close": "关闭",
+        "start": "开始",
+        "hide": "隐藏",
+        "send": "发送",
+        "loading": "加载中",
+        "show": "展示",
+        "are_you_sure": "你确定吗？",
+        "smth_went_wrong": "出现了些不懂的问题...",
+        "error_occurred": "错误提示: {{message}}",
+        "yes": "是",
+        "for": "给",
+        "or": "或",
+        "no": "否",
+        "discount": "{{ percent }}% off",
+        "transaction_fee": "交易费",
+        "generation_tooltip": "代际数: {{number}}",
+        "mantle_tooltip": "Mantle level {{lvl}}",
+        "choose_duck": "Choose the duck",
+        "rarity": {
+            "common": "普通",
+            "unique": "与众不同",
+            "very_rare": "极度稀有-整个Waves Duck农场里只有2只",
+            "rare": "稀有"
+        },
+        "address_copied": "Address copied to clipboard"
+    },
+    "mantle": {
+        "select_duck": "Select a Duck",
+        "free_mantle": "Free mantle for Duck Wars",
+        "upgrade": "Upgrade",
+        "mantle": "Mantle"
+    },
+    "sidebar": {
+        "welcome": "欢迎",
+        "nav": {
+            "portfolio": "资产组合",
+            "incubator": "孵化器",
+            "breeding": "哺育",
+            "marketplace": "市场",
+            "buy_egg": "Get EGG",
+            "guide": "Guide"
+        }
+    },
+    "achievement": {
+        "pioneer": "开拓者",
+        "lasttrain": "末班车",
+        "1000waves": "亿万富翁俱乐部",
+        "total100": "周年纪念鸭",
+        "color100": "彩色纪念日",
+        "multigen": "击掌鼓励！",
+        "destroyer": "稀有度杀手",
+        "onestep": "头奖一步之遥",
+        "guard": "DNA守护者",
+        "first": "史上第一只",
+        "genotype1": "初级配对",
+        "generation1": "代际开拓者",
+        "xmasrage": "Born on X-mas",
+        "grownup": "Raised from duckling",
+        "pioneer_description": "前50只创创世鸭之一",
+        "lasttrain_description": "最后10只创世鸭之一",
+        "1000waves_description": "零售价 1000 WAVES 以上或 100 EGG 以上",
+        "total100_description": "鸭帝国中的第100只，第200只等等",
+        "color100_description": "同背景色鸭中的第100只，第200只等等",
+        "multigen_description": "具有3-4-5-6-7-8基因鸭子中的头5只",
+        "destroyer_description": "当该鸭子的诞生降低了其他鸭子100%的稀有度时出现",
+        "onestep_description": "在头奖鸭之前或之后出现的第一只鸭子",
+        "guard_description": "没有将自己的任一基因遗传给鸭宝宝",
+        "first_description": "The first duck ever",
+        "genotype1_description": "具有该基因型的第一只鸭子",
+        "generation1_description": "具有同一代际的第一只鸭子",
+        "xmasrage_description": "Born between 24/12 12:00 and 25/12 23:59",
+        "grownup_description": "Duck raised from duckling"
+    },
+    "guide": {
+        "farming": "How to farm",
+        "duxplorer": "Ducks Explorer",
+        "breeding": "How to breed",
+        "incubator": "How to use incubator",
+        "marketplace": "How to buy / sell a duck",
+        "rebirth": "Rebirth guide",
+        "farming_link": "https://help.wavesducks.com/en/articles/5824780-farming-how-to-produce-eggs",
+        "guide_link": "https://help.wavesducks.com/en/articles/5876844-waves-ducks-overview",
+        "duxplorer_link": "https://duxplorer.com",
+        "breeding_link": "https://help.wavesducks.com/en/articles/5824786-breeding-how-to-create-a-unique-duck",
+        "incubator_link": "https://help.wavesducks.com/en/articles/5824783-incubator-how-to-hatch-a-duck",
+        "marketplace_link": "https://help.wavesducks.com/en/articles/5824830-marketplace-how-to-buy-or-sell-a-duck",
+        "rebirth_link": "https://help.wavesducks.com/en/articles/5824817-rebirth-what-to-do-with-the-duck-after-breeding",
+        "income_text": "How to get income",
+        "income_link": "https://help.wavesducks.com/en/articles/5824814-collective-farms-how-to-get-rewards-even-if-you-don-t-have-a-duck-yet",
+        "fight_text": "How to fight",
+        "fight_link": "https://help.wavesducks.com/en/articles/5901658-duck-wars-how-to-fight",
+        "grow_text": "How to raise a duckling",
+        "grow_link": "https://help.wavesducks.com/en/articles/5824725-duckling-how-to-grow-adult-duck-from-baby",
+        "yan_link": "https://wavesducks.notion.site/How-to-place-a-bid-c886cce7d5164c769d65c80ccd571815",
+        "place_bid": "https://wavesducks.notion.site/How-to-place-a-bid-c886cce7d5164c769d65c80ccd571815",
+        "login_to_game": "https://help.wavesducks.com/en/articles/5824810-account-how-to-log-in-to-the-game",
+        "about_ducks_link": "https://wavesducks.notion.site/Incubator-How-to-hatch-a-duck-39b64bb467c042da9c28048b803c5293",
+        "strong_duck_link": "https://www.notion.so/wavesducks/Breeding-How-to-create-a-unique-duck-5e4e817063364e1fbe35d56fe1db072c"
+    },
+    "collective_farms": {
+        "title": "Collective farms",
+        "description": "An additional strategy for those who do not want to dive deeply into the mechanics of the game. Invest in one of the collective farms, get it's tokens and receive dividends. ",
+        "farm_ceo_call_to_action": "Want to be a manager of a Collective Farm?",
+        "farm_ceo_call_to_action_link": "Pitch us!",
+        "telegram_btn": "Telegram",
+        "no_eggs_tip": "Do You Still Have No $EGG?",
+        "invest": "Invest",
+        "investor_details": "Investor details",
+        "yours_total": "Yours / Total",
+        "your_share_of_capital": "Your % of capital ($)",
+        "earned_egg": "You earned EGG",
+        "farm_parameters": "Farm parameters",
+        "capitalization": "Capitalization",
+        "egg_production_apy": "EGG Production (APY)",
+        "number_of_ducks": "Number of ducks",
+        "egg_balance": "EGG balance",
+        "collected_egg": "Collected EGG",
+        "threshold": "/ Threshold",
+        "participants": "Participants",
+        "fee": "Fee",
+        "socials": "Socials",
+        "waves_balance": "Waves balance",
+        "general_info": "General info",
+        "buy_egg_with_card": "Buy EGG with card",
+        "rounds": "Rounds",
+        "invest_modal_text": "Please enter amount of $EGG, minimum amount is 0.01. In an exchange you will get share tokens of the farm.",
+        "invest_modal_placeholder": "Please enter amount of $EGG, min. 0.01",
+        "invested_title": "Congratulations!",
+        "invested_text": "You just successfully invested in {{farmName}} and received {{amount}} share tokens!",
+        "invest_in": "Invest in {{farmName}}",
+        "tokens": "Collective farm share tokens"
+    },
+    "fight": {
+        "prize": "Prize",
+        "time_left": "Time Left",
+        "your_place": "Your Place",
+        "your_points": "Your Points",
+        "your_draws": "Your Draws",
+        "your_prize_pool_share": "Your Prize Pool Share",
+        "check_rules": "Rules",
+        "rules_title": "Check Rules",
+        "rules_text": "<ul>\n\t<li>In this version of the game, the combat system is tested and statistics are gathered for further improvements;</li>\n\t<li>Every 30 minutes, a new \"lap\" with its own prize pool is announced;</li>\n\t<li>Choose a Collective Farm you want to fight for;</li>\n\t<li>Win battles to get Share Tokens of the collective farm you chose. There’s no penalty for losing;</li>\n\t<li>You will automatically receive your tokens every 24 hours, after 13:00 UTC;</li>\n\t<li>Bring your opponent's health to 0 in order to win;</li>\n\t<li>In case of a tie, a player with an older jeduck serial number wins;</li>\n\t<li>The duckling you see on the screen is not an NFT, but only an illustration for the battle.\nIn each battle, a player chooses a Jeduck that serves as a mentor. Jeduck's set of genes defines the deck of skill cards available to the player.\n</li></ul>",
+        "leaderboard": "Leaderboard",
+        "play": "Play",
+        "play_in": "Play in {{in}}",
+        "go_back": "Go Back",
+        "matchmaking_title": "Looking for opponent",
+        "next_time": "Better luck next time",
+        "play_one_more": "Play one more",
+        "you_won": "You won",
+        "fight_prize": "Fight Prize",
+        "mantle_level": "Mantle level",
+        "matchmaking_time_left": "Approximate time left",
+        "opponent_found": "Your opponent is found!",
+        "sec": "sec",
+        "overall_stats": "Your Overall Stats",
+        "wins": "Wins",
+        "loses": "Loses",
+        "draws": "Draws",
+        "choose_moves": "Choose your moves",
+        "choose_move": "Choose move",
+        "choose_target_points": "Choose target points",
+        "choose_targets": "Choose targets",
+        "make_your_turn": "Make your turn",
+        "wait_opponent": "Wait for your opponent",
+        "result_title": "Round 1 results",
+        "attack_Furry": "Furry Attack",
+        "attack_Basic": "Basic Attack",
+        "attack_Alt": "Alt Attack",
+        "attack_log_Furry": "You get 2 attack points",
+        "attack_log_Basic": "You get 1 attack points",
+        "attack_log_Alt": "You get 1 attack points",
+        "target_Up": "Up",
+        "target_Mid": "Mid",
+        "target_Down": "Down",
+        "make_turn": "Make Turn",
+        "turn_made": "Wait for opponent",
+        "round_result": "Round {{id}} results",
+        "information": "Information",
+        "round": "Round",
+        "win": "Congratulations!!!\nYou won!",
+        "lose": "You’ve lost :(\nBetter luck next time",
+        "draw": "Draw :(",
+        "place": "Your Place",
+        "points": "Your Points",
+        "prize_pool": "Your Prize Pool Share",
+        "back_to_menu": "Back to menu",
+        "defense_points": "Defense points",
+        "attack_points": "Attack points",
+        "next_turn": "Next Turn",
+        "frozen_one": "Frozen for 1 Turn. Make Turn",
+        "frozen_multiple": "Frozen for 2 Turns. Make Turn",
+        "move_log_attack": "Gives {{val}} Attack Point",
+        "move_log_attack_damage": "{{val}} damage",
+        "move_log_heal": "Heal for {{val}} HP",
+        "move_log_self_damage": "Self damage for {{val}} HP",
+        "move_log_defence": "Gives ${action.count} Defense Point",
+        "move_log_heal_enemy": "Heal opponent for {{val}} HP",
+        "result_heal_try": "Tried to heal but HP was full",
+        "result_heal": "Healed for {{val}} HP",
+        "result_healed_try": "Opponent tried to heal you but HP was full",
+        "result_healed": "You healed by opponent for {{val}} HP",
+        "result_heal_enemy_try": "You tried to heal opponent but HP was full",
+        "result_heal_enemy": "Opponent healed for {{val}} HP",
+        "result_opponent_heal_try": "Opponent tried to heal but HP was full",
+        "result_opponent_heal": "Opponent healed for {{val}} HP",
+        "result_attack_try": "Tried to perform damage but your opponent defended",
+        "result_attack": "You performed damage {{val}}",
+        "result_attacked_try": "Opponent tried to perform damage but you defended",
+        "result_attacked": "Opponent performed damage {{val}}",
+        "result_attack_targets": "You tried to attack targets {{val}}",
+        "result_attack_targets_blocked": "but opponent blocked {{val}}",
+        "result_opponent_attack_targets": "Opponent tried to attack targets {{val}}",
+        "result_opponent_attack_targets_blocked": "but you blocked {{val}}",
+        "move_Attack_Move": "Attack",
+        "move_Average": "Average",
+        "move_Defense_Move": "Defense",
+        "move_Heal_Move": "Heal",
+        "move_Swirl": "Swirl",
+        "move_Double-Hit": "Double-Hit",
+        "move_Sniper": "Sniper",
+        "move_Balance_Stance": "Balance Stance",
+        "move_Hit_And_Run": "Hit And Run",
+        "move_Defender": "Defender",
+        "move_Berserk": "Berserk",
+        "move_Stone_Wall": "Stone Wall",
+        "move_Safe_Is_Priority": "Safe Is Priority",
+        "move_Perfect_Balance": "Perfect Balance",
+        "move_Fortress": "Fortress",
+        "move_Love": "Love",
+        "move_Mega_Heal": "Mega Heal",
+        "move_Sharp_Wall": "Sharp Wall",
+        "move_Pioneer": "Pioneer",
+        "move_Last_Train": "LastTrain",
+        "move_Billionaire_Boys_Club": "Billionaire Boys Club",
+        "move_Anniversary_Duck": "Anniversary Duck",
+        "move_Colored_Anniversary": "Colored Anniversary",
+        "move_High_five": "High five!",
+        "move_Rarity_Destroyer": "Rarity Destroyer",
+        "move_One_Step_From_Jackpot": "One Step From Jackpot",
+        "move_DNA_Guard": "DNA Guard",
+        "move_The_first_duck_ever": "The first duck",
+        "move_The_first_duck_its_genotype": "First type",
+        "move_The_first_duck_its_generation": "First Gen",
+        "move_Ultimate": "Ultimate",
+        "move_Grown_up": "Grown up",
+        "move_Xmas_rage": "Xmas rage",
+        "move_Xmas_hat": "Xmas hat",
+        "move_Nunchaku": "Nunchaku",
+        "move_Magic_Cape": "Pure Magic",
+        "move_Quacker_Hat": "Quack! Quacker Hat",
+        "move_Snowman": "Snowman",
+        "move_frozen": "❄️ This card is frozen by the snowman ❄️",
+        "move_Reflector": "Reflector",
+        "move_Lady_Power": "Lady Move",
+        "promo_fight_title": "Alpha test",
+        "promo_fight_text": "<p>Welcome to the Duck Wars alpha test. Get familiar with the game, try to climb to the top of the leaderboard.</p>\n\n<p>Soon, we will announce Clash of Farms contest with the prizes. Follow our twitter to not miss exact time of start: <a href=\"https://twitter.com/wavesducks\">@wavesducks</a></p>\n\n<p>Join our Discord to report feedback: <a href=\"https://discord.gg/QuEkYhbWKx\">https://discord.gg/QuEkYhbWKx</a></p>",
+        "promo_fight_caption": "Every win gives 1 point",
+        "whitelist_title": "Closed alpha testing in progress",
+        "whitelist_text": "<p>Duck Wars are coming, and this launch will ensure a free entry to the Waves Ducks game for new players and help them to start building a duck empire even faster!</p>\n\n<p>Anyway, we need to ensure that the new game mechanics will run smoothly, and we invite all interested hunters to join its alpha testing.</p>\n\n<p>To participate in Clash of Farms tournament with prizes you can choose any team at <a href=\"https://collective.wavesducks.com\">https://collective.wavesducks.com</a><br />\nJust join Telegram group of Collective Farm you liked and ask manager, how to join their team!</p>",
+        "you": "You",
+        "matchmaking_not_available_title": "Game is paused",
+        "matchmaking_not_available_text": "Game is not available for a few minutes",
+        "wait_for_opponent_sign": "Wait for opponent sign",
+        "sign_required": "You have to sign game data to continue.",
+        "sign_time_left": "Time left",
+        "online": "Players in fights now",
+        "tournament": "Tournament",
+        "tournament_time_left_until_lap": "Until next lap",
+        "tooltip_tokens_earned": "Earned farm share tokens are automatically sent to participants once a day",
+        "tooltip_until_next_lap": "The battle system is built around laps. Every 6 hours a new lap is announced with its own prize pool",
+        "tooltip_current_fight_prize": "You get rewarded for wining with token of the farm you choose. Reward is decreasing after each battle but is restored when the next lap begins",
+        "tournament_time_left": "Time left until next lap",
+        "tournament_total_prize": "Total Prize",
+        "tournament_round_prize": "Current fight prize",
+        "choose_farm_title": "Choose Collective Farm",
+        "choose_farm_text": "To fight for your collective farm and earn  its tokens",
+        "choose_farm_button": "Choose",
+        "choose_farms_text": "The selected collective farm is fixed until the end of the lap. One lap lasts 6 hours and during this time you can earn an unlimited number of tokens, but not exceeding the number of total remaining tokens of the chosen farm.",
+        "players_count": "Number of players",
+        "claim": "Claim",
+        "wait_for_moves": "Wait for players moves",
+        "moves_skipped": "Players skipped their moves",
+        "opponent": "Opponent",
+        "next_round": "Next round",
+        "total_earned": "Total Earned Amount",
+        "your_wins": "Your Wins",
+        "tournament_text": "Clash Of Farms event will start soon!<br>Join our Discord to report feedback: <a target=\"_blank\" href=\"https://discord.gg/QuEkYhbWKx\">discord.gg/QuEkYhbWKx</a>",
+        "tournament_caption": "Prepare for Battle! You can practice before the event starts.",
+        "farms_ranking": "Farms Ranking",
+        "new_round_coming_title": "Wait for next round",
+        "new_round_coming_text": "Rewards of previous round are calculating, new round starts in few minutes",
+        "leaderboard_farm_title": "Collective Farms Ranking",
+        "leaderboard_farms_text": "",
+        "tokens_earned": "Tokens Earned",
+        "farm": "Farm",
+        "rarity": "Rarity",
+        "my_ducks": "My Ducks",
+        "total_tokens_earned": "Total tokens earned",
+        "total_matches": "Matches played",
+        "earned_this_match": "Earned this match",
+        "earned_total": "Earned total",
+        "total_wins_lap": "Total wins this lap",
+        "total_earned_lap": "Total earned this lap",
+        "tournament_tab_Farm": "Collective Farm",
+        "tournament_tab_Ducks": "My Ducks",
+        "ducks_tab_CurrentRound": "Current Round",
+        "ducks_tab_Statistics": "Statistics",
+        "ducks_tab_Overall": "All rounds",
+        "choose_duck_fighter": "Choose your Jeduck",
+        "choose_duck_tab_All": "All Ducks",
+        "choose_duck_tab_Available": "Collective farm",
+        "choose_duck_tab_My": "My Ducks",
+        "no_ducks": "There is no ducks",
+        "matches": "Matches",
+        "earned": "Earned",
+        "overall": "Overall",
+        "my_ducks_empty": "You can send your ducks to Duck Wars from your farm",
+        "ducks_count": "Ducks count",
+        "auto_farm_select": "Automatically join to this collective farm in the next lap",
+        "locked_in_fight": "Locked in fight",
+        "choose_duck_fighter_text": "You see a list of ducks available for you to fight. Each duck can only be in one battle at a time. Press the refresh button if all the ducks are busy, also, you can choose another collective farm in the next lap, with more Jeducks and fewer players.",
+        "community": "Chat"
+    },
+    "swap": {
+        "maintenance_in_progress_alert": "Maintenance is underway due to the EGG token swap. All functionality is unavailable with the exception of marketplace and breeding.",
+        "heading_1": "EGG Swap",
+        "text_1": "We launch a new EGG token, replacing the old one in all of the ecosystem’s products.",
+        "subheading_2": "If you have EGGs, it is the time for you to swap them",
+        "text_2": "Otherwise, you cannot continue using Waves Ducks.",
+        "subheading_3": "Why are we doing this?",
+        "text_3": "To enable partial EGG purchase with minimized investments.",
+        "text_4": "To reduce provider and trader risks for liquidity on Swop.fi, and increase the payout frequency of collective farm rewards. In addition, EGG will be used for transaction fees.",
+        "text_5": "To allow for EGG migration to other protocols like Ethereum, Matic (Polygon) and Binance Smart Chain, as well as trading pairs on DEXes.",
+        "text_6": "Learn more in ",
+        "link_text": "this article.",
+        "subheading_4": "Transaction Fee",
+        "text_7": "The fee will be 0.005 Waves.",
+        "login_btn_text": "Log in to Swap",
+        "swap_btn_text": "Swap {{eggBalance}} EGG",
+        "no_egg_btn_text": "You have no EGG to swap"
+    },
+    "artefacts": {
+        "upgrade_level": "Upgrade mantle level",
+        "mantle_upgraded": "Mantle level upgraded",
+        "landing": {
+            "intro_desc": "Get limited quantity artefacts for maximized returns",
+            "how_it_works": "There are a total of 300 loot boxes available for purchase, each coming with 1 of 10 artefacts inside. The artefacts possess significant profit-boosting powers and being of limited supply, increase in value over time. All artefacts can be sold to other players.",
+            "how_it_works2": "There are a total of 600 loot boxes available for purchase, each coming with 1 of 6 artefacts inside for 3 $EGG. The artefacts possess significant profit-boosting powers and being of limited supply, increase in value over time. All artefacts can be sold to other players.",
+            "items_left": "LOOT BOXES LEFT",
+            "faq_1_title": "What is an NFT?",
+            "faq_1_text": "An NFT is a unique digital asset stored on the blockchain",
+            "faq_2_title": "But what does that mean?",
+            "faq_2_text": "Well, it means that a digital file - whether that’s a song, piece of artwork, a trading card or anything else - can be kept on the blockchain as a one-of-a-kind collectable item. NFTs can’t be faked, copied or deleted",
+            "faq_3_title": "What is Waves Duck?",
+            "faq_3_text": "Waves Ducks is a play-to-earn game featuring collectable NFTs. Ducks are unique tokens (NFTs) with digital images of celebrities and memes. Each duck has its own genotype, which determines its rarity. The higher the rarity, the more valuable the duck is and the more EGGs it will produce",
+            "faq_4_title": "What are Loot Boxes?",
+            "faq_4_text": "Loot boxes are limited items offering you a chance to get powerful artefacts essentially increasing your gains by enhancing the productivity of your ducks or by manipulating their genes for a higher rarity.",
+            "faq_5_title": "What are $EGG Tokens?",
+            "faq_5_text": "$EGG Tokens are in-game currencies that could be converted into any other cryptocurrency or cash, details here",
+            "faq_6_title": "What is Waves?",
+            "faq_6_text": "Waves is a community-based stack of decentralized open-source technologies to build scalable, user-friendly apps",
+            "timeline": {
+                "1_title": "Nov 23",
+                "1_text": "Buy a box",
+                "2_title": "Nov 24",
+                "2_text": "Open a box",
+                "3_title": "Nov 25",
+                "3_text": "Trade items",
+                "4_title": "Nov 26",
+                "4_text": "Use items"
+            }
+        },
+        "new_year": {
+            "timeline": {
+                "1_title": "Dec 15",
+                "1_text": "Buy a box",
+                "2_title": "Dec 17",
+                "2_text": "Open a box",
+                "3_title": "Dec 17",
+                "3_text": "Trade items",
+                "4_title": "Dec 25",
+                "4_text": "Use items"
+            },
+            "items": {
+                "mistletoe_title": "Mistletoe",
+                "mistletoe_description": "Gives 10% discount for perches of all colors",
+                "hat_title": "Hat",
+                "hat_description": "Adds new unique gene to your duck and can make it 100% rarity. Gives a special card in the Duck Wars",
+                "scarf_title": "Scarf",
+                "scarf_description": "+69% to a farming power of one duck",
+                "sweater_title": "Sweater",
+                "sweater_description": "Put on a duck on farming and it will be able to farm and take part in the Duck Wars simultaneously",
+                "sock_title": "Sock",
+                "sock_description": "Allows to make a pause in duckling feeding for a week every month without any penalties",
+                "christmas-tree_title": "Christmas tree",
+                "christmas-tree_description": "+3% to the productivity of all ducks on the farm (up to 100), rounded to upper integer"
+            }
+        },
+        "items": {
+            "mirror_title": "Splitting Mirror",
+            "mirror_description": "Create an exact copy of any duck older than the genesis generation. It gets a new number and refreshed achievements",
+            "unique-duck_title": "Custom Jackpot Duck",
+            "unique-duck_description": "Decide on the appearance of this duck and provide reference to our artists. This NFT will have a rarity of 100% and is considered a jackpot duck",
+            "extinct-gene_title": "Lost Duck Gene",
+            "extinct-gene_description": "When breeding, add a random gene of a genesis duck that can no longer be hatched",
+            "vaccine_title": "Breeding Vaccine",
+            "vaccine_description": "Allows you to manually select which parent's gene will be selected for a given trait when breeding",
+            "mega-duck-house_title": "Mega Duck House",
+            "mega-duck-house_description": "Provides room for up to 10 ducks to be perched, increasing their productivity by 15%",
+            "duck-house_title": "Duck House",
+            "duck-house_description": "Select up to 4 ducks from your farm to increase their productivity by 30%",
+            "pond_title": "Lake",
+            "pond_description": "+2% to the productivity of all ducks on the farm (up to 200), rounded to upper integer",
+            "hat_title": "Quacker Hat",
+            "hat_description": "Cosmetic artefact. Give your duck that unique 18 eggs of steel vibe.",
+            "pompadour_title": "Pompadour",
+            "pompadour_description": "Grants 100% rarity to a duck. This hairstyle can make anyone special.",
+            "cape_title": "Magic Cape",
+            "cape_description": "Cosmetic artifact. Not all ducks wear capes. The one wearing it does so purely for the cool looks.",
+            "custom_title": "Custom Jackpot Duck",
+            "custom_description": "Decide on the appearance of this duck and provide reference to our artists. This NFT will have a rarity of 100% and is considered a jackpot duck",
+            "lost_title": "Lost Duck Gene",
+            "lost_description": "When breeding, add a random gene of a genesis duck that can no longer be hatched",
+            "breeding_title": "Breeding Vaccine",
+            "breeding_description": "Allows you to manually select which parent's gene will be selected for a given trait when breeding",
+            "mega_title": "Mega Duck House",
+            "mega_description": "Provides room for up to 10 ducks to be perched, increasing their productivity by 15%",
+            "house_title": "Duck House",
+            "house_description": "Select up to 4 ducks from your farm to increase their productivity by 30%",
+            "lake_title": "Lake",
+            "lake_description": "+2% to the productivity of all ducks on the farm (up to 200), rounded to upper integer",
+            "on_head_title": "Splitting Mirror",
+            "on_head_description": "Create an exact copy of any duck older than the genesis generation. It gets a new number and refreshed achievements.",
+            "cloak_title": "Splitting Mirror",
+            "cloak_description": "Create an exact copy of any duck older than the genesis generation. It gets a new number and refreshed achievements."
+        },
+        "types": {
+            "art_lake": {
+                "title": "Lake",
+                "description": "+2% to the productivity of all ducks on the farm. Can be toggled on or off."
+            },
+            "art_house": {
+                "title": "Duck House",
+                "description": "This artefact allows you to boost the productivity of 4 selected ducks by 30%"
+            },
+            "art_bighouse": {
+                "title": "Mega Duck House",
+                "description": "This artefact not only will boost the productivity of 10 ducks by 15% but will also serve as 10 free perches."
+            },
+            "art_fixgene": {
+                "title": "Breeding Vaccine",
+                "description": "Allows you to manually select which parent's gene will be selected for a given trait when breeding. Single-use."
+            },
+            "art_freegene": {
+                "title": "Lost Duck Gene",
+                "description": "When breeding, add a random gene of a genesis duck that can no longer be hatched. Single-use."
+            },
+            "art_mirror": {
+                "title": "Splitting Mirror",
+                "description": "Single-use\n\nCreate an exact copy of any duck older than the Genesis generation. It gets a new number, refreshed achievements and drops the initial rarity. Cannot be used on Genesis ducks or Jackpots."
+            },
+            "art_customduck": {
+                "title": "Custom Jackpot Duck",
+                "description": "We will design a duck according to your portrait or other provided references. Your custom duck will have a status of jackpot and a 100% rarity."
+            },
+            "art_pomp": {
+                "title": "Pompadour",
+                "description": "Single-use\n\nReplaces a hair gene of a chosen duck and can give it up to 100% rarity. The duck gets a new number and refreshed achievements. Can be used only on sterile ducks. Cannot be used on Genesis ducks or Jackpots."
+            },
+            "art_cape": {
+                "title": "Magic Cape",
+                "description": "Can be worn by a duck. Looks enchanted but has no magic powers."
+            },
+            "art_hat": {
+                "title": "Quacker Hat",
+                "description": "Can be worn by a duck. Driver’s life is a harsh one but at least you’ve got a fancy duck."
+            },
+            "art_xmistl": {
+                "title": "Mistletoe",
+                "description": "Reusable\n\nGives 10% discount on perches of all colors."
+            },
+            "art_xhat": {
+                "title": "X-mas Hat",
+                "description": "Single-use\n\nAdds a new unique gene to your duck and can give it a rarity up to 100%. Gives a special card in Duck Wars. The duck also gets a new number and refreshed achievements. Can be used only on sterile ducks. Cannot be used on Genesis ducks or Jackpots."
+            },
+            "art_xscarf": {
+                "title": "X-mas Scarf",
+                "description": "+69% to a farming power of one duck"
+            },
+            "art_xsweater": {
+                "title": "X-mas Sweater",
+                "description": "Put on a duck on farming and it will be able to farm and take part in the Duck Wars simultaneously"
+            },
+            "art_xsock": {
+                "title": "X-mas Sock",
+                "description": "Earned duckling feed limit is increased by 200%. Can be toggled on or off."
+            },
+            "art_xtree": {
+                "title": "X-mas Tree",
+                "description": "+3% to the productivity of all ducks on the farm. Can be toggled on or off."
+            },
+            "art_feed10": {
+                "title": "Feed limit +10",
+                "description": "Adds +10 to your feed limit"
+            }
+        }
+    },
+    "vmodals": {
+        "buy_eggs": {
+            "log": {
+                "title": "Payment log",
+                "time": "Time",
+                "price": "Price",
+                "currency": "Currency",
+                "status": "Status"
+            },
+            "step": {
+                "one": {
+                    "title": "Choose a cryptocurrency",
+                    "sub_title_cryptocurrencies": "Available cryptocurrencies",
+                    "btn": {
+                        "continue": "Continue",
+                        "buy_with_card": "Or buy with card"
+                    },
+                    "approximate_amount": "Approximate amount",
+                    "show_log": "Show log"
+                },
+                "two": {
+                    "title": "Enter the amount",
+                    "sub_title_amount": "Amount (min: {{min}}, max: {{max}})",
+                    "btn": {
+                        "confirm": "Confirm"
+                    }
+                },
+                "three": {
+                    "title": "Transfer {{price}} {{currency}} to this address",
+                    "sub_title_address_for_transaction": "Address for transaction",
+                    "alert_time": "Please keep in mind that the transfer of funds can take up to half an hour",
+                    "btn": {
+                        "transferred": "Transferred"
+                    },
+                    "show_log": "Show log"
+                },
+                "four": {
+                    "title": "Your funds have been credited to your account",
+                    "alert_ready": "Congratulations, your funds have been credited to your account. Now you can exchange them for eggs.",
+                    "btn": {
+                        "swop": "Swop"
+                    }
+                },
+                "status_successful": {
+                    "title": "Transaction was successful",
+                    "alert_ok": "$EGGs have been sent to your account",
+                    "alert_get_egg": "You can now exchange your funds for $EGGs",
+                    "sub_title_can_exchange": "Now you can exchange your funds to $EGGs",
+                    "sub_title_amount": "Amount",
+                    "alert_you_will_get_reason": "Amount of $EGG you will get is approximate for some reason",
+                    "btn": {
+                        "confirm": "Confirm"
+                    }
+                },
+                "status_unsuccessful": {
+                    "title": "Transaction failed",
+                    "alert_error": "An error occured, please try again later.",
+                    "btn": {
+                        "confirm": "Confirm"
+                    }
+                },
+                "exchange_was_successful": {
+                    "title": "Exchange was successful",
+                    "sub_title_funds_were_successfully": "Your funds were successfully exchanged for $EGGs",
+                    "sub_title_spend": "You spend",
+                    "sub_title_date": "Date",
+                    "sub_title_you_received": "$EGGs you received",
+                    "btn": {
+                        "transaction_list": "Transaction list"
+                    },
+                    "alert_funds_were_successfully": "Funds were successfully exchanged"
+                },
+                "loading": {
+                    "title": "We are waiting for the transfer",
+                    "confirmation": "Manual confirmation"
+                }
+            }
+        }
+    },
+    "super_rare": {
+        "sold": "Sold",
+        "pokras": {
+            "banner_title": "pokras lampas",
+            "banner_subtitle_1": "NEW MASTERPIECE IN THE DUCK METAVERSE",
+            "banner_subtitle_2": "FROM AN ACCLAIMED CONTEMPORARY ARTIST",
+            "banner_description_1": "Yan’s lightning-fast combos converted into lightning-fast EGG farming!",
+            "banner_description_2_1": "— One of a kind",
+            "banner_description_2_2": "— Top $EGG farming speed",
+            "banner_description_2_3": "— Non-breedable",
+            "countdown": "Auction ends in:",
+            "duck_name": " \"Luck & Wisdom\" by Pokras",
+            "highest_bid": "Highest bid",
+            "bids": "Bids",
+            "invite_friends": "Invite your friends",
+            "place_bid_button": "Place a bid",
+            "buyout_button": "Buyout for 10000 waves",
+            "steps_question": "How to buy the unique Super Rare Pokras Lampas Duck?",
+            "steps_step_1": "step 1",
+            "steps_step_1_title": "Create Waves Ducks account",
+            "steps_step_1_text": "Waves Ducks is a game on the Waves blockchain. So, you need a Waves wallet to get started.",
+            "steps_step_1_details": "Details here",
+            "steps_step_2": "step 2",
+            "steps_step_2_title": "Place a bid",
+            "steps_step_2_text": "You could place a bid in BTC, ETH, USDT or WAVES tokens.",
+            "steps_step_3": "step 3",
+            "steps_step_3_title": "Claim NFT",
+            "steps_step_3_text": " The winning bid will receive the Pokras Lampas Duck directly in their Waves wallet",
+            "quote_title": "Wave Ducks have done a really great job!",
+            "quote_text": "The creativity of today's economy often brings different domains together, and blockchain-based gaming projects are among the most promising and exciting to explore and collaborate with.\n\nI'm happy to become a part of the Waves Ducks ecosystem and create my first in-game character, the LUCK & WISDOM duck, which hides two opposites encrypted in the writings. \n\nApart from bringing $EGG tokens at top speed to its owner, this unique NFT will also be a notable representation of calligraphy in the new digital age. \n\nAs for the balance between luck and wisdom, everyone should decide for themselves - in word as well as in deed.",
+            "quote_author_name": "Pokras Lampas",
+            "quote_author_occupation": "CONTEMPORARY ARTIST",
+            "faq_1_title": "1. What is an NFT?",
+            "faq_1_text": "An NFT is a unique digital asset stored on the blockchain",
+            "faq_2_title": "2. But what does that mean?",
+            "faq_2_text": "Well, it means that a digital file - whether that’s a song, piece of artwork, a trading card or anything else - can be kept on the blockchain as a one-of-a-kind collectable item. NFTs can’t be faked, copied or deleted",
+            "faq_3_title": "3. What is Waves Duck?",
+            "faq_3_text": "Waves Ducks is a play-to-earn game featuring collectable NFTs. Ducks are unique tokens (NFTs) with digital images of celebrities and memes. Each duck has its own genotype, which determines its rarity. The higher the rarity, the more valuable the duck is and the more EGGs it will produce",
+            "faq_4_title": "4. What are $EGG Tokens?",
+            "faq_4_text": "$EGG Tokens are in-game currencies which could be converted into any other cryptocurrency or cash, details here",
+            "faq_5_title": "5. What is Waves?",
+            "faq_5_text": "Waves is a community-based stack of decentralized open-source technologies to build scalable, user-friendly apps",
+            "join_society": "JOIN OUR COMMUNITY HERE",
+            "disclaimer_title": "Disclaimer",
+            "disclaimer_text": "All exchanges, wallets and DEXs listed on this page are not official endorsements, and are provided for informational purposes only."
+        },
+        "yan": {
+            "banner_title": "Petr Yan",
+            "banner_subtitle_1": "UFC CHAMPION",
+            "banner_subtitle_2": "ENTERS THE DUCK ARENA",
+            "banner_description_1": "Yan’s lightning-fast combos converted into lightning-fast EGG farming!",
+            "banner_description_2_1": "— One of a kind",
+            "banner_description_2_2": "— Top $EGG farming speed",
+            "banner_description_2_3": "— Non-breedable",
+            "countdown": "Auction ends in:",
+            "duck_name": "Petr Yan",
+            "highest_bid": "Highest bid",
+            "bids": "Bids",
+            "invite_friends": "Invite your friends",
+            "place_bid_button": "Place a bid",
+            "buyout_button": "Buyout for 10000 waves",
+            "steps_question": "How to buy the unique Super Rare Petr Yan Duck?",
+            "steps_step_1": "step 1",
+            "steps_step_1_title": "Create Waves Ducks account",
+            "steps_step_1_text": "Waves Ducks is a game on the Waves blockchain. So, you need a Waves wallet to get started.",
+            "steps_step_1_details": "Details here",
+            "steps_step_2": "step 2",
+            "steps_step_2_title": "Place a bid",
+            "steps_step_2_text": "You could place a bid in BTC, ETH, USDT or WAVES tokens.",
+            "steps_step_3": "step 3",
+            "steps_step_3_title": "Claim NFT",
+            "steps_step_3_text": " The winning bid will receive the Petr Yan Duck directly in their Waves wallet",
+            "quote_title": "",
+            "quote_text": "MMA is the fastest growing sport in the world, which has been noted by a number of major players in the crypto business, using it as a marketing tool.\n\nMy character will be auctioned off on the day I reclaim the UFC belt in Abu Dhabi, October 30. My NFT for the game must fall into the hands of a true Fighter and a natural Leader who shares my Winning principle - NO MERCY.\n\nI am also excited to have the Waves team supporting me in Abu Dhabi at UFC 267 - I won't let my fans down and get what's mine back!",
+            "quote_author_name": "Petr Yan",
+            "quote_author_occupation": "MMA FIGHTER",
+            "faq_1_title": "1. What is an NFT?",
+            "faq_1_text": "An NFT is a unique digital asset stored on the blockchain",
+            "faq_2_title": "2. But what does that mean?",
+            "faq_2_text": "Well, it means that a digital file - whether that’s a song, piece of artwork, a trading card or anything else - can be kept on the blockchain as a one-of-a-kind collectible item. NFTs can’t be faked, copied or deleted.",
+            "faq_3_title": "3. What is Waves Duck?",
+            "faq_3_text": "Waves Ducks is a play-to-earn game featuring collectable NFTs. Ducks are unique tokens (NFTs) with digital images of celebrities and memes. Each duck has its own genotype, which determines its rarity. The higher the rarity, the more valuable the duck is and the more EGGs it will produce",
+            "faq_4_title": "4. What are $EGG Tokens?",
+            "faq_4_text": "$EGG Tokens are in-game currencies which could be converted into any other cryptocurrency or cash, details here",
+            "faq_5_title": "5. What is Waves?",
+            "faq_5_text": "Waves is a community-based stack of decentralized open-source technologies to build scalable, user-friendly apps",
+            "join_society": "Join our community",
+            "disclaimer_title": "Disclaimer",
+            "disclaimer_text": "All exchanges, wallets and DEXs listed on this page are not official endorsements, and are provided for informational purposes only."
+        }
+    },
+    "ducklings": {
+        "feed": "Feed {{ducklingName}}",
+        "create_free": "Hatch a duckling",
+        "feed_success": "You just successfully fed your duckling!",
+        "turn_into_duck_started": "The process of turning duckling into duck started! See the progress in incubator.",
+        "turned_into_duck": "The duckling is successfully grown into a duck!",
+        "create_free_description": "Free duckling will get a name when you feed it"
+    },
+    "lootbox": {
+        "purchased": "You successfully purchased a lootbox!",
+        "opening": "Opening...",
+        "you_got": "You got {{ v }}",
+        "open_link": "Open your farm to see all boxes"
+    },
+    "artefact": {
+        "on_sale": "On sale",
+        "is_active": "Activated",
+        "old_sc": "Staked on old SC",
+        "more": "More",
+        "closed_loot_box": "Closed loot box",
+        "use": "Use",
+        "go_to_breeding": "To breeding",
+        "cooldown": "Cooldown (~{{ cooldown }} min)",
+        "activate": "Activate",
+        "deactivate": "Deactivate",
+        "fee_warning": "{{ feeAmount }}% of a deal will be taken as a fee by the smart contract"
+    },
+    "landing_main": {
+        "global": {
+            "RARITY": "RARITY",
+            "round": "round"
+        },
+        "wars": {
+            "content": {
+                "title": {
+                    "bold": "Duck Wars",
+                    "txt": "Clash in tactical battles for power and resources"
+                },
+                "cell1": {
+                    "title": "1. Start for free",
+                    "txt": "Sign up to get a starting duckling and send them to the front lines right away"
+                },
+                "cell2": {
+                    "title": "2. Fight",
+                    "txt": "Join guilds and bring them victories in PVP battles for share token rewards"
+                },
+                "cell3": {
+                    "title": "3. Grow",
+                    "txt": "Play consistently to feed and grow your duckling into a valuable NFT that will generate income"
+                },
+                "cell4": {
+                    "r1": "296к",
+                    "r2": "Average monthly",
+                    "r3": "active players"
+                }
+            }
+        },
+        "breed": {
+            "content": {
+                "title": {
+                    "bold": "Breeding",
+                    "txt": "Start your own breeding business"
+                },
+                "cell1": {
+                    "title": "1. Collect",
+                    "txt": "Grow or hatch NFT ducks to expand your collection and earning opportunities. Mix and match ducks’ genes through breeding and capitalize on their rarity"
+                },
+                "cell2": {
+                    "title": "2. Stake",
+                    "txt": "Unlike most NFTs, ducks are capable of yielding EGG tokens that can be withdrawn or used in-game. Stake your available ducks to start earning passively"
+                },
+                "cell3": {
+                    "title": "3. Upgrade",
+                    "txt": "Spend EGGs to outfit your farm and ducks with a range of gadgets and gear, which will further improve your token earnings"
+                },
+                "cell4": {
+                    "r1": "0.4",
+                    "r2": "$250",
+                    "r3": "Average EGG",
+                    "r4": "production",
+                    "r5": "from",
+                    "r6": "one duck per",
+                    "r7": "month"
+                }
+            }
+        },
+        "farms": {
+            "content": {
+                "title": {
+                    "bold": "Collective farms",
+                    "txt": "Discover diverse communities of farmers driven by common goals"
+                },
+                "cell1": {
+                    "title": "1. Join",
+                    "txt": "Invest in the one of the collective farms and get share tokens"
+                },
+                "cell2": {
+                    "title": "2. Profit",
+                    "txt": "Collect your EGG dividends depending on the amount of share tokens"
+                },
+                "cell3": {
+                    "title": "3. Create your guild",
+                    "txt": "Unite fighters under your banner and rule the battlefield"
+                },
+                "cell4": {
+                    "r1": "4337",
+                    "r2": "$2.7M",
+                    "r3": "Total EGGs",
+                    "r4": "invested in",
+                    "r5": "farms"
+                }
+            }
+        },
+        "metaverse": {
+            "title": {
+                "r1": "Enter the",
+                "r2": "Metaverse"
+            },
+            "desc": "Waves Ducks creates an interconnected-world social experience with its own economy and cross-game benefits. Easily design and build all sorts of party games for everyone to enjoy"
+        },
+        "economy": {
+            "title": "Player-owned economy",
+            "marketplace": "Marketplace",
+            "desc": "All characters, items, resources, and achievements in Waves Ducks are represented by non-fungible tokens, known as NFTs. That's why you truly own your digital assets. As a player, you can freely buy and sell ducks and artefacts on marketplace."
+        },
+        "in_game": {
+            "title": "In-game numbers",
+            "c1": "The most\nexpensive duck",
+            "c2": "Monthly sales\nvolume",
+            "c3": "EGG to\nUSD rate",
+            "c4": "Total collective\nfarms investors",
+            "c5": "PVP fights\nmonthly",
+            "c6": "Total number\nof players"
+        },
+        "community": {
+            "title": "Community",
+            "desc": "Gamers, community builders, streamers, guilds and more, can be rewarded for contributing to the success of the Waves Ducks gaming and entertainment universe. Show your love, be active to earn more $EGG. Let’s grow together!",
+            "learn": "Learn more",
+            "cards": {
+                "mantles": {
+                    "name": "Heroes of Might and Mantles",
+                    "link": "https://t.me/wavesducksrounds/284"
+                },
+                "duckskuid": {
+                    "name": "Duckskuid Tournament\n",
+                    "link": "https://t.me/wavesducksrounds/282"
+                },
+                "creation": {
+                    "name": "Collective Farm: Promotion via Creation",
+                    "link": "https://t.me/wavesducksrounds/214"
+                },
+                "galore": {
+                    "name": "Collective Farms: Giveaway Galore\n",
+                    "link": "https://t.me/wavesducksrounds/155"
+                },
+                "moon": {
+                    "name": "Ducks to the moon\n",
+                    "link": "https://t.me/wavesducksrounds/118"
+                },
+                "perch": {
+                    "name": "Perch Round\n",
+                    "link": "https://t.me/wavesducksrounds/70"
+                },
+                "quacklympic": {
+                    "name": "Quacklympic\nGames",
+                    "link": "https://t.me/wavesducksrounds/87"
+                },
+                "crack": {
+                    "name": "Quack Crack\n",
+                    "link": "https://t.me/wavesducksrounds/27"
+                }
+            }
+        },
+        "updates": {
+            "title": "Last updates"
+        },
+        "socials": {
+            "tel_chat": {
+                "title": "Telegram Chat",
+                "desc": "Direct line with developers"
+            },
+            "tel_channel": {
+                "title": "Telegram Channel",
+                "desc": "Rounds Details"
+            },
+            "medium": {
+                "title": "Medium",
+                "desc": "Latest Updates"
+            },
+            "twitter": {
+                "title": "Twitter",
+                "desc": "Announcements"
+            },
+            "guide": "Guide",
+            "powered": "Powered by Waves Technology",
+            "privacy_policy": "Privacy policy",
+            "terms_of_use": "Terms of use"
+        }
+    },
+    "duckling_page": {
+        "notification": "Do not forget to feed your duckling on a daily basis!",
+        "laps_ago": "laps ago",
+        "feed": "Feed",
+        "infant": "Infant",
+        "baby": "Baby",
+        "kid": "Kid",
+        "teen": "Teen",
+        "adult": "Adult",
+        "probability_title": "Genesis Duck Probability",
+        "fight": "Go Fight!",
+        "buy_feed": "Feed",
+        "pay_in": "Pay in",
+        "amount": "Amount",
+        "grow_up": "Grow up",
+        "grow_up_to": "Grow up to",
+        "turn_into_duck": "Turn duckling into a Duck",
+        "turn_into_duck_text": "The duckling will be turned in one of genesis ducks. Process will take about 2 minutes. Fee is 0.005 WAVES.",
+        "blocks": {
+            "free_duckling": {
+                "title": "Free Duckling",
+                "text": "Free duckling which can be used in duck wars and will become NFT after first feed"
+            },
+            "feeding_rules": {
+                "title": "Feeding Rules",
+                "steps": {
+                    "0": "You need to feed your duckling to raise them into an adult genesis duck.",
+                    "1": "You can buy feed with EGGs up to a certain limit.",
+                    "2": "The available feed is limited by the EGG or Share Tokens amount equivalent to what’s been earned by fighting in the last 48 hours.",
+                    "3": "After you start raising your duckling, you will need to feed it every 48 hours. Otherwise, it will be losing 0.1% of growth every 24 hours."
+                },
+                "guide": "Full Guide"
+            },
+            "current_level": {
+                "title": "Current level"
+            },
+            "feed_limit": {
+                "title": "Feed Limit",
+                "action": "Increase"
+            }
+        },
+        "errors": {
+            "should_be_positive": "Invalid amount of EGG, it should be positive",
+            "max": "Invalid amount of EGG, to feed for more than {{maxToFeed}} please earn in the Play To earn section",
+            "no_eggs": "You don't have enough EGG to feed, your current balance is {{eggBalance}}",
+            "invalid_number": "Invalid number, do not feed your duckling more than for 100%, it's very unhealthy"
+        },
+        "feed_modal": {
+            "never_feed": "Was never fed and not growing",
+            "fed_last_time": "Fed last time",
+            "text": "A duckling which was fed once should be fed every 4 laps, otherwise it will lose 1% every 4 laps.",
+            "remember": "Remember!",
+            "your_earned_p1": "The number of your earned in",
+            "your_earned_p2": "",
+            "play_to_earn_link_text": "Play To Earn",
+            "egg_balance": "Your EGG balance:",
+            "max_to_feed": "Max EGG to feed:",
+            "current_lvl": "Current level:",
+            "new_lvl": "New level:"
+        }
+    },
+    "spencer": {
+        "game": "Waves Ducks is a game on the Waves blockchain. So, you need a Waves wallet to get started. ",
+        "create_account": "Create Waves Ducks account",
+        "details": "Details here",
+        "tokens": "You could place a bid in BTC, ETH, USDT or WAVES tokens. ",
+        "bid": "Place a bid",
+        "claim_nft": "Claim NFT",
+        "wallet": "The winning bid will receive the {{name}} Duck directly in their Waves wallet ",
+        "step_1": "Step 1",
+        "step_2": "Step 2",
+        "step_3": "Step 3"
+    }
+}

@@ -1,0 +1,99 @@
+$color_bg: #19212e
+$color_selected: #0055fe
+$color_label: #8c9096
+$padding: 60px
+
+body
+  font-family: "Roboto", Helvetica
+  background: $color_bg
+  padding: 0 0 0 0
+  margin: 0
+  font-weight: 700
+  overflow: hidden
+  color: white
+  .header
+    display: flex
+    justify-content: space-between
+    padding-bottom: $padding
+
+    &__left
+      padding: $padding 0 0 $padding
+      font-size: 70px
+      color: white
+      font-style: normal
+    &__right
+      background: white
+      border-bottom-left-radius: 70px
+      padding: 50px 70px
+      text-align: right
+      color: black
+      &__top
+        color: $color_selected
+        font-size: 70px
+      &__bottom
+        font-size: 50px
+        font-weight: 400
+  .content
+    padding: $padding / 3 $padding 0 $padding
+    display: flex
+    justify-content: space-between
+    &__left
+      button
+        display: block
+        color: white
+        font-size: 40px
+        border: 0
+        padding: 20px 0px
+        text-align: center
+        width: 342px
+        border-radius: 50px
+        margin-bottom: $padding / 3
+      .content-group
+        &__label
+          margin-top: $padding
+          font-size: 36px
+          color: $color_label
+        &__content
+          font-size: 80px
+          color: white
+          display: flex
+          align-items: center
+          img
+            height: 90px
+            margin-left: 10px
+    &__center
+      position: relative
+      img
+        max-width: 100%
+        height: 100%
+      &__duck
+        position: absolute
+        height: auto
+        top: -60%
+        left: -45%
+        right: 0
+        margin: auto
+        display: block
+        max-width: 100%
+        min-width: 190%
+        min-height: 190%
+    &__right
+      .content-group
+        &__label
+          margin-top: $padding / 2
+          font-size: 36px
+          color: $color_label
+          margin-bottom: $padding
+        &__content
+          font-size: 26px
+          color: white
+          display: flex
+          align-items: center
+          margin-bottom: 20px
+          img
+            max-height: 108px
+            width: 108px
+
+
+
+

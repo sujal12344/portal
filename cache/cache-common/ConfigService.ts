@@ -1,0 +1,65 @@
+import fs from 'fs';
+import path from 'path';
+
+interface IConfig {
+    EGG_ASSET_ID: string;
+    INCUBATOR_DAPP_ADDRESS: string;
+    AUCTION_DAPP_ADDRESS: string;
+    BREEDER_DAPP_ADDRESS: string;
+    FARMING_DAPP_ADDRESS: string;
+    REFERRAL_DAPP_ADDRESS: string;
+    REBIRTH_DAPP_ADDRESS: string;
+    BABY_DUCKS_DAPP_ADDRESS: string;
+    RENT_DAPP_ADDRESS: string;
+    NODE_URL: string;
+}
+
+export enum PresetConfigsEnum {
+    'development' = 'development',
+    'production' = 'production',
+    'local-production' = 'local-production',
+}
+
+export class ConfigService {
+    filePath: string;
+    config!: IConfig;
+
+    constructor(env: PresetConfigsEnum, filePath: string = './config.json') {
+        this.filePath = path.resolve(__dirname, filePath);
+        console.log(`Reading configuration for ${env} at ${this.filePath}`);
+        const fileContent = JSON.parse(fs.readFileSync(this.filePath, { encoding: 'utf8' }));
+        this.config = fileContent[env];
+        console.log(this.config);
+    }
+
+    getValue(key: string): string {
+        return this.config[key];
+    }
+
+    getPossibleSuffixValues() {
+        return [
+            'lockedNFT',
+            'withdrawnAmount',
+            'asset',
+            'referal',
+            'initTx',
+            'amount',
+            'bid',
+            'fh',
+            'status',
+            'recordPrice',
+            'perchesAvailable',
+        ];
+    }
+}
+
+let env =
+    process.env.NODE_ENV === PresetConfigsEnum.development || process.env.LOAD_CONFIG === PresetConfigsEnum.development
+        ? PresetConfigsEnum.development
+        : PresetConfigsEnum.production;
+
+if (process.env.LOAD_CONFIG && PresetConfigsEnum[process.env.LOAD_CONFIG]) {
+    env = process.env.LOAD_CONFIG as PresetConfigsEnum;
+}
+console.log(`Starting with env ${env.toUpperCase()}`, process.env.NODE_ENV, process.env.LOAD_CONFIG);
+export const configService = new ConfigService(env);

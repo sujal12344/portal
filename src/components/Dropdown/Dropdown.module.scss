@@ -1,0 +1,82 @@
+@import 'src/styles/mixins';
+
+.dropdown {
+    position: relative;
+}
+
+.button {
+    @include transitions(opacity);
+    display: flex;
+    align-items: center;
+    height: 22px;
+
+    &:hover {
+        opacity: 0.5;
+    }
+}
+
+.icoArrowDown {
+    @include transitions(transform);
+    color: $color-muted;
+    margin-left: 5px;
+
+    .open & {
+        @include rotate(180);
+    }
+}
+
+.options {
+    @include radius(10);
+    animation: scale 0.2s ease-in-out forwards;
+    background-color: $color-dark-2;
+    overflow: hidden;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 100%;
+    padding: 15px 10px;
+    margin-top: 10px;
+    z-index: 1;
+    display: none;
+
+    &.rightSide {
+        left: auto;
+        right: 0;
+    }
+
+    .open & {
+        display: block;
+    }
+}
+
+.option {
+    @include transitions(background-color);
+    @include radius(8);
+    text-align: left;
+    width: 100%;
+    line-height: 22px;
+    padding: 5px 10px;
+
+    &:not(:disabled):hover {
+        background-color: #3377ff;
+    }
+
+    &:disabled {
+        cursor: default;
+        opacity: 0.7;
+    }
+}
+
+@keyframes scale {
+    0% {
+        transform: scale(0);
+    }
+
+    80% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}

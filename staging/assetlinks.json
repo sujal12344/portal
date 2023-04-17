@@ -1,0 +1,12 @@
+[
+    {
+        "relation": ["delegate_permission/common.handle_all_urls"],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.wavesducks.hunt",
+            "sha256_cert_fingerprints": [
+                "2F:A8:49:39:D9:2D:8F:6F:F2:B6:56:3A:E8:6F:CE:BA:3B:63:8B:64:4A:A9:64:4D:36:1A:73:29:03:DC:08:1F"
+            ]
+        }
+    }
+]

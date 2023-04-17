@@ -1,0 +1,24 @@
+@import 'src/styles/mixins';
+
+.container {
+    margin-bottom: 50px;
+}
+
+.title {
+    margin-bottom: 20px;
+}
+
+.btn {
+    margin-top: 10px;
+}
+
+.openOnMobile {
+    display: flex;
+    align-items: center;
+    margin-top: 30px;
+    padding: 0 70px;
+}
+
+.openOnMobileText {
+    margin-left: 20px;
+}

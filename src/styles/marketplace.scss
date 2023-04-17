@@ -1,0 +1,273 @@
+@import 'bootstrap/mixins';
+
+.duck-page.night-theme.marketplace {
+    display: block;
+}
+
+.marketplace-block {
+    display: flex;
+    flex-wrap: wrap;
+
+    .filters {
+        &__sort-by {
+            padding-bottom: 36px;
+            font-size: 16px;
+            line-height: 24px;
+            letter-spacing: -0.4px;
+            color: #aaaeb4;
+        }
+
+        &__select-group {
+            border-bottom: 1px solid #353b47;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+
+            &-header {
+                font-size: 18px;
+                line-height: 28px;
+                letter-spacing: -0.4px;
+                color: #ffffff;
+                margin-bottom: 12px;
+                font-weight: bold;
+            }
+
+            &-action-none,
+            &-action-all {
+                cursor: pointer;
+                font-size: 14px;
+                line-height: 20px;
+                font-weight: bold;
+                color: #aaaeb4;
+            }
+
+            &-action-separator {
+                padding-left: 8px;
+                padding-right: 8px;
+                color: #aaaeb4;
+            }
+        }
+    }
+
+    .tabs-block__tabs {
+        margin-bottom: 36px;
+    }
+
+    .duck-item {
+        width: 100%;
+        padding-bottom: 40px;
+        margin-bottom: 40px;
+        border-bottom: 1px solid #353b47;
+        display: flex;
+
+        @include media-breakpoint-down(md) {
+            flex-flow: column;
+        }
+
+        .price-card__button.buyout {
+            display: block;
+            text-align: center;
+            padding-top: 8px;
+            padding-bottom: 8px;
+            line-height: 16px;
+            cursor: pointer;
+
+            @include media-breakpoint-down(md) {
+                br {
+                    display: none;
+                }
+                padding: 12px 24px;
+                line-height: 1.5 !important;
+            }
+        }
+
+        .buyout-price {
+            font-size: 12px;
+            line-height: 12px;
+            @include media-breakpoint-down(md) {
+                font-size: unset;
+                line-height: unset;
+            }
+        }
+
+        &__separator {
+            margin-left: 8px;
+            margin-right: 8px;
+        }
+
+        &__details {
+            flex-grow: 1;
+        }
+
+        &__image {
+            position: relative;
+            @include media-breakpoint-down(md) {
+                padding-right: 24px;
+            }
+        }
+
+        &__image img {
+            @include media-breakpoint-down(md) {
+                text-align: center;
+                margin-bottom: 20px;
+                margin-left: 12px;
+                margin-right: 12px;
+            }
+        }
+
+        &__image > img {
+            background-color: rgb(173, 216, 230);
+            width: 256px;
+            height: 256px;
+            border-radius: 12px;
+            min-width: 256px;
+            @include media-breakpoint-down(md) {
+                width: 100%;
+                padding-right: 12px;
+            }
+        }
+
+        &__body {
+            display: flex;
+            margin-left: 24px;
+            flex-grow: 1;
+
+            @include media-breakpoint-down(md) {
+                flex-flow: column;
+                margin-left: 12px;
+                margin-right: 12px;
+            }
+
+            &-title {
+                font-size: 24px;
+                line-height: 32px;
+                //letter-spacing: -0.8px;
+                font-weight: bold;
+                color: #ffffff;
+            }
+
+            &-subtitle {
+                font-size: 14px;
+                line-height: 20px;
+                letter-spacing: -0.2px;
+                color: #aaaeb4;
+                display: flex;
+            }
+
+            &-details {
+                font-style: normal;
+                font-weight: normal;
+                font-size: 16px;
+                line-height: 24px;
+                margin-top: 12px;
+            }
+
+            &-detail-item {
+                color: #aaaeb4;
+            }
+
+            &-description {
+                max-height: 60px;
+                overflow: hidden;
+                height: 60px;
+                padding-right: 24px;
+            }
+        }
+
+        &__actions {
+            min-width: 200px;
+
+            .price-card__button {
+                margin-bottom: 8px;
+            }
+        }
+
+        &__place-bid-btn {
+            height: 48px;
+            background: #0055ff;
+            border-radius: 12px;
+        }
+
+        &__actions-price {
+            margin-bottom: 16px;
+        }
+
+        &__actions-title {
+            font-size: 14px;
+            line-height: 20px;
+            letter-spacing: -0.2px;
+            color: #aaaeb4;
+        }
+
+        &__actions-price {
+            font-weight: bold;
+            font-size: 18px;
+            line-height: 28px;
+        }
+    }
+
+    .dropdown {
+        display: inline;
+    }
+
+    button.btn.btn-secondary {
+        background-color: transparent;
+        color: #fff;
+        border: none;
+    }
+
+    .dropdown-menu.show {
+        background-color: #2b323f;
+        border: 1px solid #353b47;
+        border-radius: 10px;
+    }
+
+    button.dropdown-item {
+        color: #fff;
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item:focus {
+        background-color: #353b47;
+        color: #fff;
+    }
+
+    .btn-secondary:not(:disabled):not(.disabled):active,
+    .btn-secondary:not(:disabled):not(.disabled).active,
+    .show > .btn-secondary.dropdown-toggle {
+        background: none;
+        color: #fff;
+    }
+}
+
+.duck-item .duck-tags {
+    position: relative !important;
+    height: 0;
+    top: 12px !important;
+    left: 12px !important;
+
+    @include media-breakpoint-down(md) {
+        left: 18px !important;
+    }
+}
+
+.duck-item .duck-achievements {
+    position: absolute !important;
+    top: 204px !important;
+    left: 12px !important;
+}
+
+.duck-achievement-img {
+    width: 60px;
+}
+
+.duck-item .duck-card-number {
+    top: 4px;
+    left: 0;
+    font-size: 18px;
+    right: auto;
+    //color: black;
+
+    @include media-breakpoint-down(md) {
+        left: 8px;
+    }
+}

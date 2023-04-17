@@ -1,0 +1,47 @@
+@import 'src/styles/colors'
+@import 'src/styles/mixins'
+
+.root
+    overflow: hidden
+    position: relative
+    border: 1px solid #353B47
+    background: #1A202D
+.cover
+    background: no-repeat center/cover
+.title
+    display: flex
+    color: #fff
+    font-weight: bold
+    align-items: center
+    p
+        overflow: hidden
+        text-overflow: ellipsis
+        white-space: nowrap
+    a
+        margin-left: auto
+        //text-decoration: underline
+.actionRow
+    border-top: 1px solid #353B47
+.action
+    width: 100%
+
+@include mediaRapture('desktop')
+    .root
+        border-radius: pxvh(24)
+        margin-right: pxvh(40)
+        margin-bottom: pxvh(40)
+        &:last-child
+            margin-right: 0
+    .cover
+        width: pxvh(346)
+        height: pxvh(210)
+    .title
+        padding: pxvh(20) pxvh(24) 0
+        p
+            font-size: pxvh(24)
+            line-height: pxvh(32)
+            max-width: pxvh(230)
+    .info
+        padding: pxvh(16) pxvh(24) pxvh(24)
+    .actionRow
+        padding: pxvh(24)

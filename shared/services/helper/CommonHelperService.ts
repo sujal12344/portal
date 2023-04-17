@@ -1,0 +1,276 @@
+import type { HttpClient, IAsset, ILastBlockHeader, ContractData, AssetDetails } from '../../types';
+import { headersJson, possibleGenes } from '../../constants';
+import CacheMap from '../../structures/CacheMap';
+import { isAddress } from '../../domain/guards';
+import { getAddress } from '../../domain/constants';
+import { chunkUpBy, urlString, int, withCache } from '../../utils';
+
+const SWOP_PROMO_ADDRESS = getAddress('SWOP_PROMO');
+
+abstract class CommonHelperService {
+    abstract http: HttpClient;
+    abstract API_URL: string;
+    abstract BACKEND_URL: string;
+    abstract NODE_URL: string;
+
+    private nftsCache = new CacheMap<addressId, Promise<AssetDetails[]>>({ ttl: 10_000 });
+
+    fetchBatchesSequentially = async <T, R>(list: T[], query: (batch: T) => Promise<R>): Promise<R[]> => {
+        const batches = chunkUpBy(6, list);
+        const result: R[] = [];
+
+        for (const batch of batches) {
+            const batchResult = await Promise.all(batch.map(query));
+
+            result.push(...batchResult);
+        }
+
+        return result;
+    };
+
+    /**
+     * Returns strings stripped of html
+     * @param {string} input - text with html
+     * @return string
+     */
+    plainText = (input: string): string => {
+        const REGEX = /(<([^>]+)>)/gi;
+        return input.replace(REGEX, '');
+    };
+
+    /**
+     * Returns a promise with the correct url
+     * @param {string} url
+     * @param {boolean} tryNode
+     * @return Promise<{ data: any }>
+     */
+    fetchData = async <D = any>(url: string, tryNode = true): Promise<{ data: D }> => {
+        if (!tryNode) {
+            return this.http.get(`${this.NODE_URL}/${url}`, headersJson);
+        }
+        try {
+            return await this.http.get(`${this.BACKEND_URL}/${url}`, headersJson);
+        } catch (e) {
+            return this.http.get(`${this.NODE_URL}/${url}`, headersJson);
+        }
+    };
+
+    fetchAllContractData = async <D extends ContractData = ContractData>(
+        address: addressId,
+        { avoidCache = false }: { avoidCache?: boolean } = { avoidCache: false },
+    ) => {
+        const serviceUrl = avoidCache ? this.NODE_URL : this.BACKEND_URL;
+
+        try {
+            const { data } = await this.http.get<D[]>(
+                urlString(`${serviceUrl}/addresses/data/${address}`),
+                headersJson,
+            );
+
+            return data;
+        } catch (e) {}
+
+        return [];
+    };
+
+    fetchContractDataByKeys = async <D extends ContractData = ContractData>(
+        address: addressId,
+        keys: string | string[],
+        options?: { avoidCache?: boolean; sequentially?: boolean },
+    ): Promise<D[]> => {
+        const { avoidCache = false, sequentially = false } = options ?? { avoidCache: false, sequentially: false };
+        const serviceUrl = avoidCache ? this.NODE_URL : this.BACKEND_URL;
+        const DUMB_KEY = '__dumb';
+        const omitDumb = <T extends { key: string }>(list: T[]): T[] => list.filter(({ key }) => key !== DUMB_KEY);
+
+        const queries: string[] = [];
+        let query = ``;
+
+        for (const key of keys) {
+            query += query ? `&key=${key}` : `key=${DUMB_KEY}&key=${key}`;
+            if (query.length >= 1800) {
+                queries.push(query);
+                query = '';
+            }
+        }
+        if (query) {
+            queries.push(query);
+        }
+
+        if (sequentially) {
+            const responses: D[] = [];
+
+            for (query of queries) {
+                const { data } = await this.http.get<D[]>(
+                    `${serviceUrl}/addresses/data/${address}?${query}`,
+                    headersJson,
+                );
+                responses.push(...omitDumb(data));
+            }
+
+            return responses;
+        }
+
+        const responses = await Promise.all(
+            queries.map((queryString) =>
+                this.http.get<D[]>(`${serviceUrl}/addresses/data/${address}?${queryString}`, headersJson),
+            ),
+        );
+
+        return responses
+            .flat(1)
+            .map(({ data }) => omitDumb(data))
+            .flat(1);
+    };
+
+    fetchContractDataByMatch = async <D extends ContractData = ContractData>(
+        address: addressId,
+        matchString: string,
+        { avoidCache = false }: { avoidCache?: boolean } = { avoidCache: false },
+    ): Promise<D[]> => {
+        const serviceUrl = avoidCache ? this.NODE_URL : this.BACKEND_URL;
+
+        try {
+            const { data } = await this.http.get<D[]>(
+                urlString(`${serviceUrl}/addresses/data/${address}`, { matches: matchString }),
+                headersJson,
+            );
+
+            return data;
+        } catch (e) {}
+
+        return [];
+    };
+
+    /**
+     * Returns the block number of the current state of the blockchain.
+     * @return Promise<ILastBlockHeader>
+     */
+    getBlockchainLastBlockHeader = async (): Promise<ILastBlockHeader> => {
+        const { data: lastBlock } = await this.http.get(`${this.NODE_URL}/blocks/headers/last`);
+        return lastBlock;
+    };
+
+    /**
+     * @deprecated {@link http://nodes.wavesnodes.com/api-docs/index.html#/assets/getAssetDistributionOld Deprecated}
+     *
+     * TODO: Найти альтернативу
+     */
+    getNftOwner = async (nftId: nftId): Promise<addressId> => {
+        const { data: tokenHolders } = await this.http.get(`${this.NODE_URL}/assets/${nftId}/distribution`);
+        const assetHolder = Object.keys(tokenHolders);
+        return assetHolder[0];
+    };
+
+    getSwopPromoDetails = async (address: string): Promise<{ claimed: boolean; type: string }> => {
+        const { data: swopPromoKeys } = await this.http.get(
+            urlString(`${this.NODE_URL}/addresses/data/${SWOP_PROMO_ADDRESS}`, {
+                key: [`reward_${address}_claimed`, `reward_${address}_type`],
+            }),
+        );
+
+        return swopPromoKeys.reduce((acc, kv) => {
+            const _key = kv.key.split('_')[2];
+            // eslint-disable-next-line no-param-reassign
+            acc[_key] = kv.value;
+            return acc;
+        }, {});
+    };
+
+    numberFormatter = (num: number, digits = 0) => {
+        const lookup = [
+            { value: 1, symbol: '' },
+            { value: 1e3, symbol: 'k' },
+            { value: 1e6, symbol: 'M' },
+            { value: 1e9, symbol: 'G' },
+            { value: 1e12, symbol: 'T' },
+            { value: 1e15, symbol: 'P' },
+            { value: 1e18, symbol: 'E' },
+        ];
+        const rx = /\.0+$|(\.[0-9]*[1-9])0+$/;
+        const item = lookup
+            .slice()
+            .reverse()
+            .find((item) => num >= item.value);
+        return item ? (num / item.value).toFixed(digits).replace(rx, '$1') + item.symbol : '0';
+    };
+
+    /**
+     * Returns the genotype pattern
+     * @param {string} name
+     * @return {string}
+     */
+    getGenotypePattern = (name: string): string => {
+        const [, genotype, generationColor] = name.split('-');
+        const generation = !generationColor ? 'N' : generationColor[0];
+        const uniqueGenes = new Set(possibleGenes);
+        return `${[...uniqueGenes]
+            .map((type) => {
+                const matchResult = genotype.match(new RegExp(`${type}`, 'igm'));
+                const occurrences = matchResult ? matchResult.length : 0;
+                if (occurrences > 0) {
+                    return `${occurrences}${type}`;
+                }
+                return '';
+            })
+            .join('')}–${generation}`;
+    };
+
+    batchEntries = (data: any[], chunkSize: number): any[] => {
+        const batches: any[] = [];
+        let i;
+        let j;
+        for (i = 0, j = data.length; i < j; i += chunkSize) {
+            const chunk = data.slice(i, i + chunkSize);
+            batches.push(chunk);
+        }
+        return batches;
+    };
+
+    assetIdAsFloat = (assetId: string): number => {
+        let i = 0;
+        let hash = 0;
+        if (!assetId) return 0;
+        while (i < assetId.length) hash = (hash << 5) + hash + assetId.charCodeAt(i++);
+
+        return Math.abs(((hash * 10) % 0x7fffffff) / 0x7fffffff);
+    };
+
+    // 3P44yqcpfhPF2iC1nptm2ZJCTaN7VYhz9og
+    /**
+     * Returns nft from user at address
+     * @param {string} address
+     * @return Promise<IAsset[]>
+     */
+    getNftsOnAddress = async (address: addressId): Promise<AssetDetails[]> => {
+        if (!isAddress(address)) {
+            return [];
+        }
+
+        return this.nftsCache.getOr(address, async () => {
+            let allNfts: AssetDetails[] = [];
+            let nfts: AssetDetails[] = [];
+            let after: null | string = null;
+            do {
+                let url = urlString(`${this.NODE_URL}/assets/nft/${address}/limit/1000`, {
+                    after: after || null,
+                });
+                nfts = (await this.http.get<AssetDetails[]>(url)).data;
+                if (nfts.length === 1000) {
+                    after = nfts[nfts.length - 1].assetId;
+                }
+                allNfts = allNfts.concat(nfts);
+            } while (nfts.length === 1000);
+
+            return allNfts;
+        });
+    };
+
+    getBlockchainHeight = withCache(async (): Promise<blocksHeight> => {
+        const { data: blockchainHeight } = await this.fetchData<{ height: number }>(`blocks/height`);
+
+        return int(blockchainHeight.height);
+    }, 20_000);
+}
+
+export default CommonHelperService;

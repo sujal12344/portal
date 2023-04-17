@@ -1,0 +1,56 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding-top: 100px;
+}
+
+.calendar {
+    margin-bottom: 20px;
+}
+
+.calendar::-webkit-calendar-picker-indicator {
+    display: initial;
+}
+
+.topBar {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    flex-flow: wrap;
+}
+
+.submitButton {
+    max-width: 200px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.payButton {
+    max-width: 200px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.topBarContainer {
+    width: 100%;
+    max-width: calc(100vw - 100px);
+}
+
+.dataInfo {
+    justify-content: space-between;
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.blockedUsersCount {
+    color: var(--color-pink);
+}
+
+.status {
+    text-transform: uppercase;
+    color: var(--color-white);
+    font-size: larger;
+}

@@ -1,0 +1,57 @@
+import type { RecordByEnv } from '../types';
+import { EGG_DECIMALS, WAVES_DECIMALS } from './common';
+
+export type Assets = {
+    EGG: string;
+    OLD_EGG: string;
+    SPICE: string;
+    BTC: string;
+    ETH: string;
+    USDT: string;
+    XTN: string;
+    WAVES: string;
+};
+
+export const ASSET: RecordByEnv<Assets> = {
+    DEVELOPMENT: {
+        OLD_EGG: '53bLXGQhnMxAoiWnza2SJQRp7hNQZVHnyrRziLmwdVjb',
+        EGG: 'ByDNZ4FQnD27uMmPqmqMNBiK86oEBoL2w3Us2z8cz1wF',
+        SPICE: 'HSHP7YmvCX9vtKYfoTfcEd9hr8bnFm1PzoBrQRNy8q1q',
+        BTC: '8LQW8f7P5d5PZM7GtZEBgaqRPGSzS3DfPuiXrURJ4AJS',
+        ETH: '474jTeYx2r2Va35794tCScAXWJG9hU2HcgxzMowaZUnu',
+        USDT: '34N9YcEETLWn93qYQ64EsP1x89tSruJU44RrEMSXXEPJ',
+        XTN: 'DG2xFkPdDwKUoBkzGAhQtLpSGzfXLiCYPEzeKH2Ad24p',
+        WAVES: 'WAVES',
+    },
+    PRODUCTION: {
+        OLD_EGG: 'JCGDtrVy64cCJ1wCKfCaiNQMnyYwii71TbE5QeAHfxgF',
+        EGG: 'C1iWsKGqLwjHUndiQ7iXpdmPum9PeCDFfyXBdJJosDRS',
+        SPICE: '6jsmMsMfpJWqxSGyxrkTvH5zZyaQd2P6VEY9fBz2T8FB',
+        BTC: '8LQW8f7P5d5PZM7GtZEBgaqRPGSzS3DfPuiXrURJ4AJS',
+        ETH: '474jTeYx2r2Va35794tCScAXWJG9hU2HcgxzMowaZUnu',
+        USDT: '34N9YcEETLWn93qYQ64EsP1x89tSruJU44RrEMSXXEPJ',
+        XTN: 'DG2xFkPdDwKUoBkzGAhQtLpSGzfXLiCYPEzeKH2Ad24p',
+        WAVES: 'WAVES',
+    },
+    TEST: {
+        OLD_EGG: '53bLXGQhnMxAoiWnza2SJQRp7hNQZVHnyrRziLmwdVjb',
+        EGG: 'ByDNZ4FQnD27uMmPqmqMNBiK86oEBoL2w3Us2z8cz1wF',
+        SPICE: 'HSHP7YmvCX9vtKYfoTfcEd9hr8bnFm1PzoBrQRNy8q1q',
+        BTC: '8LQW8f7P5d5PZM7GtZEBgaqRPGSzS3DfPuiXrURJ4AJS',
+        ETH: '474jTeYx2r2Va35794tCScAXWJG9hU2HcgxzMowaZUnu',
+        USDT: '34N9YcEETLWn93qYQ64EsP1x89tSruJU44RrEMSXXEPJ',
+        XTN: 'DG2xFkPdDwKUoBkzGAhQtLpSGzfXLiCYPEzeKH2Ad24p',
+        WAVES: 'WAVES',
+    },
+};
+
+export const DECIMAL: Record<keyof Assets, integer> = {
+    EGG: EGG_DECIMALS,
+    WAVES: WAVES_DECIMALS,
+    SPICE: 1e8 as integer,
+    BTC: 1e8 as integer,
+    ETH: 1e8 as integer,
+    OLD_EGG: 1e2 as integer,
+    USDT: 1e6 as integer,
+    XTN: 1e6 as integer,
+};

@@ -1,0 +1,24 @@
+@import '/src/styles/mixins';
+
+.header {
+    padding: 125px 20px 20px;
+    text-align: center;
+}
+
+.link {
+    display: block;
+    margin-top: 20px;
+    font-size: $s-font-size;
+}
+
+.tabs {
+    margin: 54px auto 0;
+}
+
+.tabsList {
+    justify-content: center;
+}
+
+.tab {
+    color: $color-white;
+}

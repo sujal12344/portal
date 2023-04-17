@@ -1,0 +1,6 @@
+<svg width="65" height="65" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="32.5" cy="32.5" r="30.5" stroke="#CE6F86" stroke-width="4"/>
+    <path fill-rule="evenodd" clip-rule="evenodd"
+          d="M4 32.5C4 16.768 16.768 4 32.5 4S61 16.768 61 32.5 48.232 61 32.5 61 4 48.232 4 32.5ZM24 17h3.778v31H24V17Zm17 0h-3.778v31H41V17Z"
+          fill="#fff"/>
+</svg>

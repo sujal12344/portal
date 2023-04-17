@@ -1,0 +1,72 @@
+@import '/src/styles/mixins';
+
+.title {
+    padding: 20px 0 14px;
+    line-height: 1;
+}
+
+.titleContainer,
+.container {
+    padding: 0;
+}
+
+.titleContainer {
+    border: 0;
+}
+
+.overlay {
+    background: linear-gradient(to bottom, #141414, #272643 220px);
+}
+
+.block {
+    padding: 25px 20px;
+
+    & + & {
+        border-top: 1px solid transparentize($color-white, 0.9);
+    }
+
+    &.noHorizontalPadding {
+        padding: 25px 0;
+    }
+}
+
+.item {
+    & + & {
+        margin-top: 22px;
+    }
+}
+
+.link {
+    color: $color-white;
+    line-height: 1;
+
+    &:hover {
+        color: var(--color-yellow);
+    }
+}
+
+.noDucks {
+    @include radius(20);
+    padding: 24px;
+    background-color: $color-genotype;
+    text-align: center;
+    line-height: 22px;
+}
+
+.button {
+    margin-top: 20px;
+    font-size: $m-font-size;
+    background: $color-violet;
+}
+
+.cards {
+    padding: 0 20px;
+}
+
+.duck {
+    width: 320px;
+
+    & + & {
+        margin-left: 10px;
+    }
+}

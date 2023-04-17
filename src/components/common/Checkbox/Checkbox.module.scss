@@ -1,0 +1,59 @@
+@import 'src/styles/mixins';
+
+.checkbox {
+    display: block;
+    margin: 0;
+}
+
+.input {
+    @include visuallyHidden();
+
+    &:checked + .text::before {
+        background: var(--color-yellow);
+        border-color: var(--color-yellow);
+    }
+
+    &:checked + .text::after {
+        transform: translateY(-1px) rotate(-45deg) scale(1);
+    }
+}
+
+.text {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding-left: 24px;
+    line-height: 20px;
+    cursor: pointer;
+    color: inherit;
+    user-select: none;
+    margin: 0;
+
+    &::before {
+        @include square(16);
+        @include radius(4);
+        @include transitions(background border-color);
+        content: '';
+        position: absolute;
+        left: 0;
+        display: block;
+        border: 1px solid var(--color-yellow);
+    }
+
+    &::after {
+        @include transitions(transform);
+        transform: scale(0);
+        position: absolute;
+        left: 3px;
+        content: '';
+        display: block;
+        border: solid var(--color-dark);
+        border-width: 0 0 2px 2px;
+        width: 10px;
+        height: 6px;
+    }
+
+    .input:disabled + & {
+        @include disabled();
+    }
+}

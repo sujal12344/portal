@@ -1,0 +1,218 @@
+@import 'src/styles/mixins';
+
+.button {
+    @include radius(50);
+    @include transitions(color opacity background-color);
+    font-size: var(--font-size);
+    color: var(--color-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.4px;
+    white-space: nowrap;
+    padding: 0 15px;
+
+    &:not(:disabled):hover {
+        color: var(--color-white);
+        opacity: 0.8;
+        text-decoration: none;
+    }
+
+    &:disabled {
+        @include disabled();
+    }
+
+    &.withoutRadius {
+        border-radius: 0;
+    }
+}
+
+.color-default {
+    background-color: var(--color-blue);
+}
+
+.color-black {
+    background-color: var(--color-dark);
+
+    &:hover {
+        opacity: 1;
+        background-color: var(--color-blue);
+
+        &:disabled {
+            opacity: 0.4;
+            background-color: var(--color-dark);
+        }
+    }
+}
+
+.color-darkGray {
+    background-color: var(--color-dark-gray);
+
+    &:hover {
+        opacity: 1;
+        background-color: var(--color-blue);
+
+        &:disabled {
+            opacity: 0.4;
+            background-color: var(--color-dark-gray);
+        }
+    }
+}
+
+.color-yellow {
+    background-color: var(--color-yellow);
+    color: var(--color-dark);
+}
+
+.color-yellowReverse {
+    background-color: var(--color-dark);
+    color: var(--color-yellow);
+
+    &:not(:disabled):hover {
+        color: var(--color-yellow);
+    }
+}
+
+.color-white {
+    background-color: var(--color-white);
+    color: var(--color-dark);
+}
+
+.color-rose {
+    background-color: var(--color-purple-rose);
+    color: var(--color-dark);
+}
+
+.color-genotype {
+    background-color: var(--color-genotype);
+    color: var(--color-dark);
+}
+
+.color-green {
+    background-color: var(--color-light-green);
+}
+
+.color-pink {
+    background-color: var(--color-pink);
+}
+
+.color-pink,
+.color-cyan,
+.color-secondary,
+.color-yellow,
+.color-green,
+.color-white,
+.color-genotype {
+    &:not(:disabled):hover {
+        color: var(--color-dark);
+    }
+}
+
+.size-small {
+    height: 40px;
+}
+
+.size-medium {
+    height: 60px;
+}
+
+.size-big {
+    font-size: var(--m-font-size);
+    height: 80px;
+}
+
+.size-biggest {
+    font-size: var(--l-font-size);
+    height: 100px;
+}
+
+.shape-round {
+    @include radius(50);
+}
+.shape-rounded {
+    border-radius: 20px;
+}
+.shape-square {
+    border-radius: 0;
+}
+.shape-oval {
+    border-radius: 50%;
+}
+
+.fluid {
+    width: 100%;
+}
+
+.iconContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    width: 100px;
+    margin-right: 15px;
+}
+
+.type-icon-rounded {
+    background-color: var(--color-grey-800);
+    color: var(--color-white);
+    font-size: var(--font-size);
+    position: relative;
+    justify-content: flex-start;
+    overflow: hidden;
+    height: 100px;
+    padding: 0;
+
+    &:hover {
+        background-color: var(--color-grey-800);
+        opacity: 1;
+
+        .selection {
+            transform: scale(8);
+        }
+    }
+}
+
+.selection {
+    transition: transform 0.3s ease-in-out;
+    will-change: transform;
+    border-radius: 50%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100px;
+    height: 100px;
+    z-index: -1;
+
+    .color-genotype & {
+        background-color: var(--color-genotype);
+    }
+
+    .color-rose & {
+        background-color: var(--color-purple-rose);
+    }
+
+    .color-pink & {
+        background-color: var(--color-pink);
+    }
+
+    .color-green & {
+        background-color: var(--color-light-green);
+    }
+
+    .color-cyan & {
+        background-color: var(--color-cyan);
+    }
+
+    .color-violet & {
+        background-color: var(--color-violet);
+    }
+
+    .color-yellow & {
+        background-color: var(--color-yellow);
+    }
+
+    .color-secondary & {
+        background-color: var(--color-yellow);
+    }
+}

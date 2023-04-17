@@ -1,0 +1,83 @@
+@import 'src/styles/mixins';
+
+.card {
+    @include radius();
+    background: $color-genotype;
+    color: $color-dark;
+    flex: none;
+    display: inline-flex;
+    flex-direction: column;
+    overflow: hidden;
+    width: 360px;
+    height: 100%;
+    max-height: 680px;
+
+    &.isColumn {
+        height: auto;
+        border-radius: 20px 20px 0 0;
+        margin-top: -20px;
+        padding-bottom: 20px;
+
+        &:first-child {
+            margin-top: 0;
+        }
+
+        &:last-child {
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            padding-bottom: 0;
+        }
+    }
+}
+
+.img {
+    @include top-radius();
+
+    height: 266px;
+    object-fit: cover;
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 20px 30px;
+}
+
+.date {
+    font-size: $font-size;
+}
+
+.title {
+    @include multiline-ellipsis(2);
+
+    margin: 10px 0;
+    line-height: 32px;
+}
+
+.text {
+    @include multiline-ellipsis(5);
+
+    margin-bottom: 24px;
+    line-height: 22px;
+}
+
+.button {
+    display: flex;
+    width: 300px;
+    margin: 0 auto;
+    border: 2px solid $color-blue;
+    background: $color-blue;
+    font-size: $m-font-size;
+    transition: 0.3s;
+
+    &:disabled {
+        opacity: 0.3;
+    }
+
+    &:not(:disabled):hover {
+        background: $color-white;
+        color: $color-blue;
+    }
+}

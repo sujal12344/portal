@@ -1,0 +1,51 @@
+import React, { ReactNode } from 'react';
+import cn from 'classnames';
+
+import Title from '$/components/common/Title';
+import { formatCurrency } from '$/services/utils';
+import Spinner from '$/components/common/Spinner';
+
+import classes from './BalancePage.module.scss';
+
+interface Props {
+    cover?: string;
+    title: string;
+    balance: number;
+    price: number;
+    tags?: ReactNode;
+    isLoading?: boolean;
+    mainControls: ReactNode;
+    children?: ReactNode;
+}
+
+const BalanceItemTemplate = (props: Props): JSX.Element => {
+    const { cover, title, balance, price, tags, mainControls, isLoading, children } = props;
+
+    return (
+        <div className={cn(classes.item, { [classes.loading]: isLoading })}>
+            <p className={classes.title}>
+                {cover && <img src={cover} className={classes.ico} alt="cover" />}
+                {title}
+            </p>
+
+            <div className={classes.content}>
+                <div className={classes.row}>
+                    <Title as="div" className={classes.balance}>
+                        <span className={classes.rub}>{balance > 0 ? balance.toFixed(8) : balance}</span>
+                        <span className={classes.usd}>{formatCurrency(price * balance)}</span>
+                    </Title>
+
+                    {tags}
+
+                    {mainControls}
+                </div>
+
+                {children}
+            </div>
+
+            {isLoading && <Spinner className={classes.spinner} />}
+        </div>
+    );
+};
+
+export default BalanceItemTemplate;

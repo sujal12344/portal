@@ -1,0 +1,12 @@
+.duck {
+    margin: 0 auto;
+    width: 320px;
+
+    & + & {
+        margin-top: 12px;
+    }
+
+    &:last-child {
+        margin-bottom: 20px;
+    }
+}

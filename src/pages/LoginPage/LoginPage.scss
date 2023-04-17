@@ -1,0 +1,16 @@
+@import 'src/styles/colors';
+@import 'src/styles/btn';
+
+.login-seed-btn {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: auto;
+    display: block;
+    width: 150px;
+    @include btn-blue;
+    top: calc(-50vh + 150px);
+    @media (max-height: 767px) {
+        top: calc(-50vh - 20px) !important;
+    }
+}

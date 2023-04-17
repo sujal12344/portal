@@ -1,0 +1,22 @@
+@import 'src/styles/mixins';
+
+.preloader {
+    background-color: $btn-secondary-color;
+    text-align: center;
+}
+
+.topText {
+    font-size: $l-font-size;
+    margin: 25px auto 20px;
+}
+
+.svg {
+    max-width: 80%;
+}
+
+.fullPage {
+    @include f-center();
+    flex-direction: column;
+    min-height: 100vh;
+    margin-top: -$header-height;
+}

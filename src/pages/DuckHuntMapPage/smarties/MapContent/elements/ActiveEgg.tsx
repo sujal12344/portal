@@ -1,0 +1,52 @@
+import { useSetRecoilState } from 'recoil';
+
+import type { HuntEgg } from '$shared/types';
+
+import useAppConfig from '$/hooks/useAppConfig';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useSelectedEgg from '$/hooks/hunt/useSelectedEgg';
+import useHuntTheme from '$/hooks/themes/useHuntTheme';
+
+import { currentBottomDialogAtom } from '../../../state';
+import Egg from './Egg';
+import PumpkinEgg from './PumpkinEgg';
+import Halo from './Halo';
+
+interface Props {
+    egg: HuntEgg;
+}
+
+const ActiveEgg = ({ egg }: Props): JSX.Element => {
+    const {
+        own,
+        location: [longitude, latitude],
+    } = egg;
+    const { value: huntTheme } = useHuntTheme();
+    const [selectedEgg, selectEgg] = useSelectedEgg();
+    const setCurrentBottomDialog = useSetRecoilState(currentBottomDialogAtom);
+    const locationApproximation = useAppConfig('DUCK_HUNT', 'LOCATION_APPROXIMATION');
+    const select = useEffectiveCallback(() => {
+        selectEgg(egg.id);
+        setCurrentBottomDialog('egg');
+    });
+    const deselect = useEffectiveCallback(() => {
+        setCurrentBottomDialog(null);
+        selectEgg(null);
+    });
+
+    return (
+        <>
+            {huntTheme === 'halloween' && (
+                <PumpkinEgg own={own} latitude={latitude} longitude={longitude} onClick={select} onClose={deselect} />
+            )}
+            {huntTheme === 'default' && (
+                <Egg own={own} latitude={latitude} longitude={longitude} onClick={select} onClose={deselect} />
+            )}
+            {selectedEgg?.id === egg.id && (
+                <Halo radius={locationApproximation} latitude={latitude} longitude={longitude} />
+            )}
+        </>
+    );
+};
+
+export default ActiveEgg;

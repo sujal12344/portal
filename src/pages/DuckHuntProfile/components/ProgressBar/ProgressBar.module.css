@@ -1,0 +1,16 @@
+.progressBarWrap {
+    position: relative;
+    height: 10px;
+    background: linear-gradient(90deg, var(--color-yellow) 0%, #ff7246 135.65%);
+    border-radius: 37px;
+    overflow: hidden;
+}
+
+.progressBar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    background: #454551;
+}

@@ -1,0 +1,49 @@
+.container {
+    position: relative;
+    min-height: 500px;
+    height: 100%;
+    z-index: 1;
+
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: -1;
+    }
+
+    &::before {
+        background: top right / 150% 150%
+                conic-gradient(
+                    from 240.38deg at 50% 47.92%,
+                    #21275f -91.57deg,
+                    #c56e97 6.19deg,
+                    #fbbc2f 131.25deg,
+                    #508565 206.25deg,
+                    #21275f 268.43deg,
+                    #c56e97 366.19deg
+                ),
+            #1d1d1d;
+    }
+
+    &::after {
+        backdrop-filter: blur(80px);
+    }
+}
+
+.img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    transition: 1s;
+}
+
+.visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}

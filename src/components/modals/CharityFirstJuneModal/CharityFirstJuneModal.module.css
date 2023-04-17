@@ -1,0 +1,22 @@
+.content {
+    max-width: 350px;
+}
+
+.title {
+    margin-bottom: 20px;
+}
+
+.text {
+    margin: 20px 0;
+}
+
+.checkbox {
+    margin: 20px 0;
+}
+
+.buttons {
+    display: grid;
+    grid-auto-flow: column;
+    gap: 20px;
+    margin: 20px 0 0;
+}

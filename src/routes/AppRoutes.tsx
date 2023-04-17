@@ -1,0 +1,112 @@
+import React, { lazy, Suspense } from 'react';
+import { Route, Switch } from 'react-router-dom';
+
+import ROUTES from '$/constants/routes';
+import Base from '$/components/layout/Base';
+import PageLoader from '$/components/common/PageLoader';
+import { ONBOARDING } from '$/browser/localStorage';
+import useLocalStorage from '$/hooks/local-storage';
+
+const Guide = lazy(() => import('../pages/GuidePage'));
+const Lottery = lazy(() => import('../pages/LotteryPage'));
+const Onboarding = lazy(() => import('../pages/OnboardingPage'));
+const SwapPage = lazy(() => import('../pages/SwapPage'));
+const PlayAndEarnModal = lazy(() => import('../pages/PlayAndEarnPage'));
+const Portfolio = lazy(() => import('../components/old-pages/Portfolio/Portfolio'));
+const DuckPage = lazy(() => import('../pages/DuckPage'));
+const DucklingPage = lazy(() => import('../pages/DucklingPage'));
+const BreedingPage = lazy(() => import('../pages/BreedingPage'));
+const CollectiveFarms = lazy(() => import('../pages/CollectiveFarmsPage'));
+const Marketplace = lazy(() => import('$/pages/Marketplace'));
+const MarketplaceRental = lazy(() => import('$/pages/MarketplaceRental'));
+const MyBidsPage = lazy(() => import('$/pages/MyBidsPage'));
+const HatchDuck = lazy(() => import('../pages/HatchDuckPage'));
+const HatchDuckling = lazy(() => import('../pages/HatchDucklingPage'));
+const Settings = lazy(() => import('../pages/SettingsPage'));
+const Referrals = lazy(() => import('../pages/ReferralsPage'));
+const Rebirth = lazy(() => import('../pages/RebirthPage/Rebirth'));
+const Duckcraft = lazy(() => import('../pages/DuckcraftPage'));
+const ArtefactPage = lazy(() => import('../pages/ArtefactPage'));
+const CommunityDucks2021 = lazy(() => import('../pages/CommunityDucksPage2021'));
+const CommunityDucks = lazy(() => import('../pages/CommunityDucksPage'));
+const Balance = lazy(() => import('../pages/BalancePage'));
+const History = lazy(() => import('../pages/HistoryPage'));
+const WarsPage = lazy(() => import('../components/old-pages/Wars'));
+const WelcomePage = lazy(() => import('../pages/WelcomePage'));
+const ChooseCollectiveFarmPage = lazy(
+    () => import('../components/old-pages/Wars2/ChooseCollectiveFarm/ChooseCollectiveFarm'),
+);
+const ChooseDuckPage = lazy(() => import('../components/old-pages/Wars2/ChooseDuck/ChooseDuck'));
+const LostPage = lazy(() => import('../components/old-pages/Wars2/Lost/Lost'));
+const NoWinnersPage = lazy(() => import('../components/old-pages/Wars2/NoWinners/NoWinners'));
+const BuyEgg = lazy(() => import('../pages/BuyEggPage'));
+const AdminHuntCaughtEggsPage = lazy(() => import('../pages/AdminHuntCaughtEggsPage'));
+const AdminHuntDeletedEggsPage = lazy(() => import('../pages/AdminHuntDeletedEggsPage'));
+const AdminHuntDashboardPage = lazy(() => import('../pages/AdminHuntDashboardPage'));
+const AdminHuntNotPaidUsersPage = lazy(() => import('../pages/AdminHuntNotPaidUsersPage'));
+const AdminHuntEggsCalendarPage = lazy(() => import('../pages/AdminHuntEggsCalendarPage'));
+const AdminHuntPlayerPage = lazy(() => import('../pages/AdminHuntPlayerPage'));
+
+const AppRoutes = (): JSX.Element => {
+    const [onboardingWasCompleted] = useLocalStorage(ONBOARDING, Boolean);
+
+    if (!onboardingWasCompleted) {
+        return (
+            <Suspense fallback={<PageLoader />}>
+                <Onboarding />
+            </Suspense>
+        );
+    }
+
+    return (
+        <Base>
+            <Suspense fallback={<PageLoader />}>
+                <Switch>
+                    <Route path={ROUTES.FIGHT} component={WarsPage} />
+                    <Route path={ROUTES.CHOOSE_COLLECTIVE_FARM} component={ChooseCollectiveFarmPage} />
+                    <Route path={ROUTES.CHOOSE_DUCK} component={ChooseDuckPage} />
+                    <Route path={ROUTES.LOST} component={LostPage} />
+                    <Route path={ROUTES.NO_WINNER} component={NoWinnersPage} />
+                    <Route path={ROUTES.DUCK_CRAFT} component={Duckcraft} />
+                    <Route path={ROUTES.FARM} component={Portfolio} />
+                    <Route path={ROUTES.DUCKLING} component={DucklingPage} />
+                    <Route path={ROUTES.REBIRTH} component={Rebirth} />
+                    <Route path={ROUTES.ITEM} component={ArtefactPage} />
+                    <Route path={ROUTES.BREEDING} component={BreedingPage} />
+                    <Route path={ROUTES.DUCK_OF_THE_YEAR_2021} component={CommunityDucks2021} />
+                    <Route path={ROUTES.DUCK_OF_THE_YEAR_2022} component={CommunityDucks} />
+                    <Route path={ROUTES.DUCK_OF_THE_YEAR} component={CommunityDucks} />
+                    <Route path={ROUTES.SWAP_EGG} component={SwapPage} />
+                    <Route path={ROUTES.MARKETPLACE_OFFERS} component={Marketplace} />
+                    <Route path={ROUTES.MARKETPLACE_BIDS} component={MyBidsPage} />
+                    <Route path={ROUTES.MARKETPLACE_RENT} component={MarketplaceRental} />
+                    <Route path={ROUTES.COLLECTIVE_FARMS} component={CollectiveFarms} />
+                    <Route path={ROUTES.DUCK} component={DuckPage} />
+
+                    <Route path={ROUTES.GUIDE} component={Guide} />
+                    <Route path={ROUTES.RAFFLE} component={Lottery} />
+                    <Route path={ROUTES.ONBOARDING} component={Onboarding} />
+                    <Route path={ROUTES.HATCH_DUCK} component={HatchDuck} />
+                    <Route path={ROUTES.HATCH_DUCKLING} component={HatchDuckling} />
+                    <Route path={ROUTES.SETTINGS} component={Settings} />
+                    <Route path={ROUTES.REFERRALS} component={Referrals} />
+                    <Route path={ROUTES.BALANCE} component={Balance} />
+                    <Route path={ROUTES.HISTORY} component={History} />
+                    <Route path={ROUTES.PLAY_AND_EARN_MODAL} component={PlayAndEarnModal} />
+                    <Route path={ROUTES.WELCOME} component={WelcomePage} />
+                    <Route path={ROUTES.BUY_EGG_EXCHANGES} component={BuyEgg} />
+                    <Route path={ROUTES.BUY_EGG_DEPOSIT} component={BuyEgg} />
+                    <Route path={ROUTES.BUY_EGG} component={BuyEgg} />
+
+                    <Route path={ROUTES.ADMIN_HUNT_CAUGHT_EGGS} component={AdminHuntCaughtEggsPage} />
+                    <Route path={ROUTES.ADMIN_HUNT_DELETED_EGGS} component={AdminHuntDeletedEggsPage} />
+                    <Route path={ROUTES.ADMIN_HUNT_DASHBOARD} component={AdminHuntDashboardPage} />
+                    <Route path={ROUTES.ADMIN_HUNT_NOT_PAID_USERS} component={AdminHuntNotPaidUsersPage} />
+                    <Route path={ROUTES.ADMIN_HUNT_CALENDAR} component={AdminHuntEggsCalendarPage} />
+                    <Route path={ROUTES.ADMIN_HUNT_PLAYER} component={AdminHuntPlayerPage} />
+                </Switch>
+            </Suspense>
+        </Base>
+    );
+};
+export default AppRoutes;

@@ -1,0 +1,10 @@
+@import 'src/styles/mixins';
+
+.mantleImageContainer {
+    @include circle(100);
+    @include f-center();
+}
+
+.mantleImage {
+    width: 72px;
+}

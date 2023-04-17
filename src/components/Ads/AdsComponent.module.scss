@@ -1,0 +1,19 @@
+.adscontainer {
+    margin: auto;
+}
+
+.adsbygoogle {
+    display: block;
+    width: 320px;
+    height: 100px;
+
+    @media only screen and (min-width: 500px) {
+        width: 468px;
+        height: 60px;
+    }
+
+    @media only screen and (min-width: 800px) {
+        width: 728px;
+        height: 90px;
+    }
+}

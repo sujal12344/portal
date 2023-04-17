@@ -1,0 +1,29 @@
+@import 'src/styles/mixins';
+
+.container {
+    padding: 20px;
+}
+
+.data {
+    display: flex;
+    width: 100%;
+    border-top: 1px solid transparentize($color-white, 0.8);
+}
+
+.dataItem {
+    flex: 1;
+    padding: 20px;
+
+    & + & {
+        border-left: 1px solid transparentize($color-white, 0.8);
+    }
+}
+
+.dataTitle {
+    display: flex;
+    margin-bottom: 8px;
+}
+
+.brilliant {
+    margin-right: 5px;
+}

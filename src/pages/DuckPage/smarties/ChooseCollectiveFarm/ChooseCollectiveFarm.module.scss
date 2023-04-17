@@ -1,0 +1,101 @@
+@import 'src/styles/mixins';
+
+.loading {
+    @include f-center;
+    min-height: 80px;
+}
+
+.button {
+    @include radius(10);
+    background-color: $color-dark-gray;
+    display: flex;
+    align-items: center;
+    position: relative;
+    min-width: 0;
+    width: 100%;
+    height: 80px;
+    padding: 0 50px 0 20px;
+
+    .opened & {
+        @include top-radius(10);
+    }
+
+    .darkTheme & {
+        background-color: $color-dark;
+    }
+}
+
+.buttonContent {
+    display: block;
+    min-width: 0;
+}
+
+.img {
+    @include circle(40);
+    flex: none;
+    margin-right: 10px;
+}
+
+.title,
+.text {
+    @include ellipsis();
+    color: $color-white;
+    display: block;
+}
+
+.icoArrow {
+    transition: opacity 0.2s linear, transform 0.2s linear;
+    will-change: opacity, transform;
+    transform: translateY(-50%);
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    opacity: 0.2;
+
+    .button:hover & {
+        opacity: 1;
+    }
+
+    .opened & {
+        transform: translateY(-50%) rotate(180deg);
+    }
+}
+
+.farms {
+    @include scroll-touch(y);
+    @include bottom-radius(10);
+    background-color: $color-dark-gray;
+    transition: padding 0.2s linear, max-height 0.2s linear;
+    will-change: padding, max-height;
+    max-height: 0;
+    padding: 0 10px;
+
+    .opened & {
+        max-height: 294px;
+        padding: 6px 10px 20px;
+    }
+
+    .darkTheme & {
+        background-color: $color-dark;
+    }
+}
+
+.farmBtn {
+    @include radius(10);
+    transition: background-color 0.2s linear;
+    will-change: background-color;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    width: 100%;
+    height: 62px;
+    padding: 0 10px;
+
+    &:hover {
+        background-color: $color-dark;
+
+        .darkTheme & {
+            background-color: $color-dark-gray;
+        }
+    }
+}

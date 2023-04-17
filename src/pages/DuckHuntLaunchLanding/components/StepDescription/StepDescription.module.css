@@ -1,0 +1,32 @@
+.container {
+    display: flex;
+}
+
+.content {
+    margin-left: 96px;
+}
+
+.title {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 30px;
+        line-height: 36px;
+    }
+
+    .content {
+        margin-left: 18px;
+    }
+
+    .number {
+        font-size: 100px;
+        line-height: 1;
+    }
+
+    .text {
+        font-size: var(--font-size);
+        line-height: 22px;
+    }
+}

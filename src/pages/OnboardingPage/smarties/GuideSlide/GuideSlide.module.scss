@@ -1,0 +1,44 @@
+@import 'src/styles/app/common/variables';
+
+.summaries {
+    max-width: 640px;
+}
+
+.links {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.iconBtn {
+    max-width: 440px;
+    margin-top: 20px;
+    background: $gray-dark;
+
+    & + & {
+        margin-top: 12px;
+    }
+
+    &:hover {
+        & .yellow {
+            color: inherit;
+        }
+    }
+}
+
+.yellow {
+    transition: color 0.2s;
+}
+
+.iconBtnImg {
+    width: 100px;
+    height: 100px;
+    padding: 15px;
+    object-fit: contain;
+}
+
+.iconEgg {
+    padding: 28px 20px 20px;
+}

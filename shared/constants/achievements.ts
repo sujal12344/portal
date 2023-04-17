@@ -1,0 +1,17 @@
+export const ACHIEVEMENT_TYPES = {
+    'pioneer': { color: 'silver' },
+    'lasttrain': { color: 'silver' },
+    '1000waves': { color: 'silver' },
+    'total100': { color: 'silver' },
+    'color100': { color: 'silver' },
+    'multigen': { color: 'golden' },
+    'destroyer': { color: 'golden' },
+    'onestep': { color: 'golden' },
+    'guard': { color: 'golden' },
+    'xmasrage': { color: 'golden' },
+    'valentine': { color: 'golden' },
+    'first': { color: 'platinum' },
+    'genotype1': { color: 'platinum' },
+    'generation1': { color: 'platinum' },
+    'grownup': { color: 'platinum' },
+};

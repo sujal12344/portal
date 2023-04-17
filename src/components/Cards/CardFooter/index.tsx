@@ -1,0 +1,73 @@
+import React from 'react';
+import cn from 'classnames';
+
+import Button from '$/components/common/Button';
+import { TDuckCardFooter } from '$/types/duck';
+
+import st from './CardFooter.module.scss';
+
+const CardFooter = ({
+    isAuth,
+    disabled,
+    hidden,
+    buttonSize: size,
+    component,
+    className,
+    buttonClassName,
+    secondButton,
+    bottomButton,
+    text,
+    to,
+    onClick,
+}: TDuckCardFooter) => {
+    if (hidden) {
+        return null;
+    }
+
+    if (component) {
+        return component;
+    }
+
+    const asLink = !onClick && to;
+
+    const { text: secondButtonText, to: secondButtonTo, onClick: onSecondButtonClick } = secondButton || {};
+    const { text: bottomButtonText, to: bottomButtonTo, onClick: onBottomButtonClick } = bottomButton || {};
+
+    const btnProps = { fluid: true, disabled: !isAuth || disabled, size };
+
+    return (
+        <div className={cn(st.footer, className)}>
+            <Button
+                {...btnProps}
+                className={cn(st.btn, { [st.asLink]: asLink }, buttonClassName)}
+                {...(asLink && { href: to })}
+                onClick={onClick}
+            >
+                {text}
+            </Button>
+
+            {secondButton && (
+                <Button
+                    {...btnProps}
+                    className={cn(st.btn, { [st.asLink]: !onSecondButtonClick && secondButtonTo }, buttonClassName)}
+                    {...(!onSecondButtonClick && secondButtonTo && { href: secondButtonTo })}
+                    onClick={onSecondButtonClick}
+                >
+                    {secondButtonText}
+                </Button>
+            )}
+            {bottomButton && (
+                <Button
+                    {...btnProps}
+                    className={cn(st.btn, { [st.asLink]: !onBottomButtonClick && secondButtonTo }, st.bottomButton)}
+                    {...(!onBottomButtonClick && bottomButtonTo && { href: bottomButtonTo })}
+                    onClick={onBottomButtonClick}
+                >
+                    {bottomButtonText}
+                </Button>
+            )}
+        </div>
+    );
+};
+
+export default CardFooter;

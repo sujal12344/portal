@@ -1,0 +1,25 @@
+@import 'src/styles/mixins';
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.input {
+    background: transparent;
+    font-size: $xl-font-size;
+}
+
+.icon {
+    height: 20px;
+    margin-right: 5px;
+}
+
+.dollars {
+    color: $color-white;
+    opacity: 0.3;
+}

@@ -1,0 +1,52 @@
+@import '/src/styles/mixins';
+
+.container {
+    display: flex;
+    background: $color-grey-800;
+    color: $color-white;
+    transition: background 0.2s, color 0.2s;
+
+    &.active {
+        color: $color-dark;
+        background: var(--color-yellow);
+    }
+}
+
+.countContainer {
+    padding: 20px;
+    border-right: 1px solid $light-gray;
+    align-self: flex-start;
+    text-align: left;
+    flex: 1;
+
+    .editable & {
+        cursor: text;
+    }
+
+    .active & {
+        border-color: $color-white;
+    }
+}
+
+.input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: $color-white;
+    font-size: $l-font-size;
+    line-height: 31px;
+    transition: color 0.2s;
+
+    .active & {
+        color: $color-dark;
+    }
+
+    &:disabled {
+        pointer-events: none;
+    }
+
+    @include media_768 {
+        font-size: $m-font-size;
+        line-height: 26px;
+    }
+}

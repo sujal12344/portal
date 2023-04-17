@@ -1,0 +1,152 @@
+import type { ParsedQs } from 'qs';
+import express from 'express';
+
+import type { CacheApi, DuckConnections } from '$shared/types';
+import { DUCK_COLORS, possibleGenes } from '$shared/constants';
+import { getAddress } from '$shared/domain/constants';
+import { Worlds } from '$shared/enums';
+import { limit } from '$shared/utils';
+
+import wearablesService from '../services/WearablesService';
+import cacheService from '../services/CacheService';
+import * as generator from '../services/imageGenerator';
+import { getDruckParam, getDuckColor, onFarming } from '../domain/ducks';
+import { render } from '../utils';
+
+const WORLD = {
+    [getAddress('NEW_HUNT_DAPP')]: Worlds.Hunt,
+    [getAddress('GAME_DAPP')]: Worlds.Wars,
+    [getAddress('METARACE_DAPP')]: Worlds.Metarace,
+};
+
+const imageRoutes = express.Router();
+
+const generateDucksImage = async (duckName: string, params: ParsedQs): Promise<string> => {
+    const grayscale = params.grayscale?.toString().toLowerCase() === 'true';
+    const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
+
+    let perchColor = null;
+    const genotype = duckName.split('.')[0].toUpperCase();
+
+    if (genotype.length !== 8) {
+        throw new Error('Filename is not 8 genes');
+    }
+
+    if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
+        if (params.color && DUCK_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            perchColor = (params.color as any).toUpperCase();
+        } else {
+            throw new Error('Bad color type for perch');
+        }
+    }
+
+    for (let k = 0; k < genotype.length; k++) {
+        if (possibleGenes.indexOf(genotype[k]) === -1) {
+            throw new Error('Not existing duck genome');
+        }
+    }
+
+    let world = Worlds.None;
+
+    if (params.jedi === 'true') {
+        world = Worlds.Wars;
+    } else if (params.world === 'metarace') {
+        world = Worlds.Metarace;
+    } else if (params.world === 'hunt') {
+        world = Worlds.Hunt;
+    }
+
+    return generator.generateDuckFromGenotype(genotype, {
+        perchColor,
+        world,
+        druck: params.druck?.toString(),
+        items,
+        grayscale,
+    });
+};
+
+const getWorld = (locks: CacheApi.Lock[]): Worlds => {
+    const lock = locks.find(({ dApp }) => dApp in WORLD);
+    return WORLD[lock?.dApp] ?? Worlds.None;
+};
+
+const getSvg = async (name: string, queryParams: ParsedQs): Promise<string> => {
+    if (name === 'DUCK-MANTLE-0' || name === 'ACCESS-RACE' || name === 'ACCESS-HUNT' || name.startsWith('ART')) {
+        return generator.generateItem(name);
+    }
+    if (name.startsWith('DUCK')) {
+        const [, genotype] = name.split('-');
+
+        return generateDucksImage(genotype, queryParams);
+    }
+    if (name.startsWith('BABY')) {
+        return generator.generateDuckling(name, {
+            stage: parseInt(queryParams.stage?.toString() ?? '1', 10),
+        });
+    }
+
+    throw new Error('Not supported NFT type');
+};
+
+imageRoutes.get('/ducks/:assetId.:type', async (req, res) => {
+    const { assetId, type } = req.params;
+
+    try {
+        const duck = await cacheService.fetchDuck(assetId);
+        const { name, connections, locks, exists } = duck;
+        const grayscale = exists === false || req.query.filter === 'grayscale';
+        const genotype = name.split('-')[1];
+        const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
+        const perchColor = onFarming(duck) ? getDuckColor(duck) : null;
+        const druck = getDruckParam(assetId);
+        const world = getWorld(locks);
+
+        const svgBody = generator.generateDuckFromGenotype(genotype, {
+            perchColor,
+            world,
+            druck,
+            items,
+            grayscale,
+        });
+
+        await render(svgBody, type, res);
+    } catch (e) {
+        return res.status(404).send(e.message);
+    }
+});
+
+imageRoutes.get('/ducklings/:assetId.:type', async (req, res) => {
+    const { assetId, type } = req.params;
+
+    try {
+        const duckling = await cacheService.fetchDuckling(assetId);
+        const growPercentage = duckling.growth / duckling.feedNeeded;
+        const stage = Math.trunc(growPercentage / 0.25) + 1;
+        const svgBody = generator.generateDuckling(duckling.name, { stage: limit(1, 4, stage) });
+
+        await render(svgBody, type, res);
+    } catch (e) {
+        return res.status(404).send(e.message);
+    }
+});
+
+imageRoutes.get('/perches/:color.:type', async (req, res) => {
+    const { color, type } = req.params;
+
+    const svgBody = generator.getPerch(color);
+    await render(svgBody, type, res);
+});
+
+imageRoutes.get('/images/:name.:type', async (req, res) => {
+    const { name, type } = req.params;
+
+    try {
+        const svgBody = await getSvg(name, req.query);
+
+        await render(svgBody, type, res);
+    } catch (e) {
+        return res.status(404).send(e.message);
+    }
+});
+
+export default imageRoutes;

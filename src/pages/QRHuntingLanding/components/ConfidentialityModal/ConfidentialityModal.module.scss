@@ -1,0 +1,41 @@
+@import 'src/styles/mixins';
+
+.container {
+    @include radius();
+    position: fixed;
+    right: 20px;
+    left: 20px;
+    bottom: 20px;
+    z-index: 10;
+    padding: 20px;
+    background: transparentize($color-dark, 0.1);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s, visibility 0.3s;
+
+    &.open {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    @media (min-width: 768px) {
+        width: 768px - 20px * 2;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+.text {
+    color: $color-white;
+    font-size: $s-font-size;
+    line-height: 17px;
+
+    & + & {
+        margin-top: 17px;
+    }
+}
+
+.button {
+    min-width: 100px;
+    margin-top: 20px;
+}

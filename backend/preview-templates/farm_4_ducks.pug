@@ -1,0 +1,35 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(http-equiv="X-UA-Compatible" content="IE=edge")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        title Document
+        style
+            include style.css
+    body
+        .header
+            .header__left Farm
+            .header__right
+                .header__right__top TOTAL CAPITALIZATION
+                .header__right__bottom {{farmCapitalization}}
+        .content
+            .content__left
+                img(class="x3", src="{{duck1img}}" style="background-color: {{duck1color}}")
+                img(class="x3", src="{{duck2img}}" style="background-color: {{duck2color}}")
+                img(class="x3", src="{{duck3img}}" style="background-color: {{duck3color}}")
+                img(class="x3", src="{{duck4img}}" style="background-color: {{duck4color}}")
+            .content__right
+                .content-group-multi
+                    .content-group
+                        .content-group__label DUCK NUMBER
+                        .content-group__content {{duckNumber}}
+                            include includes/duckling.pug
+                    .content-group
+                        .content-group__label EGG TO CLAIM
+                        .content-group__content {{eggToClaim}}
+                            include includes/egg.pug
+                .content-group
+                    .content-group__label  EGG PRODUCTION
+                    .content-group__content {{eggProduction}}
+                        include includes/eggs.pug

@@ -1,0 +1,38 @@
+@import '/src/styles/mixins';
+
+.layout {
+    background-color: #141414;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.backLink {
+    color: var(--color-yellow);
+    font-size: $xxl-font-size;
+}
+
+.title {
+    margin-bottom: -10px;
+}
+
+.profile {
+    margin-bottom: -20px;
+}
+
+.tabs {
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.tab {
+    color: $color-white;
+    font-size: $m-font-size;
+    padding: 2px 13px;
+    line-height: 1;
+}

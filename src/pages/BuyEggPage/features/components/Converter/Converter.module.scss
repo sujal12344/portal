@@ -1,0 +1,49 @@
+@import '/src/styles/mixins';
+
+.rounded {
+    @include radius();
+    overflow: hidden;
+}
+
+.exchangeRate {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    font-size: $font-size;
+    color: transparentize($color-white, 0.7);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+
+    &.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    &::before {
+        content: url('./assets/exchange.svg');
+        margin-right: 10px;
+        font-size: 0;
+    }
+}
+
+.lineWrapper {
+    @include radius();
+    display: flex;
+    background: $color-grey-800;
+}
+
+.input {
+    border-radius: 20px 0 0 20px;
+    flex: 1;
+}
+
+.currency {
+    border-radius: 0 20px 20px 0;
+    flex: 0 0 268px;
+    align-self: end;
+
+    @include media_768() {
+        flex: 0 1 168px;
+    }
+}

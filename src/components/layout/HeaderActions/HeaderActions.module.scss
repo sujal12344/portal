@@ -1,0 +1,109 @@
+@import 'src/styles/mixins';
+
+$field-height: 40px;
+
+.actions {
+    display: flex;
+    align-items: center;
+}
+
+.action {
+    white-space: nowrap;
+    flex: none;
+
+    &:hover {
+        text-decoration: none;
+    }
+
+    & + & {
+        margin-left: 10px;
+
+        @include media_1024() {
+            margin-left: 6px;
+        }
+    }
+}
+
+.searchBtn,
+.loginBtn {
+    background-color: $color-dark-gray;
+    color: $color-white;
+    transition: background-color 0.15s linear;
+    will-change: background-color;
+
+    @include large-then-tablet() {
+        &:hover {
+            color: $color-white;
+            background-color: $color-blue;
+            text-decoration: none;
+        }
+    }
+
+    .isShowSearch & {
+        background-color: $color-blue;
+    }
+}
+
+.searchBtn {
+    @include f-center();
+    @include circle($field-height);
+    position: relative;
+}
+
+.ico {
+    transition: opacity 0.15s linear;
+    will-change: opacity;
+}
+
+.icoSearch {
+    .isShowSearch & {
+        opacity: 0;
+    }
+}
+
+.icoClose {
+    @include abs-center();
+    opacity: 0;
+
+    .isShowSearch & {
+        opacity: 1;
+    }
+}
+
+.loginBtn {
+    @include radius();
+    font-size: $s-font-size;
+    line-height: $field-height;
+    padding: 0 20px;
+}
+
+.form {
+    transition: width 0.15s linear, padding-right 0.15s linear;
+    will-change: width, padding-right;
+    font-size: 0;
+    overflow: hidden;
+    width: 0;
+    margin-left: 10px;
+
+    .isShowSearch & {
+        width: 235px;
+        padding-right: 10px;
+    }
+}
+
+.searchInputContainer {
+    height: $field-height;
+}
+
+.searchInput {
+    background-color: $color-blue;
+    font-size: $s-font-size;
+    border: none;
+    height: 100%;
+    padding: 0 16px;
+
+    &::placeholder {
+        color: $color-white;
+        opacity: 0.7;
+    }
+}

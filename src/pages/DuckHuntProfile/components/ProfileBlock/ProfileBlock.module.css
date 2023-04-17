@@ -1,0 +1,11 @@
+.root {
+    padding: 25px 20px;
+}
+
+.root + .root {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.root.noHorizontalPadding {
+    padding: 25px 0;
+}

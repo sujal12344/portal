@@ -1,0 +1,127 @@
+import { ChangeEvent, RefObject, SyntheticEvent, useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
+import { useQuery } from 'react-query';
+import { useSetRecoilState } from 'recoil';
+
+import type { Assets } from '$shared/constants';
+import type { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
+import { ONE_MINUTE } from '$shared/constants';
+
+import { ASYNC_STATE } from '$/constants';
+import useWindowSize from '$/hooks/useWindowSize';
+import useRangeWithInput from '$/hooks/useRangeWithInput';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import useAuth from '$/hooks/useAuth';
+import { collectiveFarmsBalanceQueryKey } from '$/hooks/farms/useCollectiveFarmsBalance';
+import pricesBalanceService from '$/services/api/prices-and-balance';
+import { authService } from '$/services/authentication';
+import transactionService from '$/services/api/transaction';
+import { authAddressSelector, authTypeSelector } from '$/store/selectors';
+import { showErrorMessage } from '$/services/utils';
+import { sweetSuccess } from '$/wrappers/swal';
+import { toFixed8 } from '$/utils/formatNumber';
+
+import { balancesState } from './state';
+
+const userTokenBalanceQueryKey = (currency: keyof Assets, authAddress: addressId): string[] => [
+    'user-token-balance',
+    currency,
+    authAddress,
+];
+
+export const useBalance = (assetName: keyof Assets) => {
+    const { userAddress } = useAuth();
+
+    return useQuery(
+        userTokenBalanceQueryKey(assetName, userAddress),
+        () => pricesBalanceService.getTokenBalance(assetName, userAddress),
+        {
+            placeholderData: { ...pricesBalanceService.getTokenInfo(assetName), balance: 0, price: 0 },
+            staleTime: ONE_MINUTE,
+        },
+    );
+};
+
+export const useRefreshCFTokensBalance = (): (() => Promise<void[]>) => {
+    const userAddress = useSelector(authAddressSelector);
+    return useInvalidateQueryCache(collectiveFarmsBalanceQueryKey(userAddress));
+};
+
+export const useIsMobile = (): boolean => {
+    const { width } = useWindowSize();
+
+    return width <= 1024;
+};
+
+export const useSliderHandler = ({
+    limit = 0,
+}: {
+    limit?: number;
+}): {
+    value: number;
+    rangeRef: RefObject<HTMLInputElement>;
+    inputRef: RefObject<HTMLInputElement>;
+    onRangeChange: (e: ChangeEvent<HTMLInputElement>) => void;
+    onInputChange: (e: ChangeEvent<HTMLInputElement>) => void;
+} => {
+    const [value, setValue] = useState(0);
+
+    const handleRangeWithInputChange = useCallback(
+        ({ currentTarget: { value: inputValue } }: SyntheticEvent<HTMLInputElement>) => {
+            const newValue = Number(inputValue);
+
+            if (newValue > limit) {
+                setValue(limit);
+            } else if (newValue < 0) {
+                setValue(0);
+            } else {
+                setValue(newValue);
+            }
+        },
+        [limit],
+    );
+    const { rangeRef, inputRef, onRangeChange, onInputChange } = useRangeWithInput(
+        handleRangeWithInputChange,
+        toFixed8,
+    );
+
+    return {
+        value,
+        rangeRef,
+        inputRef,
+        onRangeChange,
+        onInputChange,
+    };
+};
+
+export const useClaimReward = (collectiveFarmBalance: CollectiveFarmBalance): (() => Promise<void>) => {
+    const { stakingContract, title } = collectiveFarmBalance;
+
+    const { t } = useTranslation();
+    const setPageState = useSetRecoilState(balancesState);
+    const authType = useSelector(authTypeSelector);
+    const refreshTokensBalance = useRefreshCFTokensBalance();
+
+    return useCallback(async () => {
+        try {
+            setPageState(ASYNC_STATE.LOADING);
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.claimReward,
+                authType,
+                stakingContract,
+            );
+            await waitForTransaction();
+
+            sweetSuccess({
+                title: t('balance.claim_reward_success_modal.title'),
+                text: t('balance.claim_reward_success_modal.text', { farmTitle: title }),
+            });
+            await refreshTokensBalance();
+            setPageState(ASYNC_STATE.SUCCESS);
+        } catch (e: any) {
+            setPageState(ASYNC_STATE.FAILURE);
+            showErrorMessage(t, e.message ?? '', e);
+        }
+    }, [t, authType, title, stakingContract, refreshTokensBalance, setPageState]);
+};

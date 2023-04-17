@@ -1,0 +1,65 @@
+@import 'src/styles/mixins';
+
+.widget {
+    @include radius();
+    background-color: $color-dark-gray;
+    color: $color-white;
+    font-size: $s-font-size;
+    transition: background-color 0.15s linear;
+    will-change: background-color;
+    display: flex;
+    line-height: 40px;
+    padding: 0 15px;
+
+    @include large-then-tablet() {
+        &:hover {
+            background-color: $color-blue;
+        }
+    }
+
+    &.active {
+        background: $color-blue;
+        @include top-radius();
+    }
+}
+
+.item {
+    transition: border-color 0.15s linear;
+    will-change: border-color;
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    & + & {
+        margin-left: 10px;
+
+        @include large-then-tablet() {
+            border-left: 1px solid #3a4150;
+            padding-left: 10px;
+
+            .widget:hover & {
+                border-color: #1966ff;
+            }
+        }
+    }
+}
+
+.ico {
+    @include square(12);
+    transition: color 0.15s linear;
+    will-change: color;
+    margin-left: 5px;
+
+    &.icon-default {
+        color: $color-blue;
+    }
+
+    &.icon-pink {
+        color: $color-pink;
+    }
+
+    .widget:hover &,
+    .active & {
+        color: $color-white;
+    }
+}

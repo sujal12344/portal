@@ -1,0 +1,91 @@
+@import 'src/styles/colors';
+@import 'src/styles/mixins';
+@import 'src/styles/app/common/variables';
+
+.section {
+    padding: 60px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+    @media (min-width: 768px) {
+        padding: 40px 20px;
+    }
+}
+
+.title {
+    font-size: 40px;
+    line-height: 48px;
+    margin-bottom: 40px;
+
+    @media (min-width: 768px) {
+        padding: 0 60px;
+    }
+}
+
+.list {
+    @media (min-width: 768px) {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        flex-direction: column;
+        gap: 40px;
+        max-height: 600px;
+    }
+}
+
+.item {
+    @media (min-width: 768px) {
+        max-width: 320px;
+
+        &.play {
+            order: 2;
+        }
+    }
+
+    & + & {
+        margin-top: 48px;
+
+        @media (min-width: 768px) {
+            margin: 0;
+        }
+    }
+}
+
+.pink {
+    color: #e9baff;
+}
+
+.yellow {
+    color: var(--color-yellow);
+}
+
+.cyan {
+    color: #b6d7e4;
+}
+
+.itemTitle {
+    font-family: 'Druk Wide Cy', sans-serif;
+    margin-bottom: 20px;
+}
+
+.itemText {
+    font-size: 18px;
+    line-height: 24px;
+}
+
+.button {
+    width: 276px;
+    margin: 40px auto 0;
+    font-size: $m-font-size;
+}
+
+.video {
+    @include radius();
+    width: 320px;
+    height: 180px;
+    position: relative;
+    margin: 20px auto 0;
+
+    @media (min-width: 768px) {
+        margin: 25px auto 0;
+    }
+}

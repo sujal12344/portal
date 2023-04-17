@@ -1,0 +1,42 @@
+@import 'src/styles/mixins';
+
+.duckling {
+    background-color: #222936;
+    color: $color-white;
+}
+
+.secondSection {
+    position: relative;
+    padding: 0;
+}
+
+.row {
+    display: flex;
+}
+
+.col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    height: 60px;
+    padding: 0 20px;
+}
+
+.smallText {
+    font-size: $s-font-size;
+}
+
+.value {
+    margin-top: 3px;
+}
+
+.line {
+    background-color: $color-green;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+}

@@ -1,0 +1,64 @@
+@import 'src/styles/app/common/variables';
+@import 'src/styles/colors';
+
+.card {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    border: 1px dashed $light-gray;
+    white-space: normal;
+    text-align: left;
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 172px;
+    padding: 15px 20px 24px;
+
+    &:disabled {
+        cursor: default;
+    }
+}
+
+.content {
+    font-size: $s-font-size;
+    line-height: 20px;
+    color: #aaaeb4;
+    width: calc(100% - 64px);
+    padding: 0 0 24px 12px;
+}
+
+.title {
+    color: $color-white;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.tag {
+    vertical-align: text-top;
+}
+
+.btn {
+    transition: background-color 0.2s linear;
+    will-change: background-color;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0055ff;
+    border-radius: 10px;
+    font-size: 16px;
+    width: 100%;
+    height: 40px;
+    margin-top: auto;
+
+    &:hover {
+        background-color: #3377ff;
+    }
+
+    :disabled & {
+        opacity: 0.3;
+        cursor: not-allowed;
+
+        &:hover {
+            background-color: #0055ff;
+        }
+    }
+}

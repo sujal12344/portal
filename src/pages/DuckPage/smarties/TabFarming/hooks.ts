@@ -1,0 +1,86 @@
+import { useHistory, useParams } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { useQueryClient } from 'react-query';
+import { useTranslation } from 'react-i18next';
+
+import { isJackpot } from '$shared/domain/ducks';
+
+import { useDuckDetails } from '$/hooks/duck';
+import { usePerchPrice, useUserPerches } from '$/hooks/items';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { authService } from '$/services/authentication';
+import transactionService from '$/services/api/transaction';
+import { showSuccessMessage } from '$/services/utils';
+import { authTypeSelector } from '$/store/selectors';
+import getUrl from '$/utils/getUrl';
+import showError from '$/utils/showError';
+import { ROUTES } from '$/constants';
+import { EDuckTabs } from '$/types/duck';
+
+import { useImageCacheReset } from '../../hooks';
+
+const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () => void } => {
+    const history = useHistory();
+    const queryClient = useQueryClient();
+    const { nftId } = useParams<{ nftId: string }>();
+    const { t } = useTranslation();
+    const imageCacheReset = useImageCacheReset();
+
+    const { data, data: { assetId, name } = {} } = useDuckDetails(nftId);
+    const { data: perchPrice } = usePerchPrice();
+    const { perchColorLetter } = useUserPerches(nftId);
+
+    const authType = useSelector(authTypeSelector);
+
+    const handleSend = useEffectiveCallback(async () => {
+        if (!data) {
+            return;
+        }
+
+        try {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.stakeNFT,
+                authType,
+                assetId,
+                isJackpot(data),
+                perchColorLetter,
+            );
+
+            await waitForTransaction();
+            imageCacheReset();
+            await queryClient.invalidateQueries(['duck-details', nftId]);
+
+            history.push(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+
+            showSuccessMessage(t, 'portfolio.sent_to_farming', { duckName: name });
+        } catch (err) {
+            showError(err, t);
+        }
+    });
+
+    const handleBuyAndSend = useEffectiveCallback(async () => {
+        if (perchPrice == null) {
+            return;
+        }
+
+        try {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.buyPerch,
+                authType,
+                perchColorLetter,
+                perchPrice,
+            );
+
+            await waitForTransaction();
+            await handleSend();
+
+            showSuccessMessage(t, 'portfolio.perch_bought');
+        } catch (err) {
+            showError(err, t);
+        }
+    });
+
+    return { handleSend, handleBuyAndSend };
+};
+
+export default useFarmingHandlers;

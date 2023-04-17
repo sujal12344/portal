@@ -1,0 +1,49 @@
+@import '/src/styles/mixins';
+
+.container {
+    display: flex;
+    align-items: center;
+
+    @include media_768() {
+        display: none;
+    }
+}
+
+.arrows {
+    flex: none;
+}
+
+.row {
+    text-align: center;
+
+    & + & {
+        margin-top: 10px;
+    }
+}
+
+.button {
+    @include square(60);
+    border-radius: 60px;
+    background-color: $color-dark-gray;
+    line-height: 0;
+
+    & + & {
+        margin-left: 10px;
+    }
+}
+
+.text {
+    margin-left: 40px;
+}
+
+.top {
+    transform: rotate(90deg);
+}
+
+.bottom {
+    transform: rotate(-90deg);
+}
+
+.right {
+    transform: rotate(180deg);
+}

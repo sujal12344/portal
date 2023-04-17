@@ -1,0 +1,55 @@
+@import 'src/styles/mixins';
+
+.skill {
+    @include square(66);
+    @include radius(20);
+    border: 2px solid $black;
+    background: rgba(69, 69, 81, 0.1);
+    z-index: 1;
+
+    &.skillActive {
+        background: $white;
+    }
+
+    &.skillClicked {
+        // Have to use important due to bootstraps reset
+        outline: 2px solid $yellow !important;
+    }
+
+    &.skillSelected {
+        background: $yellow;
+    }
+}
+
+.skillContainer {
+    display: flex;
+    flex-direction: column;
+}
+
+.skillContainerRow {
+    display: flex;
+}
+
+.rightLine {
+    width: 33px;
+    height: 2px;
+    margin: 32px 0;
+
+    &.filled {
+        background: $black;
+    }
+}
+
+.bottomLine {
+    width: 2px;
+    height: 33px;
+    margin: 0 32px;
+
+    &.filled {
+        background: $black;
+    }
+}
+
+.skillContainer:last-child .rightLine {
+    display: none;
+}

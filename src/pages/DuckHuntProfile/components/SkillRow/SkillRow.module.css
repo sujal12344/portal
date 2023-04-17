@@ -1,0 +1,17 @@
+.root {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 60px auto;
+    height: 60px;
+    background: #454551;
+    border-radius: 20px;
+    gap: 14px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.content {
+    display: grid;
+    padding: 8px 0;
+    align-items: flex-start;
+}

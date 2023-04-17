@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!DOCTYPE svg>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="20" height="20" viewBox="0 0 100 100">
+    
+<path
+    fill="rgb(255,211,70)"
+    d="
+        M 45 7
+        Q 47 4, 50 4
+        Q 53 4, 55 7
+        L 93 88
+        Q 95.5 96, 85 96
+        L 78 96
+        Q 55 95, 54 75
+        Q 53.6 71.3 50 71.3
+        Q 46.1 71.7 46 75
+        Q 45 95, 28 96
+        L 15 96
+        Q 4.5 96, 7 88
+        z
+    "
+/>
+</svg>

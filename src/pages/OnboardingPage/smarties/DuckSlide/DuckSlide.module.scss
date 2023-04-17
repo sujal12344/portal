@@ -1,0 +1,14 @@
+@import '/src/styles/mixins';
+
+.right {
+    justify-content: center;
+    align-items: center;
+
+    @include media_768() {
+        margin-bottom: 10px;
+    }
+}
+
+.duck {
+    width: 100%;
+}

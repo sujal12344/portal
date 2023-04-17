@@ -1,0 +1,14 @@
+@import 'src/styles/mixins';
+
+.logoContainer {
+    display: flex;
+    align-items: center;
+}
+
+.logoText {
+    width: 180px;
+
+    @media only screen and (max-width: 800px) {
+        display: none;
+    }
+}

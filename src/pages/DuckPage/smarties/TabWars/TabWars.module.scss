@@ -1,0 +1,25 @@
+@import 'src/styles/mixins';
+
+.content {
+    padding: 0 20px 20px;
+}
+
+.container {
+    margin-bottom: 20px;
+}
+
+.btn {
+    margin-top: 20px;
+
+    @include media_768 {
+        font-size: $font-size;
+    }
+}
+
+.warningText {
+    margin-top: 22px;
+}
+
+.lockedContainer {
+    padding-bottom: 20px;
+}

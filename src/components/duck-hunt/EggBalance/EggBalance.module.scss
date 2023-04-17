@@ -1,0 +1,10 @@
+@import '/src/styles/mixins';
+
+.balance {
+    @include f-center();
+    @include radius(20);
+    height: 60px;
+    background-color: var(--color-yellow);
+    color: var(--color-black);
+    font-size: var(--m-font-size);
+}

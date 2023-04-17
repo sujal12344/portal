@@ -1,0 +1,80 @@
+import { FC, useCallback, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import Title from '$/components/common/Title';
+import Checkbox from '$/components/common/Checkbox';
+
+import { useFilters } from '../../hooks';
+import getCheckAll from './config';
+import st from './CheckboxesSection.module.scss';
+
+interface IProps {
+    className?: string;
+    items: Array<{ name: string; title: string }>;
+    title: string;
+    paramName:
+        | 'colors'
+        | 'generations'
+        | 'breeding'
+        | 'selectedGenes'
+        | 'hasAchievements'
+        | 'artefactTypes'
+        | 'cataloguePlacement';
+}
+
+const CheckboxesSection: FC<IProps> = ({ className, items, paramName, title: mainTitle }) => {
+    const { t } = useTranslation();
+
+    const defaultValue = useMemo(() => items.map(({ name }) => name), [items]);
+
+    const { currentParam, handleChangeParam } = useFilters(paramName);
+
+    const isAllSelected = getCheckAll(currentParam, items);
+
+    const handleChange = useCallback(
+        ({ currentTarget: { name } }) => {
+            if (currentParam.includes(name)) {
+                handleChangeParam(currentParam.filter((item) => name !== item));
+            } else {
+                handleChangeParam([...currentParam, name]);
+            }
+        },
+        [currentParam, handleChangeParam],
+    );
+
+    const handleToggleAll = useCallback(() => {
+        if (isAllSelected) {
+            handleChangeParam([]);
+        } else {
+            handleChangeParam(defaultValue);
+        }
+    }, [isAllSelected, defaultValue, handleChangeParam]);
+
+    return (
+        <div className={className}>
+            <div className={st.header}>
+                <Title as="p" size="h3">
+                    {mainTitle}
+                </Title>
+
+                <button type="button" className={st.toggleBtn} onClick={handleToggleAll}>
+                    {t(isAllSelected ? 'marketplace.unselect_all' : 'marketplace.select_all')}
+                </button>
+            </div>
+
+            {items.map(({ title, name }) => (
+                <Checkbox
+                    key={name}
+                    checked={currentParam.includes(name)}
+                    className={st.checkbox}
+                    name={name}
+                    onChange={handleChange}
+                >
+                    {t(title)}
+                </Checkbox>
+            ))}
+        </div>
+    );
+};
+
+export default CheckboxesSection;

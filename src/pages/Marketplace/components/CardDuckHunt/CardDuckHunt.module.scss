@@ -1,0 +1,23 @@
+@import 'src/styles/mixins';
+
+.duckHunt {
+    text-align: center;
+}
+
+.title {
+    @include f-center();
+    font-size: $s-font-size;
+    line-height: 17px;
+    margin-bottom: 5px;
+
+    &::before {
+        @include square(16);
+        background: no-repeat url('../../img/egg.svg') 50% / contain;
+        content: '';
+        margin-right: 2px;
+    }
+}
+
+.titleText {
+    opacity: 0.4;
+}

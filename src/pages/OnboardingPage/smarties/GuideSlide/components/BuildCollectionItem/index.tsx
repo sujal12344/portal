@@ -1,0 +1,84 @@
+import { FC, SyntheticEvent } from 'react';
+import cn from 'classnames';
+import { Trans, useTranslation } from 'react-i18next';
+
+import imgHatch from '$/assets/svg/button-circles/eggs.svg';
+import imgDollar from '$/assets/svg/button-circles/dollar.svg';
+import ExternalLink from '$/components/common/ExternalLink';
+import Button from '$/components/common/Button';
+import ROUTES from '$/constants/routes';
+import Text from '$/components/common/Text';
+
+import GuideEnum from '../../config';
+import GuideAccordionSummary from '../GuideAccordionSummary';
+import st from '../../GuideSlide.module.scss';
+
+interface Props {
+    activeId: GuideEnum;
+    onClick: (e: SyntheticEvent<HTMLButtonElement>) => void;
+}
+
+const BuildCollectionItem: FC<Props> = ({ activeId, onClick }) => {
+    const { t } = useTranslation();
+
+    return (
+        <GuideAccordionSummary
+            id={GuideEnum.BUILD_COLLECTION}
+            title={t('onboarding.slides.guide.build_collection.item.title')}
+            activeId={activeId}
+            onClick={onClick}
+        >
+            <Text as="p">
+                <Trans i18nKey="onboarding.slides.guide.build_collection.item.text_1" />
+            </Text>
+
+            <br />
+
+            <Text as="p">
+                <Trans i18nKey="onboarding.slides.guide.build_collection.item.text_2" />
+            </Text>
+
+            <Button
+                fluid
+                external
+                className={st.iconBtn}
+                size="big"
+                type="icon-rounded"
+                color="genotype"
+                startIcon={<img src={imgDollar} alt="" className={cn(st.icon, st.iconBtnImg)} />}
+                href={ROUTES.MARKETPLACE_OFFERS}
+            >
+                <Text as="p">
+                    <Trans
+                        i18nKey="onboarding.slides.guide.build_collection.item.buttons.trade.title"
+                        components={{
+                            span: <Text className={st.yellow} color="yellow" />,
+                        }}
+                        values={{ value: '8.3' }}
+                    />
+                </Text>
+            </Button>
+
+            <Button
+                fluid
+                external
+                className={st.iconBtn}
+                size="big"
+                type="icon-rounded"
+                color="yellow"
+                startIcon={<img src={imgHatch} alt="" className={cn(st.icon, st.iconBtnImg)} />}
+                href={ROUTES.HATCH_DUCK}
+            >
+                <Trans i18nKey="onboarding.slides.guide.build_collection.item.buttons.hatch.title" />
+            </Button>
+
+            <div className={st.links}>
+                <ExternalLink href={t('onboarding.slides.guide.build_collection.item.links.about.link')}>
+                    <Trans i18nKey="onboarding.slides.guide.build_collection.item.links.about.title" />
+                </ExternalLink>
+            </div>
+        </GuideAccordionSummary>
+    );
+};
+
+export default BuildCollectionItem;

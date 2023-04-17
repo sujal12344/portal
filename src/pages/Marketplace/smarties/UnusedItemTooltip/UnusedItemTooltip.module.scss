@@ -1,0 +1,21 @@
+@import 'src/styles/mixins';
+
+.imgContainer {
+    @include circle(40);
+    @include f-center();
+    background-color: $color-white;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.img {
+    width: 30px;
+}
+
+.tooltip {
+    @include radius(52);
+    text-align: center;
+    width: 210px;
+    padding: 12px 20px;
+}

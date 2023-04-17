@@ -1,0 +1,29 @@
+@keyframes duck-reborn {
+    0% {
+        width: 100%;
+        height: 100%;
+    }
+    99% {
+        border-radius: 1000px;
+        width: 0;
+        height: 0;
+        opacity: 0.7;
+    }
+    100% {
+        border-radius: 1000px;
+        width: 0;
+        height: 0;
+        opacity: 0;
+        display: none;
+    }
+
+    to {
+        visibility: hidden;
+    }
+}
+
+.duck-reborn {
+    transform-origin: center;
+    position: absolute;
+    animation: duck-reborn 3s ease-in-out;
+}

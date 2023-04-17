@@ -1,0 +1,8 @@
+.mapFooter {
+    display: grid;
+    grid-auto-flow: column;
+    text-align: center;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin: 20px;
+}

@@ -1,0 +1,53 @@
+@import 'src/styles/mixins';
+
+.row {
+    border-bottom: 1px solid $border-color;
+    color: $color-white;
+    display: flex;
+    align-items: center;
+    height: 80px;
+    padding: 0 $desktop-padding;
+
+    @include media_1024() {
+        display: block;
+        word-break: break-all;
+        white-space: pre-wrap;
+        height: auto;
+        padding: 20px $mobile-padding;
+
+        &:last-child {
+            margin-bottom: 120px;
+        }
+    }
+
+    &:first-child {
+        border-top: 1px solid $border-color;
+    }
+}
+
+.label {
+    flex: none;
+    opacity: 0.3;
+    width: 100%;
+    max-width: 240px;
+
+    @include media_1024() {
+        display: block;
+        max-width: initial;
+        margin-bottom: 10px;
+    }
+}
+
+.langControl {
+    z-index: 1;
+}
+
+.langOptions {
+    width: 218px;
+}
+
+.btn {
+    @include media_1024() {
+        width: 100%;
+    }
+}

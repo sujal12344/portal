@@ -1,0 +1,80 @@
+import { Nft } from '../../../cache-common/models';
+
+export interface BidEntity {
+    bidId: string;
+    amount: number;
+    auctionId: string;
+    author: string;
+    status: string;
+}
+
+export interface AuctionEntity {
+    auctionId: string;
+    assetId: string;
+    bids: BidEntity[];
+    currency: string;
+    description: string;
+    instantPrice: number;
+    startPrice: number;
+    startedAt: number;
+    status: string;
+}
+
+export interface ConnectionEntity {
+    duckId: string;
+    assetId: string;
+    type: string;
+    item: Nft;
+}
+
+interface NftLockEntity {
+    assetId: string;
+    dApp: string;
+    lockedTill?: number | null;
+    unlockedTill?: number | null;
+}
+
+export interface NftEntity {
+    assetId: string;
+    issueHeight: number;
+    createdAt: Date;
+    issuer: string;
+    name: string;
+    originTransactionId: string;
+    type: string;
+    owner: string;
+}
+
+export interface DuckProps {
+    assetId: string;
+    oldRarity: number;
+    rarity: number;
+    canBreed: boolean;
+    issueNumber: number;
+    achievements: string[];
+    parents: string[];
+    genotype: string;
+    offspring?: string;
+    grownFrom?: string;
+    productivity?: number;
+}
+
+export interface DuckEntity extends NftEntity, DuckProps {
+    exists: boolean;
+    auction: AuctionEntity;
+    connections: ConnectionEntity[];
+    locks: NftLockEntity[];
+}
+
+export interface DucklingEntity extends NftEntity {
+    level: number;
+    blacklisted: boolean;
+    grown: boolean;
+    growth: number;
+    generation: string;
+    fedSpice?: number;
+    feedNeeded?: number;
+    grownInto?: string;
+    startPercentage: number;
+    issuedByFeedCall: boolean;
+}

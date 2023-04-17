@@ -1,0 +1,73 @@
+@import 'src/styles/app/common/variables';
+@import 'src/styles/colors';
+
+.tag {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.small {
+    border-radius: 10px;
+    line-height: 20px;
+    padding: 0 5px;
+}
+
+.medium {
+    border-radius: 13px;
+    line-height: 26px;
+    padding: 0 10px;
+}
+
+.large {
+    border-radius: 30px;
+    line-height: 60px;
+    padding: 0 15px;
+    font-size: $m-font-size;
+}
+
+.black {
+    background-color: $color-dark;
+}
+
+.green {
+    background-color: $dark-green;
+}
+
+.light-green {
+    background-color: $green;
+}
+
+.red {
+    background-color: $color-red;
+}
+
+.yellow {
+    color: $color-dark;
+    background-color: var(--color-yellow);
+}
+
+.gray {
+    background-color: #474747;
+}
+
+.silver {
+    background-color: #979797;
+}
+
+.genotype {
+    color: #0f0f0f;
+    background-color: $color-genotype;
+}
+
+.magenta {
+    background-color: $color-magenta;
+}
+
+.purple {
+    background-color: $color-purple;
+}
+
+.fancy {
+    color: #19202e;
+    background-image: linear-gradient(120.45deg, #fbbc2f 31.49%, #ec7cd3 84.14%);
+}

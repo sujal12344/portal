@@ -1,0 +1,163 @@
+.background {
+    background-color: #1e1e1e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.content {
+    max-width: 1380px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.title {
+    font-family: 'Druk Cond Cy';
+    font-style: normal;
+    font-weight: 1000;
+    font-size: 190px;
+    line-height: 228px;
+    text-align: center;
+    letter-spacing: 0.03em;
+    color: #ffffff;
+    z-index: 1;
+    margin-top: 62px;
+}
+
+.subtitle {
+    font-family: 'Druk Cond Cy';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 110px;
+    line-height: 132px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+    z-index: 1;
+}
+
+.button {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 81px;
+    gap: 10px;
+
+    width: 340px;
+    height: 90px;
+
+    background: #ffd346;
+    border-radius: 20px;
+
+    font-family: 'Suisse Intl';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 26px;
+    text-align: center;
+    color: #000000;
+
+    margin-top: 56px;
+}
+
+.buttonBlock {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.stars {
+    position: absolute;
+    left: 5%;
+    top: 5%;
+}
+
+.scribble3 {
+    position: absolute;
+    left: 10%;
+    top: 30%;
+}
+
+.scribble4 {
+    position: absolute;
+    right: 2%;
+    top: 6%;
+}
+
+.scribble1Block {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    overflow: hidden;
+}
+
+.scribble2Block {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    display: flex;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+
+.scribble1 {
+    position: absolute;
+    margin-left: 20%;
+    margin-top: 50px;
+}
+
+.scribble2 {
+    position: absolute;
+    margin-right: 20%;
+    margin-top: 40px;
+}
+
+.crazy {
+    margin-right: 7px;
+}
+
+@media (max-width: 768px) {
+    .scribble1Block {
+        display: none;
+    }
+    .scribble2Block {
+        display: none;
+    }
+    .scribble3 {
+        display: none;
+    }
+    .scribble4 {
+        display: none;
+    }
+    .stars {
+        display: none;
+    }
+
+    .title {
+        font-size: 91.0882px;
+        line-height: 109px;
+        margin-top: 36px;
+    }
+
+    .subtitle {
+        font-size: 52.7353px;
+        line-height: 63px;
+    }
+
+    .crazy {
+        height: 60px;
+    }
+
+    .button {
+        width: 280px;
+        height: 80px;
+        padding: 27px 51px;
+        margin-top: 30px;
+    }
+}

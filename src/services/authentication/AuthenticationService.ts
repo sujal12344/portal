@@ -1,0 +1,2045 @@
+/* eslint-disable */
+import axios from 'axios';
+import { Signer, UserData } from '@waves/signer';
+import { ProviderWeb as ExchangeWeb } from '@waves.exchange/provider-web';
+import { ProviderCloud as ExchangeCloud } from '@waves.exchange/provider-cloud';
+import { base58Encode, base64Encode, stringToBytes } from '@waves/ts-lib-crypto';
+
+import type { ArtefactType } from '$shared/types';
+import { getAddress, getAssetID } from '$shared/domain/constants';
+import { Worlds } from '$shared/enums';
+import { isDevEnv, roundUp, stringifyFloat } from '$shared/utils';
+import { toEggs, toEggsInt } from '$shared/domain/amounts';
+
+import { NODE_URL, SCAN_URL, API_URL } from '$/constants';
+import artefactService from '$/services/api/artefact';
+import collectiveFarmsService from '$/services/api/collective-farm';
+import { KEEPER_LOGIN, WX_EMAIL_LOGIN, WX_WEB_LOGIN } from '$/store/actions/auth.actions';
+import reachGoal from '$/utils/reachGoal';
+import { getReferrerAddress } from '$/browser/localStorage';
+import { getPublicKey } from '$/browser/localStorage/public-key';
+
+import AuthDataSignStore from './AuthDataSignStore';
+import DECIMALS from '$shared/domain/decimals';
+
+const EGG_ASSET_ID = getAssetID('EGG');
+const SPICE_ASSET_ID = getAssetID('SPICE');
+const OLD_EGG_ASSET_ID = getAssetID('OLD_EGG');
+
+const AUCTION_DAPP_ADDRESS = getAddress('AUCTION_DAPP');
+const BABY_DUCKS_DAPP_ADDRESS = getAddress('BABY_DUCKS_DAPP');
+const BREEDING_BABY_DUCKS_DAPP_ADDRESS = getAddress('BREEDING_BABY_DUCKS_DAPP');
+const BREEDER_DAPP_ADDRESS = getAddress('BREEDER_DAPP');
+const COMMUNITY_DUCK_DAPP_ADDRESS = getAddress('COMMUNITY_DUCK_DAPP');
+const COMMUNITY_DUCK_DAPP_ADDRESS_2023 = getAddress('COMMUNITY_DUCK_DAPP_2023');
+const FARMING_DAPP_ADDRESS = getAddress('FARMING_DAPP');
+const GAME_DAPP_ADDRESS = getAddress('GAME_DAPP');
+const METARACE_DAPP_ADDRESS = getAddress('METARACE_DAPP');
+const HUNT_ADDRESS = getAddress('NEW_HUNT_DAPP');
+const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
+const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
+const WEARABLES_DAPP_ADDRESS = getAddress('WEARABLES_DAPP');
+const ACCOUNT_BOOSTER_DAPP_ADDRESS = getAddress('ACCOUNT_BOOSTER_DAPP');
+const DUCK_HOUSE_DAPP_ADDRESS = getAddress('DUCK_HOUSE_DAPP');
+const MEGA_DUCK_HOUSE_DAPP_ADDRESS = getAddress('MEGA_DUCK_HOUSE_DAPP');
+const MARKETPLACE_PROXY_ADDRESS = getAddress('MARKETPLACE_PROXY');
+const REBIRTH_DAPP_ADDRESS = getAddress('REBIRTH_DAPP');
+const SPENCER_PROXY_DAPP_ADDRESS = getAddress('SPENCER_PROXY_DAPP');
+const SWAP_DAPP_ADDRESS = getAddress('SWAP_DAPP');
+const SWOP_PROMO_ADDRESS = getAddress('SWOP_PROMO');
+const OPENSEA_GATEWAY_ADDRESS = getAddress('OPENSEA_GATEWAY_DAPP');
+const ROPE_EGG_ADDRESS = getAddress('ROPE_EGG_DAPP');
+const RECHARGE_TOTAL_CAPACITY_ADDRESS = getAddress('DUCK_CAPACITY_DAPP');
+const SKILL_TREE_DAPP = getAddress('SKILL_TREE_DAPP');
+const SWOP_DAPP_ADDRESS = getAddress('SWOP_DAPP');
+const LOTTERY_DAPP_ADDRESS = getAddress('LOTTERY_DAPP_ADDRESS');
+const RENT_ADDRESS = getAddress('RENT_DAPP_ADDRESS');
+const USDT_ASSET_ID = getAssetID('USDT');
+const LOTTERY_ASSET_ID = isDevEnv() ? EGG_ASSET_ID : USDT_ASSET_ID;
+
+const payment = (
+    payments: Array<{
+        assetId: assetId | null;
+        amount: number;
+    }>,
+) => payments.filter(({ amount }) => amount > 0);
+
+class AuthenticationService {
+    collectiveFarms = {};
+
+    signer: Record<string, Signer> = {};
+
+    private async init(authType: string) {
+        if (authType === WX_EMAIL_LOGIN && !(WX_EMAIL_LOGIN in this.signer)) {
+            this.signer[WX_EMAIL_LOGIN] = new Signer({ NODE_URL });
+            await this.signer[WX_EMAIL_LOGIN].setProvider(new ExchangeCloud());
+            return;
+        }
+        if (authType === WX_WEB_LOGIN && !(WX_WEB_LOGIN in this.signer)) {
+            this.signer[WX_WEB_LOGIN] = new Signer({ NODE_URL });
+            await this.signer[WX_WEB_LOGIN].setProvider(new ExchangeWeb());
+            return;
+        }
+    }
+
+    startWxEmailLogin = async (): Promise<UserData | void> => {
+        await this.init(WX_EMAIL_LOGIN);
+        return this.signer[WX_EMAIL_LOGIN].login().catch(() => {
+            window.location.href = '/';
+        });
+    };
+
+    startWxWebLogin = async (): Promise<UserData> => {
+        await this.init(WX_WEB_LOGIN);
+        return this.signer[WX_WEB_LOGIN].login();
+    };
+
+    startKeeperLogin = async (): Promise<any> => {
+        if (window.WavesKeeper) {
+            // @ts-expect-error no type for wavesAuth
+            return window.WavesKeeper.wavesAuth();
+        }
+        // eslint-disable-next-line no-alert
+        alert('Waves keeper is not installed.');
+    };
+
+    logout = (authType: string): void => {
+        AuthDataSignStore.remove();
+        if (this.signer[authType]) {
+            this.signer[authType].logout();
+        }
+    };
+
+    getAccountAddress = (): string => {
+        const localStorageData = window.localStorage.getItem('angle-store-key');
+        if (!localStorageData) {
+            return '';
+        }
+        const authData = JSON.parse(localStorageData).auth;
+        const { address } = authData;
+        return address;
+    };
+
+    getIsCollectiveFarm = async (): Promise<boolean> => {
+        const address = this.getAccountAddress();
+        if (this.collectiveFarms.hasOwnProperty(address)) {
+            return this.collectiveFarms[address];
+        }
+        const isCollectiveFarm = await collectiveFarmsService.checkIsCollectiveFarm(address);
+        this.collectiveFarms[address] = isCollectiveFarm;
+        return isCollectiveFarm;
+    };
+
+    getTotalFee = async (feeSize: string): Promise<number | string> => {
+        const additionalFeeForCollectiveFarms = 400000;
+        try {
+            const isCollectiveFarm = await this.getIsCollectiveFarm();
+            let intFeeSize = Number(feeSize);
+            if (typeof feeSize === 'string') {
+                intFeeSize = parseFloat(feeSize) * 1e8;
+            }
+            const finalFee = isCollectiveFarm ? intFeeSize + additionalFeeForCollectiveFarms : intFeeSize;
+            if (typeof feeSize === 'string') {
+                return (finalFee / 1e8).toFixed(3);
+            }
+            return finalFee;
+        } catch (e) {
+            return feeSize;
+        }
+    };
+
+    signAndPublishViaKeeper = async (txOptions) => {
+        await this.init(KEEPER_LOGIN);
+        return window.WavesKeeper.signAndPublishTransaction({
+            type: 16,
+            data: {
+                ...txOptions,
+                fee: {
+                    tokens: await this.getTotalFee('0.005'),
+                    assetId: 'WAVES',
+                },
+            },
+        });
+    };
+
+    signAndPublishViaOther = async (authType: string, txOptions) => {
+        await this.init(authType);
+        return this.signer[authType].invoke(txOptions).broadcast();
+    };
+
+    doSign = async (authType: string, txOptions) => {
+        const publicKey = getPublicKey();
+        if (publicKey) {
+            txOptions.senderPublicKey = base58Encode(publicKey);
+        }
+
+        const { amount: eggsAmount = 0 } = txOptions.payment.find(({ assetId }) => assetId === EGG_ASSET_ID) ?? {};
+        const tx =
+            authType === KEEPER_LOGIN
+                ? await this.signAndPublishViaKeeper(txOptions)
+                : await this.signAndPublishViaOther(authType, txOptions);
+
+        if (eggsAmount) {
+            reachGoal('SPENT_EGGS', { value: stringifyFloat(toEggs(eggsAmount), 8) });
+        }
+
+        return tx;
+    };
+
+    startHatching = async (authType, lastPrice) => {
+        const txOptions = {
+            dApp: INCUBATOR_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'startDuckHatching',
+                args: [
+                    {
+                        type: 'string',
+                        value: getReferrerAddress(),
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: lastPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    signCustomData = async (authType, message) => {
+        await this.init(authType);
+        if (authType === KEEPER_LOGIN) {
+            const bytes = stringToBytes(message);
+            const encodeStr = base64Encode(bytes);
+            const result = await window.WavesKeeper.signCustomData({
+                version: 1,
+                binary: encodeStr,
+            });
+
+            return result.signature;
+        }
+        return this.signer[authType].signMessage(message);
+    };
+
+    finishHatching = async (authType, hatchingTxId) => {
+        const txOptions = {
+            dApp: INCUBATOR_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'finishDuckHatching',
+                args: [
+                    {
+                        type: 'string',
+                        value: hatchingTxId,
+                    },
+                ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    transferEggs = async (authType, recipient: addressId, amount: number) => {
+        await this.init(authType);
+        const txOptions = {
+            recipient,
+            amount: toEggsInt(amount),
+            // fee: await this.getTotalFee(100000),
+            assetId: EGG_ASSET_ID,
+        };
+
+        if (authType === KEEPER_LOGIN) {
+            return window.WavesKeeper.signAndPublishTransaction({
+                type: 4,
+                data: {
+                    amount: {
+                        assetId: EGG_ASSET_ID,
+                        tokens: amount.toString(),
+                    },
+                    recipient: txOptions.recipient,
+                    fee: {
+                        tokens: await this.getTotalFee('0.001'),
+                        assetId: 'WAVES',
+                    },
+                },
+            });
+        }
+        return this.signer[authType].transfer(txOptions).broadcast();
+    };
+
+    ropeEgg = async (authType, eggId: string, amount: number, distance: number, signature: string) => {
+        let dappArgs = [
+            { type: 'string', value: eggId },
+            { type: 'integer', value: amount },
+            { type: 'integer', value: distance },
+            { type: 'string', value: signature },
+        ];
+        let dappAddress = ROPE_EGG_ADDRESS;
+        let functionToCall = 'buyRope';
+
+        const txOptions = {
+            dApp: dappAddress,
+            call: {
+                function: functionToCall,
+                args: dappArgs,
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    addCapacityToDuckInHunt = async (authType, duckId: string, addedCapacity: number, amount: number) => {
+        let dappArgs = [
+            { type: 'string', value: duckId },
+            { type: 'integer', value: addedCapacity },
+        ];
+        let dappAddress = RECHARGE_TOTAL_CAPACITY_ADDRESS;
+        let functionToCall = 'addCapacityToDuckInHunt';
+
+        const txOptions = {
+            dApp: dappAddress,
+            call: {
+                function: functionToCall,
+                args: dappArgs,
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    transferNft = async (authType, recipient, nftId) => {
+        await this.init(authType);
+        const txOptions = {
+            recipient,
+            amount: 1,
+            // fee: await this.getTotalFee(100000),
+            assetId: nftId,
+        };
+
+        if (authType === KEEPER_LOGIN) {
+            return window.WavesKeeper.signAndPublishTransaction({
+                type: 4,
+                data: {
+                    amount: {
+                        assetId: nftId,
+                        tokens: '1',
+                    },
+                    recipient: txOptions.recipient,
+                    fee: {
+                        tokens: await this.getTotalFee('0.001'),
+                        assetId: 'WAVES',
+                    },
+                },
+            });
+        }
+        return this.signer[authType].transfer(txOptions).broadcast();
+    };
+
+    initAuction = async (
+        authType,
+        nftId: nftId,
+        params: { initialPrice: number; instantPrice: number; comment: string },
+    ) => {
+        let dappArgs = [
+            { type: 'integer', value: params.initialPrice },
+            { type: 'integer', value: params.instantPrice },
+            { type: 'string', value: params.comment },
+            { type: 'string', value: 'false' },
+        ];
+        let dappAddress = AUCTION_DAPP_ADDRESS;
+        let functionToCall = 'initAuction';
+
+        if (await this.getIsCollectiveFarm()) {
+            const marketSignData = await this.getMarketSignData(nftId);
+
+            dappAddress = MARKETPLACE_PROXY_ADDRESS;
+            dappArgs = [
+                { type: 'string', value: functionToCall },
+                ...dappArgs,
+                { type: 'string', value: marketSignData.achievement },
+                { type: 'string', value: marketSignData.canbreed },
+                { type: 'string', value: marketSignData.genes },
+                { type: 'integer', value: marketSignData.price },
+                { type: 'string', value: marketSignData.rarity },
+                { type: 'integer', value: marketSignData.timestamp },
+                { type: 'string', value: marketSignData.signature },
+            ];
+            functionToCall = 'callMarketplaceProxy';
+        }
+
+        const txOptions = {
+            dApp: dappAddress,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: functionToCall,
+                args: dappArgs,
+            },
+            payment: payment([
+                {
+                    assetId: nftId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    instantBuy = async (authType, auctionId: auctionId, nftId: nftId, instantPrice: number, eggSell: boolean) => {
+        let dappArgs = [{ type: 'string', value: auctionId }];
+        let dappAddress = AUCTION_DAPP_ADDRESS;
+        let functionToCall = 'instantBuy';
+
+        if (await this.getIsCollectiveFarm()) {
+            const marketSignData = await this.getMarketSignData(nftId);
+
+            dappAddress = MARKETPLACE_PROXY_ADDRESS;
+            dappArgs = [
+                { type: 'string', value: functionToCall },
+                { type: 'integer', value: 0 },
+                { type: 'integer', value: 0 },
+                dappArgs[0],
+                { type: 'string', value: '' },
+                { type: 'string', value: marketSignData.achievement },
+                { type: 'string', value: marketSignData.canbreed },
+                { type: 'string', value: marketSignData.genes },
+                { type: 'integer', value: marketSignData.price },
+                { type: 'string', value: marketSignData.rarity },
+                { type: 'integer', value: marketSignData.timestamp },
+                { type: 'string', value: marketSignData.signature },
+            ];
+            functionToCall = 'callMarketplaceProxy';
+        }
+        const txOptions = {
+            dApp: dappAddress,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: functionToCall,
+                args: dappArgs,
+            },
+            payment: payment([
+                {
+                    assetId: eggSell ? EGG_ASSET_ID : null,
+                    amount: instantPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    cancelAuction = async (authType, auctionId) => {
+        let dappArgs = [{ type: 'string', value: auctionId }];
+        let dappAddress = AUCTION_DAPP_ADDRESS;
+        let functionToCall = 'cancelAuction';
+
+        if (await this.getIsCollectiveFarm()) {
+            dappAddress = MARKETPLACE_PROXY_ADDRESS;
+            dappArgs = [
+                { type: 'string', value: functionToCall },
+                { type: 'integer', value: 0 },
+                { type: 'integer', value: 0 },
+                ...dappArgs,
+                { type: 'string', value: '' },
+                { type: 'string', value: '' },
+                { type: 'string', value: '' },
+                { type: 'string', value: '' },
+                { type: 'integer', value: 0 },
+                { type: 'string', value: '' },
+                { type: 'integer', value: 0 },
+                { type: 'string', value: '' },
+            ];
+            functionToCall = 'callMarketplaceProxy';
+        }
+
+        const txOptions = {
+            dApp: dappAddress,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: functionToCall,
+                args: dappArgs,
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    placeBidCommon = async (authType, auctionId: auctionId, bidPrice: number, eggSell?: boolean) => {
+        const txOptions = {
+            dApp: AUCTION_DAPP_ADDRESS,
+            call: {
+                function: 'placeBid',
+                args: [{ type: 'string', value: auctionId }],
+            },
+            payment: payment([
+                {
+                    assetId: eggSell ? EGG_ASSET_ID : null,
+                    amount: bidPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    placeBidCF = async (authType, auctionId: auctionId, nftId: nftId, bidPrice: number, eggSell?: boolean) => {
+        const marketSignData = await this.getMarketSignData(nftId);
+
+        const txOptions = {
+            dApp: MARKETPLACE_PROXY_ADDRESS,
+            call: {
+                function: 'callMarketplaceProxy',
+                args: [
+                    { type: 'string', value: 'placeBid' },
+                    { type: 'integer', value: 0 },
+                    { type: 'integer', value: 0 },
+                    { type: 'string', value: auctionId },
+                    { type: 'string', value: '' },
+                    { type: 'string', value: marketSignData.achievement },
+                    { type: 'string', value: marketSignData.canbreed },
+                    { type: 'string', value: marketSignData.genes },
+                    { type: 'integer', value: marketSignData.price },
+                    { type: 'string', value: marketSignData.rarity },
+                    { type: 'integer', value: marketSignData.timestamp },
+                    { type: 'string', value: marketSignData.signature },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: eggSell ? EGG_ASSET_ID : null,
+                    amount: bidPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    placeBid = async (authType, auctionId: auctionId, nftId: nftId, bidPrice: number, eggSell?: boolean) => {
+        const isCollectiveFarm = await this.getIsCollectiveFarm();
+
+        return isCollectiveFarm
+            ? this.placeBidCF(authType, auctionId, nftId, bidPrice, eggSell)
+            : this.placeBidCommon(authType, auctionId, bidPrice, eggSell);
+    };
+
+    cancelBid = async (authType, auctionId, bidId) => {
+        let dappArgs = [
+            { type: 'string', value: auctionId },
+            { type: 'string', value: bidId },
+        ];
+        let dappAddress = AUCTION_DAPP_ADDRESS;
+        let functionToCall = 'cancelBid';
+
+        if (await this.getIsCollectiveFarm()) {
+            dappAddress = MARKETPLACE_PROXY_ADDRESS;
+            dappArgs = [
+                { type: 'string', value: functionToCall },
+                { type: 'integer', value: 0 },
+                { type: 'integer', value: 0 },
+                ...dappArgs,
+                { type: 'string', value: '' },
+                { type: 'string', value: '' },
+                { type: 'string', value: '' },
+                { type: 'integer', value: 0 },
+                { type: 'string', value: '' },
+                { type: 'integer', value: 0 },
+                { type: 'string', value: '' },
+            ];
+            functionToCall = 'callMarketplaceProxy';
+        }
+
+        const txOptions = {
+            dApp: dappAddress,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: functionToCall,
+                args: dappArgs,
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    acceptBid = async (authType, auctionId: auctionId, nftId: nftId, bidId: bidId) => {
+        let dappArgs = [
+            { type: 'string', value: auctionId },
+            { type: 'string', value: bidId },
+        ];
+        let dappAddress = AUCTION_DAPP_ADDRESS;
+        let functionToCall = 'acceptBid';
+
+        if (await this.getIsCollectiveFarm()) {
+            const marketSignData = await this.getMarketSignData(nftId);
+
+            dappAddress = MARKETPLACE_PROXY_ADDRESS;
+            dappArgs = [
+                { type: 'string', value: functionToCall },
+                { type: 'integer', value: 0 },
+                { type: 'integer', value: 0 },
+                ...dappArgs,
+                { type: 'string', value: marketSignData.achievement },
+                { type: 'string', value: marketSignData.canbreed },
+                { type: 'string', value: marketSignData.genes },
+                { type: 'integer', value: marketSignData.price },
+                { type: 'string', value: marketSignData.rarity },
+                { type: 'integer', value: marketSignData.timestamp },
+                { type: 'string', value: marketSignData.signature },
+            ];
+            functionToCall = 'callMarketplaceProxy';
+        }
+        const txOptions = {
+            dApp: dappAddress,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: functionToCall,
+                args: dappArgs,
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    directBuyItem = async (authType, itemName: ArtefactType, price: integer, priceAssetId: assetId) => {
+        const txOptions = {
+            dApp: LOOT_BOXES_DAPP_ADDRESS,
+            call: {
+                function: 'directBuyItem',
+                args: [{ type: 'string', value: itemName }],
+            },
+            payment: payment([
+                {
+                    assetId: priceAssetId,
+                    amount: price,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    startDuckBreeding = async (authType, duck1NftId, duck2NftId) => {
+        const txOptions = {
+            dApp: BREEDER_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'startDuckBreeding',
+                args: [
+                    {
+                        type: 'string',
+                        value: getReferrerAddress(),
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: duck1NftId,
+                    amount: 1,
+                },
+                {
+                    assetId: duck2NftId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    breedDucks = async (authType, firstDuckId: duckId, secondDuckId: duckId, breedPrice: integer) => {
+        const txOptions = {
+            dApp: BREEDER_DAPP_ADDRESS,
+            call: {
+                function: 'startDuckBreeding',
+                args: [
+                    {
+                        type: 'string',
+                        value: getReferrerAddress(),
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: firstDuckId,
+                    amount: 1,
+                },
+                {
+                    assetId: secondDuckId,
+                    amount: 1,
+                },
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: breedPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    finishBreeding = async (authType, breedingTxId) => {
+        const txOptions = {
+            dApp: BREEDER_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'finishDuckHatching',
+                args: [
+                    {
+                        type: 'string',
+                        value: breedingTxId,
+                    },
+                ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    finishDucklingBreeding = async (authType, breedingTxId: txId, ducklingId: ducklingId) => {
+        const txOptions = {
+            dApp: BREEDER_DAPP_ADDRESS,
+            call: {
+                function: 'finishDuckHatching',
+                args: [
+                    {
+                        type: 'string',
+                        value: breedingTxId,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: ducklingId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    buyPerch = async (authType, color, perchPrice: eggint) => {
+        const txOptions = {
+            dApp: FARMING_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'buyPerch',
+                args: [
+                    {
+                        type: 'string',
+                        value: color,
+                    },
+                    {
+                        type: 'string',
+                        value: getReferrerAddress(),
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: perchPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    claimFreePerch = async (authType, color) => {
+        const txOptions = {
+            dApp: SWOP_PROMO_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'claimPerch',
+                args: [
+                    {
+                        type: 'string',
+                        value: color,
+                    },
+                ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    claimFreeMantle = async (authType, choise, assetId) => {
+        const txOptions = {
+            dApp: SWOP_PROMO_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'claimMantle',
+                args: [
+                    {
+                        type: 'string',
+                        value: choise,
+                    },
+                    {
+                        type: 'string',
+                        value: assetId,
+                    },
+                ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    farmingClaim = async (authType, assetId) => {
+        const txOptions = {
+            dApp: FARMING_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'claimReward',
+                args: [
+                    {
+                        type: 'string',
+                        value: assetId,
+                    },
+                ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    unstakeNFT = async (authType, assetId, isJackpot = false) => {
+        let dappArgs = [{ type: 'string', value: assetId }];
+        let dappAddress = FARMING_DAPP_ADDRESS;
+        let functionToCall = isJackpot ? 'unstakeJackpot' : 'unstakeNFT';
+
+        if (await this.getIsCollectiveFarm()) {
+            dappAddress = this.getAccountAddress();
+            dappArgs = [{ type: 'string', value: functionToCall }, ...dappArgs];
+            functionToCall = 'callUnstakeProxy';
+        }
+
+        const txOptions = {
+            dApp: dappAddress,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: functionToCall,
+                args: dappArgs,
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    stakeNFT = async (authType, assetId, isJackpot = false, color: string | null = null) => {
+        const txOptions = {
+            dApp: FARMING_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: isJackpot ? 'stakeJackpot' : 'stakeNFT',
+                args:
+                    isJackpot && color
+                        ? [
+                              {
+                                  type: 'string',
+                                  value: color,
+                              },
+                          ]
+                        : [],
+            },
+            payment: payment([
+                {
+                    assetId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    stakeFarmTokens = async (authType: string, stakingContract: string, shareAssetId: string, amount: number) => {
+        const txOptions = {
+            dApp: stakingContract,
+            call: {
+                function: 'stakeFarmTokens',
+                args: [
+                    {
+                        type: 'boolean',
+                        value: false,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: shareAssetId,
+                    amount,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    unlockFarmTokens = async (authType: string, stakingContract: string, amount: number) => {
+        const txOptions = {
+            dApp: stakingContract,
+            call: {
+                function: 'withdrawFarmTokens',
+                args: [
+                    {
+                        type: 'integer',
+                        value: amount,
+                    },
+                    {
+                        type: 'boolean',
+                        value: false,
+                    },
+                ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    claimReward = async (authType: string, stakingContract: string) => {
+        const txOptions = {
+            dApp: stakingContract,
+            call: {
+                function: 'claimReward',
+                args: [],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    initRebirth = async (authType, assetId, feeAmount: integer) => {
+        const txOptions = {
+            dApp: REBIRTH_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'initRebirth',
+                args: [
+                    {
+                        type: 'string',
+                        value: getReferrerAddress(),
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId,
+                    amount: 1,
+                },
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: feeAmount,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    finishRebirth = async (authType, initTxId) => {
+        const txOptions = {
+            dApp: REBIRTH_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'finishRebirth',
+                args: [
+                    {
+                        type: 'string',
+                        value: initTxId,
+                    },
+                ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    makeBidForSpencer = async (authType, auctionId, assetId, amount, buyout) => {
+        const txOptions = {
+            dApp: SPENCER_PROXY_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'buyWaves',
+                args: [
+                    {
+                        type: 'string',
+                        value: auctionId,
+                    },
+                    {
+                        type: 'boolean',
+                        value: buyout,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId,
+                    amount,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    swapEgg = async (authType, eggAmount) => {
+        const txOptions = {
+            dApp: SWAP_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'swapEgg',
+                args: [],
+            },
+            payment: payment([
+                {
+                    amount: eggAmount,
+                    assetId: OLD_EGG_ASSET_ID,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    takeOffArtefact = async (authType, duckId, artefactType = 'mantle') => {
+        const txOptions = {
+            dApp: GAME_DAPP_ADDRESS,
+            call: {
+                function: 'takeOffArtefact',
+                args: [
+                    {
+                        type: 'string',
+                        value: duckId,
+                    },
+                    {
+                        type: 'string',
+                        value: artefactType,
+                    },
+                ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    unlockFromDuckHunt = async (authType: string, duckId: string, signature: string, timestamp: integer) => {
+        const txOptions = {
+            dApp: HUNT_ADDRESS,
+            call: {
+                function: 'unlockDuck',
+                args: [
+                    {
+                        type: 'string',
+                        value: duckId,
+                    },
+                    {
+                        type: 'integer',
+                        value: timestamp,
+                    },
+                    {
+                        type: 'boolean',
+                        value: true,
+                    },
+                    {
+                        type: 'string',
+                        value: signature,
+                    },
+                ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    unlockFromGame = async (authType: string, duckId: string, gameName: Worlds) => {
+        let DAPP_ADDRESS = '';
+        if (gameName === Worlds.Metarace) {
+            DAPP_ADDRESS = METARACE_DAPP_ADDRESS;
+        }
+        if (gameName === Worlds.Hunt) {
+            DAPP_ADDRESS = HUNT_ADDRESS;
+        }
+
+        const txOptions = {
+            dApp: DAPP_ADDRESS,
+            call: {
+                function: 'unlockDuck',
+                args: [
+                    {
+                        type: 'string',
+                        value: duckId,
+                    },
+                ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    upgradeArtefact = async (authType, artefactId, paymentSize, couponsAmount) => {
+        const txOptions = {
+            dApp: GAME_DAPP_ADDRESS,
+            call: {
+                function: 'upgradeMantleByCoupons',
+                args: [
+                    {
+                        type: 'string',
+                        value: artefactId,
+                    },
+                    {
+                        type: 'integer',
+                        value: couponsAmount,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: paymentSize,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    /**
+     *
+     * @param authType
+     * @param data
+     * @returns {Promise<any>}
+     */
+    signGameData = async (authType, data) => {
+        await this.init(authType);
+        if (authType === KEEPER_LOGIN) {
+            return window.WavesKeeper.signCustomData({
+                version: 2,
+                data,
+            }).then(({ signature }) => signature);
+        }
+
+        return this.signer[authType].signMessage(JSON.stringify(data));
+    };
+
+    /**
+     *
+     * @param authType {String}
+     * @param address {String}
+     * @returns {Promise<{ data: Array<any>, signature: string,timestamp: number }>}
+     */
+    signAuthData = async (
+        authType,
+        address: addressId,
+    ): Promise<{ data: CustomData[]; signature: string; timestamp: integer }> => {
+        await this.init(authType);
+        const timestamp = Date.now() as integer;
+        const data = [
+            { type: 'string' as const, key: 'address', value: address },
+            { type: 'integer' as const, key: 'ts', value: timestamp },
+        ];
+        if (authType === KEEPER_LOGIN) {
+            return window.WavesKeeper.signCustomData({ version: 2, data }).then(({ data, signature, publicKey }) => ({
+                data,
+                signature,
+                timestamp,
+                publicKey,
+            }));
+        }
+        return this.signer[authType].signMessage(JSON.stringify(data)).then((signature) => ({
+            data,
+            signature,
+            timestamp,
+        }));
+    };
+
+    investEggInCollectiveFarm = async (authType, farmAddress, amount) => {
+        const txOptions = {
+            dApp: farmAddress,
+            call: {
+                function: 'provideLiquidity',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    buyEggs = async (authType: string, amount: number, assetId: assetId | null): Promise<void> => {
+        const txOptions = {
+            dApp: SWOP_DAPP_ADDRESS,
+            call: { function: 'buyEgg', args: [] },
+            payment: [{ assetId, amount }],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    buyMantle = async (authType, price) => {
+        const txOptions = {
+            dApp: GAME_DAPP_ADDRESS,
+            call: {
+                function: 'buyArtefact',
+                args: [
+                    {
+                        type: 'string',
+                        value: 'mantle',
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: price,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    buyRacerSuit = async (authType) => {
+        const txOptions = {
+            dApp: METARACE_DAPP_ADDRESS,
+            call: {
+                function: 'buyAccessItem',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: 1e8,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    buyLootBox = async (authType) => {
+        const txOptions = {
+            dApp: LOOT_BOXES_DAPP_ADDRESS,
+            call: {
+                function: 'buyArtefact',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: 3 * 1e8,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    openLootBox = async (boxId, authType) => {
+        const txOptions = {
+            dApp: LOOT_BOXES_DAPP_ADDRESS,
+            call: {
+                function: 'claimArtefact',
+                args: [{ type: 'string', value: boxId }],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    feedGenesisDuckling = async (
+        authType,
+        data: {
+            ducklingId: ducklingId;
+            signature: string;
+            maxToFeed: integer;
+            userNonce: integer;
+            feedAmount: integer;
+        },
+    ) => {
+        const { ducklingId, signature, maxToFeed, userNonce, feedAmount } = data;
+
+        const txOptions = {
+            dApp: BABY_DUCKS_DAPP_ADDRESS,
+            call: {
+                function: 'feedDuckling',
+                args: [
+                    {
+                        type: 'string',
+                        value: ducklingId,
+                    },
+                    {
+                        type: 'string',
+                        value: signature,
+                    },
+                    {
+                        type: 'integer',
+                        value: maxToFeed,
+                    },
+                    {
+                        type: 'integer',
+                        value: userNonce,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: SPICE_ASSET_ID,
+                    amount: feedAmount,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    feedBredDuckling = async (authType, ducklingId: ducklingId, feedAmount: integer) => {
+        const txOptions = {
+            dApp: BREEDING_BABY_DUCKS_DAPP_ADDRESS,
+            call: {
+                function: 'feedDuckling',
+                args: [
+                    {
+                        type: 'string',
+                        value: ducklingId,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: SPICE_ASSET_ID,
+                    amount: feedAmount,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    buyDuckling = async (authType, ducklingPrice: integer) => {
+        const txOptions = {
+            dApp: BABY_DUCKS_DAPP_ADDRESS,
+            call: {
+                function: 'buyDuckling',
+                args: [
+                    {
+                        type: 'string',
+                        value: getReferrerAddress(),
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: ducklingPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    putOnArtefact = async (authType, duckId, artefactId) => {
+        const txOptions = {
+            dApp: GAME_DAPP_ADDRESS,
+            call: {
+                function: 'putOnArtefact',
+                args: [
+                    {
+                        type: 'string',
+                        value: artefactId,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: duckId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    applyBreedingVaccineArtefact = async (
+        authType,
+        {
+            breedingTxId,
+            fixedGenePosition,
+            artefactId,
+            fromParent,
+        }: { artefactId: assetId; breedingTxId: txId; fromParent: number; fixedGenePosition: number },
+    ) => {
+        const txOptions = {
+            dApp: LOOT_BOXES_DAPP_ADDRESS,
+            call: {
+                function: 'fixedGene',
+                args: [
+                    {
+                        type: 'string',
+                        value: breedingTxId,
+                    },
+                    {
+                        type: 'integer',
+                        value: fromParent,
+                    },
+                    {
+                        type: 'integer',
+                        value: fixedGenePosition,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: artefactId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    applyLostGeneArtefact = async (
+        authType,
+        { breedingTxId, artefactId }: { artefactId: assetId; breedingTxId: txId },
+    ) => {
+        const txOptions = {
+            dApp: LOOT_BOXES_DAPP_ADDRESS,
+            call: {
+                function: 'freeGene',
+                args: [
+                    {
+                        type: 'string',
+                        value: breedingTxId,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: artefactId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    lockDuckForMetarace = async (authType, duckId) => {
+        const txOptions = {
+            dApp: METARACE_DAPP_ADDRESS,
+            call: {
+                function: 'lockDuck',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: duckId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    turnIntoDuck = async (authType, ducklingId) => {
+        const txOptions = {
+            dApp: BABY_DUCKS_DAPP_ADDRESS,
+            call: {
+                function: 'turnDucklingIntoDuck',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: ducklingId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    voteForCommunityDuck = async (authType, candidate) => {
+        const txOptions = {
+            dApp: COMMUNITY_DUCK_DAPP_ADDRESS,
+            call: {
+                function: 'voteFor',
+                args: [
+                    {
+                        type: 'string',
+                        value: candidate,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: 0.03 * 1e8,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    voteForCommunityDuck2023 = async (authType, candidate) => {
+        const txOptions = {
+            dApp: COMMUNITY_DUCK_DAPP_ADDRESS_2023,
+            call: {
+                function: 'voteFor',
+                args: [
+                    {
+                        type: 'string',
+                        value: candidate,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: 0.1 * 1e8,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    buyTicket = async (authType, count, discount) => {
+        let amount = count * DECIMALS.USDT;
+        if (discount) {
+            amount = amount - (amount * discount) / 100;
+        }
+        const txOptions = {
+            dApp: LOTTERY_DAPP_ADDRESS,
+            call: {
+                function: 'buyTicket',
+                args: [
+                    {
+                        type: 'integer',
+                        value: count,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: LOTTERY_ASSET_ID,
+                    amount,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    oneTimeUseFeed = async (authType, artefactId: assetId) => {
+        const txOptions = {
+            dApp: ACCOUNT_BOOSTER_DAPP_ADDRESS,
+            call: {
+                function: 'oneTimeUseFeed',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: artefactId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    stakeItem = async (authType, artefactId: assetId) => {
+        const txOptions = {
+            dApp: ACCOUNT_BOOSTER_DAPP_ADDRESS,
+            call: {
+                function: 'stakeItem',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: artefactId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    unstakeItem = async (authType, artefactType: ArtefactType) => {
+        const txOptions = {
+            dApp: ACCOUNT_BOOSTER_DAPP_ADDRESS,
+            call: {
+                function: 'unstakeItem',
+                args: [
+                    {
+                        type: 'string',
+                        value: artefactType,
+                    },
+                ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    stakeDuckHouse = async (authType, type: ArtefactType, artefactId: assetId) => {
+        const txOptions = {
+            dApp: artefactService.isMegaDuckHouse(type) ? MEGA_DUCK_HOUSE_DAPP_ADDRESS : DUCK_HOUSE_DAPP_ADDRESS,
+            call: {
+                function: 'stakeDuckHouse',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: artefactId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    unstakeDuckHouse = async (authType, type: ArtefactType, artefactId: assetId) => {
+        const txOptions = {
+            dApp: artefactService.isMegaDuckHouse(type) ? MEGA_DUCK_HOUSE_DAPP_ADDRESS : DUCK_HOUSE_DAPP_ADDRESS,
+            call: {
+                function: 'unstakeDuckHouse',
+                args: [
+                    {
+                        type: 'string',
+                        value: artefactId,
+                    },
+                ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    stakeDuckIntoHouse = async (authType, type: ArtefactType, duckHouseId: assetId, duckId: duckId) => {
+        const txOptions = {
+            dApp: artefactService.isMegaDuckHouse(type) ? MEGA_DUCK_HOUSE_DAPP_ADDRESS : DUCK_HOUSE_DAPP_ADDRESS,
+            call: {
+                function: 'stakeDuck',
+                args: [
+                    {
+                        type: 'string',
+                        value: duckHouseId,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: duckId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    unstakeDuckFromHouse = async (authType, type: ArtefactType, duckId: duckId) => {
+        const txOptions = {
+            dApp: artefactService.isMegaDuckHouse(type) ? MEGA_DUCK_HOUSE_DAPP_ADDRESS : DUCK_HOUSE_DAPP_ADDRESS,
+            call: {
+                function: 'unstakeDuck',
+                args: [
+                    {
+                        type: 'string',
+                        value: duckId,
+                    },
+                ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    copyDuck = async (authType, duckId: duckId, artefactId: assetId) => {
+        const txOptions = {
+            dApp: LOOT_BOXES_DAPP_ADDRESS,
+            call: {
+                function: 'copyDuck',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: duckId,
+                    amount: 1,
+                },
+                {
+                    assetId: artefactId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    addArtefactToDuck = async (authType, duckId: duckId, artefactId: assetId) => {
+        const txOptions = {
+            dApp: LOOT_BOXES_DAPP_ADDRESS,
+            call: {
+                function: 'addArteFactToDuck',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: duckId,
+                    amount: 1,
+                },
+                {
+                    assetId: artefactId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    wearItemToDuck = async (authType, duckId: duckId, artefactId: assetId) => {
+        const txOptions = {
+            dApp: WEARABLES_DAPP_ADDRESS,
+            call: {
+                function: 'wearItemToDuck',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: duckId,
+                    amount: 1,
+                },
+                {
+                    assetId: artefactId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    wearManyItemsToDuck = async (authType, duckId: duckId, artefacts: string[]) => {
+        const txOptions = {
+            dApp: WEARABLES_DAPP_ADDRESS,
+            call: {
+                function: 'wearXItemsToDuck',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: duckId,
+                    amount: 1,
+                },
+                ...artefacts.map((artefactId) => ({
+                    assetId: artefactId,
+                    amount: 1,
+                })),
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    sendToOpensea = async (authType, duckId: duckId, recipient: string) => {
+        const txOptions = {
+            dApp: OPENSEA_GATEWAY_ADDRESS,
+            call: {
+                function: 'stakeAndSendToGateway',
+                args: [{ type: 'string', value: recipient }],
+            },
+            payment: payment([
+                {
+                    assetId: duckId,
+                    amount: 1,
+                },
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: roundUp(1e8),
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    buyArGlasses = async (authType) => {
+        const txOptions = {
+            dApp: HUNT_ADDRESS,
+            call: {
+                function: 'buyAccessItem',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: 1e7,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    lockDuckForHunt = async (authType, duckId: duckId) => {
+        const txOptions = {
+            dApp: HUNT_ADDRESS,
+            call: {
+                function: 'lockDuck',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: duckId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    claimDuckBack = async (authType, duckId: duckId) => {
+        const txOptions = {
+            dApp: RENT_ADDRESS,
+            call: {
+                function: 'claimDuckBack',
+                args: [{ type: 'string', value: duckId }],
+            },
+            payment: payment([]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    sendDuckBack = async (authType, duckId: duckId) => {
+        const txOptions = {
+            dApp: RENT_ADDRESS,
+            call: {
+                function: 'sendDuckBack',
+                args: [{ type: 'string', value: duckId }],
+            },
+            payment: payment([]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    rentDuckFromUser = async (authType, duckId: duckId, fee: number) => {
+        const txOptions = {
+            dApp: RENT_ADDRESS,
+            call: {
+                function: 'rentDuckFromUser',
+                args: [
+                    { type: 'string', value: duckId },
+                    { type: 'string', value: 'HUNT' },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: fee,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    lockDuckForRent = async (authType, duckId: duckId, durationInMs: number, percentage: number) => {
+        const txOptions = {
+            dApp: RENT_ADDRESS,
+            call: {
+                function: 'putForRent',
+                args: [
+                    { type: 'integer', value: durationInMs },
+                    { type: 'integer', value: percentage },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: duckId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    buyGlassesAndLockDuckForRent = async (
+        authType,
+        duckId: duckId,
+        durationInMs: number,
+        percentage: number,
+        glassesPrice: integer,
+    ) => {
+        const txOptions = {
+            dApp: RENT_ADDRESS,
+            call: {
+                function: 'buyGlassesAndPutForRent',
+                args: [
+                    { type: 'integer', value: durationInMs },
+                    { type: 'integer', value: percentage },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: duckId,
+                    amount: 1,
+                },
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: glassesPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    buyGlassesAndLockDuckForHunt = async (authType, duckId: duckId, glassesPrice: integer) => {
+        const txOptions = {
+            dApp: HUNT_ADDRESS,
+            call: {
+                function: 'buyAccessItemAndLockDuck',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: glassesPrice,
+                },
+                {
+                    assetId: duckId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    levelUpForHunt = async (authType: string, levelUpPrice: number) => {
+        const txOptions = {
+            dApp: SKILL_TREE_DAPP,
+            call: {
+                function: 'levelUp',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: levelUpPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    resetSkillsForHunt = async (authType: string, resetSkillsPrice: number) => {
+        const txOptions = {
+            dApp: SKILL_TREE_DAPP,
+            call: {
+                function: 'reset',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: resetSkillsPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    private getMarketSignData = async (assetId: string) => {
+        const assetData = (await axios.get(`${API_URL}/v1/ducks/nft/${assetId}`)).data;
+        let signData;
+        if (this.isDuck(assetData.name)) {
+            const achievements = assetData.achievements.a.length > 0 ? true : false;
+            const genes = assetData.name.split('-')[1];
+            const marketData = (
+                await axios.get(
+                    `${SCAN_URL}/market/signature?rarities=${assetData.rarity}&canbreed=${assetData.canBreed}&achievement=${achievements}&genes=${genes}`,
+                )
+            ).data;
+            signData = marketData.signData;
+            signData.signature = marketData.signature;
+        } else {
+            const marketData = (await axios.get(`${SCAN_URL}/market/items/signature?item=${assetData.name}`)).data;
+            signData = {
+                achievement: '',
+                canbreed: '',
+                genes: marketData.signData.item,
+                price: marketData.signData.price,
+                rarity: '',
+                timestamp: marketData.signData.timestamp,
+                signature: marketData.signature,
+            };
+        }
+
+        return signData;
+    };
+
+    private isDuck(name: string) {
+        return /(DUCK-)([A-z]{8})-([A-z]{2})/.test(name);
+    }
+}
+
+export default AuthenticationService;

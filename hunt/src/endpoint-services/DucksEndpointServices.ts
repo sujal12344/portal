@@ -1,0 +1,108 @@
+import type { ApiDuck } from '../config/types';
+import type { DuckHuntParams, DuckHuntStats, WithPartialHuntParams, WithHuntStats } from '../types';
+import goldenEggRepository from '../repository/golden-eggs';
+import huntDucksRepository from '../repository/hunt-ducks';
+import huntStorage from '../contracts-storages/hunt';
+import { getMaxRadius } from '../domain/locations';
+import gameParamsServices from '../services/game-params';
+import appConfigService from '../AppConfigService';
+import apiService from '../ApiService';
+import { mapSequentially } from '../utils';
+
+type DuckLike = {
+    assetId: string;
+    name: string;
+    canBreed: boolean;
+    issueTimestamp: number;
+    huntPower: number;
+    owner: string;
+};
+
+class DucksEndpointServices {
+    getHuntParams = async (duck: DuckLike): Promise<DuckHuntParams> => {
+        const [huntDuck, laidEggs, laidEggLast24h] = await Promise.all([
+            huntDucksRepository.getDuck(duck.assetId),
+            goldenEggRepository.getDuckLaidEggsCount(duck),
+            goldenEggRepository.getDuckLaidEggsCountLast24h(duck),
+        ]);
+        let canBeUnstakenAt = null;
+
+        if (huntDuck?.unlockRequestAt) {
+            const unlockRequestDelay = appConfigService.getDuckUnlockRequestDelay();
+            const unlockRequestAt = huntDuck.unlockRequestAt.getTime();
+            const lastUnlockTimestamp = huntStorage.getDuckUnlockTime(duck.assetId);
+
+            if (unlockRequestAt > lastUnlockTimestamp) {
+                canBeUnstakenAt = unlockRequestAt + unlockRequestDelay;
+            }
+        }
+
+        return {
+            dailyLimit: gameParamsServices.getDuckDailyLimit(duck),
+            initialTotalCapacity: gameParamsServices.getDuckInitialTotalCapacity(duck),
+            totalCapacity: gameParamsServices.getDuckTotalCapacity(duck),
+            laidEggs,
+            laidEggLast24h,
+            maxRadius: getMaxRadius(duck.huntPower, duck.name),
+            canBeUnstakenAt,
+        };
+    };
+
+    getDuckStats = async (duck: DuckLike): Promise<DuckHuntStats> => {
+        const [stolenEggs, collectedEggs, totalReward] = await Promise.all([
+            goldenEggRepository.getDuckStolenEggsCount(duck),
+            goldenEggRepository.getDuckCollectedOwnEggsCount(duck),
+            goldenEggRepository.getDuckCollectedReward(duck),
+        ]);
+
+        return {
+            collectedEggs,
+            stolenEggs,
+            totalReward,
+        };
+    };
+
+    async injectHuntParams<T extends DuckLike>(ducks: T[]): Promise<Array<T & WithPartialHuntParams>>;
+    async injectHuntParams<T extends DuckLike>(duck: T): Promise<T & WithPartialHuntParams>;
+    async injectHuntParams<T extends DuckLike>(
+        ducks: T | T[],
+    ): Promise<(T & WithPartialHuntParams) | Array<T & WithPartialHuntParams>> {
+        if (Array.isArray(ducks)) {
+            return mapSequentially(async (duck) => ({ ...duck, hunt: await this.getHuntParams(duck) }), ducks);
+        }
+
+        return {
+            ...ducks,
+            hunt: await this.getHuntParams(ducks),
+        };
+    }
+
+    async injectHuntStats<T extends DuckLike>(duck: T): Promise<T & WithHuntStats> {
+        return {
+            ...duck,
+            stats: await this.getDuckStats(duck),
+        };
+    }
+
+    getOne = async (duckId: string): Promise<ApiDuck & WithPartialHuntParams> => {
+        const duck = await apiService.getOneDuckDetails(duckId);
+
+        return this.injectHuntParams(duck);
+    };
+
+    getOneWithStats = async (duckId: string): Promise<ApiDuck & WithPartialHuntParams & WithHuntStats> => {
+        const duck = await this.getOne(duckId);
+
+        return this.injectHuntStats(duck);
+    };
+
+    getDucksOnAddress = async (address: string): Promise<Array<ApiDuck & WithPartialHuntParams>> => {
+        const ducks = await apiService.getDucksOnAddress(address);
+
+        return this.injectHuntParams(ducks);
+    };
+}
+
+const ducksEndpointServices = new DucksEndpointServices();
+
+export default ducksEndpointServices;

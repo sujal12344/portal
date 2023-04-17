@@ -1,0 +1,68 @@
+@import '/src/styles/mixins';
+
+.container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 20px;
+
+    &.active {
+        background: var(--color-yellow);
+    }
+}
+
+.img {
+    @include square(30);
+    object-fit: contain;
+}
+
+.imgWrapper,
+.content {
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.2s;
+
+    &.visible {
+        visibility: visible;
+        opacity: 1;
+    }
+}
+
+.imgWrapper {
+    flex: none;
+
+    @include media_768() {
+        display: none;
+    }
+}
+
+.content {
+    flex: 1;
+}
+
+.crypto {
+    color: $color-white;
+    font-size: $l-font-size;
+    line-height: 31px;
+    transition: color 0.2s;
+
+    .active & {
+        color: $color-dark;
+    }
+
+    @include media_768() {
+        font-size: $m-font-size;
+        line-height: 26px;
+    }
+}
+
+.balance {
+    font-size: $s-font-size;
+    line-height: 17px;
+    color: transparentize($color-white, 0.3);
+    transition: color 0.2s;
+
+    .active & {
+        color: transparentize($color-dark, 0.3);
+    }
+}

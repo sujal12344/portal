@@ -1,0 +1,8 @@
+.skillLevel {
+    display: flex;
+}
+
+.emptyCell {
+    height: 99px;
+    width: 99px;
+}

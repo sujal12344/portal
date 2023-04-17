@@ -1,0 +1,52 @@
+import { FC, SyntheticEvent } from 'react';
+import cn from 'classnames';
+import { Trans, useTranslation } from 'react-i18next';
+
+import GuideEnum from '$/pages/GuidePage/config';
+import ExternalLink from '$/components/common/ExternalLink';
+import ducklingIcon from '$/assets/svg/duckling.svg';
+import Button from '$/components/common/Button';
+import ROUTES from '$/constants/routes';
+
+import GuideAccordionSummary from '../GuideAccordionSummary';
+import st from '../../GuidePage.module.scss';
+
+interface Props {
+    activeId: GuideEnum;
+    onClick: (e: SyntheticEvent<HTMLButtonElement>) => void;
+}
+
+const DucklingsItem: FC<Props> = ({ activeId, onClick }) => {
+    const { t } = useTranslation();
+
+    return (
+        <GuideAccordionSummary
+            id={GuideEnum.DUCKLINGS}
+            title={t('guide_page.accordion.ducklings.title')}
+            activeId={activeId}
+            onClick={onClick}
+        >
+            <Trans i18nKey="guide_page.accordion.ducklings.text" />
+
+            <Button
+                fluid
+                className={st.iconBtn}
+                size="big"
+                type="icon-rounded"
+                color="cyan"
+                startIcon={<img src={ducklingIcon} alt="" className={cn(st.icon, st.iconBtnImg)} />}
+                href={ROUTES.HATCH_DUCKLING}
+            >
+                <Trans i18nKey="guide_page.accordion.ducklings.buttons.hatch" />
+            </Button>
+
+            <div className={st.links}>
+                <ExternalLink href={t('guide_page.accordion.ducklings.links.grow_duck.link')}>
+                    <Trans i18nKey="guide_page.accordion.ducklings.links.grow_duck.title" />
+                </ExternalLink>
+            </div>
+        </GuideAccordionSummary>
+    );
+};
+
+export default DucklingsItem;

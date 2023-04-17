@@ -1,0 +1,101 @@
+import express from 'express';
+import cors from 'cors';
+import { createServer } from 'http';
+import { Server } from '@colyseus/core';
+import { WebSocketTransport } from '@colyseus/ws-transport';
+import axios from 'axios';
+import expressBasicAuth from 'express-basic-auth';
+import connectGameMongoose from './models/game-mongo';
+import FightRoom from './game/FightRoom';
+import ApiRouter from './game/api';
+import MetaServerService, { AVAILABLE_HOSTS } from './game/meta/MetaServerService';
+import PlayersOnline from './game/meta/PlayersOnline';
+import DuckModel from './game/models/duck';
+import MatchmakingRoom from './game/MatchmakingRoom';
+import BullQueues from './game/bullmq/BullQueues';
+import BullBoard from './game/bullmq/monitor/BullBoard';
+
+const PORT = MetaServerService.isMetaServer
+    ? Number(process.env.PORT)
+    : AVAILABLE_HOSTS[process.env.NODE_APP_INSTANCE].port;
+
+if (!PORT) throw new Error(`NO MORE AVAILABLE HOST FOR INSTANCE ${process.env.NODE_APP_INSTANCE}`);
+
+const app = express();
+
+app.use(cors({ allowedHeaders: '*', methods: '*' }));
+
+if (MetaServerService.isMetaServer) {
+    PlayersOnline.reset().then();
+    app.use('/api', ApiRouter);
+}
+
+const gameServer = new Server({
+    transport: new WebSocketTransport({
+        server: createServer(app),
+    }),
+});
+
+process.on('uncaughtException', (e) => {
+    axios
+        .get(
+            `https://api.telegram.org/bot395566512:AAHoa3IsH_U1QpnFP5LO-spcB70tcWGxi1g/sendMessage?chat_id=-1001518474067&text=${JSON.stringify(
+                e,
+            )}`,
+        )
+        .then(() => {
+            process.exit(228);
+        });
+});
+process.on('unhandledRejection', (e) => {
+    axios
+        .get(
+            `https://api.telegram.org/bot395566512:AAHoa3IsH_U1QpnFP5LO-spcB70tcWGxi1g/sendMessage?chat_id=-1001518474067&text=${JSON.stringify(
+                e,
+            )}`,
+        )
+        .then(() => {});
+});
+
+gameServer.define('FightRoom', FightRoom);
+gameServer.define('MatchmakingRoom', MatchmakingRoom);
+
+connectGameMongoose().then(
+    () => {
+        console.log(`mongodb: connected ${process.env.GAME_MONGO_URL}`);
+        if (MetaServerService.isMetaServer) {
+            DuckModel.UnlockAll().then();
+            // const { monitor } = require('@colyseus/monitor');
+            const queues = [BullQueues.lapQueue, BullQueues.duckQueue];
+            const bullBoard = BullBoard.getInstance(queues);
+
+            // Disabled due to not working as expected, will leave this for future reference
+            // app.use(
+            //     '/colyseus/monitor',
+            //     expressBasicAuth({ users: { monitor: '7Ld64Dyr9pd6kIZq' }, challenge: true }),
+            //     monitor(),
+            // );
+            // console.log(`Colyseus monitor dashboard available at http://localhost:${PORT}/colyseus/monitor`);
+
+            app.use(
+                bullBoard.PATH,
+                expressBasicAuth({ users: { monitor: 'MjCh3cc4raokNYmO' }, challenge: true }),
+                bullBoard.serverAdapter.getRouter(),
+            );
+            console.log(`Bull dashboard available at http://localhost:${PORT}${bullBoard.PATH}`);
+
+            app.listen(PORT, () => {
+                console.log(`Ducks game server is listening on http://localhost:${PORT}`);
+            });
+        } else {
+            gameServer.onShutdown(() => console.log('server is down'));
+            gameServer.listen(PORT).then(() => {
+                console.log(`redis: connected ${process.env.REDIS_URL}`);
+                console.log(`Ducks game server is listening on http://localhost:${PORT}`);
+            });
+        }
+    },
+    (e) => {
+        console.error(e);
+    },
+);

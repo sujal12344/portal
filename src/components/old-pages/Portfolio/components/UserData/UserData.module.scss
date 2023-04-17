@@ -1,0 +1,30 @@
+@import 'src/styles/mixins';
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 0;
+}
+
+.title {
+    font-size: $l-font-size;
+    line-height: 30px;
+    word-break: break-word;
+    margin-bottom: 4px;
+
+    @include media_1024() {
+        white-space: nowrap;
+    }
+}
+
+.link {
+    color: var(--color-yellow);
+    text-decoration: none;
+    font-size: 17px;
+
+    &:hover {
+        color: var(--color-yellow);
+        text-decoration: none;
+    }
+}

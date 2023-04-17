@@ -1,0 +1,137 @@
+import { TFunction } from 'react-i18next';
+
+import { Tabs, getOrderByTypes } from '$/components/old-pages/Portfolio/misc';
+
+export const DUCK_TABS = [Tabs.AllDucks, Tabs.OnFarming, Tabs.InWars, Tabs.OnSale, Tabs.InGames, Tabs.CanBreed];
+export const DUCKLING_TABS = [Tabs.BabyDucks, Tabs.GenesisDuckling, Tabs.BredDucklings];
+
+interface IGetTypesItems {
+    isCurrentUserPage: boolean;
+    items: { [key: number]: Array<Record<string, unknown>> };
+    t: TFunction;
+}
+
+type TGetTypesItems = Array<{
+    slug: number;
+    title: string;
+}>;
+
+export const getTypesItems = ({ isCurrentUserPage, items, t }: IGetTypesItems): TGetTypesItems => {
+    const tabs: TGetTypesItems = [];
+
+    if (!isCurrentUserPage) {
+        return tabs;
+    }
+
+    if (items[Tabs.AllDucks].length) {
+        tabs.push({
+            slug: Tabs.AllDucks,
+            title: t('portfolio.tabs.all'),
+        });
+    }
+
+    if (items[Tabs.BabyDucks].length) {
+        tabs.push({
+            slug: Tabs.BabyDucks,
+            title: t('portfolio.tabs.baby_ducks'),
+        });
+    }
+
+    if (items[Tabs.Rebirths].length) {
+        tabs.push({
+            slug: Tabs.Rebirths,
+            title: t('portfolio.tabs.rebirths'),
+        });
+    }
+
+    if (
+        items[Tabs.Artefacts].length ||
+        items[Tabs.Mantles].length ||
+        items[Tabs.LootBoxes].length ||
+        items[Tabs.Suits].length
+    ) {
+        tabs.push({
+            slug: Tabs.Artefacts,
+            title: t('portfolio.tabs.artefacts'),
+        });
+    }
+
+    return tabs;
+};
+
+export const DUCK_STATUS_ITEMS = [
+    {
+        name: String(Tabs.AllDucks),
+        title: 'portfolio.tabs.all_status',
+    },
+    {
+        name: String(Tabs.OnFarming),
+        title: 'portfolio.tabs.on_farming',
+    },
+    {
+        name: String(Tabs.InWars),
+        title: 'portfolio.tabs.ducks_in_wars',
+    },
+    {
+        name: String(Tabs.OnSale),
+        title: 'portfolio.tabs.on_sale',
+    },
+    {
+        name: String(Tabs.InGames),
+        title: 'portfolio.tabs.in_games',
+    },
+    {
+        name: String(Tabs.CanBreed),
+        title: 'portfolio.tabs.can_breed',
+    },
+];
+
+export const DUCKLING_STATUS_ITEMS = [
+    {
+        name: String(Tabs.BabyDucks),
+        title: 'portfolio.tabs.all_ducklings',
+    },
+    {
+        name: String(Tabs.GenesisDuckling),
+        title: 'portfolio.tabs.genesis_ducklings',
+    },
+    {
+        name: String(Tabs.BredDucklings),
+        title: 'portfolio.tabs.non_genesis_ducklings',
+    },
+];
+
+export const getSortItems = ({ t }: { t: TFunction }): Array<{ name: string; title: string }> => {
+    const { color, eggProduction, generation, genes, hatchDate, name, rarity } = getOrderByTypes(t);
+
+    return [
+        {
+            name: rarity,
+            title: t(rarity),
+        },
+        {
+            name: eggProduction,
+            title: t(eggProduction),
+        },
+        {
+            name,
+            title: t(name),
+        },
+        {
+            name: genes,
+            title: t(genes),
+        },
+        {
+            name: generation,
+            title: t(generation),
+        },
+        {
+            name: color,
+            title: t(color),
+        },
+        {
+            name: hatchDate,
+            title: t(hatchDate),
+        },
+    ];
+};

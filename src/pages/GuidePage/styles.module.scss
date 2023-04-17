@@ -1,0 +1,73 @@
+@import 'src/styles/mixins';
+
+.layout {
+    display: flex;
+    gap: 1px;
+    background: $light-gray;
+}
+
+.accordion {
+    overflow: hidden;
+    flex: 0 0 480px;
+    display: flex;
+    flex-direction: column;
+    background: $gray-dark;
+}
+
+@media (max-width: 1120px) {
+    .accordion {
+        flex-basis: 422px;
+    }
+}
+
+@media (max-width: 900px) {
+    .accordion {
+        flex: 1;
+    }
+
+    .content {
+        display: none;
+    }
+}
+
+.item {
+    border-bottom: 1px solid $border-color;
+}
+
+.content {
+    flex: 1;
+    background: $gray-dark;
+}
+
+.contentInner {
+    position: sticky;
+    top: 0;
+    height: 100%;
+}
+
+.links {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.iconBtn {
+    margin-top: 20px;
+    background: $gray-dark;
+
+    & + & {
+        margin-top: 12px;
+    }
+}
+
+.iconBtnImg {
+    width: 100px;
+    height: 100px;
+    padding: 15px;
+}
+
+.iconEgg {
+    padding: 28px 20px 20px;
+}

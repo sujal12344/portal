@@ -1,0 +1,32 @@
+.container {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.gradient {
+    position: relative;
+    left: 50%;
+    width: 1000px;
+    height: 600px;
+    opacity: 0.8;
+}
+
+.pink {
+    margin-top: 300px;
+    background: radial-gradient(50% 45.53% at 50% 50%, #f250f5 0%, #dc69d1 0.01%, rgba(220, 105, 209, 0) 100%);
+    transform: translateX(-50%) rotate(-15deg);
+}
+
+.blue {
+    margin-top: -300px;
+    background: radial-gradient(50% 45.53% at 50% 50%, #23322d 0%, #324e85 0.01%, rgba(50, 78, 133, 0) 100%);
+    transform: translateX(-50%) rotate(15deg);
+}
+
+.green {
+    margin-top: -50px;
+    background: radial-gradient(50% 45.53% at 50% 50%, #298a5c 0%, rgba(41, 138, 92, 0) 100%);
+    transform: translateX(-50%) rotate(15deg);
+}

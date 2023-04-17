@@ -1,0 +1,53 @@
+@import '/src/styles/colors';
+@import 'src/styles/app/common/variables';
+
+.summary {
+    height: 100px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: $color-white;
+    background: $gray-dark;
+    transition: background 0.2s;
+    border-bottom: 1px solid $light-gray;
+
+    &:hover {
+        background: $color-grey-800;
+    }
+
+    &.isOpen {
+        background: $color-grey-800;
+        height: auto;
+        padding: 20px;
+    }
+}
+
+.title {
+    height: 100px;
+    padding: 20px;
+    font-size: $l-font-size;
+    line-height: 1;
+
+    .isOpen & {
+        margin-bottom: 20px;
+        padding: 0;
+        height: auto;
+    }
+}
+
+@media (max-width: 900px) {
+    .summary {
+        height: 60px;
+
+        &.isOpen {
+            height: auto;
+            padding: 20px 10px;
+        }
+    }
+
+    .title {
+        font-size: $m-font-size;
+        padding: 20px 10px;
+    }
+}

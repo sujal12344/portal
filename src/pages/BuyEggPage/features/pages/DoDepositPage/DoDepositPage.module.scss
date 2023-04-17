@@ -1,0 +1,47 @@
+@import '/src/styles/mixins';
+
+.text {
+    font-size: $xl-font-size;
+    line-height: 42px;
+    color: $color-white;
+    margin: 40px 0 20px;
+
+    @include media_768 {
+        margin: 20px 0;
+        font-size: $l-font-size;
+        line-height: 31px;
+    }
+}
+
+.list {
+    margin-top: 40px;
+    padding-left: 20px;
+    color: $color-white;
+    list-style: disc;
+}
+
+.item {
+    line-height: 22px;
+
+    & + & {
+        margin-top: 10px;
+    }
+}
+
+.button {
+    margin-top: 40px;
+    font-size: $l-font-size;
+
+    @include media_768 {
+        margin-top: 24px;
+        height: 60px;
+    }
+}
+
+.external {
+    color: $color-blue;
+
+    &:hover {
+        color: $color-blue;
+    }
+}

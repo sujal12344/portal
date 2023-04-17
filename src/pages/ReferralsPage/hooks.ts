@@ -1,0 +1,55 @@
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+
+import referralService from '$/services/api/referral';
+import { showSuccessMessage } from '$/services/utils';
+import egg from '$/assets/svg/egg.svg';
+
+// eslint-disable-next-line import/prefer-default-export
+export const usePageData = (): Array<{ title: string; icon?: string; value: string }> => {
+    const { address } = useParams<Record<string, string>>();
+    const { t } = useTranslation();
+    const [state, setState] = useState({
+        earnedOnReferrals: '...',
+        referralsCount: '...',
+    });
+
+    useEffect(() => {
+        referralService
+            .getReferrerReward(address)
+            .then((res) => {
+                setState((oldState) => ({
+                    ...oldState,
+                    earnedOnReferrals: (res / 1e2).toFixed(2),
+                }));
+            })
+            .catch((e) => {
+                showSuccessMessage(t, e.message.toString());
+            });
+
+        referralService
+            .getReferralsCount(address)
+            .then((res) => {
+                setState((oldState) => ({
+                    ...oldState,
+                    referralsCount: res.toFixed(0),
+                }));
+            })
+            .catch((e) => {
+                showSuccessMessage(t, e.message.toString());
+            });
+    }, [address, t]);
+
+    return [
+        {
+            title: 'referrals.joined_referrals',
+            value: state.referralsCount,
+        },
+        {
+            title: 'referrals.reward',
+            icon: egg,
+            value: state.earnedOnReferrals,
+        },
+    ];
+};

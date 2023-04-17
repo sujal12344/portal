@@ -1,0 +1,88 @@
+.json {
+    color: var(--color-white);
+}
+
+.tableContainer {
+    overflow: auto;
+    max-width: calc(100vw - 100px);
+    color: var(--color-white);
+}
+
+.tr:nth-child(even) {
+    background-color: var(--color-grey-800);
+}
+
+.tr:nth-child(odd) {
+    background-color: var(--color-dark-gray);
+}
+
+.th {
+    padding: 5px 10px;
+    white-space: nowrap;
+}
+
+.th.eggOnMap,
+.th.screenshot {
+    width: 360px;
+}
+
+.td {
+    padding: 20px;
+    border: solid var(--color-grey-dark);
+}
+
+.pre {
+    max-width: 600px;
+    color: var(--color-white);
+}
+
+.yellow {
+    color: var(--color-yellow);
+}
+
+.string {
+    color: var(--color-yellow);
+}
+
+.number {
+    color: var(--color-green);
+}
+
+.boolean,
+.null {
+    color: var(--color-pink);
+}
+
+.key {
+    color: var(--color-light-blue);
+}
+
+.buttons {
+    display: flex;
+}
+
+.danger {
+    color: var(--color-pink);
+}
+
+.blockButton {
+    margin-right: 20px;
+}
+
+.submittedCheat {
+    border: 2px solid var(--brown-red) !important;
+}
+
+.trustworthy {
+    border: 2px solid var(--green) !important;
+}
+
+.reward {
+    display: flex;
+    align-items: center;
+}
+
+.spice {
+    margin-left: 5px;
+    font-size: 12px;
+}

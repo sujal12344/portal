@@ -1,0 +1,51 @@
+@import 'src/styles/mixins';
+
+.portfolio-content {
+    margin-bottom: 40px;
+
+    @include media_1024() {
+        padding: 0;
+    }
+}
+
+.portfolio {
+    display: block;
+
+    &__body_split &__main {
+        padding-top: 76px;
+    }
+
+    .level-tag {
+        cursor: pointer;
+    }
+
+    &--empty {
+        height: 100%;
+    }
+
+    &--empty .portfolio-content {
+        height: calc(100vh - (81px + 60px));
+        font-size: $l-font-size;
+    }
+}
+
+.portfolio-content-empty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.update-level-modal {
+    color: #fff;
+
+    .muted {
+        color: #aaaeb4;
+        font-size: 14px;
+        margin-top: 12px;
+    }
+}
+
+.portfolio-pagination {
+    margin-top: 40px;
+}

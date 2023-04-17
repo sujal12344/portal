@@ -1,0 +1,41 @@
+@import 'src/styles/app/common/variables';
+@import 'src/styles/colors';
+
+.tokens {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 40px 20px 20px;
+    gap: 60px;
+    color: $color-white;
+}
+
+.item {
+    display: flex;
+    gap: 40px;
+}
+
+.img {
+    height: 40px;
+    width: 80px;
+    flex: none;
+
+    img {
+        height: 100%;
+    }
+}
+
+.title {
+    color: var(--color-yellow);
+}
+
+@media (max-width: 900px) {
+    .tokens {
+        padding: 20px 10px;
+        border-bottom: 1px solid $border-color;
+    }
+
+    .item {
+        flex-direction: column;
+        gap: 20px;
+    }
+}

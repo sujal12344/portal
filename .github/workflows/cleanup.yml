@@ -1,0 +1,31 @@
+name: Cleanup
+
+on:
+  workflow_dispatch:
+
+jobs:
+  clean-up-build-server:
+    name: Clean up build server
+    runs-on: ubuntu-latest
+    steps:
+      - name: Executing remote commands
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          password: ${{ secrets.STAGING_PASSWORD }}
+          command_timeout: 30m
+          port: 22
+          debug: true
+          script: |
+            cd /waves-ducks/ducks-portal;
+            
+            echo -e " Deleting stale docker images build ";
+            sudo docker image prune --filter="dangling=true" --force;
+            
+            echo -e "\n Switching back to master branch ";
+            sudo git fetch;
+            sudo git reset --hard origin/master;
+            
+            echo -e "\n Removing local tags to prevent further conflicts ";
+            sudo git tag -d $(git tag -l);

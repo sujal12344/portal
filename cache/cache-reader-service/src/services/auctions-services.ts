@@ -1,0 +1,57 @@
+import type { Internal, NftsAuctionsFilters, AuctionsFilters, Paged, Pagination, Sort } from '../types';
+import auctionsRepository from '../repository/auctions-repository';
+import { withFallbackPaging } from '../domain/api';
+import NotFoundException from '../exceptions/NotFoundException';
+import BadRequestException from '../exceptions/BadRequestException';
+
+export const getAuction = async (auctionId: string) => {
+    const [auction] = await auctionsRepository.getAuctions({ auctionIds: [auctionId] });
+
+    if (!auction) {
+        throw new NotFoundException(`Cannot find auction with id ${auctionId}`);
+    }
+
+    return auction;
+};
+
+export const getNftsAuctions = async (
+    assetId: string,
+    filters?: NftsAuctionsFilters,
+    sort?: Sort,
+): Promise<Paged<Internal.AuctionEntity>> => {
+    if (!assetId) {
+        throw new BadRequestException(`[GET NFTS AUCTION] Requires assetId to be defined, got ${assetId} instead`);
+    }
+    const auctions = await auctionsRepository.getAuctions({ assetIds: [assetId], ...filters }, sort);
+
+    return {
+        data: auctions,
+        pagination: {
+            page: 1,
+            pageSize: auctions.length,
+            totalSize: auctions.length,
+        },
+    };
+};
+
+export const getAuctions = async (
+    filters?: AuctionsFilters,
+    pagination?: Pagination,
+    sort?: Sort,
+): Promise<Paged<Internal.AuctionEntity>> => {
+    const { page, size } = withFallbackPaging(pagination);
+
+    const [auctions, totalSize] = await Promise.all([
+        auctionsRepository.getAuctions(filters, sort, { page, size }),
+        auctionsRepository.getAuctionsTotalSize(filters),
+    ]);
+
+    return {
+        data: auctions,
+        pagination: {
+            page,
+            pageSize: size,
+            totalSize,
+        },
+    };
+};

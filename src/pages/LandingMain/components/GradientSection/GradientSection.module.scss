@@ -1,0 +1,71 @@
+.gradientBgInner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  transform: scale(0);
+  opacity: 0;
+  transition-property: transform, opacity;
+  transition-duration: 1s;
+
+  &.duckEmpire {
+    background: radial-gradient(50% 50% at 50% 50%, #23322D 0%, #3971DE 0.01%, rgba(50, 78, 133, 0) 100%), transparent;
+
+    &.grVisible {
+      transform: scale(1) rotate(15deg);
+      opacity: 1;
+    }
+  }
+
+  &.playAndEarn {
+    background: radial-gradient(50% 50% at 50% 50%, #F250F5 0%, #DC69D1 0.01%, rgba(220, 105, 209, 0) 100%), transparent;
+
+    &.grVisible {
+      transform: scale(1) rotate(-15deg);
+      opacity: 1;
+    }
+  }
+
+  &.raiseDuckling {
+    background: radial-gradient(50% 50% at 50% 50%, #233228 0%, #298A5C 0.01%, rgba(50, 78, 133, 0) 100%), transparent;
+
+    &.grVisible {
+      transform: scale(1) rotate(-15deg);
+      opacity: 1;
+    }
+  }
+
+  &.farms {
+    background: radial-gradient(50% 50% at 50% 50%, #23322D 0%, #BF4949 0.01%, rgba(124, 24, 60, 0) 100%), transparent;
+
+    &.grVisible {
+      transform: scale(1) rotate(15deg);
+      opacity: 1;
+    }
+  }
+
+  &.community {
+    background: radial-gradient(50% 50% at 50% 50%, #3944A2 0%, #29678A 0.01%, rgba(50, 78, 133, 0) 100%), transparent;
+
+    &.grVisible {
+      transform: scale(1) rotate(-15deg);
+      opacity: 1;
+    }
+  }
+}
+
+.gradientBg {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.gradientBgWrapper {
+  position: relative;
+}
+
+.fixGradient {
+  margin-top: -100vh;
+}

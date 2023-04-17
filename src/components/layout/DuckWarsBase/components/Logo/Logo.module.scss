@@ -1,0 +1,12 @@
+.logoContainer {
+    display: flex;
+    align-items: center;
+}
+
+.logoText {
+    width: 172px;
+
+    @media (min-width: 1024px) {
+        width: 265px;
+    }
+}

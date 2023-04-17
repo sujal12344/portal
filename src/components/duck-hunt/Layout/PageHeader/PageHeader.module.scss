@@ -1,0 +1,16 @@
+@import '/src/styles/mixins';
+
+.container,
+.link {
+    color: $color-white;
+}
+
+.container {
+    display: flex;
+    padding: 32px 20px 20px;
+}
+
+.link {
+    margin-right: 12px;
+    padding-bottom: 4px;
+}

@@ -1,0 +1,12 @@
+@import '/src/styles/mixins';
+
+.container {
+    padding: 20px;
+    border-top: 1px solid transparentize($color-white, 0.9);
+    font-size: $m-font-size;
+}
+
+.range {
+    width: 100%;
+    color: white;
+}

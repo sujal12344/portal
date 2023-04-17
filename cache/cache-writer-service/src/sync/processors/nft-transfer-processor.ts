@@ -1,0 +1,17 @@
+import type { ParsedTransaction } from '../../types';
+import nftsRepository from '../../repositories/nfts';
+import localCache from '../../services/local-cache';
+
+const processNftTransfers = async (transactions: ParsedTransaction[]) => {
+    for (const transaction of transactions) {
+        for (const { asset, to } of transaction.nftsTransfers.all()) {
+            if (!localCache.isKnownNft(asset) || localCache.isStakingContract(to)) {
+                continue;
+            }
+            localCache.transferNft(asset, to);
+            await nftsRepository.setOwner(asset, to);
+        }
+    }
+};
+
+export default processNftTransfers;

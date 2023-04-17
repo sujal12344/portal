@@ -1,0 +1,2062 @@
+{
+    "header": {
+        "farm": "Mi granja",
+        "marketplace": "Mercado",
+        "hatch_duck": "Incubar un pato",
+        "hatch_duckling": "Incubar un patito",
+        "breeding": "Patos reproduciéndose",
+        "collective_farms": "Granja Colectiva",
+        "guide": "Guía",
+        "balance": "Balance",
+        "referrals": "Referidos",
+        "history": "Historial",
+        "settings": "Ajustes",
+        "copy_address": "Copiar dirección",
+        "connect_wallet": "Conectar Billetera",
+        "copy_referral_link": "Copiar mi link de referidos",
+        "logout": "Cerrar sesión",
+        "search_placeholder": "Paste user address and hit Enter"
+    },
+    "login": {
+        "title": "Conectar Wallet",
+        "wx_email_name": "Iniciar sesión con Email",
+        "wx_email_description": "Tu mail de Waves.exchange",
+        "wx_seed_name": "Iniciar sesión con frase semilla ",
+        "keeper_not_installed": "no instalado",
+        "keeper_link": "Usa Waves Keeper",
+        "when_register": "Cuando te registras en Waves Ducks, te registras automáticamente en Waves.exchange",
+        "description": "",
+        "wx_seed_description": "",
+        "keeper_description": ""
+    },
+    "balance": {
+        "buttons": {
+            "buy_with_card": "Compra con tarjeta",
+            "buy_with_crypto": "Сomprar con cripto",
+            "claim": "Reclamar",
+            "deposit": "Depositar",
+            "invest": "Invertir",
+            "stake": "Stakear",
+            "unlock": "Desbloquear"
+        },
+        "details": {
+            "APY": "APY",
+            "available": "Disponible para reclamar",
+            "claimed": "Total reclamado",
+            "estimated_reward": "Est. dividendos por año",
+            "staked": "En staking",
+            "unstaked": "Fuera de staking"
+        },
+        "tags": {
+            "all_staked": "Todo en staking",
+            "partially_staked": "Parcialmente en staking",
+            "unstaked": "Fuera de staking"
+        },
+        "tooltips": {
+            "APY": "Porcentaje actual de rentabilidad por año de la granja colectiva",
+            "available": "Recompensas en EGG que puedes reclamar ahora mismo (se actualiza una vez al día)",
+            "claimed": "Total de recompensas en EGG ya reclamadas ",
+            "estimated": "Cantidad estimada de EGG que recibirás por tener tokens de granja colectiva",
+            "staked": "Cantidad de tokens de granja colectiva en staking y que te producen recompensas en EGG",
+            "unstaked": "Cantidad de tokens de granja colectiva que aún tienes sin usar en tu cartera"
+        },
+        "stake_modal": {
+            "title": "Stake tokens",
+            "text": "Bloquea tus tokens de granja colectiva y recibe EGG a cambio. Puedes desbloquearlos en cualquier momento",
+            "button": "Stake",
+            "staking": "Recompensa estimada del staking por año "
+        },
+        "unlock_modal": {
+            "title": "Desbloquea tus tokens",
+            "button": "Desbloquear"
+        },
+        "stake_success_modal": {
+            "title": "Completado con éxito",
+            "text": "Has completado con éxito el staking de {{amount}} tokens \"{{farmTitle}}\" "
+        },
+        "unlock_success_modal": {
+            "title": "Completado con éxito",
+            "text": "Has completado con éxito el desbloqueo de {{amount}} tokens \"{{farmTitle}}\" "
+        },
+        "claim_reward_success_modal": {
+            "title": "Completado con éxito",
+            "text": "Has reclamado con éxito las recompesas de \"{{farmTitle}}\""
+        }
+    },
+    "history": {
+        "amount": "Cantidad",
+        "operation": "Operación",
+        "time_and_date": "Fecha y hora",
+        "token": "Token"
+    },
+    "duckcraft": {
+        "steps": {
+            "one": "1. Únase al servidor Waves Ducks en Minecraft y obtenga uno de los patos disponibles",
+            "tow": "2. Gana Minecraft XP en cualquier forma de pato durante rondas de 2 horas",
+            "three": "3. Convierta su Minecraft XP en Duck Food",
+            "four": "4. Reciba EGG al final de una ronda según la comida de pato recolectada"
+        },
+        "server_address": "Dirección del servidor",
+        "full_guide": "Guía completa",
+        "rule": "NO ES UN PRODUCTO OFICIAL DE MINECRAFT. NO APROBADO POR O ASOCIADO CON MOJANG."
+    },
+    "metaverse": {
+        "title": "Juega para ganar",
+        "message": "Si eres un desarrollador y quieres integrarte con el Metaverso de Waves Duck, escríbenos a hi@wavesduck.com",
+        "cards": {
+            "wars": {
+                "title": "Duck Wars",
+                "description": "Batallas de cartas tácticas"
+            },
+            "minecraft": {
+                "title": "Duckcraft",
+                "description": "Explora los paisajes de Minecraft"
+            },
+            "metarace": {
+                "title": "Metarace",
+                "description": "Crypto carreras locas en 3D"
+            }
+        },
+        "ducklization": {
+            "title": "Ducklization",
+            "description": " MMORPG por turnos"
+        },
+        "rounds": {
+            "title": "Rondas",
+            "description": "EGGs por creatividad"
+        },
+        "btn": {
+            "play": "Jugar",
+            "coming_soon": "Próximamente"
+        }
+    },
+    "news": {
+        "title": "Novedades",
+        "allUpdates": "Todas las actualizaciones",
+        "items": {
+            "birthday": {
+                "title": "¡Primer aniversario de Waves Ducks!",
+                "text": "¡Hoy es el día! Hace un año, Waves Ducks se presentó en público anunciando el inicio de nuestra aventura con los patos. ¡Es momento de ponerse un poco nostálgico, recordemos cómo empezó todo y preparémonos para celebrarlo juntos!",
+                "link": {
+                    "text": "Muy atentos",
+                    "href": "https://medium.com/wavesprotocol/a-year-with-waves-ducks-5ec7dd2ff764"
+                }
+            }
+        }
+    },
+    "terms": {
+        "title": "Condiciones de uso",
+        "text": "Conoce más sobre el uso, las recompensas de EGG, las cajas de botín y la Blockchain de Waves. Pulsa \"Aceptar\" para continuar.",
+        "button": "Estoy de acuerdo",
+        "checkbox": "He leído",
+        "link": {
+            "text": "las condiciones de uso"
+        }
+    },
+    "portfolio": {
+        "items": "Items",
+        "error_during_hatch": "Ha ocurrido un error en el proceso de incubación:",
+        "no_ducks_yet": "Este usuario no tiene patos aun...",
+        "not_enough_egg": "No tienes suficientes EGG para comprar un nido",
+        "perch_bought": "¡Felicidades! Has adquirido un nuevo nido",
+        "sent_to_farming": "Has enviado a {{duckName}} a producir EGGs!",
+        "sent_to_wars": "¡Has enviado con éxito a {{duckName}} a Duck Wars!",
+        "sent_to_metarace": "Has enviado con éxito {{duckName}} a Metarace!",
+        "duck_cloned": "Has clonado con éxito a {{duckName}}!",
+        "duck_dressed": "Has vestido con éxito a{{duckName}}!",
+        "no_free_ducks": "¡No hay patos para enviar a Duck Wars!",
+        "invitation_link_copied": "Enlace de invitación copiado al portapapeles",
+        "successfully_claimed_egg": "Has reclamado tus EGGs!",
+        "transaction_link": "Aquí está la transacción",
+        "farming_power": "Producción de EGG",
+        "egg_to_claim": "EGG a reclamar",
+        "ducks_number": "Patos",
+        "ducks_price": "Valor de la granja",
+        "buy_perch": {
+            "title": "Comprar un nido",
+            "preview_ducks": "Patos con el mismo color de fondo",
+            "description": "Puedes poner a un pato del mismo color a producir EGG. A mayor rareza, mayor producción tendrá",
+            "select_color": "Seleccionar Color",
+            "color_warning": "Por favor, recuerda de que los patos solo se podrán sentar en nidos del mismo color que su fondo.",
+            "price": "Precio",
+            "your_balance": "Tu Balance",
+            "buy_btn": "Compra"
+        },
+        "tabs": {
+            "all": "Patos",
+            "all_status": "Todos los estados",
+            "on_farming": "En Farming",
+            "on_sale": "En venta",
+            "reborn": "Renacido",
+            "artefacts": "Items",
+            "rebirths": "Renacimientos",
+            "baby_ducks": "Crías de Pato",
+            "free_mantles": "Mantos",
+            "ducks_in_wars": "En Duck Wars",
+            "empty_perches": "Nidos vacíos",
+            "+reborn": "Renacimiento",
+            "in_games": "En juegos"
+        },
+        "no_empty_perches": "No hay nidos vacíos...",
+        "no_free_mantles": "No hay mantos libres...",
+        "buy_a_perch": "Comprar un nido",
+        "buy_a_mantle": "Comprar un manto",
+        "buy_a_loot_box": "Caja sorpresa",
+        "buy_metarace_suit": "Traje de piloto",
+        "buy_a_perch_btn": "Comprar por {{perchPrice}} $EGG",
+        "you_bought_mantle": "¡Felicitaciones, ha comprado con éxito un manto nuevo!",
+        "you_bought_loot_box": "¡Felicitaciones, has comprado con éxito una nueva caja sorpresa!",
+        "you_bought_suit": "¡Felicitaciones, has comprado con éxito un nuevo traje de piloto!",
+        "buy_a_suit_btn": "Comprar por {{suitPrice}} $EGG",
+        "buy_a_mantle_btn": "Comprar por {{mantlePrice}} $EGG",
+        "buy_a_loot_box_btn": "Comprar por {{lootBoxPrice}} $EGG",
+        "buy_perch_desc": "Poner un pato a farmear EGG",
+        "buy_mantle_desc": "Enviar un pato a Duck Wars",
+        "buy_metarace_suit_desc": "Enviar un pato a Metarace",
+        "buy_loot_box_desc": "Consigue uno de los artículos aleatorios e impulsa tus patos",
+        "select_duck_for_farming": "Selecciona un pato para poner en la granja",
+        "select_duck_for_wars": "Selecciona un Pato para ponerle un manto",
+        "select_duck_for_metarace": "Selecciona un pato para ponerle el traje de piloto",
+        "no_duck_with_same_color": "No hay patos en tu granja del mismo color que el nido seleccionado.",
+        "no_proper_duck": "No tienes ningún pato adecuado para este item.",
+        "tooltips": {
+            "farming_power": "El número de EGG que pueden producir tus patos en los nidos (al mes). Total de EGG posibles al mes: {{perMonthProduction}}",
+            "egg_to_claim": "Cantidad total de EGG que puedes reclamar de tus patos",
+            "number_of_referrals": "Número de referidos que se han registrado con tu link y han incubado patos o comprado nidos",
+            "referrals_rewards": "Cantidad de EGG que has recibido de tus referidos (un 5% de las incubaciones y compras de nidos)",
+            "ducks_count": "Cantidad de patos en tu granja",
+            "farm_capitalization": "Valor aproximado de todos los patos de tu granja. Se calcula la media de los 3 últimos trades realizados en el marketplace en patos con el mismo nivel de rareza y capacidad de reproducirse."
+        },
+        "free": "GRATIS",
+        "fast": "RÁPIDO",
+        "tip": "CONSEJO",
+        "you_have_no_ducks": "No tienes patos aún",
+        "you_have_no_ducks_and_eggs": "No tienes ni patos ni EGG aun",
+        "common_ways_to_get_egg": "Las formas más comunes de conseguir EGG:",
+        "take_part_in_rounds": "Forma parte en las rondas sociales de la comunidad para conseguir EGG",
+        "take_part_in_rounds_description": "Únete a nuestro grupo de Telegram para ver las rondas activas, completa misiones y gana EGG por ello. Es la manera más divertida de jugar y ganar.",
+        "buy_egg_on_swop": "Compra EGG con criptomonedas en swop.fi",
+        "buy_egg_on_swop_description": "Compra EGG a precio de mercado usando Swop.fi. Puedes usar WAVES o XTN.",
+        "hatch_duck": "La mejor manera de gastar tus EGG es consiguiendo nuevos patos",
+        "hatch_duck_description": "Más patos → Más opciones de reproducción → Mayor Rareza → Mayores recompensas",
+        "breed_ducks": "Los patos deberían reproducirse para conquistar el mundo más fácilmente",
+        "breed_ducks_description": "Tienes {{breedableDucksCount}} patos que se pueden reproducir entre ellos. ¡La reproducción te da un pato nuevo gratis! Júntalos con cabeza para conseguir genotipos únicos.",
+        "find_pair": "Encuentra una pareja para tu pato",
+        "find_pair_description": "Tienes un pato que está preparado para reproducirse. ¿Puede ser el mejor momento de conseguir uno nuevo para que se reproduzcan?",
+        "start_farming": "Alguno de tus patos puede producir EGG de forma gratuita",
+        "buy_egg_from_exchange": "Comprar EGG con Tarjeta Bancaria",
+        "buy_egg_from_description": "Cree una cuenta en Waves.Exchange, confirme su identidad con nuestros socios de verificación de confianza y pague con su tarjeta de débito o crédito.",
+        "start_farming_description": "Tienes patos con una rareza alta. Deberías considerar el comprar un nido para empezar a conseguir EGG gratis mensualmente",
+        "empty": {
+            "title": "Aún no tienes patos",
+            "buy": "Comprar un pato",
+            "hatch": "Incubar un pato",
+            "raise": "Criar un patito",
+            "metaverse": "Explora el Metaverso",
+            "guide": "Leer la guía",
+            "guide_link": "https://help.wavesducks.com/en/articles/5876844-waves-ducks-overview"
+        },
+        "referral_link_copied": "Tu link de referidos se ha copiado al portapapeles",
+        "number_of_referrals": "# de referidos",
+        "referrals_rewards": "Recompensas",
+        "cards": {
+            "on_sale": "En venta",
+            "in_wars": "En Duck Wars",
+            "in_metarace": "En Metarace",
+            "in_duckcraft": "En Duckcraft",
+            "on_farming": "En farming",
+            "claim": "Reclamar{{claim}} EGG",
+            "stake": "Inactivo"
+        }
+    },
+    "hatch_duck": {
+        "p1": "Los patos son NFT únicos, artículos coleccionables que sirven como fuente de ingresos pasivos o activos. Cada pato tiene un conjunto de genes que determinan su rareza, poder de cultivo y habilidades dentro de los mundos del Metaverso.",
+        "p2_pink": "Los patos recién nacidos se utilizan principalmente para obtener un pato más raro a través de la cría.",
+        "p2_white": "Hay 4 patos de primera generación disponibles en la incubadora, todos los cuales tienen 8 genes de un tipo. La probabilidad de que cada pato eclosione es del 25%. El color de fondo también juega un papel y se selecciona al azar.",
+        "links": {
+            "about_ducks": {
+                "title": "Sobre patos",
+                "link": "https://help.wavesducks.com/en/articles/5824695-everything-about-ducks"
+            },
+            "get_strong_duck": {
+                "title": "Cómo conseguir un pato fuerte",
+                "link": "https://help.wavesducks.com/en/articles/5929959-how-to-get-strong-duck"
+            }
+        },
+        "buttons": {
+            "hatch": "Incubar un pato para",
+            "buy": "Comprar pato"
+        }
+    },
+    "hatch_duckling": {
+        "full_guide": "Guía completa",
+        "feed_limit": {
+            "title": "Límite de alimentación",
+            "action": "Aumentar"
+        },
+        "egg_balance": {
+            "title": "Balance de EGG",
+            "action": "Comprar"
+        },
+        "feed": {
+            "title": "Alimentar y conseguir patito",
+            "action": "Empezar a crecer"
+        },
+        "messages": {
+            "has_nothing": "Para alimentar al patito necesitas <br /> <span className={st.red}> aumentar tu límite de alimentación actual </span> al <br /> obtener una recompensa en cualquier juego de Metaverse <br /> y <span className={st.red}> consigue un poco de EGG </span>",
+            "has_only_egg_balance": "Para alimentar al patito, debes <br /> <span className={st.red}> aumentar tu límite de alimentación actual </span> al <br /> obtener una recompensa en cualquier juego de Metaverse",
+            "has_only_feed_limit": "Para alimentar al patito necesitas <br /> <span className={st.red}> para obtener un poco de EGG </span>"
+        }
+    },
+    "referrals": {
+        "title": "Obtenga el 5% de todos los tokens de $EGG gastados por sus referidos en incubar patos o comprar nidos",
+        "copy_link": "Copiar mi enlace de referido",
+        "link_copied": "Su enlace de referencia fue copiado al portapapeles",
+        "joined_referrals": "Referidos que se han unido",
+        "hatched_ducks": "Patos eclosionados",
+        "perches": "Nidos",
+        "total_referrals_purchases": "Compras totales de los referidos",
+        "reward": "Tu recompensa"
+    },
+    "duck": {
+        "rarity": "Rareza: ",
+        "genotype": "Genotipo",
+        "no_ducks_yet": "Este usuario no tiene patos aún...",
+        "title": "Billetera de patos",
+        "Farming ": "Farming",
+        "btn": {
+            "on_sal": "En venta",
+            "wars": "En Duck Wars",
+            "farming": "En farming",
+            "stake": "Inactivo",
+            "claim": "Reclamar {{claim}} EGG"
+        }
+    },
+    "baby_duck": {
+        "right_now": "Ahora mismo",
+        "turn_into_duck": "¡Puede convertise en un pato adulto!",
+        "current_level": "Nivel actual",
+        "btn": {
+            "turn": "Conviértelo en un pato adulto",
+            "feed": "Alimentar"
+        }
+    },
+    "incubator": {
+        "title": "Incubadora",
+        "description": "Aquí puedes crear un pato génesis nuevo",
+        "alert": "Puedes usar tus EGG para crear un pato génesis. Ahora puedes obtener aleatoriamente uno de los 4 patos (Druck, Drama Queen, Ō Sensei o Cough Duck) en uno de los 4 fondos diferentes. En las próximas semanas se desbloquearán los siguientes tipos de patos génesis.",
+        "hatching": {
+            "success_message": "Hurra! Has incubado un pato!",
+            "hatch_confirmation": "Incubar un Pato",
+            "available_balance": "Balance disponible",
+            "start_hatch_btn": "¡Si, Incubar por favor!",
+            "confirmation_text": "Debes gastar {{duckPrice}} EGG para Incubar un pato nuevo. El proceso se completará a los 2 bloques (alrededor de 2 minutos). ¿Quieres empezar a Incubar?",
+            "hatching_started_title": "¡Ha empezado la incubación!",
+            "hatching_started_text": "Oye, hay un pato nuevo de camino. En 2 minutos podrás reclamarlo",
+            "hatching_canceled_title": "Cancelado",
+            "hatching_canceled_text": "Te entendemos, aún no necesitas un pato nuevo :)",
+            "hatch_btn_text": "Incuba un pato nuevo por {{lastDuckPriceFormatted}} EGG",
+            "loading": "Cargando..."
+        },
+        "claim": {
+            "claim_btn_ready": "Reclamar el pato"
+        }
+    },
+    "breeding": {
+        "description": "Selecciona 2 patos para reproducirse y conseguir un pato único nuevo. <br/>Como resultado de la reproducción, los padres se quedarán estériles y no se podrán reproducir de nuevo.",
+        "no_ducks_start": "Necesitas al menos 2 patos para poder reproducirlos entre ellos. Consigue más EGG e ",
+        "go_to_hatching": "incuba patos.",
+        "select_parent_ducks": "Selecciona los padres",
+        "select_parent_description": "Como resultado de la reproducción, los padres se quedarán estériles.",
+        "duck_one_to_breed": "Pato #1 para reproducción",
+        "duck_two_to_breed": "Pato #2 para reproducción",
+        "start_confirmation_text": "Los patos seleccionados se quedarán estériles y no se podrán reproducir de nuevo.",
+        "start_hatch_btn": "Si, reproduciros por favor!",
+        "breeding_started_title": "¡La reproducción ha empezado!",
+        "breeding_started_text": "Oye, hay un pato nuevo de camino. En 2 minutos podrás reclamarlo.",
+        "preview": "vista previa",
+        "breeding_in_progress": "Reproducción en progreso...",
+        "breed": "Reproducir"
+    },
+    "perch": {
+        "perch": "Nido",
+        "put_duck": "Pon un pato a farmear EGG",
+        "select_duck": "Selecciona un pato",
+        "select_duck_alt": "Nido vacío de un color"
+    },
+    "suit": {
+        "suit": "Traje de piloto",
+        "put_duck": "Pon un pato a jugar en Metarace",
+        "select_duck": "Selecciona un pato",
+        "select_duck_alt": "Traje vacío de un color"
+    },
+    "duckpage": {
+        "send_btn": "Enviar {{duckName}}",
+        "lock_in_game": "Enviar a Duck Wars",
+        "upgrade_mantle": "Mejorar manto",
+        "send_text": "Por favor, recuerda que perderá el acceso al NFT",
+        "send_placeholder": "Pega la dirección Waves del destinatario",
+        "token_sent": "Se ha transferido satisfactoriamente",
+        "place_a_bid": "Hacer una puja",
+        "highest_bid": "Puja más alta",
+        "confirm_auction_cancel": "Seguro que quieres cancelar la subasta actual? No podrás recibir más pujas",
+        "confirm_auction_cancel_btn": "¡Sí, cancela la subasta!",
+        "opensea": {
+            "started": "El pato fue enviado a Opensea con éxito",
+            "ending": "El desbloqueo puede alargarse un poco.Por favor, tenga paciencia",
+            "ended": "Tu pato fue recuperado con éxito de Opensea"
+        },
+        "auction": {
+            "started": "La subasta ha empezado",
+            "currency_change_warning": "¡Tenga en cuenta que la moneda comercial para patos se cambió a EGG!",
+            "canceled": "La subasta se ha cancelado",
+            "bid_placed": "Tu puja se ha realizado correctamente",
+            "bought_instantly": "Has comprado el pato con éxito, ¡Felicidades!",
+            "canceled_auction": "Has cancelado la subasta con éxito",
+            "canceled_bid": "Has cancelado la puja",
+            "accept_highest": "Aceptar la puja más alta",
+            "previous_auctions": "Subastas previas",
+            "current_auction": "Subasta actual",
+            "buyout_price": "Precio de compra",
+            "buy_now": "Comprar ahora",
+            "no_bids_yet": "No hay pujas aún",
+            "fee_warning": "El {{ feeAmount }}% se enviará a el Smart Contract como comisión según el ",
+            "bid_accepted": "Has aceptado la puja exitosamente",
+            "initial_price_description": "Este es el importe mínimo de una oferta",
+            "buyout_price_description": "Los usuarios que paguen esa cantidad recibirán el pato instantáneamente sin tu aprobación",
+            "comment_label": "Comentario (opcional)",
+            "comment_description": "Cuenta algo importante a tus posibles compradores"
+        },
+        "no_bids": "Sin pujas",
+        "farming": {
+            "removed_from_farming": "Has retirado el pato de producir EGG.",
+            "successfully_claimed_egg": "¡Has reclamado tus EGGs!"
+        },
+        "start_auction": "Empezar subasta",
+        "loading_data": "Cargando datos de la blockchain - esto puede durar unos 30 segundos...",
+        "rebirth": "Renacimiento",
+        "main_tab": {
+            "on_farming": {
+                "title": "En farming",
+                "claim_btn": "Reclamar {{value}} EGG",
+                "unstake_btn": "Desbloquear",
+                "statistics": {
+                    "farming_power": "Poder de farmeo",
+                    "total_claimed": "Total reclamado",
+                    "to_be_claimed": "Total para reclamar"
+                }
+            },
+            "on_sale": {
+                "title": "En venta",
+                "remove_btn": "Quitar del mercado",
+                "accept_bid_btn": "Aceptar la puja más alta",
+                "make_a_bid_btn": "Pujar",
+                "buy_now_btn": "Compra inmediata",
+                "statistics": {
+                    "initial_price": "Precio inicial",
+                    "buyout_price": "Precio compra instantánea",
+                    "highest_bid": "Puja más alta",
+                    "bids": "Pujas"
+                }
+            },
+            "on_opensea": {
+                "title": "En Opensea.io ↗",
+                "unlock_btn": "Desbloquear",
+                "farmed": "Farmeado"
+            },
+            "in_wars": {
+                "title": "En Duck Wars",
+                "statistics": {
+                    "collective_farm": "Granja colectiva",
+                    "winrate": "Winrate",
+                    "last_day_reward": "Recompensas del último día",
+                    "last_day_matches": "Partidas del último día",
+                    "total_reward": "Recompensas totales",
+                    "total_matches": "Total de partidas",
+                    "total_egg_dividends": "Total de dividendos en EGG "
+                },
+                "change_farm_title": "Cambiar granja colectiva",
+                "upgrade_btn": "Upgradear el manto",
+                "change_cf_btn": "Cambiar CF {{value}}",
+                "play_btn": "Jugar",
+                "save_btn": "Guardar",
+                "unstake_btn": "Desbloquear"
+            },
+            "in_metarace": {
+                "title": "En Metarace",
+                "statistics": {
+                    "can_be_unstaked": "Puede ser desbloqueado en",
+                    "now": "Ahora"
+                },
+                "play_btn": "Jugar",
+                "unstake_btn": "Desbloquear"
+            },
+            "actions": {
+                "title": "Acciones",
+                "duckcraft": "Duckcraft",
+                "trade": "Tradea <span>est {{value}} EGG</span>",
+                "rebirth": "Rebirth",
+                "send": "Enviado a otro usuario"
+            },
+            "stats": {
+                "owner": "^Propietario",
+                "hatchDate": "Día de su nacimiento"
+            }
+        },
+        "wars_tab": {
+            "title": "Enviado a Duck Wars <span> hasta {{value}} CF/mo</span>",
+            "rules": {
+                "title": "Reglas",
+                "text_1": "Duck wars es un juego de batallas de cartas <span> donde los jugadores juegan entre ellos usando patos >span> y obtienen recompensas por ganar.",
+                "text_2": "Los jugadores pueden usar sus propios patos o los de otras personas para batallar.El propietario se lleva un 90% de los beneficios.",
+                "text_3": "Para enviar un pato a las batallas, <pink> debe tener un manto </pink> que vale 0.1 EGG <orange> y seleccionar una granja colectiva </orange> para la cual lucharás.",
+                "text_4": "Por ganar una partida, tanto el jugador como el dueño <span> son recompensados con tokens de la granja colectiva </span>. Es un token especial que hace que recibas EGG como dividendos.",
+                "text_5": "La cantidad de recompensas por una batalla depende del tamaño del bote de premios por ronda (<span> 6 EGG cada 6 horas</span>) y del nivel del manto.",
+                "text_6": "Cada nivel del manto del pato aumenta la recompensa por ganar la batalla: en un 100% para el pato y en un 10% para el luchador.",
+                "text_7": "Los tokens de las granjas colectivas son enviados automáticamente una vez por día.",
+                "text_8": "El winrate del pato <span> y el beneficio es definido por los genes, la rareza, los logros y las habilidades de los jugadores</span>."
+            },
+            "no_mantle_text": "No tienes mantos disponibles",
+            "buy_mantle": {
+                "title": "Compra un manto",
+                "mantle_level": "Nivel del manto",
+                "est_reward": "Recompensa estimada",
+                "est_payback": "Tiempo estimado para el retorno de la inversión ",
+                "payback_value": "{{value}} meses"
+            },
+            "choose_mantle": {
+                "title": "Elige un manto",
+                "level": "{{value}} nivel",
+                "est_reward": "Recompensas estimadas ~{{value}} CF/mo",
+                "buy_btn": "Comprar otro más"
+            },
+            "upgrade_mantle": {
+                "title": "Upgradear manto",
+                "current_level": "Nivel actual",
+                "lvl": "{{value}} nivel",
+                "upgraded_level": "Subir nivel",
+                "increase_in_reward": "Aumentar las recompensas por",
+                "months": "{{value}} meses"
+            },
+            "collective_farm": {
+                "title": "Elige una granja colectiva",
+                "farm_statistics": "{{players}} jugadores, {{ducks}} patos, {{apy}}% APY"
+            },
+            "send_btn": "Enviar a DuckWars por {{value}} EGG",
+            "automatically_purchase": "El manto se comprará automáticamente.",
+            "transaction_fee": "Comisión de transacción {{value}} EGG."
+        },
+        "send_tab": {
+            "title": "Enviar a otro usuario",
+            "warning": "Perderás el control de este NFT",
+            "field_placeholder": "Dirección de Waves del destinatario",
+            "button_text": "Enviar por {{value}} WAVES"
+        },
+        "farming_tab": {
+            "title": "Enviar a farmear <span>{{value}} EGG/mo</span>",
+            "button_text": "Enviar a farmear por {{value}} EGG",
+            "rules": {
+                "title": "Reglas",
+                "text_1": "Los patos pueden generar recompensas en EGG a sus dueños.",
+                "text_2": "Para el farming, <span> necesitas un nido </span> del mismo color que el fondo del pato.",
+                "text_3": "Hay un total <span>100 EGGs</span> por dia, que se reparte entre todos los patos en farming.",
+                "text_4": "La <span> producción </span> del pato depende de su rareza y del total de patos que hay en farming.",
+                "text_5": "<span> La rareza del pato puede bajar</span>, debido a la aparición de otro pato con los mismos genes, su poder de farmeo decrecerá si su rareza disminuye.",
+                "text_6": "Puedes reclamar EGG en cualquier momento. La cantidad mínima es de 0.01 EGG."
+            },
+            "automatically_purchase": "El nido se comprará automáticamente.",
+            "transaction_fee": "Comisión de transacción {{value}} EGG.",
+            "perch": {
+                "with_perch_title": "Tienes un nido disponible",
+                "without_perch_title": "No tienes ningún nido",
+                "without_perch_text": "El precio de un nido es de 1 EGG. Este nido no puede ser vendido, pero puede ser usado para otro pato."
+            }
+        },
+        "metarace_tab": {
+            "title": "Enviar a Metarace",
+            "rules": {
+                "title": "Reglas",
+                "text_1": "Carreras de camiones 3D, donde los jugadores deben recoger huevos y competir por los premios en los torneos",
+                "text_2": "Las estadísticas de tu camión (como la velocidad, el control y el peso) dependen directamente de <span> la rareza del pato</span>",
+                "text_3": "Para enviar un pato a metarace necesitarás <span> un traje de piloto profesional </span>",
+                "text_4": "Una vez puesto el pato tenga puesto el traje podrás <span> desbloquear el pato</span> de Metarace <span> pasadas 48 horas </span>",
+                "text_5": "Para participar en un <span> torneo </span> necesitaras <span> comprar un ticket (aka Booster) por 100 RACE </span>"
+            },
+            "button_with_suit_text": "Enviar a Metarace",
+            "button_without_suit_text": "Enviar a Metarace por 1 EGG",
+            "automatically_purchase": "El traje será comprado automáticamente.",
+            "transaction_fee": "Comisión de transacción{{value}} EGG.",
+            "suit": {
+                "with_suit_title": "Tienes un traje disponible",
+                "without_suit_title": "No tienes ningún traje",
+                "without_suit_text": "El coste del traje es de 1 EGG. El traje no se puede vender, pero puedes utilizarlo para otro pato."
+            }
+        },
+        "duckcraft_tab": {
+            "title": "Enviar a Duckcraft",
+            "rules": {
+                "title": "Reglas",
+                "text_1": "Usa el <span> cliente oficial de minecraft</span>, unete al servidor de Waves Duck y te asignaremos uno de los patos disponibles",
+                "text_2": "Gana XP en cualquiera de las maneras de minecraft en las rondas de 2 horas. Cambia tu experiencia de Minecraft por comida para tu pato. Por <span> cada XP recibes 1 comida de pato más un extra hasta el 15% </span> dependiendo de la rareza del pato",
+                "text_3": "Al final de la ronda, <span> recibe recompensas en EGG dependiendo de cuanta comida has recogido</span>",
+                "text_4": "La cantidad de premios totales <span> dependerá de cuantos EGGs produzcan todos los patos bloqueados </span> durante la ronda"
+            },
+            "button_with_pickaxe_text": "Enviar a Duckcraft",
+            "button_without_pickaxe_text": "Enviar a Duckcraft por 1 EGG",
+            "automatically_purchase": "Pickaxe será comprado automáticamente .",
+            "transaction_fee": "Comisión de transacción {{value}} EGG.",
+            "suit": {
+                "with_pickaxe_title": "TIenes un pickaxe disponible",
+                "without_pickaxe_title": "No tienes ningún pickaxe",
+                "without_pickaxe_text": "El coste de un pickaxe es de 1 EGG. No puedes vender un pickaxe, pero puedes utilizarlo en otro pato."
+            }
+        },
+        "rebirth_tab": {
+            "title": "Renacimiento",
+            "text": "Quema un pato y como recompensa obtendrás la posibilidad de conseguir las siguientes cosas. El renacimiento no puede ser revertido.",
+            "btn_text": "Quemar por {{rebirthPrice}} EGG",
+            "btn_free_text": "Quemar",
+            "chances": {
+                "phoenix": "Pato Phoenix Jackpot ",
+                "genesis": " Pato Génesis ",
+                "perch": "Nido"
+            }
+        },
+
+        "trade_tab": {
+            "title": "Trade",
+            "marketplace": {
+                "tab_label": "Mercado",
+                "instruction": {
+                    "text_1": "Precio inicial: Cantidad mínima para hacer una puja",
+                    "text_2": "Precio de compra: el usuario que pague este precio podrá comprar el pato sin necesidad de tu aprobación",
+                    "text_3": "El {{ feeAmount }}% de la cantidad acordada irá como comisión a un contrato inteligente de acuerdo con los EGGnomics ."
+                },
+                "initial_price": "?Precio inicial",
+                "buyout_price": "Precio de compra",
+                "optional_comment": "Comentario opcional",
+                "btn_text": "Empezar subasta"
+            },
+            "no_opensea": {
+                "text": "Solo los Jackpots, 100% obstinates, y patos con sombrero X-mas o Pompadour pueden ser enviados a Opensea.io"
+            },
+            "opensea": {
+                "tab_label": "Opensea.io",
+                "instruction": {
+                    "text_1": "El pato será bloqueado en la red Waves y desbloqueado en la Blockchain de Ethereum",
+                    "text_2": "Un pato con más de 50% de rareza será enviado a farming",
+                    "text_3": "El pato aparecerá automáticamente en la colección de “Waves Ducks” en Opensea.io y en el perfil vinculado con la dirección a la que lo enviaste",
+                    "text_4": "El precio está establecido a través de la interfaz de Opensea.io"
+                },
+                "address": "Dirección",
+                "btn_text": "Enviar a Opensea.io",
+                "warning": "La comisión de transacción es de 1 EGG"
+            }
+        },
+        "full_guide_link": "Guía completa",
+        "cancel_btn": "Cancelar"
+    },
+    "rebirth": {
+        "progress": "Renacimiento en progreso",
+        "gates": "Puertas de rebirth para un pato",
+        "started": "Ha comenzado el renacimiento",
+        "finished": "Ha terminado el renacimiento",
+        "claim_the_result": "Dale al botón para ver el resultado",
+        "claim_btn_text": "Reclamar",
+        "congratulations": "¡Felicidades!",
+        "sorry": "Lo sentimos...",
+        "sorry_text": "Tu pato salió volando",
+        "congratulations_text": "Tu pato ha renacido correctamente y has recibido lo siguiente -  ",
+        "duckling": "Cría de pato",
+        "phoenix": "¡Un pato Jackpot {{duckName}}!",
+        "incubator": "Un pato génesis {{duckName}}",
+        "perch": "Un nido {{color}}",
+        "go_to_my_farm": "Ir a mi Granja",
+        "close": "Cerrar",
+        "loading": "Loading..."
+    },
+    "marketplace": {
+        "loading_data": "Cargando datos de la blockchain - esto puede durar unos 30 segundos...",
+        "sort_by": "Ordenar por:",
+        "background_color": "Color de fondo",
+        "select_all": "Seleccionar todo",
+        "unselect_all": "Deseleccionar todo",
+        "generations": "Generaciones",
+        "artefactTypes": "Tipos",
+        "breeding": "Reproducción",
+        "can_breed": "Fértil",
+        "sterile": "Estéril",
+        "duck_item": {
+            "sell_for": "Vender por",
+            "initial_price": "Precio Inicial",
+            "initial_price_description": "El precio inicial determina la cantidad de WAVES mínima para iniciar una puja.",
+            "buyout_price": "Precio de compra",
+            "ducks_with_same_genes": "Patos con los mismos genes",
+            "same_by_gene_and_color": "Mismos patos por gen (y color)",
+            "egg_production": "Producción de EGG (al mes)",
+            "highest_bid": "Puja más alta",
+            "your_bid": "Tu puja",
+            "place_bid": "Haz una puja",
+            "buy_now": "Comprar ahora"
+        },
+        "background_colors": {
+            "yellow": "Amarillo",
+            "blue": "Azul",
+            "red": "Rojo",
+            "green": "Verde",
+            "jackpot": "Jackpot"
+        },
+        "tab_names": {
+            "ducks": "Patos",
+            "items": "Items",
+            "my_bids": "Mis Pujas",
+            "all_offers": "Todas las ofertas"
+        },
+        "no_ducks_by_filters": "No hay patos con los filtros elegidos",
+        "order_by": {
+            "rarity": "Rareza",
+            "highest_bid": "Puja más alta",
+            "buyout_price": "Precio de compra",
+            "initial_price": "Precio inicial",
+            "egg_production": "Producción de EGG",
+            "generation": "Generación",
+            "color": "Color de fondo",
+            "name": "Nombre",
+            "genes": "Genes",
+            "hatch_date": "Fecha de incubación"
+        },
+        "has_genes": {
+            "title": "Tiene genes",
+            "elon": "A (Elon)",
+            "satoshi": "B (Satoshi)",
+            "doge": "C (Doge)",
+            "bogdanoff": "D (Bogdanoff)",
+            "chad": "E (Chad)",
+            "harold": "F (Harold)",
+            "pepe": "G (Pepe)",
+            "el_risitas": "H (El Risitas)",
+            "druck": "I (Druck)",
+            "drama_queen": "K (Drama Queen)",
+            "o_sensei": "L (Ō Sensei)",
+            "puking_cat": "M (Cough Duck)"
+        },
+        "has_achievements": {
+            "title": "Tiene Logros",
+            "yes": "Si",
+            "no": "No"
+        },
+        "bids": "bids",
+        "marketplace": "Todos los patos e items a la venta",
+        "trading_chat": "Los comerciantes chatean en Telegram",
+        "trading_chat_link": "https://t.me/ducks_market?ref=wavesducks.com"
+    },
+    "settings": {
+        "address": "Dirección de la cartera",
+        "language": "Idioma",
+        "other": "Otros ajustes",
+        "btn": "Ir a Waves Exchange"
+    },
+    "common": {
+        "breed_later": "Reproducir más tarde",
+        "can_breed": "Fértil",
+        "sterile": "Estéril",
+        "cancel": "Cancelar",
+        "close": "Cerrar",
+        "start": "Empezar",
+        "hide": "Ocultar",
+        "send": "Enviar",
+        "loading": "Cargando",
+        "show": "Mostrar",
+        "are_you_sure": "¿Estás seguro?",
+        "smth_went_wrong": "Algo ha ido mal...",
+        "error_occurred": "Ha ocurrido un error: {{message}}",
+        "yes": "SI",
+        "for": "Para",
+        "or": "o",
+        "no": "NO",
+        "discount": "{{ percent }}% de descuento",
+        "transaction_fee": "Comisión de la transacción",
+        "generation_tooltip": "Generación: {{number}}",
+        "mantle_tooltip": "Nivel de manto {{lvl}}",
+        "choose_duck": "Elige el pato",
+        "rarity": {
+            "common": "Común",
+            "unique": "Absolutamente Único",
+            "very_rare": "Muy Raro - Solamente 2 en la naturaleza",
+            "rare": "Raro"
+        },
+        "address_copied": "Dirección copiada al portapapeles"
+    },
+    "mantle": {
+        "select_duck": "Selecciona un pato",
+        "free_mantle": "Manto disponible para Duck Wars",
+        "upgrade": "Upgrade",
+        "mantle": "Manto"
+    },
+    "sidebar": {
+        "welcome": "Bienvenido",
+        "nav": {
+            "portfolio": "Mi granja",
+            "incubator": "Incubadora",
+            "breeding": "Reproducción",
+            "marketplace": "Mercado",
+            "buy_egg": "Obtener EGG",
+            "guide": "Guía"
+        }
+    },
+    "achievement": {
+        "pioneer": "Pionero",
+        "lasttrain": "Último Tren",
+        "1000waves": "Club de los chicos millonarios",
+        "total100": "Pato-aniversario",
+        "color100": "Aniversario de Color",
+        "multigen": "Choca esos 5!",
+        "destroyer": "Destructor de rareza",
+        "onestep": "A un paso del Jackpot",
+        "guard": "Guardián del ADN",
+        "first": "EL PRIMER PATO",
+        "genotype1": "Primus inter pares",
+        "generation1": "El primero de su generación",
+        "xmasrage": "Nacido en Navidad",
+        "grownup": "Criado a partir de un patito",
+        "valentine": "Nacido en San Valentín 2022",
+        "pioneer_description": "Uno de los primeros 50 patos génesis de su tipo",
+        "lasttrain_description": "Uno de los últimos 10 patos génesis de su tipo",
+        "1000waves_description": "Se vendió por más de 1000 WAVES o 100 EGG",
+        "total100_description": "Los patos número 100, 200, etc. de todos en general",
+        "color100_description": "Los patos número 100, 200, etc. de su color",
+        "multigen_description": "Uno de los primeros 5 patos con 3-4-5-6-7-8 genes",
+        "destroyer_description": "Con su aparición le quita el 100% de rareza a otro pato",
+        "onestep_description": "Los patos aparecidos antes y después de un pato Jackpot",
+        "guard_description": "No transmitió ningún gen a su hijo",
+        "first_description": "Literalmente el primer pato",
+        "genotype1_description": "El primer pato de su genotipo",
+        "generation1_description": "El primer pato de toda su generación",
+        "xmasrage_description": "Nacido entre el 24/12 12:00 y el 25/12 23:59",
+        "grownup_description": "Pato criado desde patito",
+        "valentine_description": "Nacido entre las 00:01 14/02/22 y las 23:59 14/02/22 "
+    },
+    "guide": {
+        "farming": "Cómo farmear",
+        "duxplorer": "Explorador de patos",
+        "breeding": "Cómo criar",
+        "incubator": "Cómo usar la incubadora",
+        "marketplace": "Cómo comprar/vender un pato",
+        "rebirth": "Guía de los renacimientos",
+        "farming_link": "https://help.wavesducks.com/en/articles/5824780-farming-how-to-produce-eggs",
+        "guide_link": "https://wavesducks.notion.site/Waves-Ducks-Guide-26163c114ea2447aa5796f6fa603d647",
+        "duxplorer_link": "https://duxplorer.com",
+        "breeding_link": "https://help.wavesducks.com/en/articles/5824786-breeding-how-to-create-a-unique-duck",
+        "incubator_link": "https://help.wavesducks.com/en/articles/5824783-incubator-how-to-hatch-a-duck",
+        "marketplace_link": "https://help.wavesducks.com/en/articles/5824830-marketplace-how-to-buy-or-sell-a-duck",
+        "rebirth_link": "https://www.notion.so/wavesducks/Rebirth-what-to-do-with-the-duck-after-breeding-48d513b30afa43839256cf4ba2f84797",
+        "income_text": "Cómo obtener ingresos",
+        "income_link": "https://help.wavesducks.com/en/articles/5824814-collective-farms-how-to-get-rewards-even-if-you-don-t-have-a-duck-yet",
+        "fight_text": "Cómo pelear",
+        "fight_link": "https://www.notion.so/Duck-Wars-How-to-make-money-on-battles-c5d1361f780b4b949eb9e92a02352c01",
+        "grow_text": "Cómo hacer crecer un Baby Duck",
+        "grow_link": "https://help.wavesducks.com/en/articles/5824725-duckling-how-to-grow-adult-duck-from-baby",
+        "yan_link": "https://wavesducks.notion.site/How-to-place-a-bid-c886cce7d5164c769d65c80ccd571815",
+        "place_bid": "https://wavesducks.notion.site/How-to-place-a-bid-c886cce7d5164c769d65c80ccd571815",
+        "login_to_game": "https://help.wavesducks.com/en/articles/5824810-account-how-to-log-in-to-the-game",
+        "about_ducks_link": "https://wavesducks.notion.site/Incubator-How-to-hatch-a-duck-39b64bb467c042da9c28048b803c5293",
+        "strong_duck_link": "https://www.notion.so/wavesducks/Breeding-How-to-create-a-unique-duck-5e4e817063364e1fbe35d56fe1db072c"
+    },
+    "collective_farms": {
+        "title": "Granjas colectivas",
+        "description": "Una estrategia adicional para aquellos que no quieran profundizar en la mecánica del juego. Invierta en una de las granjas colectivas, obtenga sus tokens y reciba dividendos.",
+        "farm_ceo_call_to_action": "¿Quieres ser gerente de una Granja Colectiva?",
+        "farm_ceo_call_to_action_link": "¡Contáctenos!",
+        "telegram_btn": "Telegram",
+        "no_eggs_tip": "¿Todavía no tienes $ EGG?",
+        "invest": "Invertir",
+        "investor_details": "Detalles del inversor",
+        "yours_total": "Tu parte / Total",
+        "your_share_of_capital": "Su % de capital ($)",
+        "earned_egg": "Ganaste EGG",
+        "farm_parameters": "Parámetros de farm",
+        "capitalization": "Capitalización",
+        "egg_production_apy": "Producción de EGG (APY)",
+        "number_of_ducks": "Números de los patos",
+        "egg_balance": "Balance de EGG",
+        "collected_egg": "EGG ya reclamados",
+        "threshold": "/ Límite",
+        "participants": "Participantes",
+        "fee": "Comisión",
+        "socials": "Redes sociales",
+        "waves_balance": "Balance de Waves",
+        "general_info": "Info general",
+        "buy_egg_with_card": "Comprar EGG con tarjeta",
+        "rounds": "Rondas",
+        "invest_modal_text": "Introduce una cantidad de $EGG, la cantidad mínima es de 0.01. En el cambio recibirás tokens de la granja colectiva.",
+        "invest_modal_placeholder": "Por favor, introduce una cantidad de $EGG, mínimo 0.01",
+        "invested_title": "¡Felicidades!",
+        "invested_text": "Has invertido existosamente en {{farmName}} y has recibido {{amount}} tokens de su granja!",
+        "invest_in": "Invierte en {{farmName}}",
+        "tokens": "Tokens de granja colectiva"
+    },
+    "fight": {
+        "prize": "Premio",
+        "time_left": "Tiempo restante",
+        "your_place": "Tu posición",
+        "your_points": "Tus puntos",
+        "your_draws": "Tus empates",
+        "your_prize_pool_share": "Tu porcentaje del premio total",
+        "check_rules": "Reglas",
+        "rules_title": "Comprueba las reglas",
+        "rules_text": "<ul>\n\t<li> En esta versión del juego, el sistema de combates está en prueba y las estadísticas se tienen en cuenta para futuras mejoras;</li>\n\t<li>Cada 30 minutos, una nueva \"ronda\" comienza con su propio premio;</li>\n\t<li> Elige la Granja Colectiva por la que quieres jugar ;</li>\n\t<li> Gana batallas para obtener tokens de la Granja Colectiva por la cual estás peleando. No hay ninguna penalización por perder;</li>\n\t<li> Recibirás automáticamente los tokens cada 24 horas, después de las 13:00 UTC;</li>\n\t<li> Lleva la salud de tu oponente hasta 0 para conseguir la victoria;</li>\n\t<li>En caso de empate, el jugador con el Jeduck más antiguo en el número de serie gana;</li>\n\t<li> El patito que ves en tu pantalla no es un NFT, es solo una representación para la batalla.\n En cada batalla, el jugador elige a un Jedy que servirá como mentor. Los genes del Jedy definiran las diferentes habilidades de las cartas que tendrá disponible el jugador.\n</li></ul>",
+        "leaderboard": "Clasificación",
+        "play": "Jugar",
+        "play_in": "Jugar en {{in}}",
+        "go_back": "Ir atrás",
+        "matchmaking_title": "Buscando un oponente",
+        "next_time": "Buena suerte en la siguiente partida",
+        "play_one_more": "Jugar una más",
+        "you_won": "Has ganado",
+        "fight_prize": "Premio por victoria",
+        "mantle_level": "Nivel del manto",
+        "matchmaking_time_left": "Tiempo restante aproximado",
+        "opponent_found": "¡Hemos encontrado un oponente!",
+        "sec": "sec",
+        "overall_stats": "Tus estadísticas totales",
+        "wins": "Victorias",
+        "loses": "Derrotas",
+        "draws": "Empates",
+        "choose_moves": "Elige tus movimientos",
+        "choose_move": "Elige un movimiento",
+        "choose_target_points": "Elije tus puntos de ataque",
+        "choose_targets": "Elije los objetivos",
+        "make_your_turn": "Juega tu turno",
+        "wait_opponent": "Espera a tu oponente",
+        "result_title": "Resultados ronda 1",
+        "attack_Furry": "Ataque furry",
+        "attack_Basic": "Ataque básico",
+        "attack_Alt": "Ataque alt",
+        "attack_log_Furry": "Tienes 2 puntos de ataque",
+        "attack_log_Basic": "Tienes 1 punto de ataque",
+        "attack_log_Alt": "Tienes 1 punto de ataque",
+        "target_Up": "Arriba",
+        "target_Mid": "Medio",
+        "target_Down": "Abajo",
+        "make_turn": "Juega tu turno",
+        "turn_made": "Espera a tu oponente",
+        "round_result": "Resultados ronda {{id}} ",
+        "information": "Información",
+        "round": "Ronda",
+        "win": "¡Felicidades!!!\nHas ganado!",
+        "lose": "Perdiste :(\n Prueba suerte en la próxima",
+        "draw": "Empate:(",
+        "place": "Tu posición",
+        "points": "Tus puntos",
+        "prize_pool": "Tu parte del premio total",
+        "back_to_menu": "Vuelta al menú",
+        "defense_points": "Puntos de defensa",
+        "attack_points": "Puntos de ataque",
+        "next_turn": "Siguiente turno",
+        "frozen_one": "Congelado por un turno. Pasa turno",
+        "frozen_multiple": "Congelado por dos turnos. Pasa turno",
+        "move_log_attack": "Tienes {{val}} puntos de ataque",
+        "move_log_attack_damage": "{{val}} daño",
+        "move_log_heal": "Curar por {{val}} HP",
+        "move_log_self_damage": "Daño a ti mismo por {{val}} HP",
+        "move_log_defence": "Tienes ${action.count} puntos de defensa",
+        "move_log_heal_enemy": "Curar al oponente por {{val}} HP",
+        "result_heal_try": "Intentaste curar, pero tu HP estaba al máximo",
+        "result_heal": "Te curaste {{val}} HP",
+        "result_healed_try": "Tu oponente intentó curarte pero tu HP ya estaba al máximo",
+        "result_healed": "Curaste a tu oponente {{val}} HP",
+        "result_heal_enemy_try": "Intentaste curar a tu oponente, pero su HP ya estaba al máximo",
+        "result_heal_enemy": "Tu oponente se curó {{val}} HP",
+        "result_opponent_heal_try": "Tu oponente se intentó curar pero su HP ya estaba al máximo",
+        "result_opponent_heal": "Tu oponente se curó {{val}} HP",
+        "result_attack_try": "Intentaste atacarle pero tu rival se defendió",
+        "result_attack": "Has hecho daño {{val}} ",
+        "result_attacked_try": "Tu rival trató de herirte pero te defendiste",
+        "result_attacked": "Tu rival te ha dañado {{val}}",
+        "result_attack_targets": "Intentaste atacar los objetivos {{val}}",
+        "result_attack_targets_blocked": "tu rival lo bloqueó {{val}}",
+        "result_opponent_attack_targets": "Tu rival trató de atacarte los objetivos {{val}}",
+        "result_opponent_attack_targets_blocked": "pero tú bloqueaste {{val}}",
+        "move_Attack_Move": "Ataque",
+        "move_Average": "Media",
+        "move_Defense_Move": "Defensa",
+        "move_Heal_Move": "Cura",
+        "move_Swirl": "Remolimo",
+        "move_Double-Hit": "Doble golpe",
+        "move_Sniper": "Francotirador",
+        "move_Balance_Stance": "Equilibrio",
+        "move_Hit_And_Run": "Gopea y corre",
+        "move_Defender": "Defendsa",
+        "move_Berserk": "Berserk",
+        "move_Stone_Wall": "Muro de piedra",
+        "move_Safe_Is_Priority": "Seguridad es prioritaria",
+        "move_Perfect_Balance": "Balance perfecto",
+        "move_Fortress": "Fortaleza",
+        "move_Love": "Amor",
+        "move_Mega_Heal": "Mega cura",
+        "move_Sharp_Wall": "Pared afilada",
+        "move_Pioneer": "Pionero",
+        "move_Last_Train": "Último tren",
+        "move_Billionaire_Boys_Club": "Club de los chicos millonarios",
+        "move_Anniversary_Duck": "Pato aniversario",
+        "move_Colored_Anniversary": "Aniversario color",
+        "move_High_five": "Choca esos 5!",
+        "move_Rarity_Destroyer": "Destructor de rareza",
+        "move_One_Step_From_Jackpot": "A un paso del Jackpot",
+        "move_DNA_Guard": "Guardián de ADN",
+        "move_The_first_duck_ever": "El primer pato",
+        "move_The_first_duck_its_genotype": "Primer tipo",
+        "move_The_first_duck_its_generation": "Primer gen",
+        "move_Ultimate": "Definitiva",
+        "move_Grown_up": "Crecer",
+        "move_Xmas_rage": "Furia de navidad",
+        "move_Xmas_hat": "Gorro de navidad",
+        "move_Nunchaku": "Nunchaku",
+        "move_Magic_Cape": "Pure Magic",
+        "move_Quacker_Hat": "Quack! Quacker Hat",
+        "move_Snowman": "Snowman",
+        "move_frozen": "❄️ This card is frozen by the snowman ❄️",
+        "move_Reflector": "Reflejo",
+        "move_Lady_Power": "Lady Move",
+        "promo_fight_title": "Test alfa",
+        "promo_fight_text": "<p> Bienvenido a la versión Test Alfa. Familiarízate con el juego, intenta escalar hasta la cima de la clasificación.</p>\n\n<p>Próximamente, anunciaremos el concurso de las Granjas Colectivas con premio. Sigue nuestro twitter para saber cuando comenzará: <a href=\"https://twitter.com/wavesducks\">@wavesducks</a></p>\n\n<p>Entra a nuestro discord para darnos feedback: <a href=\"https://discord.gg/QuEkYhbWKx\">https://discord.gg/QuEkYhbWKx</a></p>",
+        "promo_fight_caption": "Cada victoria cuenta 1 punto",
+        "whitelist_title": "La prueba alfa cerrada está en curso",
+        "whitelist_text": "<p> Duck Wars está llegando, con este lanzamiento aseguraremos una entrada gratis a el juego Waves DUck para los nuevos jugadores y para ayudar a empezar a construir un imperio de patos más rápido.</p>\n\n<p>De todos modos, debemos asegurarnos que las nuevas mecánicas del juego funcionan correctamente, e invitamos a todos los cazadores interesados a unirse a esta prueba alfa.</p>\n\n<p>Para participar en los torneos de batallas de granjas con premios puedes elegir cualquier equipo en <a href=\"https://collective.wavesducks.com\">https://collective.wavesducks.com</a><br />\n Simplemente entra en el grupo de la Granja Colectiva que prefiera y pregúntale a su CEO, cómo acceder a su equipo!</p>",
+        "you": "Ustedes",
+        "matchmaking_not_available_title": "El juego está en pausa",
+        "matchmaking_not_available_text": "El juego no está disponible durante unos minutos.",
+        "wait_for_opponent_sign": "Espera la señal del oponente",
+        "sign_required": "Tienes que firmar los datos del juego para continuar.",
+        "sign_time_left": "Tiempo restante",
+        "online": "Jugadores en pelas ahora mismo",
+        "tournament": "Torneos",
+        "tournament_time_left_until_lap": "Hasta la próxima ronda",
+        "tooltip_tokens_earned": "Los tokens ganados se envían automáticamente a los participantes una vez por día",
+        "tooltip_until_next_lap": "El sistema de batallas está construido por rondas. Cada 6 horas comienza una nueva ronda con su propio premio",
+        "tooltip_current_fight_prize": "Serás recompensado por ganar victorias con tokens de la granja colectiva que elijas. Las recompensas disminuyen con cada batalla, pero son recargadas cuando comienza la nueva ronda",
+        "tournament_time_left": "Tiempo restante hasta la siguiente ronda",
+        "tournament_total_prize": "Premio total",
+        "tournament_round_prize": "Premio actual por partida",
+        "choose_farm_title": "Elige una granja colectiva",
+        "choose_farm_text": "Lucha por tu granja colectiva y obtén sus tokens",
+        "choose_farm_button": "Elige",
+        "choose_farms_text": "La granja colectiva seleccionada no se puede cambiar hasta el final de la ronda. Una ronda dura 6 horas y durante este tiempo puedes ganar un número ilimitado de tokens, pero sin exceder el número de tokens totales restantes de la granja elegida.",
+        "players_count": "Número de jugadores",
+        "claim": "Reclamar",
+        "wait_for_moves": "Espera al movimiento del jugador",
+        "moves_skipped": "El jugador pasó turno",
+        "opponent": "Oponente",
+        "next_round": "Siguiente partida",
+        "total_earned": "Total cantidad ganada ",
+        "your_wins": "Tus victorias",
+        "tournament_text": "El evento de las batallas de granjas comenzará pronto!<br> Entra en nuestro discord para darnos feedback: <a target=\"_blank\" href=\"https://discord.gg/QuEkYhbWKx\">discord.gg/QuEkYhbWKx</a>",
+        "tournament_caption": "Prepárate para luchar! Puedes practicar antes de que comience el evento.",
+        "farms_ranking": "Ranking de granjas",
+        "new_round_coming_title": "Esperar a la próxima ronda",
+        "new_round_coming_text": "Se están calculando las recompensas de la ronda anterior, la nueva ronda comenzará en unos minutos",
+        "leaderboard_farm_title": "Raking Granjas Colectivas",
+        "leaderboard_farms_text": "",
+        "tokens_earned": "Tokens ganados",
+        "farm": "Granja",
+        "rarity": "Rareza",
+        "my_ducks": "Mis patos",
+        "total_tokens_earned": "Totales ganadas",
+        "total_matches": "Partidas jugados",
+        "earned_this_match": "Ganó esta partida",
+        "earned_total": "Total ganado",
+        "total_wins_lap": "Total de victorias en esta vuelta",
+        "total_earned_lap": "Total obtenido en esta vuelta",
+        "tournament_tab_Farm": "Granja colectiva",
+        "tournament_tab_Ducks": "Mis patos",
+        "ducks_tab_CurrentRound": "Ronda actual",
+        "ducks_tab_Statistics": "Estadísticas",
+        "ducks_tab_Overall": "Todas las rondas",
+        "choose_duck_fighter": "Elige tu Jeduck",
+        "choose_duck_tab_All": "Todos los patos",
+        "choose_duck_tab_Available": "Granja colectiva",
+        "choose_duck_tab_My": "Mis patos",
+        "no_ducks": "No hay patos",
+        "matches": "Partidas",
+        "earned": "Ganadas",
+        "overall": "General",
+        "my_ducks_empty": "Puedes enviar tus patos a Duck Wars desde tu granja",
+        "ducks_count": "Los patos cuentan",
+        "auto_farm_select": "Mantenerse en esta granja automáticamente la próxima ronda",
+        "locked_in_fight": "Bloqueado en batallas",
+        "choose_duck_fighter_text": "Verás una lista de patos disponibles para luchar. Cada pato solo puede estar en una batalla a la vez. Pulsa el botón de actualizar si todos los patos están ocupados, además, puedes elegir otra granja colectiva en la siguiente vuelta, con más Jeducks y menos jugadores.",
+        "community": "Chat"
+    },
+    "swap": {
+        "maintenance_in_progress_alert": "Estamos haciendo tareas de mantenimiento debido al cambio de token EGG. Todas las funcionalidades están desactivadas, excepto las de mercado y reproducción.",
+        "heading_1": "Intercambia tus EGG",
+        "text_1": "Lanzamos un nuevo token EGG, sustituyendo al anterior en todo el ecosistema de WavesDucks.",
+        "subheading_2": "Si tienes EGG, ha llegado el momento de intercambiarlos",
+        "text_2": "De lo contrario, no podrás seguir jugando a WavesDucks.",
+        "subheading_3": "¿Por qué hacemos esto?",
+        "text_3": "Para permitir hacer compras parciales para inversiones reducidas",
+        "text_4": "Para reducir los riesgos de liquidez en swop.fi, y aumentar la frecuencia de pagos en las granjas colectivas. Además, se usará para pagar las comisiones del juego.",
+        "text_5": "Para permitir que EGG pueda migrar a otros protocolos como el de Ethereum, Matic (Polygon) y Binance Smart Chain, y también como pares de intercambio en DEXes.",
+        "text_6": "¡Lee más en ",
+        "link_text": "este artículo!",
+        "subheading_4": "Comisión",
+        "text_7": "0.005 Waves",
+        "login_btn_text": "Iniciar sesión para intercambiar",
+        "swap_btn_text": "Intercambia {{eggBalance}} EGG",
+        "no_egg_btn_text": "No tienes $EGG para intercambiar"
+    },
+    "artefacts": {
+        "upgrade_level": "Mejora el nivel del manto",
+        "mantle_upgraded": "Nivel de manto mejorado",
+        "landing": {
+            "intro_desc": "Obtén una cantidad limitada de items para maximizar el rendimiento.",
+            "how_it_works": "Hay un total de 300 cajas sorpresa disponibles para su compra, cada una de las cuales contiene 1 de 10 items. Los items poseen importantes poderes para aumentar los beneficios y, al ser de suministro limitado, aumentan su valor con el tiempo. Todos los items se pueden vender a otros jugadores.",
+            "how_it_works2": "Hay un total de 600 cajas sorpresa disponibles para comprar por 3 $EGG, cada una con 1 de los 6 items que contiene. Los items poseen importantes características para aumentar los beneficios y, al ser de suministro limitado, aumentan su valor con el tiempo. Todos los items se pueden vender a otros jugadores.",
+            "items_left": "Cajas sorpresa restantes",
+            "faq_1_title": "¿Qué es un NFT?",
+            "faq_1_text": "Un NFT es un activo digital único almacenado en la Blockchain",
+            "faq_2_title": "¿Pero qué significa esto?",
+            "faq_2_text": "Significa que un archivo digital -ya sea una canción, una obra de arte, una tarjeta comercial o cualquier otra cosa- puede guardarse en la blockchain como un artículo coleccionable único. Los NFT no pueden falsificarse, copiarse o borrarse",
+            "faq_3_title": "¿Qué es Waves Duck?",
+            "faq_3_text": "Waves Ducks es un juego para ganar con NFTs coleccionables. Los patos son tokens únicos (NFT) con imágenes digitales de celebridades y memes. Cada pato tiene su propio genotipo, que determina su rareza. Cuanto mayor sea la rareza, más valioso será el pato y más EGGs producirá.",
+            "faq_4_title": "¿Qué son las cajas sorpresa?",
+            "faq_4_text": "Las cajas sorpresa son objetos limitados que te ofrecen la posibilidad de conseguir poderosos items que aumentan esencialmente tus ganancias al mejorar la productividad de tus patos o al manipular sus genes para obtener una mayor rareza.",
+            "faq_5_title": "¿Qué son los tokens $EGG?",
+            "faq_5_text": "Los $EGG Tokens son monedas del juego que se pueden convertir en cualquier otra criptomoneda o en efectivo,consulta los detalles aquí",
+            "faq_6_title": "Qué es Waves?",
+            "faq_6_text": "Waves es una plataforma basada en el conjunto de tecnologías descentralizadas de código abierto para crear aplicaciones escalables y fáciles de usar",
+            "timeline": {
+                "1_title": "Nov 23",
+                "1_text": "Compra una caja",
+                "2_title": "Nov 24",
+                "2_text": "Abre una caja",
+                "3_title": "Nov 25",
+                "3_text": "Tradea los items",
+                "4_title": "Nov 26",
+                "4_text": "Usa los items"
+            }
+        },
+        "new_year": {
+            "timeline": {
+                "1_title": "Dec 15",
+                "1_text": "Compra una caja",
+                "2_title": "Dec 17",
+                "2_text": "Abre una caja",
+                "3_title": "Dec 17",
+                "3_text": "Tradea los items",
+                "4_title": "Dec 25",
+                "4_text": "Usa los items"
+            },
+            "items": {
+                "mistletoe_title": "Muérdago",
+                "mistletoe_description": "Otorga un 10% de descuento para nidos de todos los colores.",
+                "hat_title": "Sombrero",
+                "hat_description": "Agrega un nuevo gen único a su pato y puede hacerlo de rareza 100%. Da una carta especial en Duck Wars.",
+                "scarf_title": "Bufanda",
+                "scarf_description": "+69% al poder de farmeo de un pato",
+                "sweater_title": "Suéter",
+                "sweater_description": "Ponga un pato en farming y podrá farmear y participar en Duck Wars simultáneamente",
+                "sock_title": "Calcetín",
+                "sock_description": "Permite hacer una pausa en la alimentación de los patitos durante una semana todos los meses sin penalizaciones",
+                "christmas-tree_title": "Árbol de Navidad",
+                "christmas-tree_description": "+3% a la productividad de todos los patos en la granja (hasta 100), redondeado al número entero superior"
+            }
+        },
+        "items": {
+            "mirror_title": "Espejo divisor",
+            "mirror_description": "Crea una copia exacta de cualquier pato anterior a la generación génesis. Obtiene un nuevo número y logros renovados",
+            "unique-duck_title": "Pato Jackpot personalizado",
+            "unique-duck_description": "Decide la apariencia de este pato y proporciona referencias a nuestros artistas. Este NFT tendrá una rareza del 100% y se considera un pato Jackpot",
+            "extinct-gene_title": "Gen pato perdido",
+            "extinct-gene_description": "Al criar, agregue un gen aleatorio de un pato génesis que ya no se puede incubar",
+            "vaccine_title": "Vacuna de Cría",
+            "vaccine_description": "Le permite seleccionar manualmente qué gen de los padres se seleccionará para un rasgo determinado al reproducir",
+            "mega-duck-house_title": "Mega casa de patos",
+            "mega-duck-house_description": "Proporciona espacio como si estuvieran en un nido hasta 10 patos, lo que aumenta su productividad en un 15 %",
+            "duck-house_title": "Casa para Pato",
+            "duck-house_description": "Selecciona hasta 4 patos de tu granja para aumentar su productividad en un 30%",
+            "pond_title": "Lago",
+            "pond_description": "+2% a la productividad de todos los patos en la granja (hasta 200), redondeado al número entero superior",
+            "hat_title": "Sombrero de charlatán",
+            "hat_description": "Item cosmético. Dale a tu pato ese ambiente único de 18 EGG de acero.",
+            "pompadour_title": "Pompadour",
+            "pompadour_description": "Otorga 100% de rareza a un pato. Este peinado puede hacer especial a cualquiera.",
+            "cape_title": "Capa Mágica",
+            "cape_description": "item cosmético. No todos los patos usan capa. El que lo utiliza lo hace puramente por el aspecto genial.",
+            "custom_title": "Pato Jackpot personalizado",
+            "custom_description": "Decide la apariencia de este pato y proporciona referencias a nuestros artistas. Este NFT tendrá una rareza del 100% y se considera un pato del premio mayor",
+            "lost_title": "Gen pato perdido",
+            "lost_description": "Al criar, agregue un gen aleatorio de un pato génesis que ya no se puede incubar",
+            "breeding_title": "Vacuna de Cría",
+            "breeding_description": "Le permite seleccionar manualmente qué gen de los padres se seleccionará para un rasgo determinado al reproducir",
+            "mega_title": "Mega casa de patos",
+            "mega_description": "Proporciona espacio para que se posen hasta 10 patos, lo que aumenta su productividad en un 15 %",
+            "house_title": "Casa de pato",
+            "house_description": "Selecciona hasta 4 patos de tu granja para aumentar su productividad en un 30%",
+            "lake_title": "Lago",
+            "lake_description": "+2% a la productividad de todos los patos en la granja (hasta 200), redondeado al número entero superior",
+            "on_head_title": "Espejo divisorio",
+            "on_head_description": "Crea una copia exacta de cualquier pato anterior a la generación génesis. Obtiene un nuevo número y logros renovados.",
+            "cloak_title": "Espejo divisorio",
+            "cloak_description": "Crea una copia exacta de cualquier pato anterior a la generación génesis. Obtiene un nuevo número y logros renovados."
+        },
+        "types": {
+            "art_lake": {
+                "title": "Lago",
+                "description": "Todos los patos en su granja obtienen un +2% agregado a su productividad y redondeado al número entero superior. El número de patos afectados a la vez está limitado a 200"
+            },
+            "art_house": {
+                "title": "Casa de pato",
+                "description": "Este artefacto le permite aumentar la productividad de 4 patos seleccionados en un 30 %"
+            },
+            "art_bighouse": {
+                "title": "Mega casa de patos",
+                "description": "Este artefacto no solo aumentará la productividad de 10 patos en un 15 %, sino que también servirá como 10 perchas gratuitas."
+            },
+            "art_fixgene": {
+                "title": "Vacuna de Cría",
+                "description": "Elija la posición del gen y un pato padre para heredarlo durante el proceso de reproducción"
+            },
+            "art_freegene": {
+                "title": "Gen pato perdido",
+                "description": "Le permite seleccionar un gen aleatorio nativo de un pato de génesis que ha sido excluido del grupo de incubación durante la reproducción"
+            },
+            "art_mirror": {
+                "title": "Espejo  divisor",
+                "description": "De un solo uso\n\nCrea una copia exacta de cualquier pato anterior a la generación Génesis. Obtiene un nuevo número, actualiza los logros y elimina la rareza inicial. No se puede usar en los patos de Génesis ni en los Jackpots."
+            },
+            "art_customduck": {
+                "title": "Pato Jackpot personalizado",
+                "description": "Diseñaremos un pato de acuerdo a su retrato u otras referencias proporcionadas. Tu pato personalizado tendrá un estado de jackpot y una rareza del 100%."
+            },
+            "art_pomp": {
+                "title": "Pompadour",
+                "description": "De un solo uso\n\nReemplaza un gen de cabello de un pato elegido y puede darle hasta un 100% de rareza. El pato obtiene un nuevo número y logros renovados. Solo se puede utilizar en patos estériles. No se puede usar en los patos de Génesis ni en los Jackpots."
+            },
+            "art_cape": {
+                "title": "Capa Mágica",
+                "description": "Puede ser usado por un pato. Parece encantador, pero no tiene poderes mágicos."
+            },
+            "art_hat": {
+                "title": "Sombrero de charlatán",
+                "description": "Puede ser usado por un pato. La vida del conductor es dura, pero al menos tienes un pato elegante."
+            },
+            "art_xmistl": {
+                "title": "Muérdago",
+                "description": "Reutilizable\nDa 10% de descuento en nidos de todos los colores."
+            },
+            "art_xhat": {
+                "title": "Sombrero de Navidad",
+                "description": "De un solo uso\n\nAgrega un nuevo gen único a su pato y puede darle una rareza de hasta el 100%. Da una carta especial en Duck Wars. El pato también obtiene un nuevo número y logros renovados. Solo se puede utilizar en patos estériles. No se puede usar en los patos de Génesis ni en los Jackpots."
+            },
+            "art_xscarf": {
+                "title": "Pañuelo de Navidad",
+                "description": "+69% al poder de farmeo de un pato"
+            },
+            "art_xsweater": {
+                "title": "Suéter de Navidad",
+                "description": "El pato podrá sentarse en el nido y participar en Duck Wars al mismo tiempo"
+            },
+            "art_xsock": {
+                "title": "Calcetín de Navidad",
+                "description": "Permite hacer una pausa en la alimentación de los patitos durante una semana cada mes sin penalización alguna."
+            },
+            "art_xtree": {
+                "title": "Árbol de Navidad",
+                "description": "+3% a la productividad de todos los patos de la granja (hasta 100), redondeado al entero superior"
+            }
+        }
+    },
+    "vmodals": {
+        "buy_eggs": {
+            "log": {
+                "title": "Registro de pagos",
+                "time": "Hora",
+                "price": "Precio",
+                "currency": "Moneda",
+                "status": "Estado"
+            },
+            "step": {
+                "one": {
+                    "title": "Elige una criptomoneda",
+                    "sub_title_cryptocurrencies": "Criptomonedas disponibles",
+                    "btn": {
+                        "continue": "Continar",
+                        "buy_with_card": "O comprar con tarjeta"
+                    },
+                    "approximate_amount": "Cantidad aproximada",
+                    "show_log": "Mostrar registro"
+                },
+                "two": {
+                    "title": "Introduce la cantidad",
+                    "sub_title_amount": "Cantidad (min: {{min}}, max: {{max}})",
+                    "btn": {
+                        "confirm": "Confirmar"
+                    }
+                },
+                "three": {
+                    "title": "Transferir {{price}} {{currency}} a esta dirección",
+                    "sub_title_address_for_transaction": "Dirección para transacción",
+                    "alert_time": "Por favor, tenga en cuenta que el envío de fondos puede durar hasta media hora",
+                    "btn": {
+                        "transferred": "Transferido"
+                    },
+                    "show_log": "Mostrar registro"
+                },
+                "four": {
+                    "title": "Los fondos han sido acreditados a tu cuenta",
+                    "alert_ready": "Felicidades, los fondos han sido acreditados a tu cuenta. Ahora puedes cambiarlos por eggs.",
+                    "btn": {
+                        "swop": "Swop"
+                    }
+                },
+                "status_successful": {
+                    "title": "La transacción fue realizada con éxito",
+                    "alert_ok": "Los $EGGs han sido s tu cuenta ",
+                    "alert_get_egg": "Ahora puedes cambiar tus fondos por $EGGs",
+                    "sub_title_can_exchange": "Ahora puedes cambiar tus fondos a $EGGs",
+                    "sub_title_amount": "Cantidad",
+                    "alert_you_will_get_reason": "Cantidad de $EGG que obtendrás es aproximada por alguna razón",
+                    "btn": {
+                        "confirm": "Confirmar"
+                    }
+                },
+                "status_unsuccessful": {
+                    "title": "Error de la transacción",
+                    "alert_error": "Ocurrió un error, inténtalo más tarde.",
+                    "btn": {
+                        "confirm": "Confirmar"
+                    }
+                },
+                "exchange_was_successful": {
+                    "title": "El intercambio se realizó con éxito",
+                    "sub_title_funds_were_successfully": "Tus fondos fueron intercambiados exitosamente por $EGGs",
+                    "sub_title_spend": "Tú gastas",
+                    "sub_title_date": "Fecha",
+                    "sub_title_you_received": "$EGGs que recibes",
+                    "btn": {
+                        "transaction_list": "Lista de transacción"
+                    },
+                    "alert_funds_were_successfully": "Los fondos se intercambiaron con éxito"
+                },
+                "loading": {
+                    "title": "Estamos esperando por la transacción",
+                    "confirmation": "Confirmación manual"
+                }
+            }
+        }
+    },
+    "super_rare": {
+        "sold": "Está vendido",
+        "place_bid": "hacer una oferta",
+        "pokras": {
+            "banner_title": "pokras lampas",
+            "banner_subtitle_1": "NUEVA OBRA MAESTRA EN WAVES DUCK",
+            "banner_subtitle_2": "DE UN ACLAMADO ARTISTA CONTEMPORáNEO",
+            "banner_description_1": "Los combos relámpago de Yan se convirtieron en un farmeo relámpago del EGG!",
+            "banner_description_2_1": "— Único en su género",
+            "banner_description_2_2": "— Top $EGG velocidad de farming",
+            "banner_description_2_3": "— Non-breedable",
+            "countdown": "La subasta acaba en:",
+            "duck_name": " \"Luck & Wisdom\" by Pokras",
+            "highest_bid": "Puja más alta",
+            "bids": "Pujas",
+            "invite_friends": "Invita a tus amigos",
+            "place_bid_button": "Pujar",
+            "buyout_button": "Compra directa por 10000 waves",
+            "steps_question": "Como comprar el pato tan raro y único Pokras Lampas ?",
+            "steps_step_1": "Paso 1",
+            "steps_step_1_title": "Crea una cuenta de Waves Duck",
+            "steps_step_1_text": "Waves duck es un juego en la blockchain de Waves. Así que, necesitarás una cuenta de Waves para comenzar.",
+            "steps_step_1_details": "Los detalles aquí",
+            "steps_step_2": "Paso 2",
+            "steps_step_2_title": "Pujar",
+            "steps_step_2_text": "Puedes pujar en BTC, ETH, USDT o Waves.",
+            "steps_step_3": "Paso 3",
+            "steps_step_3_title": "Reclamar el NFT",
+            "steps_step_3_text": " La puja ganadora recibirá el pato Pokras Lampas en su cartera automáticamente ",
+            "quote_title": "Wave Ducks ha hecho un muy buen trabajo!",
+            "quote_text": "La creatividad de la economía actual suele unir diferentes dominios, y los proyectos de juego basados en blockchain se encuentran entre los más prometedores y emocionantes para explorar y colaborar.\n\nEstoy feliz de formar parte del ecosistema de Waves Ducks y crear mi primer personaje en el juego, el pato LUCK & WISDOM, que esconde dos opuestos encriptados en los escritos.\n\n-Además de llevar tokens $EGG a toda velocidad a su dueño, este NFT único será también una notable representación de la caligrafía en la nueva era digital. \n\nEn cuanto al equilibrio entre la suerte y la sabiduría, cada uno debe decidir por sí mismo, tanto de palabra como de obra.",
+            "quote_author_name": "Pokras Lampas",
+            "quote_author_occupation": "ARTISTA CONTEMPORÁNEO",
+            "faq_1_title": "1. ¿Qué es un NFT?",
+            "faq_1_text": "Un NFT es un activo digital único almacenado en la blockchain",
+            "faq_2_title": "2. ¿Pero qué significa eso?",
+            "faq_2_text": "Significa que un archivo digital -ya sea una canción, una obra de arte, una tarjeta comercial o cualquier otra cosa- puede guardarse en la blockchain como un artículo coleccionable único. Los NFT no pueden falsificarse, copiarse o borrarse",
+            "faq_3_title": "3. ¿Qué es Waves Duck?",
+            "faq_3_text": "Waves Ducks es un juego para ganar con NFTs coleccionables. Los patos son tokens únicos (NFT) con imágenes digitales de celebridades y memes. Cada pato tiene su propio genotipo, que determina su rareza. Cuanto mayor sea la rareza, más valioso será el pato y más EGGs producirá.",
+            "faq_4_title": "4. ¿Qué son los tokens $EGG ?",
+            "faq_4_text": "Los $EGG Tokens son monedas del juego que se pueden convertir en cualquier otra criptomoneda o en efectivo,consulta los detalles aquí",
+            "faq_5_title": "5. ¿Qué es Waves?",
+            "faq_5_text": "Waves es una plataforma basada en el conjunto de tecnologías descentralizadas de código abierto para crear aplicaciones escalables y fáciles de usar",
+            "join_society": "UNETE A NUESTRA COMUNIDAD AQUI",
+            "disclaimer_title": "Aviso legal",
+            "disclaimer_text": "Todos los exchanges, carteras y DEXs que aparecen en esta página no son un respaldo oficial, y se proporcionan solo con fines informativos."
+        },
+        "yan": {
+            "banner_title": "Petr Yan",
+            "banner_subtitle_1": "CAMPEÓN UFC ",
+            "banner_subtitle_2": "ENTRA EN LA ARENA DE LOS PATOS",
+            "banner_description_2_1": "— Único en su género",
+            "banner_description_2_2": "— Top $EGG velocidad de farming",
+            "banner_description_2_3": "— Non-breedable",
+            "countdown": "La subasta acaba en:",
+            "duck_name": " \"Luck & Wisdom\" by Pokras",
+            "highest_bid": "Puja más alta",
+            "bids": "Pujas",
+            "invite_friends": "Invita a tus amigos",
+            "place_bid_button": "Pujar",
+            "buyout_button": "Compra directa por 10000 waves",
+            "steps_question": "Como comprar el pato tan raro y único Pokras Lampas ?",
+            "steps_step_1": "Paso 1",
+            "steps_step_1_title": "Crea una cuenta de Waves Duck",
+            "steps_step_1_text": "Waves duck es un juego en la blockchain de Waves. Así que, necesitarás una cuenta de Waves para comenzar.",
+            "steps_step_1_details": "Los detalles aquí",
+            "steps_step_2": "Paso 2",
+            "steps_step_2_title": "Pujar",
+            "steps_step_2_text": "Puedes pujar en BTC, ETH, USDT o Waves.",
+            "steps_step_3": "Paso 3",
+            "steps_step_3_title": "Reclamar el NFT",
+            "steps_step_3_text": " La puja ganadora recibirá el pato Petr Yan en su cartera automáticamente ",
+            "quote_title": "",
+            "quote_text": "La MMA es el deporte que más rápido crece en el mundo, lo que ha sido notado por un número de jugadores importantes en el negocio de las criptomonedas, usándolo como una herramienta de marketing.\n\nMi personaje será subastado el día que reclame el cinturón de la UFC en Abu Dhabi, el 30 de octubre. Mi NFT para el juego debe caer en manos de un verdadero Luchador y un Líder natural que comparta mi principio Ganador - SIN PENA.\n\nTambién estoy emocionado de tener al equipo de Waves apoyándome en Abu Dhabi en el UFC 267 - ¡No defraudaré a mis fans y recuperaré lo que es mío!",
+            "quote_author_name": "Petr Yan",
+            "quote_author_occupation": "LUCHADOR DE MMA",
+            "faq_1_title": "1. ¿Qué es un NFT?",
+            "faq_1_text": "Un NFT es un activo digital único almacenado en la cadena de bloques",
+            "faq_2_title": "2. Pero, ¿qué significa eso?",
+            "faq_2_text": "Bueno, significa que un archivo digital, ya sea una canción, una obra de arte, una tarjeta coleccionable o cualquier otra cosa, se puede guardar en la cadena de bloques como un artículo coleccionable único en su tipo. Los NFT no se pueden falsificar, copiar ni eliminar.",
+            "faq_3_title": "3. ¿Qué es Waves Duck?",
+            "faq_3_text": "Waves Ducks es un juego de jugar para ganar con NFT coleccionables. Los patos son tokens únicos (NFT) con imágenes digitales de celebridades y memes. Cada pato tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza, más valioso será el pato y más EGGs producirá",
+            "faq_4_title": "4. ¿Qué son los $EGG tokens?",
+            "faq_4_text": "Los tokens de $EGG son monedas del juego que se pueden convertir en cualquier otra criptomoneda o dinero en efectivo, detalles aquí",
+            "faq_5_title": "5. ¿Qué es Waves?",
+            "faq_5_text": "Waves es una pila comunitaria de tecnologías descentralizadas de código abierto para crear aplicaciones escalables y fáciles de usar.",
+            "join_society": "Únete a nuestra comunidad",
+            "disclaimer_title": "Aviso legal",
+            "disclaimer_text": "Todos los intercambios, billeteras y DEX enumerados en esta página no son patrocinios oficiales y se proporcionan solo con fines informativos."
+        },
+        "maikel": {
+            "banner_title": "Maikel Delacalle",
+            "banner_subtitle_1": "Artista español",
+            "banner_subtitle_2": "entra en el metaverso de waves ducks",
+            "banner_description_1": "Le presentamos unos patos NFT personalizados con un 100% de rareza",
+            "banner_description_2": "— Único en su género<br/>— Top $EGG velocidad de farming<br/>— No bredeable",
+            "countdown": "La subasta termina en:",
+            "duck_name": "Maikel Delacalle",
+            "highest_bid": "La oferta más alta",
+            "bids": "Ofertas",
+            "rarity": "Rareza <strong>100%</strong>",
+            "invite_friends": "Invite a sus amigos",
+            "place_bid_button": "Haga una oferta",
+            "buyout_button": "Compra directa de 50000 waves",
+            "steps_question": "¿Cómo comprar el Jackpot exclusivo de Pato Maikel?",
+
+            "game": "Waves Ducks es un juego en la cadena de bloques de Waves. Por lo tanto, necesitas una cartera Waves para empezar. ",
+            "create_account": "Crear cuenta de Waves Ducks",
+            "details": "Detalles aquí",
+            "tokens": "Puedes hacer una oferta en BTC, ETH, USDT o WAVES tokens.",
+            "bid": "Haga una oferta",
+            "claim_nft": "Reclamación NFT",
+            "wallet": "El ganador recibirá el Pato {{name}} directamente en su cartera de Waves.",
+            "step_1": "Paso 1",
+            "step_2": "Paso 2",
+            "step_3": "Paso 3",
+
+            "bottom_text": "El holder de este NFT tendrá derecho a entradas gratuitas para el concierto de Maikel y a una reunión personal entre bastidores.",
+            "quoteTitle": "\"Waves Ducks\" es un gran proyecto.",
+            "quoteContent": "Varias mecánicas de juego hacen que sea divertido y fácil formar parte de este mundo, además de conseguir una experiencia única y valiosos premios. Y ahora soy parte del metaverso de Waves Ducks",
+            "quoteName": "Maikel Delacalle",
+            "quoteText": "artista español famoso",
+
+            "faq_1_title": "1. ¿Qué es un NFT?",
+            "faq_1_text": "Un NFT es un activo digital único almacenado en la cadena de bloques.",
+            "faq_2_title": "2. ¿Pero qué significa eso?",
+            "faq_2_text": "Significa que un archivo digital -ya sea una canción, una obra de arte, una tarjeta comercial o cualquier otra cosa- puede guardarse en la cadena de bloques como un artículo coleccionable único. Los NFT no pueden falsificarse, copiarse o borrarse.",
+            "faq_3_title": "3. ¿Qué es Waves Duck?",
+            "faq_3_text": "Waves Ducks es un juego para ganar con NFTs coleccionables. Los patos son tokens únicos (NFT) con imágenes digitales de celebridades y memes. Cada pato tiene su propio genotipo, que determina su rareza. Cuanto mayor sea la rareza, más valioso será el pato y más EGGs producirá.",
+            "faq_4_title": "4. ¿Qué son los tokens $EGG?",
+            "faq_4_text": "Los tokens  $EGG son monedas del juego que se pueden convertir en cualquier otra criptomoneda o dinero en efectivo, detalles aquí.",
+            "faq_5_title": "5. ¿Qué es Waves?",
+            "faq_5_text": "Waves es un proyecto basado en su comunidad, de tecnologías descentralizadas de código abierto para crear aplicaciones escalables y fáciles de usar.",
+            "join_society": "Únete a nuestra comunidad"
+        }
+    },
+    "ducklings": {
+        "feed": "Alimentar {{ducklingName}}",
+        "create_free": "Incubar un patito",
+        "feed_success": "¡Acabas de alimentar con éxito a tu patito!",
+        "turn_into_duck_started": "¡Comenzó el proceso de convertir patito en pato! Ver el progreso en la incubadora.",
+        "create_free_description": "El patito gratis obtendrá un nombre cuando lo alimentes"
+    },
+    "lootbox": {
+        "purchased": "¡Has comprado con éxito una caja sorpresa!",
+        "opening": "Abriéndose...",
+        "you_got": "Tienes {{ v }}",
+        "open_link": "Abre tu granja para ver todas las cajas"
+    },
+    "artefact": {
+        "on_sale": "En venta",
+        "is_active": "Activados",
+        "more": "Más",
+        "closed_loot_box": "Cajas sorpresa cerradas",
+        "use": "Usar",
+        "activate": "Activar",
+        "deactivate": "Desactivar",
+        "fee_warning": "El contrato inteligente tomará el {{ feeAmount }}% de una oferta como tarifa"
+    },
+    "landing_main": {
+        "global": {
+            "RARITY": "RAREZA",
+            "round": "ronda"
+        },
+        "intro": {
+            "intro__title": "Waves Ducks",
+            "intro__textBlock--first": "Sociedad secreta NFT garantizando el acceso a experiencias únicas.",
+            "intro__textBlock--second": "Cada pato es un objeto collecionable, una fuente de recompensas y un poderoso personaje en la extensa red de juegos online y offline",
+            "btn": {
+                "start": "Únete",
+                "watch": "Mira el video"
+            },
+            "button": "Ingresar"
+        },
+        "duck_empire": {
+            "title": "Haz crecer tu imperio de los patos",
+            "text": "Aprende los entresijos de la economía de los patos, adquiere, evoluciona y monetiza tus patos utilizando diversas estrategias",
+            "items": {
+                "farming": {
+                    "title": "Haz el envío para farmear",
+                    "yellow": "hasta {{eggProduction}} EGG/mes",
+                    "text": "Compre o críe patos, póngalos en perchas y cree un flujo de ingresos estable para su granja"
+                },
+                "metaverse": {
+                    "title": "Alquiler en el Metaverso",
+                    "yellow": "hasta 10.8 CF/mes",
+                    "text": "Deja que otros jugadores utilicen tu pato en uno de los juegos del Metaverso y obtén tu parte cuando ganen"
+                },
+                "breed": {
+                    "title": "Cría e intercambio",
+                    "yellow": "hasta 140 EGG",
+                    "text": "Domina la cría, consigue patos fuertes y véndelos en el mercado"
+                }
+            },
+            "button": "Prueba tu ingenio económico"
+        },
+        "play_and_earn": {
+            "title": "Play and Earn",
+            "text": "Empieza gratis a recibir recompensas en los múltiples modos de jugar y ganar, donde los patos son los principales protagonistas",
+            "items": {
+                "wars": {
+                    "title": "Duck Wars",
+                    "description": "Juego de batalla de cartas"
+                },
+                "metarace": {
+                    "title": "Metarace",
+                    "description": "Carreras 3D crypto"
+                }
+            }
+        },
+        "raise_duckling": {
+            "title": "Cría de patos",
+            "text": "Gasta lo que ganes jugando sabiamente: alimenta al patito y hazlo crecer hasta convertirlo en un pato adulto",
+            "items": {
+                "amount": {
+                    "text": "Cantidad necesaria para que el patito se convierta en pato"
+                },
+                "price": {
+                    "text": "Precio medio de un pato genesis en el mercado"
+                },
+                "speed": {
+                    "title": "6 weeks",
+                    "text": "Récord de velocidad actual para crecer desde 0%"
+                }
+            },
+            "button": "Comenzar a subir"
+        },
+        "farms": {
+            "title": "Granjas colectivas",
+            "text": "¿No tienes tiempo para profundizar en los detalles? Confía tu capital a una de las Granjas colectivas y recibe dividendos regularmente",
+            "apy": "Rendimiento porcentual anual",
+            "button": "Invertir en Granjas colectivas"
+        },
+        "metaverse": {
+            "title": {
+                "r1": "Bienvenido al ",
+                "r2": "Metaverso"
+            },
+            "desc": "En WavesDucks hemos creado nuestro propio mundo inter-conectado, con su propia economía y beneficios entre juegos. Juegos de diseño y desarrollo fácil para que todo el mundo pueda disfrutar."
+        },
+        "economy": {
+            "title": "Economía de los jugadores",
+            "marketplace": "WD Marketplace",
+            "open-sea": "Opensea.io",
+            "desc": "Los patos y objetos en Waves Ducks están representados por tokens no fungibles, conocidos como NFTs. Por eso, eres realmente dueño de tus activos digitales. Como jugador, puedes comprarlos y venderlos libremente en el mercado."
+        },
+        "in_game": {
+            "title": "Número de partidas",
+            "c1": "El pato\nmás caro",
+            "c2": "Volumen de\nventas mensual",
+            "c3": "Tipo de cambio\nde EGG a USD",
+            "c4": "Número total de inversores\nen las Granjas colectivas",
+            "c5": "PVP luchas\nmensuales",
+            "c6": "Número total\nde jugadores"
+        },
+        "community": {
+            "title": "Comunidad",
+            "text": "Los jugadores, los creadores de la comunidad, los streamers, los gremios y más, pueden ser recompensados por contribuir al éxito de los Waves Ducks. Muestra tu amor, sé activo para ganar más $EGG.",
+            "learn": "Participar en rondas",
+            "cards": {
+                "mantles": {
+                    "name": "Héroes del poder y de los mantos",
+                    "link": "https://t.me/wavesducksrounds/284"
+                },
+                "duckskuid": {
+                    "name": "Torneo de Duckskuid",
+                    "link": "https://t.me/wavesducksrounds/282"
+                },
+                "creation": {
+                    "name": "Granja colectiva: Promoción a través de la creación",
+                    "link": "https://t.me/wavesducksrounds/214"
+                },
+                "galore": {
+                    "name": "Granjas colectivas: regalos en abundancia",
+                    "link": "https://t.me/wavesducksrounds/155"
+                },
+                "moon": {
+                    "name": "Ducks to the moon\n",
+                    "link": "https://t.me/wavesducksrounds/118"
+                },
+                "perch": {
+                    "name": "Perch Round\n",
+                    "link": "https://t.me/wavesducksrounds/70"
+                },
+                "quacklympic": {
+                    "name": "Quacklympic\nGames",
+                    "link": "https://t.me/wavesducksrounds/87"
+                },
+                "crack": {
+                    "name": "Quack Crack\n",
+                    "link": "https://t.me/wavesducksrounds/27"
+                }
+            }
+        },
+        "updates": {
+            "title": "Última actualización"
+        },
+        "socials": {
+            "tel_chat": {
+                "title": "Chat Telegram",
+                "desc": "Línea directa con los desarrolladores"
+            },
+            "tel_channel": {
+                "title": "Canal Telegram",
+                "desc": "Detalles de las Rondas"
+            },
+            "medium": {
+                "title": "Medium",
+                "desc": "Últimas actualizaciones"
+            },
+            "twitter": {
+                "title": "Twitter",
+                "desc": "Comunicados"
+            },
+            "guide": "Guía",
+            "powered": "Impulsado con tecnología Waves",
+            "privacy_policy": "Política de privacidad",
+            "terms_of_use": "Condiciones de uso"
+        }
+    },
+    "duckling_page": {
+        "notification": "No olvides alimentar a tu patito a diario!",
+        "laps_ago": "vueltas atrás",
+        "feed": "comida",
+        "infant": "Infantil",
+        "baby": "Bebé",
+        "kid": "Niño",
+        "teen": "Adolescente",
+        "adult": "Adulto",
+        "probability_title": "Problabilidad de pato génesis",
+        "fight": "Ve a pelear!",
+        "buy_feed": "Alimentar",
+        "pay_in": "Pagar en",
+        "amount": "Cantidad",
+        "grow_up": "Crecer hasta",
+        "turn_into_duck": "Convertir patito en pato adulto ",
+        "turn_into_duck_text": "El pato bebé se convertirá en un pato adulto génesis. El proceso puede tardar hasta 2 minutos. La comisión es de 0.005 WAVES.",
+        "blocks": {
+            "free_duckling": {
+                "title": "Pato bebé gratis",
+                "text": "Pato bebé gratis que puede ser usado en las batallas de patos y se convertirá en un NFT después de alimentarlo por primera vez."
+            },
+            "feeding_rules": {
+                "title": "Reglas de alimentación",
+                "steps": {
+                    "0": "Debes alimentar a tu patito para hacerlo crecer y convertirlo en un pato adulto génesis.",
+                    "1": "Puedes comprar EGG para alimentarlo con un límite.",
+                    "2": "La alimentación disponible está limitada por la cantidad de EGG o Tokens equivalente a lo que se ha ganado luchando en las últimas 48 horas.",
+                    "3": "Cuando empiece a criar a su patito, tendrá que alimentarlo cada 48 horas. De lo contrario, perderá un 0,1% de crecimiento cada 24 horas."
+                },
+                "guide": "Guía completa"
+            },
+            "current_level": {
+                "title": "Nivel actual"
+            },
+            "feed_limit": {
+                "title": "Límite de alimento",
+                "action": "Incrementar"
+            }
+        },
+        "errors": {
+            "should_be_positive": "Cantidad inválida de EGG, debe ser positiva",
+            "max": "Cantidad inválida de EGG, para alimentarse por más de {{maxToFeed}} por favor gane tokens en la sección Jugar para ganar",
+            "no_eggs": "No tienes suficiente EGG para alimentarte, tu saldo actual es {{eggBalance}}",
+            "invalid_number": "Número inválido, no alimente a su patito más del 100%, es muy poco saludable"
+        },
+        "feed_modal": {
+            "never_feed": "Nunca ha sido alimentado y no está creciendo",
+            "fed_last_time": "Alimentado por última vez",
+            "text": "Un patito ya alimentado debe ser alimentado cada 4 rondas, sino perderá un 1% cada 4 rondas.",
+            "remember": "Receurda!",
+            "your_earned_p1": "El número de lo que has ganado en",
+            "your_earned_p2": "",
+            "play_to_earn_link_text": "Jugar para ganar",
+            "egg_balance": "Tu balance de EGG:",
+            "max_to_feed": "Max EGG para alimentar:",
+            "current_lvl": "Nivel actual:",
+            "new_lvl": "Nuevo nivel:"
+        }
+    },
+    "spencer": {
+        "game": "Waves Ducks es un juego en la blockchain de Waves. Asi que necesitas una cuenta de Waves para comenzar. ",
+        "create_account": "Crear una cuenta de Waves Duck",
+        "details": "Detalles aqui",
+        "tokens": "Puedes pujar en BTC, ETH, USDT or WAVES tokens. ",
+        "bid": "Pujar",
+        "claim_nft": "Reclamar NFT",
+        "wallet": "La puja ganadora recibirá {props.step3} en pato directamente en su cartera de Waves",
+        "step_1": "Step 1",
+        "step_2": "Step 2",
+        "step_3": "Step 3"
+    },
+    "guide_page": {
+        "accordion": {
+            "ducks": {
+                "title": "1. Patos",
+                "text": "Los patos son NFT únicos y los personajes principales del metaverso de los patos de Waves. Son coleccionables y una fuente de recompensas. Cada pato tiene un conjunto de genes que determinan su rareza, poder de cultivo y habilidades dentro de los mundos del Metaverso.",
+                "buttons": {
+                    "hatch": "Incuba un pato",
+                    "buy": "Compra un pato"
+                },
+                "links": {
+                    "about_ducks": {
+                        "title": "Todo sobre los patos",
+                        "link": "https://help.wavesducks.com/en/articles/5824695-everything-about-ducks"
+                    },
+                    "get_strong_duck": {
+                        "title": "Como obtener un buen pato",
+                        "link": "https://help.wavesducks.com/en/articles/5929959-how-to-get-strong-duck"
+                    }
+                }
+            },
+            "tokens": {
+                "title": "2. Tokens",
+                "text": "Waves Ducks es un mundo con su propia economía. Aquí tenemos varios tipos de tokens.",
+                "links": {
+                    "get_or_exchange_tokens": {
+                        "title": "Cómo obtener o cambiar tokens",
+                        "link": "https://help.wavesducks.com/en/articles/5728783-how-to-buy-waves-ducks-egg"
+                    },
+                    "eggnomics": {
+                        "title": "EGGnomics",
+                        "link": "https://medium.com/wavesprotocol/the-future-of-the-egg-token-6b5a152f1755"
+                    }
+                }
+            },
+            "monetization": {
+                "title": "3. Estrategias para la monetización",
+                "text": "Una vez tengas un pato fuerte, tendrás diferentes estrategias para la monetización.",
+                "links": {
+                    "produce_eggs": {
+                        "title": "Farming: cómo producir eggs",
+                        "link": "https://help.wavesducks.com/en/articles/5824780-farming-how-to-produce-eggs"
+                    },
+                    "sell_duck": {
+                        "title": "Mercado: Cómo vender un pato",
+                        "link": "https://help.wavesducks.com/en/articles/5824830-marketplace-how-to-exchange-a-duck-for-eggs-or-vice-versa"
+                    },
+                    "open_sea": {
+                        "title": "OpenSea: Cómo transferir un pato",
+                        "link": "https://help.wavesducks.com/en/articles/6092231-opensea-how-to-transfer-duck"
+                    },
+                    "duck_wars": {
+                        "title": "Duck Wars: Cómo enviar un pato a las batallas",
+                        "link": "https://help.wavesducks.com/en/articles/5903563-duck-wars-how-to-send-your-duck-into-battles"
+                    },
+                    "meta_race": {
+                        "title": "MetaRace:Cómo enviar un pato a las carreras 3D de Metarace",
+                        "link": "https://help.wavesducks.com/en/articles/6024728-metarace-how-to-send-your-duck-to-3d-races"
+                    }
+                }
+            },
+            "ducklings": {
+                "title": "4. Patitos",
+                "text": "Un patito te permite criar un valioso pato NFT con menos EGG que a través de la compra directa. También necesitarás el patito para participar en algunos juegos. Lo obtienes gratis, pero una vez empieces a alimentarlo, el patito necesita ser alimentado cada 48 horas. Solo puedes comprar el alimento con los tokens que hayas ganado mientras jugabas.",
+                "buttons": {
+                    "hatch": "Eclosiona un patito"
+                },
+                "links": {
+                    "grow_duck": {
+                        "title": "Cómo hacer crecer un patito hasta un pato adulto",
+                        "link": "https://help.wavesducks.com/en/articles/5824725-duckling-how-to-grow-adult-duck-from-baby"
+                    }
+                }
+            },
+            "playAndEarn": {
+                "title": "5. Jugar para ganar",
+                "text": "El metaverso de los patos de Waves es una extensa red de mundos virtuales basados en una colección única de imágenes de patos. Adquiere, desarrolla y monetiza tus personajes pato de diferentes maneras o empieza totalmente gratis para recibir recompensas reales en múltiples modos de jugar para ganar.",
+                "links": {
+                    "duck_paper": {
+                        "title": "Duck Paper 2.0",
+                        "link": "https://medium.com/wavesprotocol/metaverse-duckpaper-f3e7fc9992b2"
+                    },
+                    "how_to_play_duck_wars": {
+                        "title": "Cómo jugar a Duck Wars",
+                        "link": "https://help.wavesducks.com/en/articles/5901658-duck-wars-how-to-fight"
+                    },
+                    "how_to_play_duckcraft": {
+                        "title": "Cómo jugar a Duckcraft",
+                        "link": "https://wavesducks.notion.site/Duckcraft-How-to-play-b1bc63f1b4334ec39db327ff76c99eca"
+                    },
+                    "how_to_play_metarace": {
+                        "title": "Cómo jugar a Metarace",
+                        "link": "https://auspicious-spring-c6a.notion.site/Metarace-is-launched-Genesis-Tournament-e8f67771f0544363a77917c56d5879df"
+                    }
+                }
+            },
+            "collective_farms": {
+                "title": "6. Granjas Colectivas",
+                "text": "Una estrategia adicional para aquellos que no quieran sumergirse en la mecánica del juego. Invertir en una de las granjas colectivas y recibir dividendos.",
+                "buttons": {
+                    "invest": "Invierte en una granja colectiva"
+                },
+                "links": {
+                    "invest": {
+                        "title": "Cómo invertir",
+                        "link": "https://help.wavesducks.com/en/articles/5824814-collective-farms-how-to-get-rewards-even-if-you-don-t-have-a-duck-yet"
+                    }
+                }
+            }
+        },
+        "content": {
+            "metaverse": {
+                "main_token": {
+                    "title": "EGG / Token principal",
+                    "text": "Lo necesitas para incubar o comprar patos, objetos o invertir en granjas colectivas. Adquirible con tarjeta bancaria o cripto, el EGG también puede adquirirse como recompensa en el Metaverso o durante las rondas sociales."
+                },
+                "transaction_token": {
+                    "title": "WAVES / Token de transacción",
+                    "text": "Las comisiones de las transacciones pueden pagarse en WAVES o en EGG. Puede seleccionar el activo de la tasa antes de firmar una transacción."
+                },
+                "share_token": {
+                    "title": "Tokens de granjas colectivas",
+                    "text": "Tipo especial de token que te da derecho a pagos regulares en EGG. Se obtienen como recompensa por ganar en Duck Wars o al invertir directamente en una de las granjas colectivas."
+                },
+                "game_token": {
+                    "title": "Tokens de juegos de terceros",
+                    "text": "Tokens personalizadas introducidas por los desarrolladores del modo de juego dentro del Metaverso. Una de estas fichas es RACE, diseñada específicamente para premiar a los ganadores en MetaRace."
+                }
+            },
+            "monetization": {
+                "farming": {
+                    "title": "Farming",
+                    "value": "Hasta {{price}} EGG/mo",
+                    "text": "Coloca el pato en un nido y obtén EGG. El coste del nido es de 1 EGG. El poder de farming depende de la rareza."
+                },
+                "metaverse": {
+                    "title": "Metaverso",
+                    "value": "Hasta {{price}} CF/mo",
+                    "text": "Alquila o juega con tu pato como protagonista de uno de los juegos del Metaverso y consigue recompensas."
+                },
+                "trade": {
+                    "title": "Trade",
+                    "value": "Hasta 140 EGG",
+                    "text": "El precio y la demanda de un pato dependen de sus genes, de su rareza, de su capacidad de cría y de los logros conseguidos."
+                }
+            },
+            "collective_farms": {
+                "table": {
+                    "apy": "APY",
+                    "reward": "Recompensa",
+                    "farm": "Granja"
+                },
+                "info": "Las APY de las granjas pueden cambiar a lo largo del tiempo en ambas direcciones. Algunas granjas pueden tener una estrategia a largo plazo que posiblemente afecte a sus cifras actuales."
+            }
+        }
+    },
+    "duck_wars": {
+        "choose_farms": {
+            "title": "Elige una granja colectiva",
+            "content": "Cada granja colectiva tiene sus propios patos en guerra y su propia estrategia financiera. Por lo tanto, su elección afecta a los patos que jugará y a los tokens de granja que obtendrá",
+            "tips": {
+                "tip_1": "La recompensa será en tokens de granja colectiva, estos tokens te aportarán dividendos de $EGG. Así que comprueba si estás de acuerdo con su estrategia financiera",
+                "tip_2": "Cada granja tiene su propio conjunto de patos con los que jugarás. Comprueba si estos patos son fuertes y aprende cómo ganar con sus cartas",
+                "tip_3": "Tu recompensa en una sola partida depende de los niveles de manto de los patos. Así que presta atención al nivel medio del manto",
+                "tip_4": "El número de jugadores influye en el tiempo que hay que esperar para coger un determinado pato, así que si el número de jugadores es mucho mayor que el número de patos, más tiempo habrá que esperar",
+                "tip_5": "Recuerde que no puede cambiar la granja colectiva en “X tiempo”"
+            },
+            "guide_link": "Guía completa"
+        }
+    },
+    "buy_egg": {
+        "balance": "Balance: ",
+        "buy_variants": {
+            "buy_with_crypto": "Comprar con Crypto",
+            "buy_with_bank_card": "Comprar con tarjeta bancaria",
+            "exchanges": "Intercambios"
+        },
+        "deposits_in_process": {
+            "title": "Depósito en proceso",
+            "status": {
+                "expect_not_for_long": "Esperamos recibir su cripto en {{time}}",
+                "expect_for_a_long_time": "A la espera de la entrega de su cripto",
+                "received": "We received your crypto"
+            }
+        },
+        "steps": {
+            "set_exchange_data": {
+                "not_enough_crypto": "No tienes suficiente {{cryptoType}} en tu billetera. Para poder continuar, deposita <yellow>{{missingAmount}} {{cryptoType}} o más cantidad</yellow> <grayWhite>en tu billetera de Waves</grayWhite>.",
+                "no_crypto": "No hay {{cryptoType}} en su billetera. Para continuar, deposite <yellow>{{missingAmount}} {{cryptoType}} o más</yellow> <grayWhite>en su cartera de Waves</grayWhite>.",
+                "labels": {
+                    "buy": "Comprar",
+                    "for": "Para"
+                },
+                "buttons": {
+                    "deposit": "Depositar",
+                    "convert": "Convertir"
+                }
+            },
+            "transfer": {
+                "title": "Depositar {{cryptoType}}",
+                "text": "Deposita <yellow>{{missingAmount}} {{cryptoType}} o más</yellow> <grayWhite>en tu billetera de Waves</grayWhite> <turquoise>utilizando la red de {{network}}{{correction}}</turquoise> en la siguiente pasarela de pago →",
+                "items": {
+                    "0": "<green>{{min}} {{cryptoType}} es la cantidad mínima</green> a depositar.",
+                    "1": "<yellow>Las tarifas</yellow> en el mercado <yellow>son dinámicas</yellow> y estadísticamente pueden cambiar durante las operaciones de transferencia en un <yellow>~1%</yellow>, por lo que se recomienda <yellow>transferir un poco más</yellow> para asegurarse que la cantidad de {{cryptoType}} cubrirá las nuevas tarifas.",
+                    "2": "Envíe sólo {{cryptoType}} a esta dirección de la pasarela. El envío de cualquier otra moneda a esta dirección <red>puede resultar en la pérdida</red> de sus fondos.",
+                    "3": "Tenga en cuenta que la transferencia <yellow>puede tardar hasta 30 minutos</yellow>"
+                },
+                "button": "Transferencia realizada"
+            },
+            "expectation": {
+                "title": "Depósito en proceso",
+                "expect_not_for_long": "Esperamos recibir su cripto en ",
+                "expect_for_a_long_time": "A la espera de la entrega de su cripto",
+                "text": {
+                    "0": "If you you`ve sent your crypto <grayWhite>more than 1 hour ago</grayWhite> and this page states that they are still being delivered, ",
+                    "1": "If you haven`t made a transfer and want to interrupt deposit, press the button below",
+                    "for_only_small_screens": {
+                        "0": "You can also follow status of your transaction on ",
+                        "1": " page"
+                    }
+                },
+                "links": {
+                    "contact": {
+                        "title": "contact our support team"
+                    },
+                    "page": {
+                        "title": "Deposits in Process"
+                    }
+                },
+                "button": "Make Deposit inactive"
+            },
+            "received": {
+                "title": "Hemos recibido <green>{{receivedAmount}} {{cryptoType}}</green>",
+                "buttons": {
+                    "buy": "Comprar con {{cryptoType}}",
+                    "finish": "Finish Deposit"
+                }
+            },
+            "success": {
+                "title": "¡Un éxito! <green>{{eggsCount}} EGG</green> están ahora en tu billetera Waves. ¡Egg-celente!",
+                "button": "Back to "
+            }
+        },
+        "modal": {
+            "title": "Comprar",
+            "buy_variants": {
+                "crypto": "con Crypto",
+                "bank_card": "con tarjeta bancaria",
+                "exchanges": "intercambios"
+            }
+        }
+    },
+    "duck_hunt_landing": {
+        "join": "Únete",
+        "login": "Entra",
+        "intro": {
+            "timer_caption": "Liberar en",
+            "caption": "Busca recompensas escondidas a tu alrededor en realidad aumentada"
+        },
+        "description": {
+            "text": "TOTALMENTE NUEVO<br/>LA EXPERIENCIA DE MEZCLAR<br/><g>JUEGOSPLAY2EARN,</g><br/><p>BLOCKCHAIN,</p> <b>NFTS,</b><br/><y>Y LA TECNOLOGÍA AR</y>",
+            "link": "APRENDE COMO<br/>EMPEZAR"
+        },
+        "first_step": {
+            "title": "Empieza gratis",
+            "description": "Eres el centro de la acción. Abre el juego y caza con tu teléfono para encontrar huevos de oro escondidos a tu alrededor. Tu objetivo es cazarlos antes de que se acabe el tiempo. Como nuevo jugador, obtienes 3 huevos de oro gratis para empezar. Si ya tienes un pato, puedes atrapar 7 huevos por día."
+        },
+        "second_step": {
+            "title": "Obten recompensas",
+            "description": "Cada huevo de oro que encuentres puede traerte varios patos NFT como: pato estéril, o un pato nacido en colaboración con Mundo Crypto, o pato NFT, específico para tu región. También puedes conseguir un token SPICE o un objeto de inventario que puedes utilizar en el metaverso de los patos de Waves para sobrealimentar las recompensas o venderlas en el Mercado.",
+            "cards": {
+                "token": {
+                    "title": "$SPICE",
+                    "subtitle": "nuevo token de recompensa"
+                },
+                "local_legend": {
+                    "title": "Leyenda Local",
+                    "subtitle": "tu pato de la región"
+                },
+                "unique": {
+                    "title": "Pato Zoe",
+                    "subtitle": "colaboración con el artista"
+                },
+                "genesis": {
+                    "title": "Pato NFT",
+                    "subtitle": "Patos génesis"
+                },
+                "duckling": {
+                    "title": "Patito NFT",
+                    "subtitle": "20% patito"
+                },
+                "earn": {
+                    "title": "APY hasta el 300%",
+                    "subtitle": "En $SPICE"
+                }
+            }
+        },
+        "about_spice": {
+            "caption": "¿Qué es?",
+            "title": "Token SPICE",
+            "description": "<p>Presentamos un nuevo token de recompensa. Atrapa e incuba huevos dorados y recibe valiosos $SPICE. Utiliza el token para alimentar a tus patitos y convertirlos en poderosos patos.</p><p>El token saldrá a la venta con una emisión limitada de 1 000 000 $SPICE.</p>",
+            "link": "Saber más"
+        },
+        "third_step": {
+            "title": "Consigue un pato",
+            "description": "Para seguir cazando, necesitarás el Waves Ducks NFT. Compra uno en el mercado.",
+            "subsection": {
+                "title": "Un APY de 300% en $SPICE",
+                "description": "La rentabilidad anual es la tasa de rendimiento real de una inversión, basada en el precio de mercado del pato"
+            }
+        },
+        "metaverse": {
+            "title": "Repite y explora el metaverso",
+            "description": "Caza para entrar en el metaverso de Waves Ducks, un mundo online de juegos de play2earn. Puedes utilizar tus recompensas en los juegos para luchar, competir o criar patos NFT y construir tu propio imperio de patos.",
+            "link": "Más información"
+        },
+        "socials": {
+            "community": "Communidad",
+            "twitter": "Twitter",
+            "telegram": "Telegram"
+        }
+    }
+}

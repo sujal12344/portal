@@ -1,0 +1,44 @@
+@import 'src/styles/app/common/variables';
+
+.detail {
+    line-height: 20px;
+    letter-spacing: -0.2px;
+
+    @media only screen and (max-width: 1024px) {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    & + & {
+        margin-left: 20px;
+
+        @media only screen and (max-width: 1024px) {
+            margin: 10px 0 0;
+        }
+    }
+}
+
+.title {
+    font-size: $s-font-size;
+    opacity: 0.3;
+    display: block;
+    margin-bottom: 5px;
+
+    @media only screen and (max-width: 1024px) {
+        margin-bottom: 0;
+    }
+}
+
+.value {
+    font-size: $m-font-size;
+    display: flex;
+    align-items: center;
+
+    @media only screen and (max-width: 1024px) {
+        font-size: $s-font-size;
+    }
+}
+
+.ico {
+    margin-left: 3px;
+}

@@ -1,0 +1,30 @@
+@import '/src/styles/mixins';
+
+.container {
+    position: relative;
+    padding: 120px 40px;
+    text-align: center;
+    z-index: 1;
+}
+
+.video {
+    margin-bottom: 40px;
+}
+
+.text {
+    color: $color-white;
+    margin-bottom: 10px;
+}
+
+.start {
+    margin-top: 20px;
+    color: var(--color-yellow);
+    text-transform: uppercase;
+    font-size: $s-font-size;
+    line-height: 17px;
+}
+
+.arrow {
+    transform: rotate(-90deg);
+    color: var(--color-yellow);
+}

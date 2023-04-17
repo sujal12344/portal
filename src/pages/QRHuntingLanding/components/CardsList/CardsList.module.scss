@@ -1,0 +1,59 @@
+@import 'src/styles/colors';
+@import 'src/styles/mixins';
+@import 'src/styles/app/common/variables';
+
+.cards {
+    @include hide-scroll();
+    overflow: auto;
+    width: 100%;
+    display: inline-flex;
+    gap: 10px;
+    padding: 0 20px;
+
+    &.oneCard {
+        justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+        padding: 0 calc(50vw - 300px / 2);
+
+        &.oneCard {
+            padding: 0;
+        }
+    }
+}
+
+.card {
+    @include radius();
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: 300px;
+    padding: 40px 20px 20px;
+    flex: none;
+    background: linear-gradient(90deg, #b6d7e4 0%, #f3fcff 89.9%);
+
+    &.onlyElement {
+        justify-content: center;
+        padding: 40px 20px;
+    }
+
+    &.jackpot {
+        background: linear-gradient(90deg, #e9baff 0%, #f6e2ff 90.81%);
+    }
+
+    &.breedable {
+        background: linear-gradient(90deg, #fcd970 0%, #ffecb4 90.81%);
+    }
+
+    &.nonBreedable {
+        background: linear-gradient(90deg, #b6d7e4 0%, #f3fcff 89.9%);
+    }
+}
+
+.cardTitle {
+    font-size: $m-font-size;
+    font-family: 'Druk Wide Cy', sans-serif;
+    color: $color-dark;
+}

@@ -1,0 +1,42 @@
+.title {
+    margin-bottom: 10px;
+}
+
+.inputs {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.input {
+    color: #ffd346;
+    height: 35px;
+    width: 80px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    margin-right: 10px;
+
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 25px;
+
+    padding: 10px 10px 0;
+}
+
+.toMe {
+    margin-right: 10px;
+}
+
+.postfix {
+    color: #ffd346;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 25px;
+}
+
+.btnClassName {
+    margin-right: 10px !important;
+    border-radius: 48px !important;
+    padding: 5px 14px !important;
+    margin-top: 20px;
+}

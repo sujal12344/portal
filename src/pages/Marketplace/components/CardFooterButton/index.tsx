@@ -1,0 +1,28 @@
+import { FC, ReactNode } from 'react';
+import cn from 'classnames';
+
+import Title from '$/components/common/Title';
+
+import st from './BuyoutButton.module.scss';
+
+interface IProps {
+    leftText?: boolean;
+    centerText?: boolean;
+    topText?: string | ReactNode;
+    topTextClassName?: string;
+    bottomText?: string | ReactNode;
+}
+
+const BuyoutButton: FC<IProps> = ({ leftText, centerText, children, topText, topTextClassName, bottomText }) => (
+    <span className={cn(st.content, { [st.leftText]: leftText, [st.centerText]: centerText })}>
+        {topText && <span className={cn(st.topText, topTextClassName)}>{topText}</span>}
+
+        <Title as="span" size="h3" className={st.title}>
+            {children}
+        </Title>
+
+        {bottomText && <span className={st.bottomText}>{bottomText}</span>}
+    </span>
+);
+
+export default BuyoutButton;

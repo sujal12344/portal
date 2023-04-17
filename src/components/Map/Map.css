@@ -1,0 +1,27 @@
+a[href^="http://maps.google.com/maps"]
+{
+    display: none !important;
+}
+a[href^="https://maps.google.com/maps"]
+{
+    display: none !important;
+}
+
+.gmnoprint a,
+.gmnoprint span,
+.gm-style-cc {
+    display: none;
+}
+.gmnoprint div {
+    background: none !important;
+}
+
+.gm-full {
+    height: 100vh;
+}
+
+@supports (-webkit-touch-callout: none) {
+    .gm-full {
+        height: -webkit-fill-available;
+    }
+}

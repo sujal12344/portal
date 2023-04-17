@@ -1,0 +1,50 @@
+@import 'src/styles/mixins';
+
+.container {
+    overflow: auto;
+    width: calc(100% - 56px);
+    max-width: 600px;
+    margin: 0 auto;
+
+    @media (max-width: 500px) {
+        width: 100%;
+    }
+}
+
+.main {
+    margin: 0 auto;
+    color: $color-white;
+    font-size: $font-size;
+}
+
+.header {
+    opacity: 0.3;
+}
+
+.td {
+    padding: 14px 10px;
+    white-space: nowrap;
+
+    &:first-child {
+        padding-left: 0;
+    }
+
+    &:last-child {
+        padding-right: 0;
+    }
+}
+
+.egg {
+    height: 16px;
+}
+
+.logo {
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+.dollars {
+    opacity: 0.3;
+}

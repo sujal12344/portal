@@ -1,0 +1,45 @@
+@import '/src/styles/mixins';
+
+.container {
+    @include radius(48);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 376px;
+    margin: 60px auto;
+    height: max(740px, calc(100vh - 120px));
+    max-height: 1000px;
+    border: solid black;
+    border-width: 32px;
+    border-image-source: url('assets/iphone.png');
+    border-image-slice: 32;
+    color: $color-white;
+
+    &::before {
+        @include radius(32);
+        @include abs-center();
+        content: '';
+        width: calc(100% + 20px);
+        height: calc(100% + 20px);
+        background: #171719;
+    }
+}
+
+.intro {
+    @include radius(32);
+    height: 100%;
+}
+
+.qrBlock {
+    position: relative;
+    z-index: 10;
+    width: 100px;
+    margin: 0 auto;
+    padding: 60px 0;
+}
+
+.qrText {
+    margin-bottom: 10px;
+    text-align: center;
+    text-transform: uppercase;
+}

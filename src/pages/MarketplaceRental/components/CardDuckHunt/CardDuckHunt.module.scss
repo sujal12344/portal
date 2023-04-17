@@ -1,0 +1,51 @@
+@import 'src/styles/mixins';
+
+.duckHunt {
+    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    height: 100%;
+    position: relative;
+    margin: auto -20px -20px;
+    padding-top: 20px;
+    align-self: stretch;
+}
+
+.title {
+    @include f-center();
+    font-size: $s-font-size;
+    line-height: 17px;
+    margin-bottom: 5px;
+    margin-top: 20px;
+}
+
+.titleText {
+    opacity: 0.4;
+}
+
+.block {
+    height: 88px;
+    // width: 34%;
+    width: 50%;
+    border-top: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+// TODO: open after implementing SPICE productivity
+// .block:first-of-type {
+//     border-right: 1px solid rgba(0, 0, 0, 0.2);
+// }
+
+.block:last-of-type {
+    border-left: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.img {
+    width: 15px;
+    height: 21px;
+}
+
+.eggIcon {
+    width: 9px;
+    height: 11px;
+    margin-right: 4px;
+}

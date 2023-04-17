@@ -1,0 +1,33 @@
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
+import cn from 'classnames';
+
+import IconSVG from './IconSVG';
+import st from './Preloader.module.scss';
+
+interface IProps {
+    isFullSize?: boolean;
+    topText?: string;
+    subText?: string;
+    svgClass?: string;
+    textClass?: string;
+    className?: string;
+}
+
+const Preloader: FC<IProps> = ({ isFullSize, topText, subText, svgClass, textClass, className }) => {
+    const { t } = useTranslation();
+
+    return (
+        <div className={cn(st.preloader, { [st.fullPage]: isFullSize }, className)}>
+            {topText && <p className={cn('top-text', textClass)}>{t(topText)}</p>}
+
+            <div className={svgClass}>
+                <IconSVG className={st.svg} />
+            </div>
+
+            {subText && <p className={textClass}>{t(subText)}</p>}
+        </div>
+    );
+};
+
+export default Preloader;

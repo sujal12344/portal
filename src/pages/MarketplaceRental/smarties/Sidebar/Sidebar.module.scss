@@ -1,0 +1,106 @@
+@import 'src/styles/mixins';
+
+.sidebar {
+    background-color: $color-dark-2;
+    width: 300px;
+    padding: $header-height $desktop-padding $desktop-padding;
+
+    @include media_768() {
+        width: 100%;
+        background-color: transparent;
+        padding: 0;
+    }
+}
+
+.sortingContainer {
+    @include media_768() {
+        @include top-radius();
+        display: flex;
+        margin: 20px $mobile-padding 0;
+
+        .opened & {
+            background-color: $color-dark-2;
+        }
+    }
+}
+
+.sorting {
+    @include media_768() {
+        background-color: $color-dark-2;
+        width: 100%;
+        margin: 0;
+        padding: 20px $mobile-padding;
+    }
+}
+
+.typeButtons {
+    border-bottom: 1px solid rgba($color-white, 0.2);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+
+    @include media_768() {
+        border: none;
+        margin: 20px $mobile-padding 0;
+
+        .opened & {
+            background-color: $color-dark-2;
+            padding: 0 $mobile-padding 20px;
+            margin-top: 0;
+        }
+    }
+}
+
+.textContainer {
+    @include media_768() {
+        background-color: $color-dark-2;
+        padding: $header-height $mobile-padding 20px;
+    }
+}
+
+.sortingDropdown {
+    @include media_768() {
+        width: 100%;
+    }
+}
+
+.sortingArrow {
+    @include media_768() {
+        margin-left: auto;
+    }
+}
+
+.mobileFiltersBtn {
+    @include square(60);
+    @include radius();
+    background-color: $color-dark-2;
+    flex: none;
+    margin-left: 10px;
+    display: none;
+
+    @include media_768() {
+        @include f-center();
+    }
+}
+
+.section {
+    & + & {
+        border-top: 1px solid transparentize($color-white, 0.8);
+        margin-top: 20px;
+        padding-top: 20px;
+    }
+}
+
+.mobileDropdown {
+    @include media_768() {
+        padding: 0 $mobile-padding 20px;
+        display: none;
+
+        .opened & {
+            @include bottom-radius();
+            background-color: $color-dark-2;
+            display: block;
+            padding: 0 20px 20px;
+            margin: 0 $mobile-padding 20px;
+        }
+    }
+}

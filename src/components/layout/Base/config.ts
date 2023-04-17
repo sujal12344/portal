@@ -1,0 +1,11 @@
+import { ROUTES } from '$/constants';
+
+const FULLSCREEN_LOCATIONS = [
+    ROUTES.FIGHT,
+    ROUTES.DUCK_CRAFT,
+    ROUTES.CHOOSE_COLLECTIVE_FARM,
+    ROUTES.CHOOSE_DUCK,
+    ROUTES.LOST,
+];
+
+export default FULLSCREEN_LOCATIONS;

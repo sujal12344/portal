@@ -1,0 +1,16 @@
+.content {
+    max-width: 320px;
+}
+
+.title {
+    margin-bottom: 20px;
+}
+
+.button {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.description {
+    margin-top: 20px;
+}

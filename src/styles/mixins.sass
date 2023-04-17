@@ -1,0 +1,230 @@
+@import "./colors"
+@import "./bootstrap/functions"
+@import "./bootstrap/variables"
+@import "./app/common/variables"
+@import "./bootstrap/mixins"
+
+$bounceEasing: cubic-bezier(0.175, 0.885, 0.32, 1.275)
+
+$factor: 0
+$breakpoints: ('mobile': 567px, 'desktop': 568px)
+$breakpointFactors: ('mobile': 375, 'desktop': 820)
+$outOfAspectRatio: false
+
+@mixin mediaRapture($breakpoint)
+    $max-width: map_get($breakpoints, $breakpoint)
+    $factor: map_get($breakpointFactors, $breakpoint) !global
+
+    @if ($breakpoint == 'mobile')
+        @media (max-width: $max-width)
+            @content
+    @else
+        @media (min-width: $max-width)
+            @content
+
+@function pxvw($px, $fac: $factor)
+    @return $px / $factor * 100vw
+
+@function pxvh($px, $fac: $factor)
+    @if ($outOfAspectRatio)
+        @return $px * 0.49 / $factor * 100vw
+    @return $px / $factor * 100vh
+
+$retina: 'only screen and (min--moz-device-pixel-ratio: 1.3), only screen and (-o-min-device-pixel-ratio: 2.6/2), only screen and (-webkit-min-device-pixel-ratio: 1.3), only screen and (min-device-pixel-ratio: 1.3), only screen and (min-resolution: 1.3dppx)'
+
+@mixin retina($url)
+    $path: '../assets/img/'
+    $filePath: str-slice($url, 0, -5)
+    $ext: str-slice($url, -3)
+
+    background-image: url($path + $filePath + '.' + $ext)
+    @media #{$retina}
+        background-image: url($path + $filePath + '@2x' + '.' + $ext)
+
+@mixin webpRetina($url)
+    $path: '../assets/img/'
+    $filePath: str-slice($url, 0, -5)
+    $ext: str-slice($url, -3)
+
+    background-image: url($path + $filePath + '.' + $ext)
+    .webp-supported &
+        background-image: url($path + $filePath + '.webp')
+        @media #{$retina}
+            background-image: url($path + $filePath + '@2x' + '.' + $ext)
+            .webp-supported &
+                background-image: url($path + $filePath + '@2x' + '.webp')
+
+@mixin webp($url)
+    $path: '../assets/img/'
+    $filePath: str-slice($url, 0, -5)
+    $ext: str-slice($url, -3)
+
+    background-image: url($path + $filePath + '.' + $ext)
+    .webp-supported &
+        background-image: url($path + $filePath + '.webp')
+
+@mixin fitHeight()
+    @include mediaRapture('mobile')
+        min-height: calc(100vh - 129px)
+    @include mediaRapture('desktop')
+        min-height: calc(100vh - 81px)
+
+@mixin f-center()
+    display: flex
+    align-items: center
+    justify-content: center
+
+@mixin abs-center()
+    position: absolute
+    top: 50%
+    left: 50%
+    transform: translate(-50%, -50%)
+
+@mixin abs-overlay()
+    position: absolute
+    top: 0
+    left: 0
+    right: 0
+    bottom: 0
+
+@mixin hide-scroll()
+    scrollbar-width: none
+
+    &::-webkit-scrollbar
+        width: 0
+        height: 0
+
+@mixin disabled()
+    cursor: not-allowed
+    opacity: 0.4
+
+@mixin ellipsis()
+    overflow: hidden
+    white-space: nowrap
+    text-overflow: ellipsis
+
+@mixin multiline-ellipsis($linesCount)
+    display: -webkit-box
+    -webkit-line-clamp: $linesCount
+    -webkit-box-orient: vertical
+    overflow: hidden
+    text-overflow: ellipsis
+
+@mixin radius($r: $base-radius)
+    border-radius: $r + 0px
+
+@mixin top-radius($r: $base-radius)
+    border-radius: $r + 0px $r + 0px 0 0
+
+@mixin bottom-radius($r: $base-radius)
+    border-radius: 0 0 $r + 0px $r + 0px
+
+@mixin square($s)
+    width: $s + 0px
+    height: $s + 0px
+
+@mixin circle($s)
+    @include square($s)
+    border-radius: 50%
+
+@mixin rotate($angle)
+    transform: rotate($angle + 0deg)
+
+@mixin scale($scale)
+    transform: scale($scale)
+
+@mixin hover-color($start-color, $end-color)
+    @include transitions(color)
+    color: $start-color
+
+    @include large-then-mobile
+        &:hover
+            color: $end-color
+
+@mixin scroll-touch($axis: y)
+    -webkit-overflow-scrolling: touch
+
+    @if ($axis == x)
+        overflow-x: auto
+
+    @if ($axis == y)
+        overflow-y: auto
+
+    @if ($axis == auto)
+        overflow: auto
+
+@mixin visuallyHidden
+    position: absolute
+    width: 1px
+    height: 1px
+    margin: -1px
+    border: 0
+    padding: 0
+    white-space: nowrap
+    clip-path: inset(100%)
+    clip: rect(0 0 0 0)
+    overflow: hidden
+
+@mixin media($breakpoint)
+    @media (max-width: $breakpoint)
+        @content
+
+@mixin media_1024
+    @include media($tablet)
+        @content
+
+@mixin media_768
+    @include media($s-tablet)
+        @content
+
+@mixin large-then-mobile
+    @media (min-width: $s-tablet + 1)
+        @content
+
+@mixin large-then-tablet
+    @media (min-width: $tablet + 1)
+        @content
+
+@mixin transitions($prop, $time: 0.2, $easing: linear, $delay: 0s)
+    $transition: ()
+    $change: ()
+
+    @for $i from 1 through length($prop)
+        $transition: append($transition, (nth($prop, $i) $time + s $easing), $separator: comma)
+        $change: append($change, nth($prop, $i), $separator: comma)
+
+    transition: $transition
+    will-change: $change
+
+@mixin triangle($direction, $width, $height, $color: $color-white)
+    content: ''
+    position: absolute
+    border: solid transparent
+
+    @if ($direction == 'top')
+        border-width: 0 $width / 2 + 0px $height + 0px
+        border-bottom-color: $color
+
+    @if ($direction == 'right')
+        border-width: $height / 2 + 0px 0 $height / 2 + 0px $width + 0px
+        border-left-color: $color
+
+    @if ($direction == 'bottom')
+        border-width: $height + 0px $width / 2 + 0px 0
+        border-top-color: $color
+
+    @if ($direction == 'left')
+        border-width: $height / 2 + 0px $width + 0px $height / 2 + 0px 0
+        border-right-color: $color
+
+@mixin pending($duration: 10s, $color-one: $color-grey-800, $color-two: $color-dark)
+    background: repeating-linear-gradient(135deg, $color-one, $color-one 10px, $color-two 10px, $color-two 20px)
+    animation: gradient $duration linear infinite
+    background-size: 155% 100%
+
+    @keyframes gradient
+        0%
+            background-position: 0 50%
+
+        100%
+            background-position: 100% 50%

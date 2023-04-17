@@ -1,0 +1,84 @@
+import appConfigService from '../AppConfigService';
+import duckCapacityStorage from '../contracts-storages/duck-capacity';
+import { getTimeDiffInHours } from '../utils';
+
+type DuckLike = {
+    assetId: string;
+    name: string;
+    canBreed: boolean;
+    issueTimestamp: number;
+    huntPower?: number;
+};
+
+class GameParamsServices {
+    private static DUCK_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
+
+    private getGenerationNumber(duck: DuckLike): number {
+        const generationType = duck.name.split('-')[2].split('')[0];
+        return GameParamsServices.DUCK_GENERATIONS.indexOf(generationType) + 1; // G = 1, O = 9
+    }
+
+    private getReversedGenerationNumber(duck: DuckLike): number {
+        const generationType = duck.name.split('-')[2].split('')[0];
+        return [...GameParamsServices.DUCK_GENERATIONS].reverse().indexOf(generationType); // G = 8, O = 0
+    }
+
+    private getDuckDesiredSpice(duck: DuckLike): number {
+        const degradationQuotient = appConfigService.getDuckDegradationQuotient();
+        const huntPowerQuotient = appConfigService.getSpiceForHuntPowerQuotient();
+        const generationNumber = this.getGenerationNumber(duck);
+        const timeDiff = getTimeDiffInHours(new Date(), new Date(duck.issueTimestamp));
+
+        const K = 10 / (29 + Math.sqrt((degradationQuotient * timeDiff) / 60) - generationNumber);
+
+        return huntPowerQuotient * duck.huntPower ** K;
+    }
+
+    private getDuckAdditionalSpice(duck: DuckLike, additionalCapacity: number) {
+        const generationNumber = this.getGenerationNumber(duck);
+        const timeDiff = getTimeDiffInHours(new Date(), new Date(duck.issueTimestamp));
+
+        const k = (duck.huntPower * generationNumber * (timeDiff + 1)) / (5000 * timeDiff);
+
+        return additionalCapacity * k;
+    }
+
+    getDuckTotalCapacity = (duck: DuckLike): number => {
+        const initialTotalCapacity = this.getDuckInitialTotalCapacity(duck);
+        const additionalCapacity = duckCapacityStorage.getAdditionalCapacityByDuck(duck.assetId);
+
+        return additionalCapacity + initialTotalCapacity;
+    };
+
+    getDuckInitialTotalCapacity = (duck: DuckLike): number => {
+        const quotient = appConfigService.getDuckCapacityQuotient();
+        const generationNumber = this.getReversedGenerationNumber(duck);
+        const canBreedCoefficient = duck.canBreed ? 1 : 2;
+
+        return Math.ceil((duck.huntPower * quotient) / (1 + generationNumber) / canBreedCoefficient);
+    };
+
+    getDuckDailyLimit = (duck: DuckLike): number => {
+        const quotient = appConfigService.getDuckDailyLimitQuotient();
+        const totalCapacity = this.getDuckInitialTotalCapacity(duck);
+        const generationNumber = this.getReversedGenerationNumber(duck);
+        const duration = 21 - generationNumber;
+
+        return Math.ceil((totalCapacity * quotient) / duration);
+    };
+
+    getDuckFinalDesiredSpice = (duck: DuckLike): number => {
+        const desiredSpice = this.getDuckDesiredSpice(duck);
+        const additionalCapacity = duckCapacityStorage.getAdditionalCapacityByDuck(duck.assetId);
+
+        if (additionalCapacity === 0) {
+            return desiredSpice;
+        }
+
+        return desiredSpice + this.getDuckAdditionalSpice(duck, additionalCapacity);
+    };
+}
+
+const gameParamsServices = new GameParamsServices();
+
+export default gameParamsServices;

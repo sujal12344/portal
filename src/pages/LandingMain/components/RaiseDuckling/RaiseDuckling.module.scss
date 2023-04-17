@@ -1,0 +1,63 @@
+@import 'src/styles/colors';
+@import 'src/styles/mixins';
+@import 'src/styles/app/common/variables';
+
+.text {
+    max-width: 465px;
+    align-self: center;
+}
+
+.itemsList {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+
+    @include media_768() {
+        @include hide-scroll();
+        overflow: auto;
+        margin: 0 -30px;
+        justify-content: flex-start;
+        padding: 0 calc(50vw - 75px);
+    }
+}
+
+.item {
+    width: 150px;
+    text-align: center;
+    flex: none;
+    line-height: 23px;
+}
+
+.itemTitle {
+    font-size: $font-size;
+}
+
+.eggIcon {
+    height: 16px;
+    margin: 0 0 2px 2px;
+}
+
+.button {
+    align-self: center;
+    width: fit-content;
+    margin-top: 40px;
+    padding: 0 30px;
+}
+
+.ducklingContainer {
+    position: relative;
+    min-height: 400px;
+    transform: scale(1.1);
+    width: 50%;
+    margin: 0 auto;
+
+    &::before {
+        @include abs-center();
+        content: '';
+        width: 150px;
+        height: 300px;
+        border-radius: 50%;
+        background: var(--color-yellow);
+        filter: blur(100px);
+    }
+}

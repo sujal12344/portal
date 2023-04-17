@@ -1,0 +1,17 @@
+@import 'src/styles/mixins';
+
+.btn {
+    display: block;
+    text-align: left;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.icoArrow {
+    @include transitions(transform);
+    margin-left: 8px;
+
+    .opened & {
+        @include rotate(180);
+    }
+}

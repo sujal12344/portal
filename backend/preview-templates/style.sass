@@ -1,0 +1,80 @@
+$color_bg: #19212e
+$color_selected: #0055fe
+$color_label: #8c9096
+$padding: 60px
+
+body
+	font-family: "Roboto", Helvetica
+	background: $color_bg
+	padding: 0 0 $padding 0
+	margin: 0
+	font-weight: 700
+	overflow: hidden
+	.header
+		display: flex
+		justify-content: space-between
+		padding-bottom: $padding
+		&__left
+			padding: $padding 0 $padding $padding
+			font-size: 70px
+			color: white
+			font-style: normal
+		&__right
+			background: white
+			border-bottom-left-radius: 70px
+			padding: 50px 70px
+			&__top
+				font-size: 25px
+			&__bottom
+				color: $color_selected
+				font-size: 70px
+	.content-group-multi
+		display: flex
+	.content-group
+		&__label
+			font-size: 36px
+			padding: $padding 0 0 $padding
+			color: $color_label
+		&__content
+			padding: 0 0 0 $padding
+			font-size: 110px
+			color: white
+			display: flex
+			align-items: center
+			img
+				height: 90px
+				margin-left: 10px
+	.content
+		display: flex
+		//flex-wrap: wrap
+		&__left
+			padding: $padding 0 $padding $padding
+			min-width: 505px
+			display: flex
+			flex-wrap: wrap
+			justify-content: center
+			.x1
+				margin-right: 20px
+				margin-bottom: 20px
+				max-height: 290px
+				border-radius: 20px
+				width: 500px
+				min-height: 500px
+			.x2
+				width: 231px
+				margin-right: 20px
+				margin-bottom: 20px
+				max-height: 290px
+				border-radius: 20px
+			.x3
+				width: 231px
+				margin-right: 20px
+				margin-bottom: 20px
+				max-height: 290px
+				border-radius: 20px
+			.x6
+				width: 140px
+				margin-right: 20px
+				margin-bottom: 20px
+				max-height: 290px
+				border-radius: 20px

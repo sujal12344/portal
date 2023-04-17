@@ -1,0 +1,9 @@
+@import '/src/styles/mixins';
+
+.container {
+    display: flex;
+    padding: 40px 20px 100px;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+}

@@ -1,0 +1,67 @@
+@import 'src/styles/mixins';
+
+@keyframes smooth-show {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.modal {
+    -webkit-overflow-scrolling: touch;
+    overflow-y: auto;
+    animation: smooth-show 0.2s linear forwards;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: $gray-dark;
+    z-index: 1000;
+}
+
+.titleContainer {
+    border-bottom: 1px solid $border-color;
+    position: relative;
+}
+
+.title {
+    color: $color-white;
+    line-height: 80px;
+    padding: 0 $desktop-padding;
+
+    @include media_768 {
+        font-size: $m-font-size;
+    }
+}
+
+.close,
+.logo {
+    transform: translateY(-50%);
+    position: absolute;
+    top: 50%;
+}
+
+.close {
+    line-height: 1;
+    right: 30px;
+
+    @include media_768 {
+        right: 20px;
+    }
+}
+
+.logo {
+    left: 30px;
+
+    @include media_768 {
+        left: 20px;
+    }
+}
+
+.content {
+    padding: 40px $desktop-padding;
+}

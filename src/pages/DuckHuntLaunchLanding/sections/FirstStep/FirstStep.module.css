@@ -1,0 +1,26 @@
+.wrapper {
+    background-color: #554fc0;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 150px 20px 40px;
+}
+
+.button {
+    height: 90px;
+    margin-top: 60px;
+    font-size: var(--m-font-size);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .button {
+        height: 70px;
+        margin-top: 30px;
+    }
+}

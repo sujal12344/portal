@@ -1,0 +1,31 @@
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 25px 20px;
+}
+
+.button {
+    width: 280px;
+    color: var(--color-white);
+    background-color: #5546ff;
+    font-size: var(--m-font-size);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 25px 16px;
+    }
+
+    .img {
+        width: 120px;
+    }
+
+    .button {
+        width: 144px;
+        height: 44px;
+        font-size: var(--s-font-size);
+    }
+}

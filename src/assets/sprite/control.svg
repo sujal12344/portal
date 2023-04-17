@@ -1,0 +1,10 @@
+<svg width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g fill="currentColor">
+        <path clip-rule="evenodd"
+              d="M1.833 8a6.166 6.166 0 1 1 12.334 0A6.166 6.166 0 1 1 1.834 8ZM8 2.833a5.166 5.166 0 1 0 0 10.334A5.166 5.166 0 1 0 8 2.833Z"/>
+        <path clip-rule="evenodd"
+              d="M4.833 8a3.166 3.166 0 1 1 6.334 0 3.166 3.166 0 1 1-6.333 0ZM8 5.833a2.166 2.166 0 1 0 0 4.332 2.166 2.166 0 0 0 0-4.331Z"/>
+        <path clip-rule="evenodd" d="M.833 8a.5.5 0 0 1 .5-.5h13.334a.5.5 0 1 1 0 1H1.333a.5.5 0 0 1-.5-.5Z"/>
+        <path clip-rule="evenodd" d="M8 .833a.5.5 0 0 1 .5.5v13.334a.5.5 0 1 1-1 0V1.333a.5.5 0 0 1 .5-.5Z"/>
+    </g>
+</svg>

@@ -1,0 +1,51 @@
+import { atom } from 'recoil';
+
+import { GENERATIONS, genesisDucks } from '$shared/constants';
+import { ARTEFACT_TYPE } from '$shared/enums';
+import { getItemGroups } from '$shared/domain/items';
+
+import { MAX_BUDGET_TO } from '../constants';
+import { EDealTypes, EItemTypes, EStrategies } from '../types';
+
+export type Filters = {
+    artefactTypes: string[];
+    breeding: string[];
+    budgetFrom?: number;
+    budgetTo?: number;
+    colors: string[];
+    dealType: EDealTypes;
+    generations: string[];
+    hasAchievements: string[];
+    itemType: EItemTypes;
+    rarityFrom?: number;
+    rarityTo?: number;
+    selectedGenes: string[];
+    strategy: EStrategies;
+    cataloguePlacement: string[];
+};
+
+const getDefaultValues = (obj: Record<string, unknown>): string[] => Object.keys(obj).map((key) => key);
+
+export const DEFAULT_FILTERS = {
+    artefactTypes: Object.values(ARTEFACT_TYPE),
+    breeding: ['canBreed', 'sterile'],
+    budgetFrom: 0,
+    budgetTo: MAX_BUDGET_TO,
+    colors: ['G', 'Y', 'R', 'B', 'U'],
+    dealType: EDealTypes.INSTANT,
+    generations: GENERATIONS,
+    hasAchievements: ['yes', 'no'],
+    itemType: EItemTypes.DUCKS,
+    rarityFrom: 0,
+    rarityTo: 100,
+    selectedGenes: getDefaultValues(genesisDucks),
+    strategy: EStrategies.JUST_TO_HAVE,
+    cataloguePlacement: getItemGroups(),
+};
+
+const filtersAtom = atom<Filters>({
+    key: 'marketplace.filters',
+    default: DEFAULT_FILTERS,
+});
+
+export default filtersAtom;

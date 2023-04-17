@@ -1,0 +1,29 @@
+import { model, Schema } from 'mongoose';
+
+import type { NftName, NftType } from '../types';
+
+export interface Nft {
+    assetId: string;
+    issueHeight: number;
+    issuer: string;
+    name: NftName;
+    type: NftType;
+    createdAt: Date;
+    originTransactionId: string;
+}
+
+const { Types } = Schema;
+
+const nftSchema = new Schema<Nft>({
+    assetId: { type: Types.String, index: true, unique: true },
+    issueHeight: Schema.Types.Number,
+    issuer: { type: Schema.Types.String, index: true },
+    type: { type: Schema.Types.String, index: true },
+    name: { type: Schema.Types.String, index: true },
+    createdAt: { type: Schema.Types.Date, index: true },
+    originTransactionId: Schema.Types.String,
+});
+
+const NftsModel = model<Nft>('NFT', nftSchema, 'nfts');
+
+export default NftsModel;

@@ -1,0 +1,15 @@
+import { useQuery, UseQueryResult } from 'react-query';
+
+import { AssetDetails, DuckConnectionType } from '$shared/types';
+import { ONE_SECOND } from '$shared/constants';
+
+import artefactService from '$/services/api/artefact';
+
+export const cosmeticItemsByGroupQueryKey = (addressId: addressId): string[] => ['cosmetic-items', addressId];
+
+const useCosmeticItemsByGroup = (addressId: addressId): UseQueryResult<Record<DuckConnectionType, AssetDetails[]>> =>
+    useQuery(cosmeticItemsByGroupQueryKey(addressId), () => artefactService.fetchCosmeticsOnAddressByGroup(addressId), {
+        staleTime: 2 * ONE_SECOND,
+    });
+
+export default useCosmeticItemsByGroup;

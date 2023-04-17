@@ -1,0 +1,29 @@
+<svg width="192" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect y="10.588" width="2.087" height="2.824" rx="1.043" fill="#fff"/>
+    <rect width="2.087" height="2.824" rx="1.043" transform="matrix(-1 0 0 1 192 10.588)" fill="#fff"/>
+    <rect x="7.304" y="10.588" width="2.087" height="2.824" rx="1.043" fill="#fff"/>
+    <rect width="2.087" height="2.824" rx="1.043" transform="matrix(-1 0 0 1 184.696 10.588)" fill="#fff"/>
+    <rect x="14.609" y="7.765" width="2.087" height="8.471" rx="1.043" fill="#fff"/>
+    <rect width="2.087" height="8.471" rx="1.043" transform="matrix(-1 0 0 1 177.391 7.765)" fill="#fff"/>
+    <rect x="21.913" y="5.647" width="2.087" height="12.706" rx="1.043" fill="#fff"/>
+    <rect width="2.087" height="12.706" rx="1.043" transform="matrix(-1 0 0 1 170.087 5.647)" fill="#fff"/>
+    <rect x="29.217" y="3.529" width="2.087" height="16.941" rx="1.043" fill="#fff"/>
+    <rect width="2.087" height="16.941" rx="1.043" transform="matrix(-1 0 0 1 162.783 3.53)" fill="#fff"/>
+    <rect x="36.522" y="5.647" width="2.087" height="12.706" rx="1.043" fill="#fff"/>
+    <rect width="2.087" height="12.706" rx="1.043" transform="matrix(-1 0 0 1 155.478 5.647)" fill="#fff"/>
+    <rect x="43.826" y="7.765" width="2.087" height="8.471" rx="1.043" fill="#fff"/>
+    <rect x="51.13" y="4.941" width="2.087" height="14.118" rx="1.043" fill="#fff"/>
+    <rect x="58.435" y="1.412" width="2.087" height="21.177" rx="1.043" fill="#fff"/>
+    <rect x="65.739" y="4.941" width="2.087" height="14.118" rx="1.043" fill="#fff"/>
+    <rect x="109.565" y="4.941" width="2.087" height="14.118" rx="1.043" fill="#fff"/>
+    <rect x="73.043" y="7.765" width="2.087" height="8.471" rx="1.043" fill="#fff"/>
+    <rect x="116.87" y="7.765" width="2.087" height="8.471" rx="1.043" fill="#fff"/>
+    <rect x="80.348" y="3.529" width="2.087" height="16.941" rx="1.043" fill="#fff"/>
+    <rect x="124.174" y="3.529" width="2.087" height="16.941" rx="1.043" fill="#fff"/>
+    <rect x="87.652" width="2.087" height="24" rx="1.043" fill="#fff"/>
+    <rect x="131.478" width="2.087" height="24" rx="1.043" fill="#fff"/>
+    <rect x="94.957" y="3.529" width="2.087" height="16.941" rx="1.043" fill="#fff"/>
+    <rect x="138.783" y="3.529" width="2.087" height="16.941" rx="1.043" fill="#fff"/>
+    <rect x="102.261" y="7.059" width="2.087" height="9.882" rx="1.043" fill="#fff"/>
+    <rect x="146.087" y="7.059" width="2.087" height="9.882" rx="1.043" fill="#fff"/>
+</svg>

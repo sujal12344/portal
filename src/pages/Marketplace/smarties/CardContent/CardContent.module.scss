@@ -1,0 +1,18 @@
+@import 'src/styles/mixins';
+
+.content {
+    align-self: stretch;
+    position: relative;
+    padding: 40px 20px 20px;
+    margin: auto -20px -20px;
+
+    &::before {
+        border-top: 1px solid transparentize($color-black, 0.8);
+        content: '';
+        position: absolute;
+        top: 20px;
+        left: 0;
+        right: 0;
+        height: 0;
+    }
+}

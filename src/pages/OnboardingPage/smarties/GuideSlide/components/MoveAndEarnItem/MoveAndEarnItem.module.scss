@@ -1,0 +1,21 @@
+.row {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.qr {
+    display: flex;
+    align-items: center;
+    margin-left: 20px;
+}
+
+.qrText {
+    margin-left: 20px;
+    text-transform: uppercase;
+}
+
+.button {
+    max-width: 320px;
+    margin: 0;
+}

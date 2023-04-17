@@ -1,0 +1,16 @@
+@import 'src/styles/mixins';
+
+// Fix toaster position under header
+.Toastify__toast-container--top-right,
+.Toastify__toast-container--top-left,
+.Toastify__toast-container--top-center {
+    top: $header-height !important;
+}
+
+// Fix toaster position next to sidebar
+@include media-breakpoint-up(md) {
+    .Toastify__toast-container--top-left,
+    .Toastify__toast-container--bottom-left {
+        left: $nav-width !important;
+    }
+}

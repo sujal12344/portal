@@ -1,0 +1,23 @@
+.root {
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 50px;
+    align-items: center;
+    color: bisque;
+}
+
+.ico {
+    width: 20px;
+    height: 20px;
+    object-fit: cover;
+    margin-right: 5px;
+}
+
+.title {
+    margin-right: 10px;
+}
+
+.balance {
+    color: var(--color-white);
+    margin-right: 10px;
+}

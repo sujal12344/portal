@@ -1,0 +1,78 @@
+import { FC, SyntheticEvent } from 'react';
+import cn from 'classnames';
+import { Trans, useTranslation } from 'react-i18next';
+
+import ExternalLink from '$/components/common/ExternalLink';
+import perchIcon from '$/assets/svg/perch.svg';
+import Button from '$/components/common/Button';
+import ROUTES from '$/constants/routes';
+import Text from '$/components/common/Text';
+
+import GuideEnum from '../../config';
+import GuideAccordionSummary from '../GuideAccordionSummary';
+import st from '../../GuideSlide.module.scss';
+
+interface Props {
+    activeId: GuideEnum;
+    onClick: (e: SyntheticEvent<HTMLButtonElement>) => void;
+}
+
+const PassiveIncomeItem: FC<Props> = ({ activeId, onClick }) => {
+    const { t } = useTranslation();
+
+    return (
+        <GuideAccordionSummary
+            id={GuideEnum.PASSIVE_INCOME}
+            title={t('onboarding.slides.guide.passive_income.item.title')}
+            activeId={activeId}
+            onClick={onClick}
+        >
+            <Text as="p">
+                <Trans i18nKey="onboarding.slides.guide.passive_income.item.text_1" />
+            </Text>
+
+            <br />
+
+            <Text as="p">
+                <Trans i18nKey="onboarding.slides.guide.passive_income.item.text_2" />
+            </Text>
+
+            <Button
+                fluid
+                external
+                className={st.iconBtn}
+                size="big"
+                type="icon-rounded"
+                color="secondary"
+                startIcon={<img src={perchIcon} alt="" className={cn(st.icon, st.iconBtnImg)} />}
+                href={ROUTES.MARKETPLACE_OFFERS}
+            >
+                <div>
+                    <Text as="p" block>
+                        <Trans
+                            i18nKey="onboarding.slides.guide.passive_income.item.buttons.farming.title"
+                            components={{
+                                span: <Text className={st.yellow} color="yellow" />,
+                            }}
+                            values={{
+                                value: '0.6',
+                            }}
+                        />
+                    </Text>
+
+                    <Text transparent block as="p" size="small">
+                        <Trans i18nKey="onboarding.slides.guide.passive_income.item.buttons.farming.text" />
+                    </Text>
+                </div>
+            </Button>
+
+            <div className={st.links}>
+                <ExternalLink href={t('onboarding.slides.guide.passive_income.item.links.farming.link')}>
+                    <Trans i18nKey="onboarding.slides.guide.passive_income.item.links.farming.title" />
+                </ExternalLink>
+            </div>
+        </GuideAccordionSummary>
+    );
+};
+
+export default PassiveIncomeItem;

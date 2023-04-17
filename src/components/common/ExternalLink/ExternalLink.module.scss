@@ -1,0 +1,10 @@
+@import 'src/styles/colors';
+
+.link {
+    color: var(--color-yellow);
+
+    &:hover,
+    &:focus-visible {
+        color: var(--color-yellow);
+    }
+}

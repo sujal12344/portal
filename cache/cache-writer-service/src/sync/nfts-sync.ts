@@ -1,0 +1,41 @@
+import { BlockchainUpdates, type BlockchainUpdated } from 'waves-grpc-services-client';
+
+import { nftsBlockchainCursor } from '../services/locator';
+import { withDate } from '../services/logger';
+import { convertTransactions } from '../domain/converters';
+import processNfts from './processors/nft-processor';
+import processNftLocks from './processors/nft-locking-processor';
+import processNftTransfers from './processors/nft-transfer-processor';
+import processNftConnections from './processors/nft-connections-processor';
+import processTransactionData from './processors/transaction-data-processor';
+import processNftAuctions from './processors/nft-auctions-processor';
+import processRental from './processors/rental-processor';
+import { configService } from '../../../cache-common/ConfigService';
+
+const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
+    if (value.update === 'append') {
+        const { transactions } = convertTransactions(value);
+
+        await processNfts(transactions);
+        await Promise.all([
+            processNftLocks(transactions),
+            processNftAuctions(transactions),
+            processNftTransfers(transactions),
+            processNftConnections(transactions),
+            processTransactionData(transactions),
+            processRental(transactions),
+        ]);
+        await nftsBlockchainCursor.setHeight(value.height);
+    }
+};
+
+const buBuilder = BlockchainUpdates.builder()
+    .label('NFT')
+    .buAddress(configService.getValue('GRPC_URL'))
+    .logLevel('error')
+    .logFormat(withDate)
+    .onData(processUpdate);
+
+export const startNftsSync = ({ from }: { from: number }) => {
+    return buBuilder.from(from).build().start();
+};

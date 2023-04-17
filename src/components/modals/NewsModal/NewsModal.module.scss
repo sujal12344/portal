@@ -1,0 +1,151 @@
+@import 'src/styles/colors';
+@import 'src/styles/mixins';
+
+.overlay {
+    background: transparent;
+    backdrop-filter: blur(40px);
+}
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+
+    @include media_768 {
+        position: static;
+        padding: 10px 10px 20px;
+    }
+}
+
+.topLine {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.title {
+    @include abs-center();
+
+    color: $color-white;
+
+    @include media_768 {
+        position: static;
+        transform: none;
+        margin-top: 20px;
+    }
+}
+
+.cardsWrapper {
+    display: flex;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 100vh;
+    padding: 80px 0;
+    overflow: auto;
+
+    @include media_768 {
+        padding: 0 0 20px;
+    }
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.button {
+    @include radius();
+    @include f-center();
+    height: 40px;
+    color: $color-white;
+    background: rgba($color-white, 0.2);
+    transition: 0.2s;
+    font-size: $s-font-size;
+
+    &:disabled {
+        opacity: 0.3;
+        pointer-events: none;
+        cursor: not-allowed;
+    }
+
+    &:not(:disabled):hover {
+        transform: scale(1.05);
+    }
+}
+
+.allUpdates {
+    padding: 0 20px;
+}
+
+.close {
+    @include square(40);
+}
+
+.closeIcon {
+    @include square(12);
+}
+
+.content {
+    max-width: none;
+    padding: 0;
+}
+
+.termsCard {
+    background: $color-white;
+    transition-property: visibility, margin-right, opacity, width, height, transform;
+    transition-duration: 0.5s;
+
+    &:not(.agreed) {
+        @include media_768 {
+            height: 680px;
+        }
+    }
+
+    &.agreed {
+        width: 0;
+        opacity: 0;
+        visibility: hidden;
+        will-change: width, opacity;
+        transform-origin: left;
+        transform: scaleX(0);
+        margin-right: -20px;
+
+        @include media_768 {
+            width: auto;
+            height: 0;
+            will-change: height;
+            transform-origin: top;
+            transform: scaleY(0);
+        }
+    }
+}
+
+.termsCheckbox {
+    width: 100%;
+    margin: 40px 0 10px;
+    text-align: center;
+    font-weight: 500;
+    color: $color-dark;
+}
+
+.newsDisabled {
+    position: relative;
+
+    &::after {
+        @include abs-overlay();
+        content: '';
+        background: rgba(0, 0, 0, 0.7);
+    }
+}
+
+.linkDisabled {
+    pointer-events: none;
+    user-select: none;
+}
+
+.logo {
+    margin-right: 10px;
+}

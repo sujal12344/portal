@@ -1,0 +1,40 @@
+@import 'src/styles/colors'
+@import 'src/styles/mixins'
+
+.root
+    position: relative
+.head
+    display: flex
+    align-items: center
+    &__right
+        flex-grow: 1
+        background: #292F3C
+        .space
+            background-image: url("data:image/svg+xml,%3Csvg width='2' height='2' viewBox='0 0 2 2' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1H80' stroke='%23687081' stroke-linecap='round' stroke-dasharray='0.1 2'/%3E%3C/svg%3E") !important
+.back
+    margin-left: auto
+.list
+    display: flex
+    flex-wrap: wrap
+
+@include mediaRapture('desktop')
+    .root
+        padding-top: pxvh(32)
+    .head
+        & &__title
+            font-size: pxvh(46)
+            line-height: pxvh(54)
+        & &__text
+            margin-top: pxvh(16)
+        &__left
+            max-width: pxvh(588)
+        &__right
+            padding: pxvh(24)
+            max-width: pxvh(500)
+            margin-left: auto
+            border-radius: pxvh(24)
+    .list
+        margin-top: pxvh(36)
+        margin-right: pxvh(-40)
+    .back
+        padding: 0 pxvh(20) !important

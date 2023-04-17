@@ -1,0 +1,26 @@
+@import 'src/styles/colors';
+
+.container {
+    position: relative;
+    background: url('assets/noise.png');
+    background-size: 50px 50px;
+}
+
+.section {
+    position: relative;
+    text-align: center;
+    color: $color-white;
+
+    @media (min-width: 768px) {
+        width: 768px;
+        margin: 0 auto;
+    }
+}
+
+.title {
+    font-family: 'Druk Wide Cy', sans-serif;
+}
+
+.yellow {
+    color: var(--color-yellow);
+}

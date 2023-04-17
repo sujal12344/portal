@@ -1,0 +1,79 @@
+import { configService } from '../../../../cache-common/ConfigService';
+
+import type { ParsedTransaction } from '../../types';
+import { REGEXP } from '../../constants';
+import { getKeyPart } from '../../domain/filters';
+import { processUpdates } from '../../domain/updates';
+import DucklingsProcessor from '../../services/ducklings/DucklingsProcessor';
+import { setPerchByColor, setDirectMarket } from '../../services/items-services';
+import itemsRepository from '../../repositories/items';
+
+const GAME_DAPP_ADDRESS = configService.getValue('GAME_DAPP_ADDRESS');
+const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
+const FARMING_DAPP_ADDRESS = configService.getValue('FARMING_DAPP_ADDRESS');
+
+const getDirectMarketItemKey = ({ key }: { key: string }): string => {
+    const match = key.match(/direct_cosmetic_([A-Z0-9-_]*[A-Z0-9])_?(.*)/);
+    if (match == null) {
+        return '';
+    }
+    const [, itemType] = match;
+    return itemType;
+};
+
+const ducklingsProcessor = DucklingsProcessor.getInstance();
+
+const processPerchesData = async (transaction: ParsedTransaction) => {
+    await processUpdates(
+        transaction,
+        [FARMING_DAPP_ADDRESS],
+        {
+            R: { regexp: REGEXP.AVAILABLE_PERCHES.R, getKey: getKeyPart(2) },
+            G: { regexp: REGEXP.AVAILABLE_PERCHES.G, getKey: getKeyPart(2) },
+            B: { regexp: REGEXP.AVAILABLE_PERCHES.B, getKey: getKeyPart(2) },
+            Y: { regexp: REGEXP.AVAILABLE_PERCHES.Y, getKey: getKeyPart(2) },
+        },
+        setPerchByColor,
+    );
+};
+
+const processMantlesData = async (transaction: ParsedTransaction) => {
+    await processUpdates(
+        transaction,
+        [GAME_DAPP_ADDRESS],
+        {
+            level: { regexp: REGEXP.MANTLE.LEVEL, getKey: getKeyPart(2) },
+        },
+        itemsRepository.upsertMantleProps,
+    );
+};
+
+const processDirectMarketData = async (transaction: ParsedTransaction) => {
+    await processUpdates(
+        transaction,
+        [LOOT_BOXES_DAPP_ADDRESS],
+        {
+            basePrice: { regexp: REGEXP.DIRECT_MARKET.BASE_PRICE, getKey: getDirectMarketItemKey },
+            maxQuantity: { regexp: REGEXP.DIRECT_MARKET.MAX_QUANTITY, getKey: getDirectMarketItemKey },
+            onSale: { regexp: REGEXP.DIRECT_MARKET.SALE, getKey: getDirectMarketItemKey },
+            priceAsset: { regexp: REGEXP.DIRECT_MARKET.PRICE_ASSET, getKey: getDirectMarketItemKey },
+            growPercentage: { regexp: REGEXP.DIRECT_MARKET.GROW_PERCENTAGE, getKey: getDirectMarketItemKey },
+            soldQuantity: { regexp: REGEXP.DIRECT_MARKET.SOLD, getKey: getDirectMarketItemKey },
+            lastPrice: { regexp: REGEXP.DIRECT_MARKET.LAST_PRICE, getKey: getDirectMarketItemKey },
+        },
+        setDirectMarket,
+    );
+};
+
+const processTransactionData = async (transactions: ParsedTransaction[]) => {
+    for (const transaction of transactions) {
+        await Promise.all([
+            ducklingsProcessor.processDucklingProps(transaction),
+            processMantlesData(transaction),
+            processDirectMarketData(transaction),
+            processPerchesData(transaction),
+        ]);
+    }
+};
+
+export default processTransactionData;

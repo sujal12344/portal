@@ -1,0 +1,169 @@
+import React, { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { ROUTES } from '$/constants';
+import { useDuckDetails } from '$/hooks/duck';
+import { useRouteParams } from '$/hooks/react-router';
+import useFeatureFlag from '$/hooks/features/useFeatureFlag';
+import { fixFloat } from '$/utils/formatNumber';
+import artefactService from '$/services/api/artefact';
+import staticsService from '$/services/statics';
+
+import RebirthOutcome from '../../components/RebirthOutcome';
+import RebirthOutcomeWrapper from '../../components/RebirthOutcomeWrapper';
+import classes from './RebirthOutcomes.module.css';
+
+type OutcomeChances = {
+    GENESIS?: string;
+    PERCH?: string;
+    GLASSES?: string;
+    SUIT?: string;
+    DUCKLING_2?: string;
+    DUCKLING_10?: string;
+    DUCKLING_20?: string;
+};
+
+const THANKSGIVING_OUTCOME: OutcomeChances = {
+    GENESIS: '8%',
+    PERCH: '40%',
+    GLASSES: '10%',
+    SUIT: '10%',
+    DUCKLING_2: '20%',
+    DUCKLING_10: '10%',
+    DUCKLING_20: '2%',
+};
+
+const feedLimitImg = artefactService.getItemImage('ART-FEED10');
+const snakeArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'SNAKE');
+const roboduckArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'ROBODUCK');
+const crownArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'CROWN');
+const katanaArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'KATANA');
+const scepterArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'SCEPTER');
+const imgPhoenix = staticsService.get('REBIRTH_OUTCOMES', 'PHOENIX');
+const imgGenesis = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS');
+const imgGeneArtefact = staticsService.get('REBIRTH_OUTCOMES', 'GENE_ARTEFACT');
+const imgGlasses = staticsService.get('REBIRTH_OUTCOMES', 'GLASSES');
+const imgSuit = staticsService.get('REBIRTH_OUTCOMES', 'SUIT');
+const builtbodyArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'BUILT_BODY');
+
+const calculateBasedOnRarity = ({ rarity, min, max }: { rarity: number; min: number; max: number }) =>
+    fixFloat(min + (Math.round(rarity) / 100) * (max - min), { maxDecimals: 4 });
+
+const RebirthOutcomes = (): JSX.Element => {
+    const { t } = useTranslation();
+    const { nftId } = useRouteParams(ROUTES.DUCK);
+    const { data: { rarity = 0 } = {} } = useDuckDetails(nftId);
+    const isThanksgivingEventEnabled = useFeatureFlag('THANKSGIVING_EVENT_ENABLED');
+    const rarityBasedChance = useMemo(() => `${calculateBasedOnRarity({ rarity, min: 0.1, max: 0.2 })}%`, [rarity]);
+    const NEW_OUTCOMES: OutcomeChances = isThanksgivingEventEnabled ? THANKSGIVING_OUTCOME : {};
+
+    return (
+        <div className={classes.items}>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.phoenix')}
+                    img={imgPhoenix}
+                    chance={rarityBasedChance}
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.gene_artefact')}
+                    img={imgGeneArtefact}
+                    chance={rarityBasedChance}
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.glasses')}
+                    img={imgGlasses}
+                    chance="12.5%"
+                    newChance={NEW_OUTCOMES.GLASSES}
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.suit')}
+                    img={imgSuit}
+                    chance="12.5%"
+                    newChance={NEW_OUTCOMES.SUIT}
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_10')} img={feedLimitImg} chance="1%" />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.art_crown')}
+                    img={crownArtefactImg}
+                    chance="2%"
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.genesis')}
+                    img={imgGenesis}
+                    chance="4%"
+                    newChance={NEW_OUTCOMES.GENESIS}
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.art_builtbody')}
+                    img={builtbodyArtefactImg}
+                    chance="13%"
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.art_snake')}
+                    img={snakeArtefactImg}
+                    chance="3%"
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.art_roboduck')}
+                    img={roboduckArtefactImg}
+                    chance="5%"
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.art_katana')}
+                    img={katanaArtefactImg}
+                    chance="13%"
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.art_scepter')}
+                    img={scepterArtefactImg}
+                    chance="13%"
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper row>
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.duckling', { level: 2 })}
+                    img="ducks/ducklings/duckling-1.svg"
+                    chance="15%"
+                    newChance={NEW_OUTCOMES.DUCKLING_2}
+                />
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.duckling', { level: 10 })}
+                    img="ducks/ducklings/duckling-2.svg"
+                    chance="5%"
+                    newChance={NEW_OUTCOMES.DUCKLING_10}
+                />
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.duckling', { level: 20 })}
+                    img="ducks/ducklings/duckling-3.svg"
+                    chance="1%"
+                    newChance={NEW_OUTCOMES.DUCKLING_20}
+                />
+            </RebirthOutcomeWrapper>
+        </div>
+    );
+};
+
+export default RebirthOutcomes;

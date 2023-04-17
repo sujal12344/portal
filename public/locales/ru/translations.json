@@ -1,0 +1,1643 @@
+{
+    "header": {
+        "farm": "Ферма",
+        "marketplace": "Рынок",
+        "hatch_duck": "Вылупить утку",
+        "hatch_duckling": "Вылупить утёнка",
+        "breeding": "Скрещивание уток",
+        "collective_farms": "Коллективные фермы",
+        "guide": "Гайд",
+        "balance": "Баланс",
+        "referrals": "Рефералы",
+        "history": "История",
+        "settings": "Настройки",
+        "copy_address": "Копировать адрес кошелька",
+        "connect_wallet": "Войти",
+        "copy_referral_link": "Скопировать реферальную ссылку",
+        "logout": "Выйти",
+        "search_placeholder": "Введите адрес кошелька и нажмите Enter"
+    },
+    "login": {
+        "title": "Войти",
+        "wx_email_name": "Email",
+        "wx_email_description": "Ваш адрес электронной почты из учетной записи Waves Exchange.",
+        "wx_seed_name": "Seed",
+        "keeper_not_installed": "не установлено",
+        "keeper_link": "Используйте Waves Keeper",
+        "when_register": "Создавая учетную запись в Waves Ducks Game, вы автоматически создаете учетную запись в Waves.Exchange. НИКОГДА не заходите на подозрительные веб-сайты. Вы можете получить доступ к функциям игры Waves Ducks только через веб-сайты Waves.Exchange и wavesducks.com.",
+        "description": "Чтобы увидеть ваших уток, вылупить новых или скрестить уже имеющиеся, войдите используя ваш <br/> Waves аккаунт. Выберите удобный способ авторизации:",
+        "wx_seed_description": "",
+        "keeper_description": ""
+    },
+    "balance": {
+        "buttons": {
+            "buy_with_card": "Купить за фиат",
+            "buy_with_crypto": "Купить за крипто",
+            "deposit": "Купить за крипто",
+            "invest": "Инвестировать"
+        },
+        "details": {
+            "estimated_reward": "Дивиденты за год"
+        }
+    },
+    "history": {
+        "amount": "Количество",
+        "operation": "Операция",
+        "time_and_date": "Время и дата",
+        "token": "Токен"
+    },
+    "duckcraft": {
+        "steps": {
+            "one": "1. Присоединяйтесь к серверу Waves Ducks в Minecraft и получите одну из доступных уток.",
+            "tow": "2. Зарабатывайте очки опыта любым способом в течение 2-часовых раундов.",
+            "three": "3. Превратите свои очки опыта в очки Duck Fodd",
+            "four": "4. Получите EGG в конце раунда в зависимости от количества собранной Duck Food"
+        },
+        "server_address": "Адрес сервера",
+        "full_guide": "Полное руководство",
+        "rule": "НЕ ОФИЦИАЛЬНЫЙ ПРОДУКТ MINECRAFT. НЕ УТВЕРЖДЕНО КОМПАНИЕЙ MOJANG И НЕ СВЯЗАНО С НЕЙ."
+    },
+    "metaverse": {
+        "cards": {
+            "wars": {
+                "description": "Карточные бои"
+            },
+            "minecraft": {
+                "description": "Исследуйте пейзажи Minecraft"
+            },
+            "metarace": {
+                "description": "Безумные крипто 3D гонки"
+            }
+        },
+        "btn": {
+            "play": "Играть",
+            "coming_soon": "Скоро"
+        }
+    },
+    "news": {
+        "title": "What's new",
+        "allUpdates": "All updates",
+        "items": {
+            "birthday": {
+                "title": "Год с Waves Ducks!",
+                "text": "Этот день настал! Всего год назад Waves Ducks показали публике, что ознаменовало начало нашего утиного путешествия. Давайте вместе вспомним, как все начиналось и подготовимся к празднику!",
+                "link": {
+                    "text": "Подробнее",
+                    "href": "https://medium.com/wavesprotocol/a-year-with-waves-ducks-5ec7dd2ff764"
+                }
+            }
+        }
+    },
+    "terms": {
+        "title": "Условия использования",
+        "text": "Узнайте об условиях использования платформы, в том числе о наградах в EGG и блокчейне Waves. Внимательно ознакомьтесь с ними и нажмите «Я согласен», чтобы продолжить",
+        "button": "Я согласен",
+        "checkbox": "Я ознакомлен с",
+        "link": {
+            "text": "Условиями"
+        }
+    },
+    "portfolio": {
+        "items": "Предметы",
+        "error_during_hatch": "Произошла ошибка во время вылупления утки:",
+        "no_ducks_yet": "У пользователя пока нет уток...",
+        "not_enough_egg": "Недостаточно EGG для покупки насеста",
+        "perch_bought": "Поздравляем! Вы купили новый насест!",
+        "sent_to_farming": "Вы успешно отправили утку {{duckName}} в фарминг!",
+        "sent_to_wars": "Вы успешно отправили {{duckName}} в Duck Wars!",
+        "duck_cloned": "Вы успешно клонировали {{duckName}}!",
+        "duck_dressed": "Вы успешно надели предмет на {{duckName}}!",
+        "no_free_ducks": "У вас нет уток, которых можно отправить в Duck Wars!",
+        "invitation_link_copied": "Ссылка-приглашение скопирована в буфер обмена",
+        "successfully_claimed_egg": "Вы успешно забрали токены EGG!",
+        "transaction_link": "Вот ссылка на транзакцию",
+        "farming_power": "Производство EGG",
+        "egg_to_claim": "EGG на насестах",
+        "ducks_number": "Утки",
+        "ducks_price": "Капитализация",
+        "buy_perch": {
+            "title": "Купить насест",
+            "preview_ducks": "Утки с выбранным цветом фона",
+            "description": "Вы можете посадить утку на насест одинакового цвета ее фоном, чтобы получать EGG. Чем более редкая утка, тем больше токенов EGG сможет нести утка.",
+            "select_color": "Выберите цвет",
+            "color_warning": "Внимание, утки могут сидеть ТОЛЬКО на насестах одинакового цвета с их фоном.",
+            "price": "Цена",
+            "your_balance": "Ваш баланс",
+            "buy_btn": "Купить"
+        },
+        "tabs": {
+            "all": "Утки",
+            "all_status": "Все статусы",
+            "on_farming": "В фарминге",
+            "on_sale": "На продаже",
+            "reborn": "Перерождения",
+            "artefacts": "Предметы",
+            "rebirths": "Перерождения",
+            "baby_ducks": "Утята",
+            "free_mantles": "Мантии",
+            "ducks_in_wars": "В Duck Wars",
+            "empty_perches": "Пустые насесты",
+            "+reborn": "Перерождения"
+        },
+        "no_empty_perches": "Нет пустых насестов...",
+        "no_free_mantles": "Нет свободных мантий",
+        "buy_a_perch": "Насест",
+        "buy_a_mantle": "Мантия",
+        "buy_a_loot_box": "Лутбокс",
+        "buy_metarace_suit": "Гоночный костюм",
+        "buy_a_perch_btn": "Купить за {{perchPrice}} $EGG",
+        "you_bought_mantle": "Поздравляем, вы успешно купили новую мантию!",
+        "you_bought_loot_box": "Поздравляем, вы успешно купили лутбокс!",
+        "buy_a_mantle_btn": "Купить за {{mantlePrice}} $EGG",
+        "buy_a_suit_btn": "Купить за {{suitPrice}} $EGG",
+        "buy_a_loot_box_btn": "Купить за {{lootBoxPrice}} $EGG",
+        "buy_perch_desc": "Для отправить утки на фарминг",
+        "buy_mantle_desc": "Для отправки утки в Duck Wars",
+        "buy_metarace_suit_desc": "Для отправки утки в Metarace",
+        "buy_loot_box_desc": "Дает шанс получить из случайных предметов, который усилит ваших уток",
+        "select_duck_for_farming": "Выберите утку, чтобы посадить на насест",
+        "select_duck_for_wars": "Выберите утку, чтобы надеть мантию",
+        "no_duck_with_same_color": "На вашей ферме нет уток с подходящим цветом фона для выбранного насеста.",
+        "no_proper_duck": "На вашей ферме нет подходящих уток.",
+        "tooltips": {
+            "farming_power": "Количество EGG, которые могут принести вам утки на насестах (в месяц). Общее количество EGG, которые могут принести все утки: {{perMonthProduction}}",
+            "egg_to_claim": "Общее количество токенов EGG, которые вы можете забрать прямо сейчас",
+            "number_of_referrals": "Количество рефералов, которые начали играть в Waves Ducks используя вашу ссылку",
+            "referrals_rewards": "Количество токенов EGG, заработанных благодаря вашим рефералам (5% от потраченных ими токенов на вылупление и насесты)",
+            "ducks_count": "Общее количество уток на ферме",
+            "farm_capitalization": "Примерная стоимость уток на ферме. Рыночная цена рассчитывается как среднее 3 последних сделок с утками с такой же редкостью и возможностью скрещиваться"
+        },
+        "free": "БЕСПЛАТНО",
+        "fast": "БЫСТРО",
+        "tip": "СОВЕТ",
+        "you_have_no_ducks": "У вас пока нет уток",
+        "you_have_no_ducks_and_eggs": "У вас пока нет уток и токенов EGG",
+        "common_ways_to_get_egg": "Токены EGG можно получить одним из следующих способов:",
+        "take_part_in_rounds": "Принимайте участие в раундах в социальных сетях",
+        "take_part_in_rounds_description": "Присоединяйтесь к нашей группе в Telegram чтобы быть в курсе актуальных раундов, выполняйте их и получайте EGG токены. Самый веселый способ играть и зарабатывать.",
+        "buy_egg_on_swop": "Купите EGG в обмен на криптовалюты на Swop.fi",
+        "buy_egg_on_swop_description": "Купите EGG токены по текущей рыночной цене на автоматическом маркет мейкере Swop.fi. Вы можеле обменять WAVES или XTN на EGG",
+        "hatch_duck": "Лучший способ потратить ваши токены EGG – это сделать больше уток",
+        "hatch_duck_description": "Больше уток -> Больше вариантов скрещиваний -> Больше уникальности -> Выше награда за фарминг",
+        "breed_ducks": "Уткам надо скрещиваться, чтобы легче захватить мир",
+        "breed_ducks_description": "У вас есть {{breedableDucksCount}} уток, которые могут скрещиваться. Скрещивание дает вам бесплатных уток! Скрещивайте с осторожностью и умом, чтобы получать максимальную уникальность.",
+        "find_pair": "Найдите пару для вашей одинокой утки",
+        "find_pair_description": "У вас есть одна утка, которая готова скрещиваться. Может самое время купить вторую утку на рынке, чтобы получить потомство?",
+        "start_farming": "Некоторые из ваших уток могут бесплатно нести токены EGG",
+        "buy_egg_from_exchange": "Купить EGG с помощью банковской карты\n",
+        "buy_egg_from_description": "Создайте аккаунт c Waves.Exchange, подтвердите свою личность у наших проверенных партнеров и оплатите покупку с помощью дебетовой или кредитной карты.",
+        "start_farming_description": "У вас есть утки с высокой уникальностью не на фарминге, купите насест и посадите утку на фарминг, чтобы получать токены EGG",
+        "empty": {
+            "title": "У вас еще нет уток",
+            "buy": "Купить утку",
+            "hatch": "Вылупить утку",
+            "raise": "Вырастить утенка",
+            "metaverse": "Войти в Metaverse",
+            "guide": "Смотреть инструкцию",
+            "guide_link": "https://help.wavesducks.com/en/articles/5876844-waves-ducks-overview"
+        },
+        "referral_link_copied": "Ваша реферальная ссылка была успешно скопирована",
+        "number_of_referrals": "# рефералов",
+        "referrals_rewards": "Награда",
+        "cards": {
+            "on_sale": "On sale",
+            "in_wars": "In Duck Wars",
+            "on_farming": "On farming",
+            "claim": "Claim {{claim}} EGG",
+            "stake": "Свободна"
+        }
+    },
+    "hatch_duck": {
+        "p1": "Утки — это уникальные NFT, коллекционные предметы, служащие источником пассивного или активного дохода. У каждой утки есть набор генов, определяющих их редкость, фермерскую мощь и способности в мирах Метавселенной.",
+        "p2_pink": "Только что вылупившихся уток в основном используют для получения более редкой утки путем разведения.",
+        "p2_white": "В инкубаторе доступны 4 утки первого поколения, каждая из которых имеет 8 генов одного вида. Вероятность вылупления каждой утки составляет 25%. Цвет фона также играет роль и выбирается случайным образом.",
+        "links": {
+            "about_ducks": {
+                "title": "Об утках",
+                "link": "https://wavesducks.notion.site/d9ff0fcd48f64a1fbe174c71344f8c44"
+            },
+            "get_strong_duck": {
+                "title": "Как получить сильную утку",
+                "link": "https://wavesducks.notion.site/b58a11d32a714768bd4f97bbcdd63fa7"
+            }
+        },
+        "buttons": {
+            "hatch": "Вылупить утку за",
+            "buy": "Купить утку"
+        }
+    },
+    "hatch_duckling": {
+        "full_guide": "Полное руководство",
+        "feed_limit": {
+            "title": "Лимит кормления",
+            "action": "Увеличить"
+        },
+        "egg_balance": {
+            "title": "Баланс EGG",
+            "action": "Купить"
+        },
+        "feed": {
+            "title": "Покорми и получи утёнка",
+            "action": "Начать выращивать"
+        },
+        "messages": {
+            "has_nothing": "Чтобы накормить утенка, вам нужно <br /> <span className={st.red}> увеличить текущий лимит кормления </span> , <br /> получив вознаграждение в любой <br /> игре Metaverse и <span className={st.red}> </span>",
+            "has_only_egg_balance": "Чтобы накормить утенка, вам нужно <br /> <span className={st.red}> увеличить текущий лимит кормления </span> , <br /> получив вознаграждение в любой игре Metaverse.",
+            "has_only_feed_limit": "Чтобы накормить утенка, вам нужно <br /> <span className={st.red}> получить немного EGG </span>"
+        }
+    },
+    "referrals": {
+        "title": "Получайте 5% от всех токенов $EGG, потраченных вашими рефералами на выведение утят или покупку насестов",
+        "copy_link": "Скопировать реферальную ссылку",
+        "link_copied": "Ваша реферальная ссылка была скопирована в буфер обмена",
+        "joined_referrals": "Рефералы",
+        "hatched_ducks": "Вылуплено уток",
+        "perches": "Насесты",
+        "total_referrals_purchases": "Всего покупок у рефералов",
+        "reward": "Ваша награда"
+    },
+    "duck": {
+        "rarity": "Редкость: ",
+        "genotype": "Генотип",
+        "no_ducks_yet": "У этого пользователя пока нет уток...",
+        "title": "Ферма",
+        "Farming ": "Фермерство",
+        "btn": {
+            "on_sal": "На продаже",
+            "wars": "В Duck Wars",
+            "farming": "На насесте",
+            "stake": "Свободна",
+            "claim": "Забрать {{claim}} EGG"
+        }
+    },
+    "baby_duck": {
+        "right_now": "Прямо сейчас",
+        "turn_into_duck": "Может превратиться в утку!",
+        "current_level": "Текущий уровень",
+        "btn": {
+            "turn": "Превратить в утку",
+            "feed": "Покормить"
+        }
+    },
+    "incubator": {
+        "title": "Инкубатор",
+        "description": "Здесь вы можете получить новую базовую утку из EGG",
+        "alert": "Вы можете использовать токены EGG для получения NFT-уток. Сейчас инкубатор позволяет получать одну из 4 уток (Druck, Drama Queen, Ō Sensei или Cough Duck) на одном из 4 различных фонов. Список базовых уток постоянно меняется.",
+        "hatching": {
+            "success_message": "Ура, вы успешно забрали свою утку!",
+            "hatch_confirmation": "Высидеть утку",
+            "available_balance": "Доступный баланс",
+            "start_hatch_btn": "Да, начать вылупление!",
+            "confirmation_text": "Вам необходимо отправить {{duckPrice}} EGG токенов для вылупления утки. Процесс вылупления занимает 2 блока (около 2 минут). Вы уверены, что хотите начать высиживание?",
+            "hatching_started_title": "Вылупление началось!",
+            "hatching_started_text": "Ура, новая утка уже в пути! В течение 2 минут утка будет готова и вы сможете ее забрать.",
+            "hatching_canceled_title": "Отменено",
+            "hatching_canceled_text": "Мы вас поняли, утка вам пока не нужна :)",
+            "hatch_btn_text": "Начать вылупление за {{lastDuckPriceFormatted}} EGG",
+            "loading": "Загрузка..."
+        },
+        "claim": {
+            "claim_btn_ready": "Забрать утку",
+            "claim_btn_in_progress": "Выращивание утки..."
+        }
+    },
+    "breeding": {
+        "description": "Выберите 2 утки для скрещивания и получите одну новую. <br/>Как результат скрещивания, утки-родители станут стерильными и не смогут скрещиваться в дальнейшем.",
+        "no_ducks_start": "Необходимо не менее 2 уток на ферме для скрещивания. Заработайте больше EGG и ",
+        "go_to_hatching": "отправьте на вылупление в инкубатор.",
+        "select_parent_ducks": "Выберите родительскую утку",
+        "select_parent_description": "Как результат скрещивания вы получите новую утку, а утки-родители станут стерильными",
+        "duck_one_to_breed": "Утка #1 для скрещивания",
+        "duck_two_to_breed": "Утка #2 для скрещивания",
+        "start_confirmation_text": "Выбранные утки станут стерильными и больше не смогут скрещиваться.",
+        "start_hatch_btn": "Да, скрестить уток!",
+        "breeding_started_title": "Скрещивание началось!",
+        "breeding_started_text": "Ура, новая утка уже в пути! В течение ~2 минут утка будет готова и вы сможете ее забрать.",
+        "preview": "превью",
+        "breeding_in_progress": "Идет скрещивание...",
+        "breed": "Скрестить"
+    },
+    "perch": {
+        "perch": "Насест",
+        "put_duck": "Поместите в него утку, чтобы фармить ЯЙЦО",
+        "select_duck": "Выберите утку",
+        "select_duck_alt": "Пустой насест с цветом"
+    },
+    "duckpage": {
+        "send_btn": "Отправить {{duckName}}",
+        "lock_in_game": "Отправить в Duck Wars",
+        "upgrade_mantle": "Улучшить мантию",
+        "send_text": "Вы потеряете доступ к NFT",
+        "send_placeholder": "Вставьте адрес получателя в сети Waves",
+        "token_sent": "Токен был успешно отправлен",
+        "place_a_bid": "Сделать ставку",
+        "highest_bid": "Наибольшая ставка",
+        "confirm_auction_cancel": "Вы уверены, что хотите отменить текущий аукцион? Вы не сможете принять ставки текущего аукциона.",
+        "confirm_auction_cancel_btn": "Да, отменить аукцион!",
+        "auction": {
+            "started": "Аукцион успешно начат!",
+            "currency_change_warning": "Обратите внимание, что токен для торговли утками был изменен на EGG!",
+            "canceled": "Аукцион был успешно отменен!",
+            "bid_placed": "Ваша ставка принята!",
+            "bought_instantly": "Вы купили NFT. Поздравляем!",
+            "canceled_auction": "Вы успешно отменили аукцион!",
+            "canceled_bid": "Вы успешно отменили свою ставку!",
+            "accept_highest": "Принять наибольшую ставку",
+            "previous_auctions": "Предыдущие аукционы",
+            "current_auction": "Текущий аукцион",
+            "buyout_price": "Цена выкупа",
+            "buy_now": "Выкупить",
+            "no_bids_yet": "Пока нет ставок...",
+            "fee_warning": "{{ feeAmount }}% от сделки будет удержано смарт-контрактом как комиссия в соответствии с ",
+            "bid_accepted": "Вы успешно приняли ставку!",
+            "initial_price_description": "Минимальный размер ставки",
+            "buyout_price_description": "Пользователь, заплативший эту сумму, получит утку моментально без подтверждения",
+            "comment_label": "Комментарий (необязательно)",
+            "comment_description": "Скажите что-то важное потенциальным покупателям"
+        },
+        "no_bids": "Нет ставок",
+        "farming": {
+            "removed_from_farming": "Вы успешно забрали утку из фарминга.",
+            "successfully_claimed_egg": "Вы успешно забрали токены EGG!"
+        },
+        "start_auction": "Начать аукцион",
+        "loading_data": "Идет загрузка данных из блокчейна – может занять до 30 секунд",
+        "rebirth": "Перерождение"
+    },
+    "rebirth": {
+        "progress": "Идет перерождение",
+        "gates": "Ворота перерождения для утки",
+        "started": "Перерождение началось",
+        "finished": "Перерождение завершилось",
+        "claim_the_result": "Нажмите на кнопку ниже, чтобы увидеть результат перерождения",
+        "claim_btn_text": "Посмотреть результат",
+        "congratulations": "Ура!",
+        "sorry": "Нам очень жаль...",
+        "sorry_text": "Ваша утка улетела оставив вам безграничную благодарность",
+        "congratulations_text": "Ваша утка успешно переродилась и вы получили – ",
+        "duckling": "Утенок (с 20% роста)",
+        "phoenix": "Бесплатная Jackpot утка {{duckName}}",
+        "incubator": "Бесплатная базовая утка {{duckName}}",
+        "perch": "Бесплатный насест цвета {{color}}",
+        "go_to_my_farm": "Открыть мою ферму",
+        "close": "Закрыть",
+        "loading": "Загрузка..."
+    },
+    "marketplace": {
+        "loading_data": "Идет загрузка данных из блокчейна – может занять до 30 секунд",
+        "sort_by": "Сортировать по:",
+        "background_color": "Цвет фона",
+        "select_all": "Выбрать все",
+        "unselect_all": "Отменить все",
+        "generations": "Поколения",
+        "artefactTypes": "Типы",
+        "breeding": "Скрещивание",
+        "can_breed": "Может скрещиваться",
+        "sterile": "Стерильная",
+        "duck_item": {
+            "sell_for": "Продать за",
+            "initial_price": "Начальная цена",
+            "initial_price_description": "Начальная цена утки задает минимальный размер ставки",
+            "buyout_price": "Цена выкупа",
+            "ducks_with_same_genes": "Утки с одинаковыми генами",
+            "same_by_gene_and_color": "С одинаковыми генами (и цветом)",
+            "egg_production": "Производство EGG (в месяц)",
+            "highest_bid": "Наибольшая ставка",
+            "your_bid": "Ваша ставка",
+            "place_bid": "Сделать ставку",
+            "buy_now": "Выкупить"
+        },
+        "background_colors": {
+            "yellow": "Yellow",
+            "blue": "Blue",
+            "red": "Red",
+            "green": "Green",
+            "jackpot": "Jackpot"
+        },
+        "tab_names": {
+            "ducks": "Утки",
+            "items": "Предметы",
+            "my_bids": "Мои ставки",
+            "all_offers": "Все предложения"
+        },
+        "no_ducks_by_filters": "Нет уток с подходящими параметрами, попробуйте изменить фильтры",
+        "order_by": {
+            "rarity": "Редкость",
+            "highest_bid": "Наибольшая ставка",
+            "buyout_price": "Цены выкупа",
+            "initial_price": "Начальная цена",
+            "egg_production": "Производство EGG",
+            "generation": "Поколение",
+            "color": "Цвет фона",
+            "name": "Имя",
+            "genes": "Гены",
+            "hatch_date": "Дата создания"
+        },
+        "has_genes": {
+            "title": "Имеет гены",
+            "elon": "A (Elon)",
+            "satoshi": "B (Satoshi)",
+            "doge": "C (Doge)",
+            "bogdanoff": "D (Bogdanoff)",
+            "chad": "E (Chad)",
+            "harold": "F (Harold)",
+            "pepe": "G (Pepe)",
+            "el_risitas": "H (El Risitas)",
+            "druck": "I (Druck)",
+            "drama_queen": "K (Drama Queen)",
+            "o_sensei": "L (Ō Sensei)",
+            "puking_cat": "M (Cough Duck)"
+        },
+        "has_achievements": {
+            "title": "Есть Достижения",
+            "yes": "Да",
+            "no": "Нет"
+        },
+        "bids": "ставки",
+        "marketplace": "Все утки и предметы на продажу",
+        "trading_chat": "Чат продаж в Telegram",
+        "trading_chat_link": "https://t.me/ducks_market?ref=wavesducks.com"
+    },
+    "settings": {
+        "address": "Адрес кошелька",
+        "language": "Язык",
+        "other": "Другие настройки",
+        "btn": "Перейти на Waves Exchange"
+    },
+    "common": {
+        "breed_later": "Последнее поколение",
+        "can_breed": "Может размножаться",
+        "sterile": "Стерильная",
+        "cancel": "Отмена",
+        "close": "Закрыть",
+        "start": "Начать",
+        "hide": "Скрыть",
+        "send": "Отправить",
+        "loading": "Загрузка",
+        "show": "Показать",
+        "are_you_sure": "Вы уверены?",
+        "smth_went_wrong": "Что-то пошло не так...",
+        "error_occurred": "Возникла ошибка: {{message}}",
+        "yes": "ДА",
+        "for": "Для",
+        "or": "или",
+        "no": "НЕТ",
+        "discount": "скидка {{ percent }}%",
+        "transaction_fee": "Комиссия",
+        "generation_tooltip": "Номер поколения: {{number}}",
+        "mantle_tooltip": "Уровень мантии {{lvl}}",
+        "choose_duck": "Выберите утку",
+        "rarity": {
+            "common": "Обычная",
+            "unique": "Абсолютно уникальная",
+            "very_rare": "Очень редкая – всего 2 утки в игре",
+            "rare": "Редкая"
+        },
+        "address_copied": "Адрес скопирован в буфер обмена"
+    },
+    "mantle": {
+        "select_duck": "Выберите утку",
+        "free_mantle": "Бесплатная мантия",
+        "upgrade": "Обновление",
+        "mantle": "Мантия"
+    },
+    "sidebar": {
+        "welcome": "Welcome",
+        "nav": {
+            "portfolio": "Моя ферма",
+            "incubator": "Инкубатор",
+            "breeding": "Скрещивания",
+            "marketplace": "Рынок",
+            "buy_egg": "Получить EGG",
+            "guide": "Руководство"
+        }
+    },
+    "achievement": {
+        "pioneer": "Пионер",
+        "lasttrain": "Последний вагон",
+        "1000waves": "Billionaire Boys Club",
+        "total100": "Юбилейная утка",
+        "color100": "Юбилей в цвете",
+        "multigen": "Дай пять!",
+        "destroyer": "Война эксклюзивам!",
+        "onestep": "Один шаг до джекпота",
+        "guard": "Страж Генетики",
+        "first": "Первородная утка",
+        "genotype1": "Primus inter pares",
+        "generation1": "Флагман поколения",
+        "xmasrage": "Вылуплена на Рождество",
+        "grownup": "Выращенна из утенка",
+        "pioneer_description": "Одна из первых 50 базовых уток своего типа",
+        "lasttrain_description": "Одна из последних 10 базовых уток своего типа",
+        "1000waves_description": "Была продана более чем за 1000 токенов WAVES или 100 токенов EGG",
+        "total100_description": "100-я, 200-я и т.д. утка среди всех",
+        "color100_description": "100-я, 200-я и т.д. утка своего цвета",
+        "multigen_description": "Одна из первых уток в игре с 3-4-5-6-7-8 генами",
+        "destroyer_description": "За разрушение абсолютной уникальности другой утки",
+        "onestep_description": "Появилась прямо перед джекпотом или сразу после него",
+        "guard_description": "Не передала ни один ген при скрещивании",
+        "first_description": "Вообще-вообще первая утка",
+        "genotype1_description": "Первая базовая утка в своем генотипе",
+        "generation1_description": "Первая утка этого поколения",
+        "xmasrage_description": "Вылуплена в период с 24/12 12:00 до 25/12 23:59",
+        "grownup_description": "Утка, выращенная из утенка"
+    },
+    "guide": {
+        "farming": "Как производить яйца",
+        "duxplorer": "Ducks Explorer",
+        "breeding": "Гайд по скрещиванию",
+        "incubator": "Как вырастить утку",
+        "marketplace": "Как купить / продать утку",
+        "rebirth": "Гайд по перерождению",
+        "farming_link": "https://wavesducks.notion.site/5ec56d2774224e10a5387b12d03d082a",
+        "guide_link": "https://wavesducks.notion.site/Waves-Ducks-796aa08c2141404c9c2553d876216b1f",
+        "duxplorer_link": "https://duxplorer.com",
+        "breeding_link": "https://wavesducks.notion.site/b1b2b419256e4851bbb5dbf317a9e1ae",
+        "incubator_link": "https://wavesducks.notion.site/2fd82260fb274ae5894141d410d6343b",
+        "marketplace_link": "https://wavesducks.notion.site/2d7bf4b1e806436ab0b7576004ffe156",
+        "rebirth_link": "https://www.notion.so/wavesducks/eb1520a4e5904bc3841f2498f3d44b5e",
+        "income_text": "Как получать доход",
+        "income_link": "https://wavesducks.notion.site/e525e39ef9e3445d959a7a6149c5a778",
+        "fight_text": "Как сражаться",
+        "fight_link": "https://wavesducks.notion.site/Duck-Wars-28aaf65be3b24ff09e78ce3a72a1dd30",
+        "grow_text": "Как растить утенка",
+        "grow_link": "https://wavesducks.notion.site/ae7ae75fac5446aeaa6ce39a0ee31f46",
+        "yan_link": "https://wavesducks.notion.site/How-to-place-a-bid-c886cce7d5164c769d65c80ccd571815",
+        "place_bid": "https://wavesducks.notion.site/How-to-place-a-bid-c886cce7d5164c769d65c80ccd571815",
+        "login_to_game": "https://help.wavesducks.com/en/articles/5824810-account-how-to-log-in-to-the-game",
+        "about_ducks_link": "https://wavesducks.notion.site/Incubator-How-to-hatch-a-duck-39b64bb467c042da9c28048b803c5293",
+        "strong_duck_link": "https://www.notion.so/wavesducks/Breeding-How-to-create-a-unique-duck-5e4e817063364e1fbe35d56fe1db072c"
+    },
+    "collective_farms": {
+        "title": "Коллективные фермы",
+        "description": "Дополнительная стратегия для тех, кто не хочет глубоко погружаться в механику игры. Инвестируйте в одну из колхозов, получайте ее токены и получайте дивиденды.",
+        "farm_ceo_call_to_action": "Хотите быть управляющим коллективной фермой?",
+        "farm_ceo_call_to_action_link": "Расскажите нам о себе!",
+        "telegram_btn": "Telegram",
+        "no_eggs_tip": "До сих пор нет $EGG?",
+        "invest": "Инвестировать",
+        "investor_details": "Сведения об инвесторе",
+        "yours_total": "Ваши / Всего",
+        "your_share_of_capital": "Ваш % от капитала ($)",
+        "earned_egg": "Вы заработали EGG",
+        "farm_parameters": "Параметры фермы",
+        "capitalization": "Капитализация",
+        "egg_production_apy": "Производительность EGG (APY)",
+        "number_of_ducks": "Количество уток",
+        "egg_balance": "Баланс EGG",
+        "collected_egg": "Собрано EGG",
+        "threshold": "/ Необходимо",
+        "participants": "Участников",
+        "fee": "Комиссия",
+        "socials": "Социальные сети",
+        "waves_balance": "Баланс Waves",
+        "general_info": "Основная информация",
+        "buy_egg_with_card": "Купить EGG с карты",
+        "rounds": "Раунды",
+        "invest_modal_text": "Please enter amount of $EGG, minimum amount is 0.01. In an exchange you will get share tokens of the farm.",
+        "invest_modal_placeholder": "Please enter amount of $EGG, min. 0.01",
+        "invested_title": "Congratulations!",
+        "invested_text": "You just successfully invested in {{farmName}} and received {{amount}} share tokens!",
+        "invest_in": "Invest in {{farmName}}",
+        "tokens": "Токены коллективной фермы"
+    },
+    "fight": {
+        "prize": "Prize",
+        "time_left": "Time Left",
+        "your_place": "Your Place",
+        "your_points": "Your Points",
+        "your_draws": "Your Draws",
+        "your_prize_pool_share": "Your Prize Pool Share",
+        "check_rules": "Rules",
+        "rules_title": "Check Rules",
+        "rules_text": "<ul>\n\t<li>In this version of the game, the combat system is tested and statistics are gathered for further improvements;</li>\n\t<li>Every 30 minutes, a new \"lap\" with its own prize pool is announced;</li>\n\t<li>Choose a Collective Farm you want to fight for;</li>\n\t<li>Win battles to get Share Tokens of the collective farm you chose. There’s no penalty for losing;</li>\n\t<li>You will automatically receive your tokens every 24 hours, after 13:00 UTC;</li>\n\t<li>Bring your opponent's health to 0 in order to win;</li>\n\t<li>In case of a tie, a player with an older jeduck serial number wins;</li>\n\t<li>The duckling you see on the screen is not an NFT, but only an illustration for the battle.\nIn each battle, a player chooses a Jeduck that serves as a mentor. Jeduck's set of genes defines the deck of skill cards available to the player.\n</li></ul>",
+        "leaderboard": "Leaderboard",
+        "play": "Play",
+        "play_in": "Play in {{in}}",
+        "go_back": "Go Back",
+        "matchmaking_title": "Looking for opponent",
+        "next_time": "Better luck next time",
+        "play_one_more": "Play one more",
+        "you_won": "You won",
+        "fight_prize": "Fight Prize",
+        "mantle_level": "Mantle level",
+        "matchmaking_time_left": "Approximate time left",
+        "opponent_found": "Your opponent is found!",
+        "sec": "sec",
+        "overall_stats": "Your Overall Stats",
+        "wins": "Wins",
+        "loses": "Loses",
+        "draws": "Draws",
+        "choose_moves": "Choose your moves",
+        "choose_move": "Choose move",
+        "choose_target_points": "Choose target points",
+        "choose_targets": "Choose targets",
+        "make_your_turn": "Make your turn",
+        "wait_opponent": "Wait for your opponent",
+        "result_title": "Round 1 results",
+        "attack_Furry": "Furry Attack",
+        "attack_Basic": "Basic Attack",
+        "attack_Alt": "Alt Attack",
+        "attack_log_Furry": "You get 2 attack points",
+        "attack_log_Basic": "You get 1 attack points",
+        "attack_log_Alt": "You get 1 attack points",
+        "target_Up": "Up",
+        "target_Mid": "Mid",
+        "target_Down": "Down",
+        "make_turn": "Make Turn",
+        "turn_made": "Wait for opponent",
+        "round_result": "Round {{id}} results",
+        "information": "Information",
+        "round": "Round",
+        "win": "Congratulations!!!\nYou won!",
+        "lose": "You’ve lost :(\nBetter luck next time",
+        "draw": "Draw :(",
+        "place": "Your Place",
+        "points": "Your Points",
+        "prize_pool": "Your Prize Pool Share",
+        "back_to_menu": "Back to menu",
+        "defense_points": "Defense points",
+        "attack_points": "Attack points",
+        "next_turn": "Next Turn",
+        "frozen_one": "Frozen for 1 Turn. Make Turn",
+        "frozen_multiple": "Frozen for 2 Turns. Make Turn",
+        "move_log_attack": "Gives {{val}} Attack Point",
+        "move_log_attack_damage": "{{val}} damage",
+        "move_log_heal": "Heal for {{val}} HP",
+        "move_log_self_damage": "Self damage for {{val}} HP",
+        "move_log_defence": "Gives ${action.count} Defense Point",
+        "move_log_heal_enemy": "Heal opponent for {{val}} HP",
+        "result_heal_try": "Tried to heal but HP was full",
+        "result_heal": "Healed for {{val}} HP",
+        "result_healed_try": "Opponent tried to heal you but HP was full",
+        "result_healed": "You healed by opponent for {{val}} HP",
+        "result_heal_enemy_try": "You tried to heal opponent but HP was full",
+        "result_heal_enemy": "Opponent healed for {{val}} HP",
+        "result_opponent_heal_try": "Opponent tried to heal but HP was full",
+        "result_opponent_heal": "Opponent healed for {{val}} HP",
+        "result_attack_try": "Tried to perform damage but your opponent defended",
+        "result_attack": "You performed damage {{val}}",
+        "result_attacked_try": "Opponent tried to perform damage but you defended",
+        "result_attacked": "Opponent performed damage {{val}}",
+        "result_attack_targets": "You tried to attack targets {{val}}",
+        "result_attack_targets_blocked": "but opponent blocked {{val}}",
+        "result_opponent_attack_targets": "Opponent tried to attack targets {{val}}",
+        "result_opponent_attack_targets_blocked": "but you blocked {{val}}",
+        "move_Attack_Move": "Attack",
+        "move_Average": "Average",
+        "move_Defense_Move": "Defense",
+        "move_Heal_Move": "Heal",
+        "move_Swirl": "Swirl",
+        "move_Double-Hit": "Double-Hit",
+        "move_Sniper": "Sniper",
+        "move_Balance_Stance": "Balance Stance",
+        "move_Hit_And_Run": "Hit And Run",
+        "move_Defender": "Defender",
+        "move_Berserk": "Berserk",
+        "move_Stone_Wall": "Stone Wall",
+        "move_Safe_Is_Priority": "Safe Is Priority",
+        "move_Perfect_Balance": "Perfect Balance",
+        "move_Fortress": "Fortress",
+        "move_Love": "Love",
+        "move_Mega_Heal": "Mega Heal",
+        "move_Sharp_Wall": "Sharp Wall",
+        "move_Pioneer": "Pioneer",
+        "move_Last_Train": "LastTrain",
+        "move_Billionaire_Boys_Club": "Billionaire Boys Club",
+        "move_Anniversary_Duck": "Anniversary Duck",
+        "move_Colored_Anniversary": "Colored Anniversary",
+        "move_High_five": "High five!",
+        "move_Rarity_Destroyer": "Rarity Destroyer",
+        "move_One_Step_From_Jackpot": "One Step From Jackpot",
+        "move_DNA_Guard": "DNA Guard",
+        "move_The_first_duck_ever": "The first duck",
+        "move_The_first_duck_its_genotype": "First type",
+        "move_The_first_duck_its_generation": "First Gen",
+        "move_Ultimate": "Ultimate",
+        "move_Grown_up": "Grown up",
+        "move_Xmas_rage": "Xmas rage",
+        "move_Xmas_hat": "Xmas hat",
+        "move_Nunchaku": "Nunchaku",
+        "move_Magic_Cape": "Pure Magic",
+        "move_Quacker_Hat": "Quack! Quacker Hat",
+        "move_Snowman": "Snowman",
+        "move_frozen": "❄️ This card is frozen by the snowman ❄️",
+        "move_Reflector": "Reflector",
+        "move_Lady_Power": "Lady Move",
+        "promo_fight_title": "Alpha test",
+        "promo_fight_text": "<p>Welcome to the Duck Wars alpha test. Get familiar with the game, try to climb to the top of the leaderboard.</p>\n\n<p>Soon, we will announce Clash of Farms contest with the prizes. Follow our twitter to not miss exact time of start: <a href=\"https://twitter.com/wavesducks\">@wavesducks</a></p>\n\n<p>Join our Discord to report feedback: <a href=\"https://discord.gg/QuEkYhbWKx\">https://discord.gg/QuEkYhbWKx</a></p>",
+        "promo_fight_caption": "Every win gives 1 point",
+        "whitelist_title": "Closed alpha testing in progress",
+        "whitelist_text": "<p>Duck Wars are coming, and this launch will ensure a free entry to the Waves Ducks game for new players and help them to start building a duck empire even faster!</p>\n\n<p>Anyway, we need to ensure that the new game mechanics will run smoothly, and we invite all interested hunters to join its alpha testing.</p>\n\n<p>To participate in Clash of Farms tournament with prizes you can choose any team at <a href=\"https://collective.wavesducks.com\">https://collective.wavesducks.com</a><br />\nJust join Telegram group of Collective Farm you liked and ask manager, how to join their team!</p>",
+        "you": "Ты",
+        "matchmaking_not_available_title": "Игра на паузе",
+        "matchmaking_not_available_text": "Игра недоступна несколько минут",
+        "wait_for_opponent_sign": "Дождитесь подписи соперника",
+        "sign_required": "Вы должны подписать игровые данные, чтобы продолжить.",
+        "sign_time_left": "Time left",
+        "online": "Players in fights now",
+        "tournament": "Tournament",
+        "tournament_time_left_until_lap": "Until next lap",
+        "tooltip_tokens_earned": "Earned farm share tokens are automatically sent to participants once a day",
+        "tooltip_until_next_lap": "The battle system is built around laps. Every 6 hours a new lap is announced with its own prize pool",
+        "tooltip_current_fight_prize": "You get rewarded for wining with token of the farm you choose. Reward is decreasing after each battle but is restored when the next lap begins",
+        "tournament_time_left": "Time left until next lap",
+        "tournament_total_prize": "Total Prize",
+        "tournament_round_prize": "Current fight prize",
+        "choose_farm_title": "Choose Collective Farm",
+        "choose_farm_text": "To fight for your collective farm and earn  its tokens",
+        "choose_farm_button": "Choose",
+        "choose_farms_text": "The selected collective farm is fixed until the end of the lap. One lap lasts 6 hours and during this time you can earn an unlimited number of tokens, but not exceeding the number of total remaining tokens of the chosen farm.",
+        "players_count": "Number of players",
+        "claim": "Claim",
+        "wait_for_moves": "Wait for players moves",
+        "moves_skipped": "Players skipped their moves",
+        "opponent": "Opponent",
+        "next_round": "Next round",
+        "total_earned": "Total Earned Amount",
+        "your_wins": "Your Wins",
+        "tournament_text": "Clash Of Farms event will start soon!<br>Join our Discord to report feedback: <a target=\"_blank\" href=\"https://discord.gg/QuEkYhbWKx\">discord.gg/QuEkYhbWKx</a>",
+        "tournament_caption": "Prepare for Battle! You can practice before the event starts.",
+        "farms_ranking": "Farms Ranking",
+        "new_round_coming_title": "Ожидайте следующего раунда",
+        "new_round_coming_text": "Награды предыдущего раунда подсчитываются, новый раунд начнется через несколько минут",
+        "leaderboard_farm_title": "Collective Farms Ranking",
+        "leaderboard_farms_text": "",
+        "tokens_earned": "Tokens Earned",
+        "farm": "Farm",
+        "rarity": "Редкость",
+        "my_ducks": "Мои утки",
+        "total_tokens_earned": "Всего заработано",
+        "total_matches": "Сыграно матчей",
+        "earned_this_match": "Заработано за матч",
+        "earned_total": "Всего заработано",
+        "total_wins_lap": "Всего побед за круг",
+        "total_earned_lap": "Всего заработано за круг",
+        "tournament_tab_Farm": "Коллективная ферма",
+        "tournament_tab_Ducks": "Мои утки",
+        "ducks_tab_CurrentRound": "Текущий раунд",
+        "ducks_tab_Statistics": "Статистика",
+        "ducks_tab_Overall": "Все раунды",
+        "choose_duck_fighter": "Выбери свою утку",
+        "choose_duck_tab_All": "Все утки",
+        "choose_duck_tab_Available": "Коллективная ферма",
+        "choose_duck_tab_My": "Мои утки",
+        "no_ducks": "Нет доступных уток",
+        "matches": "Матчи",
+        "earned": "Заработано",
+        "overall": "Общий",
+        "my_ducks_empty": "Вы можете отправить своих уток в Duck Wars со своей фермы.",
+        "ducks_count": "Ducks count",
+        "auto_farm_select": "Automatically join to this collective farm in the next lap",
+        "locked_in_fight": "Locked in fight",
+        "choose_duck_fighter_text": "You see a list of ducks available for you to fight. Each duck can only be in one battle at a time. Press the refresh button if all the ducks are busy, also, you can choose another collective farm in the next lap, with more Jeducks and fewer players.",
+        "community": "Chat"
+    },
+    "swap": {
+        "maintenance_in_progress_alert": "Ведутся технические работы по замене токена $EGG. Все функции кроме скрещивания и маркетплейса временно недоступны.",
+        "heading_1": "Замена EGG",
+        "text_1": "Мы запускаем обновленный токен EGG, заменяющий старый во всех продуктах экосистемы.\n",
+        "subheading_2": "Если у вас есть токены EGG, необходимо обменять их на новые.",
+        "text_2": "В противном случае вы не сможете продолжать играть в Waves Ducks.",
+        "subheading_3": "Каковы цели?",
+        "text_3": "Обеспечение возможности частичной покупки EGG с минимальным размером инвестиций.",
+        "text_4": "Снижение рисков ликвидности провайдеров и трейдеров на Swop.fi, а также увеличение частоты выплат вознаграждений в колхозах. Помимо этого, EGG будет использоваться для оплаты комиссий за транзакции.",
+        "text_5": "Создание условий для миграции EGG на такие протоколы, как Ethereum, Matic (Polygon) и Binance Smart Chain, а также для торговли валютными парами на DEXes.",
+        "text_6": "Подробнее ",
+        "link_text": "в этой статье.",
+        "subheading_4": "Комиссия за транзакцию",
+        "text_7": "Комиссия за транзакцию составит 0.005 Waves.",
+        "login_btn_text": "Войти для обмена",
+        "swap_btn_text": "Совершить обмен {{eggBalance}} EGG",
+        "no_egg_btn_text": "У вас нет EGG для обмена"
+    },
+    "artefacts": {
+        "upgrade_level": "Повысить уровень мантии",
+        "mantle_upgraded": "Уровень мантии повышен",
+        "landing": {
+            "intro_desc": "Get limited quantity artefacts for maximized returns",
+            "how_it_works": "There are a total of 300 loot boxes available for purchase, each coming with 1 of 10 artefacts inside. The artefacts possess significant profit-boosting powers and being of limited supply, increase in value over time. All artefacts can be sold to other players.",
+            "how_it_works2": "There are a total of 600 loot boxes available for purchase, each coming with 1 of 6 artefacts inside for 3 $EGG. The artefacts possess significant profit-boosting powers and being of limited supply, increase in value over time. All artefacts can be sold to other players.",
+            "items_left": "LOOT BOXES LEFT",
+            "faq_1_title": "Что такое NFT?",
+            "faq_1_text": "NFT — это актив в виде уникального цифрового файла, который хранится в блокчейне",
+            "faq_2_title": "А это что означает?",
+            "faq_2_text": "Это означает, что цифровой файл (песня, картинка, коллекционная карточка или что-то еще) может храниться в блокчейне как единственный в своем роде коллекционный предмет. NFT нельзя подделать, скопировать или удалить",
+            "faq_3_title": "Что такое Waves Duck?",
+            "faq_3_text": "Waves Ducks - это play-to-earn игра с коллекционными NFT. Утки представляют собой токены (NFT) и изображают знаменитостей или героев мемов. Каждая утка имеет свой генотип, который определяет ее редкость. Чем выше редкость, тем ценнее утка и тем больше токенов EGG она принесет",
+            "faq_4_title": "Что такое Лутбоксы?",
+            "faq_4_text": "Лутбоксы - это лимитированные предметы, дающие вам шанс получить мощные артефакты, существенно увеличивающие ваши доходы за счет повышения продуктивности уток или манипулирования их генами для повышения редкости.",
+            "faq_5_title": "What are $EGG Tokens?",
+            "faq_5_text": "$EGG Tokens are in-game currencies that could be converted into any other cryptocurrency or cash, details here",
+            "faq_6_title": "What is Waves?",
+            "faq_6_text": "Waves is a community-based stack of decentralized open-source technologies to build scalable, user-friendly apps",
+            "timeline": {
+                "1_title": "Nov 23",
+                "1_text": "Buy a box",
+                "2_title": "Nov 24",
+                "2_text": "Open a box",
+                "3_title": "Nov 25",
+                "3_text": "Trade items",
+                "4_title": "Nov 26",
+                "4_text": "Use items"
+            }
+        },
+        "new_year": {
+            "timeline": {
+                "1_title": "Dec 15",
+                "1_text": "Buy a box",
+                "2_title": "Dec 17",
+                "2_text": "Open a box",
+                "3_title": "Dec 17",
+                "3_text": "Trade items",
+                "4_title": "Dec 25",
+                "4_text": "Использование"
+            },
+            "items": {
+                "mistletoe_title": "Омела",
+                "mistletoe_description": "Дает скидку 10% на насесты всех цветов",
+                "hat_title": "Шапка",
+                "hat_description": "Добавляет новый уникальный ген вашей утке и может сделать ее редкой на 100%. Дает особую карту в Duck Wars.",
+                "scarf_title": "Шарф",
+                "scarf_description": "+69% к силе фарма одной утки",
+                "sweater_title": "Свитер",
+                "sweater_description": "Оденьте на утку на насесте, и она сможет одновременно заниматься фермой и участвовать в Duck Wars.",
+                "sock_title": "Носок",
+                "sock_description": "Позволяет делать паузу в кормлении утят на неделю каждый месяц без штрафных санкций",
+                "christmas-tree_title": "Рождественская елка",
+                "christmas-tree_description": "+3% к продуктивности всех уток на ферме (до 100), округляется до целого числа"
+            }
+        },
+        "items": {
+            "mirror_title": "Расщепляющее зеркало",
+            "mirror_description": "Создайте точную копию любой утки старше поколения генезиса. Она получает новый номер и обновленные достижения",
+            "unique-duck_title": "Пользовательская Джекпот утка",
+            "unique-duck_description": "Определите внешний вид этой утки и предоставьте референс нашим художникам. Этот NFT будет иметь редкость 100% и считается уткой джекпотом.",
+            "extinct-gene_title": "Потерянный утиный ген",
+            "extinct-gene_description": "При разведении добавить случайный ген генезисной утки, которую больше нельзя вывести",
+            "vaccine_title": "Вакцина для разведения",
+            "vaccine_description": "Позволяет вам вручную выбрать, какой родительский ген будет выбран для данного признака при разведении.",
+            "mega-duck-house_title": "Мега Утиный Дом",
+            "mega-duck-house_description": "Предоставляет место для размещения до 10 уток, повышая их продуктивность на 15 %.",
+            "duck-house_title": "Утиный дом",
+            "duck-house_description": "Выберите до 4 уток со своей фермы, чтобы увеличить их продуктивность на 30%.",
+            "pond_title": "Озеро",
+            "pond_description": "+2% к продуктивности всех уток на ферме (до 200), округляется до целого числа",
+            "hat_title": "Шляпа шарлатана",
+            "hat_description": "Косметический артефакт. Подарите своей утке уникальный образ.",
+            "pompadour_title": "Помпадур",
+            "pompadour_description": "Дает 100% редкость утке. Эта прическа может сделать кого угодно особенным.",
+            "cape_title": "Волшебный плащ",
+            "cape_description": "Косметический артефакт. Не все утки носят накидки. Те, кто носят, делают это исключительно для крутого вида.",
+            "custom_title": "Пользовательская Jackpot утка",
+            "custom_description": "Определите внешний вид этой утки и предоставьте референс нашим художникам. Этот NFT будет иметь редкость 100% и считается джекпотной уткой.",
+            "lost_title": "Потерянный утиный ген",
+            "lost_description": "При разведении добавить случайный ген генезисной утки, которую больше нельзя вывести",
+            "breeding_title": "Вакцина для разведения",
+            "breeding_description": "Позволяет вам вручную выбрать, какой родительский ген будет выбран для данного признака при разведении.",
+            "mega_title": "Мега Утиный Дом",
+            "mega_description": "Предоставляет место для размещения до 10 уток, повышая их продуктивность на 15 %.",
+            "house_title": "Утиный дом",
+            "house_description": "Выберите до 4 уток со своей фермы, чтобы увеличить их продуктивность на 30%.",
+            "lake_title": "Озеро",
+            "lake_description": "+2% к продуктивности всех уток на ферме (до 200), округляется до целого числа",
+            "on_head_title": "Расщепляющее зеркало",
+            "on_head_description": "Создайте точную копию любой утки старше поколения генезиса. Он получает новый номер и обновленные достижения.",
+            "cloak_title": "Расщепляющее зеркало",
+            "cloak_description": "Создайте точную копию любой утки старше поколения генезиса. Он получает новый номер и обновленные достижения."
+        },
+        "types": {
+            "art_lake": {
+                "title": "Озеро",
+                "description": "+2% к продуктивности всех уток на ферме. Можно активировать и деактивировать"
+            },
+            "art_house": {
+                "title": "Утиный дом",
+                "description": "Этот артефакт позволяет повысить продуктивность 4-х выбранных уток на 30%"
+            },
+            "art_bighouse": {
+                "title": "Мега Утиный Дом",
+                "description": "Этот артефакт не только повысит продуктивность 10 уток на 15%, но и послужит 10 бесплатными насестами."
+            },
+            "art_fixgene": {
+                "title": "Вакцина для скрещивания",
+                "description": "Позволяет выбрать ген одного из родителей, который будет гарантированно унаследован при скрещивании. Одноразовый"
+            },
+            "art_freegene": {
+                "title": "Ген вымершей утки",
+                "description": "Добавляет случайный ген выведенной из оборота genesis-утки при скрещивании. Одноразовый"
+            },
+            "art_mirror": {
+                "title": "Расщепляющееся зеркало",
+                "description": "Может быть использован один раз\n\nСоздайте точную копию любой утки старше поколения Genesis. Она получит новый номер, достижения и потеряет начальную редкость. Не может быть использован на утках поколения Genesis или джекпотах."
+            },
+            "art_customduck": {
+                "title": "Кастомная джекпот-утка",
+                "description": "Мы создадим уникальнаю джекпот-утку со 100% редкости по вашему желанию"
+            },
+            "art_pomp": {
+                "title": "Помпадур",
+                "description": "Может быть использован один раз\n\nЗаменяет ген прически выбранной утки и может повысить ее редкость до 100%. Утке присваивается новый номер и достижения. Можно использовать только на стерильных утках. Не может быть использован на утках поколения Genesis или джекпотах."
+            },
+            "art_cape": {
+                "title": "Волшебный плащ",
+                "description": "Можно надеть на утку. Выглядит зачарованной, но не обладает магическими способностями."
+            },
+            "art_hat": {
+                "title": "Шляпа шарлатана",
+                "description": "Можно надеть на утку. Жизнь сурова, но, по крайней мере, у вас есть модная утка."
+            },
+            "art_xmistl": {
+                "title": "Омела",
+                "description": "Может быть использован неограниченно\n\nДает скидку 10% на насесты всех цветов."
+            },
+            "art_xhat": {
+                "title": "Рождественская шапка",
+                "description": "Может быть использован один раз\n\nДобавляет новый уникальный ген к вашей утке и может дать ей редкость до 100%. Дает специальную карту в \"Duck Wars\". Утке присваивается новый номер и достижения. Может быть использован только на стерильных утках. Не может быть использован на утках поколения Genesis или джекпотах."
+            },
+            "art_xscarf": {
+                "title": "Рождественский шарф",
+                "description": "+69% к мощности фарма одной утки"
+            },
+            "art_xsweater": {
+                "title": "Рождественский свитер",
+                "description": "Утка сможет одновременно сидеть на насесте и участвовать в Duck Wars"
+            },
+            "art_xsock": {
+                "title": "Носок",
+                "description": "Лимит получаемого корма для утят увеличен на 200%. Можно активировать и деактивировать"
+            },
+            "art_xtree": {
+                "title": "Рождественская ёлка",
+                "description": "+3% к продуктивности всех уток на ферме. Можно активировать и деактивировать"
+            }
+        }
+    },
+    "vmodals": {
+        "buy_eggs": {
+            "log": {
+                "title": "Лог платежей",
+                "time": "Время",
+                "price": "Цена",
+                "currency": "Валюта",
+                "status": "Статус"
+            },
+            "step": {
+                "one": {
+                    "title": "Выберите криптовалюту",
+                    "sub_title_cryptocurrencies": "Доступные криптовалюты",
+                    "btn": {
+                        "continue": "Продолжать",
+                        "buy_with_card": "Или купить с картой"
+                    },
+                    "approximate_amount": "Примерная сумма",
+                    "show_log": "Показать лог"
+                },
+                "two": {
+                    "title": "Введите сумму",
+                    "sub_title_amount": "Количество (min: {{min}}, max: {{max}})",
+                    "btn": {
+                        "confirm": "Подтверждать"
+                    }
+                },
+                "three": {
+                    "title": "Переведите {{price}} {{currency}} на этот адрес",
+                    "sub_title_address_for_transaction": "Адрес для транзакции",
+                    "alert_time": "Учтите, что перевод средств может занять до получаса.",
+                    "btn": {
+                        "transferred": "Перенесено"
+                    },
+                    "show_log": "Показать лог"
+                },
+                "four": {
+                    "title": "Ваши средства были зачислены на ваш счет",
+                    "alert_ready": "Поздравляем, ваши средства зачислены на ваш счет. Теперь их можно обменять на яйца.",
+                    "btn": {
+                        "swop": "Обменять"
+                    }
+                },
+                "status_successful": {
+                    "title": "Транзакция прошла успешно",
+                    "alert_ok": "На ваш счет отправлены $EGGs",
+                    "alert_get_egg": "Теперь вы можете обменять свои средства на $EGGs",
+                    "sub_title_can_exchange": "Теперь вы можете обменять свои средства на $EGG",
+                    "sub_title_amount": "Количество",
+                    "alert_you_will_get_reason": "Сумма $EGG, которую вы получите. Сумма является приблизительной.",
+                    "btn": {
+                        "confirm": "Подтверждать"
+                    }
+                },
+                "status_unsuccessful": {
+                    "title": "Транзакция не удалась",
+                    "alert_error": "Произошла ошибка, попробуйте позже.",
+                    "btn": {
+                        "confirm": "Подтверждать"
+                    }
+                },
+                "exchange_was_successful": {
+                    "title": "Обмен прошел успешно",
+                    "sub_title_funds_were_successfully": "Ваши средства были успешно обменены на $EGG",
+                    "sub_title_spend": "Ты тратишь",
+                    "sub_title_date": "Дата",
+                    "sub_title_you_received": "$EGGs вы получили",
+                    "btn": {
+                        "transaction_list": "Список транзакций"
+                    },
+                    "alert_funds_were_successfully": "Ваши средства были успешно обменены на $EGGs"
+                },
+                "loading": {
+                    "title": "Ожидаем поступление перевода",
+                    "confirmation": "Ручное подтверждение"
+                }
+            }
+        }
+    },
+    "super_rare": {
+        "sold": "Продано",
+        "pokras": {
+            "banner_title": "покрас лампас",
+            "banner_subtitle_1": "современное искусство",
+            "banner_subtitle_2": "в метавселенной waves ducks",
+            "banner_description_1": "NFT-утка c редкостью 100% и подлинной художественной ценностью",
+            "banner_description_2_1": "— Единственная в своем роде",
+            "banner_description_2_2": "— Максимальная скорость фарминга $EGG",
+            "banner_description_2_3": "— Нельзя скрещивать",
+            "countdown": "До конца аукциона осталось:",
+            "duck_name": " \"Luck & Wisdom\" by Pokras",
+            "highest_bid": "Наивысшая ставка",
+            "bids": "Ставки",
+            "invite_friends": "Пригласить друзей",
+            "place_bid_button": "Сделать ставку",
+            "buyout_button": "Выкупить за 10000 waves",
+            "steps_question": "Как купить уникальную утку Покраса Лампаса?",
+            "steps_step_1": "шаг 1",
+            "steps_step_1_title": "Создайте аккаунт Waves Ducks",
+            "steps_step_1_text": "Waves Ducks - игра на блокчейне Waves. Для начала вам понадобится кошелек Waves. ",
+            "steps_step_1_details": "Подробнее",
+            "steps_step_2": "шаг 2",
+            "steps_step_2_title": "Сделать ставку",
+            "steps_step_2_text": "Вы можете сделать ставку в BTC, ETH, USDT или токенах WAVES. ",
+            "steps_step_3": "шаг 3",
+            "steps_step_3_title": "Забрать NFT",
+            "steps_step_3_text": "Победившая ставка получит утку Покраса Лампаса прямо в кошелек Waves",
+            "quote_title": "Wave Ducks have done a really great job!",
+            "quote_text": "Современная креативная экономика всё чаще объединяет разные сферы – и игровые проекты на блокчейне одни из самых перспективных и интересных для изучения и совместных коллабораций.\n\nЯ рад присоединиться к экосистеме Waves Ducks и создать свой первый игровой персонаж – утку «LUCK & WISDOM», в зашифрованном тексте которой спрятаны две противоположности – удача и мудрость. \n\nЭтот уникальный NFT принесёт своему владельцу не только возможность получать внутриигровые токены $EGG с максимальной скоростью, но и станет достойной репрезентацией каллиграфического искусства в новой цифровой эпохе.\n\nА баланс между удачей и мудростью пусть каждый определяет сам – словом и делом.",
+            "quote_author_name": "Pokras Lampas",
+            "quote_author_occupation": "CONTEMPORARY ARTIST",
+            "faq_1_title": "1. Что такое NFT?",
+            "faq_1_text": "NFT — это актив в виде уникального цифрового файла, который хранится в блокчейне",
+            "faq_2_title": "2. А это что означает?",
+            "faq_2_text": "Это означает, что цифровой файл (песня, картинка, коллекционная карточка или что-то еще) может храниться в блокчейне как единственный в своем роде коллекционный предмет. NFT нельзя подделать, скопировать или удалить",
+            "faq_3_title": "3. Что такое Waves Duck?",
+            "faq_3_text": "Waves Ducks - это play-to-earn игра с коллекционными NFT. Утки представляют собой токены (NFT) и изображают знаменитостей или героев мемов. Каждая утка имеет свой генотип, который определяет ее редкость. Чем выше редкость, тем ценнее утка и тем больше токенов EGG она принесет",
+            "faq_4_title": "4. Что такое токены $EGG?",
+            "faq_4_text": "Токены $EGG - это внутриигровая валюта, которую можно конвертировать в любую другую криптовалюту или наличные, подробности здесь",
+            "faq_5_title": "5. Что такое Waves?",
+            "faq_5_text": "Waves - это децентрализованные технологии с открытым исходным кодом для создания масштабируемых, удобных приложений, которые ориентированы на сообщество",
+            "join_society": "Присоединяйтесь к нашему сообществу",
+            "disclaimer_title": "Дисклеймер",
+            "disclaimer_text": "All exchanges, wallets and DEXs listed on this page are not official endorsements, and are provided for informational purposes only."
+        },
+        "yan": {
+            "banner_title": "Петр Ян",
+            "banner_subtitle_1": "ЧЕМПИОН UFC",
+            "banner_subtitle_2": "ВЫХОДИТ НА УТИНУЮ АРЕНУ",
+            "banner_description_1": "Молниеносные комбинации Петра Яна для молниеносной скорости фарминга EGG!",
+            "banner_description_2_1": "— Единственная в своем роде",
+            "banner_description_2_2": "— Максимальная скорость фарминга $EGG",
+            "banner_description_2_3": "— Нельзя скрещивать",
+            "countdown": "До конца аукциона осталось:",
+            "duck_name": "Петр Ян",
+            "highest_bid": "Наивысшая ставка",
+            "bids": "Ставки",
+            "invite_friends": "Пригласить друзей",
+            "place_bid_button": "Сделать ставку",
+            "buyout_button": "Выкупить за 10000 waves",
+            "steps_question": "Как купить уникального персонажа Петра Яна?",
+            "steps_step_1": "шаг 1",
+            "steps_step_1_title": "Создайте аккаунт Waves Ducks",
+            "steps_step_1_text": "Waves Ducks - игра на блокчейне Waves. Для начала вам понадобится кошелек Waves. ",
+            "steps_step_1_details": "Подробнее",
+            "steps_step_2": "шаг 2",
+            "steps_step_2_title": "Сделать ставку",
+            "steps_step_2_text": "Вы можете сделать ставку в BTC, ETH, USDT или токенах WAVES. ",
+            "steps_step_3": "шаг 3",
+            "steps_step_3_title": "Забрать NFT",
+            "steps_step_3_text": "Победившая ставка получит персонажа Петра Яна прямо в кошелек Waves",
+            "quote_title": "",
+            "quote_text": "MMA - самый быстроразвивающийся спорт в мире, что отметили для себя ряд крупных игроков в криптобизнесе, используя его в качестве маркетингового инструмента.\n\nВ канун возврата пояса UFC в Абу-Даби 30 октября мой персонаж будет продаваться на аукционе. Мой NFT для игры должен попасть в руки настоящему Бойцу и прирожденному Лидеру, который разделяет мои принципы Победителя - NO MERCY.\n\nТакже рад что команда Waves будет поддерживать меня в Абу-Даби на UFC 267 - я не подведу своих болельщиков и верну свое!",
+            "quote_author_name": "Петр Ян",
+            "quote_author_occupation": "ЧЕМПИОН UFC",
+            "faq_1_title": "1. Что такое NFT?",
+            "faq_1_text": "NFT — это актив в виде уникального цифрового файла, который хранится в блокчейне",
+            "faq_2_title": "2. А это что означает?",
+            "faq_2_text": "Это означает, что цифровой файл (песня, картинка, коллекционная карточка или что-то еще) может храниться в блокчейне как единственный в своем роде коллекционный предмет. NFT нельзя подделать, скопировать или удалить.",
+            "faq_3_title": "3. Что такое Waves Duck?",
+            "faq_3_text": "Waves Ducks — это play-to-earn игра с коллекционными NFT. Утки представляют собой токены (NFT) и изображают знаменитостей или героев мемов. Каждая утка имеет свой генотип, который определяет ее редкость. Чем выше редкость, тем ценнее утка и тем больше токенов EGG она принесет",
+            "faq_4_title": "4. Что такое токены $EGG?",
+            "faq_4_text": "Токены $EGG — это внутриигровая валюта, которую можно конвертировать в любую другую криптовалюту или наличные, подробности здесь",
+            "faq_5_title": "5. Что такое Waves?",
+            "faq_5_text": "Waves — это децентрализованные технологии с открытым исходным кодом для создания масштабируемых, удобных приложений, которые ориентированы на сообщество",
+            "join_society": "Присоединяйтесь к нашему сообществу",
+            "disclaimer_title": "Дисклеймер",
+            "disclaimer_text": "Все биржи, кошельки и DEX, перечисленные на этой странице, не являются официальными одобрениями и предоставляются только в информационных целях."
+        }
+    },
+    "ducklings": {
+        "feed": "Покормить {{ducklingName}}",
+        "create_free": "Вылупить утенка",
+        "feed_success": "Вы только что успешно накормили своего утёнка!",
+        "turn_into_duck_started": "Процесс превращения утенка в утку начался! Смотрите прогресс в инкубаторе.",
+        "create_free_description": "Утенок получит имя, когда вы его покормите"
+    },
+    "lootbox": {
+        "purchased": "Вы успешно приобрели лутбокс!",
+        "opening": "Открывается...",
+        "you_got": "Вы получили {{ v }}",
+        "open_link": "Откройте свою ферму, чтобы увидеть все коробки"
+    },
+    "artefact": {
+        "on_sale": "В продаже",
+        "is_active": "Активен",
+        "old_sc": "На старом контракте",
+        "more": "Более",
+        "closed_loot_box": "Закрытый лутбокс",
+        "use": "Использовать",
+        "go_to_breeding": "К скрещиваниям",
+        "cooldown": "Перезарядка (~{{ cooldown }}мин.)",
+        "activate": "Активировать",
+        "deactivate": "Деактивировать",
+        "fee_warning": "{{ feeAmount }}% от сделки будет брать смарт-контракт в качестве комиссии"
+    },
+    "landing_main": {
+        "global": {
+            "RARITY": "РЕДКОСТЬ",
+            "round": "round"
+        },
+        "intro": {
+            "intro__title": "Waves Ducks",
+            "intro__textBlock--first": "Тайное NFT-общество с доступом к уникальным впечатлениям",
+            "intro__textBlock--second": "Каждая утка — коллекционный предмет, источник наград и могущественный персонаж во множестве онлайн и офлайн-игр",
+            "btn": {
+                "start": "Присоединиться",
+                "watch": "Смотреть видео"
+            },
+            "button": "Войти"
+        },
+        "duck_empire": {
+            "title": "Развивайте свою утиную империю",
+            "text": "Изучайте тонкости утиной экономики, получайте, улучшайте и монетизируйте своих уток, используя многообразные стратегии",
+            "items": {
+                "farming": {
+                    "title": "Отправьте на ферму",
+                    "yellow": "до {{eggProduction}} EGG/мес.",
+                    "text": "Покупайте или разводите уток, сажайте их на насесты и наслаждайтесь стабильным доходом со своей фермы"
+                },
+                "metaverse": {
+                    "title": "Запустите в Metaverse",
+                    "yellow": "до 10.8 CF/мес.",
+                    "text": "Предоставьте другим игрокам возможность использовать свою утку в одной из игр Метавселенной и получайте долю награды за победы"
+                },
+                "breed": {
+                    "title": "Разводите и продавайте",
+                    "yellow": "до 140 EGG",
+                    "text": "Станьте экспертом по скрещиванию, получайте сильных уток и продавайте их на маркетплейсе"
+                }
+            },
+            "button": "Дать волю своему гению экономики"
+        },
+        "play_and_earn": {
+            "title": "Play and Earn",
+            "text": "Начните играть бесплатно и получайте награды в многообразных play-and-earn режимах, где главные персонажи — утки ",
+            "items": {
+                "wars": {
+                    "title": "Duck Wars",
+                    "description": "Карточные бои"
+                },
+                "metarace": {
+                    "title": "Metarace",
+                    "description": "Крипто-гонки в 3D"
+                }
+            }
+        },
+        "raise_duckling": {
+            "title": "Выращивайте утенка",
+            "text": "Тратьте заработанное в боях — подкармливайте утенка и сделайте из него полноценную взрослую утку",
+            "items": {
+                "amount": {
+                    "text": "Сумма, необходимая, чтобы вырастить утку из утенка"
+                },
+                "price": {
+                    "text": "Средняя цена genesis-утки на рынке"
+                },
+                "speed": {
+                    "title": "6 weeks",
+                    "text": "Текущий рекорд скорости по выращиванию с 0%"
+                }
+            },
+            "button": "Начать выращивать"
+        },
+        "farms": {
+            "title": "Коллективные фермы",
+            "text": "Нет времени погружаться в детали? Вкладывайте свой капитал в одну из коллективных ферм и получайте регулярные дивиденды",
+            "apy": "Годовой доход в процентах",
+            "button": "Инвестировать в коллективную ферму"
+        },
+        "metaverse": {
+            "title": {
+                "r1": "Откройте",
+                "r2": "Метавселенную"
+            },
+            "desc": "Waves Ducks создает взаимосвязанный социальный мир со своей собственной экономикой и внутриигровыми преимуществами. Разрабатывайте и создавайте коллективные игры для всех"
+        },
+        "economy": {
+            "title": "Экономика, принадлежащая игрокам",
+            "marketplace": "WD Marketplace",
+            "open-sea": "Opensea.io",
+            "desc": "Утки и предметы в Waves Ducks являются невзаимозаменяемыми токенами, или NFT. Благодаря этой технологии, вы действительно владеете вашими цифровыми активами. Как игрок, вы можете свободно покупать и продавать их на рынке"
+        },
+        "in_game": {
+            "title": "Ключевые цифры",
+            "c1": "Самая дорогая\nутка",
+            "c2": "Ежемесячный объем\nпродаж",
+            "c3": "Курс EGG\nк USD",
+            "c4": "Всего инвесторов\nв коллективные фермы",
+            "c5": "PVP боев\nв месяц",
+            "c6": "Всего игроков"
+        },
+        "community": {
+            "title": "Сообщество",
+            "text": "Игроки, лидеры сообществ, стримеры, гильдии и многие другие, могут награждаться за вклад в успех Waves Ducks. Прояви свою преданность, будь активным, чтобы зарабатывать больше $EGG",
+            "learn": "Участвовать в раундах",
+            "cards": {
+                "mantles": {
+                    "name": "Герои меча и мантий",
+                    "link": "https://t.me/wavesducksrounds/284"
+                },
+                "duckskuid": {
+                    "name": "Турнир Duckskuid",
+                    "link": "https://t.me/wavesducksrounds/282"
+                },
+                "creation": {
+                    "name": "Коллективная ферма: Продвижение через созидание",
+                    "link": "https://t.me/wavesducksrounds/214"
+                },
+                "galore": {
+                    "name": "Коллективная ферма: раздачи подарков\n",
+                    "link": "https://t.me/wavesducksrounds/155"
+                },
+                "moon": {
+                    "name": "Утки на Луну\n",
+                    "link": "https://t.me/wavesducksrounds/118"
+                },
+                "perch": {
+                    "name": "Окунь Раунд\n",
+                    "link": "https://t.me/wavesducksrounds/70"
+                },
+                "quacklympic": {
+                    "name": "Кряклимпик\nИгры",
+                    "link": "https://t.me/wavesducksrounds/87"
+                },
+                "crack": {
+                    "name": "Кряк Крэк\n",
+                    "link": "https://t.me/wavesducksrounds/27"
+                }
+            }
+        },
+        "updates": {
+            "title": "Последние новости"
+        },
+        "socials": {
+            "tel_chat": {
+                "title": "Чат в Telegram",
+                "desc": "Прямая линия связи с разработчиками"
+            },
+            "tel_channel": {
+                "title": "Канал в Telegram",
+                "desc": "Подробности раундов"
+            },
+            "medium": {
+                "title": "Medium",
+                "desc": "Последние новости"
+            },
+            "twitter": {
+                "title": "Twitter",
+                "desc": "Анонсы"
+            },
+            "guide": "Гайд",
+            "powered": "Powered by Waves Technology",
+            "privacy_policy": "Privacy policy",
+            "terms_of_use": "Terms of use"
+        }
+    },
+    "duckling_page": {
+        "notification": "Do not forget to feed your duckling on a daily basis!",
+        "laps_ago": "laps ago",
+        "feed": "Feed",
+        "infant": "Infant",
+        "baby": "Baby",
+        "kid": "Kid",
+        "teen": "Teen",
+        "adult": "Adult",
+        "probability_title": "Genesis Duck Probability",
+        "fight": "Go Fight!",
+        "buy_feed": "Накормить",
+        "pay_in": "Pay in",
+        "amount": "Amount",
+        "grow_up": "Grow up",
+        "grow_up_to": "Grow up to",
+        "turn_into_duck": "Turn duckling into a Duck",
+        "turn_into_duck_text": "The duckling will be turned in one of genesis ducks. Process will take about 2 minutes. Fee is 0.005 WAVES.",
+        "blocks": {
+            "free_duckling": {
+                "title": "Free Duckling",
+                "text": "Free duckling which can be used in duck wars and will become NFT after first feed"
+            },
+            "feeding_rules": {
+                "title": "Feeding Rules",
+                "steps": {
+                    "0": "You need to feed your duckling to raise them into an adult genesis duck.",
+                    "1": "You can buy feed with EGGs up to a certain limit.",
+                    "2": "The available feed is limited by the EGG or Share Tokens amount equivalent to what’s been earned by fighting in the last 48 hours.",
+                    "3": "After you start raising your duckling, you will need to feed it every 48 hours. Otherwise, it will be losing 0.1% of growth every 24 hours."
+                },
+                "guide": "Full Guide"
+            },
+            "current_level": {
+                "title": "Current level"
+            },
+            "feed_limit": {
+                "title": "Feed Limit",
+                "action": "Increase"
+            }
+        },
+        "errors": {
+            "should_be_positive": "Invalid amount of EGG, it should be positive",
+            "max": "Invalid amount of EGG, to feed for more than {{maxToFeed}} please earn in the Play To earn section",
+            "no_eggs": "You don't have enough EGG to feed, your current balance is {{eggBalance}}",
+            "invalid_number": "Invalid number, do not feed your duckling more than for 100%, it's very unhealthy"
+        },
+        "feed_modal": {
+            "never_feed": "Was never fed and not growing",
+            "fed_last_time": "Fed last time",
+            "text": "A duckling which was fed once should be fed every 4 laps, otherwise it will lose 1% every 4 laps.",
+            "remember": "Remember!",
+            "your_earned_p1": "The number of your earned in",
+            "your_earned_p2": "",
+            "play_to_earn_link_text": "Play To Earn",
+            "egg_balance": "Your EGG balance:",
+            "max_to_feed": "Max EGG to feed:",
+            "current_lvl": "Current level:",
+            "new_lvl": "New level:"
+        }
+    },
+    "guide_page": {
+        "accordion": {
+            "ducks": {
+                "title": "1. Ducks",
+                "text": "Ducks are unique NFTs and the main characters of the Waves Ducks Metaverse. They are collectibles and a source of rewards. Each duck has a set of genes determining their rarity, farming power, and abilities within the Metaverse’s worlds.",
+                "buttons": {
+                    "hatch": "Hatch a duck",
+                    "buy": "Buy a duck"
+                },
+                "links": {
+                    "about_ducks": {
+                        "title": "Everything about ducks",
+                        "link": "https://wavesducks.notion.site/d9ff0fcd48f64a1fbe174c71344f8c44"
+                    },
+                    "get_strong_duck": {
+                        "title": "How to get a strong duck",
+                        "link": "https://wavesducks.notion.site/b58a11d32a714768bd4f97bbcdd63fa7"
+                    }
+                }
+            },
+            "tokens": {
+                "title": "2. Tokens",
+                "text": "Waves Ducks is a world with its own economy. We have several types of tokens here.",
+                "links": {
+                    "get_or_exchange_tokens": {
+                        "title": "How to get or exchange tokens",
+                        "link": "https://wavesducks.notion.site/5a9248754f904a11bd9f25afdd54c00"
+                    },
+                    "eggnomics": {
+                        "title": "EGGnomics",
+                        "link": "https://vk.com/@wavesprotocol-buduschee-tokena-egg"
+                    }
+                }
+            },
+            "monetization": {
+                "title": "3. Monetization Strategies",
+                "text": "Once you get yourself a strong duck, you will have several monetization strategies.",
+                "links": {
+                    "produce_eggs": {
+                        "title": "Farming: how to produce EGGs",
+                        "link": "https://wavesducks.notion.site/5ec56d2774224e10a5387b12d03d082a"
+                    },
+                    "sell_duck": {
+                        "title": "Marketpalce: how to sell a duck",
+                        "link": "https://wavesducks.notion.site/EGG-2d7bf4b1e806436ab0b7576004ffe156"
+                    },
+                    "open_sea": {
+                        "title": "OpenSea: How to transfer duck",
+                        "link": "https://wavesducks.notion.site/OpenSea-1ea2dbddcfda4bf698cad346e8136f5b"
+                    },
+                    "duck_wars": {
+                        "title": "Duck Wars: How to send your duck into battles",
+                        "link": "https://wavesducks.notion.site/Duck-Wars-28aaf65be3b24ff09e78ce3a72a1dd30"
+                    },
+                    "meta_race": {
+                        "title": "MetaRace: How to send your duck to 3D races",
+                        "link": "https://wavesducks.notion.site/MetaRace-a6646da6d85e491e85f2ead0da37f4d7"
+                    }
+                }
+            },
+            "ducklings": {
+                "title": "4. Ducklings",
+                "text": "A duckling lets you raise a valuable NFT duck with less EGG than through direct purchase. You will also need the duckling to participate in some games. You get it for free, but once started, the duckling needs to be fed every 48 hours. You can buy feed only for tokens that you earned while playing.",
+                "buttons": {
+                    "hatch": "Hatch a Duckling"
+                },
+                "links": {
+                    "grow_duck": {
+                        "title": "How to grow a duck from a chick",
+                        "link": "https://wavesducks.notion.site/ae7ae75fac5446aeaa6ce39a0ee31f46"
+                    }
+                }
+            },
+            "playAndEarn": {
+                "title": "5. Play and earn",
+                "text": "Waves Ducks Metaverse is a sprawling network of virtual worlds based on a unique NFT collection of funky Duck images. Acquire, develop and monetize your duck characters in different ways or get started absolutely free to receive real rewards in multiple play-to-earn modes.",
+                "links": {
+                    "duck_paper": {
+                        "title": "Duck Paper 2.0",
+                        "link": "https://medium.com/wavesprotocol/metaverse-duckpaper-f3e7fc9992b2"
+                    },
+                    "how_to_play_duck_wars": {
+                        "title": "How to play Duck Wars",
+                        "link": "https://wavesducks.notion.site/Duck-Wars-28aaf65be3b24ff09e78ce3a72a1dd30"
+                    },
+                    "how_to_play_duckcraft": {
+                        "title": "How to play Duckcraft",
+                        "link": "https://wavesducks.notion.site/Duckcraft-How-to-play-b1bc63f1b4334ec39db327ff76c99eca"
+                    },
+                    "how_to_play_metarace": {
+                        "title": "How to play Metarace",
+                        "link": "https://auspicious-spring-c6a.notion.site/Metarace-is-launched-Genesis-Tournament-e8f67771f0544363a77917c56d5879df"
+                    }
+                }
+            },
+            "collective_farms": {
+                "title": "6. Collective Farms",
+                "text": "An additional strategy for those who do not want to dive deeply into the mechanics of the game. Invest in one of the collective farms and receive dividends.",
+                "buttons": {
+                    "invest": "Invest in Collective Farm"
+                },
+                "links": {
+                    "invest": {
+                        "title": "How to invest",
+                        "link": "https://wavesducks.notion.site/e525e39ef9e3445d959a7a6149c5a778"
+                    }
+                }
+            }
+        },
+        "content": {
+            "metaverse": {
+                "main_token": {
+                    "title": "EGG / Main token",
+                    "text": "You need it to hatch or buy ducks, items, or invest in collective farms. Purchasable with a bank card or crypto, EGG can also be acquired as rewards in Metaverse or during marketing rounds."
+                },
+                "transaction_token": {
+                    "title": "WAVES / Transaction token",
+                    "text": "Transaction fees can be paid either in WAVES or EGG. You can select the fee asset before signing a transaction."
+                },
+                "share_token": {
+                    "title": "Collective farm share tokens",
+                    "text": "Special kind of tokens that entitles you to regular payouts in EGG. You get them as a reward for winning in Duck Wars or when investing directly in one of the collective farms."
+                },
+                "game_token": {
+                    "title": "Third-party game tokens",
+                    "text": "Custom tokens introduced by the game mode developers within the Metaverse. One of such tokens is RACE, specifically designed to award the winners in MetaRace."
+                }
+            },
+            "monetization": {
+                "farming": {
+                    "title": "Farming",
+                    "value": "up to {{price}} EGG/mo",
+                    "text": "Place the duck on a perch and get EGGs. The cost of the perch is 1 EGG. The farming power depends on rarity."
+                },
+                "metaverse": {
+                    "title": "Metaverse",
+                    "value": "up to {{price}} CF/mo",
+                    "text": "Rent out or play with your duck as the main character in one of the Metaverse’s games and get rewards."
+                },
+                "trade": {
+                    "title": "Trade",
+                    "value": "up to 140 EGG",
+                    "text": "The price and demand for a duck depend on its genes, rarity, breeding ability, and unlocked achievements."
+                }
+            },
+            "collective_farms": {
+                "table": {
+                    "apy": "APY",
+                    "reward": "Reward",
+                    "farm": "Farm"
+                },
+                "info": "Farm APY can change trough time in both direction. Some farms can have longterm strategy that possibly affect they current numbers."
+            }
+        }
+    },
+    "spencer": {
+        "game": "Waves Ducks is a game on the Waves blockchain. So, you need a Waves wallet to get started. ",
+        "create_account": "Create Waves Ducks account",
+        "details": "Details here",
+        "tokens": "You could place a bid in BTC, ETH, USDT or WAVES tokens. ",
+        "bid": "Place a bid",
+        "claim_nft": "Claim NFT",
+        "wallet": "The winning bid will receive the {{name}} Duck directly in their Waves wallet ",
+        "step_1": "Step 1",
+        "step_2": "Step 2",
+        "step_3": "Step 3"
+    },
+    "buy_egg": {
+        "balance": "Баланс: ",
+        "buy_variants": {
+            "buy_with_crypto": "Купить за криптовалюту",
+            "buy_with_bank_card": "Купить банковской картой",
+            "exchanges": "Купить на бирже"
+        },
+        "deposits_in_process": {
+            "title": "Депозиты в обработке",
+            "status": {
+                "expect_not_for_long": "Ожидаем ваш перевод в {{time}}",
+                "expect_for_a_long_time": "Ожидаем завершения вашего перевода",
+                "received": "Мы получили криптовалюту"
+            }
+        },
+        "steps": {
+            "set_exchange_data": {
+                "not_enough_crypto": "В вашем кошельке недостаточно {{cryptoType}}. Чтобы продолжить, пополните <grayWhite>ваш кошелек Waves</grayWhite> <yellow>на {{missingAmount}} {{cryptoType}} или более</yellow>",
+                "no_crypto": "В вашем кошельке нет {{cryptoType}}. Чтобы продолжить, пополните <grayWhite>ваш кошелек Waves</grayWhite> <yellow>на 0.034 BTC или более</yellow>",
+                "labels": {
+                    "buy": "Купить",
+                    "for": "За"
+                },
+                "buttons": {
+                    "deposit": "Пополнить кошелек",
+                    "convert": "Конвертировать"
+                }
+            },
+            "transfer": {
+                "title": "Пополнить счет {{cryptoType}}",
+                "text": "Пополните <grayWhite>ваш кошелек Waves</grayWhite> <yellow>на {{missingAmount}} {{cryptoType}} или более</yellow>, <turquoise>используя {{network}} Network{{correction}}</turquoise> на следующий адрес платёжного шлюза →",
+                "items": {
+                    "0": "<green>{{min}} {{cryptoType}} — минимальный</green> размер депозита",
+                    "1": "<yellow>Курсы</yellow> на рынке <yellow>динамичны</yellow> и по статистике, могут меняться в пределах <yellow>~1%</yellow> во время трансферных операций. Поэтому мы рекомендуем <yellow>переводить чуть больше</yellow> для уверенности, что сумма {{cryptoType}} покроет обновившиеся котировки",
+                    "2": "Отправляйте только {{cryptoType}} через этот платёжный шлюз. Отправка любой другой валюты на этот адрес <red>может повлечь за собой потерю<red> средств",
+                    "3": "Пожалуйста, помните, что трансфер <yellow>может занимать до 30 минут</yellow>"
+                },
+                "button": "Я сделал перевод"
+            },
+            "expectation": {
+                "title": "Депозит в обработке",
+                "expect_not_for_long": "Ожидаем ваш перевод в течение ",
+                "expect_for_a_long_time": "Ожидаем завершения вашего перевода",
+                "text": {
+                    "0": "Если вы сделали перевод <grayWhite>более часа назад</grayWhite> и этот экран сообщает о том, что он до сих пор не завершен,",
+                    "1": "Если вы не совершали перевод и хотите прервать процесс пополнения, нажмите кнопку ниже.",
+                    "for_only_small_screens": {
+                        "0": "Вы можете отслеживать статус транзакции на странице ",
+                        "1": "."
+                    }
+                },
+                "links": {
+                    "contact": {
+                        "title": "свяжитесь с нашей службой поддержки"
+                    },
+                    "page": {
+                        "title": "Депозиты в обработке"
+                    }
+                },
+                "button": "Деактивировать этот депозит"
+            },
+            "received": {
+                "title": "Мы получили <green>{{receivedAmount}} {{cryptoType}}</green>",
+                "buttons": {
+                    "buy": "Купить за {{cryptoType}}",
+                    "finish": "Завершить депозит"
+                }
+            },
+            "success": {
+                "title": "Успех! <green>{{eggsCount}} EGG</green> уже в вашем кошельке Waves.",
+                "button": "Вернуться на страницу "
+            }
+        },
+        "modal": {
+            "title": "Купить",
+            "buy_variants": {
+                "crypto": "за криптовалюту",
+                "bank_card": "банковской картой",
+                "exchanges": "на бирже"
+            }
+        }
+    }
+}

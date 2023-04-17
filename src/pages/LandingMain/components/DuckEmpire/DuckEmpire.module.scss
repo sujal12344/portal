@@ -1,0 +1,61 @@
+@import 'src/styles/colors';
+@import 'src/styles/mixins';
+@import 'src/styles/app/common/variables';
+
+.text {
+    max-width: 500px;
+    align-self: center;
+}
+
+.itemsList {
+    display: flex;
+    align-self: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 80px;
+    margin: 80px 0 60px 0;
+    opacity: 0;
+    transform: translateY(-100px);
+    transition-property: opacity, transform;
+    transition-duration: 1s;
+
+    @include media_768() {
+        gap: 40px;
+        margin: 50px 0 40px 0;
+    }
+
+    &.showItemsList {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 290px;
+    text-align: center;
+}
+
+.img {
+    height: 216px;
+    margin-bottom: 30px;
+}
+
+.yellow {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--color-yellow);
+}
+
+.itemText {
+    margin-top: 10px;
+}
+
+.button {
+    width: fit-content;
+    align-self: center;
+    padding: 0 30px;
+    font-size: $l-font-size;
+}

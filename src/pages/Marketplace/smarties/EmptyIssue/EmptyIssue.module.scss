@@ -1,0 +1,21 @@
+@import 'src/styles/mixins';
+
+.emptyIssue {
+    max-width: 400px;
+    padding-top: 90px;
+
+    @include media_768() {
+        padding-top: 25px;
+    }
+}
+
+.text {
+    text-align: center;
+    line-height: 40px;
+    margin-bottom: 40px;
+
+    @include media_768() {
+        font-size: $l-font-size;
+        line-height: 32px;
+    }
+}

@@ -1,0 +1,17 @@
+.content {
+    max-width: 320px;
+    min-width: 320px;
+}
+
+.title {
+    text-align: center;
+}
+
+.name {
+    text-align: center;
+}
+
+.button {
+    margin-top: 20px;
+    width: 100%;
+}

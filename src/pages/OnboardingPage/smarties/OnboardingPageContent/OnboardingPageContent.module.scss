@@ -1,0 +1,101 @@
+@import '/src/styles/mixins';
+
+.overlay {
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+    padding: 0;
+    height: 100vh;
+
+    @include media_768() {
+        height: calc(100 * var(--dvh));
+    }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.right {
+    display: flex;
+}
+
+.button {
+    @include f-center();
+    display: inline-flex;
+    height: 40px;
+    padding: 12px;
+    border-radius: 50px;
+    background-color: $color-dark-gray;
+    font-size: $s-font-size;
+    color: $color-white;
+    line-height: 0;
+    transition: background-color 0.2s;
+
+    &:hover,
+    &:focus {
+        background-color: rgba($color-white, 0.2);
+    }
+
+    & + & {
+        margin-left: 10px;
+    }
+}
+
+.link {
+    padding: 10px 20px;
+
+    &:hover {
+        color: $color-white;
+        text-decoration: none;
+    }
+}
+
+.content {
+    flex: 1;
+    color: $color-white;
+
+    @include media_768() {
+        height: calc(100 * var(--dvh) - 80px);
+        flex: none;
+    }
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+
+    &.isHidden {
+        opacity: 0;
+        visibility: hidden;
+        padding: 0;
+    }
+
+    @include media_768() {
+        display: none;
+    }
+}
+
+.control {
+    @include square(60);
+    @include f-center();
+}
+
+.next {
+    transform: rotate(180deg);
+}
+
+.slider {
+    height: 100%;
+
+    @include media_768() {
+        height: calc(100 * var(--dvh) - 80px);
+    }
+}
+
+.slide {
+    background-color: $color-dark;
+}

@@ -1,0 +1,17 @@
+@import '/src/styles/mixins';
+
+.container {
+    min-height: 100vh;
+}
+
+.blue {
+    background: linear-gradient(to bottom, #141414, #6459df 320px);
+}
+
+.green {
+    background: linear-gradient(to bottom, #141414, #34514d 320px);
+}
+
+.black {
+    background: linear-gradient(to bottom, #141414, #272643 320px);
+}

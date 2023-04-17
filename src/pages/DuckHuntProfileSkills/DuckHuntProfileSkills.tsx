@@ -1,0 +1,76 @@
+import React from 'react';
+
+import Title from '$/components/common/Title';
+import Icon from '$/components/common/Icon';
+import Button from '$/components/common/Button';
+import arrowLeftIcon from '$/assets/sprite/full-arrow-left.svg';
+import Overlay from '$/components/Overlay';
+import history from '$/services/history';
+import { ROUTES } from '$/constants';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useLevelInfo from '$/hooks/hunt/useLevelInfo';
+import useSkillResetPrice from '$/hooks/hunt/useSkillResetPrice';
+import useUserSkills from '$/hooks/hunt/useUserSkills';
+import { getPrice } from '$/utils/ducks';
+
+import ResetIcon from './components/ResetIcon';
+import SkillTree from './smarties/SkillTree/SkillTree';
+import st from './DuckHuntProfileSkills.module.scss';
+
+const DuckHuntProfileSkills: React.FC = () => {
+    const levelInfo = useLevelInfo();
+    const { data: skills } = useUserSkills();
+    const { data: price = 0 } = useSkillResetPrice({
+        currentLevel: levelInfo.currentLevel,
+        resetTimes: levelInfo.resetTimes,
+    });
+
+    const handleClose = useEffectiveCallback(() => {
+        const hasHistory = history.length > 1;
+
+        if (hasHistory) {
+            history.goBack();
+        } else {
+            history.replace(ROUTES.HUNT_PROFILE);
+        }
+    });
+
+    const handleResetSkills = useEffectiveCallback(() => {
+        levelInfo.resetSkills(price);
+    });
+
+    return (
+        <Overlay isShown onClose={() => ({})} className={st.overlay}>
+            <div className={st.skillTreeOverlay}>
+                <div className={st.header}>
+                    <button className={st.back} type="button" onClick={handleClose}>
+                        <Icon item={arrowLeftIcon} />
+                    </button>
+                    <Title>Skill Tree</Title>
+                    <div className={st.points}>
+                        <div className={st.pointsCount}>{levelInfo?.upgradePoints}</div>
+                        <div className={st.upgradePoints}>upgrade points</div>
+                    </div>
+                </div>
+
+                <SkillTree />
+
+                {Boolean(skills?.skills.length) && (
+                    <Button
+                        className={st.resetButton}
+                        fluid
+                        size="medium"
+                        color="yellowReverse"
+                        disabled={levelInfo.isResetSkillsLoading}
+                        onClick={handleResetSkills}
+                    >
+                        <ResetIcon />
+                        Reset skills {price ? `(${getPrice(price, true, 2)})` : ''}
+                    </Button>
+                )}
+            </div>
+        </Overlay>
+    );
+};
+
+export default DuckHuntProfileSkills;

@@ -1,0 +1,26 @@
+@import 'src/styles/app/common/variables';
+@import 'src/styles/colors';
+
+.headerNotAuthorized {
+    position: absolute;
+    z-index: 9999999999999;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #353b47;
+    height: $header-height;
+    padding-left: 66px;
+
+    @media (max-height: 700px) {
+        display: none;
+    }
+}
+
+.link {
+    color: $color-muted;
+    padding-top: 10px;
+}
+
+.logo {
+    margin-right: 20px;
+}

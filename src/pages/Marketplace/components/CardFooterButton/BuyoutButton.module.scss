@@ -1,0 +1,35 @@
+@import 'src/styles/mixins';
+
+.content {
+    display: block;
+    width: 100%;
+    padding: 20px 0;
+}
+
+.topText {
+    font-size: $s-font-size;
+    display: block;
+    opacity: 0.4;
+    line-height: 17px;
+    margin-bottom: 5px;
+}
+
+.title {
+    display: block;
+    line-height: 26px;
+}
+
+.bottomText {
+    display: block;
+    font-size: 11px;
+    opacity: 0.5;
+    line-height: 14px;
+}
+
+.leftText {
+    text-align: left;
+}
+
+.centerText {
+    text-align: center;
+}

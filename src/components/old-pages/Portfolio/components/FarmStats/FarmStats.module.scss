@@ -1,0 +1,12 @@
+@import 'src/styles/mixins';
+
+.statsBar {
+    justify-content: space-between;
+    padding: 22px 0 28px;
+}
+
+.icon {
+    & + & {
+        margin-left: 40px;
+    }
+}

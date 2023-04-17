@@ -1,0 +1,11 @@
+@import 'src/styles/mixins';
+
+.icon {
+    flex: none;
+    max-width: none;
+    height: 32px;
+
+    @media (max-width: 990px) {
+        height: 24px;
+    }
+}

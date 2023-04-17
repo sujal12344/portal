@@ -1,0 +1,31 @@
+@import 'src/styles/mixins';
+
+.container {
+    @include media_1024() {
+        overflow: hidden;
+    }
+}
+
+.scroller {
+    -webkit-overflow-scrolling: touch;
+
+    @include media_1024() {
+        overflow-x: scroll;
+        overflow-y: hidden;
+        padding-bottom: 30px;
+        margin-bottom: -30px;
+    }
+}
+
+.content {
+    padding: 0 $desktop-padding;
+
+    @include media_1024() {
+        display: inline-flex;
+        min-width: 100%;
+    }
+
+    @include media_768() {
+        padding: 0 $mobile-padding;
+    }
+}

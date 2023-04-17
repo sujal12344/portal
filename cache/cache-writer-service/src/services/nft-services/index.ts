@@ -1,0 +1,9 @@
+export { default as burnNft } from './burnNft';
+export { default as createNewNft } from './createNewNft';
+export { default as lockNft } from './lockNft';
+export { default as removeNft } from './removeNft';
+export { default as getDucksParents } from './getDucksParents';
+export { default as setDucksParentingRelations } from './setDucksParentingRelations';
+export { default as setDucklingsParentingRelations } from './setDucklingsParentingRelations';
+export { default as unlockNft } from './unlockNft';
+export { default as setupLocks } from './setupLocks';

@@ -1,0 +1,35 @@
+@import '../../../../styles/mixins';
+@import '../../../../styles/colors';
+
+.section {
+    padding: 40px 20px;
+    border-top: 1px solid transparentize($color-white, 0.2);
+}
+
+.message {
+    @include radius();
+    padding: 48px 0;
+    width: 320px;
+    margin: 0 auto 30px;
+    border: solid transparentize($color-white, 0.5);
+    border-width: 20px 20px 48px;
+    border-image-source: url('assets/border.svg');
+    border-image-slice: 20 20 48;
+    border-image-repeat: repeat;
+}
+
+.title {
+    font-family: 'Druk Wide Cy', sans-serif;
+    font-size: 24px;
+    line-height: 28px;
+    margin-bottom: 20px;
+}
+
+.text {
+    font-size: 18px;
+    line-height: 24px;
+}
+
+.pink {
+    color: #e9baff;
+}

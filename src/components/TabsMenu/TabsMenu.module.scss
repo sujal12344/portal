@@ -1,0 +1,36 @@
+@import 'src/styles/mixins';
+
+$btn-height: 28px;
+
+.container {
+    @include media_768() {
+        width: 100%;
+    }
+}
+
+.tabs {
+    display: flex;
+}
+
+.btn {
+    @include radius($btn-height / 2);
+    @include hover-color(transparentize($color-white, 0.7), $color-white);
+    transition: color 0.2s linear, background-color 0.2s linear;
+    will-change: color, background-color;
+    height: $btn-height;
+    padding: 0 10px;
+
+    &:hover {
+        text-decoration: none;
+    }
+
+    &.active {
+        background-color: var(--color-yellow);
+        color: var(--color-dark);
+        cursor: default;
+    }
+
+    & + & {
+        margin-left: 5px;
+    }
+}

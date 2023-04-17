@@ -1,0 +1,13 @@
+@import 'src/styles/mixins';
+
+.farming {
+    text-align: center;
+}
+
+.title {
+    font-size: $s-font-size;
+    line-height: 17px;
+    opacity: 0.4;
+    display: block;
+    margin-bottom: 5px;
+}

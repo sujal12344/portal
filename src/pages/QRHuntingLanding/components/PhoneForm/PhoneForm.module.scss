@@ -1,0 +1,52 @@
+@import 'src/styles/colors';
+@import 'src/styles/mixins';
+@import 'src/styles/app/common/variables';
+
+.container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: $color-dark;
+    z-index: 10;
+}
+
+.text {
+    width: 250px;
+    margin: 10px auto 40px;
+    font-size: $m-font-size;
+    line-height: 26px;
+}
+
+.errorText {
+    width: 250px;
+    margin: 10px auto;
+    font-size: $s-font-size;
+    line-height: 13px;
+    color: $color-red;
+}
+
+.input {
+    @include radius(12);
+    width: 320px;
+    margin: 0 auto 40px;
+    padding: 15px 20px;
+    background: #c4c4c4;
+    font-size: 26px;
+    border: 0;
+    line-height: 1;
+}
+
+.button {
+    width: 320px;
+    margin: 0 auto;
+}
+
+.close {
+    @include square(20);
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 0;
+}

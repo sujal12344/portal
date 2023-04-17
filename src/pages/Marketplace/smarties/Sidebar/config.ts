@@ -1,0 +1,60 @@
+import { DUCK_GENERATION_NAMES, genesisDucks } from '$shared/constants';
+import { ARTEFACT_TYPE } from '$shared/enums';
+
+export const COLORS_ITEMS = [
+    {
+        name: 'Y',
+        title: 'marketplace.background_colors.yellow',
+    },
+    {
+        name: 'B',
+        title: 'marketplace.background_colors.blue',
+    },
+    {
+        name: 'R',
+        title: 'marketplace.background_colors.red',
+    },
+    {
+        name: 'G',
+        title: 'marketplace.background_colors.green',
+    },
+    {
+        name: 'U',
+        title: 'marketplace.background_colors.universal',
+    },
+];
+
+export const GENERATIONS_ITEMS = Object.entries(DUCK_GENERATION_NAMES)
+    .sort()
+    .map(([name, { name: title }]) => ({ name, title }));
+
+export const BREEDING_ITEMS = [
+    {
+        name: 'canBreed',
+        title: 'marketplace.can_breed',
+    },
+    {
+        name: 'sterile',
+        title: 'marketplace.sterile',
+    },
+];
+
+export const GENES_ITEMS = Object.entries(genesisDucks).map(([name, { languageTag: title }]) => ({ name, title }));
+
+export const ACHIEVEMENTS_ITEMS = [
+    {
+        name: 'yes',
+        title: 'marketplace.has_achievements.yes',
+    },
+    {
+        name: 'no',
+        title: 'marketplace.has_achievements.no',
+    },
+];
+
+export const ARTEFACT_ITEMS = Object.values(ARTEFACT_TYPE)
+    .sort()
+    .map((name) => ({
+        name,
+        title: `artefacts.types.${name.replace('-', '_').toLowerCase()}.title`,
+    }));

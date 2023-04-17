@@ -1,0 +1,223 @@
+name: Checks
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - master
+      - release/*
+
+jobs:
+  check-changes:
+    name: Changes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: Check if frontend files have changes
+        uses: marceloprado/has-changed-path@v1
+        id: frontend-has-changes
+        with:
+          paths: src shared
+
+      - name: Check if backend files have changes
+        uses: marceloprado/has-changed-path@v1
+        id: backend-has-changes
+        with:
+          paths: backend shared
+
+      - name: Check if cache reader files have changes
+        uses: marceloprado/has-changed-path@v1
+        id: cache-reader-has-changes
+        with:
+          paths: cache/cache-common cache/cache-reader-service
+
+      - name: Check if cache writer files have changes
+        uses: marceloprado/has-changed-path@v1
+        id: cache-writer-has-changes
+        with:
+          paths: cache/cache-common cache/cache-writer-service
+
+    outputs:
+      frontend-has-changes: ${{ steps.frontend-has-changes.outputs.changed }}
+      backend-has-changes: ${{ steps.backend-has-changes.outputs.changed }}
+      cache-reader-has-changes: ${{ steps.cache-reader-has-changes.outputs.changed }}
+      cache-writer-has-changes: ${{ steps.cache-writer-has-changes.outputs.changed }}
+
+  frontend-lint:
+    name: Frontend eslint
+    runs-on: ubuntu-latest
+    needs: [check-changes]
+    if: needs.check-changes.outputs.frontend-has-changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 1
+
+      - name: Install nodejs
+        uses: actions/setup-node@v2
+        with:
+          node-version: '14'
+
+      - name: Install yarn, if not exists
+        run: if ! command -v yarn; then npm -g install yarn; fi
+
+      - name: Install modules
+        run: yarn
+
+      - name: Run eslint
+        run: cd ./src && npx eslint . --color --quiet
+
+  frontend-typescript:
+    name: Frontend typescript
+    runs-on: ubuntu-latest
+    needs: [check-changes]
+    if: needs.check-changes.outputs.frontend-has-changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 1
+
+      - name: Install nodejs
+        uses: actions/setup-node@v2
+        with:
+          node-version: '14'
+
+      - name: Install yarn, if not exists
+        run: if ! command -v yarn; then npm -g install yarn; fi
+
+      - name: Install modules
+        run: yarn
+
+      - name: Run typescript
+        run: npx tsc -p ./tsconfig.json --noEmit
+
+  backend-lint:
+    name: Backend eslint
+    runs-on: ubuntu-latest
+    needs: [check-changes]
+    if: needs.check-changes.outputs.backend-has-changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 1
+
+      - name: Install nodejs
+        uses: actions/setup-node@v2
+        with:
+          node-version: '16'
+
+      - name: Install yarn, if not exists
+        run: if ! command -v yarn; then npm -g install yarn; fi
+
+      - name: Install modules
+        run: cd ./backend && yarn
+
+      - name: Run eslint
+        run: cd ./backend && npx eslint . --color --quiet
+
+  backend-integration-test:
+    name: Backend integration test
+    runs-on: ubuntu-latest
+    needs: [check-changes]
+    if: needs.check-changes.outputs.backend-has-changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 1
+
+      - name: Install nodejs
+        uses: actions/setup-node@v2
+        with:
+          node-version: '16'
+
+      - name: Install yarn, if not exists
+        run: if ! command -v yarn; then npm -g install yarn; fi
+
+      - name: Install modules
+        run: cd ./backend && yarn
+
+      - name: Run test
+        run: cd ./backend && npm run test:mongodb
+
+  backend-typescript:
+    name: Backend typescript
+    runs-on: ubuntu-latest
+    needs: [check-changes]
+    if: needs.check-changes.outputs.backend-has-changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 1
+
+      - name: Install nodejs
+        uses: actions/setup-node@v2
+        with:
+          node-version: '16'
+
+      - name: Install yarn, if not exists
+        run: if ! command -v yarn; then npm -g install yarn; fi
+
+      - name: Install modules
+        run: cd ./backend && yarn
+
+      - name: Run typescript
+        run: cd ./backend && npx tsc -p ./tsconfig.json --noEmit
+
+#  cache-reader-typescript:
+#    name: Cache reader typescript
+#    runs-on: ubuntu-latest
+#    needs: [check-changes]
+#    if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
+#    steps:
+#      - name: Checkout
+#        uses: actions/checkout@v3
+#        with:
+#          fetch-depth: 1
+#
+#      - name: Install nodejs
+#        uses: actions/setup-node@v2
+#        with:
+#          node-version: '14'
+#
+#      - name: Install yarn, if not exists
+#        run: if ! command -v yarn; then npm -g install yarn; fi
+#
+#      - name: Install modules
+#        run: cd ./cache/cache-reader-service && yarn
+#
+#      - name: Run typescript
+#        run: cd ./cache/cache-reader-service && npx tsc -p ./tsconfig.json --noEmit
+#
+#  cache-writer-typescript:
+#    name: Cache writer typescript
+#    runs-on: ubuntu-latest
+#    needs: [check-changes]
+#    if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
+#    steps:
+#      - name: Checkout
+#        uses: actions/checkout@v3
+#        with:
+#          fetch-depth: 1
+#
+#      - name: Install nodejs
+#        uses: actions/setup-node@v2
+#        with:
+#          node-version: '14'
+#
+#      - name: Install yarn, if not exists
+#        run: if ! command -v yarn; then npm -g install yarn; fi
+#
+#      - name: Install modules
+#        run: cd ./cache/cache-writer-service && yarn
+#
+#      - name: Run typescript
+#        run: cd ./cache/cache-writer-service && npx tsc -p ./tsconfig.json --noEmit

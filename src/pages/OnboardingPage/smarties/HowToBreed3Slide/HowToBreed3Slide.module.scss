@@ -1,0 +1,98 @@
+@import '/src/styles/mixins';
+
+.wrapper {
+    display: flex;
+    align-items: center;
+    height: 100%;
+
+    @include media_768() {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    width: 100%;
+    flex-wrap: wrap;
+
+    @include media_768() {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+.row {
+    display: flex;
+    align-items: flex-end;
+}
+
+.duck {
+    width: 320px;
+}
+
+.sign {
+    align-self: flex-start;
+    margin: 110px 60px 0;
+    font-size: 72px;
+    line-height: 0;
+
+    @include media_768() {
+        align-self: center;
+        margin: 40px;
+        line-height: 1;
+    }
+}
+
+.name {
+    font-size: $m-font-size;
+}
+
+.genotype {
+    justify-content: center;
+    margin-top: 15px;
+    font-size: $xl-font-size;
+}
+
+.gene {
+    margin: 0 2px;
+}
+
+.next {
+    transform: rotate(180deg);
+}
+
+.img {
+    flex: none;
+}
+
+.ducklingImg {
+    flex: none;
+    width: 120px;
+    filter: drop-shadow(0 6px 100px var(--color-yellow));
+}
+
+.ducklingName {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.tooltipWrapper {
+    position: relative;
+}
+
+.tooltip {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: $color-blue;
+    color: $color-white;
+    border-radius: 100px;
+    padding: 12px 20px;
+    font-size: $s-font-size;
+    width: 200px;
+    text-align: center;
+}

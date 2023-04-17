@@ -1,0 +1,19 @@
+.container {
+    text-align: center;
+    background: linear-gradient(0deg, transparent, #fff);
+    padding: 30px 30px 70px;
+}
+
+.text {
+    color: #474fb4;
+    margin: 16px 0;
+}
+
+.link {
+    color: white;
+}
+
+.spiceImage {
+    width: 90px;
+    margin: 16px auto;
+}

@@ -1,0 +1,65 @@
+import express from 'express';
+
+import huntServiceGuard from '../middlewares/hunt-service-guard';
+import { adminHuntAuthGuard } from '../middlewares/authGuard';
+import adminService from '../services/AdminService';
+
+const adminRouter = express.Router();
+
+adminRouter.get('/admin/known-addresses/:address', huntServiceGuard, async (req, res) => {
+    const { address } = req.params;
+
+    try {
+        const knownAddress = await adminService.getKnownAddressInfo(address);
+
+        res.status(200).json({ entity: knownAddress });
+    } catch (e) {
+        res.status(500).json({ entity: null, error: e });
+    }
+});
+
+adminRouter.get('/admin/known-addresses', huntServiceGuard, async (req, res) => {
+    try {
+        const knownAddresses = await adminService.getKnownAddresses();
+
+        res.status(200).json({ data: knownAddresses });
+    } catch (e) {
+        res.status(500).json({ data: [], error: e });
+    }
+});
+
+adminRouter.post('/admin/known-addresses', adminHuntAuthGuard, express.json(), async (req, res) => {
+    try {
+        const knownAddress = await adminService.createKnownAddresses(req.body);
+
+        res.status(200).json({ entity: knownAddress });
+    } catch (e) {
+        res.status(500).json({ entity: null, error: e });
+    }
+});
+
+adminRouter.put('/admin/known-addresses/:address', adminHuntAuthGuard, express.json(), async (req, res) => {
+    const { address } = req.params;
+
+    try {
+        const knownAddress = await adminService.replaceKnownAddress(address, req.body);
+
+        res.status(200).json({ entity: knownAddress });
+    } catch (e) {
+        res.status(500).json({ entity: null, error: e });
+    }
+});
+
+adminRouter.patch('/admin/known-addresses/:address', adminHuntAuthGuard, express.json(), async (req, res) => {
+    const { address } = req.params;
+
+    try {
+        const knownAddress = await adminService.updateKnownAddress({ address, ...req.body });
+
+        res.status(200).json({ entity: knownAddress });
+    } catch (e) {
+        res.status(500).json({ entity: null, error: e });
+    }
+});
+
+export default adminRouter;

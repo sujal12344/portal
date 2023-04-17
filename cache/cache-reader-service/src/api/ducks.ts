@@ -1,0 +1,84 @@
+import express from 'express';
+
+import { apiEntityResolver, apiListResolver, isSort } from '../domain/api';
+import { getDucks, getDucksConnections, getDucksOnSale, getDucksProps, getOneDuck } from '../services/ducks-services';
+import getQueryParams from '../utils/getQueryParams';
+
+const ducksRouter = express.Router();
+
+ducksRouter.get('/ducks', async (req, res) => {
+    return apiListResolver(() => {
+        const { sort, lockedOn, size, page } = getQueryParams(req.query, {
+            lockedOn: { type: 'string[]' },
+            sort: { type: isSort },
+            size: { type: 'number' },
+            page: { type: 'number' },
+        });
+
+        return getDucks({ lockedOn }, { size, page }, sort);
+    }, res);
+});
+
+ducksRouter.get('/ducks/on-sale', async (req, res) => {
+    return apiListResolver(() => {
+        const { sort, size, page } = getQueryParams(req.query, {
+            sort: { type: isSort },
+            size: { type: 'number' },
+            page: { type: 'number' },
+        });
+        const filters = {};
+        return getDucksOnSale(filters, { page, size }, sort);
+    }, res);
+});
+
+ducksRouter.get('/ducks/:duckId', async (req, res) => {
+    const { duckId } = req.params;
+
+    return apiEntityResolver(async () => {
+        const duck = await getOneDuck(duckId);
+
+        return { entity: duck };
+    }, res);
+});
+
+ducksRouter.get('/ducks-props', async (req, res) => {
+    return apiListResolver(async () => {
+        const { assetId, lockedOn } = getQueryParams(req.query, {
+            assetId: { type: 'string[]' },
+            lockedOn: { type: 'string' },
+        });
+
+        const props = await getDucksProps({ assetIds: assetId, lockedOn });
+
+        return {
+            data: props,
+            pagination: {
+                page: 1,
+                pageSize: props.length,
+                totalSize: props.length,
+            },
+        };
+    }, res);
+});
+
+ducksRouter.get('/ducks-connections', async (req, res) => {
+    return apiListResolver(async () => {
+        const { assetId, lockedOn } = getQueryParams(req.query, {
+            assetId: { type: 'string[]' },
+            lockedOn: { type: 'string' },
+        });
+
+        const connections = await getDucksConnections({ assetIds: assetId, lockedOn });
+
+        return {
+            data: connections,
+            pagination: {
+                page: 1,
+                pageSize: connections.length,
+                totalSize: connections.length,
+            },
+        };
+    }, res);
+});
+
+export default ducksRouter;

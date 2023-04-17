@@ -1,0 +1,17 @@
+@import '/src/styles/mixins';
+
+.sort {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    margin-bottom: 30px;
+    border: solid transparentize($color-white, 0.9);
+    border-width: 1px 0;
+    font-size: $m-font-size;
+}
+
+.current {
+    opacity: 1;
+    color: var(--color-yellow);
+    font-size: $m-font-size;
+}

@@ -1,0 +1,50 @@
+@import '/src/styles/mixins';
+
+.container {
+    padding: 100px 0;
+}
+
+.description {
+    margin-bottom: 30px;
+    padding: 0 20px;
+}
+
+.cardsViewport {
+    padding: 0;
+    overflow: hidden;
+}
+
+.cardsScroller {
+    overflow-x: scroll;
+    overflow-y: hidden;
+    padding-bottom: 30px;
+    margin-bottom: -30px;
+}
+
+.cards {
+    display: inline-flex;
+    min-width: 100%;
+    padding: 0 20px;
+}
+
+.duck {
+    width: 320px;
+
+    & + & {
+        margin-left: 10px;
+    }
+}
+
+.apy {
+    margin-top: 40px;
+    padding: 0 20px;
+    color: $color-white;
+    line-height: 1;
+}
+
+.meta {
+    padding: 0 20px;
+    text-transform: uppercase;
+    font-size: $s-font-size;
+    line-height: 17px;
+}

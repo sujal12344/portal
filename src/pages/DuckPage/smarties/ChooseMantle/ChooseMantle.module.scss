@@ -1,0 +1,13 @@
+@import 'src/styles/mixins';
+
+.title {
+    margin-bottom: 10px;
+}
+
+.container {
+    color: $color-white;
+
+    & + & {
+        margin-top: 10px;
+    }
+}

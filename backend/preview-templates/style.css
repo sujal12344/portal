@@ -1,0 +1,106 @@
+body {
+    font-family: 'Roboto', Helvetica;
+    background: #19212e;
+    padding: 0 0 60px 0;
+    margin: 0;
+    font-weight: 700;
+    overflow: hidden;
+}
+body .header {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    padding-bottom: 60px;
+}
+body .header__left {
+    padding: 60px 0 60px 60px;
+    font-size: 70px;
+    color: white;
+    font-style: normal;
+}
+body .header__right {
+    background: white;
+    border-bottom-left-radius: 70px;
+    padding: 50px 70px;
+}
+body .header__right__top {
+    font-size: 25px;
+}
+body .header__right__bottom {
+    color: #0055fe;
+    font-size: 70px;
+}
+body .content-group-multi {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+body .content-group__label {
+    font-size: 36px;
+    padding: 60px 0 0 60px;
+    color: #8c9096;
+}
+body .content-group__content {
+    padding: 0 0 0 60px;
+    font-size: 110px;
+    color: white;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+body .content-group__content img {
+    height: 90px;
+    margin-left: 10px;
+}
+body .content {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+body .content__left {
+    padding: 60px 0 60px 60px;
+    min-width: 505px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+}
+body .content__left .x1 {
+    margin-right: 20px;
+    margin-bottom: 20px;
+    max-height: 290px;
+    border-radius: 20px;
+    width: 500px;
+    min-height: 500px;
+}
+body .content__left .x2 {
+    width: 231px;
+    margin-right: 20px;
+    margin-bottom: 20px;
+    max-height: 290px;
+    border-radius: 20px;
+}
+body .content__left .x3 {
+    width: 231px;
+    margin-right: 20px;
+    margin-bottom: 20px;
+    max-height: 290px;
+    border-radius: 20px;
+}
+body .content__left .x6 {
+    width: 140px;
+    margin-right: 20px;
+    margin-bottom: 20px;
+    max-height: 290px;
+    border-radius: 20px;
+}

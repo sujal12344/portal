@@ -1,0 +1,60 @@
+@import 'src/styles/colors'
+@import 'src/styles/mixins'
+
+.root
+    display: flex
+    background: #19202E
+.duck
+    display: flex
+    overflow: hidden
+    position: relative
+    flex-direction: column
+    border-right: 1px solid #353B47
+    &__bg
+        flex-grow: 1
+        background: no-repeat center/contain
+        &.overall
+            background: url(../../../../../assets/svg/fight.svg) no-repeat center/50% !important
+    &__x,
+    &__lvl
+        top: 0
+        color: #fff
+        font-weight: 600
+        line-height: 100%
+        position: absolute
+    &__x
+        right: 0
+        background: #AD65DA
+    &__lvl
+        left: 0
+        background: #19202E
+    h3
+        margin: 0
+        color: #fff
+        text-align: center
+.stats
+    flex-grow: 1
+
+@include mediaRapture('desktop')
+    .root
+        border-radius: pxvh(12)
+        margin-bottom: pxvh(20)
+    .duck
+        width: pxvh(122)
+        border-radius: 0 0 pxvh(12) pxvh(12)
+        &__bg
+            border-radius: pxvh(12) pxvh(12) 0 0
+        &__x,
+        &__lvl
+            padding: pxvh(4) pxvh(12)
+            font-size: pxvh(14)
+            letter-spacing: pxvh(-1.152)
+        &__x
+            border-radius: 0 pxvh(12) 0 pxvh(17)
+        &__lvl
+            border-radius: pxvh(12) 0 pxvh(17) 0
+        h3
+            padding: pxvh(10) 0
+            font-size: pxvh(12)
+    .stats
+        padding: pxvh(16) pxvh(24)

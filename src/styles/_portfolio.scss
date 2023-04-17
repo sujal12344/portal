@@ -1,0 +1,90 @@
+@import 'bootstrap/mixins';
+
+.portfolio {
+    .dropdown {
+        display: inline;
+    }
+
+    .dropdown button.btn.btn-secondary {
+        background-color: transparent;
+        color: #fff;
+        border: none;
+    }
+
+    .dropdown-menu.show {
+        background-color: #2b323f;
+        border: 1px solid #353b47;
+        border-radius: 10px;
+    }
+
+    button.dropdown-item {
+        color: #fff;
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item:focus {
+        background-color: #353b47;
+        color: #fff;
+    }
+
+    .btn-secondary:not(:disabled):not(.disabled):active,
+    .btn-secondary:not(:disabled):not(.disabled).active,
+    .show > .btn-secondary.dropdown-toggle {
+        background: none;
+        color: #fff;
+    }
+
+    .card-footer {
+        padding: 24px;
+        border-top: 1px solid #353b47;
+    }
+
+    .select-duck-btn {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        height: 48px;
+        width: 100%;
+        background: #353b47;
+        border-radius: 12px;
+        color: #fff;
+        font-weight: bold;
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    .separator {
+        border-bottom: 1px solid #353b47;
+    }
+
+    .claim-reward-btn {
+        border: 0;
+    }
+
+    .ducks-for-perch-review-container {
+        &__card-columns {
+            display: grid;
+            padding-top: 20px;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fill, 300px);
+            justify-content: space-evenly;
+        }
+    }
+
+    &__guide {
+        display: flex;
+        @include media-breakpoint-down(md) {
+            flex-direction: column;
+        }
+
+        a {
+            padding-left: 2rem;
+
+            @include media-breakpoint-down(md) {
+                padding-left: unset;
+                padding-top: 1rem;
+            }
+        }
+    }
+}

@@ -1,0 +1,177 @@
+import React, { FC, ReactNode, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import cn from 'classnames';
+
+import { IDuckDetails } from '$shared/types';
+import { DUCK_COLORS } from '$shared/constants';
+import { Worlds } from '$shared/enums';
+import { isBirthdayEvent } from '$shared/domain/events';
+import { RentalDuckStatus } from '$shared/types/marketplaces';
+
+import { useDuckParams } from '$/hooks/duck';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import getUrl from '$/utils/getUrl';
+import { toFixed4 } from '$/utils/formatNumber';
+import ROUTES from '$/constants/routes';
+import { getRarityColor } from '$/components/old-pages/Portfolio/misc';
+import { EDuckTabs, TDuckCardFooter } from '$/types/duck';
+import Title from '$/components/common/Title';
+import DuckSoundPlayer from '$/components/duck/DuckSoundPlayer';
+import DuckTags from '$/components/duck/DuckTags';
+import Achievements from '$/components/duck/Achievements';
+import { Props as ButtonProps } from '$/components/common/Button';
+
+import { Card, CardTemplate } from '../Card';
+import { getButtonDisabled, getButtonText, getOnClick } from './config';
+import st from './Duck.module.scss';
+import DuckCoverContent from './DuckCoverContent';
+
+export interface IProps {
+    isAuth?: boolean;
+    disabled?: boolean;
+    withoutGeneration?: boolean;
+    withoutLink?: boolean;
+    withoutAuth?: boolean;
+    buttonText?: ReactNode;
+    buttonSize?: ButtonProps['size'];
+    overlay?: ReactNode;
+    params: IDuckDetails;
+    onClick?: (params: IDuckDetails) => Promise<void>;
+    className?: string;
+    to?: string;
+    secondSection?: ReactNode;
+    secondSectionClassName?: string;
+    imageClassName?: string;
+    footer?: TDuckCardFooter;
+    footerEl?: ReactNode;
+}
+
+const Duck: FC<IProps> = (props) => {
+    const {
+        isAuth,
+        disabled,
+        withoutGeneration,
+        withoutLink,
+        withoutAuth,
+        buttonSize,
+        buttonText,
+        children,
+        className,
+        footer,
+        footerEl,
+        imageClassName,
+        overlay,
+        params,
+        params: {
+            achievements,
+            assetId,
+            canBreed,
+            inWars,
+            name,
+            onFarming,
+            onSale,
+            rarity,
+            toClaim,
+            world,
+            inRental,
+            status,
+        },
+        secondSection,
+        secondSectionClassName,
+        to,
+        onClick,
+    } = props;
+
+    const [cacheTs, setCacheTs] = useState(0);
+    const { t } = useTranslation();
+
+    const {
+        bgColor,
+        color = '',
+        duckDetails,
+        generationName,
+        generationNumber,
+        genoType,
+    } = useDuckParams(params, { cacheTs }) || {};
+
+    const href = to || getUrl(ROUTES.DUCK, { nftId: assetId, tab: EDuckTabs.MAIN });
+    const { name: title, image } = duckDetails || {};
+    const achievementsData = achievements || { a: [], n: null };
+
+    const tagsParams = {
+        assetId,
+        bgColor,
+        canBreed,
+        duckNumber: achievementsData.n,
+        generationName,
+        generationNumber,
+        name,
+        rarity,
+        rarityColor: getRarityColor(rarity),
+        withoutGeneration,
+    };
+
+    const claim = useMemo(() => parseFloat(toFixed4((toClaim ?? 0) / 100)), [toClaim]);
+    const clickHandler = useEffectiveCallback(async () => {
+        await onClick?.(params);
+        setCacheTs(Date.now());
+    });
+
+    const Component = withoutAuth ? CardTemplate : Card;
+    const bg = isBirthdayEvent() ? `center / cover url("/ducks/birthday-bg/${color}.svg")` : `#${DUCK_COLORS[color]}`;
+
+    const defaultFooter = {
+        buttonSize,
+        disabled: getButtonDisabled({ disabled, withoutLink, toClaim, onFarming, onClick }),
+        text: getButtonText({
+            onSale,
+            onFarming,
+            inWars,
+            world,
+            claim,
+            buttonText,
+            t,
+            inRental,
+            status: status as RentalDuckStatus,
+        }),
+    };
+
+    return (
+        <Component
+            className={className}
+            secondSectionClassName={secondSectionClassName}
+            isAuth={isAuth}
+            background={bg}
+            coverClassName={cn(
+                { [st.inMetarace]: world === Worlds.Metarace, [st.video]: genoType === 'WWWWWZOE' },
+                imageClassName,
+            )}
+            cover={
+                <>
+                    <DuckCoverContent genoType={genoType} image={image} title={title} />
+                    {overlay}
+                </>
+            }
+            footerEl={footerEl}
+            footer={footer || defaultFooter}
+            {...{
+                secondSection:
+                    genoType === 'WWWWSXSR' ? <DuckSoundPlayer audioSrc="/audio/duck_WWWWSXSR.mp3" /> : secondSection,
+            }}
+            {...(!withoutLink && { to: href })}
+            {...(onClick && { onClick: getOnClick({ onFarming, claim, onClick: clickHandler }) })}
+        >
+            <Title as="h3" size="h2" className={st.title}>
+                {title}
+            </Title>
+
+            <DuckTags data={tagsParams} className={st.tags} />
+
+            <Achievements className={st.achievements} items={achievementsData.a} itemClassName={st.achievement} />
+
+            {children}
+        </Component>
+    );
+};
+
+export default Duck;

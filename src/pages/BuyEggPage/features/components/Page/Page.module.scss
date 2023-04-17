@@ -1,0 +1,24 @@
+@import '/src/styles/mixins';
+
+.title {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    font-size: $xl-font-size;
+    color: $color-white;
+    line-height: 40px;
+
+    @include media_768() {
+        font-size: $l-font-size;
+        line-height: 31px;
+    }
+}
+
+.button {
+    font-size: 0;
+    transition: 0.2s;
+
+    &:hover {
+        transform: translateX(-5px);
+    }
+}

@@ -1,0 +1,43 @@
+@import 'src/styles/mixins';
+
+.title {
+    margin-bottom: 10px;
+}
+
+.tabs {
+    @include radius(40);
+    @include hover-color(transparentize($color-white, 0.8), $color-white);
+    background-color: #333b4b;
+    display: flex;
+    position: relative;
+
+    &::before {
+        @include radius(40);
+        @include transitions(transform);
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 50%;
+        background-color: var(--color-yellow);
+    }
+
+    &.auction::before {
+        transform: translateX(100%);
+    }
+}
+
+.btn {
+    @include transitions(color);
+    flex: 1;
+    height: 80px;
+
+    &.active {
+        color: $text-color;
+    }
+}
+
+.text {
+    position: relative;
+}

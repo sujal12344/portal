@@ -1,0 +1,14 @@
+.imageWrapper {
+    position: sticky;
+    top: 0;
+}
+
+.image {
+    display: block;
+    max-height: calc(100vh - 140px);
+    margin: -6% auto auto auto;
+    background-size: cover;
+    background-position: center -110%;
+    background-repeat: no-repeat;
+    background-image: url(src/assets/svg/duckling-shadow.png);
+}

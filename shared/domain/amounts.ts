@@ -1,0 +1,14 @@
+import { EGG_DECIMALS, WAVES_DECIMALS, Assets } from '../constants';
+import { roundUp } from '../utils';
+import DECIMALS from './decimals';
+
+export const toEggs = (num: eggint | integer): egg => num / EGG_DECIMALS;
+export const toWaves = (num: wavesint | integer): waves => num / WAVES_DECIMALS;
+
+export const toEggsInt = (num: egg): eggint => Math.round(num * EGG_DECIMALS) as eggint;
+export const toWavesInt = (num: waves): wavesint => Math.round(num * WAVES_DECIMALS) as wavesint;
+
+export const unitAmount = (amount: number, assetKey: keyof Assets): integer => roundUp(amount * DECIMALS[assetKey]);
+
+export const roundAmount = (amount: number, assetId: keyof Assets): number =>
+    unitAmount(amount, assetId) / DECIMALS[assetId];

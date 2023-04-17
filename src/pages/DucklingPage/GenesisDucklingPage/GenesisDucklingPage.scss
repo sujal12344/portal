@@ -1,0 +1,34 @@
+.genesis-duckling {
+    &__left {
+        position: relative;
+        min-height: 100px;
+        max-height: 100%;
+
+        &__image {
+            position: sticky;
+            top: 0;
+            display: block;
+            max-height: calc(100vh - 140px);
+            margin: -6% auto auto auto;
+            background-size: cover;
+            background-position: center -110%;
+            background-repeat: no-repeat;
+            background-image: url(./../../../assets/svg/duckling-shadow.png);
+        }
+    }
+
+    &__right {
+        border-left: 1px solid #353b47;
+        padding: 0;
+        min-height: calc(100vh - 80px);
+
+        @media (max-width: 1440px) {
+            max-height: calc(100vh - 140px);
+        }
+
+        @media (max-width: 992px) {
+            max-height: 300px;
+            min-height: 100px;
+        }
+    }
+}

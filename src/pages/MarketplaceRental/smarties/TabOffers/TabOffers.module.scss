@@ -1,0 +1,38 @@
+@import 'src/styles/mixins';
+
+.spinner {
+    margin-top: 100px;
+}
+
+.cardsContainer {
+    justify-content: center;
+    width: 100%;
+}
+
+.pagination {
+    margin-top: 36px;
+}
+
+.duck {
+    padding: 0;
+}
+
+.btn {
+    width: 50%;
+}
+
+.footer {
+    flex-wrap: wrap;
+}
+
+.rentButton {
+    font-weight: 500;
+    font-size: 20px !important;
+    line-height: 26px !important;
+    color: #19202e;
+    opacity: 1 !important;
+}
+
+.tabButtons {
+    margin-bottom: 20px;
+}

@@ -1,0 +1,189 @@
+@import 'src/styles/colors'
+@import 'src/styles/mixins'
+
+
+
+.root
+    width: 100%
+    height: 100%
+    position: absolute
+
+.tour_gameplay_3
+    max-width: 70vw
+    width: 680px
+    max-height: 280px
+    height: 50vh
+    position: absolute
+    z-index: 0
+    top: 0
+    left: 0
+    right: 0
+    bottom: 0
+    margin: auto
+.tour_gameplay_4
+    width: 80vw
+    max-width: 100%
+    //width: 780px
+    //max-height: 280px
+    height: 65vh
+    position: absolute
+    z-index: 0
+    top: 0
+    left: 0
+    right: 0
+    //bottom: 0
+    margin: auto
+.loading
+    position: absolute
+    animation: loading 2s 0ms infinite ease
+    background: url(../../../../../assets/svg/loading.svg) no-repeat center/contain
+.kid
+    position: absolute
+    background: url(../../../../../assets/svg/duckKid.svg) no-repeat center/contain
+    &_opponent
+        transform: scaleX(-1)
+        background-image: url(../../../../../assets/svg/duckKidOpponent.svg)
+    &_unknown
+        transform: scaleX(1)
+        background-image: url(../../../../../assets/svg/duckKidUnknown.svg)
+.jedi
+    position: absolute
+    background: no-repeat center/contain
+    &_unknown
+        background-image: url(../../../../../assets/svg/jediUnknown.svg) !important
+.timer, .round
+    color: #fff
+    left: 50%
+    font-weight: bold
+    position: absolute
+    transform: translateX(-50%)
+    text-shadow: 0 1px 2px #000
+.hp
+    color: #fff
+    position: absolute
+    background: #000000
+    &__player
+        left: 0
+        bottom: 0
+        color: #fff
+        font-weight: bold
+        position: absolute
+    &_opponent &__player
+        left: initial
+        right: 0
+    &__bar
+        position: absolute
+        height: 100%
+        background: #05C200
+        transition: width 300ms ease
+    &_opponent &__bar
+        background: #B90000
+    &__text
+        z-index: 1
+        font-weight: bold
+        text-align: center
+        position: relative
+        text-shadow: 0 1px 0 #000
+.dmg
+    color: #FA2E00
+    position: absolute
+    font-weight: bold
+    transform: translateY(40%) scale(0)
+    animation: dmgIn 4000ms 0ms 1 linear forwards
+    &:before
+        content: '-'
+
+@include mediaRapture('desktop')
+    .loading
+        top: pxvh(100)
+        width: pxvh(100)
+        height: pxvh(100)
+        left: calc(50% - #{pxvh(50)})
+    .kid
+        left: pxvh(515)
+        bottom: pxvh(157)
+        width: pxvh(114)
+        height: pxvh(190)
+        &_opponent
+            left: initial
+            right: pxvh(515)
+    .jedi
+        width: pxvh(400*0.86)
+        height: pxvh(390)
+        left: pxvh(90)
+        bottom: pxvh(10)
+        &_opponent
+            transform: scaleX(-1)
+            left: initial
+            right: pxvh(90)
+        &_unknown
+            transform: scaleX(1)
+            bottom: pxvh(87)
+            right: pxvh(164)
+            width: pxvh(155)
+            height: pxvh(238)
+    .timer
+        top: pxvh(12)
+        font-size: pxvh(30)
+        line-height: pxvh(42)
+        letter-spacing: pxvh(-0.677606)
+    .round
+        top: pxvh(53)
+        font-size: pxvh(20)
+        line-height: pxvh(27)
+    .hp
+        top: pxvh(24)
+        width: pxvh(264)
+        height: pxvh(29)
+        box-shadow: 0 0 0 pxvh(3) #000
+        &_player
+            left: pxvh(357)
+        &_opponent
+            right: pxvh(357)
+        &__text
+            font-size: pxvh(14)
+            line-height: pxvh(29)
+        &__player
+            left: pxvh(-55)
+            padding-bottom: pxvh(3) !important
+        &_opponent &__player
+            left: initial
+            right: pxvh(-110)
+    .dmg
+        font-size: pxvh(38)
+        line-height: pxvh(38)
+        top: pxvh(130)
+        &_received
+            left: pxvh(490)
+        &_performed
+            right: pxvh(490)
+        &_reflect_received
+            left: pxvh(390)
+        &_reflect_performed
+            right: pxvh(390)
+
+@keyframes makeTurn
+    from
+        background-position: 0 0
+    30%
+        background-position: 200% 0
+    30.00001%
+        background-position: 0 0
+@keyframes dmgIn
+    from
+        transform: translateY(40%) scale(0)
+    10%
+        transform: translateY(0%) scale(1)
+    55%
+        opacity: 1
+        transform: translateY(-50%) scale(1)
+    to
+        opacity: 0
+        transform: translateY(-100%) scale(1)
+@keyframes loading
+    from
+        transform: rotate(0deg)
+    to
+        transform: rotate(360deg)
+
+

@@ -1,0 +1,33 @@
+@import 'src/styles/mixins';
+
+.item {
+    @include f-center();
+    width: $nav-width;
+    height: 40px;
+    margin-bottom: 10px;
+
+    @include media_1024() {
+        width: 40px;
+        margin: 0 0 0 10px;
+    }
+}
+
+.link {
+    @include f-center();
+    @include circle(40);
+    color: $color-white;
+    transition: background-color 0.2s linear;
+    will-change: background-color;
+
+    &:hover {
+        color: $color-white;
+
+        @include large-then-tablet() {
+            background-color: $color-blue;
+        }
+    }
+
+    &.active {
+        background-color: $color-blue;
+    }
+}

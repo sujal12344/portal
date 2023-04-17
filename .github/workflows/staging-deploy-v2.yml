@@ -1,0 +1,472 @@
+name: Deploy Staging Server V2
+
+on: [workflow_dispatch]
+
+jobs:
+  check-changes:
+    name: Check changes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Fetch tags
+        shell: bash
+        run: |
+          git fetch --prune-tags --unshallow --tags;
+          git reset --hard origin/${{ github.ref_name }};
+
+      - name: Check if web files have changes
+        id: web
+        shell: bash
+        run: |
+          if git show-ref --tags "refs/tags/web/staging/current" >/dev/null 2>&1
+            then
+                if git diff --shortstat web/staging/current -- shared/ src/ backend/ public/ | grep ""; then
+                        echo "::set-output name=has-changes::true";
+                      else
+                        echo "::set-output name=has-changes::false";
+                      fi;
+            else
+                echo "Tag not found"
+                echo "::set-output name=has-changes::true";
+            fi
+
+      - name: Check if cache reader files have changes
+        id: cache-reader
+        shell: bash
+        run: |
+          if git show-ref --tags "refs/tags/cache-reader/staging/current" >/dev/null 2>&1
+            then
+                if git diff --shortstat cache-reader/staging/current -- cache/cache-common/ cache/cache-reader-service/ | grep ""; then
+                        echo "::set-output name=has-changes::true";
+                      else
+                        echo "::set-output name=has-changes::false";
+                      fi;
+            else
+                echo "Tag not found"
+                echo "::set-output name=has-changes::true";
+            fi
+
+      - name: Check if cache writer files have changes
+        id: cache-writer
+        shell: bash
+        run: |
+          if git show-ref --tags "refs/tags/cache-writer/staging/current" >/dev/null 2>&1
+            then
+                if git diff --shortstat cache-writer/staging/current -- cache/cache-common/ cache/cache-writer-service/ | grep ""; then
+                        echo "::set-output name=has-changes::true";
+                      else
+                        echo "::set-output name=has-changes::false";
+                      fi;
+            else
+                echo "Tag not found"
+                echo "::set-output name=has-changes::true";
+            fi
+
+      - name: Check if scan files have changes
+        id: scan
+        shell: bash
+        run: |
+          if git show-ref --tags "refs/tags/scan/staging/current" >/dev/null 2>&1
+            then
+                if git diff --shortstat scan/staging/current -- scan/ | grep ""; then
+                        echo "::set-output name=has-changes::true";
+                      else
+                        echo "::set-output name=has-changes::false";
+                      fi;
+            else
+                echo "Tag not found"
+                echo "::set-output name=has-changes::true";
+            fi
+      - name: Check if hunt files have changes
+        id: hunt
+        shell: bash
+        run: |
+          if git show-ref --tags "refs/tags/hunt/staging/current" >/dev/null 2>&1
+            then
+                if git diff --shortstat hunt/staging/current -- hunt/ | grep ""; then
+                        echo "::set-output name=has-changes::true";
+                      else
+                        echo "::set-output name=has-changes::false";
+                      fi;
+            else
+                echo "Tag not found"
+                echo "::set-output name=has-changes::true";
+            fi
+      - name: Check if images files have changes
+        id: images
+        shell: bash
+        run: |
+          if git show-ref --tags "refs/tags/images/staging/current" >/dev/null 2>&1
+            then
+                if git diff --shortstat images/staging/current -- image-service/ | grep ""; then
+                        echo "::set-output name=has-changes::true";
+                      else
+                        echo "::set-output name=has-changes::false";
+                      fi;
+            else
+                echo "Tag not found"
+                echo "::set-output name=has-changes::true";
+            fi
+    outputs:
+      web-has-changes: ${{ steps.web.outputs.has-changes }}
+      scan-has-changes: ${{ steps.scan.outputs.has-changes }}
+      cache-writer-has-changes: ${{ steps.cache-writer.outputs.has-changes }}
+      cache-reader-has-changes: ${{ steps.cache-reader.outputs.has-changes }}
+      hunt-has-changes: ${{ steps.hunt.outputs.has-changes }}
+      images-has-changes: ${{ steps.images.outputs.has-changes }}
+
+  prepare:
+    name: Prepare for build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Executing remote commands
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          password: ${{ secrets.STAGING_PASSWORD }}
+          command_timeout: 30m
+          port: 22
+          debug: true
+          script: |
+            cd /ducks-staging/ducks-portal;
+            CYAN='\033[0;36'; # Cyan color
+            NC='\033[0m'; # No color
+
+            echo -e "\n${CYAN} Pulling from remote ${NC}";
+            git config --global --add safe.directory /ducks-staging/ducks-portal
+            sudo git fetch;
+            sudo git reset --hard origin/master;
+            echo -e "\n Removing local tags to prevent further conflicts ";
+            sudo git tag -d $(git tag -l);
+            echo -e "\n${CYAN} Switching to desired branch ${NC}";
+            sudo git switch ${{ github.ref_name }};
+
+  build-web:
+    name: Build staging image for web
+    needs: [check-changes, prepare]
+    if: needs.check-changes.outputs.web-has-changes == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Executing remote commands
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          password: ${{ secrets.STAGING_PASSWORD }}
+          script_stop: true
+          command_timeout: 30m
+          port: 22
+          debug: true
+          script: |
+            REPO="ghcr.io/kardanovir";
+            
+            cd /ducks-staging/ducks-portal;
+            
+            echo -e "\n Building new image ";
+            sudo docker build . --file staging.Dockerfile --platform linux/amd64 -t $REPO/staging-waves-ducks:latest;
+            
+            echo -e "\n Pushing new image ";
+            sudo docker push $REPO/staging-waves-ducks:latest;
+            
+            echo -e "\n Tagging current build of web ";
+            sudo git tag web/staging/v${{ github.run_number }};
+            sudo git tag web/staging/current -f;
+
+  build-scan:
+    name: Build production image for scan
+    needs: [check-changes, prepare]
+    if: needs.check-changes.outputs.scan-has-changes == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Executing remote commands
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          password: ${{ secrets.STAGING_PASSWORD }}
+          script_stop: true
+          command_timeout: 30m
+          port: 22
+          debug: true
+          script: |
+            REPO="ghcr.io/kardanovir";
+            
+            cd /ducks-staging/ducks-portal/scan;
+            
+            echo -e "\n Building new image ";
+            sudo docker build . --platform linux/amd64 -t $REPO/staging-waves-scan:latest;
+            
+            echo -e "\n Pushing new image ";
+            sudo docker push $REPO/staging-waves-scan:latest;
+            
+            echo -e "\n Tagging current build of scan ";
+            sudo git tag scan/staging/v${{ github.run_number }};
+            sudo git tag scan/staging/current -f;
+
+  build-cache-writer:
+    name: Build staging image for cache writer
+    needs: [check-changes, prepare]
+    if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Executing remote commands
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          password: ${{ secrets.STAGING_PASSWORD }}
+          script_stop: true
+          command_timeout: 30m
+          port: 22
+          debug: true
+          script: |
+            REPO="ghcr.io/kardanovir";
+            
+            cd /ducks-staging/ducks-portal/cache;
+            
+            echo -e "\n Building new image ";
+            sudo docker build . --file writer.Dockerfile --platform linux/amd64 -t $REPO/staging-waves-cache-writer:latest;
+            
+            echo -e "\n Pushing new image ";
+            sudo docker push $REPO/staging-waves-cache-writer:latest;
+            
+            echo -e "\n Tagging current build of cache writer ";
+            sudo git tag cache-writer/staging/v${{ github.run_number }};
+            sudo git tag cache-writer/staging/current -f;
+
+  build-cache-reader:
+    name: Build staging image for cache reader
+    needs: [check-changes, prepare]
+    if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Executing remote commands
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          password: ${{ secrets.STAGING_PASSWORD }}
+          script_stop: true
+          command_timeout: 30m
+          port: 22
+          debug: true
+          script: |
+            REPO="ghcr.io/kardanovir";
+            
+            cd /ducks-staging/ducks-portal/cache;
+            
+            echo -e "\n Building new image ";
+            sudo docker build . --file reader.Dockerfile --platform linux/amd64 -t $REPO/staging-waves-cache-reader:latest;
+            
+            echo -e "\n Pushing new image ";
+            sudo docker push $REPO/staging-waves-cache-reader:latest;
+            
+            echo -e "\n Tagging current build of cache reader ";
+            sudo git tag cache-reader/staging/v${{ github.run_number }};
+            sudo git tag cache-reader/staging/current -f;
+
+  build-hunt:
+    name: Build staging image for hunt
+    needs: [check-changes, prepare]
+    if: needs.check-changes.outputs.hunt-has-changes == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Executing remote commands
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          password: ${{ secrets.STAGING_PASSWORD }}
+          script_stop: true
+          command_timeout: 30m
+          port: 22
+          debug: true
+          script: |
+            REPO="ghcr.io/kardanovir";
+            
+            cd /ducks-staging/ducks-portal/hunt;
+            
+            echo -e "\n Building new image ";
+            sudo docker build . --platform linux/amd64 -t $REPO/staging-waves-hunt:latest;
+            
+            echo -e "\n Pushing new image ";
+            sudo docker push $REPO/staging-waves-hunt:latest;
+            
+            echo -e "\n Tagging current build of hunt ";
+            sudo git tag hunt/staging/v${{ github.run_number }};
+            sudo git tag hunt/staging/current -f;
+
+  build-images:
+    name: Build staging image for images
+    needs: [check-changes, prepare]
+    if: needs.check-changes.outputs.images-has-changes == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Executing remote commands
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          password: ${{ secrets.STAGING_PASSWORD }}
+          script_stop: true
+          command_timeout: 30m
+          port: 22
+          debug: true
+          script: |
+            REPO="ghcr.io/kardanovir";
+            
+            cd /ducks-staging/ducks-portal;
+            
+            echo -e "\n Building new image ";
+            sudo docker build . --platform linux/amd64 -t $REPO/staging-waves-images:latest -f images.Dockerfile;
+            
+            echo -e "\n Pushing new image ";
+            sudo docker push $REPO/staging-waves-images:latest;
+            
+            echo -e "\n Tagging current build of images ";
+            sudo git tag images/staging/v${{ github.run_number }};
+            sudo git tag images/staging/current -f;
+
+  clean-up-build-server:
+    name: Clean up build server
+    needs: [build-web, build-scan, build-cache-writer, build-cache-reader, build-hunt, build-images]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Executing remote commands
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          password: ${{ secrets.STAGING_PASSWORD }}
+          command_timeout: 30m
+          port: 22
+          debug: true
+          script: |
+            git config --global --add safe.directory /ducks-staging/ducks-portal
+            cd /ducks-staging/ducks-portal;
+
+            echo -e " Cleaning after build ";
+
+            if [[ "$(git rev-parse --abbrev-ref HEAD)" != "master" ]]; then
+              echo -e "\n${CYAN} Switching back to master branch ${NC}";
+              sudo git switch master;
+              echo -e "\n${CYAN} Deleting working branch ${NC}";
+              sudo git branch -D ${{ github.ref_name }}
+            fi
+
+  deploy:
+    name: Deploy on staging
+    needs: [check-changes, build-web, build-scan, build-cache-writer, build-cache-reader, build-hunt, build-images]
+    if: |
+      ${{ success() }} && (
+        needs.check-changes.outputs.web-has-changes == 'true' ||
+        needs.check-changes.outputs.scan-has-changes == 'true' ||
+        needs.check-changes.outputs.cache-writer-has-changes == 'true' ||
+        needs.check-changes.outputs.cache-reader-has-changes == 'true' ||
+        needs.check-changes.outputs.hunt-has-changes == 'true' ||
+        needs.check-changes.outputs.images-has-changes == 'true'
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          password: ${{ secrets.STAGING_PASSWORD }}
+          script_stop: true
+          command_timeout: 30m
+          port: 22
+          debug: true
+          script: |
+            cd /ducks-staging/ducks-portal;
+
+            REPO="ghcr.io/kardanovir";
+            
+            echo -e " Pulling new image of web ";
+            sudo docker pull $REPO/staging-waves-ducks:latest;
+            
+            echo -e " Pulling new image of scan ";
+            sudo docker pull $REPO/staging-waves-scan:latest;
+            
+            echo -e " Pulling new image of cache writer ";
+            sudo docker pull $REPO/staging-waves-cache-writer:latest;
+            
+            echo -e " Pulling new image of cache reader ";
+            sudo docker pull $REPO/staging-waves-cache-reader:latest;
+            
+            echo -e " Pulling new image of hunt ";
+            sudo docker pull $REPO/staging-waves-hunt:latest;
+            
+            echo -e " Pulling new image of images ";
+            sudo docker pull $REPO/staging-waves-images:latest;
+            
+            echo -e "\n Shutting down current version ";
+            echo $(ls)
+            sudo docker-compose --file docker-compose.dev.yml down --remove-orphans;
+            
+            echo -e "\n Trying to start new build ";
+            sudo docker-compose --file docker-compose.dev.yml up -d --remove-orphans;
+            sleep 2s;
+            
+            echo -e "\n Checking if there is any restarting containers ";
+            if sudo docker ps | grep 'Restarting'; then
+              echo -e "\n Build failed ";
+              
+              echo -e " Reverting to previous build ";
+              sudo docker-compose --file docker-compose.dev.yml down;
+              sudo docker-compose --file docker-compose.dev.yml up -d --remove-orphans;
+            
+              echo -e " Deleting stale docker images ";
+              sudo docker image prune --filter="dangling=true" --force;
+              
+              exit 1;
+            fi;
+
+            sleep 5s;
+            sudo docker-compose --file docker-compose.dev.yml restart hunt
+            
+            echo -e " Everything's OK ";
+            echo -e " Pushing current verstions to repository ";
+
+      - name: Tag current builds
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          password: ${{ secrets.STAGING_PASSWORD }}
+          command_timeout: 30m
+          port: 22
+          debug: true
+          script: |
+            cd /ducks-staging/ducks-portal;
+            
+            echo -e "\n Pushing new tags ";
+            
+            if [ ${{ needs.check-changes.outputs.web-has-changes }} == 'true' ]; then
+              sudo git push origin --delete web/staging/current;
+            fi;
+            if [ ${{ needs.check-changes.outputs.scan-has-changes }} == 'true' ]; then
+              sudo git push origin --delete scan/staging/current;
+            fi;
+            if [ ${{ needs.check-changes.outputs.cache-writer-has-changes }} == 'true' ]; then
+              sudo git push origin --delete cache-writer/staging/current;
+            fi;
+            if [ ${{ needs.check-changes.outputs.cache-reader-has-changes }} == 'true' ]; then
+              sudo git push origin --delete cache-reader/staging/current;
+            fi;
+            if [ ${{ needs.check-changes.outputs.hunt-has-changes }} == 'true' ]; then
+              sudo git push origin --delete hunt/staging/current;
+            fi;
+            if [ ${{ needs.check-changes.outputs.images-has-changes }} == 'true' ]; then
+              sudo git push origin --delete images/staging/current;
+            fi;
+            
+            sudo git push origin --tags;
+            
+            echo -e "\n Removing local tags to prevent further conflicts ";
+            sudo git tag -d $(git tag -l);

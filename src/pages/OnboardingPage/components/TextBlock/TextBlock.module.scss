@@ -1,0 +1,28 @@
+@import '/src/styles/mixins';
+
+.container {
+    padding-top: min(140px, 15vh);
+
+    @include media_768() {
+        padding: 0 0 30px;
+        text-align: center;
+    }
+}
+
+.title {
+    font-size: $xxxxl-font-size;
+    margin-bottom: 20px;
+
+    @include media_768() {
+        font-size: $xxl-font-size;
+    }
+}
+
+.text {
+    font-size: $l-font-size;
+
+    @include media_768() {
+        font-size: $m-font-size;
+        line-height: 24px;
+    }
+}

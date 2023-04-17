@@ -1,0 +1,12 @@
+@import '/src/styles/mixins';
+
+.current {
+    font-size: inherit;
+    color: var(--color-yellow);
+    opacity: 1;
+}
+
+.option {
+    font-size: $l-font-size;
+    padding: 20px;
+}

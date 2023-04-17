@@ -1,0 +1,31 @@
+@import '/src/styles/mixins';
+
+.converter {
+    margin: 40px 0;
+
+    @include media_768 {
+        margin-top: 20px;
+    }
+}
+
+.button {
+    margin-top: 40px;
+    font-size: $l-font-size;
+
+    & + & {
+        margin-top: 20px;
+    }
+
+    @include media_768() {
+        height: 60px;
+    }
+}
+
+.finish {
+    color: transparentize($color-white, 0.7);
+    background: transparent;
+
+    &:hover {
+        background: $color-grey-800;
+    }
+}

@@ -1,0 +1,24 @@
+@import 'src/styles/app/common/variables';
+
+.section {
+    padding: 0 0 60px;
+
+    @media (min-width: 768px) {
+        width: auto;
+    }
+}
+
+.subtitle {
+    margin: 10px 0 30px;
+    font-size: $m-font-size;
+}
+
+.button {
+    width: 300px;
+    margin: 20px auto 0;
+    font-size: $m-font-size;
+
+    &.wide {
+        width: 320px;
+    }
+}

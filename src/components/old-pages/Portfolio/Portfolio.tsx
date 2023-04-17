@@ -1,0 +1,1334 @@
+import React from 'react';
+import { bindActionCreators } from 'redux';
+import { Alert, Button, Modal, ModalBody, ModalFooter, ModalHeader } from 'reactstrap';
+import cn from 'classnames';
+import Swal from 'sweetalert2';
+import { connect } from 'react-redux';
+import { Redirect, useParams } from 'react-router-dom';
+import { Trans, withTranslation } from 'react-i18next';
+
+import type { IArtefact, IDuckDetails, Duckling } from '$shared/types';
+import { Worlds } from '$shared/enums';
+import { WEARABLE_ITEMS } from '$shared/services/artefact';
+import { isAddress } from '$shared/domain/guards';
+import { isBredDuckling } from '$shared/domain/ducklings';
+
+import useAuth from '$/hooks/useAuth';
+import { not } from '$/utils/functional';
+import { apiService } from '$/services/apiService';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import * as actions from '$/store/actions/actions';
+import ROUTES from '$/constants/routes';
+import ContentWrapper from '$/components/layout/ContentWrapper';
+import { authService } from '$/services/authentication';
+import Preloader from '$/components/common/Preloader';
+import artefactService from '$/services/api/artefact';
+import farmingService from '$/services/api/farming';
+import transactionService from '$/services/api/transaction';
+import pricesAndBalanceService from '$/services/api/prices-and-balance';
+import rebirthService from '$/services/api/rebirth';
+import warsService from '$/services/api/wars';
+import babyDuckService from '$/services/api/baby-duck';
+import scanService from '$/services/api/scan';
+import ducksService from '$/services/api/ducks';
+import metaraceService from '$/services/api/metarace';
+import referralService from '$/services/api/referral';
+import {
+    Artefact,
+    CardsContainer,
+    Duck,
+    DucklingCard,
+    EmptyPerch,
+    FreeMantle,
+    LootBox,
+    RebirthGates,
+    Suit,
+} from '$/components/Cards';
+import WelcomeView from '$/components/WelcomeView';
+import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
+import useJuneFirstCharityModalOpener from '$/hooks/useJuneFirstCharityModalOpener';
+
+import type { ICommonPageProps, ICommonPageState } from '../common.types';
+import ArtefactOpenModal from './components/ArtefactOpenModal';
+import CollapsablePagination from '../../common/CollapsablePagination';
+import { findTabNameByIndex, getOrderByTypes, TabNames, Tabs } from './misc';
+import ClaimMantleModal from './components/ClaimMantleModal';
+import { BuyPerchPage } from './components/BuyPerchPage';
+import Filters from './components/Filters';
+import TopBar from './components/TopBar';
+import { getTriggerBlocks } from './components/TriggerBlock';
+import { getDucksForSelectedPerch, getItemsOnPage, getItemsPerPage, ITEMS_PER_PAGE } from './config';
+import SelectDuckForArtefactModal from './components/Modals/SelectDuckForArtefactModal';
+
+import './Portfolio.scss';
+
+interface IStats {
+    eggProduction: string | number;
+    eggProductionActive: string | number;
+    toClaim: string | number;
+    referrals: string | number;
+    earnedOnReferrals: string | number;
+    ducksCount: string | number;
+    ducksPrice: string | number;
+}
+
+interface IProps extends ICommonPageProps {
+    actions: any;
+    match: any;
+    i18n: any;
+    openCharityModal: () => void;
+}
+
+interface IState extends ICommonPageState {
+    address: string | null;
+    pagesNumber: {
+        [index: number]: number;
+    };
+    currentPage: {
+        [index: number]: number;
+    };
+    items: {
+        [index: number]: any[];
+    };
+    activeTab: number;
+
+    showBuyPerch: boolean;
+    hasFreePerch: boolean;
+    selectedPerchColor: string;
+    disableBuyBtn: boolean;
+
+    perchModal: boolean;
+    suitModal: boolean;
+    mantleModal: boolean;
+    showSelectDuckForArtifactModal: boolean;
+
+    selectDuckForPerchColor: string | null;
+    selectedMantleId: string | null;
+    selectedArtefact: IArtefact | null;
+
+    disableSelectDuckForPerch: boolean;
+    disableSelectDuckForMantle: boolean;
+    disableSelectDuckForSuit: boolean;
+    disableSelectDuckForArtefact: boolean;
+
+    stats: IStats;
+
+    orderBy: string;
+    orderByAsc: boolean;
+
+    redirectToSwap?: boolean;
+}
+
+class Portfolio extends React.Component<IProps, IState> {
+    state: IState = {
+        address: null,
+        loaded: false,
+        pagesNumber: {
+            [Tabs.AllDucks]: 0,
+            [Tabs.OnSale]: 0,
+            [Tabs.Artefacts]: 0,
+            [Tabs.OnFarming]: 0,
+            [Tabs.Rebirths]: 0,
+            [Tabs.BabyDucks]: 0,
+            [Tabs.GenesisDuckling]: 0,
+            [Tabs.BredDucklings]: 0,
+            [Tabs.InWars]: 0,
+            [Tabs.InGames]: 0,
+            [Tabs.CanBreed]: 0,
+        },
+        currentPage: {
+            [Tabs.AllDucks]: 1,
+            [Tabs.OnSale]: 1,
+            [Tabs.Artefacts]: 1,
+            [Tabs.OnFarming]: 1,
+            [Tabs.Rebirths]: 1,
+            [Tabs.BabyDucks]: 1,
+            [Tabs.GenesisDuckling]: 1,
+            [Tabs.BredDucklings]: 1,
+            [Tabs.InWars]: 1,
+            [Tabs.InGames]: 1,
+            [Tabs.CanBreed]: 1,
+        },
+        items: {
+            [Tabs.AllDucks]: [],
+            [Tabs.OnSale]: [],
+            [Tabs.Artefacts]: [],
+            [Tabs.OnFarming]: [],
+            [Tabs.Rebirths]: [],
+            [Tabs.BabyDucks]: [],
+            [Tabs.GenesisDuckling]: [],
+            [Tabs.BredDucklings]: [],
+            [Tabs.InWars]: [],
+            [Tabs.Mantles]: [],
+            [Tabs.LootBoxes]: [],
+            [Tabs.Suits]: [],
+            [Tabs.InGames]: [],
+            [Tabs.CanBreed]: [],
+        },
+
+        activeTab: Tabs.AllDucks,
+
+        showBuyPerch: false,
+        hasFreePerch: false,
+        selectedPerchColor: 'Y',
+        disableBuyBtn: false,
+
+        perchModal: false,
+        suitModal: false,
+        mantleModal: false,
+        showSelectDuckForArtifactModal: false,
+
+        selectDuckForPerchColor: null,
+        selectedMantleId: null,
+        selectedArtefact: null,
+        disableSelectDuckForPerch: false,
+        disableSelectDuckForMantle: false,
+        disableSelectDuckForSuit: false,
+        disableSelectDuckForArtefact: false,
+
+        stats: {
+            eggProduction: '...',
+            eggProductionActive: '...',
+            toClaim: '...',
+            referrals: '...',
+            earnedOnReferrals: '...',
+            ducksCount: '...',
+            ducksPrice: '...',
+        },
+
+        orderBy: getOrderByTypes(this.props.t).hatchDate,
+        orderByAsc: true,
+        redirectToSwap: false,
+    };
+
+    async componentDidMount() {
+        const {
+            auth,
+            match: { params },
+        } = this.props;
+        const address = params && params.address && params.address !== 'null' ? params.address : auth.address;
+        const activeTab = params && params.tab && params.tab !== 'null' && TabNames[params.tab] ? params.tab : '';
+
+        //        if (auth && auth.address) {
+        //            const oldEggBalance = await pricesAndBalanceService.getOldEggsBalance(this.props.auth.address);
+        //
+        //            if (oldEggBalance > 0) {
+        //                const [EGGAllowed, EGGSwapped] = await Promise.all([
+        //                    axios
+        //                        .get(
+        //                            `https://nodes.wavesnodes.com/addresses/data/3P24mKjNg8zH4z8QctmwobE7Hm1kwa8R1gi/${this.props.auth.address}_canswap`,
+        //                        )
+        //                        .then(({ data: { value } }) => value || 0)
+        //                        .catch(() => 0),
+        //                    axios
+        //                        .get(
+        //                            `https://nodes.wavesnodes.com/addresses/data/3PJQUUiJdvz9etUKED9ju7o7VrcNMtnkXBU/${this.props.auth.address}_swapped`,
+        //                        )
+        //                        .then(({ data: { value } }) => value || 0)
+        //                        .catch(() => 0),
+        //                ]);
+        //                this.setState({
+        //                    redirectToSwap: oldEggBalance > 0 && EGGAllowed - EGGSwapped >= oldEggBalance,
+        //                });
+        //            }
+        //        }
+
+        if (TabNames[activeTab]) {
+            this.setState({
+                activeTab: TabNames[activeTab],
+            });
+        }
+
+        if (!isAddress(address)) {
+            this.setState({
+                address,
+                loaded: true,
+            });
+        } else {
+            try {
+                await this.updateDucks(address);
+                this.updateEmptyPerches(address);
+                this.updateLootBoxes(address);
+                this.updateFreeMantles(address);
+                this.updateAvailableSuits(address);
+                this.updateRebirths(address);
+                this.updateBabyDucks(address);
+
+                this.setState({
+                    address,
+                    loaded: true,
+                });
+                this.intervalPointer = setInterval(() => {
+                    if (!this.state.loaded) return;
+                    this.updateDucks(address);
+                }, 60000);
+            } catch (e) {
+                // eslint-disable-next-line no-console
+                console.log(e);
+                // @ts-expect-error auto-switched from ts-ignore
+                showErrorMessage(this.props.t, e.message.toString());
+                this.setState({
+                    loaded: true,
+                });
+            }
+        }
+        if (this.props.auth && this.props.auth.address) {
+            try {
+                const swopRewards = await apiService.getSwopPromoDetails(this.props.auth.address);
+
+                if (swopRewards && swopRewards.type === 'Perch' && !swopRewards.claimed) {
+                    this.setState({
+                        showBuyPerch: true,
+                        hasFreePerch: true,
+                    });
+                } else if (swopRewards && swopRewards.type === 'Mantle' && !swopRewards.claimed) {
+                    ClaimMantleModal.fire({
+                        t: this.props.t,
+                        auth: this.props.auth,
+                        afterClaim: async (choice: string) => {
+                            if (choice === 'mantle') {
+                                await this.updateFreeMantles(this.props.auth.address);
+                                this.setState({
+                                    activeTab: Tabs.Artefacts,
+                                });
+                            } else {
+                                showSuccessMessage(this.props.t, 'You just successfully claimed 0.02 worth ');
+                            }
+                            Swal.close();
+                        },
+                    });
+                }
+            } catch (e) {
+                // eslint-disable-next-line no-console
+                console.error(e);
+            }
+        }
+    }
+
+    componentWillUnmount() {
+        try {
+            if (this.intervalPointer) {
+                window.clearInterval(this.intervalPointer);
+            }
+        } catch (e) {
+            // eslint-disable-next-line no-console
+            console.error(e);
+        }
+    }
+
+    async updateEmptyPerches(address) {
+        const emptyPerches = await farmingService.getEmptyPerches(address);
+
+        const emptyPerchesArr: any[] = [];
+
+        Object.keys(emptyPerches).forEach((color) => {
+            for (let k = 0; k < emptyPerches[color]; k++) {
+                emptyPerchesArr.push({
+                    color,
+                });
+            }
+        });
+
+        this.props.actions.updateBalances(this.props.auth.address);
+        this.setState(({ items, pagesNumber }) => ({
+            items: {
+                ...items,
+                [Tabs.Artefacts]: emptyPerchesArr,
+            },
+            pagesNumber: {
+                ...pagesNumber,
+                [Tabs.Artefacts]: 0,
+            },
+        }));
+    }
+
+    async updateFreeMantles(address) {
+        const freeArtefacts: any[] = await warsService.getFreeMantles(address);
+
+        this.setState(({ items, pagesNumber }) => ({
+            items: {
+                ...items,
+                [Tabs.Mantles]: freeArtefacts,
+            },
+            pagesNumber: {
+                ...pagesNumber,
+                [Tabs.Mantles]: 0,
+            },
+        }));
+    }
+
+    async updateAvailableSuits(address) {
+        const availableSuitsNumber = await metaraceService.fetchAvailableItemsNumber(address);
+
+        this.setState(({ items, pagesNumber }) => ({
+            items: {
+                ...items,
+                [Tabs.Suits]: new Array(availableSuitsNumber).fill('Suit'),
+            },
+            pagesNumber,
+        }));
+    }
+
+    async updateLootBoxes(address) {
+        if (!isAddress(address)) {
+            return;
+        }
+        const artefacts = await artefactService.fetchAllArtefactsForUser(address);
+
+        this.setState(({ items, pagesNumber }) => ({
+            items: {
+                ...items,
+                [Tabs.LootBoxes]: artefacts,
+            },
+            pagesNumber: {
+                ...pagesNumber,
+                [Tabs.LootBoxes]: 0,
+            },
+        }));
+    }
+
+    updateOneArtefact = async (artefactId: assetId) => {
+        const { items } = this.state;
+        const artefacts = [...items[Tabs.LootBoxes]];
+        const i = artefacts.findIndex(({ assetId }) => assetId === artefactId);
+        if (i === -1) {
+            return;
+        }
+        artefacts[i] = await artefactService.getArtefactDetails(artefactId);
+
+        this.setState(({ items }) => ({
+            items: {
+                ...items,
+                [Tabs.LootBoxes]: [...artefacts],
+            },
+        }));
+    };
+
+    removeOneArtefact = async (artefactId: assetId): Promise<void> => {
+        const { items } = this.state;
+        const artefacts = [...items[Tabs.LootBoxes]];
+
+        this.setState(({ items }) => ({
+            items: {
+                ...items,
+                [Tabs.LootBoxes]: artefacts.filter(({ assetId }) => assetId !== artefactId),
+            },
+        }));
+    };
+
+    async updateRebirths(address) {
+        const rebirths = await rebirthService.getRebirths(address);
+        const filteredRebirths = rebirths.filter(
+            (rebirth) => rebirth.status === 'open' && rebirth.assetId !== undefined,
+        );
+
+        this.setState(({ items, pagesNumber }) => ({
+            items: {
+                ...items,
+                [Tabs.Rebirths]: filteredRebirths,
+            },
+            pagesNumber: {
+                ...pagesNumber,
+                [Tabs.Rebirths]: Math.ceil(filteredRebirths.length / 4),
+            },
+        }));
+    }
+
+    async updateBabyDucks(address: addressId) {
+        const { data: babyDucks } = await babyDuckService.fetchBabyDucksForAddress(address);
+
+        const bredDucklings = babyDucks.filter(isBredDuckling);
+        const genesisDucklings = babyDucks.filter(not(isBredDuckling));
+
+        this.setState(({ items, pagesNumber }) => ({
+            items: {
+                ...items,
+                [Tabs.BabyDucks]: babyDucks,
+                [Tabs.GenesisDuckling]: genesisDucklings,
+                [Tabs.BredDucklings]: bredDucklings,
+            },
+            pagesNumber: {
+                ...pagesNumber,
+                [Tabs.BabyDucks]: Math.ceil(babyDucks.length / 12),
+                [Tabs.GenesisDuckling]: Math.ceil(genesisDucklings.length / 12),
+                [Tabs.BredDucklings]: Math.ceil(bredDucklings.length / 12),
+            },
+        }));
+    }
+
+    async updateDucks(address) {
+        const { stats } = this.state;
+
+        if (!isAddress(address)) {
+            return;
+        }
+
+        const readyDucks = await ducksService.fetchUserPageDucks(address);
+        const ducksOnFarming = readyDucks.filter((duck) => duck.onFarming);
+        const ducksOnSale = readyDucks.filter((duck) => duck.onSale);
+        const ducksInWars = readyDucks.filter((duck) => duck.inWars);
+        const fertileDucks = readyDucks.filter((duck) => duck.canBreed);
+        const ducksInGames = readyDucks.filter(
+            (duck) => duck.world === Worlds.Metarace || duck.world === Worlds.Duckcraft || duck.world === Worlds.Hunt,
+        );
+
+        let eggProductionTotal = 0;
+        let eggProductionActive = 0;
+        let toClaim = 0;
+
+        readyDucks.forEach((duck) => {
+            const eggProduction = parseFloat(duck.eggProduction ?? '0');
+            eggProductionTotal += eggProduction;
+            eggProductionActive += duck.onFarming ? eggProduction : 0;
+            toClaim +=
+                duck.onFarming && duck.toClaim && duck.toClaim > parseFloat((Math.floor(duck.toClaim) / 100).toFixed(2))
+                    ? parseFloat((Math.floor(duck.toClaim) / 100).toFixed(2))
+                    : 0;
+        });
+
+        referralService
+            .getReferrerReward(address)
+            .then((res) => {
+                this.setState(({ stats: oldStats }) => ({
+                    stats: {
+                        ...oldStats,
+                        earnedOnReferrals: (res / 1e2).toFixed(2),
+                    },
+                }));
+            })
+            .catch((e) => {
+                showSuccessMessage(this.props.t, e.message.toString());
+            });
+
+        referralService
+            .getReferralsCount(address)
+            .then((res) => {
+                this.setState(({ stats: oldStats }) => ({
+                    stats: {
+                        ...oldStats,
+                        referrals: res.toFixed(0),
+                    },
+                }));
+            })
+            .catch((e) => {
+                showSuccessMessage(this.props.t, e.message.toString());
+            });
+
+        this.props.actions.updateBalances(this.props.auth.address);
+
+        this.setState(
+            ({ items, pagesNumber }) => ({
+                items: {
+                    ...items,
+                    [Tabs.AllDucks]: readyDucks,
+                    [Tabs.OnSale]: ducksOnSale,
+                    [Tabs.OnFarming]: ducksOnFarming,
+                    [Tabs.InWars]: ducksInWars,
+                    [Tabs.InGames]: ducksInGames,
+                    [Tabs.CanBreed]: fertileDucks,
+                },
+                pagesNumber: {
+                    ...pagesNumber,
+                    [Tabs.AllDucks]: Math.ceil(readyDucks.length / ITEMS_PER_PAGE),
+                    [Tabs.OnSale]: Math.ceil(ducksOnSale.length / ITEMS_PER_PAGE),
+                    [Tabs.OnFarming]: Math.ceil(ducksOnFarming.length / ITEMS_PER_PAGE),
+                    [Tabs.InWars]: Math.ceil(ducksInWars.length / ITEMS_PER_PAGE),
+                    [Tabs.InGames]: Math.ceil(ducksInGames.length / ITEMS_PER_PAGE),
+                    [Tabs.CanBreed]: Math.ceil(fertileDucks.length / ITEMS_PER_PAGE),
+                },
+                stats: {
+                    ...stats,
+                    eggProduction: eggProductionTotal.toFixed(2),
+                    eggProductionActive: eggProductionActive.toFixed(2),
+                    toClaim: toClaim.toFixed(2),
+                },
+            }),
+            () => {
+                this.updateFarmCap();
+            },
+        );
+    }
+
+    async updateFarmCap() {
+        const { items, stats } = this.state;
+
+        if (items[Tabs.AllDucks].length === 0) {
+            return;
+        }
+
+        const duckPrices = await scanService.getDucksMarketPrice(this.state.items[Tabs.AllDucks]);
+        const eggPrice = await pricesAndBalanceService.getEggPrice();
+        const totalPriceInEgg = duckPrices.reduce((acc, { marketPrice }) => acc + marketPrice, 0);
+        stats.ducksPrice = ((totalPriceInEgg / 1e8) * eggPrice).toFixed(0);
+
+        this.setState({ stats });
+    }
+
+    intervalPointer: any = null;
+
+    setActiveTab = (tab) => {
+        this.setState(
+            {
+                activeTab: tab,
+            },
+            () => {
+                if (this.state.address !== null) {
+                    window.history.replaceState(
+                        null,
+                        document.title,
+                        `/portfolio/${this.state.address}/${findTabNameByIndex[this.state.activeTab]}`,
+                    );
+                }
+            },
+        );
+    };
+
+    toggleBuyPerch = () => {
+        this.setState(({ showBuyPerch }) => ({
+            showBuyPerch: !showBuyPerch,
+        }));
+    };
+
+    closeSelectDuckForArtifactModal = () => {
+        this.setState({
+            showSelectDuckForArtifactModal: false,
+            selectedArtefact: null,
+        });
+    };
+
+    clickOnPage = (pageNumber, e) => {
+        const { currentPage } = this.state;
+        currentPage[this.state.activeTab] = pageNumber;
+        this.setState({ currentPage });
+        e.preventDefault();
+        return false;
+    };
+
+    clickOnNextPage = (e) => {
+        const { currentPage } = this.state;
+        currentPage[this.state.activeTab] += currentPage[this.state.activeTab];
+        this.setState({ currentPage });
+        e.preventDefault();
+        return false;
+    };
+
+    clickOnPrevPage = (e) => {
+        const { currentPage } = this.state;
+        currentPage[this.state.activeTab] -= currentPage[this.state.activeTab];
+        this.setState({ currentPage });
+        e.preventDefault();
+        return false;
+    };
+
+    setSelectedPerchColor = (color) => {
+        this.setState({
+            selectedPerchColor: color,
+        });
+    };
+
+    togglePerchModal = () => {
+        this.setState(({ perchModal }) => ({
+            perchModal: !perchModal,
+        }));
+    };
+
+    toggleSuitModal = () => {
+        this.setState(({ suitModal }) => ({
+            suitModal: !suitModal,
+        }));
+    };
+
+    toggleMantleModal = () => {
+        this.setState(({ mantleModal }) => ({
+            mantleModal: !mantleModal,
+        }));
+    };
+
+    buyPerch = async () => {
+        if (this.props.auth.eggsBalance < 1 && !this.state.hasFreePerch) {
+            showErrorMessage(this.props.t, 'portfolio.not_enough_egg');
+            return;
+        }
+
+        const perchPrice = await pricesAndBalanceService.getPerchPriceForUser(this.props.auth.address);
+
+        this.setState({
+            disableBuyBtn: true,
+        });
+
+        try {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                this.state.hasFreePerch ? authService.claimFreePerch : authService.buyPerch,
+                this.props.auth.type,
+                this.state.selectedPerchColor,
+                perchPrice,
+            );
+
+            await waitForTransaction();
+
+            this.setState({
+                showBuyPerch: false,
+                disableBuyBtn: false,
+                hasFreePerch: false,
+                activeTab: Tabs.Artefacts,
+            });
+            await this.updateEmptyPerches(this.state.address);
+
+            showSuccessMessage(this.props.t, 'portfolio.perch_bought');
+        } catch (e) {
+            // @ts-expect-error auto-switched from ts-ignore
+            showErrorMessage(this.props.t, e.message.toString());
+            this.setState({
+                disableBuyBtn: false,
+            });
+        }
+    };
+
+    selectDuckForPerchClick(color) {
+        this.setState({
+            perchModal: true,
+            selectDuckForPerchColor: color,
+        });
+    }
+
+    selectDuckForSuitClick = () => {
+        this.setState({
+            suitModal: true,
+        });
+    };
+
+    selectDuckForMantleClick(mantleId: string) {
+        this.setState({
+            mantleModal: true,
+            selectedMantleId: mantleId,
+        });
+    }
+
+    claimRewardFunction = async (assetId: string) => {
+        try {
+            let claimTx = await authService.farmingClaim(this.props.auth.type, assetId);
+
+            if (typeof claimTx === 'string') {
+                claimTx = JSON.parse(claimTx);
+            }
+
+            await apiService.waitForTx(claimTx.id);
+            this.updateDucks(this.state.address);
+            this.props.actions.updateBalances(this.props.auth.address);
+            showSuccessMessage(this.props.t, 'portfolio.successfully_claimed_egg');
+            this.props.openCharityModal();
+        } catch (e) {
+            // @ts-expect-error auto-switched from ts-ignore
+            showErrorMessage(this.props.t, e.message.toString());
+        }
+    };
+
+    selectDuckForPerch = async (genotype, assetId) => {
+        this.setState({
+            disableSelectDuckForPerch: true,
+        });
+        try {
+            const isJackpot = genotype.split('-')[2][0] === 'J';
+
+            let stakeTx = await authService.stakeNFT(
+                this.props.auth.type,
+                assetId,
+                isJackpot,
+                this.state.selectDuckForPerchColor,
+            );
+
+            if (typeof stakeTx === 'string') {
+                stakeTx = JSON.parse(stakeTx);
+            }
+
+            await apiService.waitForTx(stakeTx.id);
+
+            this.updateEmptyPerches(this.state.address);
+            this.updateDucks(this.state.address);
+            this.setState({
+                disableSelectDuckForPerch: false,
+                perchModal: false,
+            });
+            const duckName = ducksService.getDuckParametersFromGenotype(genotype).duckDetails.name;
+            showSuccessMessage(this.props.t, 'portfolio.sent_to_farming', {
+                duckName,
+            });
+        } catch (e) {
+            // @ts-expect-error auto-switched from ts-ignore
+            showErrorMessage(this.props.t, e.message.toString());
+            this.setState({
+                disableSelectDuckForPerch: false,
+            });
+        }
+    };
+
+    selectDuckForSuit = async (genotype, assetId) => {
+        this.setState({
+            disableSelectDuckForSuit: true,
+        });
+        try {
+            let stakeTx = await authService.lockDuckForMetarace(this.props.auth.type, assetId);
+
+            if (typeof stakeTx === 'string') {
+                stakeTx = JSON.parse(stakeTx);
+            }
+
+            await apiService.waitForTx(stakeTx.id);
+
+            this.updateAvailableSuits(this.state.address);
+            this.updateDucks(this.state.address);
+            this.setState({
+                disableSelectDuckForSuit: false,
+                suitModal: false,
+            });
+            const duckName = ducksService.getDuckParametersFromGenotype(genotype).duckDetails.name;
+            showSuccessMessage(this.props.t, 'portfolio.sent_to_metarace', {
+                duckName,
+            });
+        } catch (e) {
+            // @ts-expect-error auto-switched from ts-ignore
+            showErrorMessage(this.props.t, e.message.toString());
+            this.setState({
+                disableSelectDuckForSuit: false,
+            });
+        }
+    };
+
+    selectDuckForMantle = async (genotype: string, duckId: string) => {
+        this.setState({
+            disableSelectDuckForMantle: true,
+        });
+        try {
+            let stakeTx = await authService.putOnArtefact(this.props.auth.type, duckId, this.state.selectedMantleId);
+
+            if (typeof stakeTx === 'string') {
+                stakeTx = JSON.parse(stakeTx);
+            }
+
+            await apiService.waitForTx(stakeTx.id);
+
+            this.updateFreeMantles(this.state.address);
+            this.updateDucks(this.state.address);
+            this.setState({
+                disableSelectDuckForMantle: false,
+                mantleModal: false,
+            });
+            const duckName = ducksService.getDuckParametersFromGenotype(genotype).duckDetails.name;
+            showSuccessMessage(this.props.t, 'portfolio.sent_to_wars', {
+                duckName,
+            });
+        } catch (e) {
+            // @ts-expect-error auto-switched from ts-ignore
+            showErrorMessage(this.props.t, e.message.toString());
+            this.setState({
+                disableSelectDuckForMantle: false,
+            });
+        }
+    };
+
+    commonSelectDuckForArtefact =
+        (authServiceMethod: (authType: string, duckId: string, artefactId: string) => any, messageKey: string) =>
+        async (artefact: IArtefact, duck: IDuckDetails) => {
+            const { auth } = this.props;
+
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authServiceMethod,
+                auth.type,
+                duck.assetId,
+                artefact.assetId,
+            );
+            await waitForTransaction();
+
+            this.updateDucks(this.state.address);
+            this.updateLootBoxes(this.state.address);
+
+            this.setState({
+                showSelectDuckForArtifactModal: false,
+            });
+
+            showSuccessMessage(this.props.t, messageKey, {
+                duckName: duck.name,
+            });
+        };
+
+    selectDuckForMirrorArtefact = this.commonSelectDuckForArtefact(authService.copyDuck, 'portfolio.duck_cloned');
+
+    selectDuckForMutationArtefact = this.commonSelectDuckForArtefact(
+        authService.addArtefactToDuck,
+        'portfolio.duck_dressed',
+    );
+
+    selectDuckForWearableArtefact = this.commonSelectDuckForArtefact(
+        authService.wearItemToDuck,
+        'portfolio.duck_dressed',
+    );
+
+    selectDuckForArtifact = async (artefact: IArtefact, duck: IDuckDetails) => {
+        this.setState({
+            disableSelectDuckForArtefact: true,
+        });
+
+        try {
+            if (artefact.type === 'ART-MIRROR') {
+                await this.selectDuckForMirrorArtefact(artefact, duck);
+            } else if (artefact.type === 'ART-XHAT' || artefact.type === 'ART-POMP') {
+                await this.selectDuckForMutationArtefact(artefact, duck);
+            } else if (WEARABLE_ITEMS.includes(artefact.type)) {
+                await this.selectDuckForWearableArtefact(artefact, duck);
+            }
+        } catch (e) {
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message));
+        }
+
+        this.setState({
+            disableSelectDuckForArtefact: false,
+        });
+    };
+
+    useArtefact = async (artefact: IArtefact) => {
+        if (artefactService.isUsableOnDuck(artefact.type) || artefactService.isWearable(artefact.type)) {
+            return this.setState({
+                showSelectDuckForArtifactModal: true,
+                selectedArtefact: artefact,
+            });
+        }
+        if (artefactService.isUsableOnAccount(artefact.type)) {
+            return this.removeOneArtefact(artefact.assetId);
+        }
+
+        if (artefactService.isStakeable(artefact.type)) {
+            return this.updateOneArtefact(artefact.assetId);
+        }
+    };
+
+    setOrderBy(type) {
+        this.setState(({ orderBy, orderByAsc }) => ({
+            orderBy: type,
+            orderByAsc: orderBy === type ? !orderByAsc : true,
+        }));
+    }
+
+    isPortfolioEmpty(): boolean {
+        return !!this.state.loaded && Object.values(this.state.items).every((items) => items.length === 0);
+    }
+
+    isUserPortfolio(): boolean {
+        return this.props.auth && this.props.auth.address && this.props.auth.address === this.state.address;
+    }
+
+    onMantleUpgraded = () => {
+        const address =
+            this.props.match.params && this.props.match.params.address && this.props.match.params.address !== 'null'
+                ? this.props.match.params.address
+                : this.props.auth.address;
+        this.updateDucks(address);
+        this.updateFreeMantles(address);
+    };
+
+    async onLootBoxOpen(boxId: string) {
+        try {
+            let openTx = await authService.openLootBox(boxId, this.props.auth.type);
+
+            if (typeof openTx === 'string') {
+                openTx = JSON.parse(openTx);
+            }
+            ArtefactOpenModal.fire({
+                txId: openTx.id,
+                boxId,
+                address: this.props.auth.address,
+                afterOpen: () => this.updateLootBoxes(this.props.auth.address),
+            });
+        } catch (e) {
+            // @ts-expect-error auto-switched from ts-ignore
+            if (e.message.toString().indexOf('User rejection') === -1) {
+                // @ts-expect-error auto-switched from ts-ignore
+                showErrorMessage(this.props.t, e.message.toString(), e);
+            }
+        }
+    }
+
+    render() {
+        const {
+            activeTab,
+            address,
+            currentPage,
+            disableBuyBtn,
+            disableSelectDuckForMantle,
+            disableSelectDuckForPerch,
+            disableSelectDuckForSuit,
+            hasFreePerch,
+            items,
+            loaded,
+            mantleModal,
+            orderBy,
+            orderByAsc,
+            pagesNumber,
+            perchModal,
+            selectedPerchColor,
+            showBuyPerch,
+            stats,
+            suitModal,
+        } = this.state;
+
+        const {
+            auth,
+            match: { params },
+            t,
+        } = this.props;
+
+        const isCurrentUserPortfolio = this.isUserPortfolio();
+        const isOtherPortfolioEmpty = this.isPortfolioEmpty() && !isCurrentUserPortfolio;
+        const isUserPortfolioEmpty = this.isPortfolioEmpty() && isCurrentUserPortfolio;
+
+        if (!loaded) {
+            return <Preloader isFullSize />;
+        }
+
+        if (isUserPortfolioEmpty) {
+            return <WelcomeView title={t('portfolio.empty.title')} />;
+        }
+
+        const itemsPerPage = getItemsPerPage({ activeTab });
+
+        const itemsOnPage = getItemsOnPage({
+            currentPage: currentPage[activeTab],
+            items: items[activeTab],
+            itemsPerPage,
+            orderBy,
+            orderByAsc,
+            t,
+        });
+
+        const { selectDuckForPerchColor } = this.state;
+        const ducksForSelectedPerch = getDucksForSelectedPerch({ items, selectDuckForPerchColor });
+
+        const availableDucks = items[Tabs.AllDucks].filter(
+            (duck: IDuckDetails) => !duck.onSale && !duck.onFarming && !duck.inWars && !duck.lockedInGame,
+        );
+
+        return (
+            <div
+                className={cn('duck-page', 'night-theme', 'portfolio', {
+                    'portfolio--empty': isOtherPortfolioEmpty,
+                })}
+            >
+                {this.state.redirectToSwap && <Redirect to={ROUTES.SWAP_EGG} />}
+
+                {showBuyPerch && (
+                    <BuyPerchPage
+                        selectedPerchColor={selectedPerchColor}
+                        setSelectedPerchColor={this.setSelectedPerchColor}
+                        items={items}
+                        disableBuyBtn={disableBuyBtn}
+                        toggleBuyPerch={this.toggleBuyPerch}
+                        buyPerch={this.buyPerch}
+                        isFreePerch={hasFreePerch}
+                        t={t}
+                        auth={auth}
+                    />
+                )}
+
+                {!showBuyPerch && (
+                    <>
+                        <TopBar address={address} items={items} loaded={loaded} stats={stats} />
+
+                        <ContentWrapper className="portfolio-content">
+                            {(!params || !params.address || params.address === 'null') &&
+                                !auth.address &&
+                                !auth.address && <Redirect to={ROUTES.LOGIN} />}
+
+                            {!isOtherPortfolioEmpty && (
+                                <Filters
+                                    isASC={orderByAsc}
+                                    activeTab={activeTab}
+                                    address={address}
+                                    items={items}
+                                    orderBy={orderBy}
+                                    setActiveTab={this.setActiveTab}
+                                    setOrderBy={(type) => this.setOrderBy(type)}
+                                />
+                            )}
+
+                            {isOtherPortfolioEmpty && (
+                                <div className="portfolio-content-empty">
+                                    <Trans i18nKey="portfolio.no_ducks_yet" />
+                                </div>
+                            )}
+
+                            <CardsContainer>
+                                {getTriggerBlocks({ props: this.props, state: this.state })}
+
+                                {(activeTab === Tabs.AllDucks ||
+                                    activeTab === Tabs.InWars ||
+                                    activeTab === Tabs.InGames ||
+                                    activeTab === Tabs.CanBreed) &&
+                                    itemsOnPage.map((duck: IDuckDetails) => (
+                                        <Duck
+                                            key={duck.assetId}
+                                            params={duck}
+                                            {...(isCurrentUserPortfolio &&
+                                                duck.onFarming && {
+                                                    onClick: () => this.claimRewardFunction(duck.assetId),
+                                                })}
+                                        />
+                                    ))}
+
+                                {activeTab === Tabs.Artefacts && (
+                                    <>
+                                        {items[Tabs.Suits].map((_, idx) => (
+                                            <Suit key={String(idx)} onClick={this.selectDuckForSuitClick} />
+                                        ))}
+
+                                        {items[Tabs.LootBoxes].map((lootBoxOrArtefact) =>
+                                            lootBoxOrArtefact.isBox ? (
+                                                <LootBox
+                                                    key={lootBoxOrArtefact.boxId}
+                                                    onClick={
+                                                        isCurrentUserPortfolio
+                                                            ? () => this.onLootBoxOpen(lootBoxOrArtefact.boxId)
+                                                            : undefined
+                                                    }
+                                                />
+                                            ) : (
+                                                <Artefact
+                                                    key={lootBoxOrArtefact.assetId}
+                                                    artefact={lootBoxOrArtefact}
+                                                    onUse={isCurrentUserPortfolio ? this.useArtefact : undefined}
+                                                />
+                                            ),
+                                        )}
+
+                                        {items[Tabs.Mantles].map((artefact) => (
+                                            <FreeMantle
+                                                key={artefact.artefactId}
+                                                artefact={artefact}
+                                                onMantleUpgraded={this.onMantleUpgraded}
+                                                onClick={
+                                                    isCurrentUserPortfolio
+                                                        ? () => this.selectDuckForMantleClick(artefact.artefactId)
+                                                        : undefined
+                                                }
+                                            />
+                                        ))}
+
+                                        {items[Tabs.Artefacts].map((perch, idx) => (
+                                            <EmptyPerch
+                                                key={String(idx)}
+                                                onClick={
+                                                    isCurrentUserPortfolio
+                                                        ? () => this.selectDuckForPerchClick(perch.color)
+                                                        : undefined
+                                                }
+                                                color={perch.color}
+                                            />
+                                        ))}
+
+                                        <Modal isOpen={perchModal} size="lg" toggle={this.togglePerchModal}>
+                                            <ModalHeader toggle={this.togglePerchModal}>
+                                                <Trans i18nKey="portfolio.select_duck_for_farming" />
+                                            </ModalHeader>
+
+                                            <ModalBody>
+                                                <CardsContainer>
+                                                    {ducksForSelectedPerch.map((duck: IDuckDetails) => (
+                                                        <Duck
+                                                            withoutLink
+                                                            withoutGeneration
+                                                            key={duck.assetId}
+                                                            disabled={disableSelectDuckForPerch}
+                                                            buttonText="Select"
+                                                            params={duck}
+                                                            {...(!disableSelectDuckForPerch && {
+                                                                onClick: () =>
+                                                                    this.selectDuckForPerch(duck.name, duck.assetId),
+                                                            })}
+                                                        />
+                                                    ))}
+                                                </CardsContainer>
+
+                                                {ducksForSelectedPerch.length === 0 && (
+                                                    <Alert color="warning text-center">
+                                                        <Trans i18nKey="portfolio.no_duck_with_same_color" />
+                                                    </Alert>
+                                                )}
+                                            </ModalBody>
+
+                                            <ModalFooter>
+                                                <Button color="yellow" size="lg" onClick={this.togglePerchModal}>
+                                                    <Trans i18nKey="common.close" />
+                                                </Button>
+                                            </ModalFooter>
+                                        </Modal>
+
+                                        <Modal isOpen={suitModal} size="lg" toggle={this.toggleSuitModal}>
+                                            <ModalHeader toggle={this.toggleSuitModal}>
+                                                <Trans i18nKey="portfolio.select_duck_for_metarace" />
+                                            </ModalHeader>
+
+                                            <ModalBody>
+                                                <Alert color="warning">
+                                                    Please note: ducks locked for Metarace can be unlocked only after 48
+                                                    hours!
+                                                </Alert>
+
+                                                <CardsContainer>
+                                                    {availableDucks.map((duck: IDuckDetails) => (
+                                                        <Duck
+                                                            withoutLink
+                                                            withoutGeneration
+                                                            key={duck.assetId}
+                                                            disabled={disableSelectDuckForSuit}
+                                                            buttonText="Select"
+                                                            params={duck}
+                                                            {...(!disableSelectDuckForSuit && {
+                                                                onClick: () =>
+                                                                    this.selectDuckForSuit(duck.name, duck.assetId),
+                                                            })}
+                                                        />
+                                                    ))}
+                                                </CardsContainer>
+
+                                                {availableDucks.length === 0 && (
+                                                    <Alert color="warning text-center">
+                                                        <Trans i18nKey="portfolio.no_duck_with_same_color" />
+                                                    </Alert>
+                                                )}
+                                            </ModalBody>
+
+                                            <ModalFooter>
+                                                <Button color="secondary" size="lg" onClick={this.togglePerchModal}>
+                                                    <Trans i18nKey="common.close" />
+                                                </Button>
+                                            </ModalFooter>
+                                        </Modal>
+
+                                        {this.state.selectedArtefact && (
+                                            <SelectDuckForArtefactModal
+                                                artefact={this.state.selectedArtefact}
+                                                ducks={availableDucks}
+                                                isOpen={this.state.showSelectDuckForArtifactModal}
+                                                disableForm={this.state.disableSelectDuckForArtefact}
+                                                onSelect={this.selectDuckForArtifact}
+                                                onClose={this.closeSelectDuckForArtifactModal}
+                                            />
+                                        )}
+                                    </>
+                                )}
+
+                                {isCurrentUserPortfolio && (
+                                    <Modal isOpen={mantleModal} size="lg" toggle={this.toggleMantleModal}>
+                                        <ModalHeader toggle={this.toggleMantleModal}>
+                                            <Trans i18nKey="portfolio.select_duck_for_wars" />
+                                        </ModalHeader>
+
+                                        <ModalBody>
+                                            <CardsContainer>
+                                                {availableDucks.map((duck: IDuckDetails) => (
+                                                    <Duck
+                                                        withoutGeneration
+                                                        withoutLink
+                                                        key={duck.assetId}
+                                                        disabled={disableSelectDuckForMantle}
+                                                        params={duck}
+                                                        {...(!disableSelectDuckForMantle && {
+                                                            onClick: () =>
+                                                                this.selectDuckForMantle(duck.name, duck.assetId),
+                                                        })}
+                                                    />
+                                                ))}
+                                            </CardsContainer>
+
+                                            {availableDucks.length === 0 && (
+                                                <Alert color="warning text-center">
+                                                    <Trans i18nKey="portfolio.no_free_ducks" />
+                                                </Alert>
+                                            )}
+                                        </ModalBody>
+
+                                        <ModalFooter>
+                                            <Button color="yellow" size="lg" onClick={this.toggleMantleModal}>
+                                                <Trans i18nKey="common.close" />
+                                            </Button>
+                                        </ModalFooter>
+                                    </Modal>
+                                )}
+
+                                {activeTab === Tabs.OnSale &&
+                                    itemsOnPage.map((duck: IDuckDetails) => <Duck key={duck.assetId} params={duck} />)}
+
+                                {activeTab === Tabs.OnFarming &&
+                                    itemsOnPage.map((duck: IDuckDetails) => (
+                                        <Duck
+                                            key={duck.assetId}
+                                            disabled={!(auth && auth.address && address === auth.address)}
+                                            params={duck}
+                                            onClick={
+                                                isCurrentUserPortfolio
+                                                    ? () => this.claimRewardFunction(duck.assetId)
+                                                    : undefined
+                                            }
+                                        />
+                                    ))}
+
+                                {activeTab === Tabs.Rebirths &&
+                                    itemsOnPage.map((rebirth: { assetId: string }) => (
+                                        <RebirthGates key={rebirth.assetId} assetId={rebirth.assetId} />
+                                    ))}
+
+                                {(activeTab === Tabs.BabyDucks ||
+                                    activeTab === Tabs.GenesisDuckling ||
+                                    activeTab === Tabs.BredDucklings) &&
+                                    itemsOnPage.map((baby: Duckling) => (
+                                        <DucklingCard
+                                            key={baby.assetId}
+                                            id={baby.assetId}
+                                            address={auth && auth.address ? auth.address : null}
+                                            duckling={baby}
+                                        />
+                                    ))}
+                            </CardsContainer>
+
+                            {this.state.loaded && (
+                                <MobileScrollerContainer>
+                                    <CollapsablePagination
+                                        className="portfolio-pagination"
+                                        currentPage={currentPage[activeTab]}
+                                        pagesNumber={pagesNumber[activeTab]}
+                                        clickOnPrevPage={this.clickOnPrevPage}
+                                        clickOnPage={this.clickOnPage}
+                                        clickOnNextPage={this.clickOnNextPage}
+                                    />
+                                </MobileScrollerContainer>
+                            )}
+                        </ContentWrapper>
+                    </>
+                )}
+            </div>
+        );
+    }
+}
+
+const mapStateToProps = (state) => ({
+    settings: state.settings,
+    auth: state.auth,
+});
+
+// @ts-expect-error auto-switched from ts-ignore
+const mapDispatchToProps = (dispatch) => ({ actions: bindActionCreators(actions, dispatch) });
+
+const WrappedPortfolio = withTranslation('translations')(connect(mapStateToProps, mapDispatchToProps)(Portfolio));
+
+// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+const PortfolioWrapper = (props) => {
+    const openCharityModal = useJuneFirstCharityModalOpener();
+    const { userAddress } = useAuth();
+    const { address = userAddress } = useParams<{ address?: addressId }>();
+
+    if (!isAddress(address)) {
+        return <Redirect to={ROUTES.WELCOME} />;
+    }
+
+    return <WrappedPortfolio {...props} address={address} openCharityModal={openCharityModal} />;
+};
+
+export default PortfolioWrapper;

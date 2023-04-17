@@ -1,0 +1,124 @@
+@import 'src/styles/colors'
+@import 'src/styles/mixins'
+//@import "../../../styles/bootstrap/variables"
+@import "src/styles/app/common/variables"
+
+.wars
+    .page-loader
+        left: 0 !important
+    h2, p
+        margin: 0
+        padding: 0
+        color: #fff
+    h2
+        font-weight: bold
+    mark
+        margin: 0
+        padding: 0
+        background: transparent
+    .btn
+        font-weight: bold
+    .btn-lg
+        padding: 0
+    .btn-primary
+        background: $color-blue
+        border-color: $color-blue
+    .stats-item
+        display: flex
+        &__title
+            color: $color-muted
+        &__space
+            flex-grow: 1
+            background: transparent url("data:image/svg+xml,%3Csvg width='2' height='2' viewBox='0 0 2 2' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1H80' stroke='%23353B47' stroke-linecap='round' stroke-dasharray='0.1 2'/%3E%3C/svg%3E") repeat-x center bottom
+        &__value
+            color: #fff
+            font-weight: bold
+            small
+                font-size: 0.75em
+    &__gap
+        top: 0
+        left: 0
+        z-index: 1
+        width: 100%
+        height: 100%
+        display: flex
+        position: fixed
+        flex-direction: column
+        justify-content: center
+        align-items: center
+        background: #19202E
+        &:before
+            content: ''
+            display: block
+            width: 60vw
+            height: 60vw
+            filter: invert(1)
+            margin-bottom: 10vw
+            transform-origin: center center
+            animation: pulseOrientation 700ms 0s infinite alternate cubic-bezier(0.600, -0.280, 0.735, 0.045)
+            background: url(../../../assets/svg/orientationIcon.svg) no-repeat center/contain
+    .tabs
+        &__tabs
+            display: flex
+        &__tab
+            user-select: none
+            flex-shrink: 0
+            cursor: pointer
+            font-weight: bold
+            &_active
+                color: #fff !important
+                border-bottom-color: #3377FF !important
+            &:hover
+                color: rgba(#fff, 0.4)
+                border-bottom-color: rgba(#3377FF, 0.6)
+    @include mediaRapture('desktop')
+        height: calc(100vh - 97px)
+        font-size: pxvh(15)
+        .no-header &
+            top: 0
+            left: 0
+            z-index: 1
+            height: 100%
+            width: 100%
+            position: fixed
+        &__gap
+            display: none
+        h2
+            font-size: pxvh(36)
+            line-height: pxvh(42)
+            letter-spacing: pxvh(-1.4)
+        p
+            font-size: pxvh(16)
+            line-height: pxvh(24)
+            letter-spacing: pxvh(-0.4)
+        .btn-lg
+            font-size: pxvh(16)
+            line-height: pxvh(48)
+            border-radius: pxvh(12)
+        .stats-item
+            margin-bottom: pxvh(8)
+            &:last-child
+                margin-bottom: 0
+            &__title
+                font-size: pxvh(16)
+                line-height: pxvh(24)
+            &__value
+                font-size: pxvh(16)
+            &__space
+                margin-bottom: pxvh(5)
+        .tabs
+            &__tabs
+                border-bottom: pxvh(1) solid #353B47
+            &__tab
+                font-size: pxvh(16)
+                line-height: pxvh(24)
+                letter-spacing: pxvh(-0.4)
+                padding: pxvh(8) pxvh(16)
+                border-bottom: pxvh(3) solid transparent
+            &__content
+                padding-top: pxvh(16)
+@keyframes pulseOrientation
+    from
+        transform: scale(1) rotate(0deg)
+    to
+        transform: scale(1.2) rotate(-15deg)

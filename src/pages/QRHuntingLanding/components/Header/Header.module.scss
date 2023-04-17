@@ -1,0 +1,8 @@
+@import 'src/styles/app/common/variables';
+
+.header {
+    text-transform: uppercase;
+    font-size: $xs-font-size;
+    letter-spacing: 0.04px;
+    padding: 24px 0;
+}

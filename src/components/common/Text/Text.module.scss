@@ -1,0 +1,129 @@
+@import 'src/styles/mixins';
+
+.default {
+    font-size: var(--font-size);
+    line-height: 22px;
+}
+
+.xs {
+    font-size: var(--xs-font-size);
+}
+
+.small {
+    font-size: var(--s-font-size);
+    line-height: 17px;
+}
+
+.medium {
+    font-size: var(--m-font-size);
+    line-height: 26px;
+}
+
+.large {
+    font-size: var(--l-font-size);
+}
+
+.xl {
+    font-size: var(--xl-font-size);
+    line-height: 42px;
+}
+
+.left {
+    text-align: left;
+}
+
+.right {
+    text-align: right;
+}
+
+.center {
+    text-align: center;
+}
+
+.block {
+    display: block;
+}
+
+.uppercase {
+    text-transform: uppercase;
+}
+
+.capitalize {
+    text-transform: capitalize;
+}
+
+.lineThrough {
+    text-decoration: line-through;
+}
+
+.transparent {
+    opacity: 0.3;
+}
+
+.black {
+    color: var(--color-black);
+}
+
+.white {
+    color: var(--color-white);
+}
+
+.grayWhite {
+    color: var(--color-gray-white);
+}
+
+.yellow {
+    color: var(--color-yellow);
+}
+
+.darkYellow {
+    color: var(--color-dark-yellow);
+}
+
+.orange {
+    color: var(--color-orange);
+}
+
+.lightRed {
+    color: var(--color-light-red);
+}
+
+.red {
+    color: var(--color-red);
+}
+
+.lightGreen {
+    color: var(--color-light-green);
+}
+
+.green {
+    color: var(--color-green);
+}
+
+.blue {
+    color: var(--color-blue);
+}
+
+.lightBlue {
+    color: var(--color-light-blue);
+}
+
+.turquoise {
+    color: var(--color-turquoise);
+}
+
+.purpleRose {
+    color: var(--color-purple-rose);
+}
+
+.pink {
+    color: var(--color-pink);
+}
+
+.darkPink {
+    color: var(--color-dark-pink);
+}
+
+.magenta {
+    color: var(--color-magenta);
+}

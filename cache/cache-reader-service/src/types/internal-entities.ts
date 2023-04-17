@@ -1,0 +1,121 @@
+import type { Nft } from '../../../cache-common/models';
+
+export interface BidEntity {
+    bidId: string;
+    amount: number;
+    auctionId: string;
+    author: string;
+    status: string;
+}
+
+export interface AuctionEntity {
+    auctionId: string;
+    assetId: string;
+    bids: BidEntity[];
+    currency: string;
+    description: string;
+    instantPrice: number;
+    startPrice: number;
+    startedAt: number;
+    status: string;
+}
+
+export interface ConnectionEntity {
+    duckId: string;
+    assetId: string;
+    type: string;
+    item: Nft;
+}
+
+interface NftLockEntity {
+    assetId: string;
+    dApp: string;
+    lockedTill?: number | null;
+    unlockedTill?: number | null;
+}
+
+export interface NftEntity {
+    assetId: string;
+    issueHeight: number;
+    createdAt: Date;
+    issuer: string;
+    name: string;
+    originTransactionId: string;
+    type: string;
+    owner: string;
+}
+
+export interface DuckProps {
+    assetId: string;
+    genotype: string;
+    genesTemplate: string;
+    generation: string;
+    color: string;
+    issueNumber: number;
+    achievements: string[];
+    parents: string[];
+    offspring?: string;
+    grownFrom?: string;
+    ducksWithSameGenotype: number;
+    ducksWithSameGenesTemplate: number;
+    excluded: boolean;
+    productivity?: number;
+}
+
+export interface DuckEntity extends NftEntity, DuckProps {
+    auction: AuctionEntity;
+    connections: ConnectionEntity[];
+    locks: NftLockEntity[];
+}
+
+export interface DucklingEntity extends NftEntity {
+    level: number;
+    blacklisted: boolean;
+    grownByTx?: string;
+    generation: string;
+    fedSpice?: number;
+    feedNeeded?: number;
+    startPercentage: number;
+    issuedByFeedCall: boolean;
+}
+
+export interface MantleEntity extends NftEntity {
+    level: number;
+    auction?: AuctionEntity;
+    connection?: ConnectionEntity;
+    locks: NftLockEntity[];
+}
+
+export interface AccessItemEntity extends NftEntity {
+    connection?: ConnectionEntity;
+    locks: NftLockEntity[];
+}
+
+export interface ArtefactEntity extends NftEntity {
+    auction?: AuctionEntity;
+    connection?: ConnectionEntity;
+    locks: NftLockEntity[];
+}
+
+export type ItemEntity = MantleEntity | AccessItemEntity | ArtefactEntity;
+
+export type RentalDuck = {
+    assetId: string;
+    color: string;
+    dailyLimit: number;
+    eggProduction: number;
+    excluded: boolean;
+    generation: string;
+    genotype: string;
+    issueHeight: number;
+    issuer: string;
+    lockDuration: number;
+    lockedAt: string;
+    name: string;
+    offspring: string;
+    originTransactionId: string;
+    owner: string;
+    rewardRatio: number;
+    totalCapacity: number;
+    type: string;
+};

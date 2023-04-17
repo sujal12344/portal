@@ -1,0 +1,43 @@
+.container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    z-index: 10;
+}
+
+.data {
+    display: flex;
+}
+
+.dataItem {
+    & + & {
+        margin-left: 10px;
+    }
+}
+
+.value {
+    line-height: 1;
+}
+
+.sup {
+    font-size: 15px;
+}
+
+.egg {
+    height: 12px;
+    margin-right: 5px;
+}
+
+.title {
+    display: flex;
+    align-items: center;
+}
+
+.button {
+    min-width: 100px;
+    background-color: #242424;
+}

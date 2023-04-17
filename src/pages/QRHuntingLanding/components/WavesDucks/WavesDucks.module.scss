@@ -1,0 +1,127 @@
+@import 'src/styles/colors';
+@import 'src/styles/mixins';
+@import 'src/styles/app/common/variables';
+
+.mainPart {
+    padding: 40px 20px 32px;
+}
+
+.title {
+    font-size: $xxl-font-size;
+    margin-bottom: 36px;
+    line-height: 48px;
+
+    @media (min-width: 768px) {
+        padding: 0 60px;
+    }
+}
+
+.sumContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    width: 320px;
+    height: 240px;
+    margin: 0 auto;
+    padding: 50px 0 70px 0;
+}
+
+.duckWrapper {
+    @include square(128);
+    position: absolute;
+    left: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: opacity 1s, transform 0.5s;
+    opacity: 0;
+
+    &.plusWrapper {
+        background: none;
+    }
+
+    &.show {
+        opacity: 1;
+    }
+
+    &.toCenter {
+        transform: translateX(((320px / 128px - 1) * 100%) / 2);
+    }
+
+    &.toLeft {
+        transform: translateX(0);
+    }
+
+    &.toRight {
+        transform: translateX((320px / 128px - 1) * 100%);
+    }
+}
+
+.duck {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    max-height: 150px;
+
+    &.plus {
+        bottom: auto;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.duckText {
+    position: absolute;
+    bottom: -36px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.2);
+    text-transform: uppercase;
+    white-space: nowrap;
+    font-size: $s-font-size;
+}
+
+.plus {
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 64px;
+}
+
+.text {
+    font-size: 18px;
+    line-height: 24px;
+    margin-bottom: 20px;
+
+    @media (min-width: 768px) {
+        padding: 0 60px;
+    }
+}
+
+.link {
+    display: inline-block;
+    font-size: 18px;
+}
+
+.property {
+    padding: 40px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+    &:last-child {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+}
+
+.propTitle {
+    font-size: 18px;
+    line-height: 24px;
+}
+
+.propValue {
+    margin-top: 10px;
+    font-size: 50px;
+    line-height: 55px;
+}
+
+.propSubtitle {
+    margin-top: 10px;
+}

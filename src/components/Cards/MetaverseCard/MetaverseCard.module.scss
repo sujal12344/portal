@@ -1,0 +1,99 @@
+@import 'src/styles/mixins';
+
+.card {
+    @include square(300);
+    @include radius();
+
+    transition: transform 0.3s linear;
+    will-change: transform;
+    padding: $desktop-padding;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: $color-white;
+    text-align: center;
+    background: $color-dark-gray;
+
+    &:hover {
+        opacity: 1;
+    }
+
+    &:not(.disabled):hover {
+        transform: translateY(-10px) scale(1.01);
+
+        .content {
+            opacity: 0;
+            visibility: hidden;
+            max-height: 0;
+        }
+
+        .btn {
+            opacity: 1;
+            visibility: visible;
+            max-height: 60px;
+        }
+    }
+}
+
+.wars {
+    background: var(--color-yellow);
+    color: $color-dark;
+}
+
+.metarace {
+    background: #427fe7;
+    color: $color-dark;
+}
+
+.duckHunt {
+    background: #5453c8;
+    color: $color-dark;
+}
+
+.comingSoon {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 20px;
+    padding: 0 6px;
+    background: $color-white;
+    color: $color-dark;
+    font-size: $s-font-size;
+}
+
+.img {
+    height: 1px;
+    width: 100%;
+    flex: 1 1 auto;
+    object-fit: contain;
+}
+
+.content {
+    transition: 0.3s;
+    flex: none;
+    opacity: 1;
+    height: 100%;
+    max-height: 60px;
+}
+
+.btn {
+    @include radius(40);
+
+    opacity: 0;
+    visibility: hidden;
+    height: 100%;
+    max-height: 0;
+    transition: 0.3s;
+    font-size: $l-font-size;
+    background-color: $color-white;
+    color: $color-dark;
+    will-change: transform;
+
+    &:not(:disabled):hover {
+        transform: scale(1.05);
+        background-color: $color-white;
+        color: $color-dark;
+    }
+}

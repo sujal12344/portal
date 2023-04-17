@@ -1,0 +1,21 @@
+.duck {
+    margin: 0 20px;
+
+    & + & {
+        margin-top: 12px;
+    }
+
+    &:last-child {
+        margin-bottom: 20px;
+    }
+}
+
+.btn {
+    width: calc(100% - 20px * 2);
+    margin: 10px 20px 20px;
+}
+
+.text {
+    margin: 80px 0 10px;
+    text-align: center;
+}

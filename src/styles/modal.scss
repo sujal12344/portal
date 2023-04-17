@@ -1,0 +1,95 @@
+@import 'colors';
+
+@mixin modal-title {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 4;
+}
+
+@mixin modal-sub-text {
+    color: white;
+    font-size: 16px;
+    font-weight: 400;
+    text-align: center;
+    line-height: 1;
+}
+
+@mixin modal-img {
+    max-width: 210px;
+    max-height: 210px;
+    width: 20vw;
+    height: 20vw;
+    margin: auto;
+}
+
+// -------- sa2
+
+@mixin modal() {
+    margin: 15px 30px;
+    &__br {
+        margin-bottom: 10px;
+    }
+
+    &__title {
+        font-size: 24px;
+        font-style: normal;
+        font-weight: bold;
+        line-height: 32px;
+        text-align: left;
+        color: #ffffff;
+        margin-bottom: 30px;
+    }
+    &__sub-title {
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 16px;
+        text-align: left;
+        color: #aaaeb4;
+        margin-bottom: 10px;
+    }
+    &__btn-group {
+        button:nth-child(even) {
+            margin-top: 10px;
+        }
+    }
+    &__btn-active,
+    &__btn {
+        color: #ffffff;
+        padding: 10px;
+        border-radius: 20px;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: bold;
+        line-height: 24px;
+        cursor: pointer;
+        transition: 0.3s;
+        user-select: none;
+        text-align: center;
+        border: 0;
+        width: 100%;
+        &:disabled {
+            background: $color-grey;
+        }
+    }
+    &__btn-active {
+        background: #0055fe;
+        &:hover {
+            background: darken(#0055fe, 10%);
+            &:disabled {
+                background: $color-grey-dark;
+            }
+        }
+    }
+    &__btn {
+        background: #353b47;
+        &:hover {
+            background: darken(#353b47, 10%);
+            &:disabled {
+                background: $color-grey-dark;
+            }
+        }
+    }
+}

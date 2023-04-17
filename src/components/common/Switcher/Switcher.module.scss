@@ -1,0 +1,49 @@
+@import 'src/styles/mixins';
+
+.switcher {
+    display: flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+}
+
+.input {
+    @include visuallyHidden();
+}
+
+.control {
+    @include radius(10);
+    @include transitions(background-color);
+    background-color: $color-muted;
+    content: '';
+    width: 32px;
+    height: 20px;
+    margin-right: 10px;
+    padding: 2px;
+
+    .switcher:hover & {
+        background-color: $color-grey;
+    }
+
+    &::before {
+        @include circle(16);
+        @include transitions(transform);
+        background-color: $color-white;
+        box-shadow: 0 0 2px transparentize($color-black, 0.92), 0 2px 24px transparentize($color-black, 0.92);
+        content: '';
+        display: block;
+    }
+
+    .input:checked + & {
+        background-color: $color-blue;
+
+        &::before {
+            transform: translateX(calc(100% - 4px));
+        }
+    }
+}
+
+.label {
+    color: $text-color;
+    user-select: none;
+}

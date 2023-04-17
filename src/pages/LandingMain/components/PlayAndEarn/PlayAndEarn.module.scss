@@ -1,0 +1,22 @@
+@import 'src/styles/mixins';
+
+.text {
+    max-width: 538px;
+    align-self: center;
+}
+
+.cardsList {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 20px 0 0 -20px;
+}
+
+.card {
+    @include square(500);
+    margin: 20px 0 0 20px;
+
+    @include media_768() {
+        @include square(320);
+    }
+}

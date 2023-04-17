@@ -1,0 +1,71 @@
+@import 'src/styles/mixins';
+
+.wrapper {
+    position: relative;
+}
+
+.bell {
+    @include square(40);
+    @include radius(40);
+    @include f-center();
+    background-color: $color-dark-gray;
+    color: $color-white;
+    transition: background-color 0.15s linear;
+    will-change: background-color;
+    position: relative;
+
+    @include large-then-tablet() {
+        &:hover {
+            background-color: $color-blue;
+        }
+    }
+
+    &.active {
+        background-color: $color-blue;
+    }
+}
+
+.unreadCount {
+    @include radius();
+    @include f-center();
+    background-color: $color-red;
+    color: $color-white;
+    font-size: $xs-font-size;
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 14px;
+    height: 14px;
+    line-height: 1;
+    padding: 2px 4px;
+}
+
+.container {
+    @include radius();
+    color: $color-white;
+    background-color: $color-blue;
+    overflow: hidden;
+    position: absolute;
+    z-index: 1000;
+    width: 360px;
+}
+
+.title {
+    color: $color-white;
+    position: absolute;
+    top: 0;
+    left: 0;
+    line-height: 40px;
+    padding: 20px;
+}
+
+.newsWrapper {
+    @include hide-scroll();
+    max-height: 80vh;
+    overflow: auto;
+    padding-top: 80px;
+
+    @include media_768 {
+        height: calc(100vh - 80px);
+    }
+}

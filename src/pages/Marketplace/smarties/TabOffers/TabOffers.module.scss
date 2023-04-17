@@ -1,0 +1,51 @@
+@import 'src/styles/mixins';
+
+.spinner {
+    margin-top: 100px;
+}
+
+.cardsContainer {
+    justify-content: center;
+    width: 100%;
+}
+
+.cosmeticCardsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: inherit;
+    width: 100%;
+    padding-bottom: 40px;
+}
+
+.fetching {
+    opacity: 0.3;
+}
+
+.btn {
+    align-items: flex-start;
+}
+
+.priceWithPerchContainer {
+    display: flex;
+}
+
+.priceWithPerch {
+    text-decoration: line-through;
+    margin-left: auto;
+}
+
+.duckHuntTopText {
+    opacity: 1;
+}
+
+.duckHuntEgg {
+    margin-right: 4px;
+}
+
+.duckHuntTotal {
+    opacity: 0.4;
+}
+
+.pagination {
+    margin-top: 36px;
+}

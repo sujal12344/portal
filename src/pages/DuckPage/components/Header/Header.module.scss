@@ -1,0 +1,16 @@
+@import 'src/styles/mixins';
+
+.backLinkContainer {
+    display: flex;
+    align-items: center;
+    height: $header-height;
+    margin-bottom: 20px;
+
+    @include media_1024() {
+        height: auto;
+    }
+
+    @include media_768() {
+        display: none;
+    }
+}

@@ -1,0 +1,11 @@
+@import 'src/styles/mixins'
+
+.root
+    ul
+        color: #fff
+@include mediaRapture('desktop')
+    .root
+        padding-top: pxvh(24)
+    .action
+        width: pxvh(300)
+        margin-top: pxvh(24)

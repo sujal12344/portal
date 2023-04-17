@@ -1,0 +1,28 @@
+.root {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: #5453c8;
+    border-radius: 20px 20px 0 0;
+    color: #fff;
+}
+
+.closeButton {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 20px;
+}
+
+.title {
+    margin: 30px 60px 0;
+}
+
+.subtitle {
+    margin-bottom: 20px;
+}
+
+.content {
+    margin: 15px 20px 30px;
+    text-align: center;
+}

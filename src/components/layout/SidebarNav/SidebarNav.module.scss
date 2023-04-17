@@ -1,0 +1,55 @@
+@import 'src/styles/mixins';
+
+.tooltip {
+    display: block;
+}
+
+.link {
+    @include f-center();
+    @include square($nav-width);
+    transition: background-color 0.15s linear;
+    will-change: background-color;
+
+    @include large-then-tablet() {
+        &:hover {
+            background-color: $color-dark-2;
+        }
+    }
+
+    &.active {
+        background-color: $color-dark-2;
+        color: $color-white;
+    }
+}
+
+.img {
+    max-height: 100%;
+}
+
+.newContainer {
+    position: relative;
+}
+
+.new {
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 10px;
+    text-align: center;
+    letter-spacing: -0.2px;
+    position: absolute;
+    color: #ffffff;
+    top: -27px;
+    right: -45px;
+
+    background: #d64422;
+    padding: 3px 4px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.rentalplaceImage {
+    max-height: 50px;
+}

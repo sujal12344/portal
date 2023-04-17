@@ -1,0 +1,138 @@
+@import 'src/styles/mixins';
+
+$arrow-width: 10px;
+$arrow-height: 6px;
+$arrow-offset: 5px;
+$tooltip-max-width: 360px;
+
+$golden: #dedb9e;
+$platinum: #ecdef2;
+
+.tooltip {
+    display: inline-block;
+    cursor: pointer;
+}
+
+.fitContent {
+    display: inherit;
+    width: fit-content;
+}
+
+.tooltipContainer {
+    @include radius(4);
+    font-size: $s-font-size;
+    color: $color-dark;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1001;
+    line-height: 16px;
+    max-width: $tooltip-max-width;
+    padding: 5px;
+    display: none;
+
+    &.shown {
+        display: block;
+    }
+
+    &.hide {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &.blue {
+        background-color: $color-blue;
+        color: $color-white;
+    }
+
+    &.silver {
+        background-color: $color-white;
+    }
+
+    &.golden {
+        background-color: $golden;
+    }
+
+    &.platinum {
+        background-color: $platinum;
+    }
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: -$arrow-height - $arrow-offset;
+        right: -$arrow-height - $arrow-offset;
+        bottom: -$arrow-height - $arrow-offset;
+        left: -$arrow-height - $arrow-offset;
+        z-index: -1;
+    }
+}
+
+.arrow {
+    position: absolute;
+    border: solid transparent;
+
+    &.top {
+        @include triangle('bottom', $arrow-width, $arrow-height);
+
+        .blue & {
+            border-top-color: $color-blue;
+        }
+
+        .golden & {
+            border-top-color: $golden;
+        }
+
+        .platinum & {
+            border-top-color: $platinum;
+        }
+    }
+
+    &.right {
+        @include triangle('left', $arrow-height, $arrow-width);
+
+        .blue & {
+            border-right-color: $color-blue;
+        }
+
+        .golden & {
+            border-right-color: $golden;
+        }
+
+        .platinum & {
+            border-right-color: $platinum;
+        }
+    }
+
+    &.bottom {
+        @include triangle('top', $arrow-width, $arrow-height);
+
+        .blue & {
+            border-bottom-color: $color-blue;
+        }
+
+        .golden & {
+            border-bottom-color: $golden;
+        }
+
+        .platinum & {
+            border-bottom-color: $platinum;
+        }
+    }
+
+    &.left {
+        @include triangle('right', $arrow-height, $arrow-width);
+
+        .blue & {
+            border-left-color: $color-blue;
+        }
+
+        .golden & {
+            border-left-color: $golden;
+        }
+
+        .platinum & {
+            border-left-color: $platinum;
+        }
+    }
+}

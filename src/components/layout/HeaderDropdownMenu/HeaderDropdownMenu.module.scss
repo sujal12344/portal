@@ -1,0 +1,39 @@
+@import 'src/styles/mixins';
+@import 'src/styles/colors';
+
+.dropdownMenu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.list {
+    position: absolute;
+}
+
+.listContainer {
+    @include bottom-radius(10);
+    background: $color-blue;
+    padding-bottom: 10px;
+}
+
+.listItem {
+    font-size: $s-font-size;
+    color: $color-white;
+    transition: opacity 0.3s linear;
+    will-change: opacity;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
+    text-align: left;
+    width: 100%;
+    line-height: 36px;
+    padding: 0 15px;
+
+    &:hover {
+        color: $color-white;
+        opacity: 0.5;
+        text-decoration: none;
+    }
+}

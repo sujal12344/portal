@@ -1,0 +1,23 @@
+@import '/src/styles/mixins';
+
+.container {
+    border: solid transparentize($color-white, 0.9);
+    border-width: 1px 0;
+}
+
+.reward {
+    padding: 10px 20px 24px;
+
+    & + & {
+        border-top: 1px solid transparentize($color-white, 0.9);
+    }
+}
+
+.date {
+    margin-bottom: 5px;
+}
+
+.value {
+    display: inline-flex;
+    align-items: center;
+}

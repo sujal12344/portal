@@ -1,0 +1,89 @@
+export const Tabs = {
+    AllDucks: 0,
+    OnFarming: 1,
+    OnSale: 2,
+    Artefacts: 3,
+    Rebirths: 4,
+    BabyDucks: 5,
+    Mantles: 6,
+    InWars: 7,
+    LootBoxes: 8,
+    Suits: 9,
+    InGames: 10,
+    CanBreed: 11,
+    GenesisDuckling: 12,
+    BredDucklings: 13,
+};
+
+export const TabNames = {
+    '': Tabs.AllDucks,
+    'all': Tabs.AllDucks,
+    'on-farming': Tabs.OnFarming,
+    'on-sale': Tabs.OnSale,
+    'items': Tabs.Artefacts,
+    'rebirths': Tabs.Rebirths,
+    'baby-ducks': Tabs.BabyDucks,
+    'in-wars': Tabs.InWars,
+    'in-games': Tabs.InGames,
+    'can-breed': Tabs.CanBreed,
+    'genesis-baby-duck': Tabs.GenesisDuckling,
+    'non-genesis-baby-duck': Tabs.BredDucklings,
+};
+
+export const findTabNameByIndex = {
+    [Tabs.AllDucks]: '',
+    [Tabs.AllDucks]: 'all',
+    [Tabs.OnFarming]: 'on-farming',
+    [Tabs.OnSale]: 'on-sale',
+    [Tabs.Artefacts]: 'items',
+    [Tabs.Rebirths]: 'rebirths',
+    [Tabs.BabyDucks]: 'baby-ducks',
+    [Tabs.InWars]: 'in-wars',
+    [Tabs.InGames]: 'in-games',
+    [Tabs.CanBreed]: 'can-breed',
+    [Tabs.GenesisDuckling]: 'genesis-baby-duck',
+    [Tabs.BredDucklings]: 'non-genesis-baby-duck',
+};
+
+export const PerchColor = {
+    Y: 'Y',
+    G: 'G',
+    R: 'R',
+    B: 'B',
+};
+
+export const getRarityColor = (rarity) => {
+    let rarityColor = 'bg-rarity-low';
+
+    if (rarity === 100) {
+        rarityColor = 'bg-rarity-full';
+    } else if (rarity > 70) {
+        rarityColor = 'bg-rarity-high';
+    } else if (rarity >= 30) {
+        rarityColor = 'bg-rarity-medium';
+    }
+
+    return rarityColor;
+};
+
+export const getRarityName = (rarity, t) => {
+    let rarityName = t('common.rarity.common');
+    if (rarity === 100) {
+        rarityName = t('common.rarity.unique');
+    } else if (rarity > 70) {
+        rarityName = t('common.rarity.very_rare');
+    } else if (rarity > 30) {
+        rarityName = t('common.rarity.rare');
+    }
+    return rarityName;
+};
+
+export const getOrderByTypes = (t) => ({
+    rarity: t('marketplace.order_by.rarity'),
+    eggProduction: t('marketplace.order_by.egg_production'),
+    name: t('marketplace.order_by.name'),
+    generation: t('marketplace.order_by.generation'),
+    color: t('marketplace.order_by.color'),
+    genes: t('marketplace.order_by.genes'),
+    hatchDate: t('marketplace.order_by.hatch_date'),
+});

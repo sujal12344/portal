@@ -1,0 +1,548 @@
+import * as geolib from 'geolib';
+
+import { CheatReasonsEnum, IAppInfo, IGoldenEgg, RewardTypesEnum, TOpenEggRequest, TReward } from './config/types';
+import { getRandomInteger, randomFromSeed, spread } from './utils';
+import apiService from './ApiService';
+import userService from './UserService';
+import appConfigService from './AppConfigService';
+import ducksRepository from './repository/ducks';
+import goldenEggRepository from './repository/golden-eggs';
+import userLocationsRepository from './repository/user-locations';
+import specialEventsRepository from './repository/special-events';
+import cheatsRepository from './repository/cheats';
+import statsService from './StatsService';
+import cheatsDetectionService from './CheatsDetectionService';
+import sentryLoggerService from './LoggerService';
+import featuresService from './services/features';
+import blockchainService from './services/blockchain';
+import gameParamsServices from './services/game-params';
+import goldenEggsServices from './services/golden-eggs';
+import { AuthorizationException, RequestException } from './structures/exceptions';
+import ropeStorage from './contracts-storages/rope';
+import ducksStorage from './local-storages/ducks';
+
+const MARKETING_EGG_ID_PREFIX =
+    '3P4zJsq1XwHkRFjxH5QRVpc3AW8zGHJcNYY-X42gRyLVfACC5ZsKASHPGkKg8s5qfV5htFvejkAsz9W-3170635-E8R2gjv78MvVM8bUTJgQ2mmmZrm23LhuLkSSbH97XEjw';
+
+export class RewardsService {
+    protected async validateEggOpening(openEggRequest: TOpenEggRequest, goldenEggDetails: IGoldenEgg) {
+        const eggOpeningDistance = appConfigService.getEggOpeningDistance();
+        const lastUserLocation = await userLocationsRepository.getUserLastLocation(
+            openEggRequest.address,
+            openEggRequest.deviceId,
+        );
+
+        if (
+            !lastUserLocation ||
+            (lastUserLocation.location.coordinates[0] === 0 && lastUserLocation.location.coordinates[1] === 0)
+        ) {
+            throw new RequestException('Bad Request', 'Your device sends incorrect GPS coordinates', {
+                meta: {
+                    lastUserLocation,
+                },
+            });
+        }
+        if (goldenEggDetails.opened === true) {
+            throw new RequestException('Bad Request', "You're trying to open already opened egg", {
+                meta: {
+                    eggId: goldenEggDetails.eggId,
+                    opened: goldenEggDetails.opened,
+                },
+            });
+        }
+        if (new Date(goldenEggDetails.validTill).getTime() < Date.now()) {
+            throw new RequestException('Bad Request', 'This EGG is not valid anymore', {
+                meta: {
+                    eggId: goldenEggDetails.eggId,
+                    validTill: new Date(goldenEggDetails.validTill).getTime(),
+                },
+            });
+        }
+        let distanceFromUserInMeters = Number.MAX_VALUE;
+        [goldenEggDetails.location, ...goldenEggDetails.virtualLocations].forEach((virtualLocation) => {
+            const distance = geolib.getDistance(
+                { latitude: virtualLocation.coordinates[1], longitude: virtualLocation.coordinates[0] },
+                {
+                    latitude: lastUserLocation.location.coordinates[1],
+                    longitude: lastUserLocation.location.coordinates[0],
+                },
+            );
+            if (distance < distanceFromUserInMeters) {
+                distanceFromUserInMeters = distance;
+            }
+        });
+
+        if (distanceFromUserInMeters > eggOpeningDistance) {
+            throw new RequestException(
+                'Bad Request',
+                `You're too far from the egg, current distance is ${distanceFromUserInMeters} meters, max allowed is ${eggOpeningDistance} meters.`,
+                {
+                    meta: {
+                        eggId: goldenEggDetails.eggId,
+                        distanceFromUserInMeters,
+                        eggOpeningDistance,
+                        locations: [goldenEggDetails.location, ...goldenEggDetails.virtualLocations],
+                    },
+                },
+            );
+        }
+    }
+
+    protected async validateFreeEgg(openEggRequest: TOpenEggRequest) {
+        const { lastDay: openedEggsLast24h, total: alreadyReceivedRewards } =
+            await goldenEggsServices.getUserOpenedEggsCount(openEggRequest.address, openEggRequest.deviceId);
+        const defaultMaxRewardsPerDevicePerDay = appConfigService.getDefaultMaxRewardsPerDevicePerDay();
+
+        if (openedEggsLast24h >= defaultMaxRewardsPerDevicePerDay) {
+            throw new RequestException(
+                'Bad Request',
+                `You reached your daily limit of Golden Eggs, please sign up and send at least one duck to the Ducks Hunt to increase the limit.`,
+                {
+                    meta: {
+                        address: openEggRequest.address,
+                        deviceId: openEggRequest.deviceId,
+                        openedEggsLast24h,
+                        defaultMaxRewardsPerDevicePerDay,
+                    },
+                },
+            );
+        }
+
+        const defaultMaxCapacityPerDevice = appConfigService.getDefaultCapacityLimitPerDevice();
+        if (alreadyReceivedRewards >= defaultMaxCapacityPerDevice) {
+            throw new RequestException(
+                'Bad Request',
+                `You're not registered and don't have any ducks so you cannot open this Golden Egg, please sign up and send at least one duck to the Ducks Hunt.`,
+                {
+                    meta: {
+                        address: openEggRequest.address,
+                        deviceId: openEggRequest.deviceId,
+                        alreadyReceivedRewards,
+                        defaultMaxCapacityPerDevice,
+                    },
+                },
+            );
+        }
+    }
+
+    protected getTimeDependantChance(timeGap: { since?: number; until?: number }): number {
+        const { since = Date.now(), until = Date.now() } = timeGap;
+        const timeDiffInHours = (until - since) / 1000 / 60 / 60;
+        const timeLeftInHours = (until - Date.now()) / 1000 / 60 / 60;
+
+        return (
+            140 *
+            Math.pow(timeDiffInHours * timeLeftInHours, -(timeLeftInHours + timeDiffInHours) / (2 * timeDiffInHours))
+        );
+    }
+
+    protected async getNftReward(seed: string): Promise<{ type: RewardTypesEnum; name: string } | null> {
+        const blockHeader = await blockchainService.getEntropyBlockHeader();
+        const random = randomFromSeed({
+            seed: getRandomInteger(seed, blockHeader, 4),
+            min: 0,
+            max: 100,
+        });
+        const huntSpecialEvents = await specialEventsRepository.getAll();
+
+        for (const event of huntSpecialEvents) {
+            const feature = await featuresService.getActiveFeature(event.feature);
+
+            if (!feature.enabled) {
+                continue;
+            }
+
+            const uniqueRewards = event.rewards.filter((reward) => reward.kind === 'UNIQUE');
+
+            for (const reward of uniqueRewards) {
+                if (await goldenEggRepository.wasOpened(reward.name)) {
+                    continue;
+                }
+                const chance =
+                    reward.chance === 'TIME_DEPENDENT' ? this.getTimeDependantChance(feature) : reward.chance;
+
+                if (random < chance) {
+                    return { type: reward.type, name: reward.name };
+                }
+            }
+            const commonRewards = event.rewards.filter((reward) => reward.kind === 'COMMON');
+
+            if (commonRewards.length === 0) {
+                continue;
+            }
+
+            const chancesSum = commonRewards.reduce(
+                (sum, reward) =>
+                    reward.chance === 'TIME_DEPENDENT' ? this.getTimeDependantChance(feature) : reward.chance,
+                0,
+            );
+            const averageChance = chancesSum / commonRewards.length;
+
+            if (random >= averageChance) {
+                continue;
+            }
+            const itemIndex = Math.round(
+                randomFromSeed({
+                    seed: getRandomInteger(seed, blockHeader, 5),
+                    min: 0,
+                    max: commonRewards.length - 1,
+                }),
+            );
+            const reward = commonRewards[itemIndex];
+
+            return { type: reward.type, name: reward.name };
+        }
+
+        return null;
+    }
+
+    protected isMarketingEgg(openEggRequest: TOpenEggRequest): boolean {
+        return openEggRequest.eggId.includes(MARKETING_EGG_ID_PREFIX);
+    }
+
+    protected userHaveDucks(address: string) {
+        const ducksFromUser = ducksStorage.getOwnedByUser(address);
+
+        return ducksFromUser.length !== 0;
+    }
+
+    protected async calculateReward(
+        openEggRequest: TOpenEggRequest,
+        goldenEggDetails: IGoldenEgg,
+        { minReward, maxReward }: { minReward: number; maxReward: number },
+    ) {
+        const [blockHeader, duck, easterEggChance, minRewardSpreadPercentage, maxRewardSpreadPercentage] =
+            await Promise.all([
+                blockchainService.getEntropyBlockHeader(),
+                apiService.getOneDuckDetails(goldenEggDetails.createdByDuckId),
+                appConfigService.getEasterEggChance(),
+                appConfigService.getEggMinRewardSpreadPercent(),
+                appConfigService.getEggMaxRewardSpreadPercent(),
+            ]);
+        const desiredFinalRewardsSum = gameParamsServices.getDuckFinalDesiredSpice(duck);
+        const totalCapacity = gameParamsServices.getDuckTotalCapacity(duck);
+        const duckLaidEggs = await goldenEggRepository.getDuckLaidEggs(duck);
+        const totalPaidRewards = duckLaidEggs.reduce((accumulator, goldenEgg) => {
+            return accumulator + (goldenEgg.reward?.type === RewardTypesEnum.SPICE ? goldenEgg.reward.amount : 0);
+        }, 0);
+
+        const seed = duck.owner + duck.assetId;
+        const rewardsLeft = desiredFinalRewardsSum - totalPaidRewards / 1e8;
+        const openedEggsCount = duckLaidEggs.filter((goldenEggDetails) => goldenEggDetails.opened === true).length;
+        const averageRewardPerEggLeft = rewardsLeft / (totalCapacity - openedEggsCount);
+
+        const rewardSpreadThresholdPercentage = randomFromSeed({
+            seed: getRandomInteger(seed, blockHeader, 1),
+            min: minRewardSpreadPercentage,
+            max: maxRewardSpreadPercentage,
+        });
+
+        const easterEggGettingRandom = randomFromSeed({
+            seed: getRandomInteger(seed, blockHeader, 3),
+            min: 0,
+            max: 100,
+        });
+        const isEasterEgg = easterEggGettingRandom <= easterEggChance;
+
+        if (isEasterEgg) {
+            const easterEggReward = Math.min(rewardsLeft * 0.2, 10);
+
+            return Math.round(easterEggReward * 1e8);
+        }
+
+        const [minSpreadThreshold, maxSpreadThreshold] = spread(
+            averageRewardPerEggLeft,
+            rewardSpreadThresholdPercentage,
+        );
+
+        const reward = randomFromSeed({
+            seed: getRandomInteger(seed, blockHeader, 2),
+            min: Math.min(averageRewardPerEggLeft, Math.max(minReward, minSpreadThreshold)),
+            max: Math.min(maxReward, rewardsLeft, maxSpreadThreshold),
+        });
+
+        return Math.round(reward * 1e8);
+    }
+
+    protected async openMarketingEgg(openEggRequest: TOpenEggRequest, goldenEggDetails: IGoldenEgg): Promise<TReward> {
+        const blockchainEntropyHeader = await blockchainService.getEntropyBlockHeader();
+        const duckId = openEggRequest.eggId.split('-')[1];
+        const marketingEggIndex = parseInt(openEggRequest.eggId.replace(MARKETING_EGG_ID_PREFIX, ''));
+
+        if (isNaN(marketingEggIndex)) {
+            return this.openFreeEgg(openEggRequest, goldenEggDetails);
+        }
+        const unopenedMarketingEggs = await goldenEggRepository.getUnopenedMarketingEggs();
+
+        const reward = await appConfigService.getMarketingDucksPoolSizeConcurrently(
+            async (marketingDucksPool): Promise<TReward | undefined> => {
+                const unusedDucks = await ducksRepository.getUnusedMarketingDucks();
+
+                const randomDuckIndex = randomFromSeed({
+                    seed: getRandomInteger(duckId, blockchainEntropyHeader, 2),
+                    min: 0,
+                    max: Math.min(unusedDucks.length, marketingDucksPool),
+                });
+
+                const poolPosition = randomFromSeed({
+                    seed: getRandomInteger(duckId, blockchainEntropyHeader, 1),
+                    min: 0,
+                    max: unopenedMarketingEggs.length,
+                });
+
+                if (unusedDucks.length === 0 || marketingDucksPool === 0 || poolPosition > marketingDucksPool) {
+                    return;
+                }
+
+                const { assetId, name } = unusedDucks[randomDuckIndex];
+                await ducksRepository.setMarketingDuckUsed(assetId);
+
+                return {
+                    type: RewardTypesEnum.DUCK,
+                    amount: 1,
+                    receiverAddress: openEggRequest.address,
+                    receiverDeviceId: openEggRequest.deviceId,
+                    meta: {
+                        name,
+                        duckId: assetId,
+                        marketPrice: 0,
+                    },
+                    paid: false,
+                };
+            },
+        );
+
+        if (!reward) {
+            return this.openFreeEgg(openEggRequest, goldenEggDetails);
+        }
+
+        await appConfigService.decrementMarketingDucksPoolSize();
+
+        return reward;
+    }
+
+    protected async openFreeEgg(openEggRequest: TOpenEggRequest, goldenEggDetails: IGoldenEgg): Promise<TReward> {
+        if (!this.isMarketingEgg(openEggRequest)) {
+            await this.validateFreeEgg(openEggRequest);
+        }
+
+        return {
+            type: RewardTypesEnum.SPICE,
+            amount: await this.calculateReward(openEggRequest, goldenEggDetails, {
+                minReward: appConfigService.getFreeEggMinReward(),
+                maxReward: appConfigService.getFreeEggMaxReward(),
+            }),
+            receiverAddress: openEggRequest.address,
+            receiverDeviceId: openEggRequest.deviceId,
+            paid: false,
+            meta: {},
+        };
+    }
+
+    protected async openPaidEgg(openEggRequest: TOpenEggRequest, goldenEggDetails: IGoldenEgg): Promise<TReward> {
+        const receiverAddress = openEggRequest.address;
+
+        const [blockHeader, totalCapacity, { total: totalOpened, lastDay: openedLastDay }, maxEggsPerDay] =
+            await Promise.all([
+                blockchainService.getEntropyBlockHeader(),
+                statsService.getUserTotalCapacity(openEggRequest.address, openEggRequest.deviceId),
+                goldenEggsServices.getUserOpenedEggsCount(openEggRequest.address, openEggRequest.deviceId),
+                statsService.getUsersMaxEggsPerDay(openEggRequest.address),
+            ]);
+        const duck = ducksStorage.get(goldenEggDetails.createdByDuckId);
+        const seed = duck.owner + duck.assetId;
+
+        if (openedLastDay >= maxEggsPerDay) {
+            throw new RequestException(
+                'Bad Request',
+                'You cannot open the egg, you have already reached your daily maximum',
+                {
+                    meta: {
+                        address: openEggRequest.address,
+                        deviceId: openEggRequest.deviceId,
+                        openedLastDay,
+                        maxEggsPerDay,
+                    },
+                },
+            );
+        }
+
+        if (totalOpened >= totalCapacity) {
+            throw new RequestException(
+                'Bad Request',
+                'You cannot open the egg, you have already reached your capacity limit',
+                {
+                    meta: {
+                        address: openEggRequest.address,
+                        deviceId: openEggRequest.deviceId,
+                        totalOpened,
+                        totalCapacity,
+                    },
+                },
+            );
+        }
+
+        const nftReward = await this.getNftReward(seed);
+
+        if (nftReward != null) {
+            const { type, name } = nftReward;
+
+            return {
+                type,
+                amount: 1,
+                receiverAddress,
+                receiverDeviceId: openEggRequest.deviceId,
+                paid: false,
+                meta: { name },
+            };
+        }
+
+        const canAddressPlay = await cheatsDetectionService.canAddressPlay(goldenEggDetails.createdByUserAddress);
+        const stealChance = !canAddressPlay ? 1 : userService.getStealChance(receiverAddress);
+        const isStolen = randomFromSeed({ seed: getRandomInteger(seed, blockHeader, 3) }) <= stealChance;
+
+        return {
+            type: RewardTypesEnum.SPICE,
+            amount: await this.calculateReward(openEggRequest, goldenEggDetails, {
+                maxReward: appConfigService.getEggMaxReward(),
+                minReward: appConfigService.getEggMinReward(),
+            }),
+            receiverAddress: isStolen ? receiverAddress : duck.owner,
+            receiverDeviceId: isStolen ? openEggRequest.deviceId : undefined,
+            paid: false,
+            meta: {},
+        };
+    }
+
+    async openEgg(openEggRequest: TOpenEggRequest, version: IAppInfo): Promise<TReward> {
+        await this.banUserIfLivenessDoesNotVerified(openEggRequest, version);
+
+        const goldenEggDetails = await goldenEggRepository.get(openEggRequest.eggId);
+
+        const ropeUsed = ropeStorage.isRoped(openEggRequest.eggId, openEggRequest.address);
+
+        // Validate egg location if it doesn't roped
+        if (!ropeUsed) {
+            await this.validateEggOpening(openEggRequest, goldenEggDetails);
+        }
+
+        //TODO: Don't let open to too fast guys
+        if (this.isMarketingEgg(openEggRequest)) {
+            const rewardObject = await this.openMarketingEgg(openEggRequest, goldenEggDetails);
+
+            return this.saveReward(openEggRequest, rewardObject, ropeUsed);
+        }
+
+        const userHaveDucks = this.userHaveDucks(openEggRequest.address);
+
+        if (!userHaveDucks) {
+            const rewardObject = await this.openFreeEgg(openEggRequest, goldenEggDetails);
+
+            return this.saveReward(openEggRequest, rewardObject, ropeUsed);
+        }
+
+        const rewardObject = await this.openPaidEgg(openEggRequest, goldenEggDetails);
+        await this.saveReward(openEggRequest, rewardObject, ropeUsed);
+
+        if (openEggRequest.address) {
+            this.attachUserAddressToEggs(openEggRequest);
+        }
+
+        return {
+            ...rewardObject,
+            amount: rewardObject.receiverAddress === openEggRequest.address ? rewardObject.amount : 0,
+        };
+    }
+
+    async saveReward(openEggRequest: TOpenEggRequest, reward: TReward, ropeUsed: boolean): Promise<TReward> {
+        const { eggId, location, address, deviceId } = openEggRequest;
+        const userLocation = await userLocationsRepository.getUserLastLocation(address, deviceId);
+
+        await goldenEggRepository.openEgg({
+            eggId,
+            reward,
+            address,
+            deviceId,
+            eggLocation: location,
+            userLocation: userLocation?.location,
+            ropeUsed,
+        });
+
+        return reward;
+    }
+
+    async canUserOpenEgg(address: string, deviceId: string): Promise<boolean> {
+        const userHaveDucks = this.userHaveDucks(address);
+
+        const { lastDay: openedEggsLast24h, total: alreadyReceivedRewards } =
+            await goldenEggsServices.getUserOpenedEggsCount(address, deviceId);
+
+        if (!userHaveDucks) {
+            const defaultMaxRewardsPerDevicePerDay = appConfigService.getDefaultMaxRewardsPerDevicePerDay();
+
+            if (openedEggsLast24h >= defaultMaxRewardsPerDevicePerDay) {
+                return false; // User reached daily limit of Golden Eggs
+            }
+
+            const defaultMaxCapacityPerDevice = appConfigService.getDefaultCapacityLimitPerDevice();
+            if (alreadyReceivedRewards >= defaultMaxCapacityPerDevice) {
+                return false; // User not registered and don't have any ducks so you cannot open this Golden Egg
+            }
+            return true;
+        }
+
+        const [totalCapacity, maxEggsPerDay] = await Promise.all([
+            statsService.getUserTotalCapacity(address, deviceId),
+            statsService.getUsersMaxEggsPerDay(address),
+        ]);
+
+        if (openedEggsLast24h >= maxEggsPerDay) {
+            return false; // User already reached daily maximum
+        }
+
+        if (alreadyReceivedRewards >= totalCapacity) {
+            return false; // User already reached capacity limit
+        }
+
+        return true;
+    }
+
+    async attachUserAddressToEggs(openEggRequest: TOpenEggRequest) {
+        try {
+            await goldenEggRepository.attachUserAddressToEggs(openEggRequest.address, openEggRequest.deviceId);
+        } catch (err) {
+            sentryLoggerService.captureException(err, {
+                extra: {
+                    message: 'Cannot attach user address to EGGs',
+                    openEggRequest,
+                },
+            });
+        }
+    }
+
+    async banUserIfLivenessDoesNotVerified(openEggRequest: TOpenEggRequest, version: IAppInfo) {
+        const { address, deviceId } = openEggRequest;
+        const feature = await featuresService.getActiveFeature('LIVENESS_VERIFICATION_ENABLED');
+        const isEnabled = featuresService.isFeatureActualForVersion(feature, version);
+
+        if (!isEnabled || !address) {
+            return;
+        }
+
+        const isVerified = userService.isAddressLivenessVerified(address);
+
+        if (!isVerified) {
+            const user = { address, deviceId };
+            await cheatsRepository.banUser(user, CheatReasonsEnum.OpenedEggWithoutVerification);
+            throw new AuthorizationException('Unauthorized', 'You cannot open the egg, you should pass verification', {
+                meta: {
+                    address,
+                    deviceId,
+                },
+            });
+        }
+    }
+}
+
+const rewardsService = new RewardsService();
+export default rewardsService;

@@ -1,0 +1,173 @@
+import type { IAsset, Nft } from './assets';
+import type { ArtefactType } from './artefacts';
+import type { AuctionDetails, WithBids } from './auctions';
+import type { DuckAchievements } from './scan';
+import type { RopeStatusEnum } from './hunt';
+import { PrizeEnum } from '$shared/enums';
+import { RentalDuckStatus } from './marketplaces';
+
+export interface WithAchievements {
+    achievements: DuckAchievements;
+}
+
+export interface IDuckParameters {
+    genoType: string;
+    generation: string;
+    color: string;
+    duckDetails: {
+        name: string;
+        image: string;
+    };
+    fullColor: string;
+    generationName: string;
+    bgColor: string;
+    fullColorName: string;
+    generationNumber: string;
+}
+
+export type TArtefacts = {
+    mantle?: {
+        id: string;
+        level: number;
+    };
+};
+
+/**
+ * @deprecated
+ */
+export interface IDuckDetails extends IAsset {
+    canBreed?: boolean;
+    eggSell?: boolean;
+    inWars?: boolean;
+    isOnOpensea?: boolean;
+    lockedInGame?: boolean;
+    onFarming?: boolean;
+    onSale?: boolean;
+    artefacts?: TArtefacts;
+    auctionId?: string;
+    eggProduction?: string;
+    farmingParams?: {
+        withdrawnAmount?: number;
+    };
+    gameUnlockTime?: number;
+    instantPrice?: number;
+    name: string;
+    owner?: string;
+    perchColor?: string;
+    rarity?: number;
+    duckHouseType?: ArtefactType;
+    stakedOnDuckHouse?: assetId;
+    startPrice?: number;
+    toClaim?: number;
+    inRental?: boolean;
+    status?: string;
+}
+
+export interface IDucksDetails {
+    assetId: string;
+    issueHeight: number;
+    issueTimestamp: number;
+    issuer: string;
+    issuerPublicKey: string;
+    name: string;
+    description: string;
+    decimals: number;
+    reissuable: boolean;
+    quantity: number;
+    scripted: boolean;
+    minSponsoredAssetFee: any;
+    originTransactionId: string;
+    type: string;
+    id: string;
+    owner: string;
+    title: string;
+    onSale: boolean;
+    isArtefact: boolean;
+    auctionId?: string;
+    auction?: AuctionDetails & WithBids;
+}
+
+export interface HatchingDuckParams {
+    txId: txId;
+    address: addressId;
+    duckId: duckId;
+    finishHeight: blocksHeight;
+    status: 'HATCHING_STARTED' | 'HATCHING_FINISHED';
+}
+
+export interface IDuckParamsFromGenotype {
+    genoType: string;
+    generation: string;
+    color: string;
+    duckDetails: {
+        image: string;
+        name: string;
+    };
+    fullColor: string;
+    generationName: string;
+    bgColor: string;
+    fullColorName: string;
+    generationNumber: string;
+}
+
+export interface PossibleDuck {
+    name: string;
+    issuer: addressId;
+    genotype: string;
+    probability: number;
+}
+
+export interface WithRarityParams {
+    ducksWithSameGenes: number;
+    rarity: number;
+    globalFarmingPower: integer;
+    eggProduction: string;
+}
+
+export interface WithFertility {
+    canBreed?: boolean;
+}
+
+export interface DuckProps {
+    assetId: duckId;
+    oldRarity: number;
+    rarity: number;
+    canBreed: boolean;
+    issueNumber: number;
+    achievements: string[];
+    offspring?: duckId | ducklingId;
+    parents?: duckId[];
+    grownFrom?: ducklingId;
+}
+
+export interface DuckConnection {
+    duckId: string;
+    assetId: string;
+    type: string;
+    item: Nft;
+}
+
+export interface IRopeEggPriceWithSignature {
+    ropePrice: integer;
+    distance: integer;
+    signature: string;
+    ropeStatus: RopeStatusEnum;
+}
+
+export interface IDuckUnstackRequestResponse {
+    signature: string;
+}
+
+export interface IUnstakeDuckSignature {
+    signature: string;
+    timestamp: integer;
+}
+
+export type Winner = {
+    addresses: string[];
+    tickets: string[];
+};
+
+export type Winners = {
+    [key in PrizeEnum]: Winner;
+};

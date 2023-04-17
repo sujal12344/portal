@@ -1,0 +1,98 @@
+@import '/src/styles/mixins';
+
+.container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    display: none;
+
+    &.show {
+        display: block;
+    }
+}
+
+@supports (-webkit-touch-callout: none) {
+    .container {
+        height: -webkit-fill-available;
+    }
+}
+
+.you {
+    @include abs-center();
+    @include square(40);
+}
+
+.button {
+    position: fixed;
+    bottom: 20px;
+    font-size: $m-font-size;
+
+    &.finish {
+        color: $color-white;
+        background: $color-violet;
+    }
+}
+
+.tooltipInner[class] {
+    @include radius(30);
+    padding: 12px 15px;
+    background-color: $color-white;
+    color: $color-black;
+
+    &.timer {
+        background-color: $color-violet;
+        color: var(--color-yellow);
+    }
+}
+
+.tooltip[class] {
+    margin: 10px 0;
+
+    &[x-placement^='top'] {
+        :global(.arrow)::before {
+            border-top-color: $color-white;
+        }
+    }
+
+    &[x-placement^='bottom'] {
+        :global(.arrow)::before {
+            border-bottom-color: $color-white;
+        }
+    }
+
+    &.timer {
+        &[x-placement^='top'] {
+            :global(.arrow)::before {
+                border-top-color: $color-violet;
+            }
+        }
+
+        &[x-placement^='bottom'] {
+            :global(.arrow)::before {
+                border-bottom-color: $color-violet;
+            }
+        }
+    }
+}
+
+.egg {
+    position: absolute;
+}
+
+.eggOne {
+    left: 15%;
+    top: 30%;
+}
+
+.eggTwo {
+    left: 75%;
+    top: 40%;
+}
+
+.eggThree {
+    left: 35%;
+    top: 70%;
+}

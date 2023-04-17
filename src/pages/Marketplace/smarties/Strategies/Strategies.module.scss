@@ -1,0 +1,13 @@
+@import 'src/styles/mixins';
+
+.title {
+    margin-bottom: 10px;
+}
+
+.externalLink {
+    @include hover-color($color-blue, $color-dark);
+}
+
+.switcher {
+    margin-top: 10px;
+}

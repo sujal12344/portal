@@ -1,0 +1,35 @@
+import type { ArtefactType } from '$shared/types';
+import type { Assets } from '$shared/constants';
+import { ASSETS_BIMAP, getAssetID } from '$shared/domain/constants';
+import { int } from '$shared/utils';
+
+import useDirectMarketItems from './useDirectMarketItems';
+
+const EGG_ASSET_ID = getAssetID('EGG');
+
+const useDirectMarketItemPrice = (
+    itemType: ArtefactType,
+): { price: integer; assetId: assetId; assetName: keyof Assets } => {
+    const { data, isLoading } = useDirectMarketItems();
+
+    const {
+        basePrice = int(0),
+        lastPrice,
+        growPercentage = 0,
+        soldQuantity,
+        priceAsset: assetId = EGG_ASSET_ID,
+    } = data?.get(itemType) ?? {};
+    const assetName = ASSETS_BIMAP.getByValue(assetId) ?? 'EGG';
+
+    if (isLoading) {
+        return { price: int(0), assetId, assetName };
+    }
+
+    if (!soldQuantity || !growPercentage) {
+        return { price: basePrice, assetId, assetName };
+    }
+
+    return { price: int((lastPrice || basePrice) + basePrice * (growPercentage / 100)), assetId, assetName };
+};
+
+export default useDirectMarketItemPrice;

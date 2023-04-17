@@ -1,0 +1,56 @@
+import { useTranslation } from 'react-i18next';
+
+import type { ArtefactType } from '$shared/types';
+
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import { maxToFeedWithSignatureQueryKey } from '$/hooks/baby-ducks/useMaxToFeedWithSignature';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+
+interface Artefact {
+    assetId: artefactId;
+    type: ArtefactType;
+}
+
+interface HandlerParams<A extends Artefact> {
+    onUse?: (artefact: A) => void;
+}
+
+const useFeedLimitHandler = <A extends Artefact>(artefact: A, params?: HandlerParams<A>): (() => void) => {
+    const { assetId } = artefact;
+    const { t } = useTranslation();
+    const { authType, userAddress } = useAuth();
+    const invalidateQueryCache = useInvalidateQueryCache(maxToFeedWithSignatureQueryKey(userAddress));
+
+    return useEffectiveCallback(async () => {
+        try {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.oneTimeUseFeed,
+                authType,
+                assetId,
+            );
+            await waitForTransaction();
+            await invalidateQueryCache();
+            await params?.onUse?.(artefact);
+            showSuccessMessage(t, 'Used successfully!');
+        } catch (e) {
+            transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
+        }
+    });
+};
+
+const useUsableItemHandler = <A extends Artefact>(artefact: A, params?: HandlerParams<A>): (() => void) => {
+    const { type } = artefact;
+    const feedLimitHandler = useFeedLimitHandler(artefact, params);
+
+    if (type === 'ART-FEED10') {
+        return feedLimitHandler;
+    }
+
+    return () => void 0;
+};
+
+export default useUsableItemHandler;
