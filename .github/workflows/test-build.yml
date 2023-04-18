@@ -96,7 +96,7 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: ghcr.io/waves-ducks-core/waves-cache-writer:latest
-          file: writer.Dockerfile
+          file: ./cache/writer.Dockerfile
   build-cache-reader:
     name: Build production image for cache reader
     runs-on: self-hosted
@@ -128,7 +128,7 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: ghcr.io/waves-ducks-core/waves-cache-reader:latest
-          file: reader.Dockerfile
+          file: ./cache/reader.Dockerfile
   build-hunt:
     name: Build production image for hunt
     runs-on: self-hosted
