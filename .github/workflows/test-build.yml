@@ -417,6 +417,8 @@ jobs:
             debug: true
             script: |
               REPO="ghcr.io/waves-ducks-core";
+
+              cd /opt/prod/
               
               echo -e " Saving previous builds ";
               if docker image inspect $REPO/waves-ducks:latest --format="exists" 2> /dev/null; then
