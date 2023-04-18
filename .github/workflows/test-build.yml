@@ -420,93 +420,93 @@ jobs:
               
               echo -e " Saving previous builds ";
               if docker image inspect $REPO/waves-ducks:latest --format="exists" 2> /dev/null; then
-                sudo docker tag $REPO/waves-ducks:latest $REPO/waves-ducks:previous;
+                docker tag $REPO/waves-ducks:latest $REPO/waves-ducks:previous;
               fi
               
               if docker image inspect $REPO/waves-scan:latest --format="exists" 2> /dev/null; then
-                sudo docker tag $REPO/waves-scan:latest $REPO/waves-scan:previous;
+                docker tag $REPO/waves-scan:latest $REPO/waves-scan:previous;
               fi
               
               if docker image inspect $REPO/waves-cache-writer:latest --format="exists" 2> /dev/null; then
-                sudo docker tag $REPO/waves-cache-writer:latest $REPO/waves-cache-writer:previous;
+                docker tag $REPO/waves-cache-writer:latest $REPO/waves-cache-writer:previous;
               fi
               
               if docker image inspect $REPO/waves-cache-reader:latest --format="exists" 2> /dev/null; then
-                sudo docker tag $REPO/waves-cache-reader:latest $REPO/waves-cache-reader:previous;
+                docker tag $REPO/waves-cache-reader:latest $REPO/waves-cache-reader:previous;
               fi
               
               if docker image inspect $REPO/waves-hunt:latest --format="exists" 2> /dev/null; then
-                sudo docker tag $REPO/waves-hunt:latest $REPO/waves-hunt:previous;
+                docker tag $REPO/waves-hunt:latest $REPO/waves-hunt:previous;
               fi
               
               if docker image inspect $REPO/ducks-image-service:latest --format="exists" 2> /dev/null; then
-                sudo docker tag $REPO/ducks-image-service:latest $REPO/ducks-image-service:previous;
+                docker tag $REPO/ducks-image-service:latest $REPO/ducks-image-service:previous;
               fi
               
               echo -e " Pulling new image of web ";
-              sudo docker pull $REPO/waves-ducks:latest;
+              docker pull $REPO/waves-ducks:latest;
               
               echo -e " Pulling new image of scan ";
-              sudo docker pull $REPO/waves-scan:latest;
+              docker pull $REPO/waves-scan:latest;
               
               echo -e " Pulling new image of cache writer ";
-              sudo docker pull $REPO/waves-cache-writer:latest;
+              docker pull $REPO/waves-cache-writer:latest;
               
               echo -e " Pulling new image of cache reader ";
-              sudo docker pull $REPO/waves-cache-reader:latest;
+              docker pull $REPO/waves-cache-reader:latest;
               
               echo -e " Pulling new image of hunt ";
-              sudo docker pull $REPO/waves-hunt:latest;
+              docker pull $REPO/waves-hunt:latest;
               
               echo -e " Pulling new image of images ";
-              sudo docker pull $REPO/ducks-image-service:latest;
+              docker pull $REPO/ducks-image-service:latest;
               
               echo -e "\n Shutting down current version ";
-              sudo docker-compose --env-file .env.prod down --remove-orphans;
+              docker-compose --env-file .env.prod down --remove-orphans;
               
               echo -e "\n Trying to start new build ";
-              sudo docker-compose --env-file .env.prod up -d --remove-orphans;
+              docker-compose --env-file .env.prod up -d --remove-orphans;
               sleep 2s;
               
               echo -e "\n Checking if there is any restarting containers ";
-              if sudo docker ps | grep 'Restarting'; then
+              if docker ps | grep 'Restarting'; then
                 echo -e "\n Build failed ";
                 
                 echo -e " Reverting to previous build ";
-                sudo docker tag $REPO/waves-ducks:previous $REPO/waves-ducks:latest;
-                sudo docker tag $REPO/waves-scan:previous $REPO/waves-scan:latest;
-                sudo docker tag $REPO/waves-cache-writer:previous $REPO/waves-cache-writer:latest;
-                sudo docker tag $REPO/waves-cache-reader:previous $REPO/waves-cache-reader:latest;
-                sudo docker tag $REPO/waves-hunt:previous $REPO/waves-hunt:latest;
-                sudo docker tag $REPO/ducks-image-service:previous $REPO/ducks-image-service:latest;
-                sudo docker-compose --env-file .env.prod down;
-                sudo docker-compose --env-file .env.prod up -d --remove-orphans;
+                docker tag $REPO/waves-ducks:previous $REPO/waves-ducks:latest;
+                docker tag $REPO/waves-scan:previous $REPO/waves-scan:latest;
+                docker tag $REPO/waves-cache-writer:previous $REPO/waves-cache-writer:latest;
+                docker tag $REPO/waves-cache-reader:previous $REPO/waves-cache-reader:latest;
+                docker tag $REPO/waves-hunt:previous $REPO/waves-hunt:latest;
+                docker tag $REPO/ducks-image-service:previous $REPO/ducks-image-service:latest;
+                docker-compose --env-file .env.prod down;
+                docker-compose --env-file .env.prod up -d --remove-orphans;
               
                 echo -e " Deleting stale docker images ";
-                sudo docker image prune --filter="dangling=true" --force;
+                docker image prune --filter="dangling=true" --force;
                 
                 exit 1;
               fi;
   
               sleep 5s;
-              sudo docker-compose --env-file .env.prod restart hunt
+              docker-compose --env-file .env.prod restart hunt
               
               echo -e " Everything's OK ";
               echo -e " Pushing current verstions to repository ";
             
-              sudo docker tag $REPO/waves-ducks:latest $REPO/waves-ducks:v${{ github.run_number }};
-              sudo docker tag $REPO/waves-scan:latest $REPO/waves-scan:v${{ github.run_number }};
-              sudo docker tag $REPO/waves-cache-writer:latest $REPO/waves-cache-writer:v${{ github.run_number }};
-              sudo docker tag $REPO/waves-cache-reader:latest $REPO/waves-cache-reader:v${{ github.run_number }};
-              sudo docker tag $REPO/waves-hunt:latest $REPO/waves-hunt:v${{ github.run_number }};
-              sudo docker tag $REPO/ducks-image-service:latest $REPO/ducks-image-service:v${{ github.run_number }};
+              docker tag $REPO/waves-ducks:latest $REPO/waves-ducks:v${{ github.run_number }};
+              docker tag $REPO/waves-scan:latest $REPO/waves-scan:v${{ github.run_number }};
+              docker tag $REPO/waves-cache-writer:latest $REPO/waves-cache-writer:v${{ github.run_number }};
+              docker tag $REPO/waves-cache-reader:latest $REPO/waves-cache-reader:v${{ github.run_number }};
+              docker tag $REPO/waves-hunt:latest $REPO/waves-hunt:v${{ github.run_number }};
+              docker tag $REPO/ducks-image-service:latest $REPO/ducks-image-service:v${{ github.run_number }};
   
-              sudo docker push $REPO/waves-ducks:v${{ github.run_number }};
-              sudo docker push $REPO/waves-scan:v${{ github.run_number }};
-              sudo docker push $REPO/waves-cache-writer:v${{ github.run_number }};
-              sudo docker push $REPO/waves-cache-reader:v${{ github.run_number }};
-              sudo docker push $REPO/waves-hunt:v${{ github.run_number }};
-              sudo docker push $REPO/ducks-image-service:v${{ github.run_number }};
+              docker push $REPO/waves-ducks:v${{ github.run_number }};
+              docker push $REPO/waves-scan:v${{ github.run_number }};
+              docker push $REPO/waves-cache-writer:v${{ github.run_number }};
+              docker push $REPO/waves-cache-reader:v${{ github.run_number }};
+              docker push $REPO/waves-hunt:v${{ github.run_number }};
+              docker push $REPO/ducks-image-service:v${{ github.run_number }};
   
         - name: Delete web tag
           uses: dev-drprasad/delete-tag-and-release@v0.2.1
