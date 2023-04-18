@@ -124,13 +124,13 @@ jobs:
         name: Build and push
         uses: docker/build-push-action@v4
         with:
-          context: ./scan
+          context: ./cache
           platforms: linux/amd64
           push: true
           tags: ghcr.io/waves-ducks-core/waves-cache-reader:latest
           file: reader.Dockerfile
   build-hunt:
-    name: Build production image for images
+    name: Build production image for hunt
     runs-on: self-hosted
     permissions:
       packages: write
