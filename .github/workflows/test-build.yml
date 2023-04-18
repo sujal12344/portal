@@ -209,7 +209,7 @@ jobs:
           tag_prefix:
   build-cache-writer:
     name: Build production image for cache writer
-    needs: [check-changes, prepare]
+    needs: [check-changes]
     if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
     runs-on: self-hosted
     permissions:
@@ -255,7 +255,7 @@ jobs:
           tag_prefix:
   build-cache-reader:
     name: Build production image for cache reader
-    needs: [check-changes, prepare]
+    needs: [check-changes]
     if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
     runs-on: self-hosted
     permissions:
@@ -346,7 +346,7 @@ jobs:
           tag_prefix:
   build-images:
     name: Build production image for images
-    needs: [check-changes, prepare]
+    needs: [check-changes]
     if: needs.check-changes.outputs.images-has-changes == 'true'
     runs-on: self-hosted
     permissions:
