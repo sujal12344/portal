@@ -39,11 +39,13 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: web/v${{ github.run_number }}
+          tag_prefix:
       - name: Bump version and push currnet tag
         uses: mathieudutour/github-tag-action@v6.1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: web/current
+          tag_prefix:
   build-scan:
     name: Build production image for scan
     runs-on: self-hosted
@@ -80,11 +82,13 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: scan/v${{ github.run_number }}
+          tag_prefix:
       - name: Bump version and push currnet tag
         uses: mathieudutour/github-tag-action@v6.1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: scan/current
+          tag_prefix:
   build-cache-writer:
     name: Build production image for cache writer
     runs-on: self-hosted
@@ -122,11 +126,13 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: cache-writer/v${{ github.run_number }}
+          tag_prefix:
       - name: Bump version and push currnet tag
         uses: mathieudutour/github-tag-action@v6.1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: cache-writer/current
+          tag_prefix:
   build-cache-reader:
     name: Build production image for cache reader
     runs-on: self-hosted
@@ -164,11 +170,13 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: cache-reader/v${{ github.run_number }}
+          tag_prefix:
       - name: Bump version and push currnet tag
         uses: mathieudutour/github-tag-action@v6.1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: cache-reader/current
+          tag_prefix:
   build-hunt:
     name: Build production image for hunt
     runs-on: self-hosted
@@ -205,11 +213,13 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: hunt/v${{ github.run_number }}
+          tag_prefix:
       - name: Bump version and push currnet tag
         uses: mathieudutour/github-tag-action@v6.1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: hunt/current
+          tag_prefix:
   build-images:
     name: Build production image for images
     runs-on: self-hosted
@@ -247,8 +257,10 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: images/v${{ github.run_number }}
+          tag_prefix:
       - name: Bump version and push currnet tag
         uses: mathieudutour/github-tag-action@v6.1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: images/current
+          tag_prefix:
