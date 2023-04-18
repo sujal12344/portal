@@ -462,10 +462,10 @@ jobs:
               docker pull $REPO/ducks-image-service:latest;
               
               echo -e "\n Shutting down current version ";
-              docker-compose --env-file .env.prod down --remove-orphans;
+              docker-compose --env-file .env down --remove-orphans;
               
               echo -e "\n Trying to start new build ";
-              docker-compose --env-file .env.prod up -d --remove-orphans;
+              docker-compose --env-file .env up -d --remove-orphans;
               sleep 2s;
               
               echo -e "\n Checking if there is any restarting containers ";
@@ -479,8 +479,8 @@ jobs:
                 docker tag $REPO/waves-cache-reader:previous $REPO/waves-cache-reader:latest;
                 docker tag $REPO/waves-hunt:previous $REPO/waves-hunt:latest;
                 docker tag $REPO/ducks-image-service:previous $REPO/ducks-image-service:latest;
-                docker-compose --env-file .env.prod down;
-                docker-compose --env-file .env.prod up -d --remove-orphans;
+                docker-compose --env-file .env down;
+                docker-compose --env-file .env up -d --remove-orphans;
               
                 echo -e " Deleting stale docker images ";
                 docker image prune --filter="dangling=true" --force;
@@ -489,7 +489,7 @@ jobs:
               fi;
   
               sleep 5s;
-              docker-compose --env-file .env.prod restart hunt
+              docker-compose --env-file .env restart hunt
               
               echo -e " Everything's OK ";
               echo -e " Pushing current verstions to repository ";
