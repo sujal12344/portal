@@ -103,6 +103,7 @@ export const Ducks = {
     WWWCLOWN: { name: 'Entertainer duck', unique: true },
     WWDETECT: { name: 'Seeker duck', unique: true },
     WWWWAVES: { name: 'Poseidon', unique: true },
+    WWWADMIN: { name: 'Admin', unique: true },
     A: ['e', 'l', 'o', 'n', 'n', 'o', 'l', 'e'],
     B: ['s', 'a', 't', 'o', 's', 'h', 'i', 't'],
     C: ['d', 'o', 'g', 'e', 'e', 'g', 'o', 'd'],
