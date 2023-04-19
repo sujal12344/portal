@@ -67,6 +67,7 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: ghcr.io/waves-ducks-core/gameserver:latest
+          file: ./Dockerfile-game
       - name: Bump version and push version tag
         uses: mathieudutour/github-tag-action@v6.1
         with:
