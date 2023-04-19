@@ -122,9 +122,20 @@ jobs:
       hunt-has-changes: ${{ steps.hunt.outputs.has-changes }}
       images-has-changes: ${{ steps.images.outputs.has-changes }}
 
+  prepare:
+    name:
+    runs-on: self-hosted
+    steps:
+      - name: Tagging current build run
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: v${{ github.run_number }}
+          tag_prefix:
+
   build-web:
     name: Build production image for web
-    needs: [check-changes]
+    needs: [check-changes, prepare]
     if: needs.check-changes.outputs.web-has-changes == 'true'
     runs-on: self-hosted
     permissions:
@@ -171,7 +182,7 @@ jobs:
           tag_prefix:
   build-scan:
     name: Build production image for scan
-    needs: [check-changes]
+    needs: [check-changes, prepare]
     if: needs.check-changes.outputs.scan-has-changes == 'true'
     runs-on: self-hosted
     permissions:
@@ -218,7 +229,7 @@ jobs:
           tag_prefix:
   build-cache-writer:
     name: Build production image for cache writer
-    needs: [check-changes]
+    needs: [check-changes, prepare]
     if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
     runs-on: self-hosted
     permissions:
@@ -266,7 +277,7 @@ jobs:
           tag_prefix:
   build-cache-reader:
     name: Build production image for cache reader
-    needs: [check-changes]
+    needs: [check-changes, prepare]
     if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
     runs-on: self-hosted
     permissions:
@@ -314,7 +325,7 @@ jobs:
           tag_prefix:
   build-hunt:
     name: Build production image for hunt
-    needs: [check-changes]
+    needs: [check-changes, prepare]
     if: needs.check-changes.outputs.hunt-has-changes == 'true'
     runs-on: self-hosted
     permissions:
@@ -361,7 +372,7 @@ jobs:
           tag_prefix:
   build-images:
     name: Build production image for images
-    needs: [check-changes]
+    needs: [check-changes, prepare]
     if: needs.check-changes.outputs.images-has-changes == 'true'
     runs-on: self-hosted
     permissions:
@@ -532,5 +543,40 @@ jobs:
           if: needs.check-changes.outputs.web-has-changes == 'true'
           with:
             tag_name: web/current
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            delete_release: false
+        - name: Delete scan tag
+          uses: dev-drprasad/delete-tag-and-release@v0.2.1
+          if: needs.check-changes.outputs.scan-has-changes == 'true'
+          with:
+            tag_name: scan/current
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            delete_release: false
+        - name: Delete cache-writer tag
+          uses: dev-drprasad/delete-tag-and-release@v0.2.1
+          if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
+          with:
+            tag_name: cache-writer/current
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            delete_release: false
+        - name: Delete cache-reader tag
+          uses: dev-drprasad/delete-tag-and-release@v0.2.1
+          if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
+          with:
+            tag_name: cache-reader/current
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            delete_release: false
+        - name: Delete hunt tag
+          uses: dev-drprasad/delete-tag-and-release@v0.2.1
+          if: needs.check-changes.outputs.hunt-has-changes == 'true'
+          with:
+            tag_name: hunt/current
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            delete_release: false
+        - name: Delete images tag
+          uses: dev-drprasad/delete-tag-and-release@v0.2.1
+          if: needs.check-changes.outputs.images-has-changes == 'true'
+          with:
+            tag_name: images/current
             github_token: ${{ secrets.GITHUB_TOKEN }}
             delete_release: false
