@@ -7,7 +7,6 @@ COPY ./shared /app/shared
 WORKDIR /app/backend
 RUN npm install pm2 -g
 RUN npm install bull-repl -g
-RUN npm yarn
 ENV PUPPETEER_SKIP_DOWNLOAD true
 RUN npm install -f --production
 RUN yarn build
