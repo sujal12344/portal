@@ -9,6 +9,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v3
+        with:
+          ref: ${{ github.ref_name }}
 
       - name: Fetch tags
         shell: bash
@@ -129,6 +131,8 @@ jobs:
       -
         name: Checkout
         uses: actions/checkout@v3
+        with:
+          ref: ${{ github.ref_name }}
       -
         name: Set up QEMU
         uses: docker/setup-qemu-action@v2
@@ -174,6 +178,8 @@ jobs:
       -
         name: Checkout
         uses: actions/checkout@v3
+        with:
+          ref: ${{ github.ref_name }}
       -
         name: Set up QEMU
         uses: docker/setup-qemu-action@v2
@@ -219,6 +225,8 @@ jobs:
       -
         name: Checkout
         uses: actions/checkout@v3
+        with:
+          ref: ${{ github.ref_name }}
       -
         name: Set up QEMU
         uses: docker/setup-qemu-action@v2
@@ -265,6 +273,8 @@ jobs:
       -
         name: Checkout
         uses: actions/checkout@v3
+        with:
+          ref: ${{ github.ref_name }}
       -
         name: Set up QEMU
         uses: docker/setup-qemu-action@v2
@@ -311,6 +321,8 @@ jobs:
       -
         name: Checkout
         uses: actions/checkout@v3
+        with:
+          ref: ${{ github.ref_name }}
       -
         name: Set up QEMU
         uses: docker/setup-qemu-action@v2
@@ -356,6 +368,8 @@ jobs:
       -
         name: Checkout
         uses: actions/checkout@v3
+        with:
+          ref: ${{ github.ref_name }}
       -
         name: Set up QEMU
         uses: docker/setup-qemu-action@v2
