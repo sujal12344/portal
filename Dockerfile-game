@@ -1,9 +1,9 @@
 FROM node:16-slim
 WORKDIR /app	WORKDIR /app
-COPY ./src /app/src	COPY ./src /app/src
-COPY ./patches /app/patches	COPY ./patches /app/patches
-COPY ./backend /app/backend	COPY ./backend /app/backend
-COPY ./shared /app/shared	COPY ./shared /app/shared
+COPY ./src /app/src
+COPY ./patches /app/patches
+COPY ./backend /app/backend
+COPY ./shared /app/shared
 WORKDIR /app/backend	WORKDIR /app/backend
 RUN npm install pm2 -g	RUN npm install pm2 -g
 RUN npm install yarn -g	RUN npm install bull-repl -g
