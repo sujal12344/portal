@@ -3,7 +3,7 @@ name: Game Server Build and Deploy
 on: [workflow_dispatch]
 
 jobs:
- check-changes:
+  check-changes:
     name: Check changes
     runs-on: self-hosted
     steps:
@@ -34,7 +34,7 @@ jobs:
     outputs:
       gameserver-has-changes: ${{ steps.gameserver.outputs.has-changes }}
 
- build-game-server:
+  build-game-server:
     name: Build production image for game-server
     needs: [check-changes]
     if: needs.check-changes.outputs.gameserver-has-changes == 'true'
