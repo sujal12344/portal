@@ -117,6 +117,7 @@ def find_egg_price_timestamp(timestamp):
 	egg_price_collection = get_egg_price_collection()
 
 	find = {"end": {"$gte": timestamp}, "start": {"$lt": timestamp}}
+	print(find)
 	cursor = list(egg_price_collection.find(find).limit(1))
 	if cursor:
 		return cursor[0]["median_price"]
@@ -140,9 +141,11 @@ def add_normalized_price(data):
 		eggPrice = get_egg_price(val)
 		if val['eggSell']:
 			val['normalizedPrice'] = val["amount"]
-			val['normalizedPriceWaves'] = val["amount"] * eggPrice
+			if eggPrice !=0:
+				val['normalizedPriceWaves'] = val["amount"] * eggPrice
 		else:
-			val['normalizedPrice'] = round(val["amount"] / eggPrice)
+			if eggPrice !=0:
+				val['normalizedPrice'] = round(val["amount"] / eggPrice)
 			val['normalizedPriceWaves'] = val["amount"]
 		data[idx] = val
 	return data
@@ -176,7 +179,7 @@ def update_old_data():
 	if len(operations) > 0:
 		marketdata_collection.bulk_write(operations, ordered=False)
 		print("Marketdata final collection updated with " + str(len(operations)) + " items.")
-		
+
 	else:
 		print("Marketdata update operations seems empty!")
 
