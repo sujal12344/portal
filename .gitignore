@@ -52,7 +52,6 @@ yarn-error.log*
 /backend/preview-templates/includes/logotext.html
 scan/app/__pycache__/
 scan/app/__pycache__/achievements_handler.cpython-39.pyc
-.gitignore
 scan/app/__pycache__/prices_handler.cpython-39.pyc
 .idea
 /backend/package-lock.json
@@ -62,7 +61,6 @@ scan/app/__pycache__/prices_handler.cpython-39.pyc
 
 .gradle
 /backend/.gradle
-docker-compose.yml
 
 
 /staging/certbot/*
