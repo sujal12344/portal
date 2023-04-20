@@ -1,0 +1,557 @@
+name: Build and deploy staging
+
+on: [workflow_dispatch]
+
+env:
+  GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+
+jobs:
+  check-changes:
+    name: Check changes
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Fetch tags
+        shell: bash
+        run: |
+          git fetch --prune-tags --unshallow --tags;
+          git reset --hard origin/${{ github.ref_name }};
+
+      - name: Check if web files have changes
+        id: web
+        shell: bash
+        run: |
+          if git show-ref --tags "refs/tags/web/staging/current" >/dev/null 2>&1
+            then
+                if git diff --shortstat web/staging/current -- shared/ src/ backend/ public/ | grep ""; then
+                        echo "::set-output name=has-changes::true";
+                      else
+                        echo "::set-output name=has-changes::false";
+                      fi;
+            else
+                echo "Tag not found"
+                echo "::set-output name=has-changes::true";
+            fi
+
+      - name: Check if cache reader files have changes
+        id: cache-reader
+        shell: bash
+        run: |
+          if git show-ref --tags "refs/tags/cache-reader/staging/current" >/dev/null 2>&1
+            then
+                if git diff --shortstat cache-reader/staging/current -- cache/cache-common/ cache/cache-reader-service/ | grep ""; then
+                        echo "::set-output name=has-changes::true";
+                      else
+                        echo "::set-output name=has-changes::false";
+                      fi;
+            else
+                echo "Tag not found"
+                echo "::set-output name=has-changes::true";
+            fi
+
+      - name: Check if cache writer files have changes
+        id: cache-writer
+        shell: bash
+        run: |
+          if git show-ref --tags "refs/tags/cache-writer/staging/current" >/dev/null 2>&1
+            then
+                if git diff --shortstat cache-writer/staging/current -- cache/cache-common/ cache/cache-writer-service/ | grep ""; then
+                        echo "::set-output name=has-changes::true";
+                      else
+                        echo "::set-output name=has-changes::false";
+                      fi;
+            else
+                echo "Tag not found"
+                echo "::set-output name=has-changes::true";
+            fi
+
+      - name: Check if scan files have changes
+        id: scan
+        shell: bash
+        run: |
+          if git show-ref --tags "refs/tags/scan/staging/current" >/dev/null 2>&1
+            then
+                if git diff --shortstat scan/staging/current -- scan/ | grep ""; then
+                        echo "::set-output name=has-changes::true";
+                      else
+                        echo "::set-output name=has-changes::false";
+                      fi;
+            else
+                echo "Tag not found"
+                echo "::set-output name=has-changes::true";
+            fi
+      - name: Check if hunt files have changes
+        id: hunt
+        shell: bash
+        run: |
+          if git show-ref --tags "refs/tags/hunt/staging/current" >/dev/null 2>&1
+            then
+                if git diff --shortstat hunt/staging/current -- hunt/ | grep ""; then
+                        echo "::set-output name=has-changes::true";
+                      else
+                        echo "::set-output name=has-changes::false";
+                      fi;
+            else
+                echo "Tag not found"
+                echo "::set-output name=has-changes::true";
+            fi
+      - name: Check if images files have changes
+        id: images
+        shell: bash
+        run: |
+          if git show-ref --tags "refs/tags/images/staging/current" >/dev/null 2>&1
+            then
+                if git diff --shortstat images/staging/current -- image-service/ | grep ""; then
+                        echo "::set-output name=has-changes::true";
+                      else
+                        echo "::set-output name=has-changes::false";
+                      fi;
+            else
+                echo "Tag not found"
+                echo "::set-output name=has-changes::true";
+            fi
+    outputs:
+      web-has-changes: ${{ steps.web.outputs.has-changes }}
+      scan-has-changes: ${{ steps.scan.outputs.has-changes }}
+      cache-writer-has-changes: ${{ steps.cache-writer.outputs.has-changes }}
+      cache-reader-has-changes: ${{ steps.cache-reader.outputs.has-changes }}
+      hunt-has-changes: ${{ steps.hunt.outputs.has-changes }}
+      images-has-changes: ${{ steps.images.outputs.has-changes }}
+
+  prepare:
+    name:
+    runs-on: self-hosted
+    steps:
+      - name: Tagging current build run
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: staging/v${{ github.run_number }}
+          tag_prefix:
+
+  build-web:
+    name: Build staging image for web
+    needs: [check-changes, prepare]
+    if: needs.check-changes.outputs.web-has-changes == 'true'
+    runs-on: self-hosted
+    permissions:
+      packages: write
+      contents: read
+    steps:
+      -
+        name: Checkout
+        uses: actions/checkout@v3
+        with:
+          ref: ${{ github.ref_name }}
+      -
+        name: Set up QEMU
+        uses: docker/setup-qemu-action@v2
+      -
+        name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+      -
+        name: Login to GitHub Container Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GH_TOKEN }}
+      -
+        name: Build and push
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/waves-ducks-core/staging-waves-ducks:latest
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: web/staging/v${{ github.run_number }}
+          tag_prefix:
+      - name: Bump version and push currnet tag
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: web/staging/current
+          tag_prefix:
+  build-scan:
+    name: Build staging image for scan
+    needs: [check-changes, prepare]
+    if: needs.check-changes.outputs.scan-has-changes == 'true'
+    runs-on: self-hosted
+    permissions:
+      packages: write
+      contents: read
+    steps:
+      -
+        name: Checkout
+        uses: actions/checkout@v3
+        with:
+          ref: ${{ github.ref_name }}
+      -
+        name: Set up QEMU
+        uses: docker/setup-qemu-action@v2
+      -
+        name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+      -
+        name: Login to GitHub Container Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GH_TOKEN }}
+      -
+        name: Build and push
+        uses: docker/build-push-action@v4
+        with:
+          context: ./scan
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/waves-ducks-core/staging-waves-scan:latest
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: scan/staging/v${{ github.run_number }}
+          tag_prefix:
+      - name: Bump version and push currnet tag
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: scan/staging/current
+          tag_prefix:
+  build-cache-writer:
+    name: Build staging image for cache writer
+    needs: [check-changes, prepare]
+    if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
+    runs-on: self-hosted
+    permissions:
+      packages: write
+      contents: read
+    steps:
+      -
+        name: Checkout
+        uses: actions/checkout@v3
+        with:
+          ref: ${{ github.ref_name }}
+      -
+        name: Set up QEMU
+        uses: docker/setup-qemu-action@v2
+      -
+        name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+      -
+        name: Login to GitHub Container Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GH_TOKEN }}
+      -
+        name: Build and push
+        uses: docker/build-push-action@v4
+        with:
+          context: ./cache
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/waves-ducks-core/staging-waves-cache-writer:latest
+          file: ./cache/writer.Dockerfile
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: cache-writer/staging/v${{ github.run_number }}
+          tag_prefix:
+      - name: Bump version and push currnet tag
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: cache-writer/staging/current
+          tag_prefix:
+  build-cache-reader:
+    name: Build staging image for cache reader
+    needs: [check-changes, prepare]
+    if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
+    runs-on: self-hosted
+    permissions:
+      packages: write
+      contents: read
+    steps:
+      -
+        name: Checkout
+        uses: actions/checkout@v3
+        with:
+          ref: ${{ github.ref_name }}
+      -
+        name: Set up QEMU
+        uses: docker/setup-qemu-action@v2
+      -
+        name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+      -
+        name: Login to GitHub Container Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GH_TOKEN }}
+      -
+        name: Build and push
+        uses: docker/build-push-action@v4
+        with:
+          context: ./cache
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/waves-ducks-core/staging-waves-cache-reader:latest
+          file: ./cache/reader.Dockerfile
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: cache-reader/staging/v${{ github.run_number }}
+          tag_prefix:
+      - name: Bump version and push currnet tag
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: cache-reader/staging/current
+          tag_prefix:
+  build-hunt:
+    name: Build staging image for hunt
+    needs: [check-changes, prepare]
+    if: needs.check-changes.outputs.hunt-has-changes == 'true'
+    runs-on: self-hosted
+    permissions:
+      packages: write
+      contents: read
+    steps:
+      -
+        name: Checkout
+        uses: actions/checkout@v3
+        with:
+          ref: ${{ github.ref_name }}
+      -
+        name: Set up QEMU
+        uses: docker/setup-qemu-action@v2
+      -
+        name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+      -
+        name: Login to GitHub Container Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GH_TOKEN }}
+      -
+        name: Build and push
+        uses: docker/build-push-action@v4
+        with:
+          context: ./hunt
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/waves-ducks-core/staging-ducks-image-service:latest
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: hunt/staging/v${{ github.run_number }}
+          tag_prefix:
+      - name: Bump version and push currnet tag
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: hunt/staging/current
+          tag_prefix:
+  build-images:
+    name: Build staging image for images
+    needs: [check-changes, prepare]
+    if: needs.check-changes.outputs.images-has-changes == 'true'
+    runs-on: self-hosted
+    permissions:
+      packages: write
+      contents: read
+    steps:
+      -
+        name: Checkout
+        uses: actions/checkout@v3
+        with:
+          ref: ${{ github.ref_name }}
+      -
+        name: Set up QEMU
+        uses: docker/setup-qemu-action@v2
+      -
+        name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+      -
+        name: Login to GitHub Container Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GH_TOKEN }}
+      -
+        name: Build and push
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/waves-ducks-core/staging-ducks-image-service:latest
+          file: images.Dockerfile
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: images/staging/v${{ github.run_number }}
+          tag_prefix:
+      - name: Bump version and push currnet tag
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: images/staging/current
+          tag_prefix:
+  deploy:
+      name: Deploy on staging
+      needs: [check-changes, build-web, build-scan, build-cache-writer, build-cache-reader, build-hunt, build-images]
+      if: |
+        ${{ success() }} && (
+          needs.check-changes.outputs.web-has-changes == 'true' ||
+          needs.check-changes.outputs.scan-has-changes == 'true' ||
+          needs.check-changes.outputs.cache-writer-has-changes == 'true' ||
+          needs.check-changes.outputs.cache-reader-has-changes == 'true' ||
+          needs.check-changes.outputs.hunt-has-changes == 'true' ||
+          needs.check-changes.outputs.images-has-changes == 'true'
+        )
+      runs-on: ubuntu-latest
+      steps:
+        - name: Deploy
+          uses: appleboy/ssh-action@master
+          with:
+            host: ${{ secrets.STAGING_HOST }}
+            username: ${{ secrets.STAGING_USERNAME }}
+            key: ${{ secrets.STAGING_SSH_KEY }}
+            passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+            script_stop: true
+            command_timeout: 30m
+            port: 22
+            debug: true
+            script: |
+              REPO="ghcr.io/waves-ducks-core";
+
+              cd /opt/staging/
+              
+              echo -e " Pulling new image of web ";
+              docker pull $REPO/staging-waves-ducks:latest;
+              
+              echo -e " Pulling new image of scan ";
+              docker pull $REPO/staging-waves-scan:latest;
+              
+              echo -e " Pulling new image of cache writer ";
+              docker pull $REPO/staging-waves-cache-writer:latest;
+              
+              echo -e " Pulling new image of cache reader ";
+              docker pull $REPO/staging-waves-cache-reader:latest;
+              
+              echo -e " Pulling new image of hunt ";
+              docker pull $REPO/staging-waves-hunt:latest;
+              
+              echo -e " Pulling new image of images ";
+              docker pull $REPO/staging-ducks-image-service:latest;
+              
+              echo -e "\n Shutting down current version ";
+              docker-compose --env-file .env down --remove-orphans;
+              
+              echo -e "\n Trying to start new build ";
+              docker-compose --env-file .env up -d --remove-orphans;
+              sleep 2s;
+              
+              echo -e "\n Checking if there is any restarting containers ";
+              if docker ps | grep 'Restarting'; then
+                echo -e "\n Build failed ";
+                
+                echo -e " Reverting to previous build ";
+                docker tag $REPO/staging-waves-ducks:previous $REPO/staging-waves-ducks:latest;
+                docker tag $REPO/staging-waves-scan:previous $REPO/staging-waves-scan:latest;
+                docker tag $REPO/staging-waves-cache-writer:previous $REPO/staging-waves-cache-writer:latest;
+                docker tag $REPO/staging-waves-cache-reader:previous $REPO/staging-waves-cache-reader:latest;
+                docker tag $REPO/staging-waves-hunt:previous $REPO/staging-waves-hunt:latest;
+                docker tag $REPO/staging-ducks-image-service:previous $REPO/staging-ducks-image-service:latest;
+                docker-compose --env-file .env down;
+                docker-compose --env-file .env up -d --remove-orphans;
+              
+                echo -e " Deleting stale docker images ";
+                docker image prune --filter="dangling=true" --force;
+                
+                exit 1;
+              fi;
+  
+              sleep 5s;
+              docker-compose --env-file .env restart hunt
+              
+              echo -e " Everything's OK ";
+              echo -e " Pushing current verstions to repository ";
+            
+              docker tag $REPO/staging-waves-ducks:latest $REPO/waves-ducks:v${{ github.run_number }};
+              docker tag $REPO/staging-waves-scan:latest $REPO/waves-scan:v${{ github.run_number }};
+              docker tag $REPO/staging-waves-cache-writer:latest $REPO/waves-cache-writer:v${{ github.run_number }};
+              docker tag $REPO/staging-waves-cache-reader:latest $REPO/waves-cache-reader:v${{ github.run_number }};
+              docker tag $REPO/staging-waves-hunt:latest $REPO/waves-hunt:v${{ github.run_number }};
+              docker tag $REPO/staging-ducks-image-service:latest $REPO/ducks-image-service:v${{ github.run_number }};
+  
+              docker push $REPO/waves-ducks:v${{ github.run_number }};
+              docker push $REPO/waves-scan:v${{ github.run_number }};
+              docker push $REPO/waves-cache-writer:v${{ github.run_number }};
+              docker push $REPO/waves-cache-reader:v${{ github.run_number }};
+              docker push $REPO/waves-hunt:v${{ github.run_number }};
+              docker push $REPO/ducks-image-service:v${{ github.run_number }};
+  
+        - name: Delete web tag
+          uses: dev-drprasad/delete-tag-and-release@v0.2.1
+          if: needs.check-changes.outputs.web-has-changes == 'true'
+          with:
+            tag_name: web/staging/current
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            delete_release: false
+        - name: Delete scan tag
+          uses: dev-drprasad/delete-tag-and-release@v0.2.1
+          if: needs.check-changes.outputs.scan-has-changes == 'true'
+          with:
+            tag_name: scan/staging/current
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            delete_release: false
+        - name: Delete cache-writer tag
+          uses: dev-drprasad/delete-tag-and-release@v0.2.1
+          if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
+          with:
+            tag_name: cache-writer/staging/current
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            delete_release: false
+        - name: Delete cache-reader tag
+          uses: dev-drprasad/delete-tag-and-release@v0.2.1
+          if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
+          with:
+            tag_name: cache-reader/staging/current
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            delete_release: false
+        - name: Delete hunt tag
+          uses: dev-drprasad/delete-tag-and-release@v0.2.1
+          if: needs.check-changes.outputs.hunt-has-changes == 'true'
+          with:
+            tag_name: hunt/staging/current
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            delete_release: false
+        - name: Delete images tag
+          uses: dev-drprasad/delete-tag-and-release@v0.2.1
+          if: needs.check-changes.outputs.images-has-changes == 'true'
+          with:
+            tag_name: images/staging/current
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            delete_release: false
