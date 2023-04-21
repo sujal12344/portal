@@ -50,9 +50,15 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         const genotype = `${genesTemplate}-${generation}`;
         const issueNumber = localCache.lastIssuedDuckNumber + 1;
         const finishDuckHatching = ifInvokedBy(INCUBATOR_DAPP_ADDRESS, BREEDER_DAPP_ADDRESS)
-            .methods('finishDuckHatching', 'finishDuckHatchingAdmin', 'finishDuckHatchingItems', 'generateDuck')
+            .methods(
+                'finishDuckHatching',
+                'finishDuckHatchingAdmin',
+                'finishDuckHatchingItems',
+                'generateDuck',
+                'finishRebirth',
+            )
             .get();
-        const startHatchingTxId = finishDuckHatching.args[0]?.toString();
+        const startHatchingTxId = finishDuckHatching?.args[0]?.toString();
         const grownFrom = finishDuckHatching
             ? ducklingsProcessor.getAssetByGrowTx(startHatchingTxId) ??
               finishDuckHatching.payments.find(({ assetId }) =>
