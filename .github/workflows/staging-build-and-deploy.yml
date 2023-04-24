@@ -209,7 +209,6 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: ghcr.io/waves-ducks-core/staging-waves-scan:latest
-          no-cache: true
       - name: Bump version and push currnet tag
         uses: mathieudutour/github-tag-action@v6.1
         with:
