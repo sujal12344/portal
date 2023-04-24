@@ -14,6 +14,7 @@ import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import { showSuccessMessage } from '$/services/utils';
 import showError from '$/utils/showError';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import { useImageCacheReset } from '../../../hooks';
 
@@ -21,6 +22,7 @@ const useInvokeUnstake = (duckId: duckId) => {
     const { authType, userAddress } = useAuth();
     const { data: duck } = useDuckDetails(duckId);
     const invalidateQueryCache = useInvalidateQueryCache(duckDetailsQueryKey(duckId));
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     return useEffectiveCallback(async () => {
         if (!duck) {
@@ -43,6 +45,7 @@ const useInvokeUnstake = (duckId: duckId) => {
             authType,
             duck.assetId,
             isJackpot(duck),
+            extraFee,
         );
 
         await waitForTransaction();

@@ -16,6 +16,7 @@ import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
 import { ROUTES } from '$/constants';
 import { EDuckTabs } from '$/types/duck';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import { useImageCacheReset } from '../../hooks';
 
@@ -32,6 +33,8 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
 
     const authType = useSelector(authTypeSelector);
 
+    const { data: extraFee } = useOracleStaticValue('extraFee');
+
     const handleSend = useEffectiveCallback(async () => {
         if (!data) {
             return;
@@ -44,6 +47,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
                 assetId,
                 isJackpot(data),
                 perchColorLetter,
+                extraFee,
             );
 
             await waitForTransaction();
@@ -69,6 +73,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
                 authType,
                 perchColorLetter,
                 perchPrice,
+                extraFee,
             );
 
             await waitForTransaction();
