@@ -21,7 +21,8 @@
         "admin_hunt_caught_eggs": "Search Caught Eggs",
         "raffle": "Raffle",
         "marketplace_rent": "Rental",
-        "capacity": "Capacity"
+        "capacity": "Capacity",
+        "pool": "Pool"
     },
     "login": {
         "title": "Connect Wallet",
@@ -890,6 +891,11 @@
     "my_bids": {
         "empty_issue": "You don't have opened bids"
     },
+    "pool": {
+        "header": {
+            "trade": "Trade"
+        }
+    },
     "marketplace_rental": {
         "description": "Rent a duck to instantly start playing",
         "reward_ratio": "Reward ratio <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow> %",
@@ -1169,7 +1175,8 @@
             "guide": "Guide",
             "play_and_earn": "Play and Earn",
             "raffle": "Raffle",
-            "marketplace_rent": "Rental"
+            "marketplace_rent": "Rental",
+            "pool": "Pool"
         }
     },
     "achievement": {

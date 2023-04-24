@@ -11,6 +11,7 @@ import MetaVerseBtn from '../MetaVerseBtn';
 import icoPortfolio from './img/portfolio.svg';
 import icoMarketplace from './img/marketplace.svg';
 import icoRentalplace from './img/rentalplace.svg';
+import icoPool from './img/pool.svg';
 import icoMyBids from './img/my-bids.png';
 import icoIncubator from './img/incubator.svg';
 import icoDuckling from './img/duckling.svg';
@@ -29,6 +30,7 @@ const SidebarNav: FC<IProps> = ({ className }) => {
     const { isAuth, userAddress } = useAuth();
     const { isTablet } = useWindowSize();
     const isRentEnabled = useFeatureFlag('RENT_ENABLED');
+    const isPoolEnabled = useFeatureFlag('POOL_ENABLED');
 
     return (
         <nav className={className}>
@@ -52,6 +54,14 @@ const SidebarNav: FC<IProps> = ({ className }) => {
             <SidebarNavItem path={ROUTES.HATCH_DUCK} textKey="sidebar.nav.hatch_duck" icon={icoIncubator} />
             <SidebarNavItem path={ROUTES.HATCH_DUCKLING} textKey="sidebar.nav.hatch_duckling" icon={icoDuckling} />
             {isAuth && <SidebarNavItem path={ROUTES.BREEDING} textKey="sidebar.nav.breeding" icon={icoBreeding} />}
+            {isPoolEnabled && (
+                <SidebarNavItem
+                    path={ROUTES.POOL}
+                    textKey="sidebar.nav.pool"
+                    icon={icoPool}
+                    imageClassName={st.poolImage}
+                />
+            )}
             <SidebarNavItem
                 path={ROUTES.COLLECTIVE_FARMS}
                 textKey="header.collective_farms"

@@ -63,6 +63,7 @@ const Routes = ({ location }) => (
             <Route path={ROUTES.BUY_EGG_DEPOSIT} component={AppRoutes} />
             <Route path={ROUTES.BUY_EGG} component={AppRoutes} />
             <Route path={ROUTES.RAFFLE} component={AppRoutes} />
+            <Route path={ROUTES.POOL} component={AppRoutes} />
 
             <Route path={ROUTES.ADMIN_HUNT} component={AppRoutes} />
 

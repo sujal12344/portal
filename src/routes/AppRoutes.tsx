@@ -19,6 +19,7 @@ const BreedingPage = lazy(() => import('../pages/BreedingPage'));
 const CollectiveFarms = lazy(() => import('../pages/CollectiveFarmsPage'));
 const Marketplace = lazy(() => import('$/pages/Marketplace'));
 const MarketplaceRental = lazy(() => import('$/pages/MarketplaceRental'));
+const Pool = lazy(() => import('$/pages/Pool'));
 const MyBidsPage = lazy(() => import('$/pages/MyBidsPage'));
 const HatchDuck = lazy(() => import('../pages/HatchDuckPage'));
 const HatchDuckling = lazy(() => import('../pages/HatchDucklingPage'));
@@ -80,6 +81,7 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.MARKETPLACE_OFFERS} component={Marketplace} />
                     <Route path={ROUTES.MARKETPLACE_BIDS} component={MyBidsPage} />
                     <Route path={ROUTES.MARKETPLACE_RENT} component={MarketplaceRental} />
+                    <Route path={ROUTES.POOL} component={Pool} />
                     <Route path={ROUTES.COLLECTIVE_FARMS} component={CollectiveFarms} />
                     <Route path={ROUTES.DUCK} component={DuckPage} />
 

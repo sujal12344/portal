@@ -110,6 +110,8 @@ const ROUTES = {
     ADMIN_HUNT_PLAYER: '/admin/hunt/player',
 
     RENTPLACE: '/rentplace',
+
+    POOL: '/pool',
 } as const;
 
 export default ROUTES;

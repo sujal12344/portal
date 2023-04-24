@@ -16,6 +16,7 @@ const FEATURE = {
     THANKSGIVING_EVENT_ENABLED: '5ae74fbd-0870-45d4-b6d6-fab5aef9c8d1',
     LIVENESS_VERIFICATION_ENABLED: '858e8a33-7489-4287-94b0-b1a5eed39556',
     RENT_ENABLED: 'a775756f-f337-49b5-b459-feea871dc3d2',
+    POOL_ENABLED: '77bfd390-e044-11ed-b5ea-0242ac120002',
 };
 
 export type FeatureKey = keyof typeof FEATURE;
