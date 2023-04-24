@@ -1,0 +1,50 @@
+.footer {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.footerItem {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.footerItemLabel {
+    font-weight: 500;
+    line-height: 22px;
+    color: var(--color-granite-gray);
+    align-self: center;
+    align-items: center;
+    display: flex;
+}
+
+.footerItemValue {
+    font-weight: 500;
+    line-height: 22px;
+    color: var(--color-white);
+    text-align: end;
+}
+
+.footerItemTooltip {
+    margin-left: 5px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.tooltipIcon {
+    height: 20px;
+    width: 20px;
+}
+
+.dangerColor > .footerItemLabel {
+    color: var(--color-dark-red);
+}
+
+.dangerColor > .footerItemValue {
+    color: var(--color-dark-red);
+}
+
+.dangerColor > .tooltipIcon {
+    color: var(--color-dark-red);
+}

@@ -27,6 +27,7 @@ export type TrustedContracts = ContractStringData<'static_trustedContracts'>;
 export type WearablesAddress = ContractStringData<'static_wearablesAddress', addressId>;
 
 export type DucklingPrice = ContractIntegerData<'static_ducklingPrice'>;
+export type ExtraFee = ContractIntegerData<'static_extraFee'>;
 
 export type AllData =
     | AccBoosterAddress
@@ -54,7 +55,8 @@ export type AllData =
     | SwopPromoAddress
     | TrustedContracts
     | WearablesAddress
-    | DucklingPrice;
+    | DucklingPrice
+    | ExtraFee;
 
 type GetKey<T> = T extends `static_${infer K}` ? K : never;
 

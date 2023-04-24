@@ -894,6 +894,15 @@
     "pool": {
         "header": {
             "trade": "Trade"
+        },
+        "trade_modal": {
+            "title": "Trade",
+            "submit": "Trade",
+            "price_impact": "Price impact",
+            "minimum_to_receive": "Minimum to receive",
+            "price_impact_tooltip": "The difference between the exchanger price and estimated price due to trade size",
+            "fromLabel": "Sell",
+            "toLabel": "Buy"
         }
     },
     "marketplace_rental": {

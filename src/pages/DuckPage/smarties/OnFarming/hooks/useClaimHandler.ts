@@ -13,6 +13,7 @@ import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import { authTypeSelector } from '$/store/selectors';
 import showError from '$/utils/showError';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import { getSuccessClaimMessage } from '../config';
 
@@ -26,12 +27,15 @@ const useOnFarmingHandlers = (): (() => void) => {
 
     const authType = useSelector(authTypeSelector);
 
+    const { data: extraFee } = useOracleStaticValue('extraFee');
+
     return useEffectiveCallback(async () => {
         try {
             const { transaction, waitForTransaction } = await transactionService.invokeAuthService(
                 authService.farmingClaim,
                 authType,
                 assetId,
+                extraFee,
             );
 
             await waitForTransaction();

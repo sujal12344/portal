@@ -18,7 +18,6 @@ import icoDuckling from './img/duckling.svg';
 import icoBreeding from './img/breeding.svg';
 import icoCollectiveFarms from './img/collective-farms.svg';
 import icoGuide from './img/guide.svg';
-import icoLottery from './img/lottery.svg';
 import icoBuyEgg from './img/buy-egg.svg';
 import st from './SidebarNav.module.scss';
 
@@ -54,14 +53,7 @@ const SidebarNav: FC<IProps> = ({ className }) => {
             <SidebarNavItem path={ROUTES.HATCH_DUCK} textKey="sidebar.nav.hatch_duck" icon={icoIncubator} />
             <SidebarNavItem path={ROUTES.HATCH_DUCKLING} textKey="sidebar.nav.hatch_duckling" icon={icoDuckling} />
             {isAuth && <SidebarNavItem path={ROUTES.BREEDING} textKey="sidebar.nav.breeding" icon={icoBreeding} />}
-            {isPoolEnabled && (
-                <SidebarNavItem
-                    path={ROUTES.POOL}
-                    textKey="sidebar.nav.pool"
-                    icon={icoPool}
-                    imageClassName={st.poolImage}
-                />
-            )}
+            {isPoolEnabled && <SidebarNavItem path={ROUTES.POOL} textKey="sidebar.nav.pool" icon={icoPool} />}
             <SidebarNavItem
                 path={ROUTES.COLLECTIVE_FARMS}
                 textKey="header.collective_farms"
@@ -69,7 +61,6 @@ const SidebarNav: FC<IProps> = ({ className }) => {
             />
             <SidebarNavItem path={ROUTES.GUIDE} textKey="sidebar.nav.guide" icon={icoGuide} />
             <SidebarNavItem path={ROUTES.BUY_EGG} textKey="sidebar.nav.buy_egg" icon={icoBuyEgg} />
-            <SidebarNavItem path={ROUTES.RAFFLE} textKey="sidebar.nav.raffle" icon={icoLottery} isNew />
 
             {!isTablet && <MetaVerseBtn />}
         </nav>

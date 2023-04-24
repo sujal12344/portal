@@ -47,6 +47,7 @@ import {
 import WelcomeView from '$/components/WelcomeView';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
 import useJuneFirstCharityModalOpener from '$/hooks/useJuneFirstCharityModalOpener';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import type { ICommonPageProps, ICommonPageState } from '../common.types';
 import ArtefactOpenModal from './components/ArtefactOpenModal';
@@ -77,6 +78,7 @@ interface IProps extends ICommonPageProps {
     match: any;
     i18n: any;
     openCharityModal: () => void;
+    extraFee: any;
 }
 
 interface IState extends ICommonPageState {
@@ -515,7 +517,6 @@ class Portfolio extends React.Component<IProps, IState> {
             });
 
         this.props.actions.updateBalances(this.props.auth.address);
-
         this.setState(
             ({ items, pagesNumber }) => ({
                 items: {
@@ -662,6 +663,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 this.props.auth.type,
                 this.state.selectedPerchColor,
                 perchPrice,
+                this.props.extraFee,
             );
 
             await waitForTransaction();
@@ -706,7 +708,7 @@ class Portfolio extends React.Component<IProps, IState> {
 
     claimRewardFunction = async (assetId: string) => {
         try {
-            let claimTx = await authService.farmingClaim(this.props.auth.type, assetId);
+            let claimTx = await authService.farmingClaim(this.props.auth.type, assetId, this.props.extraFee);
 
             if (typeof claimTx === 'string') {
                 claimTx = JSON.parse(claimTx);
@@ -735,6 +737,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 assetId,
                 isJackpot,
                 this.state.selectDuckForPerchColor,
+                this.props.extraFee,
             );
 
             if (typeof stakeTx === 'string') {
@@ -1322,13 +1325,14 @@ const WrappedPortfolio = withTranslation('translations')(connect(mapStateToProps
 const PortfolioWrapper = (props) => {
     const openCharityModal = useJuneFirstCharityModalOpener();
     const { userAddress } = useAuth();
+    const { data: extraFee } = useOracleStaticValue('extraFee');
     const { address = userAddress } = useParams<{ address?: addressId }>();
 
     if (!isAddress(address)) {
         return <Redirect to={ROUTES.WELCOME} />;
     }
 
-    return <WrappedPortfolio {...props} address={address} openCharityModal={openCharityModal} />;
+    return <WrappedPortfolio {...props} address={address} extraFee={extraFee} openCharityModal={openCharityModal} />;
 };
 
 export default PortfolioWrapper;

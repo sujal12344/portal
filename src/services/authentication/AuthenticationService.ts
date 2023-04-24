@@ -22,6 +22,7 @@ import { getPublicKey } from '$/browser/localStorage/public-key';
 import AuthDataSignStore from './AuthDataSignStore';
 import DECIMALS from '$shared/domain/decimals';
 
+const WAVES_ASSET_ID = getAssetID('WAVES');
 const EGG_ASSET_ID = getAssetID('EGG');
 const SPICE_ASSET_ID = getAssetID('SPICE');
 const OLD_EGG_ASSET_ID = getAssetID('OLD_EGG');
@@ -739,7 +740,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    buyPerch = async (authType, color, perchPrice: eggint) => {
+    buyPerch = async (authType, color, perchPrice: eggint, extraFee) => {
         const txOptions = {
             dApp: FARMING_DAPP_ADDRESS,
             // fee: await this.getTotalFee(500000),
@@ -757,6 +758,10 @@ class AuthenticationService {
                 ],
             },
             payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
                 {
                     assetId: EGG_ASSET_ID,
                     amount: perchPrice,
@@ -809,7 +814,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    farmingClaim = async (authType, assetId) => {
+    farmingClaim = async (authType, assetId, extraFee) => {
         const txOptions = {
             dApp: FARMING_DAPP_ADDRESS,
             // fee: await this.getTotalFee(500000),
@@ -822,13 +827,18 @@ class AuthenticationService {
                     },
                 ],
             },
-            payment: [],
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
         };
 
         return this.doSign(authType, txOptions);
     };
 
-    unstakeNFT = async (authType, assetId, isJackpot = false) => {
+    unstakeNFT = async (authType, assetId, isJackpot = false, extraFee) => {
         let dappArgs = [{ type: 'string', value: assetId }];
         let dappAddress = FARMING_DAPP_ADDRESS;
         let functionToCall = isJackpot ? 'unstakeJackpot' : 'unstakeNFT';
@@ -846,13 +856,18 @@ class AuthenticationService {
                 function: functionToCall,
                 args: dappArgs,
             },
-            payment: [],
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
         };
 
         return this.doSign(authType, txOptions);
     };
 
-    stakeNFT = async (authType, assetId, isJackpot = false, color: string | null = null) => {
+    stakeNFT = async (authType, assetId, isJackpot = false, color: string | null = null, extraFee) => {
         const txOptions = {
             dApp: FARMING_DAPP_ADDRESS,
             // fee: await this.getTotalFee(500000),
@@ -872,6 +887,10 @@ class AuthenticationService {
                 {
                     assetId,
                     amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
                 },
             ]),
         };
