@@ -54,14 +54,7 @@ const SidebarNav: FC<IProps> = ({ className }) => {
             <SidebarNavItem path={ROUTES.HATCH_DUCK} textKey="sidebar.nav.hatch_duck" icon={icoIncubator} />
             <SidebarNavItem path={ROUTES.HATCH_DUCKLING} textKey="sidebar.nav.hatch_duckling" icon={icoDuckling} />
             {isAuth && <SidebarNavItem path={ROUTES.BREEDING} textKey="sidebar.nav.breeding" icon={icoBreeding} />}
-            {isPoolEnabled && (
-                <SidebarNavItem
-                    path={ROUTES.POOL}
-                    textKey="sidebar.nav.pool"
-                    icon={icoPool}
-                    imageClassName={st.poolImage}
-                />
-            )}
+            {isPoolEnabled && <SidebarNavItem path={ROUTES.POOL} textKey="sidebar.nav.pool" icon={icoPool} />}
             <SidebarNavItem
                 path={ROUTES.COLLECTIVE_FARMS}
                 textKey="header.collective_farms"

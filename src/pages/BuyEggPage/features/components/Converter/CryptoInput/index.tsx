@@ -13,6 +13,7 @@ interface Props {
     isEditable?: boolean;
     isActive?: boolean;
     className?: string;
+    suffix?: JSX.Element;
 }
 
 const CryptoInput = ({
@@ -23,6 +24,7 @@ const CryptoInput = ({
     isActive,
     isSelectOnClick,
     className,
+    suffix,
 }: Props): JSX.Element => {
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -42,17 +44,19 @@ const CryptoInput = ({
                         {label}
                     </Text>
                 )}
-
-                <input
-                    lang="en"
-                    type="number"
-                    min={0}
-                    ref={inputRef}
-                    className={st.input}
-                    disabled={!isEditable}
-                    value={count}
-                    onChange={onChange}
-                />
+                <div className={st.inputContainer}>
+                    <input
+                        lang="en"
+                        type="number"
+                        min={0}
+                        ref={inputRef}
+                        className={st.input}
+                        disabled={!isEditable}
+                        value={count}
+                        onChange={onChange}
+                    />
+                    <div>{suffix}</div>
+                </div>
             </div>
         </div>
     );
