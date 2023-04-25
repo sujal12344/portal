@@ -1,20 +1,16 @@
 # Duck Wars backend 
 - Production server accessible via 
     ```
-        ssh root@backend-server-ip
+        ssh <username>@wavesducks-htz-fsn1-1.wvservices.com
     ```
-- Uses pm2 with an ecosystem file which contains the configuration to run multiple applications.
-    See official documentation for more info. (https://pm2.keymetrics.io/docs/usage/quick-start/#ecosystem-file)
+- Uses pm2 with an ecosystem file which contains the configuration to run multiple applications. See official documentation for more info. (https://pm2.keymetrics.io/docs/usage/quick-start/#ecosystem-file)
 
-- pm2 comes with some monitoring tools.
-    See official documentation for more info. (https://pm2.keymetrics.io/docs/usage/monitoring/#monitoring-cpumemory)
+- pm2 comes with some monitoring tools. See official documentation for more info. (https://pm2.keymetrics.io/docs/usage/monitoring/#monitoring-cpumemory)
 
 Note: the ecosystem file does not seem to want to use environment variables, although they are set in the file. Make sure to provide alternatives with hard coded values.
 
 ## General mechanics
-The backend is responsible for handling the Duck Wars game. This project is built around the Colyseus framework.
-See official documentation for more info. (https://docs.colyseus.io/colyseus/)
-The main responsibilities are providing 'match making rooms' and 'fight rooms' for users.
+The backend is responsible for handling the Duck Wars game. This project is built around the Colyseus framework. See official documentation for more info. (https://docs.colyseus.io/colyseus/) The main responsibilities are providing 'match making rooms' and 'fight rooms' for users.
 
 ## Update backend on server:
 1. Disable match making for users (Users currently in queue or in game continue playing)
@@ -58,12 +54,12 @@ There are 2 workers performing continuous tasks as long as the server is up.
 ### LapWorker
 - Located at backend/game/bullmq/workers/LapWorker.ts
 - The LapWorker is responsible for handling the Duck Wars laps. Each day is a lap, so each lap is ~24 hours.
+- The last 20 minutes new games can't be started, but the round will continue in case a game was already in progress.
 - Also responsible for performing the rewards payout.
 - Uses queue LapQueue.
 
 ### bull-repl
-In need of manual interference, it is possible to get access to the bull queues with the bull-repl command line tool
-See official documentation for more info. (https://www.npmjs.com/package/bull-repl)
+In need of manual interference, it is possible to get access to the bull queues with the bull-repl command line tool. See official documentation for more info. (https://www.npmjs.com/package/bull-repl)
 
 1. Start bull-repl
     ```
@@ -75,9 +71,7 @@ See official documentation for more info. (https://www.npmjs.com/package/bull-re
         or
         connect LapQueue redis://127.0.0.1:6379
     ```
-3. Perform manual actions
-    The action names have to match with the actions provided in the workers.
-    Some examples:
+3. Perform manual actions. The action names have to match with the actions provided in the workers. Some examples:
     ```
         add -n ACTIVATE_LAP null
         or
@@ -87,8 +81,7 @@ See official documentation for more info. (https://www.npmjs.com/package/bull-re
     ```
 
 ## Suspension mechanics
-If a user gets suspended, a key gets added to the redis cache. The key contains 'SUSPENDED_' and the address of the user, example: 'SUSPENDED_3P52yhwsTzAwo8dPDQZ1NhvTjeXiHhbnriU'.
-Currently a user will get suspended upon leaving an active fight. (Bugs might cause users to get suspended when it should not happen.)
+If a user gets suspended, a key gets added to the redis cache. The key contains 'SUSPENDED_' and the address of the user, example: 'SUSPENDED_3P52yhwsTzAwo8dPDQZ1NhvTjeXiHhbnriU'. Currently a user will get suspended upon leaving an active fight. (Bugs might cause users to get suspended when it should not happen.)
 
 - Get all suspended keys
     ```

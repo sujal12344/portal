@@ -102,6 +102,11 @@ export default class LapWorker {
             basicLog(`LAPWORKER: JOB ${args.jobId} FAILED IN LAPQUEUE WITH REASON: ${args.failedReason}`);
         });
 
+        await BullQueues.lapQueue.add(LapAction.ACTIVATE_LAP, null, {
+            removeOnComplete: 1000,
+            removeOnFail: 5000,
+        });
+
         await BullQueues.lapQueue.add(LapAction.CALCULATE_POOL_REWARDS, { autoRun: true } as any, {
             repeat: {
                 pattern: '20 13 * * *',
@@ -178,7 +183,7 @@ export default class LapWorker {
             .exec();
 
         const delay = new Date(nextLap.endDate).getTime() - Date.now();
-        BullQueues.lapQueue.add(
+        await BullQueues.lapQueue.add(
             LapAction.FINISH_LAP,
             { gameId: nextLap._id },
             { delay, removeOnComplete: 1000, removeOnFail: 5000 },
@@ -193,7 +198,7 @@ export default class LapWorker {
         basicLog('LAPWORKER: START FINISH_LAP');
         const game = await GameModel.findOne({ _id: job.data.gameId, isActive: true }).exec();
         await game.updateOne({ isActive: false }).exec();
-        BullQueues.lapQueue.add(LapAction.ACTIVATE_LAP, null, {
+        await BullQueues.lapQueue.add(LapAction.ACTIVATE_LAP, null, {
             delay: this.WAIT_FOR_GAMES_END,
             removeOnComplete: 1000,
             removeOnFail: 5000,
