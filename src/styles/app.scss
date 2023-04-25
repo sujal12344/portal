@@ -917,21 +917,6 @@ a.card-trigger-link:hover,
     margin-left: 12px;
 }
 
-.grecaptcha-badge {
-    opacity: 0 !important;
-    pointer-events: none !important;
-}
-
-.captcha-modal {
-    display: flex;
-    justify-content: center;
-
-    .grecaptcha-badge {
-        opacity: 1 !important;
-        pointer-events: initial !important;
-    }
-}
-
 .duckling-in-modal {
     background-color: rgb(248, 238, 157);
     flex: 0 0 64px;

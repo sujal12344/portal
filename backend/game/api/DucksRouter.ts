@@ -120,14 +120,6 @@ DucksRouter.get('/fighter', authGuard, async (req, res) => {
 });
 
 DucksRouter.put('/fighter/:duckId', authGuard, express.json(), async (req, res) => {
-    try {
-        // await verifyCaptcha(req.body.verification)
-    } catch (e) {
-        res.status(402);
-        res.json({ error: 'no captcha challenge' });
-        return;
-    }
-
     const address = res.locals.address;
 
     const rpm = await PlayerFighterLimiter.getIncrementRPM(address, 'FIGHTER_CHOOSE');

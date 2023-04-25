@@ -28,12 +28,12 @@ export default class GameApiService {
         return axios.patch(`${this.API_PREFIX}/farms/${gameId}/${farmContract}`);
     }
 
-    static fetchAvailableDucks(verificationToken: string): Promise<IDuckType[]> {
-        return axios.get(`${this.API_PREFIX}/ducks/fighter?verification=${verificationToken}`).then(({ data }) => data);
+    static fetchAvailableDucks(): Promise<IDuckType[]> {
+        return axios.get(`${this.API_PREFIX}/ducks/fighter`).then(({ data }) => data);
     }
 
-    static tryChooseDuck(duckId: string, verification: string): Promise<void[]> {
-        return axios.put(`${this.API_PREFIX}/ducks/fighter/${duckId}`, { verification }).then(({ data }) => data);
+    static tryChooseDuck(duckId: string): Promise<void[]> {
+        return axios.put(`${this.API_PREFIX}/ducks/fighter/${duckId}`).then(({ data }) => data);
     }
 
     static tryUnlockDuck(duckId: string): Promise<void> {

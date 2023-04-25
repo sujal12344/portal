@@ -5,7 +5,6 @@ import type { IDuckType } from '$shared/types';
 import { DUCK_COLORS } from '$shared/constants';
 
 import ducksService from '$/services/api/ducks';
-import CaptchaService from '$/services/Wars/CaptchaService';
 import GameApiService from '$/services/Wars/GameApiService';
 import Achievements from '$/components/duck/Achievements';
 
@@ -31,9 +30,7 @@ interface DuckListProps {
 const DuckList: FC<DuckListProps> = ({ ducks, onDuckSelect, fetchDucks, children }) => {
     const tryChooseDuck = (duck: IDuckType) => {
         if (duck.rentedBy && duck.rentedBy.length > 0) return;
-        const verification = CaptchaService.getVerification();
-        if (!verification) throw new Error('there is no captcha challenge passed');
-        GameApiService.tryChooseDuck(duck.assetId, verification).then(
+        GameApiService.tryChooseDuck(duck.assetId).then(
             () => onDuckSelect(duck),
             () => {
                 fetchDucks();

@@ -1,8 +1,7 @@
-import React, { FC, MouseEventHandler, useEffect, useState } from 'react';
+import { FC, MouseEventHandler, useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useRouteMatch } from 'react-router';
 import { Link } from 'react-router-dom';
-import { shallowEqual, useSelector } from 'react-redux';
 
 import formatDistance from 'date-fns/formatDistance';
 import { EventEmitter } from 'colyseus.js/lib/core/signal';
@@ -10,11 +9,8 @@ import { EventEmitter } from 'colyseus.js/lib/core/signal';
 import type { IPlayerState, IDuckType, WarsState } from '$shared/types';
 import { WarsStage } from '$shared/enums';
 import { MAX_ROUND, ROUND_DURATION } from '$shared/constants';
-import { checkIsWhitelisted } from '$shared/domain/whitelist';
 
-import type { RootState } from '$/store';
 import LapService from '$/services/Wars/LapService';
-import CaptchaService from '$/services/Wars/CaptchaService';
 import history from '$/services/history';
 import DangerContent from '$/components/common/DangerContent';
 import { reachGoalOnce } from '$/utils/reachGoal';
@@ -50,7 +46,6 @@ interface TournamentAsideProps {
 
 const TournamentAside: FC<TournamentAsideProps> = ({ wars, playerState }) => {
     const match = useRouteMatch();
-    const auth = useSelector<RootState>((state) => state.auth, shallowEqual) as any;
     const [now, setNow] = useState(Date.now());
     const [isBusy, setIsBusy] = useState(false);
     const { t } = useTranslation('translations');
@@ -95,9 +90,6 @@ const TournamentAside: FC<TournamentAsideProps> = ({ wars, playerState }) => {
         reachGoalOnce('CLICKED_PLAY_IN_WARS', wars._id, wars.farm.contract);
 
         setIsBusy(true);
-        if (!checkIsWhitelisted(auth.address)) {
-            await CaptchaService.verifyUser();
-        }
 
         setChooseDuckModalOpened(true);
         const selectedDuck = await new Promise((resolve) => {

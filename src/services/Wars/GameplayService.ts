@@ -14,7 +14,6 @@ import { calculateDefencePointsCount } from '$shared/domain/gameplay';
 import { log } from '$shared/services/log';
 
 import { AuthDataSignService, authService } from '../authentication';
-import CaptchaService from './CaptchaService';
 
 // const PREVIOUS_SESSION_KEY = 'PREVIOUS_GAMEPLAY_SESSION';
 // const RECONNECTION_MAX_TIME = 15 * 60e3;
@@ -124,13 +123,10 @@ export default class GameplayService {
         //     this.room = reconnectedRoom as any;
         // } else {
         try {
-            const verifications = CaptchaService.getVerification();
             this.fightRoom = (await this.matchMaking(this.client, {
                 ...AuthDataSignService.authParams,
                 fightId,
-                verifications,
             })) as Room;
-            CaptchaService.invalidateVerification();
             // localStorage.setItem(
             //     PREVIOUS_SESSION_KEY,
             //     JSON.stringify({

@@ -9,7 +9,6 @@ import type { IDuckType } from '$shared/types';
 
 import type { RootState } from '$/store';
 import { UPDATE_DUCK } from '$/store/actions/wars.actions';
-import CaptchaService from '$/services/Wars/CaptchaService';
 import GameApiService from '$/services/Wars/GameApiService';
 import Preloader from '$/components/common/Preloader';
 
@@ -38,7 +37,7 @@ const ChooseDuckModal: FC<ChooseDuckModalProps> = ({ open, onClose }) => {
     const [activeTab, setActiveTab] = useState<ChooseDuckTab>(ChooseDuckTab.All);
     const tabs = [ChooseDuckTab.All, ChooseDuckTab.Available, ChooseDuckTab.My];
     const fetchDucks = () => {
-        GameApiService.fetchAvailableDucks(CaptchaService.getVerification() as any).then((ducksData) => {
+        GameApiService.fetchAvailableDucks().then((ducksData) => {
             setDucks(shuffle(ducksData));
         });
     };

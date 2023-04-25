@@ -10,7 +10,6 @@ import type {
     GameplayTurnState,
 } from '$shared/types';
 import { isAddress } from '$shared/domain/guards';
-import { checkIsWhitelisted } from '$shared/domain/whitelist';
 import { calculateDamage, calculateDefencePointsCount, calculateHeal } from '$shared/domain/gameplay';
 import { BASE_HP, MAX_ROUND, ROUND_DURATION, SIGN_GAME_TIMEOUT } from '$shared/constants';
 import { GameplayActionType, GameplayEvents, WarsSignError } from '$shared/enums';
@@ -32,7 +31,6 @@ import SignGameService from './SignGameService';
 import PlayersOnline from './meta/PlayersOnline';
 import DuckModel, { IDuckDocument } from './models/duck';
 import { verifyAuthentication } from '../middlewares/authGuard';
-import verifyCaptcha from './api/Captcha/verifyCaptcha';
 import lapService from '../services/LapService';
 import { setCacheData } from '../../backend/cache';
 // import { basicLog } from '$shared/services/log/logging';
@@ -118,9 +116,6 @@ export default class FightRoom extends Room<FightGameplaySchema> {
             }
             if (Array.from(this.state.players.values()).some(({ id }) => id === address)) {
                 throw new Error(`Player already in fightroom by address: ${address}, invalid authentication attempt`);
-            }
-            if (!checkIsWhitelisted(address)) {
-                await verifyCaptcha(options.verifications, true);
             }
 
             // basicLog('ON AUTH FINISHED');
@@ -334,7 +329,12 @@ export default class FightRoom extends Room<FightGameplaySchema> {
             const player = this.state.players.get(playerId);
             round.availableMoves.set(
                 playerId,
-                new AvailableMovesSchema(deck, playerId, player.cardTurnsFrozen, prevRound) as GameplayAvailableMoves,
+                new AvailableMovesSchema(
+                    deck,
+                    playerId,
+                    player.cardTurnsFrozen,
+                    prevRound,
+                ) as unknown as GameplayAvailableMoves,
             );
             round.results.set(playerId, new GameplayRoundResultSchema());
         });

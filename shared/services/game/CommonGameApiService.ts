@@ -22,15 +22,11 @@ abstract class CommonGameApiService {
     chooseFarm = (gameId: string, farmContract: string): Promise<void> =>
         this.helperService.http.patch(`${this.API_PREFIX}/farms/${gameId}/${farmContract}`);
 
-    fetchAvailableDucks = (verificationToken: string): Promise<IDuckType[]> =>
-        this.helperService.http
-            .get(`${this.API_PREFIX}/ducks/fighter?verification=${verificationToken}`)
-            .then(({ data }) => data);
+    fetchAvailableDucks = (): Promise<IDuckType[]> =>
+        this.helperService.http.get(`${this.API_PREFIX}/ducks/fighter`).then(({ data }) => data);
 
-    tryChooseDuck = (duckId: string, verification: string): Promise<void[]> =>
-        this.helperService.http
-            .put(`${this.API_PREFIX}/ducks/fighter/${duckId}`, { verification })
-            .then(({ data }) => data);
+    tryChooseDuck = (duckId: string): Promise<void[]> =>
+        this.helperService.http.put(`${this.API_PREFIX}/ducks/fighter/${duckId}`).then(({ data }) => data);
 
     fetchDucksCurrentLapStats = (): Promise<IDucksStatsItem[]> =>
         this.helperService.http.get(`${this.API_PREFIX}/ducks/stats`).then(({ data }) => data);

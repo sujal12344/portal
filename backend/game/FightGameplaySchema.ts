@@ -60,7 +60,7 @@ export class GameplayPlayerDuckAchievementsSchema extends Schema implements Duck
 
     constructor(achievements: DuckAchievements) {
         super();
-        this.a = new ArraySchema<string>(...achievements.a);
+        this.a = new ArraySchema<string>(...achievements.a) as unknown as string[];
         this.n = achievements.n;
     }
 }

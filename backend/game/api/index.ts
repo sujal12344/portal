@@ -1,7 +1,6 @@
 import '../../setEnv';
 import express from 'express';
 import PlayerModel from '../models/player';
-import checkGameAvailableForAddress from '../betaTesters';
 import GameModel from '../models/game';
 import Matchmaking from '../Matchmaking';
 import MetaServerService from '../meta/MetaServerService';
@@ -95,16 +94,7 @@ const getLeaderboard = (gid: string): Promise<any[]> =>
 
 ApiRouter.get('/', optionalAuthGuard, async (req, res) => {
     const address: string = res.locals.address;
-    const [isGameAvailable, isMatchmakingAvailable, online] = await Promise.all([
-        checkGameAvailableForAddress(address),
-        Matchmaking.checkIsAvailable(),
-        PlayersOnline.count(),
-    ]);
-    if (!isGameAvailable) {
-        res.status(402);
-        res.json({ error: 'fight.whitelist' });
-        return;
-    }
+    const [isMatchmakingAvailable, online] = await Promise.all([Matchmaking.checkIsAvailable(), PlayersOnline.count()]);
     if (!isMatchmakingAvailable) {
         res.status(422);
         res.json({ error: 'fight.matchmaking_not_available' });

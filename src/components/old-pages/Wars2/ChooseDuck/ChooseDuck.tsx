@@ -1,20 +1,17 @@
 import './ChooseDuck.scss';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Trans } from 'react-i18next';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { Redirect } from 'react-router';
-import ReCAPTCHA from 'react-google-recaptcha';
 
 import type { IDuckType, WarsState, IPlayerState, IDuckTypeExtended } from '$shared/types';
 import { WarsResponseMessage, WarsStage } from '$shared/enums';
 import { DUCK_COLORS } from '$shared/constants';
-import { checkIsWhitelisted } from '$shared/domain/whitelist';
 import { calculateSuspensionTime } from '$shared/services/wars/utils/suspension';
 
 import { cleanupGameplay, loadGameData, UPDATE_DUCK } from '$/store/actions/wars.actions';
 import GameApiService from '$/services/Wars/GameApiService';
 import GameplayService from '$/services/Wars/GameplayService';
-import CaptchaService from '$/services/Wars/CaptchaService';
 import { debounce } from '$/services/utils';
 import ducksService from '$/services/api/ducks';
 import helperService from '$/services/api/helper';
@@ -50,7 +47,6 @@ const ChooseDuck = (): JSX.Element => {
     const [playerState, setPlayerState] = useState<IPlayerState | null>(null);
     const auth = useSelector((state) => (state as any).auth, shallowEqual);
     const wars = useSelector((state) => (state as any).wars, shallowEqual) as WarsState;
-    const [captchaChallengePassed, setCaptchaChallengePassed] = useState(checkIsWhitelisted(auth?.address));
     const [refreshLaps, setRefreshLaps] = useState<number>(0);
 
     const dispatch = useDispatch();
@@ -69,39 +65,27 @@ const ChooseDuck = (): JSX.Element => {
     };
 
     const fetchDucks = () => {
-        GameApiService.fetchAvailableDucks(CaptchaService.getVerification() as string).then(
-            (ducksData: IDuckTypeExtended[]) => {
-                ducksData.forEach((duck) => {
-                    const params = ducksService.getDuckParametersFromGenotype(duck.name, {
-                        assetId: duck.assetId,
-                    }) as any;
-                    // eslint-disable-next-line no-param-reassign
-                    duck.backgroundColor = `#${DUCK_COLORS[params.color]}`;
-                    // eslint-disable-next-line no-param-reassign
-                    duck.backgroundImage = `url(${params.duckDetails.image})`;
-                    // eslint-disable-next-line no-param-reassign
-                    duck.rarity = +duck.rarity.toFixed(1);
-                    // eslint-disable-next-line no-param-reassign
-                    duck.name = duck.name.split('DUCK-')[1];
-                });
-                setDucks(ducksData.sort(ducksOrderBy));
-            },
-        );
-    };
-
-    const onCaptchaChange = (token: string | null) => {
-        if (!token) return;
-        CaptchaService.setVerificationToken(token);
-        setCaptchaChallengePassed(true);
-        globalThis.CHOOSE_DUCK_CAPTCHA_TIMEOUT = setTimeout(() => setCaptchaChallengePassed(false), 110_000);
-        fetchDucks();
+        GameApiService.fetchAvailableDucks().then((ducksData: IDuckTypeExtended[]) => {
+            ducksData.forEach((duck) => {
+                const params = ducksService.getDuckParametersFromGenotype(duck.name, {
+                    assetId: duck.assetId,
+                }) as any;
+                // eslint-disable-next-line no-param-reassign
+                duck.backgroundColor = `#${DUCK_COLORS[params.color]}`;
+                // eslint-disable-next-line no-param-reassign
+                duck.backgroundImage = `url(${params.duckDetails.image})`;
+                // eslint-disable-next-line no-param-reassign
+                duck.rarity = +duck.rarity.toFixed(1);
+                // eslint-disable-next-line no-param-reassign
+                duck.name = duck.name.split('DUCK-')[1];
+            });
+            setDucks(ducksData.sort(ducksOrderBy));
+        });
     };
 
     const tryChooseDuck = async (duck: IDuckType) => {
         GameplayService.hasPlayerSignedMatch = false;
         if (duck.rentedBy && duck.rentedBy.length > 0) return;
-        const verification = CaptchaService.getVerification();
-        if (!verification && !checkIsWhitelisted(auth.address)) throw new Error('there is no captcha challenge passed');
 
         const suspendedTime = await GameApiService.fetchSuspendedCacheData(auth.address);
         if (!suspendedTime) {
@@ -109,7 +93,7 @@ const ChooseDuck = (): JSX.Element => {
                 dispatch({ type: UPDATE_DUCK, payload: duck });
                 history.push('/promo/fight/gameplay');
             };
-            GameApiService.tryChooseDuck(duck.assetId, verification as string).then(onDuckSelected, (error) => {
+            GameApiService.tryChooseDuck(duck.assetId).then(onDuckSelected, (error) => {
                 fetchDucks();
                 if (error.response.data.error === WarsResponseMessage.AlreadyTaken) {
                     // eslint-disable-next-line no-alert
@@ -138,17 +122,10 @@ const ChooseDuck = (): JSX.Element => {
 
     const debounceFetchDucks = useRef(debounce(fetchDucks, 3000, true)).current;
 
-    useEffect(
-        () => () => {
-            if (globalThis.CHOOSE_DUCK_CAPTCHA_TIMEOUT) clearTimeout(globalThis.CHOOSE_DUCK_CAPTCHA_TIMEOUT);
-        },
-        [],
-    );
-
     useEffect(() => {
         if (!wars.farm) return;
-        if (captchaChallengePassed) fetchDucks();
-    }, [captchaChallengePassed, wars.farm]);
+        fetchDucks();
+    }, [wars.farm]);
 
     useEffect(() => {
         GameApiService.fetchPlayerState().then(setPlayerState);
@@ -166,7 +143,7 @@ const ChooseDuck = (): JSX.Element => {
     useEffect(() => {
         setRefreshLaps(refreshLaps + 1);
         // eslint-disable-next-line
-    }, [wars, captchaChallengePassed]);
+    }, [wars]);
 
     if (wars.stage === WarsStage.Loading) return <Preloader />;
 
@@ -224,152 +201,132 @@ const ChooseDuck = (): JSX.Element => {
                     </div>
                 </TooltipItem>
             </div>
-
-            {!captchaChallengePassed ? (
-                <div className="choose-duck__captcha">
-                    <h2>Resolve the captcha to continue</h2>
-                    <ReCAPTCHA sitekey="6LfIgfUcAAAAAPpxoB8KdaD2EfSqYRPgQfRvg4CM" onChange={onCaptchaChange} />
-                </div>
+            {!playerState || !playerState.ducksCount ? (
+                <br />
             ) : (
-                <>
-                    {!playerState || !playerState.ducksCount ? (
-                        <br />
-                    ) : (
-                        <label className="choose-collective-farm__automatically-join mb-4">
-                            <input
-                                type="checkbox"
-                                className="mr-1"
-                                checked={!!playerState.autoSelectFarm}
-                                onChange={toggleAutoSelect}
-                            />
-                            <span>
-                                <Trans i18nKey="fight.auto_farm_select" />
-                            </span>
-                        </label>
+                <label className="choose-collective-farm__automatically-join mb-4">
+                    <input
+                        type="checkbox"
+                        className="mr-1"
+                        checked={!!playerState.autoSelectFarm}
+                        onChange={toggleAutoSelect}
+                    />
+                    <span>
+                        <Trans i18nKey="fight.auto_farm_select" />
+                    </span>
+                </label>
+            )}
+
+            <div className="choose-duck__tabs-and-ducks">
+                <ul className="choose-duck__tabs">
+                    {filteredDucks.length === 0 ? null : (
+                        <button
+                            type="button"
+                            onClick={() => {
+                                debounceFetchDucks();
+                            }}
+                            className="choose-duck__refresh"
+                        />
                     )}
+                    {cfDucks.length === 0 ? null : (
+                        <li
+                            className={`choose-duck__tabs__tab ${activeTab === ChooseDuckTab.Farm ? 'active' : ''}`}
+                            onKeyPress={() => {
+                                setActiveTab(ChooseDuckTab.Farm);
+                            }}
+                            onClick={() => {
+                                setActiveTab(ChooseDuckTab.Farm);
+                            }}
+                        >
+                            {helperService.plainText(wars.farm.title)}&nbsp;
+                            <Trans i18nKey="fight.farm" />
+                        </li>
+                    )}
+                    {userDucks.length === 0 ? null : (
+                        <li
+                            className={`choose-duck__tabs__tab ${activeTab === ChooseDuckTab.My ? 'active' : ''}`}
+                            onClick={() => setActiveTab(ChooseDuckTab.My)}
+                            onKeyPress={() => setActiveTab(ChooseDuckTab.My)}
+                        >
+                            <Trans i18nKey="fight.my_ducks" />
+                        </li>
+                    )}
+                    <li
+                        className={`choose-duck__tabs__tab ${activeTab === ChooseDuckTab.Stats ? 'active' : ''}`}
+                        onClick={() => setActiveTab(ChooseDuckTab.Stats)}
+                        onKeyPress={() => setActiveTab(ChooseDuckTab.Stats)}
+                    >
+                        <Trans i18nKey="fight.ducks_tab_Statistics" />
+                    </li>
+                </ul>
 
-                    <div className="choose-duck__tabs-and-ducks">
-                        <ul className="choose-duck__tabs">
-                            {filteredDucks.length === 0 ? null : (
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        debounceFetchDucks();
-                                    }}
-                                    className="choose-duck__refresh"
-                                />
-                            )}
-                            {cfDucks.length === 0 ? null : (
-                                <li
-                                    className={`choose-duck__tabs__tab ${
-                                        activeTab === ChooseDuckTab.Farm ? 'active' : ''
-                                    }`}
-                                    onKeyPress={() => {
-                                        setActiveTab(ChooseDuckTab.Farm);
-                                    }}
-                                    onClick={() => {
-                                        setActiveTab(ChooseDuckTab.Farm);
-                                    }}
-                                >
-                                    {helperService.plainText(wars.farm.title)}&nbsp;
-                                    <Trans i18nKey="fight.farm" />
-                                </li>
-                            )}
-                            {userDucks.length === 0 ? null : (
-                                <li
-                                    className={`choose-duck__tabs__tab ${
-                                        activeTab === ChooseDuckTab.My ? 'active' : ''
-                                    }`}
-                                    onClick={() => setActiveTab(ChooseDuckTab.My)}
-                                    onKeyPress={() => setActiveTab(ChooseDuckTab.My)}
-                                >
-                                    <Trans i18nKey="fight.my_ducks" />
-                                </li>
-                            )}
-                            <li
-                                className={`choose-duck__tabs__tab ${
-                                    activeTab === ChooseDuckTab.Stats ? 'active' : ''
-                                }`}
-                                onClick={() => setActiveTab(ChooseDuckTab.Stats)}
-                                onKeyPress={() => setActiveTab(ChooseDuckTab.Stats)}
+                {/* eslint-disable-next-line no-nested-ternary */}
+                {activeTab === ChooseDuckTab.Stats ? (
+                    <Ducks />
+                ) : ducks === null ? (
+                    <Preloader
+                        topText=""
+                        className={classes.preloader}
+                        isFullSize={false}
+                        subText="rebirth.loading"
+                        textClass="mt-4"
+                        svgClass="mt-5"
+                    />
+                ) : (
+                    <div className="choose-duck__ducks">
+                        {filteredDucks.map((duck) => (
+                            <div
+                                key={duck.assetId}
+                                role="dialog"
+                                tabIndex={-1}
+                                className="choose-duck__ducks__card"
+                                onClick={() => tryChooseDuck(duck)}
+                                onKeyPress={() => tryChooseDuck(duck)}
                             >
-                                <Trans i18nKey="fight.ducks_tab_Statistics" />
-                            </li>
-                        </ul>
-
-                        {/* eslint-disable-next-line no-nested-ternary */}
-                        {activeTab === ChooseDuckTab.Stats ? (
-                            <Ducks />
-                        ) : ducks === null ? (
-                            <Preloader
-                                topText=""
-                                className={classes.preloader}
-                                isFullSize={false}
-                                subText="rebirth.loading"
-                                textClass="mt-4"
-                                svgClass="mt-5"
-                            />
-                        ) : (
-                            <div className="choose-duck__ducks">
-                                {filteredDucks.map((duck) => (
-                                    <div
-                                        key={duck.assetId}
-                                        role="dialog"
-                                        tabIndex={-1}
-                                        className="choose-duck__ducks__card"
-                                        onClick={() => tryChooseDuck(duck)}
-                                        onKeyPress={() => tryChooseDuck(duck)}
-                                    >
-                                        {!duck.rentedBy?.length ? null : (
-                                            <div className="choose-duck__locked">
-                                                <Trans i18nKey="fight.locked_in_fight" />
-                                            </div>
-                                        )}
-                                        <div
-                                            className="choose-duck__ducks__card__cover"
-                                            style={{
-                                                backgroundImage: duck.backgroundImage,
-                                                backgroundColor: duck.backgroundColor,
-                                            }}
-                                        >
-                                            <div className="choose-duck__ducks__card__cover__rb">
-                                                <div className="choose-duck__ducks__card__cover__lvl">
-                                                    {duck.lvl} LVL
-                                                </div>
-                                                <div className="choose-duck__ducks__card__cover__proc">
-                                                    +{duck.lvl * 10}%
-                                                </div>
-                                            </div>
-                                            <div className="choose-duck__ducks__card__cover__rt">
-                                                <div className="choose-duck__ducks__card__cover__rarity">
-                                                    {duck.rarity}% <Trans i18nKey="fight.rarity" />
-                                                </div>
-                                            </div>
-                                            <div className="choose-duck__ducks__card__cover__lb">
-                                                <div className="choose-duck__ducks__card__cover__number">
-                                                    #{duck.achievements.n && `${duck.achievements.n}`}
-                                                </div>
-                                                <div className="choose-duck__ducks__card__cover__name">{duck.name}</div>
-                                            </div>
-                                            <div className="choose-duck__ducks__card__cover__lt">
-                                                {duck.achievements.a.length > 0 &&
-                                                    duck.achievements.a.map((achievement) => (
-                                                        <img
-                                                            alt="achievement"
-                                                            key={achievement}
-                                                            src={`/ducks/achievements/${achievement}.png`}
-                                                            className="choose-duck__ducks__card__cover__achievement"
-                                                        />
-                                                    ))}
-                                            </div>
+                                {!duck.rentedBy?.length ? null : (
+                                    <div className="choose-duck__locked">
+                                        <Trans i18nKey="fight.locked_in_fight" />
+                                    </div>
+                                )}
+                                <div
+                                    className="choose-duck__ducks__card__cover"
+                                    style={{
+                                        backgroundImage: duck.backgroundImage,
+                                        backgroundColor: duck.backgroundColor,
+                                    }}
+                                >
+                                    <div className="choose-duck__ducks__card__cover__rb">
+                                        <div className="choose-duck__ducks__card__cover__lvl">{duck.lvl} LVL</div>
+                                        <div className="choose-duck__ducks__card__cover__proc">+{duck.lvl * 10}%</div>
+                                    </div>
+                                    <div className="choose-duck__ducks__card__cover__rt">
+                                        <div className="choose-duck__ducks__card__cover__rarity">
+                                            {duck.rarity}% <Trans i18nKey="fight.rarity" />
                                         </div>
                                     </div>
-                                ))}
+                                    <div className="choose-duck__ducks__card__cover__lb">
+                                        <div className="choose-duck__ducks__card__cover__number">
+                                            #{duck.achievements.n && `${duck.achievements.n}`}
+                                        </div>
+                                        <div className="choose-duck__ducks__card__cover__name">{duck.name}</div>
+                                    </div>
+                                    <div className="choose-duck__ducks__card__cover__lt">
+                                        {duck.achievements.a.length > 0 &&
+                                            duck.achievements.a.map((achievement) => (
+                                                <img
+                                                    alt="achievement"
+                                                    key={achievement}
+                                                    src={`/ducks/achievements/${achievement}.png`}
+                                                    className="choose-duck__ducks__card__cover__achievement"
+                                                />
+                                            ))}
+                                    </div>
+                                </div>
                             </div>
-                        )}
+                        ))}
                     </div>
-                </>
-            )}
+                )}
+            </div>
         </div>
     );
 };
