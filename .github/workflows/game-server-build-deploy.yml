@@ -16,7 +16,7 @@ jobs:
       - name: Fetch tags
         shell: bash
         run: |
-          git fetch --prune-tags --unshallow --tags;
+          git fetch --force --prune-tags --unshallow --tags;
           git reset --hard origin/${{ github.ref_name }};
 
       - name: Check if gameserver files have changes
