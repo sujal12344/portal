@@ -32,7 +32,7 @@ const Footer: FC<Props> = ({ priceImpact, minimumToReceive, receiveCurrency }) =
                     </span>
                 </TooltipItem>
             </div>
-            <div className={classes.footerItemValue}>{priceImpact}%</div>
+            <div className={classes.footerItemValue}>{priceImpact.toFixed(2)}%</div>
         </div>
 
         <div className={classes.footerItem}>
@@ -40,7 +40,7 @@ const Footer: FC<Props> = ({ priceImpact, minimumToReceive, receiveCurrency }) =
                 <Trans i18nKey="pool.trade_modal.minimum_to_receive" />
             </div>
             <div className={classes.footerItemValue}>
-                ~{minimumToReceive} {receiveCurrency}
+                ~{minimumToReceive.toFixed(5)} {receiveCurrency}
             </div>
         </div>
     </div>

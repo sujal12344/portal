@@ -1,0 +1,40 @@
+import { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
+
+import { ASSETS_BIMAP } from '$shared/domain/constants';
+import { TOKEN_INFO } from '$shared/services/prices-and-balance/CommonPrices&BalanceService';
+
+import { authAddressSelector } from '$/store/selectors';
+import pricesBalanceService from '$/services/api/prices-and-balance';
+import AMMPoolService from '$/services/api/AMM-pool';
+import { useSwitch } from '$/hooks/react';
+import { Option } from '$/pages/BuyEggPage/features/components/Converter/CryptoDropdown';
+
+// eslint-disable-next-line import/prefer-default-export
+export const useTradeOptions = (): { pending: boolean; options: Option[] } => {
+    const authAddress = useSelector(authAddressSelector);
+    const [pending, turnPendingOn, turnPendingOff] = useSwitch(false);
+    const [options, setOptions] = useState<Option[]>([]);
+
+    useEffect(() => {
+        turnPendingOn();
+        Promise.all([AMMPoolService.getAvailableAssets(), pricesBalanceService.getUserTokensBalance(authAddress)])
+            .then(([availableAssets, balances]) => {
+                setOptions(
+                    availableAssets.map((assetId) => {
+                        const assetKey = ASSETS_BIMAP.getByValue(assetId)!;
+                        const { balance = 0 } = balances.find((balance) => balance.assetId === assetId) ?? {};
+                        return {
+                            assetId,
+                            type: assetKey,
+                            balance,
+                            cover: TOKEN_INFO[assetKey].cover,
+                        };
+                    }),
+                );
+            })
+            .finally(turnPendingOff);
+    }, [authAddress, turnPendingOff, turnPendingOn]);
+
+    return { pending, options };
+};

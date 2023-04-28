@@ -7,11 +7,10 @@ import { Context, BuyWithCryptoContext } from './context';
 import { BuyCryptoStepsEnum } from '../BuyEggPage/features/types';
 
 const defaultTradeData: TradeData = {
-    cryptoType: 'WAVES',
     balance: 0,
     toCount: 0,
     fromCount: 1,
-    cryptoFrom: 'WAVES',
+    cryptoFrom: 'EGG',
     cryptoTo: 'SPICE',
 };
 
@@ -51,7 +50,7 @@ const BuyWithCryptoProvider: FC<Props> = ({
             receivedAmount,
             setReceivedAmount,
             setDefaultData,
-            missingAmount: Math.max(roundAmount(tradeData.toCount - tradeData.balance, tradeData.cryptoType), 0),
+            missingAmount: Math.max(roundAmount(tradeData.toCount - tradeData.balance, tradeData.cryptoTo), 0),
         }),
         [depositTimeStart, tradeData, currentStep, receivedAmount, setDefaultData],
     );

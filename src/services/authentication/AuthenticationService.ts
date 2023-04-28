@@ -57,6 +57,7 @@ const LOTTERY_DAPP_ADDRESS = getAddress('LOTTERY_DAPP_ADDRESS');
 const RENT_ADDRESS = getAddress('RENT_DAPP_ADDRESS');
 const USDT_ASSET_ID = getAssetID('USDT');
 const LOTTERY_ASSET_ID = isDevEnv() ? EGG_ASSET_ID : USDT_ASSET_ID;
+const AMM_DAPP_ADDRESS = getAddress('AMM_DAPP_ADDRESS');
 
 const payment = (
     payments: Array<{
@@ -2020,6 +2021,31 @@ class AuthenticationService {
                 {
                     assetId: EGG_ASSET_ID,
                     amount: resetSkillsPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    swapAsset = async (authType, assetOut: string, minimum: number, amount: number, assetIn: string) => {
+        let dappArgs = [
+            { type: 'string', value: assetOut },
+            { type: 'integer', value: minimum },
+        ];
+        let dappAddress = AMM_DAPP_ADDRESS;
+        let functionToCall = 'swap';
+
+        const txOptions = {
+            dApp: dappAddress,
+            call: {
+                function: functionToCall,
+                args: dappArgs,
+            },
+            payment: payment([
+                {
+                    assetId: assetIn,
+                    amount,
                 },
             ]),
         };

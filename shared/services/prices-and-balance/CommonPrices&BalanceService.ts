@@ -29,7 +29,7 @@ const BTC_ASSET_ID = getAssetID('BTC');
 const USDT_ASSET_ID = getAssetID('USDT');
 const ETH_ASSET_ID = getAssetID('ETH');
 
-const TOKEN_INFO: Record<keyof Assets, TokenInfo> = {
+export const TOKEN_INFO: Record<keyof Assets, TokenInfo> = {
     WAVES: {
         assetId: null,
         decimals: DECIMALS.WAVES,
