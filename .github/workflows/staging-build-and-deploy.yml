@@ -167,6 +167,7 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
+          file: staging.Dockerfile
           tags: ghcr.io/waves-ducks-core/staging-waves-ducks:latest
       - name: Bump version and push currnet tag
         uses: mathieudutour/github-tag-action@v6.1
