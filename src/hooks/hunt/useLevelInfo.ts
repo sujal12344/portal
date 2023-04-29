@@ -15,6 +15,7 @@ import showError from '$/utils/showError';
 import useConfig from './useConfig';
 import useUserInfo from './useUserInfo';
 import useUserSkills from './useUserSkills';
+import useOracleStaticValue from '../oracle/useOracleStaticValue';
 
 type LevelInfo = {
     currentLevel?: number;
@@ -39,6 +40,7 @@ export default function useLevelInfo(): LevelInfo {
     const { data: config, isLoading: isConfigLoading } = useConfig();
     const { data: userInfo, isLoading: isInfoLoading, refetch: refetchUserInfo } = useUserInfo();
     const { data: userSkills, isLoading: isSkillsLoading, refetch: refetchUserSkills } = useUserSkills();
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const increaseLevel = useCallback(async () => {
         if (typeof userInfo?.level === 'undefined' || isLevelUpLoading) return;
@@ -51,6 +53,7 @@ export default function useLevelInfo(): LevelInfo {
                 authService.levelUpForHunt,
                 authType,
                 levelUpPrice,
+                extraFee,
             );
 
             await waitForTransaction();
@@ -63,7 +66,7 @@ export default function useLevelInfo(): LevelInfo {
         } finally {
             setLevelUpLoading(false);
         }
-    }, [authType, isLevelUpLoading, refetchUserInfo, refetchUserSkills, t, userInfo?.level]);
+    }, [authType, isLevelUpLoading, refetchUserInfo, refetchUserSkills, t, userInfo?.level, extraFee]);
 
     const resetSkills = useCallback(
         async (resetSkillsPrice: number) => {
@@ -74,6 +77,7 @@ export default function useLevelInfo(): LevelInfo {
                     authService.resetSkillsForHunt,
                     authType,
                     resetSkillsPrice,
+                    extraFee,
                 );
 
                 await waitForTransaction();
@@ -87,7 +91,7 @@ export default function useLevelInfo(): LevelInfo {
                 setResetSkillsLoading(false);
             }
         },
-        [authType, refetchUserSkills, t],
+        [authType, refetchUserSkills, t, extraFee],
     );
 
     if (isConfigLoading || isInfoLoading || isSkillsLoading) {

@@ -293,7 +293,11 @@ class AuthenticationService {
             payment: payment([
                 {
                     assetId: EGG_ASSET_ID,
-                    amount,
+                    amount: amount / 2,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: amount / 2,
                 },
             ]),
         };
@@ -301,7 +305,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    addCapacityToDuckInHunt = async (authType, duckId: string, addedCapacity: number, amount: number) => {
+    addCapacityToDuckInHunt = async (authType, duckId: string, addedCapacity: number, amount: number, extraFee) => {
         let dappArgs = [
             { type: 'string', value: duckId },
             { type: 'integer', value: addedCapacity },
@@ -319,6 +323,10 @@ class AuthenticationService {
                 {
                     assetId: EGG_ASSET_ID,
                     amount,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
                 },
             ]),
         };
@@ -2044,7 +2052,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    levelUpForHunt = async (authType: string, levelUpPrice: number) => {
+    levelUpForHunt = async (authType: string, levelUpPrice: number, extraFee) => {
         const txOptions = {
             dApp: SKILL_TREE_DAPP,
             call: {
@@ -2056,13 +2064,17 @@ class AuthenticationService {
                     assetId: EGG_ASSET_ID,
                     amount: levelUpPrice,
                 },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
             ]),
         };
 
         return this.doSign(authType, txOptions);
     };
 
-    resetSkillsForHunt = async (authType: string, resetSkillsPrice: number) => {
+    resetSkillsForHunt = async (authType: string, resetSkillsPrice: number, extraFee) => {
         const txOptions = {
             dApp: SKILL_TREE_DAPP,
             call: {
@@ -2073,6 +2085,10 @@ class AuthenticationService {
                 {
                     assetId: EGG_ASSET_ID,
                     amount: resetSkillsPrice,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
                 },
             ]),
         };

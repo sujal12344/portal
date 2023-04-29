@@ -14,6 +14,7 @@ import transactionService from '$/services/api/transaction';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { duckDetailsQueryKey } from '$/hooks/duck';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 interface UseDuckIncreaseCapacity extends UseRangeWithInputReturnType {
     calculateIncreaseEggsCapacity: (oldEggs: integer, newEggs: integer) => Promise<integer>;
@@ -39,6 +40,7 @@ const useDuckIncreaseCapacity = ({
     const [capacity, setCapacity] = useState(currentCapacity + 1);
     const [paymentAmount, setPaymentAmount] = useState<integer>(0 as integer);
     const [loading, setLoading] = useState(false);
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const closeModal = useEffectiveCallback(() => setIsOpen(false));
 
@@ -104,6 +106,7 @@ const useDuckIncreaseCapacity = ({
                 duckId,
                 capacity - currentCapacity,
                 paymentAmount,
+                extraFee,
             );
             await waitForTransaction();
             await invalidateQueryCache();
