@@ -13,6 +13,7 @@ import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { directMarketItemsQueryKey } from '$/hooks/direct-market/useDirectMarketItems';
 import useDirectMarketItemPrice from '$/hooks/direct-market/useDirectMarketItemPrice';
 import showError from '$/utils/showError';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import { cosmeticItemsUpdatingAtom } from '../state/updates';
 
@@ -22,6 +23,7 @@ const useDirectBuy = (itemType: ArtefactType): (() => void) => {
     const { authType, needAuth } = useAuth();
     const [isUpdating, setIsUpdating] = useRecoilState(cosmeticItemsUpdatingAtom);
     const invalidateQueryCache = useInvalidateQueryCache(directMarketItemsQueryKey());
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     return useEffectiveCallback(async () => {
         if (needAuth() || isUpdating) {
@@ -40,6 +42,7 @@ const useDirectBuy = (itemType: ArtefactType): (() => void) => {
                 itemType,
                 price,
                 priceAssetId,
+                extraFee,
             );
 
             await waitForTransaction();

@@ -13,6 +13,7 @@ import useInvalidateQueryCache from './useInvalidateQueryCache';
 import { artefactQueryKey } from './items/useArtefact';
 import { userWavesBalanceQueryKey } from './balances/useBalance';
 import useAuth from './useAuth';
+import useOracleStaticValue from './oracle/useOracleStaticValue';
 
 const useStakeableDuckHouseHandler = ({ assetId, type, isStaked }: IArtefact): (() => Promise<void>) => {
     const { t } = useTranslation();
@@ -21,6 +22,7 @@ const useStakeableDuckHouseHandler = ({ assetId, type, isStaked }: IArtefact): (
         artefactQueryKey(assetId),
         userWavesBalanceQueryKey(userAddress),
     );
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const isContainable = useMemo(() => artefactService.isContainable(type), [type]);
 
@@ -31,6 +33,7 @@ const useStakeableDuckHouseHandler = ({ assetId, type, isStaked }: IArtefact): (
                 authType,
                 type,
                 assetId,
+                extraFee,
             );
             await waitForTransaction();
             await invalidateQueryCache();
@@ -47,6 +50,7 @@ const useStakeableDuckHouseHandler = ({ assetId, type, isStaked }: IArtefact): (
                 authType,
                 type,
                 assetId,
+                extraFee,
             );
             await waitForTransaction();
             await invalidateQueryCache();

@@ -10,6 +10,8 @@ import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 
+import useOracleStaticValue from '../oracle/useOracleStaticValue';
+
 interface Artefact {
     assetId: artefactId;
     type: ArtefactType;
@@ -24,6 +26,7 @@ const useFeedLimitHandler = <A extends Artefact>(artefact: A, params?: HandlerPa
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
     const invalidateQueryCache = useInvalidateQueryCache(maxToFeedWithSignatureQueryKey(userAddress));
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     return useEffectiveCallback(async () => {
         try {
@@ -31,6 +34,7 @@ const useFeedLimitHandler = <A extends Artefact>(artefact: A, params?: HandlerPa
                 authService.oneTimeUseFeed,
                 authType,
                 assetId,
+                extraFee,
             );
             await waitForTransaction();
             await invalidateQueryCache();

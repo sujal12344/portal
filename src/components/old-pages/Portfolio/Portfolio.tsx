@@ -830,7 +830,10 @@ class Portfolio extends React.Component<IProps, IState> {
     };
 
     commonSelectDuckForArtefact =
-        (authServiceMethod: (authType: string, duckId: string, artefactId: string) => any, messageKey: string) =>
+        (
+            authServiceMethod: (authType: string, duckId: string, artefactId: string, extraFee) => any,
+            messageKey: string,
+        ) =>
         async (artefact: IArtefact, duck: IDuckDetails) => {
             const { auth } = this.props;
 
@@ -839,6 +842,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 auth.type,
                 duck.assetId,
                 artefact.assetId,
+                this.props.extraFee,
             );
             await waitForTransaction();
 

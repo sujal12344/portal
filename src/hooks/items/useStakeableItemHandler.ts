@@ -13,6 +13,7 @@ import useEffectiveCallback from '../useEffectiveCallback';
 import useInvalidateQueryCache from '../useInvalidateQueryCache';
 import { artefactQueryKey } from './useArtefact';
 import useAuth from '../useAuth';
+import useOracleStaticValue from '../oracle/useOracleStaticValue';
 
 const useStakeableItemHandler = ({ assetId, type, isStaked }: IArtefact): (() => Promise<void>) => {
     const { t } = useTranslation();
@@ -21,6 +22,7 @@ const useStakeableItemHandler = ({ assetId, type, isStaked }: IArtefact): (() =>
         artefactQueryKey(assetId),
         userWavesBalanceQueryKey(userAddress),
     );
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const isStakeable = useMemo(() => artefactService.isStakeable(type), [type]);
 
@@ -30,6 +32,7 @@ const useStakeableItemHandler = ({ assetId, type, isStaked }: IArtefact): (() =>
                 authService.stakeItem,
                 authType,
                 assetId,
+                extraFee,
             );
             await waitForTransaction();
             await invalidateQueryCache();
@@ -45,6 +48,7 @@ const useStakeableItemHandler = ({ assetId, type, isStaked }: IArtefact): (() =>
                 authService.unstakeItem,
                 authType,
                 type,
+                extraFee,
             );
             await waitForTransaction();
             await invalidateQueryCache();

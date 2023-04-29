@@ -622,7 +622,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    directBuyItem = async (authType, itemName: ArtefactType, price: integer, priceAssetId: assetId) => {
+    directBuyItem = async (authType, itemName: ArtefactType, price: integer, priceAssetId: assetId, extraFee) => {
         const txOptions = {
             dApp: LOOT_BOXES_DAPP_ADDRESS,
             call: {
@@ -630,6 +630,10 @@ class AuthenticationService {
                 args: [{ type: 'string', value: itemName }],
             },
             payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
                 {
                     assetId: priceAssetId,
                     amount: price,
@@ -1428,6 +1432,7 @@ class AuthenticationService {
             artefactId,
             fromParent,
         }: { artefactId: assetId; breedingTxId: txId; fromParent: number; fixedGenePosition: number },
+        extraFee,
     ) => {
         const txOptions = {
             dApp: LOOT_BOXES_DAPP_ADDRESS,
@@ -1453,6 +1458,10 @@ class AuthenticationService {
                     assetId: artefactId,
                     amount: 1,
                 },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
             ]),
         };
 
@@ -1462,6 +1471,7 @@ class AuthenticationService {
     applyLostGeneArtefact = async (
         authType,
         { breedingTxId, artefactId }: { artefactId: assetId; breedingTxId: txId },
+        extraFee,
     ) => {
         const txOptions = {
             dApp: LOOT_BOXES_DAPP_ADDRESS,
@@ -1478,6 +1488,10 @@ class AuthenticationService {
                 {
                     assetId: artefactId,
                     amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
                 },
             ]),
         };
@@ -1594,7 +1608,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    oneTimeUseFeed = async (authType, artefactId: assetId) => {
+    oneTimeUseFeed = async (authType, artefactId: assetId, extraFee) => {
         const txOptions = {
             dApp: ACCOUNT_BOOSTER_DAPP_ADDRESS,
             call: {
@@ -1606,13 +1620,17 @@ class AuthenticationService {
                     assetId: artefactId,
                     amount: 1,
                 },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
             ]),
         };
 
         return this.doSign(authType, txOptions);
     };
 
-    stakeItem = async (authType, artefactId: assetId) => {
+    stakeItem = async (authType, artefactId: assetId, extraFee) => {
         const txOptions = {
             dApp: ACCOUNT_BOOSTER_DAPP_ADDRESS,
             call: {
@@ -1624,13 +1642,17 @@ class AuthenticationService {
                     assetId: artefactId,
                     amount: 1,
                 },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
             ]),
         };
 
         return this.doSign(authType, txOptions);
     };
 
-    unstakeItem = async (authType, artefactType: ArtefactType) => {
+    unstakeItem = async (authType, artefactType: ArtefactType, extraFee) => {
         const txOptions = {
             dApp: ACCOUNT_BOOSTER_DAPP_ADDRESS,
             call: {
@@ -1642,13 +1664,18 @@ class AuthenticationService {
                     },
                 ],
             },
-            payment: [],
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
         };
 
         return this.doSign(authType, txOptions);
     };
 
-    stakeDuckHouse = async (authType, type: ArtefactType, artefactId: assetId) => {
+    stakeDuckHouse = async (authType, type: ArtefactType, artefactId: assetId, extraFee) => {
         const txOptions = {
             dApp: artefactService.isMegaDuckHouse(type) ? MEGA_DUCK_HOUSE_DAPP_ADDRESS : DUCK_HOUSE_DAPP_ADDRESS,
             call: {
@@ -1660,13 +1687,17 @@ class AuthenticationService {
                     assetId: artefactId,
                     amount: 1,
                 },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
             ]),
         };
 
         return this.doSign(authType, txOptions);
     };
 
-    unstakeDuckHouse = async (authType, type: ArtefactType, artefactId: assetId) => {
+    unstakeDuckHouse = async (authType, type: ArtefactType, artefactId: assetId, extraFee) => {
         const txOptions = {
             dApp: artefactService.isMegaDuckHouse(type) ? MEGA_DUCK_HOUSE_DAPP_ADDRESS : DUCK_HOUSE_DAPP_ADDRESS,
             call: {
@@ -1678,7 +1709,12 @@ class AuthenticationService {
                     },
                 ],
             },
-            payment: [],
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
         };
 
         return this.doSign(authType, txOptions);
@@ -1725,7 +1761,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    copyDuck = async (authType, duckId: duckId, artefactId: assetId) => {
+    copyDuck = async (authType, duckId: duckId, artefactId: assetId, extraFee) => {
         const txOptions = {
             dApp: LOOT_BOXES_DAPP_ADDRESS,
             call: {
@@ -1741,13 +1777,17 @@ class AuthenticationService {
                     assetId: artefactId,
                     amount: 1,
                 },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
             ]),
         };
 
         return this.doSign(authType, txOptions);
     };
 
-    addArtefactToDuck = async (authType, duckId: duckId, artefactId: assetId) => {
+    addArtefactToDuck = async (authType, duckId: duckId, artefactId: assetId, extraFee) => {
         const txOptions = {
             dApp: LOOT_BOXES_DAPP_ADDRESS,
             call: {
@@ -1763,13 +1803,17 @@ class AuthenticationService {
                     assetId: artefactId,
                     amount: 1,
                 },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
             ]),
         };
 
         return this.doSign(authType, txOptions);
     };
 
-    wearItemToDuck = async (authType, duckId: duckId, artefactId: assetId) => {
+    wearItemToDuck = async (authType, duckId: duckId, artefactId: assetId, extraFee) => {
         const txOptions = {
             dApp: WEARABLES_DAPP_ADDRESS,
             call: {
@@ -1785,13 +1829,17 @@ class AuthenticationService {
                     assetId: artefactId,
                     amount: 1,
                 },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
             ]),
         };
 
         return this.doSign(authType, txOptions);
     };
 
-    wearManyItemsToDuck = async (authType, duckId: duckId, artefacts: string[]) => {
+    wearManyItemsToDuck = async (authType, duckId: duckId, artefacts: string[], extraFee) => {
         const txOptions = {
             dApp: WEARABLES_DAPP_ADDRESS,
             call: {
@@ -1799,6 +1847,10 @@ class AuthenticationService {
                 args: [],
             },
             payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
                 {
                     assetId: duckId,
                     amount: 1,

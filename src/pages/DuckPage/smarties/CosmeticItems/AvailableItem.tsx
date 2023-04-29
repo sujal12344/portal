@@ -11,6 +11,7 @@ import useAuth from '$/hooks/useAuth';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { duckConnectionsQueryKey } from '$/hooks/duck/useDuckСonnections';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import st from './CosmeticItems.module.scss';
 
@@ -24,6 +25,7 @@ const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
     const { nftId: duckId } = useRouteParams(ROUTES.DUCK);
     const { t } = useTranslation();
     const invalidateQueryCache = useInvalidateQueryCache(duckConnectionsQueryKey(duckId));
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const selectItem = useEffectiveCallback(async () => {
         try {
@@ -32,6 +34,7 @@ const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
                 authType,
                 duckId,
                 assetId,
+                extraFee,
             );
             await waitForTransaction();
             await invalidateQueryCache();
