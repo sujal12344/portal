@@ -293,11 +293,11 @@ class AuthenticationService {
             payment: payment([
                 {
                     assetId: EGG_ASSET_ID,
-                    amount: amount / 2,
+                    amount: Math.floor(amount / 2),
                 },
                 {
                     assetId: WAVES_ASSET_ID,
-                    amount: amount / 2,
+                    amount: amount,
                 },
             ]),
         };
