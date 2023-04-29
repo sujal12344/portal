@@ -124,7 +124,11 @@ const Converter = ({
             </p>
 
             <div className={st.lineWrapper}>
-                <CryptoInput className={st.input} label={t('pool.trade_modal.toLabel')} count={currentValue.toCount} />
+                <CryptoInput
+                    className={st.input}
+                    label={t('pool.trade_modal.toLabel')}
+                    count={currentValue.toCount.toFixed(4)}
+                />
 
                 <CryptoDropdown
                     className={st.currency}

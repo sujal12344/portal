@@ -105,13 +105,13 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
     });
 
     const disabled = tradeData.cryptoFrom === tradeData.cryptoTo || tradeData.fromCount <= 0;
+    const priceImpact = ((realRate * tradeData.fromCount - tradeData.toCount) / (realRate * tradeData.fromCount)) * 100;
 
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
             <Title className={classes.title}>
                 <Trans i18nKey="pool.trade_modal.title" />
             </Title>
-
             <Converter
                 activeFromOption={activeFromOption}
                 activeToOption={activeToOption}
@@ -121,14 +121,12 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
                 onExchangeFromSelected={handleExchangeFromSelected}
                 onExchangeToSelected={handleExchangeToSelected}
             />
-
             <Button className={classes.button} fluid color="default" onClick={onTrade} disabled={disabled}>
                 <Trans i18nKey="pool.trade_modal.submit" />
             </Button>
-
             <Footer
                 receiveCurrency={tradeData.cryptoTo}
-                priceImpact={1 - tradeData.toCount / (realRate * tradeData.fromCount)}
+                priceImpact={priceImpact}
                 minimumToReceive={minimumToReceive}
             />
         </Modal>

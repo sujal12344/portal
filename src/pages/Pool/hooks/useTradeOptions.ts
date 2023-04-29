@@ -27,7 +27,7 @@ export const useTradeOptions = (): { pending: boolean; options: Option[] } => {
                         return {
                             assetId,
                             type: assetKey,
-                            balance,
+                            balance: Number(balance.toFixed(4)),
                             cover: TOKEN_INFO[assetKey].cover,
                         };
                     }),
