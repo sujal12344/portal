@@ -1,0 +1,113 @@
+.container {
+    background: #242c3d;
+    border-radius: 12px;
+    padding: 20px 15px 33px 15px;
+}
+
+.title {
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 22px;
+    color: #ffffff;
+    opacity: 0.5;
+}
+
+.img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    margin-right: 5px;
+}
+
+.list {
+    display: flex;
+    margin-top: 20px;
+    flex-direction: column;
+}
+
+.listItem {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    border-top: 1px solid #353c4c;
+    padding-top: 11px;
+    padding-bottom: 10px;
+    padding-right: 36px;
+}
+
+.listItem:first-of-type {
+    border-top: none;
+    padding-top: 0;
+}
+
+.col {
+    width: 33%;
+    align-items: center;
+    display: flex;
+}
+
+.assetName {
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 22px;
+    color: #ffffff;
+}
+
+.price {
+    justify-content: flex-end;
+}
+
+.amount {
+    justify-content: center;
+}
+
+.info {
+    margin-top: 20px;
+    justify-content: center;
+    display: flex;
+    flex-direction: row;
+}
+
+.infoItem:first-of-type {
+    margin-right: 64px;
+}
+
+.infoItem {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.infoLabel {
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 22px;
+    color: #8f939b;
+    margin-right: 10px;
+}
+
+.infoValue {
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 31px;
+    color: #ffffff;
+}
+
+.actionButton {
+    margin-top: 20px;
+    display: grid;
+    gap: 10px;
+    grid-auto-flow: column;
+}
+
+.button {
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 20px;
+    color: #1c2537;
+}
+
+.disabled {
+    opacity: 0.3;
+}

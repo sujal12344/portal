@@ -1,0 +1,83 @@
+import { FC } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
+import cn from 'classnames';
+
+import { Balance } from '$shared/services/AMM-pool';
+
+import Button from '$/components/common/Button';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+
+import st from './MyPoolBalance.module.css';
+
+export type Props = {
+    share: number;
+    shareValue: number;
+    balances: Balance[];
+    onWithdraw: (amount: number) => void;
+    onDeposit: (payments: Array<{ assetId: string; amount: number }>) => void;
+    disabled?: boolean;
+};
+
+const MyPoolBalance: FC<Props> = ({ balances, share, shareValue, onWithdraw, onDeposit, disabled = false }) => {
+    const { t } = useTranslation();
+
+    const handleWithdrawButtonClick = useEffectiveCallback(() => {
+        // TODO:
+        onWithdraw(10000000);
+    });
+    const handleDepositButtonClick = useEffectiveCallback(() => {
+        // TODO:
+        onDeposit([
+            {
+                assetId: balances[0].assetId,
+                amount: 1 * 1e8,
+            },
+            {
+                assetId: balances[1].assetId,
+                amount: 1 * 1e8,
+            },
+        ]);
+    });
+
+    return (
+        <div className={cn(st.container, { [st.disabled]: disabled })}>
+            <div className={st.title}>{t('pool.main.my_pool_balance.title')}</div>
+
+            <div className={st.list}>
+                {balances.map((poolItem) => (
+                    <div key={poolItem.title} className={st.listItem}>
+                        <div className={st.col}>
+                            <img className={st.img} src={poolItem.cover} alt="" />
+                            <span className={st.assetName}>{poolItem.title}</span>
+                        </div>
+                        <div className={cn(st.col, st.amount)}>{(poolItem.balance * share).toFixed(3)}</div>
+                        <div className={cn(st.col, st.price)}>${(poolItem.value * share).toFixed(2)}</div>
+                    </div>
+                ))}
+            </div>
+
+            <div className={st.info}>
+                <div className={st.infoItem}>
+                    <div className={st.infoLabel}>{t('pool.main.my_pool_balance.total_value')}</div>
+                    <div className={st.infoValue}>${shareValue.toFixed(2)}</div>
+                </div>
+
+                <div className={st.infoItem}>
+                    <div className={st.infoLabel}>{t('pool.main.my_pool_balance.share_of_pool')}</div>
+                    <div className={st.infoValue}>{`${(share * 100).toFixed(2)}%` ?? '-'}</div>
+                </div>
+            </div>
+
+            <div className={st.actionButton}>
+                <Button className={st.button} color="white" onClick={handleWithdrawButtonClick} disabled={disabled}>
+                    <Trans i18nKey="pool.main.my_pool_balance.withdraw" />
+                </Button>
+                <Button className={st.button} color="yellow" onClick={handleDepositButtonClick} disabled={disabled}>
+                    <Trans i18nKey="pool.main.my_pool_balance.deposit" />
+                </Button>
+            </div>
+        </div>
+    );
+};
+
+export default MyPoolBalance;

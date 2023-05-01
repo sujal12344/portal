@@ -11,7 +11,7 @@ import Button from '$/components/common/Button';
 import { useOnEscapePress } from '$/hooks/useToggleOpen';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import AMMPoolService from '$/services/api/AMM-pool';
-import useTrade from '$/hooks/hunt/useTrade';
+import useTrade from '$/pages/Pool/hooks/useTrade';
 
 import classes from './TradeModal.module.css';
 import Converter from '../Converter';

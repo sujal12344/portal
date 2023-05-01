@@ -1,12 +1,16 @@
 import { Assets } from '$shared/constants';
-import { getAddress } from '$shared/domain/constants';
+import { ASSETS_BIMAP, getAddress } from '$shared/domain/constants';
 import { urlString } from '$shared/utils';
 import type CommonHelperService from '../helper';
+import type CommonPricesAndBalanceService from '../prices-and-balance';
+import { TOKEN_INFO } from '../prices-and-balance/CommonPrices&BalanceService';
+import { Balance } from './types';
 
 const AMM_DAPP_ADDRESS = getAddress('AMM_DAPP_ADDRESS');
 
 abstract class CommonAMMPoolService {
     protected abstract helperService: CommonHelperService;
+    protected abstract pricesAndBalanceService: CommonPricesAndBalanceService;
     protected abstract API_URL: string;
 
     getAvailableAssets = async (): Promise<string[]> => {
@@ -18,6 +22,51 @@ abstract class CommonAMMPoolService {
         );
         const { value } = staticTokenIds[0];
         return value.split(',');
+    };
+
+    getUserShare = async (userAddress): Promise<number> => {
+        const { data: indexStaked } = await this.helperService.fetchData(
+            urlString(`addresses/data/${AMM_DAPP_ADDRESS}`, {
+                key: [`${userAddress}_indexStaked`, 'global_indexStaked'],
+            }),
+            false,
+        );
+        return indexStaked[0].value / indexStaked[1].value;
+    };
+
+    getBalances = async (): Promise<Balance[]> => {
+        const { data: globalBalances } = await this.helperService.fetchData(
+            urlString(`addresses/data/${AMM_DAPP_ADDRESS}`, {
+                matches: 'global_.*?_balance',
+            }),
+            false,
+        );
+        const { data: tokenWeights } = await this.helperService.fetchData(
+            urlString(`addresses/data/${AMM_DAPP_ADDRESS}`, {
+                key: ['static_tokenWeights'],
+            }),
+            false,
+        );
+
+        const tokenWeightsPercentages = tokenWeights[0].value.split(',');
+        return Promise.all(
+            globalBalances.map(async ({ key, value }, index) => {
+                const assetId = key.split('_')[1];
+                const assetKey = ASSETS_BIMAP.getByValue(assetId)!;
+                const { price, decimals } = await this.pricesAndBalanceService.getAssetPrice(assetKey, 'USDT');
+
+                return {
+                    title: TOKEN_INFO[assetKey].title,
+                    cover: TOKEN_INFO[assetKey].cover,
+                    weight: Number(tokenWeightsPercentages[index]),
+                    balance: value / TOKEN_INFO[assetKey].decimals,
+                    value: ((price / decimals) * value) / TOKEN_INFO[assetKey].decimals,
+                    price: price / decimals,
+                    assetId,
+                    assetKey,
+                };
+            }),
+        );
     };
 
     getAssetToAssetPrice = async (fromAssetId: string, toAssetId: string): Promise<number> => {

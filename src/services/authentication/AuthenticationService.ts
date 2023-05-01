@@ -2121,6 +2121,40 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    AMMDeposit = async (authType, payments: Array<{ assetId: string; amount: number }>) => {
+        let dappArgs = [{ type: 'boolean', value: true }];
+        let dappAddress = AMM_DAPP_ADDRESS;
+        let functionToCall = 'generateAndStakeIndex';
+
+        const txOptions = {
+            dApp: dappAddress,
+            call: {
+                function: functionToCall,
+                args: dappArgs,
+            },
+            payment: payment(payments),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    AMMWithdraw = async (authType, amount) => {
+        let dappArgs = [{ type: 'integer', value: amount }];
+        let dappAddress = AMM_DAPP_ADDRESS;
+        let functionToCall = 'unstakeIndex';
+
+        const txOptions = {
+            dApp: dappAddress,
+            call: {
+                function: functionToCall,
+                args: dappArgs,
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     private getMarketSignData = async (assetId: string) => {
         const assetData = (await axios.get(`${API_URL}/v1/ducks/nft/${assetId}`)).data;
         let signData;

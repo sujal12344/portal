@@ -5,11 +5,14 @@ import { headersJson } from '$shared/constants';
 import { API_URL, NODE_URL } from '$/constants';
 
 import helperService from '../helper';
+import pricesAndBalanceService from '../prices-and-balance';
 
 const AMM_DAPP_ADDRESS = getAddress('AMM_DAPP_ADDRESS');
 
 class FrontendAMMPoolService extends CommonAMMPoolService {
     protected helperService = helperService;
+
+    protected pricesAndBalanceService = pricesAndBalanceService;
 
     protected API_URL = API_URL;
 
