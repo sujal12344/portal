@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
@@ -8,6 +8,7 @@ import Button from '$/components/common/Button';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import st from './MyPoolBalance.module.css';
+import DepositModal from '../../DepositModal';
 
 export type Props = {
     share: number;
@@ -20,23 +21,19 @@ export type Props = {
 
 const MyPoolBalance: FC<Props> = ({ balances, share, shareValue, onWithdraw, onDeposit, disabled = false }) => {
     const { t } = useTranslation();
+    const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
 
     const handleWithdrawButtonClick = useEffectiveCallback(() => {
         // TODO:
         onWithdraw(10000000);
     });
     const handleDepositButtonClick = useEffectiveCallback(() => {
-        // TODO:
-        onDeposit([
-            {
-                assetId: balances[0].assetId,
-                amount: 1 * 1e8,
-            },
-            {
-                assetId: balances[1].assetId,
-                amount: 1 * 1e8,
-            },
-        ]);
+        setIsDepositModalOpen(true);
+    });
+
+    const handleDeposit = useEffectiveCallback((payments) => {
+        onDeposit(payments);
+        setIsDepositModalOpen(false);
     });
 
     return (
@@ -76,6 +73,12 @@ const MyPoolBalance: FC<Props> = ({ balances, share, shareValue, onWithdraw, onD
                     <Trans i18nKey="pool.main.my_pool_balance.deposit" />
                 </Button>
             </div>
+            <DepositModal
+                isOpen={isDepositModalOpen}
+                setIsOpen={setIsDepositModalOpen}
+                balances={balances}
+                onDeposit={handleDeposit}
+            />
         </div>
     );
 };

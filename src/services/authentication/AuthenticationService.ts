@@ -2141,7 +2141,7 @@ class AuthenticationService {
     AMMWithdraw = async (authType, amount) => {
         let dappArgs = [{ type: 'integer', value: amount }];
         let dappAddress = AMM_DAPP_ADDRESS;
-        let functionToCall = 'unstakeIndex';
+        let functionToCall = 'unstakeAndRedeemIndex';
 
         const txOptions = {
             dApp: dappAddress,

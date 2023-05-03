@@ -59,7 +59,10 @@ export const useAMMStats = (): {
 
         if (isAuth) {
             const alreadyClaimed = balances.reduce(
-                (acc, balance) => acc + dataMap.get(`${userAddress}_lastCheck_${balance.assetId}_claimed`),
+                (acc, balance) =>
+                    acc +
+                    (dataMap.get(`${userAddress}_lastCheck_${balance.assetId}_claimed`) / balance.decimals) *
+                        balance.price,
                 0,
             );
             setUserShare(dataMap.get(`${userAddress}_indexStaked`) / dataMap.get(`global_indexStaked`));
@@ -90,7 +93,6 @@ export const useAMMStats = (): {
             ) / decimals;
 
         const tokenValue = tokenBalance * balance.price;
-
         if (!tokenBalance) {
             return { balance: 0, value: 0 };
         }
@@ -106,13 +108,16 @@ export const useAMMStats = (): {
 
     const fetchData = useEffectiveCallback(async () => {
         await Promise.all([downloadPoolState(), downloadBlockchainBalances()]);
-        const availableToClaim = calculateTotalRewardValue();
-        setAvailableToClaim(availableToClaim);
     });
 
     useEffect(() => {
         fetchData();
     }, [fetchData]);
+
+    useEffect(() => {
+        const availableToClaim = calculateTotalRewardValue();
+        setAvailableToClaim(availableToClaim);
+    }, [calculateTotalRewardValue, balances, blockchainBalances]);
 
     return { liquidity, balances, userShare, refetch: fetchData, availableToClaim, alreadyClaimed };
 };

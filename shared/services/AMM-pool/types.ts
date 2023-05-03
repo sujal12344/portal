@@ -9,4 +9,5 @@ export interface Balance {
     assetKey: string;
     decimals: number;
     tokenValue: number;
+    index: number;
 }

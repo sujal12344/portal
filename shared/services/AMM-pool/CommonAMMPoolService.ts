@@ -68,6 +68,7 @@ abstract class CommonAMMPoolService {
                     assetKey,
                     decimals,
                     tokenValue: value,
+                    index: value / globalBalances[0].value,
                 };
             }),
         );

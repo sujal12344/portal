@@ -904,6 +904,13 @@
             "fromLabel": "Sell",
             "toLabel": "Buy"
         },
+        "deposit_modal": {
+            "title": "Deposit",
+            "submit": "Deposit $ {{depositAmount}}",
+            "input_label": "Select the percentage of your assets",
+            "share": "Share: {{share}} %",
+            "available": "Available: {{available}}"
+        },
         "total_item": {
             "liquidity": "Liquidity",
             "volume": "Volume",
