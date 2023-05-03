@@ -7,28 +7,112 @@ import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 // eslint-disable-next-line import/prefer-default-export
-export const useAMMStats = (): { liquidity: number; balances: Balance[]; userShare: number; refetch: () => void } => {
+export const useAMMStats = (): {
+    liquidity: number;
+    balances: Balance[];
+    userShare: number;
+    availableToClaim: number;
+    alreadyClaimed: number;
+    refetch: () => void;
+} => {
     const { userAddress, isAuth } = useAuth();
 
     const [liquidity, setLiquidity] = useState<number>(0);
     const [balances, setBalances] = useState<Balance[]>([]);
     const [userShare, setUserShare] = useState<number>(0);
+    const [availableToClaim, setAvailableToClaim] = useState<number>(0);
+    const [alreadyClaimed, setAlreadyClaimed] = useState<number>(0);
 
-    const fetchData = useEffectiveCallback(() => {
-        AMMPoolService.getBalances().then((balances) => {
-            setBalances(balances);
-            setLiquidity(balances.reduce((acc, { value }) => acc + value, 0));
+    const [poolState, setPoolState] = useState<Map<string, any>>(new Map());
+    const [blockchainBalances, setBlockchainBalances] = useState<Map<string, any>>(new Map());
+
+    const downloadBlockchainBalances = useEffectiveCallback(async () => {
+        const data = await AMMPoolService.getBlockchainBalances();
+        const dataMap = new Map();
+        data.forEach((kv: any) => {
+            dataMap.set(kv.assetId, kv.balance);
         });
+        setBlockchainBalances(dataMap);
+    });
+
+    const downloadPoolState = useEffectiveCallback(async () => {
+        const data = await AMMPoolService.getState();
+        const dataMap = new Map();
+        const globalBalances: Array<{ key: string; value: any }> = [];
+        const tokenWeights: Array<{ key: string; value: any }> = [];
+
+        data.forEach((kv) => {
+            dataMap.set(kv.key, kv.value);
+            if (kv.key.match('global_.*?_balance')) {
+                globalBalances.push(kv);
+            }
+            if (kv.key === 'static_tokenWeights') {
+                tokenWeights.push(kv);
+            }
+        });
+
+        const balances = await AMMPoolService.getBalances(globalBalances, tokenWeights);
+        setBalances(balances);
+        setLiquidity(balances.reduce((acc, { value }) => acc + value, 0));
+
+        setPoolState(dataMap);
+
         if (isAuth) {
-            AMMPoolService.getUserShare(userAddress).then((share) => {
-                setUserShare(share);
-            });
+            const alreadyClaimed = balances.reduce(
+                (acc, balance) => acc + dataMap.get(`${userAddress}_lastCheck_${balance.assetId}_claimed`),
+                0,
+            );
+            setUserShare(dataMap.get(`${userAddress}_indexStaked`) / dataMap.get(`global_indexStaked`));
+            setAlreadyClaimed(alreadyClaimed);
         }
+    });
+
+    const calculateTokenAvailableReward = (balance: Balance) => {
+        const tokenId = balance.assetId;
+        const decimals = balance.decimals;
+        const balanceToDistr1 = blockchainBalances.get(tokenId) - poolState.get(`global_${tokenId}_balance`);
+        const tokenBalanceLastCheck = Number(poolState.get(`global_lastCheck_${tokenId}_earnings`));
+        const newEarnings = Math.max(balanceToDistr1, tokenBalanceLastCheck) - tokenBalanceLastCheck;
+
+        const totalStaked = poolState.get('global_indexStaked');
+
+        const currentInterest =
+            totalStaked === 0
+                ? 0
+                : poolState.get(`global_lastCheck_${tokenId}_interest`) + (newEarnings * decimals) / totalStaked;
+
+        const lastCheckUserInterestVal = poolState.get(`${userAddress}_lastCheck_${tokenId}_interest`);
+        const lastCheckUserInterest = lastCheckUserInterestVal ?? 0;
+
+        const tokenBalance =
+            Math.floor(
+                ((currentInterest - lastCheckUserInterest) * poolState.get(`${userAddress}_indexStaked`)) / 10 ** 8,
+            ) / decimals;
+
+        const tokenValue = tokenBalance * balance.price;
+
+        if (!tokenBalance) {
+            return { balance: 0, value: 0 };
+        }
+
+        return { balance: tokenBalance, value: Math.floor(tokenValue * 100) / 100 };
+    };
+
+    const calculateTotalRewardValue = useEffectiveCallback(() => {
+        const reward = balances.reduce((acc, balance) => acc + calculateTokenAvailableReward(balance).value, 0);
+
+        return Math.floor(reward * 100) / 100;
+    });
+
+    const fetchData = useEffectiveCallback(async () => {
+        await Promise.all([downloadPoolState(), downloadBlockchainBalances()]);
+        const availableToClaim = calculateTotalRewardValue();
+        setAvailableToClaim(availableToClaim);
     });
 
     useEffect(() => {
         fetchData();
     }, [fetchData]);
 
-    return { liquidity, balances, userShare, refetch: fetchData };
+    return { liquidity, balances, userShare, refetch: fetchData, availableToClaim, alreadyClaimed };
 };

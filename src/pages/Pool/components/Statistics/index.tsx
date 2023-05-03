@@ -13,14 +13,16 @@ import MyPoolBalance from './MyPoolBalance';
 import PoolComposition from './PoolComposition';
 import st from './Statistics.module.css';
 import TotalItem from './TotalItem';
+import useClaim from '../../hooks/useClaim';
 
 const Statistics: FC = () => {
     const { t } = useTranslation();
     const { isAuth } = useAuth();
 
-    const { liquidity, balances, userShare, refetch } = useAMMStats();
+    const { liquidity, balances, userShare, refetch, availableToClaim, alreadyClaimed } = useAMMStats();
     const { deposit } = useDeposit();
     const { withdraw } = useWithdraw();
+    const { claim } = useClaim();
 
     const onWithdraw = useEffectiveCallback(async (amount) => {
         await withdraw(amount);
@@ -29,6 +31,11 @@ const Statistics: FC = () => {
 
     const onDeposit = useEffectiveCallback(async (payments) => {
         await deposit(payments);
+        refetch();
+    });
+
+    const onClaim = useEffectiveCallback(async () => {
+        await claim();
         refetch();
     });
 
@@ -53,7 +60,12 @@ const Statistics: FC = () => {
             </div>
             <div className={st.main}>
                 <PoolComposition balances={balances} />
-                <LPReward disabled={!isAuth} />
+                <LPReward
+                    availableToClaim={availableToClaim}
+                    alreadyClaimed={alreadyClaimed}
+                    onClaim={onClaim}
+                    disabled={!isAuth}
+                />
             </div>
         </div>
     );

@@ -11,14 +11,18 @@ import useAuth from '$/hooks/useAuth';
 
 import st from './LPReward.module.css';
 
-const LPReward: FC<{ disabled?: boolean }> = ({ disabled = false }) => {
+const LPReward: FC<{ disabled?: boolean; availableToClaim: number; alreadyClaimed: number; onClaim: () => void }> = ({
+    disabled = false,
+    availableToClaim = 0,
+    alreadyClaimed = 0,
+    onClaim,
+}) => {
     const { t } = useTranslation();
     const { isAuth } = useAuth();
 
-    const handleClaimButtonClick = useEffectiveCallback(() => {});
-
-    const claimed = 0;
-    const available = 0;
+    const handleClaimButtonClick = useEffectiveCallback(() => {
+        onClaim();
+    });
 
     return (
         <div className={cn(st.container, { [st.disabled]: disabled })}>
@@ -30,7 +34,7 @@ const LPReward: FC<{ disabled?: boolean }> = ({ disabled = false }) => {
                         <Icon className={st.icon} item={arrow} />
                         {t('pool.main.lp_reward.claimed')}
                     </div>
-                    <div className={st.infoValue}>${claimed.toFixed(2)}</div>
+                    <div className={st.infoValue}>${alreadyClaimed.toFixed(2)}</div>
                 </div>
 
                 <div className={st.infoItem}>
@@ -38,7 +42,7 @@ const LPReward: FC<{ disabled?: boolean }> = ({ disabled = false }) => {
                         <Icon className={st.icon} item={check} />
                         {t('pool.main.lp_reward.available')}
                     </div>
-                    <div className={cn(st.infoValue, st.available)}>${available.toFixed(2)}</div>
+                    <div className={cn(st.infoValue, st.available)}>${availableToClaim.toFixed(2)}</div>
                 </div>
             </div>
 

@@ -34,20 +34,22 @@ abstract class CommonAMMPoolService {
         return indexStaked[0].value / indexStaked[1].value;
     };
 
-    getBalances = async (): Promise<Balance[]> => {
-        const { data: globalBalances } = await this.helperService.fetchData(
-            urlString(`addresses/data/${AMM_DAPP_ADDRESS}`, {
-                matches: 'global_.*?_balance',
-            }),
-            false,
-        );
-        const { data: tokenWeights } = await this.helperService.fetchData(
-            urlString(`addresses/data/${AMM_DAPP_ADDRESS}`, {
-                key: ['static_tokenWeights'],
-            }),
+    getState = async (): Promise<Array<{ key: string; value: any }>> => {
+        const { data: state } = await this.helperService.fetchData(
+            urlString(`addresses/data/${AMM_DAPP_ADDRESS}`),
             false,
         );
 
+        return state;
+    };
+
+    getBlockchainBalances = async (): Promise<Array<{ key: string; value: any }>> => {
+        const { data } = await this.helperService.fetchData(urlString(`assets/balance/${AMM_DAPP_ADDRESS}`), false);
+
+        return data.balances;
+    };
+
+    getBalances = async (globalBalances, tokenWeights): Promise<Balance[]> => {
         const tokenWeightsPercentages = tokenWeights[0].value.split(',');
         return Promise.all(
             globalBalances.map(async ({ key, value }, index) => {
@@ -64,6 +66,8 @@ abstract class CommonAMMPoolService {
                     price: price / decimals,
                     assetId,
                     assetKey,
+                    decimals,
+                    tokenValue: value,
                 };
             }),
         );

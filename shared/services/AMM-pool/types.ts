@@ -7,4 +7,6 @@ export interface Balance {
     price: number;
     assetId: string;
     assetKey: string;
+    decimals: number;
+    tokenValue: number;
 }
