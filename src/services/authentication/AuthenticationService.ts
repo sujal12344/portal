@@ -58,6 +58,7 @@ const RENT_ADDRESS = getAddress('RENT_DAPP_ADDRESS');
 const USDT_ASSET_ID = getAssetID('USDT');
 const LOTTERY_ASSET_ID = isDevEnv() ? EGG_ASSET_ID : USDT_ASSET_ID;
 const AMM_DAPP_ADDRESS = getAddress('AMM_DAPP_ADDRESS');
+const AMM_DAPP_LAYER_2_ADDRESS = getAddress('AMM_DAPP_LAYER_2_ADDRESS');
 
 const payment = (
     payments: Array<{
@@ -2123,7 +2124,7 @@ class AuthenticationService {
 
     AMMDeposit = async (authType, payments: Array<{ assetId: string; amount: number }>) => {
         let dappArgs = [{ type: 'boolean', value: true }];
-        let dappAddress = AMM_DAPP_ADDRESS;
+        let dappAddress = AMM_DAPP_LAYER_2_ADDRESS;
         let functionToCall = 'generateAndStakeIndex';
 
         const txOptions = {
@@ -2140,7 +2141,7 @@ class AuthenticationService {
 
     AMMWithdraw = async (authType, amount) => {
         let dappArgs = [{ type: 'integer', value: amount }];
-        let dappAddress = AMM_DAPP_ADDRESS;
+        let dappAddress = AMM_DAPP_LAYER_2_ADDRESS;
         let functionToCall = 'unstakeAndRedeemIndex';
 
         const txOptions = {
