@@ -1,0 +1,108 @@
+import { FC, useEffect, useState } from 'react';
+import { Trans } from 'react-i18next';
+import cn from 'classnames';
+
+import { noop } from '$shared/utils';
+import { Balance } from '$shared/services/AMM-pool';
+
+import Modal from '$/components/common/Modal';
+import Title from '$/components/common/Title';
+import Button from '$/components/common/Button';
+import { useOnEscapePress } from '$/hooks/useToggleOpen';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import Range from '$/components/common/Range';
+
+import classes from './WithdrawModal.module.css';
+
+export type Props = {
+    isOpen: boolean;
+    setIsOpen: (boolean) => void;
+    balances: Balance[];
+    onDeposit: (amount: number) => void;
+    share: number;
+    userIndexStacked: number;
+};
+
+const WithdrawModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit, share, userIndexStacked }) => {
+    const closeModal = useEffectiveCallback(() => setIsOpen(false));
+    const [percentage, setPercentage] = useState(50);
+    const [userTotalBalanceInUSD, setUserTotalBalanceInUSD] = useState(50);
+
+    useOnEscapePress(isOpen ? closeModal : noop);
+
+    const onRangeChange = useEffectiveCallback((value) => {
+        setPercentage(value.target.value);
+    });
+
+    const [options, setOptions] = useState<Balance[]>([]);
+
+    useEffect(() => {
+        let totalBalance = 0;
+        const options = balances.map((balance) => {
+            totalBalance += percentage * balance.value * share;
+            return {
+                ...balance,
+            };
+        });
+        setOptions(options);
+        setUserTotalBalanceInUSD(totalBalance);
+    }, [percentage, balances, share]);
+
+    const onSubmit = useEffectiveCallback(() => {
+        onDeposit(percentage * userIndexStacked);
+    });
+
+    const withdrawAmount = ((percentage * userTotalBalanceInUSD) / 100).toFixed(2);
+    const disabled = percentage * userTotalBalanceInUSD === 0;
+
+    return (
+        <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
+            <Title className={classes.title}>
+                <Trans i18nKey="pool.withdraw_modal.title" />
+            </Title>
+
+            <div className={classes.label}>
+                <div className={classes.labelInfo}>
+                    <Trans i18nKey="pool.withdraw_modal.input_label" />
+                </div>
+
+                <div className={classes.percentage}>
+                    {percentage}% <span className={classes.withdrawAmount}>($ {withdrawAmount})</span>
+                </div>
+            </div>
+
+            <Range className="mt-3" min={0} step={1} max={100} defaultValue={percentage} onChange={onRangeChange} />
+
+            <div className={classes.list}>
+                {options.map((poolItem) => (
+                    <div key={poolItem.title} className={classes.listItem}>
+                        <div className={classes.col}>
+                            <img className={classes.img} src={poolItem.cover} alt="" />
+                            <div>
+                                <div className={classes.assetName}>{poolItem.title}</div>
+                                <div className={classes.assetWeight}>
+                                    <Trans i18nKey="pool.withdraw_modal.share" values={{ share: poolItem.weight }} />
+                                </div>
+                            </div>
+                        </div>
+                        <div className={cn(classes.col, classes.amount)}>
+                            <div>{(percentage * poolItem.balance * share).toFixed(2)}</div>
+                            <div className={classes.available}>
+                                <Trans
+                                    i18nKey="pool.withdraw_modal.available"
+                                    values={{ available: (percentage * poolItem.value * share).toFixed(2) }}
+                                />
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+
+            <Button className={classes.button} fluid color="default" onClick={onSubmit} disabled={disabled}>
+                <Trans i18nKey="pool.withdraw_modal.submit" values={{ withdrawAmount }} />
+            </Button>
+        </Modal>
+    );
+};
+
+export default WithdrawModal;

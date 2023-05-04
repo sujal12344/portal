@@ -11,6 +11,7 @@ export const useAMMStats = (): {
     liquidity: number;
     balances: Balance[];
     userShare: number;
+    userIndexStacked: number;
     availableToClaim: number;
     alreadyClaimed: number;
     refetch: () => void;
@@ -20,6 +21,7 @@ export const useAMMStats = (): {
     const [liquidity, setLiquidity] = useState<number>(0);
     const [balances, setBalances] = useState<Balance[]>([]);
     const [userShare, setUserShare] = useState<number>(0);
+    const [userIndexStacked, setUserIndexStacked] = useState<number>(0);
     const [availableToClaim, setAvailableToClaim] = useState<number>(0);
     const [alreadyClaimed, setAlreadyClaimed] = useState<number>(0);
 
@@ -66,6 +68,7 @@ export const useAMMStats = (): {
                 0,
             );
             setUserShare(dataMap.get(`${userAddress}_indexStaked`) / dataMap.get(`global_indexStaked`));
+            setUserIndexStacked(dataMap.get(`${userAddress}_indexStaked`));
             setAlreadyClaimed(alreadyClaimed);
         }
     });
@@ -119,5 +122,5 @@ export const useAMMStats = (): {
         setAvailableToClaim(availableToClaim);
     }, [calculateTotalRewardValue, balances, blockchainBalances]);
 
-    return { liquidity, balances, userShare, refetch: fetchData, availableToClaim, alreadyClaimed };
+    return { liquidity, balances, userShare, refetch: fetchData, availableToClaim, alreadyClaimed, userIndexStacked };
 };

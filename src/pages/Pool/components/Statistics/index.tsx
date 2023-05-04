@@ -19,7 +19,8 @@ const Statistics: FC = () => {
     const { t } = useTranslation();
     const { isAuth } = useAuth();
 
-    const { liquidity, balances, userShare, refetch, availableToClaim, alreadyClaimed } = useAMMStats();
+    const { liquidity, balances, userShare, refetch, availableToClaim, alreadyClaimed, userIndexStacked } =
+        useAMMStats();
     const { deposit } = useDeposit();
     const { withdraw } = useWithdraw();
     const { claim } = useClaim();
@@ -56,6 +57,7 @@ const Statistics: FC = () => {
                     onWithdraw={onWithdraw}
                     onDeposit={onDeposit}
                     disabled={!isAuth}
+                    userIndexStacked={userIndexStacked}
                 />
             </div>
             <div className={st.main}>

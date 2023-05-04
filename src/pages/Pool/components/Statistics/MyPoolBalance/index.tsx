@@ -9,6 +9,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import st from './MyPoolBalance.module.css';
 import DepositModal from '../../DepositModal';
+import WithdrawModal from '../../WithdrawModal';
 
 export type Props = {
     share: number;
@@ -17,15 +18,24 @@ export type Props = {
     onWithdraw: (amount: number) => void;
     onDeposit: (payments: Array<{ assetId: string; amount: number }>) => void;
     disabled?: boolean;
+    userIndexStacked: number;
 };
 
-const MyPoolBalance: FC<Props> = ({ balances, share, shareValue, onWithdraw, onDeposit, disabled = false }) => {
+const MyPoolBalance: FC<Props> = ({
+    balances,
+    share,
+    shareValue,
+    onWithdraw,
+    onDeposit,
+    disabled = false,
+    userIndexStacked,
+}) => {
     const { t } = useTranslation();
     const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
+    const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
 
     const handleWithdrawButtonClick = useEffectiveCallback(() => {
-        // TODO:
-        onWithdraw(10000000);
+        setIsWithdrawModalOpen(true);
     });
     const handleDepositButtonClick = useEffectiveCallback(() => {
         setIsDepositModalOpen(true);
@@ -34,6 +44,11 @@ const MyPoolBalance: FC<Props> = ({ balances, share, shareValue, onWithdraw, onD
     const handleDeposit = useEffectiveCallback((payments) => {
         onDeposit(payments);
         setIsDepositModalOpen(false);
+    });
+
+    const handleWithdraw = useEffectiveCallback((amount) => {
+        onWithdraw(amount);
+        setIsWithdrawModalOpen(false);
     });
 
     return (
@@ -78,6 +93,15 @@ const MyPoolBalance: FC<Props> = ({ balances, share, shareValue, onWithdraw, onD
                 setIsOpen={setIsDepositModalOpen}
                 balances={balances}
                 onDeposit={handleDeposit}
+            />
+
+            <WithdrawModal
+                isOpen={isWithdrawModalOpen}
+                setIsOpen={setIsWithdrawModalOpen}
+                balances={balances}
+                onDeposit={handleWithdraw}
+                share={share}
+                userIndexStacked={userIndexStacked}
             />
         </div>
     );
