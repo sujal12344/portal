@@ -99,7 +99,7 @@ const MyPoolBalance: FC<Props> = ({
                 isOpen={isWithdrawModalOpen}
                 setIsOpen={setIsWithdrawModalOpen}
                 balances={balances}
-                onDeposit={handleWithdraw}
+                onWithdraw={handleWithdraw}
                 share={share}
                 userIndexStacked={userIndexStacked}
             />

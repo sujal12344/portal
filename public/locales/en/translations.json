@@ -916,7 +916,7 @@
             "submit": "Withdraw $ {{withdrawAmount}}",
             "input_label": "Select the percentage of assets you want to withdraw from the pool",
             "share": "Share: {{share}} %",
-            "available": "Available: {{available}}"
+            "in_usd": "$ {{available}}"
         },
         "total_item": {
             "liquidity": "Liquidity",

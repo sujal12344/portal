@@ -18,12 +18,12 @@ export type Props = {
     isOpen: boolean;
     setIsOpen: (boolean) => void;
     balances: Balance[];
-    onDeposit: (amount: number) => void;
+    onWithdraw: (amount: number) => void;
     share: number;
     userIndexStacked: number;
 };
 
-const WithdrawModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit, share, userIndexStacked }) => {
+const WithdrawModal: FC<Props> = ({ isOpen, setIsOpen, balances, onWithdraw, share, userIndexStacked }) => {
     const closeModal = useEffectiveCallback(() => setIsOpen(false));
     const [percentage, setPercentage] = useState(50);
     const [userTotalBalanceInUSD, setUserTotalBalanceInUSD] = useState(50);
@@ -39,7 +39,7 @@ const WithdrawModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit, shar
     useEffect(() => {
         let totalBalance = 0;
         const options = balances.map((balance) => {
-            totalBalance += percentage * balance.value * share;
+            totalBalance += (percentage / 100) * balance.value * share;
             return {
                 ...balance,
             };
@@ -49,7 +49,7 @@ const WithdrawModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit, shar
     }, [percentage, balances, share]);
 
     const onSubmit = useEffectiveCallback(() => {
-        onDeposit(percentage * userIndexStacked);
+        onWithdraw(Math.ceil((percentage / 100) * userIndexStacked));
     });
 
     const withdrawAmount = ((percentage * userTotalBalanceInUSD) / 100).toFixed(2);
@@ -86,11 +86,11 @@ const WithdrawModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit, shar
                             </div>
                         </div>
                         <div className={cn(classes.col, classes.amount)}>
-                            <div>{(percentage * poolItem.balance * share).toFixed(2)}</div>
+                            <div>{((percentage / 100) * poolItem.balance * share).toFixed(2)}</div>
                             <div className={classes.available}>
                                 <Trans
-                                    i18nKey="pool.withdraw_modal.available"
-                                    values={{ available: (percentage * poolItem.value * share).toFixed(2) }}
+                                    i18nKey="pool.withdraw_modal.in_usd"
+                                    values={{ available: ((percentage / 100) * poolItem.value * share).toFixed(2) }}
                                 />
                             </div>
                         </div>

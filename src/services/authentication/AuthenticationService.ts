@@ -2123,7 +2123,7 @@ class AuthenticationService {
     };
 
     AMMDeposit = async (authType, payments: Array<{ assetId: string; amount: number }>) => {
-        let dappArgs = [{ type: 'boolean', value: true }];
+        let dappArgs = [];
         let dappAddress = AMM_DAPP_LAYER_2_ADDRESS;
         let functionToCall = 'generateAndStakeIndex';
 
