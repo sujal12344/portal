@@ -66,7 +66,7 @@ abstract class CommonAMMPoolService {
                     price: price / decimals,
                     assetId,
                     assetKey,
-                    decimals,
+                    decimals: TOKEN_INFO[assetKey].decimals,
                     tokenValue: value,
                     index: value / globalBalances[0].value,
                 };
