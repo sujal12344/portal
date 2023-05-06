@@ -43,7 +43,7 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
             const options = balances.map((balance) => {
                 const { balance: available = 0, price = 0 } =
                     userBalances.find((userBalance) => userBalance.assetId === balance.assetId) ?? {};
-                totalBalance += (available / balance.decimals) * price;
+                totalBalance += available * price;
                 return {
                     available,
                     ...balance,
@@ -55,22 +55,17 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
     }, [userAddress, balances]);
 
     const onSubmit = useEffectiveCallback(() => {
-        const payments = [
-            {
-                assetId: options[0].assetId,
-                amount: Math.ceil(((options[0].available * percentage) / 100) * balances[0].index),
-            },
-        ];
-        for (let i = 1; i < options.length; i++) {
+        const payments: Array<{ assetId: string; amount: number }> = [];
+        for (let i = 0; i < options.length; i++) {
             payments.push({
                 assetId: options[i].assetId,
-                amount: Math.ceil(payments[0].amount * options[i].index),
+                amount: Math.ceil(((options[i].available * percentage) / 100) * options[i].index * options[i].decimals),
             });
         }
         onDeposit(payments);
     });
 
-    const depositAmount = ((percentage * userTotalBalanceInUSD) / 100).toFixed(2);
+    const depositAmount = ((percentage * userTotalBalanceInUSD) / 100).toFixed(4);
     const disabled = percentage * userTotalBalanceInUSD === 0;
 
     return (
@@ -104,16 +99,11 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                             </div>
                         </div>
                         <div className={cn(classes.col, classes.amount)}>
-                            <div>
-                                {(
-                                    ((percentage * poolItem.available) / 100 / poolItem.decimals) *
-                                    poolItem.index
-                                ).toFixed(2)}
-                            </div>
+                            <div>{(((percentage * poolItem.available) / 100) * poolItem.index).toFixed(2)}</div>
                             <div className={classes.available}>
                                 <Trans
                                     i18nKey="pool.deposit_modal.available"
-                                    values={{ available: poolItem.available.toFixed(2) }}
+                                    values={{ available: poolItem.available.toFixed(4) }}
                                 />
                             </div>
                         </div>

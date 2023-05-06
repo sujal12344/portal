@@ -67,7 +67,7 @@ export const useAMMStats = (): {
                         balance.price,
                 0,
             );
-            setUserShare((dataMap.get(`${userAddress}_indexStaked`) ?? 0) / dataMap.get(`global_indexStaked`));
+            setUserShare((dataMap.get(`${userAddress}_indexStaked`) ?? 0) / (dataMap.get(`global_indexStaked`) ?? 1));
             setUserIndexStacked(dataMap.get(`${userAddress}_indexStaked`) ?? 0);
             setAlreadyClaimed(alreadyClaimed);
         }
@@ -93,8 +93,9 @@ export const useAMMStats = (): {
         const tokenBalance =
             Math.floor(
                 ((currentInterest - lastCheckUserInterest) * (poolState.get(`${userAddress}_indexStaked`) ?? 0)) /
-                    10 ** 8,
+                    decimals,
             ) / decimals;
+
         const tokenValue = tokenBalance * balance.price;
         if (!tokenBalance) {
             return { balance: 0, value: 0 };
