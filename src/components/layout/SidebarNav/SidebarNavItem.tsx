@@ -14,6 +14,7 @@ interface Props {
     external?: boolean;
     icon?: string;
     isNew?: boolean;
+    isBeta?: boolean;
     imageClassName?: string;
 }
 
@@ -22,7 +23,7 @@ const SidebarNavItem = (props: Props): JSX.Element => {
     const { isTablet } = useWindowSize();
     const { pathname } = useLocation();
 
-    const { icon, path, textKey, external, isNew, imageClassName } = props;
+    const { icon, path, textKey, external, isNew, isBeta, imageClassName } = props;
     const text = t(textKey);
 
     const img = <img src={icon} alt={text} className={imageClassName || st.img} />;
@@ -36,6 +37,11 @@ const SidebarNavItem = (props: Props): JSX.Element => {
             {isNew && (
                 <div className={st.newContainer}>
                     <span className={st.new}>NEW</span>
+                </div>
+            )}
+            {isBeta && (
+                <div className={st.newContainer}>
+                    <span className={st.new}>BETA</span>
                 </div>
             )}
             {img}
