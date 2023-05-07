@@ -42,7 +42,11 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
             let totalBalance = 0;
             const options = balances.map((balance) => {
                 const { balance: available = 0, price = 0 } =
-                    userBalances.find((userBalance) => userBalance.assetId === balance.assetId) ?? {};
+                    userBalances.find(
+                        (userBalance) =>
+                            userBalance.assetId === balance.assetId ||
+                            (userBalance.assetId === null && balance.assetId === 'WAVES'),
+                    ) ?? {};
                 totalBalance += available * price;
                 return {
                     available,

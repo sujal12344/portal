@@ -23,7 +23,11 @@ export const useTradeOptions = (): { pending: boolean; options: Option[] } => {
                 setOptions(
                     availableAssets.map((assetId) => {
                         const assetKey = ASSETS_BIMAP.getByValue(assetId)!;
-                        const { balance = 0 } = balances.find((balance) => balance.assetId === assetId) ?? {};
+                        const { balance = 0 } =
+                            balances.find(
+                                (balance) =>
+                                    balance.assetId === assetId || (balance.assetId === null && assetId === 'WAVES'),
+                            ) ?? {};
                         return {
                             assetId,
                             type: assetKey,
