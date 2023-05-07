@@ -1,6 +1,8 @@
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { sleep } from '$shared/utils';
+
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
@@ -27,16 +29,19 @@ const Statistics: FC = () => {
 
     const onWithdraw = useEffectiveCallback(async (amount) => {
         await withdraw(amount);
+        await sleep(3000);
         refetch();
     });
 
     const onDeposit = useEffectiveCallback(async (payments) => {
         await deposit(payments);
+        await sleep(3000);
         refetch();
     });
 
     const onClaim = useEffectiveCallback(async () => {
         await claim();
+        await sleep(3000);
         refetch();
     });
 
