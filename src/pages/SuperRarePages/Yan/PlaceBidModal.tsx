@@ -36,7 +36,7 @@ const AssetIds = {
         decimals: 1e8,
     },
     'USDT (ERC20)': {
-        id: '34N9YcEETLWn93qYQ64EsP1x89tSruJU44RrEMSXXEPJ',
+        id: '9wc3LXNA4TEBsXyKtoLE9mrbDD7WMHXvXrCjZvabLAsi',
         decimals: 1e6,
     },
 };
