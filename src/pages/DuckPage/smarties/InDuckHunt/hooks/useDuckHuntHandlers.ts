@@ -12,6 +12,7 @@ import showError from '$/utils/showError';
 import duckHuntService from '$/services/api/duck-hunt';
 import useAuth from '$/hooks/useAuth';
 import { showSuccessMessage } from '$/services/utils';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import { useImageCacheReset } from '../../../hooks';
 
@@ -23,6 +24,7 @@ const useDuckHuntHandlers = (): { handleUnlock: () => void; handleRequestUnlock:
     const imageCacheReset = useImageCacheReset();
 
     const { data: { assetId, world } = {}, refetch } = useDuckDetails(nftId);
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const authType = useSelector(authTypeSelector);
 
@@ -44,6 +46,7 @@ const useDuckHuntHandlers = (): { handleUnlock: () => void; handleRequestUnlock:
                 assetId,
                 signature,
                 timestamp,
+                extraFee,
             );
 
             await waitForTransaction();

@@ -1091,7 +1091,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    unlockFromDuckHunt = async (authType: string, duckId: string, signature: string, timestamp: integer) => {
+    unlockFromDuckHunt = async (authType: string, duckId: string, signature: string, timestamp: integer, extraFee) => {
         const txOptions = {
             dApp: HUNT_ADDRESS,
             call: {
@@ -1115,7 +1115,12 @@ class AuthenticationService {
                     },
                 ],
             },
-            payment: [],
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
         };
 
         return this.doSign(authType, txOptions);
@@ -1918,7 +1923,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    buyArGlasses = async (authType) => {
+    buyArGlasses = async (authType, extraFee) => {
         const txOptions = {
             dApp: HUNT_ADDRESS,
             call: {
@@ -1930,13 +1935,17 @@ class AuthenticationService {
                     assetId: EGG_ASSET_ID,
                     amount: 1e7,
                 },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
             ]),
         };
 
         return this.doSign(authType, txOptions);
     };
 
-    lockDuckForHunt = async (authType, duckId: duckId) => {
+    lockDuckForHunt = async (authType, duckId: duckId, extraFee) => {
         const txOptions = {
             dApp: HUNT_ADDRESS,
             call: {
@@ -1947,6 +1956,10 @@ class AuthenticationService {
                 {
                     assetId: duckId,
                     amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
                 },
             ]),
         };
@@ -2053,7 +2066,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    buyGlassesAndLockDuckForHunt = async (authType, duckId: duckId, glassesPrice: integer) => {
+    buyGlassesAndLockDuckForHunt = async (authType, duckId: duckId, glassesPrice: integer, extraFee) => {
         const txOptions = {
             dApp: HUNT_ADDRESS,
             call: {
@@ -2068,6 +2081,10 @@ class AuthenticationService {
                 {
                     assetId: duckId,
                     amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
                 },
             ]),
         };

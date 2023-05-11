@@ -15,6 +15,7 @@ import showError from '$/utils/showError';
 import { ROUTES } from '$/constants';
 import { EDuckTabs } from '$/types/duck';
 import useDappStatic from '$/hooks/dapp/useDappStatic';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import { useImageCacheReset } from '../../hooks';
 
@@ -29,6 +30,7 @@ const useHuntHandlers = (): { handleSend: () => void; handleBuyAndSend: () => vo
     const { data: { assetId, name } = { assetId: '' } } = useDuckDetails(nftId);
 
     const authType = useSelector(authTypeSelector);
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const handleSend = useEffectiveCallback(async () => {
         try {
@@ -36,6 +38,7 @@ const useHuntHandlers = (): { handleSend: () => void; handleBuyAndSend: () => vo
                 authService.lockDuckForHunt,
                 authType,
                 assetId,
+                extraFee,
             );
 
             await waitForTransaction();
@@ -61,6 +64,7 @@ const useHuntHandlers = (): { handleSend: () => void; handleBuyAndSend: () => vo
                 authType,
                 assetId,
                 glassesPrice,
+                extraFee,
             );
 
             await waitForTransaction();
