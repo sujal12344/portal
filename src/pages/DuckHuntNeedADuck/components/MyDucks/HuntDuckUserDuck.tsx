@@ -16,6 +16,7 @@ import { authService } from '$/services/authentication';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useDappStatic from '$/hooks/dapp/useDappStatic';
 import useAuth from '$/hooks/useAuth';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import st from './MyDucks.module.scss';
 
@@ -35,6 +36,7 @@ const HuntDuckUserDuck = ({ duck }: Props): JSX.Element => {
     } = duck;
 
     const path = useMemo(() => generatePath(ROUTES.HUNT_DUCK, { nftId: assetId }), [assetId]);
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const clickHandler = useEffectiveCallback(async () => {
         if (glassesPrice == null) {
@@ -47,6 +49,7 @@ const HuntDuckUserDuck = ({ duck }: Props): JSX.Element => {
                 authType,
                 assetId,
                 glassesPrice,
+                extraFee,
             );
 
             await waitForTransaction();
