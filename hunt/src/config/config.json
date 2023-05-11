@@ -29,7 +29,8 @@
         "RENT_DAPP_ADDRESS": "3P8FgFUEvZCD1c6FkZM3zT5eYezocydyxDD",
         "CACHE_READER_URL": "http://cache.staging.wavesducks.com",
         "CACHE_WRITER_URL": "http://localhost:8006",
-        "AUCTION_DAPP_ADDRESS": "3P8gsxa1xt1xSjDP4HR728y7o9QQginK2eU"
+        "AUCTION_DAPP_ADDRESS": "3P8gsxa1xt1xSjDP4HR728y7o9QQginK2eU",
+        "HUNT_MULTIPLIERS_DAPP_ADDRESS": "3P72nw1iM5qsPzdwFQndAMKLX3rCnGyD2Qi"
     },
     "local-production": {
         "NODE_URL": "https://cluster.node.turtlenetwork.eu",
@@ -61,7 +62,8 @@
         "RENT_DAPP_ADDRESS": "3P8FgFUEvZCD1c6FkZM3zT5eYezocydyxDD",
         "CACHE_READER_URL": "http://cache.staging.wavesducks.com",
         "CACHE_WRITER_URL": "http://localhost:8006",
-        "AUCTION_DAPP_ADDRESS": "3PEBtiSVLrqyYxGd76vXKu8FFWWsD1c5uYG"
+        "AUCTION_DAPP_ADDRESS": "3PEBtiSVLrqyYxGd76vXKu8FFWWsD1c5uYG",
+        "HUNT_MULTIPLIERS_DAPP_ADDRESS": "3PKT5NZDqGVLuetk8J94Mqz5w9oCr8m3Z1h"
     },
     "production": {
         "NODE_URL": "https://cluster.node.turtlenetwork.eu",
@@ -88,6 +90,7 @@
         "RENT_DAPP_ADDRESS": "3P8FgFUEvZCD1c6FkZM3zT5eYezocydyxDD",
         "CACHE_READER_URL": "http://cache-reader:8005",
         "CACHE_WRITER_URL": "http://cache-writer:8006",
-        "AUCTION_DAPP_ADDRESS": "3PEBtiSVLrqyYxGd76vXKu8FFWWsD1c5uYG"
+        "AUCTION_DAPP_ADDRESS": "3PEBtiSVLrqyYxGd76vXKu8FFWWsD1c5uYG",
+        "HUNT_MULTIPLIERS_DAPP_ADDRESS": "3PKT5NZDqGVLuetk8J94Mqz5w9oCr8m3Z1h"
     }
 }

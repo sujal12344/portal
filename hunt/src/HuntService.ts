@@ -30,6 +30,7 @@ import ropeStorage from './contracts-storages/rope';
 import babyDucksStorage from './contracts-storages/baby-ducks';
 import huntStorage from './contracts-storages/hunt';
 import accountBoostersStorage from './contracts-storages/account-boosters';
+import multipliersContractDataStorage from './contracts-storages/multipliers';
 import gameParamsServices from './services/game-params';
 import ducksStorage from './local-storages/ducks';
 import rentalDucksStorage from './local-storages/rental-ducks';
@@ -109,6 +110,7 @@ export class HuntService {
         babyDucksStorage.parseUpdates(dataEntries);
         huntStorage.parseUpdates(dataEntries);
         accountBoostersStorage.parseUpdates(dataEntries);
+        multipliersContractDataStorage.parseUpdates(dataEntries);
         rentalDucksStorage.parseUpdates(dataEntries);
 
         for (const { address } of dataEntries) {
@@ -181,8 +183,6 @@ export class HuntService {
                     const validityLengthMs = Math.round(
                         25 * Math.pow(duck.huntPower, 0.75 * randomCoefficient) * 60 * 1000,
                     );
-                    let pathPercentage = (Date.now() - blockchainEntropyHeader.timestamp) / 40_000;
-                    if (pathPercentage > 100) pathPercentage = 100;
 
                     if (!duck.nextLocation || !duck.currentLocation) {
                         return;

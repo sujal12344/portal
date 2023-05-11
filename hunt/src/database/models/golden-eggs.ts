@@ -14,12 +14,20 @@ export const rewardSchema = new Schema<TReward>({
         type: Number,
         required: true,
     },
+    multiplier: {
+        type: Number,
+        index: true,
+        required: true,
+        default: 1,
+    },
     receiverAddress: {
         type: String,
+        index: true,
         required: true,
     },
     receiverDeviceId: {
         type: String,
+        index: true,
     },
     paid: {
         type: Boolean,
@@ -69,5 +77,7 @@ goldenEggSchema.index({ 'reward.receiverAddress': 1, 'reward.paid': 1, 'blockedA
 goldenEggSchema.index({ 'virtualLocations.4': 1, 'validTill': 1 }, { sparse: true });
 
 const goldenEggModel = model<IGoldenEgg>('GoldenEggs', goldenEggSchema);
+
+goldenEggModel.updateMany({ 'reward.multiplier': null }, { $set: { 'reward.multiplier': 1 } });
 
 export default goldenEggModel;

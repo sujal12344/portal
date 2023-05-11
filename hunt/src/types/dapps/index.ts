@@ -26,3 +26,4 @@ export type {
 } from './hunt';
 export type { AdditionalCapacityEntry, AdditionalCapacity, AdditionalCapacityDebugData } from './duck-capacity';
 export type { AdditionalFeedLimit, AccountBoostersEntry, LastUnstakeHeight, ArtefactOwner } from './account-boosters';
+export type { MultiplierTs, MultipliersEntry } from './multipliers';

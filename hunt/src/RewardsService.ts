@@ -19,6 +19,7 @@ import gameParamsServices from './services/game-params';
 import goldenEggsServices from './services/golden-eggs';
 import { AuthorizationException, RequestException } from './structures/exceptions';
 import ropeStorage from './contracts-storages/rope';
+import multipliersContractDataStorage from './contracts-storages/multipliers';
 import ducksStorage from './local-storages/ducks';
 
 const MARKETING_EGG_ID_PREFIX =
@@ -300,6 +301,7 @@ export class RewardsService {
                 return {
                     type: RewardTypesEnum.DUCK,
                     amount: 1,
+                    multiplier: 1,
                     receiverAddress: openEggRequest.address,
                     receiverDeviceId: openEggRequest.deviceId,
                     meta: {
@@ -332,6 +334,7 @@ export class RewardsService {
                 minReward: appConfigService.getFreeEggMinReward(),
                 maxReward: appConfigService.getFreeEggMaxReward(),
             }),
+            multiplier: multipliersContractDataStorage.getActiveMultiplier(openEggRequest.address),
             receiverAddress: openEggRequest.address,
             receiverDeviceId: openEggRequest.deviceId,
             paid: false,
@@ -390,6 +393,7 @@ export class RewardsService {
             return {
                 type,
                 amount: 1,
+                multiplier: 1,
                 receiverAddress,
                 receiverDeviceId: openEggRequest.deviceId,
                 paid: false,
@@ -407,6 +411,7 @@ export class RewardsService {
                 maxReward: appConfigService.getEggMaxReward(),
                 minReward: appConfigService.getEggMinReward(),
             }),
+            multiplier: isStolen ? multipliersContractDataStorage.getActiveMultiplier(receiverAddress) : 1,
             receiverAddress: isStolen ? receiverAddress : duck.owner,
             receiverDeviceId: isStolen ? openEggRequest.deviceId : undefined,
             paid: false,

@@ -38,7 +38,10 @@ class StatsService {
         const userRewards = await goldenEggRepository.getUnpaidRewardsForUser(address, deviceId);
 
         return userRewards.reduce((acc, { opened, reward }) => {
-            return acc + (opened && reward && reward.type === RewardTypesEnum.SPICE ? reward.amount : 0);
+            return (
+                acc +
+                (opened && reward && reward.type === RewardTypesEnum.SPICE ? reward.amount * reward.multiplier : 0)
+            );
         }, 0);
     }
 

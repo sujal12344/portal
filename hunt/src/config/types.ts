@@ -117,6 +117,7 @@ export enum RewardTypesEnum {
 export type TReward = {
     type: RewardTypesEnum;
     amount: number;
+    multiplier: number;
     meta?: Object;
     receiverAddress: string;
     receiverDeviceId?: string;

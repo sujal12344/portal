@@ -252,7 +252,9 @@ const goldenEggRepository = {
                             $sum: 1,
                         },
                         reward: {
-                            $sum: '$reward.amount',
+                            $sum: {
+                                $multiply: ['$reward.amount', '$reward.multiplier'],
+                            },
                         },
                     },
                 },
@@ -334,7 +336,9 @@ const goldenEggRepository = {
                             $sum: 1,
                         },
                         reward: {
-                            $sum: '$reward.amount',
+                            $sum: {
+                                $multiply: ['$reward.amount', '$reward.multiplier'],
+                            },
                         },
                     },
                 },
@@ -431,7 +435,9 @@ const goldenEggRepository = {
                             $sum: 1,
                         },
                         reward: {
-                            $sum: '$reward.amount',
+                            $sum: {
+                                $multiply: ['$reward.amount', '$reward.multiplier'],
+                            },
                         },
                     },
                 },
@@ -526,7 +532,9 @@ const goldenEggRepository = {
                             $sum: 1,
                         },
                         reward: {
-                            $sum: '$reward.amount',
+                            $sum: {
+                                $multiply: ['$reward.amount', '$reward.multiplier'],
+                            },
                         },
                     },
                 },
@@ -572,11 +580,15 @@ const goldenEggRepository = {
                         },
                         notPaidEggsReward: {
                             $sum: {
-                                $cond: [{ $eq: ['$reward.paid', true] }, 0, '$reward.amount'],
+                                $cond: [
+                                    { $eq: ['$reward.paid', true] },
+                                    0,
+                                    { $multiply: ['$reward.amount', '$reward.multiplier'] },
+                                ],
                             },
                         },
                         reward: {
-                            $sum: '$reward.amount',
+                            $sum: { $multiply: ['$reward.amount', '$reward.multiplier'] },
                         },
                     },
                 } as any,
@@ -811,7 +823,9 @@ const goldenEggRepository = {
                             $sum: 1,
                         },
                         reward: {
-                            $sum: '$reward.amount',
+                            $sum: {
+                                $multiply: ['$reward.amount', '$reward.multiplier'],
+                            },
                         },
                     },
                 },

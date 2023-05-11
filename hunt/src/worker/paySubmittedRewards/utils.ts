@@ -1,5 +1,5 @@
 import huntEggRewardsRepository from '../../repository/hunt-egg-rewards';
-import { IGoldenEgg } from '../../config/types';
+import { IGoldenEgg, RewardTypesEnum } from '../../config/types';
 import loggerService, { SentryLoggingTags } from '../../LoggerService';
 import { log } from '../../utils';
 
@@ -18,11 +18,14 @@ export const adaptData = (data) => {
     const eggIds = [];
     let totalAmount = 0;
 
-    const payments = data.map(([address, eggs]) => {
+    const payments = data.map(([address, eggs]: [string, Array<IGoldenEgg & { _id: string }>]) => {
         const amount = eggs.reduce((acc, egg) => {
+            if (egg.reward.type !== RewardTypesEnum.SPICE) {
+                return acc;
+            }
             eggIds.push(egg._id);
-            totalAmount += egg.reward.amount;
-            return acc + egg.reward.amount;
+            totalAmount += egg.reward.amount * egg.reward.multiplier;
+            return acc + egg.reward.amount * egg.reward.multiplier;
         }, 0);
         return {
             address,

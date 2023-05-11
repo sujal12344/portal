@@ -1,11 +1,12 @@
 import {
-    ICheat,
     CheatReasonsEnum,
-    IDateParams,
-    IGetOpenedEggsProps,
-    IDeletedEgg,
-    IGoldenEgg,
     EHuntEggRewardStatus,
+    RewardTypesEnum,
+    ICheat,
+    IDateParams,
+    IDeletedEgg,
+    IGetOpenedEggsProps,
+    IGoldenEgg,
 } from './config/types';
 import cheatsRepository from './repository/cheats';
 import goldenEggRepository from './repository/golden-eggs';
@@ -212,8 +213,11 @@ class AdminService {
 
         const payments = Object.entries(groupedByUserAddress).map(([address, eggs]) => {
             const amount = eggs.reduce((acc, egg) => {
+                if (egg.reward.type !== RewardTypesEnum.SPICE) {
+                    return acc;
+                }
                 eggIds.push((egg as any)._id);
-                return acc + (egg.reward?.amount ?? 0);
+                return acc + (egg.reward?.amount ?? 0) * (egg.reward?.multiplier ?? 1);
             }, 0);
 
             return {

@@ -293,7 +293,12 @@ server.post('/api/v1/open', playAbilityMiddleware, jsonBodyParser<TOpenEggReques
 
     try {
         const result = await rewardsService.openEgg(body, version);
-        resolve(jsonResponse('200 OK', result));
+        resolve(
+            jsonResponse('200 OK', {
+                ...result,
+                amount: result.amount * result.multiplier,
+            }),
+        );
     } catch (e: any) {
         log('[ERROR][OPEN EGG]', e);
         sentryLoggerService.captureException(e, {

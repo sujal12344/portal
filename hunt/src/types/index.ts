@@ -52,5 +52,8 @@ export type {
     AccountBoostersEntry,
     LastUnstakeHeight,
     ArtefactOwner,
+    MultiplierTs,
+    MultipliersEntry,
 } from './dapps';
 export type { MarketplaceDuck, CachedMarketplace, CachedMarketplaceDuck, CachedMarketplaceItem } from './marketplace';
+export type { RewardMultiplier, RewardMultiplierDuration } from './rewards';

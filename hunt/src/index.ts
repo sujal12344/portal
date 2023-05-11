@@ -10,6 +10,7 @@ import ropeStorage from './contracts-storages/rope';
 import babyDucksStorage from './contracts-storages/baby-ducks';
 import huntStorage from './contracts-storages/hunt';
 import accountBoostersStorage from './contracts-storages/account-boosters';
+import multipliersContractDataStorage from './contracts-storages/multipliers';
 import appConfig from './AppConfigService';
 import startServer from './server';
 import { isReadonly, log } from './utils';
@@ -42,6 +43,7 @@ mongoService
             babyDucksStorage.init(accountsApi),
             huntStorage.init(accountsApi),
             accountBoostersStorage.init(accountsApi),
+            multipliersContractDataStorage.init(accountsApi),
         ]);
     })
     .then(() => {
