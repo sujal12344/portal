@@ -9,6 +9,7 @@ import swal from '@sweetalert/with-react';
 
 import { DuckColorNames, DUCK_COLORS } from '$shared/constants';
 
+import oracleService from '$/services/api/oracle';
 import getUrl from '$/utils/getUrl';
 import { getPerchUrl } from '$/utils/cards';
 import * as actions from '$/store/actions/actions';
@@ -126,10 +127,12 @@ class RebirthPage extends Component {
 
     finishRebirth = async () => {
         try {
+            const extraFee = await oracleService.getStatic('extraFee');
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.finishRebirth,
                 this.props.auth.type,
                 this.state.rebirth.initTx,
+                extraFee,
             );
             OpenSwalWrapper(SwalType.ClaimLoader);
             this.setState({

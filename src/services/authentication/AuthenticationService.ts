@@ -998,7 +998,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    finishRebirth = async (authType, initTxId) => {
+    finishRebirth = async (authType, initTxId, feeAmount) => {
         const txOptions = {
             dApp: REBIRTH_DAPP_ADDRESS,
             // fee: await this.getTotalFee(500000),
@@ -1011,7 +1011,12 @@ class AuthenticationService {
                     },
                 ],
             },
-            payment: [],
+            payment: [
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: feeAmount,
+                },
+            ],
         };
 
         return this.doSign(authType, txOptions);
