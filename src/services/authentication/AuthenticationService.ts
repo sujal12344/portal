@@ -979,7 +979,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    initRebirth = async (authType, assetId, feeAmount: integer) => {
+    initRebirth = async (authType, assetId, rebirthPrice: integer, feeAmount) => {
         const txOptions = {
             dApp: REBIRTH_DAPP_ADDRESS,
             // fee: await this.getTotalFee(500000),
@@ -998,8 +998,12 @@ class AuthenticationService {
                     amount: 1,
                 },
                 {
-                    assetId: EGG_ASSET_ID,
+                    assetId: WAVES_ASSET_ID,
                     amount: feeAmount,
+                },
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: rebirthPrice,
                 },
             ]),
         };
@@ -1022,7 +1026,7 @@ class AuthenticationService {
             },
             payment: [
                 {
-                    assetId: EGG_ASSET_ID,
+                    assetId: WAVES_ASSET_ID,
                     amount: feeAmount,
                 },
             ],

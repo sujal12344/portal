@@ -15,6 +15,7 @@ import { ROUTES } from '$/constants';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import Button from '$/components/common/Button';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import Header from '../../components/Header';
 import LockedIfBusy from '../../components/LockedIfBusy';
@@ -32,6 +33,7 @@ const TabRebirth: FC = () => {
     const rebirthPrice = useMemo(() => toEggs(rebirthPriceInt), [rebirthPriceInt]);
 
     const { data: { assetId } = {} } = useDuckDetails(nftId);
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const handleReborn = useEffectiveCallback(async () => {
         if (!assetId) {
@@ -71,6 +73,7 @@ const TabRebirth: FC = () => {
             authType,
             assetId,
             rebirthPriceInt,
+            extraFee,
         );
 
         await waitForTransaction();
