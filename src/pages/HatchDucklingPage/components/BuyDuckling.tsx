@@ -24,6 +24,7 @@ const BuyDuckling = (): JSX.Element => {
     const { data: ducklingInitialPrice } = useOracleStaticValue('ducklingPrice');
     const { discountedPrice: ducklingPrice } = useDiscountedPrice(ducklingInitialPrice);
     const history = useHistory();
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const buyDuckling = useEffectiveCallback(async () => {
         if (ducklingPrice == null) {
@@ -36,6 +37,7 @@ const BuyDuckling = (): JSX.Element => {
                 authService.buyDuckling,
                 authType,
                 ducklingPrice,
+                extraFee,
             );
             await waitForTransaction();
             showSuccessMessage(t, 'ducklings.hatch_success');

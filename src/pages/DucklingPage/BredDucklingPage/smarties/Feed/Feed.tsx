@@ -18,6 +18,7 @@ import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import bredDucklingService from '$/services/api/bred-duckling';
 import { useSpiceBalance } from '$/hooks/balances';
 import { fixFloat, omitZeros } from '$/utils/formatNumber';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import { isFeedingAtom } from '../../../state';
 import Feeding from '../../../components/Feeding';
@@ -29,6 +30,7 @@ const Feed = (): JSX.Element => {
     const { data: duckling } = useBabyDuckDetails(nftId);
     const { data: balance } = useSpiceBalance();
     const setFeeding = useSetRecoilState(isFeedingAtom);
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const { assetId: ducklingId = '', growth = 0, feedNeeded = 0, blacklisted = false } = duckling ?? {};
 
@@ -48,6 +50,7 @@ const Feed = (): JSX.Element => {
                 authType,
                 ducklingId,
                 unitAmount(spiceValue, 'SPICE'),
+                extraFee,
             );
             await waitForTransaction();
             await invalidateQueryCache();

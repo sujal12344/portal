@@ -18,6 +18,7 @@ import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import genesisDucklingService from '$/services/api/genesis-duckling';
 import Button from '$/components/common/Button';
 import Spinner from '$/components/common/Spinner';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import classes from './TurnIntoDuck.module.css';
 
@@ -35,7 +36,7 @@ const TurnIntoDuck = (): JSX.Element => {
         dappStaticQueryKey(genesisDucklingService, 'globalIssuedTimestamp'),
     );
     const history = useHistory();
-
+    const { data: extraFee } = useOracleStaticValue('extraFee');
     const { assetId: ducklingId = '', blacklisted } = duckling ?? {};
 
     const turnIntoDuck = useEffectiveCallback(async () => {
@@ -48,6 +49,7 @@ const TurnIntoDuck = (): JSX.Element => {
                 authService.turnIntoDuck,
                 authType,
                 ducklingId,
+                extraFee,
             );
             await waitForTransaction();
             await invalidateQueryCache();

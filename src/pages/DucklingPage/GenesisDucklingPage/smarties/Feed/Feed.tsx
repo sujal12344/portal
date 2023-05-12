@@ -22,6 +22,7 @@ import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import genesisDucklingService from '$/services/api/genesis-duckling';
 import { useSpiceBalance } from '$/hooks/balances';
 import { fixFloat, omitZeros } from '$/utils/formatNumber';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import { isFeedingAtom } from '../../../state';
 import Feeding from '../../../components/Feeding';
@@ -37,6 +38,7 @@ const Feed = (): JSX.Element => {
 
     const { assetId: ducklingId = '', growth = 0, feedNeeded = 0, blacklisted = false } = duckling ?? {};
     const { maxToFeed = int(0) } = serverSignature ?? {};
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const invalidateQueryCache = useInvalidateQueryCache(
         babyDuckQueryKey(ducklingId),
@@ -62,6 +64,7 @@ const Feed = (): JSX.Element => {
                     userNonce,
                     feedAmount: unitAmount(spiceValue, 'SPICE'),
                 },
+                extraFee,
             );
             await waitForTransaction();
             await invalidateQueryCache();

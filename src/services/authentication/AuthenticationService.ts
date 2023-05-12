@@ -1332,6 +1332,7 @@ class AuthenticationService {
             userNonce: integer;
             feedAmount: integer;
         },
+        extraFee,
     ) => {
         const { ducklingId, signature, maxToFeed, userNonce, feedAmount } = data;
 
@@ -1363,13 +1364,17 @@ class AuthenticationService {
                     assetId: SPICE_ASSET_ID,
                     amount: feedAmount,
                 },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
             ]),
         };
 
         return this.doSign(authType, txOptions);
     };
 
-    feedBredDuckling = async (authType, ducklingId: ducklingId, feedAmount: integer) => {
+    feedBredDuckling = async (authType, ducklingId: ducklingId, feedAmount: integer, extraFee) => {
         const txOptions = {
             dApp: BREEDING_BABY_DUCKS_DAPP_ADDRESS,
             call: {
@@ -1386,13 +1391,17 @@ class AuthenticationService {
                     assetId: SPICE_ASSET_ID,
                     amount: feedAmount,
                 },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
             ]),
         };
 
         return this.doSign(authType, txOptions);
     };
 
-    buyDuckling = async (authType, ducklingPrice: integer) => {
+    buyDuckling = async (authType, ducklingPrice: integer, extraFee) => {
         const txOptions = {
             dApp: BABY_DUCKS_DAPP_ADDRESS,
             call: {
@@ -1405,6 +1414,10 @@ class AuthenticationService {
                 ],
             },
             payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
                 {
                     assetId: EGG_ASSET_ID,
                     amount: ducklingPrice,
@@ -1531,7 +1544,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    turnIntoDuck = async (authType, ducklingId) => {
+    turnIntoDuck = async (authType, ducklingId, extraFee) => {
         const txOptions = {
             dApp: BABY_DUCKS_DAPP_ADDRESS,
             call: {
@@ -1542,6 +1555,10 @@ class AuthenticationService {
                 {
                     assetId: ducklingId,
                     amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
                 },
             ]),
         };
