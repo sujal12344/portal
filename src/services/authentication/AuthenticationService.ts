@@ -228,7 +228,7 @@ class AuthenticationService {
         return this.signer[authType].signMessage(message);
     };
 
-    finishHatching = async (authType, hatchingTxId) => {
+    finishHatching = async (authType, hatchingTxId, extraFee) => {
         const txOptions = {
             dApp: INCUBATOR_DAPP_ADDRESS,
             // fee: await this.getTotalFee(500000),
@@ -241,7 +241,12 @@ class AuthenticationService {
                     },
                 ],
             },
-            payment: [],
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
         };
 
         return this.doSign(authType, txOptions);
@@ -681,7 +686,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    breedDucks = async (authType, firstDuckId: duckId, secondDuckId: duckId, breedPrice: integer) => {
+    breedDucks = async (authType, firstDuckId: duckId, secondDuckId: duckId, breedPrice: integer, extraFee) => {
         const txOptions = {
             dApp: BREEDER_DAPP_ADDRESS,
             call: {
@@ -701,6 +706,10 @@ class AuthenticationService {
                 {
                     assetId: secondDuckId,
                     amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
                 },
                 {
                     assetId: EGG_ASSET_ID,

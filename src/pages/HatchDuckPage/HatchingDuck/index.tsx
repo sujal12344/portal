@@ -13,6 +13,7 @@ import { SwalType } from '$/components/common/SwalWrapper/interface';
 import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { Duck, HatchedCard, HatchingCard } from '$/components/Cards';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import st from './HatchingDuck.module.scss';
 
@@ -32,7 +33,7 @@ const HatchingDuck: FC<Props> = ({ duck, updatePageData, lastBlock }) => {
     const { t } = useTranslation();
     const authType = useSelector(authTypeSelector);
     const intervalPointer = useRef<number>();
-
+    const { data: extraFee } = useOracleStaticValue('extraFee');
     const [state, setState] = useState<State>({
         duckClaimedSwalOptions: null,
         progressElement: null,
@@ -47,6 +48,7 @@ const HatchingDuck: FC<Props> = ({ duck, updatePageData, lastBlock }) => {
                 authService.finishHatching,
                 authType,
                 txId,
+                extraFee,
             );
             OpenSwalWrapper(SwalType.ClaimLoader);
             await waitForTransaction();

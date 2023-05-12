@@ -15,6 +15,7 @@ import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import babyDuckService from '$/services/api/baby-duck';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import { useSelectedDucks } from '../../hooks';
 import { bornDucklingAtom } from '../../states';
@@ -25,6 +26,7 @@ const BreedButton = (): JSX.Element => {
     const setBornDuckling = useSetRecoilState(bornDucklingAtom);
     const { authType, userAddress } = useAuth();
     const breedingPrice = useBreedingPrice();
+    const { data: extraFee } = useOracleStaticValue('extraFee');
     const invalidateQueryCache = useInvalidateQueryCache(
         ducksForBreedingQueryKey(userAddress),
         userEGGBalanceQueryKey(userAddress),
@@ -46,6 +48,7 @@ const BreedButton = (): JSX.Element => {
                 firstDuck.assetId,
                 secondDuck.assetId,
                 breedingPrice,
+                extraFee,
             );
 
             const { fetchDetails } = await waitForTransaction();
