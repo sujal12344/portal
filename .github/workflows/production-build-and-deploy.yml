@@ -18,7 +18,7 @@ jobs:
       - name: Fetch tags
         shell: bash
         run: |
-          git fetch --prune-tags --unshallow --tags;
+          git fetch --prune-tags --unshallow --tags --force;
           git reset --hard origin/${{ github.ref_name }};
 
       - name: Check if web files have changes
