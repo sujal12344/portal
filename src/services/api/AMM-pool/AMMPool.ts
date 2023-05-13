@@ -16,7 +16,7 @@ class FrontendAMMPoolService extends CommonAMMPoolService {
 
     protected API_URL = API_URL;
 
-    calculateRate = async ({
+    calculateRateAfterTrade = async ({
         asset1,
         asset2,
         amountToSwap,

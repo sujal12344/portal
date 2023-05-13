@@ -93,7 +93,7 @@ abstract class CommonAMMPoolService {
             value: 0,
         };
 
-        return fromAssetBalance / toAssetBalance;
+        return toAssetBalance / fromAssetBalance;
     };
 }
 

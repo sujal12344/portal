@@ -19,12 +19,13 @@ import { TradeData } from '../../types';
 import useBuyWithCrypto from '../../hooks';
 import Footer from './Footer';
 import { useTradeOptions } from '../../hooks/useTradeOptions';
+import getExchangeRate from '../../utils';
 
 export type Props = { isOpen: boolean; setIsOpen: (boolean) => void };
 
 const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
     const closeModal = useEffectiveCallback(() => setIsOpen(false));
-    const [realRate, setRealRate] = useState(0);
+    const [rateAfterTrade, setRateAfterTrade] = useState(0);
 
     useOnEscapePress(isOpen ? closeModal : noop);
 
@@ -41,6 +42,16 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
         [tradeData.cryptoTo, options],
     );
 
+    const calculateRateAfterTrade = useEffectiveCallback((data) => {
+        AMMPoolService.calculateRateAfterTrade({
+            asset1: getAssetID(data.cryptoFrom),
+            asset2: getAssetID(data.cryptoTo),
+            amountToSwap: data.fromCount * DECIMALS[data.cryptoFrom],
+        }).then((toCount) => {
+            setRateAfterTrade(toCount / (data.fromCount * DECIMALS[data.cryptoFrom]));
+        });
+    });
+
     const handleExchangeSelected = useEffectiveCallback((data: TradeData, field) => {
         if (data.fromCount < 0) {
             setTradeData({
@@ -50,18 +61,16 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
             });
             return;
         }
-        AMMPoolService.calculateRate({
-            asset1: getAssetID(data.cryptoFrom),
-            asset2: getAssetID(data.cryptoTo),
-            amountToSwap: data.fromCount * DECIMALS[data.cryptoFrom],
-        }).then((toCount) => {
+
+        AMMPoolService.getAssetToAssetPrice(getAssetID(data.cryptoFrom), getAssetID(data.cryptoTo)).then((realRate) => {
             setTradeData({
                 ...data,
                 cryptoFrom: data.cryptoFrom,
-                toCount: toCount / DECIMALS[data.cryptoTo],
+                toCount: realRate * data.fromCount,
                 [field]: data[field],
             });
         });
+        calculateRateAfterTrade(data);
     });
 
     const handleExchangeFromSelected = useEffectiveCallback((data: TradeData) => {
@@ -75,19 +84,13 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
     const { trade } = useTrade();
 
     useEffect(() => {
-        AMMPoolService.calculateRate({
-            asset1: getAssetID(tradeData.cryptoFrom),
-            asset2: getAssetID(tradeData.cryptoTo),
-            amountToSwap: tradeData.fromCount * DECIMALS[tradeData.cryptoFrom],
-        }).then((toCount) => {
-            setTradeData({
-                ...tradeData,
-                toCount: toCount / DECIMALS[tradeData.cryptoTo],
-            });
-        });
+        calculateRateAfterTrade(tradeData);
         AMMPoolService.getAssetToAssetPrice(getAssetID(tradeData.cryptoFrom), getAssetID(tradeData.cryptoTo)).then(
             (realRate) => {
-                setRealRate(realRate);
+                setTradeData({
+                    ...tradeData,
+                    toCount: realRate * tradeData.fromCount,
+                });
             },
         );
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -105,7 +108,8 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
     });
 
     const disabled = tradeData.cryptoFrom === tradeData.cryptoTo || tradeData.fromCount <= 0;
-    const priceImpact = ((realRate * tradeData.fromCount - tradeData.toCount) / (realRate * tradeData.fromCount)) * 100;
+    const exchangeRate = getExchangeRate(tradeData);
+    const priceImpact = !Number.isNaN(rateAfterTrade) ? ((exchangeRate - rateAfterTrade) / rateAfterTrade) * 100 : 0;
 
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
