@@ -334,7 +334,7 @@ jobs:
           context: ./hunt
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/waves-ducks-core/staging-ducks-image-service:latest
+          tags: ghcr.io/waves-ducks-core/staging-waves-hunt:latest
       - name: Bump version and push currnet tag
         uses: mathieudutour/github-tag-action@v6.1
         with:
