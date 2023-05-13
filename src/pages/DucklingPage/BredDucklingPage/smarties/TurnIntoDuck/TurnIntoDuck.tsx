@@ -18,6 +18,7 @@ import transactionService from '$/services/api/transaction';
 import bredDucklingService from '$/services/api/bred-duckling';
 import Button from '$/components/common/Button';
 import Spinner from '$/components/common/Spinner';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import classes from './TurnIntoDuck.module.css';
 
@@ -37,7 +38,7 @@ const TurnIntoDuck = (): JSX.Element | null => {
     );
 
     const { assetId: ducklingId = '', blacklisted } = duckling ?? {};
-
+    const { data: extraFee } = useOracleStaticValue('extraFee');
     const turnDucklingIntoDuck = useEffectiveCallback(async () => {
         const txId = activeBreedingList?.getByValue(ducklingId);
         if (txId == null || blacklisted || !timerIsFinished) {
@@ -51,6 +52,7 @@ const TurnIntoDuck = (): JSX.Element | null => {
                 authType,
                 txId,
                 ducklingId,
+                extraFee,
             );
             await waitForTransaction();
             await invalidateQueryCache();

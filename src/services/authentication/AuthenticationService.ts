@@ -740,7 +740,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    finishDucklingBreeding = async (authType, breedingTxId: txId, ducklingId: ducklingId) => {
+    finishDucklingBreeding = async (authType, breedingTxId: txId, ducklingId: ducklingId, extraFee) => {
         const txOptions = {
             dApp: BREEDER_DAPP_ADDRESS,
             call: {
@@ -756,6 +756,10 @@ class AuthenticationService {
                 {
                     assetId: ducklingId,
                     amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
                 },
             ]),
         };
