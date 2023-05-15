@@ -1893,7 +1893,27 @@
             "art_roboduck": { "title": "Robo Duck", "description": "" },
             "art_turtle": { "title": "Turtle", "description": "" },
             "art_cupid": { "title": "Cupid", "description": "Beware of his mighty power" },
-            "art_peacocktail": { "title": "Peacocktail", "description": "Beautiful tail with enigmatic secret" }
+            "art_peacocktail": { "title": "Peacocktail", "description": "Beautiful tail with enigmatic secret" },
+            "art_fire_armour": {
+                "title": "Fire Suite Armour",
+                "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
+            },
+            "art_fire_helmet": {
+                "title": "Fire Suite Helmet",
+                "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
+            },
+            "art_fire_shield": {
+                "title": "Fire Suite Shield",
+                "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
+            },
+            "art_fire_sword": {
+                "title": "Fire Suite Sword",
+                "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
+            },
+            "art_fire_tail": {
+                "title": "Fire Suite Tail",
+                "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
+            }
         }
     },
     "vmodals": {

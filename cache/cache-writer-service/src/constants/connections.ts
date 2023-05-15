@@ -14,6 +14,7 @@ export const CONNECTION_BY_TYPE = {
     'ART-PILGRIMHAT': 'HEAD',
 
     'ART-PUMPKIN': 'HELMET',
+    'ART-FIRE_HELMET': 'HELMET',
 
     'ART-FAWKESMASK': 'MASK',
 
@@ -23,6 +24,7 @@ export const CONNECTION_BY_TYPE = {
     'ART-ORB': 'LEFT_WING',
     'ART-TOMMYGUN': 'LEFT_WING',
     'ART-UMBRELLA': 'LEFT_WING',
+    'ART-FIRE_SHIELD': 'LEFT_WING',
 
     'ART-KATANA': 'RIGHT_WING',
     'ART-SCEPTER': 'RIGHT_WING',
@@ -32,6 +34,7 @@ export const CONNECTION_BY_TYPE = {
     'ART-SABER-YEL': 'RIGHT_WING',
     'ART-SABER-RED': 'RIGHT_WING',
     'ART-SABER-GRN': 'RIGHT_WING',
+    'ART-FIRE_SWORD': 'RIGHT_WING',
 
     'ART-XSWEATER': 'TOP',
     'ART-BLUESHIRT': 'TOP',
@@ -78,6 +81,7 @@ export const CONNECTION_BY_TYPE = {
     'ART-JERSEY_COSTA': 'TOP',
     'ART-JERSEY_ASTRL': 'TOP',
     'ART-JERSEY_TUNIS': 'TOP',
+    'ART-FIRE_ARMOUR': 'TOP',
 
     'ART-HOUSE': 'HOUSE',
     'ART-BIGHOUSE': 'HOUSE',
@@ -93,4 +97,5 @@ export const CONNECTION_BY_TYPE = {
     'ART-CUPID': 'PET',
 
     'ART-PEACOCKTAIL': 'TAIL',
+    'ART-FIRE_TAIL': 'TAIL',
 };
