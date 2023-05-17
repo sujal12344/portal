@@ -63,7 +63,12 @@ const ducksRepository = {
         await DuckPropsModel.updateOne({ assetId }, { $addToSet: { achievements } }).exec();
     },
 
-    upsertDuckConnection: async (connection: { duckId: string; assetId: string; type: string }): Promise<void> => {
+    upsertDuckConnection: async (connection: {
+        duckId: string;
+        assetId: string;
+        type: string;
+        connectedAt: Date;
+    }): Promise<void> => {
         await DuckConnectionModel.updateOne(
             { duckId: connection.duckId, assetId: connection.assetId },
             { $set: connection },

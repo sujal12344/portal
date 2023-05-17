@@ -29,9 +29,8 @@ class StatsService {
             return freeLimit;
         }
 
-        return userDucks
-            .map(gameParamsServices.getDuckTotalCapacity)
-            .reduce((total, capacity) => total + capacity, freeLimit + userHatchingValue);
+        const ducksWithTotalCapacity = await Promise.all(userDucks.map(gameParamsServices.getDuckTotalCapacity));
+        return ducksWithTotalCapacity.reduce((total, capacity) => total + capacity, freeLimit + userHatchingValue);
     }
 
     async getUserTotalEarnedSpice(address: string, deviceId?: string) {

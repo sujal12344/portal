@@ -1,5 +1,6 @@
 import appConfigService from '../AppConfigService';
 import duckCapacityStorage from '../contracts-storages/duck-capacity';
+import wearableContractDataStorage from '../contracts-storages/wearable';
 import { getTimeDiffInHours } from '../utils';
 
 type DuckLike = {
@@ -43,11 +44,14 @@ class GameParamsServices {
         return additionalCapacity * k;
     }
 
-    getDuckTotalCapacity = (duck: DuckLike): number => {
+    getDuckTotalCapacity = async (duck: DuckLike): Promise<number> => {
         const initialTotalCapacity = this.getDuckInitialTotalCapacity(duck);
         const additionalCapacity = duckCapacityStorage.getAdditionalCapacityByDuck(duck.assetId);
+        const capacityFromFireSuit = await wearableContractDataStorage.getDuckAdditionalCapacityFromFireSuit(
+            duck.assetId,
+        );
 
-        return additionalCapacity + initialTotalCapacity;
+        return additionalCapacity + initialTotalCapacity + capacityFromFireSuit;
     };
 
     getDuckInitialTotalCapacity = (duck: DuckLike): number => {

@@ -15,12 +15,14 @@ export interface DuckConnection {
         | 'RIGHT_WING'
         | 'PET'
         | 'TAIL';
+    connectedAt: Date;
 }
 
 const duckConnectionSchema = new Schema<DuckConnection>({
     duckId: { type: Schema.Types.String, index: true },
     assetId: { type: Schema.Types.String, index: true },
     type: { type: Schema.Types.String, index: true },
+    connectedAt: { type: Schema.Types.Date },
 });
 duckConnectionSchema.index({ duckId: 1, assetId: 1 }, { unique: true });
 

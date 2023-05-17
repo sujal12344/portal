@@ -4,7 +4,7 @@ import type { UserDucksFilters } from '../../types';
 import { joinSingle, joinSingleWith, joinWith, rebase } from '../../utils/aggregate-helpers';
 
 export const projectConnection = (): [PipelineStage.Project] => [
-    { $project: { _id: 0, assetId: 1, duckId: 1, type: 1, item: 1 } },
+    { $project: { _id: 0, assetId: 1, duckId: 1, type: 1, item: 1, connectedAt: 1 } },
 ];
 
 export const countDucksWithSameProp = ({

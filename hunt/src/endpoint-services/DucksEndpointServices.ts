@@ -40,7 +40,7 @@ class DucksEndpointServices {
         return {
             dailyLimit: gameParamsServices.getDuckDailyLimit(duck),
             initialTotalCapacity: gameParamsServices.getDuckInitialTotalCapacity(duck),
-            totalCapacity: gameParamsServices.getDuckTotalCapacity(duck),
+            totalCapacity: await gameParamsServices.getDuckTotalCapacity(duck),
             laidEggs,
             laidEggLast24h,
             maxRadius: getMaxRadius(duck.huntPower, duck.name),

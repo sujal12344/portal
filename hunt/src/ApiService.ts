@@ -29,6 +29,20 @@ export class ApiService {
         return isRunning;
     });
 
+    async getDuckConnections(address: string) {
+        if (!(await this.isBackendRunning())) {
+            return [];
+        }
+        try {
+            const { data } = await axios.get(`${BACKEND_URL}/api/v2/ducks/${address}/connections`, {});
+
+            return data.data;
+        } catch (e) {
+            log('[ERROR][GET DUCKS CONNECTION ON ADDRESS]', e);
+            return [];
+        }
+    }
+
     async getDucksOnAddress(address: string): Promise<ApiDuck[]> {
         if (!(await this.isBackendRunning())) {
             return [];

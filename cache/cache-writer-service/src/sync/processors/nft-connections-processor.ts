@@ -26,7 +26,12 @@ const processNftConnections = async (transactions: ParsedTransaction[]) => {
                     const [assetId] = args as [string];
                     const [{ assetId: duckId }] = payments;
 
-                    await ducksRepository.upsertDuckConnection({ assetId, duckId, type: 'HOUSE' });
+                    await ducksRepository.upsertDuckConnection({
+                        assetId,
+                        duckId,
+                        type: 'HOUSE',
+                        connectedAt: transaction.timestamp,
+                    });
                 });
 
             await ifInvokedBy(DUCK_HOUSE_DAPP_ADDRESS, MEGA_DUCK_HOUSE_DAPP_ADDRESS)
@@ -48,6 +53,7 @@ const processNftConnections = async (transactions: ParsedTransaction[]) => {
                         assetId,
                         duckId,
                         type: getConnectionTypeByName(artefactName),
+                        connectedAt: transaction.timestamp,
                     });
                 });
 
@@ -63,6 +69,7 @@ const processNftConnections = async (transactions: ParsedTransaction[]) => {
                             assetId,
                             duckId,
                             type: getConnectionTypeByName(artefactName),
+                            connectedAt: transaction.timestamp,
                         });
                     }
                 });

@@ -152,7 +152,7 @@ export class HuntService {
 
             await ducksStorage.each(async (duck) => {
                 try {
-                    const totalCapacity = gameParamsServices.getDuckTotalCapacity(duck);
+                    const totalCapacity = await gameParamsServices.getDuckTotalCapacity(duck);
                     const duckLaidEggs = await goldenEggRepository.getDuckLaidEggsCount(duck);
                     if (totalCapacity - duckLaidEggs <= 0) {
                         return;

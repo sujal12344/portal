@@ -221,7 +221,7 @@ export class RewardsService {
                 appConfigService.getEggMaxRewardSpreadPercent(),
             ]);
         const desiredFinalRewardsSum = gameParamsServices.getDuckFinalDesiredSpice(duck);
-        const totalCapacity = gameParamsServices.getDuckTotalCapacity(duck);
+        const totalCapacity = await gameParamsServices.getDuckTotalCapacity(duck);
         const duckLaidEggs = await goldenEggRepository.getDuckLaidEggs(duck);
         const totalPaidRewards = duckLaidEggs.reduce((accumulator, goldenEgg) => {
             return accumulator + (goldenEgg.reward?.type === RewardTypesEnum.SPICE ? goldenEgg.reward.amount : 0);
