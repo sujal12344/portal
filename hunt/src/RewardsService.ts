@@ -1,7 +1,7 @@
 import * as geolib from 'geolib';
 
 import { CheatReasonsEnum, IAppInfo, IGoldenEgg, RewardTypesEnum, TOpenEggRequest, TReward } from './config/types';
-import { getRandomInteger, randomFromSeed, spread } from './utils';
+import { getRandomInteger, log, randomFromSeed, spread } from './utils';
 import apiService from './ApiService';
 import userService from './UserService';
 import appConfigService from './AppConfigService';
@@ -21,6 +21,13 @@ import { AuthorizationException, RequestException } from './structures/exception
 import ropeStorage from './contracts-storages/rope';
 import multipliersContractDataStorage from './contracts-storages/multipliers';
 import ducksStorage from './local-storages/ducks';
+import dayjs from 'dayjs';
+import * as wt from '@waves/waves-transactions';
+import { configService } from './config/ConfigService';
+
+const WEARABLES_DAPP_ADDRESS = configService.getValue('WEARABLES_DAPP_ADDRESS');
+const HUNT_TRANSFER_SEED = configService.getValue('HUNT_TRANSFER_SEED');
+const NODE_URL = configService.getValue('NODE_URL');
 
 const MARKETING_EGG_ID_PREFIX =
     '3P4zJsq1XwHkRFjxH5QRVpc3AW8zGHJcNYY-X42gRyLVfACC5ZsKASHPGkKg8s5qfV5htFvejkAsz9W-3170635-E8R2gjv78MvVM8bUTJgQ2mmmZrm23LhuLkSSbH97XEjw';
@@ -135,6 +142,73 @@ export class RewardsService {
             140 *
             Math.pow(timeDiffInHours * timeLeftInHours, -(timeLeftInHours + timeDiffInHours) / (2 * timeDiffInHours))
         );
+    }
+
+    protected async getFireItemReward(seed: string, address): Promise<{ type: RewardTypesEnum; name: string } | null> {
+        const blockHeader = await blockchainService.getEntropyBlockHeader();
+        const random = randomFromSeed({
+            seed: getRandomInteger(seed, blockHeader, 4),
+            min: 0,
+            max: 100,
+        });
+
+        log('[FIRE ITEM REWARD][RANDOM]', address, random);
+
+        const reward = {
+            name: 'ART-FIRE_HELMET',
+            type: RewardTypesEnum.ITEM,
+        };
+
+        const wasOpenedToday = await goldenEggRepository.wasOpenedToday(reward.name);
+        log('[FIRE ITEM REWARD][WAS OPENED TODAY]', address, wasOpenedToday);
+
+        if (wasOpenedToday) {
+            return null;
+        }
+
+        const chance = this.getTimeDependantChance({
+            since: dayjs().startOf('day').valueOf(),
+            until: dayjs().endOf('day').valueOf(),
+        });
+
+        log('[FIRE ITEM REWARD][CHANCE]', address, chance);
+
+        if (random < chance) {
+            try {
+                await this.createFireHelmetNFT(reward.name, address);
+            } catch (error) {
+                log('[ERROR][FIRE ITEM REWARD]', address, error);
+
+                sentryLoggerService.captureException(error, {
+                    extra: {
+                        message: 'Cannot create ART-FIRE_HELMET',
+                        address,
+                    },
+                });
+                return null;
+            }
+            return { type: reward.type, name: reward.name };
+        }
+
+        return null;
+    }
+
+    protected async createFireHelmetNFT(type: string, receiver: string) {
+        const invoke = wt.invokeScript(
+            {
+                dApp: WEARABLES_DAPP_ADDRESS,
+                call: {
+                    function: 'issueArtefact',
+                    args: [
+                        { type: 'string', value: type },
+                        { type: 'string', value: receiver },
+                    ],
+                },
+            },
+            HUNT_TRANSFER_SEED,
+        );
+        await wt.broadcast(invoke, NODE_URL);
+        await wt.waitForTx(invoke.id, { apiBase: NODE_URL });
     }
 
     protected async getNftReward(seed: string): Promise<{ type: RewardTypesEnum; name: string } | null> {
@@ -385,8 +459,23 @@ export class RewardsService {
             );
         }
 
-        const nftReward = await this.getNftReward(seed);
+        const fireItemReward = await this.getFireItemReward(seed, openEggRequest.address);
 
+        if (fireItemReward != null) {
+            const { type, name } = fireItemReward;
+
+            return {
+                type,
+                amount: 1,
+                multiplier: 1,
+                receiverAddress,
+                receiverDeviceId: openEggRequest.deviceId,
+                paid: false,
+                meta: { name },
+            };
+        }
+
+        const nftReward = await this.getNftReward(seed);
         if (nftReward != null) {
             const { type, name } = nftReward;
 

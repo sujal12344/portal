@@ -17,6 +17,7 @@ import {
 import { ONE_DAY, UNKNOWN_ADDRESS } from '../constants';
 import { goldenEggModel, mongoService, userLocationModel } from '../database';
 import { isReadonly } from '../utils';
+import dayjs from 'dayjs';
 
 const getEggsFilterQuery = ({ from, to }: IDateParams): FilterQuery<IGoldenEgg> => {
     const query: FilterQuery<IGoldenEgg> = {};
@@ -904,6 +905,20 @@ const goldenEggRepository = {
 
     async wasOpened(name: string): Promise<boolean> {
         const found = await goldenEggModel.findOne({ 'opened': true, 'reward.meta.name': name }).lean();
+
+        return found != null;
+    },
+
+    async wasOpenedToday(name: string): Promise<boolean> {
+        const found = await goldenEggModel
+            .findOne({
+                'opened': true,
+                'reward.meta.name': name,
+                'openedAt': {
+                    $gte: dayjs().startOf('day').toDate(),
+                },
+            })
+            .lean();
 
         return found != null;
     },
