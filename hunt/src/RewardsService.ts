@@ -25,7 +25,7 @@ import dayjs from 'dayjs';
 import * as wt from '@waves/waves-transactions';
 import { configService } from './config/ConfigService';
 
-const WEARABLES_DAPP_ADDRESS = configService.getValue('WEARABLES_DAPP_ADDRESS');
+const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 const HUNT_TRANSFER_SEED = configService.getValue('HUNT_TRANSFER_SEED');
 const NODE_URL = configService.getValue('NODE_URL');
 
@@ -196,7 +196,7 @@ export class RewardsService {
     protected async createFireHelmetNFT(type: string, receiver: string) {
         const invoke = wt.invokeScript(
             {
-                dApp: WEARABLES_DAPP_ADDRESS,
+                dApp: LOOT_BOXES_DAPP_ADDRESS,
                 call: {
                     function: 'issueArtefact',
                     args: [
