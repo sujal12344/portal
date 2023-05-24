@@ -43,6 +43,7 @@ const imgPhoenix = staticsService.get('REBIRTH_OUTCOMES', 'PHOENIX');
 const imgGenesis = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS');
 const imgGeneArtefact = staticsService.get('REBIRTH_OUTCOMES', 'GENE_ARTEFACT');
 const imgGlasses = staticsService.get('REBIRTH_OUTCOMES', 'GLASSES');
+const fireArmour = staticsService.get('REBIRTH_OUTCOMES', 'ART_FIRE_ARMOUR');
 const imgSuit = staticsService.get('REBIRTH_OUTCOMES', 'SUIT');
 const builtbodyArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'BUILT_BODY');
 
@@ -77,15 +78,22 @@ const RebirthOutcomes = (): JSX.Element => {
                 <RebirthOutcome
                     title={t('duckpage.rebirth_tab.chances.glasses')}
                     img={imgGlasses}
-                    chance="12.5%"
+                    chance="10%"
                     newChance={NEW_OUTCOMES.GLASSES}
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.art_fire_armour')}
+                    img={fireArmour}
+                    chance="5%"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
                     title={t('duckpage.rebirth_tab.chances.suit')}
                     img={imgSuit}
-                    chance="12.5%"
+                    chance="10%"
                     newChance={NEW_OUTCOMES.SUIT}
                 />
             </RebirthOutcomeWrapper>

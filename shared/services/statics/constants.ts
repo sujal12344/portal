@@ -11,6 +11,7 @@ export const PATHS = {
         ROBODUCK: '/img/rebirth/outcomes/art_roboduck.svg',
         KATANA: '/img/rebirth/outcomes/art_katana.svg',
         SCEPTER: '/img/rebirth/outcomes/art_scepter.svg',
+        ART_FIRE_ARMOUR: '/img/rebirth/outcomes/art_fire_armour.svg',
     },
     PLAY_AND_EARN: {
         WARS: '/metaverse/play-and-earn/wars.png',
