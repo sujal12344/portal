@@ -21,7 +21,7 @@ database = os.environ.get("DATABASE", "cache")
 SWOP_EGG_POOL = "3PNVFWopwCD9CgGXkpYWEY94oQ5XCAEXBmQ"
 
 GENERATIONS = ["H", "I", "K", "L", "M", "N", "O"]
-GENS = ["A", "B", "C", "D", "E", "F", "H", "I", "K", "L", "M", "S", "T"]
+GENS = ["A", "B", "C", "D", "E", "F", "H", "I", "K", "L", "M", "N", "O", "S", "T"]
 FINISHEDGENS = ["A", "B", "C", "D", "E", "F", "G", "H"]
 COLORS = ["R", "G", "B", "Y"]
 

@@ -373,7 +373,7 @@
     "incubator": {
         "title": "Incubator",
         "description": "Here you can create a new genesis duck",
-        "alert": "You are able to use your EGG tokens to create a genesis NFT-duck. You can now randomly get one of 4 ducks (Druck, Drama Queen, Ō Sensei or Cough Duck) on one of 4 different backgrounds. In the following weeks the next types of genesis ducks will be unlocked.",
+        "alert": "You are able to use your EGG tokens to create a genesis NFT-duck. You can now randomly get one of 4 ducks (Brokie Duck, Vibing Duck, Ō Sensei or Cough Duck) on one of 4 different backgrounds. In the following weeks the next types of genesis ducks will be unlocked.",
         "hatching": {
             "success_message": "Hooray, you have claimed your duck!",
             "hatch_confirmation": "Hatch a duck",

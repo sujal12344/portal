@@ -29,10 +29,10 @@ url2 = os.environ.get("RESERVE_DUXPLORER_URL", "https://duxplorer.com")
 """
 
 GENERATIONS = ["H", "I", "K", "L", "M", "N", "O"]
-BRED_GENS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M"]
+BRED_GENS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M", "N", "O"]
 ITEM_GENS = ["S", "T"]
 GENS =BRED_GENS+ITEM_GENS
-FINISHEDGENS = ["A", "B", "C", "D", "E", "F", "G", "H"]
+FINISHEDGENS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K"]
 COLORS = ["R", "G", "B", "Y"]
 
 

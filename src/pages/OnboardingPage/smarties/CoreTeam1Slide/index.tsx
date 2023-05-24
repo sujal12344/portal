@@ -25,6 +25,8 @@ const CoreTeam1Slide = (): JSX.Element => (
                 <DuckListItem genotype="KKKKKKKK" caption="Drama Queen" />
                 <DuckListItem genotype="LLLLLLLL" caption="Ō Sensei" />
                 <DuckListItem genotype="MMMMMMMM" caption="Cough Duck" />
+                <DuckListItem genotype="NNNNNNNN" caption="Vibing Duck" />
+                <DuckListItem genotype="OOOOOOOO" caption="Brokie Duck" />
             </DucksList>
         }
     />

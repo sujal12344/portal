@@ -344,7 +344,7 @@
     "incubator": {
         "title": "Incubadora",
         "description": "Aquí puedes crear un pato génesis nuevo",
-        "alert": "Puedes usar tus EGG para crear un pato génesis. Ahora puedes obtener aleatoriamente uno de los 4 patos (Druck, Drama Queen, Ō Sensei o Cough Duck) en uno de los 4 fondos diferentes. En las próximas semanas se desbloquearán los siguientes tipos de patos génesis.",
+        "alert": "Puedes usar tus EGG para crear un pato génesis. Ahora puedes obtener aleatoriamente uno de los 4 patos (Brokie Duck, Vibing Duck, Ō Sensei o Cough Duck) en uno de los 4 fondos diferentes. En las próximas semanas se desbloquearán los siguientes tipos de patos génesis.",
         "hatching": {
             "success_message": "Hurra! Has incubado un pato!",
             "hatch_confirmation": "Incubar un Pato",

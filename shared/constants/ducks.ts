@@ -11,6 +11,8 @@ export const Ducks = {
     KKKKKKKK: { name: 'Drama Queen' },
     LLLLLLLL: { name: 'Ō Sensei' },
     MMMMMMMM: { name: 'Cough Duck' },
+    NNNNNNNN: { name: 'Vibing Duck' },
+    OOOOOOOO: { name: 'Brokie Duck' },
     WWWWWWWW: { name: 'Sasha', unique: true },
     WWWWWWWP: { name: 'Phoenix', unique: true },
     WWWWWWW1: { name: 'Joel Bad Crypto', unique: true },
@@ -117,6 +119,8 @@ export const Ducks = {
     K: ['dr', 'a', 'm', 'a', ' ', 'q', 'ue', 'en'],
     L: ['o', '', 's', 'e', 'n', 's', 'a', 'i'],
     M: ['c', 'o', 'u', 'gh', ' ', 'd', 'u', 'ck'],
+    N: ['v', 'i', 'b', 'ing', ' ', 'd', 'u', 'ck'],
+    O: ['br', 'o', 'k', 'ie', ' ', 'd', 'u', 'ck'],
     S: ['Cool '],
     T: ['Xmax '],
     W: ['S', 'a', 's', 'h', 'a', 'g', 'o', 'd'],
@@ -130,7 +134,7 @@ export const DUCK_COLORS = {
     U: 'E6D4EF',
 };
 
-export const CURRENT_GENESIS = ['IIIIIIII', 'KKKKKKKK', 'LLLLLLLL', 'MMMMMMMM'];
+export const CURRENT_GENESIS = ['LLLLLLLL', 'MMMMMMMM', 'NNNNNNNN', 'OOOOOOOO'];
 
 export const genesisDucks = {
     A: {
@@ -169,9 +173,15 @@ export const genesisDucks = {
     M: {
         languageTag: 'marketplace.has_genes.puking_cat',
     },
+    N: {
+        languageTag: 'marketplace.has_genes.vibing',
+    },
+    O: {
+        languageTag: 'marketplace.has_genes.brokie',
+    },
 };
 
-export const genesisGenes = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L'];
+export const genesisGenes = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O'];
 
 export const possibleGenes = [
     ...genesisGenes,

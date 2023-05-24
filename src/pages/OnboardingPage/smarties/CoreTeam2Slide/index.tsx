@@ -29,6 +29,8 @@ const CoreTeam2Slide = (): JSX.Element => (
                 <DuckListItem caption="KKKKKKKK" />
                 <DuckListItem caption="LLLLLLLL" />
                 <DuckListItem caption="MMMMMMMM" />
+                <DuckListItem caption="NNNNNNNN" />
+                <DuckListItem caption="OOOOOOOO" />
             </DucksList>
         }
     />

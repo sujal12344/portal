@@ -30,6 +30,8 @@ import duckOnHeadI2 from '../../assets/ducks/parts/on-head/I2.svg';
 import duckOnHeadK from '../../assets/ducks/parts/on-head/K.svg';
 import duckOnHeadL from '../../assets/ducks/parts/on-head/L.svg';
 import duckOnHeadM from '../../assets/ducks/parts/on-head/M.svg';
+import duckOnHeadN from '../../assets/ducks/parts/on-head/N.svg';
+import duckOnHeadO from '../../assets/ducks/parts/on-head/O.svg';
 import duckOnHeadW from '../../assets/ducks/parts/on-head/W.svg';
 import duckOnHeadS from '../../assets/ducks/parts/on-head/S.svg';
 import duckOnHeadT from '../../assets/ducks/parts/on-head/T.svg';
@@ -48,6 +50,8 @@ import duckEyebrowsI2 from '../../assets/ducks/parts/eyebrows/I2.svg';
 import duckEyebrowsK from '../../assets/ducks/parts/eyebrows/K.svg';
 import duckEyebrowsL from '../../assets/ducks/parts/eyebrows/L.svg';
 import duckEyebrowsM from '../../assets/ducks/parts/eyebrows/M.svg';
+import duckEyebrowsN from '../../assets/ducks/parts/eyebrows/N.svg';
+import duckEyebrowsO from '../../assets/ducks/parts/eyebrows/O.svg';
 import duckEyebrowsW from '../../assets/ducks/parts/eyebrows/W.svg';
 
 import duckEyesA from '../../assets/ducks/parts/eyes/A.svg';
@@ -63,6 +67,8 @@ import duckEyesI2 from '../../assets/ducks/parts/eyes/I2.svg';
 import duckEyesK from '../../assets/ducks/parts/eyes/K.svg';
 import duckEyesL from '../../assets/ducks/parts/eyes/L.svg';
 import duckEyesM from '../../assets/ducks/parts/eyes/M.svg';
+import duckEyesN from '../../assets/ducks/parts/eyes/N.svg';
+import duckEyesO from '../../assets/ducks/parts/eyes/O.svg';
 import duckEyesW from '../../assets/ducks/parts/eyes/W.svg';
 
 import duckBackgroundSUIT from '../../assets/ducks/parts/background/SUIT.svg';
@@ -82,6 +88,8 @@ import duckBeakI2 from '../../assets/ducks/parts/beak/I2.svg';
 import duckBeakK from '../../assets/ducks/parts/beak/K.svg';
 import duckBeakL from '../../assets/ducks/parts/beak/L.svg';
 import duckBeakM from '../../assets/ducks/parts/beak/M.svg';
+import duckBeakN from '../../assets/ducks/parts/beak/N.svg';
+import duckBeakO from '../../assets/ducks/parts/beak/O.svg';
 import duckBeakW from '../../assets/ducks/parts/beak/W.svg';
 
 import duckBodyA from '../../assets/ducks/parts/body/A.svg';
@@ -97,6 +105,8 @@ import duckBodyI2 from '../../assets/ducks/parts/body/I2.svg';
 import duckBodyK from '../../assets/ducks/parts/body/K.svg';
 import duckBodyL from '../../assets/ducks/parts/body/L.svg';
 import duckBodyM from '../../assets/ducks/parts/body/M.svg';
+import duckBodyN from '../../assets/ducks/parts/body/N.svg';
+import duckBodyO from '../../assets/ducks/parts/body/O.svg';
 import duckBodyW from '../../assets/ducks/parts/body/W.svg';
 import duckBodyJEDI from '../../assets/ducks/parts/body/JEDI.svg';
 import duckBodySUIT from '../../assets/ducks/parts/body/SUIT.svg';
@@ -114,6 +124,8 @@ import duckHeadI2 from '../../assets/ducks/parts/head/I2.svg';
 import duckHeadK from '../../assets/ducks/parts/head/K.svg';
 import duckHeadL from '../../assets/ducks/parts/head/L.svg';
 import duckHeadM from '../../assets/ducks/parts/head/M.svg';
+import duckHeadN from '../../assets/ducks/parts/head/N.svg';
+import duckHeadO from '../../assets/ducks/parts/head/O.svg';
 import duckHeadW from '../../assets/ducks/parts/head/W.svg';
 import duckHeadJEDI from '../../assets/ducks/parts/head/JEDI.svg';
 import duckHeadSUIT from '../../assets/ducks/parts/head/SUIT.svg';
@@ -131,6 +143,8 @@ import duckAccessoriesI2 from '../../assets/ducks/parts/accessories/I2.svg';
 import duckAccessoriesK from '../../assets/ducks/parts/accessories/K.svg';
 import duckAccessoriesL from '../../assets/ducks/parts/accessories/L.svg';
 import duckAccessoriesM from '../../assets/ducks/parts/accessories/M.svg';
+import duckAccessoriesN from '../../assets/ducks/parts/accessories/N.svg';
+import duckAccessoriesO from '../../assets/ducks/parts/accessories/O.svg';
 import duckAccessoriesW from '../../assets/ducks/parts/accessories/W.svg';
 import duckAccessoriesJEDI from '../../assets/ducks/parts/accessories/JEDI.svg';
 import duckAccessoriesSUIT from '../../assets/ducks/parts/accessories/SUIT.svg';
@@ -148,6 +162,8 @@ import duckRightWingI2 from '../../assets/ducks/parts/right-wing/I2.svg';
 import duckRightWingK from '../../assets/ducks/parts/right-wing/K.svg';
 import duckRightWingL from '../../assets/ducks/parts/right-wing/L.svg';
 import duckRightWingM from '../../assets/ducks/parts/right-wing/M.svg';
+import duckRightWingN from '../../assets/ducks/parts/right-wing/N.svg';
+import duckRightWingO from '../../assets/ducks/parts/right-wing/O.svg';
 import duckRightWingW from '../../assets/ducks/parts/right-wing/W.svg';
 import duckRightWingJEDI from '../../assets/ducks/parts/right-wing/JEDI.svg';
 
@@ -164,6 +180,8 @@ import duckLeftWingI2 from '../../assets/ducks/parts/left-wing/I2.svg';
 import duckLeftWingK from '../../assets/ducks/parts/left-wing/K.svg';
 import duckLeftWingL from '../../assets/ducks/parts/left-wing/L.svg';
 import duckLeftWingM from '../../assets/ducks/parts/left-wing/M.svg';
+import duckLeftWingN from '../../assets/ducks/parts/left-wing/N.svg';
+import duckLeftWingO from '../../assets/ducks/parts/left-wing/O.svg';
 import duckLeftWingW from '../../assets/ducks/parts/left-wing/W.svg';
 
 import duckTailA from '../../assets/ducks/parts/tail/A.svg';
@@ -179,6 +197,8 @@ import duckTailI2 from '../../assets/ducks/parts/tail/I2.svg';
 import duckTailK from '../../assets/ducks/parts/tail/K.svg';
 import duckTailL from '../../assets/ducks/parts/tail/L.svg';
 import duckTailM from '../../assets/ducks/parts/tail/M.svg';
+import duckTailN from '../../assets/ducks/parts/tail/N.svg';
+import duckTailO from '../../assets/ducks/parts/tail/O.svg';
 import duckTailW from '../../assets/ducks/parts/tail/W.svg';
 import duckTailJEDI from '../../assets/ducks/parts/tail/JEDI.svg';
 
@@ -195,6 +215,8 @@ import duckStylesI2 from '../../assets/styles/I2.css';
 import duckStylesK from '../../assets/styles/K.css';
 import duckStylesL from '../../assets/styles/L.css';
 import duckStylesM from '../../assets/styles/M.css';
+import duckStylesN from '../../assets/styles/N.css';
+import duckStylesO from '../../assets/styles/O.css';
 import duckStylesW from '../../assets/styles/W.css';
 import duckStylesS from '../../assets/styles/S.css';
 import duckStylesT from '../../assets/styles/T.css';
@@ -237,6 +259,8 @@ export const DUCK_PARAMETER = {
         K: duckOnHeadK,
         L: duckOnHeadL,
         M: duckOnHeadM,
+        N: duckOnHeadN,
+        O: duckOnHeadO,
         S: duckOnHeadS,
         T: duckOnHeadT,
         W: duckOnHeadW,
@@ -255,6 +279,8 @@ export const DUCK_PARAMETER = {
         K: duckEyebrowsK,
         L: duckEyebrowsL,
         M: duckEyebrowsM,
+        N: duckEyebrowsN,
+        O: duckEyebrowsO,
         W: duckEyebrowsW,
     },
     eyes: {
@@ -271,6 +297,8 @@ export const DUCK_PARAMETER = {
         K: duckEyesK,
         L: duckEyesL,
         M: duckEyesM,
+        N: duckEyesN,
+        O: duckEyesO,
         W: duckEyesW,
     },
     beak: {
@@ -287,6 +315,8 @@ export const DUCK_PARAMETER = {
         K: duckBeakK,
         L: duckBeakL,
         M: duckBeakM,
+        N: duckBeakN,
+        O: duckBeakO,
         W: duckBeakW,
     },
     body: {
@@ -303,6 +333,8 @@ export const DUCK_PARAMETER = {
         K: duckBodyK,
         L: duckBodyL,
         M: duckBodyM,
+        N: duckBodyN,
+        O: duckBodyO,
         W: duckBodyW,
     },
     head: {
@@ -319,6 +351,8 @@ export const DUCK_PARAMETER = {
         K: duckHeadK,
         L: duckHeadL,
         M: duckHeadM,
+        N: duckHeadN,
+        O: duckHeadO,
         W: duckHeadW,
     },
     accessories: {
@@ -335,6 +369,8 @@ export const DUCK_PARAMETER = {
         K: duckAccessoriesK,
         L: duckAccessoriesL,
         M: duckAccessoriesM,
+        N: duckAccessoriesN,
+        O: duckAccessoriesO,
         W: duckAccessoriesW,
     },
     rightWing: {
@@ -351,6 +387,8 @@ export const DUCK_PARAMETER = {
         K: duckRightWingK,
         L: duckRightWingL,
         M: duckRightWingM,
+        N: duckRightWingN,
+        O: duckRightWingO,
         W: duckRightWingW,
     },
     leftWing: {
@@ -367,6 +405,8 @@ export const DUCK_PARAMETER = {
         K: duckLeftWingK,
         L: duckLeftWingL,
         M: duckLeftWingM,
+        N: duckLeftWingN,
+        O: duckLeftWingO,
         W: duckLeftWingW,
     },
     tail: {
@@ -383,6 +423,8 @@ export const DUCK_PARAMETER = {
         K: duckTailK,
         L: duckTailL,
         M: duckTailM,
+        N: duckTailN,
+        O: duckTailO,
         W: duckTailW,
     },
 };
@@ -401,6 +443,8 @@ export const COMMON_DUCK_STYLE = {
     K: duckStylesK,
     L: duckStylesL,
     M: duckStylesM,
+    N: duckStylesN,
+    O: duckStylesO,
     S: duckStylesS,
     T: duckStylesT,
     W: duckStylesW,
