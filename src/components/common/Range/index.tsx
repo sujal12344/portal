@@ -13,6 +13,7 @@ interface Props {
     color?: 'blue' | 'yellow';
     onChange?: (e: ChangeEvent<HTMLInputElement>) => void;
     onBlur?: (e: ChangeEvent<HTMLInputElement>) => void;
+    disabled?: boolean;
 }
 
 const Range = (props: Props, ref: ForwardedRef<HTMLInputElement>): JSX.Element => {
@@ -26,6 +27,7 @@ const Range = (props: Props, ref: ForwardedRef<HTMLInputElement>): JSX.Element =
         color = 'blue',
         onChange,
         onBlur,
+        disabled,
     } = props;
 
     const currentValue = value ?? defaultValue;
@@ -45,6 +47,7 @@ const Range = (props: Props, ref: ForwardedRef<HTMLInputElement>): JSX.Element =
             {...(value === undefined && { defaultValue })}
             onInput={onChange}
             onChange={onBlur}
+            disabled={disabled}
         />
     );
 };

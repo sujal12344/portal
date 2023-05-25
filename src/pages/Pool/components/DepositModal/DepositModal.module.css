@@ -25,8 +25,16 @@
     color: var(--color-granite-gray);
 }
 
+.warning .assetWeight {
+    color: rgb(237, 130, 126);
+}
+
 .available {
     color: var(--color-granite-gray);
+}
+
+.warning .available {
+    color: rgb(237, 130, 126);
 }
 
 .button {
@@ -67,6 +75,10 @@
     color: #ffffff;
 }
 
+.warning .assetName {
+    color: rgb(237, 130, 126);
+}
+
 .price {
     justify-content: flex-end;
 }
@@ -102,4 +114,8 @@
 
 .depositAmount {
     color: #8da8df;
+}
+
+.warning {
+    color: rgb(237, 130, 126);
 }

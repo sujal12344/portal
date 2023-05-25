@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
+import { useQuery } from 'react-query';
 
 import { Balance } from '$shared/services/AMM-pool';
 
 import AMMPoolService from '$/services/api/AMM-pool';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+
+export const AMMStatsQueryKey = (): string[] => ['AMM-stats'];
 
 // eslint-disable-next-line import/prefer-default-export
 export const useAMMStats = (): {
@@ -114,9 +117,7 @@ export const useAMMStats = (): {
         await Promise.all([downloadPoolState(), downloadBlockchainBalances()]);
     });
 
-    useEffect(() => {
-        fetchData();
-    }, [fetchData]);
+    useQuery(AMMStatsQueryKey(), () => fetchData(), { staleTime: 5000, refetchInterval: 10000 });
 
     useEffect(() => {
         const availableToClaim = calculateTotalRewardValue();

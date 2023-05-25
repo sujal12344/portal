@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 import { Trans } from 'react-i18next';
 import cn from 'classnames';
 
@@ -28,6 +28,7 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
     const [percentage, setPercentage] = useState(50);
     const [userTotalBalanceInUSD, setUserTotalBalanceInUSD] = useState(50);
     const { userAddress } = useAuth();
+    const minValueId = useRef(0);
 
     useOnEscapePress(isOpen ? closeModal : noop);
 
@@ -53,6 +54,9 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                     ...balance,
                 };
             });
+            const arr = options.map((options) => options.available);
+            minValueId.current = arr.indexOf(Math.min(...arr));
+
             setOptions(options);
             setUserTotalBalanceInUSD(totalBalance);
         });
@@ -77,7 +81,8 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
     });
 
     const depositAmount = ((percentage * userTotalBalanceInUSD) / 100).toFixed(4);
-    const disabled = percentage * userTotalBalanceInUSD === 0;
+    const noAvailable = options.some((option) => option.available === 0);
+    const disabled = percentage * userTotalBalanceInUSD === 0 || noAvailable;
 
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
@@ -95,11 +100,19 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                 </div>
             </div>
 
-            <Range className="mt-3" min={0} step={1} max={100} defaultValue={percentage} onChange={onRangeChange} />
+            <Range
+                className="mt-3"
+                min={0}
+                step={1}
+                max={100}
+                disabled={noAvailable}
+                defaultValue={percentage}
+                onChange={onRangeChange}
+            />
 
             <div className={classes.list}>
                 {options.map((poolItem, i) => (
-                    <div key={poolItem.title} className={classes.listItem}>
+                    <div key={poolItem.title} className={cn(classes.listItem, !poolItem.available && classes.warning)}>
                         <div className={classes.col}>
                             <img className={classes.img} src={poolItem.cover} alt="" />
                             <div>
@@ -109,7 +122,7 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                                 </div>
                             </div>
                         </div>
-                        {i === 0 ? (
+                        {i === minValueId.current ? (
                             <div className={cn(classes.col, classes.amount)}>
                                 <div>{(((percentage * poolItem.available) / 100) * poolItem.index).toFixed(2)}</div>
                                 <div className={classes.available}>
@@ -123,8 +136,8 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                             <div className={cn(classes.col, classes.amount)}>
                                 <div>
                                     {(
-                                        ((percentage * options[0].available) / 100) *
-                                        options[0].index *
+                                        ((percentage * options[minValueId.current].available) / 100) *
+                                        options[minValueId.current].index *
                                         poolItem.index
                                     ).toFixed(2)}
                                 </div>

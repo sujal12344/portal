@@ -5,12 +5,16 @@ import useAuth from '$/hooks/useAuth';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+
+import { AMMStatsQueryKey } from './useAMMStats';
 
 const useTrade = (): {
     trade: (assetOut: string, minimum: number, amount: number, assetIn: string) => void;
 } => {
     const { authType } = useAuth();
     const { t } = useTranslation();
+    const invalidateQueryCache = useInvalidateQueryCache(AMMStatsQueryKey());
 
     const trade = useEffectiveCallback(async (assetOut: string, minimum: number, amount: number, assetIn: string) => {
         try {
@@ -24,6 +28,7 @@ const useTrade = (): {
             );
 
             showSuccessMessage(t, 'Trade successfully!');
+            setTimeout(() => invalidateQueryCache(), 2000);
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
