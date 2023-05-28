@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
+import { sleep } from '$shared/utils';
+
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useAuth from '$/hooks/useAuth';
 import transactionService from '$/services/api/transaction';
@@ -28,7 +30,8 @@ const useTrade = (): {
             );
 
             showSuccessMessage(t, 'Trade successfully!');
-            setTimeout(() => invalidateQueryCache(), 2000);
+            await sleep(2000);
+            invalidateQueryCache();
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

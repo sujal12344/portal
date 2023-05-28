@@ -9,14 +9,15 @@ import pricesBalanceService from '$/services/api/prices-and-balance';
 import AMMPoolService from '$/services/api/AMM-pool';
 import { useSwitch } from '$/hooks/react';
 import { Option } from '$/pages/BuyEggPage/features/components/Converter/CryptoDropdown';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 // eslint-disable-next-line import/prefer-default-export
-export const useTradeOptions = (): { pending: boolean; options: Option[] } => {
+export const useTradeOptions = (): { pending: boolean; options: Option[]; refetch } => {
     const authAddress = useSelector(authAddressSelector);
     const [pending, turnPendingOn, turnPendingOff] = useSwitch(false);
     const [options, setOptions] = useState<Option[]>([]);
 
-    useEffect(() => {
+    const fetch = useEffectiveCallback(() => {
         turnPendingOn();
         Promise.all([AMMPoolService.getAvailableAssets(), pricesBalanceService.getUserTokensBalance(authAddress)])
             .then(([availableAssets, balances]) => {
@@ -38,7 +39,11 @@ export const useTradeOptions = (): { pending: boolean; options: Option[] } => {
                 );
             })
             .finally(turnPendingOff);
-    }, [authAddress, turnPendingOff, turnPendingOn]);
+    });
 
-    return { pending, options };
+    useEffect(() => {
+        fetch();
+    }, [fetch, authAddress, turnPendingOff, turnPendingOn]);
+
+    return { pending, options, refetch: fetch };
 };

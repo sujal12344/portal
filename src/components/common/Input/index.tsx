@@ -7,6 +7,7 @@ interface IProps extends React.HTMLProps<HTMLInputElement> {
     disabled?: boolean;
     className?: string;
     containerClassName?: string;
+    postfixClassName?: string;
     id?: string;
     name: string;
     label?: string;
@@ -38,6 +39,7 @@ const Input: FC<IProps> = (props) => {
         bgColor,
         padding,
         borderRadius,
+        postfixClassName,
         ...rest
     } = props;
     const customPropertiesRef = useRef<HTMLDivElement>(null);
@@ -69,7 +71,7 @@ const Input: FC<IProps> = (props) => {
     return (
         <div className={cn(st.propsDefaults, containerClassName)}>
             <div className={classNames} ref={customPropertiesRef}>
-                {postfix && <span className={st.postfix}>{postfix}</span>}
+                {postfix && <span className={cn(st.postfix, postfixClassName)}>{postfix}</span>}
 
                 <input
                     className={cn(st.input, className)}

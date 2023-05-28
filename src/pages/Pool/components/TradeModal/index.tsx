@@ -29,7 +29,7 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
 
     useOnEscapePress(isOpen ? closeModal : noop);
 
-    const { pending, options } = useTradeOptions();
+    const { pending, options, refetch } = useTradeOptions();
     const { tradeData, setTradeData } = useBuyWithCrypto();
 
     const activeFromOption = useMemo(
@@ -96,15 +96,18 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    const minimumToReceive = tradeData.toCount * 0.9;
+    const [minToReceivePercentage, setMinToReceivePercentage] = useState(-10);
 
-    const onTrade = useEffectiveCallback(() => {
-        trade(
+    const minimumToReceive = (tradeData.toCount * (100 + Number(minToReceivePercentage))) / 100;
+
+    const onTrade = useEffectiveCallback(async () => {
+        await trade(
             getAssetID(tradeData.cryptoTo),
             Math.ceil(minimumToReceive * DECIMALS[tradeData.cryptoTo]),
             Math.ceil(tradeData.fromCount * DECIMALS[tradeData.cryptoFrom]),
             getAssetID(tradeData.cryptoFrom),
         );
+        refetch();
     });
 
     const disabled = tradeData.cryptoFrom === tradeData.cryptoTo || tradeData.fromCount <= 0;
@@ -132,6 +135,8 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
                 receiveCurrency={tradeData.cryptoTo}
                 priceImpact={priceImpact}
                 minimumToReceive={minimumToReceive}
+                minToReceivePercentage={minToReceivePercentage}
+                setMinToReceivePercentage={setMinToReceivePercentage}
             />
         </Modal>
     );
