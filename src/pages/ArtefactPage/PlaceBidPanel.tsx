@@ -43,7 +43,7 @@ const PlaceBidPanel = (): JSX.Element => {
                 </h2>
             </div>
             <div className="main-info__address">
-                <Trans i18nKey="common.for" /> {item?.title}
+                <Trans i18nKey="common.for" /> <Trans i18nKey={item?.title} />
             </div>
             <div className="send-block">
                 <label htmlFor="bid">
@@ -67,17 +67,17 @@ const PlaceBidPanel = (): JSX.Element => {
                         name="bidPrice"
                     />
                     <div className={`input-group-append ${initialPriceInvalid ? 'is-invalid' : ''}`}>
-                        <span className="input-group-text">EGG</span>
+                        <span className="input-group-text">{item?.eggSell ? 'EGG' : 'WAVES'}</span>
                     </div>
                 </div>
 
                 <Labeled
                     i18nKey="marketplace.duck_item.highest_bid"
-                    value={getHighestBidAmount(currentAuctionOpenBids, 'EGG') ?? '–'}
+                    value={getHighestBidAmount(currentAuctionOpenBids, item?.eggSell ? 'EGG' : 'WAVES') ?? '–'}
                 />
                 <Labeled
                     i18nKey="marketplace.duck_item.initial_price"
-                    value={fixedCurrency(toEggs(startPrice), 'EGG')}
+                    value={fixedCurrency(toEggs(startPrice), item?.eggSell ? 'EGG' : 'WAVES')}
                 />
                 <Labeled i18nKey="portfolio.buy_perch.your_balance" value={fixedCurrency(toEggs(eggBalance), 'EGG')} />
                 <Labeled i18nKey="common.transaction_fee" value={fixedCurrency(0.005, 'WAVES')} />

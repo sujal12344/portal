@@ -12,6 +12,7 @@ import { ROUTES } from '$/constants';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import Icon from '$/components/common/Icon';
 import ExternalLink from '$/components/common/ExternalLink';
+import { useMarketplaceOffers } from '$/hooks/marketplace';
 
 import Rarity from '../Rarity';
 import Budget from '../Budget';
@@ -42,6 +43,17 @@ const Sidebar: FC<IProps> = ({ className }) => {
 
     const { currentParam } = useFilters('itemType');
     const [isOpened, setOpen] = useState(false);
+
+    const { data: { items } = {} } = useMarketplaceOffers();
+    const artefactTypes = useMemo(() => {
+        const arrayUniqueByKey = [...new Map((items ?? []).map((item) => [item.type, item])).values()];
+        return (
+            arrayUniqueByKey.map((item) => ({
+                name: item.name,
+                title: t(item.title),
+            })) ?? ARTEFACT_ITEMS
+        );
+    }, [items, t]);
 
     const isItems = [EItemTypes.ITEMS, EItemTypes.STORE].includes(currentParam);
     const itemsGroups = useMemo(
@@ -103,7 +115,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
                         className={st.section}
                         paramName="artefactTypes"
                         title={t('marketplace.artefactTypes')}
-                        items={ARTEFACT_ITEMS}
+                        items={artefactTypes}
                     />
                 )}
 

@@ -56,7 +56,7 @@ const MakeBidButton = (): JSX.Element => {
                 item?.auctionId,
                 item?.assetId,
                 toEggsInt(bidPriceNumber),
-                true,
+                item?.eggSell ?? true,
             );
             await waitForTransaction();
             await invalidateQueryCache(
@@ -69,7 +69,7 @@ const MakeBidButton = (): JSX.Element => {
             setShowPlaceBidPanel(false);
             showSuccessMessage(t, 'duckpage.auction.bid_placed');
         } catch (e: any) {
-            showErrorMessage(t, e.message.toString());
+            transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
         setDisabledBidPrice(false);
     });

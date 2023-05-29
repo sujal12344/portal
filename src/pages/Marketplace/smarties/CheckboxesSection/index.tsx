@@ -1,4 +1,4 @@
-import { FC, useCallback, useMemo } from 'react';
+import { FC, useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import Title from '$/components/common/Title';
@@ -28,6 +28,10 @@ const CheckboxesSection: FC<IProps> = ({ className, items, paramName, title: mai
     const defaultValue = useMemo(() => items.map(({ name }) => name), [items]);
 
     const { currentParam, handleChangeParam } = useFilters(paramName);
+
+    useEffect(() => {
+        handleChangeParam(defaultValue);
+    }, [handleChangeParam, defaultValue]);
 
     const isAllSelected = getCheckAll(currentParam, items);
 

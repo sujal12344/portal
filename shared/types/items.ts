@@ -22,6 +22,7 @@ export interface IArtefact extends ArtefactDetails {
     isStaked?: boolean;
     cooldown?: minute;
     isArtefact: true;
+    eggSell?: boolean;
 }
 
 export interface DirectMarketItemData {

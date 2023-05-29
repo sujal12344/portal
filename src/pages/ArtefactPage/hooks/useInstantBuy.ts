@@ -39,7 +39,7 @@ const useInstantBuy = (): {
                 item?.auctionId ?? '',
                 item?.assetId ?? '',
                 item?.instantPrice ?? Infinity,
-                true,
+                item?.eggSell ?? false,
             );
             await waitForTransaction();
             await invalidateQueryCache(
@@ -50,7 +50,7 @@ const useInstantBuy = (): {
             );
             showSuccessMessage(t, 'duckpage.auction.bought_instantly');
         } catch (e: any) {
-            showErrorMessage(t, e.message.toString());
+            transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
         setDisabledInstantBuyBtn(false);
     });
