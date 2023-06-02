@@ -4,6 +4,10 @@ import ducksEndpointServices from '../endpoint-services/DucksEndpointServices';
 import rentalDucksRepository from '../repository/rental-ducks';
 
 class RentalDucksServices {
+    getRentalDuck(duckId): Promise<RentalDucks> {
+        return rentalDucksRepository.getRentalDuck(duckId);
+    }
+
     getAllRentalDucks(): Promise<RentalDucks[]> {
         return rentalDucksRepository.getAllRentalDucks();
     }

@@ -124,6 +124,8 @@ export type TReward = {
     paid: boolean;
     paymentDate?: Date;
     paymentTransactionId?: string;
+    duckOwnerRewardAmount?: number;
+    duckOwner?: string;
 };
 
 export interface IGoldenEgg {

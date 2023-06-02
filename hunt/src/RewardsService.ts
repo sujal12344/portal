@@ -13,6 +13,7 @@ import cheatsRepository from './repository/cheats';
 import statsService from './StatsService';
 import cheatsDetectionService from './CheatsDetectionService';
 import sentryLoggerService from './LoggerService';
+import rentalDucksService from './services/rental-ducks';
 import featuresService from './services/features';
 import blockchainService from './services/blockchain';
 import gameParamsServices from './services/game-params';
@@ -494,7 +495,7 @@ export class RewardsService {
         const stealChance = !canAddressPlay ? 1 : userService.getStealChance(receiverAddress);
         const isStolen = randomFromSeed({ seed: getRandomInteger(seed, blockHeader, 3) }) <= stealChance;
 
-        return {
+        const result = {
             type: RewardTypesEnum.SPICE,
             amount: await this.calculateReward(openEggRequest, goldenEggDetails, {
                 maxReward: appConfigService.getEggMaxReward(),
@@ -505,7 +506,22 @@ export class RewardsService {
             receiverDeviceId: isStolen ? openEggRequest.deviceId : undefined,
             paid: false,
             meta: {},
+            duckOwnerRewardAmount: 0,
+            duckOwner: '',
         };
+
+        if (duck.assetOwner) {
+            const rentalDuck = await rentalDucksService.getRentalDuck(duck.assetId);
+            const rewardRatio = rentalDuck.rewardRatio;
+
+            const calculateReward = (result.amount * rewardRatio) / 100;
+
+            result.duckOwnerRewardAmount = Math.round(calculateReward);
+            result.amount = result.amount - result.duckOwnerRewardAmount;
+            result.duckOwner = duck.assetOwner;
+        }
+
+        return result;
     }
 
     async openEgg(openEggRequest: TOpenEggRequest, version: IAppInfo): Promise<TReward> {

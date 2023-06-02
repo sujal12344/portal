@@ -211,11 +211,21 @@ class AdminService {
             }
         });
 
+        const rentalDucksRewards = [];
+
         const payments = Object.entries(groupedByUserAddress).map(([address, eggs]) => {
             const amount = eggs.reduce((acc, egg) => {
                 if (egg.reward.type !== RewardTypesEnum.SPICE) {
                     return acc;
                 }
+
+                if (egg.reward.duckOwnerRewardAmount && egg.reward.duckOwnerRewardAmount) {
+                    rentalDucksRewards.push({
+                        address: egg.reward.duckOwner,
+                        amount: egg.reward.duckOwnerRewardAmount,
+                    });
+                }
+
                 eggIds.push((egg as any)._id);
                 return acc + (egg.reward?.amount ?? 0) * (egg.reward?.multiplier ?? 1);
             }, 0);
@@ -225,6 +235,10 @@ class AdminService {
                 amount,
             };
         });
+
+        log('Rental ducks rewards', rentalDucksRewards);
+
+        payments.concat(rentalDucksRewards);
 
         if (!eggIds.length) {
             log('No eggs to pay for');

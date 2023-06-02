@@ -4,6 +4,10 @@ import { RentalDucks } from '../database/models/rental-ducks';
 import { DuckHuntParams } from '../types';
 
 const huntDucksRepository = {
+    async getRentalDuck(duckId: string): Promise<RentalDucks> {
+        return connection.collection('rental-ducks').findOne({ duckId }) as unknown as RentalDucks;
+    },
+
     async getAllRentalDucks(): Promise<RentalDucks[]> {
         return connection.collection('rental-ducks').find({}).toArray() as unknown as RentalDucks[];
     },
