@@ -9,4 +9,4 @@ export const SPICE_DUCKLING_REQUIRES_TO_EAT_AMOUNT = 100; // 100 SPICE
 export const DUCK_INCREASE_CAPACITY_LIMIT = 100;
 
 export const SCALE = 10000;
-export const REWARD_PER_BLOCK = 548;
+export const REWARD_PER_BLOCK = 274;
