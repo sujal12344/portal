@@ -88,7 +88,7 @@
         "SENTRY_KEY": "https://277805c5d74a4a3dbaed283e30e862b0@o1099543.ingest.sentry.io/6437061",
         "WRITER_SENTRY_KEY": "https://a8c9833c741c41b0b1244afe82068270@o4504219450408960.ingest.sentry.io/4504281105170432",
         "ROLLBAR_KEY": "309031f2def64127a384953dc2c62f27",
-        "RENT_DAPP_ADDRESS": "3P8FgFUEvZCD1c6FkZM3zT5eYezocydyxDD",
+        "RENT_DAPP_ADDRESS": "3P355gZeQTTSwE5Cynz9FQekvWJRhASBHFC",
         "HUNT_URL": "http://localhost:9001"
     },
     "production": {
@@ -134,7 +134,7 @@
         "SENTRY_KEY": "https://277805c5d74a4a3dbaed283e30e862b0@o1099543.ingest.sentry.io/6437061",
         "WRITER_SENTRY_KEY": "https://a8c9833c741c41b0b1244afe82068270@o4504219450408960.ingest.sentry.io/4504281105170432",
         "ROLLBAR_KEY": "309031f2def64127a384953dc2c62f27",
-        "RENT_DAPP_ADDRESS": "3P8FgFUEvZCD1c6FkZM3zT5eYezocydyxDD",
+        "RENT_DAPP_ADDRESS": "3P355gZeQTTSwE5Cynz9FQekvWJRhASBHFC",
         "HUNT_URL": "http://hunt:9001"
     }
 }
