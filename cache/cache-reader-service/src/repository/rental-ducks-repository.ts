@@ -7,6 +7,7 @@ import type { Internal, Pagination, RentalDucksFilters, Sort } from '../types';
 import { joinSingle, rebase, order, paginate } from '../utils/aggregate-helpers';
 import { projectRentalDuck } from './ducks-repository/utils';
 const ONE_DAY = 24 * 60 * 60 * 1000;
+const MAX_CAPACITY = 500;
 
 const EXCLUDE = {
     _id: false,
@@ -35,7 +36,7 @@ const getDucksMatch = (filter?: RentalDucksFilters) => {
     if (filter.capacityFrom) {
         match.totalCapacity = { $gte: filter.capacityFrom };
     }
-    if (filter.capacityTo) {
+    if (filter.capacityTo && filter.capacityTo !== MAX_CAPACITY) {
         match.totalCapacity = { ...(match.totalCapacity ?? {}), $lte: filter.capacityTo };
     }
 
@@ -94,7 +95,6 @@ const rentalDucksRepository = {
             }),
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             ...joinSingle({ from: 'duck-props', on: '$assetId=duck-props.assetId', to: 'props' }),
-            ...joinSingle({ from: 'auctions', on: '$assetId=auctions.assetId', to: 'auction' }),
             projectRentalDuck(),
             { $match: matchOwner },
             ...order(sort),
@@ -141,7 +141,6 @@ const rentalDucksRepository = {
             }),
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             ...joinSingle({ from: 'duck-props', on: '$assetId=duck-props.assetId', to: 'props' }),
-            ...joinSingle({ from: 'auctions', on: '$assetId=auctions.assetId', to: 'auction' }),
             projectRentalDuck(),
         ]).exec();
     },
