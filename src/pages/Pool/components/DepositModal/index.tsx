@@ -26,7 +26,7 @@ export type Props = {
 const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => {
     const closeModal = useEffectiveCallback(() => setIsOpen(false));
     const [percentage, setPercentage] = useState(50);
-    const [userTotalBalanceInUSD, setUserTotalBalanceInUSD] = useState(50);
+    const [depositAmount, setDepositAmount] = useState(0);
     const { userAddress } = useAuth();
     const minValueId = useRef(0);
 
@@ -39,8 +39,24 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
     const [options, setOptions] = useState<Array<Balance & { available }>>([]);
 
     useEffect(() => {
+        const totalBalance = options.reduce((acc, { price, available, index }, i) => {
+            if (i === minValueId.current) {
+                return acc + ((percentage * available) / 100) * price;
+            }
+            return (
+                acc +
+                ((percentage * options[minValueId.current].available) / 100) *
+                    index *
+                    (1 / options[minValueId.current].index) *
+                    price
+            );
+        }, 0);
+
+        setDepositAmount(totalBalance);
+    }, [percentage, options]);
+
+    useEffect(() => {
         pricesBalanceService.getUserTokensBalance(userAddress).then((userBalances) => {
-            let totalBalance = 0;
             const options = balances.map((balance) => {
                 const { balance: available = 0, price = 0 } =
                     userBalances.find(
@@ -48,41 +64,43 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                             userBalance.assetId === balance.assetId ||
                             (userBalance.assetId === null && balance.assetId === 'WAVES'),
                     ) ?? {};
-                totalBalance += available * price;
+
                 return {
                     available,
                     ...balance,
+                    price,
                 };
             });
             const arr = options.map((options) => options.available);
             minValueId.current = arr.indexOf(Math.min(...arr));
-
             setOptions(options);
-            setUserTotalBalanceInUSD(totalBalance);
         });
     }, [userAddress, balances]);
 
     const onSubmit = useEffectiveCallback(() => {
         const payments = [
             {
-                assetId: options[0].assetId,
+                assetId: options[minValueId.current].assetId,
                 amount: Math.ceil(
-                    ((options[0].available * percentage) / 100) * balances[0].index * balances[0].decimals,
+                    ((options[minValueId.current].available * percentage) / 100) *
+                        balances[minValueId.current].decimals,
                 ),
             },
         ];
-        for (let i = 1; i < options.length; i++) {
+        for (let i = 0; i < options.length; i++) {
+            if (i === minValueId.current) {
+                continue;
+            }
             payments.push({
                 assetId: options[i].assetId,
-                amount: Math.ceil(payments[0].amount * options[i].index),
+                amount: Math.ceil(payments[0].amount * options[i].index * (1 / options[minValueId.current].index)),
             });
         }
         onDeposit(payments);
     });
 
-    const depositAmount = ((percentage * userTotalBalanceInUSD) / 100).toFixed(4);
     const noAvailable = options.some((option) => option.available === 0);
-    const disabled = percentage * userTotalBalanceInUSD === 0 || noAvailable;
+    const disabled = depositAmount === 0 || noAvailable;
 
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
@@ -96,7 +114,7 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                 </div>
 
                 <div className={classes.percentage}>
-                    {percentage}% <span className={classes.depositAmount}>($ {depositAmount})</span>
+                    {percentage}% <span className={classes.depositAmount}>($ {depositAmount.toFixed(4)})</span>
                 </div>
             </div>
 
@@ -124,7 +142,7 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                         </div>
                         {i === minValueId.current ? (
                             <div className={cn(classes.col, classes.amount)}>
-                                <div>{(((percentage * poolItem.available) / 100) * poolItem.index).toFixed(2)}</div>
+                                <div>{((percentage * poolItem.available) / 100).toFixed(2)}</div>
                                 <div className={classes.available}>
                                     <Trans
                                         i18nKey="pool.deposit_modal.available"
@@ -137,8 +155,8 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                                 <div>
                                     {(
                                         ((percentage * options[minValueId.current].available) / 100) *
-                                        options[minValueId.current].index *
-                                        poolItem.index
+                                        poolItem.index *
+                                        (1 / options[minValueId.current].index)
                                     ).toFixed(2)}
                                 </div>
                                 <div className={classes.available}>
@@ -154,7 +172,7 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
             </div>
 
             <Button className={classes.button} fluid color="default" onClick={onSubmit} disabled={disabled}>
-                <Trans i18nKey="pool.deposit_modal.submit" values={{ depositAmount }} />
+                <Trans i18nKey="pool.deposit_modal.submit" values={{ depositAmount: depositAmount.toFixed(4) }} />
             </Button>
         </Modal>
     );
