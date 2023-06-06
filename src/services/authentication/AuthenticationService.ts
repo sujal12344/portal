@@ -869,11 +869,18 @@ class AuthenticationService {
         let dappArgs = [{ type: 'string', value: assetId }];
         let dappAddress = FARMING_DAPP_ADDRESS;
         let functionToCall = isJackpot ? 'unstakeJackpot' : 'unstakeNFT';
+        let payments = [
+            {
+                assetId: WAVES_ASSET_ID,
+                amount: extraFee,
+            },
+        ];
 
         if (await this.getIsCollectiveFarm()) {
             dappAddress = this.getAccountAddress();
             dappArgs = [{ type: 'string', value: functionToCall }, ...dappArgs];
             functionToCall = 'callUnstakeProxy';
+            payments = [];
         }
 
         const txOptions = {
@@ -883,12 +890,7 @@ class AuthenticationService {
                 function: functionToCall,
                 args: dappArgs,
             },
-            payment: [
-                {
-                    assetId: WAVES_ASSET_ID,
-                    amount: extraFee,
-                },
-            ],
+            payment: payments,
         };
 
         return this.doSign(authType, txOptions);
