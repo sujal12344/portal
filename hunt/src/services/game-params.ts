@@ -71,15 +71,17 @@ class GameParamsServices {
         return Math.ceil((totalCapacity * quotient) / duration);
     };
 
-    getDuckFinalDesiredSpice = (duck: DuckLike): number => {
+    getDuckFinalDesiredSpice = async (duck: DuckLike): Promise<number> => {
         const desiredSpice = this.getDuckDesiredSpice(duck);
         const additionalCapacity = duckCapacityStorage.getAdditionalCapacityByDuck(duck.assetId);
-
+        const capacityFromFireSuit = await wearableContractDataStorage.getDuckAdditionalCapacityFromFireSuit(
+            duck.assetId,
+        );
         if (additionalCapacity === 0) {
-            return desiredSpice;
+            return desiredSpice + capacityFromFireSuit;
         }
 
-        return desiredSpice + this.getDuckAdditionalSpice(duck, additionalCapacity);
+        return desiredSpice + capacityFromFireSuit + this.getDuckAdditionalSpice(duck, additionalCapacity);
     };
 }
 
