@@ -211,6 +211,7 @@ export const possibleGenes = [
 ];
 
 export const GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
+export const GENERATIONS_FOR_RENT_FEE = ['G', 'H', 'I', 'K', 'L', 'M', 'N', 'O'];
 
 export const DUCK_GENERATION_NAMES: Record<
     typeof GENERATIONS[number],

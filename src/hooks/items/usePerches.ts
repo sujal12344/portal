@@ -33,7 +33,7 @@ export const useUserPerches = (nftId: string): TUserPerches => {
     const { data: perches } = usePerches();
 
     return {
-        userHasPerches: Boolean(perches?.[color]),
+        userHasPerches: duckDetails?.name?.endsWith('-JU') || Boolean(perches?.[color]),
         perchColor: `#${DUCK_COLORS[color]}`,
         perchColorLetter: color,
     };
