@@ -73,10 +73,9 @@ class GameParamsServices {
 
     getDuckFinalDesiredSpice = async (duck: DuckLike): Promise<number> => {
         const desiredSpice = this.getDuckDesiredSpice(duck);
-        let additionalCapacity = duckCapacityStorage.getAdditionalCapacityByDuck(duck.assetId);
-        const capacityFromFireSuit = await wearableContractDataStorage.getDuckAdditionalCapacityFromFireSuit(
-            duck.assetId,
-        );
+        let additionalCapacity = duckCapacityStorage.getAdditionalCapacityByDuck(duck.assetId) ?? 0;
+        const capacityFromFireSuit =
+            (await wearableContractDataStorage.getDuckAdditionalCapacityFromFireSuit(duck.assetId)) ?? 0;
         additionalCapacity = additionalCapacity + capacityFromFireSuit;
 
         return desiredSpice + this.getDuckAdditionalSpice(duck, additionalCapacity);
