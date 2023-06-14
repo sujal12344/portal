@@ -121,7 +121,7 @@ export class ApiService {
         try {
             const { data } = await axios.get(`${BACKEND_URL}/api/v1/address/${address}/ducks`, {
                 params: {
-                    withStakedOn: ['hunt'],
+                    withStakedOn: ['hunt', 'rented'],
                     with: ['achievements', 'breedStatus'],
                 },
             });
