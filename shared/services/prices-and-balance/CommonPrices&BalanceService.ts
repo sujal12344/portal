@@ -185,6 +185,11 @@ abstract class CommonPricesBalanceService {
                 .map((kv) => {
                     const assetId = kv.key.split('_')[1];
                     const xtnWeight = staticState.find((kv) => kv.key === `static_${XTN_ASSET_ID}_weight`).value;
+                    console.log('XTN PRICEEEEEEE', XTN_PRICE);
+                    console.log(
+                        'priceeeeeeeeee',
+                        (balancesMap[XTN_ASSET_ID] / xtnWeight / (balancesMap[assetId] / kv.value)) * 100,
+                    );
                     return {
                         pool,
                         weight: kv.value,
