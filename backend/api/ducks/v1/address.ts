@@ -32,6 +32,7 @@ ducksOnAddressRoutes.get('/address/:address', async (req, res) => {
             getInWarsDucks: !includeMetaraceParams,
             getOnMetarace: true,
             getAllRentedDucks: withAllRentedDucks,
+            getRented: withAllRentedDucks,
         })
         .catch((e): IDuckDetails[] => {
             logError(e, '[ERROR][DUCKS ON ADDRESS]', address);

@@ -35,7 +35,14 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
         const hasInvocationOf = checkScriptInvocation(invokeMethod);
 
         const thirdPartyLock = async (dapp: string, accessItemName: NftName) => {
-            if (hasInvocationOf(dapp).methods('lockDuck', 'buyAccessItemAndLockDuck', 'lockDuck')) {
+            if (
+                hasInvocationOf(dapp).methods(
+                    'lockDuck',
+                    'buyAccessItemAndLockDuck',
+                    'buyGlassesAndPutForRent',
+                    'putForRent',
+                )
+            ) {
                 for (const duckId of nftsTransfers.toAddress(FARMING_DAPP_ADDRESS)) {
                     const entry = findDataEntryByKey(`duck_${duckId}_unlockTime`, stateUpdates.dataEntries);
                     const until = getNumberValue(entry);
