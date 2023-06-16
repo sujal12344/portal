@@ -806,8 +806,8 @@ export default class FightRoom extends Room<FightGameplaySchema> {
             let winsFactor = 0;
             let playerEarned = 0;
             let duckEarned = 0;
-            let playerWinsFactor = 0;
-            let duckWinsFactor = 0;
+            const playerWinsFactor = 0;
+            const duckWinsFactor = 0;
 
             if (this.state.winner === sessionId) {
                 key = 'wins';
@@ -819,25 +819,23 @@ export default class FightRoom extends Room<FightGameplaySchema> {
             }
 
             if (playerIsWinner) {
-                duckWinsFactor = 10 * duckDoc.lvl;
-                winsFactor += duckWinsFactor;
+                winsFactor += duckDoc.lvl;
                 duckEarned = lapService.calculatePrize(
                     game.base,
                     game.coefficient,
                     game.subSum,
                     gameBudget,
                     gameWinsFactor + winsFactor,
-                    10 * duckDoc.lvl,
+                    duckDoc.lvl,
                 );
-                playerWinsFactor = 10 + duckDoc.lvl;
-                winsFactor += playerWinsFactor;
+                winsFactor += duckDoc.lvl;
                 playerEarned = lapService.calculatePrize(
                     game.base,
                     game.coefficient,
                     game.subSum,
                     gameBudget,
                     gameWinsFactor + winsFactor,
-                    10 + duckDoc.lvl,
+                    duckDoc.lvl,
                 );
                 this.winnerEarned = playerEarned;
             }
