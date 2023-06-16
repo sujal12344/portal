@@ -171,6 +171,7 @@ abstract class CommonPricesBalanceService {
     getPuzzleAssetPrices = async (): Promise<ICollectiveFarmTokenPrice[]> => {
         const { fetchData } = this.helperService;
         let allAssets = [];
+        const XTN_PRICE = await this.getAssetToDollarPrice('XTN');
         for (const pool of PUZZLE_POOLS) {
             const { data: staticState } = await fetchData(`addresses/data/${pool}?matches=static_.*?`);
             const balances = await this.getAssetBalances(pool);
@@ -188,7 +189,10 @@ abstract class CommonPricesBalanceService {
                         pool,
                         weight: kv.value,
                         assetId,
-                        price: (balancesMap[XTN_ASSET_ID] / xtnWeight / (balancesMap[assetId] / kv.value)) * 100,
+                        price:
+                            (balancesMap[XTN_ASSET_ID] / xtnWeight / (balancesMap[assetId] / kv.value)) *
+                            100 *
+                            XTN_PRICE,
                     };
                 });
             allAssets = allAssets.concat(assets);
