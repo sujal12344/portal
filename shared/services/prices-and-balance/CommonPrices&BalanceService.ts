@@ -195,8 +195,7 @@ abstract class CommonPricesBalanceService {
                         weight: kv.value,
                         assetId,
                         price:
-                            (balancesMap[XTN_ASSET_ID] / xtnWeight / (balancesMap[assetId] / kv.value)) *
-                            100 *
+                            ((balancesMap[XTN_ASSET_ID] / xtnWeight / (balancesMap[assetId] / kv.value)) * 100) /
                             XTN_PRICE,
                     };
                 });
