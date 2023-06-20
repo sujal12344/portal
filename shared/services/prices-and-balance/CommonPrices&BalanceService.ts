@@ -188,15 +188,21 @@ abstract class CommonPricesBalanceService {
                     console.log('XTN PRICEEEEEEE', XTN_PRICE);
                     console.log(
                         'priceeeeeeeeee',
+                        assetId,
                         (balancesMap[XTN_ASSET_ID] / xtnWeight / (balancesMap[assetId] / kv.value)) * 100,
+                    );
+                    console.log(
+                        pool,
+                        kv.value,
+                        assetId,
+                        ((balancesMap[XTN_ASSET_ID] / xtnWeight / (balancesMap[assetId] / kv.value)) * 100) / XTN_PRICE,
                     );
                     return {
                         pool,
                         weight: kv.value,
                         assetId,
                         price:
-                            (balancesMap[XTN_ASSET_ID] / xtnWeight / (balancesMap[assetId] / kv.value)) *
-                            100 *
+                            ((balancesMap[XTN_ASSET_ID] / xtnWeight / (balancesMap[assetId] / kv.value)) * 100) /
                             XTN_PRICE,
                     };
                 });
