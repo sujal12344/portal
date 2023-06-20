@@ -46,6 +46,13 @@ export const rewardSchema = new Schema<TReward>({
         type: Schema.Types.Mixed,
         required: false,
     },
+    duckOwnerRewardAmount: {
+        type: Number,
+        default: 0,
+    },
+    duckOwner: {
+        type: String,
+    },
 });
 
 export const goldenEggSchema = new Schema<IGoldenEgg>({
