@@ -967,6 +967,14 @@
             "art_feed10": {
                 "title": "Feed limit +10",
                 "description": "Adds +10 to your feed limit"
+            },
+            "art_feed50": {
+                "title": "Feed limit +50",
+                "description": "Adds +50 to your feed limit"
+            },
+            "art_feed100": {
+                "title": "Feed limit +100",
+                "description": "Adds +100 to your feed limit"
             }
         }
     },

@@ -102,6 +102,8 @@ export const WEARABLE_ITEM_GROUP: Record<`ART-${string}`, DuckConnectionType> = 
 export const ITEM_GROUP: Record<`ART-${string}`, ItemGroupType> = {
     ...WEARABLE_ITEM_GROUP,
     'ART-FEED10': 'CONSUMABLE',
+    'ART-FEED50': 'CONSUMABLE',
+    'ART-FEED100': 'CONSUMABLE',
     'ART-CURE': 'CONSUMABLE',
     'ART-CUST-COSM': 'CONSUMABLE',
 };

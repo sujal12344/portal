@@ -16,6 +16,8 @@ export enum ARTEFACT_TYPE {
     'XSOCK' = 'ART-XSOCK',
     'XTREE' = 'ART-XTREE',
     'FEED10' = 'ART-FEED10',
+    'FEED50' = 'ART-FEED50',
+    'FEED100' = 'ART-FEED100',
     'CURE' = 'ART-CURE',
     'CUST-COSM' = 'ART-CUST-COSM',
 }

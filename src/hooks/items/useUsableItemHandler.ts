@@ -50,7 +50,7 @@ const useUsableItemHandler = <A extends Artefact>(artefact: A, params?: HandlerP
     const { type } = artefact;
     const feedLimitHandler = useFeedLimitHandler(artefact, params);
 
-    if (type === 'ART-FEED10') {
+    if (type === 'ART-FEED10' || type === 'ART-FEED50' || type === 'ART-FEED100') {
         return feedLimitHandler;
     }
 
