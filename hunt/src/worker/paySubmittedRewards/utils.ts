@@ -17,11 +17,21 @@ export const groupByReceiverAddress = (eggs): { [key: string]: IGoldenEgg[] } =>
 export const adaptData = (data) => {
     const eggIds = [];
     let totalAmount = 0;
+    const rentalDucksRewards = {};
 
     const payments = data.map(([address, eggs]: [string, Array<IGoldenEgg & { _id: string }>]) => {
         const amount = eggs.reduce((acc, egg) => {
             if (egg.reward.type !== RewardTypesEnum.SPICE) {
                 return acc;
+            }
+            if (egg.reward.duckOwnerRewardAmount && egg.reward.duckOwner) {
+                const duckOwnerAddress = egg.reward.duckOwner;
+                if (rentalDucksRewards[duckOwnerAddress]) {
+                    rentalDucksRewards[duckOwnerAddress] =
+                        rentalDucksRewards[duckOwnerAddress] + egg.reward.duckOwnerRewardAmount;
+                } else {
+                    rentalDucksRewards[duckOwnerAddress] = egg.reward.duckOwnerRewardAmount;
+                }
             }
             eggIds.push(egg._id);
             totalAmount += egg.reward.amount * egg.reward.multiplier;
@@ -32,6 +42,24 @@ export const adaptData = (data) => {
             amount,
         };
     });
+    log('Rental ducks rewards map', rentalDucksRewards);
+
+    payments.forEach((payment) => {
+        if (rentalDucksRewards[payment.address]) {
+            payment.amount = payment.amount + rentalDucksRewards[payment.address];
+            delete rentalDucksRewards[payment.address];
+        }
+    });
+
+    log('Rental ducks rewards map after mapping', rentalDucksRewards);
+
+    Object.keys(rentalDucksRewards).forEach((address) => {
+        payments.push({
+            address,
+            amount: rentalDucksRewards[address],
+        });
+    });
+
     return {
         eggIds,
         totalAmount,
