@@ -13,6 +13,7 @@ import { nftsBlockchainCursor } from '../../services/locator';
 
 const METARACE_DAPP_ADDRESS = configService.getValue('METARACE_DAPP_ADDRESS');
 const NEW_HUNT_DAPP_ADDRESS = configService.getValue('NEW_HUNT_DAPP_ADDRESS');
+const RENT_DAPP_ADDRESS = configService.getValue('RENT_DAPP_ADDRESS');
 const GAME_DAPP_ADDRESS = configService.getValue('GAME_DAPP_ADDRESS');
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 const FARMING_DAPP_ADDRESS = configService.getValue('FARMING_DAPP_ADDRESS');
@@ -35,14 +36,7 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
         const hasInvocationOf = checkScriptInvocation(invokeMethod);
 
         const thirdPartyLock = async (dapp: string, accessItemName: NftName) => {
-            if (
-                hasInvocationOf(dapp).methods(
-                    'lockDuck',
-                    'buyAccessItemAndLockDuck',
-                    'buyGlassesAndPutForRent',
-                    'putForRent',
-                )
-            ) {
+            if (hasInvocationOf(dapp).methods('lockDuck', 'buyAccessItemAndLockDuck')) {
                 for (const duckId of nftsTransfers.toAddress(FARMING_DAPP_ADDRESS)) {
                     const entry = findDataEntryByKey(`duck_${duckId}_unlockTime`, stateUpdates.dataEntries);
                     const until = getNumberValue(entry);
@@ -53,6 +47,15 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                         await lockNft({ intoDApp: dapp, assetId, until });
                     }
                 }
+            }
+        };
+
+        const thirdPartyRentLock = async (dapp: string) => {
+            if (hasInvocationOf(dapp).methods('rentDuckFromUser')) {
+                const duckId = invokeMethod.args[0].toString();
+                const entry = findDataEntryByKey(`duck_${duckId}_unlockTime`, stateUpdates.dataEntries);
+                const until = getNumberValue(entry);
+                await lockNft({ intoDApp: NEW_HUNT_DAPP_ADDRESS, assetId: duckId, until });
             }
         };
 
@@ -84,6 +87,7 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
 
             await thirdPartyLock(METARACE_DAPP_ADDRESS, 'ACCESS-RACE');
             await thirdPartyLock(NEW_HUNT_DAPP_ADDRESS, 'ACCESS-HUNT');
+            await thirdPartyRentLock(RENT_DAPP_ADDRESS);
             await thirdPartyUnlock(METARACE_DAPP_ADDRESS, 'ACCESS-RACE');
             await thirdPartyUnlock(NEW_HUNT_DAPP_ADDRESS, 'ACCESS-HUNT');
 
