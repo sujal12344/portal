@@ -337,7 +337,7 @@ export class RewardsService {
             max: Math.min(maxReward, rewardsLeft, maxSpreadThreshold),
         });
 
-        return Math.round(reward * 1e8);
+        return Math.max(Math.round(reward * 1e8), 0);
     }
 
     protected async openMarketingEgg(openEggRequest: TOpenEggRequest, goldenEggDetails: IGoldenEgg): Promise<TReward> {
