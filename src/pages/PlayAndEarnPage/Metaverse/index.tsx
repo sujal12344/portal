@@ -12,7 +12,6 @@ const warsImg = staticsService.get('PLAY_AND_EARN', 'WARS');
 const metaraceImg = staticsService.get('PLAY_AND_EARN', 'METARACE');
 const huntImg = staticsService.get('PLAY_AND_EARN', 'HUNT');
 const waveslandsImg = staticsService.get('PLAY_AND_EARN', 'WAVESLANDS');
-const ducklinzationImg = staticsService.get('PLAY_AND_EARN', 'DUCKLIZATION');
 const roundsImg = staticsService.get('PLAY_AND_EARN', 'ROUNDS');
 
 const Metaverse: FC = () => (
@@ -47,14 +46,6 @@ const Metaverse: FC = () => (
                     className={st.card}
                     url="https://waveslands.com"
                     buttonType="play"
-                    external
-                />
-                <MetaverseCard
-                    id="metaverse.cards.ducklization"
-                    img={ducklinzationImg}
-                    className={st.card}
-                    url="https://ducklization.com"
-                    buttonType="learn"
                     external
                 />
                 <MetaverseCard
