@@ -68,8 +68,8 @@ const RewardRatio: FC<IProps> = ({ className }) => {
             <RangeDouble
                 valueFrom={Number(rewardFrom)}
                 valueTo={Number(rewardTo)}
-                max={maxRewardPercentage}
-                min={minRewardPercentage}
+                max={100 - minRewardPercentage}
+                min={100 - maxRewardPercentage}
                 onChange={handleChangeSlider}
                 onChangeCompleted={handleChangeSliderCompleted}
             />

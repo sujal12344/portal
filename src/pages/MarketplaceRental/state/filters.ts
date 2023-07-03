@@ -66,8 +66,8 @@ export const filtersAtomSelector = selector<Filters>({
 
         return {
             ...filters,
-            rewardFrom: filters.rewardFrom ?? minRewardPercentage,
-            rewardTo: filters.rewardTo ?? maxRewardPercentage,
+            rewardFrom: filters.rewardFrom ?? 100 - maxRewardPercentage,
+            rewardTo: filters.rewardTo ?? 100 - minRewardPercentage,
         };
     },
 });
