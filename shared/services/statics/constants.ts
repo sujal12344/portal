@@ -18,7 +18,6 @@ export const PATHS = {
         METARACE: '/metaverse/play-and-earn/metarace.png',
         HUNT: '/metaverse/play-and-earn/hunt.png',
         WAVESLANDS: '/metaverse/play-and-earn/waveslands.png',
-        DUCKLIZATION: '/metaverse/play-and-earn/ducklization.png',
         ROUNDS: '/metaverse/play-and-earn/squid.png',
     },
 };
