@@ -7,8 +7,11 @@ import setDuckStatusAsRent from '../../services/rental/setDuckStatusAsRent';
 import { findDataEntryByMatch } from '../../domain/filters';
 import { REGEXP } from '../../constants';
 import sendDuckBack from '../../services/rental/sendDuckBack';
+import { unlockNft } from '../../services/nft-services';
 
 const RENT_DAPP_ADDRESS = configService.getValue('RENT_DAPP_ADDRESS');
+const NEW_HUNT_DAPP_ADDRESS = configService.getValue('NEW_HUNT_DAPP_ADDRESS');
+
 const RENT_DUCK_METHOD_NAME = 'rentDuckFromUser';
 const CLAIM_DUCK_METHOD_NAME = 'claimDuckBack';
 const PUT_FOR_RENT_METHOD_NAME = 'putForRent';
@@ -63,6 +66,7 @@ const processRental = async (transactions: ParsedTransaction[]) => {
         if (claimDuckTransaction) {
             const { args } = claimDuckTransaction;
             const duckId = args[0].toString();
+            await unlockNft({ assetId: duckId, dApps: [NEW_HUNT_DAPP_ADDRESS] });
             await unlockFromRent({ duckId });
         }
 
@@ -70,6 +74,7 @@ const processRental = async (transactions: ParsedTransaction[]) => {
         if (sendDuckBackTransaction) {
             const { args } = sendDuckBackTransaction;
             const duckId = args[0].toString();
+            await unlockNft({ assetId: duckId, dApps: [NEW_HUNT_DAPP_ADDRESS] });
             await sendDuckBack({ duckId });
         }
     }

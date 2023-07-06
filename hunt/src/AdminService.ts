@@ -219,7 +219,7 @@ class AdminService {
                     return acc;
                 }
 
-                if (egg.reward.duckOwnerRewardAmount && egg.reward.duckOwnerRewardAmount) {
+                if (egg.reward.duckOwnerRewardAmount && egg.reward.duckOwner) {
                     rentalDucksRewards.push({
                         address: egg.reward.duckOwner,
                         amount: egg.reward.duckOwnerRewardAmount,
