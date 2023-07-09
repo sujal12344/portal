@@ -1,0 +1,722 @@
+.st0 {
+    fill: #2d512b;
+}
+.st1 {
+    fill: #2a8e20;
+}
+.st2 {
+    fill: #7297c1;
+}
+.st3 {
+    fill: #7c665f;
+}
+.st4 {
+    fill: #565163;
+}
+.st5 {
+    fill: #99837f;
+}
+.st6 {
+    fill: #a8979a;
+}
+.st7 {
+    fill: #4b4c68;
+}
+.st8 {
+    fill: #3d4166;
+}
+.st9 {
+    fill: #686a89;
+}
+.st10 {
+    fill: #726070;
+}
+.st11 {
+    fill: #727293;
+}
+.st12 {
+    fill: #575772;
+}
+.st13 {
+    fill: #666176;
+}
+.st14 {
+    fill: #898195;
+}
+.st15 {
+    fill: #514a5e;
+}
+.st16 {
+    fill: #8f8fb2;
+}
+.st17 {
+    fill: #a09db4;
+}
+.st18 {
+    fill: #3a3b56;
+}
+.st19 {
+    fill: #66667f;
+}
+.st20 {
+    fill: #aa9d9a;
+}
+.st21 {
+    fill: #5e6679;
+}
+.st22 {
+    fill: #7f6e74;
+}
+.st23 {
+    fill: #7e7f9b;
+}
+.st24 {
+    fill: #353756;
+}
+.st25 {
+    fill: #686982;
+}
+.st26 {
+    fill: #797fa0;
+}
+.st27 {
+    fill: #9ea4c4;
+}
+.st28 {
+    fill: #544659;
+}
+.st29 {
+    fill: #87717a;
+}
+.st30 {
+    fill: #a895a1;
+}
+.st31 {
+    fill: #494c6d;
+}
+.st32 {
+    fill: #866a89;
+}
+.st33 {
+    fill: #705d7a;
+}
+.st34 {
+    fill: #604f6c;
+}
+.st35 {
+    fill: #a589a9;
+}
+.st36 {
+    fill: #c4adcc;
+}
+.st37 {
+    fill: #79819b;
+}
+.st38 {
+    fill: #50537f;
+}
+.st39 {
+    fill: #b568b8;
+}
+.st40 {
+    fill: #ce89d6;
+}
+.st41 {
+    fill: #8c4b95;
+}
+.st42 {
+    fill: #4a4d68;
+}
+.st43 {
+    fill: #696e91;
+}
+.st44 {
+    fill: #867993;
+}
+.st45 {
+    fill: #706781;
+}
+.st46 {
+    fill: #605872;
+}
+.st47 {
+    fill: #a598b3;
+}
+.st48 {
+    fill: #c4b9d4;
+}
+.st49 {
+    fill: #937da1;
+}
+.st50 {
+    fill: #4a5a77;
+}
+.st51 {
+    fill: #68738e;
+}
+.st52 {
+    fill: #bfaba5;
+}
+.st53 {
+    fill: #737799;
+}
+.st54 {
+    fill: #52567a;
+}
+.st55 {
+    fill: #7a7291;
+}
+.st56 {
+    fill: #464760;
+}
+.st57 {
+    fill: #8e94b7;
+}
+.st58 {
+    fill: #827590;
+}
+.st59 {
+    fill: #7f7c8b;
+}
+.st60 {
+    fill: #968ca7;
+}
+.st61 {
+    fill: #7679a5;
+}
+.st62 {
+    fill: #6d6b7f;
+}
+.st63 {
+    fill: #2f7763;
+}
+.st64 {
+    fill: #15828c;
+}
+.st65 {
+    fill: #11aa5f;
+}
+.st66 {
+    fill: #14e270;
+}
+.st67 {
+    fill: #0ea8a9;
+}
+.st68 {
+    fill: #00e8d8;
+}
+.st69 {
+    fill: #31ffb3;
+}
+.st70 {
+    fill: #ffffff;
+}
+.st71 {
+    fill: #097034;
+}
+.st72 {
+    fill: #0ed6a9;
+}
+.st73 {
+    fill: #2f7799;
+}
+.st74 {
+    fill: #1c81b7;
+}
+.st75 {
+    fill: #0081e1;
+}
+.st76 {
+    fill: #11b7c5;
+}
+.st77 {
+    fill: #00bef4;
+}
+.st78 {
+    fill: #bbfff7;
+}
+.st79 {
+    fill: #395677;
+}
+.st80 {
+    fill: #365e64;
+}
+.st81 {
+    fill: #368b64;
+}
+.st82 {
+    fill: #636b8c;
+}
+.st83 {
+    fill: #665b75;
+}
+.st84 {
+    fill: #42374b;
+}
+.st85 {
+    fill: #ff6896;
+}
+.st86 {
+    fill: #ff72b4;
+}
+.st87 {
+    fill: #ed72de;
+}
+.st88 {
+    fill: #fea8c2;
+}
+.st89 {
+    fill: #edaff1;
+}
+.st90 {
+    fill: #fff0f4;
+}
+.st91 {
+    fill: #a88231;
+}
+.st92 {
+    fill: #876362;
+}
+.st93 {
+    fill: #c19c57;
+}
+.st94 {
+    fill: #826abf;
+}
+.st95 {
+    fill: #4f427f;
+}
+.st96 {
+    fill: #a99bdb;
+}
+.st97 {
+    fill: none;
+    stroke: #000017;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+}
+.st98 {
+    fill: #000017;
+}
+.st99 {
+    fill: #61373d;
+}
+.st100 {
+    fill: #b57671;
+}
+.st101 {
+    fill: #926264;
+}
+.st102 {
+    fill: #75474d;
+}
+.st103 {
+    fill: #542a31;
+}
+.st104 {
+    fill: #a67272;
+}
+.st105 {
+    fill: #99686c;
+}
+.st106 {
+    fill: #542d3a;
+}
+.st107 {
+    fill: #eed6e2;
+}
+.st108 {
+    fill: #9e8793;
+}
+.st109 {
+    fill: #80636d;
+}
+.st110 {
+    fill: #bcafba;
+}
+.st111 {
+    fill: #fff5ff;
+}
+.st112 {
+    fill: #e6c8d3;
+}
+.st113 {
+    fill: #421820;
+}
+.st114 {
+    fill: #82575b;
+}
+.st115 {
+    fill: #7a4d54;
+}
+.st116 {
+    fill: #b58384;
+}
+.st117 {
+    fill: #304c17;
+}
+.st118 {
+    fill: #6bad1a;
+}
+.st119 {
+    fill: #8c5254;
+}
+.st120 {
+    fill: #63383e;
+}
+.st121 {
+    fill: #683d42;
+}
+.st122 {
+    fill: #3d722b;
+}
+.st123 {
+    fill: #a36c70;
+}
+.st124 {
+    opacity: 0.5;
+    fill: #fff5ff;
+}
+.st125 {
+    fill: #1f0000;
+}
+.st126 {
+    fill: none;
+    stroke: #1f0000;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+}
+.st127 {
+    fill: #c26948;
+}
+.st128 {
+    fill: #ff9061;
+}
+.st129 {
+    fill: #8a473b;
+}
+.st130 {
+    fill: #ffa5e2;
+}
+.st131 {
+    fill: #ffccf2;
+}
+.st132 {
+    fill: #97577a;
+}
+.st133 {
+    fill: #e546cc;
+}
+.st134 {
+    opacity: 0.55;
+    fill: #97577a;
+}
+.st135 {
+    fill: none;
+    stroke: #b61da0;
+    stroke-miterlimit: 10;
+}
+.st136 {
+    fill: #f291ff;
+}
+.st137 {
+    fill: #ffb8ff;
+}
+.st138 {
+    fill: #8a43aa;
+}
+.st139 {
+    fill: #d832fc;
+}
+.st140 {
+    opacity: 0.55;
+    fill: #8a43aa;
+}
+.st141 {
+    fill: none;
+    stroke: #a909d0;
+    stroke-miterlimit: 10;
+}
+.st142 {
+    fill: #b61da0;
+    stroke: #b61da0;
+    stroke-miterlimit: 10;
+}
+.st143 {
+    fill: #f291ff;
+    stroke: #a909d0;
+    stroke-miterlimit: 10;
+}
+.st144 {
+    fill: #ffc5ff;
+}
+.st145 {
+    fill: #ff6bef;
+}
+.st146 {
+    fill: #dd5cf7;
+}
+.st147 {
+    fill: #fba6ff;
+}
+.st148 {
+    fill: #7a4c52;
+}
+.st149 {
+    fill: #83a200;
+}
+.st150 {
+    fill: #96b122;
+}
+.st151 {
+    fill: #3c722a;
+}
+.st152 {
+    fill: #23681d;
+}
+.st153 {
+    fill: #1a5413;
+}
+.st154 {
+    fill: #3cae2a;
+}
+.st155 {
+    fill: #55962a;
+}
+.st156 {
+    fill: #386d00;
+}
+.st157 {
+    fill: #16dd00;
+}
+.st158 {
+    fill: #31682d;
+}
+.st159 {
+    fill: #f2cf00;
+}
+.st160 {
+    fill: #f28e00;
+}
+.st161 {
+    fill: #ffe969;
+}
+.st162 {
+    fill: #9b4d19;
+}
+.st163 {
+    fill: #ffa166;
+}
+.st164 {
+    fill: #ff6066;
+}
+.st165 {
+    fill: #ffbbcf;
+}
+.st166 {
+    fill: #ffd1ff;
+}
+.st167 {
+    fill: #c11f7f;
+}
+.st168 {
+    fill: #a9ccff;
+}
+.st169 {
+    fill: #da7dff;
+}
+.st170 {
+    fill: #fff63c;
+}
+.st171 {
+    fill: #6a5872;
+}
+.st172 {
+    fill: #c85872;
+}
+.st173 {
+    fill: #eeccff;
+}
+.st174 {
+    fill: #ff7dff;
+}
+.st175 {
+    fill: #af5872;
+}
+.st176 {
+    fill: #ff5872;
+}
+.st177 {
+    fill: #ffe4ae;
+}
+.st178 {
+    fill: #ffce40;
+}
+.st179 {
+    fill: #ffbbae;
+}
+.st180 {
+    fill: #ffa540;
+}
+.st181 {
+    fill: #c2d5ff;
+}
+.st182 {
+    fill: #c2bfd6;
+}
+.st183 {
+    fill: #ede49d;
+}
+.st184 {
+    fill: #e2ac00;
+}
+.st185 {
+    fill: #a2dadd;
+}
+.st186 {
+    fill: none;
+    stroke: #000000;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+}
+.st187 {
+    opacity: 0.4;
+    fill: #55962a;
+}
+.st188 {
+    opacity: 0.4;
+    fill: #3c722a;
+}
+.st189 {
+    fill: #56960c;
+}
+.st190 {
+    fill: #c87e59;
+}
+.st191 {
+    fill: #f7a35e;
+}
+.st192 {
+    fill: #fcaa57;
+}
+.st193 {
+    fill: #ffb966;
+}
+.st194 {
+    fill: #844327;
+}
+.st195 {
+    fill: #d13b6a;
+}
+.st196 {
+    fill: #e2c698;
+}
+.st197 {
+    fill: #9da0a5;
+}
+.st198 {
+    fill: #f4e3cb;
+}
+.st199 {
+    fill: #f4717d;
+}
+.st200 {
+    fill: #f9acb6;
+}
+.st201 {
+    fill: #aa7f5e;
+}
+.st202 {
+    fill: #6a6b72;
+}
+.st203 {
+    opacity: 0.3;
+    fill: #6a6b72;
+}
+.st204 {
+    fill: #0064b6;
+}
+.st205 {
+    fill: #6da9d1;
+}
+.st206 {
+    fill: #225475;
+}
+.st207 {
+    fill: #11374c;
+}
+.st208 {
+    fill: #ff7232;
+}
+.st209 {
+    fill: #fc63a1;
+}
+.st210 {
+    fill: #b2366e;
+}
+.st211 {
+    fill: #83366e;
+}
+.st212 {
+    fill: #ff9fcb;
+}
+.st213 {
+    fill: #009db6;
+}
+.st214 {
+    fill: #495363;
+}
+.st215 {
+    fill: #98b2d8;
+}
+.st216 {
+    fill: #a89486;
+}
+.st217 {
+    fill: #5bbe00;
+}
+.st218 {
+    fill: #2e6d27;
+}
+.st219 {
+    fill: #ff40fb;
+}
+.st220 {
+    fill: #ffe040;
+}
+.st221 {
+    fill: #ff6040;
+}
+.st222 {
+    fill: #ff81fb;
+}
+.st223 {
+    fill: #fffbcf;
+}
+.st224 {
+    fill: #adea6e;
+}
+.st225 {
+    opacity: 0.4;
+    fill: #c87e59;
+}
+.st226 {
+    opacity: 0.4;
+    fill: #844327;
+}
+.st227 {
+    opacity: 0.4;
+    fill: #61373d;
+}
+.st228 {
+    opacity: 0.4;
+    fill: #542a31;
+}
+.st229 {
+    opacity: 0.4;
+    fill: #353756;
+}
+.st230 {
+    opacity: 0.4;
+    fill: #32293a;
+}
