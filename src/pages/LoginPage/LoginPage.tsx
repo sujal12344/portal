@@ -54,7 +54,7 @@ class LoginPage extends Component<Props, State> {
             const iframes = window.document.querySelectorAll('iframe');
             let signerIframe;
             for (let k = 0; k < iframes.length; k++) {
-                if (iframes.item(k).src && iframes.item(k).src.indexOf('waves.exchange/signer') !== -1) {
+                if (iframes.item(k).src && iframes.item(k).src.indexOf('wx.network/signer-cloud') !== -1) {
                     signerIframe = iframes.item(k);
                 }
             }
