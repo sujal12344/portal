@@ -65,7 +65,7 @@
         "@sweetalert/with-react": "^0.1.1",
         "@waves.exchange/provider-cloud": "^1.2.0",
         "@waves.exchange/provider-web": "^1.4.0",
-        "@waves/signer": "^1.0.3",
+        "@waves/signer": "^1.1.0",
         "@waves/ts-lib-crypto": "^1.4.4-beta.1",
         "@waves/waves-transactions": "^4.1.9-beta.3",
         "axios": "^0.21.1",
