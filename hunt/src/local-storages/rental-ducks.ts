@@ -23,12 +23,15 @@ class RentalDucksContractDataStorage {
                 'seconds',
             ]);
         }
-        const ducksWithHuntProperties = await rentalDucksServices.getDuckHuntProperties(
-            rentalDucks.map((duck) => duck.duckId),
-        );
-        await rentalDucksServices.saveDuckHuntProperties(ducksWithHuntProperties);
-
-        logTime((spentTime) => ['[DUCKS STORAGE][SYNC] Finished sync in', spentTime.fromLast, 'seconds']);
+        try {
+            const ducksWithHuntProperties = await rentalDucksServices.getDuckHuntProperties(
+                rentalDucks.map((duck) => duck.duckId),
+            );
+            await rentalDucksServices.saveDuckHuntProperties(ducksWithHuntProperties);
+            logTime((spentTime) => ['[DUCKS STORAGE][SYNC] Finished sync in', spentTime.fromLast, 'seconds']);
+        } catch (err) {
+            log('[ERROR][DUCKS STORAGE][SYNC]', err);
+        }
     };
 
     parseUpdates = async (dataEntryUpdates: ContractDataUpdate[]) => {
@@ -38,14 +41,18 @@ class RentalDucksContractDataStorage {
             return;
         }
 
-        for (const update of contractDataUpdates) {
-            if (update.value === 'IDLE' && update.key.startsWith('duck_') && update.key.endsWith('_status')) {
-                const duckId = update.key.replace('duck_', '').replace('_status', '');
-                log('[RENTAL DUCKS STORAGE][SYNC] FOUND NEW RENTAL DUCK', duckId);
+        try {
+            for (const update of contractDataUpdates) {
+                if (update.value === 'IDLE' && update.key.startsWith('duck_') && update.key.endsWith('_status')) {
+                    const duckId = update.key.replace('duck_', '').replace('_status', '');
+                    log('[RENTAL DUCKS STORAGE][SYNC] FOUND NEW RENTAL DUCK', duckId);
 
-                const ducksWithHuntProperties = await rentalDucksServices.getDuckHuntProperties([duckId]);
-                await rentalDucksServices.saveDuckHuntProperties(ducksWithHuntProperties);
+                    const ducksWithHuntProperties = await rentalDucksServices.getDuckHuntProperties([duckId]);
+                    await rentalDucksServices.saveDuckHuntProperties(ducksWithHuntProperties);
+                }
             }
+        } catch (err) {
+            log('[ERROR][RENTAL DUCKS STORAGE][parseUpdates]', err);
         }
     };
 }

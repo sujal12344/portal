@@ -88,7 +88,7 @@ export class ApiService {
                 return data;
             } catch (e) {
                 if (axios.isAxiosError(e)) {
-                    if (e.response.status === 404) {
+                    if (e.response?.status === 404) {
                         throw new RequestException('Not Found', "Can't find a duck", { origin: e.toJSON() });
                     }
                     throw new BackendException(e.toJSON());
