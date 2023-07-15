@@ -43,7 +43,8 @@ const InRental: FC<IProps> = () => {
     } = data ?? {};
     const { handleClaimBack, handleSendBack } = useDuckRentHandlers();
     const [loading, setLoading] = useState(false);
-    const { hours, minutes, days } = useReactCountdown(dayjs(rentedAt).add(lockDuration, 'ms').valueOf());
+    const lockExpiration = dayjs(rentedAt).add(lockDuration, 'ms').valueOf();
+    const { hours, minutes, days } = useReactCountdown(lockExpiration);
 
     const handleOnClaimBack = useEffectiveCallback(async () => {
         setLoading(true);
@@ -108,10 +109,10 @@ const InRental: FC<IProps> = () => {
                 <StatisticItem title="duckpage.main_tab.in_duck_hunt.statistics.eggs_capacity" value={eggsCapacity} />
             </ContentBlock>
 
-            {isOwner && (
+            {isOwner && status === RentalDuckStatus.RENTED && (
                 <Button
                     fluid
-                    disabled={status === RentalDuckStatus.RENTED || loading}
+                    disabled={lockExpiration > dayjs().valueOf() || loading}
                     size="big"
                     className={st.btn}
                     color="default"
