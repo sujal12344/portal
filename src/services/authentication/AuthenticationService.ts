@@ -59,6 +59,7 @@ const USDT_ASSET_ID = getAssetID('USDT');
 const LOTTERY_ASSET_ID = isDevEnv() ? EGG_ASSET_ID : USDT_ASSET_ID;
 const AMM_DAPP_ADDRESS = getAddress('AMM_DAPP_ADDRESS');
 const AMM_DAPP_LAYER_2_ADDRESS = getAddress('AMM_DAPP_LAYER_2_ADDRESS');
+const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
 
 const payment = (
     payments: Array<{
@@ -226,6 +227,30 @@ class AuthenticationService {
             return result.signature;
         }
         return this.signer[authType].signMessage(message);
+    };
+
+    finishTurtleHatching = async (authType, hatchingTxId, extraFee) => {
+        const txOptions = {
+            dApp: TURTLES_INCUBATOR_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'finishTRTLHatching',
+                args: [
+                    {
+                        type: 'string',
+                        value: hatchingTxId,
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
+        };
+
+        return this.doSign(authType, txOptions);
     };
 
     finishHatching = async (authType, hatchingTxId, extraFee) => {
@@ -1388,10 +1413,10 @@ class AuthenticationService {
                     assetId: SPICE_ASSET_ID,
                     amount: feedAmount,
                 },
-                {
-                    assetId: WAVES_ASSET_ID,
-                    amount: extraFee,
-                },
+                // {
+                //     assetId: WAVES_ASSET_ID,
+                //     amount: extraFee,
+                // },
             ]),
         };
 
@@ -1418,6 +1443,33 @@ class AuthenticationService {
                 {
                     assetId: WAVES_ASSET_ID,
                     amount: extraFee,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    buyGenesisTurtle = async (authType, turtlePrice, extraFee) => {
+        const txOptions = {
+            dApp: TURTLES_INCUBATOR_DAPP_ADDRESS,
+            call: {
+                function: 'startTRTLHatching',
+                args: [
+                    {
+                        type: 'string',
+                        value: getReferrerAddress(),
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: turtlePrice,
                 },
             ]),
         };

@@ -1,0 +1,290 @@
+import type CommonHelperService from '../helper';
+import { attempt, capitalize, split, urlString } from '../../utils';
+import { TurtleColorNames, Turtles, TURTLE_GENERATION_NAMES } from '$shared/constants/turtles';
+import { Worlds } from '$shared/enums';
+import { DUCK_GENERATION_NAMES, TURTLE_COLORS } from '$shared/constants';
+import { AssetDetails, ITurtleParamsFromGenotype, ITurtlesDetails, WithRarityParams } from '$shared/types';
+import CommonTurtlesIncubatorService from '../turtles-incubator';
+import CommonAssetsService from '../assets';
+import CommonProductionService from '../production';
+import { isAddress } from '$shared/domain/guards';
+import { getAddress } from '$shared/domain/constants';
+
+const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
+const TURTLES_BREEDER_DAPP_ADDRESS = getAddress('TURTLES_BREEDER_DAPP');
+
+abstract class CommonTurtlesService {
+    abstract helperService: CommonHelperService;
+    abstract assetsService: CommonAssetsService;
+    abstract productionService: CommonProductionService;
+    abstract turtlesIncubatorService: CommonTurtlesIncubatorService;
+
+    abstract IMAGES_SERVICE_URL: string;
+    abstract APP_URL: string;
+
+    getTurtleNameFromGene = (geneString: string) => {
+        const gene = geneString.startsWith('TRTL-') ? split(geneString, '-')[1] : geneString;
+
+        if (gene in Turtles) {
+            return Turtles[gene].name;
+        }
+
+        const name = gene
+            .split('')
+            .map((gene, index) => Turtles[gene]?.[index])
+            .join('')
+            .toLowerCase();
+
+        return capitalize(name);
+    };
+
+    /**
+     * @description Returns a link to a duck image by genotype
+     *
+     * @param {string} genotype
+     * @param {object} options
+     * @param {boolean} [options.onFarming=false]
+     * @param {(string | null)} [options.color=null]
+     * @param {boolean} [options.jedi=false]
+     * @param {string} [options.assetId='_']
+     * @param {Worlds} [options.world=Worlds.None]
+     *
+     * @return {string}
+     */
+    getImageByGenotype = (
+        genotype: string,
+        options?: {
+            onPerch?: boolean;
+            color?: string | null;
+            jedi?: boolean;
+            assetId?: assetId;
+            world?: Worlds;
+            direction?: number;
+            grayscale?: boolean;
+        },
+    ): string => {
+        const {
+            onPerch = false,
+            color = null,
+            jedi = false,
+            assetId,
+            world = Worlds.None,
+            direction = 0,
+            grayscale = false,
+        } = options ?? {};
+        const hasDruckGenes = genotype.includes('I');
+
+        return urlString(`${this.IMAGES_SERVICE_URL}/api/images/TRTL-${genotype}.svg`, {
+            onPerch,
+            color,
+            jedi,
+            druck: hasDruckGenes ? (this.helperService.assetIdAsFloat(assetId ?? '_') > 0.5 ? '1' : '2') : null,
+            world,
+            assetId,
+            direction,
+            grayscale,
+        });
+    };
+
+    getTurtleImageByAssetId = (
+        assetId: turtleId | null | undefined,
+        params: { filter?: 'grayscale'; cacheTs?: number } = {},
+    ) => {
+        if (assetId) {
+            return urlString(
+                `${this.IMAGES_SERVICE_URL}/api${params.cacheTs ? '/uncached' : ''}/turtles/${assetId}.svg`,
+                { filter: params.filter },
+                params.cacheTs ? `t=${params.cacheTs}` : '',
+            );
+        }
+
+        return `${this.APP_URL}/img/metaverse/ducklization_img.png`;
+    };
+
+    getOneTurtle = async (callerAddress: addressId, hatchTxId: txId): Promise<AssetDetails & WithRarityParams> => {
+        const duckId = await attempt(
+            () => this.turtlesIncubatorService.fetchTurtleIdByHatchTx(callerAddress, hatchTxId),
+            {
+                interAttemptsSleepTime: 1000,
+                maxAttempts: 5,
+                isResultSatisfies: (res) => res != null,
+            },
+        );
+
+        if (!duckId) {
+            throw new Error(`Can't find duck id with for ${callerAddress} with transaction ${hatchTxId}`);
+        }
+
+        const duck = await this.assetsService.fetchAssetDetails(duckId.value);
+        const [duckWithRarity] = await this.productionService.addRarity([duck]);
+
+        return duckWithRarity;
+    };
+
+    getTurtleParametersFromGenotype = (
+        name: string,
+        { assetId, cacheTs }: { assetId?: string; cacheTs?: number } = {},
+    ): ITurtleParamsFromGenotype => {
+        const [, genoType, generationColor] = name.split('-');
+        const generation = generationColor[0];
+        const color = generationColor[1];
+        const {
+            name: generationName,
+            number: generationNumber,
+            color: bgColor,
+        } = DUCK_GENERATION_NAMES.hasOwnProperty(generation)
+            ? DUCK_GENERATION_NAMES[generation]
+            : { name: generation, number: 'N/A', color: 'bg-inverse' };
+
+        const turtleDetails = {
+            image: assetId
+                ? this.getTurtleImageByAssetId(assetId, { cacheTs })
+                : this.getImageByGenotype(`${genoType}-${generationColor}`),
+            name: this.getTurtleNameFromGene(genoType),
+        };
+        const fullColor = TURTLE_COLORS[color];
+        const fullColorName = TurtleColorNames[color];
+
+        return {
+            genoType,
+            generation,
+            color,
+            turtleDetails,
+            fullColor,
+            generationName,
+            bgColor,
+            fullColorName,
+            generationNumber: generationNumber ? generationNumber.toString() : '',
+        };
+    };
+
+    getUsersTurtlesOnSale = async (address: addressId) => {
+        // TODO: turtles
+        // const list = await this.auctionService
+        //     .fetchLockedNftForUser(address)
+        //     .then((list) => list.map((kv) => kv.value).filter(Boolean));
+        // const assetsDetails = await this.assetsService.fetchAssetsDetails(list);
+
+        // return assetsDetails.filter(this.isDuck).map((duck) => ({ ...duck, onSale: true, onFarming: false }));
+
+        return [];
+    };
+
+    getTurtlesOnFarming = async (
+        address: addressId,
+        { withRewards }: { withRewards: boolean } = { withRewards: false },
+    ) => {
+        // TODO: turtles
+
+        // const farmingEntriesByDuckId = await this.farmingService.fetchDucksParamsOnAddress(address);
+        // const ducksOnFarmingDetails = await this.assetsService.fetchAssetsDetails(Object.keys(farmingEntriesByDuckId));
+
+        // if (withRewards) {
+        //     const blockchainHeight = await this.helperService.getBlockchainHeight();
+        //     const totalValues = await this.farmingService.fetchFarmingGlobals();
+
+        //     return ducksOnFarmingDetails.map((duck) => {
+        //         const { farmingParams, toClaim } = this.farmingService.calculateDuckFarmingDetails(
+        //             farmingEntriesByDuckId[duck.assetId],
+        //             address,
+        //             duck.assetId,
+        //             totalValues,
+        //             blockchainHeight,
+        //         );
+
+        //         return {
+        //             ...duck,
+        //             onSale: false,
+        //             onFarming: true,
+        //             farmingParams,
+        //             toClaim,
+        //             perchColor: isJackpot(duck) ? farmingEntriesByDuckId[duck.assetId].perchColor : null,
+        //         };
+        //     });
+        // }
+
+        // return ducksOnFarmingDetails.map((duck) => ({ ...duck, onSale: false, onFarming: true }));
+
+        return [];
+    };
+
+    getTurtleGeneration = (name: string) => {
+        const [, , [generation]] = split(name, '-');
+
+        return generation;
+    };
+
+    isLastGeneration = (name: string) =>
+        this.getTurtleGeneration(name) === Object.keys(TURTLE_GENERATION_NAMES).sort().reverse()[0];
+
+    getReadyTurtles = async (
+        address,
+        options: {
+            getFreeTurtles?: boolean;
+            getOnSale?: boolean;
+            getCanBreedStatus?: boolean;
+            getOnFarming?: boolean;
+            getFarmingRewards?: boolean;
+            getAchievements?: boolean;
+        },
+    ): Promise<ITurtlesDetails[]> => {
+        if (!isAddress(address)) {
+            return [];
+        }
+        const {
+            getFreeTurtles = true,
+            getOnSale = true,
+            getOnFarming = true,
+            getCanBreedStatus = false,
+            getFarmingRewards = false,
+            getAchievements = true,
+        } = options;
+
+        const [freeTurtles, ducksOnSale, ducksOnWars] = await Promise.all([
+            getFreeTurtles ? this.helperService.getNftsOnAddress(address) : [],
+            getOnSale ? this.getUsersTurtlesOnSale(address) : [],
+            getOnFarming ? this.getTurtlesOnFarming(address, { withRewards: getFarmingRewards }) : [],
+        ]);
+        let allNfts = [...freeTurtles, ...ducksOnSale, ...ducksOnWars];
+
+        // NFT list deduplication
+        // May occur due to slow cache invalidation
+        // Should be removed when cache data normalization is ready
+        {
+            const set = new Set();
+            allNfts = allNfts.filter((nft) => {
+                if (nft.issuer !== TURTLES_INCUBATOR_DAPP_ADDRESS && nft.issuer !== TURTLES_BREEDER_DAPP_ADDRESS) {
+                    return false;
+                }
+                if (set.has(nft.assetId)) {
+                    return false;
+                }
+                set.add(nft.assetId);
+
+                return true;
+            });
+        }
+
+        // if (getCanBreedStatus) {
+        //     allNfts = await this.breedingService.addCanBreed(allNfts);
+        // }
+        const fullTokenDetails = await this.productionService.addRarity(
+            allNfts.sort((a, b) => (a.issueTimestamp > b.issueTimestamp ? -1 : 1)),
+        );
+        // if (getAchievements) {
+        //     return this.addAchievements(fullTokenDetails);
+        // }
+
+        return fullTokenDetails as any;
+
+        // return fullTokenDetails.map((nft) => ({
+        //     ...nft,
+        //     // achievements: {
+        //     //     a: [],
+        //     //     n: null,
+        //     // },
+        // }));
+    };
+}
+
+export default CommonTurtlesService;

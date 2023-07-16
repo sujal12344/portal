@@ -3,9 +3,11 @@ import type { RecordByEnv } from '../types';
 export type Addresses = {
     ORACLE: string;
     INCUBATOR_DAPP: string;
+    TURTLES_INCUBATOR_DAPP: string;
     AUCTION_DAPP: string;
     COUPONS_DAPP: string;
     BREEDER_DAPP: string;
+    TURTLES_BREEDER_DAPP: string;
     FARMING_DAPP: string;
     REFERRAL_DAPP: string;
     REBIRTH_DAPP: string;
@@ -49,9 +51,11 @@ const ADDRESS: RecordByEnv<Addresses> = {
     DEVELOPMENT: {
         ORACLE: '3P4vXL8gU27PhQv8sMT9jmoQY3oFqJNRWT9',
         INCUBATOR_DAPP: '3P6TwNU39Ykkbeqhn5TE4a2736xsA1vXemM',
+        TURTLES_INCUBATOR_DAPP: '3PGvfeMaCezvCWyz4RGeoQpmwzrWwv7NLYU',
         AUCTION_DAPP: '3P8gsxa1xt1xSjDP4HR728y7o9QQginK2eU',
         COUPONS_DAPP: '3P7aVqHv6fXkYuS4sRW2K17ENZMsbXi3sPV',
         BREEDER_DAPP: '3P9REuLBnYBafDqtEu6hfzs2Rv2haSU158y',
+        TURTLES_BREEDER_DAPP: '3PAAYogFMWzD3enj9WaBhmrfj7pEuAqRXVG',
         FARMING_DAPP: '3PH75p2rmMKCV2nyW4TsAdFgFtmc61mJaqA',
         REFERRAL_DAPP: '3PGZyyPg7Mx91yaNT8k3MWxSQzuzusMUyzX',
         REBIRTH_DAPP: '3PKL9tfUmNciXvbSA3zpXr6PnDNnhn936ba',
@@ -93,9 +97,11 @@ const ADDRESS: RecordByEnv<Addresses> = {
     PRODUCTION: {
         ORACLE: '3PJgZ6AK1WVCpdCmEZpesHmaKvrQDdXG5og',
         INCUBATOR_DAPP: '3PEktVux2RhchSN63DsDo4b4mz4QqzKSeDv',
+        TURTLES_INCUBATOR_DAPP: '3PGvfeMaCezvCWyz4RGeoQpmwzrWwv7NLYU',
         AUCTION_DAPP: '3PEBtiSVLrqyYxGd76vXKu8FFWWsD1c5uYG',
         COUPONS_DAPP: '3P5W1D4UuSZrNfeZFJZcD5wT2avfbHbzTvS',
         BREEDER_DAPP: '3PDVuU45H7Eh5dmtNbnRNRStGwULA7NY6Hb',
+        TURTLES_BREEDER_DAPP: '3PAAYogFMWzD3enj9WaBhmrfj7pEuAqRXVG',
         FARMING_DAPP: '3PAETTtuW7aSiyKtn9GuML3RgtV1xdq1mQW',
         REFERRAL_DAPP: '3P8ejTkfRpz9WqCwCuihesNXU5k3zmFFfVe',
         REBIRTH_DAPP: '3PCC6fVHNa6289DTDmcUo3RuLaFmteZZsmQ',
@@ -137,9 +143,11 @@ const ADDRESS: RecordByEnv<Addresses> = {
     TEST: {
         ORACLE: '3P4vXL8gU27PhQv8sMT9jmoQY3oFqJNRWT9',
         INCUBATOR_DAPP: '3P6TwNU39Ykkbeqhn5TE4a2736xsA1vXemM',
+        TURTLES_INCUBATOR_DAPP: '3PGvfeMaCezvCWyz4RGeoQpmwzrWwv7NLYU',
         AUCTION_DAPP: '3P8gsxa1xt1xSjDP4HR728y7o9QQginK2eU',
         COUPONS_DAPP: '3P7aVqHv6fXkYuS4sRW2K17ENZMsbXi3sPV',
         BREEDER_DAPP: '3P9REuLBnYBafDqtEu6hfzs2Rv2haSU158y',
+        TURTLES_BREEDER_DAPP: '3PAAYogFMWzD3enj9WaBhmrfj7pEuAqRXVG',
         FARMING_DAPP: '3PH75p2rmMKCV2nyW4TsAdFgFtmc61mJaqA',
         REFERRAL_DAPP: '3PGZyyPg7Mx91yaNT8k3MWxSQzuzusMUyzX',
         REBIRTH_DAPP: '3PKL9tfUmNciXvbSA3zpXr6PnDNnhn936ba',

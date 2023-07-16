@@ -22,10 +22,12 @@ class LocalCache {
     dAppsToCache = [
         configService.getValue('ORACLE_ADDRESS'),
         configService.getValue('INCUBATOR_DAPP_ADDRESS'),
+        configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS'),
         configService.getValue('LOOT_BOXES_DAPP_ADDRESS'),
         configService.getValue('AUCTION_DAPP_ADDRESS'),
         configService.getValue('COUPONS_DAPP_ADDRESS'),
         configService.getValue('BREEDER_DAPP_ADDRESS'),
+        configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS'),
         configService.getValue('FARMING_DAPP_ADDRESS'),
         configService.getValue('REFERRAL_DAPP_ADDRESS'),
         configService.getValue('REBIRTH_DAPP_ADDRESS'),
@@ -51,7 +53,9 @@ class LocalCache {
 
     issuingDApps = [
         configService.getValue('INCUBATOR_DAPP_ADDRESS'),
+        configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS'),
         configService.getValue('BREEDER_DAPP_ADDRESS'),
+        configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS'),
         configService.getValue('BABY_DUCKS_DAPP_ADDRESS'),
         configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS'),
         configService.getValue('REBIRTH_DAPP_ADDRESS'),

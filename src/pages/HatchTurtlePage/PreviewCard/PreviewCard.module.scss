@@ -1,0 +1,27 @@
+@import 'src/styles/app/common/variables';
+
+.card {
+    position: relative;
+    width: 270px;
+    height: 350px;
+    border-radius: 20px;
+}
+
+.content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    color: $gray-dark;
+}
+
+.title {
+    font-size: $font-size;
+}
+
+.meta {
+    font-size: $s-font-size;
+    opacity: 0.5;
+}

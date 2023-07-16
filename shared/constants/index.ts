@@ -4,6 +4,7 @@ export { default as ETHEREUM_VARS, type EthereumVars } from './ethereum';
 export { default as FEATURE, type FeatureKey, type FeatureID } from './features';
 export * from './items';
 export * from './ducks';
+export * from './turtles';
 export * from './requests';
 export * from './common';
 export * from './achievements';

@@ -8,6 +8,7 @@ const TITLES = {
     [ROUTES.MARKETPLACE_OFFERS]: 'header.marketplace',
     [ROUTES.MARKETPLACE_BIDS]: 'header.my_bids',
     [ROUTES.HATCH_DUCK]: 'header.hatch_duck',
+    [ROUTES.HATCH_TURTLE]: 'header.hatch_turtle',
     [ROUTES.HATCH_DUCKLING]: 'header.hatch_duckling',
     [ROUTES.BREEDING]: 'header.breeding',
     [ROUTES.COLLECTIVE_FARMS]: 'header.collective_farms',

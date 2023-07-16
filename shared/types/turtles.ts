@@ -1,0 +1,65 @@
+export interface HatchingTurtlesParams {
+    txId: txId;
+    address: addressId;
+    turtleId: turtleId;
+    finishHeight: blocksHeight;
+    status: 'HATCHING_STARTED' | 'HATCHING_FINISHED';
+}
+
+export interface ITurtlesDetails {
+    assetId: string;
+    issueHeight: number;
+    issueTimestamp: number;
+    issuer: string;
+    issuerPublicKey: string;
+    name: string;
+    description: string;
+    decimals: number;
+    reissuable: boolean;
+    quantity: number;
+    scripted: boolean;
+    minSponsoredAssetFee: any;
+    originTransactionId: string;
+    type: string;
+    id: string;
+    owner: string;
+    title: string;
+    onSale: boolean;
+    isArtefact: boolean;
+    auctionId?: string;
+    onFarming?: boolean;
+
+    canBreed?: boolean;
+    eggSell?: boolean;
+    inWars?: boolean;
+    isOnOpensea?: boolean;
+    lockedInGame?: boolean;
+    eggProduction?: string;
+    farmingParams?: {
+        withdrawnAmount?: number;
+    };
+    gameUnlockTime?: number;
+    instantPrice?: number;
+    perchColor?: string;
+    rarity?: number;
+    stakedOnDuckHouse?: assetId;
+    startPrice?: number;
+    toClaim?: number;
+    inRental?: boolean;
+    status?: string;
+}
+
+export interface ITurtleParamsFromGenotype {
+    genoType: string;
+    generation: string;
+    color: string;
+    turtleDetails: {
+        image: string;
+        name: string;
+    };
+    fullColor: string;
+    generationName: string;
+    bgColor: string;
+    fullColorName: string;
+    generationNumber: string;
+}

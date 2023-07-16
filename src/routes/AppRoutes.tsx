@@ -22,6 +22,7 @@ const MarketplaceRental = lazy(() => import('$/pages/MarketplaceRental'));
 const Pool = lazy(() => import('$/pages/Pool'));
 const MyBidsPage = lazy(() => import('$/pages/MyBidsPage'));
 const HatchDuck = lazy(() => import('../pages/HatchDuckPage'));
+const HatchTurtle = lazy(() => import('../pages/HatchTurtlePage'));
 const HatchDuckling = lazy(() => import('../pages/HatchDucklingPage'));
 const Settings = lazy(() => import('../pages/SettingsPage'));
 const Referrals = lazy(() => import('../pages/ReferralsPage'));
@@ -89,6 +90,7 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.RAFFLE} component={Lottery} />
                     <Route path={ROUTES.ONBOARDING} component={Onboarding} />
                     <Route path={ROUTES.HATCH_DUCK} component={HatchDuck} />
+                    <Route path={ROUTES.HATCH_TURTLE} component={HatchTurtle} />
                     <Route path={ROUTES.HATCH_DUCKLING} component={HatchDuckling} />
                     <Route path={ROUTES.SETTINGS} component={Settings} />
                     <Route path={ROUTES.REFERRALS} component={Referrals} />

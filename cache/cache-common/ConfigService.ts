@@ -4,8 +4,10 @@ import path from 'path';
 interface IConfig {
     EGG_ASSET_ID: string;
     INCUBATOR_DAPP_ADDRESS: string;
+    TURTLES_INCUBATOR_DAPP: string;
     AUCTION_DAPP_ADDRESS: string;
     BREEDER_DAPP_ADDRESS: string;
+    TURTLES_BREEDER_DAPP: string;
     FARMING_DAPP_ADDRESS: string;
     REFERRAL_DAPP_ADDRESS: string;
     REBIRTH_DAPP_ADDRESS: string;

@@ -2,7 +2,7 @@ import type { ParsedQs } from 'qs';
 import express from 'express';
 
 import type { CacheApi, DuckConnections } from '$shared/types';
-import { DUCK_COLORS, possibleGenes } from '$shared/constants';
+import { DUCK_COLORS, possibleGenes, TURTLE_COLORS } from '$shared/constants';
 import { getAddress } from '$shared/domain/constants';
 import { Worlds } from '$shared/enums';
 import { limit } from '$shared/utils';
@@ -65,6 +65,49 @@ const generateDucksImage = async (duckName: string, params: ParsedQs): Promise<s
     });
 };
 
+const generateTurtleImage = async (turtleName: string, params: ParsedQs): Promise<string> => {
+    const grayscale = params.grayscale?.toString().toLowerCase() === 'true';
+    const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
+
+    let perchColor = null;
+    const genotype = turtleName.split('.')[0].toUpperCase();
+
+    if (genotype.length !== 8) {
+        throw new Error('Filename is not 8 genes');
+    }
+
+    if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
+        if (params.color && TURTLE_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            perchColor = (params.color as any).toUpperCase();
+        } else {
+            throw new Error('Bad color type for perch');
+        }
+    }
+
+    for (let k = 0; k < genotype.length; k++) {
+        if (possibleGenes.indexOf(genotype[k]) === -1) {
+            throw new Error('Not existing duck genome');
+        }
+    }
+
+    let world = Worlds.None;
+
+    if (params.jedi === 'true') {
+        world = Worlds.Wars;
+    } else if (params.world === 'metarace') {
+        world = Worlds.Metarace;
+    } else if (params.world === 'hunt') {
+        world = Worlds.Hunt;
+    }
+    return generator.generateTurtleFromGenotype(genotype, {
+        perchColor,
+        world,
+        druck: params.druck?.toString(),
+        items,
+        grayscale,
+    });
+};
+
 const getWorld = (locks: CacheApi.Lock[]): Worlds => {
     const lock = locks.find(({ dApp }) => dApp in WORLD);
     return WORLD[lock?.dApp] ?? Worlds.None;
@@ -73,6 +116,11 @@ const getWorld = (locks: CacheApi.Lock[]): Worlds => {
 const getSvg = async (name: string, queryParams: ParsedQs): Promise<string> => {
     if (name === 'DUCK-MANTLE-0' || name === 'ACCESS-RACE' || name === 'ACCESS-HUNT' || name.startsWith('ART')) {
         return generator.generateItem(name);
+    }
+    if (name.startsWith('TRTL')) {
+        const [, genotype] = name.split('-');
+
+        return generateTurtleImage(genotype, queryParams);
     }
     if (name.startsWith('DUCK')) {
         const [, genotype] = name.split('-');

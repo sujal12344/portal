@@ -4,6 +4,7 @@
         "marketplace": "Marketplace",
         "my_bids": "My bids",
         "hatch_duck": "Hatch a duck",
+        "hatch_turtle": "Hatch a turtle",
         "hatch_duckling": "Hatch a duckling",
         "breeding": "Breeding",
         "collective_farms": "Collective Farms",
@@ -304,6 +305,21 @@
             "buy": "Buy a Duck"
         }
     },
+    "hatch_turtle": {
+        "p1": "Turtles are unique NFTs, collectible items serving as a source of passive or active income. Each duck has a set of genes determining their rarity, farming power and abilities within the Metaverse’s worlds.",
+        "p2_pink": "TODO: ",
+        "p2_white": "There are 4 first-generation turtles available in the incubator, all of which have 8 genes of one kind. The probability of each turtle hatching is 25%. The background color also plays a role and is selected randomly.",
+        "links": {
+            "about_ducks": {
+                "title": "About turtles",
+                "link": "TODO"
+            }
+        },
+        "buttons": {
+            "hatch": "Hatch a turtle for ",
+            "buy": "Buy a Turtle"
+        }
+    },
     "hatch_duckling": {
         "steps": {
             "0": "A duckling can be raised into a valuable NFT duck, which require less EGG than hatching",
@@ -364,6 +380,28 @@
         "btn": {
             "turn": "Turn into duck",
             "feed": "Feed"
+        }
+    },
+    "turtle_incubator": {
+        "title": "Incubator",
+        "description": "Here you can create a new genesis turtle",
+        "alert": "You are able to use your EGG tokens to create a genesis NFT-turtle. You can now randomly get one of 4 turtle (Brokie Duck, Vibing Duck, Ō Sensei or Cough Duck) on one of 4 different backgrounds. In the following weeks the next types of genesis turtles will be unlocked.",
+        "hatching": {
+            "success_message": "Hooray, you have claimed your turtle!",
+            "hatch_confirmation": "Hatch a turtle",
+            "available_balance": "Available balance",
+            "start_hatch_btn": "Yes, hatch please!",
+            "confirmation_text": "You will have to send {{turtlePrice}} EGG tokens to hatch a new turtle. The hatching process takes 2 blocks (about 2 minutes). Would you like to start hatching?",
+            "hatching_started_title": "Hatching started!",
+            "hatching_started_text": "Hey, a new turtle is on the way! Just two minutes and it gonna be ready for claiming.",
+            "hatching_canceled_title": "Cancelled",
+            "hatching_canceled_text": "We got you, you don't need a new turtle yet :)",
+            "hatch_btn_text": "Hatch a Turtle for {{lastTurtlePriceFormatted}} EGG",
+            "loading": "Loading..."
+        },
+        "claim": {
+            "claim_btn_ready": "Claim the turtle",
+            "claim_btn_in_progress": "Raising a turtle..."
         }
     },
     "incubator": {
@@ -1215,6 +1253,7 @@
         "nav": {
             "portfolio": "My farm",
             "hatch_duck": "Hatch a Duck",
+            "hatch_turtle": "Hatch a Turtle",
             "hatch_duckling": "Hatch a Duckling",
             "breeding": "Breeding",
             "marketplace": "Marketplace",
@@ -2136,6 +2175,9 @@
             "faq_5_text": "Waves is a community-based stack of decentralized open-source technologies to build scalable, user-friendly apps",
             "join_society": "Join our community"
         }
+    },
+    "turtles": {
+        "hatch_success": "You just successfully hatched a turtle!"
     },
     "ducklings": {
         "feed": "Feed {{ducklingName}}",

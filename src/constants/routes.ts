@@ -15,6 +15,7 @@ const ROUTES = {
 
     FARM: '/portfolio/:address/:tab?',
     HATCH_DUCK: '/hatch-duck',
+    HATCH_TURTLE: '/hatch-turtle',
     HATCH_DUCKLING: '/hatch-duckling',
     BREEDING: '/breeding',
     COLLECTIVE_FARMS: '/collective-farms',
@@ -31,6 +32,7 @@ const ROUTES = {
     CHOOSE_COLLECTIVE_FARM: '/choose-collective-farm',
     CHOOSE_DUCK: '/choose-duck',
     DUCK: '/duck/:nftId/:tab?',
+    TURTLE: '/turtle/:nftId/:tab?',
 
     DUCK_NO_TAB: '/duck/:nftId',
     DUCK_MAIN_TAB: '/duck/:nftId/main',
