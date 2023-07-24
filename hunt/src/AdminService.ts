@@ -14,11 +14,13 @@ import huntEggRewardsRepository from './repository/hunt-egg-rewards';
 import huntAdminRepository from './repository/hunt-admin';
 import { PayDailySubmittedRewards } from './worker/paySubmittedRewards/PaySubmittedRewardsWorkerQueue';
 import apiService from './ApiService';
-import { log } from './utils';
+import { batchEntries, log } from './utils';
 import { paymentsService } from './payments/PaymentsService';
 import { groupByReceiverAddress } from './worker/paySubmittedRewards/utils';
 import { RequestException } from './structures/exceptions';
 import { KnownAddress } from './types';
+
+const BATCH_SIZE = 100;
 
 class AdminService {
     protected convertEggForAdmin(egg: IGoldenEgg | IDeletedEgg) {
@@ -247,7 +249,12 @@ class AdminService {
 
         log('Paid users array', payments);
 
-        await paymentsService.massTransferSpices(payments);
+        const batches = batchEntries(payments, BATCH_SIZE);
+
+        for (let i = 0; i < batches.length; i++) {
+            await paymentsService.massTransferSpices(batches[i]);
+        }
+
         await goldenEggRepository.setPaidTrue(eggIds);
     }
 
