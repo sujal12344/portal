@@ -16,7 +16,6 @@ jobs:
       - name: Fetch tags
         shell: bash
         run: |
-          git tag -d $(git tag -l | head -n 100)
           git fetch --all --force --prune-tags --unshallow --tags;
           git reset --hard origin/${{ github.ref_name }};
 
