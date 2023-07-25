@@ -168,12 +168,7 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: ghcr.io/waves-ducks-core/waves-ducks:latest
-      - name: Bump version and push currnet tag
-        uses: mathieudutour/github-tag-action@v6.1
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: web/current
-          tag_prefix:
+
   build-scan:
     name: Build production image for scan
     needs: [check-changes, prepare]
@@ -209,12 +204,7 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: ghcr.io/waves-ducks-core/waves-scan:latest
-      - name: Bump version and push currnet tag
-        uses: mathieudutour/github-tag-action@v6.1
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: scan/current
-          tag_prefix:
+
   build-cache-writer:
     name: Build production image for cache writer
     needs: [check-changes, prepare]
@@ -251,12 +241,7 @@ jobs:
           push: true
           tags: ghcr.io/waves-ducks-core/waves-cache-writer:latest
           file: ./cache/writer.Dockerfile
-      - name: Bump version and push currnet tag
-        uses: mathieudutour/github-tag-action@v6.1
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: cache-writer/current
-          tag_prefix:
+
   build-cache-reader:
     name: Build production image for cache reader
     needs: [check-changes, prepare]
@@ -293,12 +278,7 @@ jobs:
           push: true
           tags: ghcr.io/waves-ducks-core/waves-cache-reader:latest
           file: ./cache/reader.Dockerfile
-      - name: Bump version and push currnet tag
-        uses: mathieudutour/github-tag-action@v6.1
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: cache-reader/current
-          tag_prefix:
+
   build-hunt:
     name: Build production image for hunt
     needs: [check-changes, prepare]
@@ -334,12 +314,7 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: ghcr.io/waves-ducks-core/waves-hunt:latest
-      - name: Bump version and push currnet tag
-        uses: mathieudutour/github-tag-action@v6.1
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: hunt/current
-          tag_prefix:
+
   build-images:
     name: Build production image for images
     needs: [check-changes, prepare]
@@ -376,12 +351,7 @@ jobs:
           push: true
           tags: ghcr.io/waves-ducks-core/ducks-image-service:latest
           file: images.Dockerfile
-      - name: Bump version and push currnet tag
-        uses: mathieudutour/github-tag-action@v6.1
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: images/current
-          tag_prefix:
+
   deploy:
       name: Deploy on production
       needs: [check-changes, build-web, build-scan, build-cache-writer, build-cache-reader, build-hunt, build-images]
