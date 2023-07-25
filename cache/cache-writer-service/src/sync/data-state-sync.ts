@@ -37,10 +37,14 @@ const startDataStateSync = async (accountsApi: IDataStateApi, addressesToCache: 
     const syncStartTime = Date.now();
     log('contracts states sync...');
     for (const address of addressesToCache) {
-        const addressSyncStartTime = Date.now();
-        log(`[${address}] sync...`);
-        await syncStateFromScratch(address, accountsApi);
-        log(`[${address}] sync end in`, (Date.now() - addressSyncStartTime) / 1000, 's');
+        if (address) {
+            const addressSyncStartTime = Date.now();
+            log(`[${address}] sync...`);
+            await syncStateFromScratch(address, accountsApi);
+            log(`[${address}] sync end in`, (Date.now() - addressSyncStartTime) / 1000, 's');
+        } else {
+            console.log('undefined value found in sync!!!');
+        }
     }
     log('contracts states sync end in', (Date.now() - syncStartTime) / 1000, 's');
 };
