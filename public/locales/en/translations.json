@@ -1367,6 +1367,7 @@
         "waves_balance": "Waves balance",
         "general_info": "General info",
         "buy_egg_with_card": "Buy EGG with card",
+        "buy_egg_in_pool": "Buy EGG in Pool",
         "rounds": "Rounds",
         "invest_modal_text": "Please enter amount of $EGG, minimum amount is 0.01. In an exchange you will get share tokens of the farm.",
         "invest_modal_placeholder": "Please enter amount of $EGG, min. 0.01",

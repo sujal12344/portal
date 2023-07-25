@@ -98,7 +98,21 @@
         line-height: 32px;
         letter-spacing: -0.8px;
     }
+    
+    .btn-swop{
+        &:hover {
+            background-color:#808080;
+            transition: 200ms linear; 
+        }        
+    }
 
+    .btn-rounds{
+        &:hover {
+            background-color:#808080;
+            transition: 200ms linear; 
+        }        
+    }
+    
     &__header {
         margin: 0;
     }

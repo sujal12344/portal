@@ -11,6 +11,7 @@ import { waitForTx } from '@waves/waves-transactions';
 
 import { COMMUNITY_LINK } from '$shared/constants';
 
+import ROUTES from '$/constants/routes';
 import collectiveFarmService from '$/services/api/collective-farm';
 import scanService from '$/services/api/scan';
 import ducksService from '$/services/api/ducks';
@@ -279,27 +280,26 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
                         <div className="col-12 col-md-4 col-sm-6 pt-4 pb-4 mt-4 no-eggs-tip text-center">
                             <Trans i18nKey="collective_farms.no_eggs_tip" />
                             <div className="card-footer">
-                                <a
-                                    href="https://waves.exchange/buycrypto/buyEGG"
-                                    type="button"
-                                    className="card__button mb-2 btn btn-secondary"
-                                >
-                                    <Trans i18nKey="collective_farms.buy_egg_with_card" />
+                                <a href={ROUTES.POOL} type="button" className="card__button mb-2 btn btn-secondary">
+                                    <Trans i18nKey="collective_farms.buy_egg_in_pool" />
                                 </a>
+
                                 <div className="card-actions__button-container ml-0 mr-0">
                                     <a
                                         href={COMMUNITY_LINK}
                                         target="_blank"
-                                        className="card__button card__button-gray mr-2 link-unstyled text-white"
+                                        className="card__button card__button-gray mr-2 link-unstyled text-white btn-rounds"
                                         rel="noreferrer"
                                     >
                                         <Trans i18nKey="collective_farms.rounds" />
                                     </a>
 
                                     <a
-                                        href="https://swop.fi/exchange/3PEeJQRJT4v4XvSUBPmxhdWKz439nae7KtQ"
+                                        href="https://swop.fi/exchange/3PEeJQRJT4v4XvSUBPmxhdWKz439nae7KtQ?from=WAVES&to=C1iWsKGqLwjHUndiQ7iXpdmPum9PeCDFfyXBdJJosDRS"
                                         type="button"
-                                        className="card__button card__button-gray mr-0 link-unstyled text-white"
+                                        className="card__button card__button-gray mr-0 link-unstyled text-white btn-swop"
+                                        target="_blank"
+                                        rel="noreferrer"
                                     >
                                         Swop.fi
                                     </a>
