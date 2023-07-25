@@ -4,7 +4,7 @@
     "description": "",
     "main": "build/cache.js",
     "scripts": {
-        "start": "NODE_ENV=development nodemon --max_old_space_size=4096 --inspect=10002 src/cache-writer.ts",
+        "start": "NODE_ENV=development nodemon --inspect=10002 src/cache-writer.ts",
         "start:local-prod": "NODE_ENV=production LOAD_CONFIG=local-production nodemon --inspect=10002 src/cache-writer.ts",
         "build": "tsc --project tsconfig.production.json",
         "generate-bu-types": "proto-loader-gen-types -I=node_modules/@waves/protobuf-serialization/proto -O=src/types/proto --keepCase=true --longs=String --enums=String --grpcLib=@grpc/grpc-js node_modules/@waves/protobuf-serialization/proto/waves/events/grpc/blockchain_updates.proto",
