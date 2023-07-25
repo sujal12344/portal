@@ -43,7 +43,7 @@ jobs:
         run: |
           if git show-ref --tags "refs/tags/cache-reader/current" >/dev/null 2>&1
             then
-                if git diff --shortstat cache-reader/current -- cache/cache-common/ cache/cache-reader-service/ | grep ""; then
+                if git diff --shortstat cache-reader/current -- cache/cache-common/ cache/cache-reader-service/ cache/reader.Dockerfile | grep ""; then
                         echo "::set-output name=has-changes::true";
                       else
                         echo "::set-output name=has-changes::false";
@@ -59,7 +59,7 @@ jobs:
         run: |
           if git show-ref --tags "refs/tags/cache-writer/current" >/dev/null 2>&1
             then
-                if git diff --shortstat cache-writer/current -- cache/cache-common/ cache/cache-writer-service/ | grep ""; then
+                if git diff --shortstat cache-writer/current -- cache/cache-common/ cache/cache-writer-service/ writer/reader.Dockerfile | grep ""; then
                         echo "::set-output name=has-changes::true";
                       else
                         echo "::set-output name=has-changes::false";
