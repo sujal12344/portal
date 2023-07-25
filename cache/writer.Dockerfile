@@ -13,7 +13,7 @@ WORKDIR /app/cache-writer-service
 RUN yarn build
 
 
-FROM node:14-slim
+FROM node:16-slim
 COPY --from=build-stage /app/cache-writer-service/build/ /app/build
 COPY ./cache-writer-service/package.json /app/
 COPY ./cache-writer-service/tsconfig.json /app/
