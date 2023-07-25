@@ -515,6 +515,14 @@ jobs:
           if: needs.check-changes.outputs.web-has-changes == 'true'
           with:
             github_token: ${{ secrets.GITHUB_TOKEN }}
+            custom_tag: web/current
+            tag_prefix:
+              
+        - name: Bump version and push version tag
+          uses: mathieudutour/github-tag-action@v6.1
+          if: needs.check-changes.outputs.web-has-changes == 'true'
+          with:
+            github_token: ${{ secrets.GITHUB_TOKEN }}
             custom_tag: web/v${{ github.run_number }}
             tag_prefix:
 
@@ -530,6 +538,13 @@ jobs:
           uses: mathieudutour/github-tag-action@v6.1
           with:
             github_token: ${{ secrets.GITHUB_TOKEN }}
+            custom_tag: scan/current
+            tag_prefix:
+              
+        - name: Bump version and push version tag
+          uses: mathieudutour/github-tag-action@v6.1
+          with:
+            github_token: ${{ secrets.GITHUB_TOKEN }}
             custom_tag: scan/v${{ github.run_number }}
             tag_prefix:
 
@@ -541,6 +556,13 @@ jobs:
             github_token: ${{ secrets.GITHUB_TOKEN }}
             delete_release: false
 
+        - name: Bump version and push version tag
+          uses: mathieudutour/github-tag-action@v6.1
+          with:
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            custom_tag: cache-writer/current
+            tag_prefix:
+              
         - name: Bump version and push version tag
           uses: mathieudutour/github-tag-action@v6.1
           with:
@@ -585,6 +607,7 @@ jobs:
             tag_name: images/current
             github_token: ${{ secrets.GITHUB_TOKEN }}
             delete_release: false
+            
         - name: Bump version and push version tag
           uses: mathieudutour/github-tag-action@v6.1
           with:
