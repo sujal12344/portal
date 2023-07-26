@@ -18,7 +18,7 @@ jobs:
       - name: Fetch tags
         shell: bash
         run: |
-          git fetch --all --force --prune-tags --unshallow --tags;
+          git fetch --prune-tags --unshallow --tags;
           git reset --hard origin/${{ github.ref_name }};
 
       - name: Check if web files have changes
@@ -43,7 +43,7 @@ jobs:
         run: |
           if git show-ref --tags "refs/tags/cache-reader/staging/current" >/dev/null 2>&1
             then
-                if git diff --shortstat cache-reader/staging/current -- cache/cache-common/ cache/cache-reader-service/ | grep ""; then
+                if git diff --shortstat cache-reader/staging/current -- cache/cache-common/ cache/cache-reader-service/ cache/reader.Dockerfile | grep ""; then
                         echo "::set-output name=has-changes::true";
                       else
                         echo "::set-output name=has-changes::false";
@@ -59,7 +59,7 @@ jobs:
         run: |
           if git show-ref --tags "refs/tags/cache-writer/staging/current" >/dev/null 2>&1
             then
-                if git diff --shortstat cache-writer/staging/current -- cache/cache-common/ cache/cache-writer-service/ | grep ""; then
+                if git diff --shortstat cache-writer/staging/current -- cache/cache-common/ cache/cache-writer-service/ cache/writer.Dockerfile | grep ""; then
                         echo "::set-output name=has-changes::true";
                       else
                         echo "::set-output name=has-changes::false";
@@ -169,12 +169,7 @@ jobs:
           push: true
           file: staging.Dockerfile
           tags: ghcr.io/waves-ducks-core/staging-waves-ducks:latest
-      - name: Bump version and push currnet tag
-        uses: mathieudutour/github-tag-action@v6.1
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: web/staging/current
-          tag_prefix:
+
   build-scan:
     name: Build staging image for scan
     needs: [check-changes, prepare]
@@ -210,12 +205,7 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: ghcr.io/waves-ducks-core/staging-waves-scan:latest
-      - name: Bump version and push currnet tag
-        uses: mathieudutour/github-tag-action@v6.1
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: scan/staging/current
-          tag_prefix:
+
   build-cache-writer:
     name: Build staging image for cache writer
     needs: [check-changes, prepare]
@@ -252,12 +242,7 @@ jobs:
           push: true
           tags: ghcr.io/waves-ducks-core/staging-waves-cache-writer:latest
           file: ./cache/writer.Dockerfile
-      - name: Bump version and push currnet tag
-        uses: mathieudutour/github-tag-action@v6.1
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: cache-writer/staging/current
-          tag_prefix:
+
   build-cache-reader:
     name: Build staging image for cache reader
     needs: [check-changes, prepare]
@@ -294,12 +279,7 @@ jobs:
           push: true
           tags: ghcr.io/waves-ducks-core/staging-waves-cache-reader:latest
           file: ./cache/reader.Dockerfile
-      - name: Bump version and push currnet tag
-        uses: mathieudutour/github-tag-action@v6.1
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: cache-reader/staging/current
-          tag_prefix:
+
   build-hunt:
     name: Build staging image for hunt
     needs: [check-changes, prepare]
@@ -335,12 +315,7 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: ghcr.io/waves-ducks-core/staging-waves-hunt:latest
-      - name: Bump version and push currnet tag
-        uses: mathieudutour/github-tag-action@v6.1
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: hunt/staging/current
-          tag_prefix:
+
   build-images:
     name: Build staging image for images
     needs: [check-changes, prepare]
@@ -377,12 +352,7 @@ jobs:
           push: true
           tags: ghcr.io/waves-ducks-core/staging-ducks-image-service:latest
           file: images.Dockerfile
-      - name: Bump version and push currnet tag
-        uses: mathieudutour/github-tag-action@v6.1
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: images/staging/current
-          tag_prefix:
+
   deploy:
       name: Deploy on staging
       needs: [check-changes, build-web, build-scan, build-cache-writer, build-cache-reader, build-hunt, build-images]
@@ -485,7 +455,15 @@ jobs:
             tag_name: web/staging/current
             github_token: ${{ secrets.GITHUB_TOKEN }}
             delete_release: false
-
+            
+        - name: Bump version and push version tag
+          uses: mathieudutour/github-tag-action@v6.1
+          if: needs.check-changes.outputs.web-has-changes == 'true'
+          with:
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            custom_tag: web/staging/current
+            tag_prefix:
+              
         - name: Bump version and push version tag
           uses: mathieudutour/github-tag-action@v6.1
           if: needs.check-changes.outputs.web-has-changes == 'true'
@@ -504,6 +482,16 @@ jobs:
 
         - name: Bump version and push version tag
           uses: mathieudutour/github-tag-action@v6.1
+          if: needs.check-changes.outputs.scan-has-changes == 'true'
+          with:
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            custom_tag: scan/staging/current
+            tag_prefix:
+        
+        
+        - name: Bump version and push version tag
+          uses: mathieudutour/github-tag-action@v6.1
+          if: needs.check-changes.outputs.scan-has-changes == 'true'
           with:
             github_token: ${{ secrets.GITHUB_TOKEN }}
             custom_tag: scan/staging/v${{ github.run_number }}
@@ -519,6 +507,15 @@ jobs:
 
         - name: Bump version and push version tag
           uses: mathieudutour/github-tag-action@v6.1
+          if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
+          with:
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            custom_tag: cache-writer/staging/current
+            tag_prefix:
+              
+        - name: Bump version and push version tag
+          uses: mathieudutour/github-tag-action@v6.1
+          if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
           with:
             github_token: ${{ secrets.GITHUB_TOKEN }}
             custom_tag: cache-writer/staging/v${{ github.run_number }}
@@ -534,6 +531,15 @@ jobs:
 
         - name: Bump version and push version tag
           uses: mathieudutour/github-tag-action@v6.1
+          if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
+          with:
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            custom_tag: cache-reader/staging/current
+            tag_prefix:
+              
+        - name: Bump version and push version tag
+          uses: mathieudutour/github-tag-action@v6.1
+          if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
           with:
             github_token: ${{ secrets.GITHUB_TOKEN }}
             custom_tag: cache-reader/staging/v${{ github.run_number }}
@@ -549,6 +555,15 @@ jobs:
 
         - name: Bump version and push version tag
           uses: mathieudutour/github-tag-action@v6.1
+          if: needs.check-changes.outputs.hunt-has-changes == 'true'
+          with:
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            custom_tag: hunt/staging/current
+            tag_prefix:
+              
+        - name: Bump version and push version tag
+          uses: mathieudutour/github-tag-action@v6.1
+          if: needs.check-changes.outputs.hunt-has-changes == 'true'
           with:
             github_token: ${{ secrets.GITHUB_TOKEN }}
             custom_tag: hunt/staging/v${{ github.run_number }}
@@ -561,9 +576,18 @@ jobs:
             tag_name: images/staging/current
             github_token: ${{ secrets.GITHUB_TOKEN }}
             delete_release: false
-            
+
         - name: Bump version and push version tag
           uses: mathieudutour/github-tag-action@v6.1
+          if: needs.check-changes.outputs.images-has-changes == 'true'
+          with:
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            custom_tag: images/staging/current
+            tag_prefix:
+              
+        - name: Bump version and push version tag
+          uses: mathieudutour/github-tag-action@v6.1
+          if: needs.check-changes.outputs.images-has-changes == 'true'
           with:
             github_token: ${{ secrets.GITHUB_TOKEN }}
             custom_tag: images/staging/v${{ github.run_number }}
