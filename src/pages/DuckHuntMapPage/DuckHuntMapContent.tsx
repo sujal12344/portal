@@ -6,7 +6,6 @@ import HiddenBeautyView from '$/components/HiddenBeautyView';
 import DuckHuntLayout from '$/components/layout/DuckHuntLayout';
 import useSendHuntLocation from '$/hooks/hunt/useSendHuntLocation';
 import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
-import { useTurnOffIntercom } from '$/hooks/useTurnOffIntercom';
 import useIsCollectiveFarm from '$/hooks/farms/useIsCollectiveFarm';
 import useCheckLiveness from '$/hooks/hunt/useCheckLiveness';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
@@ -42,7 +41,6 @@ const DuckHuntMapContent = (): JSX.Element => {
     const isMapLoaded = useRecoilValue(mapLoadedAtom);
     const { status } = useCurrentGeolocation();
     const { isFetching, isCollectiveFarm } = useIsCollectiveFarm();
-    useTurnOffIntercom();
     const isLivenessVerificationEnabled = useFeatureFlag('LIVENESS_VERIFICATION_ENABLED');
     const { data: liveness } = useCheckLiveness({ isLivenessVerificationEnabled });
 

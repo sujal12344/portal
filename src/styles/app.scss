@@ -888,6 +888,9 @@ a.card-trigger-link:hover,
 .no-intercom .intercom-lightweight-app {
     display: none !important;
 }
+#intercom-frame {
+    display: none !important;
+}
 
 @import 'duckpage';
 @import 'marketplace';

@@ -9,7 +9,6 @@ import { WarsStage } from '$shared/enums';
 
 import { AuthDataSignService } from '$/services/authentication';
 import { loadGameData } from '$/store/actions/wars.actions';
-import { useTurnOffIntercom } from '$/hooks/useTurnOffIntercom';
 
 import Gameplay from './Gameplay';
 import Leaderboard from './Leaderboard';
@@ -26,8 +25,6 @@ const Wars: FC<WarsProps> = ({ match }) => {
     const auth = useSelector((state) => (state as any).auth, shallowEqual);
     const wars = useSelector((state) => (state as any).wars, shallowEqual) as WarsState;
     const dispatch = useDispatch();
-
-    useTurnOffIntercom();
 
     useEffect(() => {
         if (!isAuthDataSigned) {

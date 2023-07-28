@@ -1,7 +1,5 @@
 import { ReactNode } from 'react';
 
-import { useTurnOffIntercom } from '$/hooks/useTurnOffIntercom';
-
 import Header from './components/Header';
 import WavesDucks from './components/WavesDucks';
 import Rewards from './components/Rewards';
@@ -17,32 +15,28 @@ type Props = {
     firstScreen: ReactNode;
 };
 
-const LandingTemplate = ({ firstScreen }: Props): JSX.Element => {
-    useTurnOffIntercom();
+const LandingTemplate = ({ firstScreen }: Props): JSX.Element => (
+    <div className={st.container}>
+        <Header />
 
-    return (
-        <div className={st.container}>
-            <Header />
+        <GradientBackground />
 
-            <GradientBackground />
+        {firstScreen}
 
-            {firstScreen}
+        <WavesDucks />
 
-            <WavesDucks />
+        <Rewards />
 
-            <Rewards />
+        <HowToUse />
 
-            <HowToUse />
+        <DuckHunting />
 
-            <DuckHunting />
+        <Footer />
 
-            <Footer />
+        <ConfidentialityModal />
 
-            <ConfidentialityModal />
-
-            <ClaimEntry />
-        </div>
-    );
-};
+        <ClaimEntry />
+    </div>
+);
 
 export default LandingTemplate;
