@@ -41,6 +41,7 @@
         "buttons": {
             "buy_with_card": "Buy with bank card",
             "buy_with_crypto": "Buy with crypto",
+            "buy_in_pool": "Buy in Pool",
             "claim": "Claim",
             "deposit": "Buy with crypto",
             "invest": "Invest",
@@ -2644,6 +2645,7 @@
         "buy_variants": {
             "buy_with_crypto": "Buy with Crypto",
             "buy_with_bank_card": "Buy with Bank Card",
+            "buy_in_pool":"Buy Egg in Pool",
             "exchanges": "Exchanges"
         },
         "deposits_in_process": {

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { BuyViaCryptoButton, DepositLink, BuyViaCardLink } from './buttons';
+import { BuyViaCryptoButton, DepositLink, BuyInPool } from './buttons';
 import classes from './BalancePage.module.scss';
 
 interface Props {
@@ -14,7 +14,7 @@ const TokenBalanceItemControls = ({ isEgg, isWaves }: Props): JSX.Element => (
 
         {isWaves && <DepositLink />}
 
-        {(isEgg || isWaves) && <BuyViaCardLink isEgg={isEgg} />}
+        {(isEgg || isWaves) && <BuyInPool />}
     </div>
 );
 

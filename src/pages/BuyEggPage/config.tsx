@@ -17,7 +17,7 @@ import ExchangeContent from './ExchangeContent';
 import { Summary, Details } from './types';
 import getDepositTabId from './utils';
 import { ProviderProps } from './features/context';
-import BANK_CARD_LINK from './features/constants';
+//import BANK_CARD_LINK from './features/constants';
 
 export const getSummaries = (
     t: TFunction,
@@ -26,33 +26,6 @@ export const getSummaries = (
     onClick: (e: SyntheticEvent<any>) => void,
     turnOffRouting?: boolean,
 ): Summary[] => [
-    {
-        id: ROUTES.BUY_EGG,
-        item: (
-            <BuyEggAccordionSummary
-                turnOffRouting={turnOffRouting}
-                id={ROUTES.BUY_EGG}
-                href={ROUTES.BUY_EGG}
-                activeId={activeId}
-                onClick={onClick}
-                title={t('buy_egg.buy_variants.buy_with_crypto')}
-            />
-        ),
-    },
-    {
-        id: BANK_CARD_LINK,
-        item: (
-            <BuyEggAccordionSummary
-                isExternal
-                turnOffRouting={turnOffRouting}
-                id={BANK_CARD_LINK}
-                href={BANK_CARD_LINK}
-                activeId={activeId}
-                onClick={onClick}
-                title={t('buy_egg.buy_variants.buy_with_bank_card')}
-            />
-        ),
-    },
     {
         id: ROUTES.BUY_EGG_EXCHANGES,
         item: (
@@ -66,6 +39,20 @@ export const getSummaries = (
             />
         ),
     },
+    {
+        id: ROUTES.POOL,
+        item: (
+            <BuyEggAccordionSummary
+                turnOffRouting={turnOffRouting}
+                id={ROUTES.POOL}
+                href={ROUTES.POOL}
+                activeId={activeId}
+                onClick={onClick}
+                title={t('buy_egg.buy_variants.buy_in_pool')}
+            />
+        ),
+    },
+
     {
         id: '',
         item: (

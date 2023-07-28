@@ -6,7 +6,7 @@ import { useActiveDepositsList } from '$/hooks/deposits/useDepositsList';
 import { ROUTES } from '$/constants';
 import { IPaymentLog } from '$/services/api/buy-eggs/types';
 
-import SetExchangeDataPage from '../features/pages/SetExchangeDataPage';
+//import SetExchangeDataPage from '../features/pages/SetExchangeDataPage';
 import SuccessPage from '../features/pages/SuccessPage';
 import DuckHuntSuccessPage from '../features/pages/DuckHuntSuccessPage';
 import { BuyCryptoStepsEnum } from '../features/types';
@@ -17,6 +17,8 @@ import ExpectationPage from '../features/pages/ExpectationPage';
 import ReceivedPage from '../features/pages/ReceivedPage';
 import getDepositTabId from '../utils';
 import cryptoTabInitialValueAtom from '../state';
+import ExchangesListView from '../features/views/ExchangesListView';
+import et from '../features/views/ExchangesListView/ExchangesListView.module.scss';
 import st from './BuyWithCryptoContent.module.scss';
 
 interface Props {
@@ -89,7 +91,7 @@ const BuyWithCryptoContent = ({ turnOffRouting, setActiveId, isHuntDuck }: Props
 
     return (
         <div className={st.container}>
-            {currentStep === BuyCryptoStepsEnum.SET_EXCHANGE_DATA && <SetExchangeDataPage />}
+            {currentStep === BuyCryptoStepsEnum.SET_EXCHANGE_DATA && <ExchangesListView className={et.list} />}
 
             {currentStep === BuyCryptoStepsEnum.SUCCESS && !isHuntDuck && <SuccessPage />}
 
