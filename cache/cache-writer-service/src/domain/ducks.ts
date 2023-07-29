@@ -58,6 +58,8 @@ export const getDuckColor = (name: string): string => name.split('-')[2][1];
 
 export const isDuck = ({ name }: { name: string }) => name.startsWith('DUCK-') && !name.startsWith('DUCK-MANTLE');
 
+export const isTurtle = ({ name }: { name: string }) => name.startsWith('TRTL-');
+
 export const isDuckling = ({ name }: { name: string }) => name.startsWith('BABY-');
 
 export const isJackpot = (duck: { name: string } | { generation: string }): boolean =>

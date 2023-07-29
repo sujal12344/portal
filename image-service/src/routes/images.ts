@@ -163,6 +163,34 @@ imageRoutes.get('/ducks/:assetId.:type', async (req, res) => {
     }
 });
 
+// TODO: turtles
+imageRoutes.get('/turtles/:assetId.:type', async (req, res) => {
+    const { assetId, type } = req.params;
+
+    try {
+        const turtle = await cacheService.fetchTurtle(assetId);
+        const { name, connections, locks, exists } = turtle;
+        const grayscale = exists === false || req.query.filter === 'grayscale';
+        const genotype = name.split('-')[1];
+        const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
+        const perchColor = onFarming(turtle) ? getDuckColor(turtle) : null;
+        const druck = getDruckParam(assetId);
+        const world = getWorld(locks);
+
+        const svgBody = generator.generateTurtleFromGenotype(genotype, {
+            perchColor,
+            world,
+            druck,
+            items,
+            grayscale,
+        });
+
+        await render(svgBody, type, res);
+    } catch (e) {
+        return res.status(404).send(e.message);
+    }
+});
+
 imageRoutes.get('/ducklings/:assetId.:type', async (req, res) => {
     const { assetId, type } = req.params;
 

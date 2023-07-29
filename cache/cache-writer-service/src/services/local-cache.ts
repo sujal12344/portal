@@ -8,17 +8,18 @@ import nftsRepository from '../repositories/nfts';
 import ducksRepository from '../repositories/ducks';
 import DappModel from '../../../cache-common/models/dapps';
 import { unique } from '../utils/lists';
+import turtlesRepository from '../repositories/turtles';
 
 class LocalCache {
     protected _knownAddresses: Record<addressId, addressId>;
 
     lastIssuedDuckNumber: number = 0;
+    lastIssuedTurtleNumber: number = 0;
     collectiveFarmAddresses: addressId[] = [];
 
     protected indexedNfts = new IndexedSet<{ owner: addressId; name: NftName; assetId: nftId }>();
 
     collectiveFarmByShareAssetId = new Map<assetId, addressId>();
-
     dAppsToCache = [
         configService.getValue('ORACLE_ADDRESS'),
         configService.getValue('INCUBATOR_DAPP_ADDRESS'),
@@ -96,11 +97,14 @@ class LocalCache {
             ...dapps.filter(({ locker }) => locker).map(({ address }) => address),
         ]);
         this.collectiveFarmAddresses = collectiveFarmAddresses;
-        const [tokens, lastIssuedDuckNumber] = await Promise.all([
+        const [tokens, lastIssuedDuckNumber, lastIssuedTurtleNumber] = await Promise.all([
             getShareTokensForCF(collectiveFarmAddresses),
             ducksRepository.getLastIssuedNumber(currentNftHeight),
+            turtlesRepository.getLastIssuedNumber(currentNftHeight),
         ]);
         this.lastIssuedDuckNumber = lastIssuedDuckNumber;
+        this.lastIssuedTurtleNumber = lastIssuedTurtleNumber;
+
         tokens.forEach((collectiveFarm, tokenId) => this.collectiveFarmByShareAssetId.set(tokenId, collectiveFarm));
         nftCache.forEach((nft) => this.indexedNfts.add(nft));
     }

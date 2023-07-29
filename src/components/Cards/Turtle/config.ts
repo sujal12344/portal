@@ -1,45 +1,26 @@
 import { SyntheticEvent, ReactNode } from 'react';
 import { TFunction } from 'react-i18next';
 
-import { Worlds } from '$shared/enums';
-import { RentalDuckStatus } from '$shared/types/marketplaces';
-
 import { checkTooLittleToClaim } from '$/utils/ducks';
 
 interface IGetButtonText {
     onSale?: boolean;
     onFarming?: boolean;
-    inWars?: boolean;
-    world?: Worlds;
     claim: number;
     buttonText?: ReactNode;
     t: TFunction;
-    inRental?: boolean;
-    status?: RentalDuckStatus;
 }
 
 export const getButtonText = (data: IGetButtonText): ReactNode => {
-    const { onSale, onFarming, inWars, claim, buttonText = '', t, inRental, status = '' } = data;
+    const { onSale, onFarming, claim, buttonText = '', t } = data;
 
     switch (true) {
         case Boolean(buttonText): {
             return buttonText;
         }
 
-        case inRental: {
-            return t('portfolio.cards.in_rental');
-        }
-
-        case status === RentalDuckStatus.RENTED: {
-            return t('portfolio.cards.rented');
-        }
-
         case onSale: {
             return t('portfolio.cards.on_sale');
-        }
-
-        case inWars: {
-            return t('portfolio.cards.in_wars');
         }
 
         case onFarming: {

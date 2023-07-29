@@ -31,9 +31,7 @@ export interface ITurtlesDetails {
 
     canBreed?: boolean;
     eggSell?: boolean;
-    inWars?: boolean;
     isOnOpensea?: boolean;
-    lockedInGame?: boolean;
     eggProduction?: string;
     farmingParams?: {
         withdrawnAmount?: number;
@@ -62,4 +60,11 @@ export interface ITurtleParamsFromGenotype {
     bgColor: string;
     fullColorName: string;
     generationNumber: string;
+}
+
+export interface PossibleTurtle {
+    name: string;
+    issuer: addressId;
+    genotype: string;
+    probability: number;
 }

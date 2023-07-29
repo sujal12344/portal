@@ -7,7 +7,7 @@ import { connect } from 'react-redux';
 import { Redirect, useParams } from 'react-router-dom';
 import { Trans, withTranslation } from 'react-i18next';
 
-import type { IArtefact, IDuckDetails, Duckling } from '$shared/types';
+import type { IArtefact, IDuckDetails, Duckling, ITurtlesDetails } from '$shared/types';
 import { Worlds } from '$shared/enums';
 import { WEARABLE_ITEMS } from '$shared/services/artefact';
 import { isAddress } from '$shared/domain/guards';
@@ -43,11 +43,13 @@ import {
     LootBox,
     RebirthGates,
     Suit,
+    Turtle,
 } from '$/components/Cards';
 import WelcomeView from '$/components/WelcomeView';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
 import useJuneFirstCharityModalOpener from '$/hooks/useJuneFirstCharityModalOpener';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import turtlesService from '$/services/api/turtles';
 
 import type { ICommonPageProps, ICommonPageState } from '../common.types';
 import ArtefactOpenModal from './components/ArtefactOpenModal';
@@ -466,6 +468,7 @@ class Portfolio extends React.Component<IProps, IState> {
         }
 
         const readyDucks = await ducksService.fetchUserPageDucks(address);
+        const turtles = await turtlesService.fetchUserPageTurtles(address);
         const ducksOnFarming = readyDucks.filter((duck) => duck.onFarming);
         const ducksOnSale = readyDucks.filter((duck) => duck.onSale);
         const ducksInWars = readyDucks.filter((duck) => duck.inWars);
@@ -517,6 +520,7 @@ class Portfolio extends React.Component<IProps, IState> {
             });
 
         this.props.actions.updateBalances(this.props.auth.address);
+        console.log('turtleszzzz', turtles);
         this.setState(
             ({ items, pagesNumber }) => ({
                 items: {
@@ -527,6 +531,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     [Tabs.InWars]: ducksInWars,
                     [Tabs.InGames]: ducksInGames,
                     [Tabs.CanBreed]: fertileDucks,
+                    [Tabs.Turtles]: turtles,
                 },
                 pagesNumber: {
                     ...pagesNumber,
@@ -678,8 +683,7 @@ class Portfolio extends React.Component<IProps, IState> {
 
             showSuccessMessage(this.props.t, 'portfolio.perch_bought');
         } catch (e) {
-            // @ts-expect-error auto-switched from ts-ignore
-            showErrorMessage(this.props.t, e.message.toString());
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
             this.setState({
                 disableBuyBtn: false,
             });
@@ -720,8 +724,7 @@ class Portfolio extends React.Component<IProps, IState> {
             showSuccessMessage(this.props.t, 'portfolio.successfully_claimed_egg');
             this.props.openCharityModal();
         } catch (e) {
-            // @ts-expect-error auto-switched from ts-ignore
-            showErrorMessage(this.props.t, e.message.toString());
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
         }
     };
 
@@ -757,8 +760,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 duckName,
             });
         } catch (e) {
-            // @ts-expect-error auto-switched from ts-ignore
-            showErrorMessage(this.props.t, e.message.toString());
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
             this.setState({
                 disableSelectDuckForPerch: false,
             });
@@ -789,8 +791,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 duckName,
             });
         } catch (e) {
-            // @ts-expect-error auto-switched from ts-ignore
-            showErrorMessage(this.props.t, e.message.toString());
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
             this.setState({
                 disableSelectDuckForSuit: false,
             });
@@ -821,8 +822,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 duckName,
             });
         } catch (e) {
-            // @ts-expect-error auto-switched from ts-ignore
-            showErrorMessage(this.props.t, e.message.toString());
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
             this.setState({
                 disableSelectDuckForMantle: false,
             });
@@ -946,11 +946,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 afterOpen: () => this.updateLootBoxes(this.props.auth.address),
             });
         } catch (e) {
-            // @ts-expect-error auto-switched from ts-ignore
-            if (e.message.toString().indexOf('User rejection') === -1) {
-                // @ts-expect-error auto-switched from ts-ignore
-                showErrorMessage(this.props.t, e.message.toString(), e);
-            }
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
         }
     }
 
@@ -1274,6 +1270,19 @@ class Portfolio extends React.Component<IProps, IState> {
                                                     ? () => this.claimRewardFunction(duck.assetId)
                                                     : undefined
                                             }
+                                        />
+                                    ))}
+
+                                {activeTab === Tabs.Turtles &&
+                                    itemsOnPage.map((turtle: ITurtlesDetails) => (
+                                        <Turtle
+                                            key={turtle.assetId}
+                                            disabled={!(auth && auth.address && address === auth.address)}
+                                            params={turtle}
+                                            {...(isCurrentUserPortfolio &&
+                                                turtle.onFarming && {
+                                                    onClick: () => this.claimRewardFunction(turtle.assetId),
+                                                })}
                                         />
                                     ))}
 

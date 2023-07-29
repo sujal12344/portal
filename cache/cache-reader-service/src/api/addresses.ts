@@ -12,6 +12,7 @@ import {
 import keysService from '../services/keys-service';
 import { getUsersDucklings } from '../services/ducklings-services';
 import getQueryParams from '../utils/getQueryParams';
+import { getUsersTurtles } from '../services/turtles-services';
 
 const addressesRouter = express.Router();
 
@@ -44,6 +45,23 @@ addressesRouter.get('/addresses/:address/ducklings', (req, res) => {
         });
 
         return getUsersDucklings(address, sort, { page, size });
+    }, res);
+});
+
+addressesRouter.get('/addresses/:address/turtles', (req, res) => {
+    const { address } = req.params;
+
+    return apiListResolver(() => {
+        const { on, unlocked, sort, size, page } = getQueryParams(req.query, {
+            on: { type: 'string[]' },
+            unlocked: { type: 'boolean' },
+            includeExtinct: { type: 'boolean' },
+            sort: { type: isSort },
+            size: { type: 'number' },
+            page: { type: 'number' },
+        });
+
+        return getUsersTurtles(address, { on, unlocked }, sort, { page, size });
     }, res);
 });
 

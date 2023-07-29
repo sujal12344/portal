@@ -6,6 +6,7 @@ import addressesRouter from './addresses';
 import ducklingsRouter from './ducklings';
 import itemsRouter from './items';
 import ducksRouter from './ducks';
+import turtlesRouter from './turtles';
 import auctionsRouter from './auctions';
 import rentalDucksRouter from './rental-ducks';
 
@@ -21,5 +22,6 @@ apiRouter.use('/api/v1', auctionsRouter);
 apiRouter.use('/api/v1', itemsRouter);
 apiRouter.use('/api/v1', ducksRouter);
 apiRouter.use('/api/v1', rentalDucksRouter);
+apiRouter.use('/api/v1', turtlesRouter);
 
 export default apiRouter;

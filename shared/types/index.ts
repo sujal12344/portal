@@ -141,5 +141,5 @@ export type {
 export type { QRHuntParticipant } from './qr-hunt';
 export type { UserAnnouncement } from './user-announcements';
 export type { UserSettings } from './users';
-export type { HatchingTurtlesParams, ITurtlesDetails, ITurtleParamsFromGenotype } from './turtles';
+export type { HatchingTurtlesParams, ITurtlesDetails, ITurtleParamsFromGenotype, PossibleTurtle } from './turtles';
 export * as CacheApi from './cache-api';

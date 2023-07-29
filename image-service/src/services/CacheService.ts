@@ -40,6 +40,9 @@ class CacheService {
 
     fetchDuck = async (duckId: duckId): Promise<CacheApi.Duck> => this.get<CacheApi.Duck>(`/v1/ducks/${duckId}`);
 
+    fetchTurtle = async (turtleId: turtleId): Promise<CacheApi.Turtle> =>
+        this.get<CacheApi.Turtle>(`/v1/turtles/${turtleId}`);
+
     fetchDuckling = async (ducklingId: ducklingId): Promise<CacheApi.Duckling> =>
         this.get<CacheApi.Duckling>(`/v1/ducklings/${ducklingId}`);
 }

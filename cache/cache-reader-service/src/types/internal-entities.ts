@@ -62,7 +62,29 @@ export interface DuckProps {
     productivity?: number;
 }
 
+export interface TurtleProps {
+    assetId: string;
+    genotype: string;
+    genesTemplate: string;
+    generation: string;
+    color: string;
+    issueNumber: number;
+    achievements: string[];
+    parents: string[];
+    offspring?: string;
+    turtlesWithSameGenotype: number;
+    turtlesWithSameGenesTemplate: number;
+    excluded: boolean;
+    productivity?: number;
+}
+
 export interface DuckEntity extends NftEntity, DuckProps {
+    auction: AuctionEntity;
+    connections: ConnectionEntity[];
+    locks: NftLockEntity[];
+}
+
+export interface TurtleEntity extends NftEntity, TurtleProps {
     auction: AuctionEntity;
     connections: ConnectionEntity[];
     locks: NftLockEntity[];

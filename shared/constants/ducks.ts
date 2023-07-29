@@ -140,6 +140,11 @@ export const TURTLE_COLORS = {
     Y: 'EBE3BA',
     G: 'D6E9C6',
     U: 'E6D4EF',
+
+    A: 'ECBCA7', // TODO: turtles
+    D: 'EBE3BA',
+    C: 'D6E9C6',
+    S: 'D6E9C6',
 };
 
 export const CURRENT_GENESIS = ['LLLLLLLL', 'MMMMMMMM', 'NNNNNNNN', 'OOOOOOOO'];

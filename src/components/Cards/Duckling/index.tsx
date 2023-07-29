@@ -50,7 +50,7 @@ const DucklingCard: FC<IProps> = (props) => {
 
     const tags = useMemo(() => {
         const res: Array<{ color: TagTheme; title: string }> = [];
-        const { name } = DUCK_GENERATION_NAMES[generation];
+        const { name } = DUCK_GENERATION_NAMES[generation ?? 'G'];
 
         res.push({ color: 'yellow', title: name });
 

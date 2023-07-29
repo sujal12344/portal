@@ -13,6 +13,7 @@ export const Tabs = {
     CanBreed: 11,
     GenesisDuckling: 12,
     BredDucklings: 13,
+    Turtles: 14,
 };
 
 export const TabNames = {
@@ -28,6 +29,7 @@ export const TabNames = {
     'can-breed': Tabs.CanBreed,
     'genesis-baby-duck': Tabs.GenesisDuckling,
     'non-genesis-baby-duck': Tabs.BredDucklings,
+    'turtles': Tabs.Turtles,
 };
 
 export const findTabNameByIndex = {
@@ -43,6 +45,7 @@ export const findTabNameByIndex = {
     [Tabs.CanBreed]: 'can-breed',
     [Tabs.GenesisDuckling]: 'genesis-baby-duck',
     [Tabs.BredDucklings]: 'non-genesis-baby-duck',
+    [Tabs.Turtles]: 'turtles',
 };
 
 export const PerchColor = {

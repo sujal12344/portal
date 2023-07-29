@@ -7,8 +7,10 @@ import { AssetDetails, ITurtleParamsFromGenotype, ITurtlesDetails, WithRarityPar
 import CommonTurtlesIncubatorService from '../turtles-incubator';
 import CommonAssetsService from '../assets';
 import CommonProductionService from '../production';
+import CommonTurtlesBreedingService from '../turtles-breeding';
 import { isAddress } from '$shared/domain/guards';
 import { getAddress } from '$shared/domain/constants';
+import CommonAuctionService from '../auction';
 
 const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
 const TURTLES_BREEDER_DAPP_ADDRESS = getAddress('TURTLES_BREEDER_DAPP');
@@ -18,6 +20,8 @@ abstract class CommonTurtlesService {
     abstract assetsService: CommonAssetsService;
     abstract productionService: CommonProductionService;
     abstract turtlesIncubatorService: CommonTurtlesIncubatorService;
+    abstract auctionService: CommonAuctionService;
+    abstract turtleBreedingService: CommonTurtlesBreedingService;
 
     abstract IMAGES_SERVICE_URL: string;
     abstract APP_URL: string;
@@ -284,6 +288,58 @@ abstract class CommonTurtlesService {
         //     //     n: null,
         //     // },
         // }));
+    };
+
+    // TODO: turtles
+    getOneTurtleDetails = async (nftId: string): Promise<ITurtlesDetails> => {
+        let _result = await this.assetsService.fetchAssetDetails<ITurtlesDetails>(nftId);
+        let duckOwner: string | null = null;
+
+        _result = (await this.turtleBreedingService.addCanBreed([_result]))[0];
+        // _result = (await this.addAchievements([_result]))[0];
+        _result.description = '';
+        const [
+            // sDucks,
+            duckOnAuctionBalance,
+            //   farmingOwner
+        ] = await Promise.all([
+            // this.stakedDuckService.fetchDuckOwner(nftId),
+            this.auctionService.fetchAssetBalance(nftId),
+            // this.farmingService.fetchDuckOwner(nftId),
+        ]);
+
+        // _result.isOnOpensea = !!sDucks;
+        _result.onSale = duckOnAuctionBalance > 0;
+
+        // if (farmingOwner) {
+        //     const { owner, toClaim, perchColor, farmingParams } = await this.farmingService.fetchFarmingDetails(
+        //         nftId,
+        //         farmingOwner.value,
+        //     );
+        //     duckOwner = owner;
+        //     _result.owner = owner;
+        //     _result.onFarming = true;
+        //     _result.perchColor = undefined;
+        //     _result.farmingParams = farmingParams;
+        //     _result.toClaim = toClaim;
+        // } else {
+        //     _result.onFarming = false;
+        // }
+
+        if (_result.onSale) {
+            const auctionDetails = await this.auctionService.fetchLastAuctionDetails(nftId);
+
+            _result = {
+                ..._result,
+                ...auctionDetails,
+            };
+        } else {
+            _result.owner = duckOwner || (await this.helperService.getNftOwner(nftId));
+        }
+
+        const [fullData] = await this.productionService.addRarity([_result]);
+
+        return fullData;
     };
 }
 

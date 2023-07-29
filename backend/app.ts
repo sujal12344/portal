@@ -29,6 +29,7 @@ import addressesRouter from './api/addresses';
 import announcementsRouter from './api/announcements';
 import userAnnouncementsRouter from './api/user-announcements';
 import ducksRouter from './api/ducks';
+import turtlesRouter from './api/turtles';
 import itemsRouter from './api/items';
 import adminRouter from './api/admin';
 import paymentRouter from './api/payment';
@@ -60,6 +61,7 @@ const startApp = async (): Promise<void> => {
     app.use('/api/v1', userAnnouncementsRouter);
     app.use('/api', addressesRouter);
     app.use('/api', ducksRouter);
+    app.use('/api', turtlesRouter);
     app.use('/api', itemsRouter);
     app.use('/api', ducklingsRoutes);
     app.use('/api', transactionsRouter);

@@ -16,16 +16,21 @@ export const getNftType = (name: string) => {
     if (name.startsWith('ART')) {
         return 'ARTEFACT';
     }
+    if (name.startsWith('TRTL')) {
+        return 'TRTL';
+    }
 };
 
 export const hasNewAsset = ({ before, after }: AssetStateUpdate) =>
     before == null &&
     after.nft === true &&
     (after.name.startsWith('DUCK-') ||
+        after.name.startsWith('TRTL-') ||
         after.name.startsWith('ART-') ||
         after.name.startsWith('ACCESS-') ||
         after.name.startsWith('BABY-'));
 
+//TODO: turtles burn nft
 export const hasAssetBurn = ({ before, after }: AssetStateUpdate) =>
     before?.volume == 1 &&
     after?.volume == 0 &&

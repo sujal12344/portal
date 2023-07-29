@@ -210,7 +210,8 @@
             "empty_perches": "Empty perches",
             "+reborn": "Reborn",
             "in_games": "In Games",
-            "can_breed": "Can breed"
+            "can_breed": "Can breed",
+            "turtles": "Turtles"
         },
         "no_empty_perches": "There are no empty perches...",
         "no_free_mantles": "There are no free mantles...",
@@ -372,6 +373,9 @@
             "stake": "Use",
             "claim": "Claim {{claim}} EGG"
         }
+    },
+    "turtle": {
+        "genotype": "Genotype"
     },
     "baby_duck": {
         "right_now": "Right now",

@@ -11,11 +11,10 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import getUrl from '$/utils/getUrl';
 import { toFixed4 } from '$/utils/formatNumber';
 import ROUTES from '$/constants/routes';
-// import { getRarityColor } from '$/components/old-pages/Portfolio/misc';
+import { getRarityColor } from '$/components/old-pages/Portfolio/misc';
 import { ETurtleTabs, TTurtleCardFooter } from '$/types/turtle';
 import Title from '$/components/common/Title';
-// import TurtleTags from '$/components/turtle/TurtleTags';
-// import Achievements from '$/components/turtle/Achievements';
+import TurtleTags from '$/components/turtle/TurtleTags';
 import { Props as ButtonProps } from '$/components/common/Button';
 
 import { Card, CardTemplate } from '../Card';
@@ -41,13 +40,14 @@ export interface IProps {
     imageClassName?: string;
     footer?: TTurtleCardFooter;
     footerEl?: ReactNode;
+    canBreed?: boolean;
 }
 
 const Turtle: FC<IProps> = (props) => {
     const {
         isAuth,
         disabled,
-        // withoutGeneration,
+        withoutGeneration,
         withoutLink,
         withoutAuth,
         buttonSize,
@@ -55,18 +55,12 @@ const Turtle: FC<IProps> = (props) => {
         children,
         className,
         footer,
+        canBreed,
         footerEl,
         imageClassName,
         overlay,
         params,
-        params: {
-            assetId,
-            // , name
-            onFarming,
-            onSale,
-            // rarity,
-            toClaim,
-        },
+        params: { assetId, name, onFarming, onSale, rarity, toClaim },
         secondSection,
         secondSectionClassName,
         to,
@@ -77,30 +71,28 @@ const Turtle: FC<IProps> = (props) => {
     const { t } = useTranslation();
 
     const {
-        // bgColor,
+        bgColor,
         color = '',
         turtleDetails,
-        // generationName,
-        // generationNumber,
-        // genoType,
+        generationName,
+        generationNumber,
     } = useTurtleParams(params, { cacheTs }) || {};
 
     const href = to || getUrl(ROUTES.TURTLE, { nftId: assetId, tab: ETurtleTabs.MAIN });
     const { name: title, image } = turtleDetails || {};
-    // const achievementsData = achievements || { a: [], n: null };
-
-    // const tagsParams = {
-    //     assetId,
-    //     bgColor,
-    //     canBreed,
-    //     turtleNumber: achievementsData.n,
-    //     generationName,
-    //     generationNumber,
-    //     name,
-    //     rarity,
-    //     rarityColor: getRarityColor(rarity),
-    //     withoutGeneration,
-    // };
+    const achievementsData = { a: [], n: null };
+    const tagsParams = {
+        assetId,
+        bgColor,
+        turtleNumber: achievementsData.n,
+        generationName,
+        generationNumber,
+        name,
+        rarity,
+        rarityColor: getRarityColor(rarity),
+        withoutGeneration,
+        canBreed,
+    };
 
     const claim = useMemo(() => parseFloat(toFixed4((toClaim ?? 0) / 100)), [toClaim]);
     const clickHandler = useEffectiveCallback(async () => {
@@ -150,9 +142,7 @@ const Turtle: FC<IProps> = (props) => {
                 {title}
             </Title>
 
-            {/* <TurtleTags data={tagsParams} className={st.tags} /> */}
-
-            {/* <Achievements className={st.achievements} items={achievementsData.a} itemClassName={st.achievement} /> */}
+            <TurtleTags data={tagsParams} className={st.tags} />
 
             {children}
         </Component>

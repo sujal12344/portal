@@ -2,7 +2,7 @@ import { configService } from '../../../../cache-common/ConfigService';
 import type { AssetStateUpdate, ParsedTransaction } from '../../types';
 import { getChangedAsset, getNftType } from '../../domain/nfts';
 import { findDataEntryByKey, getNewOwnerOfAsset } from '../../domain/filters';
-import { getDuckColor, getDuckGeneration, getGenesTemplate, isDuck, isDuckling } from '../../domain/ducks';
+import { getDuckColor, getDuckGeneration, getGenesTemplate, isDuck, isDuckling, isTurtle } from '../../domain/ducks';
 import { getInvocation } from '../../domain/updates';
 import nftsRepository from '../../repositories/nfts';
 import ducksRepository from '../../repositories/ducks';
@@ -12,9 +12,14 @@ import localCache from '../local-cache';
 import setDucksParentingRelations from './setDucksParentingRelations';
 import setDucklingsParentingRelations from './setDucklingsParentingRelations';
 import getDucksParents from './getDucksParents';
+import turtlesRepository from '../../repositories/turtles';
+import setTurtlesParentingRelations from './setTurtlesParentingRelations';
+import getTurtlesParents from './getTurtlesParents';
 
 const INCUBATOR_DAPP_ADDRESS = configService.getValue('INCUBATOR_DAPP_ADDRESS');
+const TURTLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS');
 const BREEDER_DAPP_ADDRESS = configService.getValue('BREEDER_DAPP_ADDRESS');
+const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
 const BREEDING_BABY_DUCKS_DAPP_ADDRESS = configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS');
 
 const achievementsProcessor = DucksAchievementsProcessor.getInstance();
@@ -93,6 +98,52 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             grownFrom,
             parents,
         });
+    }
+    if (isTurtle({ name })) {
+        const genesTemplate = getGenesTemplate(name);
+        const color = getDuckColor(name);
+        const generation = getDuckGeneration(name);
+        const genotype = `${genesTemplate}-${generation}`;
+        const issueNumber = localCache.lastIssuedTurtleNumber + 1;
+
+        const finishDuckHatching = ifInvokedBy(TURTLES_INCUBATOR_DAPP_ADDRESS, TURTLES_BREEDER_DAPP_ADDRESS)
+            .methods(
+                'finishTRTLHatching',
+                'finishTRTLHatchingAdmin',
+                'finishTRTLHatchingItems',
+                'generateTRTL',
+                'finishRebirth',
+            )
+            .get();
+        const startHatchingTxId = finishDuckHatching?.args[0]?.toString();
+
+        const parents = startHatchingTxId ? await getTurtlesParents(transaction, startHatchingTxId) : [];
+
+        await turtlesRepository.upsertTurtleProps({
+            assetId,
+            color,
+            genotype,
+            generation,
+            genesTemplate,
+            issueNumber,
+        });
+        await setTurtlesParentingRelations(parents, assetId);
+
+        localCache.lastIssuedTurtleNumber = issueNumber;
+
+        // TODO: turtles
+        // await achievementsProcessor.processNewDuck({
+        //     assetId,
+        //     color,
+        //     name,
+        //     generation,
+        //     genesTemplate,
+        //     issuer,
+        //     issueHeight,
+        //     issueNumber,
+        //     createdAt,
+        //     parents,
+        // });
     }
 
     if (isDuckling({ name })) {

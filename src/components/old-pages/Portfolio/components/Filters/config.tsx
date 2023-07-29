@@ -37,6 +37,13 @@ export const getTypesItems = ({ isCurrentUserPage, items, t }: IGetTypesItems): 
         });
     }
 
+    if (items[Tabs.Turtles].length) {
+        tabs.push({
+            slug: Tabs.Turtles,
+            title: t('portfolio.tabs.turtles'),
+        });
+    }
+
     if (items[Tabs.Rebirths].length) {
         tabs.push({
             slug: Tabs.Rebirths,
