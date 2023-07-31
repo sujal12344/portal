@@ -1827,7 +1827,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    stakeDuckIntoHouse = async (authType, type: ArtefactType, duckHouseId: assetId, duckId: duckId) => {
+    stakeDuckIntoHouse = async (authType, type: ArtefactType, duckHouseId: assetId, duckId: duckId, extraFee) => {
         const txOptions = {
             dApp: artefactService.isMegaDuckHouse(type) ? MEGA_DUCK_HOUSE_DAPP_ADDRESS : DUCK_HOUSE_DAPP_ADDRESS,
             call: {
@@ -1844,13 +1844,23 @@ class AuthenticationService {
                     assetId: duckId,
                     amount: 1,
                 },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
             ]),
         };
 
         return this.doSign(authType, txOptions);
     };
 
-    unstakeDuckFromHouse = async (authType, type: ArtefactType, duckId: duckId) => {
+    unstakeDuckFromHouse = async (authType, type: ArtefactType, duckId: duckId, extraFee) => {
+        let payments = [
+            {
+                assetId: WAVES_ASSET_ID,
+                amount: extraFee,
+            },
+        ];
         const txOptions = {
             dApp: artefactService.isMegaDuckHouse(type) ? MEGA_DUCK_HOUSE_DAPP_ADDRESS : DUCK_HOUSE_DAPP_ADDRESS,
             call: {
@@ -1862,7 +1872,7 @@ class AuthenticationService {
                     },
                 ],
             },
-            payment: [],
+            payment: payments,
         };
 
         return this.doSign(authType, txOptions);

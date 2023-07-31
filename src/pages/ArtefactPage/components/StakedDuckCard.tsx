@@ -12,6 +12,7 @@ import useAuth from '$/hooks/useAuth';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { duckHouseQueryCacheKey } from '$/hooks/items/useDuckHouseDucks';
 import { ducksForDuckhouseQueryKey } from '$/hooks/duck/useDucksForDuckhouse';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 interface Props {
     duckHouse: IArtefact;
@@ -26,7 +27,7 @@ const StakedDuckCard = ({ duckHouse, duck }: Props): JSX.Element => {
     );
     const isCurrentUsersItem = duckHouse.owner === userAddress;
     const isDisabled = !isCurrentUsersItem;
-
+    const { data: extraFee } = useOracleStaticValue('extraFee');
     const unstakeDuck = useEffectiveCallback(async () => {
         if (isDisabled) {
             return;
@@ -38,6 +39,7 @@ const StakedDuckCard = ({ duckHouse, duck }: Props): JSX.Element => {
                 authType,
                 duckHouse.type,
                 duck.assetId,
+                extraFee,
             );
             await waitForTransaction();
             await invalidateQueryCache();

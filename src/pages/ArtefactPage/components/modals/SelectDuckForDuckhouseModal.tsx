@@ -10,6 +10,7 @@ import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { duckHouseQueryCacheKey } from '$/hooks/items/useDuckHouseDucks';
 import useDucksForDuckhouse, { ducksForDuckhouseQueryKey } from '$/hooks/duck/useDucksForDuckhouse';
 import { Duck } from '$/components/Cards';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import usePageData from '../../hooks/usePageData';
 import { DUCK_LIST_MODAL_TYPE } from '../../constants';
@@ -25,7 +26,7 @@ const DuckCard = ({ duck }: { duck }) => {
         duckHouseQueryCacheKey(artefactId),
         ducksForDuckhouseQueryKey(userAddress),
     );
-
+    const { data: extraFee } = useOracleStaticValue('extraFee');
     const selectDuck = useEffectiveCallback(async () => {
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -34,10 +35,11 @@ const DuckCard = ({ duck }: { duck }) => {
                 type,
                 artefactId,
                 duck.assetId,
+                extraFee,
             );
             await waitForTransaction();
             await invalidateQueryCache();
-            showSuccessMessage(t, 'Unstaked successfully!');
+            showSuccessMessage(t, 'Staked successfully!');
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

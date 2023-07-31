@@ -35,6 +35,7 @@ const useInvokeUnstake = (duckId: duckId) => {
                 authType,
                 duck.duckHouseType,
                 duck.assetId,
+                extraFee,
             );
             await waitForTransaction();
             return invalidateQueryCache(ducksForDuckhouseQueryKey(userAddress));
