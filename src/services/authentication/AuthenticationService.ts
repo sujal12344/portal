@@ -921,7 +921,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    stakeNFT = async (authType, assetId, isJackpot = false, color: string | null = null, extraFee) => {
+    stakeNFT = async (authType, assetId, isJackpot: boolean, color: string | null = null, extraFee) => {
         const txOptions = {
             dApp: FARMING_DAPP_ADDRESS,
             // fee: await this.getTotalFee(500000),

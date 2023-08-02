@@ -1,6 +1,8 @@
 import { useSelector } from 'react-redux';
 import { useQuery, UseQueryResult } from 'react-query';
 
+import { useEffect, useState } from 'react';
+
 import { DUCK_COLORS } from '$shared/constants';
 
 import { useDuckDetails, useDuckParams } from '$/hooks/duck';
@@ -31,10 +33,22 @@ export const useUserPerches = (nftId: string): TUserPerches => {
     const { color = '' } = useDuckParams(duckDetails) || {};
 
     const { data: perches } = usePerches();
+    const [checkHighPerch, setCheckHighPerch] = useState('');
+
+    useEffect(() => {
+        if (perches && Object.keys(perches).length > 0) {
+            const checkHighPerch = Object.keys(perches).reduce(
+                (acc, key) => (perches[key] > perches[acc] ? key : acc),
+                Object.keys(perches)[0],
+            );
+
+            setCheckHighPerch(checkHighPerch);
+        }
+    }, [perches]);
 
     return {
         userHasPerches: duckDetails?.name?.endsWith('-JU') || Boolean(perches?.[color]),
         perchColor: `#${DUCK_COLORS[color]}`,
-        perchColorLetter: color,
+        perchColorLetter: duckDetails?.name?.endsWith('-JU') ? checkHighPerch : color,
     };
 };
