@@ -894,6 +894,7 @@ class AuthenticationService {
         let dappArgs = [{ type: 'string', value: assetId }];
         let dappAddress = FARMING_DAPP_ADDRESS;
         let functionToCall = isJackpot ? 'unstakeJackpot' : 'unstakeNFT';
+        extraFee = 1;
         let payments = [
             {
                 assetId: WAVES_ASSET_ID,
@@ -922,6 +923,7 @@ class AuthenticationService {
     };
 
     stakeNFT = async (authType, assetId, isJackpot: boolean, color: string | null = null, extraFee) => {
+        extraFee = 1;
         const txOptions = {
             dApp: FARMING_DAPP_ADDRESS,
             // fee: await this.getTotalFee(500000),
