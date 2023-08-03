@@ -1,7 +1,13 @@
 @import 'src/styles/mixins';
 
+.perches {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
 .perchImageContainer {
-    @include circle(100);
+    @include circle(90);
     @include f-center();
     margin-bottom: 20px;
 }

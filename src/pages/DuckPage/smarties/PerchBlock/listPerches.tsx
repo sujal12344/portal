@@ -12,7 +12,8 @@ import Title from '$/components/common/Title';
 import { useDuckDetails, useDuckParams } from '$/hooks/duck';
 
 import ContentBlock from '../../components/ContentBlock';
-import st from './PerchBlock.module.scss';
+import st from './listPerches.module.scss';
+import SelectedButton from './SelectButton';
 
 const ListPerches: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
@@ -21,13 +22,16 @@ const ListPerches: FC = () => {
     const { userHasPerches, perchColor: backgroundColor } = useUserPerches(nftId);
     const { data: perches } = usePerches();
     const [availablePerch, setAvailablePerch] = useState<string[]>([]);
-
+    //const [selectPerch, setSelectedPerch]
     if (!duckDetails?.name) throw Error('missing duck');
 
     useEffect(() => {
         if (perches) {
-            const listP = Object.keys(perches).filter((key) => perches[key] !== 0);
+            const listP = Object.keys(perches).filter((key) => perches[key] > 0);
             setAvailablePerch(listP);
+            if (listP.length === 0) {
+                setAvailablePerch(['B', 'R', 'Y', 'G']);
+            }
         }
     }, [perches]);
     const mappedPerchItems = () =>
@@ -35,26 +39,17 @@ const ListPerches: FC = () => {
             const perchColor = `#${DUCK_COLORS[index]}`;
             return (
                 <div key={index}>
-                    <button type="button">
-                        <div className={st.perchImageContainer} style={{ backgroundColor: perchColor }}>
+                    <SelectedButton type="button" value={index}>
+                        <div className={cn(st.perchImageContainer)} style={{ backgroundColor: perchColor }}>
                             {/* Use imgPerch as it is, assuming it doesn't change frequently */}
                             <img src={imgPerch} alt="" />
                         </div>
-                    </button>
+                    </SelectedButton>
                 </div>
             );
         });
     if (isJackpot(duckDetails)) {
-        return (
-            <ContentBlock>
-                {mappedPerchItems()}
-                <button type="button">
-                    <div className={st.perchImageContainer} style={{ backgroundColor }}>
-                        <img src={imgPerch} alt="" />
-                    </div>
-                </button>
-            </ContentBlock>
-        );
+        return <ContentBlock className={st.perches}>{mappedPerchItems()}</ContentBlock>;
     }
     return (
         <ContentBlock>

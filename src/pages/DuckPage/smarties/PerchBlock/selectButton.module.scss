@@ -1,0 +1,12 @@
+.selectedButton {
+    padding: 10px 20px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    outline: none;
+}
+
+.selected-button:focus {
+    border: 2px solid blue;
+}
