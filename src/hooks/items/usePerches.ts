@@ -34,6 +34,7 @@ export const useUserPerches = (nftId: string): TUserPerches => {
     const { data: perches } = usePerches();
     const [checkHighPerch, setCheckHighPerch] = useState('');
     const [numPerch, setNumPerch] = useState(-1);
+    //const [selectedPerch, setSelectedPerch] = useState('');
     useEffect(() => {
         if (perches && Object.keys(perches).length > 0) {
             const checkHighPerch = Object.keys(perches).reduce(
@@ -45,6 +46,14 @@ export const useUserPerches = (nftId: string): TUserPerches => {
             setNumPerch(perches[checkHighPerch]);
         }
     }, [numPerch, perches]);
+    /*
+    const checkSelectedPerch = (selected: string) => {
+        if (selected !== 'undefined' && selected !== 'U') {
+            return selected;
+        }
+        return checkHighPerch;
+    }; */
+    //setSelectedPerch(checkSelectedPerch(selected));
     return {
         userHasPerches: numPerch > 0,
         perchColor: duckDetails?.name?.endsWith('-JU') ? `#${DUCK_COLORS[checkHighPerch]}` : `#${DUCK_COLORS[color]}`,

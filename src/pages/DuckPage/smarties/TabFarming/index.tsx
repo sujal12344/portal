@@ -17,10 +17,11 @@ import ContentBlock from '../../components/ContentBlock';
 import LockedIfBusy from '../../components/LockedIfBusy';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import { TRANSACTION_FEE } from '../../config';
-import PerchBlock from '../PerchBlock';
+// import PerchBlock from '../PerchBlock';
 import useFarmingHandlers from './hooks';
 import GUIDE_TEXT from './config';
 import st from './TabFarming.module.scss';
+import ListPerches from '../PerchBlock/listPerches';
 
 const TabFarming: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
@@ -61,7 +62,7 @@ const TabFarming: FC = () => {
 
             {isOwnedByCurrentAddress && (
                 <LockedIfBusy>
-                    <PerchBlock />
+                    <ListPerches />
 
                     {perchPrice != null && (
                         <Button

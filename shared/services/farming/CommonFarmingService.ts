@@ -217,6 +217,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
                 result[color] = kv.value;
             }
         });
+        console.log(result);
         return result;
     };
 }

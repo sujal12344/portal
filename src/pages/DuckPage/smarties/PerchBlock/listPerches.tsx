@@ -1,0 +1,76 @@
+import React, { FC, useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import cn from 'classnames';
+
+import { isJackpot } from '$shared/domain/ducks';
+import { DUCK_COLORS } from '$shared/constants';
+
+import { usePerches, useUserPerches } from '$/hooks/items';
+import imgPerch from '$/assets/svg/perch.svg';
+import Title from '$/components/common/Title';
+import { useDuckDetails, useDuckParams } from '$/hooks/duck';
+
+import ContentBlock from '../../components/ContentBlock';
+import st from './PerchBlock.module.scss';
+
+const ListPerches: FC = () => {
+    const { nftId } = useParams<{ nftId: string }>();
+    const { data: duckDetails } = useDuckDetails(nftId);
+    const { t } = useTranslation();
+    const { userHasPerches, perchColor: backgroundColor } = useUserPerches(nftId);
+    const { data: perches } = usePerches();
+    const [availablePerch, setAvailablePerch] = useState<string[]>([]);
+
+    if (!duckDetails?.name) throw Error('missing duck');
+
+    useEffect(() => {
+        if (perches) {
+            const listP = Object.keys(perches).filter((key) => perches[key] !== 0);
+            setAvailablePerch(listP);
+        }
+    }, [perches]);
+    const mappedPerchItems = () =>
+        availablePerch.map((index) => {
+            const perchColor = `#${DUCK_COLORS[index]}`;
+            return (
+                <div key={index}>
+                    <button type="button">
+                        <div className={st.perchImageContainer} style={{ backgroundColor: perchColor }}>
+                            {/* Use imgPerch as it is, assuming it doesn't change frequently */}
+                            <img src={imgPerch} alt="" />
+                        </div>
+                    </button>
+                </div>
+            );
+        });
+    if (isJackpot(duckDetails)) {
+        return (
+            <ContentBlock>
+                {mappedPerchItems()}
+                <button type="button">
+                    <div className={st.perchImageContainer} style={{ backgroundColor }}>
+                        <img src={imgPerch} alt="" />
+                    </div>
+                </button>
+            </ContentBlock>
+        );
+    }
+    return (
+        <ContentBlock>
+            <div className={st.perchImageContainer} style={{ backgroundColor }}>
+                <img src={imgPerch} alt="" />
+            </div>
+
+            <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasPerches })}>
+                {userHasPerches
+                    ? t('duckpage.farming_tab.perch.with_perch_title')
+                    : t('duckpage.farming_tab.perch.without_perch_title')}
+            </Title>
+
+            {!userHasPerches && <p>{t('duckpage.farming_tab.perch.without_perch_text')}</p>}
+        </ContentBlock>
+    );
+};
+
+export default ListPerches;
