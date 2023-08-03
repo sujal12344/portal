@@ -22,7 +22,8 @@ const ListPerches: FC = () => {
     const { userHasPerches, perchColor: backgroundColor } = useUserPerches(nftId);
     const { data: perches } = usePerches();
     const [availablePerch, setAvailablePerch] = useState<string[]>([]);
-    //const [selectPerch, setSelectedPerch]
+    const [selectedValue, setSelectedValue] = useState('');
+    // const [selectPerch, setSelectedPerch]
     if (!duckDetails?.name) throw Error('missing duck');
 
     useEffect(() => {
@@ -34,12 +35,17 @@ const ListPerches: FC = () => {
             }
         }
     }, [perches]);
+
+    const handleButtonClick = (value: string) => {
+        setSelectedValue(value);
+    };
+
     const mappedPerchItems = () =>
         availablePerch.map((index) => {
             const perchColor = `#${DUCK_COLORS[index]}`;
             return (
                 <div key={index}>
-                    <SelectedButton value={index}>
+                    <SelectedButton value={index} selectedValue={selectedValue} handleButtonClick={handleButtonClick}>
                         <div className={cn(st.perchImageContainer)} style={{ backgroundColor: perchColor }}>
                             {/* Use imgPerch as it is, assuming it doesn't change frequently */}
                             <img src={imgPerch} alt="" />
