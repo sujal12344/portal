@@ -39,7 +39,7 @@ const ListPerches: FC = () => {
             const perchColor = `#${DUCK_COLORS[index]}`;
             return (
                 <div key={index}>
-                    <SelectedButton type="button" value={index}>
+                    <SelectedButton value={index}>
                         <div className={cn(st.perchImageContainer)} style={{ backgroundColor: perchColor }}>
                             {/* Use imgPerch as it is, assuming it doesn't change frequently */}
                             <img src={imgPerch} alt="" />

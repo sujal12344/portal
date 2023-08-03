@@ -8,12 +8,6 @@
 
 .perchImageContainer {
     @include circle(90);
-    @include f-center();
-    margin-bottom: 20px;
-}
-
-.perchTitle {
-    margin-bottom: 10px;
 }
 
 .noPerchText {

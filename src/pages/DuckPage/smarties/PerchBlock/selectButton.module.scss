@@ -1,12 +1,20 @@
+@import 'src/styles/mixins';
 .selectedButton {
-    padding: 10px 20px;
-    background-color: #f0f0f0;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 7px solid transparent;
+    border-radius: 4px;
+    font-size: 16px;
     cursor: pointer;
-    outline: none;
+    @include circle(110);
+
+    align-items: center;
+    &.clicked {
+        border-color: white;
+    }
 }
 
 .selected-button:focus {
-    border: 2px solid blue;
+    border: 2px solid white;
 }
