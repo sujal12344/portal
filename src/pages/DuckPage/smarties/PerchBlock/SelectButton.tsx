@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 
 import cn from 'classnames/bind';
+
+import { PerchContext } from '$/hooks/items/UsePerches';
 
 import st from './selectButton.module.scss';
 
@@ -12,13 +14,15 @@ interface SelectedButtonProps {
 }
 
 const SelectedButton: React.FC<SelectedButtonProps> = ({ children, value, selectedValue, handleButtonClick }) => {
-    //const [isSelected, setIsSelected] = useState(false);
+    // const [isSelected, setIsSelected] = useState(false);
+    const { changePerchColorLetter } = useContext(PerchContext);
     const isButtonSelected = value === selectedValue;
-    /*const handleButtonClick = () => {
+    /* const handleButtonClick = () => {
         setIsSelected(!isSelected);
-    };*/
+    }; */
     const handleClick = () => {
         handleButtonClick(value);
+        changePerchColorLetter(value);
     };
     const buttonClasses = cn(st['selectedButton'], {
         [st.clicked]: isButtonSelected,

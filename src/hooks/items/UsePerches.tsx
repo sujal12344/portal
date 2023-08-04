@@ -22,6 +22,8 @@ export const usePerchPrice = (): UseQueryResult<eggint> => {
 };
 
 export type TUserPerches = {
+    nftId: string;
+    changeNftId: (value: string) => void;
     userHasPerches: boolean;
     changeUserHasPerches: (value: number) => void;
     perchColor: string;
@@ -35,6 +37,8 @@ type PerchProviderProps = {
 };
 
 const defaultState = {
+    nftId: '',
+    changeNftId: () => {},
     userHasPerches: false,
     changeUserHasPerches: () => {},
     perchColor: '',
@@ -45,7 +49,8 @@ const defaultState = {
 };
 
 const PerchContext = React.createContext<TUserPerches>(defaultState);
-const PerchProvider = (props: PerchProviderProps, nftId: string) => {
+const PerchProvider = (props: PerchProviderProps) => {
+    const [nftId, setNftId] = useState(defaultState.nftId);
     const { data: duckDetails } = useDuckDetails(nftId);
     const { color = '' } = useDuckParams(duckDetails) || {};
     const { data: perches } = usePerches();
@@ -53,18 +58,9 @@ const PerchProvider = (props: PerchProviderProps, nftId: string) => {
     const [perchColor, setPerchColor] = useState(defaultState.perchColor);
     const [numPerch, setNumPerch] = useState(defaultState.numPerch);
     const [perchColorLetter, setPerchColorLetter] = useState(defaultState.perchColorLetter);
-
-    useEffect(() => {
-        if (perches && Object.keys(perches).length > 0) {
-            const checkHighPerch = Object.keys(perches).reduce(
-                (acc, key) => (perches[key] > perches[acc] ? key : acc),
-                Object.keys(perches)[0],
-            );
-
-            // setCheckHighPerch(checkHighPerch);
-            setNumPerch(perches[checkHighPerch]);
-        }
-    }, [numPerch, perches]);
+    const changeNftId = (name: string) => {
+        setNftId(name);
+    };
     const changeUserHasPerches = (numPerch: number) => {
         if (numPerch > 0) {
             setUserHasPerches(true);
@@ -87,9 +83,22 @@ const PerchProvider = (props: PerchProviderProps, nftId: string) => {
         const resultPerchColorLetter = duckDetails?.name?.endsWith('-JU') ? checkPerchColor(letter) : color;
         setPerchColorLetter(resultPerchColorLetter);
     };
+    useEffect(() => {
+        if (perches && Object.keys(perches).length > 0) {
+            const checkHighPerch = Object.keys(perches).reduce(
+                (acc, key) => (perches[key] > perches[acc] ? key : acc),
+                Object.keys(perches)[0],
+            );
+
+            // setCheckHighPerch(checkHighPerch);
+            setNumPerch(perches[checkHighPerch]);
+        }
+    }, [numPerch, perches]);
     return (
         <PerchContext.Provider
             value={{
+                nftId,
+                changeNftId,
                 userHasPerches,
                 changeUserHasPerches,
                 perchColor,

@@ -63,7 +63,7 @@ export const useUserPerches = (nftId: string): TUserPerches => {
         return checkHighPerch;
     }; */
     // setSelectedPerch(checkSelectedPerch(selected));
-    console.log(perchColorLetter);
+    //console.log(perchColorLetter);
     const checkPerchColor = (letter) => {
         if (letter !== '') {
             return letter;

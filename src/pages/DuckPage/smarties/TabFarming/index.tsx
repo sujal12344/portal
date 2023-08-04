@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, useContext, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 
@@ -10,6 +10,7 @@ import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
+import { PerchContext } from '$/hooks/items/UsePerches';
 
 import Header from '../../components/Header';
 import BulletList from '../../components/BulletList';
@@ -28,13 +29,16 @@ const TabFarming: FC = () => {
     const { t } = useTranslation();
 
     const { data: { eggProduction } = {} } = useDuckDetails(nftId);
-    const { userHasPerches, perchColorLetter } = useUserPerches(nftId);
+    // const { userHasPerches, perchColorLetter } = useUserPerches(nftId);
     const { data: perchPrice } = usePerchPrice();
-
+    const { userHasPerches, perchColorLetter, changeNftId } = useContext(PerchContext);
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    useEffect(() => {
+        changeNftId(nftId);
+    }, [changeNftId, nftId]);
 
     const { handleSend, handleBuyAndSend } = useFarmingHandlers();
-    console.log(perchColorLetter);
+    console.log(userHasPerches);
     return (
         <>
             <Header
