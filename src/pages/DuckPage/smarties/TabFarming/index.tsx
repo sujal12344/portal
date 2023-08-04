@@ -28,13 +28,13 @@ const TabFarming: FC = () => {
     const { t } = useTranslation();
 
     const { data: { eggProduction } = {} } = useDuckDetails(nftId);
-    const { userHasPerches } = useUserPerches(nftId);
+    const { userHasPerches, perchColorLetter } = useUserPerches(nftId);
     const { data: perchPrice } = usePerchPrice();
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
 
     const { handleSend, handleBuyAndSend } = useFarmingHandlers();
-
+    console.log(perchColorLetter);
     return (
         <>
             <Header

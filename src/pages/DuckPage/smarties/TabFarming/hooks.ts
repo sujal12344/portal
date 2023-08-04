@@ -1,4 +1,5 @@
 import { useHistory, useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useQueryClient } from 'react-query';
 import { useTranslation } from 'react-i18next';
@@ -30,16 +31,14 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
     const { data, data: { assetId, name } = {} } = useDuckDetails(nftId);
     const { data: perchPrice } = usePerchPrice();
     const { perchColorLetter } = useUserPerches(nftId);
-
     const authType = useSelector(authTypeSelector);
 
     const { data: extraFee } = useOracleStaticValue('extraFee');
-
+    //console.log(perchColorLetter);
     const handleSend = useEffectiveCallback(async () => {
         if (!data) {
             return;
         }
-
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.stakeNFT,

@@ -25,6 +25,7 @@ export type TUserPerches = {
     userHasPerches: boolean;
     perchColor: string;
     perchColorLetter: string;
+    changePerchColorLetter: (value: string) => void;
 };
 
 export const useUserPerches = (nftId: string): TUserPerches => {
@@ -32,9 +33,17 @@ export const useUserPerches = (nftId: string): TUserPerches => {
     const { color = '' } = useDuckParams(duckDetails) || {};
 
     const { data: perches } = usePerches();
-    const [checkHighPerch, setCheckHighPerch] = useState('');
+    // const [, setCheckHighPerch] = useState('');
     const [numPerch, setNumPerch] = useState(-1);
-    //const [selectedPerch, setSelectedPerch] = useState('');
+    const [perchColorLetter, setPerchColorLetter] = useState('');
+    const changePerchColorLetter = (letter: string) => {
+        setPerchColorLetter(letter);
+    };
+    /*
+    const changePerchColorLetter = useCallback((letter: string) => {
+        setPerchColorLetter(letter);
+    }, []); */
+    // const [selectedPerch, setSelectedPerch] = useState('');
     useEffect(() => {
         if (perches && Object.keys(perches).length > 0) {
             const checkHighPerch = Object.keys(perches).reduce(
@@ -42,7 +51,7 @@ export const useUserPerches = (nftId: string): TUserPerches => {
                 Object.keys(perches)[0],
             );
 
-            setCheckHighPerch(checkHighPerch);
+            // setCheckHighPerch(checkHighPerch);
             setNumPerch(perches[checkHighPerch]);
         }
     }, [numPerch, perches]);
@@ -53,10 +62,18 @@ export const useUserPerches = (nftId: string): TUserPerches => {
         }
         return checkHighPerch;
     }; */
-    //setSelectedPerch(checkSelectedPerch(selected));
+    // setSelectedPerch(checkSelectedPerch(selected));
+    console.log(perchColorLetter);
+    const checkPerchColor = (letter) => {
+        if (letter !== '') {
+            return letter;
+        }
+        return '';
+    };
     return {
         userHasPerches: numPerch > 0,
-        perchColor: duckDetails?.name?.endsWith('-JU') ? `#${DUCK_COLORS[checkHighPerch]}` : `#${DUCK_COLORS[color]}`,
-        perchColorLetter: duckDetails?.name?.endsWith('-JU') ? checkHighPerch : color,
+        perchColor: duckDetails?.name?.endsWith('-JU') ? `#${DUCK_COLORS[perchColorLetter]}` : `#${DUCK_COLORS[color]}`,
+        perchColorLetter: duckDetails?.name?.endsWith('-JU') ? checkPerchColor(perchColorLetter) : color,
+        changePerchColorLetter,
     };
 };

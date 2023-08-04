@@ -19,7 +19,7 @@ const ListPerches: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
     const { data: duckDetails } = useDuckDetails(nftId);
     const { t } = useTranslation();
-    const { userHasPerches, perchColor: backgroundColor } = useUserPerches(nftId);
+    const { userHasPerches, perchColor: backgroundColor, changePerchColorLetter } = useUserPerches(nftId);
     const { data: perches } = usePerches();
     const [availablePerch, setAvailablePerch] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState('');
@@ -38,6 +38,7 @@ const ListPerches: FC = () => {
 
     const handleButtonClick = (value: string) => {
         setSelectedValue(value);
+        changePerchColorLetter(value);
     };
 
     const mappedPerchItems = () =>
