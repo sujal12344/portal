@@ -62,10 +62,7 @@ const PerchProvider = (props: PerchProviderProps) => {
         setNftId(name);
     };
     const changeUserHasPerches = (numPerch: number) => {
-        if (numPerch > 0) {
-            setUserHasPerches(true);
-        }
-        setUserHasPerches(false);
+        setUserHasPerches(numPerch > 0);
     };
     const changePerchColor = (duckDetails) => {
         const resultPerch = duckDetails?.name?.endsWith('-JU')
@@ -92,8 +89,11 @@ const PerchProvider = (props: PerchProviderProps) => {
 
             // setCheckHighPerch(checkHighPerch);
             setNumPerch(perches[checkHighPerch]);
+            console.log(numPerch);
+            changeUserHasPerches(numPerch);
         }
     }, [numPerch, perches]);
+    console.log(userHasPerches);
     return (
         <PerchContext.Provider
             value={{

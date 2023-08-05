@@ -38,7 +38,7 @@ const TabFarming: FC = () => {
     }, [changeNftId, nftId]);
 
     const { handleSend, handleBuyAndSend } = useFarmingHandlers();
-    console.log(userHasPerches);
+    //console.log(userHasPerches);
     return (
         <>
             <Header
