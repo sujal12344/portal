@@ -90,7 +90,6 @@ const PerchProvider = (props: PerchProviderProps) => {
             if (!duckDetails?.name?.endsWith('-JU')) {
                 changePerchColorLetter(color);
             }
-            console.log(perchColorLetter);
         },
         [changePerchColorLetter, color, duckDetails?.name, perchColorLetter],
     );
@@ -103,7 +102,7 @@ const PerchProvider = (props: PerchProviderProps) => {
 
             // setCheckHighPerch(checkHighPerch);
             setNumPerch(perches[checkHighPerch]);
-            console.log(numPerch);
+
             changeUserHasPerches(numPerch);
         }
     }, [changeUserHasPerches, numPerch, perches]);
@@ -129,7 +128,7 @@ const PerchProvider = (props: PerchProviderProps) => {
             changePerchColorLetter,
         ],
     );
-    console.log(userHasPerches);
+
     return <PerchContext.Provider value={contextValue}>{props.children}</PerchContext.Provider>;
 };
 export { PerchProvider, PerchContext };

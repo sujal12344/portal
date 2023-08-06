@@ -1,4 +1,4 @@
-import React, { FC, useState, useEffect } from 'react';
+import React, { FC, useState, useEffect, useContext } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
@@ -6,20 +6,21 @@ import cn from 'classnames';
 import { isJackpot } from '$shared/domain/ducks';
 import { DUCK_COLORS } from '$shared/constants';
 
-import { usePerches, useUserPerches } from '$/hooks/items';
+import { PerchContext } from '$/hooks/items/UsePerches';
+import { usePerches } from '$/hooks/items';
 import imgPerch from '$/assets/svg/perch.svg';
 import Title from '$/components/common/Title';
 import { useDuckDetails } from '$/hooks/duck';
+import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 
-import ContentBlock from '../../components/ContentBlock';
 import st from './listPerches.module.scss';
-import SelectedButton from './SelectButton';
+import SelectedButton from '../SelectButton/SelectButton';
 
 const ListPerches: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
     const { data: duckDetails } = useDuckDetails(nftId);
     const { t } = useTranslation();
-    const { userHasPerches, perchColor: backgroundColor, changePerchColorLetter } = useUserPerches(nftId);
+    const { userHasPerches, perchColor: backgroundColor, changePerchColorLetter } = useContext(PerchContext);
     const { data: perches } = usePerches();
     const [availablePerch, setAvailablePerch] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState('');

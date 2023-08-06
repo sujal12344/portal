@@ -21,7 +21,7 @@ import { TRANSACTION_FEE } from '../../config';
 import useFarmingHandlers from './hooks';
 import GUIDE_TEXT from './config';
 import st from './TabFarming.module.scss';
-import ListPerches from '../PerchBlock/listPerches';
+import ListPerches from '../PerchBlock/ListPerches/listPerches';
 
 const TabFarming: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();

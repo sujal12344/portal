@@ -37,7 +37,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const { perchColorLetter } = useContext(PerchContext);
-    console.log(perchColorLetter);
+
     const handleSend = useEffectiveCallback(async () => {
         if (!data) {
             return;
