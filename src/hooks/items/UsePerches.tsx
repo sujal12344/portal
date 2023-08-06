@@ -91,7 +91,7 @@ const PerchProvider = (props: PerchProviderProps) => {
                 changePerchColorLetter(color);
             }
         },
-        [changePerchColorLetter, color, duckDetails?.name, perchColorLetter],
+        [changePerchColorLetter, color, duckDetails?.name],
     );
     useEffect(() => {
         if (perches && Object.keys(perches).length > 0) {
