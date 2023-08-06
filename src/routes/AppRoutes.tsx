@@ -14,6 +14,7 @@ const SwapPage = lazy(() => import('../pages/SwapPage'));
 const PlayAndEarnModal = lazy(() => import('../pages/PlayAndEarnPage'));
 const Portfolio = lazy(() => import('../components/old-pages/Portfolio/Portfolio'));
 const DuckPage = lazy(() => import('../pages/DuckPage'));
+const TurtlePage = lazy(() => import('../pages/TurtlePage'));
 const DucklingPage = lazy(() => import('../pages/DucklingPage'));
 const BreedingPage = lazy(() => import('../pages/BreedingPage'));
 const CollectiveFarms = lazy(() => import('../pages/CollectiveFarmsPage'));
@@ -85,6 +86,7 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.POOL} component={Pool} />
                     <Route path={ROUTES.COLLECTIVE_FARMS} component={CollectiveFarms} />
                     <Route path={ROUTES.DUCK} component={DuckPage} />
+                    <Route path={ROUTES.TURTLE} component={TurtlePage} />
 
                     <Route path={ROUTES.GUIDE} component={Guide} />
                     <Route path={ROUTES.RAFFLE} component={Lottery} />

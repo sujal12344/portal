@@ -47,6 +47,11 @@ const ROUTES = {
     DUCK_DUCKCRAFT_TAB: '/duck/:nftId/duckcraft',
     DUCK_RENT_TAB: '/duck/:nftId/rent',
 
+    TURTLE_NO_TAB: '/turtle/:nftId',
+    TURTLE_MAIN_TAB: '/turtle/:nftId/main',
+    TURTLE_FARMING_TAB: '/turtle/:nftId/farming',
+    TURTLE_SEND_TAB: '/turtle/:nftId/send',
+
     DUCKLING: '/duckling/:nftId',
     DUCKLINGS: '/portfolio/:address/baby-ducks',
     FREE_DUCKLING: '/duckling/free-duckling',

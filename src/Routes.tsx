@@ -49,6 +49,7 @@ const Routes = ({ location }) => (
             <Route path={ROUTES.MARKETPLACE} component={AppRoutes} />
             <Route path={ROUTES.COLLECTIVE_FARMS} component={AppRoutes} />
             <Route path={ROUTES.DUCK} component={AppRoutes} />
+            <Route path={ROUTES.TURTLE} component={AppRoutes} />
             <Route path={ROUTES.GUIDE} component={AppRoutes} />
             <Route path={ROUTES.ONBOARDING} component={AppRoutes} />
             <Route path={ROUTES.HATCH_DUCK} component={AppRoutes} />

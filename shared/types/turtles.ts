@@ -47,6 +47,21 @@ export interface ITurtlesDetails {
     status?: string;
 }
 
+export interface ITurtleParameters {
+    genoType: string;
+    generation: string;
+    color: string;
+    turtleDetails: {
+        name: string;
+        image: string;
+    };
+    fullColor: string;
+    generationName: string;
+    bgColor: string;
+    fullColorName: string;
+    generationNumber: string;
+}
+
 export interface ITurtleParamsFromGenotype {
     genoType: string;
     generation: string;

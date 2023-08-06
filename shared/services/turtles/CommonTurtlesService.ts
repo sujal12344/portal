@@ -28,7 +28,6 @@ abstract class CommonTurtlesService {
 
     getTurtleNameFromGene = (geneString: string) => {
         const gene = geneString.startsWith('TRTL-') ? split(geneString, '-')[1] : geneString;
-
         if (gene in Turtles) {
             return Turtles[gene].name;
         }

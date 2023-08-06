@@ -34,6 +34,7 @@ const BREEDER_DAPP_ADDRESS = getAddress('BREEDER_DAPP');
 const COMMUNITY_DUCK_DAPP_ADDRESS = getAddress('COMMUNITY_DUCK_DAPP');
 const COMMUNITY_DUCK_DAPP_ADDRESS_2023 = getAddress('COMMUNITY_DUCK_DAPP_2023');
 const FARMING_DAPP_ADDRESS = getAddress('FARMING_DAPP');
+const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
 const GAME_DAPP_ADDRESS = getAddress('GAME_DAPP');
 const METARACE_DAPP_ADDRESS = getAddress('METARACE_DAPP');
 const HUNT_ADDRESS = getAddress('NEW_HUNT_DAPP');
@@ -792,6 +793,38 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    buyTurtlePerch = async (authType, color, perchPrice: eggint, extraFee) => {
+        const txOptions = {
+            dApp: TURTLES_FARMING_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'buyPerch',
+                args: [
+                    {
+                        type: 'string',
+                        value: color,
+                    },
+                    {
+                        type: 'string',
+                        value: getReferrerAddress(),
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: perchPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     buyPerch = async (authType, color, perchPrice: eggint, extraFee) => {
         const txOptions = {
             dApp: FARMING_DAPP_ADDRESS,
@@ -866,6 +899,30 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    turtleFarmingClaim = async (authType, assetId, extraFee) => {
+        const txOptions = {
+            dApp: TURTLES_FARMING_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'claimReward',
+                args: [
+                    {
+                        type: 'string',
+                        value: assetId,
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     farmingClaim = async (authType, assetId, extraFee) => {
         const txOptions = {
             dApp: FARMING_DAPP_ADDRESS,
@@ -885,6 +942,37 @@ class AuthenticationService {
                     amount: extraFee,
                 },
             ],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    unstakeTurtleNFT = async (authType, assetId, extraFee) => {
+        let dappArgs = [{ type: 'string', value: assetId }];
+        let dappAddress = TURTLES_FARMING_DAPP_ADDRESS;
+        let functionToCall = 'unstakeNFT';
+        let payments = [
+            {
+                assetId: WAVES_ASSET_ID,
+                amount: extraFee,
+            },
+        ];
+
+        if (await this.getIsCollectiveFarm()) {
+            dappAddress = this.getAccountAddress();
+            dappArgs = [{ type: 'string', value: functionToCall }, ...dappArgs];
+            functionToCall = 'callUnstakeProxy';
+            payments = [];
+        }
+
+        const txOptions = {
+            dApp: dappAddress,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: functionToCall,
+                args: dappArgs,
+            },
+            payment: payments,
         };
 
         return this.doSign(authType, txOptions);
@@ -916,6 +1004,37 @@ class AuthenticationService {
                 args: dappArgs,
             },
             payment: payments,
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    stakeTurtleNFT = async (authType, assetId, isJackpot = false, color: string | null = null, extraFee) => {
+        const txOptions = {
+            dApp: TURTLES_FARMING_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: isJackpot ? 'stakeJackpot' : 'stakeNFT',
+                args:
+                    isJackpot && color
+                        ? [
+                              {
+                                  type: 'string',
+                                  value: color,
+                              },
+                          ]
+                        : [],
+            },
+            payment: payment([
+                {
+                    assetId,
+                    amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ]),
         };
 
         return this.doSign(authType, txOptions);

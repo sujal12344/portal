@@ -1,0 +1,89 @@
+import React, { FC } from 'react';
+import { useParams } from 'react-router-dom';
+import { Trans, useTranslation } from 'react-i18next';
+
+import { toEggs } from '$shared/domain/amounts';
+
+import { usePerchPrice, useUserPerches } from '$/hooks/items';
+import Text from '$/components/common/Text';
+import Title from '$/components/common/Title';
+import Button from '$/components/common/Button';
+import ExternalLink from '$/components/common/ExternalLink';
+import { useTurtleDetails } from '$/hooks/turtle';
+
+import Header from '../../../DuckPage/components/Header';
+import BulletList from '../../../DuckPage/components/BulletList';
+import ContentBlock from '../../../DuckPage/components/ContentBlock';
+import LockedIfBusy from '../../../DuckPage/components/LockedIfBusy';
+import { useOwnedByCurrentAddress } from '../../hooks';
+import { TRANSACTION_FEE } from '../../config';
+import PerchBlock from '../PerchBlock';
+import useFarmingHandlers from './hooks';
+import GUIDE_TEXT from './config';
+import st from './TabFarming.module.scss';
+
+const TabFarming: FC = () => {
+    const { nftId } = useParams<{ nftId: string }>();
+    const { t } = useTranslation();
+
+    const { data: { eggProduction } = {} } = useTurtleDetails(nftId);
+    const { userHasPerches } = useUserPerches(nftId);
+    const { data: perchPrice } = usePerchPrice();
+    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+
+    const { handleSend, handleBuyAndSend } = useFarmingHandlers();
+
+    return (
+        <>
+            <Header
+                title={
+                    <Trans
+                        i18nKey="duckpage.farming_tab.title"
+                        components={{ span: <Text className={st.transparentBlack} /> }}
+                        values={{ value: eggProduction }}
+                    />
+                }
+                titleClassName={st.title}
+            />
+
+            <ContentBlock>
+                <Title as="h3" size="h3" className={st.title}>
+                    {t('duckpage.farming_tab.rules.title')}
+                </Title>
+
+                <BulletList items={GUIDE_TEXT} className={st.list} />
+
+                <ExternalLink href={t('duckpage.farming_tab.rules.guide_link')}>
+                    {t('duckpage.full_guide_link')}
+                </ExternalLink>
+            </ContentBlock>
+
+            {isOwnedByCurrentAddress && (
+                <LockedIfBusy>
+                    <PerchBlock />
+
+                    {perchPrice != null && (
+                        <Button
+                            fluid
+                            size="big"
+                            className={st.btn}
+                            onClick={userHasPerches ? handleSend : handleBuyAndSend}
+                        >
+                            {userHasPerches || perchPrice === 0
+                                ? t('duckpage.farming_tab.button_free_text')
+                                : t('duckpage.farming_tab.button_text', { value: toEggs(perchPrice).toFixed(1) })}
+                        </Button>
+                    )}
+
+                    <Text transparent as="p" align="center" size="small" className={st.warningText}>
+                        {!userHasPerches && t('duckpage.farming_tab.automatically_purchase')}
+
+                        <Text block>{t('duckpage.farming_tab.transaction_fee', { value: TRANSACTION_FEE })}</Text>
+                    </Text>
+                </LockedIfBusy>
+            )}
+        </>
+    );
+};
+
+export default TabFarming;

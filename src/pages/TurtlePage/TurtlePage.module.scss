@@ -1,0 +1,122 @@
+@import 'src/styles/mixins';
+
+.turtlePage {
+    color: $color-dark;
+    display: flex;
+    min-height: 100vh;
+    padding-right: 20px;
+    margin-top: -$header-height;
+
+    &.withoutHeader {
+        margin-top: 0;
+    }
+
+    @include media_1024() {
+        padding-top: 20px;
+    }
+
+    @include media_768 {
+        display: block;
+        padding: 20px $mobile-padding 0;
+    }
+}
+
+.loading {
+    @include f-center();
+}
+
+.backLink {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: none;
+
+    @include media_768() {
+        display: block;
+    }
+}
+
+.imageContainer {
+    @include f-center();
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    position: sticky;
+    top: 0;
+    height: 100%;
+
+    @include media_768() {
+        position: relative;
+        height: auto;
+        margin-bottom: 20px;
+    }
+}
+
+.turtleImage {
+    @include radius();
+    background: no-repeat 50% / cover;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 468px;
+    max-height: 468px;
+    object-fit: cover;
+    margin-bottom: 10px;
+
+    @include media_1024() {
+        max-width: 368px;
+        max-height: 368px;
+        margin-bottom: 0;
+    }
+
+    @include media_768() {
+        object-fit: contain;
+        position: static;
+        height: 260px;
+    }
+}
+
+.soundPlayer {
+    margin-top: 16px;
+}
+
+.title {
+    margin-bottom: 13px;
+}
+
+.tagsContainer {
+    max-width: 300px;
+
+    @include media_768 {
+        max-width: initial;
+    }
+}
+
+.tags,
+.achievements {
+    justify-content: center;
+}
+
+.achievements {
+    display: flex;
+    margin-top: 5px;
+}
+
+.achievement {
+    height: 26px;
+
+    & + & {
+        margin-left: 10px;
+    }
+}
+
+.content {
+    flex: none;
+    width: 440px;
+    padding-bottom: 100px;
+
+    @include media_768() {
+        width: 100%;
+        padding-bottom: 80px;
+    }
+}

@@ -135,16 +135,10 @@ export const DUCK_COLORS = {
 };
 
 export const TURTLE_COLORS = {
-    B: 'BFD8E2',
-    R: 'ECBCA7',
-    Y: 'EBE3BA',
-    G: 'D6E9C6',
-    U: 'E6D4EF',
-
-    A: 'ECBCA7', // TODO: turtles
-    D: 'EBE3BA',
-    C: 'D6E9C6',
-    S: 'D6E9C6',
+    R: 'b9b9b9',
+    G: 'a2d07c',
+    D: 'cc7373',
+    S: 'e4cd82',
 };
 
 export const CURRENT_GENESIS = ['LLLLLLLL', 'MMMMMMMM', 'NNNNNNNN', 'OOOOOOOO'];

@@ -50,7 +50,7 @@ abstract class CommonTurtlesIncubatorService extends AbstractDataFetcher {
     fetchLastTurtleHatchPrice = async (): Promise<eggint> => {
         const lastPrice = await this.fetchDataByKey<LastTurtlesPrice>('turtle_last_price');
 
-        return int((lastPrice?.value ?? 0) * 1e6);
+        return int(lastPrice?.value ?? 0);
     };
 
     getStaticKeys = async (): Promise<{
@@ -60,7 +60,7 @@ abstract class CommonTurtlesIncubatorService extends AbstractDataFetcher {
     }> => {
         const { data: keys } = await this.helperService.fetchData(
             urlString(`addresses/data/${TURTLES_INCUBATOR_DAPP_ADDRESS}`, {
-                key: ['turtle_amount'],
+                key: ['turtle_amount', 'discountCoefficient'],
             }),
         );
 
@@ -70,7 +70,7 @@ abstract class CommonTurtlesIncubatorService extends AbstractDataFetcher {
                     case 'turtle_amount':
                         acc.totalTRTLsAmount = value;
                         break;
-                    case 'discount_coefficient':
+                    case 'discountCoefficient':
                         acc.discountCoefficient = value;
                         break;
                 }

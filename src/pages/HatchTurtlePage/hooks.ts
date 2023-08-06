@@ -13,7 +13,7 @@ import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import turtlesIncubatorService from '$/services/api/turtles-incubator';
+import useTurtleHatchPrice from '$/hooks/prices/useTurtleHatchPrice';
 
 interface PageData {
     hatchingTurtles: HatchingTurtlesParams[] | undefined;
@@ -43,30 +43,18 @@ export const usePageData = (): PageData => {
 
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { authType } = useAuth();
-
-    const getTurtlePrice = async () => {
-        const {
-            totalTRTLsAmount: n,
-            discountCoefficient: g,
-            typesAmount: t,
-        } = await turtlesIncubatorService.getStaticKeys();
-
-        const price = (100 + (n * g) / (10 * t) / 100) ** (5 / 10);
-        return price * 10 * 1500000;
-    };
+    const turtleHatchPrice = useTurtleHatchPrice();
 
     const buyTurtle = useEffectiveCallback(async () => {
-        const turtlePrice = await getTurtlePrice();
-        if (turtlePrice == null) {
+        if (turtleHatchPrice == null) {
             showErrorMessage(t, `Turtleling's price doesn't found`);
             return;
         }
-
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.buyGenesisTurtle,
                 authType,
-                turtlePrice,
+                turtleHatchPrice * 1500000 + 1500000,
                 extraFee,
             );
             await waitForTransaction();
