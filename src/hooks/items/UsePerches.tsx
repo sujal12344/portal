@@ -100,9 +100,7 @@ const PerchProvider = (props: PerchProviderProps) => {
                 (acc, key) => (perches[key] > perches[acc] ? key : acc),
                 Object.keys(perches)[0],
             );
-
             setNumPerch(perches[checkHighPerch]);
-
             changeUserHasPerches(numPerch);
         }
     }, [changeUserHasPerches, numPerch, perches]);
