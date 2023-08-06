@@ -5,7 +5,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import { toEggs } from '$shared/domain/amounts';
 
 import { useDuckDetails } from '$/hooks/duck';
-import { usePerchPrice, useUserPerches } from '$/hooks/items';
+import { usePerchPrice } from '$/hooks/items';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
@@ -18,7 +18,6 @@ import ContentBlock from '../../components/ContentBlock';
 import LockedIfBusy from '../../components/LockedIfBusy';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import { TRANSACTION_FEE } from '../../config';
-// import PerchBlock from '../PerchBlock';
 import useFarmingHandlers from './hooks';
 import GUIDE_TEXT from './config';
 import st from './TabFarming.module.scss';
@@ -29,16 +28,15 @@ const TabFarming: FC = () => {
     const { t } = useTranslation();
 
     const { data: { eggProduction } = {} } = useDuckDetails(nftId);
-    // const { userHasPerches, perchColorLetter } = useUserPerches(nftId);
     const { data: perchPrice } = usePerchPrice();
-    const { userHasPerches, perchColorLetter, changeNftId } = useContext(PerchContext);
+    const { userHasPerches, changeNftId } = useContext(PerchContext);
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
     useEffect(() => {
         changeNftId(nftId);
     }, [changeNftId, nftId]);
 
     const { handleSend, handleBuyAndSend } = useFarmingHandlers();
-    //console.log(userHasPerches);
+
     return (
         <>
             <Header

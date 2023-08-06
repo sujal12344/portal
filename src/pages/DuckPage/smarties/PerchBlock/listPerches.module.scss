@@ -2,14 +2,19 @@
 
 .perches {
     display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+.listPerches {
+    display: flex;
     flex-direction: row;
     justify-content: space-around;
-    //margin: 0px 20px 0 20px;
+    margin-bottom: 10px;
 }
-
 .perchImageContainer {
     @include circle(85);
     @include f-center();
+    margin-bottom: 10px;
 }
 
 .perchTitle {

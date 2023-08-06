@@ -58,9 +58,7 @@ const PerchProvider = (props: PerchProviderProps) => {
     const [perchColor, setPerchColor] = useState(defaultState.perchColor);
     const [numPerch, setNumPerch] = useState(defaultState.numPerch);
     const [perchColorLetter, setPerchColorLetter] = useState(defaultState.perchColorLetter);
-    const changeNftId = useCallback((name: string) => {
-        setNftId(name);
-    }, []);
+
     const changeUserHasPerches = useCallback((numPerch: number) => {
         setUserHasPerches(numPerch > 0);
     }, []);
@@ -85,6 +83,16 @@ const PerchProvider = (props: PerchProviderProps) => {
             setPerchColorLetter(resultPerchColorLetter);
         },
         [duckDetails, color],
+    );
+    const changeNftId = useCallback(
+        (name: string) => {
+            setNftId(name);
+            if (!duckDetails?.name?.endsWith('-JU')) {
+                changePerchColorLetter(color);
+            }
+            console.log(perchColorLetter);
+        },
+        [changePerchColorLetter, color, duckDetails?.name, perchColorLetter],
     );
     useEffect(() => {
         if (perches && Object.keys(perches).length > 0) {

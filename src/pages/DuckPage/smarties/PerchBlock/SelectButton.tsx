@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import React, { useContext } from 'react';
 
 import cn from 'classnames/bind';
 
@@ -14,12 +14,9 @@ interface SelectedButtonProps {
 }
 
 const SelectedButton: React.FC<SelectedButtonProps> = ({ children, value, selectedValue, handleButtonClick }) => {
-    // const [isSelected, setIsSelected] = useState(false);
     const { changePerchColorLetter } = useContext(PerchContext);
     const isButtonSelected = value === selectedValue;
-    /* const handleButtonClick = () => {
-        setIsSelected(!isSelected);
-    }; */
+
     const handleClick = () => {
         handleButtonClick(value);
         changePerchColorLetter(value);
