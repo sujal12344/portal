@@ -1,12 +1,14 @@
 import { useHistory, useParams } from 'react-router-dom';
+import { useContext } from 'react';
 import { useSelector } from 'react-redux';
 import { useQueryClient } from 'react-query';
 import { useTranslation } from 'react-i18next';
 
 import { isJackpot } from '$shared/domain/ducks';
 
+import { PerchContext } from '$/hooks/items/UsePerches';
 import { useDuckDetails } from '$/hooks/duck';
-import { usePerchPrice, useUserPerches } from '$/hooks/items';
+import { usePerchPrice } from '$/hooks/items';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
@@ -29,17 +31,17 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
 
     const { data, data: { assetId, name } = {} } = useDuckDetails(nftId);
     const { data: perchPrice } = usePerchPrice();
-    const { perchColorLetter } = useUserPerches(nftId);
 
     const authType = useSelector(authTypeSelector);
 
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
+    const { perchColorLetter } = useContext(PerchContext);
+
     const handleSend = useEffectiveCallback(async () => {
         if (!data) {
             return;
         }
-
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.stakeNFT,

@@ -1,0 +1,25 @@
+@import 'src/styles/mixins';
+
+.perches {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+.listPerches {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    margin-bottom: 10px;
+}
+.perchImageContainer {
+    @include circle(85);
+    @include f-center();
+}
+
+.perchTitle {
+    margin-bottom: 10px;
+}
+
+.noPerchText {
+    color: $color-light-red;
+}

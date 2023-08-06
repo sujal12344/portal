@@ -1,15 +1,16 @@
-import React, { FC } from 'react';
+import React, { FC, useContext, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { toEggs } from '$shared/domain/amounts';
 
 import { useDuckDetails } from '$/hooks/duck';
-import { usePerchPrice, useUserPerches } from '$/hooks/items';
+import { usePerchPrice } from '$/hooks/items';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
+import { PerchContext } from '$/hooks/items/UsePerches';
 
 import Header from '../../components/Header';
 import BulletList from '../../components/BulletList';
@@ -17,20 +18,22 @@ import ContentBlock from '../../components/ContentBlock';
 import LockedIfBusy from '../../components/LockedIfBusy';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import { TRANSACTION_FEE } from '../../config';
-import PerchBlock from '../PerchBlock';
 import useFarmingHandlers from './hooks';
 import GUIDE_TEXT from './config';
 import st from './TabFarming.module.scss';
+import ListPerches from '../PerchBlock/ListPerches/listPerches';
 
 const TabFarming: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
     const { data: { eggProduction } = {} } = useDuckDetails(nftId);
-    const { userHasPerches } = useUserPerches(nftId);
     const { data: perchPrice } = usePerchPrice();
-
+    const { userHasPerches, changeNftId } = useContext(PerchContext);
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    useEffect(() => {
+        changeNftId(nftId);
+    }, [changeNftId, nftId]);
 
     const { handleSend, handleBuyAndSend } = useFarmingHandlers();
 
@@ -61,7 +64,7 @@ const TabFarming: FC = () => {
 
             {isOwnedByCurrentAddress && (
                 <LockedIfBusy>
-                    <PerchBlock />
+                    <ListPerches />
 
                     {perchPrice != null && (
                         <Button

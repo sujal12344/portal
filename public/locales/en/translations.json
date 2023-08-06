@@ -765,8 +765,9 @@
             "automatically_purchase": "Perch will be purchased automatically.",
             "transaction_fee": "Transaction fee {{value}} EGG.",
             "perch": {
-                "with_perch_title": "You have an available perch",
-                "without_perch_title": "You have no perch",
+                "with_perch_select":"Select perch color :",
+                "with_perch_title": "You have an available perch.",
+                "without_perch_title": "You have no perch.",
                 "without_perch_text": "Cost of the perch is 1 EGG. The perch cannot be sold, but can be used on another duck."
             }
         },
