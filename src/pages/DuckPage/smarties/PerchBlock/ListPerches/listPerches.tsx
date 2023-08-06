@@ -41,7 +41,6 @@ const ListPerches: FC = () => {
         setSelectedValue(value);
         changePerchColorLetter(value);
     };
-
     const mappedPerchItems = () =>
         availablePerch.map((index) => {
             const perchColor = `#${DUCK_COLORS[index]}`;
