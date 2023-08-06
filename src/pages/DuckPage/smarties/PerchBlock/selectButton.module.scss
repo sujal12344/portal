@@ -7,7 +7,7 @@
     border-radius: 4px;
     font-size: 16px;
     cursor: pointer;
-    @include circle(110);
+    @include circle(105);
 
     align-items: center;
     &.clicked {

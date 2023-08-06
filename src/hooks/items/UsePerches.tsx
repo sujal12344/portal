@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
 import { useQuery, UseQueryResult } from 'react-query';
-import React, { useEffect, useState, createContext } from 'react';
+import React, { useEffect, useState, useMemo, useCallback } from 'react';
 
 import { DUCK_COLORS } from '$shared/constants';
 
@@ -58,28 +58,34 @@ const PerchProvider = (props: PerchProviderProps) => {
     const [perchColor, setPerchColor] = useState(defaultState.perchColor);
     const [numPerch, setNumPerch] = useState(defaultState.numPerch);
     const [perchColorLetter, setPerchColorLetter] = useState(defaultState.perchColorLetter);
-    const changeNftId = (name: string) => {
+    const changeNftId = useCallback((name: string) => {
         setNftId(name);
-    };
-    const changeUserHasPerches = (numPerch: number) => {
+    }, []);
+    const changeUserHasPerches = useCallback((numPerch: number) => {
         setUserHasPerches(numPerch > 0);
-    };
-    const changePerchColor = (duckDetails) => {
-        const resultPerch = duckDetails?.name?.endsWith('-JU')
-            ? `#${DUCK_COLORS[perchColorLetter]}`
-            : `#${DUCK_COLORS[color]}`;
-        setPerchColor(resultPerch);
-    };
+    }, []);
+    const changePerchColor = useCallback(
+        (duckDetails) => {
+            const resultPerch = duckDetails?.name?.endsWith('-JU')
+                ? `#${DUCK_COLORS[perchColorLetter]}`
+                : `#${DUCK_COLORS[color]}`;
+            setPerchColor(resultPerch);
+        },
+        [perchColorLetter, color],
+    );
     const checkPerchColor = (letter) => {
         if (letter !== '') {
             return letter;
         }
         return '';
     };
-    const changePerchColorLetter = (letter: string) => {
-        const resultPerchColorLetter = duckDetails?.name?.endsWith('-JU') ? checkPerchColor(letter) : color;
-        setPerchColorLetter(resultPerchColorLetter);
-    };
+    const changePerchColorLetter = useCallback(
+        (letter: string) => {
+            const resultPerchColorLetter = duckDetails?.name?.endsWith('-JU') ? checkPerchColor(letter) : color;
+            setPerchColorLetter(resultPerchColorLetter);
+        },
+        [duckDetails, color],
+    );
     useEffect(() => {
         if (perches && Object.keys(perches).length > 0) {
             const checkHighPerch = Object.keys(perches).reduce(
@@ -92,23 +98,30 @@ const PerchProvider = (props: PerchProviderProps) => {
             console.log(numPerch);
             changeUserHasPerches(numPerch);
         }
-    }, [numPerch, perches]);
-    console.log(userHasPerches);
-    return (
-        <PerchContext.Provider
-            value={{
-                nftId,
-                changeNftId,
-                userHasPerches,
-                changeUserHasPerches,
-                perchColor,
-                changePerchColor,
-                perchColorLetter,
-                changePerchColorLetter,
-            }}
-        >
-            {props.children}
-        </PerchContext.Provider>
+    }, [changeUserHasPerches, numPerch, perches]);
+    const contextValue = useMemo(
+        () => ({
+            nftId,
+            changeNftId,
+            userHasPerches,
+            changeUserHasPerches,
+            perchColor,
+            changePerchColor,
+            perchColorLetter,
+            changePerchColorLetter,
+        }),
+        [
+            nftId,
+            changeNftId,
+            userHasPerches,
+            changeUserHasPerches,
+            perchColor,
+            changePerchColor,
+            perchColorLetter,
+            changePerchColorLetter,
+        ],
     );
+    console.log(userHasPerches);
+    return <PerchContext.Provider value={contextValue}>{props.children}</PerchContext.Provider>;
 };
 export { PerchProvider, PerchContext };
