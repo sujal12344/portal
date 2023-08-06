@@ -1,15 +1,16 @@
-import React, { FC } from 'react';
+import React, { FC, useContext, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { toEggs } from '$shared/domain/amounts';
 
-import { usePerchPrice, useUserPerches } from '$/hooks/items';
+import { usePerchPrice } from '$/hooks/items';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
 import { useTurtleDetails } from '$/hooks/turtle';
+import { PerchContext } from '$/hooks/items/UsePerches';
 
 import Header from '../../../DuckPage/components/Header';
 import BulletList from '../../../DuckPage/components/BulletList';
@@ -27,7 +28,10 @@ const TabFarming: FC = () => {
     const { t } = useTranslation();
 
     const { data: { eggProduction } = {} } = useTurtleDetails(nftId);
-    const { userHasPerches } = useUserPerches(nftId);
+    const { userHasPerches, changeNftId } = useContext(PerchContext);
+    useEffect(() => {
+        changeNftId(nftId);
+    }, [changeNftId, nftId]);
     const { data: perchPrice } = usePerchPrice();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
 

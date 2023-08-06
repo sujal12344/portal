@@ -1,21 +1,18 @@
-import React, { FC } from 'react';
-import { useParams } from 'react-router-dom';
+import React, { FC, useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
 import imgPerch from '$/assets/svg/perch.svg';
-import { useUserPerches } from '$/hooks/items';
 import Title from '$/components/common/Title';
+import { PerchContext } from '$/hooks/items/UsePerches';
 
 import ContentBlock from '../../../DuckPage/components/ContentBlock';
 import st from './PerchBlock.module.scss';
 
 const PerchBlock: FC = () => {
-    const { nftId } = useParams<{ nftId: string }>();
-
     const { t } = useTranslation();
 
-    const { userHasPerches, perchColor: backgroundColor } = useUserPerches(nftId);
+    const { userHasPerches, perchColor: backgroundColor } = useContext(PerchContext);
 
     return (
         <ContentBlock>

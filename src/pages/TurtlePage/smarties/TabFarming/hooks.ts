@@ -2,8 +2,9 @@ import { useHistory, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useQueryClient } from 'react-query';
 import { useTranslation } from 'react-i18next';
+import { useContext } from 'react';
 
-import { usePerchPrice, useUserPerches } from '$/hooks/items';
+import { usePerchPrice } from '$/hooks/items';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
@@ -15,6 +16,7 @@ import { ROUTES } from '$/constants';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { ETurtleTabs } from '$/types/turtle';
 import { useTurtleDetails } from '$/hooks/turtle';
+import { PerchContext } from '$/hooks/items/UsePerches';
 
 import { useImageCacheReset } from '../../hooks';
 
@@ -27,7 +29,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
 
     const { data, data: { assetId, name } = {} } = useTurtleDetails(nftId);
     const { data: perchPrice } = usePerchPrice();
-    const { perchColorLetter } = useUserPerches(nftId);
+    const { perchColorLetter } = useContext(PerchContext);
 
     const authType = useSelector(authTypeSelector);
 
