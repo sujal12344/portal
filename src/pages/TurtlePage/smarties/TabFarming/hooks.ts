@@ -4,7 +4,6 @@ import { useQueryClient } from 'react-query';
 import { useTranslation } from 'react-i18next';
 import { useContext } from 'react';
 
-import { usePerchPrice } from '$/hooks/items';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
@@ -16,7 +15,7 @@ import { ROUTES } from '$/constants';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { ETurtleTabs } from '$/types/turtle';
 import { useTurtleDetails } from '$/hooks/turtle';
-import { PerchContext } from '$/hooks/items/UsePerches';
+import { SandContext, useSandPrice } from '$/hooks/items/UseSand';
 
 import { useImageCacheReset } from '../../hooks';
 
@@ -28,8 +27,8 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
     const imageCacheReset = useImageCacheReset();
 
     const { data, data: { assetId, name } = {} } = useTurtleDetails(nftId);
-    const { data: perchPrice } = usePerchPrice();
-    const { perchColorLetter } = useContext(PerchContext);
+    const { data: sandPrice } = useSandPrice();
+    const { perchColorLetter } = useContext(SandContext);
 
     const authType = useSelector(authTypeSelector);
 
@@ -45,8 +44,6 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
                 authService.stakeTurtleNFT,
                 authType,
                 assetId,
-                false,
-                perchColorLetter,
                 extraFee,
             );
 
@@ -63,16 +60,16 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
     });
 
     const handleBuyAndSend = useEffectiveCallback(async () => {
-        if (perchPrice == null) {
+        if (sandPrice == null) {
             return;
         }
 
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.buyTurtlePerch,
+                authService.buyTurtleBeach,
                 authType,
                 perchColorLetter,
-                perchPrice,
+                sandPrice,
                 extraFee,
             );
 

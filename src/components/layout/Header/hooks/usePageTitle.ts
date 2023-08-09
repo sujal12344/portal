@@ -11,6 +11,7 @@ const TITLES = {
     [ROUTES.HATCH_TURTLE]: 'header.hatch_turtle',
     [ROUTES.HATCH_DUCKLING]: 'header.hatch_duckling',
     [ROUTES.BREEDING]: 'header.breeding',
+    [ROUTES.TURTLES_BREEDING]: 'header.turtles_breeding',
     [ROUTES.COLLECTIVE_FARMS]: 'header.collective_farms',
     [ROUTES.GUIDE]: 'header.guide',
     [ROUTES.RAFFLE]: 'header.raffle',

@@ -11,6 +11,7 @@ import turtlesIncubatorService from '../turtles-incubator';
 import productionService from '../production';
 import auctionService from '../auctions';
 import turtlesBreedingService from '../turtles-breeding';
+import turtleFarmingService from '../turtles-farming';
 
 class FrontendTurtleService extends CommonTurtlesService {
     helperService = helperService;
@@ -26,6 +27,8 @@ class FrontendTurtleService extends CommonTurtlesService {
     auctionService = auctionService;
 
     turtleBreedingService = turtlesBreedingService;
+
+    turtleFarmingService = turtleFarmingService;
 
     APP_URL = APP_URL;
 

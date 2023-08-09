@@ -1,7 +1,10 @@
 import type { WithRarityParams } from '../../types';
 import type CommonHelperService from '../helper/CommonHelperService';
 import type CommonBreedingService from '../breeding';
+import type CommonTurtlesBreedingService from '../turtles-breeding';
 import type CommonIncubatorService from '../incubator';
+import type CommonTurtlesIncubatorService from '../turtles-incubator';
+import type CommonTurtlesFarmingService from '../turtles-farming';
 import type CommonFarmingService from '../farming';
 import { REWARD_PER_BLOCK, SCALE } from '../../constants';
 import { isFakeDuck, isJackpot } from '../../domain/ducks';
@@ -26,13 +29,40 @@ const calculateRarity = <T extends { issuer: addressId; name: string }>(amountOf
 abstract class CommonProductionService {
     protected abstract helperService: CommonHelperService;
     protected abstract farmingService: CommonFarmingService;
+    protected abstract farmingTurtlesService: CommonTurtlesFarmingService;
     protected abstract breedingService: CommonBreedingService;
+    protected abstract breedingTurtlesService: CommonTurtlesBreedingService;
     protected abstract incubatorService: CommonIncubatorService;
+    protected abstract incubatorTurtlesService: CommonTurtlesIncubatorService;
 
     getGenotypeAmounts = withCache(async (): Promise<GenotypeAmounts> => {
         const [breedingGenotypeAmount, incubatorGenotypeAmount] = await Promise.all([
             this.breedingService.getGenotypeAmounts(),
             this.incubatorService.fetchGenotypeAmounts(),
+        ]);
+
+        const byGenotypeAndGeneration: Record<string, number> = {};
+
+        [...breedingGenotypeAmount, ...incubatorGenotypeAmount].forEach(({ key, value }) => {
+            const fullGenome = getKeyPart(key, 1);
+            const genotypeAndGeneration = this.helperService.getGenotypePattern(fullGenome);
+
+            if (!byGenotypeAndGeneration[genotypeAndGeneration]) {
+                byGenotypeAndGeneration[genotypeAndGeneration] = 0;
+            }
+
+            byGenotypeAndGeneration[genotypeAndGeneration] += value;
+        });
+
+        return {
+            byGenotypeAndGeneration,
+        };
+    }, 30_000);
+
+    getTurtlesGenotypeAmounts = withCache(async (): Promise<GenotypeAmounts> => {
+        const [breedingGenotypeAmount, incubatorGenotypeAmount] = await Promise.all([
+            this.breedingTurtlesService.getGenotypeAmounts(),
+            this.incubatorTurtlesService.fetchGenotypeAmounts(),
         ]);
 
         const byGenotypeAndGeneration: Record<string, number> = {};
@@ -72,6 +102,30 @@ abstract class CommonProductionService {
             ...duck,
             eggProduction: this.calcEggProduction(duck.oldRarity, globalFarmingPower),
         }));
+    };
+
+    addTurtleRarity = async <T extends { issuer: addressId; name: string }>(
+        nfts: T[],
+    ): Promise<Array<T & WithRarityParams>> => {
+        const [{ byGenotypeAndGeneration }, { globalFarmingPower }] = await Promise.all([
+            this.getTurtlesGenotypeAmounts(),
+            this.farmingTurtlesService.fetchFarmingGlobals(),
+        ]);
+
+        return nfts.map((nft) => {
+            const genotypeTemplate = this.helperService.getGenotypePattern(nft.name);
+            const ducksWithSameGenes = byGenotypeAndGeneration[genotypeTemplate];
+            const rarity = calculateRarity(ducksWithSameGenes + 1, nft);
+            const eggProduction = this.calcEggProduction(rarity, globalFarmingPower);
+
+            return {
+                ...nft,
+                ducksWithSameGenes,
+                rarity,
+                globalFarmingPower,
+                eggProduction,
+            };
+        });
     };
 
     addRarity = async <T extends { issuer: addressId; name: string }>(

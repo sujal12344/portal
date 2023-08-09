@@ -6,6 +6,7 @@ import helperService from './HelperService';
 import assetsService from './AssetsService';
 import productionService from './ProductionService';
 import turtlesIncubatorService from './TurtlesIncubatorService';
+import turtleFarmingService from './TurtlesFarmingService';
 import auctionService from './AuctionService';
 import turtleBreedingService from './TurtlesBreedingService';
 import cacheService from './CacheService';
@@ -26,6 +27,8 @@ class BackendTurtlesService extends CommonTurtlesService {
     auctionService = auctionService;
 
     turtleBreedingService = turtleBreedingService;
+
+    turtleFarmingService = turtleFarmingService;
 
     fetchTurtlesOnAddress = (
         address: addressId,

@@ -7,6 +7,7 @@
         "hatch_turtle": "Hatch a turtle",
         "hatch_duckling": "Hatch a duckling",
         "breeding": "Breeding",
+        "turtles_breeding": "Turtles Breeding",
         "collective_farms": "Collective Farms",
         "guide": "Guide",
         "balance": "Balance",
@@ -431,6 +432,55 @@
             "claim_btn_in_progress": "Raising a duck..."
         }
     },
+    "turtles_breeding": {
+        "select_duck_modal": {
+            "title": "Select turtles for breeding",
+            "card_button": {
+                "title": "Select a turtle"
+            }
+        },
+        "born_duckling_modal": {
+            "title": "A duckling has born!"
+        },
+        "breed_button": {
+            "title": "Breed!"
+        },
+        "description": "Select 2 turtles to breed and get a new unique one. <br/>As a result of breeding, parent turtle will become sterile and won't be able to breed anymore.",
+        "no_ducks_start": "You need at least 2 turtles to breed them. Earn more EGG tokens and ",
+        "go_to_hatching": "hatch turtles.",
+        "select_parent_ducks": "Select parent turtles",
+        "select_parent_description": "As a result of breeding, you will get a new turtle and parent turtles will become sterile",
+        "duck_one_to_breed": "Turtle #1 to breed",
+        "duck_two_to_breed": "Turtle #2 to breed",
+        "start_confirmation_text": "Selected ducks will become sterile and can no longer be used for breeding.",
+        "start_hatch_btn": "Yes, breed please!",
+        "breeding_started_title": "Breeding started!",
+        "breeding_started_text": "Hey, a new duck is on the way! Just two minutes and it gonna be ready for claiming.",
+        "preview": "preview",
+        "breeding_in_progress": "Breeding in progress...",
+        "breed": "Breed",
+        "apply_lost_gene": "Apply Lost Turtle Gene",
+        "apply_breeding_vaccine": "Apply Breeding vaccine",
+        "lost_gene": {
+            "title": "Lost Turtle Gene",
+            "description": "Add a random gene of a genesis turtle that can no longer be hatched",
+            "apply": "Apply and claim the turtle"
+        },
+        "breeding_vaccine": {
+            "title": "Breeding Vaccine",
+            "description": "Allows you to manually select which parent's gene will be selected for a given trait when breeding",
+            "apply": "Apply and claim the turtle"
+        },
+        "empty": {
+            "title_no_ducks": "You have no turtles yet.<br />You need at least 2 turtles to breed them",
+            "title_not_enough_ducks": "You have not enough turtles.<br />You need at least 2 turtles to breed them",
+            "buy": "Buy a turtles",
+            "hatch": "Hatch a turtle",
+            "raise": "Raise a turtle",
+            "metaverse": "Explore the Metaverse",
+            "guide": "How to Breed"
+        }
+    },
     "breeding": {
         "select_duck_modal": {
             "title": "Select duck for breeding",
@@ -765,7 +815,7 @@
             "automatically_purchase": "Perch will be purchased automatically.",
             "transaction_fee": "Transaction fee {{value}} EGG.",
             "perch": {
-                "with_perch_select":"Select perch color :",
+                "with_perch_select": "Select perch color :",
                 "with_perch_title": "You have an available perch.",
                 "without_perch_title": "You have no perch.",
                 "without_perch_text": "Cost of the perch is 1 EGG. The perch cannot be sold, but can be used on another duck."
@@ -1262,6 +1312,7 @@
             "portfolio": "My farm",
             "hatch_duck": "Hatch a Duck",
             "hatch_turtle": "Hatch a Turtle",
+            "turtles_breeding": "Turtles Breeding",
             "hatch_duckling": "Hatch a Duckling",
             "breeding": "Breeding",
             "marketplace": "Marketplace",
@@ -2652,7 +2703,7 @@
         "buy_variants": {
             "buy_with_crypto": "Buy with Crypto",
             "buy_with_bank_card": "Buy with Bank Card",
-            "buy_in_pool":"Buy Egg in Pool",
+            "buy_in_pool": "Buy Egg in Pool",
             "exchanges": "Exchanges"
         },
         "deposits_in_process": {

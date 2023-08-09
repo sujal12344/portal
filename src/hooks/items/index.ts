@@ -3,6 +3,7 @@ export { default as useSuits } from './useSuits';
 export { default as useGlasses } from './useGlasses';
 export { default as useUpgradeMantle } from './useUpgradeMantle';
 export { usePerches, usePerchPrice } from './UsePerches';
+export { useSand, useSandPrice } from './UseSand';
 
 export type { TUserPerches } from './UsePerches';
 export type { TUseUpgradeMantle } from './useUpgradeMantle';

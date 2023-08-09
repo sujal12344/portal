@@ -18,6 +18,7 @@ const ROUTES = {
     HATCH_TURTLE: '/hatch-turtle',
     HATCH_DUCKLING: '/hatch-duckling',
     BREEDING: '/breeding',
+    TURTLES_BREEDING: '/turtles-breeding',
     COLLECTIVE_FARMS: '/collective-farms',
     GUIDE: '/guide/:tab?',
     RAFFLE: '/raffle',

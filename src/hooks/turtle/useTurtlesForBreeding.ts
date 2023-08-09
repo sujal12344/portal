@@ -11,16 +11,19 @@ const useTurtlesForBreeding = (userAddress: addressId): UseQueryResult<ITurtlesD
     useQuery(
         turtlesForBreedingQueryKey(userAddress),
         async () => {
-            const turtles = await turtlesService.getReadyTurtles(userAddress, {
+            const ducks = await turtlesService.getReadyTurtles(userAddress, {
                 getOnSale: true,
                 getCanBreedStatus: true,
                 getFarmingRewards: true,
                 getAchievements: false,
             });
 
-            return turtles.filter(
-                (duck) =>
-                    !duck.onSale && !duck.onFarming && duck.canBreed && !turtlesService.isLastGeneration(duck.name),
+            return ducks.filter(
+                (turtle) =>
+                    !turtle.onSale &&
+                    !turtle.onFarming &&
+                    turtle.canBreed &&
+                    !turtlesService.isLastGeneration(turtle.name),
             );
         },
         { staleTime: ONE_MINUTE },

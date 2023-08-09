@@ -12,6 +12,7 @@ import Preloader from '$/components/common/Preloader';
 import TurtleTags from '$/components/turtle/TurtleTags';
 import BackLink from '$/components/common/BackLink';
 import { isAssetId } from '$/utils/assets';
+import { SandProvider } from '$/hooks/items/UseSand';
 
 import ImageCacheContext from './contexts/ImageCacheContext';
 import TabMain from './smarties/TabMain';
@@ -27,7 +28,7 @@ interface Props {
 const TurtlePage: FC<Props> = ({ withoutHeader }) => {
     const [cacheTs, setCacheTs] = useState(0);
     const { nftId } = useRouteParams(ROUTES.TURTLE);
-    const { isLoading, data, data: {} = {} } = useTurtleDetails(nftId);
+    const { isLoading, data } = useTurtleDetails(nftId);
     const parameters = useTurtleParams(data, { cacheTs });
     const { color = '', turtleDetails, turtleDetails: { name: title = '' } = {}, genoType } = parameters || {};
 
@@ -51,42 +52,44 @@ const TurtlePage: FC<Props> = ({ withoutHeader }) => {
 
     return (
         <ImageCacheContext.Provider value={contextValue}>
-            <div
-                className={cn(st.turtlePage, { [st.loading]: isLoading, [st.withoutHeader]: withoutHeader })}
-                style={{ backgroundColor: `#${TURTLE_COLORS[color]}` }}
-            >
-                <div className={st.imageContainer}>
-                    <BackLink className={st.backLink} />
+            <SandProvider>
+                <div
+                    className={cn(st.turtlePage, { [st.loading]: isLoading, [st.withoutHeader]: withoutHeader })}
+                    style={{ backgroundColor: `#${TURTLE_COLORS[color]}` }}
+                >
+                    <div className={st.imageContainer}>
+                        <BackLink className={st.backLink} />
 
-                    <img
-                        className={st.turtleImage}
-                        src={turtleDetails?.image}
-                        alt={`Turtle with genotype ${genoType}`}
-                    />
-
-                    <Title size="h2" className={st.title}>
-                        {title}
-                    </Title>
-
-                    <div className={st.tagsContainer}>
-                        <TurtleTags
-                            className={st.tags}
-                            tagClassName={st.tag}
-                            data={getTagsParams({ data, parameters })}
-                            size="medium"
+                        <img
+                            className={st.turtleImage}
+                            src={turtleDetails?.image}
+                            alt={`Turtle with genotype ${genoType}`}
                         />
+
+                        <Title size="h2" className={st.title}>
+                            {title}
+                        </Title>
+
+                        <div className={st.tagsContainer}>
+                            <TurtleTags
+                                className={st.tags}
+                                tagClassName={st.tag}
+                                data={getTagsParams({ data, parameters })}
+                                size="medium"
+                            />
+                        </div>
+                    </div>
+
+                    <div className={st.content}>
+                        <Switch>
+                            <Route path={ROUTES.TURTLE_MAIN_TAB} component={TabMain} />
+                            <Route path={ROUTES.TURTLE_SEND_TAB} component={TabSend} />
+                            <Route path={ROUTES.TURTLE_FARMING_TAB} component={TabFarming} />
+                            <Redirect from={ROUTES.TURTLE_NO_TAB} to={ROUTES.TURTLE_MAIN_TAB} />
+                        </Switch>
                     </div>
                 </div>
-
-                <div className={st.content}>
-                    <Switch>
-                        <Route path={ROUTES.TURTLE_MAIN_TAB} component={TabMain} />
-                        <Route path={ROUTES.TURTLE_SEND_TAB} component={TabSend} />
-                        <Route path={ROUTES.TURTLE_FARMING_TAB} component={TabFarming} />
-                        <Redirect from={ROUTES.TURTLE_NO_TAB} to={ROUTES.TURTLE_MAIN_TAB} />
-                    </Switch>
-                </div>
-            </div>
+            </SandProvider>
         </ImageCacheContext.Provider>
     );
 };

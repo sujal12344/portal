@@ -31,6 +31,7 @@ const AUCTION_DAPP_ADDRESS = getAddress('AUCTION_DAPP');
 const BABY_DUCKS_DAPP_ADDRESS = getAddress('BABY_DUCKS_DAPP');
 const BREEDING_BABY_DUCKS_DAPP_ADDRESS = getAddress('BREEDING_BABY_DUCKS_DAPP');
 const BREEDER_DAPP_ADDRESS = getAddress('BREEDER_DAPP');
+const TURTLES_BREEDER_DAPP_ADDRESS = getAddress('TURTLES_BREEDER_DAPP');
 const COMMUNITY_DUCK_DAPP_ADDRESS = getAddress('COMMUNITY_DUCK_DAPP');
 const COMMUNITY_DUCK_DAPP_ADDRESS_2023 = getAddress('COMMUNITY_DUCK_DAPP_2023');
 const FARMING_DAPP_ADDRESS = getAddress('FARMING_DAPP');
@@ -712,6 +713,42 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    breedTurtles = async (
+        authType,
+        firstTurtleId: turtleId,
+        secondTurtleId: turtleId,
+        breedPrice: integer,
+        extraFee,
+    ) => {
+        const txOptions = {
+            dApp: TURTLES_BREEDER_DAPP_ADDRESS,
+            call: {
+                function: 'startTRTLBreeding',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+                {
+                    assetId: firstTurtleId,
+                    amount: 1,
+                },
+                {
+                    assetId: secondTurtleId,
+                    amount: 1,
+                },
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: breedPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     breedDucks = async (authType, firstDuckId: duckId, secondDuckId: duckId, breedPrice: integer, extraFee) => {
         const txOptions = {
             dApp: BREEDER_DAPP_ADDRESS,
@@ -793,12 +830,12 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    buyTurtlePerch = async (authType, color, perchPrice: eggint, extraFee) => {
+    buyTurtleBeach = async (authType, color, perchPrice: eggint, extraFee) => {
         const txOptions = {
             dApp: TURTLES_FARMING_DAPP_ADDRESS,
             // fee: await this.getTotalFee(500000),
             call: {
-                function: 'buyPerch',
+                function: 'buyBeach',
                 args: [
                     {
                         type: 'string',
@@ -1009,30 +1046,22 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    stakeTurtleNFT = async (authType, assetId, isJackpot = false, color: string | null = null, extraFee) => {
+    stakeTurtleNFT = async (authType, assetId, extraFee) => {
         const txOptions = {
             dApp: TURTLES_FARMING_DAPP_ADDRESS,
             // fee: await this.getTotalFee(500000),
             call: {
-                function: isJackpot ? 'stakeJackpot' : 'stakeNFT',
-                args:
-                    isJackpot && color
-                        ? [
-                              {
-                                  type: 'string',
-                                  value: color,
-                              },
-                          ]
-                        : [],
+                function: 'stakeNFT',
+                args: [],
             },
             payment: payment([
                 {
-                    assetId,
-                    amount: 1,
-                },
-                {
                     assetId: WAVES_ASSET_ID,
                     amount: extraFee,
+                },
+                {
+                    assetId,
+                    amount: 1,
                 },
             ]),
         };
