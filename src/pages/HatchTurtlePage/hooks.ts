@@ -14,9 +14,11 @@ import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useTurtleHatchPrice from '$/hooks/prices/useTurtleHatchPrice';
+import useBreedingTurtles from '$/hooks/turtle/useBreedingTurtles';
 
 interface PageData {
     hatchingTurtles: HatchingTurtlesParams[] | undefined;
+    breedingTurtles: HatchingTurtlesParams[] | undefined;
     lastBlock: ILastBlockHeader | undefined | null;
     loading: boolean;
     updatePageData: () => void;
@@ -27,7 +29,10 @@ interface PageData {
 export const usePageData = (): PageData => {
     const { userAddress: address } = useAuth();
     const { data: hatchingTurtles = [], isLoading: isHatchingTurtlesLoading } = useHatchingTurtles(address);
-    const { data: lastBlock, isLoading: isLastBlockLoading } = useLastBlock({ enabled: hatchingTurtles.length > 0 });
+    const { data: breedingTurtles = [], isLoading: isBreedingTurtlesLoading } = useBreedingTurtles(address);
+    const { data: lastBlock, isLoading: isLastBlockLoading } = useLastBlock({
+        enabled: hatchingTurtles.length + breedingTurtles.length > 0,
+    });
     const invalidateQueryCache = useInvalidateQueryCache(
         lastBlockQueryKey(),
         hatchingTurtlesQueryKey(address),
@@ -67,8 +72,9 @@ export const usePageData = (): PageData => {
 
     return {
         hatchingTurtles,
+        breedingTurtles,
         lastBlock,
-        loading: isHatchingTurtlesLoading || isLastBlockLoading,
+        loading: isHatchingTurtlesLoading || isLastBlockLoading || isBreedingTurtlesLoading,
         updatePageData,
         buyTurtle,
     };

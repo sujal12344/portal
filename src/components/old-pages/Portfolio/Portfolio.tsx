@@ -520,7 +520,6 @@ class Portfolio extends React.Component<IProps, IState> {
             });
 
         this.props.actions.updateBalances(this.props.auth.address);
-        console.log('turtleszzzz', turtles);
         this.setState(
             ({ items, pagesNumber }) => ({
                 items: {

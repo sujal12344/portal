@@ -10,13 +10,14 @@ import MobileScrollerContainer from '$/components/common/MobileScrollerContainer
 
 import PreviewCard from './PreviewCard';
 import HatchingTurtle from './HatchingTurtle';
+import HatchingBreedingTurtle from './HatchingBreedingTurtle';
 import { usePageData } from './hooks';
 import { cardsData } from './config';
 import st from './HatchTurtlePage.module.scss';
 
 const HatchTurtlePage: FC = () => {
     const { t } = useTranslation();
-    const { hatchingTurtles = [], lastBlock = {}, updatePageData, buyTurtle } = usePageData();
+    const { hatchingTurtles = [], breedingTurtles = [], lastBlock = {}, updatePageData, buyTurtle } = usePageData();
 
     return (
         <div className={st.layout}>
@@ -41,6 +42,19 @@ const HatchTurtlePage: FC = () => {
                     <div className={cn(st.block, st.hatchedDucksList)}>
                         {hatchingTurtles.map((params) => (
                             <HatchingTurtle
+                                key={params.txId}
+                                updatePageData={updatePageData}
+                                lastBlock={lastBlock}
+                                turtle={params}
+                            />
+                        ))}
+                    </div>
+                )}
+
+                {Boolean(breedingTurtles.length) && (
+                    <div className={cn(st.block, st.hatchedDucksList)}>
+                        {breedingTurtles.map((params) => (
+                            <HatchingBreedingTurtle
                                 key={params.txId}
                                 updatePageData={updatePageData}
                                 lastBlock={lastBlock}

@@ -231,6 +231,30 @@ class AuthenticationService {
         return this.signer[authType].signMessage(message);
     };
 
+    finishBreedTurtleHatching = async (authType, breedingTxId, extraFee) => {
+        const txOptions = {
+            dApp: TURTLES_BREEDER_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'finishTRTLHatching',
+                args: [
+                    {
+                        type: 'string',
+                        value: breedingTxId,
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     finishTurtleHatching = async (authType, hatchingTxId, extraFee) => {
         const txOptions = {
             dApp: TURTLES_INCUBATOR_DAPP_ADDRESS,

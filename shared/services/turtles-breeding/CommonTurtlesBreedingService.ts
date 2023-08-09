@@ -1,15 +1,23 @@
-import type { ContractStringData, AssetDetails, ITransaction, PossibleTurtle } from '../../types';
+import type {
+    ContractStringData,
+    AssetDetails,
+    ITransaction,
+    PossibleTurtle,
+    HatchingTurtlesParams,
+} from '../../types';
 import type CommonAssetsService from '../assets';
 import type CommonTransactionService from '../transaction';
 import { DUCK_GENERATION_NAMES } from '../../constants';
 import Cache from '../../structures/Cache';
 import BiMap from '../../structures/BiMap';
 import { getAddress } from '../../domain/constants';
-import { getDataKeyPart, getKeyPart } from '../../domain/contract-data';
+import { collectContractDataToObject, getDataKeyPart, getKeyPart } from '../../domain/contract-data';
 import { isJackpot } from '../../domain/ducks';
-import { withCache } from '../../utils';
+import { split, withCache } from '../../utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import type { GenotypeAmount, Children, BreedingTurtle } from './data-types';
+import { isAddress } from '$shared/domain/guards';
+import { TurtleId } from '../turtles-incubator/data-types';
 
 const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
 const TURTLES_BREEDER_DAPP_ADDRESS = getAddress('TURTLES_BREEDER_DAPP');
@@ -43,6 +51,37 @@ abstract class CommonTurtlesBreedingService extends AbstractDataFetcher {
 
         return breedings.filter((breeding) => breeding.value === 'BREEDING_STARTED').map(getDataKeyPart(1));
     };
+
+    fetchBreedingTurtlesParams = async (address: addressId): Promise<HatchingTurtlesParams[]> => {
+        if (!isAddress(address)) {
+            return [];
+        }
+
+        const params = await this.fetchDataMatch(`${address}_.*?`, {
+            avoidCache: true,
+        });
+
+        const paramsObject = collectContractDataToObject(params) as any;
+
+        return params.reduce((res: HatchingTurtlesParams[], { key, value }) => {
+            const [, txId, param] = split(key, '_');
+
+            if (param === 'status' && value === 'BREEDING_STARTED') {
+                res.push({
+                    txId,
+                    address,
+                    turtleId: paramsObject[`${address}_${txId}_di`],
+                    finishHeight: paramsObject[`${address}_${txId}_fh`],
+                    status: paramsObject[`${address}_${txId}_status`],
+                });
+            }
+
+            return res;
+        }, []);
+    };
+
+    fetchTurtleIdByHatchTx = async (address: addressId, hatchTxId: txId): Promise<TurtleId | undefined> =>
+        this.fetchDataByKey<TurtleId>(`${address}_${hatchTxId}_di`);
 
     getBreedingFinishHeight = async (address: string, txId: string): Promise<any> => {
         const { fetchData } = this.helperService;

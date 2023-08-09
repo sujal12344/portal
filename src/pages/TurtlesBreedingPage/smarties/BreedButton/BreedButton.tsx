@@ -47,12 +47,11 @@ const BreedButton = (): JSX.Element => {
                 extraFee,
             );
 
-            const { fetchDetails } = await waitForTransaction();
+            await waitForTransaction();
             showSuccessMessage(t, 'Bred successfully!');
             await invalidateQueryCache();
-            const transactionDetails = await fetchDetails();
-            console.log('transactionDetails', transactionDetails);
-            // TODO: turtles
+
+            // TODO: turtles redirect to hatching page
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

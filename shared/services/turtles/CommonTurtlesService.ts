@@ -126,6 +126,29 @@ abstract class CommonTurtlesService {
         return duckWithRarity;
     };
 
+    getOneBreedingTurtle = async (
+        callerAddress: addressId,
+        hatchTxId: txId,
+    ): Promise<AssetDetails & WithRarityParams> => {
+        const duckId = await attempt(
+            () => this.turtleBreedingService.fetchTurtleIdByHatchTx(callerAddress, hatchTxId),
+            {
+                interAttemptsSleepTime: 1000,
+                maxAttempts: 5,
+                isResultSatisfies: (res) => res != null,
+            },
+        );
+
+        if (!duckId) {
+            throw new Error(`Can't find duck id with for ${callerAddress} with transaction ${hatchTxId}`);
+        }
+
+        const duck = await this.assetsService.fetchAssetDetails(duckId.value);
+        const [duckWithRarity] = await this.productionService.addRarity([duck]);
+
+        return duckWithRarity;
+    };
+
     getTurtleParametersFromGenotype = (
         name: string,
         { assetId, cacheTs }: { assetId?: string; cacheTs?: number } = {},
