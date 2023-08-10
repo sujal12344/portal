@@ -58,7 +58,6 @@ const TabHunt: FC = () => {
                 <LockedIfBusy className={st.lockedContainer}>
                     <div className={st.block}>
                         <DuckPowerBlock />
-
                         <GlassesBlock />
                     </div>
 
