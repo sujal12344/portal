@@ -2,6 +2,7 @@ import { useSelector } from 'react-redux';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import debounce from 'lodash.debounce';
+import { useLocation } from 'react-router-dom';
 
 import { DUCK_INCREASE_CAPACITY_LIMIT } from '$shared/constants';
 
@@ -41,9 +42,12 @@ const useDuckIncreaseCapacity = ({
     const [paymentAmount, setPaymentAmount] = useState<integer>(0 as integer);
     const [loading, setLoading] = useState(false);
     const { data: extraFee } = useOracleStaticValue('extraFee');
-
+    const location = useLocation();
+    const [currentPath, setCurrentPath] = useState('');
     const closeModal = useEffectiveCallback(() => setIsOpen(false));
-
+    useEffect(() => {
+        setCurrentPath(location.pathname);
+    }, [location.pathname]);
     const calculateIncreaseEggsCapacity = useEffectiveCallback(
         async (oldEggs: integer, newEggs: integer): Promise<integer> => {
             setLoading(false);
@@ -95,13 +99,16 @@ const useDuckIncreaseCapacity = ({
         setCapacity(value);
         debouncedCalculateIncreaseEggsCapacity(currentCapacity - initialTotalCapacity, value - initialTotalCapacity);
     });
-
+    const pattern = '^/duck/[^/]+/hunt$';
+    const regexPattern = new RegExp(pattern);
+    const resultRegexPatttern = regexPattern.test(currentPath);
     const authType = useSelector(authTypeSelector);
+    const serviceAdd = resultRegexPatttern ? authService.addCapacityToDuck : authService.addCapacityToDuckInHunt;
     const invalidateQueryCache = useInvalidateQueryCache(duckDetailsQueryKey(duckId));
     const submit = useEffectiveCallback(async () => {
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.addCapacityToDuckInHunt,
+                serviceAdd,
                 authType,
                 duckId,
                 capacity - currentCapacity,

@@ -713,6 +713,7 @@
         },
         "hunt_tab": {
             "title": "Send to Duck Hunt",
+            "btnAddCapacity":"Add Capacity to Duck",
             "rules": {
                 "title": "AR hunt for golden eggs with real-world value rewards",
                 "text_1": "Concept. The duck constantly flies around the last known location of the duck owner and <span>lays Golden Eggs with the rewards inside.</span> Your goal is to hunt them down before the time runs out.",

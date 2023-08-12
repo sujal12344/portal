@@ -391,6 +391,36 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    addCapacityToDuck = async (authType, assetId, addedCapacity: number, amount, extraFee) => {
+        let dappArgs = [{ type: 'integer', value: addedCapacity }];
+        let dappAddress = RECHARGE_TOTAL_CAPACITY_ADDRESS;
+        let functionToCall = 'addCapacityToDuck';
+        let payments = [
+            {
+                assetId,
+                amount: 1,
+            },
+            {
+                assetId: EGG_ASSET_ID,
+                amount,
+            },
+            {
+                assetId: WAVES_ASSET_ID,
+                amount: extraFee,
+            },
+        ];
+        const txOptions = {
+            dApp: dappAddress,
+            call: {
+                function: functionToCall,
+                args: dappArgs,
+            },
+            payment: payments,
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     transferNft = async (authType, recipient, nftId) => {
         await this.init(authType);
         const txOptions = {

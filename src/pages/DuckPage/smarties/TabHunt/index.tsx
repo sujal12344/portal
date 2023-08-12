@@ -1,5 +1,6 @@
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 
 import { DECIMAL } from '$shared/constants';
 
@@ -11,6 +12,9 @@ import { useGlasses } from '$/hooks/items/useGlasses';
 import useDappStatic from '$/hooks/dapp/useDappStatic';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import duckHuntService from '$/services/api/duck-hunt';
+import useDuckDetails from '$/hooks/duck/useDuckDetails';
+import DuckEggCapacityModal from '$/components/modals/DuckEggCapacityModal/DuckEggCapacityModal';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import Header from '../../components/Header';
 import BulletList from '../../components/BulletList';
@@ -23,6 +27,7 @@ import DuckPowerBlock from '../DuckPowerBlock';
 import useHuntHandlers from './hooks';
 import RULES from './config';
 import st from './TabHunt.module.scss';
+import StatisticItem from '../../components/StatisticItem/StatisticItem';
 
 const TabHunt: FC = () => {
     const { t } = useTranslation();
@@ -31,11 +36,15 @@ const TabHunt: FC = () => {
     const isHuntDisabled = useFeatureFlag('HUNT_DISABLED');
     const { data: glassesCount } = useGlasses();
     const { handleSend, handleBuyAndSend } = useHuntHandlers();
-
+    const { nftId } = useParams<{ nftId: duckId }>();
+    const { data } = useDuckDetails(nftId);
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
     const userHasGlasses = Boolean(glassesCount);
     const glassesPriceTitle = glassesPrice ? glassesPrice / DECIMAL.SPICE : 0;
-
+    const { hunt: { totalCapacity = 0, laidEggs = 0, initialTotalCapacity = 0 } = {} } = data ?? {};
+    const [isOpen, setIsOpen] = useState(false);
+    const openModal = useEffectiveCallback(() => setIsOpen(true));
+    const eggsCapacity = `${Math.max(totalCapacity - laidEggs, 0)}/${totalCapacity}`;
     return (
         <>
             <Header className={st.block} titleClassName={st.container} title={t('duckpage.hunt_tab.title')}>
@@ -58,6 +67,24 @@ const TabHunt: FC = () => {
                 <LockedIfBusy className={st.lockedContainer}>
                     <div className={st.block}>
                         <DuckPowerBlock />
+                        {isOpen && (
+                            <DuckEggCapacityModal
+                                currentCapacity={totalCapacity}
+                                initialTotalCapacity={initialTotalCapacity}
+                                duckId={nftId}
+                                isOpen={isOpen}
+                                setIsOpen={setIsOpen}
+                            >
+                                <StatisticItem
+                                    title="duckpage.main_tab.in_duck_hunt.statistics.eggs_capacity"
+                                    value={eggsCapacity}
+                                />
+                            </DuckEggCapacityModal>
+                        )}
+                        <Button fluid size="big" className={st.btnAddCapacity} onClick={openModal}>
+                            {t('duckpage.hunt_tab.btnAddCapacity')}
+                        </Button>
+
                         <GlassesBlock />
                     </div>
 

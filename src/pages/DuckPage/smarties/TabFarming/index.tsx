@@ -29,7 +29,7 @@ const TabFarming: FC = () => {
 
     const { data: { eggProduction } = {} } = useDuckDetails(nftId);
     const { data: perchPrice } = usePerchPrice();
-    const { userHasPerches, changeNftId } = useContext(PerchContext);
+    const { userHasPerches, changeNftId, perchColorLetter } = useContext(PerchContext);
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
     useEffect(() => {
         changeNftId(nftId);
@@ -65,8 +65,7 @@ const TabFarming: FC = () => {
             {isOwnedByCurrentAddress && (
                 <LockedIfBusy>
                     <ListPerches />
-
-                    {perchPrice != null && (
+                    {perchPrice != null && perchColorLetter !== '' ? (
                         <Button
                             fluid
                             size="big"
@@ -75,10 +74,11 @@ const TabFarming: FC = () => {
                         >
                             {userHasPerches || perchPrice === 0
                                 ? t('duckpage.farming_tab.button_free_text')
-                                : t('duckpage.farming_tab.button_text', { value: toEggs(perchPrice).toFixed(1) })}
+                                : t('duckpage.farming_tab.button_text', {
+                                      value: toEggs(perchPrice).toFixed(1),
+                                  })}
                         </Button>
-                    )}
-
+                    ) : null}
                     <Text transparent as="p" align="center" size="small" className={st.warningText}>
                         {!userHasPerches && t('duckpage.farming_tab.automatically_purchase')}
 
