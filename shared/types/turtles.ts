@@ -35,6 +35,7 @@ export interface ITurtlesDetails {
     eggProduction?: string;
     farmingParams?: {
         withdrawnAmount?: number;
+        farmingPower?: number;
     };
     gameUnlockTime?: number;
     instantPrice?: number;

@@ -202,36 +202,36 @@ abstract class CommonTurtlesService {
         address: addressId,
         { withRewards }: { withRewards: boolean } = { withRewards: false },
     ) => {
-        // TODO: turtles
+        const farmingEntriesByTurtleId = await this.turtleFarmingService.fetchTurtlesParamsOnAddress(address);
+        const turtlesOnFarmingDetails = await this.assetsService.fetchAssetsDetails(
+            Object.keys(farmingEntriesByTurtleId),
+        );
 
-        // const farmingEntriesByDuckId = await this.farmingService.fetchDucksParamsOnAddress(address);
-        // const ducksOnFarmingDetails = await this.assetsService.fetchAssetsDetails(Object.keys(farmingEntriesByDuckId));
+        if (withRewards) {
+            const blockchainHeight = await this.helperService.getBlockchainHeight();
+            const totalValues = await this.turtleFarmingService.fetchFarmingGlobals();
 
-        // if (withRewards) {
-        //     const blockchainHeight = await this.helperService.getBlockchainHeight();
-        //     const totalValues = await this.farmingService.fetchFarmingGlobals();
+            return turtlesOnFarmingDetails.map((turtle) => {
+                const { farmingParams, toClaim } = this.turtleFarmingService.calculateTurtlesFarmingDetails(
+                    farmingEntriesByTurtleId[turtle.assetId] as any,
+                    address,
+                    turtle.assetId,
+                    totalValues,
+                    blockchainHeight,
+                );
 
-        //     return ducksOnFarmingDetails.map((duck) => {
-        //         const { farmingParams, toClaim } = this.farmingService.calculateDuckFarmingDetails(
-        //             farmingEntriesByDuckId[duck.assetId],
-        //             address,
-        //             duck.assetId,
-        //             totalValues,
-        //             blockchainHeight,
-        //         );
+                return {
+                    ...turtle,
+                    onSale: false,
+                    onFarming: true,
+                    farmingParams,
+                    toClaim,
+                    perchColor: null,
+                };
+            });
+        }
 
-        //         return {
-        //             ...duck,
-        //             onSale: false,
-        //             onFarming: true,
-        //             farmingParams,
-        //             toClaim,
-        //             perchColor: isJackpot(duck) ? farmingEntriesByDuckId[duck.assetId].perchColor : null,
-        //         };
-        //     });
-        // }
-
-        // return ducksOnFarmingDetails.map((duck) => ({ ...duck, onSale: false, onFarming: true }));
+        return turtlesOnFarmingDetails.map((duck) => ({ ...duck, onSale: false, onFarming: true }));
 
         return [];
     };
@@ -334,6 +334,8 @@ abstract class CommonTurtlesService {
 
         // _result.isOnOpensea = !!sDucks;
         _result.onSale = duckOnAuctionBalance > 0;
+
+        console.log('farmingOwner', farmingOwner);
 
         if (farmingOwner) {
             const { owner, toClaim, perchColor, farmingParams } = await this.turtleFarmingService.fetchFarmingDetails(

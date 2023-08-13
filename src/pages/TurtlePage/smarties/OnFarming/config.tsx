@@ -5,25 +5,16 @@ import { ITurtlesDetails } from '$shared/types';
 import { ITransactions } from '$/types';
 import { TSwalOptions } from '$/types/swal';
 import getWavesExplorerLink from '$/utils/links';
-import { getToClaim } from '$/utils/ducks';
 
 import { IProps as StatisticsProps } from '../../../DuckPage/components/Statistics';
 
 export const getStatistics = ({ data, t }: { data: ITurtlesDetails; t: TFunction }): StatisticsProps['items'] => {
-    const { eggProduction, toClaim, farmingParams: { withdrawnAmount = 0 } = {} } = data;
+    const { farmingParams: { farmingPower = 0 } = {} } = data;
 
     return [
         {
             title: t('duckpage.main_tab.on_farming.statistics.farming_power'),
-            value: `${eggProduction} EGG/mo`,
-        },
-        {
-            title: t('duckpage.main_tab.on_farming.statistics.total_claimed'),
-            value: `${withdrawnAmount / 1e8} EGG`,
-        },
-        {
-            title: t('duckpage.main_tab.on_farming.statistics.to_be_claimed'),
-            value: `${getToClaim(toClaim)} EGG`,
+            value: `${farmingPower} SPICE/mo`,
         },
     ];
 };

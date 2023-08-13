@@ -46,29 +46,29 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
         return this.fetchDataMatch<FarmingEntries>('address_.*?_asset_.*?', { avoidCache: true });
     };
 
-    fetchFarmingEntriesOfDuck = (duckId: duckId, address: addressId) =>
-        this.fetchDataMatch<FarmingEntries>(`address_${address}_asset_${duckId}_.*?`);
+    fetchFarmingEntriesOfTurtles = (turtleId: turtleId, address: addressId) =>
+        this.fetchDataMatch<FarmingEntries>(`assetId_${turtleId}_owner_${address}_.*?`, { avoidCache: true });
 
     fetchFarmingEntriesOnAddress = (address: addressId) =>
-        this.fetchDataMatch<FarmingEntries>(`address_${address}_asset_.*?`);
+        this.fetchDataMatch<FarmingEntries>(`assetId_.*?_owner_${address}_.*?`, { avoidCache: true });
 
-    fetchDucksParamsOnAddress = async (address: addressId): Promise<Record<assetId, IFarmingEntries>> => {
+    fetchTurtlesParamsOnAddress = async (address: addressId): Promise<Record<assetId, IFarmingEntries>> => {
         const entries = await this.fetchFarmingEntriesOnAddress(address);
 
-        const intermediateResult = entries.reduce((result: Record<assetId, IFarmingEntries>, { key, value }) => {
-            const [, , , assetId, paramName] = split(key, '_');
+        const intermediateResult = entries.reduce((result: Record<assetId, any>, { key, value }) => {
+            const [, assetId, , , paramName] = split(key, '_');
 
             if (!(assetId in result)) {
                 result[assetId] = {} as IFarmingEntries;
             }
 
-            this.addEntry(result[assetId], paramName, value);
+            this.addEntry(result[assetId], paramName as any, value);
 
             return result;
-        }, {} as Record<assetId, IFarmingEntries>);
+        }, {} as Record<assetId, any>);
 
         return Object.entries(intermediateResult)
-            .filter(([, { farmingPower }]) => farmingPower > 0)
+            .filter(([, { power }]) => power > 0)
             .reduce((res, [duckId, entry]) => ({ ...res, [duckId]: entry }), {});
     };
 
@@ -97,24 +97,23 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
         return this.farmingGlobalsCache.data;
     };
 
-    fetchTurtleOwner = (turtleId: turtleId) => this.fetchDataByKey<Owner>(`asset_${turtleId}_owner`);
+    fetchTurtleOwner = (turtleId: turtleId) => this.fetchDataByKey<Owner>(`${turtleId}_owner`, { avoidCache: true });
 
-    fetchFarmingDetails = async (duckId: duckId, owner: addressId): Promise<IFarmingDetails> => {
+    fetchFarmingDetails = async (turtleId: turtleId, owner: addressId): Promise<IFarmingDetails> => {
         const [farmingEntries, blockchainHeight, totalValues] = await Promise.all([
-            this.fetchFarmingEntriesOfDuck(duckId, owner),
+            this.fetchFarmingEntriesOfTurtles(turtleId, owner),
             this.helperService.getBlockchainHeight(),
             this.fetchFarmingGlobals(),
         ]);
-
         const farmingEntriesByKeys = farmingEntries.reduce(
             (result: IFarmingEntries, { key, value }) => this.addEntry(result, getKeyPart(key, 4), value),
-            {} as IFarmingEntries,
+            {} as IFarmingEntries & { power: integer },
         );
 
-        const { farmingParams, toClaim } = this.calculateDuckFarmingDetails(
-            farmingEntriesByKeys,
+        const { farmingParams, toClaim } = this.calculateTurtlesFarmingDetails(
+            farmingEntriesByKeys as IFarmingEntries & { power: integer },
             owner,
-            duckId,
+            turtleId,
             totalValues,
             blockchainHeight,
         );
@@ -136,8 +135,8 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
      * @param {number} blockchainHeight -
      * @return { farmingParams: IFarmingParams; toClaim: number }
      */
-    calculateDuckFarmingDetails = (
-        currentBlockchainStateByKeys: IFarmingEntries,
+    calculateTurtlesFarmingDetails = (
+        currentBlockchainStateByKeys: IFarmingEntries & { power: integer },
         address: string,
         nftId: string,
         farmingGlobals: IFarmingGlobals,
@@ -147,7 +146,7 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
             lastCheckFarmedAmount: currentBlockchainStateByKeys.lastCheckFarmedAmount,
             withdrawnAmount: currentBlockchainStateByKeys.withdrawnAmount,
             assetLastCheckInterest: currentBlockchainStateByKeys.lastCheckInterest,
-            farmingPower: currentBlockchainStateByKeys.farmingPower,
+            farmingPower: currentBlockchainStateByKeys.power,
             globalFarmingPower: parseInt(`${farmingGlobals.globalFarmingPower}`),
             globalLastCheckInterest: parseInt(`${farmingGlobals.globalLastCheckInterest}`),
             globalLastCheckInterestHeight: parseInt(`${farmingGlobals.globalLastCheckInterestHeight}`),
