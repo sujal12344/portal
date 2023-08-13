@@ -33,7 +33,7 @@ const CardContent: FC<IProps> = ({ className, data }) => {
     const { currentParam: strategy } = useFilters('strategy');
 
     if (strategy === EStrategies.JUST_TO_HAVE || strategy === EStrategies.COLLECTION) {
-        return <div className={cn(st.content, className)}>{getComponentsMap(data)[strategy]}</div>;
+        return null;
     }
 
     return <div className={cn(st.content, className)}>{getComponentsMap(data)[strategy]}</div>;
