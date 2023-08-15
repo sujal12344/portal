@@ -820,6 +820,12 @@
                 "with_perch_title": "You have an available perch.",
                 "without_perch_title": "You have no perch.",
                 "without_perch_text": "Cost of the perch is 1 EGG. The perch cannot be sold, but can be used on another duck."
+            },
+            "beach": {
+                "with_beach_select": "Select beach type :",
+                "with_beach_title": "You have an available beach.",
+                "without_beach_title": "You have no beach.",
+                "without_beach_text": "Cost of the beach is 1 EGG. The beach cannot be sold, but can be used on another turtle."
             }
         },
         "metarace_tab": {
