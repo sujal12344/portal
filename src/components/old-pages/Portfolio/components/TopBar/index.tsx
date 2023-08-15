@@ -9,12 +9,13 @@ interface ITopBar {
     stats: any;
     items: { [index: number]: any[] };
     address: string | null;
+    activeTab: number;
 }
 
-const TopBar: FC<ITopBar> = ({ address, stats, loaded, items }) => (
+const TopBar: FC<ITopBar> = ({ address, stats, loaded, items, activeTab }) => (
     <div className={st.container}>
         <UserData className={st.userData} address={address} />
-        <FarmStats className={st.farmStats} stats={stats} loaded={loaded} items={items} />
+        <FarmStats className={st.farmStats} stats={stats} loaded={loaded} items={items} activeTab={activeTab} />
     </div>
 );
 

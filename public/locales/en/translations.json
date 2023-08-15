@@ -181,8 +181,10 @@
         "successfully_claimed_egg": "You have successfully claimed EGGs!",
         "transaction_link": "Here is the transaction",
         "farming_power": "Farming power",
+        "spice_to_claim": "Spice to claim",
         "egg_to_claim": "EGG to claim",
         "ducks_number": "Ducks",
+        "turtles_number": "Turtles",
         "ducks_price": "Capitalization",
         "buy_perch": {
             "title": "Buy a Perch",
@@ -238,11 +240,14 @@
         "no_duck_with_same_color": "There are no ducks in your farm with the same color as selected perch.",
         "no_proper_duck": "You have no proper duck for the item.",
         "tooltips": {
+            "spice_farming_power": "The number of SPICE that can be farmed by your turtles on beach (per month).",
             "farming_power": "The number of EGG that can be farmed by your ducks on perches (per month). Total possible EGG to farm per month: {{perMonthProduction}}",
+            "spice_to_claim": "Total number of SPICE that can be claimed now from your turtles",
             "egg_to_claim": "Total number of EGG that can be claimed now from your ducks",
             "number_of_referrals": "The number of referrals joined Waves Ducks using your link and hatched a duck or bought a perch",
             "referrals_rewards": "The number of EGG was earned from your referrals (5% reward for duck hatching and perch buys)",
             "ducks_count": "Total number of ducks at your farm",
+            "turtles_count": "Total number of turtles at your farm",
             "farm_capitalization": "Approximate cost of all ducks at your farm. Market prices are counted as median price for the last 20 trades on the marketplace by rarity, genes, achievement and breed status"
         },
         "free": "FREE",
@@ -713,7 +718,7 @@
         },
         "hunt_tab": {
             "title": "Send to Duck Hunt",
-            "btnAddCapacity":"Add Capacity to Duck",
+            "btnAddCapacity": "Add Capacity to Duck",
             "rules": {
                 "title": "AR hunt for golden eggs with real-world value rewards",
                 "text_1": "Concept. The duck constantly flies around the last known location of the duck owner and <span>lays Golden Eggs with the rewards inside.</span> Your goal is to hunt them down before the time runs out.",

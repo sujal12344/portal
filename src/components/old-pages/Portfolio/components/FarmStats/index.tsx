@@ -2,34 +2,64 @@ import React, { FC } from 'react';
 
 import StatsBar from '$/components/common/StatsBar';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
+import { Tabs } from '$/components/old-pages/Portfolio/misc';
+import Button from '$/components/common/Button';
+import { useFarmingStats } from '$/pages/TurtlePage/hooks/useFarmingStats';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useAuth from '$/hooks/useAuth';
 
-import FarmStatsItem from '../FarmStatsItem';
-import getItems from './config';
 import st from './FarmStats.module.scss';
+import getItems from './config';
+import FarmStatsItem from '../FarmStatsItem';
 
 interface IFarmStats {
     loaded: boolean;
     className?: string;
     items: { [index: number]: any[] };
     stats: any;
+    activeTab: number;
 }
 
-const FarmStats: FC<IFarmStats> = ({ loaded, className, items, stats }) => (
-    <MobileScrollerContainer className={className}>
-        <StatsBar className={st.statsBar}>
-            {getItems({ loaded, items, stats }).map(({ icon, value, tooltipText, title, tooltipValues }) => (
-                <FarmStatsItem
-                    key={title}
-                    className={st.icon}
-                    icon={icon}
-                    value={value}
-                    tooltipText={tooltipText}
-                    title={title}
-                    {...(tooltipValues && { tooltipValues })}
-                />
-            ))}
-        </StatsBar>
-    </MobileScrollerContainer>
-);
+const FarmStats: FC<IFarmStats> = ({ loaded, className, items, stats, activeTab }) => {
+    const { availableToClaim } = useFarmingStats();
+    const { data: extraFee } = useOracleStaticValue('extraFee');
+    const { authType } = useAuth();
+
+    const onClaim = async () => {
+        const { waitForTransaction } = await transactionService.invokeAuthService(
+            authService.turtleFarmingClaim,
+            authType,
+            extraFee,
+        );
+        await waitForTransaction();
+    };
+
+    return (
+        <MobileScrollerContainer className={className}>
+            <StatsBar className={st.statsBar}>
+                {getItems({ loaded, items, stats, activeTab, availableToClaim })
+                    .filter(({ isVisible }) => isVisible)
+                    .map(({ icon, value, tooltipText, title, tooltipValues }) => (
+                        <FarmStatsItem
+                            key={title}
+                            className={st.icon}
+                            icon={icon}
+                            value={value}
+                            tooltipText={tooltipText}
+                            title={title}
+                            {...(tooltipValues && { tooltipValues })}
+                        />
+                    ))}
+                {activeTab === Tabs.Turtles && (
+                    <Button disabled={availableToClaim === 0} color="yellow" className={st.button} onClick={onClaim}>
+                        Claim Reward
+                    </Button>
+                )}
+            </StatsBar>
+        </MobileScrollerContainer>
+    );
+};
 
 export default FarmStats;

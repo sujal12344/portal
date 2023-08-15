@@ -990,18 +990,13 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    turtleFarmingClaim = async (authType, assetId, extraFee) => {
+    turtleFarmingClaim = async (authType, extraFee) => {
         const txOptions = {
             dApp: TURTLES_FARMING_DAPP_ADDRESS,
             // fee: await this.getTotalFee(500000),
             call: {
                 function: 'claimReward',
-                args: [
-                    {
-                        type: 'string',
-                        value: assetId,
-                    },
-                ],
+                args: [],
             },
             payment: [
                 {

@@ -1,4 +1,5 @@
 import eggIcon from '$/assets/svg/egg.svg';
+import spiceIcon from '$/assets/svg/spice.svg';
 import duckIcon from '$/assets/svg/duck.svg';
 import eggWithInfoIcon from '$/assets/svg/egg-with-info.svg';
 import capitalizationIcon from '$/assets/svg/farm-capitalization.svg';
@@ -26,10 +27,15 @@ interface IGetItems {
         eggProductionActive: string;
         eggProduction: string;
         toClaim: string;
+        toClaimSpice: string;
+        spiceProductionActive: string;
     };
+    activeTab: number;
+    availableToClaim: number;
 }
 
 type TGetItem = {
+    isVisible: boolean;
     icon: string;
     value: string;
     tooltipText: string;
@@ -37,35 +43,69 @@ type TGetItem = {
     tooltipValues?: { perMonthProduction: string };
 };
 
-const getItems = ({ loaded, items, stats }: IGetItems): TGetItem[] => {
-    const { ducksPrice, eggProductionActive, eggProduction, toClaim } = stats;
+const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetItems): TGetItem[] => {
+    const { ducksPrice, eggProductionActive, eggProduction, toClaim, spiceProductionActive } = stats;
 
     return [
+        activeTab === Tabs.Turtles
+            ? {
+                  isVisible: true,
+                  icon: duckIcon,
+                  value: loaded ? items[Tabs.Turtles]?.length : '...',
+                  tooltipText: 'portfolio.tooltips.turtles_count',
+                  title: 'portfolio.turtles_number',
+              }
+            : {
+                  isVisible: true,
+                  icon: duckIcon,
+                  value: loaded ? items[Tabs.AllDucks].length : '...',
+                  tooltipText: 'portfolio.tooltips.ducks_count',
+                  title: 'portfolio.ducks_number',
+              },
         {
-            icon: duckIcon,
-            value: loaded ? items[Tabs.AllDucks].length : '...',
-            tooltipText: 'portfolio.tooltips.ducks_count',
-            title: 'portfolio.ducks_number',
-        },
-        {
+            isVisible: activeTab !== Tabs.Turtles,
             icon: capitalizationIcon,
             value: getDuckPrice({ loaded, ducksPrice, items }),
             tooltipText: 'portfolio.tooltips.farm_capitalization',
             title: 'portfolio.ducks_price',
         },
-        {
-            value: eggProductionActive === '...' ? eggProductionActive : separateThousands(Number(eggProductionActive)),
-            tooltipText: 'portfolio.tooltips.farming_power',
-            icon: eggIcon,
-            title: 'portfolio.farming_power',
-            tooltipValues: { perMonthProduction: eggProduction },
-        },
-        {
-            icon: eggWithInfoIcon,
-            value: toClaim === '...' ? toClaim : separateThousands(Number(toClaim)),
-            tooltipText: 'portfolio.tooltips.egg_to_claim',
-            title: 'portfolio.egg_to_claim',
-        },
+        activeTab === Tabs.Turtles
+            ? {
+                  isVisible: true,
+                  value:
+                      spiceProductionActive === '...'
+                          ? spiceProductionActive
+                          : separateThousands(Number(spiceProductionActive)),
+                  tooltipText: 'portfolio.tooltips.spice_farming_power',
+                  icon: spiceIcon,
+                  title: 'portfolio.farming_power',
+              }
+            : {
+                  isVisible: true,
+                  value:
+                      eggProductionActive === '...'
+                          ? eggProductionActive
+                          : separateThousands(Number(eggProductionActive)),
+                  tooltipText: 'portfolio.tooltips.farming_power',
+                  icon: eggIcon,
+                  title: 'portfolio.farming_power',
+                  tooltipValues: { perMonthProduction: eggProduction },
+              },
+        activeTab === Tabs.Turtles
+            ? {
+                  isVisible: true,
+                  icon: spiceIcon,
+                  value: separateThousands(Number(availableToClaim)),
+                  tooltipText: 'portfolio.tooltips.spice_to_claim',
+                  title: 'portfolio.spice_to_claim',
+              }
+            : {
+                  isVisible: true,
+                  icon: eggWithInfoIcon,
+                  value: toClaim === '...' ? toClaim : separateThousands(Number(toClaim)),
+                  tooltipText: 'portfolio.tooltips.egg_to_claim',
+                  title: 'portfolio.egg_to_claim',
+              },
     ];
 };
 

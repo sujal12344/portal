@@ -478,7 +478,9 @@ class Portfolio extends React.Component<IProps, IState> {
         );
 
         let eggProductionTotal = 0;
+        let spiceProductionTotal = 0;
         let eggProductionActive = 0;
+        let spiceProductionActive = 0;
         let toClaim = 0;
 
         readyDucks.forEach((duck) => {
@@ -489,6 +491,11 @@ class Portfolio extends React.Component<IProps, IState> {
                 duck.onFarming && duck.toClaim && duck.toClaim > parseFloat((Math.floor(duck.toClaim) / 100).toFixed(2))
                     ? parseFloat((Math.floor(duck.toClaim) / 100).toFixed(2))
                     : 0;
+        });
+        turtles.forEach((turtle) => {
+            const spiceProduction = turtle.farmingParams?.farmingPower ?? 0;
+            spiceProductionTotal += spiceProduction;
+            spiceProductionActive += turtle.onFarming ? spiceProduction : 0;
         });
 
         referralService
@@ -546,6 +553,8 @@ class Portfolio extends React.Component<IProps, IState> {
                     eggProduction: eggProductionTotal.toFixed(2),
                     eggProductionActive: eggProductionActive.toFixed(2),
                     toClaim: toClaim.toFixed(2),
+                    spiceProduction: spiceProductionTotal.toFixed(2),
+                    spiceProductionActive: spiceProductionActive.toFixed(2),
                 },
             }),
             () => {
@@ -1032,7 +1041,7 @@ class Portfolio extends React.Component<IProps, IState> {
 
                 {!showBuyPerch && (
                     <>
-                        <TopBar address={address} items={items} loaded={loaded} stats={stats} />
+                        <TopBar address={address} items={items} loaded={loaded} stats={stats} activeTab={activeTab} />
 
                         <ContentWrapper className="portfolio-content">
                             {(!params || !params.address || params.address === 'null') &&
