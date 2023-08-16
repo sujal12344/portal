@@ -1610,10 +1610,10 @@ class AuthenticationService {
                     assetId: SPICE_ASSET_ID,
                     amount: feedAmount,
                 },
-                // {
-                //     assetId: WAVES_ASSET_ID,
-                //     amount: extraFee,
-                // },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
             ]),
         };
 
