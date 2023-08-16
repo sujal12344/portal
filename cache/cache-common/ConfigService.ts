@@ -9,6 +9,7 @@ interface IConfig {
     BREEDER_DAPP_ADDRESS: string;
     TURTLES_BREEDER_DAPP: string;
     FARMING_DAPP_ADDRESS: string;
+    TURTLES_FARMING_DAPP_ADDRESS: string;
     REFERRAL_DAPP_ADDRESS: string;
     REBIRTH_DAPP_ADDRESS: string;
     BABY_DUCKS_DAPP_ADDRESS: string;
