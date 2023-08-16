@@ -9,3 +9,8 @@ export interface PerchProperties {
     front: string;
     back: string;
 }
+
+export interface BeachProperties {
+    styles: string;
+    image: string;
+}
