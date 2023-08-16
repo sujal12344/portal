@@ -2,7 +2,7 @@ import type { DuckConnections } from '$shared/types';
 import { Worlds } from '$shared/enums';
 import { unique } from '$shared/utils';
 
-import type { PerchProperties } from '../types';
+import type { BeachProperties } from '../types';
 import { WORLD } from './imageGenerator/constants';
 import { COMMON_TURTLE_STYLE, TURTLE_PARAMETER } from './imageGenerator/constantsTurtle';
 import { fileResolver, folderContents, isInMetarace, isInWars, readFile } from '../utils';
@@ -27,9 +27,9 @@ class TurtleImageGenerator {
 
     protected isPerched?: boolean;
 
-    protected perchColor?: string;
+    protected beachColor?: string;
 
-    protected perchProperties?: PerchProperties;
+    protected beachProperties?: BeachProperties;
 
     protected world?: Worlds;
 
@@ -42,8 +42,8 @@ class TurtleImageGenerator {
     constructor(
         genotype: string,
         options: {
-            perchColor?: string;
-            perchProperties?: PerchProperties;
+            beachColor?: string;
+            beachProperties?: BeachProperties;
             world?: Worlds;
             druck?: string;
             items?: DuckConnections;
@@ -54,9 +54,9 @@ class TurtleImageGenerator {
         const isInWorld = options.world !== Worlds.None;
         this.genotype = genotype;
         this.geneParts = genotype.split('').map((gene) => (gene !== 'I' ? gene : `I_${druck}`));
-        this.isPerched = !isInWorld && !!options.perchColor;
-        this.perchColor = options.perchColor ?? null;
-        this.perchProperties = !isInWorld ? options.perchProperties : { styles: '', back: '', front: '' };
+        this.isPerched = !isInWorld && !!options.beachColor;
+        this.beachColor = options.beachColor ?? null;
+        this.beachProperties = !isInWorld ? options.beachProperties : { styles: '', image: '' };
         this.world = options.world ?? Worlds.None;
         this.druck = druck;
         this.items = options.items ?? {};
@@ -196,7 +196,7 @@ ${getItem(WORLD[this.world]) ?? ''}`;
     getComputedStyles(): string {
         return `
 ${this.getTurtleStyles()}
-${this.perchProperties.styles}
+${this.beachProperties.styles}
 ${getStyles(WORLD[this.world]) ?? ''}`;
     }
 
@@ -207,10 +207,10 @@ ${getStyles(WORLD[this.world]) ?? ''}`;
     getComputedTurtle(): string {
         return `
 ${this.getBackground()}
-${this.perchProperties.back}
+${this.beachProperties.image}
 ${this.getBodyParts()}
-${this.perchProperties.front}
-${this.getFirstLayer()}`;
+${this.getFirstLayer()}
+`;
     }
 }
 

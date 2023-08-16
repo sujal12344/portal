@@ -2,7 +2,7 @@ import type { DuckConnections } from '$shared/types';
 import { log } from '$shared/services/log';
 import { Worlds } from '$shared/enums';
 
-import PerchImageGenerator from '../PerchImageGenerator';
+import BeachImageGenerator from '../BeachImageGenerator';
 import TurtleImageGenerator from '../TurtleImageGenerator';
 
 const wrapper = ({
@@ -13,8 +13,7 @@ const wrapper = ({
     styles?: string;
     contents?: string;
     grayscale?: boolean;
-}): string => {
-    return `<?xml version="1.0" encoding="utf-8"?>
+}): string => `<?xml version="1.0" encoding="utf-8"?>
 <svg
     version="1.1"
     xmlns="http://www.w3.org/2000/svg"
@@ -31,22 +30,21 @@ ${styles}
 ${contents}
 </svg>
 `;
-};
 
 const generateTurtleFromGenotype = (
-    genotype: string,
+    turtleGenotype: string,
     options: {
-        perchColor?: string;
+        beachColor?: string;
         world?: Worlds;
         druck?: string;
         items?: DuckConnections;
         grayscale?: boolean;
     } = {},
 ): string => {
-    const { perchColor, grayscale } = options;
+    const { beachColor, grayscale } = options;
     try {
-        const perchProperties = new PerchImageGenerator({ duckGenotype: genotype, perchColor });
-        const turtleImageGenerator = new TurtleImageGenerator(genotype, { ...options, perchProperties });
+        const beachProperties = new BeachImageGenerator({ turtleGenotype, beachColor });
+        const turtleImageGenerator = new TurtleImageGenerator(turtleGenotype, { ...options, beachProperties });
         const styles = turtleImageGenerator.getComputedStyles();
         const contents = turtleImageGenerator.getComputedTurtle();
 

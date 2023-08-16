@@ -1,3 +1,15 @@
+import beachDImage from '../../assets/beaches/D/image.svg';
+import beachDStyles from '../../assets/beaches/D/styles.css';
+
+import beachGImage from '../../assets/beaches/G/image.svg';
+import beachGStyles from '../../assets/beaches/G/styles.css';
+
+import beachRImage from '../../assets/beaches/R/image.svg';
+import beachRStyles from '../../assets/beaches/R/styles.css';
+
+import beachSImage from '../../assets/beaches/S/image.svg';
+import beachSStyles from '../../assets/beaches/S/styles.css';
+
 import turtleOnHeadA from '../../assets/turtles/parts/on-head/A.svg';
 import turtleOnHeadB from '../../assets/turtles/parts/on-head/B.svg';
 import turtleOnHeadC from '../../assets/turtles/parts/on-head/C.svg';
@@ -52,6 +64,25 @@ import turtleStylesA from '../../assets/styles/TRTL-A.css';
 import turtleStylesB from '../../assets/styles/TRTL-B.css';
 import turtleStylesC from '../../assets/styles/TRTL-C.css';
 import turtleStylesD from '../../assets/styles/TRTL-D.css';
+
+export const BEACHES = {
+    D: {
+        styles: beachDStyles,
+        image: beachDImage,
+    },
+    G: {
+        styles: beachGStyles,
+        image: beachGImage,
+    },
+    R: {
+        styles: beachRStyles,
+        image: beachRImage,
+    },
+    S: {
+        styles: beachSStyles,
+        image: beachSImage,
+    },
+};
 
 export const TURTLE_PARAMETER = {
     onHead: {

@@ -11,6 +11,7 @@ import wearablesService from '../services/WearablesService';
 import cacheService from '../services/CacheService';
 import * as generator from '../services/imageGenerator';
 import { getDruckParam, getDuckColor, onFarming } from '../domain/ducks';
+import { onFarmingTurtles, getTurtleColor, getTurtleParam } from '../domain/turtles';
 import { render } from '../utils';
 
 const WORLD = {
@@ -69,7 +70,7 @@ const generateTurtleImage = async (turtleName: string, params: ParsedQs): Promis
     const grayscale = params.grayscale?.toString().toLowerCase() === 'true';
     const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
 
-    let perchColor = null;
+    let beachColor = null;
     const genotype = turtleName.split('.')[0].toUpperCase();
 
     if (genotype.length !== 8) {
@@ -78,7 +79,7 @@ const generateTurtleImage = async (turtleName: string, params: ParsedQs): Promis
 
     if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
         if (params.color && TURTLE_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
-            perchColor = (params.color as any).toUpperCase();
+            beachColor = (params.color as any).toUpperCase();
         } else {
             throw new Error('Bad color type for perch');
         }
@@ -100,7 +101,7 @@ const generateTurtleImage = async (turtleName: string, params: ParsedQs): Promis
         world = Worlds.Hunt;
     }
     return generator.generateTurtleFromGenotype(genotype, {
-        perchColor,
+        beachColor,
         world,
         druck: params.druck?.toString(),
         items,
@@ -173,12 +174,12 @@ imageRoutes.get('/turtles/:assetId.:type', async (req, res) => {
         const grayscale = exists === false || req.query.filter === 'grayscale';
         const genotype = name.split('-')[1];
         const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
-        const perchColor = onFarming(turtle) ? getDuckColor(turtle) : null;
-        const druck = getDruckParam(assetId);
+        const beachColor = onFarmingTurtles(turtle) ? getTurtleColor(turtle) : null;
+        const druck = getTurtleParam(assetId);
         const world = getWorld(locks);
 
         const svgBody = generator.generateTurtleFromGenotype(genotype, {
-            perchColor,
+            beachColor,
             world,
             druck,
             items,
@@ -210,6 +211,13 @@ imageRoutes.get('/perches/:color.:type', async (req, res) => {
     const { color, type } = req.params;
 
     const svgBody = generator.getPerch(color);
+    await render(svgBody, type, res);
+});
+
+imageRoutes.get('/beaches/:color.:type', async (req, res) => {
+    const { color, type } = req.params;
+
+    const svgBody = generator.getBeach(color);
     await render(svgBody, type, res);
 });
 
