@@ -31,7 +31,21 @@ const BreedingPage = (): JSX.Element => {
     const isNotEnoughDucks = userTurtles.length < 2;
 
     if (isNotEnoughDucks) {
-        return <NoTurtles />;
+        return (
+            <>
+                <NoTurtles />
+                <div className={cn(st.block, st.hatchedDucksList)}>
+                    {breedingTurtles.map((params) => (
+                        <HatchingBreedingTurtle
+                            key={params.txId}
+                            updatePageData={updatePageData}
+                            lastBlock={lastBlock}
+                            turtle={params}
+                        />
+                    ))}
+                </div>
+            </>
+        );
     }
 
     return (
