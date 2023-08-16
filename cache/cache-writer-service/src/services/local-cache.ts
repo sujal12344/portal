@@ -30,6 +30,7 @@ class LocalCache {
         configService.getValue('BREEDER_DAPP_ADDRESS'),
         configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS'),
         configService.getValue('FARMING_DAPP_ADDRESS'),
+        configService.getValue('TURTLES_FARMING_DAPP_ADDRESS'),
         configService.getValue('REFERRAL_DAPP_ADDRESS'),
         configService.getValue('REBIRTH_DAPP_ADDRESS'),
         configService.getValue('BABY_DUCKS_DAPP_ADDRESS'),
@@ -79,6 +80,7 @@ class LocalCache {
         configService.getValue('SDUCK_DAPP_ADDRESS'),
         configService.getValue('OPENSEA_GATEWAY_DAPP_ADDRESS'),
         configService.getValue('RENT_DAPP_ADDRESS'),
+        configService.getValue('TURTLES_FARMING_DAPP_ADDRESS'),
     ];
 
     async setup({ currentNftHeight }: { currentNftHeight: number }): Promise<void> {
