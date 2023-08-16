@@ -147,6 +147,7 @@ abstract class CommonPricesBalanceService {
     protected abstract API_URL: string;
 
     PERCH_PRICE: eggint = int(1e8);
+    BEACH_PRICE: eggint = int(2e8);
     MANTLE_PRICE: eggint = int(1e6);
     METARACE_SUIT_PRICE: eggint = int(1e8);
 
@@ -542,6 +543,16 @@ abstract class CommonPricesBalanceService {
         const discountedPrice = roundUp(subtractPercent(this.PERCH_PRICE, discount));
 
         return this.couponsService.calculateDiscountedPrice(discountedPrice, coupons);
+    };
+
+    getBeachPriceForUser = async (userAddress: addressId): Promise<eggint> => {
+        const [discount, coupons] = await Promise.all([
+            this.getPerchDiscount(userAddress),
+            this.couponsService.fetchAvailableCoupons(userAddress),
+        ]);
+        const discountedPrice = roundUp(subtractPercent(this.BEACH_PRICE, discount));
+
+        return this.couponsService.calculateDiscountedPrice(discountedPrice, int(0));
     };
 
     calculateDuckHatchPrice = (lastDuckPrice: eggint, availableCoupons: integer): integer => {

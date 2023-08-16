@@ -17,7 +17,7 @@ export const useSand = (): UseQueryResult<Record<string, number>> => {
 
 export const useSandPrice = (): UseQueryResult<eggint> => {
     const address = useSelector(authAddressSelector);
-    return useQuery(['sand-price', address], () => pricesAndBalanceService.getPerchPriceForUser(address), {
+    return useQuery(['sand-price', address], () => pricesAndBalanceService.getBeachPriceForUser(address), {
         staleTime: Infinity,
     });
 };
