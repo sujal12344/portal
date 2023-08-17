@@ -4,6 +4,7 @@ import { Tabs, getOrderByTypes } from '$/components/old-pages/Portfolio/misc';
 
 export const DUCK_TABS = [Tabs.AllDucks, Tabs.OnFarming, Tabs.InWars, Tabs.OnSale, Tabs.InGames, Tabs.CanBreed];
 export const DUCKLING_TABS = [Tabs.BabyDucks, Tabs.GenesisDuckling, Tabs.BredDucklings];
+export const TURTLE_TABS = [Tabs.Turtles, Tabs.TurtlesOnFarming, Tabs.TurtlesCanBreed, Tabs.TurtlesNotOnFarming];
 
 interface IGetTypesItems {
     isCurrentUserPage: boolean;
@@ -89,6 +90,25 @@ export const DUCK_STATUS_ITEMS = [
     },
     {
         name: String(Tabs.CanBreed),
+        title: 'portfolio.tabs.can_breed',
+    },
+];
+
+export const TURTLE_STATUS_ITEMS = [
+    {
+        name: String(Tabs.Turtles),
+        title: 'portfolio.tabs.all_status',
+    },
+    {
+        name: String(Tabs.TurtlesOnFarming),
+        title: 'portfolio.tabs.on_farming',
+    },
+    {
+        name: String(Tabs.TurtlesNotOnFarming),
+        title: 'portfolio.tabs.not_on_farming',
+    },
+    {
+        name: String(Tabs.TurtlesCanBreed),
         title: 'portfolio.tabs.can_breed',
     },
 ];

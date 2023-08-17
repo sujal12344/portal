@@ -200,6 +200,7 @@
             "all": "Ducks",
             "all_status": "All states",
             "on_farming": "On Farming",
+            "not_on_farming": "Idle",
             "on_sale": "On Sale",
             "reborn": "Reborn",
             "artefacts": "Items",

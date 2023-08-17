@@ -13,10 +13,12 @@ import { Tabs } from '$/components/old-pages/Portfolio/misc';
 import {
     DUCK_TABS,
     DUCKLING_TABS,
+    TURTLE_TABS,
     DUCK_STATUS_ITEMS,
     DUCKLING_STATUS_ITEMS,
     getSortItems,
     getTypesItems,
+    TURTLE_STATUS_ITEMS,
 } from './config';
 import st from './Filters.module.scss';
 
@@ -34,14 +36,18 @@ interface IProps {
 const getTab = (activeTab: number) => {
     const isDuck = DUCK_TABS.includes(activeTab);
     const isDuckling = DUCKLING_TABS.includes(activeTab);
+    const isTurtle = TURTLE_TABS.includes(activeTab);
 
     if (isDuck) {
-        return { isDuck, isDuckling, finalActiveTab: Tabs.AllDucks };
+        return { isDuck, isDuckling, isTurtle, finalActiveTab: Tabs.AllDucks };
     }
     if (isDuckling) {
-        return { isDuck, isDuckling, finalActiveTab: Tabs.BabyDucks };
+        return { isDuck, isDuckling, isTurtle, finalActiveTab: Tabs.BabyDucks };
     }
-    return { isDuck, isDuckling, finalActiveTab: activeTab };
+    if (isTurtle) {
+        return { isDuck, isDuckling, isTurtle, finalActiveTab: Tabs.Turtles };
+    }
+    return { isDuck, isDuckling, isTurtle, finalActiveTab: activeTab };
 };
 
 const Filters: FC<IProps> = (props) => {
@@ -52,7 +58,7 @@ const Filters: FC<IProps> = (props) => {
 
     const isCurrentUserPage = address === auth.address;
 
-    const { isDuck, isDuckling, finalActiveTab } = getTab(activeTab);
+    const { isDuck, isDuckling, isTurtle, finalActiveTab } = getTab(activeTab);
 
     const handleFilter = useEffectiveCallback(({ currentTarget: { name } }) => setActiveTab(Number(name)));
     const handleSort = useEffectiveCallback(({ currentTarget: { name } }) => setOrderBy(name));
@@ -86,6 +92,17 @@ const Filters: FC<IProps> = (props) => {
                         rightSide
                         current={String(activeTab)}
                         items={DUCKLING_STATUS_ITEMS}
+                        onClick={handleFilter}
+                    />
+                </div>
+            )}
+
+            {isTurtle && (
+                <div className={st.sidebar}>
+                    <Dropdown
+                        rightSide
+                        current={String(activeTab)}
+                        items={TURTLE_STATUS_ITEMS}
                         onClick={handleFilter}
                     />
                 </div>

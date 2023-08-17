@@ -14,6 +14,9 @@ export const Tabs = {
     GenesisDuckling: 12,
     BredDucklings: 13,
     Turtles: 14,
+    TurtlesOnFarming: 15,
+    TurtlesCanBreed: 16,
+    TurtlesNotOnFarming: 17,
 };
 
 export const TabNames = {
@@ -30,6 +33,9 @@ export const TabNames = {
     'genesis-baby-duck': Tabs.GenesisDuckling,
     'non-genesis-baby-duck': Tabs.BredDucklings,
     'turtles': Tabs.Turtles,
+    'turtles-on-farming': Tabs.TurtlesOnFarming,
+    'turtles-can-breed': Tabs.TurtlesCanBreed,
+    'turtles-not-on-farming': Tabs.TurtlesNotOnFarming,
 };
 
 export const findTabNameByIndex = {
@@ -46,6 +52,9 @@ export const findTabNameByIndex = {
     [Tabs.GenesisDuckling]: 'genesis-baby-duck',
     [Tabs.BredDucklings]: 'non-genesis-baby-duck',
     [Tabs.Turtles]: 'turtles',
+    [Tabs.TurtlesOnFarming]: 'turtles-on-farming',
+    [Tabs.TurtlesNotOnFarming]: 'turtles-not-on-farming',
+    [Tabs.TurtlesCanBreed]: 'turtles-can-breed',
 };
 
 export const PerchColor = {
