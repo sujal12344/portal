@@ -139,6 +139,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.InWars]: 0,
             [Tabs.InGames]: 0,
             [Tabs.CanBreed]: 0,
+            [Tabs.Turtles]: 0,
         },
         currentPage: {
             [Tabs.AllDucks]: 1,
@@ -152,6 +153,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.InWars]: 1,
             [Tabs.InGames]: 1,
             [Tabs.CanBreed]: 1,
+            [Tabs.Turtles]: 1,
         },
         items: {
             [Tabs.AllDucks]: [],
@@ -168,6 +170,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.Suits]: [],
             [Tabs.InGames]: [],
             [Tabs.CanBreed]: [],
+            [Tabs.Turtles]: [],
         },
 
         activeTab: Tabs.AllDucks,
@@ -547,6 +550,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     [Tabs.InWars]: Math.ceil(ducksInWars.length / ITEMS_PER_PAGE),
                     [Tabs.InGames]: Math.ceil(ducksInGames.length / ITEMS_PER_PAGE),
                     [Tabs.CanBreed]: Math.ceil(fertileDucks.length / ITEMS_PER_PAGE),
+                    [Tabs.Turtles]: Math.ceil(turtles.length / ITEMS_PER_PAGE),
                 },
                 stats: {
                     ...stats,

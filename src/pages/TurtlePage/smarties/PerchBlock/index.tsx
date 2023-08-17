@@ -4,8 +4,8 @@ import cn from 'classnames';
 
 import imgPerch from '$/assets/svg/perch.svg';
 import Title from '$/components/common/Title';
-
 import { SandContext } from '$/hooks/items/UseSand';
+
 import ContentBlock from '../../../DuckPage/components/ContentBlock';
 import st from './PerchBlock.module.scss';
 

@@ -45,7 +45,7 @@ module.exports = {
     externals: [nodeExternals()],
     plugins: [
         new NodemonPlugin({
-            nodeArgs: [`--inspect=${process.env.PORT || 8010}`],
+            nodeArgs: [`--inspect=${process.env.PORT || 8011}`],
             env: {
                 NODE_ENV: process.env.NODE_ENV,
             },

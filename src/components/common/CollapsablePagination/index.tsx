@@ -69,7 +69,7 @@ const CollapsablePagination: FC<IProps> = ({
     return (
         <Pagination size="md" className={className} style={{ justifyContent: 'center' }}>
             {currentPage !== 1 && (
-                <PaginationItem>
+                <PaginationItem disabled={currentPage <= 0}>
                     <PaginationLink previous href="#" onClick={clickOnPrevPage} />
                 </PaginationItem>
             )}
