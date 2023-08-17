@@ -82,6 +82,12 @@ ImageRoutes.get('/perches/:filename', (req, res) => {
     res.redirect(urlString(`${IMAGES_SERVICE_URL}/api/perches/${filename}`, { ...req.query } as any));
 });
 
+ImageRoutes.get('/beaches/:filename', (req, res) => {
+    const { filename } = req.params;
+
+    res.redirect(urlString(`${IMAGES_SERVICE_URL}/api/beaches/${filename}`, { ...req.query } as any));
+});
+
 ImageRoutes.get('/images/:filename', async (req, res) => {
     const { filename } = req.params;
 

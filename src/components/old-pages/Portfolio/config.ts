@@ -163,3 +163,15 @@ export const getDucksForSelectedPerch = ({ items, selectDuckForPerchColor }: IGe
             (color === selectDuckForPerchColor || generation === 'J')
         );
     });
+
+interface IGetTurtlesForSelectedBeach {
+    items: any;
+    selectTurtleForBeachColor: string | null;
+}
+
+export const getTurtlesForSelectedBeach = ({ items, selectTurtleForBeachColor }: IGetTurtlesForSelectedBeach): any[] =>
+    items[Tabs.Turtles].filter(({ onSale, onFarming, name }) => {
+        const color = name.split('-')[2][1];
+
+        return !onSale && !onFarming && color === selectTurtleForBeachColor;
+    });

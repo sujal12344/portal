@@ -8,6 +8,7 @@ export { default as BuyCard } from './BuyCard';
 export { default as Duck } from './Duck';
 export { default as Turtle } from './Turtle';
 export { default as EmptyPerch } from './EmptyPerch';
+export { default as EmptyBeach } from './EmptyBeach';
 export { default as FreeMantle } from './FreeMantle';
 export { default as HatchedCard } from './HatchedCard';
 export { default as HatchedTurtleCard } from './HatchedTurtleCard';

@@ -236,9 +236,11 @@
         "buy_metarace_suit_desc": "To send a duck to Metarace",
         "buy_loot_box_desc": "Get one of the random items and boost your ducks",
         "select_duck_for_farming": "Select a Duck to Put in Farming",
+        "select_turtle_for_farming": "Select a Turtle to Put in Farming",
         "select_duck_for_wars": "Select a Duck to put mantle on",
         "select_duck_for_metarace": "Select a Duck to put Racer Suit on",
         "no_duck_with_same_color": "There are no ducks in your farm with the same color as selected perch.",
+        "no_turtles_with_same_color": "There are no turtles in your farm with the same color as selected beach.",
         "no_proper_duck": "You have no proper duck for the item.",
         "tooltips": {
             "spice_farming_power": "The number of SPICE that can be farmed by your turtles on beach (per month).",
@@ -541,6 +543,12 @@
         "put_duck": "Put a duck in it to farm EGG",
         "select_duck": "Select a Duck",
         "select_duck_alt": "Empty perch with a color"
+    },
+    "beach": {
+        "beach": "Beach",
+        "put_turtle": "Put a turtle in it to farm SPICE",
+        "select_turtle": "Select a Turtle",
+        "select_turtle_alt": "Empty beach with a color"
     },
     "suit": {
         "suit": "Racer Suit",

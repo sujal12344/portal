@@ -24,6 +24,7 @@ import { authService } from '$/services/authentication';
 import Preloader from '$/components/common/Preloader';
 import artefactService from '$/services/api/artefact';
 import farmingService from '$/services/api/farming';
+import turtlesFarmingService from '$/services/api/turtles-farming';
 import transactionService from '$/services/api/transaction';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import rebirthService from '$/services/api/rebirth';
@@ -39,6 +40,7 @@ import {
     Duck,
     DucklingCard,
     EmptyPerch,
+    EmptyBeach,
     FreeMantle,
     LootBox,
     RebirthGates,
@@ -60,7 +62,13 @@ import { BuyPerchPage } from './components/BuyPerchPage';
 import Filters from './components/Filters';
 import TopBar from './components/TopBar';
 import { getTriggerBlocks } from './components/TriggerBlock';
-import { getDucksForSelectedPerch, getItemsOnPage, getItemsPerPage, ITEMS_PER_PAGE } from './config';
+import {
+    getDucksForSelectedPerch,
+    getTurtlesForSelectedBeach,
+    getItemsOnPage,
+    getItemsPerPage,
+    ITEMS_PER_PAGE,
+} from './config';
 import SelectDuckForArtefactModal from './components/Modals/SelectDuckForArtefactModal';
 
 import './Portfolio.scss';
@@ -102,15 +110,18 @@ interface IState extends ICommonPageState {
     disableBuyBtn: boolean;
 
     perchModal: boolean;
+    beachModal: boolean;
     suitModal: boolean;
     mantleModal: boolean;
     showSelectDuckForArtifactModal: boolean;
 
     selectDuckForPerchColor: string | null;
+    selectTurtleForBeachColor: string | null;
     selectedMantleId: string | null;
     selectedArtefact: IArtefact | null;
 
     disableSelectDuckForPerch: boolean;
+    disableSelectTurtleForBeach: boolean;
     disableSelectDuckForMantle: boolean;
     disableSelectDuckForSuit: boolean;
     disableSelectDuckForArtefact: boolean;
@@ -190,14 +201,17 @@ class Portfolio extends React.Component<IProps, IState> {
         disableBuyBtn: false,
 
         perchModal: false,
+        beachModal: false,
         suitModal: false,
         mantleModal: false,
         showSelectDuckForArtifactModal: false,
 
         selectDuckForPerchColor: null,
+        selectTurtleForBeachColor: null,
         selectedMantleId: null,
         selectedArtefact: null,
         disableSelectDuckForPerch: false,
+        disableSelectTurtleForBeach: false,
         disableSelectDuckForMantle: false,
         disableSelectDuckForSuit: false,
         disableSelectDuckForArtefact: false,
@@ -334,6 +348,7 @@ class Portfolio extends React.Component<IProps, IState> {
 
     async updateEmptyPerches(address) {
         const emptyPerches = await farmingService.getEmptyPerches(address);
+        const emptyBeaches = await turtlesFarmingService.getEmptySands(address);
 
         const emptyPerchesArr: any[] = [];
 
@@ -341,15 +356,26 @@ class Portfolio extends React.Component<IProps, IState> {
             for (let k = 0; k < emptyPerches[color]; k++) {
                 emptyPerchesArr.push({
                     color,
+                    isPerch: true,
                 });
             }
         });
 
+        const emptyBeachesArr: any[] = [];
+
+        Object.keys(emptyBeaches).forEach((color) => {
+            for (let k = 0; k < emptyBeaches[color]; k++) {
+                emptyBeachesArr.push({
+                    color,
+                    isBeach: true,
+                });
+            }
+        });
         this.props.actions.updateBalances(this.props.auth.address);
         this.setState(({ items, pagesNumber }) => ({
             items: {
                 ...items,
-                [Tabs.Artefacts]: emptyPerchesArr,
+                [Tabs.Artefacts]: [...emptyPerchesArr, ...emptyBeachesArr],
             },
             pagesNumber: {
                 ...pagesNumber,
@@ -669,6 +695,12 @@ class Portfolio extends React.Component<IProps, IState> {
         }));
     };
 
+    toggleBeachModal = () => {
+        this.setState(({ beachModal }) => ({
+            beachModal: !beachModal,
+        }));
+    };
+
     toggleSuitModal = () => {
         this.setState(({ suitModal }) => ({
             suitModal: !suitModal,
@@ -725,6 +757,13 @@ class Portfolio extends React.Component<IProps, IState> {
         this.setState({
             perchModal: true,
             selectDuckForPerchColor: color,
+        });
+    }
+
+    selectTurtleForBeachClick(color) {
+        this.setState({
+            beachModal: true,
+            selectTurtleForBeachColor: color,
         });
     }
 
@@ -794,6 +833,37 @@ class Portfolio extends React.Component<IProps, IState> {
             transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
             this.setState({
                 disableSelectDuckForPerch: false,
+            });
+        }
+    };
+
+    selectTurtleForBeach = async (genotype, assetId) => {
+        this.setState({
+            disableSelectTurtleForBeach: true,
+        });
+        try {
+            let stakeTx = await authService.stakeTurtleNFT(this.props.auth.type, assetId, this.props.extraFee);
+
+            if (typeof stakeTx === 'string') {
+                stakeTx = JSON.parse(stakeTx);
+            }
+
+            await apiService.waitForTx(stakeTx.id);
+
+            this.updateEmptyPerches(this.state.address);
+            this.updateDucks(this.state.address);
+            this.setState({
+                disableSelectTurtleForBeach: false,
+                perchModal: false,
+            });
+            const turtleName = turtlesService.getTurtleParametersFromGenotype(genotype).turtleDetails.name;
+            showSuccessMessage(this.props.t, 'portfolio.sent_to_farming', {
+                turtleName,
+            });
+        } catch (e) {
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
+            this.setState({
+                disableSelectTurtleForBeach: false,
             });
         }
     };
@@ -989,6 +1059,7 @@ class Portfolio extends React.Component<IProps, IState> {
             disableBuyBtn,
             disableSelectDuckForMantle,
             disableSelectDuckForPerch,
+            disableSelectTurtleForBeach,
             disableSelectDuckForSuit,
             hasFreePerch,
             items,
@@ -998,6 +1069,7 @@ class Portfolio extends React.Component<IProps, IState> {
             orderByAsc,
             pagesNumber,
             perchModal,
+            beachModal,
             selectedPerchColor,
             showBuyPerch,
             stats,
@@ -1033,8 +1105,9 @@ class Portfolio extends React.Component<IProps, IState> {
             t,
         });
 
-        const { selectDuckForPerchColor } = this.state;
+        const { selectDuckForPerchColor, selectTurtleForBeachColor } = this.state;
         const ducksForSelectedPerch = getDucksForSelectedPerch({ items, selectDuckForPerchColor });
+        const turtlesForSelectedBeach = getTurtlesForSelectedBeach({ items, selectTurtleForBeachColor });
 
         const availableDucks = items[Tabs.AllDucks].filter(
             (duck: IDuckDetails) => !duck.onSale && !duck.onFarming && !duck.inWars && !duck.lockedInGame,
@@ -1144,18 +1217,29 @@ class Portfolio extends React.Component<IProps, IState> {
                                                 }
                                             />
                                         ))}
-
-                                        {items[Tabs.Artefacts].map((perch, idx) => (
-                                            <EmptyPerch
-                                                key={String(idx)}
-                                                onClick={
-                                                    isCurrentUserPortfolio
-                                                        ? () => this.selectDuckForPerchClick(perch.color)
-                                                        : undefined
-                                                }
-                                                color={perch.color}
-                                            />
-                                        ))}
+                                        {items[Tabs.Artefacts].map((item, idx) =>
+                                            item.isPerch ? (
+                                                <EmptyPerch
+                                                    key={String(idx)}
+                                                    onClick={
+                                                        isCurrentUserPortfolio
+                                                            ? () => this.selectDuckForPerchClick(item.color)
+                                                            : undefined
+                                                    }
+                                                    color={item.color}
+                                                />
+                                            ) : (
+                                                <EmptyBeach
+                                                    key={String(idx)}
+                                                    onClick={
+                                                        isCurrentUserPortfolio
+                                                            ? () => this.selectTurtleForBeachClick(item.color)
+                                                            : undefined
+                                                    }
+                                                    color={item.color}
+                                                />
+                                            ),
+                                        )}
 
                                         <Modal isOpen={perchModal} size="lg" toggle={this.togglePerchModal}>
                                             <ModalHeader toggle={this.togglePerchModal}>
@@ -1183,6 +1267,46 @@ class Portfolio extends React.Component<IProps, IState> {
                                                 {ducksForSelectedPerch.length === 0 && (
                                                     <Alert color="warning text-center">
                                                         <Trans i18nKey="portfolio.no_duck_with_same_color" />
+                                                    </Alert>
+                                                )}
+                                            </ModalBody>
+
+                                            <ModalFooter>
+                                                <Button color="yellow" size="lg" onClick={this.togglePerchModal}>
+                                                    <Trans i18nKey="common.close" />
+                                                </Button>
+                                            </ModalFooter>
+                                        </Modal>
+
+                                        <Modal isOpen={beachModal} size="lg" toggle={this.toggleBeachModal}>
+                                            <ModalHeader toggle={this.toggleBeachModal}>
+                                                <Trans i18nKey="portfolio.select_turtle_for_farming" />
+                                            </ModalHeader>
+
+                                            <ModalBody>
+                                                <CardsContainer>
+                                                    {turtlesForSelectedBeach.map((turtle: ITurtlesDetails) => (
+                                                        <Turtle
+                                                            withoutLink
+                                                            withoutGeneration
+                                                            key={turtle.assetId}
+                                                            disabled={disableSelectTurtleForBeach}
+                                                            buttonText="Select"
+                                                            params={turtle}
+                                                            {...(!disableSelectTurtleForBeach && {
+                                                                onClick: () =>
+                                                                    this.selectTurtleForBeach(
+                                                                        turtle.name,
+                                                                        turtle.assetId,
+                                                                    ),
+                                                            })}
+                                                        />
+                                                    ))}
+                                                </CardsContainer>
+
+                                                {turtlesForSelectedBeach.length === 0 && (
+                                                    <Alert color="warning text-center">
+                                                        <Trans i18nKey="portfolio.no_turtles_with_same_color" />
                                                     </Alert>
                                                 )}
                                             </ModalBody>
