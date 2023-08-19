@@ -91,6 +91,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
 
             <div className={st.typeButtons}>
                 <TypeButton type={EItemTypes.DUCKS} />
+                <TypeButton type={EItemTypes.TURTLES} />
                 <TypeButton type={EItemTypes.ITEMS} />
                 <TypeButton type={EItemTypes.STORE} />
             </div>

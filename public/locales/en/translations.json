@@ -1188,7 +1188,8 @@
         "things": {
             "ducks": "Ducks",
             "items": "Items",
-            "store": "Store"
+            "store": "Store",
+            "turtles": "Turtles"
         },
         "budget": "Budget <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow> Waves",
         "rarity": "Rarity <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow>",

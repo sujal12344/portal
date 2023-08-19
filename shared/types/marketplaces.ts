@@ -90,6 +90,36 @@ export interface ICachedMarketplaceDuck {
     lockedAt: Date;
 }
 
+export interface ICachedMarketplaceTurtle {
+    assetId: string;
+    issueHeight: number;
+    issueTimestamp: number;
+    issuer: string;
+    issuerPublicKey: string;
+    name: string;
+    description: string;
+    decimals: number;
+    reissuable: boolean;
+    quantity: number;
+    scripted: boolean;
+    minSponsoredAssetFee: any;
+    originTransactionId: string;
+    canBreed: boolean;
+    ducksWithSameGenes: number;
+    rarity: number;
+    globalFarmingPower: number;
+    eggProduction: string;
+    auctionId: string;
+    auction: ICachedMarketplaceAuction;
+    strategy: IDuckStrategy;
+    genotype: string;
+    owner: string;
+    lockDuration: number;
+    generation: string;
+    status: RentalDuckStatus;
+    lockedAt: Date;
+}
+
 export interface ICachedMarketplaceItem {
     assetId: string;
     issueHeight: integer;
@@ -117,6 +147,7 @@ export interface ICachedMarketplaceItem {
 export interface ICachedMarketplace {
     _id: string;
     ducks: ICachedMarketplaceDuck[];
+    turtles: ICachedMarketplaceTurtle[];
     updatedAt: string;
     __v: number;
     items: ICachedMarketplaceItem[];

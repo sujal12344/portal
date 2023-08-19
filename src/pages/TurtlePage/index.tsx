@@ -20,6 +20,8 @@ import TabSend from './smarties/TabSend';
 import TabFarming from './smarties/TabFarming';
 import { getTagsParams } from './config';
 import st from './TurtlePage.module.scss';
+import TabMakeABid from '../DuckPage/smarties/TabMakeABid';
+import TabTrade from '../DuckPage/smarties/TabTrade';
 
 interface Props {
     withoutHeader: boolean;
@@ -84,7 +86,9 @@ const TurtlePage: FC<Props> = ({ withoutHeader }) => {
                         <Switch>
                             <Route path={ROUTES.TURTLE_MAIN_TAB} component={TabMain} />
                             <Route path={ROUTES.TURTLE_SEND_TAB} component={TabSend} />
+                            <Route path={ROUTES.TURTLE_MAKE_A_BID_TAB} component={TabMakeABid} />
                             <Route path={ROUTES.TURTLE_FARMING_TAB} component={TabFarming} />
+                            <Route path={ROUTES.TURTLE_TRADE_TAB} component={TabTrade} />
                             <Redirect from={ROUTES.TURTLE_NO_TAB} to={ROUTES.TURTLE_MAIN_TAB} />
                         </Switch>
                     </div>

@@ -1,11 +1,12 @@
 import { FC } from 'react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import { useDuckDetails } from '$/hooks/duck';
 import { useEggBalance, useWavesBalance } from '$/hooks/balances';
 import Input from '$/components/common/Input';
 import Button from '$/components/common/Button';
+import useTurtleDetails from '$/hooks/turtle/useTurtleDetails';
 
 import Header from '../../components/Header';
 import Statistics from '../../components/Statistics';
@@ -20,7 +21,15 @@ const TabMakeABid: FC = () => {
     const { t } = useTranslation();
 
     const { highestBidValue } = useBids();
+    const { pathname } = useLocation();
+
+    const isDuck = pathname.includes('duck');
+
     const { data: duckDetails } = useDuckDetails(nftId);
+    const { data: turtleDetails } = useTurtleDetails(nftId);
+
+    const data = isDuck ? duckDetails : turtleDetails;
+
     const { data: eggBalance } = useEggBalance();
     const { data: wavesBalance } = useWavesBalance();
 
@@ -33,7 +42,7 @@ const TabMakeABid: FC = () => {
                 <ContentBlock>
                     <Statistics
                         items={getStatisticsItems({
-                            data: duckDetails,
+                            data,
                             eggBalance,
                             highestBidValue,
                             wavesBalance,

@@ -7,14 +7,14 @@ import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
 import { useRouteParams } from '$/hooks/react-router';
-// import BidsHistory from '$/pages/DuckPage/smarties/BidsHistory';
 import { useTurtleDetails, useTurtleParams } from '$/hooks/turtle';
-import OnSale from '$/pages/DuckPage/smarties/OnSale';
 import Statistics from '$/pages/DuckPage/components/Statistics';
+import BidsHistory from '$/pages/DuckPage/smarties/BidsHistory';
+import OnSale from '$/pages/DuckPage/smarties/OnSale';
 
 import Header from '../../../DuckPage/components/Header';
 import OnFarming from '../OnFarming';
-import { useOwnedByCurrentAddress } from '../../hooks';
+import { useMarketPrice, useOwnedByCurrentAddress } from '../../hooks';
 import { getActions, getStatistics } from './config';
 import st from './TabMain.module.scss';
 
@@ -26,6 +26,7 @@ const TabMain: FC = () => {
     const parameters = useTurtleParams(data);
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const marketPrice = useMarketPrice();
 
     if (!data || !parameters) {
         return null;
@@ -44,7 +45,7 @@ const TabMain: FC = () => {
                     {t('duckpage.main_tab.actions.title')}
                 </Title>
 
-                {getActions({ isOwnedByCurrentAddress, data, marketPrice: 0, nftId, t }).map((item) => {
+                {getActions({ isOwnedByCurrentAddress, data, marketPrice, nftId, t }).map((item) => {
                     const { hidden, id, color, icon, mod, iconClassName, title: actionTitle, subtitle, href } = item;
 
                     if (hidden) {
@@ -75,7 +76,7 @@ const TabMain: FC = () => {
 
             <Statistics rowClassName={st.statisticsRow} items={getStatistics({ data, t, i18n })} />
 
-            {/* <BidsHistory className={st.bidsHistory} /> */}
+            <BidsHistory className={st.bidsHistory} />
         </>
     );
 };

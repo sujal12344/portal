@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import { useDuckDetails } from '$/hooks/duck';
@@ -8,6 +8,8 @@ import ROUTES from '$/constants/routes';
 import { EDuckTabs } from '$/types/duck';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
+import { useTurtleDetails } from '$/hooks/turtle';
+import { ETurtleTabs } from '$/types/turtle';
 
 import Bids from '../Bids';
 import Statistics from '../../components/Statistics';
@@ -21,7 +23,16 @@ const OnSale: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
-    const { data, data: { description } = {} } = useDuckDetails(nftId);
+    const { pathname } = useLocation();
+
+    const isDuck = pathname.includes('duck');
+
+    const { data: duckData, data: { description: duckDescription } = {} } = useDuckDetails(nftId);
+    const { data: turtleData, data: { description: turtleDescription } = {} } = useTurtleDetails(nftId);
+
+    const data = isDuck ? duckData : turtleData;
+    const description = isDuck ? duckDescription : turtleDescription;
+
     const { isBids, bidsCount, highestBidValue } = useBids();
     const { handleRemove, handleAcceptHighestBid, handleInstantBuy } = useOnSaleHandlers();
 
@@ -71,7 +82,11 @@ const OnSale: FC = () => {
                         fluid
                         className={st.btn}
                         size="big"
-                        href={getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAKE_A_BID })}
+                        href={
+                            isDuck
+                                ? getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAKE_A_BID })
+                                : getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAKE_A_BID })
+                        }
                     >
                         {t('duckpage.main_tab.on_sale.make_a_bid_btn')}
                     </Button>

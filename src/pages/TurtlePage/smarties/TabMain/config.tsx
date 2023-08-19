@@ -12,10 +12,12 @@ import { Props as ButtonProps } from '$/components/common/Button';
 import Text from '$/components/common/Text';
 import ExternalLink from '$/components/common/ExternalLink';
 import { ETurtleTabs } from '$/types/turtle';
+import { getPrice } from '$/utils/ducks';
 
 import { IProps as StatisticsProps } from '../../../DuckPage/components/Statistics';
 import icoFarming from '../../../DuckPage/smarties/TabMain/img/farming.svg';
 import icoSend from '../../../DuckPage/smarties/TabMain/img/send.svg';
+import icoTrade from '../../../DuckPage/smarties/TabMain/img/trade.svg';
 import st from './TabMain.module.scss';
 
 interface IGetActions {
@@ -39,18 +41,8 @@ type TGetActions = Array<{
     subtitle?: string | ReactNode;
 }>;
 
-export const getActions = ({
-    isOwnedByCurrentAddress,
-    data,
-    nftId,
-    t,
-}: // , marketPrice
-IGetActions): TGetActions => {
-    const {
-        onFarming = false,
-        eggProduction,
-        // , onSale = false
-    } = data;
+export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPrice }: IGetActions): TGetActions => {
+    const { onFarming = false, eggProduction, onSale = false } = data;
 
     return [
         {
@@ -68,20 +60,20 @@ IGetActions): TGetActions => {
             ),
         },
 
-        // {
-        //     id: 'trade',
-        //     hidden: !isOwnedByCurrentAddress || onSale,
-        //     href: getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.TRADE }),
-        //     icon: icoTrade,
-        //     mod: st.btnTrade,
-        //     title: (
-        //         <Trans
-        //             i18nKey="duckpage.main_tab.actions.trade"
-        //             components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
-        //             values={{ price: getPrice(marketPrice, false) }}
-        //         />
-        //     ),
-        // },
+        {
+            id: 'trade',
+            hidden: !isOwnedByCurrentAddress || onSale,
+            href: getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.TRADE }),
+            icon: icoTrade,
+            mod: st.btnTrade,
+            title: (
+                <Trans
+                    i18nKey="duckpage.main_tab.actions.trade"
+                    components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
+                    values={{ price: getPrice(marketPrice, false) }}
+                />
+            ),
+        },
 
         {
             id: 'send',

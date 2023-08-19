@@ -140,6 +140,7 @@ class FrontendAuctionService extends CommonAuctionService {
             const dataWithStrategy = {
                 ...data,
                 ducks: data.ducks.map((item) => ({ ...item, strategy: getStrategyMocks() })),
+                turtles: data.turtles.map((item) => ({ ...item, strategy: getStrategyMocks() })),
             };
 
             this.marketplaceCache.data = dataWithStrategy;

@@ -45,7 +45,7 @@ class FrontendTurtleService extends CommonTurtlesService {
 
         const { data } = await this.helperService.http.get<ITurtlesDetails[]>(
             urlString(`${API_URL}/v1/address/${address}/turtles`, {
-                withStakedOn: ['none', 'farming'],
+                withStakedOn: ['none', 'farming', 'auction'],
                 with: ['breedStatus', 'farmingStats'],
             }),
         );

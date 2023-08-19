@@ -30,6 +30,7 @@ export enum EItemTypes {
     DUCKS = 'ducks',
     ITEMS = 'items',
     STORE = 'store',
+    TURTLES = 'turtles',
 }
 
 export enum EMarketplaceSorting {

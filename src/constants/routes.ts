@@ -52,6 +52,8 @@ const ROUTES = {
     TURTLE_MAIN_TAB: '/turtle/:nftId/main',
     TURTLE_FARMING_TAB: '/turtle/:nftId/farming',
     TURTLE_SEND_TAB: '/turtle/:nftId/send',
+    TURTLE_TRADE_TAB: '/turtle/:nftId/trade',
+    TURTLE_MAKE_A_BID_TAB: '/turtle/:nftId/make-a-bid',
 
     DUCKLING: '/duckling/:nftId',
     DUCKLINGS: '/portfolio/:address/baby-ducks',

@@ -12,6 +12,7 @@ const TTL = 2 * 60e3;
 
 interface IMarketplace {
     ducks: any[];
+    turtles: any[];
     items: any[];
     updatedAt: number;
 }
@@ -28,17 +29,19 @@ interface IMarketplaceModel extends Model<IMarketplaceDocument> {
 const MarketplaceSchema = new Schema<IMarketplaceDocument>(
     {
         ducks: { type: Schema.Types.Array } as any,
+        turtles: { type: Schema.Types.Array } as any,
         items: { type: Schema.Types.Array } as any,
         updatedAt: { type: Schema.Types.Date } as any,
     },
     { strict: false },
 );
 
-MarketplaceSchema.statics.set = async (data: { ducks: any[]; items: any[] }) => {
+MarketplaceSchema.statics.set = async (data: { ducks: any[]; turtles: any[]; items: any[] }) => {
     const document = await MarketplaceModel.findOne({});
     if (document) {
         document.ducks = data.ducks;
         document.items = data.items;
+        document.turtles = data.turtles;
         document.updatedAt = Date.now();
         await document.save();
     } else {

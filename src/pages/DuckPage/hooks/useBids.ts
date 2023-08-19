@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 
 import { IAuctionBidForAsset } from '$shared/types';
 import { WAVES_DECIMALS } from '$shared/constants';
@@ -7,6 +7,7 @@ import { WAVES_DECIMALS } from '$shared/constants';
 import useBidsForAsset from '$/hooks/auctions/useBidsForAsset';
 import { useDuckDetails } from '$/hooks/duck';
 import { getSellAssetName } from '$/utils/ducks';
+import { useTurtleDetails } from '$/hooks/turtle';
 
 type TBid = {
     amount: number;
@@ -39,9 +40,16 @@ type TUseBids = {
 
 const useBids = (): TUseBids => {
     const { nftId } = useParams<{ nftId: string }>();
+    const { pathname } = useLocation();
 
-    const { data: { auctionId, eggSell } = {} } = useDuckDetails(nftId);
+    const isDuck = pathname.includes('duck');
+
+    const { data: { auctionId: duckAuctionId, eggSell: duckEggSell } = {} } = useDuckDetails(nftId);
+    const { data: { auctionId: turtleAuctionId, eggSell: turtleEggSell } = {} } = useTurtleDetails(nftId);
     const { data: newBids = [] } = useBidsForAsset(nftId);
+
+    const auctionId = isDuck ? duckAuctionId : turtleAuctionId;
+    const eggSell = isDuck ? duckEggSell : turtleEggSell;
 
     const bids = useMemo(
         () => newBids.filter(({ auctionId: bidAuctionId, status }) => bidAuctionId === auctionId && status === 'open'),

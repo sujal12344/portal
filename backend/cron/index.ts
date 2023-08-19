@@ -6,6 +6,7 @@ import { log } from '$shared/services/log';
 
 import helperService from '../services/HelperService';
 import ducksService from '../services/DucksService';
+import turtlesService from '../services/TurtlesService';
 import artefactService from '../services/ArtefactService';
 import pricesBalanceService from '../services/Prices&BalanceService';
 import collectiveFarmService from '../services/CollectiveFarmService';
@@ -65,6 +66,11 @@ const updateMarketplaceJob = new CronJob('*/30 * * * *', async () => {
             getOnSale: true,
             getCanBreedStatus: true,
         });
+        const readyTurtles = await turtlesService.getReadyTurtles(AUCTION_DAPP_ADDRESS, {
+            getOnSale: true,
+            getCanBreedStatus: true,
+        });
+
         const artefacts = await artefactService.fetchArtefactDetailsForAddress(AUCTION_DAPP_ADDRESS).then((artefacts) =>
             artefacts.map((artefact) =>
                 artefactService.formatArtefactData({
@@ -75,7 +81,7 @@ const updateMarketplaceJob = new CronJob('*/30 * * * *', async () => {
             ),
         );
         const batches = [];
-        const allNfts = [...artefacts, ...readyDucks];
+        const allNfts = [...artefacts, ...readyDucks, ...readyTurtles];
         let i;
         let j;
         const chunk = 30;
@@ -105,9 +111,12 @@ const updateMarketplaceJob = new CronJob('*/30 * * * *', async () => {
                     }`,
                 );
                 marketplaceUpdateInProgress = false;
-                const ducks = res.filter((item) => !item.isArtefact);
+
+                const ducks = res.filter((item) => !item.isArtefact && item.name.startsWith('DUCK-'));
                 const items = res.filter((item) => item.isArtefact);
-                return MarketplaceModel.set({ ducks, items } as any);
+                const turtles = res.filter((item) => item.name.startsWith('TRTL-'));
+
+                return MarketplaceModel.set({ ducks, items, turtles } as any);
             })
             .catch((e) => {
                 log(

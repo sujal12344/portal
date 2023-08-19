@@ -1,6 +1,6 @@
 import { FC, useState } from 'react';
 import { Redirect, useParams } from 'react-router-dom';
-import { generatePath } from 'react-router';
+import { generatePath, useLocation } from 'react-router';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { convertMarketplaceFee } from '$shared/domain/marketplace';
@@ -9,6 +9,7 @@ import { ROUTES } from '$/constants';
 import { EDuckTabs } from '$/types/duck';
 import TabsMenu from '$/components/TabsMenu';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { ETurtleTabs } from '$/types/turtle';
 
 import Header from '../../components/Header';
 import { BulletListItem } from '../../components/BulletList';
@@ -23,6 +24,9 @@ import st from './TabTrade.module.scss';
 const TabTrade: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
+    const { pathname } = useLocation();
+
+    const isDuck = pathname.includes('duck');
 
     const { data: feeAmount } = useOracleStaticValue('marketPlaceFee');
 
@@ -31,7 +35,15 @@ const TabTrade: FC = () => {
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
 
     if (!isOwnedByCurrentAddress) {
-        return <Redirect to={generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })} />;
+        return (
+            <Redirect
+                to={
+                    isDuck
+                        ? generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })
+                        : generatePath(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN })
+                }
+            />
+        );
     }
 
     return (

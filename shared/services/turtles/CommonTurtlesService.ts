@@ -28,6 +28,8 @@ abstract class CommonTurtlesService {
     abstract IMAGES_SERVICE_URL: string;
     abstract APP_URL: string;
 
+    isTurtle = <T extends { name: string }>({ name }: T) => name.indexOf('TRTL-') === 0;
+
     getTurtleNameFromGene = (geneString: string) => {
         const gene = geneString.startsWith('TRTL-') ? split(geneString, '-')[1] : geneString;
         if (gene in Turtles) {
@@ -187,15 +189,13 @@ abstract class CommonTurtlesService {
     };
 
     getUsersTurtlesOnSale = async (address: addressId) => {
-        // TODO: turtles
-        // const list = await this.auctionService
-        //     .fetchLockedNftForUser(address)
-        //     .then((list) => list.map((kv) => kv.value).filter(Boolean));
-        // const assetsDetails = await this.assetsService.fetchAssetsDetails(list);
+        const list = await this.auctionService
+            .fetchLockedNftForUser(address)
+            .then((list) => list.map((kv) => kv.value).filter(Boolean));
 
-        // return assetsDetails.filter(this.isDuck).map((duck) => ({ ...duck, onSale: true, onFarming: false }));
+        const assetsDetails = await this.assetsService.fetchAssetsDetails(list);
 
-        return [];
+        return assetsDetails.filter(this.isTurtle).map((turtle) => ({ ...turtle, onSale: true, onFarming: false }));
     };
 
     getTurtlesOnFarming = async (
