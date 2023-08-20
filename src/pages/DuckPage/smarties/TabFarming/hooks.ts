@@ -1,4 +1,4 @@
-import { useHistory, useParams } from 'react-router-dom';
+import { useHistory, useLocation, useParams } from 'react-router-dom';
 import { useContext } from 'react';
 import { useSelector } from 'react-redux';
 import { useQueryClient } from 'react-query';
@@ -19,6 +19,7 @@ import showError from '$/utils/showError';
 import { ROUTES } from '$/constants';
 import { EDuckTabs } from '$/types/duck';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { ETurtleTabs } from '$/types/turtle';
 
 import { useImageCacheReset } from '../../hooks';
 
@@ -31,6 +32,9 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
 
     const { data, data: { assetId, name } = {} } = useDuckDetails(nftId);
     const { data: perchPrice } = usePerchPrice();
+
+    const { pathname } = useLocation();
+    const isDuck = pathname.includes('duck');
 
     const authType = useSelector(authTypeSelector);
 
@@ -56,8 +60,11 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
             imageCacheReset();
             await queryClient.invalidateQueries(['duck-details', nftId]);
 
-            history.push(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
-
+            if (isDuck) {
+                history.push(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+            } else {
+                history.push(getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }));
+            }
             showSuccessMessage(t, 'portfolio.sent_to_farming', { duckName: name });
         } catch (err) {
             showError(err, t);

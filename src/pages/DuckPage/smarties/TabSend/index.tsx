@@ -1,6 +1,6 @@
 import React, { FC, useCallback, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { Redirect, useHistory, useParams } from 'react-router-dom';
+import { Redirect, useHistory, useLocation, useParams } from 'react-router-dom';
 import { useQueryClient } from 'react-query';
 import { useTranslation } from 'react-i18next';
 
@@ -17,6 +17,7 @@ import { EDuckTabs } from '$/types/duck';
 import Text from '$/components/common/Text';
 import Input from '$/components/common/Input';
 import Button from '$/components/common/Button';
+import { ETurtleTabs } from '$/types/turtle';
 
 import Header from '../../components/Header';
 import LockedIfBusy from '../../components/LockedIfBusy';
@@ -32,6 +33,9 @@ const TabSend: FC = () => {
     const [recipient, setRecipient] = useState('');
 
     const { data: { assetId } = {} } = useDuckDetails(nftId);
+
+    const { pathname } = useLocation();
+    const isDuck = pathname.includes('duck');
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
     const authType = useSelector(authTypeSelector);
@@ -51,7 +55,11 @@ const TabSend: FC = () => {
                 await waitForTransaction();
                 await queryClient.invalidateQueries(['duck-details', nftId]);
 
-                history.push(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+                if (isDuck) {
+                    history.push(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+                } else {
+                    history.push(getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }));
+                }
 
                 showSuccessMessage(t, 'duckpage.token_sent');
             } catch (err) {

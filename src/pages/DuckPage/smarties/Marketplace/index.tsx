@@ -1,5 +1,5 @@
 import { FC, useState } from 'react';
-import { generatePath } from 'react-router';
+import { generatePath, useLocation } from 'react-router';
 import { useHistory, useParams } from 'react-router-dom';
 import { useQueryClient } from 'react-query';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +10,7 @@ import { ROUTES } from '$/constants';
 import { EDuckTabs } from '$/types/duck';
 import Input from '$/components/common/Input';
 import Button from '$/components/common/Button';
+import { ETurtleTabs } from '$/types/turtle';
 
 import useInitAuction from './hooks';
 import st from './Marketplace.module.scss';
@@ -19,6 +20,9 @@ const Marketplace: FC = () => {
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
+    const { pathname } = useLocation();
+
+    const isDuck = pathname.includes('duck');
 
     const { data: { assetId = '' } = {} } = useDuckDetails(nftId);
 
@@ -40,7 +44,11 @@ const Marketplace: FC = () => {
         onTradeSendStart: () => setDisabled(true),
         onTradeSendSuccess: async () => {
             await queryClient.invalidateQueries(['duck-details', nftId]);
-            history.push(generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+            history.push(
+                isDuck
+                    ? generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })
+                    : generatePath(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }),
+            );
         },
         onTradeSendEnd: () => setDisabled(false),
         setInitialPriceInvalidState: setInitialPriceInvalid,

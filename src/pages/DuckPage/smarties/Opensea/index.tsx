@@ -1,5 +1,5 @@
 import { FC, useState } from 'react';
-import { useHistory, useParams } from 'react-router-dom';
+import { useHistory, useLocation, useParams } from 'react-router-dom';
 import { useQueryClient } from 'react-query';
 import { useTranslation } from 'react-i18next';
 
@@ -10,6 +10,7 @@ import { ROUTES } from '$/constants';
 import { EDuckTabs } from '$/types/duck';
 import Input from '$/components/common/Input';
 import Button from '$/components/common/Button';
+import { ETurtleTabs } from '$/types/turtle';
 
 import { useOwnedByCurrentAddress } from '../../hooks';
 import useSendToOpensea from './hooks';
@@ -22,6 +23,9 @@ const Opensea: FC = () => {
     const { t } = useTranslation();
 
     const { data: { assetId = '' } = {} } = useDuckDetails(nftId);
+
+    const { pathname } = useLocation();
+    const isDuck = pathname.includes('duck');
 
     const [addressInvalid, setAddressInvalid] = useState(false);
     const [disabled, setDisabled] = useState(false);
@@ -41,7 +45,11 @@ const Opensea: FC = () => {
         onTradeSendStart: () => setDisabled(true),
         onTradeSendSuccess: async () => {
             await queryClient.invalidateQueries(['duck-details', nftId]);
-            history.push(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+            if (isDuck) {
+                history.push(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+            } else {
+                history.push(getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }));
+            }
         },
         onTradeSendEnd: () => setDisabled(false),
         setOpenseaAddressInvalidState: setAddressInvalid,

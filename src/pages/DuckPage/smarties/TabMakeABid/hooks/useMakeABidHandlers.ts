@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux';
-import { useHistory, useParams } from 'react-router-dom';
+import { useHistory, useLocation, useParams } from 'react-router-dom';
 import { useQueryClient } from 'react-query';
 import { useTranslation } from 'react-i18next';
 
@@ -15,12 +15,16 @@ import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
 import { ROUTES } from '$/constants';
 import { EDuckTabs } from '$/types/duck';
+import { ETurtleTabs } from '$/types/turtle';
 
 const useMakeABidHandlers = ({ bid }: { bid: string }): { handleMakeBid: () => void } => {
     const history = useHistory();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
+
+    const { pathname } = useLocation();
+    const isDuck = pathname.includes('duck');
 
     const { data: { auctionId, eggSell } = {} } = useDuckDetails(nftId);
 
@@ -44,7 +48,11 @@ const useMakeABidHandlers = ({ bid }: { bid: string }): { handleMakeBid: () => v
             await queryClient.invalidateQueries(['bids-for-asset', nftId]);
             await queryClient.invalidateQueries(['duck-details', nftId]);
 
-            history.push(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+            if (isDuck) {
+                history.push(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+            } else {
+                history.push(getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }));
+            }
 
             showSuccessMessage(t, 'duckpage.auction.bid_placed');
         } catch (err) {
