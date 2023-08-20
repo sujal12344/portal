@@ -1,5 +1,5 @@
 import type { IFarmingGlobals, IFarmingParams, IFarmingDetails, IFarmingEntries } from '../../types';
-import { REWARD_PER_BLOCK, SCALE } from '../../constants';
+import { REWARD_PER_BLOCK, SCALE, headersJson } from '../../constants';
 import { capitalize, int, roundUp, split, urlString } from '../../utils';
 import { getAddress } from '../../domain/constants';
 import { getKeyPart } from '../../domain/contract-data';
@@ -232,6 +232,21 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
         const { data } = await this.helperService.fetchData(urlString(`assets/balance/${this.DAPP_ADDRESS}`), false);
 
         return data.balances;
+    };
+
+    getTurtlesFarmPower = async (data: { name: string; genotype: string; probability: number }[]) => {
+        const possiblesTurtlesFarmPower: { name: string; genotype: string; farmPower: number; probability: number }[] =
+            [];
+        for (const turtle of data) {
+            const farmPower = await this.helperService.getTurtleFarmPower(turtle.name);
+            possiblesTurtlesFarmPower.push({
+                name: turtle.name,
+                genotype: turtle.genotype,
+                farmPower: farmPower,
+                probability: turtle.probability,
+            });
+        }
+        return possiblesTurtlesFarmPower;
     };
 }
 

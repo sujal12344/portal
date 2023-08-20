@@ -162,8 +162,8 @@ abstract class CommonTurtlesService {
             name: generationName,
             number: generationNumber,
             color: bgColor,
-        } = DUCK_GENERATION_NAMES.hasOwnProperty(generation)
-            ? DUCK_GENERATION_NAMES[generation]
+        } = TURTLE_GENERATION_NAMES.hasOwnProperty(generation)
+            ? TURTLE_GENERATION_NAMES[generation]
             : { name: generation, number: 'N/A', color: 'bg-inverse' };
 
         const turtleDetails = {
@@ -313,7 +313,6 @@ abstract class CommonTurtlesService {
         //     // },
         // }));
     };
-
     // TODO: turtles
     getOneTurtleDetails = async (nftId: string): Promise<ITurtlesDetails> => {
         let _result = await this.assetsService.fetchAssetDetails<ITurtlesDetails>(nftId);

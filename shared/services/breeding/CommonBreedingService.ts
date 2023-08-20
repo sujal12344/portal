@@ -155,17 +155,18 @@ abstract class CommonBreedingService extends AbstractDataFetcher {
             issuer: INCUBATOR_DAPP_ADDRESS,
             genotype: getGenotypePattern(name),
         }));
-        const amountByGenotype = possibleDucks.reduce(
-            (res: Record<string, number>, { genotype }) => ({
-                ...res,
-                [genotype]: genotype in res ? res[genotype]++ : 1,
-            }),
-            {},
-        );
+        let genoTypeList = {};
+        possibleDucks.forEach((duck) => {
+            if (duck.genotype in genoTypeList) {
+                genoTypeList[duck.genotype] = genoTypeList[duck.genotype] + 1;
+            } else {
+                genoTypeList[duck.genotype] = 1;
+            }
+        });
 
         return possibleDucks.map((duck) => ({
             ...duck,
-            probability: (amountByGenotype[duck.genotype] / 256) * 100,
+            probability: (genoTypeList[duck.genotype] / 256) * 100,
         }));
     };
 

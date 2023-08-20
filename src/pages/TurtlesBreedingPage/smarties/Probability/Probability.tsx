@@ -3,7 +3,7 @@ import React from 'react';
 import type { ITurtlesDetails } from '$shared/types';
 
 import useChanceToGetTurtle from '$/hooks/duck/useChanceToGetTurtle';
-import ChanceGetDuck from '$/components/ChanceGetDuck';
+import ChanceGetTurtle from '$/components/ChanceGetTurtle/ChanceGetTurtle';
 
 interface Props {
     firstTurtle: ITurtlesDetails;
@@ -13,7 +13,7 @@ interface Props {
 const Probability = ({ firstTurtle, secondTurtle }: Props): JSX.Element | null => {
     const { data: possibleTurtles = [] } = useChanceToGetTurtle(firstTurtle?.name, secondTurtle?.name);
 
-    return <ChanceGetDuck data={possibleTurtles} />;
+    return <ChanceGetTurtle data={possibleTurtles} />;
 };
 
 export default Probability;

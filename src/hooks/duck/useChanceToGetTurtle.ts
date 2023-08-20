@@ -1,6 +1,7 @@
 import { useQuery, type UseQueryResult } from 'react-query';
 
-import type { PossibleTurtle, WithRarityParams } from '$shared/types';
+import type { PossibleTurtle } from '$shared/types';
+import type { WithFarmPowerParams } from '$shared/types/turtles';
 
 import productionService from '$/services/api/production';
 import turtlesBreedingService from '$/services/api/turtles-breeding';
@@ -15,7 +16,7 @@ export const chanceToGetTurtleQueryKey = (firstTurtleName: string, secondTurtleN
 const useChanceToGetTurtle = (
     firstTurtleName: string,
     secondTurtleName: string,
-): UseQueryResult<Array<PossibleTurtle & WithRarityParams>> =>
+): UseQueryResult<Array<PossibleTurtle & WithFarmPowerParams>> =>
     useQuery(
         chanceToGetTurtleQueryKey(firstTurtleName, secondTurtleName),
         async () =>

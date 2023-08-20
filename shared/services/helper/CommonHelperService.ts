@@ -6,6 +6,7 @@ import { getAddress } from '../../domain/constants';
 import { chunkUpBy, urlString, int, withCache } from '../../utils';
 
 const SWOP_PROMO_ADDRESS = getAddress('SWOP_PROMO');
+const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
 
 abstract class CommonHelperService {
     abstract http: HttpClient;
@@ -175,6 +176,15 @@ abstract class CommonHelperService {
             acc[_key] = kv.value;
             return acc;
         }, {});
+    };
+
+    getTurtleFarmPower = async (genotype: string): Promise<any> => {
+        const { data } = await this.http.post<string>(
+            `${this.NODE_URL}/utils/script/evaluate/${TURTLES_FARMING_DAPP_ADDRESS}`,
+            { expr: `calculateFarmPowerAssetName("${genotype}")` },
+            headersJson,
+        );
+        return data['result']['value']['_2']['value'];
     };
 
     numberFormatter = (num: number, digits = 0) => {

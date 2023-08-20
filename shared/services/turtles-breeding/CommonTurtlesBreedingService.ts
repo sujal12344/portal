@@ -1,13 +1,13 @@
 import type {
-    ContractStringData,
     AssetDetails,
+    ContractStringData,
+    HatchingTurtlesParams,
     ITransaction,
     PossibleTurtle,
-    HatchingTurtlesParams,
 } from '../../types';
 import type CommonAssetsService from '../assets';
 import type CommonTransactionService from '../transaction';
-import { DUCK_GENERATION_NAMES } from '../../constants';
+import { TURTLE_GENERATION_NAMES } from '../../constants';
 import Cache from '../../structures/Cache';
 import BiMap from '../../structures/BiMap';
 import { getAddress } from '../../domain/constants';
@@ -15,7 +15,7 @@ import { collectContractDataToObject, getDataKeyPart, getKeyPart } from '../../d
 import { isJackpot } from '../../domain/ducks';
 import { split, withCache } from '../../utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
-import type { GenotypeAmount, Children, BreedingTurtle } from './data-types';
+import type { BreedingTurtle, Children, GenotypeAmount } from './data-types';
 import { isAddress } from '$shared/domain/guards';
 import { TurtleId } from '../turtles-incubator/data-types';
 
@@ -154,29 +154,29 @@ abstract class CommonTurtlesBreedingService extends AbstractDataFetcher {
         }
     };
 
-    getPossibleTurtlesChildrenNames = (duckOneName: string, duckTwoName: string): string[] => {
+    getPossibleTurtlesChildrenNames = (turtleOneName: string, turtleTwoName: string): string[] => {
         const _genes: string[] = [];
-        const [, duckOneGenes, generationColorOne] = duckOneName.split('-');
-        const [, duckTwoGenes, generationColorTwo] = duckTwoName.split('-');
+        const [, turtleOneGenes, generationColorOne] = turtleOneName.split('-');
+        const [, turtleTwoGenes, generationColorTwo] = turtleTwoName.split('-');
         const generationOne = generationColorOne.split('')[0];
         const generationTwo = generationColorTwo.split('')[0];
-        const generations = Object.keys(DUCK_GENERATION_NAMES).sort();
+        const generations = Object.keys(TURTLE_GENERATION_NAMES).sort();
         const currentGenerationIndex = generations.indexOf([generationOne, generationTwo].sort()[1]);
         let newGeneration =
             generations.length > currentGenerationIndex
                 ? generations[currentGenerationIndex + 1]
                 : generations[currentGenerationIndex];
         newGeneration = newGeneration === 'J' ? generations[currentGenerationIndex + 2] : newGeneration;
-        const tmp = duckOneGenes.split('');
-        const ducks = [duckOneGenes, duckTwoGenes];
+        const tmp = turtleOneGenes.split('');
+        const turtles = [turtleOneGenes, turtleTwoGenes];
         for (let i = 0; i < 256; i++) {
             // представляем байт i как битовую маску
             for (let j = 0; j < 8; j++) {
                 // позиция бита в байте
-                tmp[7 - j] = ducks[(i >> j) & 1][7 - j];
+                tmp[7 - j] = turtles[(i >> j) & 1][7 - j];
             }
             const gene = tmp.join('');
-            _genes.push(`DUCK-${gene}-${newGeneration}B`);
+            _genes.push(`TRTL-${gene}-${newGeneration}B`);
         }
 
         return _genes;
@@ -194,17 +194,17 @@ abstract class CommonTurtlesBreedingService extends AbstractDataFetcher {
             issuer: TURTLES_INCUBATOR_DAPP_ADDRESS,
             genotype: getGenotypePattern(name),
         }));
-        const amountByGenotype = possibleTurtles.reduce(
-            (res: Record<string, number>, { genotype }) => ({
-                ...res,
-                [genotype]: genotype in res ? res[genotype]++ : 1,
-            }),
-            {},
-        );
-
-        return possibleTurtles.map((duck) => ({
-            ...duck,
-            probability: (amountByGenotype[duck.genotype] / 256) * 100,
+        let genoTypeList = {};
+        possibleTurtles.forEach((duck) => {
+            if (duck.genotype in genoTypeList) {
+                genoTypeList[duck.genotype] = genoTypeList[duck.genotype] + 1;
+            } else {
+                genoTypeList[duck.genotype] = 1;
+            }
+        });
+        return possibleTurtles.map((turtle) => ({
+            ...turtle,
+            probability: (genoTypeList[turtle.genotype] / 256) * 100,
         }));
     };
 

@@ -384,7 +384,10 @@
         }
     },
     "turtle": {
-        "genotype": "Genotype"
+        "loading_information":"Wait a bit, loading information...",
+        "possible_turtles":"Possible Turtles",
+        "genotype": "Genotype",
+        "farm_power":"Farm Power"
     },
     "baby_duck": {
         "right_now": "Right now",
