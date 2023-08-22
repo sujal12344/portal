@@ -7,6 +7,7 @@ import { TURTLE_COLORS } from '$shared/constants';
 import { authAddressSelector } from '$/store/selectors';
 import farmingTurtlesService from '$/services/api/turtles-farming';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
+import helperService from '$/services/api/helper/instance';
 
 import { useTurtleDetails, useTurtleParams } from '../turtle';
 
@@ -22,15 +23,17 @@ export const useSandPrice = (): UseQueryResult<eggint> => {
     });
 };
 
-export type TUserPerches = {
+export type TUserSands = {
     nftId: string;
     changeNftId: (value: string) => void;
-    userHasPerches: boolean;
-    changeUserHasPerches: (value: number) => void;
-    perchColor: string;
-    changePerchColor: (value: string) => void;
-    perchColorLetter: string;
-    changePerchColorLetter: (value: string) => void;
+    userHasSands: boolean;
+    changeUserHasSands: (value: number) => void;
+    sandColor: string;
+    changeSandColor: (value: string) => void;
+    sandColorLetter: string;
+    changeSandColorLetter: (value: string) => void;
+    farmPower: number;
+    changeFarmPower: (value: number) => void;
 };
 
 type PerchProviderProps = {
@@ -40,48 +43,54 @@ type PerchProviderProps = {
 const defaultState = {
     nftId: '',
     changeNftId: () => {},
-    userHasPerches: false,
-    changeUserHasPerches: () => {},
-    perchColor: '',
-    changePerchColor: () => {},
-    numPerch: -1,
-    perchColorLetter: '',
-    changePerchColorLetter: () => {},
+    userHasSands: false,
+    changeUserHasSands: () => {},
+    sandColor: '',
+    changeSandColor: () => {},
+    numSand: -1,
+    sandColorLetter: '',
+    changeSandColorLetter: () => {},
+    farmPower: 0,
+    changeFarmPower: () => {},
 };
 
-const SandContext = React.createContext<TUserPerches>(defaultState);
+const SandContext = React.createContext<TUserSands>(defaultState);
 const SandProvider = (props: PerchProviderProps) => {
     const [nftId, setNftId] = useState(defaultState.nftId);
     const { data: turtleDetails } = useTurtleDetails(nftId);
     const { color = '' } = useTurtleParams(turtleDetails) || {};
     const { data: perches } = useSand();
-    const [userHasPerches, setUserHasPerches] = useState(defaultState.userHasPerches);
-    const [perchColor, setPerchColor] = useState(defaultState.perchColor);
-    const [numPerch, setNumPerch] = useState(defaultState.numPerch);
-    const [perchColorLetter, setPerchColorLetter] = useState(defaultState.perchColorLetter);
-
-    const changeUserHasPerches = useCallback((numPerch: number) => {
-        setUserHasPerches(numPerch > 0);
+    const [userHasSands, setUserHasSands] = useState(defaultState.userHasSands);
+    const [sandColor, setSandColor] = useState(defaultState.sandColor);
+    const [numSand, setNumSand] = useState(defaultState.numSand);
+    const [sandColorLetter, setSandColorLetter] = useState(defaultState.sandColorLetter);
+    const [farmPower, setFarmPower] = useState(defaultState.farmPower);
+    const changeFarmPower = useCallback((value) => {
+        setFarmPower(value);
     }, []);
-    const changePerchColor = useCallback(
+
+    const changeUserHasSands = useCallback((numSand: number) => {
+        setUserHasSands(numSand > 0);
+    }, []);
+    const changeSandColor = useCallback(
         (duckDetails) => {
-            const resultPerch = duckDetails?.name?.endsWith('-JU')
-                ? `#${TURTLE_COLORS[perchColorLetter]}`
+            const resultSand = duckDetails?.name?.endsWith('-JU')
+                ? `#${TURTLE_COLORS[sandColorLetter]}`
                 : `#${TURTLE_COLORS[color]}`;
-            setPerchColor(resultPerch);
+            setSandColor(resultSand);
         },
-        [perchColorLetter, color],
+        [sandColorLetter, color],
     );
-    const checkPerchColor = (letter) => {
+    const checkSandColor = (letter) => {
         if (letter !== '') {
             return letter;
         }
         return '';
     };
-    const changePerchColorLetter = useCallback(
+    const changeSandColorLetter = useCallback(
         (letter: string) => {
-            const resultPerchColorLetter = turtleDetails?.name?.endsWith('-JU') ? checkPerchColor(letter) : color;
-            setPerchColorLetter(resultPerchColorLetter);
+            const resultsandColorLetter = turtleDetails?.name?.endsWith('-JU') ? checkSandColor(letter) : color;
+            setSandColorLetter(resultsandColorLetter);
         },
         [turtleDetails, color],
     );
@@ -89,11 +98,21 @@ const SandProvider = (props: PerchProviderProps) => {
         (name: string) => {
             setNftId(name);
             if (!turtleDetails?.name?.endsWith('-JU')) {
-                changePerchColorLetter(color);
-                changePerchColor(color);
+                changeSandColorLetter(color);
+                changeSandColor(color);
+            }
+            if (turtleDetails?.name !== undefined) {
+                const powerPromise = helperService.getTurtleFarmPower(turtleDetails?.name);
+                powerPromise
+                    .then((power) => {
+                        changeFarmPower(power);
+                    })
+                    .catch((error) => {
+                        console.error('Error Getting Farm Power', error);
+                    });
             }
         },
-        [changePerchColor, changePerchColorLetter, color, turtleDetails?.name],
+        [changeFarmPower, changeSandColor, changeSandColorLetter, color, turtleDetails?.name],
     );
     useEffect(() => {
         if (perches && Object.keys(perches).length > 0) {
@@ -101,30 +120,34 @@ const SandProvider = (props: PerchProviderProps) => {
                 (acc, key) => (perches[key] > perches[acc] ? key : acc),
                 Object.keys(perches)[0],
             );
-            setNumPerch(perches[checkHighPerch]);
-            changeUserHasPerches(numPerch);
+            setNumSand(perches[checkHighPerch]);
+            changeUserHasSands(numSand);
         }
-    }, [changeUserHasPerches, numPerch, perches]);
+    }, [changeUserHasSands, numSand, perches]);
     const contextValue = useMemo(
         () => ({
             nftId,
             changeNftId,
-            userHasPerches,
-            changeUserHasPerches,
-            perchColor,
-            changePerchColor,
-            perchColorLetter,
-            changePerchColorLetter,
+            userHasSands,
+            changeUserHasSands,
+            sandColor,
+            changeSandColor,
+            sandColorLetter,
+            changeSandColorLetter,
+            farmPower,
+            changeFarmPower,
         }),
         [
             nftId,
             changeNftId,
-            userHasPerches,
-            changeUserHasPerches,
-            perchColor,
-            changePerchColor,
-            perchColorLetter,
-            changePerchColorLetter,
+            userHasSands,
+            changeUserHasSands,
+            sandColor,
+            changeSandColor,
+            sandColorLetter,
+            changeSandColorLetter,
+            farmPower,
+            changeFarmPower,
         ],
     );
 

@@ -1,0 +1,34 @@
+import React, { FC, useContext } from 'react';
+import { useTranslation } from 'react-i18next';
+import cn from 'classnames';
+
+import Title from '$/components/common/Title';
+import { SandContext } from '$/hooks/items/UseSand';
+
+import ContentBlock from '../../../DuckPage/components/ContentBlock';
+import st from './SandBlock.module.scss';
+import ShowSand from './ShowSand';
+
+const SandBlock: FC = () => {
+    const { t } = useTranslation();
+
+    const { userHasSands, sandColor: backgroundColor, sandColorLetter } = useContext(SandContext);
+
+    return (
+        <ContentBlock>
+            <div className={st.perchImageContainer} style={{ backgroundColor }}>
+                {ShowSand(sandColorLetter)}
+            </div>
+
+            <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasSands })}>
+                {userHasSands
+                    ? t('turtlepage.farming_tab.beach.with_beach_title')
+                    : t('turtlepage.farming_tab.beach.without_beach_title')}
+            </Title>
+
+            {!userHasSands && <p>{t('turtlepage.farming_tab.beach.without_beach_text')}</p>}
+        </ContentBlock>
+    );
+};
+
+export default SandBlock;

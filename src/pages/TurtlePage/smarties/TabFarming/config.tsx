@@ -5,15 +5,15 @@ import Text from '$/components/common/Text';
 import st from './TabFarming.module.scss';
 
 const GUIDE_TEXT = [
-    <Trans key="1" i18nKey="duckpage.farming_tab.rules.text_1" components={{ span: <Text color="lightBlue" /> }} />,
+    <Trans key="1" i18nKey="turtlepage.farming_tab.rules.text_1" components={{ span: <Text color="lightBlue" /> }} />,
     <Trans
         key="2"
-        i18nKey="duckpage.farming_tab.rules.text_2"
+        i18nKey="turtlepage.farming_tab.rules.text_2"
         components={{ span: <Text className={st.khakiText} /> }}
     />,
-    <Trans key="3" i18nKey="duckpage.farming_tab.rules.text_3" components={{ span: <Text color="yellow" /> }} />,
-    <Trans key="4" i18nKey="duckpage.farming_tab.rules.text_4" components={{ span: <Text color="magenta" /> }} />,
-    <Trans key="5" i18nKey="duckpage.farming_tab.rules.text_5" />,
+    <Trans key="3" i18nKey="turtlepage.farming_tab.rules.text_3" components={{ span: <Text color="yellow" /> }} />,
+    <Trans key="4" i18nKey="turtlepage.farming_tab.rules.text_4" components={{ span: <Text color="magenta" /> }} />,
+    <Trans key="5" i18nKey="turtlepage.farming_tab.rules.text_5" components={{ span: <Text color="yellow" /> }} />,
 ];
 
 export default GUIDE_TEXT;

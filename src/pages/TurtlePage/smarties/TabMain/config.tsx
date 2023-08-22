@@ -43,7 +43,6 @@ type TGetActions = Array<{
 
 export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPrice }: IGetActions): TGetActions => {
     const { onFarming = false, eggProduction, onSale = false } = data;
-
     return [
         {
             id: 'farming',
@@ -53,7 +52,7 @@ export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPric
             icon: icoFarming,
             title: (
                 <Trans
-                    i18nKey="duckpage.main_tab.actions.farming"
+                    i18nKey="turtlepage.main_tab.actions.farming"
                     components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
                     values={{ value: eggProduction }}
                 />

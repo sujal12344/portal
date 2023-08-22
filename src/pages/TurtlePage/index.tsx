@@ -21,7 +21,7 @@ import TabFarming from './smarties/TabFarming';
 import { getTagsParams } from './config';
 import st from './TurtlePage.module.scss';
 import TabMakeABid from '../DuckPage/smarties/TabMakeABid';
-import TabTrade from '../DuckPage/smarties/TabTrade';
+import TabTrade from './smarties/TabTrade';
 
 interface Props {
     withoutHeader: boolean;

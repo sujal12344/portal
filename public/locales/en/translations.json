@@ -317,7 +317,7 @@
         }
     },
     "hatch_turtle": {
-        "p1": "Turtles are unique NFTs, collectible items serving as a source of passive or active income. Each duck has a set of genes determining their rarity, farming power and abilities within the Metaverse’s worlds.",
+        "p1": "Turtles are unique NFTs, collectible items serving as a source of passive or active income. Each turtle has a set of genes determining their farming power.",
         "p2_pink": "TODO: ",
         "p2_white": "There are 4 first-generation turtles available in the incubator, all of which have 8 genes of one kind. The probability of each turtle hatching is 25%. The background color also plays a role and is selected randomly.",
         "links": {
@@ -984,6 +984,41 @@
             "link": "Back to the main tab"
         }
     },
+    "turtlepage":{
+        "main_tab":{
+            "actions":{"farming":"Farming Spice"}},
+        "farming_tab":{
+            "title":"Send to farming: <span>{{value}} Farming Power</span>",
+            "automatically_purchase":"Beach will be purchased automatically.",
+            "transaction_fee":"Transaction fee {{value}} EGG.",
+            "beach":{
+                "with_beach_title":"You have an available beach.",
+                "without_beach_title":"You have no beach.",
+                "without_beach_text":"Cost of the beach is 2 EGG. The beach cannot be sold, but can be used on another turtle."},
+            "rules":{
+                "title": "Rules",
+                "guide_link": "https://help.wavesducks.com/en/articles/5824780-farming-how-to-produce-eggs",
+                "text_1": "To generate rewards, <span>you need a beach of the same color as the background of the turtle that costs 2 EGG</span>. The beach cannot be sold, but can be used with another turltle.",
+                "text_2": "<span>Turtle Farm Power is fixed</span>, depending on amount of unique genes.",
+                "text_3": "<span>50%</span> from all spent <span>SPICE</span> is used as staking reward for turtles.",
+                "text_4": "The <span>share of the turtle</span> depends on it's farming power.",
+                "text_5": "You can claim <span>SPICE</span> at any time."}
+                },
+        "trade_tab": {
+                "title": "Trade",
+                "marketplace": {
+                        "tab_label": "Marketplace",
+                        "instruction": {
+                            "text_1": "Initial price:  a minimum amount to make a bid",
+                            "text_2": "Buyout price: user who pays this price can get this turtle instantly without your approvement",
+                            "text_3": "{{ feeAmount }}% of a deal will be taken as a fee by the smart contract according to the EGGnomics."
+                        },
+                        "initial_price": "Initial price",
+                        "buyout_price": "Buyout price",
+                        "optional_comment": "Optional comment",
+                        "btn_text": "Start auction"
+                    }
+            }},
     "rebirth": {
         "progress": "Rebirth in progress",
         "gates": "Rebirth gates for a duck",

@@ -28,7 +28,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
 
     const { data, data: { assetId, name } = {} } = useTurtleDetails(nftId);
     const { data: sandPrice } = useSandPrice();
-    const { perchColorLetter } = useContext(SandContext);
+    const { sandColorLetter } = useContext(SandContext);
 
     const authType = useSelector(authTypeSelector);
 
@@ -68,7 +68,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.buyTurtleBeach,
                 authType,
-                perchColorLetter,
+                sandColorLetter,
                 sandPrice,
                 extraFee,
             );

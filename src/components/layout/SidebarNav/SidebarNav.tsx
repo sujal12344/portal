@@ -19,6 +19,7 @@ import icoBreeding from './img/breeding.svg';
 import icoCollectiveFarms from './img/collective-farms.svg';
 import icoGuide from './img/guide.svg';
 import icoBuyEgg from './img/buy-egg.svg';
+import iconTurtleIncubator from './img/eggturtle.svg';
 import st from './SidebarNav.module.scss';
 
 interface IProps {
@@ -60,7 +61,7 @@ const SidebarNav: FC<IProps> = ({ className }) => {
                     isNew
                     path={ROUTES.HATCH_TURTLE}
                     textKey="sidebar.nav.hatch_turtle"
-                    icon={icoIncubator}
+                    icon={iconTurtleIncubator}
                 />
             )}
             {isTurtleEnabled && isAuth && (

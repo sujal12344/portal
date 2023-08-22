@@ -7,8 +7,6 @@ import { toEggs } from '$shared/domain/amounts';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
-import ExternalLink from '$/components/common/ExternalLink';
-import { useTurtleDetails } from '$/hooks/turtle';
 import { SandContext, useSandPrice } from '$/hooks/items/UseSand';
 
 import Header from '../../../DuckPage/components/Header';
@@ -17,7 +15,7 @@ import ContentBlock from '../../../DuckPage/components/ContentBlock';
 import LockedIfBusy from '../../../DuckPage/components/LockedIfBusy';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import { TRANSACTION_FEE } from '../../config';
-import PerchBlock from '../PerchBlock';
+import SandBlock from '../SandBlock';
 import useFarmingHandlers from './hooks';
 import GUIDE_TEXT from './config';
 import st from './TabFarming.module.scss';
@@ -26,15 +24,13 @@ const TabFarming: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
-    const { data: { eggProduction } = {} } = useTurtleDetails(nftId);
-    const { userHasPerches, changeNftId } = useContext(SandContext);
+    const { userHasSands, changeNftId, farmPower } = useContext(SandContext);
 
     useEffect(() => {
         changeNftId(nftId);
     }, [changeNftId, nftId]);
     const { data: perchPrice } = useSandPrice();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
-
     const { handleSend, handleBuyAndSend } = useFarmingHandlers();
 
     return (
@@ -42,9 +38,9 @@ const TabFarming: FC = () => {
             <Header
                 title={
                     <Trans
-                        i18nKey="duckpage.farming_tab.title"
+                        i18nKey="turtlepage.farming_tab.title"
                         components={{ span: <Text className={st.transparentBlack} /> }}
-                        values={{ value: eggProduction }}
+                        values={{ value: farmPower }}
                     />
                 }
                 titleClassName={st.title}
@@ -52,37 +48,33 @@ const TabFarming: FC = () => {
 
             <ContentBlock>
                 <Title as="h3" size="h3" className={st.title}>
-                    {t('duckpage.farming_tab.rules.title')}
+                    {t('turtlepage.farming_tab.rules.title')}
                 </Title>
 
                 <BulletList items={GUIDE_TEXT} className={st.list} />
-
-                <ExternalLink href={t('duckpage.farming_tab.rules.guide_link')}>
-                    {t('duckpage.full_guide_link')}
-                </ExternalLink>
             </ContentBlock>
 
             {isOwnedByCurrentAddress && (
                 <LockedIfBusy>
-                    <PerchBlock />
+                    <SandBlock />
 
                     {perchPrice != null && (
                         <Button
                             fluid
                             size="big"
                             className={st.btn}
-                            onClick={userHasPerches ? handleSend : handleBuyAndSend}
+                            onClick={userHasSands ? handleSend : handleBuyAndSend}
                         >
-                            {userHasPerches || perchPrice === 0
+                            {userHasSands || perchPrice === 0
                                 ? t('duckpage.farming_tab.button_free_text')
-                                : t('duckpage.farming_tab.button_text', { value: toEggs(perchPrice).toFixed(1) })}
+                                : t('duckpage.farming_tab.button_text', { value: toEggs(perchPrice).toFixed() })}
                         </Button>
                     )}
 
                     <Text transparent as="p" align="center" size="small" className={st.warningText}>
-                        {!userHasPerches && t('duckpage.farming_tab.automatically_purchase')}
+                        {!userHasSands && t('turtlepage.farming_tab.automatically_purchase')}
 
-                        <Text block>{t('duckpage.farming_tab.transaction_fee', { value: TRANSACTION_FEE })}</Text>
+                        <Text block>{t('turtlepage.farming_tab.transaction_fee', { value: TRANSACTION_FEE })}</Text>
                     </Text>
                 </LockedIfBusy>
             )}
