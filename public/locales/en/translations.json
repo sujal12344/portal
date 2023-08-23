@@ -985,6 +985,8 @@
         }
     },
     "turtlepage":{
+        "farming":{"removed_from_farming": "You have removed the turtle from farming.",
+        "successfully_claimed_spice":"You have successfully claimed Spice!"},
         "main_tab":{
             "actions":{"farming":"Farming Spice"}},
         "farming_tab":{

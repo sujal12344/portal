@@ -96,14 +96,16 @@ const PerchProvider = (props: PerchProviderProps) => {
     );
     useEffect(() => {
         if (perches && Object.keys(perches).length > 0) {
-            const checkHighPerch = Object.keys(perches).reduce(
-                (acc, key) => (perches[key] > perches[acc] ? key : acc),
-                Object.keys(perches)[0],
-            );
+            const checkHighPerch = Object.keys(perches).reduce((acc, key) => {
+                if (key === perchColorLetter) {
+                    return perchColorLetter;
+                }
+                return acc;
+            });
             setNumPerch(perches[checkHighPerch]);
             changeUserHasPerches(numPerch);
         }
-    }, [changeUserHasPerches, numPerch, perches]);
+    }, [changeUserHasPerches, numPerch, perchColorLetter, perches]);
     const contextValue = useMemo(
         () => ({
             nftId,

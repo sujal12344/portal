@@ -51,7 +51,7 @@ const useOnFarmingHandlers = (): (() => Promise<void>) => {
             await invokeUnstake();
             imageCacheReset();
 
-            showSuccessMessage(t, 'duckpage.farming.removed_from_farming');
+            showSuccessMessage(t, 'turtlepage.farming.removed_from_farming');
             openCharityModal();
         } catch (err) {
             showError(err, t);

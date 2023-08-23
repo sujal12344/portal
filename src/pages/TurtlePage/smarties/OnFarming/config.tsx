@@ -14,7 +14,7 @@ export const getStatistics = ({ data, t }: { data: ITurtlesDetails; t: TFunction
     return [
         {
             title: t('duckpage.main_tab.on_farming.statistics.farming_power'),
-            value: `${farmingPower} SPICE/mo`,
+            value: `${farmingPower}`,
         },
     ];
 };
@@ -28,7 +28,7 @@ export const getSuccessClaimMessage = ({ transaction, t }: IGetSuccessClaimMessa
     title: `Hooray!`,
     content: (
         <div>
-            {t('duckpage.farming.successfully_claimed_egg')}
+            {t('turtlepage.farming.successfully_claimed_spice')}
             <br />
             <a href={getWavesExplorerLink(transaction.id)} target="_blank" rel="noreferrer">
                 {t('portfolio.transaction_link')}
