@@ -215,7 +215,8 @@
             "+reborn": "Reborn",
             "in_games": "In Games",
             "can_breed": "Can breed",
-            "turtles": "Turtles"
+            "turtles": "Turtles",
+            "turtle_on_sale":"On sale"
         },
         "no_empty_perches": "There are no empty perches...",
         "no_free_mantles": "There are no free mantles...",
@@ -1020,7 +1021,11 @@
                         "optional_comment": "Optional comment",
                         "btn_text": "Start auction"
                     }
-            }},
+            },
+        "locked": {
+            "text": "Turtle is locked in another smart contract. To continue, unlock it first!",
+            "link": "Back to the main tab"
+        }},
     "rebirth": {
         "progress": "Rebirth in progress",
         "gates": "Rebirth gates for a duck",

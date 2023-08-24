@@ -27,7 +27,7 @@ const LockedIfBusy: FC<IProps> = ({ className, children }) => {
     if (isLocked) {
         return (
             <div className={cn(st.lockedMessage, className)}>
-                <p className={st.text}>{t('duckpage.locked.text')}</p>
+                <p className={st.text}>{isDuck ? t('duckpage.locked.text') : t('turtlepage.locked.text')}</p>
 
                 <Link
                     to={
@@ -37,7 +37,7 @@ const LockedIfBusy: FC<IProps> = ({ className, children }) => {
                     }
                     className={st.link}
                 >
-                    {t('duckpage.locked.link')}
+                    {isDuck ? t('duckpage.locked.link') : t('turtlepage.locked.link')}
                 </Link>
             </div>
         );

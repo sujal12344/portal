@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
-import duckIcon from '$/assets/svg/duck.svg';
+import turtleIcon from '$/assets/svg/eggturtle.svg';
 // import ROUTES from '$/constants/routes';
 import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
@@ -68,7 +68,7 @@ const HatchTurtlePage: FC = () => {
                         color="pink"
                         type="icon-rounded"
                         onClick={buyTurtle}
-                        startIcon={<img src={duckIcon} alt="" className={st.icon} />}
+                        startIcon={<img src={turtleIcon} alt="" className={st.icon} />}
                     >
                         {t('hatch_turtle.buttons.buy')}
                     </Button>

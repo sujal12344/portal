@@ -154,6 +154,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.TurtlesOnFarming]: 0,
             [Tabs.TurtlesCanBreed]: 0,
             [Tabs.TurtlesNotOnFarming]: 0,
+            [Tabs.TurtlesOnSale]: 0,
         },
         currentPage: {
             [Tabs.AllDucks]: 1,
@@ -171,6 +172,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.TurtlesOnFarming]: 1,
             [Tabs.TurtlesCanBreed]: 1,
             [Tabs.TurtlesNotOnFarming]: 1,
+            [Tabs.TurtlesOnSale]: 1,
         },
         items: {
             [Tabs.AllDucks]: [],
@@ -191,6 +193,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.TurtlesOnFarming]: [],
             [Tabs.TurtlesCanBreed]: [],
             [Tabs.TurtlesNotOnFarming]: [],
+            [Tabs.TurtlesOnSale]: [],
         },
 
         activeTab: Tabs.AllDucks,
@@ -511,10 +514,10 @@ class Portfolio extends React.Component<IProps, IState> {
         const turtlesOnFarming = turtles.filter((turtle) => turtle.onFarming);
         const turtlesNotOnFarming = turtles.filter((turtle) => !turtle.onFarming);
         const ducksOnSale = readyDucks.filter((duck) => duck.onSale);
+        const turtlesOnSale = turtles.filter((turtle) => turtle.onSale);
         const ducksInWars = readyDucks.filter((duck) => duck.inWars);
         const fertileDucks = readyDucks.filter((duck) => duck.canBreed);
         const fertileTurtles = turtles.filter((turtle) => turtle.canBreed);
-
         const ducksInGames = readyDucks.filter(
             (duck) => duck.world === Worlds.Metarace || duck.world === Worlds.Duckcraft || duck.world === Worlds.Hunt,
         );
@@ -583,6 +586,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     [Tabs.CanBreed]: fertileDucks,
                     [Tabs.Turtles]: turtles,
                     [Tabs.TurtlesCanBreed]: fertileTurtles,
+                    [Tabs.TurtlesOnSale]: turtlesOnSale,
                 },
                 pagesNumber: {
                     ...pagesNumber,
@@ -596,6 +600,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     [Tabs.CanBreed]: Math.ceil(fertileDucks.length / ITEMS_PER_PAGE),
                     [Tabs.Turtles]: Math.ceil(turtles.length / ITEMS_PER_PAGE),
                     [Tabs.TurtlesCanBreed]: Math.ceil(fertileTurtles.length / ITEMS_PER_PAGE),
+                    [Tabs.TurtlesOnSale]: Math.ceil(turtlesOnSale.length / ITEMS_PER_PAGE),
                 },
                 stats: {
                     ...stats,
@@ -1427,7 +1432,10 @@ class Portfolio extends React.Component<IProps, IState> {
                                             }
                                         />
                                     ))}
-
+                                {activeTab === Tabs.TurtlesOnSale &&
+                                    itemsOnPage.map((turtle: ITurtlesDetails) => (
+                                        <Turtle key={turtle.assetId} params={turtle} />
+                                    ))}
                                 {(activeTab === Tabs.Turtles ||
                                     activeTab === Tabs.TurtlesCanBreed ||
                                     activeTab === Tabs.TurtlesNotOnFarming) &&

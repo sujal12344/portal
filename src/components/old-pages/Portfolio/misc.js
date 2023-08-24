@@ -17,6 +17,7 @@ export const Tabs = {
     TurtlesOnFarming: 15,
     TurtlesCanBreed: 16,
     TurtlesNotOnFarming: 17,
+    TurtlesOnSale: 18,
 };
 
 export const TabNames = {
@@ -36,6 +37,7 @@ export const TabNames = {
     'turtles-on-farming': Tabs.TurtlesOnFarming,
     'turtles-can-breed': Tabs.TurtlesCanBreed,
     'turtles-not-on-farming': Tabs.TurtlesNotOnFarming,
+    'tutles-on-sale': Tabs.TurtlesOnSale,
 };
 
 export const findTabNameByIndex = {
@@ -55,6 +57,7 @@ export const findTabNameByIndex = {
     [Tabs.TurtlesOnFarming]: 'turtles-on-farming',
     [Tabs.TurtlesNotOnFarming]: 'turtles-not-on-farming',
     [Tabs.TurtlesCanBreed]: 'turtles-can-breed',
+    [Tabs.TurtlesOnSale]: 'turtles-on-sale',
 };
 
 export const PerchColor = {

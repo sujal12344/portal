@@ -5,6 +5,7 @@ import ROUTES from '$/constants/routes';
 import useWindowSize from '$/hooks/useWindowSize';
 import useAuth from '$/hooks/useAuth';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
+import iconTurtleIncubator from '$/assets/svg/eggturtle.svg';
 
 import SidebarNavItem from './SidebarNavItem';
 import MetaVerseBtn from '../MetaVerseBtn';
@@ -19,7 +20,6 @@ import icoBreeding from './img/breeding.svg';
 import icoCollectiveFarms from './img/collective-farms.svg';
 import icoGuide from './img/guide.svg';
 import icoBuyEgg from './img/buy-egg.svg';
-import iconTurtleIncubator from './img/eggturtle.svg';
 import st from './SidebarNav.module.scss';
 
 interface IProps {
