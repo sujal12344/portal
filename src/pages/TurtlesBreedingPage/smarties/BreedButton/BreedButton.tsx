@@ -5,7 +5,7 @@ import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { turtlesForBreedingQueryKey } from '$/hooks/turtle/useTurtlesForBreeding';
-import useBreedingPrice from '$/hooks/prices/useBreedingPrice';
+// import useBreedingPrice from '$/hooks/prices/useBreedingPrice';
 import { couponsQueryKey } from '$/hooks/balances/useCoupons';
 import { userEGGBalanceQueryKey } from '$/hooks/balances';
 import Button from '$/components/common/Button';
@@ -14,6 +14,7 @@ import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useTurtleIncubationPrice from '$/hooks/prices/useTurtleIncubationPrice';
 
 import { useSelectedTurtles } from '../../hooks';
 
@@ -21,18 +22,19 @@ const BreedButton = (): JSX.Element => {
     const { t } = useTranslation();
     const [isLoading, setIsLoading] = useState(false);
     const { authType, userAddress } = useAuth();
-    const breedingPrice = useBreedingPrice();
+    // const breedingPrice = useBreedingPrice();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const invalidateQueryCache = useInvalidateQueryCache(
         turtlesForBreedingQueryKey(userAddress),
         userEGGBalanceQueryKey(userAddress),
         couponsQueryKey(userAddress),
     );
+    const turtleIncubationPrice = useTurtleIncubationPrice();
     const [firstTurtle, secondTurtle] = useSelectedTurtles();
     const disabled = isLoading || !firstTurtle || !secondTurtle;
 
     const breed = useEffectiveCallback(async () => {
-        if (!firstTurtle?.assetId || !secondTurtle?.assetId || breedingPrice == null) {
+        if (!firstTurtle?.assetId || !secondTurtle?.assetId || turtleIncubationPrice == null) {
             return;
         }
 
@@ -43,7 +45,7 @@ const BreedButton = (): JSX.Element => {
                 authType,
                 firstTurtle.assetId,
                 secondTurtle.assetId,
-                breedingPrice,
+                turtleIncubationPrice,
                 extraFee,
             );
 

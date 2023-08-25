@@ -34,6 +34,7 @@ abstract class CommonOracleService extends AbstractDataFetcher<AllData> {
         trustedContracts: 'static_trustedContracts',
         wearablesAddress: 'static_wearablesAddress',
         ducklingPrice: 'static_ducklingPrice',
+        turtleIncubationFee: 'static_turtleIncubationFee',
         extraFee: 'static_extraFee',
     } as const);
 }
