@@ -40,6 +40,7 @@ const BreedButton = (): JSX.Element => {
 
         try {
             setIsLoading(true);
+            console.log(turtleIncubationPrice);
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.breedTurtles,
                 authType,
