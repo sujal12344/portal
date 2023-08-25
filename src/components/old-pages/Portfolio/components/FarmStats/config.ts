@@ -5,6 +5,7 @@ import eggWithInfoIcon from '$/assets/svg/egg-with-info.svg';
 import capitalizationIcon from '$/assets/svg/farm-capitalization.svg';
 import { Tabs } from '$/components/old-pages/Portfolio/misc';
 import { separateThousands } from '$/utils/formatNumber';
+import DECIMALS from '$shared/domain/decimals';
 
 const getDuckPrice = ({ loaded, ducksPrice, items }) => {
     if (ducksPrice !== '...') {
@@ -95,7 +96,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
             ? {
                   isVisible: true,
                   icon: spiceIcon,
-                  value: separateThousands(Number(availableToClaim)),
+                  value: separateThousands(Number((availableToClaim / DECIMALS.SPICE).toFixed(2))),
                   tooltipText: 'portfolio.tooltips.spice_to_claim',
                   title: 'portfolio.spice_to_claim',
               }
