@@ -216,7 +216,7 @@
             "in_games": "In Games",
             "can_breed": "Can breed",
             "turtles": "Turtles",
-            "turtle_on_sale":"On sale"
+            "turtle_on_sale": "On sale"
         },
         "no_empty_perches": "There are no empty perches...",
         "no_free_mantles": "There are no free mantles...",
@@ -385,10 +385,10 @@
         }
     },
     "turtle": {
-        "loading_information":"Wait a bit, loading information...",
-        "possible_turtles":"Possible Turtles",
+        "loading_information": "Wait a bit, loading information...",
+        "possible_turtles": "Possible Turtles",
         "genotype": "Genotype",
-        "farm_power":"Farm Power"
+        "farm_power": "Farm Power"
     },
     "baby_duck": {
         "right_now": "Right now",
@@ -985,47 +985,53 @@
             "link": "Back to the main tab"
         }
     },
-    "turtlepage":{
-        "farming":{"removed_from_farming": "You have removed the turtle from farming.",
-        "successfully_claimed_spice":"You have successfully claimed Spice!"},
-        "main_tab":{
-            "actions":{"farming":"Farming Spice"}},
-        "farming_tab":{
-            "title":"Send to farming: <span>{{value}} Farming Power</span>",
-            "automatically_purchase":"Beach will be purchased automatically.",
-            "transaction_fee":"Transaction fee {{value}} EGG.",
-            "beach":{
-                "with_beach_title":"You have an available beach.",
-                "without_beach_title":"You have no beach.",
-                "without_beach_text":"Cost of the beach is 2 EGG. The beach cannot be sold, but can be used on another turtle."},
-            "rules":{
+    "turtlepage": {
+        "farming": {
+            "removed_from_farming": "You have removed the turtle from farming.",
+            "successfully_claimed_spice": "You have successfully claimed Spice!"
+        },
+        "main_tab": {
+            "actions": { "farming": "Farming Spice" }
+        },
+        "farming_tab": {
+            "title": "Send to farming: <span>{{value}} Farming Power</span>",
+            "automatically_purchase": "Beach will be purchased automatically.",
+            "transaction_fee": "Transaction fee {{value}} EGG.",
+            "beach": {
+                "with_beach_title": "You have an available beach.",
+                "without_beach_title": "You have no beach.",
+                "without_beach_text": "Cost of the beach is 2 EGG. The beach cannot be sold, but can be used on another turtle."
+            },
+            "rules": {
                 "title": "Rules",
                 "guide_link": "https://help.wavesducks.com/en/articles/5824780-farming-how-to-produce-eggs",
                 "text_1": "To generate rewards, <span>you need a beach of the same color as the background of the turtle that costs 2 EGG</span>. The beach cannot be sold, but can be used with another turltle.",
                 "text_2": "<span>Turtle Farm Power is fixed</span>, depending on amount of unique genes.",
                 "text_3": "<span>50%</span> from all spent <span>SPICE</span> is used as staking reward for turtles.",
                 "text_4": "The <span>share of the turtle</span> depends on it's farming power.",
-                "text_5": "You can claim <span>SPICE</span> at any time."}
-                },
+                "text_5": "You can claim <span>SPICE</span> at any time."
+            }
+        },
         "trade_tab": {
-                "title": "Trade",
-                "marketplace": {
-                        "tab_label": "Marketplace",
-                        "instruction": {
-                            "text_1": "Initial price:  a minimum amount to make a bid",
-                            "text_2": "Buyout price: user who pays this price can get this turtle instantly without your approvement",
-                            "text_3": "{{ feeAmount }}% of a deal will be taken as a fee by the smart contract according to the EGGnomics."
-                        },
-                        "initial_price": "Initial price",
-                        "buyout_price": "Buyout price",
-                        "optional_comment": "Optional comment",
-                        "btn_text": "Start auction"
-                    }
-            },
+            "title": "Trade",
+            "marketplace": {
+                "tab_label": "Marketplace",
+                "instruction": {
+                    "text_1": "Initial price:  a minimum amount to make a bid",
+                    "text_2": "Buyout price: user who pays this price can get this turtle instantly without your approvement",
+                    "text_3": "{{ feeAmount }}% of a deal will be taken as a fee by the smart contract according to the EGGnomics."
+                },
+                "initial_price": "Initial price",
+                "buyout_price": "Buyout price",
+                "optional_comment": "Optional comment",
+                "btn_text": "Start auction"
+            }
+        },
         "locked": {
             "text": "Turtle is locked in another smart contract. To continue, unlock it first!",
             "link": "Back to the main tab"
-        }},
+        }
+    },
     "rebirth": {
         "progress": "Rebirth in progress",
         "gates": "Rebirth gates for a duck",
@@ -1153,6 +1159,7 @@
         "breeding": "Breeding",
         "can_breed": "Can breed",
         "sterile": "Sterile",
+        "color": "Color",
         "duck_item": {
             "sell_for": "Sell for",
             "initial_price": "Initial price",
@@ -1196,7 +1203,11 @@
             "o_sensei": "L (Ō Sensei)",
             "puking_cat": "M (Cough Duck)",
             "vibing": "N (Vibing Duck)",
-            "brokie": "O (Brokie Duck)"
+            "brokie": "O (Brokie Duck)",
+            "earth": "Earthshield Protector",
+            "aqua": "Aquaflow Sentinel",
+            "flame": "Flameheart Guardian",
+            "wind": "Windwhisper Warden"
         },
         "has_achievements": {
             "title": "Has Achievements",

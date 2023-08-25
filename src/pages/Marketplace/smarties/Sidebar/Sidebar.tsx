@@ -31,6 +31,7 @@ import {
     COLORS_ITEMS,
     GENERATIONS_ITEMS,
     GENES_ITEMS,
+    TURTLE_GENES_ITEMS,
 } from './config';
 import st from './Sidebar.module.scss';
 
@@ -101,7 +102,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
                     <>
                         {currentParam !== EItemTypes.STORE && <Budget className={st.section} />}
 
-                        {isDevEnv() && (
+                        {isDevEnv() && currentParam !== EItemTypes.TURTLES && (
                             <Route path={ROUTES.MARKETPLACE_OFFERS}>
                                 <Strategies className={st.section} />
                             </Route>
@@ -131,12 +132,12 @@ const Sidebar: FC<IProps> = ({ className }) => {
 
                 {!isItems && (
                     <AdvancedFilters className={st.section}>
-                        <Rarity className={st.section} />
+                        {currentParam !== EItemTypes.TURTLES && <Rarity className={st.section} />}
 
                         <CheckboxesSection
                             className={st.section}
                             paramName="colors"
-                            title={t('marketplace.has_genes.title')}
+                            title={t('marketplace.color')}
                             items={COLORS_ITEMS}
                         />
 
@@ -158,15 +159,17 @@ const Sidebar: FC<IProps> = ({ className }) => {
                             className={st.section}
                             paramName="selectedGenes"
                             title={t('marketplace.has_genes.title')}
-                            items={GENES_ITEMS}
+                            items={currentParam !== EItemTypes.TURTLES ? GENES_ITEMS : TURTLE_GENES_ITEMS}
                         />
 
-                        <CheckboxesSection
-                            className={st.section}
-                            paramName="hasAchievements"
-                            title={t('marketplace.has_achievements.title')}
-                            items={ACHIEVEMENTS_ITEMS}
-                        />
+                        {currentParam !== EItemTypes.TURTLES && (
+                            <CheckboxesSection
+                                className={st.section}
+                                paramName="hasAchievements"
+                                title={t('marketplace.has_achievements.title')}
+                                items={ACHIEVEMENTS_ITEMS}
+                            />
+                        )}
                     </AdvancedFilters>
                 )}
             </div>

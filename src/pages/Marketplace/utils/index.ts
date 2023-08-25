@@ -1,12 +1,12 @@
 import ducksService from '$/services/api/ducks';
+import turtlesService from '$/services/api/turtles';
 
 import { EDealTypes, EMarketplaceSorting, IWithDuckParams, WithUsdAuctionData } from '../types';
 
 const { INITIAL_PRICE, BUYOUT_PRICE } = EMarketplaceSorting;
 
-export const getOrderBy = (dealType: EDealTypes): EMarketplaceSorting => {
-    return dealType === EDealTypes.INSTANT ? BUYOUT_PRICE : INITIAL_PRICE;
-};
+export const getOrderBy = (dealType: EDealTypes): EMarketplaceSorting =>
+    dealType === EDealTypes.INSTANT ? BUYOUT_PRICE : INITIAL_PRICE;
 
 interface WithAuctionData {
     auction: {
@@ -45,12 +45,21 @@ export const enrichOfferData = <T extends { name: string } & WithAuctionData>(
     eggPrice: number | undefined,
     offer: T,
 ): T & WithUsdAuctionData & IWithDuckParams => {
-    const enrichedOffer = ducksService.isDuck(offer)
-        ? {
-              ...offer,
-              parameters: ducksService.getDuckParametersFromGenotype(offer.name),
-          }
-        : offer;
+    let enrichedOffer = offer;
+
+    if (ducksService.isDuck(offer)) {
+        enrichedOffer = {
+            ...offer,
+            parameters: ducksService.getDuckParametersFromGenotype(offer.name),
+        };
+    }
+
+    if (turtlesService.isTurtle(offer)) {
+        enrichedOffer = {
+            ...offer,
+            parameters: turtlesService.getTurtleParametersFromGenotype(offer.name),
+        };
+    }
 
     return enrichAssetData(wavesPrice, eggPrice, enrichedOffer);
 };

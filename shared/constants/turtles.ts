@@ -9,6 +9,21 @@ export const Turtles = {
     D: ['win', 'dwh', 'isp', 'er', ' ', 'war', 'de', 'n'],
 };
 
+export const genesisTurtles = {
+    A: {
+        languageTag: 'marketplace.has_genes.earth',
+    },
+    B: {
+        languageTag: 'marketplace.has_genes.aqua',
+    },
+    C: {
+        languageTag: 'marketplace.has_genes.flame',
+    },
+    D: {
+        languageTag: 'marketplace.has_genes.wind',
+    },
+};
+
 export const TURTLE_CURRENT_GENESIS = ['AAAAAAAA', 'BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD'];
 
 export const TurtleColorNames = {

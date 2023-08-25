@@ -1,4 +1,4 @@
-import { DUCK_GENERATION_NAMES, genesisDucks } from '$shared/constants';
+import { DUCK_GENERATION_NAMES, genesisDucks, genesisTurtles } from '$shared/constants';
 import { ARTEFACT_TYPE } from '$shared/enums';
 
 export const COLORS_ITEMS = [
@@ -40,6 +40,10 @@ export const BREEDING_ITEMS = [
 ];
 
 export const GENES_ITEMS = Object.entries(genesisDucks).map(([name, { languageTag: title }]) => ({ name, title }));
+export const TURTLE_GENES_ITEMS = Object.entries(genesisTurtles).map(([name, { languageTag: title }]) => ({
+    name,
+    title,
+}));
 
 export const ACHIEVEMENTS_ITEMS = [
     {
