@@ -45,8 +45,8 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
     const { color = '', duckDetails, duckDetails: { name: title = '' } = {}, genoType } = parameters || {};
 
     const contextValue = useMemo(() => ({ resetImageCache: () => setCacheTs(Date.now()) }), [setCacheTs]);
-
-    if (!isAssetId(nftId)) {
+    console.log(data, duckDetails, genoType);
+    if (!isAssetId(nftId) || duckDetails?.name.includes('TRLT')) {
         return (
             <Title size="h2" className={st.title}>
                 {nftId} is not a duck id
@@ -61,7 +61,13 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
     if (!data || !parameters) {
         return null;
     }
-
+    if (data?.name.includes('TRTL')) {
+        return (
+            <Title size="h2" className={st.title}>
+                {nftId} is not a duck id
+            </Title>
+        );
+    }
     return (
         <ImageCacheContext.Provider value={contextValue}>
             <PerchProvider>
