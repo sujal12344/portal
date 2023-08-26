@@ -132,7 +132,7 @@
         "OPENSEA_GATEWAY_DAPP_ADDRESS": "3PPfDHC6hNqDMxRArJvJRkYfC8y6S3rSnYb",
         "HUNT_MULTIPLIERS_DAPP_ADDRESS": "3PKT5NZDqGVLuetk8J94Mqz5w9oCr8m3Z1h",
         "NODE_URL": "http://node-service.wavesducks.com",
-        "GRPC_URL": "wavesducks-htz-fsn1-1.wvservices.com:6888",
+        "GRPC_URL": "grpc-wavesducks.wavesnodes.com:6881",
         "MONGO_USER": "wavesducks",
         "MONGO_PASS": "r8dNWH3JapMej39h",
         "MONGO_HOST": "mongo",

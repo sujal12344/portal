@@ -72,7 +72,7 @@
     "production": {
         "NODE_URL": "https://cluster.node.turtlenetwork.eu",
         "RESERVE_NODE_URL": "http://node2.duxplorer.com:6869",
-        "GRPC_URL": "wavesducks-htz-fsn1-1.wvservices.com:6888",
+        "GRPC_URL": "grpc-wavesducks.wavesnodes.com:6881",
         "BACKEND_URL": "http://web:8000",
         "UWS_PORT": 9001,
         "SENTRY_KEY": "https://c40ee9967fdc45df9f3dceb3bb342cad@o4504219450408960.ingest.sentry.io/4504271526035456",
