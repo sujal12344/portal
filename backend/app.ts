@@ -2,7 +2,7 @@ import express from 'express';
 import * as path from 'path';
 import cors from 'cors';
 
-import { Ducks } from '$shared/constants';
+import { Ducks, Turtles } from '$shared/constants';
 
 import connectGameMongoose from './models/game-mongo';
 import banRequests from './middlewares/ban-requests';
@@ -54,6 +54,8 @@ const startApp = async (): Promise<void> => {
     app.use('/api/v0', ScanServiceRoutes);
     app.use('/api/blockchain', BlockchainRoutes);
     app.use('/api/v1/duck-names', (req, res) => res.json(Ducks));
+    app.use('/api/v1/turtle-names', (req, res) => res.json(Turtles));
+
     app.use('/api', openseaRouter);
 
     app.use('/api/v1', appConfigsRouter);
