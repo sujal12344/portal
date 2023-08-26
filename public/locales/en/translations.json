@@ -244,7 +244,7 @@
         "no_turtles_with_same_color": "There are no turtles in your farm with the same color as selected beach.",
         "no_proper_duck": "You have no proper duck for the item.",
         "tooltips": {
-            "spice_farming_power": "The number of SPICE that can be farmed by your turtles on beach (per month).",
+            "spice_farming_power": "The total farming power from all your turtles on a beach combined.",
             "farming_power": "The number of EGG that can be farmed by your ducks on perches (per month). Total possible EGG to farm per month: {{perMonthProduction}}",
             "spice_to_claim": "Total number of SPICE that can be claimed now from your turtles",
             "egg_to_claim": "Total number of EGG that can be claimed now from your ducks",
