@@ -21,16 +21,16 @@ class LocalCache {
 
     collectiveFarmByShareAssetId = new Map<assetId, addressId>();
     dAppsToCache = [
+        configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS'),
+        configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS'),
+        configService.getValue('TURTLES_FARMING_DAPP_ADDRESS'),
         configService.getValue('ORACLE_ADDRESS'),
         configService.getValue('INCUBATOR_DAPP_ADDRESS'),
-        configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS'),
         configService.getValue('LOOT_BOXES_DAPP_ADDRESS'),
         configService.getValue('AUCTION_DAPP_ADDRESS'),
         configService.getValue('COUPONS_DAPP_ADDRESS'),
         configService.getValue('BREEDER_DAPP_ADDRESS'),
-        configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS'),
         configService.getValue('FARMING_DAPP_ADDRESS'),
-        configService.getValue('TURTLES_FARMING_DAPP_ADDRESS'),
         configService.getValue('REFERRAL_DAPP_ADDRESS'),
         configService.getValue('REBIRTH_DAPP_ADDRESS'),
         configService.getValue('BABY_DUCKS_DAPP_ADDRESS'),
@@ -70,6 +70,7 @@ class LocalCache {
     stakingDApps = [
         configService.getValue('AUCTION_DAPP_ADDRESS'),
         configService.getValue('FARMING_DAPP_ADDRESS'),
+        configService.getValue('TURTLES_FARMING_DAPP_ADDRESS'),
         configService.getValue('GAME_DAPP_ADDRESS'),
         configService.getValue('METARACE_DAPP_ADDRESS'),
         configService.getValue('NEW_HUNT_DAPP_ADDRESS'),
@@ -80,7 +81,6 @@ class LocalCache {
         configService.getValue('SDUCK_DAPP_ADDRESS'),
         configService.getValue('OPENSEA_GATEWAY_DAPP_ADDRESS'),
         configService.getValue('RENT_DAPP_ADDRESS'),
-        configService.getValue('TURTLES_FARMING_DAPP_ADDRESS'),
     ];
 
     async setup({ currentNftHeight }: { currentNftHeight: number }): Promise<void> {
