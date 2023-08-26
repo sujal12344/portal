@@ -550,7 +550,7 @@ abstract class CommonPricesBalanceService {
             this.getPerchDiscount(userAddress),
             this.couponsService.fetchAvailableCoupons(userAddress),
         ]);
-        const discountedPrice = roundUp(subtractPercent(this.BEACH_PRICE, discount));
+        const discountedPrice = roundUp(subtractPercent(this.BEACH_PRICE, 0));
 
         return this.couponsService.calculateDiscountedPrice(discountedPrice, int(0));
     };
