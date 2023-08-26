@@ -1,3 +1,5 @@
+import DECIMALS from '$shared/domain/decimals';
+
 import eggIcon from '$/assets/svg/egg.svg';
 import spiceIcon from '$/assets/svg/spice.svg';
 import duckIcon from '$/assets/svg/duck.svg';
@@ -5,7 +7,6 @@ import eggWithInfoIcon from '$/assets/svg/egg-with-info.svg';
 import capitalizationIcon from '$/assets/svg/farm-capitalization.svg';
 import { Tabs } from '$/components/old-pages/Portfolio/misc';
 import { separateThousands } from '$/utils/formatNumber';
-import DECIMALS from '$shared/domain/decimals';
 
 const getDuckPrice = ({ loaded, ducksPrice, items }) => {
     if (ducksPrice !== '...') {

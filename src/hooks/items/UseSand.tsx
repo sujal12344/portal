@@ -116,14 +116,16 @@ const SandProvider = (props: PerchProviderProps) => {
     );
     useEffect(() => {
         if (perches && Object.keys(perches).length > 0) {
-            const checkHighPerch = Object.keys(perches).reduce(
-                (acc, key) => (perches[key] > perches[acc] ? key : acc),
-                Object.keys(perches)[0],
-            );
+            const checkHighPerch = Object.keys(perches).reduce((acc, key) => {
+                if (key === sandColorLetter) {
+                    return sandColorLetter;
+                }
+                return acc;
+            });
             setNumSand(perches[checkHighPerch]);
             changeUserHasSands(numSand);
         }
-    }, [changeUserHasSands, numSand, perches]);
+    }, [changeUserHasSands, numSand, perches, sandColorLetter]);
     const contextValue = useMemo(
         () => ({
             nftId,
