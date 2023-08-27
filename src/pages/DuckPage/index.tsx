@@ -1,5 +1,5 @@
 import React, { FC, useMemo, useState } from 'react';
-import { Redirect, Route, Switch } from 'react-router-dom';
+import { generatePath, Redirect, Route, Switch } from 'react-router-dom';
 import cn from 'classnames';
 
 import { DUCK_COLORS } from '$shared/constants';
@@ -46,7 +46,7 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
 
     const contextValue = useMemo(() => ({ resetImageCache: () => setCacheTs(Date.now()) }), [setCacheTs]);
     console.log(data, duckDetails, genoType);
-    if (!isAssetId(nftId) || duckDetails?.name.includes('TRLT')) {
+    if (!isAssetId(nftId)) {
         return (
             <Title size="h2" className={st.title}>
                 {nftId} is not a duck id
@@ -63,9 +63,11 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
     }
     if (data?.name.includes('TRTL')) {
         return (
-            <Title size="h2" className={st.title}>
-                {nftId} is not a duck id
-            </Title>
+            <Redirect
+                to={generatePath(ROUTES.TURTLE_MAIN_TAB, {
+                    nftId,
+                })}
+            />
         );
     }
     return (

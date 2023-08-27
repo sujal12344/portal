@@ -1,5 +1,5 @@
 import React, { FC, useMemo, useState } from 'react';
-import { Redirect, Route, Switch } from 'react-router-dom';
+import { generatePath, Redirect, Route, Switch } from 'react-router-dom';
 import cn from 'classnames';
 
 import { TURTLE_COLORS } from '$shared/constants';
@@ -50,6 +50,15 @@ const TurtlePage: FC<Props> = ({ withoutHeader }) => {
 
     if (!data || !parameters) {
         return null;
+    }
+    if (data?.name.includes('DUCK')) {
+        return (
+            <Redirect
+                to={generatePath(ROUTES.DUCK_MAIN_TAB, {
+                    nftId,
+                })}
+            />
+        );
     }
 
     return (
