@@ -47,25 +47,11 @@
         "invest": "Invest",
         "buy_with_crypto": "Buy with crypto",
         "buy_with_card": "Buy with bank card"
-    },
-    "duckcraft": {
-        "steps": {
-            "one": "1. Join Waves Ducks Minecraft server and get assigned one of the available ducks",
-            "tow": "2. Earn XP in any Mincraft way during 2-hour rounds",
-            "three": "3. Convert your Minecraft XP into Duck Food",
-            "four": "4. Receive EGG at the end of a round depending on collected Duck Food"
-        },
-        "server_address": "Server Address",
-        "full_guide": "Full Guide",
-        "rule": "NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG."
-    },
+    },  
     "metaverse": {
         "cards": {
             "wars": {
                 "description": "Tactical card battles"
-            },
-            "minecraft": {
-                "description": "Explore the Minecraft landscapes"
             },
             "metarace": {
                 "description": "Crazy crypto 3D races"

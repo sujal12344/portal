@@ -27,7 +27,6 @@ import TabMetarace from './smarties/TabMetarace';
 import TabTrade from './smarties/TabTrade';
 import TabRebirth from './smarties/TabRebirth';
 import TabMakeABid from './smarties/TabMakeABid';
-import TabDuckCraft from './smarties/TabDuckCraft';
 import TabHunt from './smarties/TabHunt';
 import { getTagsParams } from './config';
 import st from './DuckPage.module.scss';
@@ -130,8 +129,6 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
                             <Route path={ROUTES.DUCK_REBIRTH_TAB} component={TabRebirth} />
                             <Route path={ROUTES.DUCK_METARACE_TAB} component={TabMetarace} />
                             <Route path={ROUTES.DUCK_MAKE_A_BID_TAB} component={TabMakeABid} />
-                            <Route path={ROUTES.DUCK_DUCKCRAFT_TAB} component={TabDuckCraft} />
-                            <Route path={ROUTES.DUCK_DUCKCRAFT_TAB} component={TabDuckCraft} />
                             <Route path={ROUTES.DUCK_RENT_TAB} component={TabDuckRent} />
                             <Redirect from={ROUTES.DUCK_NO_TAB} to={ROUTES.DUCK_MAIN_TAB} />
                         </Switch>

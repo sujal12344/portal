@@ -498,6 +498,5 @@ export const WORLD = {
     [Worlds.Wars]: 'JEDI',
     [Worlds.Hunt]: 'GLASSES',
     [Worlds.Metarace]: 'SUIT',
-    [Worlds.Duckcraft]: 'ARMOR',
     [Worlds.None]: '',
 } as const;

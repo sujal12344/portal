@@ -23,7 +23,6 @@ import icoTrade from './img/trade.svg';
 import icoRent from './img/rent.svg';
 import icoRebirth from './img/rebirth.svg';
 import icoSend from './img/send.svg';
-import icoDuckCraft from './img/duckcraft.svg';
 import st from './TabMain.module.scss';
 
 interface IGetActions {
@@ -111,14 +110,6 @@ export const getActions = ({
                     components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
                 />
             ),
-        },
-        {
-            id: 'duckCraft',
-            hidden: true,
-            href: getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.DUCKCRAFT }),
-            icon: icoDuckCraft,
-            mod: st.btnDuckCraft,
-            title: t('duckpage.main_tab.actions.duckcraft'),
         },
         {
             id: 'trade',

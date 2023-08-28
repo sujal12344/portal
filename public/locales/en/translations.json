@@ -99,17 +99,7 @@
         "time_and_date": "Time and date",
         "token": "Token"
     },
-    "duckcraft": {
-        "steps": {
-            "one": "1. Join Waves Ducks Minecraft server and get assigned one of the available ducks",
-            "tow": "2. Earn XP in any Mincraft way during 2-hour rounds",
-            "three": "3. Convert your Minecraft XP into Duck Food",
-            "four": "4. Receive EGG at the end of a round depending on collected Duck Food"
-        },
-        "server_address": "Server Address",
-        "full_guide": "Full Guide",
-        "rule": "NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG."
-    },
+    
     "metaverse": {
         "title": "Play&Earn",
         "message": "If you are a game developer and want to integrate with Waves Duck Metaverse, write to us hi@wavesducks.com",
@@ -289,8 +279,7 @@
             "on_sale": "On sale",
             "in_wars": "In Duck Wars",
             "in_metarace": "In Metarace",
-            "in_hunt": "In Duck Hunt",
-            "in_duckcraft": "In Duckcraft",
+            "in_hunt": "In Duck Hunt",          
             "on_farming": "On farming",
             "claim": "Claim {{claim}} EGG",
             "stake": "Use",
@@ -714,7 +703,6 @@
                 "farming": "Farming <span>{{value}} EGG/mo</span>",
                 "duckWars": "Duck Wars <span>Earn $vEGG</span>",
                 "metarace": "Metarace <span>Earn $RACE</span>",
-                "duckcraft": "Duckcraft",
                 "trade": "Trade <span>est {{price}}</span>",
                 "rent": "Send <span>to rental</span>",
                 "rent_subtitle": "Get rewards by renting a duck",
@@ -870,25 +858,6 @@
                 "with_suit_title": "You have an available suit",
                 "without_suit_title": "You have no suit",
                 "without_suit_text": "Cost of the suit is 1 EGG. The suit cannot be sold, but can be used on another duck."
-            }
-        },
-        "duckcraft_tab": {
-            "title": "Send to Duckcraft",
-            "rules": {
-                "title": "Rules",
-                "text_1": "Players use <span>the official Minecraft client</span>, join Waves Ducks server and get assigned one of the available ducks",
-                "text_2": "Earn XP in any Minecraft way during 2-hour rounds. Exchange your XP to Duck Food. For <span>each XP you receive 1 Duck Food plus a bonus of up to 15%</span> depending on the duck’s rarity",
-                "text_3": "At the end of the round, <span>receive reward in EGG depending on the collected Duck Food</span>",
-                "text_4": "The total reward pool <span>depends on how much EGG all the locked ducks produce</span> during the round"
-            },
-            "button_with_pickaxe_text": "Send to Duckcraft",
-            "button_without_pickaxe_text": "Send to Duckcraft for 1 EGG",
-            "automatically_purchase": "Pickaxe will be purchased automatically.",
-            "transaction_fee": "Transaction fee {{value}} EGG.",
-            "suit": {
-                "with_pickaxe_title": "You have an available pickaxe",
-                "without_pickaxe_title": "You have no pickaxe",
-                "without_pickaxe_text": "Cost of the pickaxe is 1 EGG. The pickaxe cannot be sold, but can be used on another duck."
             }
         },
         "rent_tab": {
@@ -1298,9 +1267,6 @@
                 "speed": "Speed",
                 "weight": "Weight",
                 "control": "Control"
-            },
-            "duckcraft": {
-                "value": "+{{value}}% Duck Food"
             },
             "duckhunt": {
                 "per_day": "Per day"
@@ -2688,10 +2654,6 @@
                     "how_to_play_duck_wars": {
                         "title": "How to play Duck Wars",
                         "link": "https://help.wavesducks.com/en/articles/5901658-duck-wars-how-to-fight"
-                    },
-                    "how_to_play_duckcraft": {
-                        "title": "How to play Duckcraft",
-                        "link": "https://wavesducks.notion.site/Duckcraft-How-to-play-b1bc63f1b4334ec39db327ff76c99eca"
                     },
                     "how_to_play_metarace": {
                         "title": "How to play Metarace",

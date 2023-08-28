@@ -38,8 +38,8 @@ const data: TData[] = [
         text: (
             <>
                 Ducks give access to a growing metaverse of different games. Play using your duck in multiple
-                play-to-earn modes, such as <span className={st.yellow}>Duckwars</span>,{' '}
-                <span className={st.yellow}>Duckcraft</span> or <span className={st.yellow}>Metarace</span>.
+                play-to-earn modes, such as <span className={st.yellow}>Duckwars</span>, or{' '}
+                <span className={st.yellow}>Metarace</span>.
             </>
         ),
         className: st.yellow,

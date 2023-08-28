@@ -15,7 +15,6 @@ export enum EDuckTabs {
     SEND = 'send',
     METARACE = 'metarace',
     MAKE_A_BID = 'make-a-bid',
-    DUCKCRAFT = 'duckcraft',
     RENT = 'rent',
 }
 

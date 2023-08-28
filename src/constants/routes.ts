@@ -45,7 +45,6 @@ const ROUTES = {
     DUCK_SEND_TAB: '/duck/:nftId/send',
     DUCK_METARACE_TAB: '/duck/:nftId/metarace',
     DUCK_MAKE_A_BID_TAB: '/duck/:nftId/make-a-bid',
-    DUCK_DUCKCRAFT_TAB: '/duck/:nftId/duckcraft',
     DUCK_RENT_TAB: '/duck/:nftId/rent',
 
     TURTLE_NO_TAB: '/turtle/:nftId',
@@ -79,12 +78,10 @@ const ROUTES = {
     DUCK_OF_THE_YEAR_2021: '/duck-of-the-year/2021',
     DUCK_OF_THE_YEAR_2022: '/duck-of-the-year/2022',
 
-    DUCK_CRAFT: '/promo/duckcraft',
     FARMS_LEADERBOARD: '/promo/fight/farms/leaderboard',
     FIGHT: '/promo/fight',
     VICTORY: '/promo/victory',
     LOST: '/promo/lost',
-    MINECRAFT: '/promo/minecraft',
     NO_WINNER: '/promo/no-winners',
 
     METARACE: 'https://metarace.com/game',

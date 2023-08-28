@@ -46,24 +46,10 @@
         "time_and_date": "Время и дата",
         "token": "Токен"
     },
-    "duckcraft": {
-        "steps": {
-            "one": "1. Присоединяйтесь к серверу Waves Ducks в Minecraft и получите одну из доступных уток.",
-            "tow": "2. Зарабатывайте очки опыта любым способом в течение 2-часовых раундов.",
-            "three": "3. Превратите свои очки опыта в очки Duck Fodd",
-            "four": "4. Получите EGG в конце раунда в зависимости от количества собранной Duck Food"
-        },
-        "server_address": "Адрес сервера",
-        "full_guide": "Полное руководство",
-        "rule": "НЕ ОФИЦИАЛЬНЫЙ ПРОДУКТ MINECRAFT. НЕ УТВЕРЖДЕНО КОМПАНИЕЙ MOJANG И НЕ СВЯЗАНО С НЕЙ."
-    },
     "metaverse": {
         "cards": {
             "wars": {
                 "description": "Карточные бои"
-            },
-            "minecraft": {
-                "description": "Исследуйте пейзажи Minecraft"
             },
             "metarace": {
                 "description": "Безумные крипто 3D гонки"
@@ -1473,10 +1459,6 @@
                     "how_to_play_duck_wars": {
                         "title": "How to play Duck Wars",
                         "link": "https://wavesducks.notion.site/Duck-Wars-28aaf65be3b24ff09e78ce3a72a1dd30"
-                    },
-                    "how_to_play_duckcraft": {
-                        "title": "How to play Duckcraft",
-                        "link": "https://wavesducks.notion.site/Duckcraft-How-to-play-b1bc63f1b4334ec39db327ff76c99eca"
                     },
                     "how_to_play_metarace": {
                         "title": "How to play Metarace",
