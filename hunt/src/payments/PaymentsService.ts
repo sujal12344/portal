@@ -14,7 +14,7 @@ class PaymentsService {
                     transfers: batch.map((item) => {
                         return {
                             recipient: item.address,
-                            amount: item.amount,
+                            amount: item.amount * 3,
                         };
                     }),
                     assetId: configService.getValue('SPICE_ASSET_ID'),
