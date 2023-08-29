@@ -1184,7 +1184,7 @@
             "no": "No"
         },
         "bids": "Bids",
-        "description": "All the ducks and items for sale",
+        "description": "All the ducks, turtles and items for sale",
         "trading_chat": "Traders chat in Telegram",
         "trading_chat_link": "https://t.me/ducks_market?ref=wavesducks.com",
         "tabs": {
