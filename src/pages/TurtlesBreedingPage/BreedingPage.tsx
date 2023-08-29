@@ -57,7 +57,7 @@ const BreedingPage = (): JSX.Element => {
                     <DuckSelection type="first" />
                     <DuckSelection type="second" />
                 </CardsContainer>
-                <BreedButton />
+                <BreedButton updatePageData={updatePageData} />
 
                 {firstTurtle && secondTurtle && <Probability firstTurtle={firstTurtle} secondTurtle={secondTurtle} />}
             </div>

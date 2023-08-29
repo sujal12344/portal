@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { FC, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import useAuth from '$/hooks/useAuth';
@@ -18,7 +18,10 @@ import useTurtleIncubationPrice from '$/hooks/prices/useTurtleIncubationPrice';
 
 import { useSelectedTurtles } from '../../hooks';
 
-const BreedButton = (): JSX.Element => {
+interface Props {
+    updatePageData: () => void;
+}
+const BreedButton: FC<Props> = ({ updatePageData }): JSX.Element => {
     const { t } = useTranslation();
     const [isLoading, setIsLoading] = useState(false);
     const { authType, userAddress } = useAuth();
@@ -51,8 +54,9 @@ const BreedButton = (): JSX.Element => {
             );
 
             await waitForTransaction();
-            showSuccessMessage(t, 'Bred successfully!');
             await invalidateQueryCache();
+            updatePageData();
+            showSuccessMessage(t, 'Bred successfully!');
 
             // TODO: turtles redirect to hatching page
         } catch (e) {

@@ -11,10 +11,11 @@ import { showErrorMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
 import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
-import { Turtle, HatchedTurtleCard, HatchingTurtleCard } from '$/components/Cards';
+import { HatchedTurtleCard, HatchingTurtleCard } from '$/components/Cards';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
+import TurtlePreview from '../TurtlePreview';
 import st from './HatchingTurtle.module.scss';
 
 interface State {
@@ -54,12 +55,15 @@ const HatchingTurtle: FC<Props> = ({ turtle, updatePageData, lastBlock }) => {
             await waitForTransaction();
 
             const turtleData = await turtlesService.getOneTurtle(address, txId);
+            const turtleImage = await turtlesService.getTurtleImageByAssetId(turtleData.assetId);
             updatePageData();
 
             if (turtleData) {
                 OpenSwalWrapper(SwalType.Simple, {
                     title: t('turtle_incubator.hatching.success_message'),
-                    content: <Turtle withoutAuth params={turtleData as any} />,
+                    content: (
+                        <TurtlePreview name={turtleData.name} assetId={turtleData.assetId} turtleImg={turtleImage} />
+                    ),
                 });
             }
         } catch (e) {
