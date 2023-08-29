@@ -13,6 +13,7 @@ const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
         await Promise.all([processTransactionsDetails(transactions)]);
 
         await txsBlockchainCursor.setHeight(value.height);
+        console.log('tx height process update', value.height);
     }
 };
 

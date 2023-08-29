@@ -41,9 +41,8 @@ class BlockchainCursor {
 
     async setup({ getDefaultHeight }: { getDefaultHeight: () => number | Promise<number> }): Promise<number> {
         const currentHeightDocument = await AppConfigModel.findOne({ id: this.id }).lean();
-
         this._height = currentHeightDocument?.value ?? (await getDefaultHeight());
-
+        console.log('setup cursor', this.id, currentHeightDocument, getDefaultHeight, this._height);
         return this._height;
     }
 

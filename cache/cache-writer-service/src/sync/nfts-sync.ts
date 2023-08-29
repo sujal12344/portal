@@ -26,6 +26,7 @@ const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
             processRental(transactions),
         ]);
         await nftsBlockchainCursor.setHeight(value.height);
+        console.log('nft height process update', value.height);
     }
 };
 

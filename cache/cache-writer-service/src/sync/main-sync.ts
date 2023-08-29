@@ -14,6 +14,7 @@ const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
     const { append } = value;
 
     await Promise.all([processTransactions(append), processDataEntries(append.transaction_state_updates)]);
+    console.log('main sync height process update', value.height);
     await blockchainCursor.setHeight(value.height);
 };
 
