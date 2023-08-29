@@ -29,7 +29,6 @@ const useFilteredOffers = (
         () =>
             items?.filter(({ strategy }) => {
                 const { collection, farming, estBuyback, metaRace, duckHunt: { eggsPerDay } = {} } = strategy;
-
                 switch (currentStrategy) {
                     case FARMING: {
                         return isAuction ? farming && estBuyback : farming;

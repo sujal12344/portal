@@ -31,6 +31,7 @@ import {
     COLORS_ITEMS,
     GENERATIONS_ITEMS,
     GENES_ITEMS,
+    TURTLE_COLORS_ITEMS,
     TURTLE_GENES_ITEMS,
 } from './config';
 import st from './Sidebar.module.scss';
@@ -138,7 +139,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
                             className={st.section}
                             paramName="colors"
                             title={t('marketplace.color')}
-                            items={COLORS_ITEMS}
+                            items={currentParam !== EItemTypes.TURTLES ? COLORS_ITEMS : TURTLE_COLORS_ITEMS}
                         />
 
                         <CheckboxesSection

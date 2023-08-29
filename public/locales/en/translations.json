@@ -1148,7 +1148,11 @@
             "red": "Red",
             "green": "Green",
             "jackpot": "Jackpot",
-            "universal": "Universal"
+            "universal": "Universal",
+            "rock": "Rock",
+            "grass": "Grass",
+            "sand": "Sand",
+            "dirt": "Dirt" 
         },
         "tab_names": {
             "ducks": "Ducks",
