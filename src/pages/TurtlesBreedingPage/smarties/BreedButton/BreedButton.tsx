@@ -15,13 +15,11 @@ import transactionService from '$/services/api/transaction';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useTurtleIncubationPrice from '$/hooks/prices/useTurtleIncubationPrice';
+import { usePageData } from '$/pages/HatchTurtlePage/hooks';
 
 import { useSelectedTurtles } from '../../hooks';
 
-interface Props {
-    updatePageData: () => void;
-}
-const BreedButton: FC<Props> = ({ updatePageData }): JSX.Element => {
+const BreedButton: FC = (): JSX.Element => {
     const { t } = useTranslation();
     const [isLoading, setIsLoading] = useState(false);
     const { authType, userAddress } = useAuth();
@@ -32,6 +30,7 @@ const BreedButton: FC<Props> = ({ updatePageData }): JSX.Element => {
         userEGGBalanceQueryKey(userAddress),
         couponsQueryKey(userAddress),
     );
+    const { updatePageData } = usePageData();
     const turtleIncubationPrice = useTurtleIncubationPrice();
     const [firstTurtle, secondTurtle] = useSelectedTurtles();
     const disabled = isLoading || !firstTurtle || !secondTurtle;
@@ -43,7 +42,6 @@ const BreedButton: FC<Props> = ({ updatePageData }): JSX.Element => {
 
         try {
             setIsLoading(true);
-            console.log(turtleIncubationPrice);
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.breedTurtles,
                 authType,
@@ -64,7 +62,6 @@ const BreedButton: FC<Props> = ({ updatePageData }): JSX.Element => {
         }
         setIsLoading(false);
     });
-
     return (
         <Button color={disabled ? 'secondary' : 'default'} size="medium" fluid disabled={disabled} onClick={breed}>
             {isLoading ? <Spinner /> : <Trans i18nKey="turtles_breeding.breed_button.title" />}
