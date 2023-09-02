@@ -19,6 +19,7 @@ import {
     getSortItems,
     getTypesItems,
     TURTLE_STATUS_ITEMS,
+    getSortItemsTurtles,
 } from './config';
 import st from './Filters.module.scss';
 
@@ -104,6 +105,13 @@ const Filters: FC<IProps> = (props) => {
                         current={String(activeTab)}
                         items={TURTLE_STATUS_ITEMS}
                         onClick={handleFilter}
+                    />
+                    <Sorting
+                        isASC={isASC}
+                        rightSide
+                        current={orderBy || t('marketplace.order_by.hatch_date')}
+                        items={getSortItemsTurtles({ t })}
+                        onClick={handleSort}
                     />
                 </div>
             )}

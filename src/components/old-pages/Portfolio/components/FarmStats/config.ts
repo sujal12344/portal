@@ -47,9 +47,15 @@ type TGetItem = {
 
 const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetItems): TGetItem[] => {
     const { ducksPrice, eggProductionActive, eggProduction, toClaim, spiceProductionActive } = stats;
-
+    const turtleTabs = [
+        Tabs.Turtles,
+        Tabs.TurtlesNotOnFarming,
+        Tabs.TurtlesOnFarming,
+        Tabs.TurtlesCanBreed,
+        Tabs.TurtlesOnSale,
+    ];
     return [
-        activeTab === Tabs.Turtles
+        turtleTabs.includes(activeTab)
             ? {
                   isVisible: true,
                   icon: duckIcon,
@@ -65,13 +71,13 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
                   title: 'portfolio.ducks_number',
               },
         {
-            isVisible: activeTab !== Tabs.Turtles,
+            isVisible: !turtleTabs.includes(activeTab),
             icon: capitalizationIcon,
             value: getDuckPrice({ loaded, ducksPrice, items }),
             tooltipText: 'portfolio.tooltips.farm_capitalization',
             title: 'portfolio.ducks_price',
         },
-        activeTab === Tabs.Turtles
+        turtleTabs.includes(activeTab)
             ? {
                   isVisible: true,
                   value:
@@ -93,7 +99,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
                   title: 'portfolio.farming_power',
                   tooltipValues: { perMonthProduction: eggProduction },
               },
-        activeTab === Tabs.Turtles
+        turtleTabs.includes(activeTab)
             ? {
                   isVisible: true,
                   icon: spiceIcon,
