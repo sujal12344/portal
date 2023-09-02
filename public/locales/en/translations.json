@@ -1457,6 +1457,7 @@
         "telegram_btn": "Telegram",
         "no_eggs_tip": "Do You Still Have No $EGG?",
         "invest": "Invest",
+        "locked_invest": "Locked for investment",
         "investor_details": "Investor details",
         "yours_total": "Yours / Total",
         "your_share_of_capital": "Your % of capital ($)",

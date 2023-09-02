@@ -66,3 +66,10 @@ export const getWavesBalance = async (address: string): Promise<number> => {
 
     return balance;
 };
+
+export const fetchCollectiveFarmLocked = async (address: string): Promise<boolean> => {
+    const { data: cfStake } = await axios.get<IOneContractStateKey[]>(`${NODE_URL}/addresses/data/${address}`);
+
+    const locked = cfStake.find((kv) => kv.key == 'locked_investments');
+    return locked ? locked.value : false;
+};

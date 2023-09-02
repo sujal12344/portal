@@ -1,5 +1,6 @@
 import {
     fetchCollectiveFarmAddresses,
+    fetchCollectiveFarmLocked,
     fetchShareTokenDistribution,
     getEggsBalance,
     getWavesBalance,
@@ -22,6 +23,7 @@ const syncAssetDistribution = async (currentHeight: number): Promise<void> => {
                 shareAssetId: farmShareAssetId,
                 eggBalance: await getEggsBalance(collectiveFarmAddress),
                 wavesBalance: await getWavesBalance(collectiveFarmAddress),
+                locked_investments: await fetchCollectiveFarmLocked(collectiveFarmAddress),
             });
         }
     } catch (e) {
