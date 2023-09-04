@@ -7,7 +7,7 @@ class FlaskAppWrapper(object):
 		self.app = app
 		self.configs(**configs)
 		self.cache = Cache()
-		self.cache.init_app(app)
+		self.cache.init_app(app, config={'CACHE_TYPE': 'simple'})
 
 	def configs(self, **configs):
 		for config, value in configs:
