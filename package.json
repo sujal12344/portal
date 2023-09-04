@@ -17,8 +17,8 @@
         "postinstall": "patch-package",
         "postinstall-heroku": "npm run build",
         "kill-mongod": "pkill -f mongod",
-        "run-install": "concurrently \"cd cache/cache-writer-service/ && yarn\" \"cd cache/cache-reader-service/ && yarn\" \"cd scan/app/ && yarn\" \"cd backend && yarn\" \"cd hunt && yarn\" \"yarn\"",
-        "run-dev": "concurrently \"cd cache/cache-writer-service/ && npm run start\" \"cd cache/cache-reader-service/ && npm run start\" \"cd scan/app/ && python3 index.py\" \"cd  backend && npm run start\" \"cd hunt && npm run start\" \"npm run start\"",
+        "run-install": "concurrently \\\"cd cache/cache-writer-service/ && yarn\\\" \\\"cd cache/cache-reader-service/ && yarn\\\" \\\"cd scanOld/app/ && yarn\\\" \\\"cd backend && yarn\\\" \\\"cd hunt && yarn\\\" \\\"yarn\\\"",
+        "run-dev": "concurrently \\\"cd cache/cache-writer-service/ && npm run start\\\" \\\"cd cache/cache-reader-service/ && npm run start\\\" \\\"cd scanOld/app/ && python3 index.py\\\" \\\"cd  backend && npm run start\\\" \\\"cd hunt && npm run start\\\" \\\"npm run start\\\"",
         "prepare": "husky install"
     },
     "resolutions": {
