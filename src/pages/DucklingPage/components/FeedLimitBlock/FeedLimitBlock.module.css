@@ -6,3 +6,11 @@
 .increaseLink:hover {
     text-decoration: none;
 }
+
+.store_link {
+    margin-left: 20px;
+}
+
+a {
+    color: var(--color-yellow);
+}

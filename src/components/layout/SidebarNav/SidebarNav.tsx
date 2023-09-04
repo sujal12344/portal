@@ -20,6 +20,8 @@ import icoBreeding from './img/breeding.svg';
 import icoCollectiveFarms from './img/collective-farms.svg';
 import icoGuide from './img/guide.svg';
 import icoBuyEgg from './img/buy-egg.svg';
+import icoFarmTurtle from './img/turtles_beach.svg';
+import icoStore from './img/store.png';
 import st from './SidebarNav.module.scss';
 
 interface IProps {
@@ -37,9 +39,18 @@ const SidebarNav: FC<IProps> = ({ className }) => {
         <nav className={className}>
             {isAuth && (
                 <SidebarNavItem
-                    path={generatePath(ROUTES.FARM, { address: userAddress })}
+                    path={generatePath(ROUTES.FARM, { address: userAddress, tab: 'all' })}
                     textKey="sidebar.nav.portfolio"
                     icon={icoPortfolio}
+                    internal
+                />
+            )}
+            {isAuth && (
+                <SidebarNavItem
+                    path={generatePath(ROUTES.FARM, { address: userAddress, tab: 'turtles' })}
+                    textKey="sidebar.nav.turtle_farm"
+                    icon={icoFarmTurtle}
+                    internal
                 />
             )}
             <SidebarNavItem path={ROUTES.MARKETPLACE_OFFERS} textKey="sidebar.nav.marketplace" icon={icoMarketplace} />
@@ -52,8 +63,16 @@ const SidebarNav: FC<IProps> = ({ className }) => {
                 />
             )}
             {isAuth && <SidebarNavItem path={ROUTES.MARKETPLACE_BIDS} textKey="sidebar.nav.my_bids" icon={icoMyBids} />}
+            {isAuth && (
+                <SidebarNavItem
+                    path={ROUTES.MARKETPLACE_OFFERS_STORE}
+                    textKey="sidebar.nav.store"
+                    icon={icoStore}
+                    internal
+                />
+            )}
             <SidebarNavItem path={ROUTES.HATCH_DUCK} textKey="sidebar.nav.hatch_duck" icon={icoIncubator} />
-            <SidebarNavItem path={ROUTES.HATCH_DUCKLING} textKey="sidebar.nav.hatch_duck" icon={icoDuckling} />
+            <SidebarNavItem path={ROUTES.HATCH_DUCKLING} textKey="sidebar.nav.hatch_duckling" icon={icoDuckling} />
             {isAuth && <SidebarNavItem path={ROUTES.BREEDING} textKey="sidebar.nav.breeding" icon={icoBreeding} />}
             {isPoolEnabled && <SidebarNavItem path={ROUTES.POOL} textKey="sidebar.nav.pool" icon={icoPool} isBeta />}
             {isTurtleEnabled && (
