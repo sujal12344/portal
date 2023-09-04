@@ -22,6 +22,8 @@ interface ICollectiveFarmType {
     participants: number;
     contract: string;
     cover: string;
+    // eslint-disable-next-line camelcase
+    locked_investments: boolean;
 }
 
 interface IProps {
@@ -177,9 +179,16 @@ const CollectiveFarmCard: FC<IProps> = (props) => {
                 </div>
                 <div className="card-footer">
                     <div className="card-actions__button-container">
-                        <Button className="card__button" onClick={() => props.investEgg(props.farm.contract)}>
-                            <Trans i18nKey="collective_farms.invest" /> EGG
-                        </Button>
+                        {!props.farm.locked_investments && (
+                            <Button className="card__button" onClick={() => props.investEgg(props.farm.contract)}>
+                                <Trans i18nKey="collective_farms.invest" /> EGG
+                            </Button>
+                        )}
+                        {props.farm.locked_investments && (
+                            <p>
+                                <Trans i18nKey="collective_farms.locked_invest" />
+                            </p>
+                        )}
                     </div>
                 </div>
             </div>

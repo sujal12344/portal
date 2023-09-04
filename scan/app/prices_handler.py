@@ -117,7 +117,6 @@ def find_egg_price_timestamp(timestamp):
 	egg_price_collection = get_egg_price_collection()
 
 	find = {"end": {"$gte": timestamp}, "start": {"$lt": timestamp}}
-	print(find)
 	cursor = list(egg_price_collection.find(find).limit(1))
 	if cursor:
 		return cursor[0]["median_price"]

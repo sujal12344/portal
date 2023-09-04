@@ -172,3 +172,30 @@ export const getSortItems = ({ t }: { t: TFunction }): Array<{ name: string; tit
         },
     ];
 };
+
+export const getSortItemsTurtles = ({ t }: { t: TFunction }): Array<{ name: string; title: string }> => {
+    const { color, generation, genes, hatchDate, name } = getOrderByTypes(t);
+
+    return [
+        {
+            name,
+            title: t(name),
+        },
+        {
+            name: genes,
+            title: t(genes),
+        },
+        {
+            name: generation,
+            title: t(generation),
+        },
+        {
+            name: color,
+            title: t(color),
+        },
+        {
+            name: hatchDate,
+            title: t(hatchDate),
+        },
+    ];
+};

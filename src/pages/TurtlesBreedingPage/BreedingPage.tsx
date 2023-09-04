@@ -12,11 +12,11 @@ import HatchingBreedingTurtle from '$/pages/TurtlesBreedingPage/HatchingBreeding
 
 import { useSelectedTurtles } from './hooks';
 import NoTurtles from './smarties/NoTurtles';
-import DuckSelection from './smarties/DuckSelection';
 import BreedButton from './smarties/BreedButton';
 import Probability from './smarties/Probability';
 import Header from './components/Header';
 import classes from './BreedingPage.module.css';
+import TurtleSelection from './smarties/DuckSelection/TurtleSelection';
 
 const BreedingPage = (): JSX.Element => {
     const { userAddress: address } = useAuth();
@@ -27,10 +27,8 @@ const BreedingPage = (): JSX.Element => {
     if (isLoading) {
         return <PageLoader />;
     }
-
-    const isNotEnoughDucks = userTurtles.length < 2;
-
-    if (isNotEnoughDucks) {
+    const isNotEnoughTurtles = userTurtles.length < 2;
+    if (isNotEnoughTurtles) {
         return (
             <>
                 <NoTurtles />
@@ -47,15 +45,14 @@ const BreedingPage = (): JSX.Element => {
             </>
         );
     }
-
     return (
         <ContentWrapper>
             <Header />
 
             <div className={classes.wrapper}>
                 <CardsContainer className={classes.ducksCardWrapper}>
-                    <DuckSelection type="first" />
-                    <DuckSelection type="second" />
+                    <TurtleSelection type="first" />
+                    <TurtleSelection type="second" />
                 </CardsContainer>
                 <BreedButton />
 

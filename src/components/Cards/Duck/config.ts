@@ -46,10 +46,6 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
             return t('portfolio.cards.in_metarace');
         }
 
-        case world === Worlds.Duckcraft: {
-            return t('portfolio.cards.in_duckcraft');
-        }
-
         case world === Worlds.Hunt: {
             return t('portfolio.cards.in_hunt');
         }

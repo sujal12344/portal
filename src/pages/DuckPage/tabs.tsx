@@ -10,7 +10,6 @@ import TabMetarace from './smarties/TabMetarace';
 import TabTrade from './smarties/TabTrade';
 import TabRebirth from './smarties/TabRebirth';
 import TabMakeABid from './smarties/TabMakeABid';
-import TabDuckCraft from './smarties/TabDuckCraft';
 import TabHunt from './smarties/TabHunt';
 import TabDuckRent from './smarties/TabDuckRent';
 
@@ -24,7 +23,6 @@ const TABS = {
     [EDuckTabs.REBIRTH]: <TabRebirth />,
     [EDuckTabs.METARACE]: <TabMetarace />,
     [EDuckTabs.MAKE_A_BID]: <TabMakeABid />,
-    [EDuckTabs.DUCKCRAFT]: <TabDuckCraft />,
     [EDuckTabs.RENT]: <TabDuckRent />,
 };
 

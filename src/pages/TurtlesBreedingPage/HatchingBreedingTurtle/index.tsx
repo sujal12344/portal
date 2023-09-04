@@ -5,18 +5,16 @@ import { useSelector } from 'react-redux';
 import type { HatchingTurtlesParams } from '$shared/types';
 
 import { authService } from '$/services/authentication';
+import turtlesService from '$/services/api/turtles';
 import transactionService from '$/services/api/transaction';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
-// import { SwalType } from '$/components/common/SwalWrapper/interface';
-// import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
-import {
-    HatchedTurtleCard,
-    HatchingTurtleCard,
-    // , Turtle
-} from '$/components/Cards';
+import { SwalType } from '$/components/common/SwalWrapper/interface';
+import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import { HatchedTurtleCard, HatchingTurtleCard } from '$/components/Cards';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import TurtlePreview from '$/pages/HatchTurtlePage/TurtlePreview';
 
 import st from './HatchingTurtle.module.scss';
 
@@ -44,10 +42,7 @@ const HatchingBreedingTurtle: FC<Props> = ({ turtle, updatePageData, lastBlock }
     });
 
     const claimTheTurtle = useEffectiveCallback(async () => {
-        const {
-            // address,
-            txId,
-        } = turtle;
+        const { address, txId } = turtle;
 
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -56,20 +51,22 @@ const HatchingBreedingTurtle: FC<Props> = ({ turtle, updatePageData, lastBlock }
                 txId,
                 extraFee,
             );
-            // OpenSwalWrapper(SwalType.ClaimLoader);
+            OpenSwalWrapper(SwalType.ClaimLoader);
             await waitForTransaction();
 
-            // TODO: turtles
-            // const turtleData = await turtlesService.getOneBreedingTurtle(address, txId);
+            const turtleData = await turtlesService.getOneBreedingTurtle(address, txId);
+            const turtleImage = await turtlesService.getTurtleImageByAssetId(turtleData.assetId);
             updatePageData();
             showSuccessMessage(t, 'Bred successfully!');
 
-            // if (turtleData) {
-            //     OpenSwalWrapper(SwalType.Simple, {
-            //         title: t('turtle_incubator.hatching.success_message'),
-            //         content: <Turtle withoutAuth params={turtleData as any} />,
-            //     });
-            // }
+            if (turtleData) {
+                OpenSwalWrapper(SwalType.Simple, {
+                    title: t('turtle_incubator.hatching.success_message'),
+                    content: (
+                        <TurtlePreview name={turtleData.name} assetId={turtleData.assetId} turtleImg={turtleImage} />
+                    ),
+                });
+            }
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

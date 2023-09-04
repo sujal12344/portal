@@ -7,8 +7,6 @@ import { Ducks, Turtles } from '$shared/constants';
 import connectGameMongoose from './models/game-mongo';
 import banRequests from './middlewares/ban-requests';
 import appConfigsRouter from './api/app-congigs';
-import MinecraftRouter from './api/minecraft/minecraft';
-import MockRouter from './api/minecraft/mock';
 import CacheRoutes from './api/cache/CacheRoutes';
 import ScanServiceRoutes from './api/scan/ScanServiceRoutes';
 import BlockchainRoutes from './api/blockchain/BlockchainRoutes';
@@ -72,8 +70,6 @@ const startApp = async (): Promise<void> => {
     app.use('/api/v1', EggRoutes);
     app.use('/api/v1', ImageRoutes);
     app.use('/api/v1', PaymentLogRoutes);
-    app.use('/api/v1', MinecraftRouter);
-    app.use('/api/v1', MockRouter);
     app.use('/api/v1', featureFlagsRouter);
     app.use('/api/v1', jobsRouter);
     app.use('/api/v1', eventsRouter);

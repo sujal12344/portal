@@ -47,6 +47,7 @@ export interface ICollectiveFarmType {
     distribution: Record<string, number>;
     eggBalance: number;
     wavesBalance: number;
+    locked_investments: boolean;
 }
 
 export interface ICollectiveFarmReward {

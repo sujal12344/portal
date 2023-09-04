@@ -7,14 +7,13 @@ import useLastBlock, { lastBlockQueryKey } from '$/hooks/blockchain/useLastBlock
 import useHatchingTurtles, { hatchingTurtlesQueryKey } from '$/hooks/turtle/useHatchingTurtles';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { turtlesForBreedingQueryKey } from '$/hooks/turtle/useTurtlesForBreeding';
 import { userEGGBalanceQueryKey, userWavesBalanceQueryKey } from '$/hooks/balances';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useTurtleHatchPrice from '$/hooks/prices/useTurtleHatchPrice';
-import useBreedingTurtles from '$/hooks/turtle/useBreedingTurtles';
+import useBreedingTurtles, { breedingTurtlesQueryKey } from '$/hooks/turtle/useBreedingTurtles';
 
 interface PageData {
     hatchingTurtles: HatchingTurtlesParams[] | undefined;
@@ -36,7 +35,7 @@ export const usePageData = (): PageData => {
     const invalidateQueryCache = useInvalidateQueryCache(
         lastBlockQueryKey(),
         hatchingTurtlesQueryKey(address),
-        turtlesForBreedingQueryKey(address),
+        breedingTurtlesQueryKey(address),
         userWavesBalanceQueryKey(address),
         userEGGBalanceQueryKey(address),
     );
@@ -69,7 +68,6 @@ export const usePageData = (): PageData => {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
     });
-
     return {
         hatchingTurtles,
         breedingTurtles,

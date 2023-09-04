@@ -12,11 +12,12 @@ const collectiveFarmsRepository = {
     setShareTokenDetails: async (
         collectiveFarmAddress: string,
         shareAssetDetails: {
+            locked_investments: boolean;
             totalLiquidity: number;
-            participants: number;
+            eggBalance: number;
             distribution: Record<string, number>;
             shareAssetId: string;
-            eggBalance: number;
+            participants: number;
             wavesBalance: number;
         },
     ) => {

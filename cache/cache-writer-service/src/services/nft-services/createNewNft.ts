@@ -107,13 +107,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         const issueNumber = localCache.lastIssuedTurtleNumber + 1;
 
         const finishDuckHatching = ifInvokedBy(TURTLES_INCUBATOR_DAPP_ADDRESS, TURTLES_BREEDER_DAPP_ADDRESS)
-            .methods(
-                'finishTRTLHatching',
-                'finishTRTLHatchingAdmin',
-                'finishTRTLHatchingItems',
-                'generateTRTL',
-                'finishRebirth',
-            )
+            .methods('finishTRTLHatching')
             .get();
         const startHatchingTxId = finishDuckHatching?.args[0]?.toString();
 

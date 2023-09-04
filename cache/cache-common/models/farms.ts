@@ -17,6 +17,7 @@ const farmSchema = new Schema<ICollectiveFarmType>({
     contract: { type: Schema.Types.String, unique: true },
     socials: { type: Schema.Types.Mixed } as any,
     cover: { type: Schema.Types.String },
+    locked_investments: { type: Schema.Types.Boolean },
 });
 
 const CollectiveFarmsModel = model<ICollectiveFarmType>('Farm', farmSchema);

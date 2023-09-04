@@ -89,17 +89,6 @@
         "time_and_date": "Fecha y hora",
         "token": "Token"
     },
-    "duckcraft": {
-        "steps": {
-            "one": "1. Únase al servidor Waves Ducks en Minecraft y obtenga uno de los patos disponibles",
-            "tow": "2. Gana Minecraft XP en cualquier forma de pato durante rondas de 2 horas",
-            "three": "3. Convierta su Minecraft XP en Duck Food",
-            "four": "4. Reciba EGG al final de una ronda según la comida de pato recolectada"
-        },
-        "server_address": "Dirección del servidor",
-        "full_guide": "Guía completa",
-        "rule": "NO ES UN PRODUCTO OFICIAL DE MINECRAFT. NO APROBADO POR O ASOCIADO CON MOJANG."
-    },
     "metaverse": {
         "title": "Juega para ganar",
         "message": "Si eres un desarrollador y quieres integrarte con el Metaverso de Waves Duck, escríbenos a hi@wavesduck.com",
@@ -107,10 +96,6 @@
             "wars": {
                 "title": "Duck Wars",
                 "description": "Batallas de cartas tácticas"
-            },
-            "minecraft": {
-                "title": "Duckcraft",
-                "description": "Explora los paisajes de Minecraft"
             },
             "metarace": {
                 "title": "Metarace",
@@ -259,7 +244,6 @@
             "on_sale": "En venta",
             "in_wars": "En Duck Wars",
             "in_metarace": "En Metarace",
-            "in_duckcraft": "En Duckcraft",
             "on_farming": "En farming",
             "claim": "Reclamar{{claim}} EGG",
             "stake": "Inactivo"
@@ -489,7 +473,6 @@
             },
             "actions": {
                 "title": "Acciones",
-                "duckcraft": "Duckcraft",
                 "trade": "Tradea <span>est {{value}} EGG</span>",
                 "rebirth": "Rebirth",
                 "send": "Enviado a otro usuario"
@@ -586,25 +569,6 @@
                 "with_suit_title": "Tienes un traje disponible",
                 "without_suit_title": "No tienes ningún traje",
                 "without_suit_text": "El coste del traje es de 1 EGG. El traje no se puede vender, pero puedes utilizarlo para otro pato."
-            }
-        },
-        "duckcraft_tab": {
-            "title": "Enviar a Duckcraft",
-            "rules": {
-                "title": "Reglas",
-                "text_1": "Usa el <span> cliente oficial de minecraft</span>, unete al servidor de Waves Duck y te asignaremos uno de los patos disponibles",
-                "text_2": "Gana XP en cualquiera de las maneras de minecraft en las rondas de 2 horas. Cambia tu experiencia de Minecraft por comida para tu pato. Por <span> cada XP recibes 1 comida de pato más un extra hasta el 15% </span> dependiendo de la rareza del pato",
-                "text_3": "Al final de la ronda, <span> recibe recompensas en EGG dependiendo de cuanta comida has recogido</span>",
-                "text_4": "La cantidad de premios totales <span> dependerá de cuantos EGGs produzcan todos los patos bloqueados </span> durante la ronda"
-            },
-            "button_with_pickaxe_text": "Enviar a Duckcraft",
-            "button_without_pickaxe_text": "Enviar a Duckcraft por 1 EGG",
-            "automatically_purchase": "Pickaxe será comprado automáticamente .",
-            "transaction_fee": "Comisión de transacción {{value}} EGG.",
-            "suit": {
-                "with_pickaxe_title": "TIenes un pickaxe disponible",
-                "without_pickaxe_title": "No tienes ningún pickaxe",
-                "without_pickaxe_text": "El coste de un pickaxe es de 1 EGG. No puedes vender un pickaxe, pero puedes utilizarlo en otro pato."
             }
         },
         "rebirth_tab": {
@@ -1816,10 +1780,6 @@
                     "how_to_play_duck_wars": {
                         "title": "Cómo jugar a Duck Wars",
                         "link": "https://help.wavesducks.com/en/articles/5901658-duck-wars-how-to-fight"
-                    },
-                    "how_to_play_duckcraft": {
-                        "title": "Cómo jugar a Duckcraft",
-                        "link": "https://wavesducks.notion.site/Duckcraft-How-to-play-b1bc63f1b4334ec39db327ff76c99eca"
                     },
                     "how_to_play_metarace": {
                         "title": "Cómo jugar a Metarace",

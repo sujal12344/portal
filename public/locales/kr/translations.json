@@ -90,17 +90,6 @@
         "time_and_date": "시간과 날짜",
         "token": "토큰"
     },
-    "duckcraft": {
-        "steps": {
-            "one": "1. Waves Ducks Minecraft 서버에 가입하고 사용 가능한 오리 중 하나를 할당.",
-            "tow": "2. 2시간 동안 Mincraft 방식으로 XP를 획득",
-            "three": "3. Minecraft XP를 오리 먹이로 변환",
-            "four": "4. 모은 오리 먹이에 따라 라운드 종료 시 EGG 획득"
-        },
-        "server_address": "서버 주소",
-        "full_guide": "전체 가이드",
-        "rule": "공식 Minecraft 제품이 아니며, MOJANG이 승인하거나 관련이 없습니다."
-    },
     "metaverse": {
         "title": "Play 및 Earn",
         "message": "만약 게임 개발자이고 Waves Duck Metaverse와 통합하고 싶다면 hi@wavesducks.com으로 메일 보내주세요",
@@ -108,10 +97,6 @@
             "wars": {
                 "title": "오리 전쟁",
                 "description": "전술 카드 전투"
-            },
-            "minecraft": {
-                "title": "오리크래프트",
-                "description": "Minecraft 침공"
             },
             "metarace": {
                 "title": "메타레이스",
@@ -267,7 +252,6 @@
             "in_wars": "오리 전쟁에서",
             "in_metarace": "메타레이스에서",
             "in_hunt": "오리 사냥에서",
-            "in_duckcraft": "오리크래프트에서",
             "on_farming": "파밍중",
             "claim": "{{claim}} EGG 클레임",
             "stake": "사용"
@@ -551,7 +535,6 @@
                 "farming": "<span>{{value}} EGG/월</span> 경작",
                 "duckWars": "Duck Wars <span>$vEGG 적립</span>",
                 "metarace": "메타레이스 <span>$RACE 적립</span>",
-                "duckcraft": "오리크래프트",
                 "trade": "<span>예상 {{price}}</span> 거래",
                 "rebirth": "부활",
                 "send": "다른 사용자에게 보내기",
@@ -697,25 +680,6 @@
                 "with_suit_title": "사용 가능한 슈트가 있습니다",
                 "without_suit_title": "당신은 슈트이 없습니다",
                 "without_suit_text": "수트의 가격은 EGG 1개입니다. 이 수트를 판매할 수는 없지만 다른 오리에 사용할 수 있습니다."
-            }
-        },
-        "duckcraft_tab": {
-            "title": "Duckcraft에 보내기",
-            "rules": {
-                "title": "규칙",
-                "text_1": "플레이어는 <span>공식 Minecraft 클라이언트</span>를 사용하고 Waves Ducks 서버에 가입하고 사용 가능한 오리 중 하나를 할당받습니다.",
-                "text_2": "2시간 동안 Minecraft 방식으로 XP를 얻으세요. XP를 오리 먹이로 교환하세요. <span>각 XP에 대해 오리의 희귀도에 따라 오리 먹이 1개와 최대 15%의 보너스</span>를 받습니다.",
-                "text_3": "라운드 종료 시 <span>수집한 오리 먹이에 따라 EGG 보상</span>을 받으세요.",
-                "text_4": "총 보상 풀은 라운드 동안 잠긴 모든 오리가 생산하는 EGG의 양에 따라 <span>달라집니다</span>."
-            },
-            "button_with_pickaxe_text": "Duckcraft에 보내기",
-            "button_without_pickaxe_text": "EGG 1개로 Duckcraft에 보내기",
-            "automatically_purchase": "곡괭이는 자동으로 구매됩니다.",
-            "transaction_fee": "거래 수수료 {{value}} EGG.",
-            "suit": {
-                "with_pickaxe_title": "사용 가능한 곡괭이가 있습니다",
-                "without_pickaxe_title": "당신은 곡괭이가 없습니다",
-                "without_pickaxe_text": "곡괭이 가격은 EGG 1개입니다. 곡괭이는 판매할 수 없지만 다른 오리에 사용할 수 있습니다."
             }
         },
         "rebirth_tab": {
@@ -894,10 +858,6 @@
             "metarace": {
                 "title": "메타레이스",
                 "content": "<blue>3D 레이싱 게임</blue> 사이버 스포츠와 NFT를 결합합니다. 다양한 게임 모드에서 $RACE에서 멋진 트럭을 경주하고 다른 사람들과 보상을 위해 경쟁하세요. 트럭 통계(예: 속도, 제어, 무게</magenta>예: <자홍색>) 마젠타>, <마젠타>오리의 희귀도</magenta>에 직접적으로 의존합니다.<br /><guide>가이드</guide>"
-            },
-            "duckcraft": {
-                "title": "오리크래프트",
-                "content":"<blue>Minecraft</blue> 세계의 전술 게임입니다. 채굴하고 몹과 플레이어를 물리쳐서 <자홍색>경험치(XP)</magenta>를 모으세요. XP를 사용하여 오리 음식을 구매하면 보상을 받습니다. 더보기 <마젠타>희귀 오리</magenta>를 획득할수록 더 많은 <마젠타>보너스</magenta>를 받게 됩니다."
             },
             "collect": {
                 "title": "수집",
@@ -1963,10 +1923,6 @@
                     "how_to_play_duck_wars": {
                         "title": "오리 전쟁 게임 방법",
                         "link": "https://help.wavesducks.com/en/articles/5901658-duck-wars-how-to-fight"
-                    },
-                    "how_to_play_duckcraft": {
-                        "title": "오리크래프트 게임하는 방법",
-                        "link": "https://wavesducks.notion.site/Duckcraft-How-to-play-b1bc63f1b4334ec39db327ff76c99eca"
                     },
                     "how_to_play_metarace": {
                         "title": "메타레이스 플레이 방법",

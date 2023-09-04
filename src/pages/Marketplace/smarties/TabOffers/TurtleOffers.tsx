@@ -30,14 +30,12 @@ const TurtleOffers = (): JSX.Element => {
     const eggPrice = usePrice('EGG/USDT');
     const wavesPrice = usePrice('WAVES/USDT');
     const { isLoading: isOffersLoading, data: { turtles } = {} } = useMarketplaceOffers();
-
     const { instantBuy } = useInstantBuy();
 
     const turtlesOnSale = useMemo(
         () => turtles?.map((turtle) => enrichOfferData(wavesPrice, eggPrice, turtle)),
         [turtles, eggPrice, wavesPrice],
     );
-
     const filteredOffers = useFilteredOffers(turtlesOnSale as any);
     const offers = useSortedItems(filteredOffers);
 

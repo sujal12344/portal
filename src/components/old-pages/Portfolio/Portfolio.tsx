@@ -518,9 +518,7 @@ class Portfolio extends React.Component<IProps, IState> {
         const ducksInWars = readyDucks.filter((duck) => duck.inWars);
         const fertileDucks = readyDucks.filter((duck) => duck.canBreed);
         const fertileTurtles = turtles.filter((turtle) => turtle.canBreed);
-        const ducksInGames = readyDucks.filter(
-            (duck) => duck.world === Worlds.Metarace || duck.world === Worlds.Duckcraft || duck.world === Worlds.Hunt,
-        );
+        const ducksInGames = readyDucks.filter((duck) => duck.world === Worlds.Metarace || duck.world === Worlds.Hunt);
 
         let eggProductionTotal = 0;
         let spiceProductionTotal = 0;
