@@ -122,6 +122,8 @@ const ROUTES = {
     RENTPLACE: '/rentplace',
 
     POOL: '/pool',
+
+    PRIVACY_POLICY: '/privacy-policy',
 } as const;
 
 export default ROUTES;

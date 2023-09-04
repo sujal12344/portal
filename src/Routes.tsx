@@ -14,6 +14,7 @@ const EventsRouter = lazy(() => import('./routes/EventsRouter'));
 const OtherUserViewerPage = lazy(() => import('./pages/OtherUserViewerPage'));
 const ReferralPage = lazy(() => import('./pages/ReferralPage'));
 const MainLandingPage = lazy(() => import('./pages/LandingMain'));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 
 const Routes = ({ location }) => (
     <Suspense fallback={<PageLoader />}>
@@ -67,6 +68,8 @@ const Routes = ({ location }) => (
             <Route path={ROUTES.BUY_EGG} component={AppRoutes} />
             <Route path={ROUTES.RAFFLE} component={AppRoutes} />
             <Route path={ROUTES.POOL} component={AppRoutes} />
+
+            <Route path={ROUTES.PRIVACY_POLICY} component={PrivacyPolicyPage} />
 
             <Route path={ROUTES.ADMIN_HUNT} component={AppRoutes} />
 
