@@ -2,7 +2,6 @@ import fcntl
 import os
 import traceback
 import pywaves as pw
-import json
 from datetime import datetime
 from distutils.util import strtobool
 from time import time

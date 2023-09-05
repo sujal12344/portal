@@ -20,7 +20,7 @@ RUN apt update && apt upgrade -y && \
   echo "deb http://repo.mongodb.org/apt/debian buster/mongodb-org/4.4 main" | tee /etc/apt/sources.list.d/mongodb-org-4.4.list && \
   apt update && apt install mongodb-org -y
 
-COPY ./scan /app/scan
+COPY scanOld /app/scan
 WORKDIR /app/scan
 RUN pip3 install -r requirements.txt
 WORKDIR /app/scan/app
