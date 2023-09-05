@@ -3,7 +3,6 @@ import statistics
 import traceback
 from distutils.util import strtobool
 
-from flask_caching import Cache
 from requests import get
 from json import loads
 
@@ -13,15 +12,12 @@ from scan2.marketdata.databaseclient import DatabaseClient
 
 
 class MarketDataParser:
-	cache = None
-
-	def __init__(self, cache: Cache):
+	def __init__(self):
 		self.urls = ["https://node2.duxplorer.com", "https://duxplorer.com"]
 		self.node = os.environ.get("NODE_URL", "https://cluster.node.turtlenetwork.eu")
 		self.db_client = DatabaseClient()
 		self.finished_gens = ["A", "B", "C", "D", "E", "F", "G", "H"]
 		self.gens = ["A", "B", "C", "D", "E", "F", "H", "I", "K", "L", "M", "N", "O", "S", "T"]
-		self.cache = cache
 
 	def parse(self):
 		marketdata_collection = self.db_client.get_marketdata_collection()
@@ -125,7 +121,6 @@ class MarketDataParser:
 			data[idx] = val
 		return data
 
-	@cache.cached(timeout=600, query_string=True)
 	def market_result_list(self, rarities, genes, canbreed, achievement, with_trades=False, size=20):
 		print("Creating uncached results")
 		result = []
@@ -150,7 +145,6 @@ class MarketDataParser:
 				traceback.print_exc()
 		return result
 
-	@cache.cached(timeout=600, query_string=True)
 	def get_market_data_normal(self, rarity, children, achievement=False, has_extinct_genes=False, with_trades=False,
 							   size=20):
 		marketdata_collection = self.db_client.get_marketdata_collection()
@@ -178,7 +172,6 @@ class MarketDataParser:
 
 		return {"marketPrice": int(detailed_fair_price[0])}
 
-	@cache.cached(timeout=600, query_string=True)
 	def get_market_data(self, rarity, children, achievement=False, has_extinct_genes=False, jackpot=False,
 						with_trades=False,
 						size=20):
@@ -188,7 +181,6 @@ class MarketDataParser:
 		else:
 			return self.get_market_data_normal(rarity, children, achievement, has_extinct_genes, with_trades, size)
 
-	@cache.cached(timeout=600, query_string=True)
 	def get_market_data_jackpot(self, with_trades=False):
 		marketdata_collection = self.db_client.get_marketdata_collection()
 		detailed_fair_price = self.calculate_fair_price_jackpot(marketdata_collection)
@@ -199,7 +191,6 @@ class MarketDataParser:
 
 		return {"marketPrice": int(detailed_fair_price[0])}
 
-	@cache.cached(timeout=600, query_string=True)
 	def calculate_fair_price_jackpot(self, marketdata_collection):
 		find = {
 			"normalizedPriceWaves": {"$gt": 0},
@@ -210,7 +201,6 @@ class MarketDataParser:
 		fair_price = statistics.median([n["normalizedPriceWaves"] for n in li[:20]])
 		return (fair_price, li)
 
-	@cache.cached(timeout=600, query_string=True)
 	def calculate_fair_price_items(self, marketdata_collection, item="ART-*?"):
 		find = {
 			"duckName": {'$regex': item}
@@ -223,7 +213,6 @@ class MarketDataParser:
 			fair_price = statistics.median([n["normalizedPriceWaves"] for n in li[:20]])
 		return (fair_price, li)
 
-	@cache.cached(timeout=600, query_string=True)
 	def calculate_fair_price(self, marketdata_collection, rarity, children, achievement=False, has_extinct_genes=False,
 							 all_ducks=True, size=20):
 		find = {"hasChildren": children,
@@ -268,7 +257,6 @@ class MarketDataParser:
 
 		return (fair_price, listRemoveJackpot)
 
-	@cache.cached(timeout=600, query_string=True)
 	def get_market_from_database(self, marketdata_collection=None, find=None, sort=None):
 		if sort is None:
 			sort = [("timestamp", -1)]
@@ -279,7 +267,6 @@ class MarketDataParser:
 			find = {}
 		return list(marketdata_collection.find(find).sort(sort))
 
-	@cache.cached(timeout=600, query_string=True)
 	def get_market_data_artefact(self, item, with_trades=True):
 		marketdata_collection = self.db_client.get_marketdata_collection()
 		detailed_fair_price = self.calculate_fair_price_items(marketdata_collection, item)

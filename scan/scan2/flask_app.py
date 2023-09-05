@@ -17,7 +17,7 @@ from scan2.marketdata.marketdataparser import MarketDataParser
 flask_app = Flask(__name__)
 
 app = FlaskAppWrapper(flask_app)
-cache = app.cache
+
 duck_achievement_parser = DuckAchievementParser(NftType.DUCK, '',
 												["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M", "N", "O"],
 												["S", "T"], ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K"],
@@ -26,7 +26,7 @@ turtle_achievement_parser = TurtleAchievementParser(NftType.TURTLE, 'trtl', ["A"
 													["R", "G", "S", "D"])
 
 egg_price_parser = EggPriceParser()
-marketdata_parser = MarketDataParser(cache)
+marketdata_parser = MarketDataParser()
 
 duck_achievement_sched = BackgroundScheduler(daemon=True)
 duck_achievement_sched.add_job(duck_achievement_parser.parse, 'interval', seconds=60)
@@ -56,7 +56,7 @@ except Exception as e:
 	print("Market data locked", e)
 	print(traceback.format_exc())
 
-@cache.cached(timeout=600, query_string=True)
+
 def market():
 	""" Function which is triggered in flask app """
 	start = time()
@@ -72,7 +72,7 @@ def market():
 	print("/market endpoint needed" + str(end - start) + " seconds")
 	return jsonify(result)
 
-@cache.cached(timeout=600, query_string=True)
+
 def market_signature():
 	""" Function which is triggered in flask app """
 	ts = int(round(datetime.timestamp(datetime.now()) * 1000))
@@ -107,7 +107,7 @@ def market_signature():
 	print("/market endpoint needed" + str(end - start) + " seconds")
 	return jsonify(result)
 
-@cache.cached(timeout=600, query_string=True)
+
 def market_items_signature():
 	""" Function which is triggered in flask app """
 	ts = int(round(datetime.timestamp(datetime.now()) * 1000))
@@ -133,7 +133,7 @@ def market_items_signature():
 
 	return jsonify(result)
 
-@cache.cached(timeout=600, query_string=True)
+
 def market_prices():
 	""" Function which is triggered in flask app """
 	rarities = request.args.get("rarities", "").split(",")
@@ -145,7 +145,7 @@ def market_prices():
 
 	return jsonify(result)
 
-@cache.cached(timeout=600, query_string=True)
+
 def achievements():
 	""" Method to load achievements and numbers from ducks """
 	data = duck_achievement_parser.nfts
@@ -159,7 +159,7 @@ def achievements():
 		new_ducks_dic[n] = data.get(n, {})
 	return jsonify(new_ducks_dic)
 
-@cache.cached(timeout=600, query_string=True)
+
 def trtl_achievements():
 	""" Method to load achievements and numbers from turtles """
 	data = turtle_achievement_parser.nfts
@@ -182,10 +182,8 @@ app.add_endpoint('/market/items/signature', 'market-items-signature', market_ite
 app.add_endpoint('/market/signature', 'market-signature', market_signature, methods=['GET'])
 app.add_endpoint('/trtl/achievements', 'trtl_achievements', trtl_achievements, methods=['GET'])
 
-
 def create_app():
 	return app.run(debug=True)
-
 
 if __name__ == "__main__":
 	app.run(debug=True).run(debug=True)
