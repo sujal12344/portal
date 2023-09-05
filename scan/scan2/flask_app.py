@@ -56,6 +56,7 @@ except Exception as e:
 	print("Market data locked", e)
 	print(traceback.format_exc())
 
+
 @cache.cached(timeout=600, query_string=True)
 def market():
 	""" Function which is triggered in flask app """
@@ -71,6 +72,7 @@ def market():
 	end = time()
 	print("/market endpoint needed" + str(end - start) + " seconds")
 	return jsonify(result)
+
 
 @cache.cached(timeout=600, query_string=True)
 def market_signature():
@@ -107,6 +109,7 @@ def market_signature():
 	print("/market endpoint needed" + str(end - start) + " seconds")
 	return jsonify(result)
 
+
 @cache.cached(timeout=600, query_string=True)
 def market_items_signature():
 	""" Function which is triggered in flask app """
@@ -133,6 +136,7 @@ def market_items_signature():
 
 	return jsonify(result)
 
+
 @cache.cached(timeout=600, query_string=True)
 def market_prices():
 	""" Function which is triggered in flask app """
@@ -144,6 +148,7 @@ def market_prices():
 	result = marketdata_parser.market_result_list(rarities, genes, canbreed, achievement)
 
 	return jsonify(result)
+
 
 @cache.cached(timeout=600, query_string=True)
 def achievements():
@@ -158,6 +163,7 @@ def achievements():
 	for n in li:
 		new_ducks_dic[n] = data.get(n, {})
 	return jsonify(new_ducks_dic)
+
 
 @cache.cached(timeout=600, query_string=True)
 def trtl_achievements():
