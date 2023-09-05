@@ -1,8 +1,13 @@
+from flask_caching import Cache
+
+
 class FlaskAppWrapper(object):
 
 	def __init__(self, app, **configs):
 		self.app = app
 		self.configs(**configs)
+		self.cache = Cache()
+		self.cache.init_app(app)
 
 	def configs(self, **configs):
 		for config, value in configs:
