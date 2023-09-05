@@ -42,7 +42,6 @@ try:
 	egg_price_sched = BackgroundScheduler(daemon=True)
 	egg_price_sched.add_job(egg_price_parser.parse, 'interval', seconds=60)
 	egg_price_sched.start()
-	print("Egg price started")
 except Exception as e:
 	print("Egg price locked", e)
 	print(traceback.format_exc())
@@ -53,7 +52,6 @@ try:
 	marketdata_sched = BackgroundScheduler(daemon=True)
 	marketdata_sched.add_job(marketdata_parser.parse, 'interval', seconds=60)
 	marketdata_sched.start()
-	print("Market data started")
 except Exception as e:
 	print("Market data locked", e)
 	print(traceback.format_exc())

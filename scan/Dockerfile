@@ -8,7 +8,6 @@ RUN apt install  -y build-essential
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
-RUN rm -rf *.lock
 RUN mkdir market
 
 
