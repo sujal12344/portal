@@ -2,7 +2,7 @@ import type CommonHelperService from '../helper';
 import { attempt, capitalize, split, urlString } from '../../utils';
 import { TurtleColorNames, Turtles, TURTLE_GENERATION_NAMES } from '$shared/constants/turtles';
 import { Worlds } from '$shared/enums';
-import { TURTLE_COLORS } from '$shared/constants';
+import { DUCK_GENERATION_NAMES, TURTLE_COLORS } from '$shared/constants';
 import { AssetDetails, ITurtleParamsFromGenotype, ITurtlesDetails, WithRarityParams } from '$shared/types';
 import CommonTurtlesIncubatorService from '../turtles-incubator';
 import CommonAssetsService from '../assets';

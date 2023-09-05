@@ -1,1 +1,0 @@
-FLASK_APP=scan2/flask_app.py

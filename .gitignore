@@ -41,7 +41,7 @@ yarn-error.log*
 */**/*.swp
 /cache/cache-reader-service/node_modules/
 /cache/cache-writer-service/node_modules/
-/scanOld/app/market/
+/scan/app/market/
 /payment-logs/node_modules/
 /payment-logs/.env
 /src/services/.authentication.js.swo
@@ -50,14 +50,14 @@ yarn-error.log*
 /backend/preview-templates/includes/duckling.html
 /backend/preview-templates/prepros.config
 /backend/preview-templates/includes/logotext.html
-scanOld/app/__pycache__/
-scanOld/app/__pycache__/achievements_handler.cpython-39.pyc
-scanOld/app/__pycache__/prices_handler.cpython-39.pyc
+scan/app/__pycache__/
+scan/app/__pycache__/achievements_handler.cpython-39.pyc
+scan/app/__pycache__/prices_handler.cpython-39.pyc
 .idea
 /backend/package-lock.json
-!/scanOld/app/marketdata.lock
-/scanOld/app/egg.lock
-/scanOld/app/marketdata.lock
+!/scan/app/marketdata.lock
+/scan/app/egg.lock
+/scan/app/marketdata.lock
 
 .gradle
 /backend/.gradle
@@ -65,5 +65,3 @@ scanOld/app/__pycache__/prices_handler.cpython-39.pyc
 
 /staging/certbot/*
 /prod/certbot/*
-
-*.iml
