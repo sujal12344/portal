@@ -29,19 +29,19 @@ egg_price_parser = EggPriceParser()
 marketdata_parser = MarketDataParser(cache)
 
 duck_achievement_sched = BackgroundScheduler(daemon=True)
-duck_achievement_sched.add_job(duck_achievement_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
+duck_achievement_sched.add_job(duck_achievement_parser.parse, 'interval', seconds=60)
 duck_achievement_sched.start()
 
 turtle_achievement_sched = BackgroundScheduler(daemon=True)
-turtle_achievement_sched.add_job(turtle_achievement_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
+turtle_achievement_sched.add_job(turtle_achievement_parser.parse, 'interval', seconds=60)
 turtle_achievement_sched.start()
 
 egg_price_sched = BackgroundScheduler(daemon=True)
-egg_price_sched.add_job(egg_price_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
+egg_price_sched.add_job(egg_price_parser.parse, 'interval', seconds=60)
 egg_price_sched.start()
 
 marketdata_sched = BackgroundScheduler(daemon=True)
-marketdata_sched.add_job(marketdata_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
+marketdata_sched.add_job(marketdata_parser.parse, 'interval', seconds=60)
 marketdata_sched.start()
 
 
