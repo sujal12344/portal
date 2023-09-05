@@ -1,8 +1,9 @@
 from math import ceil
+import threading
 
 from scan2.parser.achievementparser import AchievementParser, is_totally_different
 from scan2.tools.typeenum import NftType
-
+from scan2.marketdata.marketdataparser import MarketDataParser
 
 class DuckAchievementParser(AchievementParser):
 	"""
@@ -119,11 +120,11 @@ class DuckAchievementParser(AchievementParser):
 			if amount >= 3 and gens_amount.get(amount, 0) < 5:
 				gens_amount[amount] = gens_amount.get(amount, 0) + 1
 				self.nfts[self.breeder_list[i]["NFT"]]["a"].append("multigen")
-		# TODO: implement this method
-		# for sale in get_market_from_database():
-		#	if "DUCK-" in sale["duckName"]:
-		#		if sale["amount"] >= 1000 * 10**8:
-		#			self.nfts[sale["NFT"]]["a"].append("1000waves")
-		#		elif sale["eggSell"] and sale["amount"] >= 100 * 10**8:
-		#			self.nfts[sale["NFT"]]["a"].append("1000waves")
+		market_data_parser = MarketDataParser()
+		for sale in market_data_parser.get_market_from_database():
+			if "DUCK-" in sale["duckName"]:
+				if sale["amount"] >= 1000 * 10**8:
+					self.nfts[sale["NFT"]]["a"].append("1000waves")
+				elif sale["eggSell"] and sale["amount"] >= 100 * 10**8:
+					self.nfts[sale["NFT"]]["a"].append("1000waves")
 		print(self.type, self.prefix, len(self.full_list), __class__.__name__)

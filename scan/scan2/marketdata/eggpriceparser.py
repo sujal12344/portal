@@ -1,5 +1,6 @@
 import os
 from json import loads
+import threading
 from time import time
 
 from requests import get
@@ -13,16 +14,17 @@ class EggPriceParser:
 		self.db_client = DatabaseClient()
 		self.node = os.environ.get("NODE_URL", "https://cluster.node.turtlenetwork.eu")
 		self.swop_egg_pool = "3PNVFWopwCD9CgGXkpYWEY94oQ5XCAEXBmQ"
+		self.egg_price_collection = self.db_client.get_historical_egg_prices()
 
 	def parse(self):
-		egg_price_collection = self.db_client.get_historical_egg_prices()
-		data_entries = egg_price_collection.count_documents({})
+		print('Start egg price parsing in thread: '+ str(threading.get_native_id()))
+		data_entries = self.egg_price_collection.count_documents({})
 		if data_entries == 0:
 			print('data entries  is 0')
 			first_trade_ever = 1621504800000
 			self.get_median_price_for_time(first_trade_ever)
 		else:
-			last_item = egg_price_collection.find({}).sort([("end", -1)]).limit(1)[0]
+			last_item = self.egg_price_collection.find({}).sort([("end", -1)]).limit(1)[0]
 			new_start = last_item['end']
 			current_time = round(time() * 1000)
 			while new_start + 3600000 < current_time:
@@ -33,7 +35,6 @@ class EggPriceParser:
 		print("Egg data synced")
 
 	def get_median_price_for_time(self, start):
-		egg_price_collection = self.db_client.get_historical_egg_prices()
 		data_endpoint = self.get_swop_data(start)
 		useful_data = data_endpoint["data"]
 		price_list = []
@@ -46,14 +47,14 @@ class EggPriceParser:
 		else:
 			print("Using last known price as median price since no trades")
 			sort = [("end", -1)]
-			last_item = egg_price_collection.find().sort(sort).limit(1)
+			last_item = self.egg_price_collection.find().sort(sort).limit(1)
 			record = next(last_item,None)
 			if record:
 				median = record['median_price']
 			else:
 				median = 0
 		data = {"start": start, "end": start + 3600000, "median_price": median}
-		egg_price_collection.insert_one(data)
+		self.egg_price_collection.insert_one(data)
 
 	def get_price_for_trade(self, tx: str):
 		result = loads(get(self.node + "/transactions/info/" + tx).text)

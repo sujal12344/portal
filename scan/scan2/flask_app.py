@@ -13,11 +13,20 @@ from scan2.parser.duckachievementparser import DuckAchievementParser
 from scan2.parser.turtleachievementparser import TurtleAchievementParser
 from scan2.marketdata.eggpriceparser import EggPriceParser
 from scan2.marketdata.marketdataparser import MarketDataParser
+from scan2.tools.ext import cache
 
 flask_app = Flask(__name__)
 
+@flask_app.after_request
+def after_request(response):
+    response.headers.add('Access-Control-Allow-Origin', '*')
+    # response.headers.add('Access-Control-Allow-Headers', 'Content-Type,Authorization')
+    response.headers.add('Access-Control-Allow-Headers', '*')
+    response.headers.add('Access-Control-Allow-Methods', 'GET,POST,DELETE,OPTIONS')
+    return response
+
 app = FlaskAppWrapper(flask_app)
-cache = app.cache
+app.register_extensions()
 duck_achievement_parser = DuckAchievementParser(NftType.DUCK, '',
 												["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M", "N", "O"],
 												["S", "T"], ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K"],
@@ -26,7 +35,7 @@ turtle_achievement_parser = TurtleAchievementParser(NftType.TURTLE, 'trtl', ["A"
 													["R", "G", "S", "D"])
 
 egg_price_parser = EggPriceParser()
-marketdata_parser = MarketDataParser(cache)
+marketdata_parser = MarketDataParser()
 
 duck_achievement_sched = BackgroundScheduler(daemon=True)
 duck_achievement_sched.add_job(duck_achievement_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
@@ -36,14 +45,25 @@ turtle_achievement_sched = BackgroundScheduler(daemon=True)
 turtle_achievement_sched.add_job(turtle_achievement_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
 turtle_achievement_sched.start()
 
-egg_price_sched = BackgroundScheduler(daemon=True)
-egg_price_sched.add_job(egg_price_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
-egg_price_sched.start()
+f1 = open("egg.lock", "wb")
+try:
+	fcntl.flock(f1.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+	egg_price_sched = BackgroundScheduler(daemon=True)
+	egg_price_sched.add_job(egg_price_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
+	egg_price_sched.start()
+	print("Egg data started")
+except:
+    print("Egg data locked")
 
-marketdata_sched = BackgroundScheduler(daemon=True)
-marketdata_sched.add_job(marketdata_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
-marketdata_sched.start()
-
+f2 = open("marketdata.lock", "wb")
+try:
+	fcntl.flock(f2.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+	marketdata_sched = BackgroundScheduler(daemon=True)
+	marketdata_sched.add_job(marketdata_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
+	marketdata_sched.start()
+	print("Marketdata started")
+except:
+    print("Marketdata locked")
 
 @cache.cached(timeout=600, query_string=True)
 def market():

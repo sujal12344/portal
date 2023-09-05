@@ -1044,13 +1044,6 @@ class AuthenticationService {
             },
         ];
 
-        if (await this.getIsCollectiveFarm()) {
-            dappAddress = this.getAccountAddress();
-            dappArgs = [{ type: 'string', value: functionToCall }, ...dappArgs];
-            functionToCall = 'callUnstakeProxy';
-            payments = [];
-        }
-
         const txOptions = {
             dApp: dappAddress,
             // fee: await this.getTotalFee(500000),
