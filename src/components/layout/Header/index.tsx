@@ -3,7 +3,7 @@ import React, { FC } from 'react';
 import useWindowSize from '$/hooks/useWindowSize';
 import Title from '$/components/common/Title';
 
-import { useMetrics, useReplaceURL, usePageTitle } from './hooks';
+import { useReplaceURL, usePageTitle } from './hooks';
 import HeaderActions from '../HeaderActions';
 import st from './Header.module.scss';
 
@@ -16,7 +16,6 @@ const Header: FC<IProps> = () => {
     const { isTablet } = useWindowSize();
 
     useReplaceURL();
-    useMetrics();
 
     return (
         <header className={st.header}>
