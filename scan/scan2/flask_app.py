@@ -36,13 +36,27 @@ turtle_achievement_sched = BackgroundScheduler(daemon=True)
 turtle_achievement_sched.add_job(turtle_achievement_parser.parse, 'interval', seconds=60)
 turtle_achievement_sched.start()
 
-egg_price_sched = BackgroundScheduler(daemon=True)
-egg_price_sched.add_job(egg_price_parser.parse, 'interval', seconds=60)
-egg_price_sched.start()
+egg_price_lock = open("egg-price.lock", "wb")
+try:
+	fcntl.flock(egg_price_lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+	egg_price_sched = BackgroundScheduler(daemon=True)
+	egg_price_sched.add_job(egg_price_parser.parse, 'interval', seconds=60)
+	egg_price_sched.start()
+	print("Egg price started")
+except Exception as e:
+	print("Egg price locked", e)
+	print(traceback.format_exc())
 
-marketdata_sched = BackgroundScheduler(daemon=True)
-marketdata_sched.add_job(marketdata_parser.parse, 'interval', seconds=60)
-marketdata_sched.start()
+market_lock = open("market.lock", "wb")
+try:
+	fcntl.flock(market_lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+	marketdata_sched = BackgroundScheduler(daemon=True)
+	marketdata_sched.add_job(marketdata_parser.parse, 'interval', seconds=60)
+	marketdata_sched.start()
+	print("Market data started")
+except Exception as e:
+	print("Market data locked", e)
+	print(traceback.format_exc())
 
 
 @cache.cached(timeout=600, query_string=True)
