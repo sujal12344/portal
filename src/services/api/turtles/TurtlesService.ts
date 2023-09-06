@@ -12,8 +12,10 @@ import productionService from '../production';
 import auctionService from '../auctions';
 import turtlesBreedingService from '../turtles-breeding';
 import turtleFarmingService from '../turtles-farming';
+import scanService from '../scan';
 
 class FrontendTurtleService extends CommonTurtlesService {
+    scanService = scanService;
     helperService = helperService;
 
     assetsService = assetsService;
@@ -34,7 +36,6 @@ class FrontendTurtleService extends CommonTurtlesService {
 
     fetchOneTurtleDetails = async (nftId: string): Promise<ITurtlesDetails> => {
         const [turtle] = await Promise.all([this.getOneTurtleDetails(nftId)]);
-
         return turtle;
     };
 
@@ -46,7 +47,7 @@ class FrontendTurtleService extends CommonTurtlesService {
         const { data } = await this.helperService.http.get<ITurtlesDetails[]>(
             urlString(`${API_URL}/v1/address/${address}/turtles`, {
                 withStakedOn: ['none', 'farming', 'auction'],
-                with: ['breedStatus', 'farmingStats'],
+                with: ['breedStatus', 'farmingStats', 'achievements'],
             }),
         );
 

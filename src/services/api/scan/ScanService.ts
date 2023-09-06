@@ -34,6 +34,30 @@ class FrontendScanService extends CommonScanService {
             {},
         );
     };
+
+    fetchAchievementsForTurtles = async <T extends { assetId: string }>(
+        turtles: T[],
+    ): Promise<Record<duckId, DuckAchievements>> => {
+        const batchedNfts = chunkUpBy(50, turtles);
+
+        const results = await Promise.all(
+            batchedNfts.map((batch) => {
+                const idsWithSeparator = batch.map((nft) => nft.assetId).join(',');
+
+                return this.helperService.http.get<Record<duckId, DuckAchievements>>(
+                    urlString(`${this.SCAN_URL}/trtl/achievements`, { ids: idsWithSeparator }),
+                );
+            }),
+        );
+
+        return results.reduce(
+            (res: Record<duckId, DuckAchievements>, { data }) => ({
+                ...res,
+                ...data,
+            }),
+            {},
+        );
+    };
 }
 
 export default FrontendScanService;

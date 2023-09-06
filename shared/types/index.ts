@@ -97,7 +97,7 @@ export type {
     GameplayTurnState,
     GameplayTransactionType,
 } from './gameplays';
-export type { DuckAchievements } from './scan';
+export type { DuckAchievements, TurtleAchievements } from './scan';
 export type { SwapFiExchanger } from './swap-fi';
 export type {
     HuntDuck,

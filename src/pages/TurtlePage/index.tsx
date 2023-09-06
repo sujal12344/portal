@@ -22,6 +22,7 @@ import { getTagsParams } from './config';
 import st from './TurtlePage.module.scss';
 import TabMakeABid from '../DuckPage/smarties/TabMakeABid';
 import TabTrade from './smarties/TabTrade';
+import Achievements from '$/components/duck/Achievements';
 
 interface Props {
     withoutHeader: boolean;
@@ -30,7 +31,7 @@ interface Props {
 const TurtlePage: FC<Props> = ({ withoutHeader }) => {
     const [cacheTs, setCacheTs] = useState(0);
     const { nftId } = useRouteParams(ROUTES.TURTLE);
-    const { isLoading, data } = useTurtleDetails(nftId);
+    const { isLoading, data, data: { achievements } = {} } = useTurtleDetails(nftId);
     const parameters = useTurtleParams(data, { cacheTs });
     const { color = '', turtleDetails, turtleDetails: { name: title = '' } = {}, genoType } = parameters || {};
 
@@ -87,6 +88,11 @@ const TurtlePage: FC<Props> = ({ withoutHeader }) => {
                                 tagClassName={st.tag}
                                 data={getTagsParams({ data, parameters })}
                                 size="medium"
+                            />
+                            <Achievements
+                                className={st.achievements}
+                                items={achievements?.a}
+                                itemClassName={st.achievement}
                             />
                         </div>
                     </div>

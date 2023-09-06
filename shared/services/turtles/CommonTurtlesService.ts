@@ -3,7 +3,13 @@ import { attempt, capitalize, split, urlString } from '../../utils';
 import { TurtleColorNames, Turtles, TURTLE_GENERATION_NAMES } from '$shared/constants/turtles';
 import { Worlds } from '$shared/enums';
 import { TURTLE_COLORS } from '$shared/constants';
-import { AssetDetails, ITurtleParamsFromGenotype, ITurtlesDetails, WithRarityParams } from '$shared/types';
+import {
+    ITurtlesDetails,
+    AssetDetails,
+    ITurtleParamsFromGenotype,
+    WithAchievements,
+    WithRarityParams,
+} from '$shared/types';
 import CommonTurtlesIncubatorService from '../turtles-incubator';
 import CommonAssetsService from '../assets';
 import CommonProductionService from '../production';
@@ -12,6 +18,7 @@ import CommonTurtlesBreedingService from '../turtles-breeding';
 import { isAddress } from '$shared/domain/guards';
 import { getAddress } from '$shared/domain/constants';
 import CommonAuctionService from '../auction';
+import CommonScanService from '$shared/services/scan';
 
 const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
 const TURTLES_BREEDER_DAPP_ADDRESS = getAddress('TURTLES_BREEDER_DAPP');
@@ -24,7 +31,7 @@ abstract class CommonTurtlesService {
     abstract auctionService: CommonAuctionService;
     abstract turtleBreedingService: CommonTurtlesBreedingService;
     abstract turtleFarmingService: CommonTurtlesFarmingService;
-
+    abstract scanService: CommonScanService;
     abstract IMAGES_SERVICE_URL: string;
     abstract APP_URL: string;
 
@@ -244,7 +251,18 @@ abstract class CommonTurtlesService {
 
     isLastGeneration = (name: string) =>
         this.getTurtleGeneration(name) === Object.keys(TURTLE_GENERATION_NAMES).sort().reverse()[0];
-
+    addAchievements = async <T extends { assetId: assetId }>(nfts: T[]): Promise<Array<T & WithAchievements>> => {
+        const achievements = await this.scanService.fetchAchievementsForTurtles(nfts);
+        return nfts.map((nft) => ({
+            ...nft,
+            achievements: achievements?.[nft.assetId]?.a
+                ? achievements[nft.assetId]
+                : {
+                      a: [],
+                      n: null,
+                  },
+        }));
+    };
     getReadyTurtles = async (
         address,
         options: {
@@ -299,19 +317,38 @@ abstract class CommonTurtlesService {
         const fullTokenDetails = await this.productionService.addRarity(
             allNfts.sort((a, b) => (a.issueTimestamp > b.issueTimestamp ? -1 : 1)),
         );
-        // if (getAchievements) {
-        //     return this.addAchievements(fullTokenDetails);
-        // }
+        if (getAchievements) {
+            const turtle = await this.addAchievements(fullTokenDetails);
+            return turtle.map((nft) => {
+                return {
+                    ...nft,
+                    type: '',
+                    id: '',
+                    owner: '',
+                    title: '',
+                    onSale: false,
+                    isArtefact: false,
+                    minSponsoredAssetFee: 0,
+                };
+            });
+        }
 
-        return fullTokenDetails as any;
-
-        // return fullTokenDetails.map((nft) => ({
-        //     ...nft,
-        //     // achievements: {
-        //     //     a: [],
-        //     //     n: null,
-        //     // },
-        // }));
+        return fullTokenDetails.map((nft) => {
+            return {
+                ...nft,
+                type: '',
+                id: '',
+                owner: '',
+                title: '',
+                onSale: false,
+                isArtefact: false,
+                minSponsoredAssetFee: 0,
+                achievements: {
+                    a: [],
+                    n: null,
+                },
+            };
+        });
     };
     // TODO: turtles
     getOneTurtleDetails = async (nftId: string): Promise<ITurtlesDetails> => {
@@ -319,7 +356,7 @@ abstract class CommonTurtlesService {
         let duckOwner: string | null = null;
 
         _result = (await this.turtleBreedingService.addCanBreed([_result]))[0];
-        // _result = (await this.addAchievements([_result]))[0];
+        _result = (await this.addAchievements([_result]))[0];
         _result.description = '';
         const [
             // sDucks,

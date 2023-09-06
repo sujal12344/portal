@@ -32,12 +32,14 @@ TurtleDetailsRoutes.get('/:address/turtles', async (req, res) => {
         const inFarming = withStakedOn.includes('farming');
         const withBreedStatus = withParam.includes('breedStatus');
         const withFarmingStats = withParam.includes('farmingStats');
+        const withAchievements = withParam.includes('achievements');
 
         const turtles = await turtlesService.getReadyTurtles(address, {
             getFreeTurtles: free,
             getOnSale: onSale,
             getCanBreedStatus: withBreedStatus,
             getFarmingRewards: withFarmingStats,
+            getAchievements: withAchievements,
             getOnFarming: inFarming,
         });
 

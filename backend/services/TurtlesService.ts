@@ -10,8 +10,10 @@ import turtleFarmingService from './TurtlesFarmingService';
 import auctionService from './AuctionService';
 import turtleBreedingService from './TurtlesBreedingService';
 import cacheService from './CacheService';
+import scanService from './ScanService';
 
 class BackendTurtlesService extends CommonTurtlesService {
+    scanService = scanService;
     helperService = helperService;
 
     assetsService = assetsService;

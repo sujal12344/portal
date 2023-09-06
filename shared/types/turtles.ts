@@ -46,6 +46,10 @@ export interface ITurtlesDetails {
     toClaim?: number;
     inRental?: boolean;
     status?: string;
+    achievements?: {
+        a: string[];
+        n: null | number;
+    };
 }
 
 export interface ITurtleParameters {

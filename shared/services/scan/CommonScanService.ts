@@ -1,7 +1,7 @@
-import type { DuckAchievements } from '../../types';
+import type { DuckAchievements, TurtleAchievements } from '../../types';
 import type CommonHelperService from '../helper';
 import { chunkUpBy, urlString } from '../../utils';
-import type { IDuckDetails, IMarketPrice } from '../../types';
+import type { IMarketPrice } from '../../types';
 
 abstract class CommonScanService {
     protected abstract SCAN_URL: string;
@@ -11,6 +11,10 @@ abstract class CommonScanService {
     abstract fetchAchievementsForDucks: <T extends { assetId: string }>(
         ducks: T[],
     ) => Promise<Record<duckId, DuckAchievements>>;
+
+    abstract fetchAchievementsForTurtles: <T extends { assetId: string }>(
+        turtles: T[],
+    ) => Promise<Record<turtleId, TurtleAchievements>>;
 
     fetchDuckMarketPrice = async (
         rarity: number,

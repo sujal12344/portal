@@ -44,7 +44,6 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
     const { color = '', duckDetails, duckDetails: { name: title = '' } = {}, genoType } = parameters || {};
 
     const contextValue = useMemo(() => ({ resetImageCache: () => setCacheTs(Date.now()) }), [setCacheTs]);
-    console.log(data, duckDetails, genoType);
     if (!isAssetId(nftId)) {
         return (
             <Title size="h2" className={st.title}>

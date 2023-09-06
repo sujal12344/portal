@@ -4,7 +4,7 @@ import { TFunction } from 'react-i18next';
 import { TURTLE_GENERATION_NAMES } from '$shared/constants';
 
 import { IProps as TagProps } from '$/components/common/Tag';
-import { TTagsData } from '$/types/ui/tags';
+import { TTagsData, TTagsTurtleData } from '$/types/ui/tags';
 
 const isBreedLater = (generationName) => {
     const sortedTurtle = Object.keys(TURTLE_GENERATION_NAMES).sort();
@@ -12,7 +12,7 @@ const isBreedLater = (generationName) => {
     return generationName === name;
 };
 
-interface IGetTags extends TTagsData {
+interface IGetTags extends TTagsTurtleData {
     t: TFunction;
 }
 
@@ -30,14 +30,20 @@ const getTags = (params: IGetTags): TGetTags[] => {
         assetId,
         bgColor = '',
         canBreed = true,
+        turtleNumber,
         generationName,
         generationNumber,
         name,
         t,
         withoutGeneration,
     } = params;
-
     return [
+        {
+            isRender: Boolean(turtleNumber),
+            content: `#${turtleNumber}`,
+            id: `num_${assetId}`,
+            theme: 'genotype',
+        },
         {
             isRender: true,
             content: name.replace('TRTL-', ''),

@@ -60,17 +60,17 @@ const Header = (props: IProps): ReactElement => {
                     sentEvents.current.ga = true;
                 }
 
-                if (typeof globalThis.Intercom !== 'undefined' && !sentEvents.current.intercom) {
-                    // eslint-disable-next-line no-console
-                    console.log(`Sending data to intercom...`);
-                    globalThis.Intercom('update', {
-                        ...authData,
-                        eggsBalance: authData.eggsBalance * 100,
-                        wavesBalance: authData.wavesBalance * 1e8,
-                    });
-
-                    sentEvents.current.intercom = true;
-                }
+                // if (typeof globalThis.Intercom !== 'undefined' && !sentEvents.current.intercom) {
+                //     // eslint-disable-next-line no-console
+                //     console.log(`Sending data to intercom...`);
+                //     globalThis.Intercom('update', {
+                //         ...authData,
+                //         eggsBalance: authData.eggsBalance * 100,
+                //         wavesBalance: authData.wavesBalance * 1e8,
+                //     });
+                //
+                //     sentEvents.current.intercom = true;
+                // }
                 metricsAttemptsCount.current++;
 
                 if ((sentEvents.current.intercom && sentEvents.current.ga) || metricsAttemptsCount.current > 20) {

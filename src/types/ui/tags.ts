@@ -11,6 +11,19 @@ export type TTagsData = {
     withoutGeneration?: boolean;
 };
 
+export type TTagsTurtleData = {
+    assetId: string;
+    bgColor?: string;
+    canBreed?: boolean;
+    turtleNumber?: number | null;
+    generationName?: string;
+    generationNumber?: string;
+    name: string;
+    rarity?: number;
+    rarityColor: string;
+    withoutGeneration?: boolean;
+};
+
 export type TagTheme =
     | 'red'
     | 'light-green'

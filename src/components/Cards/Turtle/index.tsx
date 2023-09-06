@@ -59,7 +59,7 @@ const Turtle: FC<IProps> = (props) => {
         imageClassName,
         overlay,
         params,
-        params: { assetId, canBreed, name, onFarming, onSale, rarity, toClaim },
+        params: { achievements, assetId, canBreed, name, onFarming, onSale, rarity, toClaim },
         secondSection,
         secondSectionClassName,
         to,
@@ -79,7 +79,7 @@ const Turtle: FC<IProps> = (props) => {
 
     const href = to || getUrl(ROUTES.TURTLE, { nftId: assetId, tab: ETurtleTabs.MAIN });
     const { name: title, image } = turtleDetails || {};
-    const achievementsData = { a: [], n: null };
+    const achievementsData = achievements || { a: [], n: null };
     const tagsParams = {
         assetId,
         bgColor,

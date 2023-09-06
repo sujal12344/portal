@@ -254,7 +254,7 @@ class MarketDataParser:
 
 		return fair_price, list_remove_jackpot
 
-	# @cache.memoize(timeout=600 )
+	@cache.memoize(timeout=600 )
 	def get_market_from_database(self, find=None, sort=None):
 		if sort is None:
 			sort = [("timestamp", -1)]
