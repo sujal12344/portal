@@ -41,29 +41,29 @@ duck_achievement_sched = BackgroundScheduler(daemon=True)
 duck_achievement_sched.add_job(duck_achievement_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
 duck_achievement_sched.start()
 
-# turtle_achievement_sched = BackgroundScheduler(daemon=True)
-# turtle_achievement_sched.add_job(turtle_achievement_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
-# turtle_achievement_sched.start()
-# 
-# f1 = open("egg.lock", "wb")
-# try:
-#     fcntl.flock(f1.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-#     egg_price_sched = BackgroundScheduler(daemon=True)
-#     egg_price_sched.add_job(egg_price_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
-#     egg_price_sched.start()
-#     print("Egg data started")
-# except:
-#     print("Egg data locked")
-# 
-# f2 = open("marketdata.lock", "wb")
-# try:
-#     fcntl.flock(f2.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-#     marketdata_sched = BackgroundScheduler(daemon=True)
-#     marketdata_sched.add_job(marketdata_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
-#     marketdata_sched.start()
-#     print("Marketdata started")
-# except:
-#     print("Marketdata locked")
+turtle_achievement_sched = BackgroundScheduler(daemon=True)
+turtle_achievement_sched.add_job(turtle_achievement_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
+turtle_achievement_sched.start()
+
+f1 = open("egg.lock", "wb")
+try:
+    fcntl.flock(f1.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    egg_price_sched = BackgroundScheduler(daemon=True)
+    egg_price_sched.add_job(egg_price_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
+    egg_price_sched.start()
+    print("Egg data started")
+except:
+    print("Egg data locked")
+
+f2 = open("marketdata.lock", "wb")
+try:
+    fcntl.flock(f2.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    marketdata_sched = BackgroundScheduler(daemon=True)
+    marketdata_sched.add_job(marketdata_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
+    marketdata_sched.start()
+    print("Marketdata started")
+except:
+    print("Marketdata locked")
 
 @cache.cached(timeout=600, query_string=True)
 def market():
@@ -158,7 +158,7 @@ def market_prices():
     return jsonify(result)
 
 
-
+@cache.cached(timeout=60, query_string=True)
 def achievements():
     """ Method to load achievements and numbers from ducks """
     data = duck_achievement_parser.nfts
@@ -173,6 +173,7 @@ def achievements():
     return jsonify(new_ducks_dic)
 
 
+@cache.cached(timeout=60, query_string=True)
 def trtl_achievements():
     """ Method to load achievements and numbers from turtles """
     data = turtle_achievement_parser.nfts
