@@ -40,7 +40,7 @@ class AchievementParser:
 		self.full_list.sort(key=lambda x: x["timestamp"])
 		for i in range(len(self.full_list)):
 			self.nfts[self.full_list[i]["NFT"]] = {"n": i + 1, "a": []}
-		print('parsing done', self.prefix)
+		print('parsing done', self.prefix, len(self.nfts), 'test')
 
 	def get_breeder(self):
 		for url in self.urls:

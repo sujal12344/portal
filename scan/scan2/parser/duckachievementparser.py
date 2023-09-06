@@ -127,4 +127,4 @@ class DuckAchievementParser(AchievementParser):
 					self.nfts[sale["NFT"]]["a"].append("1000waves")
 				elif sale["eggSell"] and sale["amount"] >= 100 * 10**8:
 					self.nfts[sale["NFT"]]["a"].append("1000waves")
-		print(self.type, self.prefix, len(self.full_list), __class__.__name__)
+		print(self.type, self.prefix, len(self.full_list), len(self.nfts), __class__.__name__)
