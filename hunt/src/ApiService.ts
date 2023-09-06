@@ -132,7 +132,18 @@ export class ApiService {
             return null;
         }
     }
-
+    async CheckCollectiveFarms(address: string): Promise<boolean> {
+        try {
+            const { data } = await axios.get(`${CACHE_READER_URL}/api/v1/collective-farms`);
+            for (const item of data) {
+                if (item.contract === address) return true;
+            }
+            return false;
+        } catch (e) {
+            log('[ERROR][GET COLLECTIVE FARMS DATA]', e);
+            return null;
+        }
+    }
     async getDuckProps(
         params: { assetId?: string | string[]; lockedOn?: string } = {},
     ): Promise<Record<string, DuckProps>> {

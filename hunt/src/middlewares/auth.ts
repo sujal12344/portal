@@ -9,7 +9,7 @@ import { middleware } from '../domain/server-helpers';
 import adminService from '../AdminService';
 import cheatsDetectionService from '../CheatsDetectionService';
 import { isProdEnv } from '../utils';
-
+import apiService from '../ApiService';
 const serializerFromSchema = binary.serializerFromSchema(schemas.txFields.data[1]);
 
 export const validateAuthorization = (userAddress: string, authorization: IAuthorization) => {
@@ -90,7 +90,9 @@ export const antiCheatGuardMiddleware = middleware(async (context) => {
     }
     const userAddress = address({ publicKey });
 
-    checkAuthorization(userAddress, auth);
+    if (!apiService.CheckCollectiveFarms(userAddress)) {
+        checkAuthorization(userAddress, auth);
+    }
 
     const isAddressSubmittedCheater = await cheatsDetectionService.isAddressSubmittedCheater(userAddress);
 

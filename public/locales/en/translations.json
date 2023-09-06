@@ -2296,7 +2296,8 @@
         "feed_success": "You just successfully fed your duckling!",
         "hatch_success": "You just successfully hatched a duckling!",
         "turn_into_duck_started": "The process of turning duckling into duck started! See the progress in incubator.",
-        "create_free_description": "Free duckling will get a name when you feed it"
+        "create_free_description": "Free duckling will get a name when you feed it",
+        "turned_into_duck":"Congratulations duckling turned into a Duck."
     },
     "lootbox": {
         "purchased": "You successfully purchased a lootbox!",
