@@ -4,7 +4,7 @@ import { TFunction } from 'react-i18next';
 import { TURTLE_GENERATION_NAMES } from '$shared/constants';
 
 import { IProps as TagProps } from '$/components/common/Tag';
-import { TTagsData, TTagsTurtleData } from '$/types/ui/tags';
+import { TTagsTurtleData } from '$/types/ui/tags';
 
 const isBreedLater = (generationName) => {
     const sortedTurtle = Object.keys(TURTLE_GENERATION_NAMES).sort();
