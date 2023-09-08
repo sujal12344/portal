@@ -5,13 +5,12 @@ import { bindActionCreators } from 'redux';
 import { Button } from 'reactstrap';
 import { connect } from 'react-redux';
 
-import swal from '@sweetalert/with-react';
+// import swal from '@sweetalert/with-react';
 
-import { DuckColorNames, DUCK_COLORS } from '$shared/constants';
+import { DUCK_COLORS } from '$shared/constants';
 
 import oracleService from '$/services/api/oracle';
 import getUrl from '$/utils/getUrl';
-import { getPerchUrl } from '$/utils/cards';
 import * as actions from '$/store/actions/actions';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import { authService } from '$/services/authentication';
@@ -26,7 +25,7 @@ import ContentWrapper from '$/components/layout/ContentWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
 import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 
-import Reborn from './Reborn';
+import RebirthPreview from './RebirthPreview/RebirthPreview';
 import RebirthPreloader from './RebirthPreloader';
 
 import './Rebirth.scss';
@@ -145,93 +144,15 @@ class RebirthPage extends Component {
                 this.props.auth.address,
                 this.state.duck.assetId,
             );
-            let swalTitle;
-            let description;
-            let prizeName;
-            let prizeImg;
-            let prizeGenotype;
-            let prizeBgColor;
-
-            switch (rebirth?.win) {
-                case 'duckling': {
-                    swalTitle = this.props.t('rebirth.congratulations');
-                    description = <Trans i18nKey="rebirth.congratulations_text" />;
-                    prizeName = <Trans i18nKey="rebirth.duckling" />;
-                    prizeImg = '/ducks/duckling.svg';
-                    break;
-                }
-                case 'gone': {
-                    swalTitle = this.props.t('rebirth.sorry');
-                    description = '';
-                    prizeName = <Trans i18nKey="rebirth.sorry_text" />;
-                    prizeImg = '';
-                    break;
-                }
-                case 'phoenix':
-                case 'incubator': {
-                    const newDuckId = rebirth?.result;
-                    const oneDuckDetails = await ducksService.getOneDuckDetails(newDuckId);
-                    const { color, duckDetails } = ducksService.getDuckParametersFromGenotype(oneDuckDetails.name);
-                    swalTitle = this.props.t('rebirth.congratulations');
-                    description = <Trans i18nKey="rebirth.congratulations_text" />;
-                    prizeName = (
-                        <Trans
-                            i18nKey={`rebirth.${rebirth?.win}`}
-                            values={{
-                                duckName: duckDetails.name,
-                            }}
-                        />
-                    );
-                    prizeImg = duckDetails.image;
-                    prizeGenotype = oneDuckDetails.name;
-                    prizeBgColor = `#${DUCK_COLORS[color]}`;
-                    break;
-                }
-                // perches
-                default: {
-                    if (rebirth && rebirth.win && rebirth.win.indexOf('perch') !== -1) {
-                        const color = rebirth.win.split('_')[1];
-                        description = <Trans i18nKey="rebirth.congratulations_text" />;
-                        swalTitle = this.props.t('rebirth.congratulations');
-                        prizeName = <Trans i18nKey="rebirth.perch" values={{ color: DuckColorNames[color] }} />;
-                        prizeImg = getPerchUrl(color);
-                        prizeBgColor = `#${DUCK_COLORS[color]}`;
-                    }
-                }
-            }
-            OpenSwalWrapper(SwalType.Simple, {
-                content: (
-                    <Reborn
-                        title={swalTitle}
-                        subText={description}
-                        img={prizeImg}
-                        imgBg={prizeBgColor}
-                        duckName={prizeName}
-                        genotype={prizeGenotype}
-                    />
-                ),
-                buttons: {
-                    cancel: {
-                        text: this.props.t('rebirth.close'),
-                        value: null,
-                        visible: true,
-                        className: '',
-                        closeModal: true,
+            if (rebirth?.win) {
+                OpenSwalWrapper(SwalType.Simple, {
+                    title: 'Congratulations',
+                    content: <RebirthPreview prize={rebirth?.win} rebirthDetails={rebirth} />,
+                    onClose: () => {
+                        window.location.href = '/';
                     },
-                },
-                className: 'swal-modal-footer-blue-center',
-            }).then(async (confirmed) => {
-                if (confirmed) {
-                    this.setState({
-                        redirectToPortfolio: true,
-                    });
-                    swal.close();
-                } else {
-                    this.setState({
-                        redirectToDuck: true,
-                    });
-                }
-            });
+                });
+            }
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
         }

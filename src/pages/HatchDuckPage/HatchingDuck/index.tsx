@@ -11,11 +11,12 @@ import { showErrorMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
 import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
-import { Duck, HatchedCard, HatchingCard } from '$/components/Cards';
+import { HatchedCard, HatchingCard } from '$/components/Cards';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import st from './HatchingDuck.module.scss';
+import DuckPreview from '../DuckPreview/DuckPreview';
 
 interface State {
     duckClaimedSwalOptions: any;
@@ -54,12 +55,13 @@ const HatchingDuck: FC<Props> = ({ duck, updatePageData, lastBlock }) => {
             await waitForTransaction();
 
             const duckData = await ducksService.getOneDuck(address, txId);
+            const duckImage = await ducksService.getDuckImageByAssetId(duckData.assetId);
             updatePageData();
 
             if (duckData) {
                 OpenSwalWrapper(SwalType.Simple, {
                     title: t('incubator.hatching.success_message'),
-                    content: <Duck withoutAuth params={duckData} />,
+                    content: <DuckPreview name={duckData.name} assetId={duckData.assetId} duckImg={duckImage} />,
                 });
             }
         } catch (e) {

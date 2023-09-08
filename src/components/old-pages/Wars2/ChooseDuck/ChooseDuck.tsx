@@ -171,7 +171,7 @@ const ChooseDuck = (): JSX.Element => {
                             <Trans i18nKey="fight.tournament_round_pool" />
                         </div>
                         <div className="choose-duck-info__el__value">
-                            {wars.budget * 12}&nbsp;$CF
+                            {wars.budget * 12}&nbsp;$vEGG
                             {/* <img src="/ducks/egg-token-smooth.svg" alt="token" /> */}
                         </div>
                     </div>

@@ -763,7 +763,7 @@
                 "text_2": "Players can use their own ducks in battles or rent them from other players. The share of the owner is 90%.",
                 "text_3": "To send a duck into battles, <pink>you need to put on a mantle</pink> worth 0.1 EGG on it and <orange>select a collective farm</orange> for which it will fight.",
                 "text_4": "For winning a battle, both the fighting player and the duck’s owner are <span>rewarded with share tokens of the collective farm</span>. It's a special kind of token that entitles you to payouts in EGG.",
-                "text_5": "The amount of the reward for one battle depends on the current pool size per round (<span>24 Collective Farm tokens every 24 hours</span>) and the level of the mantle.",
+                "text_5": "The amount of the reward for one battle depends on the current pool size per round (<span>9 $vEGG tokens every 24 hours</span>) and the level of the mantle.",
                 "text_6": "Each force level of the duck’s mantle increases the reward for winning the battle: by 100% for the jeduck and by 10% for the fighter.",
                 "text_7": "Earned share tokens are automatically sent to participants once a day.",
                 "text_8": "The duck’s win rate and <span>profit are defined by the duck’s genes, rarity and achievements and player skills</span>."
@@ -815,7 +815,7 @@
                 "guide_link": "https://help.wavesducks.com/en/articles/5824780-farming-how-to-produce-eggs",
                 "text_1": "To generate rewards, <span>you need a perch of the same color as the background of the duck that costs 1 EGG</span>. The perch cannot be sold, but can be used with another duck.",
                 "text_2": "<span>Duck rarity may decrease</span>, due to the appearance of a duck with the same genes, and its farming power will decrease also.",
-                "text_3": "There is a common <span>pool of 100 EGGs</span> per day, which is shared among all the ducks involved in farming.",
+                "text_3": "There is a common <span>pool of 40 EGGs</span> per day, which is shared among all the ducks involved in farming.",
                 "text_4": "The <span>share of the duck</span> depends on its rarity and on the total number of ducks in farming.",
                 "text_5": "You can claim EGGs at any time. The minimum amount is 0.01 EGG."
             },
@@ -901,6 +901,8 @@
                 "genesis": "Genesis duck",
                 "gene_artefact": "Lost Duck Gene Artefact",
                 "feed_10": "+10 Feed limit Artefact",
+                "feed_50": "+50 Feed limit Artefact",
+                "feed_100": "+100 Feed limit Artefact",
                 "art_snake": "Snake pet",
                 "art_roboduck": "Roboduck pet",
                 "art_crown": "Crown",

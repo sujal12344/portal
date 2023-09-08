@@ -13,6 +13,7 @@ import TurtleTags from '$/components/turtle/TurtleTags';
 import BackLink from '$/components/common/BackLink';
 import { isAssetId } from '$/utils/assets';
 import { SandProvider } from '$/hooks/items/UseSand';
+import Achievements from '$/components/duck/Achievements';
 
 import ImageCacheContext from './contexts/ImageCacheContext';
 import TabMain from './smarties/TabMain';
@@ -22,7 +23,6 @@ import { getTagsParams } from './config';
 import st from './TurtlePage.module.scss';
 import TabMakeABid from '../DuckPage/smarties/TabMakeABid';
 import TabTrade from './smarties/TabTrade';
-import Achievements from '$/components/duck/Achievements';
 
 interface Props {
     withoutHeader: boolean;

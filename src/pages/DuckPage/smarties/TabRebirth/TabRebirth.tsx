@@ -88,16 +88,17 @@ const TabRebirth: FC = () => {
             <p className={st.text}>{t('duckpage.rebirth_tab.text')}</p>
 
             <RebirthOutcomes />
-
-            {isOwnedByCurrentAddress && (
-                <LockedIfBusy>
-                    <Button fluid size="medium" onClick={handleReborn}>
-                        {rebirthPrice === 0
-                            ? t('duckpage.rebirth_tab.btn_free_text')
-                            : t('duckpage.rebirth_tab.btn_text', { rebirthPrice })}
-                    </Button>
-                </LockedIfBusy>
-            )}
+            <div className={st.burnBtn}>
+                {isOwnedByCurrentAddress && (
+                    <LockedIfBusy>
+                        <Button fluid size="medium" onClick={handleReborn}>
+                            {rebirthPrice === 0
+                                ? t('duckpage.rebirth_tab.btn_free_text')
+                                : t('duckpage.rebirth_tab.btn_text', { rebirthPrice })}
+                        </Button>
+                    </LockedIfBusy>
+                )}
+            </div>
         </>
     );
 };
