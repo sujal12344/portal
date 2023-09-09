@@ -186,27 +186,29 @@ class MarketDataParser:
 
 	@cache.memoize(timeout=600)
 	def calculate_fair_price_jackpot(self):
+		limit = 20
 		find = {
 			"normalizedPriceWaves": {"$gt": 0},
 			"duckName": {'$regex': '^DUCK-.*W.*-JU'}
 
 		}
-		li = self.get_market_from_database(find)
+		li = self.get_market_from_database(find, limit+5)
 		fair_price = statistics.median([n["normalizedPriceWaves"] for n in li[:20]])
-		return (fair_price, li)
+		return fair_price, li
 
 	@cache.memoize(timeout=600)
 	def calculate_fair_price_items(self, item="ART-*?"):
+		limit = 20
 		find = {
 			"duckName": {'$regex': item}
 
 		}
-		li = self.get_market_from_database(find)
+		li = self.get_market_from_database(find, limit+5)
 		if len(li) == 0:
 			fair_price = 10_0000_0000
 		else:
-			fair_price = statistics.median([n["normalizedPriceWaves"] for n in li[:20]])
-		return (fair_price, li)
+			fair_price = statistics.median([n["normalizedPriceWaves"] for n in li[:limit]])
+		return fair_price, li
 
 	@cache.memoize(timeout=600)
 	def calculate_fair_price(self, rarity, children, achievement=False, has_extinct_genes=False,
@@ -254,14 +256,18 @@ class MarketDataParser:
 
 		return fair_price, list_remove_jackpot
 
-	@cache.memoize(timeout=600 )
-	def get_market_from_database(self, find=None, sort=None):
+	@cache.memoize(timeout=600)
+	def get_market_from_database(self, find=None, sort=None, limit=0):
 		if sort is None:
 			sort = [("timestamp", -1)]
 		print("Get uncached marketdata")
 		if find is None:
 			find = {}
-		return list(self.marketdata_collection.find(find).sort(sort))
+
+		if limit != 0:
+			return list(self.marketdata_collection.find(find).sort(sort).limit(limit))
+		else:
+			return list(self.marketdata_collection.find(find).sort(sort))
 
 	@cache.memoize(timeout=600)
 	def get_market_data_artefact(self, item, with_trades=True):

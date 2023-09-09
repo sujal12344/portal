@@ -5,6 +5,7 @@ from scan2.parser.achievementparser import AchievementParser, is_totally_differe
 from scan2.tools.typeenum import NftType
 from scan2.marketdata.marketdataparser import MarketDataParser
 
+
 class DuckAchievementParser(AchievementParser):
 	"""
 	+ pioneer: One of the first 50 genesis ducks its type
@@ -121,10 +122,13 @@ class DuckAchievementParser(AchievementParser):
 				gens_amount[amount] = gens_amount.get(amount, 0) + 1
 				self.nfts[self.breeder_list[i]["NFT"]]["a"].append("multigen")
 		market_data_parser = MarketDataParser()
-		for sale in market_data_parser.get_market_from_database():
+		waves_amount = 1000 * 10 ** 8
+		egg_amount = 100 * 10 ** 8
+		find = {"$or": [{"amount": {"$gt": waves_amount}}, {"eggSell": {"$gt": egg_amount}}]}
+		for sale in market_data_parser.get_market_from_database(find=find):
 			if "DUCK-" in sale["duckName"]:
-				if sale["amount"] >= 1000 * 10**8:
+				if sale["amount"] >= waves_amount:
 					self.nfts[sale["NFT"]]["a"].append("1000waves")
-				elif sale["eggSell"] and sale["amount"] >= 100 * 10**8:
+				elif sale["eggSell"] and sale["amount"] >= egg_amount:
 					self.nfts[sale["NFT"]]["a"].append("1000waves")
 		print(self.type, self.prefix, len(self.full_list), len(self.nfts), __class__.__name__)
