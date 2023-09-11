@@ -24,7 +24,7 @@ export const genesisTurtles = {
     },
 };
 
-export const TURTLE_CURRENT_GENESIS = ['AAAAAAAA', 'BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD'];
+export const TURTLE_CURRENT_GENESIS = ['AAAAAAAA', 'BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD', 'EEEEEEEE'];
 
 export const TurtleColorNames = {
     B: 'Blue',

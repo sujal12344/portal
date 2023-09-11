@@ -778,7 +778,12 @@ class AuthenticationService {
             dApp: TURTLES_BREEDER_DAPP_ADDRESS,
             call: {
                 function: 'startTRTLBreeding',
-                args: [],
+                args: [
+                    {
+                        type: 'string',
+                        value: getReferrerAddress(),
+                    },
+                ],
             },
             payment: payment([
                 {
