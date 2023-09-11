@@ -11,9 +11,10 @@ import st from '../Artefact/Artefact.module.scss';
 interface IProps {
     hideFooter?: boolean;
     onClick?: () => void;
+    num?: number;
 }
 
-const Suit: FC<IProps> = ({ hideFooter, onClick }) => {
+const Suit: FC<IProps> = ({ hideFooter, onClick, num }) => {
     const { t } = useTranslation();
 
     return (
@@ -25,6 +26,7 @@ const Suit: FC<IProps> = ({ hideFooter, onClick }) => {
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
                 {t('suit.suit')}
+                {num}
             </Title>
 
             <p className={st.text}>{t('suit.put_duck')}</p>

@@ -1078,7 +1078,7 @@ class Portfolio extends React.Component<IProps, IState> {
             stats,
             suitModal,
         } = this.state;
-
+        const numberOfSuits = items[Tabs.Suits].length;
         const {
             auth,
             match: { params },
@@ -1186,7 +1186,11 @@ class Portfolio extends React.Component<IProps, IState> {
                                 {activeTab === Tabs.Artefacts && (
                                     <>
                                         {items[Tabs.Suits].map((_, idx) => (
-                                            <Suit key={String(idx)} onClick={this.selectDuckForSuitClick} />
+                                            <Suit
+                                                key={String(idx)}
+                                                onClick={this.selectDuckForSuitClick}
+                                                num={numberOfSuits}
+                                            />
                                         ))}
 
                                         {items[Tabs.LootBoxes].map((lootBoxOrArtefact) =>
