@@ -76,12 +76,14 @@ export default class DuckWorker {
                     removeOnComplete: 1000,
                     removeOnFail: 5000,
                 }),
+            )
+            .then(() =>
+                BullQueues.duckQueue.add(DuckAction.SYNC_GAME_DUCKS, null, {
+                    repeat: { every: 60e3 },
+                    removeOnComplete: 1000,
+                    removeOnFail: 5000,
+                }),
             );
-        BullQueues.duckQueue.add(DuckAction.SYNC_GAME_DUCKS, null, {
-            repeat: { every: 60e3 },
-            removeOnComplete: 1000,
-            removeOnFail: 5000,
-        });
     }
 
     private async setUpDuckWorker(job: Job): Promise<any> {
