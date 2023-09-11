@@ -1182,7 +1182,8 @@
             "earth": "Earthshield Protector",
             "aqua": "Aquaflow Sentinel",
             "flame": "Flameheart Guardian",
-            "wind": "Windwhisper Warden"
+            "wind": "Windwhisper Warden",
+            "wood": "Arbor Shell Defender"
         },
         "has_achievements": {
             "title": "Has Achievements",
