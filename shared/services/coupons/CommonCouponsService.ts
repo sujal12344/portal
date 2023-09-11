@@ -18,6 +18,11 @@ abstract class CommonCouponsService extends AbstractDataFetcher {
         return Math.max(price - availableCoupons, 0) as integer;
     };
 
+    calculateDiscountedPriceTurtles = (price: integer, availableCoupons: integer): integer => {
+        const halfPrice = price / 2;
+        return (halfPrice + Math.max(halfPrice - availableCoupons, 0)) as integer;
+    };
+
     calculateSpentCoupons = (price: integer, availableCoupons: integer): integer => {
         return Math.min(price, availableCoupons) as integer;
     };

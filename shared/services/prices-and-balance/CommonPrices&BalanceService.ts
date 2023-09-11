@@ -545,8 +545,9 @@ abstract class CommonPricesBalanceService {
             this.couponsService.fetchAvailableCoupons(userAddress),
         ]);
         const discountedPrice = roundUp(subtractPercent(this.BEACH_PRICE, 0));
+        console.log('dddddissscountttedddddd', discountedPrice, coupons);
 
-        return this.couponsService.calculateDiscountedPrice(discountedPrice, int(0));
+        return this.couponsService.calculateDiscountedPriceTurtles(discountedPrice, coupons);
     };
 
     calculateDuckHatchPrice = (lastDuckPrice: eggint, availableCoupons: integer): integer => {
