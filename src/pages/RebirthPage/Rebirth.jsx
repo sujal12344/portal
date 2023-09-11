@@ -1,11 +1,12 @@
 import React, { Component } from 'react';
 import { Redirect } from 'react-router-dom';
+import { generatePath } from 'react-router';
 import { withTranslation, Trans } from 'react-i18next';
 import { bindActionCreators } from 'redux';
 import { Button } from 'reactstrap';
 import { connect } from 'react-redux';
 
-// import swal from '@sweetalert/with-react';
+import swal from '@sweetalert/with-react';
 
 import { DUCK_COLORS } from '$shared/constants';
 
@@ -148,9 +149,26 @@ class RebirthPage extends Component {
                 OpenSwalWrapper(SwalType.Simple, {
                     title: 'Congratulations',
                     content: <RebirthPreview prize={rebirth?.win} rebirthDetails={rebirth} />,
-                    onClose: () => {
-                        window.location.href = '/';
+                    buttons: {
+                        cancel: {
+                            text: 'Close',
+                            value: 'close',
+                            visible: true,
+                            className: '',
+                            closeModal: true,
+                        },
                     },
+                }).then((value) => {
+                    switch (value) {
+                        case 'close': {
+                            const pathToRedirect = generatePath(ROUTES.FARM, { address: this.props.auth.address });
+                            window.location.replace(pathToRedirect);
+                            break;
+                        }
+
+                        default:
+                            swal('Congratulations');
+                    }
                 });
             }
         } catch (e) {
