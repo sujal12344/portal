@@ -66,11 +66,7 @@ export default class DuckWorker {
         });
 
         BullQueues.duckQueue.getDelayed().then((jobs) => jobs.map((job) => job.remove()));
-        BullQueues.duckQueue.add(DuckAction.SYNC_GAME_DUCKS, null, {
-            repeat: { every: 60e3 },
-            removeOnComplete: 1000,
-            removeOnFail: 5000,
-        });
+
         BullQueues.duckQueue
             .getRepeatableJobs()
             .then((jobInfo) => Promise.all(jobInfo.map(({ key }) => BullQueues.duckQueue.removeRepeatableByKey(key))))
@@ -81,6 +77,11 @@ export default class DuckWorker {
                     removeOnFail: 5000,
                 }),
             );
+        BullQueues.duckQueue.add(DuckAction.SYNC_GAME_DUCKS, null, {
+            repeat: { every: 60e3 },
+            removeOnComplete: 1000,
+            removeOnFail: 5000,
+        });
     }
 
     private async setUpDuckWorker(job: Job): Promise<any> {
