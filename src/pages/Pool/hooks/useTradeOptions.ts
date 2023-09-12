@@ -17,6 +17,16 @@ export const useTradeOptions = (): { pending: boolean; options: Option[]; refetc
     const [pending, turnPendingOn, turnPendingOff] = useSwitch(false);
     const [options, setOptions] = useState<Option[]>([]);
 
+    function truncateDecimals(num, digits) {
+        var numS = num.toString(),
+            decPos = numS.indexOf('.'),
+            substrLength = decPos == -1 ? numS.length : 1 + decPos + digits,
+            trimmedResult = numS.substr(0, substrLength),
+            finalResult = isNaN(trimmedResult) ? 0 : trimmedResult;
+
+        return parseFloat(finalResult);
+    }
+
     const fetch = useEffectiveCallback(() => {
         turnPendingOn();
         Promise.all([AMMPoolService.getAvailableAssets(), pricesBalanceService.getUserTokensBalance(authAddress)])
@@ -32,7 +42,7 @@ export const useTradeOptions = (): { pending: boolean; options: Option[]; refetc
                         return {
                             assetId,
                             type: assetKey,
-                            balance: Number(balance.toFixed(4)),
+                            balance: truncateDecimals(Number(balance), 4),
                             cover: TOKEN_INFO[assetKey]?.cover,
                         };
                     }),
