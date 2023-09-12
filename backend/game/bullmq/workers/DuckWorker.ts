@@ -212,17 +212,7 @@ export default class DuckWorker {
             }
 
             await this.updateDucks(updateDucksParams, activeGameId, contractItemsDuckIds, farmDucksCount);
-            BullQueues.duckQueue.add(DuckAction.SYNC_GAME_DUCKS, null, {
-                delay: 30e3,
-                removeOnComplete: 1000,
-                removeOnFail: 5000,
-            });
         } catch (e) {
-            BullQueues.duckQueue.add(DuckAction.SYNC_GAME_DUCKS, null, {
-                delay: 60e3,
-                removeOnComplete: 1000,
-                removeOnFail: 5000,
-            });
             throw e;
         }
         basicLog('DUCKWORKER: FINISH SYNC_GAME_DUCKS');
