@@ -1151,6 +1151,7 @@ class Portfolio extends React.Component<IProps, IState> {
 
     reduceListItemsArtifacts = (
         arrayItems: IArtefact[],
+        excludedNames: string[] = ['ART-LAKE', 'ART-HOUSE', 'ART-BIGHOUSE', 'ART-XTREE', 'ART-XSOCK', 'ART-XMISTL'],
     ): Array<{
         item: IArtefact;
         count: number;
@@ -1168,8 +1169,19 @@ class Portfolio extends React.Component<IProps, IState> {
             item: IArtefact;
             count: number;
         }>;
+        let finalArray: Array<{
+            item: IArtefact;
+            count: number;
+        }> = [];
+        finalArray = reducedItemsArray.filter((item) => !excludedNames.includes(item.item.name));
 
-        return reducedItemsArray;
+        for (const item of arrayItems) {
+            if (excludedNames.includes(item.name)) {
+                finalArray.push({ item, count: 0 });
+            }
+        }
+
+        return finalArray.sort((a, b) => b.item.name.localeCompare(a.item.name));
     };
 
     onMantleUpgraded = () => {
@@ -1260,6 +1272,7 @@ class Portfolio extends React.Component<IProps, IState> {
             }
             return accumulator;
         }, []);
+
         const arrayArtifacts = this.reduceListItemsArtifacts(Artefacts);
 
         const {

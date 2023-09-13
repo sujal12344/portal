@@ -74,7 +74,7 @@ const AbstractArtefact: FC<IProps> = ({
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
                 <span className={st.title}>{t(title)}</span>
-                <p className={st.number}>{num}x</p>
+                {num === 0 ? null : <p className={st.number}>{num}x</p>}
             </Title>
 
             {description && <p className={st.text}>{t(description)}</p>}
