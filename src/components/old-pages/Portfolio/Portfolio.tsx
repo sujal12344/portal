@@ -952,7 +952,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 arModal: false,
             });
             const duckName = ducksService.getDuckParametersFromGenotype(genotype).duckDetails.name;
-            showSuccessMessage(this.props.t, 'portfolio.sent_to_metarace', {
+            showSuccessMessage(this.props.t, 'portfolio.sent_to_duck_hunt', {
                 duckName,
             });
         } catch (e) {
