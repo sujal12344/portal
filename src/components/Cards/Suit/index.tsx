@@ -26,7 +26,7 @@ const Suit: FC<IProps> = ({ hideFooter, onClick, num }) => {
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
                 {t('suit.suit')}
-                {num}
+                <p className={st.number}>{num}x</p>
             </Title>
 
             <p className={st.text}>{t('suit.put_duck')}</p>

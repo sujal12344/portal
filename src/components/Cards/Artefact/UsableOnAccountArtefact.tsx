@@ -10,13 +10,14 @@ import AbstractArtefact from './AbstractArtefact';
 interface Props {
     artefact: IArtefact;
     onUse?: (artefact: IArtefact) => Promise<void>;
+    num?: number;
 }
 
-const UsableOnAccountArtefact = ({ artefact, onUse }: Props): JSX.Element => {
+const UsableOnAccountArtefact = ({ artefact, onUse, num }: Props): JSX.Element => {
     const { t } = useTranslation();
     const use = useUsableItemHandler(artefact, { onUse });
 
-    return <AbstractArtefact artefact={artefact} footerButtonText={t('artefact.use')} onClick={use} />;
+    return <AbstractArtefact num={num} artefact={artefact} footerButtonText={t('artefact.use')} onClick={use} />;
 };
 
 export default UsableOnAccountArtefact;

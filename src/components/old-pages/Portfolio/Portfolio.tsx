@@ -33,9 +33,11 @@ import babyDuckService from '$/services/api/baby-duck';
 import scanService from '$/services/api/scan';
 import ducksService from '$/services/api/ducks';
 import metaraceService from '$/services/api/metarace';
+import duckHuntService from '$/services/api/duck-hunt';
 import referralService from '$/services/api/referral';
 import {
     Artefact,
+    ArGlasses,
     CardsContainer,
     Duck,
     DucklingCard,
@@ -112,6 +114,7 @@ interface IState extends ICommonPageState {
     perchModal: boolean;
     beachModal: boolean;
     suitModal: boolean;
+    arModal: boolean;
     mantleModal: boolean;
     showSelectDuckForArtifactModal: boolean;
 
@@ -124,6 +127,7 @@ interface IState extends ICommonPageState {
     disableSelectTurtleForBeach: boolean;
     disableSelectDuckForMantle: boolean;
     disableSelectDuckForSuit: boolean;
+    disableSelectDuckForArGlasses: boolean;
     disableSelectDuckForArtefact: boolean;
 
     stats: IStats;
@@ -194,6 +198,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.TurtlesCanBreed]: [],
             [Tabs.TurtlesNotOnFarming]: [],
             [Tabs.TurtlesOnSale]: [],
+            [Tabs.ArGlasses]: [],
         },
 
         activeTab: Tabs.AllDucks,
@@ -206,6 +211,7 @@ class Portfolio extends React.Component<IProps, IState> {
         perchModal: false,
         beachModal: false,
         suitModal: false,
+        arModal: false,
         mantleModal: false,
         showSelectDuckForArtifactModal: false,
 
@@ -217,6 +223,7 @@ class Portfolio extends React.Component<IProps, IState> {
         disableSelectTurtleForBeach: false,
         disableSelectDuckForMantle: false,
         disableSelectDuckForSuit: false,
+        disableSelectDuckForArGlasses: false,
         disableSelectDuckForArtefact: false,
 
         stats: {
@@ -284,6 +291,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 this.updateLootBoxes(address);
                 this.updateFreeMantles(address);
                 this.updateAvailableSuits(address);
+                this.updateAvailableArGlasses(address);
                 this.updateRebirths(address);
                 this.updateBabyDucks(address);
 
@@ -352,7 +360,6 @@ class Portfolio extends React.Component<IProps, IState> {
     async updateEmptyPerches(address) {
         const emptyPerches = await farmingService.getEmptyPerches(address);
         const emptyBeaches = await turtlesFarmingService.getEmptySands(address);
-
         const emptyPerchesArr: any[] = [];
 
         Object.keys(emptyPerches).forEach((color) => {
@@ -409,6 +416,17 @@ class Portfolio extends React.Component<IProps, IState> {
             items: {
                 ...items,
                 [Tabs.Suits]: new Array(availableSuitsNumber).fill('Suit'),
+            },
+            pagesNumber,
+        }));
+    }
+
+    async updateAvailableArGlasses(address) {
+        const availableArGlassesNumber = await duckHuntService.fetchAvailableItemsNumber(address);
+        this.setState(({ items, pagesNumber }) => ({
+            items: {
+                ...items,
+                [Tabs.ArGlasses]: new Array(availableArGlassesNumber).fill('ArGlasses'),
             },
             pagesNumber,
         }));
@@ -710,6 +728,12 @@ class Portfolio extends React.Component<IProps, IState> {
         }));
     };
 
+    toggleArGlassesModal = () => {
+        this.setState(({ arModal }) => ({
+            arModal: !arModal,
+        }));
+    };
+
     toggleMantleModal = () => {
         this.setState(({ mantleModal }) => ({
             mantleModal: !mantleModal,
@@ -773,6 +797,12 @@ class Portfolio extends React.Component<IProps, IState> {
     selectDuckForSuitClick = () => {
         this.setState({
             suitModal: true,
+        });
+    };
+
+    selectDuckForArClick = () => {
+        this.setState({
+            arModal: true,
         });
     };
 
@@ -902,6 +932,37 @@ class Portfolio extends React.Component<IProps, IState> {
         }
     };
 
+    selectDuckForArGlasses = async (genotype, assetId) => {
+        this.setState({
+            disableSelectDuckForArGlasses: true,
+        });
+        try {
+            let stakeTx = await authService.lockDuckForHunt(this.props.auth.type, assetId, this.props.extraFee);
+
+            if (typeof stakeTx === 'string') {
+                stakeTx = JSON.parse(stakeTx);
+            }
+
+            await apiService.waitForTx(stakeTx.id);
+
+            this.updateAvailableArGlasses(this.state.address);
+            this.updateDucks(this.state.address);
+            this.setState({
+                disableSelectDuckForArGlasses: false,
+                arModal: false,
+            });
+            const duckName = ducksService.getDuckParametersFromGenotype(genotype).duckDetails.name;
+            showSuccessMessage(this.props.t, 'portfolio.sent_to_metarace', {
+                duckName,
+            });
+        } catch (e) {
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
+            this.setState({
+                disableSelectDuckForArGlasses: false,
+            });
+        }
+    };
+
     selectDuckForMantle = async (genotype: string, duckId: string) => {
         this.setState({
             disableSelectDuckForMantle: true,
@@ -1027,6 +1088,90 @@ class Portfolio extends React.Component<IProps, IState> {
         return this.props.auth && this.props.auth.address && this.props.auth.address === this.state.address;
     }
 
+    reduceListItemsFarming = (arrayItems): Array<{ color: string; count: number }> => {
+        const reducedItemsArray: Array<{ color: string; count: number }> = Object.values(
+            arrayItems.reduce((obj, item) => {
+                const color = item.color;
+                // eslint-disable-next-line no-param-reassign
+                obj[color] = obj[color] || { color, count: 0 };
+                // eslint-disable-next-line no-param-reassign
+                obj[color].count++;
+                return obj;
+            }, {}),
+        );
+
+        return reducedItemsArray;
+    };
+
+    reduceListItemsWar = (
+        arrayItems: Array<{
+            artefactId: string;
+            invested: number;
+            level: string;
+            type: string;
+            count: number;
+            status: string;
+            artefact: { id: string; level: number }; // Expecting id to be an object with id and level properties
+        }>,
+    ): Array<{
+        artefactId: string;
+        invested: number;
+        level: string;
+        type: string;
+        count: number;
+        status: string;
+        artefact: { id: string; level: number };
+    }> => {
+        const reducedItemsArray = Object.values(
+            arrayItems.reduce((obj, item) => {
+                const level = item.level;
+                const artefactId = item.artefactId;
+                const invested = item.invested;
+                const type = item.type;
+                const status = item.status;
+                const artefact = { id: item.artefactId, level: item.level };
+                // eslint-disable-next-line no-param-reassign
+                obj[level] = obj[level] || { level, artefactId, invested, type, status, artefact, count: 0 }; // Corrected property name
+                // eslint-disable-next-line no-param-reassign
+                obj[level].count++;
+                return obj;
+            }, {}),
+        ) as Array<{
+            artefactId: string;
+            invested: number;
+            level: string;
+            type: string;
+            count: number;
+            status: string;
+            artefact: { id: string; level: number };
+        }>;
+
+        return reducedItemsArray;
+    };
+
+    reduceListItemsArtifacts = (
+        arrayItems: IArtefact[],
+    ): Array<{
+        item: IArtefact;
+        count: number;
+    }> => {
+        const reducedItemsArray = Object.values(
+            arrayItems.reduce((obj, item) => {
+                const name = item.name;
+                // eslint-disable-next-line no-param-reassign
+                obj[name] = obj[name] || { item, count: 0 };
+                // eslint-disable-next-line no-param-reassign
+                obj[name].count++;
+                return obj;
+            }, {}),
+        ) as Array<{
+            item: IArtefact;
+            count: number;
+        }>;
+
+        return reducedItemsArray;
+    };
+
     onMantleUpgraded = () => {
         const address =
             this.props.match.params && this.props.match.params.address && this.props.match.params.address !== 'null'
@@ -1064,6 +1209,7 @@ class Portfolio extends React.Component<IProps, IState> {
             disableSelectDuckForPerch,
             disableSelectTurtleForBeach,
             disableSelectDuckForSuit,
+            disableSelectDuckForArGlasses,
             hasFreePerch,
             items,
             loaded,
@@ -1077,8 +1223,45 @@ class Portfolio extends React.Component<IProps, IState> {
             showBuyPerch,
             stats,
             suitModal,
+            arModal,
         } = this.state;
         const numberOfSuits = items[Tabs.Suits].length;
+        const mantles = items[Tabs.Mantles];
+
+        const arrayMantles = this.reduceListItemsWar(mantles);
+
+        const numberOfArGlasses = items[Tabs.ArGlasses].length;
+        const numberOfEmptyPerches = items[Tabs.Artefacts].reduce((accumulator, item) => {
+            if (item.isPerch) {
+                accumulator.push({ color: item.color, isPerch: true });
+            }
+            return accumulator;
+        }, []);
+
+        const arrayEmptyPerches: Array<{ color: string; count: number }> =
+            this.reduceListItemsFarming(numberOfEmptyPerches);
+        const numberOfEmptyBeaches = items[Tabs.Artefacts].reduce((accumulator, item) => {
+            if (!item.isPerch) {
+                accumulator.push({ color: item.color, isPerch: true });
+            }
+            return accumulator;
+        }, []);
+        const arrayEmptyBeaches: Array<{ color: string; count: number }> =
+            this.reduceListItemsFarming(numberOfEmptyBeaches);
+        const LootBoxes = items[Tabs.LootBoxes].reduce((accumulator, item) => {
+            if (item.isBox) {
+                accumulator.push(item);
+            }
+            return accumulator;
+        }, []);
+        const Artefacts = items[Tabs.LootBoxes].reduce((accumulator, item) => {
+            if (!item.isBox) {
+                accumulator.push(item);
+            }
+            return accumulator;
+        }, []);
+        const arrayArtifacts = this.reduceListItemsArtifacts(Artefacts);
+
         const {
             auth,
             match: { params },
@@ -1185,37 +1368,25 @@ class Portfolio extends React.Component<IProps, IState> {
 
                                 {activeTab === Tabs.Artefacts && (
                                     <>
-                                        {items[Tabs.Suits].map((_, idx) => (
+                                        {numberOfSuits > 0 && (
                                             <Suit
-                                                key={String(idx)}
+                                                key={String(0)}
                                                 onClick={this.selectDuckForSuitClick}
                                                 num={numberOfSuits}
                                             />
-                                        ))}
-
-                                        {items[Tabs.LootBoxes].map((lootBoxOrArtefact) =>
-                                            lootBoxOrArtefact.isBox ? (
-                                                <LootBox
-                                                    key={lootBoxOrArtefact.boxId}
-                                                    onClick={
-                                                        isCurrentUserPortfolio
-                                                            ? () => this.onLootBoxOpen(lootBoxOrArtefact.boxId)
-                                                            : undefined
-                                                    }
-                                                />
-                                            ) : (
-                                                <Artefact
-                                                    key={lootBoxOrArtefact.assetId}
-                                                    artefact={lootBoxOrArtefact}
-                                                    onUse={isCurrentUserPortfolio ? this.useArtefact : undefined}
-                                                />
-                                            ),
                                         )}
-
-                                        {items[Tabs.Mantles].map((artefact) => (
+                                        {numberOfArGlasses > 0 && (
+                                            <ArGlasses
+                                                key={String(0)}
+                                                onClick={this.selectDuckForArClick}
+                                                num={numberOfArGlasses}
+                                            />
+                                        )}
+                                        {arrayMantles.map((artefact) => (
                                             <FreeMantle
+                                                num={artefact.count}
                                                 key={artefact.artefactId}
-                                                artefact={artefact}
+                                                artefact={artefact.artefact}
                                                 onMantleUpgraded={this.onMantleUpgraded}
                                                 onClick={
                                                     isCurrentUserPortfolio
@@ -1224,29 +1395,52 @@ class Portfolio extends React.Component<IProps, IState> {
                                                 }
                                             />
                                         ))}
-                                        {items[Tabs.Artefacts].map((item, idx) =>
-                                            item.isPerch ? (
+                                        {arrayEmptyPerches.map((perch, idx) =>
+                                            perch.count > 0 ? (
                                                 <EmptyPerch
                                                     key={String(idx)}
                                                     onClick={
                                                         isCurrentUserPortfolio
-                                                            ? () => this.selectDuckForPerchClick(item.color)
+                                                            ? () => this.selectDuckForPerchClick(perch.color)
                                                             : undefined
                                                     }
-                                                    color={item.color}
+                                                    color={perch.color}
+                                                    num={perch.count}
                                                 />
-                                            ) : (
+                                            ) : null,
+                                        )}
+                                        {arrayEmptyBeaches.map((beach, idx) =>
+                                            beach.count > 0 ? (
                                                 <EmptyBeach
                                                     key={String(idx)}
                                                     onClick={
                                                         isCurrentUserPortfolio
-                                                            ? () => this.selectTurtleForBeachClick(item.color)
+                                                            ? () => this.selectTurtleForBeachClick(beach.color)
                                                             : undefined
                                                     }
-                                                    color={item.color}
+                                                    color={beach.color}
+                                                    num={beach.count}
                                                 />
-                                            ),
+                                            ) : null,
                                         )}
+                                        {LootBoxes.map((item) => (
+                                            <LootBox
+                                                key={item.boxId}
+                                                onClick={
+                                                    isCurrentUserPortfolio
+                                                        ? () => this.onLootBoxOpen(item.boxId)
+                                                        : undefined
+                                                }
+                                            />
+                                        ))}
+                                        {arrayArtifacts.map((artefact) => (
+                                            <Artefact
+                                                num={artefact.count}
+                                                key={artefact.item.assetId}
+                                                artefact={artefact.item}
+                                                onUse={isCurrentUserPortfolio ? this.useArtefact : undefined}
+                                            />
+                                        ))}
 
                                         <Modal isOpen={perchModal} size="lg" toggle={this.togglePerchModal}>
                                             <ModalHeader toggle={this.togglePerchModal}>
@@ -1348,6 +1542,51 @@ class Portfolio extends React.Component<IProps, IState> {
                                                             {...(!disableSelectDuckForSuit && {
                                                                 onClick: () =>
                                                                     this.selectDuckForSuit(duck.name, duck.assetId),
+                                                            })}
+                                                        />
+                                                    ))}
+                                                </CardsContainer>
+
+                                                {availableDucks.length === 0 && (
+                                                    <Alert color="warning text-center">
+                                                        <Trans i18nKey="portfolio.no_duck_with_same_color" />
+                                                    </Alert>
+                                                )}
+                                            </ModalBody>
+
+                                            <ModalFooter>
+                                                <Button color="secondary" size="lg" onClick={this.togglePerchModal}>
+                                                    <Trans i18nKey="common.close" />
+                                                </Button>
+                                            </ModalFooter>
+                                        </Modal>
+
+                                        <Modal isOpen={arModal} size="lg" toggle={this.toggleArGlassesModal}>
+                                            <ModalHeader toggle={this.toggleArGlassesModal}>
+                                                <Trans i18nKey="portfolio.select_duck_for_hunt" />
+                                            </ModalHeader>
+
+                                            <ModalBody>
+                                                <Alert color="warning">
+                                                    Please note: ducks locked for Duck Hunt can be unlocked only after 7
+                                                    days!
+                                                </Alert>
+
+                                                <CardsContainer>
+                                                    {availableDucks.map((duck: IDuckDetails) => (
+                                                        <Duck
+                                                            withoutLink
+                                                            withoutGeneration
+                                                            key={duck.assetId}
+                                                            disabled={disableSelectDuckForArGlasses}
+                                                            buttonText="Select"
+                                                            params={duck}
+                                                            {...(!disableSelectDuckForArGlasses && {
+                                                                onClick: () =>
+                                                                    this.selectDuckForArGlasses(
+                                                                        duck.name,
+                                                                        duck.assetId,
+                                                                    ),
                                                             })}
                                                         />
                                                     ))}

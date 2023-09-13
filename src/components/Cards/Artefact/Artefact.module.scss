@@ -37,3 +37,9 @@
     grid-gap: 10px;
     gap: 5px;
 }
+.number {
+    margin-left: 10px;
+    @include circle(45);
+    @include f-center();
+    background-color: aliceblue;
+}

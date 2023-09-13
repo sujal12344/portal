@@ -7,13 +7,14 @@ import AbstractArtefact from './AbstractArtefact';
 
 interface Props {
     artefact: IArtefact;
+    num?: number;
 }
 
-const ArtefactInCooldown = ({ artefact }: Props): JSX.Element => {
+const ArtefactInCooldown = ({ artefact, num }: Props): JSX.Element => {
     const { cooldown } = artefact;
     const { t } = useTranslation();
 
-    return <AbstractArtefact artefact={artefact} footerButtonText={t('artefact.cooldown', { cooldown })} />;
+    return <AbstractArtefact num={num} artefact={artefact} footerButtonText={t('artefact.cooldown', { cooldown })} />;
 };
 
 export default ArtefactInCooldown;

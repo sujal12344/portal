@@ -6,8 +6,9 @@ import AbstractArtefact from './AbstractArtefact';
 
 interface Props {
     artefact: IArtefact;
+    num?: number;
 }
 
-const NoUseArtefact = ({ artefact }: Props): JSX.Element => <AbstractArtefact artefact={artefact} />;
+const NoUseArtefact = ({ artefact, num }: Props): JSX.Element => <AbstractArtefact num={num} artefact={artefact} />;
 
 export default NoUseArtefact;

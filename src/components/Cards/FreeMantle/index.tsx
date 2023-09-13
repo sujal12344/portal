@@ -17,11 +17,12 @@ interface IProps {
         id: string;
         level: number;
     };
+    num: Number;
     onMantleUpgraded: () => void;
     onClick?: () => void;
 }
 
-const FreeMantle: FC<IProps> = ({ artefact, onMantleUpgraded, onClick }) => {
+const FreeMantle: FC<IProps> = ({ artefact, onMantleUpgraded, onClick, num }) => {
     const { t } = useTranslation();
 
     const { authType, userAddress } = useAuth();
@@ -76,6 +77,7 @@ const FreeMantle: FC<IProps> = ({ artefact, onMantleUpgraded, onClick }) => {
             <Title as="h3" size="h2" className={st.titleContainer}>
                 {t('mantle.mantle')}
                 {getLevel()}
+                <p className={st.number}>{num}x</p>
             </Title>
 
             <p className={st.text}>{t('mantle.text')}</p>

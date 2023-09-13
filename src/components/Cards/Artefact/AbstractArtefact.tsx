@@ -21,6 +21,7 @@ interface IProps {
     footer?: TDuckCardFooter;
     footerEl?: ReactNode;
     onClick?: () => void;
+    num?: number;
 }
 
 const AbstractArtefact: FC<IProps> = ({
@@ -31,6 +32,7 @@ const AbstractArtefact: FC<IProps> = ({
     footerEl,
     footerButtonText,
     onClick,
+    num,
 }) => {
     const { assetId, description, onSale, title, type } = artefact ?? {};
     const { t } = useTranslation();
@@ -72,6 +74,7 @@ const AbstractArtefact: FC<IProps> = ({
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
                 <span className={st.title}>{t(title)}</span>
+                <p className={st.number}>{num}x</p>
             </Title>
 
             {description && <p className={st.text}>{t(description)}</p>}

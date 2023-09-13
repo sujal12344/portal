@@ -13,9 +13,10 @@ interface IProps {
     hideFooter?: boolean;
     color: string;
     onClick?: () => void;
+    num?: number;
 }
 
-const EmptyBeach: FC<IProps> = ({ hideFooter, color, onClick }) => {
+const EmptyBeach: FC<IProps> = ({ hideFooter, color, onClick, num }) => {
     const { t } = useTranslation();
 
     return (
@@ -27,6 +28,7 @@ const EmptyBeach: FC<IProps> = ({ hideFooter, color, onClick }) => {
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
                 {t('beach.beach')}
+                <p className={st.number}>{num}x</p>
             </Title>
 
             <p className={st.text}>{t('beach.put_turtle')}</p>

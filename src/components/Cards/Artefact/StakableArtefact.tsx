@@ -11,9 +11,10 @@ import AbstractArtefact from './AbstractArtefact';
 interface Props {
     artefact: IArtefact;
     onUse?: (artefact: IArtefact) => Promise<void>;
+    num?: number;
 }
 
-const StakableArtefact = ({ artefact, onUse }: Props): JSX.Element => {
+const StakableArtefact = ({ artefact, onUse, num }: Props): JSX.Element => {
     const { t } = useTranslation();
     const toggleStake = useStakeableItemHandler(artefact);
     const clickHandler = useEffectiveCallback(async () => {
@@ -27,6 +28,7 @@ const StakableArtefact = ({ artefact, onUse }: Props): JSX.Element => {
                 artefact={artefact}
                 footerButtonText={artefact.isStaked ? t('artefact.is_active') : t('artefact.activate')}
                 onClick={artefact.isStaked ? undefined : clickHandler}
+                num={num}
             />
         );
     }
@@ -36,6 +38,7 @@ const StakableArtefact = ({ artefact, onUse }: Props): JSX.Element => {
             artefact={artefact}
             footerButtonText={artefact.isStaked ? t('artefact.deactivate') : t('artefact.activate')}
             onClick={clickHandler}
+            num={num}
         />
     );
 };

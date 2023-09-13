@@ -8,15 +8,24 @@ import AbstractArtefact from './AbstractArtefact';
 interface Props {
     artefact: IArtefact;
     onUse?: (artefact: IArtefact) => void;
+    num?: number;
 }
 
-const UsableOnDuckArtefact = ({ artefact, onUse }: Props): JSX.Element => {
+const UsableOnDuckArtefact = ({ artefact, onUse, num }: Props): JSX.Element => {
     const { t } = useTranslation();
     const use = useCallback(() => {
         onUse?.(artefact);
     }, [artefact, onUse]);
 
-    return <AbstractArtefact withoutLink artefact={artefact} onClick={use} footerButtonText={t('artefact.use')} />;
+    return (
+        <AbstractArtefact
+            num={num}
+            withoutLink
+            artefact={artefact}
+            onClick={use}
+            footerButtonText={t('artefact.use')}
+        />
+    );
 };
 
 export default UsableOnDuckArtefact;

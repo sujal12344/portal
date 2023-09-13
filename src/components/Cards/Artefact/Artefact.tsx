@@ -13,36 +13,37 @@ import WearableArtefact from './WearableArtefact';
 interface Props {
     artefact: IArtefact;
     onUse?: (artefact: IArtefact) => Promise<void>;
+    num?: number;
 }
 
-const Artefact = ({ artefact, onUse }: Props): JSX.Element => {
+const Artefact = ({ artefact, onUse, num }: Props): JSX.Element => {
     const { type } = artefact;
 
     if (artefactService.isInCooldown(artefact)) {
-        return <ArtefactInCooldown artefact={artefact} />;
+        return <ArtefactInCooldown artefact={artefact} num={num} />;
     }
 
     if (artefactService.isStakeable(type)) {
-        return <StakableArtefact artefact={artefact} onUse={onUse} />;
+        return <StakableArtefact artefact={artefact} onUse={onUse} num={num} />;
     }
 
     if (artefactService.isWearable(type)) {
-        return <WearableArtefact artefact={artefact} onUse={onUse} />;
+        return <WearableArtefact artefact={artefact} onUse={onUse} num={num} />;
     }
 
     if (artefactService.isUsableOnDuck(type)) {
-        return <UsableOnDuckArtefact artefact={artefact} onUse={onUse} />;
+        return <UsableOnDuckArtefact artefact={artefact} onUse={onUse} num={num} />;
     }
 
     if (artefactService.isUsableOnAccount(type)) {
-        return <UsableOnAccountArtefact artefact={artefact} onUse={onUse} />;
+        return <UsableOnAccountArtefact artefact={artefact} onUse={onUse} num={num} />;
     }
 
     if (artefactService.isBreeding(type)) {
-        return <BreedingArtefact artefact={artefact} />;
+        return <BreedingArtefact artefact={artefact} num={num} />;
     }
 
-    return <NoUseArtefact artefact={artefact} />;
+    return <NoUseArtefact artefact={artefact} num={num} />;
 };
 
 export default Artefact;

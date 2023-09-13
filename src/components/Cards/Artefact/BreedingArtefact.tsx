@@ -11,9 +11,10 @@ import AbstractArtefact from './AbstractArtefact';
 
 interface Props {
     artefact: IArtefact;
+    num?: number;
 }
 
-const BreedingArtefact = ({ artefact }: Props): JSX.Element => {
+const BreedingArtefact = ({ artefact, num }: Props): JSX.Element => {
     const { t } = useTranslation();
     const history = useHistory();
 
@@ -24,6 +25,7 @@ const BreedingArtefact = ({ artefact }: Props): JSX.Element => {
             artefact={artefact}
             onClick={linkToBreeding}
             footerButtonText={t('artefact.go_to_breeding')}
+            num={num}
         />
     );
 };

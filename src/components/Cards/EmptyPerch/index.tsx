@@ -13,9 +13,10 @@ interface IProps {
     hideFooter?: boolean;
     color: string;
     onClick?: () => void;
+    num?: number;
 }
 
-const EmptyPerch: FC<IProps> = ({ hideFooter, color, onClick }) => {
+const EmptyPerch: FC<IProps> = ({ hideFooter, color, onClick, num }) => {
     const { t } = useTranslation();
 
     return (
@@ -27,6 +28,7 @@ const EmptyPerch: FC<IProps> = ({ hideFooter, color, onClick }) => {
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
                 {t('perch.perch')}
+                <p className={st.number}>{num}x</p>
             </Title>
 
             <p className={st.text}>{t('perch.put_duck')}</p>

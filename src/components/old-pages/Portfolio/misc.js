@@ -18,6 +18,7 @@ export const Tabs = {
     TurtlesCanBreed: 16,
     TurtlesNotOnFarming: 17,
     TurtlesOnSale: 18,
+    ArGlasses: 19,
 };
 
 export const TabNames = {

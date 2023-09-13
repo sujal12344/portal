@@ -19,5 +19,6 @@ export { default as MetaverseCard } from './MetaverseCard';
 export { default as NewsCard } from './NewsCard';
 export { default as RebirthGates } from './RebirthGates';
 export { default as Suit } from './Suit';
+export { default as ArGlasses } from './ArGlasses';
 
 export { default as CardFooter } from './CardFooter';

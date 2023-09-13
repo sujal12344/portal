@@ -8,9 +8,10 @@ import AbstractArtefact from './AbstractArtefact';
 interface Props {
     artefact: IArtefact;
     onUse?: (artefact: IArtefact) => void;
+    num?: number;
 }
 
-const WearableArtefact = ({ artefact, onUse }: Props): JSX.Element => {
+const WearableArtefact = ({ artefact, onUse, num }: Props): JSX.Element => {
     const { t } = useTranslation();
     const use = useCallback(() => {
         onUse?.(artefact);
@@ -22,6 +23,7 @@ const WearableArtefact = ({ artefact, onUse }: Props): JSX.Element => {
             artefact={artefact}
             onClick={use}
             footerButtonText={t('artefact.select_a_duck')}
+            num={num}
         />
     );
 };
