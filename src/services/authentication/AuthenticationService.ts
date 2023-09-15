@@ -23,7 +23,7 @@ import { getPublicKey } from '$/browser/localStorage/public-key';
 import AuthDataSignStore from './AuthDataSignStore';
 import DECIMALS from '$shared/domain/decimals';
 
-const WAVES_ASSET_ID = getAssetID('WAVES');
+const WAVES_ASSET_ID = null;
 const EGG_ASSET_ID = getAssetID('EGG');
 const SPICE_ASSET_ID = getAssetID('SPICE');
 const OLD_EGG_ASSET_ID = getAssetID('OLD_EGG');
