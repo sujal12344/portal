@@ -5,6 +5,7 @@ import { AuthDataSignService } from '$/services/authentication';
 import { API_URL } from '$/constants';
 
 import helperService from '../helper';
+import { authParams } from '$shared/domain/auth';
 
 class FrontendGameService extends CommonGameApiService {
     helperService = helperService;
@@ -24,7 +25,7 @@ class FrontendGameService extends CommonGameApiService {
         }
 
         return this.helperService.http
-            .put(`${this.API_PREFIX}/ducks/selectedFarm/${duckId}/${farmContract}`)
+            .put(`${this.API_PREFIX}/ducks/selectedFarm/${duckId}/${farmContract}`, AuthDataSignService.authParams)
             .then(({ data }) => data);
     };
 
