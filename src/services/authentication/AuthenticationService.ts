@@ -4,6 +4,7 @@ import { Signer, UserData } from '@waves/signer';
 import { ProviderWeb as ExchangeWeb } from '@waves.exchange/provider-web';
 import { ProviderCloud as ExchangeCloud } from '@waves.exchange/provider-cloud';
 import { base58Encode, base64Encode, stringToBytes } from '@waves/ts-lib-crypto';
+import { ProviderKeeperMobile } from './provider-keeper-mobile';
 
 import type { ArtefactType } from '$shared/types';
 import { getAddress, getAssetID } from '$shared/domain/constants';
@@ -14,7 +15,7 @@ import { toEggs, toEggsInt } from '$shared/domain/amounts';
 import { NODE_URL, SCAN_URL, API_URL } from '$/constants';
 import artefactService from '$/services/api/artefact';
 import collectiveFarmsService from '$/services/api/collective-farm';
-import { KEEPER_LOGIN, WX_EMAIL_LOGIN, WX_WEB_LOGIN } from '$/store/actions/auth.actions';
+import { KEEPER_LOGIN, MOBILE_KEEPER_LOGIN, WX_EMAIL_LOGIN, WX_WEB_LOGIN } from '$/store/actions/auth.actions';
 import reachGoal from '$/utils/reachGoal';
 import { getReferrerAddress } from '$/browser/localStorage';
 import { getPublicKey } from '$/browser/localStorage/public-key';
@@ -86,6 +87,11 @@ class AuthenticationService {
             await this.signer[WX_WEB_LOGIN].setProvider(new ExchangeWeb());
             return;
         }
+        if (authType === MOBILE_KEEPER_LOGIN && !(MOBILE_KEEPER_LOGIN in this.signer)) {
+            this.signer[MOBILE_KEEPER_LOGIN] = new Signer({ NODE_URL });
+            await this.signer[MOBILE_KEEPER_LOGIN].setProvider(new ProviderKeeperMobile());
+            return;
+        }
     }
 
     startWxEmailLogin = async (): Promise<UserData | void> => {
@@ -107,6 +113,11 @@ class AuthenticationService {
         }
         // eslint-disable-next-line no-alert
         alert('Waves keeper is not installed.');
+    };
+
+    startMobileKeeperLogin = async (): Promise<any> => {
+        await this.init(MOBILE_KEEPER_LOGIN);
+        return this.signer[MOBILE_KEEPER_LOGIN].login();
     };
 
     logout = (authType: string): void => {

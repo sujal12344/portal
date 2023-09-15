@@ -4,6 +4,7 @@ import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
 import { Trans, withTranslation } from 'react-i18next';
 import { Redirect } from 'react-router-dom';
+import { isMobile } from 'react-device-detect';
 
 import * as actions from '$/store/actions/actions';
 import ContentWrapper from '$/components/layout/ContentWrapper';
@@ -82,6 +83,11 @@ class LoginPage extends Component<Props, State> {
         this.props.actions.startWxWebLogin();
     };
 
+    startMobileKeeperLogin = (e) => {
+        e.preventDefault();
+        this.props.actions.startMobileKeeperLogin();
+    };
+
     startKeeperLogin = (e) => {
         e.preventDefault();
         this.props.actions.startKeeperLogin();
@@ -118,6 +124,7 @@ class LoginPage extends Component<Props, State> {
         const qs = new URLSearchParams(window.location.search);
         const returnUrl = qs.get('returnUrl');
         const wavesKeeper = window.WavesKeeper;
+        const mobileKeeper = isMobile;
 
         return (
             <ContentWrapper
@@ -180,6 +187,16 @@ class LoginPage extends Component<Props, State> {
                                         ) : (
                                             <Trans i18nKey="login.keeper_not_installed" />
                                         )}
+                                    </a>
+                                )}
+
+                                {mobileKeeper && (
+                                    <a
+                                        href="#"
+                                        className="login-page__authorization_method"
+                                        onClick={this.startMobileKeeperLogin}
+                                    >
+                                        <Trans i18nKey="login.mobile_keeper_link" />
                                     </a>
                                 )}
                                 <TextBox img="/img/svgIcons/waves.svg" text="login.when_register" />

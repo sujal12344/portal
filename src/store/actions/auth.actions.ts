@@ -3,6 +3,7 @@ import type { AnyAction } from 'redux';
 export const WX_EMAIL_LOGIN = 'WX_EMAIL_LOGIN';
 export const WX_WEB_LOGIN = 'WX_CLOUD_LOGIN';
 export const KEEPER_LOGIN = 'KEEPER_LOGIN';
+export const MOBILE_KEEPER_LOGIN = 'MOBILE_KEEPER_LOGIN';
 export const FINISH_LOGIN = 'FINISH_LOGIN';
 export const UPDATE_BALANCES = 'UPDATE_BALANCES';
 export const CONNECT_SOCIAL_PROVIDER = 'CONNECT_SOCIAL_PROVIDER';
@@ -16,6 +17,8 @@ export const startWxEmailLogin = (): AnyAction => ({ type: WX_EMAIL_LOGIN });
 export const startWxWebLogin = (): AnyAction => ({ type: WX_WEB_LOGIN });
 
 export const startKeeperLogin = (): AnyAction => ({ type: KEEPER_LOGIN });
+
+export const startMobileKeeperLogin = (): AnyAction => ({ type: MOBILE_KEEPER_LOGIN });
 
 export const startLogout = (authType: string): AnyAction => ({ type: LOGOUT, authType });
 

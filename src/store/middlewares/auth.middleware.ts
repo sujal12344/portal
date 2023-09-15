@@ -9,6 +9,7 @@ import {
     FINISH_LOGIN,
     KEEPER_LOGIN,
     LOGOUT,
+    MOBILE_KEEPER_LOGIN,
     UPDATE_BALANCES,
     WX_EMAIL_LOGIN,
     WX_WEB_LOGIN,
@@ -69,6 +70,19 @@ const auth: Middleware = (store) => (next) => (action) => {
                     type: FINISH_LOGIN,
                     payload: {
                         type: KEEPER_LOGIN,
+                        ...authData,
+                    },
+                });
+            });
+            break;
+        }
+        case MOBILE_KEEPER_LOGIN: {
+            removePublicKey();
+            authService.startMobileKeeperLogin().then((authData) => {
+                store.dispatch({
+                    type: FINISH_LOGIN,
+                    payload: {
+                        type: MOBILE_KEEPER_LOGIN,
                         ...authData,
                     },
                 });

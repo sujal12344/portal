@@ -33,6 +33,7 @@
         "wx_seed_name": "Log in with Seed ",
         "keeper_not_installed": "not installed",
         "keeper_link": "Use Waves Keeper",
+        "mobile_keeper_link": "Use Waves Keeper Mobile",
         "when_register": "Creating an account in Waves Ducks Game, you automatically create an account in Waves.Exchange. NEVER log into any suspicious websites. You can access the Waves Ducks game features only via Waves.Exchange and wavesducks.com websites",
         "description": "",
         "wx_seed_description": "",
@@ -99,7 +100,7 @@
         "time_and_date": "Time and date",
         "token": "Token"
     },
-    
+
     "metaverse": {
         "title": "Play&Earn",
         "message": "If you are a game developer and want to integrate with Waves Duck Metaverse, write to us hi@wavesducks.com",
@@ -280,7 +281,7 @@
             "on_sale": "On sale",
             "in_wars": "In Duck Wars",
             "in_metarace": "In Metarace",
-            "in_hunt": "In Duck Hunt",          
+            "in_hunt": "In Duck Hunt",
             "on_farming": "On farming",
             "claim": "Claim {{claim}} EGG",
             "stake": "Use",
@@ -1161,7 +1162,7 @@
             "rock": "Rock",
             "grass": "Grass",
             "sand": "Sand",
-            "dirt": "Dirt" 
+            "dirt": "Dirt"
         },
         "tab_names": {
             "ducks": "Ducks",
@@ -1376,7 +1377,7 @@
             "breeding": "Breeding",
             "marketplace": "Marketplace",
             "my_bids": "My bids",
-            "store":"Store",
+            "store": "Store",
             "buy_egg": "Get EGG",
             "guide": "Guide",
             "play_and_earn": "Play and Earn",
@@ -2307,7 +2308,7 @@
         "hatch_success": "You just successfully hatched a duckling!",
         "turn_into_duck_started": "The process of turning duckling into duck started! See the progress in incubator.",
         "create_free_description": "Free duckling will get a name when you feed it",
-        "turned_into_duck":"Congratulations duckling turned into a Duck."
+        "turned_into_duck": "Congratulations duckling turned into a Duck."
     },
     "lootbox": {
         "purchased": "You successfully purchased a lootbox!",
@@ -2554,8 +2555,8 @@
             "feed_limit": {
                 "title": "Feed Limit",
                 "action": "Increase",
-                "duck_hunt":"Collect in Hunt",
-                "store":"Buy in Store"
+                "duck_hunt": "Collect in Hunt",
+                "store": "Buy in Store"
             }
         },
         "errors": {
