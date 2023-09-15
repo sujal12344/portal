@@ -12,6 +12,7 @@ interface IConfig {
     TURTLES_FARMING_DAPP_ADDRESS: string;
     REFERRAL_DAPP_ADDRESS: string;
     REBIRTH_DAPP_ADDRESS: string;
+    TURTLE_REBIRTH_DAPP_ADDRESS: string;
     BABY_DUCKS_DAPP_ADDRESS: string;
     RENT_DAPP_ADDRESS: string;
     NODE_URL: string;
