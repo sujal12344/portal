@@ -19,6 +19,7 @@ export const Tabs = {
     TurtlesNotOnFarming: 17,
     TurtlesOnSale: 18,
     ArGlasses: 19,
+    DucksIdle: 20,
 };
 
 export const TabNames = {
@@ -39,6 +40,7 @@ export const TabNames = {
     'turtles-can-breed': Tabs.TurtlesCanBreed,
     'turtles-not-on-farming': Tabs.TurtlesNotOnFarming,
     'tutles-on-sale': Tabs.TurtlesOnSale,
+    'ducks-idle': Tabs.DucksIdle,
 };
 
 export const findTabNameByIndex = {
@@ -59,6 +61,7 @@ export const findTabNameByIndex = {
     [Tabs.TurtlesNotOnFarming]: 'turtles-not-on-farming',
     [Tabs.TurtlesCanBreed]: 'turtles-can-breed',
     [Tabs.TurtlesOnSale]: 'turtles-on-sale',
+    [Tabs.DucksIdle]: 'ducks-idle',
 };
 
 export const PerchColor = {
@@ -102,4 +105,5 @@ export const getOrderByTypes = (t) => ({
     color: t('marketplace.order_by.color'),
     genes: t('marketplace.order_by.genes'),
     hatchDate: t('marketplace.order_by.hatch_date'),
+    farmPower: t('marketplace.order_by.farm_power'),
 });

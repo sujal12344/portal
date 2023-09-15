@@ -10,6 +10,7 @@ import { REWARD_PER_BLOCK, SCALE } from '../../constants';
 import { isFakeDuck, isJackpot } from '../../domain/ducks';
 import { getKeyPart } from '../../domain/contract-data';
 import { withCache } from '../../utils';
+import { WithFarmPowerParams } from '$shared/types/turtles';
 
 type GenotypeAmounts = {
     byGenotypeAndGeneration: Record<string, number>;
@@ -112,11 +113,12 @@ abstract class CommonProductionService {
             this.farmingTurtlesService.fetchFarmingGlobals(),
         ]);
 
-        return nfts.map((nft) => {
+        const mappedPromises = nfts.map(async (nft) => {
             const genotypeTemplate = this.helperService.getGenotypePattern(nft.name);
             const ducksWithSameGenes = byGenotypeAndGeneration[genotypeTemplate];
-            const rarity = calculateRarity(ducksWithSameGenes + 1, nft);
-            const eggProduction = this.calcEggProduction(rarity, globalFarmingPower);
+            //console.log(nft.name);
+            const rarity = await this.helperService.getTurtleFarmPower(nft.name);
+            const eggProduction = '0';
 
             return {
                 ...nft,
@@ -126,6 +128,10 @@ abstract class CommonProductionService {
                 eggProduction,
             };
         });
+
+        const mappedNfts = await Promise.all(mappedPromises);
+        console.log(mappedNfts);
+        return mappedNfts;
     };
 
     addRarity = async <T extends { issuer: addressId; name: string }>(

@@ -2,7 +2,15 @@ import { TFunction } from 'react-i18next';
 
 import { Tabs, getOrderByTypes } from '$/components/old-pages/Portfolio/misc';
 
-export const DUCK_TABS = [Tabs.AllDucks, Tabs.OnFarming, Tabs.InWars, Tabs.OnSale, Tabs.InGames, Tabs.CanBreed];
+export const DUCK_TABS = [
+    Tabs.AllDucks,
+    Tabs.OnFarming,
+    Tabs.InWars,
+    Tabs.OnSale,
+    Tabs.InGames,
+    Tabs.CanBreed,
+    Tabs.DucksIdle,
+];
 export const DUCKLING_TABS = [Tabs.BabyDucks, Tabs.GenesisDuckling, Tabs.BredDucklings];
 export const TURTLE_TABS = [
     Tabs.Turtles,
@@ -98,6 +106,10 @@ export const DUCK_STATUS_ITEMS = [
         name: String(Tabs.CanBreed),
         title: 'portfolio.tabs.can_breed',
     },
+    {
+        name: String(Tabs.DucksIdle),
+        title: 'portfolio.tabs.ducks_idle',
+    },
 ];
 
 export const TURTLE_STATUS_ITEMS = [
@@ -174,7 +186,7 @@ export const getSortItems = ({ t }: { t: TFunction }): Array<{ name: string; tit
 };
 
 export const getSortItemsTurtles = ({ t }: { t: TFunction }): Array<{ name: string; title: string }> => {
-    const { color, generation, genes, hatchDate, name } = getOrderByTypes(t);
+    const { color, generation, genes, hatchDate, name, farmPower } = getOrderByTypes(t);
 
     return [
         {
@@ -196,6 +208,10 @@ export const getSortItemsTurtles = ({ t }: { t: TFunction }): Array<{ name: stri
         {
             name: hatchDate,
             title: t(hatchDate),
+        },
+        {
+            name: farmPower,
+            title: t(farmPower),
         },
     ];
 };

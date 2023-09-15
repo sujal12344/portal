@@ -159,6 +159,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.TurtlesCanBreed]: 0,
             [Tabs.TurtlesNotOnFarming]: 0,
             [Tabs.TurtlesOnSale]: 0,
+            [Tabs.DucksIdle]: 0,
         },
         currentPage: {
             [Tabs.AllDucks]: 1,
@@ -177,6 +178,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.TurtlesCanBreed]: 1,
             [Tabs.TurtlesNotOnFarming]: 1,
             [Tabs.TurtlesOnSale]: 1,
+            [Tabs.DucksIdle]: 1,
         },
         items: {
             [Tabs.AllDucks]: [],
@@ -199,6 +201,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.TurtlesNotOnFarming]: [],
             [Tabs.TurtlesOnSale]: [],
             [Tabs.ArGlasses]: [],
+            [Tabs.DucksIdle]: [],
         },
 
         activeTab: Tabs.AllDucks,
@@ -536,8 +539,18 @@ class Portfolio extends React.Component<IProps, IState> {
         const ducksInWars = readyDucks.filter((duck) => duck.inWars);
         const fertileDucks = readyDucks.filter((duck) => duck.canBreed);
         const fertileTurtles = turtles.filter((turtle) => turtle.canBreed);
-        const ducksInGames = readyDucks.filter((duck) => duck.world === Worlds.Metarace || duck.world === Worlds.Hunt);
-
+        const ducksInGames = readyDucks.filter(
+            (duck) => duck.world === Worlds.Metarace || duck.world === Worlds.Hunt || duck.inWars,
+        );
+        const ducksIdle = readyDucks.filter(
+            (duck) =>
+                !duck.onFarming &&
+                !duck.onSale &&
+                !duck.inRental &&
+                !duck.inWars &&
+                !duck.stakedOnDuckHouse &&
+                !(duck.world === Worlds.Metarace || duck.world === Worlds.Hunt),
+        );
         let eggProductionTotal = 0;
         let spiceProductionTotal = 0;
         let eggProductionActive = 0;
@@ -603,6 +616,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     [Tabs.Turtles]: turtles,
                     [Tabs.TurtlesCanBreed]: fertileTurtles,
                     [Tabs.TurtlesOnSale]: turtlesOnSale,
+                    [Tabs.DucksIdle]: ducksIdle,
                 },
                 pagesNumber: {
                     ...pagesNumber,
@@ -617,6 +631,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     [Tabs.Turtles]: Math.ceil(turtles.length / ITEMS_PER_PAGE),
                     [Tabs.TurtlesCanBreed]: Math.ceil(fertileTurtles.length / ITEMS_PER_PAGE),
                     [Tabs.TurtlesOnSale]: Math.ceil(turtlesOnSale.length / ITEMS_PER_PAGE),
+                    [Tabs.DucksIdle]: Math.ceil(ducksIdle.length / ITEMS_PER_PAGE),
                 },
                 stats: {
                     ...stats,
@@ -1111,7 +1126,7 @@ class Portfolio extends React.Component<IProps, IState> {
             type: string;
             count: number;
             status: string;
-            artefact: { id: string; level: number }; // Expecting id to be an object with id and level properties
+            artefact: { id: string; level: number };
         }>,
     ): Array<{
         artefactId: string;
@@ -1674,6 +1689,19 @@ class Portfolio extends React.Component<IProps, IState> {
                                     itemsOnPage.map((duck: IDuckDetails) => <Duck key={duck.assetId} params={duck} />)}
 
                                 {activeTab === Tabs.OnFarming &&
+                                    itemsOnPage.map((duck: IDuckDetails) => (
+                                        <Duck
+                                            key={duck.assetId}
+                                            disabled={!(auth && auth.address && address === auth.address)}
+                                            params={duck}
+                                            onClick={
+                                                isCurrentUserPortfolio
+                                                    ? () => this.claimRewardFunction(duck.assetId)
+                                                    : undefined
+                                            }
+                                        />
+                                    ))}
+                                {activeTab === Tabs.DucksIdle &&
                                     itemsOnPage.map((duck: IDuckDetails) => (
                                         <Duck
                                             key={duck.assetId}

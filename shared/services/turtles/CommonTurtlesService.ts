@@ -130,7 +130,7 @@ abstract class CommonTurtlesService {
         }
 
         const duck = await this.assetsService.fetchAssetDetails(duckId.value);
-        const [duckWithRarity] = await this.productionService.addRarity([duck]);
+        const [duckWithRarity] = await this.productionService.addTurtleRarity([duck]);
 
         return duckWithRarity;
     };

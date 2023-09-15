@@ -207,7 +207,8 @@
             "in_games": "In Games",
             "can_breed": "Can breed",
             "turtles": "Turtles",
-            "turtle_on_sale": "On sale"
+            "turtle_on_sale": "On sale",
+            "ducks_idle":"Idle"
         },
         "no_empty_perches": "There are no empty perches...",
         "no_free_mantles": "There are no free mantles...",
@@ -1223,7 +1224,8 @@
             "color": "Background color",
             "name": "Name",
             "genes": "Genes",
-            "hatch_date": "Hatch date"
+            "hatch_date": "Hatch date",
+            "farm_power": "Farm Power"
         },
         "things": {
             "ducks": "Ducks",
