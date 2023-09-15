@@ -918,7 +918,7 @@
                 "art_builtbody": "Built body",
                 "glasses": "AR Glasses",
                 "suit": "Racer Suit",
-                "duckling": "{{ level }}% Duckling",
+                "duckling": "{{ level }} $SPICE Duckling",
                 "duckling_one": "20% Duckling",
                 "duckling_two": "40% Duckling",
                 "duckling_three": "80% Duckling",
