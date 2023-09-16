@@ -19,8 +19,8 @@ export type TTagsTurtleData = {
     generationName?: string;
     generationNumber?: string;
     name: string;
-    rarity?: number;
-    rarityColor: string;
+    farmingPower?: number;
+    farmingColor: string;
     withoutGeneration?: boolean;
 };
 

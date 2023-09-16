@@ -11,7 +11,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import getUrl from '$/utils/getUrl';
 import { toFixed4 } from '$/utils/formatNumber';
 import ROUTES from '$/constants/routes';
-import { getRarityColor } from '$/components/old-pages/Portfolio/misc';
+import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
 import { ETurtleTabs, TTurtleCardFooter } from '$/types/turtle';
 import Title from '$/components/common/Title';
 import TurtleTags from '$/components/turtle/TurtleTags';
@@ -59,7 +59,7 @@ const Turtle: FC<IProps> = (props) => {
         imageClassName,
         overlay,
         params,
-        params: { achievements, assetId, canBreed, name, onFarming, onSale, rarity, toClaim },
+        params: { achievements, assetId, canBreed, name, onFarming, onSale, farmingPower, toClaim },
         secondSection,
         secondSectionClassName,
         to,
@@ -87,8 +87,8 @@ const Turtle: FC<IProps> = (props) => {
         generationName,
         generationNumber,
         name,
-        rarity,
-        rarityColor: getRarityColor(rarity),
+        farmingPower,
+        farmingColor: getFPColor(farmingPower),
         withoutGeneration,
         canBreed,
     };
@@ -140,9 +140,7 @@ const Turtle: FC<IProps> = (props) => {
             <Title as="h3" size="h2" className={st.title}>
                 {title}
             </Title>
-
             <TurtleTags data={tagsParams} className={st.tags} />
-
             {children}
         </Component>
     );

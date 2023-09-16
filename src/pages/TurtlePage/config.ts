@@ -1,7 +1,7 @@
 import { ITurtleParameters, ITurtlesDetails } from '$shared/types';
 
-import { TTagsData } from '$/types/ui/tags';
-import { getRarityColor } from '$/components/old-pages/Portfolio/misc';
+import { TTagsData, TTagsTurtleData } from '$/types/ui/tags';
+import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
 
 export const MANTLE_MAX_LEVEL = 119;
 export const TRANSACTION_FEE = 0.0075;
@@ -12,18 +12,19 @@ export const getTagsParams = ({
 }: {
     data: ITurtlesDetails;
     parameters: ITurtleParameters;
-}): TTagsData => {
-    const { assetId, canBreed, name, rarity } = data;
+}): TTagsTurtleData => {
+    const { assetId, achievements, canBreed, name, farmingPower } = data;
     const { bgColor, generationName, generationNumber } = parameters;
 
     return {
         assetId,
         bgColor,
         canBreed,
+        turtleNumber: achievements?.n,
         generationName,
         generationNumber,
         name,
-        rarity,
-        rarityColor: getRarityColor(rarity),
+        farmingPower: farmingPower,
+        farmingColor: getFPColor(farmingPower),
     };
 };

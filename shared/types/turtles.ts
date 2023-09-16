@@ -28,7 +28,6 @@ export interface ITurtlesDetails {
     isArtefact: boolean;
     auctionId?: string;
     onFarming?: boolean;
-
     canBreed?: boolean;
     eggSell?: boolean;
     isOnOpensea?: boolean;
@@ -40,7 +39,7 @@ export interface ITurtlesDetails {
     gameUnlockTime?: number;
     instantPrice?: number;
     perchColor?: string;
-    rarity?: number;
+    farmingPower: number;
     stakedOnDuckHouse?: assetId;
     startPrice?: number;
     toClaim?: number;

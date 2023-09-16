@@ -3,7 +3,7 @@ import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
 
 import Tag, { IProps as TagProps } from '$/components/common/Tag';
-import { TTagsData } from '$/types/ui/tags';
+import { TTagsTurtleData } from '$/types/ui/tags';
 
 import getTags from './config';
 import st from './TurtleTags.module.scss';
@@ -11,7 +11,7 @@ import st from './TurtleTags.module.scss';
 interface IProps {
     className?: string;
     tagClassName?: string;
-    data: TTagsData;
+    data: TTagsTurtleData;
     size?: TagProps['size'];
 }
 

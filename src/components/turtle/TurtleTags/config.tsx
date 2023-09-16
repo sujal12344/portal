@@ -1,10 +1,11 @@
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 import { TFunction } from 'react-i18next';
 
 import { TURTLE_GENERATION_NAMES } from '$shared/constants';
 
 import { IProps as TagProps } from '$/components/common/Tag';
 import { TTagsTurtleData } from '$/types/ui/tags';
+import { getRarityName } from '$/components/old-pages/Portfolio/misc';
 
 const isBreedLater = (generationName) => {
     const sortedTurtle = Object.keys(TURTLE_GENERATION_NAMES).sort();
@@ -34,6 +35,8 @@ const getTags = (params: IGetTags): TGetTags[] => {
         generationName,
         generationNumber,
         name,
+        farmingPower,
+        farmingColor,
         t,
         withoutGeneration,
     } = params;
@@ -57,6 +60,18 @@ const getTags = (params: IGetTags): TGetTags[] => {
             id: `generation_${assetId}`,
             mod: bgColor,
             tooltipText: t('common.generation_tooltip', { number: generationNumber }),
+        },
+        {
+            isRender: true,
+            content: (
+                <>
+                    {t('turtle.farm_power')}
+                    <strong> {farmingPower?.toFixed(0)}</strong>
+                </>
+            ),
+            id: `rarity_${assetId}`,
+            mod: farmingColor,
+            tooltipText: t('turtle.farm_power'),
         },
         {
             isRender: isBreedLater(generationName),

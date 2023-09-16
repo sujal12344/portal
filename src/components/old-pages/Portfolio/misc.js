@@ -85,6 +85,19 @@ export const getRarityColor = (rarity) => {
     return rarityColor;
 };
 
+export const getFPColor = (rarity) => {
+    let rarityColor = 'bg-rarity-low';
+
+    if (rarity <= 338) {
+        rarityColor = 'bg-rarity-medium';
+    } else if (rarity < 1140) {
+        rarityColor = 'bg-rarity-high';
+    } else {
+        rarityColor = 'bg-rarity-full';
+    }
+
+    return rarityColor;
+};
 export const getRarityName = (rarity, t) => {
     let rarityName = t('common.rarity.common');
     if (rarity === 100) {

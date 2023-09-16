@@ -130,8 +130,9 @@ export const getItemsOnPage = (data: IGetItemsOnPage): any[] => {
             }
 
             case getOrderByTypes(t).farmPower: {
-                const aFarmPower = turtlesService.getTurtleFarmPower(a.name);
-                const bFarmPower = turtlesService.getTurtleFarmPower(b.name);
+                console.log('teeeeeesttttttt', a, b);
+                const aFarmPower = a.farmingPower;
+                const bFarmPower = b.farmingPower;
                 if (aFarmPower > bFarmPower) {
                     return orderDirectionValues[0];
                 }
