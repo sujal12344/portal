@@ -25,7 +25,6 @@ const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 
 const turtlesRepository = {
     getTurtles: async (assetIds: string[], sort?: Sort, pagination?: Pagination): Promise<Internal.TurtleEntity[]> => {
-        console.log('assetIds', assetIds);
         if (assetIds.length === 0) {
             return [];
         }

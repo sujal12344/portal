@@ -1327,6 +1327,7 @@ class Portfolio extends React.Component<IProps, IState> {
             (duck: IDuckDetails) => !duck.onSale && !duck.onFarming && !duck.inWars && !duck.lockedInGame,
         );
 
+        // @ts-ignore
         return (
             <div
                 className={cn('duck-page', 'night-theme', 'portfolio', {

@@ -98,123 +98,119 @@ export default class DuckWorker {
 
     private async syncGameDucks() {
         basicLog('DUCKWORKER: START SYNC_GAME_DUCKS');
-        try {
-            const activeGameId: string | null = await GameModel.findOne({ isActive: true }, { _id: true }).then(
-                // eslint-disable-next-line no-underscore-dangle
-                (game) => (game ? game._id : null),
-            );
-            if (!activeGameId) {
-                basicLog('DUCKWORKER: NO ACTIVE GAME, SKIP SYNC_GAME_DUCKS');
-                return;
-            }
-            const farms = await FarmModel.find({}, { contract: true }).lean().exec();
-            const farmsMap = farms.reduce((acc, farm) => {
-                const account = acc;
-                account[farm.contract] = undefined;
-                return account;
-            }, {} as { [key: string]: undefined });
-            const dAppResponse = await helperService
-                .fetchData(
-                    urlString(`addresses/data/${this.GAME_DAPP_ADDRESS}`, {
-                        matches: 'address_.*?_duck_.*?_artefact_mantle_artefactId_.*?_status',
-                    }),
-                )
-                .then(({ data }) => data as IDAppResponseItem[]);
-            basicLog(`DUCKWORKER: AMOUNT OF DUCKS TO SYNC: ${dAppResponse.length}`);
-            const contractItems: IDAppParsedItem[] = dAppResponse
-                .map((item) => {
-                    try {
-                        const [, ownerAddress, , duckId, , , , mantleArtefactId] = item.key.split('_');
-                        return {
-                            duckId,
-                            mantleArtefactId,
-                            ownerAddress,
-                            status: item.value,
-                        };
-                    } catch (e) {
-                        return null;
-                    }
-                })
-                .filter((item) => !!item);
-            const duckIdMantleIdMap = contractItems.reduce((acc, item) => {
-                const account = acc;
-                account[item.duckId] = item.mantleArtefactId;
-                return account;
-            }, {} as { [key: string]: string });
-            const mantleDetailsMap = await warsService.getArtefactLevels(
-                contractItems.map(({ mantleArtefactId }) => mantleArtefactId),
-            );
-
-            const ducksOwnersIds = Array.from(new Set(contractItems.map(({ ownerAddress }) => ownerAddress)));
-            const activeDuckOwners: IPlayerType[] = await PlayerModel.find(
-                { address: { $in: ducksOwnersIds } },
-                { address: true, [`state.${activeGameId}.selectedFarm`]: true },
-            ).exec();
-            const activeDuckOwnersMap = activeDuckOwners.reduce((acc, item) => {
-                const state = item.state ? item.state[activeGameId] : null;
-                const account = acc;
-
-                if (state) {
-                    account[item.address] = state.selectedFarm;
-                }
-                return account;
-            }, {});
-            const contractItemsDuckIds = contractItems.map(({ duckId }) => duckId);
-            const ducksExists = await DuckModel.find(
-                { assetId: { $in: contractItemsDuckIds } },
-                { assetId: true, farmContract: true, selectFarmContract: true },
-            )
-                .lean()
-                .exec();
-            const duckDetailsMap = new Map<string, IDuckType>(ducksExists.map((duck) => [duck.assetId, duck]));
-            const ducksExistsMap = ducksExists.reduce((acc, { assetId }) => {
-                const account = acc;
-                account[assetId] = void 0;
-                return account;
-            }, {});
-            const ducksOwnersMap: { [key: string]: string } = contractItems.reduce((acc, duck) => {
-                const account = acc;
-                account[duck.duckId] = duck.ownerAddress;
-                return account;
-            }, {});
-            const ducks = await assetsService.fetchAssetsDetails(contractItems.map(({ duckId }) => duckId));
-            const batches = helperService.batchEntries(ducks, 100);
-            const promises = batches.map(async (batch) => {
-                let copyBatch = batch;
-                copyBatch = await ducksService.addItems(copyBatch);
-                copyBatch = await productionService.addRarity(copyBatch);
-                copyBatch = await ducksService.addAchievements(copyBatch);
-                copyBatch.map((nft) => {
-                    const copyNft = nft;
-                    if (nft.achievements?.a && nft.achievements?.a.includes('grownup')) {
-                        copyNft.rarity += 25;
-                    }
-                    return copyNft;
-                });
-                return copyBatch;
-            });
-            const ducksBatches = await Promise.all(promises);
-            const [createDucksParams, updateDucksParams, farmDucksCount] = await this.handleDataPerDuck(
-                ducksBatches,
-                farmsMap,
-                ducksOwnersMap,
-                activeDuckOwnersMap,
-                duckDetailsMap,
-                mantleDetailsMap,
-                duckIdMantleIdMap,
-                ducksExistsMap,
-                activeGameId,
-            );
-
-            if (createDucksParams.length) {
-                basicLog(`DUCKWORKER: CREATE ${createDucksParams.length} DUCKS`);
-                await DuckModel.create(createDucksParams);
-            }
-
-            await this.updateDucks(updateDucksParams, activeGameId, contractItemsDuckIds, farmDucksCount);
-        } catch (e) {
-            throw e;
+        const activeGameId: string | null = await GameModel.findOne({ isActive: true }, { _id: true }).then(
+            // eslint-disable-next-line no-underscore-dangle
+            (game) => (game ? game._id : null),
+        );
+        if (!activeGameId) {
+            basicLog('DUCKWORKER: NO ACTIVE GAME, SKIP SYNC_GAME_DUCKS');
+            return;
         }
+        const farms = await FarmModel.find({}, { contract: true }).lean().exec();
+        const farmsMap = farms.reduce((acc, farm) => {
+            const account = acc;
+            account[farm.contract] = undefined;
+            return account;
+        }, {} as { [key: string]: undefined });
+        const dAppResponse = await helperService
+            .fetchData(
+                urlString(`addresses/data/${this.GAME_DAPP_ADDRESS}`, {
+                    matches: 'address_.*?_duck_.*?_artefact_mantle_artefactId_.*?_status',
+                }),
+            )
+            .then(({ data }) => data as IDAppResponseItem[]);
+        basicLog(`DUCKWORKER: AMOUNT OF DUCKS TO SYNC: ${dAppResponse.length}`);
+        const contractItems: IDAppParsedItem[] = dAppResponse
+            .map((item) => {
+                try {
+                    const [, ownerAddress, , duckId, , , , mantleArtefactId] = item.key.split('_');
+                    return {
+                        duckId,
+                        mantleArtefactId,
+                        ownerAddress,
+                        status: item.value,
+                    };
+                } catch (e) {
+                    return null;
+                }
+            })
+            .filter((item) => !!item);
+        const duckIdMantleIdMap = contractItems.reduce((acc, item) => {
+            const account = acc;
+            account[item.duckId] = item.mantleArtefactId;
+            return account;
+        }, {} as { [key: string]: string });
+        const mantleDetailsMap = await warsService.getArtefactLevels(
+            contractItems.map(({ mantleArtefactId }) => mantleArtefactId),
+        );
+
+        const ducksOwnersIds = Array.from(new Set(contractItems.map(({ ownerAddress }) => ownerAddress)));
+        const activeDuckOwners: IPlayerType[] = await PlayerModel.find(
+            { address: { $in: ducksOwnersIds } },
+            { address: true, [`state.${activeGameId}.selectedFarm`]: true },
+        ).exec();
+        const activeDuckOwnersMap = activeDuckOwners.reduce((acc, item) => {
+            const state = item.state ? item.state[activeGameId] : null;
+            const account = acc;
+
+            if (state) {
+                account[item.address] = state.selectedFarm;
+            }
+            return account;
+        }, {});
+        const contractItemsDuckIds = contractItems.map(({ duckId }) => duckId);
+        const ducksExists = await DuckModel.find(
+            { assetId: { $in: contractItemsDuckIds } },
+            { assetId: true, farmContract: true, selectFarmContract: true },
+        )
+            .lean()
+            .exec();
+        const duckDetailsMap = new Map<string, IDuckType>(ducksExists.map((duck) => [duck.assetId, duck]));
+        const ducksExistsMap = ducksExists.reduce((acc, { assetId }) => {
+            const account = acc;
+            account[assetId] = void 0;
+            return account;
+        }, {});
+        const ducksOwnersMap: { [key: string]: string } = contractItems.reduce((acc, duck) => {
+            const account = acc;
+            account[duck.duckId] = duck.ownerAddress;
+            return account;
+        }, {});
+        const ducks = await assetsService.fetchAssetsDetails(contractItems.map(({ duckId }) => duckId));
+        const batches = helperService.batchEntries(ducks, 100);
+        const promises = batches.map(async (batch) => {
+            let copyBatch = batch;
+            copyBatch = await ducksService.addItems(copyBatch);
+            copyBatch = await productionService.addRarity(copyBatch);
+            copyBatch = await ducksService.addAchievements(copyBatch);
+            copyBatch.map((nft) => {
+                const copyNft = nft;
+                if (nft.achievements?.a && nft.achievements?.a.includes('grownup')) {
+                    copyNft.rarity += 25;
+                }
+                return copyNft;
+            });
+            return copyBatch;
+        });
+        const ducksBatches = await Promise.all(promises);
+        const [createDucksParams, updateDucksParams, farmDucksCount] = await this.handleDataPerDuck(
+            ducksBatches,
+            farmsMap,
+            ducksOwnersMap,
+            activeDuckOwnersMap,
+            duckDetailsMap,
+            mantleDetailsMap,
+            duckIdMantleIdMap,
+            ducksExistsMap,
+            activeGameId,
+        );
+
+        if (createDucksParams.length) {
+            basicLog(`DUCKWORKER: CREATE ${createDucksParams.length} DUCKS`);
+            await DuckModel.create(createDucksParams);
+        }
+
+        await this.updateDucks(updateDucksParams, activeGameId, contractItemsDuckIds, farmDucksCount);
         basicLog('DUCKWORKER: FINISH SYNC_GAME_DUCKS');
     }
 

@@ -130,7 +130,6 @@ export const getItemsOnPage = (data: IGetItemsOnPage): any[] => {
             }
 
             case getOrderByTypes(t).farmPower: {
-                console.log('teeeeeesttttttt', a, b);
                 const aFarmPower = a.farmingPower;
                 const bFarmPower = b.farmingPower;
                 if (aFarmPower > bFarmPower) {

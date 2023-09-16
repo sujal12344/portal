@@ -17,7 +17,7 @@
 
 "@ar-js-org/ar.js@akharazyan/AR.js#master":
   version "3.4.0"
-  resolved "git+ssh://git@github.com/akharazyan/AR.js.git#7a9dc010f804d703abac915ef38805b6e2117628"
+  resolved "https://codeload.github.com/akharazyan/AR.js/tar.gz/7a9dc010f804d703abac915ef38805b6e2117628"
   dependencies:
     "@ar-js-org/artoolkit5-js" "^0.1.3"
     aframe "^1.0.4"
