@@ -35,7 +35,6 @@ class FrontendTurtleService extends CommonTurtlesService {
     APP_URL = APP_URL;
 
     fetchOneTurtleDetails = async (nftId: string): Promise<ITurtlesDetails> => {
-        console.log('fetttttttchhhh detailsssssss');
         const [turtle] = await Promise.all([this.getOneTurtleDetails(nftId)]);
         return turtle;
     };

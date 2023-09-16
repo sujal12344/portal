@@ -203,7 +203,7 @@ class MarketDataParser:
 			"duckName": {'$regex': item}
 
 		}
-		li = self.get_market_from_database(find, limit+5)
+		li = self.get_market_from_database(find,None, limit+5)
 		if len(li) == 0:
 			fair_price = 10_0000_0000
 		else:

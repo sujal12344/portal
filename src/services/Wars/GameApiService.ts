@@ -9,9 +9,10 @@ export default class GameApiService {
         process.env.NODE_ENV === 'development' ? `${API_URL}/game` : 'https://game-server.wavesducks.com/api';
 
     static fetchAvailableGame(address?: string): Promise<WarsState> {
-        return address
+        const result = address
             ? axios.get(`${this.API_PREFIX}?address=${address}`).then(({ data }) => data)
             : axios.get(`${this.API_PREFIX}`).then(({ data }) => data);
+        return result;
     }
 
     static fetchLeaderboardData(gid: string): Promise<any[]> {

@@ -9,7 +9,6 @@ import adminService from '../services/AdminService';
 
 const authGuard = <T>(req: Request<T>, res: Response, next: NextFunction): any => {
     const { s: signature, k: publicKey, t } = req.query as any;
-
     if (!signature || !publicKey) {
         res.status(401);
         res.json({ error: 'auth.required' });
@@ -17,7 +16,6 @@ const authGuard = <T>(req: Request<T>, res: Response, next: NextFunction): any =
     }
 
     const address = verifyAuthentication(signature, publicKey, t);
-
     if (address) {
         // eslint-disable-next-line no-param-reassign
         res.locals.address = address;

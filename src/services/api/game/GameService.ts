@@ -24,7 +24,11 @@ class FrontendGameService extends CommonGameApiService {
         }
 
         return this.helperService.http
-            .put(`${this.API_PREFIX}/ducks/selectedFarm/${duckId}/${farmContract}`, AuthDataSignService.authParams)
+            .put(
+                `${this.API_PREFIX}/ducks/selectedFarm/${duckId}/${farmContract}`,
+                {},
+                { params: AuthDataSignService.authParams },
+            )
             .then(({ data }) => data);
     };
 
