@@ -262,7 +262,10 @@ class MarketDataParser:
 			sort = [("timestamp", -1)]
 		print("Get uncached marketdata")
 		if find is None:
-			find = {}
+			if limit != 0:
+				return list(self.marketdata_collection.find().sort(sort).limit(limit))
+			else:
+				return list(self.marketdata_collection.find().sort(sort))
 
 		if limit != 0:
 			return list(self.marketdata_collection.find(find).sort(sort).limit(limit))

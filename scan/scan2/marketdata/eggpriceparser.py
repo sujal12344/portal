@@ -24,7 +24,7 @@ class EggPriceParser:
 			first_trade_ever = 1621504800000
 			self.get_median_price_for_time(first_trade_ever)
 		else:
-			last_item = self.egg_price_collection.find({}).sort([("end", -1)]).limit(1)[0]
+			last_item = self.egg_price_collection.find().sort([("end", -1)]).limit(1)[0]
 			new_start = last_item['end']
 			current_time = round(time() * 1000)
 			while new_start + 3600000 < current_time:
