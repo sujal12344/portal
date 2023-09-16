@@ -1,7 +1,7 @@
 import Swal, { SweetAlertOptions, SweetAlertResult } from 'sweetalert2';
 
 export const sweetSuccess = <T = any>(
-    options: SweetAlertOptions<T>,
+    options: SweetAlertOptions,
 ): Promise<SweetAlertResult<T extends Promise<infer U> ? U : T>> =>
     Swal.fire<T>({
         ...options,
@@ -9,7 +9,7 @@ export const sweetSuccess = <T = any>(
     });
 
 export const sweetError = <T = any>(
-    options: SweetAlertOptions<T>,
+    options: SweetAlertOptions,
 ): Promise<SweetAlertResult<T extends Promise<infer U> ? U : T>> =>
     Swal.fire<T>({
         ...options,
@@ -17,7 +17,7 @@ export const sweetError = <T = any>(
     });
 
 export const sweetWarning = <T = any>(
-    options: SweetAlertOptions<T>,
+    options: SweetAlertOptions,
 ): Promise<SweetAlertResult<T extends Promise<infer U> ? U : T>> =>
     Swal.fire<T>({
         ...options,

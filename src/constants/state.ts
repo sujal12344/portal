@@ -8,6 +8,6 @@ export const ASYNC_STATE = {
     FAILURE: 'FAILURE',
 };
 
-type AsyncState = typeof ASYNC_STATE[keyof typeof ASYNC_STATE];
+type AsyncState = (typeof ASYNC_STATE)[keyof typeof ASYNC_STATE];
 
 export type { AsyncState };

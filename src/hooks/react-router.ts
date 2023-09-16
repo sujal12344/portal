@@ -6,7 +6,7 @@ import type { ROUTES } from '$/constants';
 
 import useEffectiveCallback from './useEffectiveCallback';
 
-type Routes = typeof ROUTES[keyof typeof ROUTES];
+type Routes = (typeof ROUTES)[keyof typeof ROUTES];
 
 type Stringify<Params> = {
     [K in keyof Params]: string;
@@ -19,8 +19,10 @@ export const useSearchParams = <T extends Record<string, string>>(): { [K in key
     const invoke = useEffectiveCallback(
         <M extends keyof URLSearchParams>(
             methodName: M,
+            // @ts-ignore
             ...args: Parameters<URLSearchParams[M]>
-        ): ReturnType<URLSearchParams[M]> => (paramObj.current[methodName] as any)(...args),
+        ): // @ts-ignore
+        ReturnType<URLSearchParams[M]> => (paramObj.current[methodName] as any)(...args),
     );
 
     return useMemo(

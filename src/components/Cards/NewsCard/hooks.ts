@@ -4,7 +4,7 @@ import { createObserver } from '$/browser/intersectionObserver';
 import { useChangeUserAnnouncement } from '$/hooks/announcements';
 
 interface UseObserve {
-    ({ id: string, canObserve: boolean }): RefObject<HTMLElement>;
+    ({ id, canObserve }): RefObject<HTMLElement>;
 }
 
 // eslint-disable-next-line import/prefer-default-export

@@ -98,6 +98,7 @@ export const useWaitForFillingBalance = (
 
         return () => {
             if (timerRef.current) {
+                // @ts-ignore
                 clearTimeout(timerRef.current);
             }
         };

@@ -4,7 +4,6 @@ import { Worlds } from '$shared/enums';
 
 import ducksService from '$/services/api/ducks';
 import { getOrderByTypes, Tabs } from '$/components/old-pages/Portfolio/misc';
-import turtlesService from '$/services/api/turtles';
 
 export const ITEMS_PER_PAGE = 12;
 

@@ -18,7 +18,7 @@ const BANNED_SENTENCES = [
     'CAtch Result class',
 ];
 
-const consoleInterceptors: { [T in keyof typeof console]?: Array<typeof console[T]> } = {
+const consoleInterceptors: { [T in keyof typeof console]?: Array<(typeof console)[T]> } = {
     log: [
         (...args: any[]): void => {
             const shouldBan = args.some((arg) => {

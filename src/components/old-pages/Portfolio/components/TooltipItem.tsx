@@ -23,6 +23,7 @@ class TooltipItem extends Component<IProps, IState> {
 
     render() {
         return [
+            // @ts-ignore
             <Tooltip
                 {...this.props}
                 isOpen={this.state.tooltipOpen}

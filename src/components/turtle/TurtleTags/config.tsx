@@ -5,7 +5,6 @@ import { TURTLE_GENERATION_NAMES } from '$shared/constants';
 
 import { IProps as TagProps } from '$/components/common/Tag';
 import { TTagsTurtleData } from '$/types/ui/tags';
-import { getRarityName } from '$/components/old-pages/Portfolio/misc';
 
 const isBreedLater = (generationName) => {
     const sortedTurtle = Object.keys(TURTLE_GENERATION_NAMES).sort();

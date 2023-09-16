@@ -11,7 +11,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import getUrl from '$/utils/getUrl';
 import { toFixed4 } from '$/utils/formatNumber';
 import ROUTES from '$/constants/routes';
-import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
+import { getFPColor } from '$/components/old-pages/Portfolio/misc';
 import { ETurtleTabs, TTurtleCardFooter } from '$/types/turtle';
 import Title from '$/components/common/Title';
 import TurtleTags from '$/components/turtle/TurtleTags';

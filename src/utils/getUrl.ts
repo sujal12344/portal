@@ -6,7 +6,7 @@ function getUrl(route: string, params?: ParsedQs): string;
 /**
  * @deprecated For routes use generatePath instead
  */
-function getUrl(route: typeof ROUTES[keyof typeof ROUTES], params: ParsedQs): string;
+function getUrl(route: (typeof ROUTES)[keyof typeof ROUTES], params: ParsedQs): string;
 function getUrl(route: string, params: ParsedQs = {}): string {
     const { query } = params;
     let url = route;

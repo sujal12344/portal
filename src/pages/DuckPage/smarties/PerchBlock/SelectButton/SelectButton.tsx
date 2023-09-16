@@ -21,6 +21,7 @@ const SelectedButton: React.FC<SelectedButtonProps> = ({ children, value, select
         handleButtonClick(value);
         changePerchColorLetter(value);
     };
+    // @ts-ignore
     const buttonClasses = cn(st['selectedButton'], {
         [st.clicked]: isButtonSelected,
     });

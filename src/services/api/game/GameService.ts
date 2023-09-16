@@ -5,7 +5,6 @@ import { AuthDataSignService } from '$/services/authentication';
 import { API_URL } from '$/constants';
 
 import helperService from '../helper';
-import { authParams } from '$shared/domain/auth';
 
 class FrontendGameService extends CommonGameApiService {
     helperService = helperService;

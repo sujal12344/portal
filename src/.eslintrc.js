@@ -140,7 +140,6 @@ module.exports = {
                 'pathGroups': [
                     {
                         group: 'external',
-                        regex: '[react|redux|redux-thunk]',
                         pattern: '*',
                         position: 'before',
                     },

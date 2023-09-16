@@ -1,9 +1,8 @@
 import { ITurtleParameters, ITurtlesDetails } from '$shared/types';
 
-import { TTagsData, TTagsTurtleData } from '$/types/ui/tags';
-import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
+import { TTagsTurtleData } from '$/types/ui/tags';
+import { getFPColor } from '$/components/old-pages/Portfolio/misc';
 
-export const MANTLE_MAX_LEVEL = 119;
 export const TRANSACTION_FEE = 0.0075;
 
 export const getTagsParams = ({
@@ -24,7 +23,7 @@ export const getTagsParams = ({
         generationName,
         generationNumber,
         name,
-        farmingPower: farmingPower,
+        farmingPower,
         farmingColor: getFPColor(farmingPower),
     };
 };

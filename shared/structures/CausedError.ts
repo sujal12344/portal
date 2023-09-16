@@ -9,8 +9,7 @@ class CausedError extends Error {
     cause?: Error | string;
 
     constructor(message: string, options: { cause: any }) {
-        // @ts-expect-error constructor of Error do not apply second parameter for older js
-        super(message, options);
+        super(message);
         if (options !== null && typeof options === 'object' && 'cause' in options && !('cause' in this)) {
             // .cause was specified but the superconstructor
             // did not create an instance property.
