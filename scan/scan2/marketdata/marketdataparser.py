@@ -192,7 +192,7 @@ class MarketDataParser:
 			"duckName": {'$regex': '^DUCK-.*W.*-JU'}
 
 		}
-		li = self.get_market_from_database(find, limit+5)
+		li = self.get_market_from_database(find,None, limit+5)
 		fair_price = statistics.median([n["normalizedPriceWaves"] for n in li[:20]])
 		return fair_price, li
 
