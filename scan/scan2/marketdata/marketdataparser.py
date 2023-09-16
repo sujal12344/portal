@@ -261,16 +261,23 @@ class MarketDataParser:
 		if sort is None:
 			sort = [("timestamp", -1)]
 		print("Get uncached marketdata")
-		if find is None:
+		result = None
+		
+		try:
+			if find is None:
+				if limit != 0:
+					result = self.marketdata_collection.find().sort(sort).limit(limit)
+				else:
+					result = self.marketdata_collection.find().sort(sort)
+	
 			if limit != 0:
-				return list(self.marketdata_collection.find().sort(sort).limit(limit))
+				result = self.marketdata_collection.find(find).sort(sort).limit(limit)
 			else:
-				return list(self.marketdata_collection.find().sort(sort))
-
-		if limit != 0:
-			return list(self.marketdata_collection.find(find).sort(sort).limit(limit))
-		else:
-			return list(self.marketdata_collection.find(find).sort(sort))
+				result = self.marketdata_collection.find(find).sort(sort)
+			return list(result)
+		except Exception:
+			print("EXCEPTION",find, sort, limit,result)
+			return []
 
 	@cache.memoize(timeout=600)
 	def get_market_data_artefact(self, item, with_trades=True):
