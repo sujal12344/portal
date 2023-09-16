@@ -44,7 +44,7 @@ const Victory: FC<VictoryProps> = (props) => {
                             <div className="choose-duck-info__el__title">
                                 <Trans i18nKey="fight.tournament_round_pool" />
                             </div>
-                            <div className="choose-duck-info__el__value">{wars.budget * 12}&nbsp;$CF</div>
+                            <div className="choose-duck-info__el__value">{wars.budget * 12}&nbsp;$vEGG</div>
                         </div>
                     </TooltipItem>
                     <div className="choose-duck-info__el">

@@ -93,7 +93,7 @@ const ChooseCollectiveFarm = (): JSX.Element => {
                             <div className="choose-duck-info__el__title">
                                 <Trans i18nKey="fight.tournament_round_pool" />
                             </div>
-                            <div className="choose-duck-info__el__value">{wars.budget * 12}&nbsp;$CF</div>
+                            <div className="choose-duck-info__el__value">{wars.budget * 12}&nbsp;$vEGG</div>
                         </div>
                     </TooltipItem>
                 </span>
@@ -117,7 +117,7 @@ const ChooseCollectiveFarm = (): JSX.Element => {
                                     4 /
                                     5,
                             )}{' '}
-                            $CF
+                            $vEGG
                         </div>
                     </div>
                 </TooltipItem>
