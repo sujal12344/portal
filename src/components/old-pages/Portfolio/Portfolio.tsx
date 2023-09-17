@@ -983,7 +983,12 @@ class Portfolio extends React.Component<IProps, IState> {
             disableSelectDuckForMantle: true,
         });
         try {
-            let stakeTx = await authService.putOnArtefact(this.props.auth.type, duckId, this.state.selectedMantleId);
+            let stakeTx = await authService.putOnArtefact(
+                this.props.auth.type,
+                duckId,
+                this.state.selectedMantleId,
+                this.props.extraFee,
+            );
 
             if (typeof stakeTx === 'string') {
                 stakeTx = JSON.parse(stakeTx);

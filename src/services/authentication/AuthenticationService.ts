@@ -1319,7 +1319,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    takeOffArtefact = async (authType, duckId, artefactType = 'mantle') => {
+    takeOffArtefact = async (authType, duckId, extraFee, artefactType = 'mantle') => {
         const txOptions = {
             dApp: GAME_DAPP_ADDRESS,
             call: {
@@ -1335,7 +1335,12 @@ class AuthenticationService {
                     },
                 ],
             },
-            payment: [],
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
         };
 
         return this.doSign(authType, txOptions);
@@ -1710,7 +1715,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    putOnArtefact = async (authType, duckId, artefactId) => {
+    putOnArtefact = async (authType, duckId, artefactId, extraFee) => {
         const txOptions = {
             dApp: GAME_DAPP_ADDRESS,
             call: {
@@ -1726,6 +1731,10 @@ class AuthenticationService {
                 {
                     assetId: duckId,
                     amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
                 },
             ]),
         };

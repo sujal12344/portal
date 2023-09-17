@@ -18,6 +18,7 @@ import { ROUTES } from '$/constants';
 import { EDuckTabs } from '$/types/duck';
 
 import { useCollectiveFarm, useImageCacheReset } from '../../hooks';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 type TUseWars = {
     currentFarm: CollectiveFarmBalance | undefined;
@@ -38,6 +39,7 @@ const useWars = (): TUseWars => {
 
     const authType = useSelector(authTypeSelector);
     const imageCacheReset = useImageCacheReset();
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const { currentFarm, setCurrentFarm, handleChangeFarm } = useCollectiveFarm();
 
@@ -54,6 +56,7 @@ const useWars = (): TUseWars => {
                 authType,
                 assetId,
                 selectedMantleId,
+                extraFee,
             );
 
             await waitForTransaction();
