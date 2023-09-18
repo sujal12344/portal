@@ -55,7 +55,7 @@ export default class LapWorker {
     private WAIT_FOR_GAMES_END = ROUND_DURATION * (MAX_ROUND + 1) + 10e3;
 
     private COUPONS_DAPP_ADDRESS = getAddress('COUPONS_DAPP');
-
+    private ITEMS_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
     private BURN_DAPP_ADDRESS = getAddress('BURN_DAPP');
 
     private EGG_ASSET_ID = getAssetID('EGG');
@@ -234,7 +234,9 @@ export default class LapWorker {
             }
 
             const duckWins = await this.getDucksRewardsByLaps([prevLap._id]);
-            const playerWins = await this.getPlayersRewardsByLaps([prevLap._id]);
+            const temp = await this.getPlayersRewardsByLaps(prevLap._id);
+            const playerWins = temp.rewards;
+            const winnerAddress = temp.winnerAddress;
             const totalDuckWins = duckWins.reduce((acc, { winsFactor }) => acc + winsFactor, 0);
             const totalPlayerWins = playerWins.reduce((acc, { winsFactor }) => acc + winsFactor, 0);
             const totalWinsFactor = totalDuckWins + totalPlayerWins;
@@ -282,7 +284,7 @@ export default class LapWorker {
                 if (balance.balance / 1e8 < duckRewardsAmount + playerRewardsAmount + 1) {
                     throw new Error(`Lap ${prevLap._id} payout aborted, not enough funds available`);
                 }
-                await this.executePayout(prevLap._id, farmsHasRewards);
+                await this.executePayout(prevLap._id, farmsHasRewards, winnerAddress);
             }
         } catch (e) {
             console.error(e);
@@ -291,7 +293,11 @@ export default class LapWorker {
         basicLog('LAPWORKER: FINISH CALCULATE_POOL_REWARDS');
     }
 
-    private async executePayout(lapId: any, farmsHasRewards: { [key: string]: IReward[] }): Promise<void> {
+    private async executePayout(
+        lapId: any,
+        farmsHasRewards: { [key: string]: IReward[] },
+        winnerAddress: string,
+    ): Promise<void> {
         basicLog('LAPWORKER: EXECUTING PAYOUT');
         for await (const tmpFarmContract of Object.keys(farmsHasRewards)) {
             const farmContract = FarmsMigrationMap.get(tmpFarmContract) || tmpFarmContract;
@@ -300,6 +306,7 @@ export default class LapWorker {
             if (farmContract !== tmpFarmContract) {
                 rewards = rewards.concat(...(farmsHasRewards[tmpFarmContract] || []));
             }
+
             const transfers = this.mergeTransfers(this.mapRewardsToTransfers(rewards));
             const transfersAmount = this.getTransfersAmount(transfers);
             basicLog(
@@ -329,6 +336,28 @@ export default class LapWorker {
                 await DuckModel.updateMany({ owner: { $in: paidAddresses } }, { [`stats.${lapId}.paid`]: true }).exec();
                 await delay(10_000);
             }
+            basicLog(`Send ITEM-SWORD to : ${winnerAddress}`);
+            const swordSend = invokeScript(
+                {
+                    dApp: this.ITEMS_DAPP_ADDRESS,
+                    call: {
+                        function: 'issueArtefact',
+                        args: [
+                            { type: 'string', value: 'ART-FIRE_SWORD' },
+                            { type: 'string', value: winnerAddress },
+                        ],
+                    },
+                    payment: [],
+                },
+                process.env.GAME_TRANSFER_SEED,
+            );
+            await broadcast(swordSend, NODE_URL).catch(async (e) => {
+                console.error(e);
+                await this.sendToTelegram(`ERROR DURING BROADCAST:\n\n${e.toString()}`);
+                throw e;
+            });
+            await waitForTx(swordSend.id, { apiBase: NODE_URL });
+            basicLog(`Send ITEM-SWORD done to : ${winnerAddress}`);
         }
 
         await this.sendToTelegram(`LAP ${lapId} PAID`);
@@ -344,7 +373,6 @@ export default class LapWorker {
             if (!batches[batchIdx]) batches[batchIdx] = [];
             batches[batchIdx].push(transfers[i]);
         }
-
         return batches.map((transfers) => {
             const result = transfers.map(({ amount, recipient }) => `${recipient}:${amount}`).join(';');
             return invokeScript(
@@ -423,35 +451,36 @@ export default class LapWorker {
             .flat(1);
     }
 
-    private async getPlayersRewardsByLaps(lapIds: string[]): Promise<IReward[]> {
+    private async getPlayersRewardsByLaps(lapId: string): Promise<{ winnerAddress: string; rewards: IReward[] }> {
         const playerRewardsTable: PlayerRewardsTable = {};
+        const players: IPlayerType[] = await PlayerModel.find(
+            {
+                [`state.${lapId}.earned`]: { $exists: true, $gt: 0 },
+                [`state.${lapId}.paid`]: { $in: [null, false] },
+            },
+            { address: true, [`state.${lapId}`]: true },
+        )
+            .lean()
+            .exec();
 
-        for await (const lapId of lapIds) {
-            const players: IPlayerType[] = await PlayerModel.find(
-                {
-                    [`state.${lapId}.earned`]: { $exists: true, $gt: 0 },
-                    [`state.${lapId}.paid`]: { $in: [null, false] },
-                },
-                { address: true, [`state.${lapId}`]: true },
-            )
-                .lean()
-                .exec();
+        const max: IPlayerType = players.reduce((prev, current) =>
+            prev && prev.state[lapId].wins > current.state[lapId].wins ? prev : current,
+        );
+        for (const player of players) {
+            if (!playerRewardsTable[player.address]) playerRewardsTable[player.address] = {};
+            const playerLapSelectedFarm = player.state[lapId].selectedFarm;
+            const playerLapReward = player.state[lapId].earned;
+            const playerLapWinsFactor = player.state[lapId].winsFactor;
 
-            for (const player of players) {
-                if (!playerRewardsTable[player.address]) playerRewardsTable[player.address] = {};
-                const playerLapSelectedFarm = player.state[lapId].selectedFarm;
-                const playerLapReward = player.state[lapId].earned;
-                const playerLapWinsFactor = player.state[lapId].winsFactor;
+            if (!playerRewardsTable[player.address][playerLapSelectedFarm])
+                playerRewardsTable[player.address][playerLapSelectedFarm] = { legacyReward: 0, winsFactor: 0 };
 
-                if (!playerRewardsTable[player.address][playerLapSelectedFarm])
-                    playerRewardsTable[player.address][playerLapSelectedFarm] = { legacyReward: 0, winsFactor: 0 };
-
-                playerRewardsTable[player.address][playerLapSelectedFarm].legacyReward += Number(playerLapReward);
-                playerRewardsTable[player.address][playerLapSelectedFarm].winsFactor += Number(playerLapWinsFactor);
-            }
+            playerRewardsTable[player.address][playerLapSelectedFarm].legacyReward += Number(playerLapReward);
+            playerRewardsTable[player.address][playerLapSelectedFarm].winsFactor += Number(playerLapWinsFactor);
         }
+        const winnerAddress = max.address;
 
-        return Object.keys(playerRewardsTable)
+        const rewards: IReward[] = Object.keys(playerRewardsTable)
             .map((address) =>
                 Object.keys(playerRewardsTable[address]).map((farmContract) => ({
                     farmContract,
@@ -461,6 +490,8 @@ export default class LapWorker {
                 })),
             )
             .flat(1);
+
+        return { winnerAddress, rewards };
     }
 
     private groupRewards(left: IReward[], right: IReward[]): { [key: string]: IReward[] } {
