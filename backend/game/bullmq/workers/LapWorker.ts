@@ -337,6 +337,7 @@ export default class LapWorker {
                 await delay(10_000);
             }
             basicLog(`Send ITEM-SWORD to : ${winnerAddress}`);
+            await this.sendToTelegram(`Send ITEM-SWORD to : ${winnerAddress}`);
             const swordSend = invokeScript(
                 {
                     dApp: this.ITEMS_DAPP_ADDRESS,
@@ -358,6 +359,7 @@ export default class LapWorker {
             });
             await waitForTx(swordSend.id, { apiBase: NODE_URL });
             basicLog(`Send ITEM-SWORD done to : ${winnerAddress}`);
+            await this.sendToTelegram(`Send ITEM-SWORD done to : ${winnerAddress}`);
         }
 
         await this.sendToTelegram(`LAP ${lapId} PAID`);

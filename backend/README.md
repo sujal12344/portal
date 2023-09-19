@@ -67,9 +67,9 @@ In need of manual interference, it is possible to get access to the bull queues 
     ```
 2. Connect to a queue (assuming current redis port)
     ```
-        connect DuckQueue redis://127.0.0.1:6379
+        bull-repl connect -u redis://redis:6379 DuckQueue
         or
-        connect LapQueue redis://127.0.0.1:6379
+        bull-repl connect -u redis://redis:6379 LapQueue
     ```
 3. Perform manual actions. The action names have to match with the actions provided in the workers. Some examples:
     ```
