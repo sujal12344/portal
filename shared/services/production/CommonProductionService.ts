@@ -130,7 +130,6 @@ abstract class CommonProductionService {
         });
 
         const mappedNfts = await Promise.all(mappedPromises);
-        console.log(mappedNfts);
         return mappedNfts;
     };
 

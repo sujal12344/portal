@@ -299,14 +299,12 @@ abstract class CommonTurtlesService {
             getFarmingRewards = false,
             getAchievements = true,
         } = options;
-
         const [freeTurtles, ducksOnSale, ducksOnWars] = await Promise.all([
             getFreeTurtles ? this.helperService.getNftsOnAddress(address) : [],
             getOnSale ? this.getUsersTurtlesOnSale(address) : [],
             getOnFarming ? this.getTurtlesOnFarming(address, { withRewards: getFarmingRewards }) : [],
         ]);
-        let allNfts = [...freeTurtles, ...ducksOnSale, ...ducksOnWars];
-
+        let allNfts: any[] = [...freeTurtles, ...ducksOnSale, ...ducksOnWars];
         // NFT list deduplication
         // May occur due to slow cache invalidation
         // Should be removed when cache data normalization is ready
@@ -328,19 +326,17 @@ abstract class CommonTurtlesService {
         if (getCanBreedStatus) {
             allNfts = await this.turtleBreedingService.addCanBreed(allNfts);
         }
-        const fullTokenDetails = await this.productionService.addRarity(
-            allNfts.sort((a, b) => (a.issueTimestamp > b.issueTimestamp ? -1 : 1)),
-        );
+
         if (getAchievements) {
-            const turtle = await this.addAchievements(fullTokenDetails);
+            const turtle = await this.addAchievements(allNfts);
             return turtle.map((nft) => {
                 return {
                     ...nft,
                     type: '',
-                    id: '',
+                    id: nft.assetId,
                     owner: '',
                     title: '',
-                    onSale: false,
+                    onSale: nft.onSale ? nft.onSale : false,
                     isArtefact: false,
                     minSponsoredAssetFee: 0,
                     farmingPower: this.getTurtleFarmPower(nft.name),
@@ -348,14 +344,14 @@ abstract class CommonTurtlesService {
             });
         }
 
-        return fullTokenDetails.map((nft) => {
+        return allNfts.map((nft) => {
             return {
                 ...nft,
                 type: '',
-                id: '',
+                id: nft.assetId,
                 owner: '',
                 title: '',
-                onSale: false,
+                onSale: nft.onSale ? nft.onSale : false,
                 isArtefact: false,
                 minSponsoredAssetFee: 0,
                 achievements: {

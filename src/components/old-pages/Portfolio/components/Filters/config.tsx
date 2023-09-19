@@ -16,7 +16,7 @@ export const TURTLE_TABS = [
     Tabs.Turtles,
     Tabs.TurtlesOnFarming,
     Tabs.TurtlesCanBreed,
-    Tabs.TurtlesNotOnFarming,
+    Tabs.TurtlesIdle,
     Tabs.TurtlesOnSale,
 ];
 
@@ -108,7 +108,7 @@ export const DUCK_STATUS_ITEMS = [
     },
     {
         name: String(Tabs.DucksIdle),
-        title: 'portfolio.tabs.ducks_idle',
+        title: 'portfolio.tabs.idle',
     },
 ];
 
@@ -122,8 +122,8 @@ export const TURTLE_STATUS_ITEMS = [
         title: 'portfolio.tabs.on_farming',
     },
     {
-        name: String(Tabs.TurtlesNotOnFarming),
-        title: 'portfolio.tabs.not_on_farming',
+        name: String(Tabs.TurtlesIdle),
+        title: 'portfolio.tabs.idle',
     },
     {
         name: String(Tabs.TurtlesCanBreed),

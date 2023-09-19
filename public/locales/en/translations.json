@@ -191,7 +191,7 @@
             "all": "Ducks",
             "all_status": "All states",
             "on_farming": "On Farming",
-            "not_on_farming": "Idle",
+            "idle": "Idle",
             "on_sale": "On Sale",
             "reborn": "Reborn",
             "artefacts": "Items",
@@ -207,8 +207,7 @@
             "in_games": "In Games",
             "can_breed": "Can breed",
             "turtles": "Turtles",
-            "turtle_on_sale": "On sale",
-            "ducks_idle":"Idle"
+            "turtle_on_sale": "On sale"
         },
         "no_empty_perches": "There are no empty perches...",
         "no_free_mantles": "There are no free mantles...",

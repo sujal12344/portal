@@ -16,7 +16,7 @@ export const Tabs = {
     Turtles: 14,
     TurtlesOnFarming: 15,
     TurtlesCanBreed: 16,
-    TurtlesNotOnFarming: 17,
+    TurtlesIdle: 17,
     TurtlesOnSale: 18,
     ArGlasses: 19,
     DucksIdle: 20,

@@ -49,7 +49,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
     const { ducksPrice, eggProductionActive, eggProduction, toClaim, spiceProductionActive } = stats;
     const turtleTabs = [
         Tabs.Turtles,
-        Tabs.TurtlesNotOnFarming,
+        Tabs.TurtlesIdle,
         Tabs.TurtlesOnFarming,
         Tabs.TurtlesCanBreed,
         Tabs.TurtlesOnSale,
