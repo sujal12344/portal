@@ -39,6 +39,8 @@ const getTags = (params: IGetTags): TGetTags[] => {
         rarityColor,
         t,
         withoutGeneration,
+        huntCapacityLeft,
+        huntCapacityTotal,
     } = params;
 
     return [
@@ -73,6 +75,19 @@ const getTags = (params: IGetTags): TGetTags[] => {
             id: `rarity_${assetId}`,
             mod: rarityColor,
             tooltipText: getRarityName(rarity, t),
+        },
+        {
+            isRender: huntCapacityTotal > 0 && huntCapacityTotal > 0,
+            content: (
+                <>
+                    {t('duck.capacity')}
+                    <strong>
+                        {huntCapacityLeft}/{huntCapacityTotal}{' '}
+                    </strong>
+                </>
+            ),
+            id: `power_${assetId}`,
+            theme: 'genotype',
         },
         {
             isRender: isBreedLater(generationName),

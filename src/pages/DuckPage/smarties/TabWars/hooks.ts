@@ -16,9 +16,9 @@ import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
 import { ROUTES } from '$/constants';
 import { EDuckTabs } from '$/types/duck';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import { useCollectiveFarm, useImageCacheReset } from '../../hooks';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 type TUseWars = {
     currentFarm: CollectiveFarmBalance | undefined;

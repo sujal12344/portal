@@ -17,14 +17,12 @@ interface IProps {
 
 const DuckTags: FC<IProps> = ({ className, data, size = 'small', tagClassName }) => {
     const { t } = useTranslation();
-
     return (
         <div className={cn(st.tags, className)}>
             {getTags({ ...data, t }).map(({ isRender, content, id, mod, tooltipText, theme }) => {
                 if (!isRender) {
                     return null;
                 }
-
                 return (
                     <Tag
                         key={id}

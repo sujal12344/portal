@@ -79,7 +79,7 @@ const getDefaultFilters = <T extends TFilteredOffers | TFilteredBidOffers>(
 
             return isCanBreed === canBreed;
         })
-        .filter(({ rarity }) => rarity === -1 || (rarity >= rarityFrom && rarity <= rarityTo) || rarity == undefined)
+        .filter(({ rarity }) => rarity === -1 || (rarity >= rarityFrom && rarity <= rarityTo) || rarity === undefined)
         .filter(({ name }) => {
             const [, genes] = name.split('-');
 

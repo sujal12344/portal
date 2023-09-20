@@ -363,6 +363,7 @@
     },
     "duck": {
         "rarity": "Rarity: ",
+        "capacity": "Capacity: ",
         "genotype": "Genotype",
         "no_ducks_yet": "This user has no ducks yet...",
         "title": "Ducks wallet",

@@ -45,6 +45,15 @@ export interface IAsset {
         a: string[];
         n: null | number;
     };
+
+    hunt?: {
+        dailyLimit: number;
+        totalCapacity: number;
+        laidEggs: number;
+        maxRadius: number;
+        initialTotalCapacity: number;
+        canBeUnstakenAt: null | number;
+    };
     eggProduction?: any;
     onFarming?: any;
     onSale?: any;

@@ -9,6 +9,9 @@ export type TTagsData = {
     rarity?: number;
     rarityColor: string;
     withoutGeneration?: boolean;
+
+    huntCapacityLeft: number;
+    huntCapacityTotal: number;
 };
 
 export type TTagsTurtleData = {
