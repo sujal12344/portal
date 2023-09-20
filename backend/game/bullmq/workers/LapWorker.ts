@@ -336,31 +336,32 @@ export default class LapWorker {
                 await DuckModel.updateMany({ owner: { $in: paidAddresses } }, { [`stats.${lapId}.paid`]: true }).exec();
                 await delay(10_000);
             }
-            basicLog(`Send ITEM-SWORD to : ${winnerAddress}`);
-            await this.sendToTelegram(`Send ITEM-SWORD to : ${winnerAddress}`);
-            const swordSend = invokeScript(
-                {
-                    dApp: this.ITEMS_DAPP_ADDRESS,
-                    call: {
-                        function: 'issueArtefact',
-                        args: [
-                            { type: 'string', value: 'ART-FIRE_SWORD' },
-                            { type: 'string', value: winnerAddress },
-                        ],
-                    },
-                    payment: [],
-                },
-                process.env.GAME_TRANSFER_SEED,
-            );
-            await broadcast(swordSend, NODE_URL).catch(async (e) => {
-                console.error(e);
-                await this.sendToTelegram(`ERROR DURING BROADCAST:\n\n${e.toString()}`);
-                throw e;
-            });
-            await waitForTx(swordSend.id, { apiBase: NODE_URL });
-            basicLog(`Send ITEM-SWORD done to : ${winnerAddress}`);
-            await this.sendToTelegram(`Send ITEM-SWORD done to : ${winnerAddress}`);
         }
+
+        basicLog(`Send ITEM-SWORD to : ${winnerAddress}`);
+        await this.sendToTelegram(`Send ITEM-SWORD to : ${winnerAddress}`);
+        const swordSend = invokeScript(
+            {
+                dApp: this.ITEMS_DAPP_ADDRESS,
+                call: {
+                    function: 'issueArtefact',
+                    args: [
+                        { type: 'string', value: 'ART-FIRE_SWORD' },
+                        { type: 'string', value: winnerAddress },
+                    ],
+                },
+                payment: [],
+            },
+            process.env.GAME_TRANSFER_SEED,
+        );
+        await broadcast(swordSend, NODE_URL).catch(async (e) => {
+            console.error(e);
+            await this.sendToTelegram(`ERROR DURING BROADCAST:\n\n${e.toString()}`);
+            throw e;
+        });
+        await waitForTx(swordSend.id, { apiBase: NODE_URL });
+        basicLog(`Send ITEM-SWORD done to : ${winnerAddress}`);
+        await this.sendToTelegram(`Send ITEM-SWORD done to : ${winnerAddress}`);
 
         await this.sendToTelegram(`LAP ${lapId} PAID`);
         await setCacheData(`LAP_PAID_${lapId}`, true);
