@@ -49,7 +49,7 @@
         }
     },
     "dependencies": {
-        "@ar-js-org/ar.js": "waves-ducks-core/AR.js#master",
+        "@ar-js-org/ar.js": "^3.4.5",
         "@babel/cli": "^7.7.4",
         "@babel/core": "^7.7.4",
         "@babel/preset-env": "^7.7.4",
@@ -59,7 +59,7 @@
         "@googlemaps/js-api-loader": "^1.14.3",
         "@keeper-wallet/swap-client": "^0.1.0",
         "@keeper-wallet/waves-crypto": "^3.0.8",
-        "@react-three/fiber": "^8.0.26",
+        "@react-three/fiber": "^8.14.2",
         "@reduxjs/toolkit": "^1.6.2",
         "@sentry/browser": "^7.12.0",
         "@sentry/integrations": "^7.12.0",
@@ -125,7 +125,7 @@
         "sweetalert2": "^11.4.29",
         "sweetalert2-react-content": "^5.0.3",
         "swiper": "^8.3.2",
-        "three": "^0.133.0",
+        "three": "^0.156.1",
         "typescript": "^4.5.5",
         "uuid": "^8.3.2",
         "waves-helper": "^0.0.6",

@@ -35,11 +35,14 @@ class StatsService {
 
     async getUserTotalEarnedSpice(address: string, deviceId?: string) {
         const userRewards = await goldenEggRepository.getUnpaidRewardsForUser(address, deviceId);
+        const spiceRewardMultiplier = appConfigService.getSpiceRewardMultiplier();
 
         return userRewards.reduce((acc, { opened, reward }) => {
             return (
                 acc +
-                (opened && reward && reward.type === RewardTypesEnum.SPICE ? reward.amount * reward.multiplier : 0)
+                (opened && reward && reward.type === RewardTypesEnum.SPICE
+                    ? reward.amount * (reward.multiplier ?? 1) * spiceRewardMultiplier
+                    : 0)
             );
         }, 0);
     }

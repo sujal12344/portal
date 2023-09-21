@@ -3,18 +3,21 @@ import { broadcast, massTransfer, waitForTx } from '@waves/waves-transactions';
 import { configService } from '../config/ConfigService';
 import { log } from '../utils';
 import sentryLoggerService, { SentryLoggingTags } from '../LoggerService';
+import appConfigService from '../AppConfigService';
 
 const HUNT_TRANSFER_SEED = configService.getValue('HUNT_TRANSFER_SEED');
 
 class PaymentsService {
     async massTransferSpices(batch: { address: string; amount: number }[]) {
         try {
+            const spiceRewardMultiplier = appConfigService.getSpiceRewardMultiplier();
+
             const massTransferTx = massTransfer(
                 {
                     transfers: batch.map((item) => {
                         return {
                             recipient: item.address,
-                            amount: item.amount * 3,
+                            amount: item.amount * spiceRewardMultiplier,
                         };
                     }),
                     assetId: configService.getValue('SPICE_ASSET_ID'),

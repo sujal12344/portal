@@ -558,9 +558,14 @@ export class RewardsService {
             this.attachUserAddressToEggs(openEggRequest);
         }
 
+        const spiceRewardMultiplier = appConfigService.getSpiceRewardMultiplier();
+
         return {
             ...rewardObject,
-            amount: rewardObject.receiverAddress === openEggRequest.address ? rewardObject.amount : 0,
+            amount:
+                rewardObject.receiverAddress === openEggRequest.address
+                    ? rewardObject.amount * spiceRewardMultiplier
+                    : 0,
         };
     }
 

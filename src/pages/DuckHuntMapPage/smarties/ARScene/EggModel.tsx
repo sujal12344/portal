@@ -2,7 +2,6 @@ import React, { MutableRefObject, useEffect, useRef, useState } from 'react';
 import { AnimationMixer, LoopOnce, Vector3, type Group } from 'three';
 
 import { useFrame, useLoader, useThree } from '@react-three/fiber';
-import { Euler } from 'three/src/math/Euler';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
 
 import type { HuntEgg, HuntReward } from '$shared/types';
@@ -11,7 +10,6 @@ import { sleep } from '$shared/utils';
 import FrustumCheck from './FrustumCheck';
 import arSceneEventBus from './ARSceneEventBus';
 
-const eggModelRotation = new Euler(0, Math.PI / 2, 0);
 const eggModelScale = new Vector3(1, 1, 1);
 
 interface Props {
@@ -82,13 +80,15 @@ const EggModel = ({ egg, threexRef, onCapture, changeCaptureAbility }: Props): J
     }, [threexRef, eggGroupRef, camera]);
 
     useFrame((state, delta) => {
+        eggGroupRef?.current?.rotation?.set(0, Math.PI / 2, 0);
+
         if (isEggAnimationPlaying) {
             mixerRef.current?.update(delta);
         }
     });
 
     return (
-        <group ref={eggGroupRef} scale={eggModelScale} rotation={eggModelRotation}>
+        <group ref={eggGroupRef} scale={eggModelScale}>
             {changeCaptureAbility && <FrustumCheck objectRef={eggGroupRef} onChange={changeCaptureAbility} />}
             <primitive object={scene} />
         </group>

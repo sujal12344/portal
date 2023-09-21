@@ -181,6 +181,10 @@ class AppConfigService {
     getLivenessVerificationTime(): number {
         return this.get(APP_CONFIGS.LIVENESS_VERIFICATION_INTERVAL_HOURS, 6);
     }
+
+    getSpiceRewardMultiplier(): number {
+        return this.get(APP_CONFIGS.SPICE_MULTIPLIER, 3);
+    }
 }
 
 const appConfig = new AppConfigService();

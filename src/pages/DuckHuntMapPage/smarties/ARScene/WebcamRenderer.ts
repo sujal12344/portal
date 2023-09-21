@@ -1,20 +1,12 @@
 import * as THREE from 'three';
-import {
-    Mesh,
-    MeshBasicMaterial,
-    OrthographicCamera,
-    PlaneBufferGeometry,
-    Scene,
-    VideoTexture,
-    WebGLRenderer,
-} from 'three';
+import { Mesh, MeshBasicMaterial, OrthographicCamera, PlaneGeometry, Scene, VideoTexture, WebGLRenderer } from 'three';
 
 import { attempt, debounce, sleep } from '$shared/utils';
 
 export default class WebcamRenderer {
     private readonly sceneWebcam: Scene;
 
-    private readonly geom: PlaneBufferGeometry | undefined;
+    private readonly geom: PlaneGeometry | undefined;
 
     private readonly mesh: Mesh;
 
@@ -38,7 +30,7 @@ export default class WebcamRenderer {
         this.texture = new THREE.VideoTexture(videoElement);
         this.material = new THREE.MeshBasicMaterial({ map: this.texture, color: 0xaaaaaa });
         // this.material = new THREE.MeshBasicMaterial({ color: '#ff0000' });
-        this.geom = new THREE.PlaneBufferGeometry();
+        this.geom = new THREE.PlaneGeometry();
         this.mesh = new THREE.Mesh(this.geom, this.material);
         this.sceneWebcam.add(this.mesh);
         this.cameraWebcam = new THREE.OrthographicCamera(-0.5, 0.5, 0.5, -0.5, 0, 10);
