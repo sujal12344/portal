@@ -18,6 +18,7 @@ import { IProps as StatisticsProps } from '../../../DuckPage/components/Statisti
 import icoFarming from '../../../DuckPage/smarties/TabMain/img/farming.svg';
 import icoSend from '../../../DuckPage/smarties/TabMain/img/send.svg';
 import icoTrade from '../../../DuckPage/smarties/TabMain/img/trade.svg';
+import icoRebirth from './img/rebirth.svg';
 import st from './TabMain.module.scss';
 
 interface IGetActions {
@@ -73,7 +74,14 @@ export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPric
                 />
             ),
         },
-
+        {
+            id: 'rebirth',
+            hidden: false,
+            href: getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.REBIRTH }),
+            icon: icoRebirth,
+            mod: st.btnRebirth,
+            title: t('duckpage.main_tab.actions.rebirth'),
+        },
         {
             id: 'send',
             hidden: !isOwnedByCurrentAddress,

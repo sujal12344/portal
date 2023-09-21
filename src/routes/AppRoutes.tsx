@@ -29,6 +29,7 @@ const HatchDuckling = lazy(() => import('../pages/HatchDucklingPage'));
 const Settings = lazy(() => import('../pages/SettingsPage'));
 const Referrals = lazy(() => import('../pages/ReferralsPage'));
 const Rebirth = lazy(() => import('../pages/RebirthPage/Rebirth'));
+const RebirthTurtle = lazy(() => import('../pages/RebirthTurtlePage/RebirthTurtle'));
 const ArtefactPage = lazy(() => import('../pages/ArtefactPage'));
 const CommunityDucks2021 = lazy(() => import('../pages/CommunityDucksPage2021'));
 const CommunityDucks = lazy(() => import('../pages/CommunityDucksPage'));
@@ -73,6 +74,7 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.FARM} component={Portfolio} />
                     <Route path={ROUTES.DUCKLING} component={DucklingPage} />
                     <Route path={ROUTES.REBIRTH} component={Rebirth} />
+                    <Route path={ROUTES.REBIRTH_TURTLE} component={RebirthTurtle} />
                     <Route path={ROUTES.ITEM} component={ArtefactPage} />
                     <Route path={ROUTES.BREEDING} component={BreedingPage} />
                     <Route path={ROUTES.TURTLES_BREEDING} component={TurtlesBreedingPage} />

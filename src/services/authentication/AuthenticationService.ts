@@ -48,6 +48,7 @@ const DUCK_HOUSE_DAPP_ADDRESS = getAddress('DUCK_HOUSE_DAPP');
 const MEGA_DUCK_HOUSE_DAPP_ADDRESS = getAddress('MEGA_DUCK_HOUSE_DAPP');
 const MARKETPLACE_PROXY_ADDRESS = getAddress('MARKETPLACE_PROXY');
 const REBIRTH_DAPP_ADDRESS = getAddress('REBIRTH_DAPP');
+const TURTLE_REBIRTH_DAPP_ADDRESS = getAddress('TURTLE_REBIRTH_DAPP');
 const SPENCER_PROXY_DAPP_ADDRESS = getAddress('SPENCER_PROXY_DAPP');
 const SWAP_DAPP_ADDRESS = getAddress('SWAP_DAPP');
 const SWOP_PROMO_ADDRESS = getAddress('SWOP_PROMO');
@@ -1252,6 +1253,64 @@ class AuthenticationService {
         const txOptions = {
             dApp: REBIRTH_DAPP_ADDRESS,
             // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'finishRebirth',
+                args: [
+                    {
+                        type: 'string',
+                        value: initTxId,
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: feeAmount,
+                },
+            ],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    initTurtleRebirth = async (authType, assetId, wavesAmount, spiceAmount, rebirthPrice) => {
+        const txOptions = {
+            dApp: TURTLE_REBIRTH_DAPP_ADDRESS,
+            call: {
+                function: 'initRebirth',
+                args: [
+                    {
+                        type: 'string',
+                        value: getReferrerAddress(),
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId,
+                    amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: wavesAmount,
+                },
+                {
+                    assetId: SPICE_ASSET_ID,
+                    amount: spiceAmount,
+                },
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: rebirthPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    finishTurtleRebirth = async (authType, initTxId, feeAmount) => {
+        const txOptions = {
+            dApp: TURTLE_REBIRTH_DAPP_ADDRESS,
             call: {
                 function: 'finishRebirth',
                 args: [

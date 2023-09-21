@@ -28,6 +28,7 @@ import turtlesFarmingService from '$/services/api/turtles-farming';
 import transactionService from '$/services/api/transaction';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import rebirthService from '$/services/api/rebirth';
+import rebirthTurtleService from '$/services/api/rebirth-turtle';
 import warsService from '$/services/api/wars';
 import babyDuckService from '$/services/api/baby-duck';
 import scanService from '$/services/api/scan';
@@ -46,6 +47,7 @@ import {
     FreeMantle,
     LootBox,
     RebirthGates,
+    RebirthTurtlesGates,
     Suit,
     Turtle,
 } from '$/components/Cards';
@@ -160,6 +162,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.TurtlesIdle]: 0,
             [Tabs.TurtlesOnSale]: 0,
             [Tabs.DucksIdle]: 0,
+            [Tabs.RebirthsTurtles]: 0,
         },
         currentPage: {
             [Tabs.AllDucks]: 1,
@@ -179,6 +182,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.TurtlesIdle]: 1,
             [Tabs.TurtlesOnSale]: 1,
             [Tabs.DucksIdle]: 1,
+            [Tabs.RebirthsTurtles]: 1,
         },
         items: {
             [Tabs.AllDucks]: [],
@@ -202,6 +206,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.TurtlesOnSale]: [],
             [Tabs.ArGlasses]: [],
             [Tabs.DucksIdle]: [],
+            [Tabs.RebirthsTurtles]: [],
         },
 
         activeTab: Tabs.AllDucks,
@@ -296,6 +301,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 this.updateAvailableSuits(address);
                 this.updateAvailableArGlasses(address);
                 this.updateRebirths(address);
+                this.updateRebirthsTurtles(address);
                 this.updateBabyDucks(address);
 
                 this.setState({
@@ -496,6 +502,24 @@ class Portfolio extends React.Component<IProps, IState> {
             pagesNumber: {
                 ...pagesNumber,
                 [Tabs.Rebirths]: Math.ceil(filteredRebirths.length / 4),
+            },
+        }));
+    }
+
+    async updateRebirthsTurtles(address) {
+        const rebirths = await rebirthTurtleService.getRebirthsTurtle(address);
+        const filteredRebirths = rebirths.filter(
+            (rebirth) => rebirth.status === 'open' && rebirth.assetId !== undefined,
+        );
+
+        this.setState(({ items, pagesNumber }) => ({
+            items: {
+                ...items,
+                [Tabs.RebirthsTurtles]: filteredRebirths,
+            },
+            pagesNumber: {
+                ...pagesNumber,
+                [Tabs.RebirthsTurtles]: Math.ceil(filteredRebirths.length / 4),
             },
         }));
     }
@@ -1755,6 +1779,11 @@ class Portfolio extends React.Component<IProps, IState> {
                                 {activeTab === Tabs.Rebirths &&
                                     itemsOnPage.map((rebirth: { assetId: string }) => (
                                         <RebirthGates key={rebirth.assetId} assetId={rebirth.assetId} />
+                                    ))}
+
+                                {activeTab === Tabs.RebirthsTurtles &&
+                                    itemsOnPage.map((rebirth: { assetId: string }) => (
+                                        <RebirthTurtlesGates key={rebirth.assetId} assetId={rebirth.assetId} />
                                     ))}
 
                                 {(activeTab === Tabs.BabyDucks ||

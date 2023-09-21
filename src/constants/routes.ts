@@ -54,6 +54,7 @@ const ROUTES = {
     TURTLE_SEND_TAB: '/turtle/:nftId/send',
     TURTLE_TRADE_TAB: '/turtle/:nftId/trade',
     TURTLE_MAKE_A_BID_TAB: '/turtle/:nftId/make-a-bid',
+    TURTLE_REBIRTH_TAB: '/turtle/:nftId/rebirth',
 
     DUCKLING: '/duckling/:nftId',
     DUCKLINGS: '/portfolio/:address/baby-ducks',
@@ -67,6 +68,7 @@ const ROUTES = {
     NFT_NYC: '/event/nft-nyc',
     NFT_NYC_PROMO: '/event/nft-nyc/promo/:code',
     METAVERSE_DAY: '/event/metaverse-day',
+    REBIRTH_TURTLE: '/rebirth-turtle/:nftId',
     REBIRTH: '/rebirth/:nftId',
     WELCOME: '/welcome',
     BUY_EGG: '/get-egg',

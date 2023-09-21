@@ -1,0 +1,23 @@
+.item {
+    font-size: var(--s-font-size);
+    line-height: 17px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.chance {
+    margin: 2px 6px 0;
+}
+
+.img {
+    margin-bottom: 20px;
+    width: 175px;
+    height: 120px;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

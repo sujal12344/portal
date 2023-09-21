@@ -130,13 +130,11 @@ abstract class CommonHelperService {
         { avoidCache = false }: { avoidCache?: boolean } = { avoidCache: false },
     ): Promise<D[]> => {
         const serviceUrl = avoidCache ? this.NODE_URL : this.BACKEND_URL;
-
         try {
             const { data } = await this.http.get<D[]>(
                 urlString(`${serviceUrl}/addresses/data/${address}`, { matches: matchString }),
                 headersJson,
             );
-
             return data;
         } catch (e) {}
 

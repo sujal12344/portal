@@ -207,7 +207,9 @@
             "in_games": "In Games",
             "can_breed": "Can breed",
             "turtles": "Turtles",
-            "turtle_on_sale": "On sale"
+            "turtle_on_sale": "On sale",
+            "ducks_idle":"Idle",
+            "rebirths_turtles": "Rebirths Turtles"
         },
         "no_empty_perches": "There are no empty perches...",
         "no_free_mantles": "There are no free mantles...",
@@ -1005,6 +1007,41 @@
                 "buyout_price": "Buyout price",
                 "optional_comment": "Optional comment",
                 "btn_text": "Start auction"
+            }
+        },
+        "rebirth_tab": {
+            "title": "Rebirth",
+            "text": "Burn the Turtle for a chance to get one of the following rewards. The rebirth cannot be reversed.",
+            "btn_text": "Burn for {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE",
+            "btn_free_text": "Burn for {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE",
+            "chances": {
+                "phoenix": "Phoenix Jackpot duck",
+                "genesis": "UNIQUE Genesis duck",
+                "gene_artefact": "Lost Duck Gene Artefact",
+                "feed_10": "+10 Feed limit Artefact",
+                "feed_50": "+50 Feed limit Artefact",
+                "feed_100": "+100 Feed limit Artefact",
+                "art_snake": "Snake pet",
+                "art_roboduck": "Roboduck pet",
+                "art_crown": "Crown",
+                "art_katana": "Katana",
+                "art_scepter": "Scepter",
+                "art_builtbody": "Built body",
+                "glasses": "AR Glasses",
+                "suit": "Racer Suit",
+                "duckling": "{{ level }} $SPICE Duckling",
+                "duckling_one": "20% Duckling",
+                "duckling_two": "40% Duckling",
+                "duckling_three": "80% Duckling",
+                "perch": "Perch",
+                "art_fire_armour": "Fire Suite Armour",
+                "art_fire_shield": "Fire Suite Shield",
+                "art_fire_tail": "Fire Suite Tail",
+                "beach_d":  "Beach D",
+                "beach_s":  "Beach S",
+                "beach_r":  "Beach R",
+                "beach_g":  "Beach G",
+                "turtle_genesis": "Turtle Genesis"
             }
         },
         "locked": {

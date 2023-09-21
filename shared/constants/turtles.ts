@@ -31,7 +31,7 @@ export const genesisTurtles = {
     },
 };
 
-export const TURTLE_CURRENT_GENESIS = ['AAAAAAAA', 'BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD', 'EEEEEEEE'];
+export const TURTLE_CURRENT_GENESIS = ['BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD', 'EEEEEEEE'];
 
 export const TurtleColorNames = {
     B: 'Blue',
@@ -45,7 +45,7 @@ export const TurtleColorNames = {
 export const TURTLE_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
 
 export const TURTLE_GENERATION_NAMES: Record<
-    typeof TURTLE_GENERATIONS[number],
+    (typeof TURTLE_GENERATIONS)[number],
     { name: string; number: number; color: string }
 > = {
     H: {

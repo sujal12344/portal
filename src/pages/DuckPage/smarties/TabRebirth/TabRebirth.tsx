@@ -30,6 +30,7 @@ const TabRebirth: FC = () => {
     const { authType } = useAuth();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
     const rebirthPriceInt = useRebirthPrice();
+    console.log(rebirthPriceInt);
     const rebirthPrice = useMemo(() => toEggs(rebirthPriceInt), [rebirthPriceInt]);
 
     const { data: { assetId } = {} } = useDuckDetails(nftId);
