@@ -18,7 +18,7 @@ abstract class CommonRebirthTurtleService extends AbstractDataFetcher {
             return this.rebirthPrice;
         }
 
-        const defaultPrice = toEggsInt(1.5);
+        const defaultPrice = toEggsInt(1.2);
         try {
             const response = await this.fetchDataByKey<CurrentPrice>('turtleEggRebirthPrice');
 
