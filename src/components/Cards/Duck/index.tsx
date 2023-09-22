@@ -114,7 +114,7 @@ const Duck: FC<IProps> = (props) => {
         withoutGeneration,
         huntCapacityTotal: hunt ? hunt.totalCapacity : -1234,
         huntCapacityLeft: hunt ? hunt.totalCapacity - hunt.laidEggs : -1234,
-        huntPower,
+        huntPower: huntPower ? huntPower : -1234,
     };
 
     const claim = useMemo(() => parseFloat(toFixed4((toClaim ?? 0) / 100)), [toClaim]);
