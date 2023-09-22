@@ -37,11 +37,9 @@ const startSync = async () => {
 
     log('Setup success');
 
-    const from = currentHeight - recoveryBlocksCount;
-
-    await startMainCacheSync({ from });
-    await startNftsSync({ from });
-    await startTransactionsSync({ from });
+    await startMainCacheSync({ from: currentHeight - recoveryBlocksCount });
+    await startNftsSync({ from: currentNftHeight - recoveryBlocksCount });
+    await startTransactionsSync({ from: currentTxHeight - recoveryBlocksCount });
 
     await Promise.all([startCollectiveFarmsSync(), startDataStateSync(accountsApi, addressesToCache)]);
 };
