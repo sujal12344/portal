@@ -12,6 +12,7 @@ export type TTagsData = {
 
     huntCapacityLeft: number;
     huntCapacityTotal: number;
+    huntPower: number;
 };
 
 export type TTagsTurtleData = {

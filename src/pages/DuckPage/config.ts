@@ -14,7 +14,7 @@ export const getCurrentFarmData = (
 ): CollectiveFarmBalance => farms.filter(({ contract }) => contract === farmContract)[0];
 
 export const getTagsParams = ({ data, parameters }: { data: IDuckDetails; parameters: IDuckParameters }): TTagsData => {
-    const { assetId, achievements, canBreed, name, rarity, hunt } = data;
+    const { assetId, achievements, canBreed, name, rarity, hunt, huntPower } = data;
     const { bgColor, generationName, generationNumber } = parameters;
 
     return {
@@ -29,5 +29,6 @@ export const getTagsParams = ({ data, parameters }: { data: IDuckDetails; parame
         rarityColor: getRarityColor(rarity),
         huntCapacityTotal: hunt ? hunt.totalCapacity : 0,
         huntCapacityLeft: hunt ? hunt.totalCapacity - hunt.laidEggs : 0,
+        huntPower,
     };
 };

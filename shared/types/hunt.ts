@@ -59,6 +59,7 @@ export type WithHuntParams = {
         maxRadius: number;
         canBeUnstakenAt: integer;
     };
+    huntPower: integer;
 };
 
 export type WithRentalParams = {

@@ -366,6 +366,7 @@
     "duck": {
         "rarity": "Rarity: ",
         "capacity": "Capacity: ",
+        "huntPower": "Hunt Power: ",
         "genotype": "Genotype",
         "no_ducks_yet": "This user has no ducks yet...",
         "title": "Ducks wallet",
@@ -672,6 +673,7 @@
                 "title": "In Duck Hunt",
                 "statistics": {
                     "eggs_per_day": "Golden eggs / daily limit",
+                    "hunt_power": "Hunt power",
                     "eggs_capacity": "Golden eggs / capacity",
                     "radius": "Radius",
                     "recharge_daily_limits": "Recharge daily limits",

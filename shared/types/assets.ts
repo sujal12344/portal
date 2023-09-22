@@ -62,6 +62,7 @@ export interface IAsset {
     world?: Worlds;
     toClaim?: number;
     rarity?: any;
+    huntPower?: any;
 }
 
 export interface INft {

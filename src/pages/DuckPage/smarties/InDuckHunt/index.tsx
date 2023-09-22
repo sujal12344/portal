@@ -37,6 +37,7 @@ const InDuckHunt: FC<IProps> = () => {
             initialTotalCapacity = 0,
             canBeUnstakenAt = null,
         } = {},
+        huntPower,
     } = data ?? {};
 
     const { canBeRequestedForUnstake, canBeUnstaked, unlockTimer, showUnstakeButton, showRequestUnstakeButton } =
@@ -46,7 +47,6 @@ const InDuckHunt: FC<IProps> = () => {
     const openModal = useEffectiveCallback(() => setIsOpen(true));
 
     const eggsCapacity = `${Math.max(totalCapacity - laidEggs, 0)}/${totalCapacity}`;
-
     return (
         <div className={st.container}>
             {isOpen && (
@@ -69,6 +69,10 @@ const InDuckHunt: FC<IProps> = () => {
                     {t('duckpage.main_tab.in_duck_hunt.title')}
                 </Title>
 
+                <StatisticItem
+                    title="duckpage.main_tab.in_duck_hunt.statistics.hunt_power"
+                    value={huntPower.toFixed(0)}
+                />
                 <StatisticItem title="duckpage.main_tab.in_duck_hunt.statistics.eggs_per_day" value={dailyLimit} />
                 <StatisticItem title="duckpage.main_tab.in_duck_hunt.statistics.eggs_capacity" value={eggsCapacity} />
                 <StatisticItem

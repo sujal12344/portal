@@ -41,6 +41,7 @@ const getTags = (params: IGetTags): TGetTags[] => {
         withoutGeneration,
         huntCapacityLeft,
         huntCapacityTotal,
+        huntPower,
     } = params;
 
     return [
@@ -84,6 +85,17 @@ const getTags = (params: IGetTags): TGetTags[] => {
                     <strong>
                         {huntCapacityLeft}/{huntCapacityTotal}{' '}
                     </strong>
+                </>
+            ),
+            id: `power_${assetId}`,
+            theme: 'genotype',
+        },
+        {
+            isRender: huntPower > 0,
+            content: (
+                <>
+                    {t('duck.huntPower')}
+                    <strong>{huntPower.toFixed(0)}</strong>
                 </>
             ),
             id: `power_${assetId}`,
