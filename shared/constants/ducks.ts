@@ -13,6 +13,7 @@ export const Ducks = {
     MMMMMMMM: { name: 'Cough Duck' },
     NNNNNNNN: { name: 'Vibing Duck' },
     OOOOOOOO: { name: 'Brokie Duck' },
+    ZZZZZZZZ: { name: 'Duxplorer Geek' },
     WWWWWWWW: { name: 'Sasha', unique: true },
     WWWWWWWP: { name: 'Phoenix', unique: true },
     WWWWWWW1: { name: 'Joel Bad Crypto', unique: true },
@@ -124,6 +125,7 @@ export const Ducks = {
     S: ['Cool '],
     T: ['Xmax '],
     W: ['S', 'a', 's', 'h', 'a', 'g', 'o', 'd'],
+    Z: ['Du', 'xp', 'lo', 'rer', ' ', 'g', 'e', 'ek'],
 };
 
 export const DUCK_COLORS = {
@@ -221,7 +223,7 @@ export const GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
 export const GENERATIONS_FOR_RENT_FEE = ['G', 'H', 'I', 'K', 'L', 'M', 'N', 'O'];
 
 export const DUCK_GENERATION_NAMES: Record<
-    typeof GENERATIONS[number],
+    (typeof GENERATIONS)[number],
     { name: string; number: number; color: string }
 > = {
     H: {
