@@ -367,6 +367,96 @@ jobs:
         )
       runs-on: ubuntu-latest
       steps:
+        - name: Stop web tag
+          #if: needs.check-changes.outputs.web-has-changes == 'true'
+          uses: appleboy/ssh-action@master
+          with:
+            host: ${{ secrets.STAGING_HOST }}
+            username: ${{ secrets.STAGING_USERNAME }}
+            key: ${{ secrets.STAGING_SSH_KEY }}
+            passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+            script_stop: true
+            command_timeout: 30m
+            port: 22
+            debug: true
+            script: |
+              docker stop staging-web
+
+        - name: Stop scan tag
+          if: needs.check-changes.outputs.scan-has-changes == 'true'
+          uses: appleboy/ssh-action@master
+          with:
+            host: ${{ secrets.STAGING_HOST }}
+            username: ${{ secrets.STAGING_USERNAME }}
+            key: ${{ secrets.STAGING_SSH_KEY }}
+            passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+            script_stop: true
+            command_timeout: 30m
+            port: 22
+            debug: true
+            script: |
+              docker stop staging-scan
+
+        - name: Stop cache-writer tag
+          if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
+          uses: appleboy/ssh-action@master
+          with:
+            host: ${{ secrets.STAGING_HOST }}
+            username: ${{ secrets.STAGING_USERNAME }}
+            key: ${{ secrets.STAGING_SSH_KEY }}
+            passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+            script_stop: true
+            command_timeout: 30m
+            port: 22
+            debug: true
+            script: |
+              docker stop staging-cache-writer
+
+        - name: Stop cache-reader tag
+          if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
+          uses: appleboy/ssh-action@master
+          with:
+            host: ${{ secrets.STAGING_HOST }}
+            username: ${{ secrets.STAGING_USERNAME }}
+            key: ${{ secrets.STAGING_SSH_KEY }}
+            passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+            script_stop: true
+            command_timeout: 30m
+            port: 22
+            debug: true
+            script: |
+              docker stop staging-cache-reader
+
+        - name: Stop hunt tag
+          #if: needs.check-changes.outputs.hunt-has-changes == 'true'
+          uses: appleboy/ssh-action@master
+          with:
+            host: ${{ secrets.STAGING_HOST }}
+            username: ${{ secrets.STAGING_USERNAME }}
+            key: ${{ secrets.STAGING_SSH_KEY }}
+            passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+            script_stop: true
+            command_timeout: 30m
+            port: 22
+            debug: true
+            script: |
+              docker stop staging-hunt
+
+        - name: Stop images tag
+          if: needs.check-changes.outputs.images-has-changes == 'true'
+          uses: appleboy/ssh-action@master
+          with:
+            host: ${{ secrets.STAGING_HOST }}
+            username: ${{ secrets.STAGING_USERNAME }}
+            key: ${{ secrets.STAGING_SSH_KEY }}
+            passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+            script_stop: true
+            command_timeout: 30m
+            port: 22
+            debug: true
+            script: |
+              docker stop staging-waves-images
+              
         - name: Deploy
           uses: appleboy/ssh-action@master
           with:
@@ -400,9 +490,6 @@ jobs:
               
               echo -e " Pulling new image of images ";
               docker pull $REPO/staging-ducks-image-service:latest;
-              
-              echo -e "\n Shutting down current version ";
-              docker-compose --env-file .env down --remove-orphans;
               
               echo -e "\n Trying to start new build ";
               docker-compose --env-file .env up -d --remove-orphans;
