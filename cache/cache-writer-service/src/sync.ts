@@ -16,6 +16,7 @@ import { setupLocks } from './services/nft-services';
 
 const achievementsProcessor = DucksAchievementsProcessor.getInstance();
 const ducklingsProcessor = DucklingsProcessor.getInstance();
+const recoveryBlocksCount = 5000;
 
 const startSync = async () => {
     const accountsApi = new AccountsApi({ log: { level: 'error', format: withDate } });
@@ -36,9 +37,11 @@ const startSync = async () => {
 
     log('Setup success');
 
-    await startMainCacheSync({ from: currentHeight });
-    await startNftsSync({ from: currentNftHeight });
-    await startTransactionsSync({ from: currentTxHeight });
+    const from = currentHeight - recoveryBlocksCount;
+
+    await startMainCacheSync({ from });
+    await startNftsSync({ from });
+    await startTransactionsSync({ from });
 
     await Promise.all([startCollectiveFarmsSync(), startDataStateSync(accountsApi, addressesToCache)]);
 };
