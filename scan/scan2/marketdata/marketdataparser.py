@@ -17,7 +17,8 @@ from scan2.tools.ext import cache
 class MarketDataParser:
 
 	def __init__(self):
-		self.urls = ["https://node2.duxplorer.com", "https://duxplorer.com"]
+		url_string = os.getenv("DUXPLORER_URL_ARRAY","https://node2.duxplorer.com,https://duxplorer.com")
+		self.urls = url_string.split(',')
 		self.node = os.environ.get("NODE_URL", "https://cluster.node.turtlenetwork.eu")
 		self.db_client = DatabaseClient()
 		self.finished_gens = ["A", "B", "C", "D", "E", "F", "G", "H"]
@@ -192,7 +193,7 @@ class MarketDataParser:
 			"duckName": {'$regex': '^DUCK-.*W.*-JU'}
 
 		}
-		li = self.get_market_from_database(find,None, limit+5)
+		li = self.get_market_from_database(find, None, limit + 5)
 		fair_price = statistics.median([n["normalizedPriceWaves"] for n in li[:20]])
 		return fair_price, li
 
@@ -203,7 +204,7 @@ class MarketDataParser:
 			"duckName": {'$regex': item}
 
 		}
-		li = self.get_market_from_database(find,None, limit+5)
+		li = self.get_market_from_database(find, None, limit + 5)
 		if len(li) == 0:
 			fair_price = 10_0000_0000
 		else:
@@ -262,21 +263,21 @@ class MarketDataParser:
 			sort = [("timestamp", -1)]
 		print("Get uncached marketdata")
 		result = None
-		
+
 		try:
 			if find is None:
 				if limit != 0:
 					result = self.marketdata_collection.find().sort(sort).limit(limit)
 				else:
 					result = self.marketdata_collection.find().sort(sort)
-	
+
 			if limit != 0:
 				result = self.marketdata_collection.find(find).sort(sort).limit(limit)
 			else:
 				result = self.marketdata_collection.find(find).sort(sort)
 			return list(result)
 		except Exception:
-			print("EXCEPTION",find, sort, limit,result)
+			print("EXCEPTION", find, sort, limit, result)
 			return []
 
 	@cache.memoize(timeout=600)
