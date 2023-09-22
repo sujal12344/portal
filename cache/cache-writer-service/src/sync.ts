@@ -16,7 +16,7 @@ import { setupLocks } from './services/nft-services';
 
 const achievementsProcessor = DucksAchievementsProcessor.getInstance();
 const ducklingsProcessor = DucklingsProcessor.getInstance();
-const recoveryBlocksCount = 2000;
+const recoveryBlocksCount = 100;
 
 const startSync = async () => {
     const accountsApi = new AccountsApi({ log: { level: 'error', format: withDate } });
