@@ -1,5 +1,4 @@
 from math import ceil
-import threading
 
 from scan2.parser.achievementparser import AchievementParser, is_totally_different
 from scan2.tools.typeenum import NftType
@@ -25,8 +24,8 @@ class DuckAchievementParser(AchievementParser):
 	+ valentine: Duck born on valentine 2022
 	"""
 
-	def __int__(self, nft_type: NftType, prefix: str, bred_gens, item_gens, finished_gens, colors):
-		AchievementParser.__init__(self, nft_type, prefix, bred_gens, item_gens, finished_gens, colors)
+	def __int__(self, nft_type: NftType, prefix: str, bred_gens, item_gens, finished_gens, colors,url_for:str):
+		AchievementParser.__init__(self, nft_type, prefix, bred_gens, item_gens, finished_gens, colors,url_for)
 
 	def parse(self):
 		super().parse()

@@ -4,7 +4,6 @@ import threading
 import traceback
 from distutils.util import strtobool
 
-from flask_caching import Cache
 from requests import get
 from json import loads
 
@@ -17,8 +16,6 @@ from scan2.tools.ext import cache
 class MarketDataParser:
 
 	def __init__(self):
-		url_string = os.getenv("DUXPLORER_URL_ARRAY","https://node2.duxplorer.com,https://duxplorer.com")
-		self.urls = url_string.split(',')
 		self.node = os.environ.get("NODE_URL", "https://cluster.node.turtlenetwork.eu")
 		self.db_client = DatabaseClient()
 		self.finished_gens = ["A", "B", "C", "D", "E", "F", "G", "H"]
@@ -53,11 +50,11 @@ class MarketDataParser:
 			print("Database synced failed")
 
 	def parse_market(self, start=0):
-		for url in self.urls:
 			try:
-				return loads(get(url + "/api/v0/auction/?start=" + str(start)).text)["auctionData"]
+				self.root = os.getenv("BASE_PATH", "http://localhost:5000/")
+				return loads(get(self.root+"auction?start=" + str(start)).text)["auctionData"]
 			except Exception:
-				continue
+				print("parse market failed!")
 
 	def update_old_data(self):
 

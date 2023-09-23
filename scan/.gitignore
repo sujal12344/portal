@@ -3,3 +3,4 @@ scanNew.iml
 **/__pycache__/
 *.lock
 cache
+!poetry.lock

@@ -1,5 +1,4 @@
 import re
-from json import loads
 from requests import get
 from scan2.tools.typeenum import NftType
 
@@ -15,7 +14,7 @@ def is_totally_different(s1, s2):
 
 class AchievementParser:
 
-	def __init__(self, type: NftType, prefix: str, bred_gens, item_gens, finished_gens, colors):
+	def __init__(self, type: NftType, prefix: str, bred_gens, item_gens, finished_gens, colors,url_for:str):
 		self.type = type
 		self.prefix = prefix
 		self.bred_gens = bred_gens
@@ -27,8 +26,8 @@ class AchievementParser:
 		self.incubator_list = []
 		self.full_list = []
 		self.nfts = {}
-		self.urls = ["https://node2.duxplorer.com", "https://duxplorer.com"]
 		self.generations = ["H", "I", "K", "L", "M", "N", "O"]
+		self.url_for = url_for
 
 	def parse(self):
 		print(f'Parsing metadata from type {self.type}')
@@ -43,19 +42,18 @@ class AchievementParser:
 		print('parsing done', self.prefix, len(self.nfts), 'test')
 
 	def get_breeder(self):
-		for url in self.urls:
-			try:
-				return loads(get(url + "/" + self.prefix + "breeding/json").text)["duckData"]
-			except Exception:
-				print()
-				continue
+		try:
+			return get(self.url_for+self.prefix + "breeding").json()["duckData"]
+		except Exception as e:
+			print(e)
+			print("Breeder endpoint unavailable!")
 
 	def get_incubator(self):
-		for url in self.urls:
-			try:
-				return loads(get(url + "/" + self.prefix + "hatching/json").text)["duckData"]
-			except Exception:
-				continue
+		try:
+			return get(self.url_for+self.prefix + "hatching").json()["duckData"]
+		except Exception as e:
+			print(e)
+			print("Incubator endpoint unavailable!")
 
 	def get_genotype(self, ss):
 		gen = ""
