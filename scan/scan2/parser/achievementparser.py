@@ -48,6 +48,7 @@ class AchievementParser:
 		except Exception as e:
 			print(e)
 			print("Breeder endpoint unavailable!")
+		return []
 
 	def get_incubator(self):
 		try:
