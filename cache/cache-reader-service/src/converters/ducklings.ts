@@ -56,7 +56,7 @@ const convertFeedNeeded =
 
         return {
             ...duckling,
-            feedNeeded: Math.max(parseFloat((19 + Math.pow(adultDucklingsCount, 0.8)).toFixed(2)), 100),
+            feedNeeded: Math.max(parseFloat((19 + Math.pow(adultDucklingsCount, 0.6)).toFixed(2)), 100),
         };
     };
 
