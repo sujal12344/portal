@@ -14,23 +14,24 @@ from scan2.tools.ext import cache
 from scan2.tools.typeenum import NftType
 
 
-@cache.memoize(timeout=600)
 def filter_data_with_start_and_end(data, start_timestamp: float, end_timestamp: float, reverse: bool):
 	try:
-		datetime.fromtimestamp(start_timestamp / 1000.0)
-	except Exception:
-		print('Not a start timestamp ' + str(start_timestamp))
-		start_timestamp = 1
-
-	try:
-		datetime.fromtimestamp(end_timestamp / 1000.0)
-	except:
-		print('Not a end timestamp ' + str(end_timestamp))
-		end_timestamp = time() * 1000
-
-	data = [x for x in data if float(start_timestamp) <= x['timestamp'] <= float(end_timestamp)]
-	data.sort(key=lambda x: x['timestamp'], reverse=reverse)
-	return data
+		try:
+			datetime.fromtimestamp(start_timestamp / 1000.0)
+		except Exception:
+			print('Not a start timestamp ' + str(start_timestamp))
+			start_timestamp = 1
+	
+		try:
+			datetime.fromtimestamp(end_timestamp / 1000.0)
+		except:
+			print('Not a end timestamp ' + str(end_timestamp))
+			end_timestamp = time() * 1000
+		data = [x for x in data if start_timestamp <= x['timestamp'] <= end_timestamp]
+		data.sort(key=lambda x: x['timestamp'], reverse=reverse)
+		return data
+	except Exception as e:
+		print(e)
 
 
 bredUrl = "breeding"
@@ -50,14 +51,18 @@ def get_data(path):
 	urls = url_string.split(',')
 	for url in urls:
 		try:
-			return get(url + "/" + path + "/json").json()
+			temp_json = get(url + "/" + path + "/json").json()
+			if 'duckData' in temp_json:
+				return temp_json.get('duckData')
+			elif 'auctionData' in temp_json:
+				return temp_json.get('auctionData')
+			return temp_json
 		except Exception as e:
 			print(e)
 			continue
 
 
 class filterApi(Resource):
-	@cache.memoize(timeout=600)
 	def get(self):
 		"""
 		This endpoint can be filtered based on timestamps
@@ -76,6 +81,7 @@ class filterApi(Resource):
 		   description: A filtered timeframe
 		"""
 		path = request.path.split('/')[-2]
+		print(path)
 		if path in urlList:
 			start_timestamp = request.args.get('start', default=1)
 			end_timestamp = request.args.get('end', default=time() * 1000)

@@ -51,8 +51,8 @@ class MarketDataParser:
 
 	def parse_market(self, start=0):
 			try:
-				self.root = os.getenv("BASE_PATH", "http://localhost:5001/")
-				return loads(get(self.root+"auction?start=" + str(start)).text)["auctionData"]
+				self.root = os.getenv("BASE_PATH", "http://localhost:5002/")
+				return loads(get(self.root+"auction?start=" + str(start)).text)
 			except Exception:
 				print("parse market failed!")
 

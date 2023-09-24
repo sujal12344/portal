@@ -59,7 +59,8 @@ class DuckAchievementParser(AchievementParser):
 				except Exception:
 					pass
 
-		self.nfts[self.full_list[0]["NFT"]]["a"].append("first")
+		if len(self.full_list) > 0 :
+			self.nfts[self.full_list[0]["NFT"]]["a"].append("first")
 
 		for i in range(1, ceil(len(self.full_list) / 100)):
 			self.nfts[self.full_list[i * 100 - 1]["NFT"]]["a"].append("total100")

@@ -44,7 +44,7 @@ class AchievementParser:
 	def get_breeder(self):
 		try:
 			print(self.url_for+self.prefix + "breeding")
-			return get(self.url_for+self.prefix + "breeding").json()["duckData"]
+			return get(self.url_for+self.prefix + "breeding").json()
 		except Exception as e:
 			print(e)
 			print("Breeder endpoint unavailable!")
@@ -53,7 +53,7 @@ class AchievementParser:
 	def get_incubator(self):
 		try:
 			print(self.url_for+self.prefix + "hatching")
-			return get(self.url_for+self.prefix + "hatching").json()["duckData"]
+			return get(self.url_for+self.prefix + "hatching").json()
 		except Exception as e:
 			print(e)
 			print("Incubator endpoint unavailable!")
