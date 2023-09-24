@@ -14,7 +14,7 @@ from scan2.tools.ext import cache
 from scan2.tools.typeenum import NftType
 
 
-@cache.cached(timeout=600, query_string=True)
+@cache.memoize(timeout=600, query_string=True)
 def filter_data_with_start_and_end(data, start_timestamp: float, end_timestamp: float, reverse: bool):
 	try:
 		datetime.fromtimestamp(start_timestamp / 1000.0)
@@ -44,7 +44,7 @@ rebirthTrtlUrl = "trtlrebirth"
 urlList = [bredUrl, auctionUrl, hatcherUrl, rebirthUrl, ducklingUrl, bredTrtlUrl, hatcherTrtlUrl, rebirthTrtlUrl]
 
 
-@cache.cached(timeout=600, query_string=True)
+@cache.memoize(timeout=600, query_string=True)
 def get_data(path):
 	url_string = os.getenv("DUXPLORER_URL_ARRAY", "https://node2.duxplorer.com,https://duxplorer.com")
 	urls = url_string.split(',')
@@ -57,7 +57,7 @@ def get_data(path):
 
 
 class filterApi(Resource):
-	# @cache.cached(timeout=600, query_string=True)
+	@cache.memoize(timeout=600, query_string=True)
 	def get(self):
 		"""
 		This endpoint can be filtered based on timestamps
@@ -93,11 +93,12 @@ class filterApi(Resource):
 		else:
 			return jsonify({"EROR": "NOT FOUND"})
 
+
 class genericMarketApi(Resource):
 	def __init__(self, **kwargs):
 		self.parser: MarketDataParser = kwargs['parser']
 
-	@cache.cached(timeout=600, query_string=True)
+	@cache.memoize(timeout=600, query_string=True)
 	def market(self):
 		""" Function which is triggered in flask app """
 		start = time()
@@ -106,13 +107,14 @@ class genericMarketApi(Resource):
 		canbreed = request.args.get("canbreed", "").split(",")
 		achievement = request.args.get("achievement", "False").split(",")
 		genes = request.args.get("genes", "").split(",")
-	
+
 		result = self.parser.market_result_list(rarities, genes, canbreed, achievement, True)
-	
+
 		end = time()
 		print("/market endpoint needed" + str(end - start) + " seconds")
 		return jsonify(result)
-
+	
+	@cache.memoize(timeout=60, query_string=True)
 	def get(self):
 		"""
 		This endpoint can get the market price estimation from the nft
@@ -139,11 +141,13 @@ class genericMarketApi(Resource):
 		   description: A list of objects with achievement and number
 		"""
 		return self.market()
+
+
 class achievementApi(Resource):
 	def __init__(self, **kwargs):
 		self.parser: AchievementParser = kwargs['parser']
 
-	@cache.cached(timeout=60, query_string=True)
+	@cache.memoize(timeout=60, query_string=True)
 	def achievements(self):
 		""" Method to load achievements and numbers from ducks """
 		data = self.parser.nfts
@@ -157,6 +161,7 @@ class achievementApi(Resource):
 			new_ducks_dic[n] = data.get(n, {})
 		return jsonify(new_ducks_dic)
 
+	@cache.memoize(timeout=60, query_string=True)
 	def get(self):
 		"""
 		This endpoint can get the numbers & achievements

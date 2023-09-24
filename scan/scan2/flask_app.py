@@ -1,7 +1,7 @@
 import fcntl
 import os
 
-from datetime import datetime, timedelta
+from datetime import datetime
 from time import time
 import pywaves as pw
 from apscheduler.schedulers.background import BackgroundScheduler
@@ -30,11 +30,11 @@ app.add_api_endpoints()
 egg_price_parser = EggPriceParser()
 
 duck_achievement_sched = BackgroundScheduler(daemon=True)
-duck_achievement_sched.add_job(app.duck_achievement_parser.parse, 'interval', seconds=60, next_run_time=(datetime.now()+ timedelta(seconds=30)))
+duck_achievement_sched.add_job(app.duck_achievement_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
 duck_achievement_sched.start()
 
 turtle_achievement_sched = BackgroundScheduler(daemon=True)
-turtle_achievement_sched.add_job(app.turtle_achievement_parser.parse, 'interval', seconds=60, next_run_time=(datetime.now()+ timedelta(seconds=30)))
+turtle_achievement_sched.add_job(app.turtle_achievement_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
 turtle_achievement_sched.start()
 
 
@@ -42,7 +42,7 @@ f1 = open("egg.lock", "wb")
 try:
 	fcntl.flock(f1.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
 	egg_price_sched = BackgroundScheduler(daemon=True)
-	egg_price_sched.add_job(egg_price_parser.parse, 'interval', seconds=60, next_run_time=(datetime.now()+ timedelta(seconds=30)))
+	egg_price_sched.add_job(egg_price_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
 	egg_price_sched.start()
 	print("Egg data started")
 except:
@@ -52,7 +52,7 @@ f2 = open("marketdata.lock", "wb")
 try:
 	fcntl.flock(f2.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
 	marketdata_sched = BackgroundScheduler(daemon=True)
-	marketdata_sched.add_job(app.marketdata_parser.parse, 'interval', seconds=60, next_run_time=(datetime.now()+ timedelta(seconds=30)))
+	marketdata_sched.add_job(app.marketdata_parser.parse, 'interval', seconds=60, next_run_time=datetime.now())
 	marketdata_sched.start()
 	print("Marketdata started")
 except:
@@ -61,7 +61,7 @@ except:
 
 
 
-@cache.cached(timeout=600, query_string=True)
+@cache.memoize(timeout=600, query_string=True)
 def market_signature():
 	""" Function which is triggered in flask app """
 	ts = int(round(datetime.timestamp(datetime.now()) * 1000))
@@ -96,7 +96,7 @@ def market_signature():
 	return jsonify(result)
 
 
-@cache.cached(timeout=600, query_string=True)
+@cache.memoize(timeout=600, query_string=True)
 def market_items_signature():
 	""" Function which is triggered in flask app """
 	ts = int(round(datetime.timestamp(datetime.now()) * 1000))
@@ -122,7 +122,7 @@ def market_items_signature():
 	return jsonify(result)
 
 
-@cache.cached(timeout=600, query_string=True)
+@cache.memoize(timeout=600, query_string=True)
 def market_prices():
 	""" Function which is triggered in flask app """
 	rarities = request.args.get("rarities", "").split(",")
@@ -135,7 +135,7 @@ def market_prices():
 	return jsonify(result)
 
 
-@cache.cached(timeout=60, query_string=True)
+@cache.memoize(timeout=60, query_string=True)
 def trtl_achievements():
 	""" Method to load achievements and numbers from turtles """
 	data = app.turtle_achievement_parser.nfts
