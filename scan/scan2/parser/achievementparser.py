@@ -57,6 +57,7 @@ class AchievementParser:
 		except Exception as e:
 			print(e)
 			print("Incubator endpoint unavailable!")
+		return []
 
 	def get_genotype(self, ss):
 		gen = ""
