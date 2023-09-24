@@ -85,17 +85,17 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails }) =>
                 break;
             }
             case 'duckling_2': {
-                itemName = 'Duckling 2%';
+                itemName = 'Duckling 2 $SPICE';
                 itemImg = 'ducks/ducklings/duckling-1.svg';
                 break;
             }
             case 'duckling_10': {
-                itemName = 'Duckling 10%';
+                itemName = 'Duckling 10 $SPICE';
                 itemImg = 'ducks/ducklings/duckling-2.svg';
                 break;
             }
             case 'duckling_20': {
-                itemName = 'Duckling 20%';
+                itemName = 'Duckling 20 $SPICE';
                 itemImg = 'ducks/ducklings/duckling-3.svg';
                 break;
             }
