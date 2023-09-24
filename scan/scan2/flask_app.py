@@ -85,7 +85,6 @@ def market_signature():
 		ts)
 	tempData = str.encode(string)
 	signed_data = pw.crypto.sign(acc.privateKey, tempData)
-	print(signed_data, tempData)
 
 	result["signature"] = signed_data
 	result["signData"] = data_to_sign
@@ -114,7 +113,6 @@ def market_items_signature():
 	string = item + ";" + str(result["marketPrice"]) + ";" + str(ts)
 	tempData = str.encode(string)
 	signedData = pw.crypto.sign(acc.privateKey, tempData)
-	print(signedData, tempData)
 
 	result["signature"] = signedData
 	result["signData"] = dataToSign

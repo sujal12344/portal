@@ -42,7 +42,7 @@ class FlaskAppWrapper(object):
 		self.app: Flask = app
 		self.configs(**configs)
 		self.api = Api(self.app)
-		self.root = os.getenv("BASE_PATH", "http://localhost:5000/")
+		self.root = os.getenv("BASE_PATH", "http://localhost:5001/")
 		self.duck_achievement_parser = DuckAchievementParser(NftType.DUCK, '',
 															 ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L",
 															  "M", "N", "O"],

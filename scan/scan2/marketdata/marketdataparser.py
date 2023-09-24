@@ -51,7 +51,7 @@ class MarketDataParser:
 
 	def parse_market(self, start=0):
 			try:
-				self.root = os.getenv("BASE_PATH", "http://localhost:5000/")
+				self.root = os.getenv("BASE_PATH", "http://localhost:5001/")
 				return loads(get(self.root+"auction?start=" + str(start)).text)["auctionData"]
 			except Exception:
 				print("parse market failed!")
@@ -94,7 +94,6 @@ class MarketDataParser:
 	def add_normalized_price(self, data):
 		print("Start normalize data")
 		for idx, val in enumerate(data):
-			print(val)
 			eggPrice = self.db_client.get_egg_price(val)
 			if val['eggSell']:
 				val['normalizedPrice'] = val["amount"]

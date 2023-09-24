@@ -43,6 +43,7 @@ class AchievementParser:
 
 	def get_breeder(self):
 		try:
+			print(self.url_for+self.prefix + "breeding")
 			return get(self.url_for+self.prefix + "breeding").json()["duckData"]
 		except Exception as e:
 			print(e)
@@ -50,6 +51,7 @@ class AchievementParser:
 
 	def get_incubator(self):
 		try:
+			print(self.url_for+self.prefix + "hatching")
 			return get(self.url_for+self.prefix + "hatching").json()["duckData"]
 		except Exception as e:
 			print(e)
