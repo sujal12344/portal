@@ -61,7 +61,7 @@ except:
 
 
 
-@cache.memoize(timeout=600, query_string=True)
+@cache.memoize(timeout=600)
 def market_signature():
 	""" Function which is triggered in flask app """
 	ts = int(round(datetime.timestamp(datetime.now()) * 1000))
@@ -96,7 +96,7 @@ def market_signature():
 	return jsonify(result)
 
 
-@cache.memoize(timeout=600, query_string=True)
+@cache.memoize(timeout=600)
 def market_items_signature():
 	""" Function which is triggered in flask app """
 	ts = int(round(datetime.timestamp(datetime.now()) * 1000))
@@ -122,7 +122,7 @@ def market_items_signature():
 	return jsonify(result)
 
 
-@cache.memoize(timeout=600, query_string=True)
+@cache.memoize(timeout=600)
 def market_prices():
 	""" Function which is triggered in flask app """
 	rarities = request.args.get("rarities", "").split(",")
@@ -135,7 +135,7 @@ def market_prices():
 	return jsonify(result)
 
 
-@cache.memoize(timeout=60, query_string=True)
+@cache.memoize(timeout=60)
 def trtl_achievements():
 	""" Method to load achievements and numbers from turtles """
 	data = app.turtle_achievement_parser.nfts
