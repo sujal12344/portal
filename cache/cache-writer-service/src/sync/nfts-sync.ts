@@ -11,22 +11,30 @@ import processTransactionData from './processors/transaction-data-processor';
 import processNftAuctions from './processors/nft-auctions-processor';
 import processRental from './processors/rental-processor';
 import { configService } from '../../../cache-common/ConfigService';
+import sentryLoggerService from '../services/logger';
 
 const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
     if (value.update === 'append') {
-        const { transactions } = convertTransactions(value);
+        try {
+            const { transactions } = convertTransactions(value);
 
-        await processNfts(transactions);
-        await Promise.all([
-            processNftLocks(transactions),
-            processNftAuctions(transactions),
-            processNftTransfers(transactions),
-            processNftConnections(transactions),
-            processTransactionData(transactions),
-            processRental(transactions),
-        ]);
-        await nftsBlockchainCursor.setHeight(value.height);
-        console.log('nft height process update', value.height);
+            await processNfts(transactions);
+            await Promise.all([
+                processNftLocks(transactions),
+                processNftAuctions(transactions),
+                processNftTransfers(transactions),
+                processNftConnections(transactions),
+                processTransactionData(transactions),
+                processRental(transactions),
+            ]);
+            await nftsBlockchainCursor.setHeight(value.height);
+            console.log('nft height process update', value.height);
+        } catch (error) {
+            console.log('Error on nft sync: ', value.height, error);
+            sentryLoggerService.captureException(error, {
+                extra: { message: `Error on transaction sync: ${value.height}` },
+            });
+        }
     }
 };
 
