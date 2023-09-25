@@ -883,7 +883,8 @@
                 "text_3": "You cannot pick up the duck before the end of the rental period.",
                 "text_4": "The duck remains on your farm, and will be displayed to the player as rented.",
                 "text_5": "The duck must have the maximum capacity of golden eggs filled.",
-                "text_6": "You need to have free glasses to send a duck for rent."
+                "text_6": "You need to have free glasses to send a duck for rent.",
+                "text_7": "If you send the duck without paying for the glasses, you will have to pay when claiming the duck back."
             },
             "ratio": {
                 "title": "Reward Ratio",

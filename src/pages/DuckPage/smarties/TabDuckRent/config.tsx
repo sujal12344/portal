@@ -7,6 +7,7 @@ const GUIDE_TEXT = [
     <Trans key="4" i18nKey="duckpage.rent_tab.rules.text_4" />,
     <Trans key="5" i18nKey="duckpage.rent_tab.rules.text_5" />,
     <Trans key="6" i18nKey="duckpage.rent_tab.rules.text_6" />,
+    <Trans key="6" i18nKey="duckpage.rent_tab.rules.text_7" />,
 ];
 
 export default GUIDE_TEXT;
