@@ -162,7 +162,10 @@ class RebirthTurtlePage extends Component {
                 }).then((value) => {
                     switch (value) {
                         case 'close': {
-                            const pathToRedirect = generatePath(ROUTES.FARM, { address: this.props.auth.address });
+                            const pathToRedirect = generatePath(ROUTES.FARM, {
+                                address: this.props.auth.address,
+                                tab: 'turtles',
+                            });
                             window.location.replace(pathToRedirect);
                             break;
                         }

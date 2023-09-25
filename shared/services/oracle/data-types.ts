@@ -25,7 +25,6 @@ export type SeaGateway = ContractStringData<'static_seaGateway', addressId>;
 export type SwopPromoAddress = ContractStringData<'static_swopPromoAddress', addressId>;
 export type TrustedContracts = ContractStringData<'static_trustedContracts'>;
 export type WearablesAddress = ContractStringData<'static_wearablesAddress', addressId>;
-
 export type DucklingPrice = ContractIntegerData<'static_ducklingPrice'>;
 export type ExtraFee = ContractIntegerData<'static_extraFee'>;
 export type TurtleIncubationFee = ContractIntegerData<'static_turtleIncubationFee'>;

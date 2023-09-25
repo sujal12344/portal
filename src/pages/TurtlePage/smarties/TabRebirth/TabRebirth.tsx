@@ -38,6 +38,7 @@ const TabRebirth: FC = () => {
     const { data: wavesPrice } = useOracleStaticValue('turtleWavesRebirthPrice');
     const showWavesPrice = (wavesPrice || 0) / 100000000;
     const showSpicePrice = (spicePrice || 0) / 100000000;
+    const showEggPrice = rebirthPriceInt / 1000000;
     const handleReborn = useEffectiveCallback(async () => {
         if (!assetId) {
             return;
@@ -51,11 +52,11 @@ const TabRebirth: FC = () => {
                     text:
                         rebirthPrice === 0
                             ? t('turtlepage.rebirth_tab.btn_free_text', {
-                                  rebirthPrice,
+                                  showEggPrice,
                                   showWavesPrice,
                                   showSpicePrice,
                               })
-                            : t('turtlepage.rebirth_tab.btn_text', { rebirthPrice, showWavesPrice, showSpicePrice }),
+                            : t('turtlepage.rebirth_tab.btn_text', { showEggPrice, showWavesPrice, showSpicePrice }),
                     value: true,
                     visible: true,
                     className: 'bg-success',

@@ -2322,14 +2322,19 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    claimDuckBack = async (authType, duckId: duckId) => {
+    claimDuckBack = async (authType, duckId: duckId, debt) => {
         const txOptions = {
             dApp: RENT_ADDRESS,
             call: {
                 function: 'claimDuckBack',
                 args: [{ type: 'string', value: duckId }],
             },
-            payment: payment([]),
+            payment: payment([
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: debt,
+                },
+            ]),
         };
 
         return this.doSign(authType, txOptions);

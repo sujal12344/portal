@@ -6,13 +6,15 @@ import {
     RentalSCStaticKeys,
 } from '$shared/types/marketplaces';
 import { urlString } from '../../utils';
+import AbstractDataFetcher from '../AbstractDataFetcher';
 import type CommonHelperService from '../helper';
+import type { AssetDebtId } from './data-types';
 
 const RENT_DAPP_ADDRESS = getAddress('RENT_DAPP_ADDRESS');
 
-abstract class CommonRentalDucksService {
+abstract class CommonRentalDucksService extends AbstractDataFetcher {
     protected abstract helperService: CommonHelperService;
-
+    protected DAPP_ADDRESS = RENT_DAPP_ADDRESS;
     fetchRentalDucks = async (filters, page = 1, size = 1000) => {
         const {
             data: { data: ducks },
@@ -70,6 +72,16 @@ abstract class CommonRentalDucksService {
             }
             return acc;
         }, {});
+    };
+
+    getDebtDuck = async (AssetId: string) => {
+        const entries = await this.fetchDataMatch<AssetDebtId>(`access_funded_${AssetId}`, { avoidCache: true });
+        if (entries.length > 0) {
+            const value = entries[0].value;
+            return value;
+        } else {
+            return false;
+        }
     };
 }
 

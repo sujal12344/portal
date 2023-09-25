@@ -16,6 +16,8 @@ import { ROUTES } from '$/constants';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { marketplaceOffersQueryKey } from '$/hooks/marketplace-rental';
 import useRentalStaticKeys from '$/hooks/marketplace-rental/useRentalStaticKeys';
+import rentalDucksService from '$/services/api/rental-ducks';
+import duckHuntService from '$/services/api/duck-hunt';
 
 import { getDuckRentFee } from '../utils';
 
@@ -41,7 +43,6 @@ const useDuckRentHandlers = (): {
     const [successModalOpened, setSuccessModalOpened] = useState(false);
     const invalidateQueryCache = useInvalidateQueryCache(marketplaceOffersQueryKey);
     const { depositSteps } = useRentalStaticKeys();
-
     const closeSuccessModal = useEffectiveCallback(() => {
         setSuccessModalOpened(false);
     });
@@ -79,11 +80,14 @@ const useDuckRentHandlers = (): {
             if (!duckId) {
                 return;
             }
-
+            const debtDuck = await rentalDucksService.getDebtDuck(duckId);
+            const itemValue = await duckHuntService.getStatic('accessItemPrice');
+            const debt = debtDuck ? itemValue : 0;
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.claimDuckBack,
                 authType,
                 duckId,
+                debt,
             );
             await waitForTransaction();
             invalidateQueryCache();
