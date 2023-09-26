@@ -1,0 +1,188 @@
+import os
+from datetime import datetime, time
+
+import pywaves as pw
+from flask import request
+from flask_restx import Resource, Namespace, fields, reqparse
+
+from scan2.marketdata.marketdataparser import MarketDataParser
+from scan2.tools.ext import cache
+
+API = Namespace("Market data", "Endpoints to query market data", path='/')
+TRADE_MODEL = API.model(
+	"Trade",
+	{
+		"timestamp": fields.Integer(description="Timestamp of trade"),
+		"amount": fields.Integer(description="Price of trade"),
+	}
+)
+
+MARKET_PRICE_MODEL = API.model(
+	"MarketPrice",
+	{
+		"marketPrice": fields.Integer(description="Calculated marketprice"),
+		"lastTrades": fields.List(fields.Nested(TRADE_MODEL))
+	}
+
+)
+
+parserPrices = reqparse.RequestParser()
+parserPrices.add_argument("rarities", required=True, type=int, action="split")
+parserPrices.add_argument("canbreed", required=True, type=int, action="split")
+parserPrices.add_argument("achievement", required=True, type=bool, action="split")
+parserPrices.add_argument("genes", required=True, type=str, action="split")
+
+parserSignatureDucks = reqparse.RequestParser()
+parserPrices.add_argument("rarities", required=True, type=int, action="split")
+parserPrices.add_argument("canbreed", required=True, type=int, action="split")
+parserPrices.add_argument("achievement", required=True, type=bool, action="split")
+parserPrices.add_argument("genes", required=True, type=str, action="split")
+
+parserSignatureItem = reqparse.RequestParser()
+parserSignatureItem.add_argument("item",  type=str, default="ART-*?")
+
+parserSignatureTurtle = reqparse.RequestParser()
+parserSignatureTurtle.add_argument("rarities", required=True, type=int)
+parserSignatureTurtle.add_argument("canbreed", required=True, type=int)
+parserSignatureTurtle.add_argument("genes", required=True, type=str)
+
+class genericMarketApi(Resource):
+	def __init__(self, *args, **kwargs):
+		super().__init__(*args, **kwargs)
+		self.parser: MarketDataParser = kwargs['parser']
+
+	@cache.memoize(timeout=600)
+	def market(self, args):
+		""" Function which is triggered in flask app """
+		print("/market endpoint called")
+		rarities = args.get("rarities")
+		canbreed = args.get("canbreed")
+		achievement = args.get("achievement")
+		genes = args.get("genes")
+
+		result = self.parser.market_result_list(rarities, genes, canbreed, achievement, True)
+
+		print("/market endpoint needed")
+		return result
+
+	@cache.memoize(timeout=60)
+	@API.marshal_list_with(MARKET_PRICE_MODEL)
+	@API.expect(parserPrices)
+	def get(self):
+		return self.market(parserPrices.parse_args())
+
+
+class marketPricesApi(Resource):
+	def __init__(self, *args, **kwargs):
+		super().__init__(*args, **kwargs)
+		self.parser: MarketDataParser = kwargs['parser']
+
+	@cache.memoize(timeout=600)
+	def market_prices(self,args):
+		""" Function which is triggered in flask app """
+		rarities = args.get("rarities")
+		canbreed = args.get("canbreed")
+		achievement = args.get("achievement")
+		genes = args.get("genes")
+
+		result = self.parser.market_result_list(rarities, genes, canbreed, achievement)
+		print("/market prices endpoint needed")
+
+		return result
+
+	@cache.memoize(timeout=60)
+	@API.marshal_list_with(MARKET_PRICE_MODEL)
+	@API.expect(parserPrices)
+	@API.deprecated
+	def get(self):
+		return self.market_prices(parserPrices.parse_args())
+
+
+class ducksMarketPricesSignatureApi(Resource):
+	def __init__(self, *args, **kwargs):
+		super().__init__(*args, **kwargs)
+		self.parser: MarketDataParser = kwargs['parser']
+
+	@cache.memoize(timeout=600)
+	def market_signature(self,args):
+		ts = int(round(datetime.timestamp(datetime.now()) * 1000))
+		GAME_TRANSFER_SEED = os.environ['GAME_TRANSFER_SEED']
+		acc = pw.Address(seed=GAME_TRANSFER_SEED)
+
+		print("/market endpoint called")
+		rarity = args.get("rarities")
+		canbreed = args.get("canbreed")
+		achievement = args.get("achievement")
+		genes = request.args.get("genes")
+
+		result = \
+			self.parser.market_result_list([rarity], [genes], [int(canbreed == 'true')], [achievement], True,
+										   size=10)[0]
+
+		data_to_sign = {"rarity": rarity, "canbreed": canbreed, "achievement": achievement, "genes": genes,
+						"price": result["marketPrice"], "timestamp": ts}
+		string = rarity + ";" + canbreed + ";" + achievement + ";" + genes + ";" + str(
+			result["marketPrice"]) + ";" + str(
+			ts)
+		tempData = str.encode(string)
+		signed_data = pw.crypto.sign(acc.privateKey, tempData)
+
+		result["signature"] = signed_data
+		result["signData"] = data_to_sign
+		result["pubKey"] = acc.publicKey
+		result["signDataString"] = string
+
+		print("/market endpoint needed")
+		return result
+
+	@cache.memoize(timeout=60)
+	@API.expect(parserSignatureDucks)
+	def get(self):
+		return self.market_signature(parserSignatureDucks.parse_args())
+
+
+class itemsMarketPricesSignatureApi(Resource):
+	def __init__(self, *args, **kwargs):
+		super().__init__(*args, **kwargs)
+		self.parser: MarketDataParser = kwargs['parser']
+
+	@cache.memoize(timeout=600)
+	def market_items_signature(self,args):
+		""" Function which is triggered in flask app """
+		ts = int(round(datetime.timestamp(datetime.now()) * 1000))
+		GAME_TRANSFER_SEED = os.environ['GAME_TRANSFER_SEED']
+		acc = pw.Address(seed=GAME_TRANSFER_SEED)
+
+		item = args.get("item")
+
+		result = self.parser.get_market_data_artefact(item)
+		dataToSign = {}
+		dataToSign["item"] = item
+		dataToSign["price"] = result["marketPrice"]
+		dataToSign["timestamp"] = ts
+		string = item + ";" + str(result["marketPrice"]) + ";" + str(ts)
+		tempData = str.encode(string)
+		signedData = pw.crypto.sign(acc.privateKey, tempData)
+
+		result["signature"] = signedData
+		result["signData"] = dataToSign
+		result["pubKey"] = acc.publicKey
+		result["signDataString"] = string
+
+		return result
+
+	@cache.memoize(timeout=60)
+	@API.expect(parserSignatureItem)
+	def get(self):
+		return self.market_items_signature(parserSignatureItem.parse_args())
+
+
+class turtleMarketPricesSignatureApi(Resource):
+	def __init__(self, *args, **kwargs):
+		super().__init__(*args, **kwargs)
+		self.parser: MarketDataParser = kwargs['parser']
+
+	@cache.memoize(timeout=60)
+	@API.expect(parserSignatureTurtle)
+	def get(self):
+		return "Not implemented", 400

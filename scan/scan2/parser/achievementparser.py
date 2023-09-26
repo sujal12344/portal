@@ -1,5 +1,7 @@
 import re
+
 from requests import get
+
 from scan2.tools.typeenum import NftType
 
 
@@ -14,7 +16,7 @@ def is_totally_different(s1, s2):
 
 class AchievementParser:
 
-	def __init__(self, type: NftType, prefix: str, bred_gens, item_gens, finished_gens, colors,url_for:str):
+	def __init__(self, type: NftType, prefix: str, bred_gens, item_gens, finished_gens, colors, url_for: str):
 		self.type = type
 		self.prefix = prefix
 		self.bred_gens = bred_gens
@@ -43,8 +45,8 @@ class AchievementParser:
 
 	def get_breeder(self):
 		try:
-			print(self.url_for+self.prefix + "breeding")
-			return get(self.url_for+self.prefix + "breeding").json()
+			print(self.url_for + self.prefix + "breeding")
+			return get(self.url_for + self.prefix + "breeding").json()
 		except Exception as e:
 			print(e)
 			print("Breeder endpoint unavailable!")
@@ -52,8 +54,8 @@ class AchievementParser:
 
 	def get_incubator(self):
 		try:
-			print(self.url_for+self.prefix + "hatching")
-			return get(self.url_for+self.prefix + "hatching").json()
+			print(self.url_for + self.prefix + "hatching")
+			return get(self.url_for + self.prefix + "hatching").json()
 		except Exception as e:
 			print(e)
 			print("Incubator endpoint unavailable!")

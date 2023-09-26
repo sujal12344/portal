@@ -1,12 +1,12 @@
 import os
-from json import loads
+import statistics
 import threading
+from json import loads
 from time import time
 
 from requests import get
 
 from scan2.marketdata.databaseclient import DatabaseClient
-import statistics
 
 
 class EggPriceParser:
@@ -17,7 +17,7 @@ class EggPriceParser:
 		self.egg_price_collection = self.db_client.get_historical_egg_prices()
 
 	def parse(self):
-		print('Start egg price parsing in thread: '+ str(threading.get_native_id()))
+		print('Start egg price parsing in thread: ' + str(threading.get_native_id()))
 		data_entries = self.egg_price_collection.count_documents({})
 		if data_entries == 0:
 			print('data entries  is 0')
@@ -48,7 +48,7 @@ class EggPriceParser:
 			print("Using last known price as median price since no trades")
 			sort = [("end", -1)]
 			last_item = self.egg_price_collection.find().sort(sort).limit(1)
-			record = next(last_item,None)
+			record = next(last_item, None)
 			if record:
 				median = record['median_price']
 			else:

@@ -3,12 +3,12 @@ import statistics
 import threading
 import traceback
 from distutils.util import strtobool
-
-from requests import get
-from json import loads
+from typing import List
 
 from pymongo import UpdateOne
+from requests import get
 
+from scan2.classes import AuctionNft, MarketPrice, Trade
 from scan2.marketdata.databaseclient import DatabaseClient
 from scan2.tools.ext import cache
 
@@ -18,11 +18,16 @@ class MarketDataParser:
 	def __init__(self):
 		self.node = os.environ.get("NODE_URL", "https://cluster.node.turtlenetwork.eu")
 		self.db_client = DatabaseClient()
-		self.finished_gens = ["A", "B", "C", "D", "E", "F", "G", "H"]
-		self.gens = ["A", "B", "C", "D", "E", "F", "H", "I", "K", "L", "M", "N", "O", "S", "T"]
+		self.finished_gens = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K"]
+		self.unfinished_gens = ["L", "M", "N", "O", "S", "T", "Z"]
+		self.gens = self.finished_gens + self.unfinished_gens
 		self.marketdata_collection = self.db_client.get_marketdata_collection()
 
 	def parse(self):
+		"""
+		Parses the marketdata from duxplorer and put it in the database.
+		:return: Nothing
+		"""
 		print('Start market parsing in thread: ' + str(threading.get_native_id()))
 		data_entries = self.marketdata_collection.estimated_document_count()
 		try:
@@ -49,12 +54,17 @@ class MarketDataParser:
 			print(traceback.format_exc())
 			print("Database synced failed")
 
-	def parse_market(self, start=0):
-			try:
-				self.root = os.getenv("BASE_PATH", "http://localhost:5000/")
-				return loads(get(self.root+"auction?start=" + str(start)).text)
-			except Exception:
-				print("parse market failed!")
+	def parse_market(self, start=0) -> List[AuctionNft]:
+		"""
+		Gets data from the market endpoint from duxplorer
+		:param start: first timestamp to start query from
+		:return: json list of type AuctionNft
+		"""
+		try:
+			root = os.getenv("BASE_PATH", "http://localhost:5000/")
+			return get(root + "auction?start=" + str(start)).json()
+		except Exception:
+			print("parse market failed!")
 
 	def update_old_data(self):
 
@@ -65,19 +75,19 @@ class MarketDataParser:
 
 		operations = []
 		for item in data_entries:
-			eggPrice = self.db_client.get_egg_price(item)
-			if eggPrice != 0:
+			egg_price = self.db_client.get_egg_price(item)
+			if egg_price != 0:
 				if not item["eggSell"]:
 					operations.append(
 						UpdateOne({'_id': item['_id']}, {
-							'$set': {'normalizedPrice': round(item["amount"] / eggPrice),
+							'$set': {'normalizedPrice': round(item["amount"] / egg_price),
 									 'normalizedPriceWaves': item["amount"]}})
 					)
 				else:
 					operations.append(
 						UpdateOne({'_id': item['_id']}, {
 							'$set': {'normalizedPrice': item["amount"],
-									 'normalizedPriceWaves': item["amount"] * eggPrice}})
+									 'normalizedPriceWaves': item["amount"] * egg_price}})
 					)
 				if len(operations) > 50:
 					self.marketdata_collection.bulk_write(operations, ordered=False)
@@ -94,75 +104,74 @@ class MarketDataParser:
 	def add_normalized_price(self, data):
 		print("Start normalize data")
 		for idx, val in enumerate(data):
-			eggPrice = self.db_client.get_egg_price(val)
+			egg_price = self.db_client.get_egg_price(val)
 			if val['eggSell']:
 				val['normalizedPrice'] = val["amount"]
-				if eggPrice != 0:
-					val['normalizedPriceWaves'] = val["amount"] * eggPrice
+				if egg_price != 0:
+					val['normalizedPriceWaves'] = val["amount"] * egg_price
 			else:
-				if eggPrice != 0:
-					val['normalizedPrice'] = round(val["amount"] / eggPrice)
+				if egg_price != 0:
+					val['normalizedPrice'] = round(val["amount"] / egg_price)
 				val['normalizedPriceWaves'] = val["amount"]
 			data[idx] = val
 		return data
 
 	@cache.memoize(timeout=600)
-	def market_result_list(self, rarities, genes, canbreed, achievement, with_trades=False, size=20):
+	def market_result_list(self, rarities: List[int], genes: List[str], canbreed: List[int], achievement: List[bool],
+						   with_trades: bool = False, size=20) -> List[MarketPrice]:
 		print("Creating uncached results")
 		result = []
 		for i in range(len(rarities)):
 			try:
 				extinct = False
 				genes_one = genes[i] if len(genes) > i else ""
-				breed_one = (0 if int(canbreed[i]) == 1 else 1) if len(canbreed) > i else 0
-				achievement_one = bool(strtobool(achievement[i])) if len(achievement) > i else False
+				breed_one = (0 if canbreed[i] == 1 else 1) if len(canbreed) > i else 0
+				achievement_one = achievement[i] if len(achievement) > i else False
 				if any(s in genes_one for s in self.finished_gens):
 					extinct = True
 				result.append(
-					self.get_market_data(int(float(rarities[i])), breed_one, achievement_one, extinct, "W" in genes_one,
+					self.get_market_data(rarities[i], breed_one, achievement_one, extinct, "W" in genes_one,
 										 with_trades, size=size)
 				)
 			except Exception as e:
 				print(e)
 				print(i, rarities, canbreed, achievement, genes)
 				result.append(
-					{"marketPrice": int(0), "lastTrades": []}
+					MarketPrice(int(0), [])
 				)
 				traceback.print_exc()
 		return result
 
 	@cache.memoize(timeout=600)
-	def get_market_data_normal(self, rarity, children, achievement=False, has_extinct_genes=False, with_trades=False,
-							   size=20):
+	def get_market_data_normal(self, rarity: int, children: int, achievement: bool = False,
+							   has_extinct_genes: bool = False, with_trades: bool = False,
+							   size: int = 20) -> MarketPrice:
 		print('get_market_data_normal')
+		last_trades = []
 		detailed_fair_price = self.calculate_fair_price(rarity, children, achievement,
 														has_extinct_genes, all_ducks=False, size=size)
 
-		if achievement or has_extinct_genes:
+		if (achievement or has_extinct_genes) and len(detailed_fair_price[1]) <= 3:
 			base_fair_price = self.calculate_fair_price(rarity, children, all_ducks=True,
 														size=size)
-			if (len(detailed_fair_price[1]) <= 3 and len(base_fair_price[1]) > 5) or base_fair_price[0] > \
-					detailed_fair_price[0]:
+			if len(base_fair_price[1]) > 3 or base_fair_price[0] > detailed_fair_price[0]:
 
 				if with_trades:
-					last_trades = [{"timestamp": n["timestamp"], "amount": int(n["normalizedPriceWaves"])} for n in
+					last_trades = [Trade(n["timestamp"], int(n["normalizedPriceWaves"])) for n in
 								   base_fair_price[1]]
-					return {"marketPrice": int(base_fair_price[0]), "lastTrades": last_trades}
-				else:
-					return {"marketPrice": int(base_fair_price[0])}
+				return MarketPrice(int(base_fair_price[0]), last_trades)
 
 		if with_trades:
-			last_trades = [{"timestamp": n["timestamp"], "amount": int(n["normalizedPriceWaves"])} for n in
+			last_trades = [Trade(n["timestamp"], int(n["normalizedPriceWaves"])) for n in
 						   detailed_fair_price[1]]
 
-			return {"marketPrice": int(detailed_fair_price[0]), "lastTrades": last_trades}
-
-		return {"marketPrice": int(detailed_fair_price[0])}
+		return MarketPrice(int(detailed_fair_price[0]), last_trades)
 
 	@cache.memoize(timeout=600)
-	def get_market_data(self, rarity, children, achievement=False, has_extinct_genes=False, jackpot=False,
-						with_trades=False,
-						size=20):
+	def get_market_data(self, rarity: int, children: int, achievement: bool = False, has_extinct_genes: bool = False,
+						jackpot: bool = False,
+						with_trades: bool = False,
+						size: int = 20) -> MarketPrice:
 		print('get market data')
 		if jackpot:
 			print("get jackpot data")
@@ -171,18 +180,27 @@ class MarketDataParser:
 			return self.get_market_data_normal(rarity, children, achievement, has_extinct_genes, with_trades, size)
 
 	@cache.memoize(timeout=600)
-	def get_market_data_jackpot(self, with_trades=False):
+	def get_market_data_jackpot(self, with_trades=False) -> MarketPrice:
+		"""
+		Get jackpot data from the database.
+		:param with_trades: True for more detailed info, default false
+		:return: Object containing marketPrice
+		"""
 
 		detailed_fair_price = self.calculate_fair_price_jackpot()
 		if with_trades:
-			last_trades = [{"timestamp": n["timestamp"], "amount": int(n["normalizedPriceWaves"])} for n in
+			last_trades = [Trade(n["timestamp"], int(n["normalizedPriceWaves"])) for n in
 						   detailed_fair_price[1]]
-			return {"marketPrice": int(detailed_fair_price[0]), "lastTrades": last_trades}
+			return MarketPrice(int(detailed_fair_price[0]), last_trades)
 
-		return {"marketPrice": int(detailed_fair_price[0])}
+		return MarketPrice(int(detailed_fair_price[0]), [])
 
 	@cache.memoize(timeout=600)
 	def calculate_fair_price_jackpot(self):
+		"""
+		Calculate the median price for a jackpot, take the 20 last trades that happened
+		:return: fairprice, li with database entries
+		"""
 		limit = 20
 		find = {
 			"normalizedPriceWaves": {"$gt": 0},
@@ -190,7 +208,7 @@ class MarketDataParser:
 
 		}
 		li = self.get_market_from_database(find, None, limit + 5)
-		fair_price = statistics.median([n["normalizedPriceWaves"] for n in li[:20]])
+		fair_price = statistics.median([n["normalizedPriceWaves"] for n in li[:limit]])
 		return fair_price, li
 
 	@cache.memoize(timeout=600)
@@ -209,7 +227,7 @@ class MarketDataParser:
 
 	@cache.memoize(timeout=600)
 	def calculate_fair_price(self, rarity, children, achievement=False, has_extinct_genes=False,
-							 all_ducks=True, size=20):
+							 all_ducks=True, size=20) -> (int, list):
 		print('calculate fair price')
 		find = {"hasChildren": children,
 				"normalizedPriceWaves": {"$gt": 0}
@@ -227,9 +245,8 @@ class MarketDataParser:
 				regex = regex[:-1]
 				find["duckName"] = {'$regex': '^DUCK-.*(' + regex + ').*-.*'}
 			else:
-				unfinished_gens = [i for i in self.gens if i not in self.finished_gens]
 				regex = ""
-				for gen in unfinished_gens:
+				for gen in self.unfinished_gens:
 					regex += gen + "|"
 				regex = regex[:-1]
 				find["duckName"] = {'$regex': '^DUCK-.*(' + regex + ').*-.*'}
@@ -239,22 +256,22 @@ class MarketDataParser:
 			if "DUCK-W" not in n["duckName"]:
 				list_remove_jackpot.append(n)
 
-		newList = []
+		new_list = []
 		for n in list_remove_jackpot:
 			if (rarity + 5) > n["rarity"] > (rarity - 5):
-				newList.append(n)
-			if len(newList) == size:
+				new_list.append(n)
+			if len(new_list) == size:
 				break
 
-		if len(newList) == 0:
+		if len(new_list) == 0:
 			fair_price = 0
 		else:
-			fair_price = statistics.median_high([n["normalizedPriceWaves"] for n in newList])
+			fair_price = statistics.median_high([n["normalizedPriceWaves"] for n in new_list])
 
 		return fair_price, list_remove_jackpot
 
 	@cache.memoize(timeout=600)
-	def get_market_from_database(self, find=None, sort=None, limit=0):
+	def get_market_from_database(self, find=None, sort: List = None, limit: int = 0):
 		if sort is None:
 			sort = [("timestamp", -1)]
 		print("Get uncached marketdata")
@@ -278,11 +295,10 @@ class MarketDataParser:
 
 	@cache.memoize(timeout=600)
 	def get_market_data_artefact(self, item, with_trades=True):
-
+		last_trades = []
 		detailed_fair_price = self.calculate_fair_price_items(item)
 		if with_trades:
-			last_trades = [{"timestamp": n["timestamp"], "amount": int(n["normalizedPriceWaves"])} for n in
+			last_trades = [Trade(n["timestamp"], int(n["normalizedPriceWaves"])) for n in
 						   detailed_fair_price[1]]
-			return {"marketPrice": int(detailed_fair_price[0]), "lastTrades": last_trades}
 
-		return {"marketPrice": int(detailed_fair_price[0])}
+		return MarketPrice(int(detailed_fair_price[0]), last_trades)

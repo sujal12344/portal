@@ -4,20 +4,19 @@ version = "0.1.0"
 description = ""
 authors = ["MrTurtle <support@turtlenetwork.eu>"]
 readme = "README.md"
-packages = [{include = "scan2"}]
+packages = [{ include = "scan2" }]
 
 [tool.poetry.dependencies]
 python = "^3.10"
 pywaves = "^1.0.4"
 flask = "^2.3.3"
 flask-caching = "^2.0.2"
-pymongo = {extras = ["srv"], version = "^4.5.0"}
+pymongo = { extras = ["srv"], version = "^4.5.0" }
 requests = "^2.31.0"
 gunicorn = "^21.2.0"
 apscheduler = "^3.10.4"
 python-dotenv = "^1.0.0"
-flask-restful = "^0.3.10"
-flasgger = "^0.9.7.1"
+flask-restx = "^1.1.0"
 
 
 [build-system]

@@ -1,8 +1,8 @@
 from math import ceil
 
+from scan2.marketdata.marketdataparser import MarketDataParser
 from scan2.parser.achievementparser import AchievementParser, is_totally_different
 from scan2.tools.typeenum import NftType
-from scan2.marketdata.marketdataparser import MarketDataParser
 
 
 class DuckAchievementParser(AchievementParser):
@@ -24,8 +24,8 @@ class DuckAchievementParser(AchievementParser):
 	+ valentine: Duck born on valentine 2022
 	"""
 
-	def __int__(self, nft_type: NftType, prefix: str, bred_gens, item_gens, finished_gens, colors,url_for:str):
-		AchievementParser.__init__(self, nft_type, prefix, bred_gens, item_gens, finished_gens, colors,url_for)
+	def __int__(self, nft_type: NftType, prefix: str, bred_gens, item_gens, finished_gens, colors, url_for: str):
+		AchievementParser.__init__(self, nft_type, prefix, bred_gens, item_gens, finished_gens, colors, url_for)
 
 	def parse(self):
 		super().parse()
@@ -59,7 +59,7 @@ class DuckAchievementParser(AchievementParser):
 				except Exception:
 					pass
 
-		if len(self.full_list) > 0 :
+		if len(self.full_list) > 0:
 			self.nfts[self.full_list[0]["NFT"]]["a"].append("first")
 
 		for i in range(1, ceil(len(self.full_list) / 100)):

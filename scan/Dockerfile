@@ -10,6 +10,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 RUN rm -rf *.lock
 RUN mkdir market
+RUN mkdir cache
 
 
 EXPOSE 5001
