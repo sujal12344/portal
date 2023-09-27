@@ -233,7 +233,7 @@ class MarketDataParser:
 			"duckName": {'$regex': item},
 			"hasChildren": children,
 			"normalizedPriceWaves": {"$gt": 0},
-			"rarity": rarity
+			"rarity": { "$gt" :  rarity-2, "$lt" : rarity+2} 
 
 		}
 		li = self.get_market_from_database(find, None, limit + 5)
