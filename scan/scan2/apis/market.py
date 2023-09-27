@@ -2,7 +2,7 @@ import os
 from datetime import datetime, time
 
 import pywaves as pw
-from flask import request
+from flask import request, jsonify
 from flask_restx import Resource, Namespace, fields, reqparse
 
 from scan2.classes import MarketPrice
@@ -142,7 +142,7 @@ class ducksMarketPricesSignatureApi(Resource):
 	@cache.memoize(timeout=60)
 	@API.expect(parserSignatureDucks)
 	def get(self):
-		return self.market_signature(parserSignatureDucks.parse_args())
+		return jsonify(self.market_signature(parserSignatureDucks.parse_args()))
 
 
 class itemsMarketPricesSignatureApi(Resource):
@@ -181,7 +181,7 @@ class itemsMarketPricesSignatureApi(Resource):
 	@cache.memoize(timeout=60)
 	@API.expect(parserSignatureItem)
 	def get(self):
-		return self.market_items_signature(parserSignatureItem.parse_args())
+		return jsonify(self.market_items_signature(parserSignatureItem.parse_args()))
 
 
 class turtleMarketPricesSignatureApi(Resource):
