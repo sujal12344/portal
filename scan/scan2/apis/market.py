@@ -34,7 +34,7 @@ parserPrices.add_argument("achievement", required=True, type=bool, action="split
 parserPrices.add_argument("genes", required=True, type=str, action="split")
 
 parserSignatureDucks = reqparse.RequestParser()
-parserSignatureDucks.add_argument("rarities", required=True, type=int)
+parserSignatureDucks.add_argument("rarities", required=True, type=float)
 parserSignatureDucks.add_argument("canbreed", required=True, type=int)
 parserSignatureDucks.add_argument("achievement", required=True, type=bool)
 parserSignatureDucks.add_argument("genes", required=True, type=str)
@@ -43,7 +43,7 @@ parserSignatureItem = reqparse.RequestParser()
 parserSignatureItem.add_argument("item", type=str, default="ART-*?")
 
 parserSignatureTurtle = reqparse.RequestParser()
-parserSignatureTurtle.add_argument("rarities", required=True, type=int)
+parserSignatureTurtle.add_argument("rarities", required=True, type=float)
 parserSignatureTurtle.add_argument("canbreed", required=True, type=int)
 
 
@@ -111,7 +111,7 @@ class ducksMarketPricesSignatureApi(Resource):
 		acc = pw.Address(seed=GAME_TRANSFER_SEED)
 
 		print("/market endpoint called")
-		rarity = args.get("rarities")
+		rarity = int(args.get("rarities"))
 		canbreed = args.get("canbreed")
 		achievement = args.get("achievement")
 		genes = request.args.get("genes")
@@ -182,7 +182,7 @@ class turtleMarketPricesSignatureApi(Resource):
 		GAME_TRANSFER_SEED = os.environ['GAME_TRANSFER_SEED']
 		acc = pw.Address(seed=GAME_TRANSFER_SEED)
 
-		rarity = args.get("rarities")
+		rarity = int(args.get("rarities"))
 		canbreed = args.get("canbreed")
 
 		resultMarketPrice: MarketPrice = self.parser.get_market_data_turtles(rarity, canbreed)
