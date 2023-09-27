@@ -6,6 +6,7 @@ from scan2.tools.ext import cache
 
 API = Namespace("Achievement data", "Endpoints to query achievement data", path='/')
 
+
 class achievementApi(Resource):
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)

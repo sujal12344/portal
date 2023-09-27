@@ -2,7 +2,6 @@ import os
 import statistics
 import threading
 import traceback
-from distutils.util import strtobool
 from typing import List
 
 from pymongo import UpdateOne
@@ -228,13 +227,13 @@ class MarketDataParser:
 		return fair_price, li
 
 	@cache.memoize(timeout=600)
-	def calculate_fair_price_turtles(self,rarity,children,item="TRTL-*?"):
+	def calculate_fair_price_turtles(self, rarity, children, item="TRTL-*?"):
 		limit = 20
 		find = {
 			"duckName": {'$regex': item},
 			"hasChildren": children,
 			"normalizedPriceWaves": {"$gt": 0},
-			"rarity" : rarity
+			"rarity": rarity
 
 		}
 		li = self.get_market_from_database(find, None, limit + 5)
@@ -243,7 +242,7 @@ class MarketDataParser:
 		else:
 			fair_price = statistics.median([n["normalizedPriceWaves"] for n in li[:limit]])
 		return fair_price, li
-	
+
 	@cache.memoize(timeout=600)
 	def calculate_fair_price(self, rarity, children, achievement=False, has_extinct_genes=False,
 							 all_ducks=True, size=20) -> (int, list):
@@ -313,7 +312,7 @@ class MarketDataParser:
 			return []
 
 	@cache.memoize(timeout=600)
-	def get_market_data_artefact(self, item, with_trades=True)-> MarketPrice:
+	def get_market_data_artefact(self, item, with_trades=True) -> MarketPrice:
 		last_trades = []
 		detailed_fair_price = self.calculate_fair_price_items(item)
 		if with_trades:
@@ -323,9 +322,9 @@ class MarketDataParser:
 		return MarketPrice(int(detailed_fair_price[0]), last_trades)
 
 	@cache.memoize(timeout=600)
-	def get_market_data_turtles(self, rarity: int, children: int,  with_trades=True)-> MarketPrice:
+	def get_market_data_turtles(self, rarity: int, children: int, with_trades=True) -> MarketPrice:
 		last_trades = []
-		detailed_fair_price = self.calculate_fair_price_turtles(rarity,children)
+		detailed_fair_price = self.calculate_fair_price_turtles(rarity, children)
 		if with_trades:
 			last_trades = [Trade(n["timestamp"], int(n["normalizedPriceWaves"])) for n in
 						   detailed_fair_price[1]]

@@ -1,8 +1,8 @@
 import os
-from datetime import datetime, time
+from datetime import datetime
 
 import pywaves as pw
-from flask import request, jsonify
+from flask import request
 from flask_restx import Resource, Namespace, fields, reqparse
 
 from scan2.classes import MarketPrice

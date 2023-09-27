@@ -1,4 +1,3 @@
-import itertools
 import os
 
 from flask import Flask
@@ -15,17 +14,18 @@ from scan2.parser.turtleachievementparser import TurtleAchievementParser
 from scan2.tools.ext import cache
 from scan2.tools.typeenum import NftType
 
+
 class FlaskAppWrapper(object):
-	
+
 	def __init__(self, app, **configs):
 		self.app: Flask = app
-		self.app.config['RESTX_MASK_SWAGGER']= False
+		self.app.config['RESTX_MASK_SWAGGER'] = False
 		self.configs(**configs)
 		self.api = Api(self.app)
 		self.root = os.getenv("BASE_PATH", "http://localhost:5000/")
 		self.duck_achievement_parser = DuckAchievementParser(NftType.DUCK, '',
 															 ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L",
-															  "M", "N", "O","Z"],
+															  "M", "N", "O", "Z"],
 															 ["S", "T"],
 															 ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K"],
 															 ["R", "G", "B", "Y"], self.root)
@@ -42,22 +42,22 @@ class FlaskAppWrapper(object):
 		for item in urlList:
 			DEFAULT_NS.add_resource(filterApi, '/' + item + '/', endpoint=item)
 		ACHIEVEMENT_NS.add_resource(achievementApi, '/achievements', endpoint='achievements',
-							  resource_class_kwargs={'parser': self.duck_achievement_parser})
+									resource_class_kwargs={'parser': self.duck_achievement_parser})
 		ACHIEVEMENT_NS.add_resource(achievementApi, '/trtl/achievements', endpoint='/trtl/achievements',
-							  resource_class_kwargs={'parser': self.turtle_achievement_parser})
+									resource_class_kwargs={'parser': self.turtle_achievement_parser})
 		MARKET_NS.add_resource(genericMarketApi, '/market', endpoint='market',
-							  resource_class_kwargs={'parser': self.marketdata_parser})
+							   resource_class_kwargs={'parser': self.marketdata_parser})
 		MARKET_NS.add_resource(marketPricesApi, '/market-prices', endpoint='/market-prices',
-							  resource_class_kwargs={'parser': self.marketdata_parser})
+							   resource_class_kwargs={'parser': self.marketdata_parser})
 		MARKET_NS.add_resource(ducksMarketPricesSignatureApi, '/market/signature', endpoint='/market/signature',
-							  resource_class_kwargs={'parser': self.marketdata_parser})
+							   resource_class_kwargs={'parser': self.marketdata_parser})
 		MARKET_NS.add_resource(itemsMarketPricesSignatureApi, '/market/items/signature',
-							  endpoint='/market/items/signature',
-							  resource_class_kwargs={'parser': self.marketdata_parser})
+							   endpoint='/market/items/signature',
+							   resource_class_kwargs={'parser': self.marketdata_parser})
 		MARKET_NS.add_resource(turtleMarketPricesSignatureApi, '/market/turtle/signature',
-							  endpoint='/market/turtle/signature',
-							  resource_class_kwargs={'parser': self.marketdata_parser})
-		
+							   endpoint='/market/turtle/signature',
+							   resource_class_kwargs={'parser': self.marketdata_parser})
+
 		self.api.add_namespace(ACHIEVEMENT_NS)
 		self.api.add_namespace(MARKET_NS)
 		self.api.add_namespace(DEFAULT_NS)

@@ -1,4 +1,4 @@
-from flask_restx import fields, Model
+from flask_restx import fields
 
 trade_fields = {
 	"timestamp": fields.Integer,
@@ -8,5 +8,3 @@ market_price_fields = {
 	"marketPrice": fields.Integer,
 	"lastTrades": fields.List(fields.Nested(trade_fields))
 }
-
-
