@@ -122,7 +122,7 @@ class ducksMarketPricesSignatureApi(Resource):
 
 		data_to_sign = {"rarity": rarity, "canbreed": canbreed, "achievement": achievement, "genes": genes,
 						"price": resultMarketPrice.marketPrice, "timestamp": ts}
-		string = str(rarity) + ";" + str(canbreed) + ";" + str(achievement) + ";" + genes + ";" + str(
+		string = str(rarity) + ";" + str(canbreed) + ";" + str(achievement).lower() + ";" + genes + ";" + str(
 			resultMarketPrice.marketPrice) + ";" + str(
 			ts)
 		tempData = str.encode(string)
