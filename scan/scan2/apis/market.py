@@ -112,17 +112,17 @@ class ducksMarketPricesSignatureApi(Resource):
 
 		print("/market endpoint called")
 		rarity = int(args.get("rarities"))
-		canbreed = args.get("canbreed")
+		can_breed = args.get("canbreed")
 		achievement = args.get("achievement")
 		genes = request.args.get("genes")
 
 		resultMarketPrice: MarketPrice = \
-			self.parser.market_result_list([rarity], [genes], [canbreed], [achievement], True,
+			self.parser.market_result_list([rarity], [genes], [can_breed], [achievement], True,
 										   size=10)[0]
 
-		data_to_sign = {"rarity": rarity, "canbreed": canbreed, "achievement": achievement, "genes": genes,
+		data_to_sign = {"rarity": rarity, "canbreed": can_breed, "achievement": achievement, "genes": genes,
 						"price": resultMarketPrice.marketPrice, "timestamp": ts}
-		string = str(rarity) + ";" + str(canbreed).lower() + ";" + str(achievement).lower() + ";" + genes + ";" + str(
+		string = str(rarity) + ";" + str(can_breed).lower() + ";" + str(achievement).lower() + ";" + genes + ";" + str(
 			resultMarketPrice.marketPrice) + ";" + str(
 			ts)
 		tempData = str.encode(string)
