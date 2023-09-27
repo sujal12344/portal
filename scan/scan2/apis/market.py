@@ -29,13 +29,13 @@ MARKET_PRICE_MODEL = API.model(
 
 parserPrices = reqparse.RequestParser()
 parserPrices.add_argument("rarities", required=True, type=int, action="split")
-parserPrices.add_argument("canbreed", required=True, type=int, action="split")
+parserPrices.add_argument("canbreed", required=True, type=bool, action="split")
 parserPrices.add_argument("achievement", required=True, type=bool, action="split")
 parserPrices.add_argument("genes", required=True, type=str, action="split")
 
 parserSignatureDucks = reqparse.RequestParser()
 parserSignatureDucks.add_argument("rarities", required=True, type=float)
-parserSignatureDucks.add_argument("canbreed", required=True, type=int)
+parserSignatureDucks.add_argument("canbreed", required=True, type=bool)
 parserSignatureDucks.add_argument("achievement", required=True, type=bool)
 parserSignatureDucks.add_argument("genes", required=True, type=str)
 
@@ -122,7 +122,7 @@ class ducksMarketPricesSignatureApi(Resource):
 
 		data_to_sign = {"rarity": rarity, "canbreed": canbreed, "achievement": achievement, "genes": genes,
 						"price": resultMarketPrice.marketPrice, "timestamp": ts}
-		string = str(rarity) + ";" + str(canbreed) + ";" + str(achievement).lower() + ";" + genes + ";" + str(
+		string = str(rarity) + ";" + str(canbreed).lower() + ";" + str(achievement).lower() + ";" + genes + ";" + str(
 			resultMarketPrice.marketPrice) + ";" + str(
 			ts)
 		tempData = str.encode(string)
@@ -187,7 +187,7 @@ class turtleMarketPricesSignatureApi(Resource):
 
 		resultMarketPrice: MarketPrice = self.parser.get_market_data_turtles(rarity, canbreed)
 		dataToSign = {"rarity": rarity, "canbreed": canbreed, "price": resultMarketPrice.marketPrice, "timestamp": ts}
-		string = str(rarity) + ";" + str(canbreed) + ";" + str(resultMarketPrice.marketPrice) + ";" + str(ts)
+		string = str(rarity) + ";" + str(canbreed).lower() + ";" + str(resultMarketPrice.marketPrice) + ";" + str(ts)
 		tempData = str.encode(string)
 		signedData = pw.crypto.sign(acc.privateKey, tempData)
 

@@ -118,7 +118,7 @@ class MarketDataParser:
 		return data
 
 	@cache.memoize(timeout=600)
-	def market_result_list(self, rarities: List[int], genes: List[str], canbreed: List[int], achievement: List[bool],
+	def market_result_list(self, rarities: List[int], genes: List[str], canbreed: List[bool], achievement: List[bool],
 						   with_trades: bool = False, size=20) -> List[MarketPrice]:
 		print("Creating uncached results")
 		result = []
@@ -126,7 +126,7 @@ class MarketDataParser:
 			try:
 				extinct = False
 				genes_one = genes[i] if len(genes) > i else ""
-				breed_one = (0 if canbreed[i] == 1 else 1) if len(canbreed) > i else 0
+				breed_one = (0 if int(canbreed[i]) == 1 else 1) if len(canbreed) > i else 0
 				achievement_one = achievement[i] if len(achievement) > i else False
 				if any(s in genes_one for s in self.finished_gens):
 					extinct = True
