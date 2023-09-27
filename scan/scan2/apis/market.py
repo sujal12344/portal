@@ -33,7 +33,11 @@ parserPrices.add_argument("canbreed", required=True, type=int, action="split")
 parserPrices.add_argument("achievement", required=True, type=bool, action="split")
 parserPrices.add_argument("genes", required=True, type=str, action="split")
 
-parserSignatureDucks = parserPrices.copy()
+parserSignatureDucks = reqparse.RequestParser()
+parserSignatureDucks.add_argument("rarities", required=True, type=int)
+parserSignatureDucks.add_argument("canbreed", required=True, type=int)
+parserSignatureDucks.add_argument("achievement", required=True, type=bool)
+parserSignatureDucks.add_argument("genes", required=True, type=str)
 
 parserSignatureItem = reqparse.RequestParser()
 parserSignatureItem.add_argument("item", type=str, default="ART-*?")
