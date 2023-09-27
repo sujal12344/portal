@@ -130,7 +130,6 @@ class ducksMarketPricesSignatureApi(Resource):
 
 		result = {}
 		result["marketPrice"] = resultMarketPrice.marketPrice
-		result["lastTrades"] = resultMarketPrice.lastTrades
 		result["signature"] = signed_data
 		result["signData"] = data_to_sign
 		result["pubKey"] = acc.publicKey
@@ -142,7 +141,7 @@ class ducksMarketPricesSignatureApi(Resource):
 	@cache.memoize(timeout=60)
 	@API.expect(parserSignatureDucks)
 	def get(self):
-		return jsonify(self.market_signature(parserSignatureDucks.parse_args()))
+		return self.market_signature(parserSignatureDucks.parse_args())
 
 
 class itemsMarketPricesSignatureApi(Resource):
@@ -170,7 +169,6 @@ class itemsMarketPricesSignatureApi(Resource):
 		
 		result = {}
 		result["marketPrice"] = resultMarketPrice.marketPrice
-		result["lastTrades"] = resultMarketPrice.lastTrades
 		result["signature"] = signedData
 		result["signData"] = dataToSign
 		result["pubKey"] = acc.publicKey
@@ -181,7 +179,7 @@ class itemsMarketPricesSignatureApi(Resource):
 	@cache.memoize(timeout=60)
 	@API.expect(parserSignatureItem)
 	def get(self):
-		return jsonify(self.market_items_signature(parserSignatureItem.parse_args()))
+		return self.market_items_signature(parserSignatureItem.parse_args())
 
 
 class turtleMarketPricesSignatureApi(Resource):
