@@ -5,6 +5,7 @@ import pywaves as pw
 from flask import request
 from flask_restx import Resource, Namespace, fields, reqparse
 
+from scan2.classes import MarketPrice
 from scan2.marketdata.marketdataparser import MarketDataParser
 from scan2.tools.ext import cache
 
@@ -115,18 +116,21 @@ class ducksMarketPricesSignatureApi(Resource):
 		achievement = args.get("achievement")
 		genes = request.args.get("genes")
 
-		result = \
+		resultMarketPrice: MarketPrice = \
 			self.parser.market_result_list([rarity], [genes], [int(canbreed == 'true')], [achievement], True,
 										   size=10)[0]
 
 		data_to_sign = {"rarity": rarity, "canbreed": canbreed, "achievement": achievement, "genes": genes,
-						"price": result["marketPrice"], "timestamp": ts}
+						"price": resultMarketPrice.marketPrice, "timestamp": ts}
 		string = rarity + ";" + canbreed + ";" + achievement + ";" + genes + ";" + str(
-			result["marketPrice"]) + ";" + str(
+			resultMarketPrice.marketPrice) + ";" + str(
 			ts)
 		tempData = str.encode(string)
 		signed_data = pw.crypto.sign(acc.privateKey, tempData)
 
+		result = {}
+		result["marketPrice"] = resultMarketPrice.marketPrice
+		result["lastTrades"] = resultMarketPrice.lastTrades
 		result["signature"] = signed_data
 		result["signData"] = data_to_sign
 		result["pubKey"] = acc.publicKey
@@ -155,15 +159,18 @@ class itemsMarketPricesSignatureApi(Resource):
 
 		item = args.get("item")
 
-		result = self.parser.get_market_data_artefact(item)
+		resultMarketPrice:MarketPrice = self.parser.get_market_data_artefact(item)
 		dataToSign = {}
 		dataToSign["item"] = item
-		dataToSign["price"] = result["marketPrice"]
+		dataToSign["price"] = resultMarketPrice.marketPrice
 		dataToSign["timestamp"] = ts
-		string = item + ";" + str(result["marketPrice"]) + ";" + str(ts)
+		string = item + ";" + str(resultMarketPrice.marketPrice) + ";" + str(ts)
 		tempData = str.encode(string)
 		signedData = pw.crypto.sign(acc.privateKey, tempData)
-
+		
+		result = {}
+		result["marketPrice"] = resultMarketPrice.marketPrice
+		result["lastTrades"] = resultMarketPrice.lastTrades
 		result["signature"] = signedData
 		result["signData"] = dataToSign
 		result["pubKey"] = acc.publicKey

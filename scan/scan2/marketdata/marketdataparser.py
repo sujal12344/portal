@@ -103,7 +103,9 @@ class MarketDataParser:
 
 	def add_normalized_price(self, data):
 		print("Start normalize data")
+		print(len(data))
 		for idx, val in enumerate(data):
+			print(idx)
 			egg_price = self.db_client.get_egg_price(val)
 			if val['eggSell']:
 				val['normalizedPrice'] = val["amount"]
@@ -294,7 +296,7 @@ class MarketDataParser:
 			return []
 
 	@cache.memoize(timeout=600)
-	def get_market_data_artefact(self, item, with_trades=True):
+	def get_market_data_artefact(self, item, with_trades=True)-> MarketPrice:
 		last_trades = []
 		detailed_fair_price = self.calculate_fair_price_items(item)
 		if with_trades:
