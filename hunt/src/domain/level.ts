@@ -10,7 +10,13 @@ function getTotalExperience(level: number) {
         return 0;
     }
 
-    return (level * (getLevelExperience(0) + getLevelExperience(level - 1))) / 2;
+    let exp = 0;
+
+    for (let i = 0; i < level; i++) {
+        exp = exp + getLevelExperience(i);
+    }
+
+    return exp;
 }
 
 export function generateLevels(maxLevel: number = MAX_LEVEL) {
