@@ -26,17 +26,19 @@ MARKET_PRICE_MODEL = API.model(
 	}
 
 )
+def is_it_true(value):
+	return value.lower() == 'true'
 
 parserPrices = reqparse.RequestParser()
 parserPrices.add_argument("rarities", required=True, type=int, action="split")
-parserPrices.add_argument("canbreed", required=True, type=bool, action="split")
-parserPrices.add_argument("achievement", required=True, type=bool, action="split")
+parserPrices.add_argument("canbreed", required=True,  type=is_it_true, action="split")
+parserPrices.add_argument("achievement", required=True,  type=is_it_true, action="split")
 parserPrices.add_argument("genes", required=True, type=str, action="split")
 
 parserSignatureDucks = reqparse.RequestParser()
 parserSignatureDucks.add_argument("rarities", required=True, type=float)
-parserSignatureDucks.add_argument("canbreed", required=True, type=bool)
-parserSignatureDucks.add_argument("achievement", required=True, type=bool)
+parserSignatureDucks.add_argument("canbreed", required=True,  type=is_it_true)
+parserSignatureDucks.add_argument("achievement", required=True,  type=is_it_true)
 parserSignatureDucks.add_argument("genes", required=True, type=str)
 
 parserSignatureItem = reqparse.RequestParser()
