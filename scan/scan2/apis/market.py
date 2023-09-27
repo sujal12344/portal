@@ -35,14 +35,13 @@ parserPrices.add_argument("genes", required=True, type=str, action="split")
 
 parserSignatureDucks = parserPrices.copy()
 
-
 parserSignatureItem = reqparse.RequestParser()
-parserSignatureItem.add_argument("item",  type=str, default="ART-*?")
+parserSignatureItem.add_argument("item", type=str, default="ART-*?")
 
 parserSignatureTurtle = reqparse.RequestParser()
 parserSignatureTurtle.add_argument("rarities", required=True, type=int)
 parserSignatureTurtle.add_argument("canbreed", required=True, type=int)
-parserSignatureTurtle.add_argument("genes", required=True, type=str)
+
 
 class genericMarketApi(Resource):
 	def __init__(self, *args, **kwargs):
@@ -76,7 +75,7 @@ class marketPricesApi(Resource):
 		self.parser: MarketDataParser = kwargs['parser']
 
 	@cache.memoize(timeout=600)
-	def market_prices(self,args):
+	def market_prices(self, args):
 		""" Function which is triggered in flask app """
 		rarities = args.get("rarities")
 		canbreed = args.get("canbreed")
@@ -102,7 +101,7 @@ class ducksMarketPricesSignatureApi(Resource):
 		self.parser: MarketDataParser = kwargs['parser']
 
 	@cache.memoize(timeout=600)
-	def market_signature(self,args):
+	def market_signature(self, args):
 		ts = int(round(datetime.timestamp(datetime.now()) * 1000))
 		GAME_TRANSFER_SEED = os.environ['GAME_TRANSFER_SEED']
 		acc = pw.Address(seed=GAME_TRANSFER_SEED)
@@ -114,12 +113,12 @@ class ducksMarketPricesSignatureApi(Resource):
 		genes = request.args.get("genes")
 
 		resultMarketPrice: MarketPrice = \
-			self.parser.market_result_list([rarity], [genes], [int(canbreed == 'true')], [achievement], True,
+			self.parser.market_result_list([rarity], [genes], [canbreed], [achievement], True,
 										   size=10)[0]
 
 		data_to_sign = {"rarity": rarity, "canbreed": canbreed, "achievement": achievement, "genes": genes,
 						"price": resultMarketPrice.marketPrice, "timestamp": ts}
-		string = rarity + ";" + canbreed + ";" + achievement + ";" + genes + ";" + str(
+		string = str(rarity) + ";" + str(canbreed) + ";" + achievement + ";" + genes + ";" + str(
 			resultMarketPrice.marketPrice) + ";" + str(
 			ts)
 		tempData = str.encode(string)
@@ -147,7 +146,7 @@ class itemsMarketPricesSignatureApi(Resource):
 		self.parser: MarketDataParser = kwargs['parser']
 
 	@cache.memoize(timeout=600)
-	def market_items_signature(self,args):
+	def market_items_signature(self, args):
 		""" Function which is triggered in flask app """
 		ts = int(round(datetime.timestamp(datetime.now()) * 1000))
 		GAME_TRANSFER_SEED = os.environ['GAME_TRANSFER_SEED']
@@ -155,21 +154,14 @@ class itemsMarketPricesSignatureApi(Resource):
 
 		item = args.get("item")
 
-		resultMarketPrice:MarketPrice = self.parser.get_market_data_artefact(item)
-		dataToSign = {}
-		dataToSign["item"] = item
-		dataToSign["price"] = resultMarketPrice.marketPrice
-		dataToSign["timestamp"] = ts
+		resultMarketPrice: MarketPrice = self.parser.get_market_data_artefact(item)
+		dataToSign = {"item": item, "price": resultMarketPrice.marketPrice, "timestamp": ts}
 		string = item + ";" + str(resultMarketPrice.marketPrice) + ";" + str(ts)
 		tempData = str.encode(string)
 		signedData = pw.crypto.sign(acc.privateKey, tempData)
-		
-		result = {}
-		result["marketPrice"] = resultMarketPrice.marketPrice
-		result["signature"] = signedData
-		result["signData"] = dataToSign
-		result["pubKey"] = acc.publicKey
-		result["signDataString"] = string
+
+		result = {"marketPrice": resultMarketPrice.marketPrice, "signature": signedData, "signData": dataToSign,
+				  "pubKey": acc.publicKey, "signDataString": string}
 
 		return result
 
@@ -183,6 +175,26 @@ class turtleMarketPricesSignatureApi(Resource):
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
 		self.parser: MarketDataParser = kwargs['parser']
+
+	@cache.memoize(timeout=600)
+	def market_turtles_signature(self, args):
+		ts = int(round(datetime.timestamp(datetime.now()) * 1000))
+		GAME_TRANSFER_SEED = os.environ['GAME_TRANSFER_SEED']
+		acc = pw.Address(seed=GAME_TRANSFER_SEED)
+
+		rarity = args.get("rarities")
+		canbreed = args.get("canbreed")
+
+		resultMarketPrice: MarketPrice = self.parser.get_market_data_turtles(rarity, canbreed)
+		dataToSign = {"rarity": rarity, "canbreed": canbreed, "price": resultMarketPrice.marketPrice, "timestamp": ts}
+		string = str(rarity) + ";" + str(canbreed) + ";" + str(resultMarketPrice.marketPrice) + ";" + str(ts)
+		tempData = str.encode(string)
+		signedData = pw.crypto.sign(acc.privateKey, tempData)
+
+		result = {"marketPrice": resultMarketPrice.marketPrice, "signature": signedData, "signData": dataToSign,
+				  "pubKey": acc.publicKey, "signDataString": string}
+
+		return result
 
 	@cache.memoize(timeout=60)
 	@API.expect(parserSignatureTurtle)
