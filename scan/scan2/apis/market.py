@@ -124,12 +124,8 @@ class ducksMarketPricesSignatureApi(Resource):
 		tempData = str.encode(string)
 		signed_data = pw.crypto.sign(acc.privateKey, tempData)
 
-		result = {}
-		result["marketPrice"] = resultMarketPrice.marketPrice
-		result["signature"] = signed_data
-		result["signData"] = data_to_sign
-		result["pubKey"] = acc.publicKey
-		result["signDataString"] = string
+		result = {"marketPrice": resultMarketPrice.marketPrice, "signature": signed_data, "signData": data_to_sign,
+				  "pubKey": acc.publicKey, "signDataString": string}
 
 		print("/market endpoint needed")
 		return result
@@ -199,4 +195,4 @@ class turtleMarketPricesSignatureApi(Resource):
 	@cache.memoize(timeout=60)
 	@API.expect(parserSignatureTurtle)
 	def get(self):
-		return "Not implemented", 400
+		return self.market_turtles_signature(parserSignatureTurtle.parse_args())
