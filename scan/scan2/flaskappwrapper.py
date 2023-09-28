@@ -5,7 +5,7 @@ from flask_restx import Api
 
 from scan2.apis.achievements import achievementApi, API as ACHIEVEMENT_NS
 from scan2.apis.general import urlList, filterApi, API as DEFAULT_NS
-from scan2.apis.market import genericMarketApi, marketPricesApi, ducksMarketPricesSignatureApi, \
+from scan2.apis.market import genericMarketApi, ducksMarketPricesSignatureApi, \
 	itemsMarketPricesSignatureApi, turtleMarketPricesSignatureApi, API as MARKET_NS
 from scan2.marketdata.eggpriceparser import EggPriceParser
 from scan2.marketdata.marketdataparser import MarketDataParser
@@ -47,8 +47,8 @@ class FlaskAppWrapper(object):
 									resource_class_kwargs={'parser': self.turtle_achievement_parser})
 		MARKET_NS.add_resource(genericMarketApi, '/market', endpoint='market',
 							   resource_class_kwargs={'parser': self.marketdata_parser})
-		MARKET_NS.add_resource(marketPricesApi, '/market-prices', endpoint='/market-prices',
-							   resource_class_kwargs={'parser': self.marketdata_parser})
+		# MARKET_NS.add_resource(marketPricesApi, '/market-prices', endpoint='/market-prices',
+		# 					   resource_class_kwargs={'parser': self.marketdata_parser})
 		MARKET_NS.add_resource(ducksMarketPricesSignatureApi, '/market/signature', endpoint='/market/signature',
 							   resource_class_kwargs={'parser': self.marketdata_parser})
 		MARKET_NS.add_resource(itemsMarketPricesSignatureApi, '/market/items/signature',
