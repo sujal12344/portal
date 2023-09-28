@@ -65,8 +65,11 @@ def get_data(path):
 
 
 class filterApi(Resource):
+	def __repr__(self):
+		return self.__class__.__name__ + request.base_url
+
 	@API.expect(parser)
-	@cache.memoize(timeout=600)
+	@cache.cached(timeout=600, query_string=True)
 	def get(self):
 		path = request.path.split('/')[-2]
 		args = parser.parse_args()

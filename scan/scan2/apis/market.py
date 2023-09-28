@@ -58,7 +58,7 @@ class genericMarketApi(Resource):
 		self.parser: MarketDataParser = kwargs['parser']
 
 	def __repr__(self):
-		return __class__.__name__
+		return self.__class__.__name__ + request.base_url
 
 	@cache.memoize(timeout=600)
 	def market(self, args):
@@ -74,9 +74,9 @@ class genericMarketApi(Resource):
 		print("/market endpoint needed")
 		return result
 
-	@cache.memoize(timeout=60)
 	@API.marshal_list_with(MARKET_PRICE_MODEL)
 	@API.expect(parserPrices)
+	@cache.cached(timeout=600, query_string=True)
 	def get(self):
 		return self.market(parserPrices.parse_args())
 
@@ -119,8 +119,8 @@ class ducksMarketPricesSignatureApi(Resource):
 		print("/market endpoint needed")
 		return result
 
-	@cache.memoize(timeout=60)
 	@API.expect(parserSignatureDucks)
+	@cache.cached(timeout=600, query_string=True)
 	def get(self):
 		return self.market_signature(parserSignatureDucks.parse_args())
 
@@ -153,8 +153,8 @@ class itemsMarketPricesSignatureApi(Resource):
 
 		return result
 
-	@cache.memoize(timeout=60)
 	@API.expect(parserSignatureItem)
+	@cache.cached(timeout=600, query_string=True)
 	def get(self):
 		return self.market_items_signature(parserSignatureItem.parse_args())
 
@@ -184,7 +184,7 @@ class turtleMarketPricesSignatureApi(Resource):
 
 		return result
 
-	@cache.memoize(timeout=60)
 	@API.expect(parserSignatureTurtle)
+	@cache.cached(timeout=600, query_string=True)
 	def get(self):
 		return self.market_turtles_signature(parserSignatureTurtle.parse_args())
