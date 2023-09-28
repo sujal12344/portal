@@ -25,7 +25,7 @@ app.add_api_endpoints()
 
 def start_schedulers():
 	print("Starting schedulers")
-	next_run_time = datetime.now()
+	next_run_time = datetime.now() + timedelta(seconds=30)
 
 	duck_achievement_sched = BackgroundScheduler(daemon=True)
 	duck_achievement_sched.add_job(app.duck_achievement_parser.parse, 'interval', seconds=60,

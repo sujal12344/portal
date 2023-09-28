@@ -164,9 +164,6 @@ class turtleMarketPricesSignatureApi(Resource):
 		super().__init__(*args, **kwargs)
 		self.parser: MarketDataParser = kwargs['parser']
 
-	def __repr__(self):
-		return self.__class__.__name__
-
 	@cache.memoize(timeout=600)
 	def market_turtles_signature(self, args):
 		ts = int(round(datetime.timestamp(datetime.now()) * 1000))
