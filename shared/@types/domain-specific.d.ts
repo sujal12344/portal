@@ -2,6 +2,7 @@ declare type egg = number;
 declare type eggint = integer;
 declare type waves = number;
 declare type wavesint = integer;
+declare type spiceint = integer;
 declare type blocksHeight = integer;
 
 declare type addressId = string;

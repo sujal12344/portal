@@ -8,15 +8,25 @@ import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import {
+    userWavesBalanceQueryKey,
+    userSPICEBalanceQueryKey,
+    userEGGBalanceQueryKey,
+} from '$/hooks/balances/useBalance';
 
 import { AMMStatsQueryKey } from './useAMMStats';
 
 const useTrade = (): {
     trade: (assetOut: string, minimum: number, amount: number, assetIn: string) => void;
 } => {
-    const { authType } = useAuth();
+    const { authType, userAddress } = useAuth();
     const { t } = useTranslation();
-    const invalidateQueryCache = useInvalidateQueryCache(AMMStatsQueryKey());
+    const invalidateQueryCache = useInvalidateQueryCache(
+        AMMStatsQueryKey(),
+        userWavesBalanceQueryKey(userAddress),
+        userSPICEBalanceQueryKey(userAddress),
+        userEGGBalanceQueryKey(userAddress),
+    );
 
     const trade = useEffectiveCallback(async (assetOut: string, minimum: number, amount: number, assetIn: string) => {
         try {
