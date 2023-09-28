@@ -46,7 +46,7 @@ parserSignatureItem.add_argument("item", type=str, default="ART-*?")
 
 parserSignatureTurtle = reqparse.RequestParser()
 parserSignatureTurtle.add_argument("rarities", required=True, type=float)
-parserSignatureTurtle.add_argument("canbreed", required=True, type=int)
+parserSignatureTurtle.add_argument("canbreed", required=True, type=is_it_true)
 
 
 class genericMarketApi(Resource):
