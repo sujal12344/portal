@@ -58,7 +58,7 @@ class genericMarketApi(Resource):
 		self.parser: MarketDataParser = kwargs['parser']
 
 	def __repr__(self):
-		return "%s(%s)" % self.__class__.__name__, self
+		return __class__.__name__
 
 	@cache.memoize(timeout=600)
 	def market(self, args):
@@ -87,7 +87,7 @@ class ducksMarketPricesSignatureApi(Resource):
 		self.parser: MarketDataParser = kwargs['parser']
 
 	def __repr__(self):
-		return "%s(%s)" % self.__class__.__name__, self
+		return self.__class__.__name__
 
 	@cache.memoize(timeout=600)
 	def market_signature(self, args):
@@ -131,7 +131,7 @@ class itemsMarketPricesSignatureApi(Resource):
 		self.parser: MarketDataParser = kwargs['parser']
 
 	def __repr__(self):
-		return "%s(%s)" % self.__class__.__name__, self
+		return self.__class__.__name__
 
 	@cache.memoize(timeout=600)
 	def market_items_signature(self, args):
@@ -165,7 +165,7 @@ class turtleMarketPricesSignatureApi(Resource):
 		self.parser: MarketDataParser = kwargs['parser']
 
 	def __repr__(self):
-		return "%s(%s)" % self.__class__.__name__, self
+		return self.__class__.__name__
 
 	@cache.memoize(timeout=600)
 	def market_turtles_signature(self, args):

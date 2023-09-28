@@ -66,7 +66,7 @@ def get_data(path):
 
 class filterApi(Resource):
 	def __repr__(self):
-		return "%s(%s)" % self.__class__.__name__, self
+		return self.__class__.__name__
 	@API.expect(parser)
 	@cache.memoize(timeout=600)
 	def get(self):

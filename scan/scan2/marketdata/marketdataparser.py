@@ -14,7 +14,7 @@ from scan2.tools.ext import cache
 
 class MarketDataParser:
 	def __repr__(self):
-		return "%s(%s)" % self.__class__.__name__
+		return self.__class__.__name__
 	
 	def __init__(self):
 		self.node = os.environ.get("NODE_URL", "https://cluster.node.turtlenetwork.eu")
