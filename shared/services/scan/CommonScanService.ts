@@ -67,7 +67,7 @@ abstract class CommonScanService {
                 });
 
                 const { data: price } = await this.helperService.http.get<Array<{ marketPrice: number }>>(
-                    urlString(`${this.SCAN_URL}/market-prices`, {
+                    urlString(`${this.SCAN_URL}/market`, {
                         rarities: rarities.join(','),
                         canbreed: canBreed.join(','),
                         achievement: hasAchievement.join(','),
