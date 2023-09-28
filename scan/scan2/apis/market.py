@@ -74,33 +74,6 @@ class genericMarketApi(Resource):
 	def get(self):
 		return self.market(parserPrices.parse_args())
 
-
-# class marketPricesApi(Resource):
-# 	def __init__(self, *args, **kwargs):
-# 		super().__init__(*args, **kwargs)
-# 		self.parser: MarketDataParser = kwargs['parser']
-# 
-# 	@cache.memoize(timeout=600)
-# 	def market_prices(self, args):
-# 		""" Function which is triggered in flask app """
-# 		rarities = args.get("rarities")
-# 		canbreed = args.get("canbreed")
-# 		achievement = args.get("achievement")
-# 		genes = args.get("genes")
-# 
-# 		result = self.parser.market_result_list(rarities, genes, canbreed, achievement)
-# 		print("/market prices endpoint needed")
-# 
-# 		return result
-# 
-# 	@cache.memoize(timeout=60)
-# 	@API.marshal_list_with(MARKET_PRICE_MODEL)
-# 	@API.expect(parserPrices)
-# 	@API.deprecated
-# 	def get(self):
-# 		return self.market_prices(parserPrices.parse_args())
-
-
 class ducksMarketPricesSignatureApi(Resource):
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
