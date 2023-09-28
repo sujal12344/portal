@@ -45,11 +45,8 @@ class FlaskAppWrapper(object):
 									resource_class_kwargs={'parser': self.duck_achievement_parser})
 		ACHIEVEMENT_NS.add_resource(achievementApi, '/trtl/achievements', endpoint='/trtl/achievements',
 									resource_class_kwargs={'parser': self.turtle_achievement_parser})
-		urls = ['/market','/market-prices']
-		MARKET_NS.add_resource(genericMarketApi, *urls, endpoint='market',
+		MARKET_NS.add_resource(genericMarketApi, '/market','/market-prices', endpoint='market',
 							   resource_class_kwargs={'parser': self.marketdata_parser})
-		# MARKET_NS.add_resource(marketPricesApi, '/market-prices', endpoint='/market-prices',
-		# 					   resource_class_kwargs={'parser': self.marketdata_parser})
 		MARKET_NS.add_resource(ducksMarketPricesSignatureApi, '/market/signature', endpoint='/market/signature',
 							   resource_class_kwargs={'parser': self.marketdata_parser})
 		MARKET_NS.add_resource(itemsMarketPricesSignatureApi, '/market/items/signature',

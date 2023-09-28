@@ -11,7 +11,8 @@ class achievementApi(Resource):
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
 		self.parser: AchievementParser = kwargs['parser']
-
+	def __repr__(self):
+		return "%s(%s)" % self.__class__.__name__
 	@cache.memoize(timeout=60)
 	def achievements(self):
 		""" Method to load achievements and numbers from ducks """

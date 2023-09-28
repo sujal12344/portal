@@ -26,19 +26,22 @@ MARKET_PRICE_MODEL = API.model(
 	}
 
 )
+
+
 def is_it_true(value):
 	return value.lower() == 'true'
 
+
 parserPrices = reqparse.RequestParser()
 parserPrices.add_argument("rarities", required=True, type=int, action="split")
-parserPrices.add_argument("canbreed", required=True,  type=is_it_true, action="split")
-parserPrices.add_argument("achievement", required=True,  type=is_it_true, action="split")
+parserPrices.add_argument("canbreed", required=True, type=is_it_true, action="split")
+parserPrices.add_argument("achievement", required=True, type=is_it_true, action="split")
 parserPrices.add_argument("genes", required=True, type=str, action="split")
 
 parserSignatureDucks = reqparse.RequestParser()
 parserSignatureDucks.add_argument("rarities", required=True, type=float)
-parserSignatureDucks.add_argument("canbreed", required=True,  type=is_it_true)
-parserSignatureDucks.add_argument("achievement", required=True,  type=is_it_true)
+parserSignatureDucks.add_argument("canbreed", required=True, type=is_it_true)
+parserSignatureDucks.add_argument("achievement", required=True, type=is_it_true)
 parserSignatureDucks.add_argument("genes", required=True, type=str)
 
 parserSignatureItem = reqparse.RequestParser()
@@ -53,6 +56,9 @@ class genericMarketApi(Resource):
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
 		self.parser: MarketDataParser = kwargs['parser']
+
+	def __repr__(self):
+		return "%s(%s)" % self.__class__.__name__, self
 
 	@cache.memoize(timeout=600)
 	def market(self, args):
@@ -74,10 +80,14 @@ class genericMarketApi(Resource):
 	def get(self):
 		return self.market(parserPrices.parse_args())
 
+
 class ducksMarketPricesSignatureApi(Resource):
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
 		self.parser: MarketDataParser = kwargs['parser']
+
+	def __repr__(self):
+		return "%s(%s)" % self.__class__.__name__, self
 
 	@cache.memoize(timeout=600)
 	def market_signature(self, args):
@@ -120,6 +130,9 @@ class itemsMarketPricesSignatureApi(Resource):
 		super().__init__(*args, **kwargs)
 		self.parser: MarketDataParser = kwargs['parser']
 
+	def __repr__(self):
+		return "%s(%s)" % self.__class__.__name__, self
+
 	@cache.memoize(timeout=600)
 	def market_items_signature(self, args):
 		""" Function which is triggered in flask app """
@@ -150,6 +163,9 @@ class turtleMarketPricesSignatureApi(Resource):
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
 		self.parser: MarketDataParser = kwargs['parser']
+
+	def __repr__(self):
+		return "%s(%s)" % self.__class__.__name__, self
 
 	@cache.memoize(timeout=600)
 	def market_turtles_signature(self, args):
