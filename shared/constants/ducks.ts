@@ -188,9 +188,12 @@ export const genesisDucks = {
     O: {
         languageTag: 'marketplace.has_genes.brokie',
     },
+    Z: {
+        languageTag: 'marketplace.has_genes.duxplorer',
+    },
 };
 
-export const genesisGenes = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O'];
+export const genesisGenes = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', ' Z'];
 
 export const possibleGenes = [
     ...genesisGenes,

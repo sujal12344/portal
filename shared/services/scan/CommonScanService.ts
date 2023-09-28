@@ -55,13 +55,13 @@ abstract class CommonScanService {
             chunkUpBy(100, ducks),
             async (ducksBatch) => {
                 const rarities: number[] = [];
-                const canBreed: number[] = [];
+                const canBreed: boolean[] = [];
                 const hasAchievement: boolean[] = [];
                 const genes: string[] = [];
 
                 ducksBatch.forEach((duck) => {
                     rarities.push(Math.round(duck.rarity ?? 0));
-                    canBreed.push(duck.canBreed ? 1 : 0);
+                    canBreed.push(duck.canBreed ? duck.canBreed : false);
                     hasAchievement.push((duck.achievements?.a.length ?? 0) > 0);
                     genes.push(duck.name.split('-')[1]);
                 });
