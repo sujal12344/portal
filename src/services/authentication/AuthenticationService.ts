@@ -2576,11 +2576,19 @@ class AuthenticationService {
         const assetData = (await axios.get(`${API_URL}/v1/ducks/nft/${assetId}`)).data;
         let signData;
         if (this.isDuck(assetData.name)) {
-            const achievements = assetData.achievements.a.length > 0 ? true : false;
+            const achievements = assetData.achievements.a.length > 0;
             const genes = assetData.name.split('-')[1];
             const marketData = (
                 await axios.get(
                     `${SCAN_URL}/market/signature?rarities=${assetData.rarity}&canbreed=${assetData.canBreed}&achievement=${achievements}&genes=${genes}`,
+                )
+            ).data;
+            signData = marketData.signData;
+            signData.signature = marketData.signature;
+        } else if (this.isTurtle(assetData.name)) {
+            const marketData = (
+                await axios.get(
+                    `${SCAN_URL}/market/turtle/signature?rarities=${assetData.rarity}&canbreed=${assetData.canBreed}`,
                 )
             ).data;
             signData = marketData.signData;
@@ -2603,6 +2611,9 @@ class AuthenticationService {
 
     private isDuck(name: string) {
         return /(DUCK-)([A-z]{8})-([A-z]{2})/.test(name);
+    }
+    private isTurtle(name: string) {
+        return /(TRTL-)([A-z]{8})-([A-z]{2})/.test(name);
     }
 }
 
