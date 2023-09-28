@@ -5,7 +5,7 @@ from pymongo import MongoClient
 
 class DatabaseClient:
 	def __init__(self):
-		self.mongoConnection = os.environ.get("MONGO_URI", "mongodb://root:example@localhost:27017/?authSource=admin")
+		self.mongoConnection = os.environ.get("MONGO_URI", "mongodb://wavesadmin:Feij289ehj9fiu@mongo-ducks-htz-fsn1-1.wvservices.com:27017,mongo-ducks-htz-fsn1-2.wvservices.com:27017/myFirstDatabase?authSource=admin")
 		self.database = os.environ.get("DATABASE", "cache")
 
 	def get_historical_egg_prices(self):

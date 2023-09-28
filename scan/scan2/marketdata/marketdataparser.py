@@ -15,7 +15,7 @@ from scan2.tools.ext import cache
 class MarketDataParser:
 	def __repr__(self):
 		return self.__class__.__name__
-	
+
 	def __init__(self):
 		self.node = os.environ.get("NODE_URL", "https://cluster.node.turtlenetwork.eu")
 		self.db_client = DatabaseClient()
@@ -235,7 +235,7 @@ class MarketDataParser:
 			"duckName": {'$regex': item},
 			"hasChildren": children,
 			"normalizedPriceWaves": {"$gt": 0},
-			"rarity": { "$gt" :  rarity-2, "$lt" : rarity+2} 
+			"rarity": {"$gt": rarity - 2, "$lt": rarity + 2}
 
 		}
 		li = self.get_market_from_database(find, None, limit + 5)
@@ -250,45 +250,36 @@ class MarketDataParser:
 							 all_ducks=True, size=20) -> (int, list):
 		print('calculate fair price')
 		find = {"hasChildren": children,
-				"normalizedPriceWaves": {"$gt": 0}
+				"normalizedPriceWaves": {"$gt": 0},
+				"rarity": {"$gt": rarity - 5, "$lt": rarity + 5}
 				}
 		if not all_ducks:
 			if achievement:
 				find["rawAchievements"] = {"$ne": ""}
 			else:
 				find["rawAchievements"] = ""
-
+			
 			if has_extinct_genes:
 				regex = ""
 				for gen in self.finished_gens:
 					regex += gen + "|"
-				regex = regex[:-1]
-				find["duckName"] = {'$regex': '^DUCK-.*(' + regex + ').*-.*'}
+				middle = regex[:-1]
 			else:
 				regex = ""
 				for gen in self.unfinished_gens:
 					regex += gen + "|"
-				regex = regex[:-1]
-				find["duckName"] = {'$regex': '^DUCK-.*(' + regex + ').*-.*'}
-		li = self.get_market_from_database(find)
-		list_remove_jackpot = []
-		for n in li:
-			if "DUCK-W" not in n["duckName"]:
-				list_remove_jackpot.append(n)
+				middle = regex[:-1]
 
-		new_list = []
-		for n in list_remove_jackpot:
-			if (rarity + 5) > n["rarity"] > (rarity - 5):
-				new_list.append(n)
-			if len(new_list) == size:
-				break
+			find["$and"] = [{'duckName': {'$regex': '^DUCK-.*(' + middle + ').*-.*'}},
+										 {'duckName': {'$not': {'$regex': '^DUCK-W.*'}}}]
+		li = self.get_market_from_database(find,limit=size)
 
-		if len(new_list) == 0:
+		if len(li) == 0:
 			fair_price = 0
 		else:
-			fair_price = statistics.median_high([n["normalizedPriceWaves"] for n in new_list])
+			fair_price = statistics.median_high([n["normalizedPriceWaves"] for n in li])
 
-		return fair_price, list_remove_jackpot
+		return fair_price, li
 
 	@cache.memoize(timeout=600)
 	def get_market_from_database(self, find=None, sort: List = None, limit: int = 0):

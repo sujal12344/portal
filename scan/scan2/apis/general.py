@@ -49,7 +49,7 @@ parser.add_argument("reverse", type=bool, default=False)
 
 @cache.memoize(timeout=600)
 def get_data(path):
-	url_string = os.getenv("DUXPLORER_URL_ARRAY", "https://test.duxplorer.com")
+	url_string = os.getenv("DUXPLORER_URL_ARRAY", "https://node2.duxplorer.com")
 	urls = url_string.split(',')
 	for url in urls:
 		try:
