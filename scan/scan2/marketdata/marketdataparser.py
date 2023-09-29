@@ -207,7 +207,7 @@ class MarketDataParser:
 		limit = 20
 		find = {
 			"normalizedPriceWaves": {"$gt": 0},
-			"duckName": {'$regex': '^DUCK-.*W.*-JU'}
+			"duckName": {'$regex': '^DUCK-W.*-JU'}
 
 		}
 		li = self.get_market_from_database(find, None, limit + 5)
