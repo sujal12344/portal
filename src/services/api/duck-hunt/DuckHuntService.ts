@@ -18,7 +18,7 @@ import {
     AdminPlayerInfo,
     AdminUserWithEggs,
 } from '$/types/duck';
-import { LeaderboardRow, LeaderboardRes, Config, LivenessCheck } from '$/types/hunt';
+import { LeaderboardRow, LeaderboardRes, Config, LivenessCheck, UserInfo } from '$/types/hunt';
 
 const HUNT_DAPP_ADDRESS = getAddress('NEW_HUNT_DAPP');
 const DUCK_CAPACITY_ADDRESS = getAddress('DUCK_CAPACITY_DAPP');
@@ -255,11 +255,15 @@ class FrontendDuckHuntService extends CommonThirdPartyService {
         authSignature: AuthSignature;
     }): Promise<AdminPlayerInfo> => {
         const url = `${API_URL}/hunt/v1/user-info/${address}`;
-
         const { data } = await helperService.http.get<AdminPlayerInfo>(url, {
             params: this.getAuthParams(authSignature),
         });
 
+        return data;
+    };
+
+    fetchHuntUserLevel = async (address: addressId): Promise<UserInfo> => {
+        const { data } = await helperService.http.get(`${API_URL}/hunt/v1/users/${address}`, headersJson);
         return data;
     };
 

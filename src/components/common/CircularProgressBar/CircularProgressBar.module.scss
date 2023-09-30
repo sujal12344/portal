@@ -1,0 +1,27 @@
+.circle_background,
+.circle_progress,
+.circle_progress_green {
+    fill: none;
+}
+
+.circle_background {
+    stroke: #ddd;
+}
+
+.circle_progress {
+    stroke: red;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.circle_text {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #000;
+}
+
+.circle_progress_green {
+    stroke: green;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}

@@ -39,6 +39,14 @@
         "wx_seed_description": "",
         "keeper_description": ""
     },
+    "daily_tasks":{
+        "rebirth": "Make a rebirth and receive instant cashback in 1 $SPICE",
+        "rope_5" : "Rope the egg 5 times and get 0.5 $SPICE tokens",
+        "rope_10": "Rope the egg 10 times and get 1.5 $SPICE tokens",
+        "rope_15": "Rope the egg 15 times and get 3 $SPICE tokens",
+        "feed": "Feed your Genesis duckling with 10 $SPICE tokens in a one-shot and receive instant cashback in 1.5 $SPICE",
+        "levelUp": "Level up your skill tree and receive 5 $SPICE for each level!"
+    },
     "balance": {
         "buttons": {
             "buy_with_card": "Buy with bank card",

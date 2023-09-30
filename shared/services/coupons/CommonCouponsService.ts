@@ -26,6 +26,22 @@ abstract class CommonCouponsService extends AbstractDataFetcher {
     calculateSpentCoupons = (price: integer, availableCoupons: integer): integer => {
         return Math.min(price, availableCoupons) as integer;
     };
+
+    getDailyTasksCompleted = async (userAddress: addressId) => {
+        const tasksList: { name: string; value: number }[] = [];
+        const tasks = await this.helperService.getDailyTasks(userAddress);
+        Object.keys(tasks).forEach((task) => {
+            const taskCompleted = tasks[task];
+            const nameAction = taskCompleted.key.split('_')[1];
+            const valueAction = taskCompleted.value;
+            const action = {
+                name: nameAction,
+                value: valueAction,
+            };
+            tasksList.push(action);
+        });
+        return tasksList;
+    };
 }
 
 export default CommonCouponsService;

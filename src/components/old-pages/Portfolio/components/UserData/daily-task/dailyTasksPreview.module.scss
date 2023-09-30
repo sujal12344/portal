@@ -1,0 +1,35 @@
+.tasks_container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.task_container {
+    display: flex;
+    flex-direction: row;
+    width: 100%; /* largura da caixa */
+    height: 90px; /* altura da caixa */
+    background-color: #7c7c7c; /* cor de fundo cinza */
+    border-radius: 20px; /* raio dos cantos arredondados */
+    padding-left: 10px;
+    padding-right: 10px;
+    column-gap: 15px;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.Text {
+    width: 80%;
+    display: flex;
+    color: white;
+    align-items: center;
+    @media (max-width: 415px) {
+        font-size: 12px;
+    }
+}
+.Text_feed {
+    width: 70%;
+    display: flex;
+    color: white;
+    align-items: center;
+    font-size: 12px;
+}

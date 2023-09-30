@@ -7,6 +7,7 @@ import { chunkUpBy, urlString, int, withCache } from '../../utils';
 
 const SWOP_PROMO_ADDRESS = getAddress('SWOP_PROMO');
 const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
+const COUPONS_DAPP_ADDRESS = getAddress('COUPONS_DAPP');
 
 abstract class CommonHelperService {
     abstract http: HttpClient;
@@ -279,6 +280,19 @@ abstract class CommonHelperService {
 
         return int(blockchainHeight.height);
     }, 20_000);
+
+    getDailyTasks = async (address: addressId) => {
+        const timestampMs: number = new Date().getTime();
+        const startTimer = 1695427200000;
+        let diff = timestampMs - startTimer;
+        let daysPassed = Math.floor(diff / (86400 * 1000));
+        const { data: tasks } = await this.http.get(
+            `${this.NODE_URL}/addresses/data/${COUPONS_DAPP_ADDRESS}?matches=.%2A${address}_${daysPassed}_actions`,
+            headersJson,
+        );
+
+        return tasks;
+    };
 }
 
 export default CommonHelperService;
