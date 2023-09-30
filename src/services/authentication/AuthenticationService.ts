@@ -2594,16 +2594,16 @@ class AuthenticationService {
                     )}&canbreed=${assetData.canBreed}`,
                 )
             ).data;
-            signData = { ...marketData.signData, achievement: '', genes: '' };
+            signData = { ...marketData.signData, achievement: false, genes: '' };
             signData.signature = marketData.signature;
         } else {
             const marketData = (await axios.get(`${SCAN_URL}/market/items/signature?item=${assetData.name}`)).data;
             signData = {
-                achievement: '',
-                canbreed: '',
+                achievement: false,
+                canbreed: false,
                 genes: marketData.signData.item,
                 price: marketData.signData.price,
-                rarity: '',
+                rarity: 0,
                 timestamp: marketData.signData.timestamp,
                 signature: marketData.signature,
             };
