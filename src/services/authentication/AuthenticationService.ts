@@ -12,7 +12,7 @@ import { Worlds } from '$shared/enums';
 import { isDevEnv, roundUp, stringifyFloat } from '$shared/utils';
 import { toEggs, toEggsInt } from '$shared/domain/amounts';
 
-import { NODE_URL, SCAN_URL, API_URL } from '$/constants';
+import { API_URL, NODE_URL, SCAN_URL } from '$/constants';
 import artefactService from '$/services/api/artefact';
 import collectiveFarmsService from '$/services/api/collective-farm';
 import { KEEPER_LOGIN, MOBILE_KEEPER_LOGIN, WX_EMAIL_LOGIN, WX_WEB_LOGIN } from '$/store/actions/auth.actions';
@@ -22,6 +22,7 @@ import { getPublicKey } from '$/browser/localStorage/public-key';
 
 import AuthDataSignStore from './AuthDataSignStore';
 import DECIMALS from '$shared/domain/decimals';
+import turtlesService from '$/services/api/turtles';
 
 const WAVES_ASSET_ID = null;
 const EGG_ASSET_ID = getAssetID('EGG');
@@ -2588,10 +2589,12 @@ class AuthenticationService {
         } else if (this.isTurtle(assetData.name)) {
             const marketData = (
                 await axios.get(
-                    `${SCAN_URL}/market/turtle/signature?rarities=${assetData.rarity}&canbreed=${assetData.canBreed}`,
+                    `${SCAN_URL}/market/turtle/signature?rarities=${turtlesService.getTurtleFarmPower(
+                        assetData.name,
+                    )}&canbreed=${assetData.canBreed}`,
                 )
             ).data;
-            signData = marketData.signData;
+            signData = { ...marketData.signData, achievement: '', genes: '' };
             signData.signature = marketData.signature;
         } else {
             const marketData = (await axios.get(`${SCAN_URL}/market/items/signature?item=${assetData.name}`)).data;
@@ -2612,6 +2615,7 @@ class AuthenticationService {
     private isDuck(name: string) {
         return /(DUCK-)([A-z]{8})-([A-z]{2})/.test(name);
     }
+
     private isTurtle(name: string) {
         return /(TRTL-)([A-z]{8})-([A-z]{2})/.test(name);
     }

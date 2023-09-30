@@ -26,14 +26,6 @@ interface IProps {
     auth: any;
     i18n: any;
     t: any;
-    source: string;
-    quoteTitle: string;
-    quoteContent: string;
-    quoteName: string;
-    quoteText: string;
-    dividerSource: string;
-    step3: string;
-    question: string;
 }
 
 interface IState {

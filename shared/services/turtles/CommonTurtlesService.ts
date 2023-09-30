@@ -1,12 +1,12 @@
 import type CommonHelperService from '../helper';
 import { attempt, capitalize, split, urlString } from '../../utils';
-import { TurtleColorNames, Turtles, TURTLE_GENERATION_NAMES } from '$shared/constants/turtles';
+import { TURTLE_GENERATION_NAMES, TurtleColorNames, Turtles } from '$shared/constants/turtles';
 import { Worlds } from '$shared/enums';
 import { TURTLE_COLORS } from '$shared/constants';
 import {
-    ITurtlesDetails,
     AssetDetails,
     ITurtleParamsFromGenotype,
+    ITurtlesDetails,
     WithAchievements,
     WithRarityParams,
 } from '$shared/types';
@@ -145,8 +145,7 @@ abstract class CommonTurtlesService {
             }
         }
         const farmPower = Math.pow(1.5, geneArray.length) * 100;
-        const farmPowerRounded = Math.floor(farmPower);
-        return farmPowerRounded;
+        return Math.floor(farmPower);
     };
 
     getOneBreedingTurtle = async (

@@ -39,7 +39,7 @@ interface Props {
 const DuckPage: FC<Props> = ({ withoutHeader }) => {
     const [cacheTs, setCacheTs] = useState(0);
     const { nftId } = useRouteParams(ROUTES.DUCK);
-    const { isLoading, data, data: { achievements, hunt } = {} } = useDuckDetails(nftId);
+    const { isLoading, data, data: { achievements } = {} } = useDuckDetails(nftId);
     const parameters = useDuckParams(data, { cacheTs });
     const { color = '', duckDetails, duckDetails: { name: title = '' } = {}, genoType } = parameters || {};
 

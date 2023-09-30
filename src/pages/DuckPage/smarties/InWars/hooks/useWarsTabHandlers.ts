@@ -6,9 +6,9 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import { authTypeSelector } from '$/store/selectors';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import { useImageCacheReset } from '../../../hooks';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 const useWarsTabHandlers = (): { handleUnstake: () => void } => {
     const { nftId } = useParams<{ nftId: string }>();
