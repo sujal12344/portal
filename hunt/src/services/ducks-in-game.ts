@@ -9,6 +9,7 @@ import appConfigService from '../AppConfigService';
 import userService from '../UserService';
 import ducksStorage from '../local-storages/ducks';
 import rentalDucksStorage from '../local-storages/rental-ducks';
+import farmStorage from '../local-storages/farms';
 import { getRandomInteger, randomFromSeed, toRecord } from '../utils';
 
 class DucksInGameService {
@@ -36,6 +37,7 @@ class DucksInGameService {
     init = async () => {
         await ducksStorage.init();
         await rentalDucksStorage.init();
+        await farmStorage.init();
     };
 
     getNextLocation = async (

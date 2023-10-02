@@ -20,6 +20,12 @@ export type HuntEgg = {
     own: boolean;
     ropeStatus: RopeStatusEnum;
     ropePrice: number;
+    isFromRentalDuck: boolean;
+    farm?: {
+        title: string;
+        address: string;
+        imageUrl: string;
+    };
 };
 
 export type HuntObjects = {

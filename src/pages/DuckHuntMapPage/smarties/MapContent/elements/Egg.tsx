@@ -8,6 +8,12 @@ interface Props {
     longitude: number;
     onClick?: () => void;
     onClose?: () => void;
+    isFromRentalDuck?: boolean;
+    farm?: {
+        title: string;
+        address: string;
+        imageUrl: string;
+    };
 }
 
 const eggShape = {
@@ -31,12 +37,32 @@ const anchor = { x: 20, y: 30 };
 
 const goldenEgg = '/static/img/hunt/egg/golden.png';
 const otherEgg = '/static/img/hunt/egg/purple.png';
+const rentalEgg = '/static/img/hunt/egg/rental.png';
+const farmEgg = '/static/img/hunt/egg/collective_farm.png';
 
-const Egg = ({ own, latitude, longitude, onClick, onClose }: Props): JSX.Element => (
+const getIconUrl = ({ own, isFromRentalDuck, farm }) => {
+    let iconUrl = goldenEgg;
+
+    if (own && isFromRentalDuck) {
+        iconUrl = rentalEgg;
+    }
+
+    if (!own) {
+        iconUrl = otherEgg;
+    }
+
+    if (!own && farm) {
+        iconUrl = farmEgg;
+    }
+
+    return iconUrl;
+};
+
+const Egg = ({ isFromRentalDuck, own, latitude, longitude, onClick, onClose, farm }: Props): JSX.Element => (
     <MapMarker
         latitude={latitude}
         longitude={longitude}
-        iconUrl={own ? goldenEgg : otherEgg}
+        iconUrl={getIconUrl({ isFromRentalDuck, own, farm })}
         shape={eggShape}
         anchor={anchor}
         onSelect={onClick}

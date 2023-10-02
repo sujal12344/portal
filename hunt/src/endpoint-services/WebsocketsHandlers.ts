@@ -9,6 +9,8 @@ import huntService from '../HuntService';
 import userSettingsService from '../UserSettingsService';
 import goldenEggsServices from '../services/golden-eggs';
 import ducksStorage from '../local-storages/ducks';
+import farmsStorage from '../local-storages/farms';
+import { IFarm } from '../database/models/farms';
 
 type Egg = {
     id: string;
@@ -19,6 +21,8 @@ type Egg = {
     own: boolean;
     ropeStatus: RopeStatusEnum;
     ropePrice: number;
+    isFromRentalDuck: boolean;
+    farm?: Pick<IFarm, 'title' | 'address' | 'imageUrl'>;
 };
 
 function arrayBufferToString(buffer: ArrayBuffer) {
@@ -76,24 +80,40 @@ class WebsocketsHandlers {
 
         const eggsToShow = [
             ...userEggs.map((egg): Egg => {
+                const duck = ducksStorage.get(egg.createdByDuckId);
                 return {
                     ...egg,
                     id: egg.eggId,
                     nearestLocations: egg.virtualLocationsMultiPoint?.coordinates ?? [egg.location.coordinates],
                     catchable: true,
                     own: true,
+                    isFromRentalDuck: !!duck.assetOwner,
                     ...ropeService.calcRopeStatusAndPrice(egg, ropeOptions),
                 };
             }),
             ...otherPlayerEggs.map((egg): Egg => {
-                return {
+                const duck = ducksStorage.get(egg.createdByDuckId);
+                const farm = farmsStorage.get(duck.owner);
+
+                const result = {
                     ...egg,
                     id: egg.eggId,
                     nearestLocations: egg.virtualLocationsMultiPoint?.coordinates ?? [egg.location.coordinates],
                     catchable: true,
                     own: false,
+                    isFromRentalDuck: false,
                     ...ropeService.calcRopeStatusAndPrice(egg, ropeOptions),
-                };
+                } as Egg;
+
+                if (farm) {
+                    result.farm = {
+                        title: farm.title,
+                        address: farm.contract,
+                        imageUrl: farm.cover,
+                    };
+                }
+
+                return result;
             }),
         ];
         const user = { address: userLocation.address, deviceId: userLocation.deviceId };
@@ -126,7 +146,18 @@ class WebsocketsHandlers {
             isBlocked: false,
             ducks: ducksToShow,
             eggs: eggsToShow.map((egg) => {
-                const { id, location, nearestLocations, validTill, catchable, own, ropeStatus, ropePrice } = egg;
+                const {
+                    id,
+                    location,
+                    nearestLocations,
+                    validTill,
+                    catchable,
+                    own,
+                    ropeStatus,
+                    ropePrice,
+                    isFromRentalDuck,
+                    farm,
+                } = egg;
 
                 return {
                     id,
@@ -137,6 +168,8 @@ class WebsocketsHandlers {
                     own,
                     ropeStatus,
                     ropePrice,
+                    isFromRentalDuck,
+                    farm,
                 };
             }),
         };

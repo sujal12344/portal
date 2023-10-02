@@ -19,6 +19,8 @@ interface Props {
 const ActiveEgg = ({ egg }: Props): JSX.Element => {
     const {
         own,
+        isFromRentalDuck,
+        farm,
         location: [longitude, latitude],
     } = egg;
     const { value: huntTheme } = useHuntTheme();
@@ -40,7 +42,15 @@ const ActiveEgg = ({ egg }: Props): JSX.Element => {
                 <PumpkinEgg own={own} latitude={latitude} longitude={longitude} onClick={select} onClose={deselect} />
             )}
             {huntTheme === 'default' && (
-                <Egg own={own} latitude={latitude} longitude={longitude} onClick={select} onClose={deselect} />
+                <Egg
+                    farm={farm}
+                    isFromRentalDuck={isFromRentalDuck}
+                    own={own}
+                    latitude={latitude}
+                    longitude={longitude}
+                    onClick={select}
+                    onClose={deselect}
+                />
             )}
             {selectedEgg?.id === egg.id && (
                 <Halo radius={locationApproximation} latitude={latitude} longitude={longitude} />

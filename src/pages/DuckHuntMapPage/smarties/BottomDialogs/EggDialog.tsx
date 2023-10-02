@@ -49,18 +49,22 @@ const EggDialog = (): JSX.Element | null => {
         return null;
     }
 
-    const { own } = selectedEgg;
+    const { own, isFromRentalDuck, farm } = selectedEgg;
 
     if (!own) {
         return (
-            <BottomDialog title="Someone’s Egg" onClose={close}>
+            <BottomDialog
+                title="Someone’s Egg"
+                subtitle={farm ? `From '${farm.title}' Collective Farm` : ''}
+                onClose={close}
+            >
                 <EggDialogContent />
             </BottomDialog>
         );
     }
 
     return (
-        <BottomDialog title="Your Egg" onClose={close}>
+        <BottomDialog title="Your Egg" subtitle={isFromRentalDuck ? 'From Rental Duck' : ''} onClose={close}>
             <EggDialogContent />
         </BottomDialog>
     );
