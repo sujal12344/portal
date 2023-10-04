@@ -16,6 +16,7 @@ import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import Button from '$/components/common/Button';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { showErrorMessage } from '$/services/utils';
 
 import Header from '../../components/Header';
 import LockedIfBusy from '../../components/LockedIfBusy';
@@ -67,18 +68,22 @@ const TabRebirth: FC = () => {
             swal.close();
             return;
         }
+        try {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.initRebirth,
+                authType,
+                assetId,
+                rebirthPriceInt,
+                extraFee,
+            );
 
-        const { waitForTransaction } = await transactionService.invokeAuthService(
-            authService.initRebirth,
-            authType,
-            assetId,
-            rebirthPriceInt,
-            extraFee,
-        );
-
-        await waitForTransaction();
-        swal.close();
-        history.replace(generatePath(ROUTES.REBIRTH, { nftId: assetId }));
+            await waitForTransaction();
+            swal.close();
+            history.replace(generatePath(ROUTES.REBIRTH, { nftId: assetId }));
+        } catch (e: any) {
+            swal.close();
+            transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
+        }
     });
 
     return (

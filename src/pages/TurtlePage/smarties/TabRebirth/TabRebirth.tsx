@@ -16,6 +16,7 @@ import transactionService from '$/services/api/transaction';
 import Button from '$/components/common/Button';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useTurtleRebirthPrice from '$/hooks/prices/useTurtleRebirth';
+import { showErrorMessage } from '$/services/utils';
 
 import Header from '../../components/Header';
 import LockedIfBusy from '../../components/LockedIfBusy';
@@ -76,18 +77,23 @@ const TabRebirth: FC = () => {
             return;
         }
 
-        const { waitForTransaction } = await transactionService.invokeAuthService(
-            authService.initTurtleRebirth,
-            authType,
-            assetId,
-            wavesPrice,
-            spicePrice,
-            rebirthPriceInt,
-        );
+        try {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.initTurtleRebirth,
+                authType,
+                assetId,
+                wavesPrice,
+                spicePrice,
+                rebirthPriceInt,
+            );
 
-        await waitForTransaction();
-        swal.close();
-        history.replace(generatePath(ROUTES.REBIRTH_TURTLE, { nftId: assetId }));
+            await waitForTransaction();
+            swal.close();
+            history.replace(generatePath(ROUTES.REBIRTH_TURTLE, { nftId: assetId }));
+        } catch (e: any) {
+            swal.close();
+            transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
+        }
     });
 
     return (
