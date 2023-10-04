@@ -9,6 +9,7 @@ import Button from '$/components/common/Button';
 import useRangeWithInput from '$/hooks/useRangeWithInput';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { omitZeros } from '$/utils/formatNumber';
+import { useSpiceBalance } from '$/hooks/balances';
 
 import { isFeedingAtom } from '../../state';
 import classes from './Feeding.module.css';
@@ -26,11 +27,20 @@ const Feeding = (props: Props): JSX.Element => {
     const { t } = useTranslation();
     const [paymentValue, setPaymentValue] = useState(0);
     const isFeeding = useRecoilValue(isFeedingAtom);
+    const { data: balance = 0 } = useSpiceBalance();
 
     const { rangeRef, inputRef, onRangeChange, onInputChange } = useRangeWithInput((e) => {
         const newValue = parseFloat(e.currentTarget.value);
 
-        setPaymentValue(Number.isNaN(newValue) || newValue > feedLimit ? feedLimit : newValue);
+        if (rangeRef.current?.value && inputRef.current?.value && newValue > balance) {
+            rangeRef.current.value = String(balance);
+            inputRef.current.value = String(balance);
+        }
+        setPaymentValue(
+            Number.isNaN(newValue) || newValue > feedLimit || newValue > balance
+                ? Math.min(feedLimit, balance)
+                : newValue,
+        );
     });
     const feed = useEffectiveCallback(() => {
         onFeed(paymentValue);
