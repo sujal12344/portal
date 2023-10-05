@@ -12,7 +12,7 @@ const ProfileLink = forwardRef<HTMLAnchorElement>((_, ref) => {
     const { value: theme } = useHuntTheme();
     const levelInfo = useLevelInfo();
 
-    const title = levelInfo?.currentLevel ? `${levelInfo.currentLevel} lvl` : '';
+    const title = levelInfo?.currentLevel ? `${levelInfo.currentLevel + 1} lvl` : '';
 
     return (
         <RoundLink
