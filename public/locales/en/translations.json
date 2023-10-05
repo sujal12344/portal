@@ -40,6 +40,7 @@
         "keeper_description": ""
     },
     "daily_tasks":{
+        "title": "Tasks",
         "rebirth": "Make a rebirth and receive instant cashback in 1 $SPICE",
         "rope_5" : "Rope the egg 5 times and get 0.5 $SPICE tokens",
         "rope_10": "Rope the egg 10 times and get 1.5 $SPICE tokens",

@@ -30,8 +30,11 @@
 }
 
 .btn_task {
-    width: 100px;
-    height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 70px;
+    height: 70px;
     background-color: transparent;
     border-color: transparent;
     &:hover {
@@ -44,4 +47,8 @@
 .btn_img {
     width: 100%;
     height: 100%;
+}
+
+.daily_tasks_title {
+    color: white;
 }

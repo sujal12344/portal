@@ -5,78 +5,38 @@ import Text from '$/components/common/Text';
 import CircularProgressBar from '$/components/common/CircularProgressBar/CircularProgressBar';
 
 import st from './dailyTasksPreview.module.scss';
+import { TextSize } from './textSize';
 
 interface ITaskPreview {
     tasks: Array<{ name: string; value: number }>;
-    huntLevel: number;
+    taskConfig: Array<{ name: string; total: number; translationKey: string; textSize: TextSize }>;
 }
-const DailyTasksPreview: React.FC<ITaskPreview> = ({ tasks, huntLevel }: ITaskPreview): React.ReactElement => {
-    let rebirth = 0;
-    let rope = 0;
-    let feed = 0;
-    const { t } = useTranslation();
-    for (const task of tasks) {
-        if (task.name === 'REBIRTH') {
-            rebirth = task.value;
-        }
-        if (task.name === 'FEEDDUCKLING10') {
-            feed = task.value;
-        }
-        if (task.name === 'ROPE') {
-            rope = task.value;
-        }
-    }
-    return (
-        <div className={st.tasks_container}>
-            <div className={st.task_container}>
-                <CircularProgressBar strokeWidth={8} sqSize={75} completedTasks={rebirth} totalTask={1} />
-                <Text as="p" align="center" size="medium" className={st.Text}>
-                    {t('daily_tasks.rebirth')}
-                </Text>
-            </div>
 
-            <div className={st.task_container}>
-                <CircularProgressBar strokeWidth={8} sqSize={75} completedTasks={rope <= 5 ? rope : 5} totalTask={5} />
-                <Text as="p" align="center" size="medium" className={st.Text}>
-                    {t('daily_tasks.rope_5')}
-                </Text>
-            </div>
-            <div className={st.task_container}>
+const DailyTasksPreview: React.FC<ITaskPreview> = ({ tasks, taskConfig }): React.ReactElement => {
+    const { t } = useTranslation();
+    const taskComponents = taskConfig.map((config) => {
+        const task = tasks.find((t) => t.name === config.name);
+        const completedTasks = task ? task.value : 0;
+
+        const textStyle = {
+            fontSize: config.textSize || 'medium',
+        };
+        return (
+            <div className={st.task_container} key={config.name}>
                 <CircularProgressBar
                     strokeWidth={8}
                     sqSize={75}
-                    completedTasks={rope <= 10 ? rope : 10}
-                    totalTask={10}
+                    completedTasks={completedTasks <= config.total ? completedTasks : config.total}
+                    totalTask={config.total}
                 />
-                <Text as="p" align="center" size="medium" className={st.Text}>
-                    {t('daily_tasks.rope_10')}
+                <Text as="p" align="center" size={textStyle.fontSize} className={st.Text}>
+                    {t(config.translationKey)}
                 </Text>
             </div>
-            <div className={st.task_container}>
-                <CircularProgressBar
-                    strokeWidth={8}
-                    sqSize={75}
-                    completedTasks={rope <= 15 ? rope : 15}
-                    totalTask={15}
-                />
-                <Text as="p" align="center" size="medium" className={st.Text}>
-                    {t('daily_tasks.rope_15')}
-                </Text>
-            </div>
-            <div className={st.task_container}>
-                <CircularProgressBar strokeWidth={8} sqSize={75} completedTasks={huntLevel} totalTask={30} />
-                <Text as="p" align="center" size="medium" className={st.Text}>
-                    {t('daily_tasks.levelUp')}
-                </Text>
-            </div>
-            <div className={st.task_container}>
-                <CircularProgressBar strokeWidth={8} sqSize={75} completedTasks={feed} totalTask={1} />
-                <Text as="p" align="center" size="small" className={st.Text}>
-                    {t('daily_tasks.feed')}
-                </Text>
-            </div>
-        </div>
-    );
+        );
+    });
+
+    return <div className={st.tasks_container}>{taskComponents}</div>;
 };
 
 export default DailyTasksPreview;
