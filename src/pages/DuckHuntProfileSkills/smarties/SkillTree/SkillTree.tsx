@@ -37,7 +37,7 @@ const SkillTree: React.FC = () => {
             {matrix.map((row, i) => (
                 // eslint-disable-next-line react/no-array-index-key
                 <div className={styles.skillLevel} key={i}>
-                    {row.map((n) =>
+                    {row.map((n, idx) =>
                         n ? (
                             <SkillCell
                                 key={n.skill.id}
@@ -46,7 +46,8 @@ const SkillTree: React.FC = () => {
                                 selected={openedSkill === n}
                             />
                         ) : (
-                            <div className={styles.emptyCell} />
+                            // eslint-disable-next-line react/no-array-index-key
+                            <div key={idx} className={styles.emptyCell} />
                         ),
                     )}
                 </div>

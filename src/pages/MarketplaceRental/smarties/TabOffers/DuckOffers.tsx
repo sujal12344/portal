@@ -130,7 +130,9 @@ const DuckOffers = (): JSX.Element => {
                 generation={rentedDuck?.generation}
             />
 
-            <RentSuccessModal closeModal={closeSuccessModal} isOpen={successModalOpened} duck={rentedDuck!} />
+            {rentedDuck && (
+                <RentSuccessModal closeModal={closeSuccessModal} isOpen={successModalOpened} duck={rentedDuck} />
+            )}
         </>
     );
 };

@@ -44,9 +44,9 @@ const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableIte
                 {assetId && name ? (
                     <>
                         <img src={artefactService.getItemImage(name)} alt={group} />
-                        {/*<Button size="small" className={st.cancel} color="white" disabled={isLocked}>*/}
-                        {/*    <Icon item={icoCancel} />*/}
-                        {/*</Button>*/}
+                        {/* <Button size="small" className={st.cancel} color="white" disabled={isLocked}> */}
+                        {/*    <Icon item={icoCancel} /> */}
+                        {/* </Button> */}
                     </>
                 ) : (
                     <span className={cn(st.selectText, { [st.isOpen]: isOpen })}>{t('cosmetic.select')}</span>

@@ -109,6 +109,7 @@ const AdminHuntDashboardPage = (): JSX.Element => {
     const onPayClick = useEffectiveCallback(() => {
         setIsPayModalOpen(false);
         if (eggReward) {
+            // eslint-disable-next-line no-underscore-dangle
             payReward({ huntEggRewardId: eggReward._id }).then(() => invalidateQueryCache());
         }
     });

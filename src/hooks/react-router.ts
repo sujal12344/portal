@@ -17,12 +17,8 @@ export const useSearchParams = <T extends Record<string, string>>(): { [K in key
     const paramObj = useRef(new URLSearchParams(search));
 
     const invoke = useEffectiveCallback(
-        <M extends keyof URLSearchParams>(
-            methodName: M,
-            // @ts-ignore
-            ...args: Parameters<URLSearchParams[M]>
-        ): // @ts-ignore
-        ReturnType<URLSearchParams[M]> => (paramObj.current[methodName] as any)(...args),
+        <M extends keyof URLSearchParams>(methodName: M, ...args: Parameters<any>): ReturnType<any> =>
+            (paramObj.current[methodName] as any)(...args),
     );
 
     return useMemo(

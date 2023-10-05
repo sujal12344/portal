@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { FC } from 'react';
 import cn from 'classnames';
 
 import Button from '$/components/common/Button';
@@ -6,7 +6,7 @@ import { TDuckCardFooter } from '$/types/duck';
 
 import st from './CardFooter.module.scss';
 
-const CardFooter = ({
+const CardFooter: FC<TDuckCardFooter> = ({
     isAuth,
     disabled,
     hidden,
@@ -19,7 +19,7 @@ const CardFooter = ({
     text,
     to,
     onClick,
-}: TDuckCardFooter) => {
+}) => {
     if (hidden) {
         return null;
     }

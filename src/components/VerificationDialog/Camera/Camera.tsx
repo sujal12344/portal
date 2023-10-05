@@ -71,7 +71,9 @@ const Camera = ({ onConfirm, loading }: { loading: boolean; onConfirm: (image: s
         canvas.width = width;
         canvas.height = height;
         const context = canvas.getContext('2d');
-        context!.drawImage(video, 0, 0, width, height);
+        if (context) {
+            context.drawImage(video, 0, 0, width, height);
+        }
 
         return canvas.toDataURL('image/jpeg', 0.2);
     };

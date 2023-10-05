@@ -100,7 +100,7 @@ const Duck: FC<IProps> = (props) => {
     const { name: title, image } = duckDetails || {};
     const achievementsData = achievements || { a: [], n: null };
 
-    //TODO: ducks data in portfolio is missing hunt stats, we should find a smart and easy way to query it besides one by one. Therefor it will default to -1234
+    // TODO: ducks data in portfolio is missing hunt stats, we should find a smart and easy way to query it besides one by one. Therefor it will default to -1234
     const tagsParams = {
         assetId,
         bgColor,
@@ -114,7 +114,7 @@ const Duck: FC<IProps> = (props) => {
         withoutGeneration,
         huntCapacityTotal: hunt ? hunt.totalCapacity : -1234,
         huntCapacityLeft: hunt ? hunt.totalCapacity - hunt.laidEggs : -1234,
-        huntPower: huntPower ? huntPower : -1234,
+        huntPower: huntPower || -1234,
     };
 
     const claim = useMemo(() => parseFloat(toFixed4((toClaim ?? 0) / 100)), [toClaim]);

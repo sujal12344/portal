@@ -17,7 +17,7 @@ interface IProps {
         id: string;
         level: number;
     };
-    num: Number;
+    num: number;
     onMantleUpgraded: () => void;
     onClick?: () => void;
 }

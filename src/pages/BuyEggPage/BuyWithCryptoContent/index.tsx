@@ -6,7 +6,7 @@ import { useActiveDepositsList } from '$/hooks/deposits/useDepositsList';
 import { ROUTES } from '$/constants';
 import { IPaymentLog } from '$/services/api/buy-eggs/types';
 
-//import SetExchangeDataPage from '../features/pages/SetExchangeDataPage';
+// import SetExchangeDataPage from '../features/pages/SetExchangeDataPage';
 import SuccessPage from '../features/pages/SuccessPage';
 import DuckHuntSuccessPage from '../features/pages/DuckHuntSuccessPage';
 import { BuyCryptoStepsEnum } from '../features/types';

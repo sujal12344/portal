@@ -1455,7 +1455,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                         {arrayEmptyPerches.map((perch, idx) =>
                                             perch.count > 0 ? (
                                                 <EmptyPerch
-                                                    key={String(idx)}
+                                                    key={String(idx) + perch.color}
                                                     onClick={
                                                         isCurrentUserPortfolio
                                                             ? () => this.selectDuckForPerchClick(perch.color)
@@ -1469,7 +1469,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                         {arrayEmptyBeaches.map((beach, idx) =>
                                             beach.count > 0 ? (
                                                 <EmptyBeach
-                                                    key={String(idx)}
+                                                    key={String(idx) + beach.color}
                                                     onClick={
                                                         isCurrentUserPortfolio
                                                             ? () => this.selectTurtleForBeachClick(beach.color)

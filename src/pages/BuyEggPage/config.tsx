@@ -17,7 +17,7 @@ import ExchangeContent from './ExchangeContent';
 import { Summary, Details } from './types';
 import getDepositTabId from './utils';
 import { ProviderProps } from './features/context';
-//import BANK_CARD_LINK from './features/constants';
+// import BANK_CARD_LINK from './features/constants';
 
 export const getSummaries = (
     t: TFunction,

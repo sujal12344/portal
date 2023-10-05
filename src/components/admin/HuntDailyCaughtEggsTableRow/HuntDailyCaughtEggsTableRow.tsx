@@ -46,6 +46,7 @@ const HuntDailyCaughtEggsTableRow = ({
 }: HuntDailyCaughtEggsTableRowProps): JSX.Element => {
     const cheats = useMemo(() => groupCheatsByReason(user.cheats), [user.cheats]);
     const isUserBlocked = useMemo(
+        // eslint-disable-next-line no-underscore-dangle
         () => eggReward?.cheats?.some((cheat) => user.cheats?.[0]?.cheatIds?.some((id) => id === cheat._id)),
         [eggReward?.cheats, user],
     );

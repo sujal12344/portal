@@ -1,6 +1,5 @@
 import React, { useContext } from 'react';
-
-import cn from 'classnames/bind';
+import cn from 'classnames';
 
 import { PerchContext } from '$/hooks/items/UsePerches';
 
@@ -21,7 +20,7 @@ const SelectedButton: React.FC<SelectedButtonProps> = ({ children, value, select
         handleButtonClick(value);
         changePerchColorLetter(value);
     };
-    // @ts-ignore
+
     const buttonClasses = cn(st['selectedButton'], {
         [st.clicked]: isButtonSelected,
     });

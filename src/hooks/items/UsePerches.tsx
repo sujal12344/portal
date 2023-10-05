@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
 import { useQuery, UseQueryResult } from 'react-query';
-import React, { useEffect, useState, useMemo, useCallback } from 'react';
+import React, { FC, useEffect, useState, useMemo, useCallback } from 'react';
 
 import { DUCK_COLORS } from '$shared/constants';
 
@@ -49,7 +49,7 @@ const defaultState = {
 };
 
 const PerchContext = React.createContext<TUserPerches>(defaultState);
-const PerchProvider = (props: PerchProviderProps) => {
+const PerchProvider: FC<PerchProviderProps> = (props) => {
     const [nftId, setNftId] = useState(defaultState.nftId);
     const { data: duckDetails } = useDuckDetails(nftId);
     const { color = '' } = useDuckParams(duckDetails) || {};

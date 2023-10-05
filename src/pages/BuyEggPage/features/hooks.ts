@@ -98,8 +98,7 @@ export const useWaitForFillingBalance = (
 
         return () => {
             if (timerRef.current) {
-                // @ts-ignore
-                clearTimeout(timerRef.current);
+                clearTimeout(timerRef.current as unknown as number);
             }
         };
     }, [pingTransfers]);

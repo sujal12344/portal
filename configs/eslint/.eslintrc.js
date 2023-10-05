@@ -366,11 +366,7 @@ module.exports = {
                 '@typescript-eslint/no-non-null-assertion': WARN,
 
                 /** Requires or disallows an empty line between class members {@link https://typescript-eslint.io/rules/lines-between-class-members/} */
-                '@typescript-eslint/lines-between-class-members': [
-                    WARN,
-                    'always',
-                    { exceptAfterOverload: true, members: 'never' },
-                ],
+                '@typescript-eslint/lines-between-class-members': [WARN, 'always', { exceptAfterOverload: true }],
 
                 // Disabling JS rules in favor of TS analogues
                 'no-shadow': OFF,

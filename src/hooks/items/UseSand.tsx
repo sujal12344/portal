@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
 import { useQuery, UseQueryResult } from 'react-query';
-import React, { useEffect, useState, useMemo, useCallback } from 'react';
+import React, { FC, useEffect, useState, useMemo, useCallback } from 'react';
 
 import { TURTLE_COLORS } from '$shared/constants';
 
@@ -55,7 +55,7 @@ const defaultState = {
 };
 
 const SandContext = React.createContext<TUserSands>(defaultState);
-const SandProvider = (props: PerchProviderProps) => {
+const SandProvider: FC<PerchProviderProps> = (props) => {
     const [nftId, setNftId] = useState(defaultState.nftId);
     const { data: turtleDetails } = useTurtleDetails(nftId);
     const { color = '' } = useTurtleParams(turtleDetails) || {};
