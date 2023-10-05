@@ -3,6 +3,8 @@ import { useRecoilValue } from 'recoil';
 import cn from 'classnames';
 import { Trans, useTranslation } from 'react-i18next';
 
+import DECIMALS from '$shared/domain/decimals';
+
 import Range from '$/components/common/Range';
 import Spinner from '$/components/common/Spinner';
 import Button from '$/components/common/Button';
@@ -27,7 +29,8 @@ const Feeding = (props: Props): JSX.Element => {
     const { t } = useTranslation();
     const [paymentValue, setPaymentValue] = useState(0);
     const isFeeding = useRecoilValue(isFeedingAtom);
-    const { data: balance = 0 } = useSpiceBalance();
+    const { data: balanceWithDecimals = 0 } = useSpiceBalance();
+    const balance = balanceWithDecimals / DECIMALS.SPICE;
 
     const { rangeRef, inputRef, onRangeChange, onInputChange } = useRangeWithInput((e) => {
         const newValue = parseFloat(e.currentTarget.value);
