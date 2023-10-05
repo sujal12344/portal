@@ -26,7 +26,7 @@ abstract class CommonScanService {
             const { data } = await this.helperService.http.get<IMarketPrice[]>(
                 urlString(`${this.SCAN_URL}/market`, {
                     rarities: Math.round(rarity),
-                    canbreed: canBreed ? '1' : '0',
+                    canbreed: canBreed ? 'true' : 'false',
                     achievement: hasAchievement,
                     genes: gene,
                 }),
