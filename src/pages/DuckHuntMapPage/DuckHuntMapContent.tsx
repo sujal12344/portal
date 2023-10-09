@@ -10,6 +10,7 @@ import useIsCollectiveFarm from '$/hooks/farms/useIsCollectiveFarm';
 import useCheckLiveness from '$/hooks/hunt/useCheckLiveness';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import VerificationDialog from '$/components/VerificationDialog';
+import useHideChatbot from '$/hooks/service-desk/useHideChatbot';
 
 import {
     arSceneOpenedAtom,
@@ -51,6 +52,7 @@ const DuckHuntMapContent = (): JSX.Element => {
 
     useEggApproach();
     useSendHuntLocation();
+    useHideChatbot();
 
     if (isLivenessVerificationEnabled && liveness?.status === 'failed' && !isARSceneOpened && !reward && !error) {
         return <VerificationDialog emoji={liveness.emoji} />;
