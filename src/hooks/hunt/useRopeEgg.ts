@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useMemo } from 'react';
 
 import { RopeStatusEnum } from '$shared/types/hunt';
+import { toEggsInt } from '$shared/domain/amounts';
 
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -17,6 +18,7 @@ import useAppConfig from '$/hooks/useAppConfig';
 import useRopeEggPriceWithSignature from './useRopeEggPriceWithSignature';
 import useSelectedEgg from './useSelectedEgg';
 import useDistanceFromUser from '../geolocations/useDistanceFromUser';
+import useDiscountedPrice from '../balances/useDiscountedPrice';
 
 const useRopeEgg = (): {
     ropeEgg: () => void;
@@ -25,7 +27,7 @@ const useRopeEgg = (): {
     ropePrice: number | undefined;
 } => {
     const [selectedEgg] = useSelectedEgg();
-    const { ropePrice, ropeStatus, id: eggId } = selectedEgg ?? {};
+    const { ropePrice = 0, ropeStatus, id: eggId } = selectedEgg ?? {};
     const { authType, userAddress } = useAuth();
     const { t } = useTranslation();
     const { location: [lng, lat] = [0, 0] } = selectedEgg ?? {};
@@ -36,6 +38,7 @@ const useRopeEgg = (): {
     const locationApproximation = useAppConfig('DUCK_HUNT', 'LOCATION_APPROXIMATION');
     const ropeMaxDistance = useAppConfig('DUCK_HUNT', 'ROPE_MAX_DISTANCE');
     const ropeMaxPrice = useAppConfig('DUCK_HUNT', 'ROPE_MAX_PRICE');
+    const { discountedPrice } = useDiscountedPrice(toEggsInt(ropePrice / 2));
 
     const price = useMemo(
         () => calculateRopePrice(distance, { ropeMinDistance: locationApproximation, ropeMaxDistance, ropeMaxPrice }),
@@ -69,6 +72,7 @@ const useRopeEgg = (): {
                     serverSignatureResponse.ropePrice,
                     serverSignatureResponse.distance,
                     serverSignatureResponse.signature,
+                    discountedPrice,
                 );
                 await waitForTransaction();
             }

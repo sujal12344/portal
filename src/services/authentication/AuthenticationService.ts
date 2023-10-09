@@ -9,7 +9,7 @@ import { ProviderKeeperMobile } from './provider-keeper-mobile';
 import type { ArtefactType } from '$shared/types';
 import { getAddress, getAssetID } from '$shared/domain/constants';
 import { Worlds } from '$shared/enums';
-import { isDevEnv, roundUp, stringifyFloat } from '$shared/utils';
+import { int, isDevEnv, roundUp, stringifyFloat } from '$shared/utils';
 import { toEggs, toEggsInt } from '$shared/domain/amounts';
 
 import { API_URL, NODE_URL, SCAN_URL } from '$/constants';
@@ -344,7 +344,14 @@ class AuthenticationService {
         return this.signer[authType].transfer(txOptions).broadcast();
     };
 
-    ropeEgg = async (authType, eggId: string, amount: number, distance: number, signature: string) => {
+    ropeEgg = async (
+        authType,
+        eggId: string,
+        amount: number,
+        distance: number,
+        signature: string,
+        discountedPrice: integer = int(0),
+    ) => {
         let dappArgs = [
             { type: 'string', value: eggId },
             { type: 'integer', value: amount },
@@ -352,7 +359,22 @@ class AuthenticationService {
             { type: 'string', value: signature },
         ];
         let dappAddress = ROPE_EGG_ADDRESS;
-        let functionToCall = 'buyRope';
+        let functionToCall = 'buyRopeInverted';
+
+        const payments = [
+            {
+                assetId: WAVES_ASSET_ID,
+                amount: amount,
+            },
+            {
+                assetId: EGG_ASSET_ID,
+                amount: discountedPrice,
+            },
+        ];
+
+        if (discountedPrice === 0) {
+            payments.pop();
+        }
 
         const txOptions = {
             dApp: dappAddress,
@@ -360,16 +382,7 @@ class AuthenticationService {
                 function: functionToCall,
                 args: dappArgs,
             },
-            payment: payment([
-                {
-                    assetId: EGG_ASSET_ID,
-                    amount: Math.floor(amount / 2),
-                },
-                {
-                    assetId: WAVES_ASSET_ID,
-                    amount: amount,
-                },
-            ]),
+            payment: payment(payments),
         };
 
         return this.doSign(authType, txOptions);
