@@ -99,7 +99,7 @@ class ducksMarketPricesSignatureApi(Resource):
 		rarity = int(args.get("rarities"))
 		can_breed = args.get("canbreed")
 		achievement = args.get("achievement")
-		genes = request.args.get("genes")
+		genes = args.get("genes")
 
 		resultMarketPrice: MarketPrice = \
 			self.parser.market_result_list([rarity], [genes], [can_breed], [achievement], True,
@@ -172,8 +172,9 @@ class turtleMarketPricesSignatureApi(Resource):
 
 		rarity = int(args.get("rarities"))
 		canbreed = args.get("canbreed")
-
-		resultMarketPrice: MarketPrice = self.parser.get_market_data_turtles(rarity, canbreed)
+		
+		children = 0 if canbreed else 1
+		resultMarketPrice: MarketPrice = self.parser.get_market_data_turtles(rarity, children)
 		dataToSign = {"rarity": rarity, "canbreed": canbreed, "price": resultMarketPrice.marketPrice, "timestamp": ts}
 		string = str(rarity) + ";" + str(canbreed).lower() + ";" + str(resultMarketPrice.marketPrice) + ";" + str(ts)
 		tempData = str.encode(string)

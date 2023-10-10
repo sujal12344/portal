@@ -231,6 +231,7 @@ class MarketDataParser:
 	@cache.memoize(timeout=600)
 	def calculate_fair_price_turtles(self, rarity, children, item="TRTL-*?"):
 		limit = 20
+		
 		find = {
 			"duckName": {'$regex': item},
 			"hasChildren": children,
