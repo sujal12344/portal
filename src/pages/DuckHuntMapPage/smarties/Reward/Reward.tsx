@@ -6,6 +6,7 @@ import { toEggs } from '$shared/domain/amounts';
 
 import ducksService from '$/services/api/ducks';
 import artefactService from '$/services/api/artefact';
+import useUserStealingChance from '$/hooks/hunt/useUserSteailingChance';
 
 import { rewardAtom } from '../../state';
 import SplashView from '../../components/SplashView';
@@ -15,6 +16,7 @@ import classes from './Reward.module.css';
 const Reward = (): JSX.Element | null => {
     const { t } = useTranslation();
     const reward = useRecoilValue(rewardAtom);
+    const stealingChance = useUserStealingChance();
 
     if (!reward) {
         return null;
@@ -25,7 +27,7 @@ const Reward = (): JSX.Element | null => {
             return (
                 <SplashView
                     title="OH! NO SPICE REWARD"
-                    subtitle="There is a chance of success when stealing someone's egg and this time, the reward went to the owner, try your luck with another one!"
+                    subtitle={`You have a ${stealingChance}% chance of success when stealing someone's egg and this time, the reward went to the owner, try your luck with another one!`}
                     footer={<RewardFooter />}
                 />
             );
