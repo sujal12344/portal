@@ -1,6 +1,6 @@
 {
     "development": {
-        "NODE_URL": "http://node-service.wavesducks.com",
+        "NODE_URL": "https://cluster.node.turtlenetwork.eu",
         "RESERVE_NODE_URL": "http://node2.duxplorer.com:6869",
         "GRPC_URL": "grpc-wavesducks.wavesnodes.com:6881",
         "MONGO_USER": "root",
