@@ -293,6 +293,27 @@ abstract class CommonHelperService {
 
         return tasks;
     };
+
+    getWeeklyTasks = async (address: addressId) => {
+        const { data: tasks } = await this.http.get(
+            `${this.NODE_URL}/addresses/data/${COUPONS_DAPP_ADDRESS}?matches=.%2A_${address}_actions_amount_in_row`,
+            headersJson,
+        );
+        return tasks;
+    };
+
+    getUserExperience = async (address: addressId) => {
+        const { data: experience } = await this.http.get(
+            `${this.NODE_URL}/addresses/data/${COUPONS_DAPP_ADDRESS}?matches=.%2A${address}_experience`,
+            headersJson,
+        );
+
+        if (experience === undefined || experience.length === 0) {
+            return 0;
+        }
+
+        return experience[0].value;
+    };
 }
 
 export default CommonHelperService;

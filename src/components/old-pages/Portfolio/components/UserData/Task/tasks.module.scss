@@ -1,0 +1,44 @@
+.tabContentContainer {
+    border-style: none;
+    max-height: 24em;
+    overflow-y: scroll;
+    &::-webkit-scrollbar {
+        width: 8px;
+        height: 3px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+        margin-top: 13px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: #7c7c7c;
+        border-radius: 50px;
+        padding: 4px;
+    }
+}
+
+.navContainer {
+    gap: 5px;
+}
+
+.navItem {
+    background-color: #7c7c7c;
+    color: white;
+    border-top-right-radius: 5px;
+    border-top-left-radius: 5px;
+    &:hover {
+        border-bottom-left-radius: 0px;
+        border-bottom-right-radius: 0px;
+    }
+}
+.navLink {
+    color: white;
+    &:hover {
+        cursor: pointer;
+        color: black;
+        border-top-right-radius: 5px;
+        border-top-left-radius: 5px;
+    }
+}

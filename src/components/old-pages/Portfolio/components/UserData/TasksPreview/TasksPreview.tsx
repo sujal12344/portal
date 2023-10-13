@@ -4,23 +4,25 @@ import { useTranslation } from 'react-i18next';
 import Text from '$/components/common/Text';
 import CircularProgressBar from '$/components/common/CircularProgressBar/CircularProgressBar';
 
-import st from './dailyTasksPreview.module.scss';
-import { TextSize } from './textSize';
+import st from './TasksPreview.module.scss';
+import { TextSize } from '../Task/textSize';
 
 interface ITaskPreview {
-    tasks: Array<{ name: string; value: number }>;
-    taskConfig: Array<{ name: string; total: number; translationKey: string; textSize: TextSize }>;
+    actions: Array<{ name: string; value: number }>;
+    taskConfig: Array<{ name: string; total: number; translationKey: string; textSize: TextSize; reward: number }>;
+    isDaily?: boolean;
 }
 
-const DailyTasksPreview: React.FC<ITaskPreview> = ({ tasks, taskConfig }): React.ReactElement => {
+const TasksPreview: React.FC<ITaskPreview> = ({ actions, taskConfig, isDaily }): React.ReactElement => {
     const { t } = useTranslation();
     const taskComponents = taskConfig.map((config) => {
-        const task = tasks.find((t) => t.name === config.name);
+        const task = actions.find((action) => action.name === (isDaily ? config.name.split('_')[0] : config.name));
         const completedTasks = task ? task.value : 0;
 
         const textStyle = {
             fontSize: config.textSize || 'medium',
         };
+        const reward = config.reward / 100000000;
         return (
             <div className={st.task_container} key={config.name}>
                 <CircularProgressBar
@@ -30,7 +32,7 @@ const DailyTasksPreview: React.FC<ITaskPreview> = ({ tasks, taskConfig }): React
                     totalTask={config.total}
                 />
                 <Text as="p" align="center" size={textStyle.fontSize} className={st.Text}>
-                    {t(config.translationKey)}
+                    {t(config.translationKey, { reward })}
                 </Text>
             </div>
         );
@@ -39,4 +41,4 @@ const DailyTasksPreview: React.FC<ITaskPreview> = ({ tasks, taskConfig }): React
     return <div className={st.tasks_container}>{taskComponents}</div>;
 };
 
-export default DailyTasksPreview;
+export default TasksPreview;
