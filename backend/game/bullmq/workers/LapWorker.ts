@@ -372,7 +372,7 @@ export default class LapWorker {
     ): Array<InvokeScriptTransaction & WithId & WithProofs> {
         const batches = new Array<Array<{ amount: number; recipient: string }>>();
         for (let i = 0; i < transfers.length; i++) {
-            const batchIdx = Math.trunc(i / 10);
+            const batchIdx = Math.trunc(i / 4);
             if (!batches[batchIdx]) batches[batchIdx] = [];
             batches[batchIdx].push(transfers[i]);
         }
