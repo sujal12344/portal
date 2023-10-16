@@ -27,8 +27,8 @@ const OnSale: FC = () => {
 
     const isDuck = pathname.includes('duck');
 
-    const { data: duckData, data: { description: duckDescription } = {} } = useDuckDetails(nftId);
-    const { data: turtleData, data: { description: turtleDescription } = {} } = useTurtleDetails(nftId);
+    const { data: duckData, data: { description: duckDescription } = {} } = useDuckDetails(isDuck ? nftId : '');
+    const { data: turtleData, data: { description: turtleDescription } = {} } = useTurtleDetails(isDuck ? '' : nftId);
 
     const data = isDuck ? duckData : turtleData;
     const description = isDuck ? duckDescription : turtleDescription;
@@ -36,7 +36,7 @@ const OnSale: FC = () => {
     const { isBids, bidsCount, highestBidValue } = useBids();
     const { handleRemove, handleAcceptHighestBid, handleInstantBuy } = useOnSaleHandlers();
 
-    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const isOwnedByCurrentAddress = useOwnedByCurrentAddress(isDuck);
 
     if (!data) {
         return null;

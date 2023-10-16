@@ -37,7 +37,7 @@ const TabSend: FC = () => {
     const { pathname } = useLocation();
     const isDuck = pathname.includes('duck');
 
-    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const isOwnedByCurrentAddress = useOwnedByCurrentAddress(isDuck);
     const authType = useSelector(authTypeSelector);
 
     const handleChangeRecipient = useCallback(({ currentTarget: { value } }) => setRecipient(value), []);

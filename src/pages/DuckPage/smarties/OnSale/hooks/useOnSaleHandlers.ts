@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux';
-import { useHistory, useParams } from 'react-router-dom';
+import { useHistory, useLocation, useParams } from 'react-router-dom';
 import { useQueryClient } from 'react-query';
 import { useTranslation } from 'react-i18next';
 
@@ -15,6 +15,7 @@ import showError from '$/utils/showError';
 import { authTypeSelector } from '$/store/selectors';
 import { ROUTES } from '$/constants';
 import { EDuckTabs } from '$/types/duck';
+import { useTurtleDetails } from '$/hooks/turtle';
 
 import { useBids } from '../../../hooks';
 import { getCanceledOptions, getCancelOptions } from '../config';
@@ -30,8 +31,14 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
+    const { pathname } = useLocation();
 
-    const { data: { auctionId, instantPrice, eggSell } = {} } = useDuckDetails(nftId);
+    const isDuck = pathname.includes('duck');
+
+    const { data: duckData } = useDuckDetails(isDuck ? nftId : '');
+    const { data: turtleData } = useTurtleDetails(isDuck ? '' : nftId);
+    const data = isDuck ? duckData : turtleData;
+    const { auctionId, instantPrice, eggSell } = data ?? {};
     const { highestBid: { auctionId: bidAuctionId, bidId } = {} } = useBids();
 
     const authType = useSelector(authTypeSelector);

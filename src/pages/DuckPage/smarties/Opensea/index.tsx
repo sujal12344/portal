@@ -31,7 +31,7 @@ const Opensea: FC = () => {
     const [disabled, setDisabled] = useState(false);
     const [address, setAddress] = useState('');
 
-    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const isOwnedByCurrentAddress = useOwnedByCurrentAddress(isDuck);
 
     const handleChange = useEffectiveCallback(({ currentTarget: { value } }) => {
         setAddressInvalid(false);

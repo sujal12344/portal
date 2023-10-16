@@ -44,8 +44,8 @@ const useBids = (): TUseBids => {
 
     const isDuck = pathname.includes('duck');
 
-    const { data: { auctionId: duckAuctionId, eggSell: duckEggSell } = {} } = useDuckDetails(nftId);
-    const { data: { auctionId: turtleAuctionId, eggSell: turtleEggSell } = {} } = useTurtleDetails(nftId);
+    const { data: { auctionId: duckAuctionId, eggSell: duckEggSell } = {} } = useDuckDetails(isDuck ? nftId : '');
+    const { data: { auctionId: turtleAuctionId, eggSell: turtleEggSell } = {} } = useTurtleDetails(isDuck ? '' : nftId);
     const { data: newBids = [] } = useBidsForAsset(nftId);
 
     const auctionId = isDuck ? duckAuctionId : turtleAuctionId;

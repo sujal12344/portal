@@ -25,8 +25,8 @@ const TabMakeABid: FC = () => {
 
     const isDuck = pathname.includes('duck');
 
-    const { data: duckDetails } = useDuckDetails(nftId);
-    const { data: turtleDetails } = useTurtleDetails(nftId);
+    const { data: duckDetails } = useDuckDetails(isDuck ? nftId : '');
+    const { data: turtleDetails } = useTurtleDetails(isDuck ? '' : nftId);
 
     const data = isDuck ? duckDetails : turtleDetails;
 
