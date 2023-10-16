@@ -16,6 +16,7 @@ import { authTypeSelector } from '$/store/selectors';
 import { ROUTES } from '$/constants';
 import { EDuckTabs } from '$/types/duck';
 import { useTurtleDetails } from '$/hooks/turtle';
+import { ETurtleTabs } from '$/types/turtle';
 
 import { useBids } from '../../../hooks';
 import { getCanceledOptions, getCancelOptions } from '../config';
@@ -105,12 +106,16 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
                 nftId,
                 instantPrice,
                 eggSell,
+                !isDuck,
             );
 
             await waitForTransaction();
             await queryClient.invalidateQueries(['duck-details', nftId]);
+            const route = isDuck
+                ? getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })
+                : getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN });
 
-            history.push(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
+            history.push(route);
 
             showSuccessMessage(t, 'duckpage.auction.bought_instantly');
         } catch (err) {

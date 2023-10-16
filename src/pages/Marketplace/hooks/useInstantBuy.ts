@@ -9,7 +9,13 @@ import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import showError from '$/utils/showError';
 
-type InstantBuyParams = { auctionId: auctionId; assetId: assetId; instantPrice: number; eggSell: boolean };
+type InstantBuyParams = {
+    auctionId: auctionId;
+    assetId: assetId;
+    instantPrice: number;
+    eggSell: boolean;
+    isTurtle?: boolean;
+};
 
 const useInstantBuy = (): { instantBuy: (params: InstantBuyParams) => void } => {
     const { t } = useTranslation();
@@ -18,32 +24,35 @@ const useInstantBuy = (): { instantBuy: (params: InstantBuyParams) => void } => 
 
     const invalidateQueryCache = useInvalidateQueryCache(myBidsQueryKey(userAddress), marketplaceOffersQueryKey);
 
-    const instantBuy = useEffectiveCallback(async ({ auctionId, assetId, instantPrice, eggSell }: InstantBuyParams) => {
-        if (needAuth()) {
-            return;
-        }
+    const instantBuy = useEffectiveCallback(
+        async ({ auctionId, assetId, instantPrice, eggSell, isTurtle }: InstantBuyParams) => {
+            if (needAuth()) {
+                return;
+            }
 
-        try {
-            const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.instantBuy,
-                authType,
-                auctionId,
-                assetId,
-                instantPrice,
-                eggSell,
-            );
+            try {
+                const { waitForTransaction } = await transactionService.invokeAuthService(
+                    authService.instantBuy,
+                    authType,
+                    auctionId,
+                    assetId,
+                    instantPrice,
+                    eggSell,
+                    isTurtle,
+                );
 
-            await waitForTransaction();
-            await invalidateQueryCache();
+                await waitForTransaction();
+                await invalidateQueryCache();
 
-            toast(t('duckpage.auction.bought_instantly'), {
-                type: 'success',
-                position: 'top-right',
-            });
-        } catch (err) {
-            showError(err, t);
-        }
-    });
+                toast(t('duckpage.auction.bought_instantly'), {
+                    type: 'success',
+                    position: 'top-right',
+                });
+            } catch (err) {
+                showError(err, t);
+            }
+        },
+    );
 
     return { instantBuy };
 };

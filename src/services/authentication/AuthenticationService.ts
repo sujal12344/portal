@@ -525,13 +525,21 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    instantBuy = async (authType, auctionId: auctionId, nftId: nftId, instantPrice: number, eggSell: boolean) => {
+    instantBuy = async (
+        authType,
+        auctionId: auctionId,
+        nftId: nftId,
+        instantPrice: number,
+        eggSell: boolean,
+        isTurtle?: boolean,
+    ) => {
         let dappArgs = [{ type: 'string', value: auctionId }];
         let dappAddress = AUCTION_DAPP_ADDRESS;
         let functionToCall = 'instantBuy';
 
         if (await this.getIsCollectiveFarm()) {
-            const marketSignData = await this.getMarketSignData(nftId);
+            //TODO
+            const marketSignData = await this.getMarketSignData(nftId, isTurtle);
 
             dappAddress = MARKETPLACE_PROXY_ADDRESS;
             dappArgs = [
@@ -2586,8 +2594,15 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    private getMarketSignData = async (assetId: string) => {
-        const assetData = (await axios.get(`${API_URL}/v1/ducks/nft/${assetId}`)).data;
+    private getMarketSignData = async (assetId: string, isTurtle?: boolean) => {
+        let assetData;
+
+        if (isTurtle) {
+            assetData = (await axios.get(`${API_URL}/v1/turtles/nft/${assetId}`)).data.turtleDetails;
+        } else {
+            assetData = (await axios.get(`${API_URL}/v1/ducks/nft/${assetId}`)).data;
+        }
+
         let signData;
         if (this.isDuck(assetData.name)) {
             const achievements = assetData.achievements.a.length > 0;

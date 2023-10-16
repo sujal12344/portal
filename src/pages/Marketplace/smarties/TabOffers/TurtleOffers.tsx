@@ -57,8 +57,7 @@ const TurtleOffers = (): JSX.Element => {
                 history.push(ROUTES.LOGIN);
                 return;
             }
-
-            instantBuy(data);
+            instantBuy({ ...data, isTurtle: true });
         },
     );
 
