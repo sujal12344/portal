@@ -72,5 +72,4 @@ const configDailyTasks = [
         reward: 0,
     },
 ];
-// To add new tasks!
 export default configDailyTasks;
