@@ -19,6 +19,7 @@ const useTasksHandler = (): any => {
                 html: <Tasks userAddress={userAddress} tasksRewards={rewardsTasks} />,
                 showCloseButton: true,
                 showConfirmButton: false,
+                customClass: { closeButton: 'btn-close-tasks' },
             });
         } catch (err) {
             showError(err, t);
