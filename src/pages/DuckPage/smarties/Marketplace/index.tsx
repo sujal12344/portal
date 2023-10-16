@@ -53,6 +53,7 @@ const Marketplace: FC = () => {
         onTradeSendEnd: () => setDisabled(false),
         setInitialPriceInvalidState: setInitialPriceInvalid,
         setInstantPriceInvalidState: setBuyoutPriceInvalid,
+        isTurtle: !isDuck,
     });
 
     const handleFieldChange = useEffectiveCallback(({ currentTarget: { name, value } }) => {

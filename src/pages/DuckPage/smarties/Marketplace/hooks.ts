@@ -20,6 +20,7 @@ interface Props {
     onTradeSendStart?: () => void;
     onTradeSendSuccess?: () => void;
     onTradeSendEnd?: () => void;
+    isTurtle?: boolean;
 }
 
 const validate = ({ initialPrice, instantPrice }: { initialPrice: number; instantPrice: number }) => ({
@@ -38,6 +39,7 @@ const useInitAuction = ({
     onTradeSendStart,
     onTradeSendSuccess,
     onTradeSendEnd,
+    isTurtle,
 }: Props): (() => Promise<void>) => {
     const { t } = useTranslation();
     const authType = useSelector(authTypeSelector);
@@ -66,6 +68,7 @@ const useInitAuction = ({
                     initialPrice: toEggsInt(initialPrice),
                     instantPrice: toEggsInt(instantPrice),
                     comment,
+                    isTurtle,
                 },
             );
 

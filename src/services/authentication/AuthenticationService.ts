@@ -23,6 +23,7 @@ import { getPublicKey } from '$/browser/localStorage/public-key';
 import AuthDataSignStore from './AuthDataSignStore';
 import DECIMALS from '$shared/domain/decimals';
 import turtlesService from '$/services/api/turtles';
+import { isTurtle } from '../../../cache/cache-writer-service/src/domain/ducks';
 
 const WAVES_ASSET_ID = null;
 const EGG_ASSET_ID = getAssetID('EGG');
@@ -478,7 +479,7 @@ class AuthenticationService {
     initAuction = async (
         authType,
         nftId: nftId,
-        params: { initialPrice: number; instantPrice: number; comment: string },
+        params: { initialPrice: number; instantPrice: number; comment: string; isTurtle?: boolean },
     ) => {
         let dappArgs = [
             { type: 'integer', value: params.initialPrice },
@@ -490,7 +491,7 @@ class AuthenticationService {
         let functionToCall = 'initAuction';
 
         if (await this.getIsCollectiveFarm()) {
-            const marketSignData = await this.getMarketSignData(nftId);
+            const marketSignData = await this.getMarketSignData(nftId, params.isTurtle);
 
             dappAddress = MARKETPLACE_PROXY_ADDRESS;
             dappArgs = [
@@ -631,8 +632,15 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    placeBidCF = async (authType, auctionId: auctionId, nftId: nftId, bidPrice: number, eggSell?: boolean) => {
-        const marketSignData = await this.getMarketSignData(nftId);
+    placeBidCF = async (
+        authType,
+        auctionId: auctionId,
+        nftId: nftId,
+        bidPrice: number,
+        eggSell?: boolean,
+        isTurtle?: boolean,
+    ) => {
+        const marketSignData = await this.getMarketSignData(nftId, isTurtle);
 
         const txOptions = {
             dApp: MARKETPLACE_PROXY_ADDRESS,
@@ -711,7 +719,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    acceptBid = async (authType, auctionId: auctionId, nftId: nftId, bidId: bidId) => {
+    acceptBid = async (authType, auctionId: auctionId, nftId: nftId, bidId: bidId, isTurtle?: boolean) => {
         let dappArgs = [
             { type: 'string', value: auctionId },
             { type: 'string', value: bidId },
@@ -720,7 +728,7 @@ class AuthenticationService {
         let functionToCall = 'acceptBid';
 
         if (await this.getIsCollectiveFarm()) {
-            const marketSignData = await this.getMarketSignData(nftId);
+            const marketSignData = await this.getMarketSignData(nftId, isTurtle);
 
             dappAddress = MARKETPLACE_PROXY_ADDRESS;
             dappArgs = [
