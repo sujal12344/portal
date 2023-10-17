@@ -42,7 +42,7 @@ const BidsHistory: FC<IProps> = ({ className }) => {
 
                     {getPrice(amount, eggSell)}
 
-                    {author === userAddress && status !== 'cancelled' && (
+                    {author === userAddress && status !== 'cancelled' && status !== 'finished' && (
                         <Button
                             color="black"
                             size="small"
