@@ -1,15 +1,11 @@
 const FarmTitles = {
     '3P8huQdLQVthshCthDLXxdGcy3YJ3UP5APY': 'FOMO Farms',
-    '3PCMnvCRwQbsjLaUFuguCEPmeskFpbr6dEG': 'IDO Research Luxury Village',
     '3PCzWbccmGJmky2FrMaFc9524YFX1xK3B6V': 'Granja Latina',
     '3PD92GEZLv2ahaJoLRZKv7qFdKCqD78w2LP': '$EGG Point',
-    '3PEZngxRNSDEJz2MiNUG3jAVBhhVFTNFQz2': 'Mundocrypto Farm',
-    '3PHtwCK5FTGNYjNVjf4PkaNfEw7G9kKn11V': 'Marvin Favis Farm',
     '3PKaDNmgCecn89rihBUvHrmbq4By2CuTuGc': 'Duxplorer.com community farm',
     '3PLJjboXQXgh2uZ8Mg6mHpUB6EMMv3aExH2': 'The Duck Street',
     '3PNA86UzdP6sgYnox2EYs23gZM5mK2BwWXu': 'BlackTurtle Farm',
     '3PQKkKKkKKKmgBi6PjKCzfDznAFk81TbmbP': 'KOLKHOZ',
-    '3PQf8xUsCEfKtvpRNX9PZN3jK961gapuJNz': 'EGGSAGGERATED EGGS FARM',
     '3PKbd7pfmyaKWt6msaNAXyYUkuaumpea3bb': 'Granja Latina',
     '3PEVpbeDDkjmKqiMm25MgMZfazR7U1Eivzi': 'KOLKHOZ',
     '3PCMKXu9r2ZNSxuLgnwoPXsWYhq6nMDADNo': 'BlackTurtle Farm',
@@ -17,10 +13,6 @@ const FarmTitles = {
     '3P3ohGCRmJzjTsP7RQ7jZV7QNw76wB1Nsnn': '$EGG Point',
     '3PEv4CE8moSLoAJw5y1bkiRMhtUF1nPRTfx': 'The Duck Street',
     '3PJc5HTXgVWL7CYCec3huKJUtTPwJCNmMDF': 'Duxplorer.com community farm',
-    '3P7iSFkjVr74EQqwExsg7DWRXX2SMn3BA3n': 'Mundocrypto Farm',
-    '3PEaA3SJb6wrfc2D4TPYTZ2xmMsufd7rCFJ': 'IDO Research Luxury Village',
-    '3P6gnGQpT9iEABEy5AxMzMbm6ijGHSvXyeb': 'Marvin Favis Farm',
-    '3P3y8NLGLYDx9obVaBF8je9uPTy2BDaK5n4': 'EGGSAGGERATED EGGS FARM',
 };
 
 export default FarmTitles;
