@@ -66,11 +66,11 @@ const updateMarketplaceJob = new CronJob('*/30 * * * *', async () => {
             getOnSale: true,
             getCanBreedStatus: true,
         });
-        const readyTurtles = await turtlesService.getReadyTurtles(AUCTION_DAPP_ADDRESS, {
+        let readyTurtles = await turtlesService.getReadyTurtles(AUCTION_DAPP_ADDRESS, {
             getOnSale: true,
             getCanBreedStatus: true,
         });
-
+        readyTurtles = readyTurtles.map((turtle) => ({ ...turtle, onSale: true }));
         const artefacts = await artefactService.fetchArtefactDetailsForAddress(AUCTION_DAPP_ADDRESS).then((artefacts) =>
             artefacts.map((artefact) =>
                 artefactService.formatArtefactData({

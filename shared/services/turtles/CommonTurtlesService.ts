@@ -298,12 +298,12 @@ abstract class CommonTurtlesService {
             getFarmingRewards = false,
             getAchievements = true,
         } = options;
-        const [freeTurtles, ducksOnSale, ducksOnWars] = await Promise.all([
+        const [freeTurtles, turtlesOnSale, turtlesOnFarming] = await Promise.all([
             getFreeTurtles ? this.helperService.getNftsOnAddress(address) : [],
             getOnSale ? this.getUsersTurtlesOnSale(address) : [],
             getOnFarming ? this.getTurtlesOnFarming(address, { withRewards: getFarmingRewards }) : [],
         ]);
-        let allNfts: any[] = [...freeTurtles, ...ducksOnSale, ...ducksOnWars];
+        let allNfts: any[] = [...freeTurtles, ...turtlesOnSale, ...turtlesOnFarming];
         // NFT list deduplication
         // May occur due to slow cache invalidation
         // Should be removed when cache data normalization is ready
