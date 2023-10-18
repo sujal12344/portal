@@ -590,7 +590,7 @@ export class RewardsService {
         const { eggId, location, address, deviceId } = openEggRequest;
         const userLocation = await userLocationsRepository.getUserLastLocation(address, deviceId);
 
-        const { _id } = await goldenEggRepository.openEgg({
+        const createdReward = await goldenEggRepository.openEgg({
             eggId,
             reward,
             address,
@@ -599,7 +599,7 @@ export class RewardsService {
             userLocation: userLocation?.location,
             ropeUsed,
         });
-        reward.id = _id;
+        reward.id = createdReward?._id;
 
         return reward;
     }
