@@ -785,7 +785,7 @@
                 "km": "{{value}}km"
             },
             "glasses": {
-                "with_glasses_title": "You have an available glasses",
+                "with_glasses_title": "You have available glasses",
                 "without_glasses_title": "You have no glasses",
                 "without_glasses_text": "Cost is {{price}} EGG. It cannot be sold, but can be used on another duck."
             },
