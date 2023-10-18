@@ -552,7 +552,7 @@ export class RewardsService {
         }
 
         const rewardObject = await this.openPaidEgg(openEggRequest, goldenEggDetails);
-        await this.saveReward(openEggRequest, rewardObject, ropeUsed);
+        const { id } = await this.saveReward(openEggRequest, rewardObject, ropeUsed);
 
         if (openEggRequest.address) {
             this.attachUserAddressToEggs(openEggRequest);
@@ -561,6 +561,7 @@ export class RewardsService {
         const spiceRewardMultiplier = appConfigService.getSpiceRewardMultiplier();
 
         return {
+            id,
             ...rewardObject,
             amount:
                 rewardObject.receiverAddress === openEggRequest.address
@@ -569,11 +570,27 @@ export class RewardsService {
         };
     }
 
+    async getReward(rewardId: string): Promise<Pick<TReward, 'id' | 'type' | 'amount' | 'multiplier' | 'meta'>> {
+        const egg = await goldenEggRepository.getEggByRewardId(rewardId);
+        if (!egg) {
+            throw new RequestException('Not Found', 'Incorrect id');
+        }
+        const { amount, type, multiplier, meta } = egg.reward;
+
+        return {
+            id: rewardId,
+            amount,
+            type,
+            multiplier,
+            meta,
+        };
+    }
+
     async saveReward(openEggRequest: TOpenEggRequest, reward: TReward, ropeUsed: boolean): Promise<TReward> {
         const { eggId, location, address, deviceId } = openEggRequest;
         const userLocation = await userLocationsRepository.getUserLastLocation(address, deviceId);
 
-        await goldenEggRepository.openEgg({
+        const { _id } = await goldenEggRepository.openEgg({
             eggId,
             reward,
             address,
@@ -582,6 +599,7 @@ export class RewardsService {
             userLocation: userLocation?.location,
             ropeUsed,
         });
+        reward.id = _id;
 
         return reward;
     }

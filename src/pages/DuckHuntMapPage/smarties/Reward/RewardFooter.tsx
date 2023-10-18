@@ -8,9 +8,11 @@ import useAuth from '$/hooks/useAuth';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { currentUserHuntStats } from '$/hooks/hunt/useCurrentUserHuntStats';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 
 import { arSceneOpenedAtom, nearestEggAtom, rewardErrorAtom, rewardAtom } from '../../state';
 import classes from './Reward.module.css';
+import RewardShare from './RewardShare';
 
 const RewardFooter = (): JSX.Element => {
     const { isAuth } = useAuth();
@@ -19,6 +21,7 @@ const RewardFooter = (): JSX.Element => {
     const setNearestEgg = useSetRecoilState(nearestEggAtom);
     const setError = useSetRecoilState(rewardErrorAtom);
     const invalidateQueryCache = useInvalidateQueryCache(currentUserHuntStats());
+    const isRewardShareEnabled = useFeatureFlag('REWARD_SHARE_ENABLED');
 
     const close = useEffectiveCallback(async () => {
         await invalidateQueryCache();
@@ -41,6 +44,7 @@ const RewardFooter = (): JSX.Element => {
 
     return (
         <footer className={classes.footer}>
+            {isRewardShareEnabled && <RewardShare />}
             <Button color="white" fluid onClick={close}>
                 Continue
             </Button>

@@ -13,3 +13,9 @@
     margin: 20px;
     text-align: center;
 }
+
+.shareItems {
+    gap: 10px;
+    display: flex;
+    justify-content: center;
+}

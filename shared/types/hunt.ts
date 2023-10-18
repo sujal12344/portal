@@ -36,11 +36,13 @@ export type HuntObjects = {
 
 export type HuntReward =
     | {
-          type: '$SPICE';
+          id: string;
+          type: RewardTypesEnum.SPICE;
           amount: integer;
       }
     | {
-          type: 'DUCK' | 'ITEM';
+          id: string;
+          type: RewardTypesEnum.DUCK | RewardTypesEnum.ITEM;
           amount: integer;
           meta: {
               name: string;
@@ -85,6 +87,7 @@ export enum RewardTypesEnum {
     EGG = '$EGG',
     SPICE = '$SPICE',
     DUCK = 'DUCK',
+    ITEM = 'ITEM',
 }
 
 export type TReward = {
@@ -96,6 +99,12 @@ export type TReward = {
     paid: boolean;
     paymentDate?: Date;
     paymentTransactionId?: string;
+};
+
+export type TRewardPreview = Pick<TReward, 'amount' | 'type'> & {
+    meta: { name: string };
+    multiplier: number;
+    id: string;
 };
 
 export enum LocationTypesEnum {

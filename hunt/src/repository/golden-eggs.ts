@@ -50,6 +50,10 @@ const goldenEggRepository = {
         return goldenEggModel.findOne({ eggId }).lean().exec();
     },
 
+    async getEggByRewardId(rewardId: string): Promise<IGoldenEgg | null> {
+        return goldenEggModel.findOne({ 'reward._id': rewardId }).lean().exec();
+    },
+
     async create(egg: IGoldenEgg): Promise<void> {
         if (isReadonly()) {
             return;
@@ -931,13 +935,13 @@ const goldenEggRepository = {
         deviceId: string;
         address: string;
         ropeUsed?: boolean;
-    }): Promise<void> {
+    }): Promise<TReward & { _id: string }> {
         if (isReadonly()) {
             return;
         }
         const { eggId, eggLocation, userLocation, deviceId, reward, address, ropeUsed = false } = data;
 
-        await goldenEggModel
+        const egg = await goldenEggModel
             .findOneAndUpdate(
                 { eggId },
                 {
@@ -954,6 +958,7 @@ const goldenEggRepository = {
                 },
             )
             .exec();
+        return egg.reward as TReward & { _id: string };
     },
 
     async setVirtualLocations(eggId: string, virtualLocations: TLocation[]): Promise<void> {

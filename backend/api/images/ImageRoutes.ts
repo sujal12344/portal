@@ -2,7 +2,7 @@ import express from 'express';
 
 import { urlString } from '$shared/utils';
 
-import { getDuckPreviewImage, getFarmPreviewImage } from './getDuckPreviewImage';
+import { getRewardPreviewImage, getDuckPreviewImage, getFarmPreviewImage } from './getDuckPreviewImage';
 import { IMAGES_SERVICE_URL } from '../../constants';
 
 const previewsCache = {};
@@ -15,7 +15,7 @@ ImageRoutes.get('/preview/:type/:id', async (req, res) => {
     const cacheId = req.query.cacheId ? req.query.cacheId : null;
     const auctionId = req.query.auctionId ? (req.query.auctionId as string) : null;
 
-    if (type !== 'duck' && type !== 'portfolio') {
+    if (type !== 'duck' && type !== 'portfolio' && type !== 'reward') {
         res.sendStatus(404);
         return;
     }
@@ -32,7 +32,9 @@ ImageRoutes.get('/preview/:type/:id', async (req, res) => {
     try {
         let imageBuffer;
 
-        if (type === 'duck') {
+        if (type === 'reward') {
+            imageBuffer = await getRewardPreviewImage(id);
+        } else if (type === 'duck') {
             imageBuffer = await getDuckPreviewImage(id, auctionId);
         } else if (type === 'portfolio') {
             imageBuffer = await getFarmPreviewImage(id);

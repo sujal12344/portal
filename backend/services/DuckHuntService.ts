@@ -1,11 +1,13 @@
 import { getAddress } from '$shared/domain/constants';
 import CommonThirdPartyService from '$shared/services/third-party';
-import { log } from '$shared/services/log';
+import { log, logError } from '$shared/services/log';
 import { isDevOnlyEnv, singleton } from '$shared/utils';
 
 import { HUNT_SERVICE_URL } from '../constants';
 import helperService from './HelperService';
 import { isPortTaken } from '../utils';
+import axios from 'axios';
+import { TRewardPreview } from '$shared/types/hunt';
 
 const HUNT_DAPP = getAddress('NEW_HUNT_DAPP');
 
@@ -33,6 +35,18 @@ class BackendDuckHuntService extends CommonThirdPartyService {
 
     getBaseUrl = (): Promise<string> =>
         this.isHuntServiceRunning().then((isRunning) => (isRunning ? this.MAIN_HUNT_URL : this.STAGING_HUNT_URL));
+
+    getEggReward = async (eggId: string): Promise<TRewardPreview | null> => {
+        const baseUrl = await this.getBaseUrl();
+        const url = `/api/v1/egg-reward-preview/${eggId}`;
+        try {
+            const { data } = await axios.get(`${baseUrl}${url}`);
+            return data;
+        } catch (e) {
+            logError(e, '[ERROR][GET_EGG_REWARD]');
+            return null;
+        }
+    };
 }
 
 const duckHuntService = new BackendDuckHuntService();

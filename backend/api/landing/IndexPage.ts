@@ -118,6 +118,15 @@ const sendIndex = async (req, res) => {
                     };
                     break;
                 }
+                case 'reward': {
+                    _pageParams = {
+                        ..._pageParams,
+                        title: `Waves Ducks Hunt`,
+                        description: `Hunt for rewards hidden all around you in augmented reality`,
+                        preview_image: `${getDomain()}/api/v1/preview/reward/${parameter}.png?t=${Date.now()}`,
+                    };
+                    break;
+                }
                 default:
                     return sendFile(defaultPageParams);
             }

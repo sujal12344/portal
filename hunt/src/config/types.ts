@@ -115,6 +115,7 @@ export enum RewardTypesEnum {
 }
 
 export type TReward = {
+    id?: string;
     type: RewardTypesEnum;
     amount: number;
     multiplier: number;

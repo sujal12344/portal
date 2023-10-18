@@ -860,4 +860,17 @@ server.get('/api/v1/not-paid-users-with-ducks', adminAuthGuardMiddleware, async 
     }
 });
 
+server.get('/api/v1/egg-reward-preview/:rewardId', adminAuthGuardMiddleware, async (context, res, resolve) => {
+    try {
+        const { rewardId } = context.params;
+
+        const result = await rewardsService.getReward(rewardId);
+
+        resolve(jsonResponse('200 OK', result));
+    } catch (e) {
+        log('[ERROR][GET EGG REWARD]', e);
+        resolve(errorResponse(e));
+    }
+});
+
 export default startServer;

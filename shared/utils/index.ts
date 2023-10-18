@@ -12,6 +12,7 @@ export * from './lists';
 export * from './numbers';
 export * from './conditionals';
 export * from './memo';
+export * from './getProperty';
 export { default as mimeType } from './mime-types';
 export { default as withCache } from './withCache';
 export { default as debounce } from './debounce';
