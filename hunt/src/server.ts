@@ -860,7 +860,7 @@ server.get('/api/v1/not-paid-users-with-ducks', adminAuthGuardMiddleware, async 
     }
 });
 
-server.get('/api/v1/egg-reward-preview/:rewardId', adminAuthGuardMiddleware, async (context, res, resolve) => {
+server.get('/api/v1/egg-reward-preview/:rewardId', async (context, res, resolve) => {
     try {
         const { rewardId } = context.params;
 
