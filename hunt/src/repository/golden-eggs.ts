@@ -956,6 +956,7 @@ const goldenEggRepository = {
                         ropeUsed,
                     },
                 },
+                { new: true },
             )
             .exec();
         return egg.reward as TReward & { _id: string };
