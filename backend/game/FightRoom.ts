@@ -723,6 +723,16 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         playerEarned: number,
         playerWinsFactor: number,
     ): Promise<void> {
+        PlayerModel.updateMany(
+            {
+                [`state.${this.gameDocument.id}.loses`]: { $gt: 10 },
+                [`state.${this.gameDocument.id}.wins`]: { $exists: false },
+            },
+            { isBanned: true },
+        )
+            .exec()
+            .catch((e) => console.error('Error banning players:', e));
+
         return playerDoc
             .updateOne({
                 $inc: {
