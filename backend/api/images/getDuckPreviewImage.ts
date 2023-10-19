@@ -154,13 +154,17 @@ const getItemReward = (reward: TRewardPreview) => {
         title: getProperty(engLanguageFile, titleKey, meta.name),
         subtitle: getProperty(engLanguageFile, descriptionKey, ''),
         cover: artefactService.getItemImage(meta.name),
+        imgSize: 400,
+        margin: '0px',
     };
 };
 
 const getSpiceReward = (reward: TRewardPreview) => ({
     title: `${(toEggs(reward.amount as integer) * reward.multiplier).toFixed(3)} $SPICE`,
     subtitle: '',
+    imgSize: 250,
     cover: 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDg4IDExNiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxwYXRoIGQ9Ik0tMi4yODg4MmUtMDUgMzUuMjM3N0MtMi4yODg4MmUtMDUgOS4zODY2NyAxOS40NzU0IDAuMDAwMzIwNDM1IDQzLjQ5OTYgMC4wMDAzMjA0MzVDNjcuNTIzOCAwLjAwMDMyMDQzNSA4Ni45OTkzIDkuMzg2NjcgODYuOTk5MyAzNS4yMzc3Qzg2Ljk5OTMgNjEuMDg4NyA2Ny41MjM4IDExNS43IDQzLjQ5OTYgMTE1LjdDMTkuNDc1NCAxMTUuNyAtMi4yODg4MmUtMDUgNjEuMDg4NyAtMi4yODg4MmUtMDUgMzUuMjM3N1oiIGZpbGw9IiNGRkQzNDYiLz4KICAgIDxwYXRoIGQ9Ik0zMS43NTAzIDc5Ljk5MTFDMzEuNzUwMyA3Mi4yMzU4IDM3LjU5MjkgNjkuNDE5OSA0NC44MDAyIDY5LjQxOTlDNTIuMDA3NSA2OS40MTk5IDU3Ljg1MDEgNzIuMjM1OCA1Ny44NTAxIDc5Ljk5MTFDNTcuODUwMSA4Ny43NDY0IDUyLjAwNzUgMTA0LjEzIDQ0LjgwMDIgMTA0LjEzQzM3LjU5MjkgMTA0LjEzIDMxLjc1MDMgODcuNzQ2NCAzMS43NTAzIDc5Ljk5MTFaIiBmaWxsPSIjRjE4QTBFIi8+Cjwvc3ZnPgo=',
+    margin: '40px',
 });
 
 const getDuckReward = (reward: TRewardPreview) => {
@@ -173,6 +177,8 @@ const getDuckReward = (reward: TRewardPreview) => {
         title: name,
         subtitle: '',
         cover: image,
+        imgSize: 250,
+        margin: '0px',
     };
 };
 
@@ -185,6 +191,8 @@ export const getRewardPreviewImage = async (id: string): Promise<string | void |
         title: '',
         subtitle: '',
         cover: '',
+        imgSize: 250,
+        margin: '0px',
     };
 
     switch (reward?.type) {

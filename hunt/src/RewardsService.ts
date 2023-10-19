@@ -575,11 +575,13 @@ export class RewardsService {
         if (!egg) {
             throw new RequestException('Not Found', 'Incorrect id');
         }
+
+        const spiceRewardMultiplier = appConfigService.getSpiceRewardMultiplier();
         const { amount, type, multiplier, meta } = egg.reward;
 
         return {
             id: rewardId,
-            amount,
+            amount: amount * spiceRewardMultiplier,
             type,
             multiplier,
             meta,
