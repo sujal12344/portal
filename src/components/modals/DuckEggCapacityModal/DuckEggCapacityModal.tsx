@@ -49,7 +49,7 @@ const DuckEggCapacityModal = ({
 
     const min = currentCapacity + 1;
     const max = currentCapacity + DUCK_INCREASE_CAPACITY_LIMIT;
-    const disabled = paymentAmount <= 0 || loading;
+    const disabled = loading;
     const formattedAmount = (paymentAmount / EGG_DECIMALS).toFixed(4);
 
     return (

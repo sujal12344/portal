@@ -47,10 +47,15 @@ export default class MatchmakingRoom extends Room<MatchmakingRoomSchema> {
 
             const playerDocument = await PlayerModel.findOne(
                 { address: auth.address },
-                { [`state.${gameDocument._id}`]: true },
+                { isBanned: true, [`state.${gameDocument._id}`]: true },
             )
                 .lean()
                 .exec();
+            if (playerDocument && playerDocument.isBanned) {
+                console.log('Banned player tried to join the game!', auth.address);
+                throw new Error('Banned player not allowed to join!');
+            }
+
             const playerFarmContract = playerDocument?.state[gameDocument._id].selectedFarm;
 
             this._playersQueue.set(client.sessionId, {

@@ -23,7 +23,6 @@ import { getPublicKey } from '$/browser/localStorage/public-key';
 import AuthDataSignStore from './AuthDataSignStore';
 import DECIMALS from '$shared/domain/decimals';
 import turtlesService from '$/services/api/turtles';
-import { isTurtle } from '../../../cache/cache-writer-service/src/domain/ducks';
 
 const WAVES_ASSET_ID = null;
 const EGG_ASSET_ID = getAssetID('EGG');
@@ -393,6 +392,10 @@ class AuthenticationService {
         let dappArgs = [
             { type: 'string', value: duckId },
             { type: 'integer', value: addedCapacity },
+            {
+                type: 'string',
+                value: getReferrerAddress(),
+            },
         ];
         let dappAddress = RECHARGE_TOTAL_CAPACITY_ADDRESS;
         let functionToCall = 'addCapacityToDuckInHunt';
@@ -405,12 +408,12 @@ class AuthenticationService {
             },
             payment: payment([
                 {
-                    assetId: EGG_ASSET_ID,
-                    amount,
-                },
-                {
                     assetId: WAVES_ASSET_ID,
                     amount: extraFee,
+                },
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount,
                 },
             ]),
         };
@@ -419,7 +422,13 @@ class AuthenticationService {
     };
 
     addCapacityToDuck = async (authType, assetId, addedCapacity: number, amount, extraFee) => {
-        let dappArgs = [{ type: 'integer', value: addedCapacity }];
+        let dappArgs = [
+            { type: 'integer', value: addedCapacity },
+            {
+                type: 'string',
+                value: getReferrerAddress(),
+            },
+        ];
         let dappAddress = RECHARGE_TOTAL_CAPACITY_ADDRESS;
         let functionToCall = 'addCapacityToDuck';
         let payments = [
@@ -428,12 +437,12 @@ class AuthenticationService {
                 amount: 1,
             },
             {
-                assetId: EGG_ASSET_ID,
-                amount,
-            },
-            {
                 assetId: WAVES_ASSET_ID,
                 amount: extraFee,
+            },
+            {
+                assetId: EGG_ASSET_ID,
+                amount,
             },
         ];
         const txOptions = {

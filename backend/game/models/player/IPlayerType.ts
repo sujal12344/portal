@@ -12,6 +12,7 @@ export interface IPlayerType {
     address: string;
     autoSelectFarm: string;
     state: { [key: string]: IPlayerStatsType };
+    isBanned: boolean;
 
     Create(address: string): Promise<IPlayerType>;
 }

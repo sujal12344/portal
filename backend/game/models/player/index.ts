@@ -15,6 +15,7 @@ const PlayerSchema = new Schema<IPlayerDocument>(
         address: { type: Schema.Types.String, unique: true, index: 'hashed' },
         autoSelectFarm: { type: Schema.Types.String },
         state: { type: Schema.Types.Mixed, select: false },
+        isBanned: { type: Schema.Types.Boolean, default: false },
     },
     { strict: false },
 );

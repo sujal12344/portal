@@ -16,6 +16,7 @@ import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { duckDetailsQueryKey } from '$/hooks/duck';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 
 interface UseDuckIncreaseCapacity extends UseRangeWithInputReturnType {
     calculateIncreaseEggsCapacity: (oldEggs: integer, newEggs: integer) => Promise<integer>;
@@ -40,6 +41,7 @@ const useDuckIncreaseCapacity = ({
 
     const [capacity, setCapacity] = useState(currentCapacity + 1);
     const [paymentAmount, setPaymentAmount] = useState<integer>(0 as integer);
+    const discountedPaymentAmount = useDiscountedPrice(paymentAmount).discountedPrice;
     const [loading, setLoading] = useState(false);
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const location = useLocation();
@@ -53,7 +55,7 @@ const useDuckIncreaseCapacity = ({
             setLoading(false);
 
             if (!Number.isInteger(newEggs)) {
-                return paymentAmount;
+                return discountedPaymentAmount;
             }
 
             if (newEggs <= 0) {
@@ -112,7 +114,7 @@ const useDuckIncreaseCapacity = ({
                 authType,
                 duckId,
                 capacity - currentCapacity,
-                paymentAmount,
+                discountedPaymentAmount,
                 extraFee,
             );
             await waitForTransaction();
@@ -125,7 +127,14 @@ const useDuckIncreaseCapacity = ({
         }
     });
 
-    return { calculateIncreaseEggsCapacity, ...rangeInput, capacity, submit, paymentAmount, loading };
+    return {
+        calculateIncreaseEggsCapacity,
+        ...rangeInput,
+        capacity,
+        submit,
+        paymentAmount: discountedPaymentAmount,
+        loading,
+    };
 };
 
 export default useDuckIncreaseCapacity;
