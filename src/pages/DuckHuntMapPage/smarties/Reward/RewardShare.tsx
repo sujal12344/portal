@@ -26,6 +26,7 @@ const RewardShare: FC = () => {
     }
 
     const shareUrl = `${APP_URL}/reward/${reward?.id}`;
+    const hashTags = ['wavesducks', 'gameFI', '$EGG', 'nft'];
 
     return (
         <>
@@ -33,13 +34,13 @@ const RewardShare: FC = () => {
                 Share it with your friends !
             </HuntText>
             <div className={classes.shareItems}>
-                <FacebookShareButton url={shareUrl}>
+                <FacebookShareButton url={shareUrl} hashtag="wavesducks">
                     <FacebookIcon round />
                 </FacebookShareButton>
                 <TelegramShareButton url={shareUrl}>
                     <TelegramIcon round />
                 </TelegramShareButton>
-                <TwitterShareButton url={shareUrl}>
+                <TwitterShareButton url={shareUrl} hashtags={hashTags} related={['wavesducks']}>
                     <TwitterIcon round />
                 </TwitterShareButton>
             </div>

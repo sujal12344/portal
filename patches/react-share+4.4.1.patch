@@ -1,0 +1,13 @@
+diff --git a/node_modules/react-share/lib/TwitterShareButton.js b/node_modules/react-share/lib/TwitterShareButton.js
+index 546e9b7..0e39a54 100644
+--- a/node_modules/react-share/lib/TwitterShareButton.js
++++ b/node_modules/react-share/lib/TwitterShareButton.js
+@@ -11,7 +11,7 @@ function twitterLink(url, _a) {
+     (0, assert_1.default)(url, 'twitter.url');
+     (0, assert_1.default)(Array.isArray(hashtags), 'twitter.hashtags is not an array');
+     (0, assert_1.default)(Array.isArray(related), 'twitter.related is not an array');
+-    return ('https://twitter.com/share' +
++    return ('https://twitter.com/intent/tweet' +
+         (0, objectToGetParams_1.default)({
+             url: url,
+             text: title,
