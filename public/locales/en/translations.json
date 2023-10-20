@@ -54,7 +54,8 @@
             "buy_20": "Buy item/turtle/duck worth 20 $WAVES and receive {{reward}} $SPICE",
             "buy_50": "Buy item/turtle/duck worth 50 $WAVES and receive {{reward}} $SPICE",
             "VEGG500000": "Earn 0.005 $vEGG in duck wars and get {{reward}} $SPICE tokens",
-            "VEGG10000000":"Earn 0.1 $vEGG in duck wars and get {{reward}} $SPICE tokens"
+            "VEGG10000000":"Earn 0.1 $vEGG in duck wars and get {{reward}} $SPICE tokens",
+            "recharge": "Recharge a duck in hunt and get {{reward}} $SPICE tokens"
         },
         "weekly_tasks":{
             "rebirth_1": "Make a rebirth of a duck 7 days in a row and get {{reward}} $SPICE tokens",
@@ -69,7 +70,8 @@
             "buy_20": "Buy item/turtle/duck worth 20 $WAVES 7 days in a row and receive {{reward}} $SPICE",
             "buy_50": "Buy item/turtle/duck worth 50 $WAVES in 7 days in a row and receive {{reward}} $SPICE",
             "VEGG500000": "Earn 0.005 $vEGG in duck wars 7 days in a row and receive {{reward}} $SPICE",
-            "VEGG10000000": "Earn 0.1 $vEGG in duck wars 7 days in a row and receive {{reward}} $SPICE"        
+            "VEGG10000000": "Earn 0.1 $vEGG in duck wars 7 days in a row and receive {{reward}} $SPICE",
+            "recharge": "Recharge a duck in hunt 7 days in a row and receive {{reward}} $SPICE"        
         }    
     },
     "balance": {

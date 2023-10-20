@@ -92,5 +92,12 @@ const configWeeklyTasks = [
         textSize: 'medium' as TextSize,
         reward: 0,
     },
+    {
+        name: 'RECHARGE_1',
+        total: 7,
+        translationKey: 'tasks.weekly_tasks.recharge',
+        textSize: 'medium' as TextSize,
+        reward: 0,
+    },
 ];
 export default configWeeklyTasks;

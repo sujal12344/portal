@@ -92,5 +92,12 @@ const configDailyTasks = [
         textSize: 'medium' as TextSize,
         reward: 0,
     },
+    {
+        name: 'RECHARGE_1',
+        total: 1,
+        translationKey: 'tasks.daily_tasks.recharge',
+        textSize: 'medium' as TextSize,
+        reward: 0,
+    },
 ];
 export default configDailyTasks;
