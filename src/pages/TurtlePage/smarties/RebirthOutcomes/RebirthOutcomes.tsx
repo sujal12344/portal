@@ -35,6 +35,7 @@ const feedLimit100Img = artefactService.getItemImage('ART-FEED100');
 const imgGenesis = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS');
 const fireTailImg = staticsService.get('REBIRTH_OUTCOMES', 'ART_FIRE_TAIL');
 const fireShieldImg = staticsService.get('REBIRTH_OUTCOMES', 'ART_FIRE_SHIELD');
+const imgGeneArtefact = staticsService.get('REBIRTH_OUTCOMES', 'GENE_ARTEFACT');
 const beachSImg = staticsService.get('REBIRTH_OUTCOMES', 'BEACH_S');
 const beachDImg = staticsService.get('REBIRTH_OUTCOMES', 'BEACH_D');
 const beachRImg = staticsService.get('REBIRTH_OUTCOMES', 'BEACH_R');
@@ -62,6 +63,13 @@ const RebirthOutcomes = (): JSX.Element => {
                     title={t('turtlepage.rebirth_tab.chances.art_fire_tail')}
                     img={fireTailImg}
                     chance="4%"
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('turtlepage.rebirth_tab.chances.gene_artefact')}
+                    img={imgGeneArtefact}
+                    chance="2%"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
@@ -102,7 +110,7 @@ const RebirthOutcomes = (): JSX.Element => {
                 <RebirthOutcome
                     title={t('turtlepage.rebirth_tab.chances.perch')}
                     img={perchImg}
-                    chance="6% each (Total: 24%)"
+                    chance="5.5% each (Total: 22%)"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>

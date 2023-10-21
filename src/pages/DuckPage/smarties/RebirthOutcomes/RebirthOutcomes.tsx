@@ -73,7 +73,7 @@ const RebirthOutcomes = (): JSX.Element => {
                 <RebirthOutcome
                     title={t('duckpage.rebirth_tab.chances.gene_artefact')}
                     img={imgGeneArtefact}
-                    chance={rarityBasedChance}
+                    chance="1%"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
@@ -130,7 +130,7 @@ const RebirthOutcomes = (): JSX.Element => {
                 <RebirthOutcome
                     title={t('duckpage.rebirth_tab.chances.art_snake')}
                     img={snakeArtefactImg}
-                    chance="3%"
+                    chance="2%"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
@@ -156,19 +156,19 @@ const RebirthOutcomes = (): JSX.Element => {
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper row>
                 <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.duckling', { level: 2 })}
+                    title={t('duckpage.rebirth_tab.chances.duckling', { level: 10 })}
                     img="ducks/ducklings/duckling-1.svg"
                     chance="17%"
                     newChance={NEW_OUTCOMES.DUCKLING_2}
                 />
                 <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.duckling', { level: 10 })}
+                    title={t('duckpage.rebirth_tab.chances.duckling', { level: 20 })}
                     img="ducks/ducklings/duckling-2.svg"
                     chance="7%"
                     newChance={NEW_OUTCOMES.DUCKLING_10}
                 />
                 <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.duckling', { level: 20 })}
+                    title={t('duckpage.rebirth_tab.chances.duckling', { level: 40 })}
                     img="ducks/ducklings/duckling-3.svg"
                     chance="2%"
                     newChance={NEW_OUTCOMES.DUCKLING_20}
