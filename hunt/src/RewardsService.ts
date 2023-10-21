@@ -145,7 +145,7 @@ export class RewardsService {
         );
     }
 
-    protected async getFireItemReward(seed: string, address): Promise<{ type: RewardTypesEnum; name: string } | null> {
+    protected async getDailyItemReward(seed: string, address): Promise<{ type: RewardTypesEnum; name: string } | null> {
         const blockHeader = await blockchainService.getEntropyBlockHeader();
         const random = randomFromSeed({
             seed: getRandomInteger(seed, blockHeader, 4),
@@ -153,36 +153,45 @@ export class RewardsService {
             max: 100,
         });
 
-        log('[FIRE ITEM REWARD][RANDOM]', address, random);
+        log('[DAILY ITEM REWARD][RANDOM]', address, random);
 
-        const reward = {
-            name: 'ART-FIRE_HELMET',
-            type: RewardTypesEnum.ITEM,
-        };
+        const rewards = [
+            {
+                name: 'ART-FIRE_HELMET',
+                type: RewardTypesEnum.ITEM,
+            },
+            {
+                name: 'ART-FREEGENE',
+                type: RewardTypesEnum.ITEM,
+            },
+        ];
 
-        const wasOpenedToday = await goldenEggRepository.wasOpenedToday(reward.name);
-        log('[FIRE ITEM REWARD][WAS OPENED TODAY]', address, wasOpenedToday);
+        const promises = rewards.map((reward) => goldenEggRepository.wasOpenedToday(reward.name));
+        const notOpenedRewardIndex = (await Promise.all(promises)).findIndex((opened) => !opened);
 
-        if (wasOpenedToday) {
+        if (notOpenedRewardIndex === -1) {
+            log('[DAILY REWARD][WAS OPENED TODAY]', address);
             return null;
         }
+
+        const reward = rewards[notOpenedRewardIndex];
 
         const chance = this.getTimeDependantChance({
             since: dayjs().startOf('day').valueOf(),
             until: dayjs().endOf('day').valueOf(),
         });
 
-        log('[FIRE ITEM REWARD][CHANCE]', address, chance);
+        log(`[${reward.name} REWARD][CHANCE]`, address, chance);
 
         if (random < chance) {
             try {
-                await this.createFireHelmetNFT(reward.name, address);
+                await this.createDailyRewardNFT(reward.name, address);
             } catch (error) {
-                log('[ERROR][FIRE ITEM REWARD]', address, error);
+                log(`[ERROR][${reward.name} REWARD]`, address, error);
 
                 sentryLoggerService.captureException(error, {
                     extra: {
-                        message: 'Cannot create ART-FIRE_HELMET',
+                        message: `Cannot create ${reward.name}`,
                         address,
                     },
                 });
@@ -194,7 +203,7 @@ export class RewardsService {
         return null;
     }
 
-    protected async createFireHelmetNFT(type: string, receiver: string) {
+    protected async createDailyRewardNFT(type: string, receiver: string) {
         const invoke = wt.invokeScript(
             {
                 dApp: LOOT_BOXES_DAPP_ADDRESS,
@@ -460,10 +469,10 @@ export class RewardsService {
             );
         }
 
-        const fireItemReward = await this.getFireItemReward(seed, openEggRequest.address);
+        const dailyItemReward = await this.getDailyItemReward(seed, openEggRequest.address);
 
-        if (fireItemReward != null) {
-            const { type, name } = fireItemReward;
+        if (dailyItemReward != null) {
+            const { type, name } = dailyItemReward;
 
             return {
                 type,
