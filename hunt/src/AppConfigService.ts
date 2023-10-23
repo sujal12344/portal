@@ -183,7 +183,7 @@ class AppConfigService {
     }
 
     getSpiceRewardMultiplier(): number {
-        return this.get(APP_CONFIGS.SPICE_MULTIPLIER, 6);
+        return this.get(APP_CONFIGS.SPICE_MULTIPLIER, 3);
     }
 }
 
