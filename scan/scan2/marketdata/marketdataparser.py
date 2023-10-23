@@ -215,10 +215,10 @@ class MarketDataParser:
 		return fair_price, li
 
 	@cache.memoize(timeout=600)
-	def calculate_fair_price_items(self, item="ART-*?"):
+	def calculate_fair_price_items(self, item):
 		limit = 20
 		find = {
-			"duckName": {'$regex': item}
+			"duckName":  item
 
 		}
 		li = self.get_market_from_database(find, None, limit + 5)
