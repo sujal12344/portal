@@ -342,7 +342,7 @@ export class ProviderKeeperMobile implements Provider {
             request: { method, params },
         });
         if (this.appLinkMode) {
-            const url = `${WALLET_APK_LINK}?topic=${this.session!.topic}&callback=${encodeURIComponent(
+            const url = `${WALLET_APK_LINK}/wakeup?topic=${this.session!.topic}&callback=${encodeURIComponent(
                 window.location.href,
             )}`;
 
