@@ -4,9 +4,11 @@ import PaySubmittedRewardsWorker from './paySubmittedRewards/PaySubmittedRewards
 import { CheatDetectionWorkerMaintainQueue, GetCheatsWorkerQueue } from './cheatDetection/CheatDetectionWorkerQueue';
 import { AggregateDuckProductivityQueue } from './duckProductivity/AggregateDuckGenotypesWorkerQueue';
 import { mongoService } from '../database';
+import appConfig from '../AppConfigService';
 
 (async () => {
     await mongoService.connectMongoose();
+    await appConfig.init();
     await CheatDetectionWorker();
     await PaySubmittedRewardsWorker();
 
