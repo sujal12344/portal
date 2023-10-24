@@ -77,7 +77,7 @@ const FreeMantle: FC<IProps> = ({ artefact, onMantleUpgraded, onClick, num }) =>
             <Title as="h3" size="h2" className={st.titleContainer}>
                 {t('mantle.mantle')}
                 {getLevel()}
-                <p className={st.number}>{num}x</p>
+                {num !== undefined && num > 1 && <p className={st.number}>{num}x</p>}
             </Title>
 
             <p className={st.text}>{t('mantle.text')}</p>

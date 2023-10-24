@@ -28,7 +28,7 @@ const EmptyPerch: FC<IProps> = ({ hideFooter, color, onClick, num }) => {
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
                 {t('perch.perch')}
-                <p className={st.number}>{num}x</p>
+                {num !== undefined && num > 1 && <p className={st.number}>{num}x</p>}
             </Title>
 
             <p className={st.text}>{t('perch.put_duck')}</p>

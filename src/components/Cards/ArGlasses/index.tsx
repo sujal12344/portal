@@ -27,7 +27,7 @@ const ArGlasses: FC<IProps> = ({ hideFooter, onClick, num }) => {
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
                 {t('ar_glasses.ar_glasses')}
-                <p className={st.number}>{num}x</p>
+                {num !== undefined && num > 1 && <p className={st.number}>{num}x</p>}
             </Title>
 
             <p className={st.text}>{t('ar_glasses.put_duck')}</p>

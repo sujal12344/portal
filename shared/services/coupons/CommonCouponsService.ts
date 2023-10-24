@@ -8,7 +8,7 @@ const COUPONS_DAPP_ADDRESS = getAddress('COUPONS_DAPP');
 
 abstract class CommonCouponsService extends AbstractDataFetcher {
     protected DAPP_ADDRESS = COUPONS_DAPP_ADDRESS;
-
+    startTimerTasks = 1695427200000;
     fetchAvailableCoupons = async (userAddress: addressId): Promise<integer> => {
         const available = await this.fetchDataByKey<Available>(`${userAddress}_active`);
 
@@ -105,7 +105,7 @@ abstract class CommonCouponsService extends AbstractDataFetcher {
         return daysPassed;
     };
     getDailyTasks = async (userAddress: addressId) => {
-        const daysPassed = this.getTimeForTasks();
+        const daysPassed = this.helperService.getDaysPassed(this.startTimerTasks);
         const data = await this.helperService.fetchData<Array<ContractIntegerData<`.*_*_actions`>>>(
             urlString(`addresses/data/${this.DAPP_ADDRESS}`, { matches: `.*_${userAddress}_${daysPassed}_actions` }),
         );

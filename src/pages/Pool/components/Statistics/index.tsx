@@ -21,8 +21,18 @@ const Statistics: FC = () => {
     const { t } = useTranslation();
     const { isAuth } = useAuth();
 
-    const { liquidity, balances, userShare, refetch, availableToClaim, alreadyClaimed, userIndexStacked } =
-        useAMMStats();
+    const {
+        liquidity,
+        balances,
+        userShare,
+        refetch,
+        availableToClaim,
+        alreadyClaimed,
+        userIndexStacked,
+        dailyRevenue,
+        dailyVolume,
+        monthlyVolume,
+    } = useAMMStats();
     const { deposit } = useDeposit();
     const { withdraw } = useWithdraw();
     const { claim } = useClaim();
@@ -49,12 +59,15 @@ const Statistics: FC = () => {
         <div className={st.container}>
             <div className={st.totals}>
                 <TotalItem title={t('pool.total_item.liquidity')} value={`$ ${liquidity.toFixed(2)}`} />
-                <TotalItem title={t('pool.total_item.volume')} value="-" />
-                <TotalItem title={t('pool.total_item.fees')} value="-" />
-                <TotalItem title={t('pool.total_item.APY')} value="-" />
+                <TotalItem title={t('pool.total_item.volume')} value={`$ ${dailyVolume.toFixed(2)}`} />
+                <TotalItem title={t('pool.total_item.fees')} value={`$ ${dailyRevenue.toFixed(2)}`} />
+                <TotalItem
+                    title={t('pool.total_item.APY')}
+                    value={`${((dailyRevenue / liquidity) * 365 * 100).toFixed(2)}%`}
+                />
             </div>
             <div className={st.main}>
-                <Chart />
+                <Chart volumeData={monthlyVolume} />
                 <MyPoolBalance
                     balances={balances}
                     share={userShare}

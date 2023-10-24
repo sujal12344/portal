@@ -281,27 +281,6 @@ abstract class CommonHelperService {
         return int(blockchainHeight.height);
     }, 20_000);
 
-    getDailyTasks = async (address: addressId) => {
-        const timestampMs: number = new Date().getTime();
-        const startTimer = 1695427200000;
-        let diff = timestampMs - startTimer;
-        let daysPassed = Math.floor(diff / (86400 * 1000));
-        const { data: tasks } = await this.http.get(
-            `${this.NODE_URL}/addresses/data/${COUPONS_DAPP_ADDRESS}?matches=.%2A${address}_${daysPassed}_actions`,
-            headersJson,
-        );
-
-        return tasks;
-    };
-
-    getWeeklyTasks = async (address: addressId) => {
-        const { data: tasks } = await this.http.get(
-            `${this.NODE_URL}/addresses/data/${COUPONS_DAPP_ADDRESS}?matches=.%2A_${address}_actions_amount_in_row`,
-            headersJson,
-        );
-        return tasks;
-    };
-
     getUserExperience = async (address: addressId) => {
         const { data: experience } = await this.http.get(
             `${this.NODE_URL}/addresses/data/${COUPONS_DAPP_ADDRESS}?matches=.%2A${address}_experience`,
@@ -313,6 +292,17 @@ abstract class CommonHelperService {
         }
 
         return experience[0].value;
+    };
+
+    getDaysPassed = (startTimer: number) => {
+        const timestampMs: number = new Date().getTime();
+        let diff = timestampMs - startTimer;
+        let daysPassed = Math.floor(diff / (86400 * 1000));
+        return daysPassed;
+    };
+    getConvertedDay = (startTimer: number, daysPassed: number) => {
+        const utcTime = startTimer + daysPassed * 86400 * 1000;
+        return utcTime;
     };
 }
 

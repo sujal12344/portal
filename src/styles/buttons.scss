@@ -51,4 +51,7 @@
     background: transparent !important;
     border: transparent !important;
     border-color: transparent !important;
+    &:focus {
+        box-shadow: none !important;
+    }
 }

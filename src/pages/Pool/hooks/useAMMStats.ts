@@ -17,6 +17,9 @@ export const useAMMStats = (): {
     userIndexStacked: number;
     availableToClaim: number;
     alreadyClaimed: number;
+    dailyRevenue: number;
+    dailyVolume: number;
+    monthlyVolume: Array<[number, number]>;
     refetch: () => void;
 } => {
     const { userAddress, isAuth } = useAuth();
@@ -30,6 +33,9 @@ export const useAMMStats = (): {
 
     const [poolState, setPoolState] = useState<Map<string, any>>(new Map());
     const [blockchainBalances, setBlockchainBalances] = useState<Map<string, any>>(new Map());
+    const [dailyRevenue, setDailyRevenue] = useState<number>(0);
+    const [dailyVolume, setDailyVolume] = useState<number>(0);
+    const [monthlyVolume, setMonthlyVolume] = useState<Array<[number, number]>>([[0, 0]]);
 
     const downloadBlockchainBalances = useEffectiveCallback(async () => {
         const data = await AMMPoolService.getBlockchainBalances();
@@ -113,8 +119,28 @@ export const useAMMStats = (): {
         return Math.floor(reward * 100) / 100;
     });
 
+    const getRevenueTokensValue = useEffectiveCallback(async () => {
+        const poolRevenue = await AMMPoolService.getPoolDailyRevenue();
+        setDailyRevenue(poolRevenue);
+    });
+
+    const getVolumeTokensValue = useEffectiveCallback(async () => {
+        const poolDailyVolume = await AMMPoolService.getPoolDailyVolume();
+        setDailyVolume(poolDailyVolume);
+    });
+
+    const getMonthlyVolumeData = useEffectiveCallback(async () => {
+        const poolMonthlyVolume = await AMMPoolService.getPoolMonthlyVolume();
+        setMonthlyVolume(poolMonthlyVolume);
+    });
     const fetchData = useEffectiveCallback(async () => {
-        await Promise.all([downloadPoolState(), downloadBlockchainBalances()]);
+        await Promise.all([
+            downloadPoolState(),
+            downloadBlockchainBalances(),
+            getRevenueTokensValue(),
+            getVolumeTokensValue(),
+            getMonthlyVolumeData(),
+        ]);
     });
 
     useQuery(AMMStatsQueryKey(), () => fetchData(), { staleTime: 5000, refetchInterval: 10000 });
@@ -124,5 +150,16 @@ export const useAMMStats = (): {
         setAvailableToClaim(availableToClaim);
     }, [calculateTotalRewardValue, balances, blockchainBalances]);
 
-    return { liquidity, balances, userShare, refetch: fetchData, availableToClaim, alreadyClaimed, userIndexStacked };
+    return {
+        liquidity,
+        balances,
+        userShare,
+        refetch: fetchData,
+        availableToClaim,
+        alreadyClaimed,
+        userIndexStacked,
+        dailyRevenue,
+        dailyVolume,
+        monthlyVolume,
+    };
 };
