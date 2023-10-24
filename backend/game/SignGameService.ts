@@ -10,6 +10,7 @@ import { sha256 } from '@waves/ts-lib-crypto';
 export default class SignGameService {
     public static checkTransactionIsValid(gameplay: Gameplay, transaction: GameplayTransactionType): boolean {
         if (!transaction.publicKeys || !transaction.publicKeys.length) return false;
+        console.log(gameplay.players);
         return Array.from(gameplay.players.values()).every(({ id }) => {
             const encodedAddress = new TextEncoder().encode(
                 id + transaction.data.find((data) => data.key === 'gameId').value,

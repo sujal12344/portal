@@ -153,7 +153,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
             const playerFarm = dbPlayer.state[this.gameDocument._id].selectedFarm;
             this.state.players[client.sessionId] = new GameplayPlayerSchema(address, playerFarm, playerDuck);
             await PlayersOnline.incr();
-
+            console.log(client);
             if (this.state.players.size === 2 && !this.isMatchingProcessStarted) {
                 this.isMatchingProcessStarted = true;
                 if (this.isTestRoom) {
@@ -260,7 +260,8 @@ export default class FightRoom extends Room<FightGameplaySchema> {
     async onLeaveActiveGame(playerAddress: string): Promise<void> {
         const message = 'Your opponent left the game, please try finding a new game.';
         this.hasOpponentBeenSuspended = true;
-        await setCacheData(`SUSPENDED_${playerAddress}`, Date.now(), 15 * 60_000);
+        await setCacheData(`SUSPENDED_${playerAddress}`, Date.now(), 30 * 60_000);
+        console.log(`SUSPENDED ${playerAddress} for ${30 * 60_000} ms`);
         this.broadcastPatch();
         this.broadcast(GameplayEvents.LEFT_GAME_IN_PROGRESS, message);
     }
