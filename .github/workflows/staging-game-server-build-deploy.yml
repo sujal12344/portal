@@ -1,0 +1,154 @@
+name: Staging Game Server Build and Deploy
+
+on: [workflow_dispatch]
+
+env:
+  GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+
+jobs:
+  check-changes:
+    name: Check changes
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Fetch tags
+        shell: bash
+        run: |
+          git fetch --all --force --prune-tags --unshallow --tags;
+          git reset --hard origin/${{ github.ref_name }};
+
+      - name: Check if gameserver files have changes
+        id: gameserver
+        shell: bash
+        run: |
+          if git show-ref --tags "refs/tags/gameserver/staging/current" >/dev/null 2>&1
+            then
+                if git diff --shortstat gameserver/staging/current -- shared/ src/ backend/ public/ | grep ""; then
+                        echo "::set-output name=has-changes::true";
+                      else
+                        echo "::set-output name=has-changes::false";
+                      fi;
+            else
+                echo "Tag not found"
+                echo "::set-output name=has-changes::true";
+            fi
+    outputs:
+      gameserver-has-changes: ${{ steps.gameserver.outputs.has-changes }}
+
+  build-game-server:
+    name: Build staging image for game-server
+    needs: [check-changes]
+    if: needs.check-changes.outputs.gameserver-has-changes == 'true'
+    runs-on: self-hosted
+    permissions:
+      packages: write
+      contents: read
+    steps:
+      -
+        name: Checkout
+        uses: actions/checkout@v3
+      -
+        name: Set up QEMU
+        uses: docker/setup-qemu-action@v2
+      -
+        name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+      -
+        name: Login to GitHub Container Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GH_TOKEN }}
+      -
+        name: Build and push
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/waves-ducks-core/staging-gameserver:latest
+          file: ./Dockerfile-game
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: gameserver/staging/v${{ github.run_number }}
+          tag_prefix:
+      - name: Bump version and push currnet tag
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: gameserver/staging/current
+          tag_prefix:
+  deploy:
+      name: Deploy on staging
+      needs: [check-changes, build-game-server]
+      if: |
+        ${{ success() }} && (
+          needs.check-changes.outputs.gameserver-has-changes == 'true'
+        )
+      runs-on: ubuntu-latest
+      steps:
+        - name: Deploy
+          uses: appleboy/ssh-action@master
+          with:
+            host: ${{ secrets.STAGING_HOST }}
+            username: ${{ secrets.STAGING_USERNAME }}
+            key: ${{ secrets.STAGING_SSH_KEY }}
+            passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+            script_stop: true
+            command_timeout: 30m
+            port: 22
+            debug: true
+            script: |
+              REPO="ghcr.io/waves-ducks-core";
+
+              cd /opt/gameserver/
+              
+              echo -e " Saving previous builds ";
+              if docker image inspect $REPO/staging-gameserver:latest --format="exists" 2> /dev/null; then
+                docker tag $REPO/staging-gameserver:latest $REPO/staging-gameserver:previous;
+              fi
+              
+              echo -e " Pulling new image of gameserver ";
+              docker pull $REPO/staging-gameserver:latest;
+              
+              echo -e "\n Shutting down current version ";
+              docker-compose --env-file .env down --remove-orphans;
+              
+              echo -e "\n Trying to start new build ";
+              docker-compose --env-file .env up -d --remove-orphans;
+              sleep 2s;
+              
+              echo -e "\n Checking if there is any restarting containers ";
+              if docker ps | grep 'Restarting'; then
+                echo -e "\n Build failed ";
+                
+                echo -e " Reverting to previous build ";
+                docker tag $REPO/staging-gameserver:previous $REPO/staging-gameserver:latest;
+                docker-compose --env-file .env down;
+                docker-compose --env-file .env up -d --remove-orphans;
+                echo -e " Deleting stale docker images ";
+                docker image prune --filter="dangling=true" --force;
+                
+                exit 1;
+              fi;
+  
+              echo -e " Everything's OK ";
+              echo -e " Pushing current verstions to repository ";
+            
+              docker tag $REPO/staging-gameserver:latest $REPO//staging-gameserver:v${{ github.run_number }};
+  
+              docker push $REPO/staging-gameserver:v${{ github.run_number }};
+
+  
+        - name: Delete gameserver tag
+          uses: dev-drprasad/delete-tag-and-release@v0.2.1
+          if: needs.check-changes.outputs.gameserver-has-changes == 'true'
+          with:
+            tag_name: gameserver/staging/current
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            delete_release: false

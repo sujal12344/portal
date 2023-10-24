@@ -25,7 +25,8 @@ module.exports = {
             env: {
                 PORT: 7000,
                 GAME_SERVER_INSTANCES: 4,
-                GAME_SERVER_HOST: 'game-server.wavesducks.com',
+                IS_META_SERVER: true,
+                GAME_SERVER_HOST: process.env.GAME_SERVER_HOST || 'game-server.wavesducks.com',
                 NODE_ENV: process.env.NODE_ENV || 'production',
                 REDIS_URL: process.env.REDIS_URL || 'redis://127.0.0.1:6379',
                 SELF_HOSTNAME: '127.0.0.1',
