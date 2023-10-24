@@ -140,7 +140,7 @@ jobs:
               echo -e " Everything's OK ";
               echo -e " Pushing current verstions to repository ";
             
-              docker tag $REPO/staging-gameserver:latest $REPO//staging-gameserver:v${{ github.run_number }};
+              docker tag $REPO/staging-gameserver:latest $REPO/staging-gameserver:v${{ github.run_number }};
   
               docker push $REPO/staging-gameserver:v${{ github.run_number }};
 
