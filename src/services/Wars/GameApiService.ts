@@ -6,7 +6,9 @@ import { API_URL } from '$/constants';
 
 export default class GameApiService {
     static API_PREFIX =
-        process.env.NODE_ENV === 'development' ? `${API_URL}/game` : 'https://game-server.wavesducks.com/api';
+        process.env.GAME_SERVER_URL || process.env.NODE_ENV === 'development'
+            ? `${API_URL}/game`
+            : 'https://game-server.wavesducks.com/api';
 
     static fetchAvailableGame(address?: string): Promise<WarsState> {
         const result = address
