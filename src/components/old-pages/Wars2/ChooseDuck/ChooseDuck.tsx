@@ -113,7 +113,7 @@ const ChooseDuck = (): JSX.Element => {
         } else {
             // eslint-disable-next-line no-alert
             alert(
-                `You have been suspended from the game for a limited period of 15 minutes. This occurs when you left a previously active game. Suspension time left: ${calculateSuspensionTime(
+                `You have been suspended from the game for a limited period of 30 minutes. This occurs when you left a previously active game. Suspension time left: ${calculateSuspensionTime(
                     suspendedTime,
                 )} minute(s).`,
             );
