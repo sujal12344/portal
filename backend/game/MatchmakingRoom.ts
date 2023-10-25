@@ -23,9 +23,9 @@ export default class MatchmakingRoom extends Room<MatchmakingRoomSchema> {
     public async onAuth(client: Client, options: any, _request?: http.IncomingMessage): Promise<any> {
         try {
             const address = verifyAuthentication(options.s, options.k, options.t);
-            console.log(address);
-            console.log(_request.headers);
-            console.log(_request.socket.remoteAddress);
+            console.log(
+                `Address: ${address}  Ip: ${_request.headers['cf-connecting-ip']} Country: ${_request.headers['cf-ipcountry']}`,
+            );
 
             if (!isAddress(address)) throw new Error('authentication failed');
 
