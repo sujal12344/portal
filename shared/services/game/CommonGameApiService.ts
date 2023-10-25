@@ -7,9 +7,10 @@ abstract class CommonGameApiService {
     abstract API_URL: string;
 
     get API_PREFIX() {
-        return process.env.GAME_SERVER_URL || isDevEnv()
-            ? `${this.API_URL}/game`
-            : 'https://game-server.wavesducks.com/api';
+        return (
+            process.env.GAME_SERVER_URL ||
+            (isDevEnv() ? `${this.API_URL}/game` : 'https://game-server.wavesducks.com/api')
+        );
     }
 
     fetchAvailableGame = (): Promise<WarsState> =>

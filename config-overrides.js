@@ -120,6 +120,7 @@ module.exports = {
                 'process.env.IMAGES_SERVICE_URI': JSON.stringify(process.env.IMAGES_SERVICE_URI),
                 'process.env.IMAGES_SERVICE_URL': JSON.stringify(process.env.IMAGES_SERVICE_URL),
                 'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV),
+                'process.env.GAME_SERVER_URL': JSON.stringify(process.env.GAME_SERVER_URL),
             }),
         ]);
 
