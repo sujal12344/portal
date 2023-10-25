@@ -300,7 +300,7 @@ server.post('/api/v1/open', playAbilityMiddleware, jsonBodyParser<TOpenEggReques
             }),
         );
     } catch (e: any) {
-        log('[ERROR][OPEN EGG]', e);
+        log('[ERROR][OPEN EGG]', e, body);
         sentryLoggerService.captureException(e, {
             extra: {
                 message: `Cannot open EGG: ${e?.message?.toString()}`,

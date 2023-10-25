@@ -311,6 +311,9 @@ export class RewardsService {
             return accumulator + (goldenEgg.reward?.type === RewardTypesEnum.SPICE ? goldenEgg.reward.amount : 0);
         }, 0);
 
+        log('[CALCULATE_REWARD][Total Capacity]', duck.assetId, totalCapacity);
+        log('[CALCULATE_REWARD][Total Laid Eggs]', duck.assetId, duckLaidEggs);
+
         const seed = duck.owner + duck.assetId;
         const rewardsLeft = desiredFinalRewardsSum - totalPaidRewards / 1e8;
         const openedEggsCount = duckLaidEggs.filter((goldenEggDetails) => goldenEggDetails.opened === true).length;

@@ -16,7 +16,7 @@ import {
 } from '../config/types';
 import { ONE_DAY, UNKNOWN_ADDRESS } from '../constants';
 import { goldenEggModel, mongoService, userLocationModel } from '../database';
-import { isReadonly } from '../utils';
+import { isReadonly, log } from '../utils';
 import dayjs from 'dayjs';
 
 const getEggsFilterQuery = ({ from, to }: IDateParams): FilterQuery<IGoldenEgg> => {
@@ -940,6 +940,8 @@ const goldenEggRepository = {
             return;
         }
         const { eggId, eggLocation, userLocation, deviceId, reward, address, ropeUsed = false } = data;
+
+        log('[SAVE_OPEN_EGG][Total Capacity]', data);
 
         const egg = await goldenEggModel
             .findOneAndUpdate(
