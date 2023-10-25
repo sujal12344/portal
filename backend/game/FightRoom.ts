@@ -153,7 +153,6 @@ export default class FightRoom extends Room<FightGameplaySchema> {
             const playerFarm = dbPlayer.state[this.gameDocument._id].selectedFarm;
             this.state.players[client.sessionId] = new GameplayPlayerSchema(address, playerFarm, playerDuck);
             await PlayersOnline.incr();
-            console.log(client);
             if (this.state.players.size === 2 && !this.isMatchingProcessStarted) {
                 this.isMatchingProcessStarted = true;
                 if (this.isTestRoom) {
