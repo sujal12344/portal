@@ -1,7 +1,7 @@
 import appConfigService from '../AppConfigService';
 import duckCapacityStorage from '../contracts-storages/duck-capacity';
 import wearableContractDataStorage from '../contracts-storages/wearable';
-import { getTimeDiffInHours } from '../utils';
+import { getTimeDiffInHours, log } from '../utils';
 
 type DuckLike = {
     assetId: string;
@@ -77,6 +77,8 @@ class GameParamsServices {
         const capacityFromFireSuit =
             (await wearableContractDataStorage.getDuckAdditionalCapacityFromFireSuit(duck.assetId)) ?? 0;
         additionalCapacity = additionalCapacity + capacityFromFireSuit;
+        log('[CALCULATE_REWARD][desiredSpice]', duck.assetId, desiredSpice);
+        log('[CALCULATE_REWARD][additionalCapacity]', duck.assetId, additionalCapacity);
 
         return desiredSpice + this.getDuckAdditionalSpice(duck, additionalCapacity);
     };

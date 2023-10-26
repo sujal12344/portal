@@ -941,7 +941,7 @@ const goldenEggRepository = {
         }
         const { eggId, eggLocation, userLocation, deviceId, reward, address, ropeUsed = false } = data;
 
-        log('[SAVE_OPEN_EGG][Total Capacity]', data);
+        log('[SAVE_OPEN_EGG]', data.eggId, data.reward?.amount);
 
         const egg = await goldenEggModel
             .findOneAndUpdate(

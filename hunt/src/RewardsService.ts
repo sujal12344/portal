@@ -311,8 +311,9 @@ export class RewardsService {
             return accumulator + (goldenEgg.reward?.type === RewardTypesEnum.SPICE ? goldenEgg.reward.amount : 0);
         }, 0);
 
+        log('[CALCULATE_REWARD][desiredFinalRewardsSum]', duck.assetId, desiredFinalRewardsSum);
         log('[CALCULATE_REWARD][Total Capacity]', duck.assetId, totalCapacity);
-        log('[CALCULATE_REWARD][Total Laid Eggs]', duck.assetId, duckLaidEggs);
+        log('[CALCULATE_REWARD][Total Paid Rewards]', duck.assetId, totalPaidRewards);
 
         const seed = duck.owner + duck.assetId;
         const rewardsLeft = desiredFinalRewardsSum - totalPaidRewards / 1e8;
@@ -324,6 +325,8 @@ export class RewardsService {
             min: minRewardSpreadPercentage,
             max: maxRewardSpreadPercentage,
         });
+
+        log('[CALCULATE_REWARD][rewardSpreadThresholdPercentage]', duck.assetId, rewardSpreadThresholdPercentage);
 
         const easterEggGettingRandom = randomFromSeed({
             seed: getRandomInteger(seed, blockHeader, 3),
