@@ -64,6 +64,7 @@ abstract class CommonDucksService {
     abstract rentalDucksService: CommonRentalDucksService;
 
     abstract APP_URL: string;
+    abstract API_URL: string;
     abstract IMAGES_SERVICE_URL: string;
 
     isDuck = <T extends { name: string }>({ name }: T) => name.indexOf('DUCK-') === 0;
@@ -434,9 +435,10 @@ abstract class CommonDucksService {
         if (getCanBreedStatus) {
             allNfts = await this.breedingService.addCanBreed(allNfts);
         }
-        const fullTokenDetails = await this.productionService.addRarity(
+        let fullTokenDetails = await this.productionService.addRarity(
             allNfts.sort((a, b) => (a.issueTimestamp > b.issueTimestamp ? -1 : 1)),
         );
+
         if (getAchievements) {
             return this.addAchievements(fullTokenDetails);
         }
@@ -730,6 +732,22 @@ abstract class CommonDucksService {
             fullColorName,
             generationNumber: generationNumber ? generationNumber.toString() : '',
         };
+    };
+
+    getDucksHuntParams = async (ducks: IDuckDetails[]): Promise<IDuckDetails[]> => {
+        const baseUrl = await this.API_URL;
+        const url = `/hunt/v1/ducks/stats`;
+        const { data } = await this.helperService.http.post(`${baseUrl}${url}`, {
+            ducks: ducks.map((duck) => ({
+                assetId: duck.assetId,
+                name: duck.name,
+                canBreed: duck.canBreed,
+                issueTimestamp: duck.issueTimestamp,
+                huntPower: duck.rarity,
+                owner: duck.owner,
+            })),
+        });
+        return data;
     };
 }
 

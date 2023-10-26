@@ -87,7 +87,7 @@ const getTags = (params: IGetTags): TGetTags[] => {
                     </strong>
                 </>
             ),
-            id: `power_${assetId}`,
+            id: `capacity_${assetId}`,
             theme: 'genotype',
         },
         {

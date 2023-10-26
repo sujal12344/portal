@@ -31,7 +31,7 @@ import appConfigService from './AppConfigService';
 import statsService from './StatsService';
 import userService from './UserService';
 import adminService from './AdminService';
-import ducksEndpointServices from './endpoint-services/DucksEndpointServices';
+import ducksEndpointServices, { DuckLike } from './endpoint-services/DucksEndpointServices';
 import statsEndpointServices from './endpoint-services/StatsEndpointServices';
 import websocketsHandlers from './endpoint-services/WebsocketsHandlers';
 
@@ -283,6 +283,18 @@ server.get('/api/v1/ducks/:duckId/stats', async (context, res, resolve) => {
         resolve(jsonResponse('200 OK', duck));
     } catch (e) {
         log('[ERROR][GET DUCK STATS]', duckId, e);
+        resolve(errorResponse(e));
+    }
+});
+
+server.post('/api/v1/ducks/stats', jsonBodyParser<{ ducks: DuckLike[] }>(), async (context, res, resolve) => {
+    const { body } = context;
+
+    try {
+        const ducksWithParams = await ducksEndpointServices.injectHuntParams(body.ducks);
+        resolve(jsonResponse('200 OK', ducksWithParams));
+    } catch (e) {
+        log('[ERROR][GET DUCK HUNT PARAMS]', e);
         resolve(errorResponse(e));
     }
 });

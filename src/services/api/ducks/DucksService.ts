@@ -57,6 +57,8 @@ class FrontendDucksService extends CommonDucksService {
 
     APP_URL = APP_URL;
 
+    API_URL = API_URL;
+
     IMAGES_SERVICE_URL = IMAGES_SERVICE_URL;
 
     fetchOneDuckDetails = async (nftId: string): Promise<IDuckDetails & WithHuntParams & WithRentalParams> => {
@@ -88,6 +90,8 @@ class FrontendDucksService extends CommonDucksService {
 
         return data;
     };
+
+    fetchUserPageDucksHuntParams = async (ducks: any): Promise<IDuckDetails[]> => this.getDucksHuntParams(ducks);
 
     fetchDuckHuntFreeDucks = async (address: addressId): Promise<IDuckDetails[]> => {
         if (!isAddress(address)) {

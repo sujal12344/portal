@@ -1,7 +1,7 @@
 import type { Pagination, Sort } from '$shared/types';
 import CommonDucksService from '$shared/services/ducks';
 
-import { APP_URL, IMAGES_SERVICE_URL } from '../constants';
+import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '../constants';
 import helperService from './HelperService';
 import breedingService from './BreedingService';
 import farmingService from './FarmingService';
@@ -53,6 +53,8 @@ class BackendDucksService extends CommonDucksService {
     scanService = scanService;
 
     APP_URL = APP_URL;
+
+    API_URL = API_URL;
 
     IMAGES_SERVICE_URL = IMAGES_SERVICE_URL;
 

@@ -14,7 +14,7 @@ import { isAddress } from '$shared/domain/guards';
 import { isBredDuckling } from '$shared/domain/ducklings';
 
 import useAuth from '$/hooks/useAuth';
-import { not } from '$/utils/functional';
+import { not, indexBy, prop } from '$/utils/functional';
 import { apiService } from '$/services/apiService';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import * as actions from '$/store/actions/actions';
@@ -546,6 +546,53 @@ class Portfolio extends React.Component<IProps, IState> {
         }));
     }
 
+    injectHuntParams = async () => {
+        const { activeTab, orderBy, orderByAsc, currentPage, items } = this.state;
+        if (
+            ![Tabs.AllDucks, Tabs.InWars, Tabs.InGames, Tabs.OnFarming, Tabs.OnSale, Tabs.CanBreed].includes(activeTab)
+        ) {
+            return;
+        }
+
+        const itemsPerPage = getItemsPerPage({ activeTab });
+        const itemsOnPage = getItemsOnPage({
+            currentPage: currentPage[activeTab],
+            items: items[activeTab],
+            itemsPerPage,
+            orderBy,
+            orderByAsc,
+            t: this.props.t,
+        });
+
+        const itemsWithoutHuntParam = itemsOnPage.filter((item) => !item.hunt);
+        if (!itemsWithoutHuntParam.length) {
+            return;
+        }
+
+        try {
+            const ducksWithHuntParams = await ducksService.fetchUserPageDucksHuntParams(itemsWithoutHuntParam);
+
+            const hashMap = indexBy(prop('assetId'), ducksWithHuntParams);
+
+            this.setState(({ items }) => ({
+                items: {
+                    ...items,
+                    [activeTab]: items[activeTab].map((duck) => {
+                        const duckWithHuntParams = hashMap[duck.assetId];
+
+                        return {
+                            ...duck,
+                            hunt: duckWithHuntParams?.hunt,
+                            huntPower: duckWithHuntParams?.huntPower,
+                        };
+                    }),
+                },
+            }));
+        } catch (err) {
+            console.error('Failed to load hunt params', err);
+        }
+    };
+
     async updateDucks(address) {
         const { stats } = this.state;
 
@@ -553,8 +600,10 @@ class Portfolio extends React.Component<IProps, IState> {
             return;
         }
 
-        const readyDucks = await ducksService.fetchUserPageDucks(address);
-        const turtles = await turtlesService.fetchUserPageTurtles(address);
+        const [readyDucks, turtles] = await Promise.all([
+            ducksService.fetchUserPageDucks(address),
+            turtlesService.fetchUserPageTurtles(address),
+        ]);
         const ducksOnFarming = readyDucks.filter((duck) => duck.onFarming);
         const turtlesOnFarming = turtles.filter((turtle) => turtle.onFarming);
         const TurtlesIdle = turtles.filter((turtle) => !turtle.onFarming && !turtle.onSale);
@@ -668,6 +717,7 @@ class Portfolio extends React.Component<IProps, IState> {
             }),
             () => {
                 this.updateFarmCap();
+                this.injectHuntParams();
             },
         );
     }
@@ -702,6 +752,7 @@ class Portfolio extends React.Component<IProps, IState> {
                         `/portfolio/${this.state.address}/${findTabNameByIndex[this.state.activeTab]}`,
                     );
                 }
+                this.injectHuntParams();
             },
         );
     };
@@ -722,7 +773,9 @@ class Portfolio extends React.Component<IProps, IState> {
     clickOnPage = (pageNumber, e) => {
         const { currentPage } = this.state;
         currentPage[this.state.activeTab] = pageNumber;
-        this.setState({ currentPage });
+        this.setState({ currentPage }, () => {
+            this.injectHuntParams();
+        });
         e.preventDefault();
         return false;
     };
@@ -730,7 +783,9 @@ class Portfolio extends React.Component<IProps, IState> {
     clickOnNextPage = (e) => {
         const { currentPage } = this.state;
         currentPage[this.state.activeTab] += currentPage[this.state.activeTab];
-        this.setState({ currentPage });
+        this.setState({ currentPage }, () => {
+            this.injectHuntParams();
+        });
         e.preventDefault();
         return false;
     };
@@ -738,7 +793,9 @@ class Portfolio extends React.Component<IProps, IState> {
     clickOnPrevPage = (e) => {
         const { currentPage } = this.state;
         currentPage[this.state.activeTab] -= currentPage[this.state.activeTab];
-        this.setState({ currentPage });
+        this.setState({ currentPage }, () => {
+            this.injectHuntParams();
+        });
         e.preventDefault();
         return false;
     };
@@ -1118,10 +1175,15 @@ class Portfolio extends React.Component<IProps, IState> {
     };
 
     setOrderBy(type) {
-        this.setState(({ orderBy, orderByAsc }) => ({
-            orderBy: type,
-            orderByAsc: orderBy === type ? !orderByAsc : true,
-        }));
+        this.setState(
+            ({ orderBy, orderByAsc }) => ({
+                orderBy: type,
+                orderByAsc: orderBy === type ? !orderByAsc : true,
+            }),
+            () => {
+                this.injectHuntParams();
+            },
+        );
     }
 
     isPortfolioEmpty(): boolean {

@@ -9,7 +9,7 @@ import appConfigService from '../AppConfigService';
 import apiService from '../ApiService';
 import { mapSequentially } from '../utils';
 
-type DuckLike = {
+export type DuckLike = {
     assetId: string;
     name: string;
     canBreed: boolean;
