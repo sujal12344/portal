@@ -14,6 +14,7 @@
         "build:backend": "cross-env NODE_ENV=production webpack --mode production --config ./webpack.backend.config.js",
         "build:backend:staging": "cross-env NODE_ENV=development webpack --mode development --config ./webpack.backend.config.js",
         "build:game": "cross-env NODE_ENV=production webpack --mode production --config ./webpack.game.config.js",
+        "build:game:staging": "cross-env NODE_ENV=development webpack --mode development --config ./webpack.config.js",
         "prod": "NODE_ENV=production node bundle.js",
         "create-migration": "migrate-mongo create {{args}}"
     },
