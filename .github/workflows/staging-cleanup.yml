@@ -23,4 +23,4 @@ jobs:
           debug: true
           script: |
             echo -e "Deleting stale docker images build ";
-            docker system prune --all;
+            docker system prune --all -f;

@@ -1,0 +1,26 @@
+name: Production Cleanup
+
+on:
+  workflow_run:
+    workflows: ["Build and deploy production"]
+    types:
+      - completed
+
+jobs:
+  clean-up-production-server:
+    name: Clean up production server
+    runs-on: ubuntu-latest
+    steps:
+      - name: Executing remote commands
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.PRODUCTION_HOST }}
+          username: ${{ secrets.PRODUCTION_USERNAME }}
+          key: ${{ secrets.PRODUCTION_SSH_KEY }}
+          passphrase: ${{ secrets.PRODUCTION_SSH_PASSPHRASE }}
+          command_timeout: 30m
+          port: 22
+          debug: true
+          script: |
+            echo -e "Deleting stale docker images build ";
+            docker system prune --all -f;
