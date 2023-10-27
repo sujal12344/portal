@@ -70,7 +70,7 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: ghcr.io/waves-ducks-core/staging-gameserver:latest
-          file: ./Dockerfile-game
+          file: ./Dockerfile-game-staging
       - name: Bump version and push version tag
         uses: mathieudutour/github-tag-action@v6.1
         if: needs.check-changes.outputs.gameserver-has-changes == 'true'

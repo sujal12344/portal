@@ -1,0 +1,13 @@
+FROM node:16-slim
+WORKDIR /app
+COPY ./src /app/src
+COPY ./patches /app/patches
+COPY ./backend /app/backend
+COPY ./shared /app/shared
+WORKDIR /app/backend
+RUN npm install pm2 -g
+RUN npm install bull-repl -g
+ENV PUPPETEER_SKIP_DOWNLOAD true
+RUN npm install -f --production
+RUN yarn build:game:staging
+CMD ["pm2-runtime", "ecosystem.config.js", "--only", "GAME_METASERVER,GAME_STANDALONE,GAME_WORKER"]
