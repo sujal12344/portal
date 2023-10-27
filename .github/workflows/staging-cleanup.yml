@@ -22,5 +22,5 @@ jobs:
           port: 22
           debug: true
           script: |
-            echo -e " Deleting stale docker images build ";
-            docker system prune --all --filter="dangling=true" --force;
+            echo -e "Deleting stale docker images build ";
+            docker system prune --all;
