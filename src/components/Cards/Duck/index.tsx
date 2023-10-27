@@ -113,7 +113,7 @@ const Duck: FC<IProps> = (props) => {
         rarityColor: getRarityColor(rarity),
         withoutGeneration,
         huntCapacityTotal: hunt ? hunt.totalCapacity : -1234,
-        huntCapacityLeft: hunt ? hunt.totalCapacity - hunt.laidEggs : -1234,
+        huntCapacityLeft: hunt ? Math.max(hunt.totalCapacity - hunt.laidEggs, 0) : -1234,
         huntPower: huntPower || -1234,
     };
 

@@ -28,7 +28,7 @@ export const getTagsParams = ({ data, parameters }: { data: IDuckDetails; parame
         rarity,
         rarityColor: getRarityColor(rarity),
         huntCapacityTotal: hunt ? hunt.totalCapacity : 0,
-        huntCapacityLeft: hunt ? hunt.totalCapacity - hunt.laidEggs : 0,
+        huntCapacityLeft: hunt ? Math.max(hunt.totalCapacity - hunt.laidEggs, 0) : 0,
         huntPower,
     };
 };

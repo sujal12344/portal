@@ -11,6 +11,7 @@ import { decodeHuntShot } from '$shared/domain/hunt';
 import ropeService from '../services/RopeService';
 import duckHuntService from '../services/DuckHuntService';
 import { httpClientErrorHandler } from '$shared/domain/exceptions';
+import cacheService from '../services/CacheService';
 
 const removeCommonHeaders = (headers) => {
     const newHeaders = { ...headers };
@@ -43,6 +44,35 @@ huntRouter.get('/v1/shot/:eggId', async (req, res) => {
         data.pipe(res);
     } catch (e) {
         logError(e, '[ERROR][GET_HUNT_SHOT]');
+        httpClientErrorHandler(e, res);
+    }
+});
+
+huntRouter.post('/v1/ducks/stats', async (req, res) => {
+    const url = req.originalUrl.replace('/api/hunt', '/api');
+    const { ducks } = req.body;
+    try {
+        const ducksProps = await cacheService
+            .fetchDucksProps({ assetId: ducks.map((duck) => duck.assetId) })
+            .catch((e) => {
+                logError(e, '[ERROR][GET DUCK PROPS]');
+                return {};
+            });
+        const baseUrl = await duckHuntService.getBaseUrl();
+
+        const { data } = await axios.post(
+            `${baseUrl}${url}`,
+            {
+                ducks: ducks.map((duck) => ({
+                    ...duck,
+                    huntPower: ducksProps[duck.assetId]?.rarity ?? 0,
+                })),
+            },
+            headersJson,
+        );
+        return res.json(data);
+    } catch (e) {
+        logError(e, '[ERROR][POST_HUNT_DUCKS_STATS]');
         httpClientErrorHandler(e, res);
     }
 });
