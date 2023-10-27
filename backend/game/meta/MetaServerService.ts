@@ -33,10 +33,10 @@ export default class MetaServerService {
     private static SERVERS: string[] = servers;
 
     public static get isMetaServer(): boolean {
-        return (
-            !!process.env.IS_META_SERVER ||
-            (process.env.NODE_ENV === 'production' ? !!process.env.GAME_SERVER_HOST : true)
-        );
+        if (process.env.IS_STAGING) {
+            return !!process.env.IS_META_SERVER;
+        }
+        return process.env.NODE_ENV === 'production' ? !!process.env.GAME_SERVER_HOST : true;
     }
 
     public static getServerByUserAddress(): string {
