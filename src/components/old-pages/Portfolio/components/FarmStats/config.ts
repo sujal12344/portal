@@ -31,6 +31,8 @@ interface IGetItems {
         toClaim: string;
         toClaimSpice: string;
         spiceProductionActive: string;
+        globalTurtleFarmingPower: string;
+        shareUserTurtleFarmPower: string;
     };
     activeTab: number;
     availableToClaim: number;
@@ -42,11 +44,19 @@ type TGetItem = {
     value: string;
     tooltipText: string;
     title: string;
-    tooltipValues?: { perMonthProduction: string };
+    tooltipValues?: string | number | Record<string, any>;
 };
 
 const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetItems): TGetItem[] => {
-    const { ducksPrice, eggProductionActive, eggProduction, toClaim, spiceProductionActive } = stats;
+    const {
+        ducksPrice,
+        eggProductionActive,
+        eggProduction,
+        toClaim,
+        spiceProductionActive,
+        globalTurtleFarmingPower,
+        shareUserTurtleFarmPower,
+    } = stats;
     const turtleTabs = [
         Tabs.Turtles,
         Tabs.TurtlesIdle,
@@ -85,6 +95,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
                           ? spiceProductionActive
                           : separateThousands(Number(spiceProductionActive)),
                   tooltipText: 'portfolio.tooltips.spice_farming_power',
+                  tooltipValues: { share: shareUserTurtleFarmPower, globalTurtleFarmPower: globalTurtleFarmingPower },
                   icon: spiceIcon,
                   title: 'portfolio.farming_power',
               }

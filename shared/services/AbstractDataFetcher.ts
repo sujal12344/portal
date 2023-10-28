@@ -90,15 +90,6 @@ abstract class AbstractDataFetcher<AllData extends ContractData = ContractData> 
 
         return data.balance;
     };
-    /*
-    fetchDailyTasks = async (address, options: { avoidCache?: boolean } = {}) => {
-        try {
-            //console.log(address)
-            return this.helperService.getDailyTasks(address);
-        } catch (e) {
-            return [];
-        }
-    };*/
 }
 
 export default AbstractDataFetcher;

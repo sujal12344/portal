@@ -625,9 +625,8 @@ class Portfolio extends React.Component<IProps, IState> {
                 !(duck.world === Worlds.Metarace || duck.world === Worlds.Hunt),
         );
         let eggProductionTotal = 0;
-        let spiceProductionTotal = 0;
+        let spiceProduction = 0;
         let eggProductionActive = 0;
-        let spiceProductionActive = 0;
         let toClaim = 0;
 
         readyDucks.forEach((duck) => {
@@ -639,11 +638,14 @@ class Portfolio extends React.Component<IProps, IState> {
                     ? parseFloat((Math.floor(duck.toClaim) / 100).toFixed(2))
                     : 0;
         });
-        turtles.forEach((turtle) => {
-            const spiceProduction = turtle.farmingParams?.farmingPower ?? 0;
-            spiceProductionTotal += spiceProduction;
-            spiceProductionActive += turtle.onFarming ? spiceProduction : 0;
-        });
+
+        const turtleFarmingPowerDetails = await turtlesService.turtleFarmingService.fetchFarmingGlobals();
+        const globalTurtleFarmPower = turtleFarmingPowerDetails.globalFarmingPower;
+        const userTurtleFarmingPower = await turtlesFarmingService.getAddressFarmPower(address);
+        spiceProduction = userTurtleFarmingPower;
+
+        const percentageUserFarm =
+            globalTurtleFarmPower === 0 ? 0 : ((userTurtleFarmingPower / globalTurtleFarmPower) * 100).toFixed(2);
 
         referralService
             .getReferrerReward(address)
@@ -711,8 +713,10 @@ class Portfolio extends React.Component<IProps, IState> {
                     eggProduction: eggProductionTotal.toFixed(2),
                     eggProductionActive: eggProductionActive.toFixed(2),
                     toClaim: toClaim.toFixed(2),
-                    spiceProduction: spiceProductionTotal.toFixed(2),
-                    spiceProductionActive: spiceProductionActive.toFixed(2),
+                    spiceProduction: spiceProduction.toFixed(2),
+                    spiceProductionActive: userTurtleFarmingPower,
+                    globalTurtleFarmingPower: globalTurtleFarmPower,
+                    shareUserTurtleFarmPower: percentageUserFarm,
                 },
             }),
             () => {

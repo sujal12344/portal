@@ -78,20 +78,27 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
         }
 
         const totalResponse = await this.fetchDataByKeys<FarmingGlobals>([
-            'total_lastCheckInterest',
             'total_lastCheckInterestHeight',
-            'total_farmingPower',
+            'global_lastCheck_interest',
+            'total_staked',
         ]);
-
         const totalValues = {
-            globalFarmingPower: int(0),
-            globalLastCheckInterest: int(0),
             globalLastCheckInterestHeight: int(0),
+            globalLastCheckInterest: int(0),
+            globalFarmingPower: int(0),
         };
 
-        totalResponse.forEach(({ key, value }) => {
-            totalValues[`global${capitalize(getKeyPart(key, 1))}`] = value;
-        });
+        //there are no key of the interestHeight in the turtle farming sc
+        if (totalResponse != undefined) {
+            const totalValues = {
+                globalLastCheckInterestHeight: int(0),
+                globalLastCheckInterest: totalResponse[0].value,
+                globalFarmingPower: totalResponse[1].value,
+            };
+            this.farmingGlobalsCache.data = totalValues;
+            return this.farmingGlobalsCache.data;
+        }
+
         this.farmingGlobalsCache.data = totalValues;
 
         return this.farmingGlobalsCache.data;
@@ -247,6 +254,17 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
             });
         }
         return possiblesTurtlesFarmPower;
+    };
+
+    getAddressFarmPower = async (userAddress: string): Promise<number> => {
+        const { data } = await this.helperService.fetchData(
+            urlString(`addresses/data/${this.DAPP_ADDRESS}`, { matches: `total_staked_${userAddress}` }),
+            false,
+        );
+        if (data != undefined) {
+            return data[0].value;
+        }
+        return 0;
     };
 }
 

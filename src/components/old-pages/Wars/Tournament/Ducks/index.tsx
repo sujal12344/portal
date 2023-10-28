@@ -107,7 +107,7 @@ const Ducks: FC = () => {
                                     <Trans i18nKey="fight.my_ducks_empty" />
                                 </h2>
                                 <Link className="btn btn-lg btn-primary" to={`/portfolio/${auth.address}`}>
-                                    <Trans i18nKey="sidebar.nav.PORTFOLIO" />
+                                    <Trans i18nKey="sidebar.nav.portfolio" />
                                 </Link>
                             </div>
                         ) : (
