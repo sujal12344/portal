@@ -18,11 +18,13 @@ export const AVAILABLE_HOSTS =
 const GAME_SERVER_INSTANCES = process.env.GAME_SERVER_INSTANCES || 1;
 const GAME_SERVER_HOST = process.env.GAME_SERVER_HOST || 'localhost';
 const servers: string[] =
-    process.env.NODE_ENV === 'development' && !process.env.GAME_SERVER_HOST
+    process.env.NODE_ENV === 'development' && !process.env.IS_STAGING
         ? [`${GAME_SERVER_HOST}:8000`]
         : Array.apply(null, Array(parseInt(GAME_SERVER_INSTANCES as any, 10) || 1)).map(
               (_, idx) => `${AVAILABLE_HOSTS[idx].host}`,
           );
+
+console.log('Servers:', servers);
 
 if (process.env.GAME_SERVER_HOST) {
     console.log('Available game servers:');
