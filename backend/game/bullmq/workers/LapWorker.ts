@@ -139,14 +139,15 @@ export default class LapWorker {
         if (!nextLap) {
             basicLog('LAPWORKER: CREATE LAP');
             const newLap = await this.createNewGame();
+            basicLog('LAPWORKER: CREATE GAMEMODEL');
             await GameModel.create(newLap);
-
+            basicLog('LAPWORKER: CREATE FIND ONE');
             nextLap = await GameModel.findOne(
                 { isActive: false, startDate: { $gte: (Date.now() - this.LAP_MAX_GITTER) as any } },
                 {},
                 { sort: { startDate: 1 } },
             ).exec();
-
+            basicLog('LAPWORKER: CREATE FIND ONE DONE');
             if (!nextLap) {
                 throw new Error('No next lap found');
             }
