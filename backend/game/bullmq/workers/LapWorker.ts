@@ -129,7 +129,7 @@ export default class LapWorker {
     }
 
     private async activateLap(): Promise<void> {
-        basicLog('LAPWORKER: START ACTIVATE_LAP');
+        basicLog(`LAPWORKER: START ACTIVATE_LAP ${Date.now()}`);
         let nextLap = await GameModel.findOne(
             { isActive: false, startDate: { $gte: (Date.now() - this.LAP_MAX_GITTER) as any } },
             {},
@@ -137,6 +137,7 @@ export default class LapWorker {
         ).exec();
 
         if (!nextLap) {
+            basicLog('LAPWORKER: CREATE LAP');
             const newLap = await this.createNewGame();
             await GameModel.create(newLap);
 
@@ -176,6 +177,7 @@ export default class LapWorker {
                 ),
             ),
         );
+        basicLog(`LAPWORKER: UPDATE LAP; ${nextLap._id}`);
         await nextLap
             .updateOne({
                 isActive: true,
@@ -183,6 +185,7 @@ export default class LapWorker {
             .exec();
 
         const delay = new Date(nextLap.endDate).getTime() - Date.now();
+        basicLog(`LAPWORKER: ADD EXTRA LAP`);
         await BullQueues.lapQueue.add(
             LapAction.FINISH_LAP,
             { gameId: nextLap._id },
