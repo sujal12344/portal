@@ -138,7 +138,9 @@ export default class LapWorker {
 
         if (!nextLap) {
             basicLog('LAPWORKER: CREATE LAP');
-            await this.createNewGame();
+            const newLap = await this.createNewGame();
+            basicLog('LAPWORKER: CREATE GAMEMODEL');
+            await GameModel.create(newLap);
             basicLog('LAPWORKER: CREATE FIND ONE');
             nextLap = await GameModel.findOne(
                 { isActive: false, startDate: { $gte: (Date.now() - this.LAP_MAX_GITTER) as any } },
@@ -547,7 +549,8 @@ export default class LapWorker {
         const game = this.baseGame;
         game.startDate = startDate.toISOString();
         game.endDate = endDate.toISOString();
-        basicLog('LAPWORKER: CREATE IN DB');
+
+        basicLog('LAPWORKER: CREATE GAMEMODEL INSIDE FUNCTION');
         const gameModel = await GameModel.create(game);
         return gameModel;
     }
