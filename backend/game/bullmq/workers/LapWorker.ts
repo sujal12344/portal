@@ -151,24 +151,28 @@ export default class LapWorker {
                 throw new Error('No next lap found');
             }
         }
-
+        basicLog('LAPWORKER: FARM PLAYERS SELECT');
         const autoSelectFarmPlayers = await PlayerModel.find(
             { autoSelectFarm: { $exists: true, $ne: null } },
             { _id: true, autoSelectFarm: true },
         )
             .lean()
             .exec();
+        basicLog('LAPWORKER: FARM PLAYERS UPDATE');
         await Promise.all(
             autoSelectFarmPlayers.map(({ _id, autoSelectFarm }) =>
                 PlayerModel.updateOne({ _id }, { [`state.${nextLap._id}.selectedFarm`]: autoSelectFarm }),
             ),
         );
+        basicLog('LAPWORKER: DUCKS FIND');
         const updDucks = await DuckModel.find(
             { selectFarmContract: { $ne: null } },
             { _id: true, selectFarmContract: true },
         )
             .lean()
             .exec();
+
+        basicLog('LAPWORKER: DUCKS UPDATE');
         await Promise.all(
             updDucks.map((duck) =>
                 DuckModel.updateOne(
