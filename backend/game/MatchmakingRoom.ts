@@ -23,20 +23,26 @@ export default class MatchmakingRoom extends Room<MatchmakingRoomSchema> {
     public async onAuth(client: Client, options: any, _request?: http.IncomingMessage): Promise<any> {
         try {
             const address = verifyAuthentication(options.s, options.k, options.t);
-            console.log(
-                `Address: ${address}  Ip: ${_request.headers['cf-connecting-ip']} Country: ${_request.headers['cf-ipcountry']}`,
-            );
+            const ip = _request.headers['cf-connecting-ip'];
+            const country = _request.headers['cf-ipcountry'];
+
+            console.log(`Address: ${address}  Ip: ${ip} Country: ${country}`);
+            console.log(_request.headers);
 
             if (!isAddress(address)) throw new Error('authentication failed');
 
-            return { address };
+            return { address, ip, country };
         } catch (e) {
             console.error(e);
             throw e;
         }
     }
 
-    public async onJoin(client: Client, options?: any, auth?: { address: string }): Promise<void> {
+    public async onJoin(
+        client: Client,
+        options?: any,
+        auth?: { address: string; ip: string; country: string },
+    ): Promise<void> {
         try {
             const playerDuck = await DuckModel.GetRentedDuck(auth.address);
 
@@ -63,6 +69,8 @@ export default class MatchmakingRoom extends Room<MatchmakingRoomSchema> {
 
             this._playersQueue.set(client.sessionId, {
                 client,
+                ip: auth.ip,
+                country: auth.country,
                 options,
                 gameId: gameDocument._id,
                 address: auth.address,
@@ -122,6 +130,8 @@ export default class MatchmakingRoom extends Room<MatchmakingRoomSchema> {
 
 interface IPlayerQueueItem {
     client: Client;
+    ip: string;
+    country: string;
     options: any;
     gameId: string;
     address: string;
