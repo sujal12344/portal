@@ -48,6 +48,12 @@ class DuckAchievementParser(AchievementParser):
 			if startValentine < self.full_list[i]['timestamp'] < endValentine:
 				self.nfts[self.full_list[i]["NFT"]]["a"].append("valentine")
 
+			startHWEEN23 = 1698706801000
+			endHWEEN23 = 1698879599000
+			
+			if startHWEEN23 < self.full_list[i]['timestamp'] < endHWEEN23:
+				self.nfts[self.full_list[i]["NFT"]]["a"].append("hween23")
+
 			if "grownUp" in self.full_list[i] and self.full_list[i]["grownUp"] and self.full_list[i][
 				'timestamp'] < tsLastDuckBeforeL:
 				self.nfts[self.full_list[i]["NFT"]]["a"].append("grownup")
