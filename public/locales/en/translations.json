@@ -1478,6 +1478,7 @@
         "genotype1": "Primus inter pares",
         "generation1": "Generation opener",
         "xmasrage": "Born on X-mas",
+        "hween23":"Born on Halloween 2023",
         "grownup": "Raised from duckling",
         "valentine": "Born on Valentine 2022",
         "pioneer_description": "One of the first 50 genesis ducks its type",
@@ -1493,6 +1494,7 @@
         "genotype1_description": "The first duck of its genotype",
         "generation1_description": "The first duck of its whole generation",
         "xmasrage_description": "Born between 24/12 12:00 and 25/12 23:59",
+        "hween23_description":"Born between 31/10 00:00 and 01/11 23:59",
         "grownup_description": "Duck raised from duckling",
         "valentine_description": "Born between 14/02/22 00:01 and 14/02/22 23:59"
     },
