@@ -1,5 +1,9 @@
 import AppConfigModel from '../../../cache-common/models/app-configs';
-import { CURRENT_HEIGHT_KEY, CURRENT_NFTS_HEIGHT_KEY, CURRENT_TXS_HEIGHT_KEY } from '../constants';
+import {
+    CURRENT_HEIGHT_KEY,
+    CURRENT_NFTS_HEIGHT_KEY,
+    CURRENT_TXS_HEIGHT_KEY,
+} from '../../../cache-common/constants/app-config';
 
 const appConfigsRepository = {
     getHeights: async (): Promise<{ [key: string]: number }> => {
