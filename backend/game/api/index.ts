@@ -11,6 +11,7 @@ import authGuard, { optionalAuthGuard } from '../../middlewares/authGuard';
 import OnlineRouter from './OnlineRouter';
 import DucksRouter from './DucksRouter';
 import PlayerRouter from './PlayerRouter';
+import HealthRouter from './HealthRouter';
 import LapsRouter from './LapsRouter';
 
 const ApiRouter = express.Router();
@@ -178,6 +179,7 @@ ApiRouter.use('/farms', authGuard, FarmsRouter);
 ApiRouter.use('/player', authGuard, PlayerRouter);
 ApiRouter.use('/laps', LapsRouter);
 ApiRouter.use('/ducks', DucksRouter);
+ApiRouter.use(HealthRouter);
 
 export default ApiRouter;
 

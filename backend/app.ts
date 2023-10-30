@@ -37,6 +37,7 @@ import transactionsRouter from './api/transactions';
 import duxplorerProxyRouter from './api/duxplorer-proxy';
 import BullBoard from './game/bullmq/monitor/BullBoard';
 import BullQueues from './game/bullmq/BullQueues';
+import healthRouter from './api/health/health';
 
 const startApp = async (): Promise<void> => {
     const app = express();
@@ -80,6 +81,7 @@ const startApp = async (): Promise<void> => {
     app.use('/api/v1/cache', CacheRoutes);
     app.use('/api', paymentRouter);
     app.use('/api', duxplorerProxyRouter);
+    app.use(healthRouter);
 
     if (process.env.NODE_ENV === 'development') {
         const { createServer } = require('http');

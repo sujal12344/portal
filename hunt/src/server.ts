@@ -4,7 +4,7 @@ import * as uws from 'uWebSockets.js';
 import { address as getAddressFromKey } from '@waves/ts-lib-crypto';
 
 import { IAuthorization, ICheat, ISocialNetwork, IUserSettings, TOpenEggRequest } from './config/types';
-import { parseIntParam, log, isDevEnv, isStageEnv } from './utils';
+import { parseIntParam, log, isDevEnv, isStageEnv, checkDBConnection, checkServiceHealth } from './utils';
 import { jsonBodyParser } from './middlewares/parsers';
 import {
     addressGuardMiddleware,
@@ -882,6 +882,17 @@ server.get('/api/v1/egg-reward-preview/:rewardId', async (context, res, resolve)
     } catch (e) {
         log('[ERROR][GET EGG REWARD]', e);
         resolve(errorResponse(e));
+    }
+});
+
+server.get('/health', async (context, res, resolve) => {
+    try {
+        const isDBConnected = checkDBConnection();
+        const healthInfo = await checkServiceHealth({ name: 'Hunt', dependencies: {}, isDBConnected });
+        resolve(jsonResponse('200 OK', healthInfo));
+    } catch (err) {
+        log('[ERROR][HEALTH]', err);
+        resolve(errorResponse(err));
     }
 });
 

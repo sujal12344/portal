@@ -8,4 +8,5 @@ process.on('unhandledRejection', (reason, p) => {
     log('Unhandled Rejection at: Promise', p, 'reason:', reason, 'stack', reason.stack);
 });
 
-connectMongoose().then(startServer);
+connectMongoose();
+startServer();

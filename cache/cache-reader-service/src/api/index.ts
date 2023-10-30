@@ -9,11 +9,13 @@ import ducksRouter from './ducks';
 import turtlesRouter from './turtles';
 import auctionsRouter from './auctions';
 import rentalDucksRouter from './rental-ducks';
+import healthRouter from './health';
 
 const apiRouter = express.Router();
 
 apiRouter.use(collectionFarmsRouter);
 apiRouter.use(addressesRouter);
+apiRouter.use(healthRouter);
 apiRouter.use('/api/v1', collectionFarmsRouter);
 apiRouter.use('/api/v1', transactionsRouter);
 apiRouter.use('/api/v1', addressesRouter);
