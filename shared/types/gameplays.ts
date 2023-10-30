@@ -52,6 +52,7 @@ export interface GameplayPlayerDuck {
 export interface GameplayPlayer {
     id: string; // Address
     hp: number;
+    max_hp: number;
     duck: GameplayPlayerDuck;
     signed: boolean;
     turnsFrozen: number;

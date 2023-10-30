@@ -24,14 +24,15 @@ export default class MatchmakingRoom extends Room<MatchmakingRoomSchema> {
         try {
             const address = verifyAuthentication(options.s, options.k, options.t);
             const ip = _request.headers['cf-connecting-ip'];
+            const ip2 = _request.socket.remoteAddress;
             const country = _request.headers['cf-ipcountry'];
 
-            console.log(`Address: ${address}  Ip: ${ip} Country: ${country}`);
+            console.log(`Address: ${address}  Ip1: ${ip} Ip2: ${ip2} Country: ${country}`);
             console.log(_request.headers);
 
             if (!isAddress(address)) throw new Error('authentication failed');
 
-            return { address, ip, country };
+            return { address, ip: ip || ip2, country };
         } catch (e) {
             console.error(e);
             throw e;

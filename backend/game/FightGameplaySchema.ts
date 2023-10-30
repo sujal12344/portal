@@ -106,6 +106,9 @@ export class GameplayPlayerSchema extends Schema implements GameplayPlayer {
     @type('number')
     hp: number;
 
+    @type('number')
+    max_hp: number;
+
     @type(GameplayPlayerDuckSchema)
     duck: GameplayPlayerDuck;
 
@@ -138,6 +141,19 @@ export class GameplayPlayerSchema extends Schema implements GameplayPlayer {
         if (duck.items.find((item) => item === 'CUPID')) {
             this.hp += 20;
         }
+        if (duck.items.find((item) => item === 'TURTLE')) {
+            this.hp += 5;
+        }
+        if (duck.items.find((item) => item === 'FIRE_HELMET')) {
+            this.hp += 5;
+        }
+        if (duck.items.find((item) => item === 'FIRE_TAIL')) {
+            this.hp += 2;
+        }
+        if (duck.items.find((item) => item === 'FIRE_SHIELD')) {
+            this.bonusShield += 5;
+        }
+        this.max_hp = this.hp;
     }
 }
 

@@ -177,7 +177,8 @@ abstract class CommonDucksService {
         const items = await this.getItems();
 
         const artefactsMap = items.reduce((map, { key }) => {
-            const [duckId, artefact] = split(key, '_');
+            const [duckId, ...rest] = split(key, '_');
+            const artefact = rest.join('_');
             const [, artefactType] = split(artefact, '-');
 
             if (map.has(duckId)) {

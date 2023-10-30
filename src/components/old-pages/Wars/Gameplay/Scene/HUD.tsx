@@ -59,10 +59,22 @@ const HUD: FC<HUDProps> = ({ wars, gameplayState, turnState, updateTurnState, cu
     const players = !opponent ? [] : [player, opponent];
 
     function initiateHealth(player: GameplayPlayer): number {
-        const hasCupid = player?.duck.items.find((item) => item === 'CUPID');
-        const baseHp = hasCupid ? BASE_HP + 20 : BASE_HP;
+        //TODO Create helper function to only need to manage this on 1 place!!
+        let hp = BASE_HP;
+        if (player?.duck.items.find((item) => item === 'CUPID')) {
+            hp += 20;
+        }
+        if (player?.duck.items.find((item) => item === 'TURTLE')) {
+            hp += 5;
+        }
+        if (player?.duck.items.find((item) => item === 'FIRE_HELMET')) {
+            hp += 5;
+        }
+        if (player?.duck.items.find((item) => item === 'FIRE_TAIL')) {
+            hp += 2;
+        }
 
-        return baseHp;
+        return hp;
     }
 
     return (

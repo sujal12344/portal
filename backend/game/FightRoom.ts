@@ -11,7 +11,7 @@ import type {
 } from '$shared/types';
 import { isAddress } from '$shared/domain/guards';
 import { calculateDamage, calculateDefencePointsCount, calculateHeal } from '$shared/domain/gameplay';
-import { BASE_HP, MAX_ROUND, ROUND_DURATION, SIGN_GAME_TIMEOUT } from '$shared/constants';
+import { MAX_ROUND, ROUND_DURATION, SIGN_GAME_TIMEOUT } from '$shared/constants';
 import { GameplayActionType, GameplayEvents, WarsSignError } from '$shared/enums';
 import { shuffle } from '$shared/utils';
 import { getCardsByGene, MOVE_DUMMY } from './cards';
@@ -477,8 +477,8 @@ export default class FightRoom extends Room<FightGameplaySchema> {
                 attacker.model.duck.rarity,
                 Math.min(attacker.model.duck.achievements.a.length, 1),
             );
-            const realHeal = Math.min(BASE_HP - attacker.model.hp, heal);
-            copyAttacker.model.hp = Math.min(BASE_HP, attacker.model.hp + heal);
+            const realHeal = Math.min(attacker.model.max_hp - attacker.model.hp, heal);
+            copyAttacker.model.hp = Math.min(attacker.model.max_hp, attacker.model.hp + heal);
 
             if (realHeal > 0) {
                 copyRound.results.get(attacker.sessionId).Heal = `${realHeal}`;
@@ -493,8 +493,8 @@ export default class FightRoom extends Room<FightGameplaySchema> {
                 attacker.model.duck.rarity,
                 Math.min(attacker.model.duck.achievements.a.length, 1),
             );
-            const realHeal = Math.min(BASE_HP - defender.model.hp, heal);
-            copyDefender.model.hp = Math.min(BASE_HP, defender.model.hp + heal);
+            const realHeal = Math.min(defender.model.max_hp - defender.model.hp, heal);
+            copyDefender.model.hp = Math.min(defender.model.max_hp, defender.model.hp + heal);
 
             if (realHeal > 0) {
                 copyRound.results.get(attacker.sessionId).HealEnemy = `${realHeal}`;
@@ -685,8 +685,8 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         const canPlayer2Move = this.canPlayerMove(player2);
 
         if (canPlayer1Move && !canPlayer2Deflect) {
-            [player1, player2, round] = this.performAttacks(player1, player2, round);
             [player1, player2, round] = this.performHeals(player1, player2, round);
+            [player1, player2, round] = this.performAttacks(player1, player2, round);
 
             if (!this.isPlayerJackpotDuck(player2)) {
                 player2 = this.performFreeze(player1, player2, round);
@@ -697,8 +697,8 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         }
 
         if (canPlayer2Move && !canPlayer1Deflect) {
-            [player2, player1, round] = this.performAttacks(player2, player1, round);
             [player2, player1, round] = this.performHeals(player2, player1, round);
+            [player2, player1, round] = this.performAttacks(player2, player1, round);
 
             if (!this.isPlayerJackpotDuck(player1)) {
                 player1 = this.performFreeze(player2, player1, round);
