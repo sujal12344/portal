@@ -1,4 +1,4 @@
-import React, { FC, ReactNode, useMemo, useState } from 'react';
+import React, { FC, ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
@@ -9,7 +9,6 @@ import { isBirthdayEvent } from '$shared/domain/events';
 import { useTurtleParams } from '$/hooks/turtle';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import getUrl from '$/utils/getUrl';
-import { toFixed4 } from '$/utils/formatNumber';
 import ROUTES from '$/constants/routes';
 import { getFPColor } from '$/components/old-pages/Portfolio/misc';
 import { ETurtleTabs, TTurtleCardFooter } from '$/types/turtle';
@@ -93,7 +92,7 @@ const Turtle: FC<IProps> = (props) => {
         canBreed,
     };
 
-    const claim = useMemo(() => parseFloat(toFixed4((toClaim ?? 0) / 100)), [toClaim]);
+    const claim = 0;
     const clickHandler = useEffectiveCallback(async () => {
         await onClick?.(params);
         setCacheTs(Date.now());
