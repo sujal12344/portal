@@ -1,4 +1,4 @@
-name: Health Checker Server Build and Deploy
+name: Health Checker Build and Deploy
 
 on: [workflow_dispatch]
 
@@ -37,7 +37,7 @@ jobs:
     outputs:
       health-checker-has-changes: ${{ steps.health-checker.outputs.has-changes }}
 
-  build-health-checker-server:
+  build-health-checker:
     name: Build production image for health-checker
     needs: [check-changes]
     if: needs.check-changes.outputs.health-checker-has-changes == 'true'
