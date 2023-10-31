@@ -262,7 +262,11 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
             false,
         );
         if (data != undefined) {
-            return data[0].value;
+            if (data.length == 0) {
+                return 0;
+            } else {
+                return data[0].value;
+            }
         }
         return 0;
     };
