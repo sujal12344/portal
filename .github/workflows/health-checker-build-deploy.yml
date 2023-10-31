@@ -25,7 +25,7 @@ jobs:
         run: |
           if git show-ref --tags "refs/tags/health-checker/current" >/dev/null 2>&1
             then
-                if git diff --shortstat health-checker/current -- health-checker/ | grep ""; then
+                if git diff --shortstat health-checker/current -- health-check/ | grep ""; then
                         echo "::set-output name=has-changes::true";
                       else
                         echo "::set-output name=has-changes::false";
@@ -70,7 +70,7 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: ghcr.io/waves-ducks-core/health-checker:latest
-          file: ./health-checker/Dockerfile
+          file: ./health-check/Dockerfile
       - name: Bump version and push version tag
         uses: mathieudutour/github-tag-action@v6.1
         if: needs.check-changes.outputs.health-checker-has-changes == 'true'
