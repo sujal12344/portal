@@ -10,3 +10,10 @@ class TurtleAchievementParser(AchievementParser):
 	def parse(self):
 		super().parse()
 		print(self.type, self.prefix, len(self.full_list), __class__.__name__)
+		for i in range(len(self.full_list)):
+
+			startHWEEN23 = 1698706801000
+			endHWEEN23 = 1698879599000
+	
+			if startHWEEN23 < self.full_list[i]['timestamp'] < endHWEEN23:
+				self.nfts[self.full_list[i]["NFT"]]["a"].append("hween23")
