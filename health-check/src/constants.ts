@@ -5,7 +5,7 @@ export const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID ?? '-4016398016';
 export const BLOCKCHAIN_HEIGHT_ENDPOINT =
     process.env.BLOCKCHAIN_HEIGHT_ENDPOINT ?? 'https://cluster.node.turtlenetwork.eu/blocks/height';
 
-export const INTERVAL_MS = +process.env.INTERVAL_MS ?? 60000;
+export const INTERVAL_MS = +process.env.INTERVAL_MS || 60000;
 
 export const DOMAIN = process.env.DOMAIN ?? 'wavesducks.com';
 
