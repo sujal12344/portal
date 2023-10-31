@@ -66,7 +66,7 @@ jobs:
         name: Build and push
         uses: docker/build-push-action@v4
         with:
-          context: ./health-checker
+          context: ./health-check
           platforms: linux/amd64
           push: true
           tags: ghcr.io/waves-ducks-core/health-checker:latest
