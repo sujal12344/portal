@@ -9,6 +9,8 @@ export const INTERVAL_MS = +process.env.INTERVAL_MS || 60000;
 
 export const DOMAIN = process.env.DOMAIN ?? 'wavesducks.com';
 
+export const BLOCK_SENSITIVITY = +process.env.BLOCK_SENSITIVITY || 2;
+
 export const SERVICES = [
     {
         name: EServices.Web,
@@ -21,5 +23,9 @@ export const SERVICES = [
     {
         name: EServices.Cache,
         url: `https://cache.${DOMAIN}/health`,
+    },
+    {
+        name: EServices.Game,
+        url: `https://game-server.${DOMAIN}/health`,
     },
 ];

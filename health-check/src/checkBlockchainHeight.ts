@@ -1,3 +1,4 @@
+import { BLOCK_SENSITIVITY } from './constants';
 import getBlockchainHeight from './getBlockchainHeight';
 import { ServiceHealthResult } from './types';
 
@@ -12,7 +13,7 @@ export async function checkBlockchainHeight(heights: ServiceHealthResult['depend
         throw new Error(`CURRENT_HEIGHT not found`);
     }
 
-    if (heights['CURRENT_HEIGHT'] < height) {
+    if (heights['CURRENT_HEIGHT'] + BLOCK_SENSITIVITY < height) {
         throw new Error(`Current cache service height is backward ${heights['CURRENT_HEIGHT'] - height} blocks`);
     }
 }
