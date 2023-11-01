@@ -41,6 +41,15 @@ class GameParamsServices {
 
         const k = (duck.huntPower * generationNumber * (timeDiff + 1)) / (5000 * timeDiff);
 
+        if (Number.isNaN(additionalCapacity * k)) {
+            log('[ERROR][AMOUNT_IS_NaN][k]', k);
+            log('[ERROR][AMOUNT_IS_NaN][additionalCapacity]', additionalCapacity);
+            log('[ERROR][AMOUNT_IS_NaN][generationNumber]', generationNumber);
+            log('[ERROR][AMOUNT_IS_NaN][duck]', duck);
+            log('[ERROR][AMOUNT_IS_NaN][timeDiff]', timeDiff);
+            return 0;
+        }
+
         return additionalCapacity * k;
     }
 
