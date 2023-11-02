@@ -512,6 +512,7 @@
             "title": "Breeding Vaccine",
             "description": "Allows you to manually select which parent's gene will be selected for a given trait when breeding",
             "apply": "Apply and claim the turtle"
+            
         },
         "empty": {
             "title_no_ducks": "You have no turtles yet.<br />You need at least 2 turtles to breed them",
@@ -560,7 +561,8 @@
         "breeding_vaccine": {
             "title": "Breeding Vaccine",
             "description": "Allows you to manually select which parent's gene will be selected for a given trait when breeding",
-            "apply": "Apply and claim the duck"
+            "apply": "Apply and claim the duck",
+            "close": "Close"
         },
         "empty": {
             "title_no_ducks": "You have no ducks yet.<br />You need at least 2 ducks to breed them",
@@ -2600,7 +2602,9 @@
         "grow_up": "Grow up",
         "grow_up_to": "Grow up to",
         "turn_into_duck": "Turn duckling into a Duck",
-        "turn_into_duck_text": "The duckling will be turned in one of genesis ducks. Process will take about 2 minutes. Fee is 0.005 WAVES.",
+        "turn_into_duck_text": "The duckling will be turned in one of ducks. Process will take about 2 minutes. Fee is 0.005 WAVES.",
+        "turn_into_duck_with_freegene": "Turn duckling into a Duck using free gene",
+        "turn_into_duck_with_fixgene": "Turn duckling into a Duck using fix gene",
         "tags": {
             "genesis": "Genesis",
             "blacklisted": "Blacklisted"

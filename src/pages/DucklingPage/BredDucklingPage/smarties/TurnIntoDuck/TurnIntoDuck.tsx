@@ -75,10 +75,6 @@ const TurnIntoDuck = (): JSX.Element | null => {
         return <Trans i18nKey="duckling_page.turn_into_duck" />;
     }, [cooldownIsLoading, isLoading, timer, timerIsFinished]);
 
-    if (blacklisted) {
-        return null;
-    }
-
     return (
         <div className={classes.wrapper}>
             <Button fluid onClick={turnDucklingIntoDuck} disabled={isLoading || cooldownIsLoading || !timerIsFinished}>

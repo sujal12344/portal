@@ -1842,12 +1842,11 @@ class AuthenticationService {
 
     applyBreedingVaccineArtefact = async (
         authType,
-        {
-            breedingTxId,
-            fixedGenePosition,
-            artefactId,
-            fromParent,
-        }: { artefactId: assetId; breedingTxId: txId; fromParent: number; fixedGenePosition: number },
+        breedingTxId: txId,
+        ducklingId: assetId,
+        artefactId: assetId,
+        fromParent: integer,
+        fixedGenePosition: integer,
         extraFee,
     ) => {
         const txOptions = {
@@ -1875,6 +1874,10 @@ class AuthenticationService {
                     amount: 1,
                 },
                 {
+                    assetId: ducklingId,
+                    amount: 1,
+                },
+                {
                     assetId: WAVES_ASSET_ID,
                     amount: extraFee,
                 },
@@ -1886,7 +1889,9 @@ class AuthenticationService {
 
     applyLostGeneArtefact = async (
         authType,
-        { breedingTxId, artefactId }: { artefactId: assetId; breedingTxId: txId },
+        breedingTxId: txId,
+        artefactId: assetId,
+        ducklingId: assetId,
         extraFee,
     ) => {
         const txOptions = {
@@ -1903,6 +1908,10 @@ class AuthenticationService {
             payment: payment([
                 {
                     assetId: artefactId,
+                    amount: 1,
+                },
+                {
+                    assetId: ducklingId,
                     amount: 1,
                 },
                 {

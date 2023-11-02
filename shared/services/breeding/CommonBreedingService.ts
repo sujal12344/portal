@@ -79,7 +79,6 @@ abstract class CommonBreedingService extends AbstractDataFetcher {
         const duckNftId = await this.fetchDataByKey<ContractStringData>(`${callerAddress}_${breedTxId}_di`, {
             avoidCache: true,
         });
-
         return this.assetsService.fetchAssetDetails(duckNftId?.value ?? '');
     };
 

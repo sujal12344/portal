@@ -1384,7 +1384,6 @@ class Portfolio extends React.Component<IProps, IState> {
         }, []);
 
         const arrayArtifacts = this.reduceListItemsArtifacts(Artefacts);
-
         const {
             auth,
             match: { params },

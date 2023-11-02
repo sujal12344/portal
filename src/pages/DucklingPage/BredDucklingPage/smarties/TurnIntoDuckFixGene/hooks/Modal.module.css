@@ -1,6 +1,5 @@
 .body {
     text-align: center;
-    background-color: #222936;
 }
 
 .content {
@@ -29,7 +28,7 @@
     width: 40px;
     height: 40px;
 
-    background-color: #19202e;
+    background-color: #222936;
     color: #ffffff;
     border-radius: 11px;
 }

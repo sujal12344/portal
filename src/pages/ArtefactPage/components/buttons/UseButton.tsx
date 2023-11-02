@@ -30,7 +30,7 @@ const UseButton = (): JSX.Element | null => {
 
     if (artefactService.isBreeding(item.type)) {
         return (
-            <Link to={ROUTES.BREEDING}>
+            <Link to={ROUTES.DUCKLINGS}>
                 <ActionButton color="secondary">
                     <Trans i18nKey="artefact.go_to_breeding" />
                 </ActionButton>

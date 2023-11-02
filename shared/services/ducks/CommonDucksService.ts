@@ -501,7 +501,6 @@ abstract class CommonDucksService {
             maxAttempts: 5,
             isResultSatisfies: (res) => res != null,
         });
-
         if (!duckId) {
             throw new Error(`Can't find duck id with for ${callerAddress} with transaction ${hatchTxId}`);
         }

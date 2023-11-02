@@ -1,11 +1,12 @@
 import React from 'react';
-import { useHistory } from 'react-router-dom';
+import { generatePath } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import type { IArtefact } from '$shared/types';
 
 import { ROUTES } from '$/constants';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { useRouteParams } from '$/hooks/react-router';
 
 import AbstractArtefact from './AbstractArtefact';
 
@@ -16,9 +17,11 @@ interface Props {
 
 const BreedingArtefact = ({ artefact, num }: Props): JSX.Element => {
     const { t } = useTranslation();
-    const history = useHistory();
-
-    const linkToBreeding = useEffectiveCallback(() => history.push(ROUTES.BREEDING));
+    const { address } = useRouteParams(ROUTES.FARM);
+    const linkToBreeding = useEffectiveCallback(() => {
+        const pathToRedirect = generatePath(ROUTES.DUCKLINGS, { address });
+        window.location.replace(pathToRedirect);
+    });
 
     return (
         <AbstractArtefact

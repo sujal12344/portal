@@ -1,7 +1,9 @@
 import React, { memo, useEffect, useMemo, useState } from 'react';
-import { Trans } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
+import { generatePath } from 'react-router';
 
 import { split } from '$shared/utils';
+import { IArtefact } from '$shared/types';
 
 import breedingService from '$/services/api/breeding';
 import ducksService from '$/services/api/ducks';
@@ -10,22 +12,40 @@ import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
 import Preloader from '$/components/common/Preloader';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import DuckPreview from '$/pages/HatchDuckPage/DuckPreview/DuckPreview';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { ROUTES } from '$/constants';
 
-import Gene from './Gene';
 import classes from './Modal.module.css';
+import Gene from './Gene';
 
 interface Props {
     activeBreedingTx: txId;
-    onSuccess: (params: { fromParent: number; position: number }) => void;
+    item: IArtefact | undefined;
+    ducklingId: string;
+    authType: string;
+    userAddress: string;
+    extraFee: number | undefined;
 }
 
-const ApplyBreedingVaccineModalContent = ({ activeBreedingTx, onSuccess }: Props): JSX.Element => {
+const ApplyBreedingVaccineModalContent = ({
+    activeBreedingTx,
+    item,
+    ducklingId,
+    authType,
+    userAddress,
+    extraFee,
+}: Props): JSX.Element => {
     const [isLoading, setLoading] = useState(false);
+    const [showDuck, setShowDuck] = useState(false);
+    const [duck, setDuck] = useState({ name: '', assetId: '', image: '' });
     const [parentsGenes, setParentsGenes] = useState<[string[], string[]]>([[], []]);
     const [resultDuckGenes, setResultDuckGenes] = useState<string[]>([]);
     const [fromParent, setFromParent] = useState<number>();
     const [fixedGenePosition, setFixedGenePosition] = useState<number>();
-
+    const { t } = useTranslation();
     const shuffleResultGene = useEffectiveCallback((...parents: [string[], string[]]) => {
         const [firstParent, secondParent] = parents;
 
@@ -62,19 +82,38 @@ const ApplyBreedingVaccineModalContent = ({ activeBreedingTx, onSuccess }: Props
             });
     }, [activeBreedingTx, shuffleResultGene]);
 
-    useEffect(() => {
-        const timerId = setInterval(() => shuffleResultGene(...parentsGenes), 2000);
-
-        return () => clearInterval(timerId);
-    }, [parentsGenes, shuffleResultGene, fixedGenePosition, fromParent]);
-
     const applyBreedingVaccine = useEffectiveCallback(async () => {
-        if (fromParent === undefined || fixedGenePosition === undefined) {
-            throw new Error('You need to pick a gene');
+        if (fromParent === undefined || fixedGenePosition === undefined || item === undefined) {
+            throw new Error('You need to pick a gene or item error');
         }
         setLoading(true);
-        await onSuccess({ fromParent: fromParent + 1, position: fixedGenePosition });
-        setLoading(false);
+        const parentGene = fromParent === 1 ? 0 : 1;
+        try {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.applyBreedingVaccineArtefact,
+                authType,
+                activeBreedingTx,
+                ducklingId,
+                item.assetId,
+                parentGene as integer,
+                fixedGenePosition as integer,
+                extraFee,
+            );
+            await waitForTransaction();
+            setLoading(false);
+            const duckData = await breedingService.getBreededDuck(userAddress, activeBreedingTx);
+            const duckImage = await ducksService.getDuckImageByAssetId(duckData.assetId);
+            duckData.image = duckImage;
+
+            if (duckData) {
+                setDuck(duckData);
+                setShowDuck(true);
+            }
+            setLoading(true);
+            showSuccessMessage(t, 'ducklings.turned_into_duck');
+        } catch (e) {
+            transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
+        }
     });
 
     const vaccinate = useEffectiveCallback((parent: number, position: number) => {
@@ -90,11 +129,33 @@ const ApplyBreedingVaccineModalContent = ({ activeBreedingTx, onSuccess }: Props
     const handleGeneClick = useEffectiveCallback((position: number) => vaccinate(fromParent === 1 ? 0 : 1, position));
 
     const resultDuckImg = useMemo(() => ducksService.getImageByGenotype(resultDuckGenes.join('')), [resultDuckGenes]);
-
+    const exitClick = () => {
+        const pathToRedirect = generatePath(ROUTES.DUCK_NO_TAB, {
+            nftId: duck.assetId,
+        });
+        window.location.replace(pathToRedirect);
+    };
+    useEffect(() => {
+        if (showDuck) {
+            setLoading(false);
+        }
+    }, [showDuck]);
+    if (showDuck) {
+        return (
+            <div>
+                <Title as="h3" size="h2">
+                    <Trans i18nKey="incubator.hatching.success_message" />
+                </Title>
+                <DuckPreview name={duck.name} assetId={duck.assetId} duckImg={duck.image} />
+                <Button fluid size="big" onClick={exitClick}>
+                    <Trans i18nKey="breeding.breeding_vaccine.close" />
+                </Button>
+            </div>
+        );
+    }
     if (isLoading) {
         return <Preloader />;
     }
-
     return (
         <div className={classes.body}>
             <div className={classes.content}>
