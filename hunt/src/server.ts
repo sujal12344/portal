@@ -71,7 +71,8 @@ server.post(
             resolve(jsonResponse('200 OK', result));
         } catch (e) {
             log('[ERROR][TAKE SHOT]', e);
-            resolve(errorResponse(e));
+            resolve(jsonResponse('200 OK', {}));
+            // resolve(errorResponse(e));
         }
     },
 );
