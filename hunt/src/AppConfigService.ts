@@ -185,6 +185,18 @@ class AppConfigService {
     getSpiceRewardMultiplier(): number {
         return this.get(APP_CONFIGS.SPICE_MULTIPLIER, 6);
     }
+
+    getDuckCapacityBonus(): number {
+        return this.get(APP_CONFIGS.DUCK_CAPACITY_BONUS, 0); // TODO: change to 200 after tests
+    }
+
+    getDuckGenerationCoefficient(): number {
+        return this.get(APP_CONFIGS.DUCK_GENERATION_COEFFICIENT_BONUS, 1); // TODO: change to 2 after tests
+    }
+
+    getIsDuckBonusesEnabled(): boolean {
+        return this.get(APP_CONFIGS.IS_DUCK_BONUS_ENABLED, false); // TODO: change to true after tests
+    }
 }
 
 const appConfig = new AppConfigService();

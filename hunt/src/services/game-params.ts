@@ -24,20 +24,29 @@ class GameParamsServices {
         return [...GameParamsServices.DUCK_GENERATIONS].reverse().indexOf(generationType); // G = 8, O = 0
     }
 
+    private getDuckCanBreedCoefficient(duck) {
+        return duck.canBreed ? 1 : 2;
+    }
+
     private getDuckDesiredSpice(duck: DuckLike): number {
         const degradationQuotient = appConfigService.getDuckDegradationQuotient();
         const huntPowerQuotient = appConfigService.getSpiceForHuntPowerQuotient();
+        const generationCoefficient = appConfigService.getDuckGenerationCoefficient();
+        const getIsDuckBonusesEnabled = appConfigService.getIsDuckBonusesEnabled();
         const generationNumber = this.getGenerationNumber(duck);
         const timeDiff = getTimeDiffInHours(new Date(), new Date(duck.issueTimestamp));
 
-        const K = 10 / (29 + Math.sqrt((degradationQuotient * timeDiff) / 60) - generationNumber);
+        const K =
+            10 / (29 + Math.sqrt((degradationQuotient * timeDiff) / 60) - generationNumber * generationCoefficient);
 
-        return huntPowerQuotient * duck.huntPower ** K;
+        const spiceBonus = getIsDuckBonusesEnabled ? 1.5 / huntPowerQuotient : 1;
+
+        return huntPowerQuotient * duck.huntPower ** K * spiceBonus;
     }
 
     private getDuckAdditionalSpice(duck: DuckLike, additionalCapacity: number) {
         const generationNumber = this.getGenerationNumber(duck);
-        const timeDiff = getTimeDiffInHours(new Date(), new Date(duck.issueTimestamp));
+        const timeDiff = getTimeDiffInHours(new Date(), new Date(duck.issueTimestamp)) ?? 1;
 
         const k = (duck.huntPower * generationNumber * (timeDiff + 1)) / (5000 * timeDiff);
 
@@ -65,10 +74,11 @@ class GameParamsServices {
 
     getDuckInitialTotalCapacity = (duck: DuckLike): number => {
         const quotient = appConfigService.getDuckCapacityQuotient();
+        const capacityBonus = appConfigService.getDuckCapacityBonus();
         const generationNumber = this.getReversedGenerationNumber(duck);
-        const canBreedCoefficient = duck.canBreed ? 1 : 2;
+        const canBreedCoefficient = this.getDuckCanBreedCoefficient(duck);
 
-        return Math.ceil((duck.huntPower * quotient) / (1 + generationNumber) / canBreedCoefficient);
+        return Math.ceil((duck.huntPower * quotient) / (1 + generationNumber) / canBreedCoefficient) + capacityBonus;
     };
 
     getDuckDailyLimit = (duck: DuckLike): number => {
@@ -89,7 +99,12 @@ class GameParamsServices {
         log('[CALCULATE_REWARD][desiredSpice]', duck.assetId, desiredSpice);
         log('[CALCULATE_REWARD][additionalCapacity]', duck.assetId, additionalCapacity);
 
-        return desiredSpice + this.getDuckAdditionalSpice(duck, additionalCapacity);
+        const average = desiredSpice / this.getDuckInitialTotalCapacity(duck);
+        const duckAdditionalSpice = this.getDuckAdditionalSpice(duck, additionalCapacity);
+        const newDesiredSpice = average * duckAdditionalSpice * (1 + duckAdditionalSpice / 350);
+        const getIsDuckBonusesEnabled = appConfigService.getIsDuckBonusesEnabled();
+
+        return getIsDuckBonusesEnabled ? newDesiredSpice : desiredSpice + duckAdditionalSpice;
     };
 }
 
