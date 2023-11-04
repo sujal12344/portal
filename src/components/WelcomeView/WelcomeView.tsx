@@ -9,6 +9,8 @@ import ducklingIcon from '$/assets/svg/button-circles/duckling.svg';
 import WelcomeContent from './WelcomeContent';
 import WelcomeLink from './WelcomeLink';
 import ROUTES from '../../constants/routes';
+import TaskButton from '../TaskButton/TaskButton';
+import UserExperience from '../UserExperience/UserExperience';
 
 interface Props {
     title?: ReactNode;
@@ -17,6 +19,8 @@ interface Props {
 
 const WelcomeView: FC<Props> = ({ title, className }) => (
     <WelcomeContent title={title} className={className}>
+        <UserExperience />
+        <TaskButton />
         <WelcomeLink href={generatePath(ROUTES.GUIDE)} title="portfolio.empty.guide" icon={guideIcon} color="violet" />
         <WelcomeLink
             href={generatePath(ROUTES.MARKETPLACE_OFFERS)}

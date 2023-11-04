@@ -28,33 +28,3 @@
         text-decoration: none;
     }
 }
-
-.btn_task {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 5px 0 5px 0;
-    width: 50px;
-    height: 50px;
-    background-color: transparent;
-    border-color: transparent;
-    padding: 3px 3px 3px 3px;
-    &:hover {
-        background-color: transparent;
-        border-color: transparent;
-        transform: scale(1.05);
-    }
-}
-
-.btn_img {
-    width: 75%;
-    height: 75%;
-}
-
-.daily_tasks_title {
-    color: white;
-}
-
-.daily_tasks_title {
-    color: white;
-}

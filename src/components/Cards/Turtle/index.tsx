@@ -15,6 +15,7 @@ import { ETurtleTabs, TTurtleCardFooter } from '$/types/turtle';
 import Title from '$/components/common/Title';
 import TurtleTags from '$/components/turtle/TurtleTags';
 import { Props as ButtonProps } from '$/components/common/Button';
+import Achievements from '$/components/duck/Achievements';
 
 import { Card, CardTemplate } from '../Card';
 import { getButtonDisabled, getButtonText, getOnClick } from './config';
@@ -140,6 +141,7 @@ const Turtle: FC<IProps> = (props) => {
                 {title}
             </Title>
             <TurtleTags data={tagsParams} className={st.tags} />
+            <Achievements className={st.achievements} items={achievementsData.a} itemClassName={st.achievement} />
             {children}
         </Component>
     );
