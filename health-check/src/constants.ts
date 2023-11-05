@@ -26,6 +26,6 @@ export const SERVICES = [
     },
     {
         name: EServices.Game,
-        url: `https://game-server.${DOMAIN}/health`,
+        url: `https://game-server.${DOMAIN}/api/health`,
     },
 ];
