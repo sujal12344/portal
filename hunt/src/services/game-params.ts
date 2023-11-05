@@ -36,12 +36,21 @@ class GameParamsServices {
         const generationNumber = this.getGenerationNumber(duck);
         const timeDiff = getTimeDiffInHours(new Date(), new Date(duck.issueTimestamp));
 
+        // TODO: Remove after testing
+        const oldK = 10 / (29 + Math.sqrt((degradationQuotient * timeDiff) / 60) - generationNumber);
+        const oldResult = huntPowerQuotient * duck.huntPower ** oldK;
+
         const K =
             10 / (29 + Math.sqrt((degradationQuotient * timeDiff) / 60) - generationNumber * generationCoefficient);
 
         const spiceBonus = getIsDuckBonusesEnabled ? 1.5 / huntPowerQuotient : 1;
 
-        return huntPowerQuotient * duck.huntPower ** K * spiceBonus;
+        const result = huntPowerQuotient * duck.huntPower ** K * spiceBonus;
+
+        log('[SPICE_UPGRADE][getDuckDesiredSpice][before]', oldResult, duck.assetId);
+        log('[SPICE_UPGRADE][getDuckDesiredSpice][now]', result, duck.assetId);
+
+        return result;
     }
 
     private getDuckAdditionalSpice(duck: DuckLike, additionalCapacity: number) {
@@ -78,7 +87,15 @@ class GameParamsServices {
         const generationNumber = this.getReversedGenerationNumber(duck);
         const canBreedCoefficient = this.getDuckCanBreedCoefficient(duck);
 
-        return Math.ceil((duck.huntPower * quotient) / (1 + generationNumber) / canBreedCoefficient) + capacityBonus;
+        const result =
+            Math.ceil((duck.huntPower * quotient) / (1 + generationNumber) / canBreedCoefficient) + capacityBonus;
+
+        // TODO: Remove this after tests
+        const oldCanBreedCoefficient = duck.canBreed ? 1 : 2;
+        const oldResult = Math.ceil((duck.huntPower * quotient) / (1 + generationNumber) / oldCanBreedCoefficient);
+        log('[SPICE_UPGRADE][getDuckInitialTotalCapacity][before]', oldResult, duck.assetId);
+        log('[SPICE_UPGRADE][getDuckInitialTotalCapacity][now]', result, duck.assetId);
+        return result;
     };
 
     getDuckDailyLimit = (duck: DuckLike): number => {
@@ -104,7 +121,13 @@ class GameParamsServices {
         const newDesiredSpice = average * duckAdditionalSpice * (1 + duckAdditionalSpice / 350);
         const getIsDuckBonusesEnabled = appConfigService.getIsDuckBonusesEnabled();
 
-        return getIsDuckBonusesEnabled ? newDesiredSpice : desiredSpice + duckAdditionalSpice;
+        const result = getIsDuckBonusesEnabled ? newDesiredSpice : desiredSpice + duckAdditionalSpice;
+
+        // TODO: Remove after testing
+        const oldResult = desiredSpice + this.getDuckAdditionalSpice(duck, additionalCapacity);
+        log('[SPICE_UPGRADE][getDuckFinalDesiredSpice][before]', oldResult, duck.assetId);
+        log('[SPICE_UPGRADE][getDuckFinalDesiredSpice][now]', result, duck.assetId);
+        return result;
     };
 }
 
