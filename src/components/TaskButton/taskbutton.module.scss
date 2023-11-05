@@ -1,0 +1,32 @@
+.btn_task {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 5px 0 10px 0;
+    width: 80px;
+    height: 80px;
+    background-color: transparent;
+    border-color: transparent;
+    padding: 3px 3px 3px 3px;
+    &:hover {
+        background-color: transparent;
+        border-color: transparent;
+        transform: scale(1.05);
+    }
+    &:focus {
+        box-shadow: none !important;
+    }
+}
+
+.btn_img {
+    width: 75%;
+    height: 75%;
+}
+
+.daily_tasks_title {
+    color: white;
+}
+
+.daily_tasks_title {
+    color: white;
+}

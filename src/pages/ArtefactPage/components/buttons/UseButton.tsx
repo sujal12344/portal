@@ -1,6 +1,6 @@
 import React from 'react';
 import { Trans } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, generatePath } from 'react-router-dom';
 
 import { ROUTES } from '$/constants';
 import artefactService from '$/services/api/artefact';
@@ -30,7 +30,11 @@ const UseButton = (): JSX.Element | null => {
 
     if (artefactService.isBreeding(item.type)) {
         return (
-            <Link to={ROUTES.DUCKLINGS}>
+            <Link
+                to={generatePath(ROUTES.DUCKLINGS, {
+                    address: userAddress,
+                })}
+            >
                 <ActionButton color="secondary">
                     <Trans i18nKey="artefact.go_to_breeding" />
                 </ActionButton>
