@@ -55,7 +55,7 @@ class GameParamsServices {
         const K =
             10 / (29 + Math.sqrt((degradationQuotient * timeDiff) / 60) - generationNumber * generationCoefficient);
 
-        const spiceBonus = getIsDuckBonusesEnabled ? 1.5 / canBreedCoefficient : 1;
+        const spiceBonus = getIsDuckBonusesEnabled ? Math.max(1.5 / canBreedCoefficient, 1) : 1;
 
         const result = huntPowerQuotient * duck.huntPower ** K * spiceBonus;
 
