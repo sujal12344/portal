@@ -13,15 +13,26 @@ type DuckLike = {
 
 class GameParamsServices {
     private static DUCK_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
+    private static DUCK_GENERATIONS_NEW = ['G', 'H', 'I', 'K', 'L', 'M', 'N', 'J', 'O'];
 
     private getGenerationNumber(duck: DuckLike): number {
         const generationType = duck.name.split('-')[2].split('')[0];
-        return GameParamsServices.DUCK_GENERATIONS.indexOf(generationType) + 1; // G = 1, O = 9
+
+        // TODO: Remove after tests
+        const getIsDuckBonusesEnabled = appConfigService.getIsDuckBonusesEnabled();
+        const generations = getIsDuckBonusesEnabled
+            ? GameParamsServices.DUCK_GENERATIONS_NEW
+            : GameParamsServices.DUCK_GENERATIONS;
+        return generations.indexOf(generationType) + 1; // G = 1, O = 9
     }
 
     private getReversedGenerationNumber(duck: DuckLike): number {
         const generationType = duck.name.split('-')[2].split('')[0];
-        return [...GameParamsServices.DUCK_GENERATIONS].reverse().indexOf(generationType); // G = 8, O = 0
+        const getIsDuckBonusesEnabled = appConfigService.getIsDuckBonusesEnabled();
+        const generations = getIsDuckBonusesEnabled
+            ? GameParamsServices.DUCK_GENERATIONS_NEW
+            : GameParamsServices.DUCK_GENERATIONS;
+        return [...generations].reverse().indexOf(generationType); // G = 8, O = 0
     }
 
     private getDuckCanBreedCoefficient(duck) {
