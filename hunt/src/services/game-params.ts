@@ -42,6 +42,7 @@ class GameParamsServices {
     private getDuckDesiredSpice(duck: DuckLike): number {
         const degradationQuotient = appConfigService.getDuckDegradationQuotient();
         const huntPowerQuotient = appConfigService.getSpiceForHuntPowerQuotient();
+        const canBreedCoefficient = this.getDuckCanBreedCoefficient(duck);
         const generationCoefficient = appConfigService.getDuckGenerationCoefficient();
         const getIsDuckBonusesEnabled = appConfigService.getIsDuckBonusesEnabled();
         const generationNumber = this.getGenerationNumber(duck);
@@ -54,7 +55,7 @@ class GameParamsServices {
         const K =
             10 / (29 + Math.sqrt((degradationQuotient * timeDiff) / 60) - generationNumber * generationCoefficient);
 
-        const spiceBonus = getIsDuckBonusesEnabled ? 1.5 / huntPowerQuotient : 1;
+        const spiceBonus = getIsDuckBonusesEnabled ? 1.5 / canBreedCoefficient : 1;
 
         const result = huntPowerQuotient * duck.huntPower ** K * spiceBonus;
 
