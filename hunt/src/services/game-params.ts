@@ -53,22 +53,22 @@ class GameParamsServices {
         return result;
     }
 
-    private getDuckAdditionalSpice(duck: DuckLike, additionalCapacity: number) {
+    private getDuckAdditionalSpice(duck: DuckLike, additionalCapacity: number, desiredSpice: number): number {
         const generationNumber = this.getGenerationNumber(duck);
         const timeDiff = getTimeDiffInHours(new Date(), new Date(duck.issueTimestamp)) ?? 1;
 
         const k = (duck.huntPower * generationNumber * (timeDiff + 1)) / (5000 * timeDiff);
 
-        if (Number.isNaN(additionalCapacity * k)) {
-            log('[ERROR][AMOUNT_IS_NaN][k]', k);
-            log('[ERROR][AMOUNT_IS_NaN][additionalCapacity]', additionalCapacity);
-            log('[ERROR][AMOUNT_IS_NaN][generationNumber]', generationNumber);
-            log('[ERROR][AMOUNT_IS_NaN][duck]', duck);
-            log('[ERROR][AMOUNT_IS_NaN][timeDiff]', timeDiff);
-            return 0;
-        }
+        const result = additionalCapacity * k;
 
-        return additionalCapacity * k;
+        const average = desiredSpice / this.getDuckInitialTotalCapacity(duck);
+        const newAdditionalSpice = average * additionalCapacity * (1 + additionalCapacity / 350);
+
+        const getIsDuckBonusesEnabled = appConfigService.getIsDuckBonusesEnabled();
+
+        log('[SPICE_UPGRADE][getDuckAdditionalSpice][before]', result, duck.assetId);
+        log('[SPICE_UPGRADE][getDuckAdditionalSpice][now]', newAdditionalSpice, duck.assetId);
+        return getIsDuckBonusesEnabled ? newAdditionalSpice : result;
     }
 
     getDuckTotalCapacity = async (duck: DuckLike): Promise<number> => {
@@ -111,18 +111,7 @@ class GameParamsServices {
         log('[CALCULATE_REWARD][desiredSpice]', duck.assetId, desiredSpice);
         log('[CALCULATE_REWARD][additionalCapacity]', duck.assetId, additionalCapacity);
 
-        const average = desiredSpice / this.getDuckInitialTotalCapacity(duck);
-        const duckAdditionalSpice = this.getDuckAdditionalSpice(duck, additionalCapacity);
-        const newDesiredSpice = average * additionalCapacity * (1 + additionalCapacity / 350);
-        const getIsDuckBonusesEnabled = appConfigService.getIsDuckBonusesEnabled();
-
-        const result = getIsDuckBonusesEnabled ? newDesiredSpice : desiredSpice + duckAdditionalSpice;
-
-        // TODO: Remove after testing
-        const oldResult = desiredSpice + this.getDuckAdditionalSpice(duck, additionalCapacity);
-        log('[SPICE_UPGRADE][getDuckFinalDesiredSpice][before]', oldResult, duck.assetId);
-        log('[SPICE_UPGRADE][getDuckFinalDesiredSpice][now]', result, duck.assetId);
-        return result;
+        return desiredSpice + this.getDuckAdditionalSpice(duck, additionalCapacity, desiredSpice);
     };
 }
 
