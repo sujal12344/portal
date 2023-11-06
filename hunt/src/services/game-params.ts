@@ -58,6 +58,10 @@ class GameParamsServices {
 
         const result = huntPowerQuotient * duck.huntPower ** K * spiceBonus;
 
+        log('[SPICE_UPGRADE][getDuckDesiredSpice][spiceBonus]', spiceBonus);
+        log('[SPICE_UPGRADE][getDuckDesiredSpice][oldK]', oldK);
+        log('[SPICE_UPGRADE][getDuckDesiredSpice][K]', K);
+
         log('[SPICE_UPGRADE][getDuckDesiredSpice][before]', oldResult, duck.assetId);
         log('[SPICE_UPGRADE][getDuckDesiredSpice][now]', result, duck.assetId);
 
