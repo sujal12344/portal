@@ -1513,8 +1513,14 @@
         "tail": "Tail",
         "pet": "Pet",
         "select": "Select",
+        "remove": "Remove",
         "no_item": "No items found",
-        "to_marketplace": "Go to the Marketplace"
+        "to_marketplace": "Go to the Marketplace",
+        "no_roboduck": "You don't have a Robo Duck",
+        "burn_item":"Would you like to incinerate the item the duck is adorned with as well?",
+        "remove_price_false":"Remove for one ROBODUCK and {{extraFeeRemoveUi}} WAVES",
+        "remove_price_true":"Remove for one ROBODUCK"
+    
     },
     "guide": {
         "farming": "How to farm",

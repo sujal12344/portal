@@ -34,7 +34,10 @@
         opacity: 0.3;
         display: none;
     }
-
+    .removeText {
+        opacity: 0.3;
+        display: none;
+    }
     .cancel {
         display: none;
         color: $color-red;
@@ -49,6 +52,17 @@
     &:not(.inactive):hover .selectText,
     .selectText.isOpen {
         display: block;
+    }
+
+    &:not(.inactive):hover .removeText,
+    .selectText.isOpen {
+        display: block;
+        position: absolute;
+        top: 1px;
+        height: auto;
+        width: auto;
+        padding: 0;
+        color: $color-red;
     }
 
     &:not(.inactive):hover .cancel {
@@ -120,6 +134,30 @@
     }
 }
 
+.removeTooltip {
+    @include radius(15);
+    max-width: 320px;
+    width: max-content;
+    position: absolute;
+    background: rgba(12, 12, 12, 0.25);
+    border: 2px solid $color-dark-gray;
+    backdrop-filter: blur(24px);
+    bottom: 100%;
+    margin-bottom: 14px;
+    animation: scale 0.2s ease-in-out forwards;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        margin-left: -5px;
+        border-width: 9px;
+        border-style: solid;
+        border-color: $color-dark-gray transparent transparent transparent;
+    }
+}
+
 .selection {
     @include scroll-touch(y);
     @include hide-scroll();
@@ -141,6 +179,10 @@
     height: 80px;
 }
 
+.removeTitle {
+    color: $color-dark;
+}
+
 @keyframes scale {
     0% {
         transform: scale(0);
@@ -153,4 +195,8 @@
     100% {
         transform: scale(1);
     }
+}
+
+.removeButtonText {
+    font-size: 12px;
 }

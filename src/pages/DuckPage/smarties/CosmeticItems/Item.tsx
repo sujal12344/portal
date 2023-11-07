@@ -11,6 +11,7 @@ import { useSubmitOnEnterPress } from '$/hooks/form-elements';
 
 import Selection from './Selection';
 import st from './CosmeticItems.module.scss';
+import Remove from './Remove';
 
 interface IProps {
     group: Lowercase<DuckConnectionType>;
@@ -24,23 +25,37 @@ const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableIte
     const { t } = useTranslation();
     const { isOpen, ref, setOpen } = useToggleOpen();
     const handleSelectClick = useEffectiveCallback(() => {
-        if (assetId || isLocked) {
+        if (assetId) {
+            setOpen(!isOpen);
             return;
         }
+        if (isLocked) {
+            return;
+        }
+
         setOpen(!isOpen);
     });
     const handleSelectOnEnterPress = useSubmitOnEnterPress(handleSelectClick);
-
     return (
         <div className={st.itemContainer}>
             <div
                 role="radiogroup"
                 tabIndex={-1}
-                className={cn(st.cosmeticItem, { [st.inactive]: isLocked || !!assetId })}
+                className={cn(st.cosmeticItem)}
                 onClick={handleSelectClick}
                 onKeyPress={handleSelectOnEnterPress}
                 ref={ref}
             >
+                {assetId && name ? (
+                    <>
+                        <span className={cn(st.removeText, { [st.isOpen]: isOpen })}>{t('cosmetic.remove')}</span>
+                        {isOpen && (
+                            <div className={st.removeTooltip}>
+                                <Remove name={name} />
+                            </div>
+                        )}
+                    </>
+                ) : null}
                 {assetId && name ? (
                     <>
                         <img src={artefactService.getItemImage(name)} alt={group} />

@@ -77,7 +77,7 @@ const processNftConnections = async (transactions: ParsedTransaction[]) => {
             await ifInvokedBy(WEARABLES_DAPP_ADDRESS)
                 .methods('removeItemFromDuck')
                 .then(async ({ args, payments }) => {
-                    const [artefactName] = args;
+                    const [burnItem, artefactName] = args;
                     const [{ assetId: duckId }] = payments;
 
                     await ducksRepository.removeConnection({

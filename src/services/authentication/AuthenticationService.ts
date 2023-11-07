@@ -2278,6 +2278,48 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    removeItemFromDuck = async (
+        authType,
+        duckId: duckId,
+        roboDuckId: assetId,
+        extraFee,
+        burnItem: boolean | undefined,
+        artefactName: assetId,
+    ) => {
+        const txOptions = {
+            dApp: WEARABLES_DAPP_ADDRESS,
+            call: {
+                function: 'removeItemFromDuck',
+                args: [
+                    {
+                        type: 'boolean',
+                        value: burnItem,
+                    },
+                    {
+                        type: 'string',
+                        value: artefactName,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: duckId,
+                    amount: 1,
+                },
+                {
+                    assetId: roboDuckId,
+                    amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     wearManyItemsToDuck = async (authType, duckId: duckId, artefacts: string[], extraFee) => {
         const txOptions = {
             dApp: WEARABLES_DAPP_ADDRESS,
