@@ -28,3 +28,8 @@ export const randomFromSeed = ({ seed, max = 1, min = 0 }: { seed: number; min?:
 export const spread = (num: number, percentage: number) => {
     return [num - num / percentage, num + num / percentage];
 };
+
+export const getRandomItemFromArray = (array) => {
+    const randomIndex = Math.floor(Math.random() * array.length);
+    return array[randomIndex];
+};

@@ -16,3 +16,4 @@ export { default as HuntSpecialEventsModel } from './hunt-special-events';
 export { default as HuntDiscountsModel } from './hunt-discounts';
 export { default as HuntAdmin } from './hunt-admin';
 export { default as HuntSkillModel } from './hunt-skills';
+export { default as HuntEggRewardItemModel } from './hunt-egg-reward-items';

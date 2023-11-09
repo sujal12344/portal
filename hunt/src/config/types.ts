@@ -150,7 +150,7 @@ export interface IGoldenEgg {
     catchable?: Boolean;
     marketing?: Boolean;
     imageHasNoSalt?: Boolean;
-    ropeUsed?: Boolean;
+    ropeUsed?: boolean;
     ropedByUserAddress?: string;
     userAddressAttachedAt?: Date;
     blockedAt?: Date | null;
@@ -379,4 +379,11 @@ export interface IAdmin {
 export type IAppInfo = {
     appVersion?: string;
     platform?: string;
+};
+
+export type IHuntEggRewardItem = {
+    name: string;
+    type: RewardTypesEnum;
+    nonRope: boolean;
+    enabled: boolean;
 };

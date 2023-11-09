@@ -1,7 +1,7 @@
 import * as geolib from 'geolib';
 
 import { CheatReasonsEnum, IAppInfo, IGoldenEgg, RewardTypesEnum, TOpenEggRequest, TReward } from './config/types';
-import { getRandomInteger, log, randomFromSeed, spread } from './utils';
+import { getRandomInteger, getRandomItemFromArray, log, randomFromSeed, spread } from './utils';
 import apiService from './ApiService';
 import userService from './UserService';
 import appConfigService from './AppConfigService';
@@ -9,6 +9,7 @@ import ducksRepository from './repository/ducks';
 import goldenEggRepository from './repository/golden-eggs';
 import userLocationsRepository from './repository/user-locations';
 import specialEventsRepository from './repository/special-events';
+import huntEggRewardItemsRepository from './repository/hunt-egg-reward-item';
 import cheatsRepository from './repository/cheats';
 import statsService from './StatsService';
 import cheatsDetectionService from './CheatsDetectionService';
@@ -145,8 +146,17 @@ export class RewardsService {
         );
     }
 
-    protected async getDailyItemReward(seed: string, address): Promise<{ type: RewardTypesEnum; name: string } | null> {
-        const blockHeader = await blockchainService.getEntropyBlockHeader();
+    protected async getDailyItemReward(
+        seed: string,
+        address,
+        ropeUsed: boolean,
+    ): Promise<{ type: RewardTypesEnum; name: string } | null> {
+        const [blockHeader, allRewards, limitPerDay] = await Promise.all([
+            blockchainService.getEntropyBlockHeader(),
+            huntEggRewardItemsRepository.getAllEnabled(),
+            ropeUsed ? appConfigService.getRopedEggDailyRewardLimit() : appConfigService.getEggDailyRewardLimit(),
+        ]);
+
         const random = randomFromSeed({
             seed: getRandomInteger(seed, blockHeader, 4),
             min: 0,
@@ -155,26 +165,30 @@ export class RewardsService {
 
         log('[DAILY ITEM REWARD][RANDOM]', address, random);
 
-        const rewards = [
-            {
-                name: 'ART-FIRE_HELMET',
-                type: RewardTypesEnum.ITEM,
-            },
-            {
-                name: 'ART-FREEGENE',
-                type: RewardTypesEnum.ITEM,
-            },
-        ];
+        const rewardForRopedEggs = allRewards.filter((r) => !r.nonRope);
+        const rewards = ropeUsed ? rewardForRopedEggs : allRewards;
 
-        const promises = rewards.map((reward) => goldenEggRepository.wasOpenedToday(reward.name));
-        const notOpenedRewardIndex = (await Promise.all(promises)).findIndex((opened) => !opened);
+        const promises = rewards.map(async (reward) => {
+            const opened = await goldenEggRepository.wasOpenedToday(reward.name);
 
-        if (notOpenedRewardIndex === -1) {
-            log('[DAILY REWARD][WAS OPENED TODAY]', address);
+            return { ...reward, opened };
+        });
+
+        const notOpenedRewards = (await Promise.all(promises)).filter(({ opened }) => !opened);
+
+        const openedRewardCount = rewards.length - notOpenedRewards.length;
+
+        if (openedRewardCount >= limitPerDay) {
+            log('[DAILY REWARD][LIMIT PER DAY EXCEEDED]', openedRewardCount, limitPerDay, address);
             return null;
         }
 
-        const reward = rewards[notOpenedRewardIndex];
+        if (!notOpenedRewards.length) {
+            log('[DAILY REWARD][ALL WAS OPENED TODAY]', address);
+            return null;
+        }
+
+        const reward = getRandomItemFromArray(notOpenedRewards);
 
         const chance = this.getTimeDependantChance({
             since: dayjs().startOf('day').valueOf(),
@@ -475,7 +489,7 @@ export class RewardsService {
             );
         }
 
-        const dailyItemReward = await this.getDailyItemReward(seed, openEggRequest.address);
+        const dailyItemReward = await this.getDailyItemReward(seed, openEggRequest.address, goldenEggDetails.ropeUsed);
 
         if (dailyItemReward != null) {
             const { type, name } = dailyItemReward;

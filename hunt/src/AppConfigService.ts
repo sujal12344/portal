@@ -197,6 +197,14 @@ class AppConfigService {
     getIsDuckBonusesEnabled(): boolean {
         return this.get(APP_CONFIGS.IS_DUCK_BONUS_ENABLED, false); // TODO: change to true after tests
     }
+
+    getRopedEggDailyRewardLimit(): number {
+        return this.get(APP_CONFIGS.ROPED_EGG_DAILY_REWARDS_LIMIT, 1);
+    }
+
+    getEggDailyRewardLimit(): number {
+        return this.get(APP_CONFIGS.EGG_DAILY_REWARDS_LIMIT, 1);
+    }
 }
 
 const appConfig = new AppConfigService();
