@@ -29,9 +29,12 @@ export const genesisTurtles = {
     E: {
         languageTag: 'marketplace.has_genes.wood',
     },
+    F: {
+        languageTag: 'marketplace.has_genes.gold',
+    },
 };
 
-export const TURTLE_CURRENT_GENESIS = ['BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD', 'EEEEEEEE'];
+export const TURTLE_CURRENT_GENESIS = ['CCCCCCCC', 'DDDDDDDD', 'EEEEEEEE', 'FFFFFFFF'];
 
 export const TurtleColorNames = {
     B: 'Blue',
