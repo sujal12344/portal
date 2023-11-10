@@ -1270,7 +1270,8 @@
             "aqua": "Aquaflow Sentinel",
             "flame": "Flameheart Guardian",
             "wind": "Windwhisper Warden",
-            "wood": "Arbor Shell Defender"
+            "wood": "Arbor Shell Defender",
+            "gold": "Aurelian Tortoisescale"
         },
         "has_achievements": {
             "title": "Has Achievements",
