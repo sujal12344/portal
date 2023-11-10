@@ -913,8 +913,8 @@ const goldenEggRepository = {
         return found != null;
     },
 
-    async wasOpenedToday(name: string): Promise<boolean> {
-        const found = await goldenEggModel
+    async getOpenedTodayRewardByName(name: string): Promise<IGoldenEgg> {
+        const egg = await goldenEggModel
             .findOne({
                 'opened': true,
                 'reward.meta.name': name,
@@ -924,7 +924,7 @@ const goldenEggRepository = {
             })
             .lean();
 
-        return found != null;
+        return egg;
     },
 
     async openEgg(data: {

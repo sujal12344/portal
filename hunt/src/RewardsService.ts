@@ -151,10 +151,11 @@ export class RewardsService {
         address,
         ropeUsed: boolean,
     ): Promise<{ type: RewardTypesEnum; name: string } | null> {
-        const [blockHeader, allRewards, limitPerDay] = await Promise.all([
+        const [blockHeader, allRewards, limitPerDay, limitPerDayForNonRope] = await Promise.all([
             blockchainService.getEntropyBlockHeader(),
             huntEggRewardItemsRepository.getAllEnabled(),
-            ropeUsed ? appConfigService.getRopedEggDailyRewardLimit() : appConfigService.getEggDailyRewardLimit(),
+            appConfigService.getEggDailyRewardLimit(),
+            appConfigService.getRopedEggDailyRewardLimit(),
         ]);
 
         const random = randomFromSeed({
@@ -165,23 +166,42 @@ export class RewardsService {
 
         log('[DAILY ITEM REWARD][RANDOM]', address, random);
 
-        const rewardForRopedEggs = allRewards.filter((r) => !r.nonRope);
-        const rewards = ropeUsed ? rewardForRopedEggs : allRewards;
+        const promises = allRewards.map(async (reward) => {
+            const egg = await goldenEggRepository.getOpenedTodayRewardByName(reward.name);
 
-        const promises = rewards.map(async (reward) => {
-            const opened = await goldenEggRepository.wasOpenedToday(reward.name);
-
-            return { ...reward, opened };
+            return { ...reward, opened: !!egg, ropeUsed: egg?.ropeUsed };
         });
 
-        const notOpenedRewards = (await Promise.all(promises)).filter(({ opened }) => !opened);
+        const allRewardsWithStatus = await Promise.all(promises);
 
-        const openedRewardCount = rewards.length - notOpenedRewards.length;
+        const openedRewardWithoutRopeUse = allRewardsWithStatus.filter((reward) => reward.opened && !reward.ropeUsed);
+        const openedRewardWithRopeUse = allRewardsWithStatus.filter((reward) => reward.opened && reward.ropeUsed);
+        log('[DAILY REWARD][openedRewardWithoutRopeUse]', openedRewardWithoutRopeUse.length);
+        log('[DAILY REWARD][openedRewardWithRopeUse]', openedRewardWithRopeUse.length);
 
-        if (openedRewardCount >= limitPerDay) {
-            log('[DAILY REWARD][LIMIT PER DAY EXCEEDED]', openedRewardCount, limitPerDay, address);
+        if (openedRewardWithoutRopeUse.length >= limitPerDayForNonRope) {
+            log(
+                '[DAILY REWARD][LIMIT PER DAY NON ROPED EXCEEDED]',
+                openedRewardWithoutRopeUse.length,
+                limitPerDayForNonRope,
+                address,
+            );
             return null;
         }
+
+        if (openedRewardWithRopeUse.length >= limitPerDay) {
+            log(
+                '[DAILY REWARD][LIMIT PER DAY EXCEEDED]',
+                openedRewardWithRopeUse.length,
+                limitPerDayForNonRope,
+                address,
+            );
+            return null;
+        }
+
+        const notOpenedRewards = allRewardsWithStatus.filter(({ opened, nonRope }) =>
+            ropeUsed ? !opened && !nonRope : !opened,
+        );
 
         if (!notOpenedRewards.length) {
             log('[DAILY REWARD][ALL WAS OPENED TODAY]', address);
