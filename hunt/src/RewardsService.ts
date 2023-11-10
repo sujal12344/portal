@@ -179,21 +179,13 @@ export class RewardsService {
         log('[DAILY REWARD][openedRewardWithoutRopeUse]', openedRewardWithoutRopeUse.length);
         log('[DAILY REWARD][openedRewardWithRopeUse]', openedRewardWithRopeUse.length);
 
-        if (openedRewardWithoutRopeUse.length >= limitPerDayForNonRope) {
-            log(
-                '[DAILY REWARD][LIMIT PER DAY NON ROPED EXCEEDED]',
-                openedRewardWithoutRopeUse.length,
-                limitPerDayForNonRope,
-                address,
-            );
-            return null;
-        }
-
-        if (openedRewardWithRopeUse.length >= limitPerDay) {
+        if (
+            openedRewardWithoutRopeUse.length >= limitPerDayForNonRope &&
+            openedRewardWithRopeUse.length >= limitPerDay
+        ) {
             log(
                 '[DAILY REWARD][LIMIT PER DAY EXCEEDED]',
-                openedRewardWithRopeUse.length,
-                limitPerDayForNonRope,
+
                 address,
             );
             return null;
@@ -582,7 +574,7 @@ export class RewardsService {
 
         // Validate egg location if it doesn't roped
         if (!ropeUsed) {
-            await this.validateEggOpening(openEggRequest, goldenEggDetails);
+            // await this.validateEggOpening(openEggRequest, goldenEggDetails);
         }
 
         //TODO: Don't let open to too fast guys
