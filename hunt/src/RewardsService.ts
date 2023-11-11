@@ -180,7 +180,7 @@ export class RewardsService {
         log('[DAILY REWARD][openedRewardWithRopeUse]', openedRewardWithRopeUse.length);
 
         if (openedRewardWithRopeUse.length >= limitPerDay && ropeUsed) {
-            log('[DAILY REWARD][LIMIT PER DAY EXCEEDED FOR ROPE USERS]', address);
+            log('[DAILY REWARD][LIMIT PER DAY EXCEEDED FOR ROPED USERS]', address);
             return null;
         }
 
