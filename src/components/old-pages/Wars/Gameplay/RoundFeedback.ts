@@ -106,21 +106,11 @@ export default class RoundFeedback {
                 }
 
                 feedback[GameplayActionType.Heal] = {
-                    Heal: calculateHeal(
-                        healFactor,
-                        attacker.duck.rarity,
-                        Math.min(attacker.duck.achievements.a.length, 1),
-                        attacker.bonusHeal,
-                    ),
+                    Heal: calculateHeal(healFactor, attacker.bonusHeal),
                 };
 
                 feedback[GameplayActionType.HealEnemy] = {
-                    HealEnemy: calculateHeal(
-                        healEnemyFactor,
-                        attacker.duck.rarity,
-                        Math.min(attacker.duck.achievements.a.length, 1),
-                        0,
-                    ),
+                    HealEnemy: calculateHeal(healEnemyFactor, 0),
                 };
             }
         }

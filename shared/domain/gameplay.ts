@@ -7,10 +7,9 @@ export const calculateDamage = (
     damagePrevention: number,
 ): number => (BASE_POWER + Math.round((rarity / 100) * 4)) * (1 + factor * 0.5) + damageBonus - damagePrevention;
 
-export const calculateHeal = (factor: number, rarity: number, hasAchievements: number, bonusHeal: number): number => {
-    const achievementBonus = factor ? Math.round(((100 - rarity) / 100) * 3 + 1) * hasAchievements : 0;
-    console.log('calculate heal', factor, rarity, hasAchievements, bonusHeal, achievementBonus);
-    return 4 * (factor || 0) + achievementBonus + bonusHeal;
+export const calculateHeal = (factor: number, bonusHeal: number): number => {
+    const bonusHealFactor = factor ? bonusHeal : 0;
+    return 4 * (factor || 0) + bonusHealFactor;
 };
 
 export const calculateBonusHp = (duck: any): number => {

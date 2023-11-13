@@ -479,12 +479,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         const healEnemyAction = selectedMove.actions.get(GameplayActionType.HealEnemy);
 
         if (healAction) {
-            const heal = calculateHeal(
-                healAction.factor,
-                attacker.model.duck.rarity,
-                Math.min(attacker.model.duck.achievements.a.length, 1),
-                attacker.model.bonusHeal,
-            );
+            const heal = calculateHeal(healAction.factor, attacker.model.bonusHeal);
             const realHeal = Math.min(attacker.model.max_hp - attacker.model.hp, heal);
             copyAttacker.model.hp = Math.min(attacker.model.max_hp, attacker.model.hp + heal);
 
@@ -495,12 +490,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
             }
         }
         if (healEnemyAction) {
-            const heal = calculateHeal(
-                healEnemyAction.factor,
-                attacker.model.duck.rarity,
-                Math.min(attacker.model.duck.achievements.a.length, 1),
-                0,
-            );
+            const heal = calculateHeal(healEnemyAction.factor, 0);
             const realHeal = Math.min(defender.model.max_hp - defender.model.hp, heal);
             copyDefender.model.hp = Math.min(defender.model.max_hp, defender.model.hp + heal);
 

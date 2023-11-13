@@ -167,6 +167,9 @@ export class GameplayPlayerSchema extends Schema implements GameplayPlayer {
         if (duck.items.find((item) => item === 'PEACOCK')) {
             this.bonusHeal += 3;
         }
+        if (duck.achievements.a.length > 0) {
+            this.bonusHeal += Math.round(((100 - duck.rarity) / 100) * 3 + 1) * Math.min(duck.achievements.a.length, 1);
+        }
         this.bonusDamage += calculateBonusDamage(duck);
         this.damagePrevention += calculateDamagePrevention(duck);
     }
