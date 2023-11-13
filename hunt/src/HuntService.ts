@@ -158,7 +158,7 @@ export class HuntService {
                         return;
                     }
                     const laidLast24h = await goldenEggRepository.getDuckLaidEggsLast24h(duck);
-                    const duckProductivityPerDay = gameParamsServices.getDuckDailyLimit(duck);
+                    const duckProductivityPerDay = await gameParamsServices.getDuckDailyLimit(duck);
                     if (duckProductivityPerDay - laidLast24h.length <= 0) {
                         return;
                     }

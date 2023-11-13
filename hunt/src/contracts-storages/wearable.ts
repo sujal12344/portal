@@ -5,8 +5,64 @@ import { log } from '../utils';
 const TTL_MINUTES = 60;
 const FIRE_ITEMS_FULL_COUNT = 5;
 
+const PET_BONUS_MAP = {
+    'ART-CAT': {
+        additionalLimit: 5,
+        additionalCapacity: 0,
+    },
+    'ART-PUG': {
+        additionalLimit: 0,
+        additionalCapacity: 5,
+    },
+    'ART-HAMSTER': {
+        additionalLimit: 3,
+        additionalCapacity: 3,
+    },
+};
+
+interface IBonusFromPets {
+    additionalLimit: number;
+    additionalCapacity: number;
+}
+
 class WearableContractDataStorage {
     private recordByAddress = new Map<string, { lastConnectionDate: Date; cachedAt: Date }>();
+    private recordByDuckId = new Map<string, IBonusFromPets & { cachedAt: Date }>();
+
+    async getDuckABonusFromPets(duckId: string): Promise<IBonusFromPets> {
+        const key = `${duckId}_bonus_from_pets`;
+        const cached = this.recordByDuckId.get(key);
+
+        if (cached && dayjs().diff(cached.cachedAt, 'minute') < TTL_MINUTES) {
+            return cached;
+        }
+
+        const duckConnections = await apiService.getDuckConnections(duckId);
+
+        const bonus: IBonusFromPets = duckConnections?.reduce(
+            (acc, connection) => {
+                const pet = PET_BONUS_MAP[connection.item.name];
+                if (pet) {
+                    return {
+                        additionalLimit: acc.additionalLimit + pet.additionalLimit,
+                        additionalCapacity: acc.additionalCapacity + pet.additionalCapacity,
+                    };
+                }
+                return acc;
+            },
+            {
+                additionalLimit: 0,
+                additionalCapacity: 0,
+            },
+        );
+
+        this.recordByDuckId.set(key, {
+            cachedAt: new Date(),
+            ...bonus,
+        });
+
+        return bonus;
+    }
 
     async getDuckAdditionalCapacityFromFireSuit(duckId: string): Promise<number> {
         const cached = this.recordByAddress.get(duckId);

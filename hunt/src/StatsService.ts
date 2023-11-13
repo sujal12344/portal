@@ -15,9 +15,9 @@ class StatsService {
             return defaultDailyLimit;
         }
 
-        return userDucks
-            .map(gameParamsServices.getDuckDailyLimit)
-            .reduce((acc, dailyLimit) => acc + dailyLimit, defaultDailyLimit + userHatchingValue);
+        const ducks = await Promise.all(userDucks.map(gameParamsServices.getDuckDailyLimit));
+
+        return ducks.reduce((acc, dailyLimit) => acc + dailyLimit, defaultDailyLimit + userHatchingValue);
     };
 
     async getUserTotalCapacity(address: string, deviceId?: string): Promise<number> {

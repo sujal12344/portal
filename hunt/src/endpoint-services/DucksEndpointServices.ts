@@ -38,7 +38,7 @@ class DucksEndpointServices {
         }
 
         return {
-            dailyLimit: gameParamsServices.getDuckDailyLimit(duck),
+            dailyLimit: await gameParamsServices.getDuckDailyLimit(duck),
             initialTotalCapacity: gameParamsServices.getDuckInitialTotalCapacity(duck),
             totalCapacity: await gameParamsServices.getDuckTotalCapacity(duck),
             laidEggs,

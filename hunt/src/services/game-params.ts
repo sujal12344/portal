@@ -93,8 +93,11 @@ class GameParamsServices {
         const capacityFromFireSuit = await wearableContractDataStorage.getDuckAdditionalCapacityFromFireSuit(
             duck.assetId,
         );
+        const { additionalCapacity: capacityFromPets = 0 } = await wearableContractDataStorage.getDuckABonusFromPets(
+            duck.assetId,
+        );
 
-        return additionalCapacity + initialTotalCapacity + capacityFromFireSuit;
+        return additionalCapacity + initialTotalCapacity + capacityFromFireSuit + capacityFromPets;
     };
 
     getDuckInitialTotalCapacity = (duck: DuckLike): number => {
@@ -109,13 +112,15 @@ class GameParamsServices {
         return result;
     };
 
-    getDuckDailyLimit = (duck: DuckLike): number => {
+    getDuckDailyLimit = async (duck: DuckLike): Promise<number> => {
         const quotient = appConfigService.getDuckDailyLimitQuotient();
         const totalCapacity = this.getDuckInitialTotalCapacity(duck);
         const generationNumber = this.getReversedGenerationNumber(duck);
+        const { additionalLimit = 0 } = await wearableContractDataStorage.getDuckABonusFromPets(duck.assetId);
+
         const duration = 21 - generationNumber;
 
-        return Math.ceil((totalCapacity * quotient) / duration);
+        return Math.ceil((totalCapacity * quotient) / duration) + additionalLimit;
     };
 
     getDuckFinalDesiredSpice = async (duck: DuckLike): Promise<number> => {
