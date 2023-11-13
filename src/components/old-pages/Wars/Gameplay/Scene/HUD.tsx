@@ -4,6 +4,7 @@ import { Trans } from 'react-i18next';
 import type { Gameplay, GameplayPlayer, GameplayTurnState, WarsState } from '$shared/types';
 import { BASE_HP, MAX_ROUND } from '$shared/constants';
 import { GameplayActionType, WarsStage } from '$shared/enums';
+import { calculateBonusHp } from '$shared/domain/gameplay';
 
 import ducksService from '$/services/api/ducks';
 
@@ -11,6 +12,7 @@ import useRoundTimer from './useRoundTimer';
 import TargetPoints from '../../components/TargetPoints';
 import classes from './HUD.module.sass';
 import DamageAndHeal from '../DamageAndHeal/DamageAndHeal';
+import Buffs from '../Buffs/Buffs';
 
 interface HUDProps {
     wars: WarsState;
@@ -59,20 +61,8 @@ const HUD: FC<HUDProps> = ({ wars, gameplayState, turnState, updateTurnState, cu
     const players = !opponent ? [] : [player, opponent];
 
     function initiateHealth(player: GameplayPlayer): number {
-        //TODO Create helper function to only need to manage this on 1 place!!
         let hp = BASE_HP;
-        if (player?.duck.items.find((item) => item === 'CUPID')) {
-            hp += 20;
-        }
-        if (player?.duck.items.find((item) => item === 'TURTLE')) {
-            hp += 5;
-        }
-        if (player?.duck.items.find((item) => item === 'FIRE_HELMET')) {
-            hp += 5;
-        }
-        if (player?.duck.items.find((item) => item === 'FIRE_TAIL')) {
-            hp += 2;
-        }
+        hp += calculateBonusHp(player?.duck);
 
         return hp;
     }
@@ -81,7 +71,8 @@ const HUD: FC<HUDProps> = ({ wars, gameplayState, turnState, updateTurnState, cu
         <div className={classes.root}>
             <div className={classes.tour_gameplay_3} />
             <div className={classes.tour_gameplay_4} />
-
+            <Buffs title="fight.you" player={player} />
+            {wars.stage === WarsStage.Battle ? <Buffs title="fight.opponent" player={opponent} /> : null}
             <div className={`${classes.kid}`} />
             <div className={`${classes.kid} ${classes.kid_opponent} ${!opponent ? classes.kid_unknown : ''}`} />
             <div className={`${classes.jedi}`} style={{ backgroundImage: `url(${playerJedi})` }} />
@@ -129,7 +120,13 @@ const HUD: FC<HUDProps> = ({ wars, gameplayState, turnState, updateTurnState, cu
                     />
                 </>
             ) : null}
-            <DamageAndHeal gameplay={gameplayState} playerId={wars.playerId} opponentId={wars.opponentId} />
+            <DamageAndHeal
+                gameplay={gameplayState}
+                playerId={wars.playerId}
+                opponentId={wars.opponentId}
+                player={player}
+                enemy={opponent}
+            />
             {!round ? null : (
                 <>
                     <div className={`${classes.timer}`}>{roundTimer}</div>

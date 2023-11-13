@@ -39,10 +39,17 @@ export default class RoundFeedback {
 
         const feedback: RoundFeedbackItem = {};
         const attacker = gameplay.players.get(sessionId);
+        let defenderKey = '';
+        gameplay.players.forEach((v, k) => {
+            if (k !== sessionId) {
+                defenderKey = k;
+            }
+        });
+        const defender = gameplay.players.get(defenderKey);
 
         if (opponentDeflect === undefined || attacker?.duck.name.endsWith('-JU')) {
             if (attack?.targets) {
-                if (!attacker) {
+                if (!attacker || !defender) {
                     throw new Error();
                 }
 
@@ -70,7 +77,13 @@ export default class RoundFeedback {
                     copyAcc[item] =
                         defended.indexOf(item) !== -1 && !pierce
                             ? 0
-                            : calculateDamage(factor, attacker.duck.rarity) / (10 / (10 - reflectFactor));
+                            : calculateDamage(
+                                  factor,
+                                  attacker.duck.rarity,
+                                  attacker.bonusDamage,
+                                  defender.damagePrevention,
+                              ) /
+                              (10 / (10 - reflectFactor));
                     return copyAcc;
                 }, {} as any);
 
@@ -81,7 +94,13 @@ export default class RoundFeedback {
                         copyAcc[item] =
                             defended.indexOf(item) !== -1 && !pierce
                                 ? 0
-                                : calculateDamage(factor, attacker.duck.rarity) / (10 / reflectFactor);
+                                : calculateDamage(
+                                      factor,
+                                      attacker.duck.rarity,
+                                      attacker.bonusDamage,
+                                      defender.damagePrevention,
+                                  ) /
+                                  (10 / reflectFactor);
                         return copyAcc;
                     }, {} as any);
                 }
@@ -91,6 +110,7 @@ export default class RoundFeedback {
                         healFactor,
                         attacker.duck.rarity,
                         Math.min(attacker.duck.achievements.a.length, 1),
+                        attacker.bonusHeal,
                     ),
                 };
 
@@ -99,6 +119,7 @@ export default class RoundFeedback {
                         healEnemyFactor,
                         attacker.duck.rarity,
                         Math.min(attacker.duck.achievements.a.length, 1),
+                        0,
                     ),
                 };
             }

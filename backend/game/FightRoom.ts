@@ -442,7 +442,14 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         }
         return copyPlayer;
     }
-
+    performBonusHeal(player: Player): Player {
+        const copyPlayer = player;
+        if (copyPlayer.model.healPerRound > 0) {
+            const healPerRound = copyPlayer.model.healPerRound;
+            copyPlayer.model.hp = Math.min(copyPlayer.model.max_hp, copyPlayer.model.hp + healPerRound);
+        }
+        return copyPlayer;
+    }
     performFreeze(attacker: Player, defender: Player, round: GameplayRoundSchema): Player {
         const copyDefender = defender;
         const selectedMove = this.selectMoveByKey(attacker, round);
@@ -476,6 +483,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
                 healAction.factor,
                 attacker.model.duck.rarity,
                 Math.min(attacker.model.duck.achievements.a.length, 1),
+                attacker.model.bonusHeal,
             );
             const realHeal = Math.min(attacker.model.max_hp - attacker.model.hp, heal);
             copyAttacker.model.hp = Math.min(attacker.model.max_hp, attacker.model.hp + heal);
@@ -486,12 +494,12 @@ export default class FightRoom extends Room<FightGameplaySchema> {
                 copyRound.results.get(attacker.sessionId).Heal = 'NULL';
             }
         }
-
         if (healEnemyAction) {
             const heal = calculateHeal(
                 healEnemyAction.factor,
                 attacker.model.duck.rarity,
                 Math.min(attacker.model.duck.achievements.a.length, 1),
+                0,
             );
             const realHeal = Math.min(defender.model.max_hp - defender.model.hp, heal);
             copyDefender.model.hp = Math.min(defender.model.max_hp, defender.model.hp + heal);
@@ -511,6 +519,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         attackAction: GameplayAction,
         reflectOpponentAction: GameplayAction,
         notBlockedAttacks: number,
+        damagePrevention: number,
     ): number[] {
         let factor = 0;
         let damage = 0;
@@ -521,15 +530,33 @@ export default class FightRoom extends Room<FightGameplaySchema> {
                 factor = reflectOpponentAction.factor;
             }
             reflectDamage =
-                (calculateDamage(attackAction.factor, attacker.model.duck.rarity) * notBlockedAttacks) / (10 / factor);
+                (calculateDamage(
+                    attackAction.factor,
+                    attacker.model.duck.rarity,
+                    attacker.model.bonusDamage,
+                    damagePrevention,
+                ) *
+                    notBlockedAttacks) /
+                (10 / factor);
         }
 
         damage =
-            (calculateDamage(attackAction.factor, attacker.model.duck.rarity) * notBlockedAttacks) /
+            (calculateDamage(
+                attackAction.factor,
+                attacker.model.duck.rarity,
+                attacker.model.bonusDamage,
+                damagePrevention,
+            ) *
+                notBlockedAttacks) /
             (10 / (10 - factor));
         return [damage, reflectDamage];
     }
 
+    performRoundingHealth(attacker: Player): any {
+        const copyAttacker = attacker;
+        copyAttacker.model.hp = Math.max(0, attacker.model.hp);
+        return copyAttacker;
+    }
     performAttacks(attacker: Player, defender: Player, round: GameplayRoundSchema): any[] {
         const copyAttacker = attacker;
         const copyDefender = defender;
@@ -559,11 +586,12 @@ export default class FightRoom extends Room<FightGameplaySchema> {
                     attackAction,
                     reflectOpponentAction,
                     notBlockedAttacks,
+                    defender.model.damagePrevention,
                 );
-                copyDefender.model.hp = Math.max(0, defender.model.hp - damage);
+                copyDefender.model.hp = defender.model.hp - damage;
                 copyRound.results.get(attacker.sessionId).Attack = `${damage}`;
 
-                copyAttacker.model.hp = Math.max(0, attacker.model.hp - reflectDamage);
+                copyAttacker.model.hp = attacker.model.hp - reflectDamage;
                 copyRound.results.get(defender.sessionId).Attack = `${reflectDamage}`;
             } else {
                 copyRound.results.get(attacker.sessionId).Attack = 'NULL';
@@ -707,6 +735,11 @@ export default class FightRoom extends Room<FightGameplaySchema> {
 
             player2 = this.performBonusShields(player2, round);
         }
+
+        player1 = this.performBonusHeal(player1);
+        player2 = this.performBonusHeal(player2);
+        player1 = this.performRoundingHealth(player1);
+        player2 = this.performRoundingHealth(player2);
 
         round.finishedAt = Date.now();
 

@@ -115,7 +115,7 @@ export default class GameplayService {
 
     static async joinGame(server: string, fightId: string): Promise<any> {
         if (this.fightRoom) await this.leaveGame();
-        const ssl = window.location.protocol === 'https:';
+        const ssl = window.location.protocol === 'https:' || !server.includes('localhost');
         const serverHost = `${ssl ? 'wss' : 'ws'}://${server}`;
         this.client = new Client(serverHost);
         // const reconnectedRoom = await this.tryReconnect();
