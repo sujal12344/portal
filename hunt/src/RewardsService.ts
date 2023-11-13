@@ -161,7 +161,7 @@ export class RewardsService {
         const random = randomFromSeed({
             seed: getRandomInteger(seed, blockHeader, 4),
             min: 0,
-            max: 100,
+            max: 500,
         });
 
         log('[DAILY ITEM REWARD][RANDOM]', address, random);
@@ -217,7 +217,7 @@ export class RewardsService {
             until: dayjs().endOf('day').valueOf(),
         });
 
-        log(`[${reward.name} REWARD][CHANCE]`, address, chance);
+        log(`[${reward.name} REWARD][CHANCE]`, address, chance, random);
 
         if (random < chance) {
             try {
