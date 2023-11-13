@@ -184,6 +184,11 @@ export class RewardsService {
             return null;
         }
 
+        if (openedRewardWithoutRopeUse.length >= limitPerDayForNonRope && !ropeUsed) {
+            log('[DAILY REWARD][LIMIT PER DAY EXCEEDED FOR NOT ROPED USERS]', address);
+            return null;
+        }
+
         if (
             openedRewardWithoutRopeUse.length >= limitPerDayForNonRope &&
             openedRewardWithRopeUse.length >= limitPerDay
