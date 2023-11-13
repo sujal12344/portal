@@ -128,7 +128,11 @@ class GameParamsServices {
         let additionalCapacity = duckCapacityStorage.getAdditionalCapacityByDuck(duck.assetId) ?? 0;
         const capacityFromFireSuit =
             (await wearableContractDataStorage.getDuckAdditionalCapacityFromFireSuit(duck.assetId)) ?? 0;
-        additionalCapacity = additionalCapacity + capacityFromFireSuit;
+        const { additionalCapacity: capacityFromPets = 0 } = await wearableContractDataStorage.getDuckABonusFromPets(
+            duck.assetId,
+        );
+
+        additionalCapacity = additionalCapacity + capacityFromFireSuit + capacityFromPets;
         log('[CALCULATE_REWARD][desiredSpice]', duck.assetId, desiredSpice);
         log('[CALCULATE_REWARD][additionalCapacity]', duck.assetId, additionalCapacity);
 
