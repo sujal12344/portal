@@ -59,6 +59,10 @@ export interface GameplayPlayer {
     cardTurnsFrozen: number;
     bonusShield: number;
     farm: string; // Farm contract
+    healPerRound: number;
+    bonusDamage: number;
+    bonusHeal: number;
+    damagePrevention: number;
 }
 
 export interface Gameplay {

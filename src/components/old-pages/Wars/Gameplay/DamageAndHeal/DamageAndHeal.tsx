@@ -1,6 +1,6 @@
 import { FC, useEffect, useRef, useState } from 'react';
 
-import { Gameplay } from '$shared/types';
+import { Gameplay, GameplayPlayer } from '$shared/types';
 
 import classes from './DamageAndHeal.module.sass';
 import RoundFeedback, { RoundFeedbackItem } from '../RoundFeedback';
@@ -9,9 +9,11 @@ interface DamageAndHealProps {
     gameplay: Gameplay;
     playerId: string;
     opponentId: string;
+    player: GameplayPlayer;
+    enemy: GameplayPlayer;
 }
 
-const DamageAndHeal: FC<DamageAndHealProps> = ({ gameplay, playerId, opponentId }) => {
+const DamageAndHeal: FC<DamageAndHealProps> = ({ gameplay, playerId, opponentId, player, enemy }) => {
     const [feedback, setFeedback] = useState<{ [key: string]: RoundFeedbackItem }>({});
     const [timeout, setTimeout] = useState<number>(0);
     const receivedDamage = useRef(0);
@@ -25,12 +27,21 @@ const DamageAndHeal: FC<DamageAndHealProps> = ({ gameplay, playerId, opponentId 
         const unsubscribeFeedback = RoundFeedback.getFeedbackFromGameplay(gameplay, setFeedback, setTimeout);
         receivedDamage.current = RoundFeedback.getRoundDamage(feedback[opponentId]);
         performedDamage.current = RoundFeedback.getRoundDamage(feedback[playerId]);
+
         receivedReflectDamage.current = RoundFeedback.getRoundReflectDamage(feedback[playerId]);
         performedReflectDamage.current = RoundFeedback.getRoundReflectDamage(feedback[opponentId]);
+
         totalHeal.current = RoundFeedback.getRoundHeal(feedback[playerId]);
         totalHeal.current += RoundFeedback.getRoundHealEnemy(feedback[opponentId]);
+        if (player?.healPerRound) {
+            totalHeal.current += player.healPerRound;
+        }
+
         totalHealEnemy.current = RoundFeedback.getRoundHeal(feedback[opponentId]);
         totalHealEnemy.current += RoundFeedback.getRoundHealEnemy(feedback[playerId]);
+        if (enemy?.healPerRound) {
+            totalHealEnemy.current += enemy.healPerRound;
+        }
 
         return () => {
             if (unsubscribeFeedback) {
@@ -41,7 +52,7 @@ const DamageAndHeal: FC<DamageAndHealProps> = ({ gameplay, playerId, opponentId 
                 window.clearTimeout(timeout);
             }
         };
-    }, [feedback, gameplay, opponentId, playerId, timeout]);
+    }, [feedback, gameplay, opponentId, playerId, player, enemy, timeout]);
 
     return (
         <div>
@@ -62,10 +73,12 @@ const DamageAndHeal: FC<DamageAndHealProps> = ({ gameplay, playerId, opponentId 
                 </div>
             )}
             {!totalHeal.current ? null : (
-                <div className={`${classes.heal} ${classes.heal_received}`}>{totalHeal.current}</div>
+                <div className={`${classes.heal} ${classes.heal_received}`}>Self heal: {totalHeal.current}</div>
             )}
             {!totalHealEnemy.current ? null : (
-                <div className={`${classes.heal} ${classes.heal_performed}`}>{totalHealEnemy.current}</div>
+                <div className={`${classes.heal} ${classes.heal_performed}`}>
+                    Enemy Healed: {totalHealEnemy.current}
+                </div>
             )}
         </div>
     );

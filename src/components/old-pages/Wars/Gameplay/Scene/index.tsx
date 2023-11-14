@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 
-import type { WarsState, Gameplay, GameplayTurnState } from '$shared/types';
+import type { Gameplay, GameplayTurnState, WarsState } from '$shared/types';
 
 import classes from './Scene.module.sass';
 import HUD from './HUD';
@@ -12,6 +12,7 @@ interface SceneProps {
     turnState: GameplayTurnState;
     updateTurnState: (turnState: GameplayTurnState) => void;
 }
+
 const Scene: FC<SceneProps> = ({ wars, gameplayState, turnState, updateTurnState, currentRound }) => (
     <div className={classes.root}>
         <div className={classes.inner}>

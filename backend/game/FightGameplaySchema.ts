@@ -1,24 +1,25 @@
 // eslint-disable-next-line max-classes-per-file
-import { Schema, ArraySchema, MapSchema, type } from '@colyseus/schema';
+import { ArraySchema, MapSchema, Schema, type } from '@colyseus/schema';
 
 import type {
+    DuckAchievements,
     Gameplay,
+    GameplayAction,
     GameplayAvailableMoves,
     GameplayMove,
     GameplayPlayer,
     GameplayPlayerAction,
+    GameplayPlayerDuck,
     GameplayPlayerMove,
     GameplayRound,
-    GameplayAction,
-    GameplayTurnState,
-    GameplayPlayerDuck,
     GameplayRoundResult,
-    DuckAchievements,
+    GameplayTurnState,
 } from '$shared/types';
 import { BASE_HP, CARDS_PER_ROUND } from '$shared/constants';
 import { GameplayActionTarget, GameplayActionType } from '$shared/enums';
 
 import { CycledCollection } from './CycledCollection';
+import { calculateBonusDamage, calculateBonusHp, calculateDamagePrevention } from '$shared/domain/gameplay';
 
 export class GameplayPlayerActionSchema extends Schema implements GameplayPlayerAction {
     @type('string')
@@ -127,6 +128,18 @@ export class GameplayPlayerSchema extends Schema implements GameplayPlayer {
     @type('uint8')
     cardTurnsFrozen: number;
 
+    @type('uint8')
+    healPerRound: number;
+
+    @type('number')
+    bonusDamage: number;
+
+    @type('number')
+    bonusHeal: number;
+
+    @type('number')
+    damagePrevention: number;
+
     constructor(address: string, farm: string, duck: GameplayPlayerDuck) {
         super();
         this.id = address;
@@ -136,24 +149,29 @@ export class GameplayPlayerSchema extends Schema implements GameplayPlayer {
         this.turnsFrozen = 0;
         this.bonusShield = 0;
         this.cardTurnsFrozen = 0;
+        this.healPerRound = 0;
+        this.bonusDamage = 0;
+        this.damagePrevention = 0;
         this.farm = farm;
 
-        if (duck.items.find((item) => item === 'CUPID')) {
-            this.hp += 20;
-        }
-        if (duck.items.find((item) => item === 'TURTLE')) {
-            this.hp += 5;
-        }
-        if (duck.items.find((item) => item === 'FIRE_HELMET')) {
-            this.hp += 5;
-        }
-        if (duck.items.find((item) => item === 'FIRE_TAIL')) {
-            this.hp += 2;
-        }
+        this.hp += calculateBonusHp(duck);
+        this.max_hp = this.hp;
+        this.bonusHeal = 0;
+
         if (duck.items.find((item) => item === 'FIRE_SHIELD')) {
             this.bonusShield += 5;
         }
-        this.max_hp = this.hp;
+        if (duck.items.find((item) => item === 'BORZOI')) {
+            this.healPerRound += 3;
+        }
+        if (duck.items.find((item) => item === 'PEACOCK')) {
+            this.bonusHeal += 3;
+        }
+        if (duck.achievements.a.length > 0) {
+            this.bonusHeal += Math.round(((100 - duck.rarity) / 100) * 3 + 1) * Math.min(duck.achievements.a.length, 1);
+        }
+        this.bonusDamage += calculateBonusDamage(duck);
+        this.damagePrevention += calculateDamagePrevention(duck);
     }
 }
 
