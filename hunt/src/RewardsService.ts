@@ -169,7 +169,7 @@ export class RewardsService {
         const promises = allRewards.map(async (reward) => {
             const egg = await goldenEggRepository.getOpenedTodayRewardByName(reward.name);
 
-            return { ...reward, opened: !!egg, ropeUsed: egg?.ropeUsed };
+            return { ...reward, opened: !!egg, ropeUsed: egg?.ropeUsed || !!egg?.ropedByUserAddress };
         });
 
         const allRewardsWithStatus = await Promise.all(promises);
