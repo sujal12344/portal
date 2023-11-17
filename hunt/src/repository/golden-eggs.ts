@@ -290,33 +290,7 @@ const goldenEggRepository = {
                         ],
                     },
                 },
-                {
-                    $lookup: {
-                        from: 'ducksinhunts',
-                        as: 'ducks',
-                        let: {
-                            userAddress: '$userAddress',
-                        },
-                        pipeline: [
-                            {
-                                $match: {
-                                    $expr: {
-                                        $and: [{ $eq: ['$$userAddress', '$owner'] }],
-                                    },
-                                },
-                            },
-                            {
-                                $group: {
-                                    _id: { userAddress: '$userAddress' },
-                                    count: {
-                                        $sum: 1,
-                                    },
-                                },
-                            },
-                        ],
-                    },
-                },
-                { $sort: { count: -1, userAddress: -1 } },
+                { $sort: { userAddress: -1 } },
             ])
             .exec();
     },
@@ -375,51 +349,18 @@ const goldenEggRepository = {
                     },
                 },
                 {
-                    $lookup: {
-                        from: 'ducksinhunts',
-                        as: 'ducks',
-                        let: {
-                            userAddress: '$userAddress',
-                        },
-                        pipeline: [
-                            {
-                                $match: {
-                                    $expr: {
-                                        $and: [{ $eq: ['$$userAddress', '$owner'] }],
-                                    },
-                                },
-                            },
-                            {
-                                $group: {
-                                    _id: { userAddress: '$userAddress' },
-                                    count: {
-                                        $sum: 1,
-                                    },
-                                },
-                            },
-                        ],
-                    },
-                },
-                {
                     $match: {
-                        $and: [
+                        $or: [
                             {
-                                $or: [
-                                    {
-                                        'cheats.0.submittedCheatsCount': { $eq: 0 },
-                                    },
-                                    {
-                                        cheats: { $size: 0 },
-                                    },
-                                ],
+                                'cheats.0.submittedCheatsCount': { $eq: 0 },
                             },
                             {
-                                'ducks.0.count': { $gte: 1 },
+                                cheats: { $size: 0 },
                             },
                         ],
                     },
                 },
-                { $sort: { count: -1, userAddress: -1 } },
+                { $sort: { userAddress: -1 } },
             ])
             .exec();
     },
@@ -644,46 +585,13 @@ const goldenEggRepository = {
                     },
                 },
                 {
-                    $lookup: {
-                        from: 'ducksinhunts',
-                        as: 'ducks',
-                        let: {
-                            openedByUserAddress: '$openedByUserAddress',
-                        },
-                        pipeline: [
-                            {
-                                $match: {
-                                    $expr: {
-                                        $and: [{ $eq: ['$$openedByUserAddress', '$owner'] }],
-                                    },
-                                },
-                            },
-                            {
-                                $group: {
-                                    _id: { userAddress: '$userAddress' },
-                                    count: {
-                                        $sum: 1,
-                                    },
-                                },
-                            },
-                        ],
-                    },
-                },
-                {
                     $match: {
-                        $and: [
+                        $or: [
                             {
-                                $or: [
-                                    {
-                                        'cheats.0.submittedCheatsCount': { $eq: 0 },
-                                    },
-                                    {
-                                        cheats: { $size: 0 },
-                                    },
-                                ],
+                                'cheats.0.submittedCheatsCount': { $eq: 0 },
                             },
                             {
-                                'ducks.0.count': { $gte: 1 },
+                                cheats: { $size: 0 },
                             },
                         ],
                     },
@@ -729,46 +637,13 @@ const goldenEggRepository = {
                     },
                 },
                 {
-                    $lookup: {
-                        from: 'ducksinhunts',
-                        as: 'ducks',
-                        let: {
-                            openedByUserAddress: '$openedByUserAddress',
-                        },
-                        pipeline: [
-                            {
-                                $match: {
-                                    $expr: {
-                                        $and: [{ $eq: ['$$openedByUserAddress', '$owner'] }],
-                                    },
-                                },
-                            },
-                            {
-                                $group: {
-                                    _id: { userAddress: '$userAddress' },
-                                    count: {
-                                        $sum: 1,
-                                    },
-                                },
-                            },
-                        ],
-                    },
-                },
-                {
                     $match: {
-                        $and: [
+                        $or: [
                             {
-                                $or: [
-                                    {
-                                        'cheats.0.submittedCheatsCount': { $eq: 0 },
-                                    },
-                                    {
-                                        cheats: { $size: 0 },
-                                    },
-                                ],
+                                'cheats.0.submittedCheatsCount': { $eq: 0 },
                             },
                             {
-                                'ducks.0.count': { $gte: 1 },
+                                cheats: { $size: 0 },
                             },
                         ],
                     },

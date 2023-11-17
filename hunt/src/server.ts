@@ -862,6 +862,7 @@ server.get('/api/v1/admin/:address', adminAuthGuardMiddleware, async (context, r
     }
 });
 
+// TODO: rename the endpoint, we don't check for ducks
 server.get('/api/v1/not-paid-users-with-ducks', adminAuthGuardMiddleware, async (context, res, resolve) => {
     try {
         const result = await adminService.getNotPaidUsersWithDucks();
