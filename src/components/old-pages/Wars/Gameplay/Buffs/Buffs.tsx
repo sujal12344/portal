@@ -15,12 +15,12 @@ const Buffs: FC<BuffsProps> = ({ player, title }) => {
                 <Trans i18nKey={`${title}`} />
             </h1>
             <ul>
-                {player?.bonusShield && <li>BonusShields: {player?.bonusShield}</li>}
-                {player?.healPerRound && <li>Bonus Heal Per Round: {player?.healPerRound}</li>}
-                {player?.turnsFrozen && <li>Frozen: {player?.turnsFrozen}</li>}
-                {player?.bonusDamage && <li>BonusDamage: {player?.bonusDamage}</li>}
-                {player?.damagePrevention && <li>DamagePrevention: {player?.damagePrevention}</li>}
-                {player?.bonusHeal && <li>BonusHeal: {player?.bonusHeal}</li>}
+                {player?.bonusShield > 0 && <li>BonusShields: {player?.bonusShield}</li>}
+                {player?.healPerRound > 0 && <li>Bonus Heal Per Round: {player?.healPerRound}</li>}
+                {player?.turnsFrozen > 0 && <li>Frozen: {player?.turnsFrozen}</li>}
+                {player?.bonusDamage > 0 && <li>BonusDamage: {player?.bonusDamage}</li>}
+                {player?.damagePrevention > 0 && <li>DamagePrevention: {player?.damagePrevention}</li>}
+                {player?.bonusHeal > 0 && <li>BonusHeal: {player?.bonusHeal}</li>}
             </ul>
         </div>
     );
