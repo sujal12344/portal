@@ -1,6 +1,7 @@
 import { TFunction } from 'react-i18next';
 
 import { Worlds } from '$shared/enums';
+import { IArtefact } from '$shared/types';
 
 import ducksService from '$/services/api/ducks';
 import { getOrderByTypes, Tabs } from '$/components/old-pages/Portfolio/misc';
@@ -182,6 +183,15 @@ interface IGetTurtlesForSelectedBeach {
     items: any;
     selectTurtleForBeachColor: string | null;
 }
+interface IGetArtefactsForSelectedItem {
+    Artefacts: any;
+    selectArtefactForItems: IArtefact | null;
+}
+
+export const getArtefactsForSelectedItem = ({
+    Artefacts,
+    selectArtefactForItems,
+}: IGetArtefactsForSelectedItem): any[] => Artefacts.filter((item) => item.name === selectArtefactForItems?.name);
 
 export const getTurtlesForSelectedBeach = ({ items, selectTurtleForBeachColor }: IGetTurtlesForSelectedBeach): any[] =>
     items[Tabs.Turtles].filter(({ onSale, onFarming, name }) => {

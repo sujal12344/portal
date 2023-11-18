@@ -52,6 +52,7 @@ class LocalCache {
         configService.getValue('OPENSEA_GATEWAY_DAPP_ADDRESS'),
         configService.getValue('RENT_DAPP_ADDRESS'),
         configService.getValue('HUNT_MULTIPLIERS_DAPP_ADDRESS'),
+        configService.getValue('PETE_DAPP_ADDRESS'),
     ];
 
     issuingDApps = [
@@ -67,6 +68,7 @@ class LocalCache {
         configService.getValue('GAME_DAPP_ADDRESS'),
         configService.getValue('METARACE_DAPP_ADDRESS'),
         configService.getValue('NEW_HUNT_DAPP_ADDRESS'),
+        configService.getValue('PETE_DAPP_ADDRESS'),
     ];
 
     stakingDApps = [

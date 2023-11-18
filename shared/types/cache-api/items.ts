@@ -1,7 +1,7 @@
 import type { Pagination } from '../api';
 import type { Auction } from './auctions';
 import type { Connection, CommonNft, Lock } from './common';
-
+import type { Pete } from './pete';
 export interface Mantle extends CommonNft {
     name: 'DUCK-MANTLE-0';
     type: 'MANTLE';
@@ -25,7 +25,7 @@ export interface Artefact extends CommonNft {
     locks?: Lock[];
 }
 
-export type Item = Mantle | AccessItem | Artefact;
+export type Item = Mantle | AccessItem | Artefact | Pete;
 
 export type EmptyPerches = {
     R: number;
@@ -35,5 +35,5 @@ export type EmptyPerches = {
 };
 
 export interface UserItemsFilters extends Pagination {
-    type?: 'MANTLE' | 'ART' | 'ACCESS';
+    type?: 'MANTLE' | 'ART' | 'ACCESS' | 'PETE';
 }

@@ -60,6 +60,7 @@ const ROUTES = {
     DUCKLINGS: '/portfolio/:address/baby-ducks',
     FREE_DUCKLING: '/duckling/free-duckling',
     ITEM: '/item/:nftId',
+    PETE: '/pete/:nftId',
     PERMISSIONLESS: '/permissionless',
     PERMISSIONLESS_PROMO: '/permissionless/promo/:code',
     EVENT: '/event/:eventName',

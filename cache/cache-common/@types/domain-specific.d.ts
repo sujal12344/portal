@@ -4,6 +4,7 @@ declare type nftId = string;
 declare type duckId = nftId;
 declare type sduckId = nftId;
 declare type itemId = nftId;
+declare type peteId = nftId;
 declare type assetId = nftId;
 declare type ducklingId = nftId;
 declare type artefactId = nftId;

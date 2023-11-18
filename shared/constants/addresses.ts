@@ -47,6 +47,7 @@ export type Addresses = {
     RENT_DAPP_ADDRESS: string;
     AMM_DAPP_ADDRESS: string;
     AMM_DAPP_LAYER_2_ADDRESS: string;
+    PETE_DAPP_ADDRESS: string;
 };
 
 const ADDRESS: RecordByEnv<Addresses> = {
@@ -97,6 +98,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         RENT_DAPP_ADDRESS: '3P8FgFUEvZCD1c6FkZM3zT5eYezocydyxDD',
         AMM_DAPP_ADDRESS: '3P5s8fYvGZuf8WGv5SVJYqyo5mbXUhhtKWj',
         AMM_DAPP_LAYER_2_ADDRESS: '3PApVHkhfXbtavRDKEmUnQ6erZ3FqvTmvTs',
+        PETE_DAPP_ADDRESS: '3PBf2jd3ZEPX7NHQvVarscTjLQ8bk43uAfn',
     },
     PRODUCTION: {
         ORACLE: '3PJgZ6AK1WVCpdCmEZpesHmaKvrQDdXG5og',
@@ -145,6 +147,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         RENT_DAPP_ADDRESS: '3P355gZeQTTSwE5Cynz9FQekvWJRhASBHFC',
         AMM_DAPP_ADDRESS: '3PAZsTidSJHjo1xxqY9t3Rvuk144u3EHQXQ',
         AMM_DAPP_LAYER_2_ADDRESS: '3PJwsxCtCXTxex5dPSFjYGp95mxF1BDJDnq',
+        PETE_DAPP_ADDRESS: '3PBf2jd3ZEPX7NHQvVarscTjLQ8bk43uAfn',
     },
     TEST: {
         ORACLE: '3P4vXL8gU27PhQv8sMT9jmoQY3oFqJNRWT9',
@@ -193,6 +196,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         RENT_DAPP_ADDRESS: '3P8FgFUEvZCD1c6FkZM3zT5eYezocydyxDD',
         AMM_DAPP_ADDRESS: '3P5s8fYvGZuf8WGv5SVJYqyo5mbXUhhtKWj',
         AMM_DAPP_LAYER_2_ADDRESS: '3PApVHkhfXbtavRDKEmUnQ6erZ3FqvTmvTs',
+        PETE_DAPP_ADDRESS: '3PBf2jd3ZEPX7NHQvVarscTjLQ8bk43uAfn',
     },
 };
 

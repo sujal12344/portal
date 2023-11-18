@@ -10,6 +10,8 @@ import { ROUTES } from '$/constants';
 import Spinner from '$/components/common/Spinner';
 import { AbstractArtefact, CardsContainer } from '$/components/Cards';
 import CollapsablePagination from '$/components/common/CollapsablePagination';
+import PeteCard from '$/components/Cards/PeteCard/PeteCard';
+import peteService from '$/services/api/pete';
 
 import EmptyIssue from '../EmptyIssue';
 import { useFilteredArtefacts, useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
@@ -17,6 +19,7 @@ import { enrichAssetData } from '../../utils';
 import { EDealTypes } from '../../types';
 import getFooterConfig from './config';
 import st from './TabOffers.module.scss';
+import useFilteredPetes from '../../hooks/useFilteredPetes';
 
 const ArtefactOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
@@ -26,18 +29,21 @@ const ArtefactOffers = (): JSX.Element => {
 
     const eggPrice = usePrice('EGG/USDT');
     const wavesPrice = usePrice('WAVES/USDT');
-    const { isLoading: isOffersLoading, data: { items } = {} } = useMarketplaceOffers();
+    const { isLoading: isOffersLoading, data: { items } = {}, data: { petes } = {} } = useMarketplaceOffers();
 
     const { instantBuy } = useInstantBuy();
-
     const artefactsOnSale = useMemo(
         () => items?.map((item) => enrichAssetData(wavesPrice, eggPrice, item)),
         [items, eggPrice, wavesPrice],
     );
-
+    const petesOnSale = useMemo(
+        () => petes?.map((pete) => enrichAssetData(wavesPrice, eggPrice, pete)),
+        [petes, eggPrice, wavesPrice],
+    );
+    const filteredPetes = useFilteredPetes(petesOnSale);
     const filteredArtefacts = useFilteredArtefacts(artefactsOnSale);
+    const petesSorted = useSortedItems(filteredPetes);
     const artefacts = useSortedItems(filteredArtefacts);
-
     const {
         currentPage,
         startPosition,
@@ -52,7 +58,10 @@ const ArtefactOffers = (): JSX.Element => {
         () => artefacts.slice(startPosition, endPosition),
         [artefacts, endPosition, startPosition],
     );
-
+    const petesOnPage = useMemo(
+        () => petesSorted.slice(startPosition, endPosition),
+        [endPosition, petesSorted, startPosition],
+    );
     const handleClick = useCallback(
         ({ auctionId, assetId, instantPrice, eggSell }) => {
             if (dealType === EDealTypes.INSTANT) {
@@ -105,6 +114,35 @@ const ArtefactOffers = (): JSX.Element => {
                                 assetDetails: item,
                                 auctionDetails: item.auction,
                                 owner: item.owner,
+                            })}
+                            footer={footer}
+                            onClick={handleClick({ auctionId, instantPrice, eggSell })}
+                        />
+                    );
+                })}
+                {petesOnPage.map((item) => {
+                    const { assetId, auction, auctionId } = item;
+                    const { eggSell, instantPrice } = auction || {};
+
+                    const footer = getFooterConfig({
+                        isArtefact: true,
+                        item,
+                        address: userAddress,
+                        dealType,
+                        eggPrice,
+                        history,
+                        wavesPrice,
+                        handleInstantBuy,
+                    });
+                    return (
+                        <PeteCard
+                            isAuth
+                            key={assetId}
+                            nft={peteService.formatPeteData({
+                                assetDetails: item,
+                                auctionDetails: item.auction,
+                                owner: item.owner,
+                                type: 'PETE',
                             })}
                             footer={footer}
                             onClick={handleClick({ auctionId, instantPrice, eggSell })}

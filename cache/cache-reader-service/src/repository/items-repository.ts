@@ -179,7 +179,7 @@ const itemsRepository = {
             {
                 $match: {
                     assetId: { $in: assetIds as any },
-                    type: { $in: ['MANTLE', 'ARTEFACT', 'ACCESS'] as any },
+                    type: { $in: ['MANTLE', 'ARTEFACT', 'ACCESS', 'PETE'] as any },
                 },
             },
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),

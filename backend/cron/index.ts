@@ -19,12 +19,14 @@ import collectRewards from './collect-rewards';
 import PlayerModel from '../game/models/player';
 import GameModel from '../game/models/game';
 import InGameNumbers from './in-game-numbers';
+import peteService from '../services/PeteService';
 
 let marketplaceUpdateInProgress = false;
 let marketplaceUpdateStartedTs = 0;
 const isMasterProcess = process.env.pm_id ? parseInt(process.env.pm_id, 10) === 0 : true;
 
 const AUCTION_DAPP_ADDRESS = getAddress('AUCTION_DAPP');
+const PETE_DAPP_ADDRESS = getAddress('PETE_DAPP_ADDRESS');
 
 const updateDuckRaritiesJob = new CronJob('0 0 * * *', () => {
     updateDucksWithFarmingPower()
@@ -80,8 +82,18 @@ const updateMarketplaceJob = new CronJob('*/30 * * * *', async () => {
                 }),
             ),
         );
+        const petes = await peteService.fetchPeteDetailsForAddress(AUCTION_DAPP_ADDRESS).then((petes) =>
+            petes.map((pete) =>
+                peteService.formatPeteData({
+                    assetDetails: pete,
+                    owner: AUCTION_DAPP_ADDRESS,
+                    onSale: true,
+                    type: 'PETE',
+                }),
+            ),
+        );
         const batches = [];
-        const allNfts = [...artefacts, ...readyDucks, ...readyTurtles];
+        const allNfts = [...artefacts, ...readyDucks, ...readyTurtles, ...petes];
         let i;
         let j;
         const chunk = 30;
@@ -115,8 +127,8 @@ const updateMarketplaceJob = new CronJob('*/30 * * * *', async () => {
                 const ducks = res.filter((item) => !item.isArtefact && item.name.startsWith('DUCK-'));
                 const items = res.filter((item) => item.isArtefact);
                 const turtles = res.filter((item) => item.name.startsWith('TRTL-'));
-
-                return MarketplaceModel.set({ ducks, items, turtles } as any);
+                const petes = res.filter((item) => item.issuer === PETE_DAPP_ADDRESS);
+                return MarketplaceModel.set({ ducks, items, turtles, petes } as any);
             })
             .catch((e) => {
                 log(

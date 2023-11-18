@@ -1,4 +1,4 @@
-export type ItemType = 'MANTLE' | 'ARTEFACT' | 'ACCESS';
+export type ItemType = 'MANTLE' | 'ARTEFACT' | 'ACCESS' | 'PETE';
 
 export type NftType = ItemType | 'DUCK' | 'DUCKLING' | 'TRTL';
 

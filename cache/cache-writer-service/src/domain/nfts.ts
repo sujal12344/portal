@@ -1,6 +1,7 @@
 import type { AssetDetails, AssetStateUpdate, ParsedTransaction } from '../types';
+import { configService } from '../../../cache-common/ConfigService';
 
-export const getNftType = (name: string) => {
+export const getNftType = (name: string, issuer: string) => {
     if (name.startsWith('DUCK-MANTLE')) {
         return 'MANTLE';
     }
@@ -19,6 +20,9 @@ export const getNftType = (name: string) => {
     if (name.startsWith('TRTL')) {
         return 'TRTL';
     }
+    if (issuer == configService.getValue('PETE_DAPP_ADDRESS')) {
+        return 'PETE';
+    }
 };
 
 export const hasNewAsset = ({ before, after }: AssetStateUpdate) =>
@@ -28,7 +32,8 @@ export const hasNewAsset = ({ before, after }: AssetStateUpdate) =>
         after.name.startsWith('TRTL-') ||
         after.name.startsWith('ART-') ||
         after.name.startsWith('ACCESS-') ||
-        after.name.startsWith('BABY-'));
+        after.name.startsWith('BABY-') ||
+        after.issuer === configService.getValue('PETE_DAPP_ADDRESS'));
 
 //TODO: turtles burn nft
 export const hasAssetBurn = ({ before, after }: AssetStateUpdate) =>

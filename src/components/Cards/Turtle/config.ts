@@ -13,7 +13,6 @@ interface IGetButtonText {
 
 export const getButtonText = (data: IGetButtonText): ReactNode => {
     const { onSale, onFarming, claim, buttonText = '', t } = data;
-    console.log(onSale);
 
     switch (true) {
         case Boolean(buttonText): {

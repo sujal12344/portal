@@ -13,6 +13,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import Icon from '$/components/common/Icon';
 import ExternalLink from '$/components/common/ExternalLink';
 import { useMarketplaceOffers } from '$/hooks/marketplace';
+import peteService from '$/services/api/pete';
 
 import Rarity from '../Rarity';
 import Budget from '../Budget';
@@ -46,16 +47,27 @@ const Sidebar: FC<IProps> = ({ className }) => {
     const { currentParam } = useFilters('itemType');
     const [isOpened, setOpen] = useState(false);
 
-    const { data: { items } = {} } = useMarketplaceOffers();
+    const { data: { items } = {}, data: { petes } = {} } = useMarketplaceOffers();
     const artefactTypes = useMemo(() => {
-        const arrayUniqueByKey = [...new Map((items ?? []).map((item) => [item.type, item])).values()];
+        const arrayUniqueByKey = [
+            ...new Map([...(items ?? []), ...(petes ?? [])].map((item) => [item.type, item])).values(),
+        ];
+
         return (
-            arrayUniqueByKey.map((item) => ({
-                name: item.name,
-                title: t(item.title),
-            })) ?? ARTEFACT_ITEMS
+            arrayUniqueByKey.map((item) => {
+                if (peteService.isPete(item.issuer)) {
+                    return {
+                        name: item.type,
+                        title: t(item.type),
+                    };
+                }
+                return {
+                    name: item.name,
+                    title: t(item.title),
+                };
+            }) || ARTEFACT_ITEMS
         );
-    }, [items, t]);
+    }, [items, petes, t]);
 
     const isItems = [EItemTypes.ITEMS, EItemTypes.STORE].includes(currentParam);
     const itemsGroups = useMemo(

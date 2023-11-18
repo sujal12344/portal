@@ -151,6 +151,7 @@ export interface ICachedMarketplace {
     updatedAt: string;
     __v: number;
     items: ICachedMarketplaceItem[];
+    petes: ICachedMarketplaceItem[];
 }
 
 export interface ICachedRentalMarketplace {

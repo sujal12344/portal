@@ -136,15 +136,14 @@ class FrontendAuctionService extends CommonAuctionService {
             const { data } = await this.helperService.http.get<ICachedMarketplace>(
                 `${this.helperService.API_URL}/v1/cache/marketplace`,
             );
-
             const dataWithStrategy = {
                 ...data,
                 ducks: data.ducks.map((item) => ({ ...item, strategy: getStrategyMocks() })),
                 turtles: data.turtles.map((item) => ({ ...item, strategy: getStrategyMocks() })),
+                petes: data.petes.map((item) => ({ ...item, strategy: getStrategyMocks() })),
             };
 
             this.marketplaceCache.data = dataWithStrategy;
-
             return dataWithStrategy;
         } catch (error: any) {
             console.error('An error occurred in method fetchCachedMarketplace:', error.message);

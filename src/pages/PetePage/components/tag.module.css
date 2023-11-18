@@ -1,0 +1,13 @@
+.tagsWrapper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 10px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-gap: 10px;
+}
+
+.cardsContainer {
+    justify-content: space-evenly;
+}

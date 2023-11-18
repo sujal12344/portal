@@ -265,6 +265,7 @@
         "buy_metarace_suit_desc": "To send a duck to Metarace",
         "buy_loot_box_desc": "Get one of the random items and boost your ducks",
         "select_duck_for_farming": "Select a Duck to Put in Farming",
+        "select_artefact_to_use": "Select a Artefact to use",
         "select_turtle_for_farming": "Select a Turtle to Put in Farming",
         "select_duck_for_wars": "Select a Duck to put mantle on",
         "select_duck_for_metarace": "Select a Duck to put Racer Suit on",
@@ -347,12 +348,12 @@
     },
     "hatch_turtle": {
         "p1": "Turtles are unique NFTs, collectible items serving as a source of passive or active income. Each turtle has a set of genes determining their farming power.",
-        "p2_pink": "TODO: ",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles#breeding-how-to-get-a-unique-turtle",
         "p2_white": "There are 4 first-generation turtles available in the incubator, all of which have 8 genes of one kind. The probability of each turtle hatching is 25%. The background color also plays a role and is selected randomly.",
         "links": {
             "about_ducks": {
                 "title": "About turtles",
-                "link": "TODO"
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles"
             }
         },
         "buttons": {
@@ -1531,24 +1532,24 @@
         "marketplace": "How to buy / sell a duck",
         "rebirth": "Rebirth guide",
         "farming_link": "https://help.wavesducks.com/en/articles/5824780-farming-how-to-produce-eggs",
-        "guide_link": "https://wavesducks.notion.site/Waves-Ducks-Guide-26163c114ea2447aa5796f6fa603d647",
+        "guide_link": "https://waves-ducks-1.gitbook.io/guides/",
         "duxplorer_link": "https://duxplorer.com",
         "breeding_link": "https://help.wavesducks.com/en/articles/5824786-breeding-how-to-create-a-unique-duck",
         "incubator_link": "https://help.wavesducks.com/en/articles/5824783-incubator-how-to-hatch-a-duck",
         "marketplace_link": "https://help.wavesducks.com/en/articles/5824830-marketplace-how-to-buy-or-sell-a-duck",
-        "rebirth_link": "https://www.notion.so/wavesducks/Rebirth-what-to-do-with-the-duck-after-breeding-48d513b30afa43839256cf4ba2f84797",
+        "rebirth_link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/rebirth-what-to-do-with-the-duck-after-breeding",
         "income_text": "How to get income",
         "income_link": "https://help.wavesducks.com/en/articles/5824814-collective-farms-how-to-get-rewards-even-if-you-don-t-have-a-duck-yet",
         "fight_text": "How to fight",
-        "fight_link": "https://www.notion.so/Duck-Wars-How-to-make-money-on-battles-c5d1361f780b4b949eb9e92a02352c01",
+        "fight_link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles",
         "grow_text": "How to grow a baby duck",
         "grow_link": "https://help.wavesducks.com/en/articles/5824725-duckling-how-to-grow-adult-duck-from-baby",
         "yan_link": "https://wavesducks.notion.site/How-to-place-a-bid-c886cce7d5164c769d65c80ccd571815",
         "place_bid": "https://wavesducks.notion.site/How-to-place-a-bid-c886cce7d5164c769d65c80ccd571815",
         "login_to_game": "https://help.wavesducks.com/en/articles/5824810-account-how-to-log-in-to-the-game",
         "details": "Details here",
-        "about_ducks_link": "https://wavesducks.notion.site/Incubator-How-to-hatch-a-duck-39b64bb467c042da9c28048b803c5293",
-        "strong_duck_link": "https://www.notion.so/wavesducks/Breeding-How-to-create-a-unique-duck-5e4e817063364e1fbe35d56fe1db072c",
+        "about_ducks_link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/incubator-how-to-hatch-a-duckling-and-grow-adult-nft-duck",
+        "strong_duck_link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/breeding-how-to-create-a-unique-duck",
         "dw_guide_link": "https://help.wavesducks.com/en/articles/5901658-duck-wars-how-to-fight"
     },
     "collective_farms": {

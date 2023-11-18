@@ -21,6 +21,7 @@ export const Tabs = {
     ArGlasses: 19,
     DucksIdle: 20,
     RebirthsTurtles: 21,
+    Pete: 22,
 };
 
 export const TabNames = {
@@ -43,6 +44,7 @@ export const TabNames = {
     'tutles-on-sale': Tabs.TurtlesOnSale,
     'ducks-idle': Tabs.DucksIdle,
     'rebirths-turtles': Tabs.RebirthsTurtles,
+    'pete': Tabs.Pete,
 };
 
 export const findTabNameByIndex = {
@@ -65,6 +67,7 @@ export const findTabNameByIndex = {
     [Tabs.TurtlesOnSale]: 'turtles-on-sale',
     [Tabs.DucksIdle]: 'ducks-idle',
     [Tabs.RebirthsTurtles]: 'rebirths-turtles',
+    [Tabs.Pete]: 'pete',
 };
 
 export const PerchColor = {

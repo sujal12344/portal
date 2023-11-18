@@ -13,6 +13,7 @@ import { WEARABLE_ITEMS } from '$shared/services/artefact';
 import { isAddress } from '$shared/domain/guards';
 import { isBredDuckling } from '$shared/domain/ducklings';
 
+import peteService from '$/services/api/pete';
 import useAuth from '$/hooks/useAuth';
 import { not, indexBy, prop } from '$/utils/functional';
 import { apiService } from '$/services/apiService';
@@ -37,7 +38,6 @@ import metaraceService from '$/services/api/metarace';
 import duckHuntService from '$/services/api/duck-hunt';
 import referralService from '$/services/api/referral';
 import {
-    Artefact,
     ArGlasses,
     CardsContainer,
     Duck,
@@ -50,12 +50,15 @@ import {
     RebirthTurtlesGates,
     Suit,
     Turtle,
+    AbstractArtefact,
+    Artefact,
 } from '$/components/Cards';
 import WelcomeView from '$/components/WelcomeView';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
 import useJuneFirstCharityModalOpener from '$/hooks/useJuneFirstCharityModalOpener';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import turtlesService from '$/services/api/turtles';
+import PeteCard from '$/components/Cards/PeteCard/PeteCard';
 
 import type { ICommonPageProps, ICommonPageState } from '../common.types';
 import ArtefactOpenModal from './components/ArtefactOpenModal';
@@ -69,6 +72,7 @@ import { getTriggerBlocks } from './components/TriggerBlock';
 import {
     getDucksForSelectedPerch,
     getTurtlesForSelectedBeach,
+    getArtefactsForSelectedItem,
     getItemsOnPage,
     getItemsPerPage,
     ITEMS_PER_PAGE,
@@ -118,10 +122,12 @@ interface IState extends ICommonPageState {
     suitModal: boolean;
     arModal: boolean;
     mantleModal: boolean;
+    artModal: boolean;
     showSelectDuckForArtifactModal: boolean;
 
     selectDuckForPerchColor: string | null;
     selectTurtleForBeachColor: string | null;
+    selectArtefactForItems: IArtefact | null;
     selectedMantleId: string | null;
     selectedArtefact: IArtefact | null;
 
@@ -163,6 +169,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.TurtlesOnSale]: 0,
             [Tabs.DucksIdle]: 0,
             [Tabs.RebirthsTurtles]: 0,
+            [Tabs.Pete]: 0,
         },
         currentPage: {
             [Tabs.AllDucks]: 1,
@@ -183,6 +190,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.TurtlesOnSale]: 1,
             [Tabs.DucksIdle]: 1,
             [Tabs.RebirthsTurtles]: 1,
+            [Tabs.Pete]: 1,
         },
         items: {
             [Tabs.AllDucks]: [],
@@ -207,6 +215,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.ArGlasses]: [],
             [Tabs.DucksIdle]: [],
             [Tabs.RebirthsTurtles]: [],
+            [Tabs.Pete]: [],
         },
 
         activeTab: Tabs.AllDucks,
@@ -220,11 +229,13 @@ class Portfolio extends React.Component<IProps, IState> {
         beachModal: false,
         suitModal: false,
         arModal: false,
+        artModal: false,
         mantleModal: false,
         showSelectDuckForArtifactModal: false,
 
         selectDuckForPerchColor: null,
         selectTurtleForBeachColor: null,
+        selectArtefactForItems: null,
         selectedMantleId: null,
         selectedArtefact: null,
         disableSelectDuckForPerch: false,
@@ -300,6 +311,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 this.updateFreeMantles(address);
                 this.updateAvailableSuits(address);
                 this.updateAvailableArGlasses(address);
+                this.updatePete(address);
                 this.updateRebirths(address);
                 this.updateRebirthsTurtles(address);
                 this.updateBabyDucks(address);
@@ -414,6 +426,20 @@ class Portfolio extends React.Component<IProps, IState> {
             pagesNumber: {
                 ...pagesNumber,
                 [Tabs.Mantles]: 0,
+            },
+        }));
+    }
+
+    async updatePete(address) {
+        const allPete = await peteService.getAllPete(address);
+        this.setState(({ items, pagesNumber }) => ({
+            items: {
+                ...items,
+                [Tabs.Pete]: allPete,
+            },
+            pagesNumber: {
+                ...pagesNumber,
+                [Tabs.Pete]: 0,
             },
         }));
     }
@@ -834,6 +860,12 @@ class Portfolio extends React.Component<IProps, IState> {
         }));
     };
 
+    toggleArtItemsModal = () => {
+        this.setState(({ artModal }) => ({
+            artModal: !artModal,
+        }));
+    };
+
     toggleMantleModal = () => {
         this.setState(({ mantleModal }) => ({
             mantleModal: !mantleModal,
@@ -910,6 +942,13 @@ class Portfolio extends React.Component<IProps, IState> {
         this.setState({
             mantleModal: true,
             selectedMantleId: mantleId,
+        });
+    }
+
+    selectArtefactForItemsClick(artefact: IArtefact) {
+        this.setState({
+            artModal: true,
+            selectArtefactForItems: artefact,
         });
     }
 
@@ -1099,6 +1138,8 @@ class Portfolio extends React.Component<IProps, IState> {
         }
     };
 
+    // selectArtefactForModal = (artefactId: string) => {};
+
     commonSelectDuckForArtefact =
         (
             authServiceMethod: (authType: string, duckId: string, artefactId: string, extraFee) => any,
@@ -1241,7 +1282,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 const status = item.status;
                 const artefact = { id: item.artefactId, level: item.level };
                 // eslint-disable-next-line no-param-reassign
-                obj[level] = obj[level] || { level, artefactId, invested, type, status, artefact, count: 0 }; // Corrected property name
+                obj[level] = obj[level] || { level, artefactId, invested, type, status, artefact, count: 0 };
                 // eslint-disable-next-line no-param-reassign
                 obj[level].count++;
                 return obj;
@@ -1261,7 +1302,7 @@ class Portfolio extends React.Component<IProps, IState> {
 
     reduceListItemsArtifacts = (
         arrayItems: IArtefact[],
-        excludedNames: string[] = ['ART-LAKE', 'ART-HOUSE', 'ART-BIGHOUSE', 'ART-XTREE', 'ART-XSOCK', 'ART-XMISTL'],
+        excludedNames: string[] = [],
     ): Array<{
         item: IArtefact;
         count: number;
@@ -1346,10 +1387,11 @@ class Portfolio extends React.Component<IProps, IState> {
             stats,
             suitModal,
             arModal,
+            artModal,
         } = this.state;
         const numberOfSuits = items[Tabs.Suits].length;
         const mantles = items[Tabs.Mantles];
-
+        const allPete = items[Tabs.Pete];
         const arrayMantles = this.reduceListItemsWar(mantles);
 
         const numberOfArGlasses = items[Tabs.ArGlasses].length;
@@ -1382,7 +1424,6 @@ class Portfolio extends React.Component<IProps, IState> {
             }
             return accumulator;
         }, []);
-
         const arrayArtifacts = this.reduceListItemsArtifacts(Artefacts);
         const {
             auth,
@@ -1413,10 +1454,10 @@ class Portfolio extends React.Component<IProps, IState> {
             t,
         });
 
-        const { selectDuckForPerchColor, selectTurtleForBeachColor } = this.state;
+        const { selectDuckForPerchColor, selectTurtleForBeachColor, selectArtefactForItems } = this.state;
         const ducksForSelectedPerch = getDucksForSelectedPerch({ items, selectDuckForPerchColor });
         const turtlesForSelectedBeach = getTurtlesForSelectedBeach({ items, selectTurtleForBeachColor });
-
+        const artefactsForSelectedItem = getArtefactsForSelectedItem({ Artefacts, selectArtefactForItems });
         const availableDucks = items[Tabs.AllDucks].filter(
             (duck: IDuckDetails) => !duck.onSale && !duck.onFarming && !duck.inWars && !duck.lockedInGame,
         );
@@ -1490,6 +1531,9 @@ class Portfolio extends React.Component<IProps, IState> {
 
                                 {activeTab === Tabs.Artefacts && (
                                     <>
+                                        {allPete.map((pete) => (
+                                            <PeteCard key={pete.assetId} nft={pete} />
+                                        ))}
                                         {numberOfSuits > 0 && (
                                             <Suit
                                                 key={String(0)}
@@ -1556,11 +1600,12 @@ class Portfolio extends React.Component<IProps, IState> {
                                             />
                                         ))}
                                         {arrayArtifacts.map((artefact) => (
-                                            <Artefact
-                                                num={artefact.count}
-                                                key={artefact.item.assetId}
+                                            <AbstractArtefact
                                                 artefact={artefact.item}
-                                                onUse={isCurrentUserPortfolio ? this.useArtefact : undefined}
+                                                key={artefact.item.assetId}
+                                                onClick={() => this.selectArtefactForItemsClick(artefact.item)}
+                                                footerButtonText={t('artefact.more')}
+                                                num={artefact.count}
                                             />
                                         ))}
 
@@ -1596,6 +1641,32 @@ class Portfolio extends React.Component<IProps, IState> {
 
                                             <ModalFooter>
                                                 <Button color="yellow" size="lg" onClick={this.togglePerchModal}>
+                                                    <Trans i18nKey="common.close" />
+                                                </Button>
+                                            </ModalFooter>
+                                        </Modal>
+
+                                        <Modal isOpen={artModal} size="lg" toggle={this.toggleArtItemsModal}>
+                                            <ModalHeader toggle={this.toggleArtItemsModal}>
+                                                <Trans i18nKey="portfolio.select_artefact_to_use" />
+                                            </ModalHeader>
+
+                                            <ModalBody>
+                                                <CardsContainer>
+                                                    {artefactsForSelectedItem.map((artefact) => (
+                                                        <Artefact
+                                                            key={artefact.assetId}
+                                                            artefact={artefact}
+                                                            onUse={
+                                                                isCurrentUserPortfolio ? this.useArtefact : undefined
+                                                            }
+                                                        />
+                                                    ))}
+                                                </CardsContainer>
+                                            </ModalBody>
+
+                                            <ModalFooter>
+                                                <Button color="yellow" size="lg" onClick={this.toggleArtItemsModal}>
                                                     <Trans i18nKey="common.close" />
                                                 </Button>
                                             </ModalFooter>
