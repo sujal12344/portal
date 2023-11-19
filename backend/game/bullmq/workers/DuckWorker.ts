@@ -336,6 +336,7 @@ export default class DuckWorker {
                             achievements: duckParams.achievements,
                             items: duckParams.items,
                             owner: duckParams.owner,
+                            issueHeight: duckParams.issueHeight,
                             [`stats.${activeGameId}.selectedFarm`]: duckParams.farmContract,
                         },
                     },
