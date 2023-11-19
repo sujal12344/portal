@@ -643,6 +643,16 @@ export default class FightRoom extends Room<FightGameplaySchema> {
                 this.state.winner = 'NOBODY';
             }
         }
+        console.log(
+            'WINNER CALCULATION OUTPUT',
+            player1.model.hp,
+            player2.model.hp,
+            player1.model.duck,
+            player2.model.duck,
+            player1.model.duck.issueHeight,
+            player2.model.duck.issueHeight,
+            this.state.winner,
+        );
     }
 
     endGame(player1: Player, player2: Player): void {
