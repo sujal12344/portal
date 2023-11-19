@@ -184,6 +184,7 @@ export default class DuckWorker {
             copyBatch = await productionService.addRarity(copyBatch);
             copyBatch = await ducksService.addAchievements(copyBatch);
             copyBatch.map((nft) => {
+                console.log('COPY BATCH', nft.issueHeight, nft.assetId);
                 const copyNft = nft;
                 if (nft.achievements?.a && nft.achievements?.a.includes('grownup')) {
                     copyNft.rarity += 25;
@@ -292,6 +293,7 @@ export default class DuckWorker {
             }
             farmDucksCount[farmContract] += 1;
             const duckDetails = duckDetailsMap.get(duck.assetId);
+            console.log('HANDLEDATE', duck.issueHeight, duck.assetId, duckDetails?.issueHeight, duckDetails?.assetId);
             const duckParams = {
                 farmContract: farmContract ?? duckDetails?.farmContract ?? duckDetails?.selectFarmContract,
                 isActive: true,
