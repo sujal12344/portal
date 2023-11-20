@@ -198,6 +198,66 @@ class AdminService {
         await cheatsRepository.removeSubmittedCheats(address);
     }
 
+    async payAllUsersRewards() {
+        const eggs = await goldenEggRepository.getAllOpenedForPayment();
+        const eggIds: string[] = [];
+
+        const groupedByUserAddress = groupByReceiverAddress(eggs);
+
+        const submittedCheats = await cheatsRepository.findSubmittedByAddresses(Object.keys(groupedByUserAddress));
+
+        // Filter cheaters addresses
+        submittedCheats.forEach(({ userAddress }) => {
+            if (userAddress) {
+                delete groupedByUserAddress[userAddress];
+            }
+        });
+
+        const rentalDucksRewards = [];
+
+        const payments = Object.entries(groupedByUserAddress).map(([address, eggs]) => {
+            const amount = eggs.reduce((acc, egg) => {
+                if (egg.reward.type !== RewardTypesEnum.SPICE) {
+                    return acc;
+                }
+
+                if (egg.reward.duckOwnerRewardAmount && egg.reward.duckOwner) {
+                    rentalDucksRewards.push({
+                        address: egg.reward.duckOwner,
+                        amount: egg.reward.duckOwnerRewardAmount,
+                    });
+                }
+
+                eggIds.push((egg as any)._id);
+                return acc + (egg.reward?.amount ?? 0) * (egg.reward?.multiplier ?? 1);
+            }, 0);
+
+            return {
+                address,
+                amount,
+            };
+        });
+
+        log('Rental ducks rewards', rentalDucksRewards);
+
+        payments.concat(rentalDucksRewards);
+
+        if (!eggIds.length) {
+            log('No eggs to pay for');
+            return;
+        }
+
+        log('Paid users array', payments);
+
+        const batches = batchEntries(payments, BATCH_SIZE);
+
+        for (let i = 0; i < batches.length; i++) {
+            await paymentsService.massTransferSpices(batches[i]);
+        }
+
+        await goldenEggRepository.setPaidTrue(eggIds);
+    }
+
     async payUserRewards(address: string) {
         const eggs = await goldenEggRepository.getOpenedByAddressForPayment(address);
         const eggIds: string[] = [];

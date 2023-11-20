@@ -809,6 +809,22 @@ server.post(
 );
 
 server.post(
+    '/api/v1/pay-all-users-rewards',
+    adminAuthGuardMiddleware,
+    jsonBodyParser<{ userAddress: string }>(),
+    async (context, res, resolve) => {
+        try {
+            await adminService.payAllUsersRewards();
+
+            resolve(jsonResponse('200 OK', { status: 'Success' }));
+        } catch (e) {
+            log('[ERROR][PAY ALL USER REWARDS]', e);
+            resolve(errorResponse(e));
+        }
+    },
+);
+
+server.post(
     '/api/v1/submit-reward',
     adminAuthGuardMiddleware,
     jsonBodyParser<{ date: string }>(),

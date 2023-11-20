@@ -600,6 +600,57 @@ const goldenEggRepository = {
             .exec();
     },
 
+    async getAllOpenedForPayment(): Promise<IGoldenEgg[]> {
+        const query = {} as any;
+        query.opened = true;
+        query['reward.paid'] = false;
+        query['reward.type'] = RewardTypesEnum.SPICE;
+        query['reward.receiverAddress'] = { $ne: UNKNOWN_ADDRESS };
+        query.blockedAt = null;
+
+        return goldenEggModel
+            .aggregate([
+                { $match: query },
+                {
+                    $lookup: {
+                        from: 'hunt-cheats',
+                        as: 'cheats',
+                        let: {
+                            openedByUserAddress: '$openedByUserAddress',
+                        },
+                        pipeline: [
+                            {
+                                $match: {
+                                    $expr: {
+                                        $and: [{ $eq: ['$$openedByUserAddress', '$userAddress'] }],
+                                    },
+                                },
+                            },
+                            {
+                                $group: {
+                                    _id: { userAddress: '$userAddress' },
+                                    submittedCheatsCount: { $sum: { $toInt: '$submitted' } },
+                                },
+                            },
+                        ],
+                    },
+                },
+                {
+                    $match: {
+                        $or: [
+                            {
+                                'cheats.0.submittedCheatsCount': { $eq: 0 },
+                            },
+                            {
+                                cheats: { $size: 0 },
+                            },
+                        ],
+                    },
+                },
+            ])
+            .exec();
+    },
+
     async getOpenedByAddressForPayment(address: string): Promise<IGoldenEgg[]> {
         const query = {} as any;
         query.opened = true;
