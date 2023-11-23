@@ -10,6 +10,7 @@ import turtlesRouter from './turtles';
 import auctionsRouter from './auctions';
 import rentalDucksRouter from './rental-ducks';
 import healthRouter from './health';
+import statisticsRouter from './statistics';
 
 const apiRouter = express.Router();
 
@@ -25,5 +26,6 @@ apiRouter.use('/api/v1', itemsRouter);
 apiRouter.use('/api/v1', ducksRouter);
 apiRouter.use('/api/v1', rentalDucksRouter);
 apiRouter.use('/api/v1', turtlesRouter);
+apiRouter.use('/api/v1', statisticsRouter);
 
 export default apiRouter;

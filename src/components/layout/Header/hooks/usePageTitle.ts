@@ -25,6 +25,7 @@ const TITLES = {
     [ROUTES.ADMIN_HUNT_CAUGHT_EGGS]: 'header.admin_hunt_caught_eggs',
     [ROUTES.MARKETPLACE_RENT]: 'header.marketplace_rent',
     [ROUTES.POOL]: 'header.pool',
+    [ROUTES.STATISTICS]: 'header.statistics',
 };
 
 const CUSTOM_PAGE_TITLE = 'pageTitle';

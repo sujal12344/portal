@@ -6,3 +6,4 @@ export * from './items';
 export * from './rental-ducks';
 export * from './transactions';
 export * from './turtles';
+export * from './statistics';

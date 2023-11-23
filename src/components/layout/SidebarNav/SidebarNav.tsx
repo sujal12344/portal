@@ -34,6 +34,7 @@ const SidebarNav: FC<IProps> = ({ className }) => {
     const isRentEnabled = useFeatureFlag('RENT_ENABLED');
     const isPoolEnabled = useFeatureFlag('POOL_ENABLED');
     const isTurtleEnabled = useFeatureFlag('TURTLE_ENABLED');
+    const isStatisticsEnabled = useFeatureFlag('STATISTICS_ENABLED');
 
     return (
         <nav className={className}>
@@ -75,6 +76,10 @@ const SidebarNav: FC<IProps> = ({ className }) => {
             <SidebarNavItem path={ROUTES.HATCH_DUCKLING} textKey="sidebar.nav.hatch_duckling" icon={icoDuckling} />
             {isAuth && <SidebarNavItem path={ROUTES.BREEDING} textKey="sidebar.nav.breeding" icon={icoBreeding} />}
             {isPoolEnabled && <SidebarNavItem path={ROUTES.POOL} textKey="sidebar.nav.pool" icon={icoPool} isBeta />}
+            {isStatisticsEnabled && (
+                <SidebarNavItem path={ROUTES.STATISTICS} textKey="sidebar.nav.statistics" icon={icoPool} isBeta />
+            )}
+
             {isTurtleEnabled && (
                 <SidebarNavItem
                     isNew

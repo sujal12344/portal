@@ -62,3 +62,28 @@ export type AppConfig = {
     name: string;
     value: any;
 };
+
+export interface IBreeding {
+    assetType: 'DUCK' | 'TRTL';
+    asset1Id: string;
+    asset2Id: string;
+    timestamp: Date;
+    issueHeight: number;
+    transactionId: string;
+}
+
+export interface IHatches {
+    assetType: 'DUCK' | 'TRTL';
+    assetId: string;
+    timestamp: Date;
+    issueHeight: number;
+    transactionId: string;
+}
+
+export interface IRebirths {
+    assetType: 'DUCK' | 'TRTL';
+    assetId: string;
+    timestamp: Date;
+    issueHeight: number;
+    transactionId: string;
+}

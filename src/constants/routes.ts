@@ -125,6 +125,8 @@ const ROUTES = {
     POOL: '/pool',
 
     PRIVACY_POLICY: '/privacy-policy',
+
+    STATISTICS: '/statistics',
 } as const;
 
 export default ROUTES;

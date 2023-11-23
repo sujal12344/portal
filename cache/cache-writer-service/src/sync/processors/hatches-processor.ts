@@ -1,0 +1,51 @@
+import { configService } from '../../../../cache-common/ConfigService';
+
+import type { ParsedTransaction } from '../../types';
+import { checkScriptInvocation } from '../../domain/updates';
+import { saveHatches } from '../../services/hatches';
+
+const INCUBATOR_DAPP_ADDRESS = configService.getValue('INCUBATOR_DAPP_ADDRESS');
+const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
+
+const FINISH_DUCK_HATCHING_METHOD_NAME = 'finishDuckHatching';
+const FINISH_TRTL_HATCHING_METHOD_NAME = 'finishTRTLHatching';
+
+const processHatches = async (transactions: ParsedTransaction[]) => {
+    for (const transaction of transactions) {
+        const hasInvocationOf = checkScriptInvocation(transaction.invokeMethod);
+
+        const finishDuckHatchingTransaction = hasInvocationOf(INCUBATOR_DAPP_ADDRESS).methods(
+            FINISH_DUCK_HATCHING_METHOD_NAME,
+        );
+
+        if (finishDuckHatchingTransaction) {
+            const { id: transactionId, height: issueHeight, timestamp, nftsTransfers } = transaction;
+
+            await saveHatches({
+                assetId: nftsTransfers.all()[0].asset,
+                assetType: 'DUCK',
+                issueHeight,
+                timestamp,
+                transactionId,
+            });
+        }
+
+        const finishTrtlHatchingTransaction = hasInvocationOf(TURTLES_BREEDER_DAPP_ADDRESS).methods(
+            FINISH_TRTL_HATCHING_METHOD_NAME,
+        );
+
+        if (finishTrtlHatchingTransaction) {
+            const { id: transactionId, height: issueHeight, timestamp, nftsTransfers } = transaction;
+
+            await saveHatches({
+                assetId: nftsTransfers.all()[0].asset,
+                assetType: 'TRTL',
+                issueHeight,
+                timestamp,
+                transactionId,
+            });
+        }
+    }
+};
+
+export default processHatches;

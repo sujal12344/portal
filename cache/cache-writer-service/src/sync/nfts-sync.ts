@@ -12,6 +12,9 @@ import processNftAuctions from './processors/nft-auctions-processor';
 import processRental from './processors/rental-processor';
 import { configService } from '../../../cache-common/ConfigService';
 import sentryLoggerService from '../services/logger';
+import processBreeding from './processors/breeding-processor';
+import processHatches from './processors/hatches-processor';
+import processRebirths from './processors/rebirths-processor';
 
 const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
     if (value.update === 'append') {
@@ -26,6 +29,9 @@ const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
                 processNftConnections(transactions),
                 processTransactionData(transactions),
                 processRental(transactions),
+                processBreeding(transactions),
+                processHatches(transactions),
+                processRebirths(transactions),
             ]);
             await nftsBlockchainCursor.setHeight(value.height);
             console.log('nft height process update', value.height);

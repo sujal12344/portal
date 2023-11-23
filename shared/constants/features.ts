@@ -18,6 +18,7 @@ const FEATURE = {
     POOL_ENABLED: '77bfd390-e044-11ed-b5ea-0242ac120002',
     TURTLE_ENABLED: 'f672704a-1fea-11ee-be56-0242ac120002',
     REWARD_SHARE_ENABLED: '21a6959e-6dc4-11ee-b962-0242ac120002',
+    STATISTICS_ENABLED: '1ed11cb6-87a2-11ee-b9d1-0242ac120002',
 };
 
 export type FeatureKey = keyof typeof FEATURE;

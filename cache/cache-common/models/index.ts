@@ -18,3 +18,6 @@ export { default as ItemPropsModel, type ItemsProps } from './items-props';
 export { default as DirectMarketProductModel, type DirectMarketProduct } from './direct-market-products';
 export { default as TransactionDetailsModel, type TransactionDetails } from './transactions-details';
 export { default as RentalDucksModel, type RentalDucks } from './rental-ducks';
+export { default as BreedingsModel } from './breedings';
+export { default as HatchesModel } from './hatches';
+export { default as RebirthsModel } from './rebirths';
