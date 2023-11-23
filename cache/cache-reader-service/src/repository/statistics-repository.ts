@@ -64,6 +64,17 @@ const statisticsRepository = {
                     },
                     pipeline: [
                         {
+                            $match: {
+                                $expr: {
+                                    $and: [
+                                        {
+                                            $eq: ['$assetType', 'DUCK'],
+                                        },
+                                    ],
+                                },
+                            },
+                        },
+                        {
                             $group: {
                                 _id: {
                                     $dateToString: {
@@ -91,9 +102,6 @@ const statisticsRepository = {
                                         {
                                             $eq: ['$date', '$$breedingDate'],
                                         },
-                                        {
-                                            $eq: ['$assetType', 'DUCK'],
-                                        },
                                     ],
                                 },
                             },
@@ -109,6 +117,17 @@ const statisticsRepository = {
                         breedingDate: '$date',
                     },
                     pipeline: [
+                        {
+                            $match: {
+                                $expr: {
+                                    $and: [
+                                        {
+                                            $eq: ['$assetType', 'DUCK'],
+                                        },
+                                    ],
+                                },
+                            },
+                        },
                         {
                             $group: {
                                 _id: {
@@ -136,9 +155,6 @@ const statisticsRepository = {
                                     $and: [
                                         {
                                             $eq: ['$date', '$$breedingDate'],
-                                        },
-                                        {
-                                            $eq: ['$assetType', 'DUCK'],
                                         },
                                     ],
                                 },
