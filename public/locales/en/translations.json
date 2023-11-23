@@ -24,7 +24,8 @@
         "raffle": "Raffle",
         "marketplace_rent": "Rental",
         "capacity": "Capacity",
-        "pool": "Pool"
+        "pool": "Pool",
+        "statistics": "Statistics"
     },
     "login": {
         "title": "Connect Wallet",
@@ -39,12 +40,12 @@
         "wx_seed_description": "",
         "keeper_description": ""
     },
-    "tasks":{
+    "tasks": {
         "title": "Tasks",
-        "daily_tasks":{ 
+        "daily_tasks": {
             "rebirth_1": "Make a rebirth of a duck and receive instant cashback in {{reward}} $SPICE",
-            "rebirthturtle_1":"Make a rebirth of a turtle and receive instant cashback in {{reward}} $SPICE",
-            "rope_5" : "Rope the egg 5 times and get {{reward}} $SPICE tokens",
+            "rebirthturtle_1": "Make a rebirth of a turtle and receive instant cashback in {{reward}} $SPICE",
+            "rope_5": "Rope the egg 5 times and get {{reward}} $SPICE tokens",
             "rope_10": "Rope the egg 10 times and get {{reward}} $SPICE tokens",
             "rope_15": "Rope the egg 15 times and get {{reward}} $SPICE tokens",
             "rope_50": "Rope the egg 50 times and get {{reward}} $SPICE tokens",
@@ -54,13 +55,13 @@
             "buy_20": "Buy item/turtle/duck worth 20 $WAVES and receive {{reward}} $SPICE",
             "buy_50": "Buy item/turtle/duck worth 50 $WAVES and receive {{reward}} $SPICE",
             "VEGG500000": "Earn 0.005 $vEGG in duck wars and get {{reward}} $SPICE tokens",
-            "VEGG10000000":"Earn 0.1 $vEGG in duck wars and get {{reward}} $SPICE tokens",
+            "VEGG10000000": "Earn 0.1 $vEGG in duck wars and get {{reward}} $SPICE tokens",
             "recharge": "Recharge a duck in hunt and get {{reward}} $SPICE tokens"
         },
-        "weekly_tasks":{
+        "weekly_tasks": {
             "rebirth_1": "Make a rebirth of a duck 7 days in a row and get {{reward}} $SPICE tokens",
             "rebirthturtle_1": "Make a rebirth of a turtle 7 days in a row and get {{reward}} $SPICE tokens",
-            "rope_5" : "Rope the egg 5 times in 7 days in a row and get {{reward}} $SPICE tokens",
+            "rope_5": "Rope the egg 5 times in 7 days in a row and get {{reward}} $SPICE tokens",
             "rope_10": "Rope the egg 10 times in 7 days in a row and get {{reward}} $SPICE tokens",
             "rope_15": "Rope the egg 15 times in 7 days in a row and get {{reward}} $SPICE tokens",
             "rope_50": "Rope the egg 50 times in 7 days in a row and get {{reward}} $SPICE tokens",
@@ -71,8 +72,8 @@
             "buy_50": "Buy item/turtle/duck worth 50 $WAVES in 7 days in a row and receive {{reward}} $SPICE",
             "VEGG500000": "Earn 0.005 $vEGG in duck wars 7 days in a row and receive {{reward}} $SPICE",
             "VEGG10000000": "Earn 0.1 $vEGG in duck wars 7 days in a row and receive {{reward}} $SPICE",
-            "recharge": "Recharge a duck in hunt 7 days in a row and receive {{reward}} $SPICE"        
-        }    
+            "recharge": "Recharge a duck in hunt 7 days in a row and receive {{reward}} $SPICE"
+        }
     },
     "balance": {
         "buttons": {
@@ -243,7 +244,7 @@
             "can_breed": "Can breed",
             "turtles": "Turtles",
             "turtle_on_sale": "On sale",
-            "ducks_idle":"Idle",
+            "ducks_idle": "Idle",
             "rebirths_turtles": "Rebirths Turtles"
         },
         "no_empty_perches": "There are no empty perches...",
@@ -513,7 +514,6 @@
             "title": "Breeding Vaccine",
             "description": "Allows you to manually select which parent's gene will be selected for a given trait when breeding",
             "apply": "Apply and claim the turtle"
-            
         },
         "empty": {
             "title_no_ducks": "You have no turtles yet.<br />You need at least 2 turtles to breed them",
@@ -1078,10 +1078,10 @@
                 "art_fire_armour": "Fire Suite Armour",
                 "art_fire_shield": "Fire Suite Shield",
                 "art_fire_tail": "Fire Suite Tail",
-                "beach_d":  "Beach D",
-                "beach_s":  "Beach S",
-                "beach_r":  "Beach R",
-                "beach_g":  "Beach G",
+                "beach_d": "Beach D",
+                "beach_s": "Beach S",
+                "beach_r": "Beach R",
+                "beach_g": "Beach G",
                 "turtle_genesis": "Turtle Genesis"
             }
         },
@@ -1111,6 +1111,13 @@
     },
     "my_bids": {
         "empty_issue": "You don't have opened bids"
+    },
+    "statistics": {
+        "total_item": {
+            "rebirths": "Rebirths",
+            "hatches": "Hatches",
+            "breeding": "Breeding"
+        }
     },
     "pool": {
         "header": {
@@ -1482,7 +1489,7 @@
         "genotype1": "Primus inter pares",
         "generation1": "Generation opener",
         "xmasrage": "Born on X-mas",
-        "hween23":"Born on Halloween 2023",
+        "hween23": "Born on Halloween 2023",
         "grownup": "Raised from duckling",
         "valentine": "Born on Valentine 2022",
         "pioneer_description": "One of the first 50 genesis ducks its type",
@@ -1498,7 +1505,7 @@
         "genotype1_description": "The first duck of its genotype",
         "generation1_description": "The first duck of its whole generation",
         "xmasrage_description": "Born between 24/12 12:00 and 25/12 23:59",
-        "hween23_description":"Born between 31/10 00:00 and 01/11 23:59",
+        "hween23_description": "Born between 31/10 00:00 and 01/11 23:59",
         "grownup_description": "Duck raised from duckling",
         "valentine_description": "Born between 14/02/22 00:01 and 14/02/22 23:59"
     },
@@ -1519,10 +1526,9 @@
         "no_item": "No items found",
         "to_marketplace": "Go to the Marketplace",
         "no_roboduck": "You don't have a Robo Duck",
-        "burn_item":"Would you like to incinerate the item the duck is adorned with as well?",
-        "remove_price_false":"Remove for one ROBODUCK and {{extraFeeRemoveUi}} WAVES",
-        "remove_price_true":"Remove for one ROBODUCK"
-    
+        "burn_item": "Would you like to incinerate the item the duck is adorned with as well?",
+        "remove_price_false": "Remove for one ROBODUCK and {{extraFeeRemoveUi}} WAVES",
+        "remove_price_true": "Remove for one ROBODUCK"
     },
     "guide": {
         "farming": "How to farm",
