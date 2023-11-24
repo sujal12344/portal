@@ -7,12 +7,13 @@ export interface StatisticsTimeSeriesFilter {
     to: string;
 }
 
-export type StatisticsTimeSeriesResult = Array<{
-    date: string;
-    breedingCount: number;
-    hatchesCount: number;
-    rebirthsCount: number;
-}>;
+type TimeSeriesResultItem = { date: string; count: number };
+
+export type StatisticsTimeSeriesResult = {
+    hatches: TimeSeriesResultItem[];
+    rebirths: TimeSeriesResultItem[];
+    breedings: TimeSeriesResultItem[];
+};
 
 export interface StatisticsTotalValuesResult {
     breedingCount: number;

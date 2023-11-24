@@ -16,7 +16,13 @@ const defaultValues = {
 
 const Statistics: FC = () => {
     const { t } = useTranslation();
-    const { data: timeSeriesData = [] } = useCharts();
+    const {
+        data: timeSeriesData = {
+            breedings: [],
+            hatches: [],
+            rebirths: [],
+        },
+    } = useCharts();
     const { data: totalValues = defaultValues } = useTotalValues();
     const { data: totalValuesLastMonth = defaultValues } = useTotalValuesLastMonth();
 

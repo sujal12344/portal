@@ -14,12 +14,21 @@ interface IVolumeChart {
 }
 
 const Chart: React.FC<IVolumeChart> = ({ timeSeriesData }) => {
+    const categories = new Set<string>();
+    Object.keys(timeSeriesData).forEach((key) => {
+        timeSeriesData[key].forEach((entry) => {
+            categories.add(entry.date);
+        });
+    });
+
     const options = {
         title: {
             text: 'Breeding - Hatches - Rebirths',
         },
         xAxis: {
-            categories: timeSeriesData.map((entry) => dayjs(entry.date).format('MMM D')),
+            categories: Array.from(categories)
+                .sort((a, b) => new Date(a).getTime() - new Date(b).getTime())
+                .map((d: string) => dayjs(d).format('MMM D YYYY')),
             gridLineWidth: 1,
             gridLineColor: '#404654',
         },
@@ -49,17 +58,17 @@ const Chart: React.FC<IVolumeChart> = ({ timeSeriesData }) => {
         series: [
             {
                 name: 'Breedings',
-                data: timeSeriesData.map((entry) => entry.breedingCount),
+                data: timeSeriesData.breedings?.map((entry) => entry.count || 0),
                 color: 'var(--color-yellow)',
             },
             {
                 name: 'Hatches',
-                data: timeSeriesData.map((entry) => entry.hatchesCount || 0),
+                data: timeSeriesData.hatches.map((entry) => entry.count || 0),
                 color: 'var(--color-light-blue)',
             },
             {
                 name: 'Rebirths',
-                data: timeSeriesData.map((entry) => entry.rebirthsCount || 0),
+                data: timeSeriesData.rebirths.map((entry) => entry.count || 0),
                 color: 'var(--color-pink)',
             },
         ],

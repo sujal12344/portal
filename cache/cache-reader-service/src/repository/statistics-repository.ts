@@ -1,3 +1,4 @@
+import { PipelineStage } from 'mongoose';
 import { BreedingsModel, HatchesModel, RebirthsModel } from '../../../cache-common/models';
 
 const statisticsRepository = {
@@ -24,7 +25,7 @@ const statisticsRepository = {
     },
 
     async getTimeSeries(from: Date, to: Date): Promise<any> {
-        const data = await BreedingsModel.aggregate([
+        const agg: PipelineStage[] = [
             {
                 $match: {
                     timestamp: {
@@ -50,136 +51,16 @@ const statisticsRepository = {
                             },
                         },
                     },
-                    breedingCount: {
+                    count: {
                         $sum: 1,
                     },
-                },
-            },
-            {
-                $lookup: {
-                    from: 'hatches',
-                    as: 'hatchesData',
-                    let: {
-                        breedingDate: '$date',
-                    },
-                    pipeline: [
-                        {
-                            $match: {
-                                $expr: {
-                                    $and: [
-                                        {
-                                            $eq: ['$assetType', 'DUCK'],
-                                        },
-                                    ],
-                                },
-                            },
-                        },
-                        {
-                            $group: {
-                                _id: {
-                                    $dateToString: {
-                                        format: '%Y-%m-%d',
-                                        date: '$timestamp',
-                                    },
-                                },
-                                date: {
-                                    $first: {
-                                        $dateToString: {
-                                            format: '%Y-%m-%d',
-                                            date: '$timestamp',
-                                        },
-                                    },
-                                },
-                                hatchesCount: {
-                                    $sum: 1,
-                                },
-                            },
-                        },
-                        {
-                            $match: {
-                                $expr: {
-                                    $and: [
-                                        {
-                                            $eq: ['$date', '$$breedingDate'],
-                                        },
-                                    ],
-                                },
-                            },
-                        },
-                    ],
-                },
-            },
-            {
-                $lookup: {
-                    from: 'rebirths',
-                    as: 'rebirthsData',
-                    let: {
-                        breedingDate: '$date',
-                    },
-                    pipeline: [
-                        {
-                            $match: {
-                                $expr: {
-                                    $and: [
-                                        {
-                                            $eq: ['$assetType', 'DUCK'],
-                                        },
-                                    ],
-                                },
-                            },
-                        },
-                        {
-                            $group: {
-                                _id: {
-                                    $dateToString: {
-                                        format: '%Y-%m-%d',
-                                        date: '$timestamp',
-                                    },
-                                },
-                                date: {
-                                    $first: {
-                                        $dateToString: {
-                                            format: '%Y-%m-%d',
-                                            date: '$timestamp',
-                                        },
-                                    },
-                                },
-                                rebirthsCount: {
-                                    $sum: 1,
-                                },
-                            },
-                        },
-                        {
-                            $match: {
-                                $expr: {
-                                    $and: [
-                                        {
-                                            $eq: ['$date', '$$breedingDate'],
-                                        },
-                                    ],
-                                },
-                            },
-                        },
-                    ],
                 },
             },
             {
                 $project: {
                     _id: 1,
                     date: 1,
-                    breedingCount: 1,
-                    hatchesCount: {
-                        $getField: {
-                            field: 'hatchesCount',
-                            input: { $first: '$hatchesData' },
-                        },
-                    },
-                    rebirthsCount: {
-                        $getField: {
-                            field: 'rebirthsCount',
-                            input: { $first: '$rebirthsData' },
-                        },
-                    },
+                    count: 1,
                 },
             },
             {
@@ -187,8 +68,15 @@ const statisticsRepository = {
                     _id: 1,
                 },
             },
-        ]).catch((err) => console.log(err));
-        return data;
+        ];
+        const breedings = await BreedingsModel.aggregate(agg).catch((err) => console.log(err));
+        const hatches = await HatchesModel.aggregate(agg).catch((err) => console.log(err));
+        const rebirths = await RebirthsModel.aggregate(agg).catch((err) => console.log(err));
+        return {
+            rebirths,
+            hatches,
+            breedings,
+        };
     },
 };
 
