@@ -1,16 +1,25 @@
+import { CacheApi } from '$shared/types';
 import express from 'express';
 import cacheService from '../../services/CacheService';
 
 const StatisticsRoutes = express.Router();
 
 StatisticsRoutes.get('/statistics/total-values', async (req, res) => {
-    const data = await cacheService.fetchStatisticsTotalValues();
+    const { from, to } = req.query;
+
+    const data = await cacheService.fetchStatisticsTotalValues(
+        from && ({ from, to } as CacheApi.StatisticsTimeSeriesFilter),
+    );
 
     res.json(data);
 });
 
 StatisticsRoutes.get('/statistics/time-series', async (req, res) => {
-    const data = await cacheService.fetchStatisticsTimeSeries();
+    const { from, to } = req.query;
+
+    const data = await cacheService.fetchStatisticsTimeSeries(
+        from && ({ from, to } as CacheApi.StatisticsTimeSeriesFilter),
+    );
 
     res.json(data);
 });
