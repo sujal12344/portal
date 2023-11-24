@@ -11,6 +11,7 @@ import { TurtleAchievements } from '$shared/types/scan';
 
 class BackendScanService extends CommonScanService {
     protected duckAchievementsCacheMap = new CacheMap<duckId, DuckAchievements>({ ttl: ONE_HOUR });
+
     protected trtlAchievementsCacheMap = new CacheMap<turtleId, TurtleAchievements>({ ttl: ONE_HOUR });
 
     SCAN_URL = SCAN_URL;
@@ -38,6 +39,7 @@ class BackendScanService extends CommonScanService {
 
         return data;
     };
+
     fetchAchievementsForTurtles = async <T extends { assetId: string }>(
         turtles: T[],
     ): Promise<Record<duckId, DuckAchievements>> => {
@@ -73,6 +75,7 @@ class BackendScanService extends CommonScanService {
 
         return this.trtlAchievementsCacheMap.getRecords(idsInCache);
     };
+
     fetchAchievementsForDucks = async <T extends { assetId: string }>(
         ducks: T[],
     ): Promise<Record<duckId, DuckAchievements>> => {
@@ -111,8 +114,8 @@ class BackendScanService extends CommonScanService {
 
     addAchievements = async <T extends { assetId: string }>(
         ducks: T[],
-    ): Promise<Array<T & { position: number; achievements: string[] }>> => {
-        return this.fetchAchievementsForDucks(ducks).then(
+    ): Promise<Array<T & { position: number; achievements: string[] }>> =>
+        this.fetchAchievementsForDucks(ducks).then(
             (data) =>
                 ducks.map((duck) => ({
                     ...duck,
@@ -124,11 +127,11 @@ class BackendScanService extends CommonScanService {
                 return ducks.map((duck) => ({ ...duck, position: 0, achievements: [] }));
             },
         );
-    };
+
     addAchievementsTurtles = async <T extends { assetId: string }>(
         turtles: T[],
-    ): Promise<Array<T & { position: number; achievements: string[] }>> => {
-        return this.fetchAchievementsForTurtles(turtles).then(
+    ): Promise<Array<T & { position: number; achievements: string[] }>> =>
+        this.fetchAchievementsForTurtles(turtles).then(
             (data) =>
                 turtles.map((duck) => ({
                     ...duck,
@@ -140,7 +143,6 @@ class BackendScanService extends CommonScanService {
                 return turtles.map((duck) => ({ ...duck, position: 0, achievements: [] }));
             },
         );
-    };
 }
 
 const scanService = new BackendScanService();

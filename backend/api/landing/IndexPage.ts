@@ -4,12 +4,14 @@ import express from 'express';
 
 import { escapeHtml } from '../common';
 import ducksService from '../../services/DucksService';
+import turtlesService from '../../services/TurtlesService';
+import artefactService from '../../services/ArtefactService';
 
 const indexPath = path.resolve(__dirname, '../build/index.html');
 const indexFileContent = fs.readFileSync(indexPath, { encoding: 'utf8' });
 
-const getDomain = () => (process.env.NODE_ENV === 'development' ? 'http://localhost:8000' : 'https://wavesducks.com');
-
+const getDomain = () =>
+    process.env.NODE_ENV === 'development' ? 'https://staging.wavesducks.com' : 'https://wavesducks.com';
 const sendIndex = async (req, res) => {
     const defaultPageParams = {
         title: 'Waves Ducks',
@@ -43,7 +45,6 @@ const sendIndex = async (req, res) => {
             const pageUrl = pathParts[1];
             const parameter = pathParts.length > 2 ? pathParts[2] : null;
             let _pageParams = defaultPageParams;
-
             switch (pageUrl) {
                 case 'portfolio': {
                     if (!parameter) return sendFile(defaultPageParams);
@@ -124,6 +125,52 @@ const sendIndex = async (req, res) => {
                         title: `Waves Ducks Hunt`,
                         description: `Hunt for rewards hidden all around you in augmented reality`,
                         preview_image: `${getDomain()}/api/v1/preview/reward/${parameter}.png?t=${Date.now()}`,
+                    };
+                    break;
+                }
+                case 'turtle': {
+                    const cacheIdString = defaultPageParams.cacheId ? `&cacheId=${defaultPageParams.cacheId}` : '';
+                    const auctionIdString = req.query.auctionId ? `&auctionId=${req.query.auctionId}` : '';
+
+                    setTimeout(() => {
+                        if (!sentResponse) {
+                            defaultPageParams.preview_image = `${getDomain()}/api/v1/preview/turtle/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`;
+                            sendFile(defaultPageParams);
+                        }
+                    }, 7000);
+
+                    const turtle = await turtlesService.getOneTurtleDetails(parameter);
+                    const { generationName, turtleDetails } = turtlesService.getTurtleParametersFromGenotype(
+                        turtle.name,
+                    );
+
+                    _pageParams = {
+                        title: `${turtleDetails.name} (${generationName} with ${turtle.farmingPower.toFixed(
+                            0,
+                        )} farm power – Waves Ducks`,
+                        description: `${turtleDetails.name} turtle with farm power ${turtle.farmingPower.toFixed(
+                            0,
+                        )} – Waves Ducks`,
+                        cacheId: defaultPageParams.cacheId,
+                        preview_image: `${getDomain()}/api/v1/preview/turtle/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`,
+                    };
+                    break;
+                }
+                case 'item': {
+                    const cacheIdString = defaultPageParams.cacheId ? `&cacheId=${defaultPageParams.cacheId}` : '';
+                    const auctionIdString = req.query.auctionId ? `&auctionId=${req.query.auctionId}` : '';
+                    setTimeout(() => {
+                        if (!sentResponse) {
+                            defaultPageParams.preview_image = `${getDomain()}/api/v1/preview/item/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`;
+                            sendFile(defaultPageParams);
+                        }
+                    }, 7000);
+                    const item = await artefactService.getArtefactDetails(parameter);
+                    _pageParams = {
+                        title: `${item.type}`,
+                        description: `${item.description}`,
+                        cacheId: defaultPageParams.cacheId,
+                        preview_image: `${getDomain()}/api/v1/preview/item/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`,
                     };
                     break;
                 }

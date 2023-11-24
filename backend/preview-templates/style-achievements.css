@@ -92,8 +92,8 @@ body .content__center__duck {
     margin: auto;
     display: block;
     max-width: 100%;
-    min-width: 190%;
-    min-height: 190%;
+    min-width: 80%;
+    min-height: 80%;
 }
 body .content__right .content-group__label {
     margin-top: 30px;
