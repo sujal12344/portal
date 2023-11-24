@@ -39,13 +39,18 @@ class GameParamsServices {
         return duck.canBreed ? 1 : 2;
     }
 
-    private getDuckDesiredSpice(duck: DuckLike): number {
+    private getDuckDegrationQuotient(generationNumber: number): number {
         const degradationQuotient = appConfigService.getDuckDegradationQuotient();
+        return (degradationQuotient / 10) * 10 - generationNumber;
+    }
+
+    private getDuckDesiredSpice(duck: DuckLike): number {
         const huntPowerQuotient = appConfigService.getSpiceForHuntPowerQuotient();
         const canBreedCoefficient = this.getDuckCanBreedCoefficient(duck);
         const generationCoefficient = appConfigService.getDuckGenerationCoefficient();
         const getIsDuckBonusesEnabled = appConfigService.getIsDuckBonusesEnabled();
         const generationNumber = this.getGenerationNumber(duck);
+        const degradationQuotient = this.getDuckDegrationQuotient(generationNumber);
         const timeDiff = getTimeDiffInHours(new Date(), new Date(duck.issueTimestamp));
 
         // TODO: Remove after testing
