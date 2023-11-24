@@ -41,7 +41,8 @@ class GameParamsServices {
 
     private getDuckDegrationQuotient(generationNumber: number): number {
         const degradationQuotient = appConfigService.getDuckDegradationQuotient();
-        return (degradationQuotient / 10) * 10 - generationNumber - 1;
+        console.log('Duck Degradation Quotient ', degradationQuotient, generationNumber);
+        return (degradationQuotient / 10) * (10 - generationNumber - 1);
     }
 
     private getDuckDesiredSpice(duck: DuckLike): number {
