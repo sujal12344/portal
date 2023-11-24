@@ -7,7 +7,6 @@ import { ACHIEVEMENT_TYPES, DUCK_COLORS } from '$shared/constants';
 import { getProperty, isDevEnv } from '$shared/utils';
 
 import { escapeHtml } from '../common';
-import pricesAndBalanceService from '../../services/Prices&BalanceService';
 import scanService from '../../services/ScanService';
 import auctionService from '../../services/AuctionService';
 import ducksService from '../../services/DucksService';
@@ -17,39 +16,12 @@ import { IMAGES_SERVICE_URL } from '../../constants';
 import { toEggs } from '$shared/domain/amounts';
 import artefactService from '../../services/ArtefactService';
 import { RewardTypesEnum, TRewardPreview } from '$shared/types/hunt';
+import { getEggPrice, getWavesPrice } from './utils/tokenPrice';
+import { engLanguageFile, filesContent } from './utils/importFiles';
+import { getDuckPreviewColorSubstrate } from './utils/colorSubstrate';
 
 const __dirname = path.resolve();
-const filesContent = {
-    duckWithAchievements: fs.readFileSync(path.resolve(__dirname, './preview-templates/duck_with_achievements.html'), {
-        encoding: 'utf8',
-    }),
-    farmZeroDuck: fs.readFileSync(path.resolve(__dirname, './preview-templates/farm_0_ducks.html'), {
-        encoding: 'utf8',
-    }),
-    farmOneDuck: fs.readFileSync(path.resolve(__dirname, './preview-templates/farm_1_ducks.html'), {
-        encoding: 'utf8',
-    }),
-    farmTwoDucks: fs.readFileSync(path.resolve(__dirname, './preview-templates/farm_2_ducks.html'), {
-        encoding: 'utf8',
-    }),
-    farmThreeDucks: fs.readFileSync(path.resolve(__dirname, './preview-templates/farm_3_ducks.html'), {
-        encoding: 'utf8',
-    }),
-    farmFourDucks: fs.readFileSync(path.resolve(__dirname, './preview-templates/farm_4_ducks.html'), {
-        encoding: 'utf8',
-    }),
-    farmSixDucks: fs.readFileSync(path.resolve(__dirname, './preview-templates/farm_6_ducks.html'), {
-        encoding: 'utf8',
-    }),
-    huntReward: fs.readFileSync(path.resolve(__dirname, './preview-templates/hunt-reward.html'), {
-        encoding: 'utf8',
-    }),
-};
-const engLanguageFile = JSON.parse(
-    fs.readFileSync(path.resolve(__dirname, '../build/locales/en/translations.json'), {
-        encoding: 'utf8',
-    }),
-);
+
 const achievementsBody = {};
 
 export const formatCurrency = (number) =>
@@ -65,16 +37,11 @@ for (const filename of Object.keys(ACHIEVEMENT_TYPES)) {
 }
 
 const puppeteerOptions =
-    process.env.NODE_ENV !== 'development'
-        ? {
-              args: ['--no-sandbox', '--disable-setuid-sandbox'],
-          }
-        : {};
-
-let wavesUpdatedTimestamp = 0;
-let wavesCachedPrice = 0;
-let eggUpdatedTimestamp = 0;
-let eggCachedPrice = 0;
+    //process.env.NODE_ENV !== 'development'
+    //  ? {
+    { args: ['--no-sandbox', '--disable-setuid-sandbox'] };
+//  }
+//: {};
 
 export const renderImage = async (html = '', width = 1600, height = 836) => {
     const browser = await puppeteer.launch(puppeteerOptions);
@@ -89,39 +56,6 @@ export const renderImage = async (html = '', width = 1600, height = 836) => {
     await page.close();
     await browser.close();
     return imageBuffer;
-};
-
-const getWavesPrice = async () => {
-    if (Math.abs(wavesUpdatedTimestamp - Date.now()) < 600000) {
-        return wavesCachedPrice;
-    }
-    wavesCachedPrice = await pricesAndBalanceService.getWavesPrice();
-    wavesUpdatedTimestamp = Date.now();
-    return wavesCachedPrice;
-};
-
-const getEggPrice = async () => {
-    if (Math.abs(eggUpdatedTimestamp - Date.now()) < 600000) {
-        return eggCachedPrice;
-    }
-    eggCachedPrice = await pricesAndBalanceService.getEggPrice();
-    eggUpdatedTimestamp = Date.now();
-    return eggCachedPrice;
-};
-
-const getDuckPreviewColorSubstrate = (color) => {
-    switch (color) {
-        case 'Y':
-            return `PHN2ZyB3aWR0aD0iNTQ2IiBoZWlnaHQ9IjU2MCIgdmlld0JveD0iMCAwIDU0NiA1NjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0wIDYxLjc0MjJDMCAyOC4wMTExIDI3LjM0NDUgMC42NjY2MjYgNjEuMDc1NiAwLjY2NjYyNkg0ODQuMjQyQzUxNy45NzMgMC42NjY2MjYgNTQ1LjMxOCAyOC4wMTExIDU0NS4zMTggNjEuNzQyMlY3NzcuMTk5QzU0NS4zMTggODE1Ljc0OSA1MTQuMDY3IDg0NyA0NzUuNTE3IDg0N0g2OS44MDA3QzMxLjI1MDggODQ3IDAgODE1Ljc0OSAwIDc3Ny4xOTlWNjEuNzQyMloiIGZpbGw9IiNGOEVFOUQiLz4KPC9zdmc+Cg==`;
-        case 'B':
-            return `PHN2ZyB3aWR0aD0iNTQ2IiBoZWlnaHQ9IjU2MCIgdmlld0JveD0iMCAwIDU0NiA1NjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0wIDYxLjc0MjJDMCAyOC4wMTExIDI3LjM0NDUgMC42NjY2MjYgNjEuMDc1NiAwLjY2NjYyNkg0ODQuMjQyQzUxNy45NzMgMC42NjY2MjYgNTQ1LjMxOCAyOC4wMTExIDU0NS4zMTggNjEuNzQyMlY3NzcuMTk5QzU0NS4zMTggODE1Ljc0OSA1MTQuMDY3IDg0NyA0NzUuNTE3IDg0N0g2OS44MDA3QzMxLjI1MDggODQ3IDAgODE1Ljc0OSAwIDc3Ny4xOTlWNjEuNzQyMloiIGZpbGw9IiNBREQ4RTYiLz4KPC9zdmc+Cg==`;
-        case 'G':
-            return `PHN2ZyB3aWR0aD0iNTQ2IiBoZWlnaHQ9IjU2MCIgdmlld0JveD0iMCAwIDU0NiA1NjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0wIDYxLjc0MjJDMCAyOC4wMTExIDI3LjM0NDUgMC42NjY2MjYgNjEuMDc1NiAwLjY2NjYyNkg0ODQuMjQyQzUxNy45NzMgMC42NjY2MjYgNTQ1LjMxOCAyOC4wMTExIDU0NS4zMTggNjEuNzQyMlY3NzcuMTk5QzU0NS4zMTggODE1Ljc0OSA1MTQuMDY3IDg0NyA0NzUuNTE3IDg0N0g2OS44MDA3QzMxLjI1MDggODQ3IDAgODE1Ljc0OSAwIDc3Ny4xOTlWNjEuNzQyMloiIGZpbGw9IiNEOUY2QjMiLz4KPC9zdmc+Cg==`;
-        case 'R':
-            return `PHN2ZyB3aWR0aD0iNTQ2IiBoZWlnaHQ9IjU2MCIgdmlld0JveD0iMCAwIDU0NiA1NjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0wIDYxLjc0MjJDMCAyOC4wMTExIDI3LjM0NDUgMC42NjY2MjYgNjEuMDc1NiAwLjY2NjYyNkg0ODQuMjQyQzUxNy45NzMgMC42NjY2MjYgNTQ1LjMxOCAyOC4wMTExIDU0NS4zMTggNjEuNzQyMlY3NzcuMTk5QzU0NS4zMTggODE1Ljc0OSA1MTQuMDY3IDg0NyA0NzUuNTE3IDg0N0g2OS44MDA3QzMxLjI1MDggODQ3IDAgODE1Ljc0OSAwIDc3Ny4xOTlWNjEuNzQyMloiIGZpbGw9IiNGRkEwN0EiLz4KPC9zdmc+Cg==`;
-        case 'U':
-            return `PHN2ZyB3aWR0aD0iNTQ2IiBoZWlnaHQ9IjU2MCIgdmlld0JveD0iMCAwIDU0NiA1NjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0wIDYxLjc0MjJDMCAyOC4wMTExIDI3LjM0NDUgMC42NjY2MjYgNjEuMDc1NiAwLjY2NjYyNkg0ODQuMjQyQzUxNy45NzMgMC42NjY2MjYgNTQ1LjMxOCAyOC4wMTExIDU0NS4zMTggNjEuNzQyMlY3NzcuMTk5QzU0NS4zMTggODE1Ljc0OSA1MTQuMDY3IDg0NyA0NzUuNTE3IDg0N0g2OS44MDA3QzMxLjI1MDggODQ3IDAgODE1Ljc0OSAwIDc3Ny4xOTlWNjEuNzQyMloiIGZpbGw9IiNEMkI0REUiLz4KPC9zdmc+Cg==`;
-    }
 };
 
 function getFarmPreviewBody(length) {

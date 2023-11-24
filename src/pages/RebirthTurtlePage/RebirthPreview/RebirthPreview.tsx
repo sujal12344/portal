@@ -23,53 +23,23 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails }) =>
     useEffect(() => {
         let itemName = '';
         let itemImg = '';
-
+        const prizeRebirth = (prize, imageFunction, char, type) => {
+            const itemNameArr = prize.split(char);
+            const itemName = itemNameArr ? itemNameArr[itemNameArr.length - 1].toUpperCase() : itemNameArr[0];
+            try {
+                const itemImg = type ? imageFunction(type, itemName) : imageFunction(itemName);
+                return { itemName, itemImg };
+            } catch (error) {
+                return null;
+            }
+        };
+        const functionsList = [
+            (prize) => prizeRebirth(prize, staticsService.get, '_', 'REBIRTH_OUTCOMES'),
+            (prize) => prizeRebirth(prize, artefactService.getItemImage, '!', null),
+            (prize) => prizeRebirth(prize, getPerchUrl, '_', null),
+        ];
+        const result = functionsList.find((foo) => foo(prize));
         switch (prize) {
-            case 'beach_R': {
-                itemName = 'BEACH_R';
-                itemImg = staticsService.get('REBIRTH_OUTCOMES', 'BEACH_R');
-                break;
-            }
-            case 'beach_S': {
-                itemName = 'BEACH_S';
-                itemImg = staticsService.get('REBIRTH_OUTCOMES', 'BEACH_S');
-                break;
-            }
-            case 'beach_D': {
-                itemName = 'BEACH_D';
-                itemImg = staticsService.get('REBIRTH_OUTCOMES', 'BEACH_D');
-                break;
-            }
-            case 'beach_G': {
-                itemName = 'BEACH_G';
-                itemImg = staticsService.get('REBIRTH_OUTCOMES', 'BEACH_G');
-                break;
-            }
-            case 'item!ART-FEED10': {
-                itemName = 'ART-FEED10';
-                itemImg = artefactService.getItemImage(itemName);
-                break;
-            }
-            case 'item!ART-FEED100': {
-                itemName = 'ART-FEED100';
-                itemImg = artefactService.getItemImage(itemName);
-                break;
-            }
-            case 'item!ART-FIRE_ARMOUR': {
-                itemName = 'ART-FIRE_ARMOUR';
-                itemImg = artefactService.getItemImage(itemName);
-                break;
-            }
-            case 'item!ART-FIRE_SHIELD': {
-                itemName = 'ART-FIRE_SHIELD';
-                itemImg = artefactService.getItemImage(itemName);
-                break;
-            }
-            case 'item!ART-FIRE_TAIL': {
-                itemName = 'ART-FIRE_TAIL';
-                itemImg = artefactService.getItemImage(itemName);
-                break;
-            }
             case 'incubator': {
                 const newTurtleId = rebirthDetails?.result;
 
@@ -113,9 +83,11 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails }) =>
                 break;
             }
             default: {
-                const color = prize.split('_')[1];
-                itemName = `Perch ${color}`;
-                itemImg = getPerchUrl(color);
+                const resultObject = result?.(prize);
+                if (resultObject) {
+                    itemName = resultObject.itemName;
+                    itemImg = resultObject.itemImg;
+                }
             }
         }
         if (prize !== 'incubator') {
