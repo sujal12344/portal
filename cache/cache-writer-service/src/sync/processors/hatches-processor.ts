@@ -19,10 +19,10 @@ const processHatches = async (transactions: ParsedTransaction[]) => {
         );
 
         if (finishDuckHatchingTransaction) {
-            const { id: transactionId, height: issueHeight, timestamp, nftsTransfers } = transaction;
+            const { id: transactionId, height: issueHeight, timestamp, nftsTransfers, stateUpdates } = transaction;
 
             await saveHatches({
-                assetId: nftsTransfers.all()[0].asset,
+                assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
                 assetType: 'DUCK',
                 issueHeight,
                 timestamp,
@@ -35,10 +35,10 @@ const processHatches = async (transactions: ParsedTransaction[]) => {
         );
 
         if (finishTrtlHatchingTransaction) {
-            const { id: transactionId, height: issueHeight, timestamp, nftsTransfers } = transaction;
+            const { id: transactionId, height: issueHeight, timestamp, nftsTransfers, stateUpdates } = transaction;
 
             await saveHatches({
-                assetId: nftsTransfers.all()[0].asset,
+                assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
                 assetType: 'TRTL',
                 issueHeight,
                 timestamp,
