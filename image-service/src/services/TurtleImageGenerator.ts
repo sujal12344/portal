@@ -7,6 +7,7 @@ import { WORLD } from './imageGenerator/constants';
 import { COMMON_TURTLE_STYLE, TURTLE_PARAMETER } from './imageGenerator/constantsTurtle';
 import { fileResolver, folderContents, isInMetarace, isInWars, readFile } from '../utils';
 
+const JACKPOTS = folderContents('/turtles/complete');
 const STYLES = folderContents('/styles');
 const ITEMS = folderContents('/items');
 
@@ -14,6 +15,7 @@ const getItemPath = fileResolver((name: string) => `/items/${name}.svg`);
 const getTurtleFirstLayerPath = fileResolver((genotype: string) => `/turtles/parts/first-layer/${genotype}.svg`);
 const getTurtleBackgroundPath = fileResolver((genotype: string) => `/turtles/parts/background/${genotype}.svg`);
 const getStylesPath = fileResolver((name: string) => `/styles/${name}.css`);
+const getCompleteTurtlePath = fileResolver((genotype: string) => `/turtles/complete/${genotype}.svg`);
 
 const getStyles = (name: string): string | undefined =>
     STYLES.includes(`${name}.css`) ? readFile(getStylesPath, name) : undefined;
@@ -201,6 +203,15 @@ ${getStyles(WORLD[this.world]) ?? ''}`;
     }
 
     getBodyParts(): string {
+        if (this.isPerched && JACKPOTS.includes(`${this.genotype}_PERCHED.svg`)) {
+            return readFile(getCompleteTurtlePath, `${this.genotype}_PERCHED`);
+        }
+        if (this.isPerched && JACKPOTS.includes(`${this.genotype}_ON_PERCH.svg`)) {
+            return readFile(getCompleteTurtlePath, `${this.genotype}_ON_PERCH`);
+        }
+        if (JACKPOTS.includes(`${this.genotype}.svg`)) {
+            return readFile(getCompleteTurtlePath, this.genotype);
+        }
         return this.getComputedBodyParts();
     }
 
