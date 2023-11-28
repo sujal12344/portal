@@ -1,10 +1,13 @@
 import React, { useEffect, useMemo } from 'react';
+import { Redirect, generatePath } from 'react-router';
 
 import { DUCK_COLORS } from '$shared/constants';
 
 import artefactService from '$/services/api/artefact';
 import ContentWrapper from '$/components/layout/ContentWrapper';
 import Preloader from '$/components/common/Preloader';
+import peteService from '$/services/api/pete';
+import { ROUTES } from '$/constants';
 
 import usePageParams from './hooks/usePageParams';
 import useAuctionHandlers from './hooks/useAuctionHandlers';
@@ -37,6 +40,17 @@ const ArtefactPage = (): JSX.Element => {
         () => (artefact?.type ? artefactService.getItemImage(artefact.type) : ''),
         [artefact?.type],
     );
+    const peteId = artefact?.assetId || '';
+    const peteIssuer = artefact?.issuer || '';
+    if (peteService.isPete(peteIssuer)) {
+        return (
+            <Redirect
+                to={generatePath(ROUTES.PETE, {
+                    nftId: peteId,
+                })}
+            />
+        );
+    }
 
     if (!artefact) {
         return (

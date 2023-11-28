@@ -86,10 +86,6 @@ abstract class CommonPeteService {
         }
         const { isStaked, owner, onSale } = nft;
 
-        if (owner === this.DAPP_ADDRESS) {
-            tags.push('old_sc');
-        }
-
         if (isStaked) {
             tags.push('is_active');
         }
