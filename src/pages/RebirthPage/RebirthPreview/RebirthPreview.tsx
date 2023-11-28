@@ -96,7 +96,7 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails }) =>
                 break;
             }
             case 'phoenix': {
-                const xmas = true;
+                const xmas = false;
                 itemName = xmas ? 'Xmas Jackpot' : 'Phoenix';
                 itemImg = xmas
                     ? ducksService.getJackpotImage('DUCK-WWWWXMAS-JU')
