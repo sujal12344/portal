@@ -2226,6 +2226,36 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    copyArtefact = async (authType, dupliArtefact: assetId, artefactId: assetId, eggPayment, extraFee) => {
+        const txOptions = {
+            dApp: LOOT_BOXES_DAPP_ADDRESS,
+            call: {
+                function: 'itemDuplicator',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: dupliArtefact,
+                    amount: 1,
+                },
+                {
+                    assetId: artefactId,
+                    amount: 1,
+                },
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: eggPayment,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     addArtefactToDuck = async (authType, duckId: duckId, artefactId: assetId, extraFee) => {
         const txOptions = {
             dApp: LOOT_BOXES_DAPP_ADDRESS,

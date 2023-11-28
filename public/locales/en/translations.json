@@ -203,6 +203,7 @@
         "sent_to_wars": "You have successfully sent {{duckName}} to Duck Wars!",
         "duck_cloned": "You have successfully cloned {{duckName}}!",
         "duck_dressed": "You have successfully dressed {{duckName}}!",
+        "artefact_copied": "You have successfully copied {{artefactName}}!",
         "no_free_ducks": "There are no free ducks to send to the Duck Wars!",
         "invitation_link_copied": "Invitation link copied to clipboard",
         "successfully_claimed_egg": "You have successfully claimed EGGs!",
@@ -266,7 +267,7 @@
         "buy_metarace_suit_desc": "To send a duck to Metarace",
         "buy_loot_box_desc": "Get one of the random items and boost your ducks",
         "select_duck_for_farming": "Select a Duck to Put in Farming",
-        "select_artefact_to_use": "Select a Artefact to use",
+        "select_artefact_to_use": "Select an Artefact to use",
         "select_turtle_for_farming": "Select a Turtle to Put in Farming",
         "select_duck_for_wars": "Select a Duck to put mantle on",
         "select_duck_for_metarace": "Select a Duck to put Racer Suit on",
@@ -274,6 +275,7 @@
         "no_duck_with_same_color": "There are no ducks in your farm with the same color as selected perch.",
         "no_turtles_with_same_color": "There are no turtles in your farm with the same color as selected beach.",
         "no_proper_duck": "You have no proper duck for the item.",
+        "no_proper_artefact": "You have no proper artefact for the item.",
         "tooltips": {
             "spice_farming_power": "The total farming power from all your turtles on a beach combined. The global turtle farm power is {{globalTurtleFarmPower}}. And your percentage is {{share}}% .",
             "farming_power": "The number of EGG that can be farmed by your ducks on perches (per month). Total possible EGG to farm per month: {{perMonthProduction}}",
@@ -1439,6 +1441,7 @@
         "generation_tooltip": "Generation Number: {{number}}",
         "mantle_tooltip": "Mantle level {{lvl}}",
         "choose_duck": "Choose the duck",
+        "choose_artefact":"Choose an Artefact to copy.",
         "rarity": {
             "common": "Common",
             "unique": "Absolutely Unique",
@@ -1975,6 +1978,10 @@
             "art_cure": {
                 "title": "Cure potion",
                 "description": "Cures duck's sickness"
+            },
+            "art_item_dupli":{
+                "title": "Item Duplicator",
+                "description": "Single-use.\n\nCreate an exact copy of any Item."
             },
             "art_cust-cosm": {
                 "title": "Custom cosmetic",

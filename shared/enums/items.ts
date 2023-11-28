@@ -20,6 +20,7 @@ export enum ARTEFACT_TYPE {
     'FEED100' = 'ART-FEED100',
     'CURE' = 'ART-CURE',
     'CUST-COSM' = 'ART-CUST-COSM',
+    'ITEM-DUPLI' = 'ART-ITEM_DUPLI',
 }
 
 export enum ITEM_GROUP_TYPE {

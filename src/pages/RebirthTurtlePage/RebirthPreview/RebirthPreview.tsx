@@ -7,7 +7,7 @@ import artefactService from '$/services/api/artefact';
 import staticsService from '$/services/statics';
 import ducksService from '$/services/api/ducks';
 import { showErrorMessage } from '$/services/utils';
-import { getPerchUrl } from '$/utils/cards';
+import { getBeachUrl, getPerchUrl } from '$/utils/cards';
 import turtlesService from '$/services/api/turtles';
 
 import st from './RebirthPreview.module.scss';
@@ -33,10 +33,28 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails }) =>
                 return null;
             }
         };
+        const prizeStakeItem = (prize) => {
+            const itemNameArr = prize.split('_');
+            try {
+                if (itemNameArr[0].toUpperCase() === 'BEACH') {
+                    itemName = prize.toUpperCase();
+                    itemImg = getBeachUrl(itemNameArr[itemNameArr.length - 1]);
+                    return { itemName, itemImg };
+                }
+                if (itemNameArr[0].toUpperCase() === 'PERCH') {
+                    itemName = prize.toUpperCase();
+                    itemImg = getPerchUrl(itemNameArr[itemNameArr.length - 1]);
+                    return { itemName, itemImg };
+                }
+                return null;
+            } catch (error) {
+                return null;
+            }
+        };
         const functionsList = [
+            (prize) => prizeStakeItem(prize),
             (prize) => prizeRebirth(prize, staticsService.get, '_', 'REBIRTH_OUTCOMES'),
             (prize) => prizeRebirth(prize, artefactService.getItemImage, '!', null),
-            (prize) => prizeRebirth(prize, getPerchUrl, '_', null),
         ];
         const result = functionsList.find((foo) => foo(prize));
         switch (prize) {
@@ -60,6 +78,11 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails }) =>
                         });
                 }
 
+                break;
+            }
+            case 'jackpot': {
+                itemName = `Turtle XMAS JACKPOT`;
+                itemImg = ducksService.getJackpotImage('TRTL-WWWWXMAS-JU');
                 break;
             }
             case 'duck_incubator': {

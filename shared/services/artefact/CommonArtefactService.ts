@@ -27,6 +27,7 @@ import {
     WEARABLE_ITEMS,
     CONTAINABLE_ITEMS,
     USABLE_ON_DUCK_ITEMS,
+    USABLE_ON_ARTEFACT_ITEMS,
     BREEDING_ITEMS,
     USABLE_ON_ACCOUNT_ITEMS,
 } from './constants';
@@ -65,7 +66,9 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
     isUsableOnAccount = (type: ArtefactType) => {
         return USABLE_ON_ACCOUNT_ITEMS.includes(type);
     };
-
+    isUsableOnArtefact = (type: ArtefactType) => {
+        return USABLE_ON_ARTEFACT_ITEMS.includes(type);
+    };
     isBreeding = (type: ArtefactType) => {
         return BREEDING_ITEMS.includes(type);
     };

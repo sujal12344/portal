@@ -22,81 +22,57 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails }) =>
     useEffect(() => {
         let itemName = '';
         let itemImg = '';
+        const prizeRebirth = (prize, imageFunction, char, type) => {
+            const itemNameArr = prize.split(char);
+            const itemName = itemNameArr ? itemNameArr[itemNameArr.length - 1].toUpperCase() : itemNameArr[0];
+            try {
+                const itemImg = type ? imageFunction(type, itemName) : imageFunction(itemName);
+                if (itemImg === '' || itemImg === undefined) {
+                    return null;
+                }
+                return { itemName, itemImg };
+            } catch (error) {
+                return null;
+            }
+        };
+        const prizeDucklingRebirth = (prize) => {
+            const itemNameArr = prize.split('_');
+            try {
+                if (parseInt(itemNameArr[itemNameArr.length - 1], 10) < 3) {
+                    itemName = `${itemNameArr[0]} $SPICE ${itemNameArr[itemNameArr.length - 1]}`;
+                    itemImg = `ducks/ducklings/duckling-1.svg`;
+                    return { itemName, itemImg };
+                }
+                if (
+                    parseInt(itemNameArr[itemNameArr.length - 1], 10) > 3 &&
+                    parseInt(itemNameArr[itemNameArr.length - 1], 10) < 11
+                ) {
+                    itemName = `${itemNameArr[0]} $SPICE ${itemNameArr[itemNameArr.length - 1]}`;
+                    itemImg = `ducks/ducklings/duckling-2.svg`;
+                    return { itemName, itemImg };
+                }
+                if (parseInt(itemNameArr[itemNameArr.length - 1], 10) > 11) {
+                    itemName = `${itemNameArr[0]} $SPICE ${itemNameArr[itemNameArr.length - 1]}`;
+                    itemImg = `ducks/ducklings/duckling-3.svg`;
+                    return { itemName, itemImg };
+                }
+                return null;
+            } catch (error) {
+                return null;
+            }
+        };
 
+        const functionsList = [
+            (prize) => prizeDucklingRebirth(prize),
+            (prize) => prizeRebirth(prize, staticsService.get, '_', 'REBIRTH_OUTCOMES'),
+            (prize) => prizeRebirth(prize, artefactService.getItemImage, '!', null),
+            (prize) => prizeRebirth(prize, staticsService.get, null, 'REBIRTH_OUTCOMES'),
+        ];
+        const result = functionsList.find((foo) => foo(prize));
         switch (prize) {
-            case 'item_ART-FREEGENE': {
-                itemName = 'ART-FREEGENE';
-                itemImg = artefactService.getItemImage(itemName);
-                break;
-            }
-            case 'item!ART-SNAKE': {
-                itemName = 'ART-SNAKE';
-                itemImg = artefactService.getItemImage(itemName);
-                break;
-            }
-            case 'item!ART-KATANA': {
-                itemName = 'ART-KATANA';
-                itemImg = artefactService.getItemImage(itemName);
-                break;
-            }
-            case 'item!ART-ROBODUCK': {
-                itemName = 'ART-ROBODUCK';
-                itemImg = artefactService.getItemImage(itemName);
-                break;
-            }
-            case 'item!ART-CROWN': {
-                itemName = 'ART-CROWN';
-                itemImg = artefactService.getItemImage(itemName);
-                break;
-            }
-            case 'item!ART-SCEPTER': {
-                itemName = 'ART-SCEPTER';
-                itemImg = artefactService.getItemImage(itemName);
-                break;
-            }
-            case 'item!ART-BUILTBODY': {
-                itemName = 'ART-BUILTBODY';
-                itemImg = artefactService.getItemImage(itemName);
-                break;
-            }
-            case 'item!ART-FEED10': {
-                itemName = 'ART-FEED10';
-                itemImg = artefactService.getItemImage(itemName);
-                break;
-            }
-            case 'item!ART-FEED50': {
-                itemName = 'ART-FEED50';
-                itemImg = artefactService.getItemImage(itemName);
-                break;
-            }
-            case 'item!ART-FEED100': {
-                itemName = 'ART-FEED100';
-                itemImg = artefactService.getItemImage(itemName);
-                break;
-            }
-            case 'item!ART-FIRE_ARMOUR': {
-                itemName = 'ART-FIRE_ARMOUR';
-                itemImg = artefactService.getItemImage(itemName);
-                break;
-            }
-            case 'phoenix': {
-                itemName = 'Phoenix';
-                itemImg = staticsService.get('REBIRTH_OUTCOMES', 'PHOENIX');
-                break;
-            }
-            case 'duckling_2': {
-                itemName = 'Duckling 2 $SPICE';
-                itemImg = 'ducks/ducklings/duckling-1.svg';
-                break;
-            }
-            case 'duckling_10': {
-                itemName = 'Duckling 10 $SPICE';
-                itemImg = 'ducks/ducklings/duckling-2.svg';
-                break;
-            }
-            case 'duckling_20': {
-                itemName = 'Duckling 20 $SPICE';
-                itemImg = 'ducks/ducklings/duckling-3.svg';
+            case 'ar': {
+                itemName = 'AR glasses';
+                itemImg = arGlasses;
                 break;
             }
             case 'incubator': {
@@ -119,9 +95,20 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails }) =>
 
                 break;
             }
+            case 'phoenix': {
+                const xmas = true;
+                itemName = xmas ? 'Xmas Jackpot' : 'Phoenix';
+                itemImg = xmas
+                    ? ducksService.getJackpotImage('DUCK-WWWWXMAS-JU')
+                    : staticsService.get('REBIRTH_OUTCOMES', 'PHOENIX');
+                break;
+            }
             default: {
-                itemName = 'AR glasses';
-                itemImg = arGlasses;
+                const resultObject = result?.(prize);
+                if (resultObject) {
+                    itemName = resultObject.itemName;
+                    itemImg = resultObject.itemImg;
+                }
             }
         }
         if (prize !== 'incubator') {

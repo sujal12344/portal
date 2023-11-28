@@ -9,6 +9,7 @@ import BreedingArtefact from './BreedingArtefact';
 import NoUseArtefact from './NoUseArtefact';
 import ArtefactInCooldown from './ArtefactInCooldown';
 import WearableArtefact from './WearableArtefact';
+import UsableOnArtefactArtifact from './UsableOnArtefactArtifact';
 
 interface Props {
     artefact: IArtefact;
@@ -34,7 +35,9 @@ const Artefact = ({ artefact, onUse, num }: Props): JSX.Element => {
     if (artefactService.isUsableOnDuck(type)) {
         return <UsableOnDuckArtefact artefact={artefact} onUse={onUse} num={num} />;
     }
-
+    if (artefactService.isUsableOnArtefact(type)) {
+        return <UsableOnArtefactArtifact artefact={artefact} onUse={onUse} num={num} />;
+    }
     if (artefactService.isUsableOnAccount(type)) {
         return <UsableOnAccountArtefact artefact={artefact} onUse={onUse} num={num} />;
     }

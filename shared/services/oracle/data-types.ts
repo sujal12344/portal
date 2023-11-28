@@ -27,6 +27,7 @@ export type TrustedContracts = ContractStringData<'static_trustedContracts'>;
 export type WearablesAddress = ContractStringData<'static_wearablesAddress', addressId>;
 export type DucklingPrice = ContractIntegerData<'static_ducklingPrice'>;
 export type ExtraFee = ContractIntegerData<'static_extraFee'>;
+export type DuplicatorFee = ContractIntegerData<'static_duplicatorFee'>;
 export type ExtraFeeRemove = ContractIntegerData<'static_extraFeeRemove'>;
 export type TurtleIncubationFee = ContractIntegerData<'static_turtleIncubationFee'>;
 export type TurtleSpiceRebirthPrice = ContractIntegerData<'static_turtleSpiceRebirthPrice'>;
@@ -60,6 +61,7 @@ export type AllData =
     | WearablesAddress
     | DucklingPrice
     | ExtraFee
+    | DuplicatorFee
     | ExtraFeeRemove
     | TurtleIncubationFee
     | TurtleSpiceRebirthPrice

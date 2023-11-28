@@ -12,6 +12,7 @@ import Tag from '$/components/common/Tag';
 
 import { Card } from '../Card';
 import st from './Artefact.module.scss';
+import { getButtonDisabled } from '../Duck/config';
 
 interface IProps {
     isAuth?: boolean;
@@ -21,6 +22,7 @@ interface IProps {
     footer?: TDuckCardFooter;
     footerEl?: ReactNode;
     onClick?: () => void;
+    disabled?: boolean;
     num?: number;
 }
 
@@ -31,6 +33,7 @@ const AbstractArtefact: FC<IProps> = ({
     footer,
     footerEl,
     footerButtonText,
+    disabled,
     onClick,
     num,
 }) => {
@@ -42,9 +45,12 @@ const AbstractArtefact: FC<IProps> = ({
         if (onSale) {
             return { text: t('artefact.on_sale') };
         }
+        if (disabled) {
+            return { disabled: getButtonDisabled({ disabled }) };
+        }
 
         return { text: footerButtonText ?? t('artefact.more') };
-    }, [t, onSale, footerButtonText]);
+    }, [onSale, disabled, footerButtonText, t]);
 
     if (assetId == null || type == null || title == null) {
         return null;

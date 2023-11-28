@@ -1,6 +1,5 @@
 import React from 'react';
 import { useRecoilValue } from 'recoil';
-import { Trans } from 'react-i18next';
 
 import { isPlaceBidPanelOpenedAtom } from './state/view-states';
 import CancelAuctionButton from './components/buttons/CancelAuctionButton';
@@ -38,9 +37,7 @@ const SidePanel = (): JSX.Element | null => {
         <>
             <div className="main-info main-info-double-footer">
                 <div className="main-info__header">
-                    <h2 className="main-info__title">
-                        <Trans i18nKey={name} />
-                    </h2>
+                    <h2 className="main-info__title">{name}</h2>
 
                     <div className="main-info__header-buttons">
                         {onSale && isOwnedByCurrentAddress && <CancelAuctionButton />}
@@ -49,9 +46,7 @@ const SidePanel = (): JSX.Element | null => {
 
                 <div className="main-info__address">{assetId}</div>
 
-                <div className="main-info__description">
-                    <Trans i18nKey={description} />
-                </div>
+                <div className="main-info__description">{description}</div>
 
                 {auctionDetails && <div className="main-info__description">{auctionDetails.auctionDescription}</div>}
 

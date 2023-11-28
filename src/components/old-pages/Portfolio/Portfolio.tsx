@@ -60,6 +60,7 @@ import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import turtlesService from '$/services/api/turtles';
 import PeteCard from '$/components/Cards/PeteCard/PeteCard';
 
+import SelectDuckForArtefactModal from './components/Modals/DuckModal/SelectDuckForArtefactModal';
 import type { ICommonPageProps, ICommonPageState } from '../common.types';
 import ArtefactOpenModal from './components/ArtefactOpenModal';
 import CollapsablePagination from '../../common/CollapsablePagination';
@@ -77,9 +78,8 @@ import {
     getItemsPerPage,
     ITEMS_PER_PAGE,
 } from './config';
-import SelectDuckForArtefactModal from './components/Modals/SelectDuckForArtefactModal';
-
 import './Portfolio.scss';
+import SelectArtefactForArtefactModal from './components/Modals/ArtefactModal/SelectArtefactForArtefactModal';
 
 interface IStats {
     eggProduction: string | number;
@@ -97,6 +97,7 @@ interface IProps extends ICommonPageProps {
     i18n: any;
     openCharityModal: () => void;
     extraFee: any;
+    duplicatorFee: any;
 }
 
 interface IState extends ICommonPageState {
@@ -124,7 +125,7 @@ interface IState extends ICommonPageState {
     mantleModal: boolean;
     artModal: boolean;
     showSelectDuckForArtifactModal: boolean;
-
+    showSelectArtefactForArtifactModal: boolean;
     selectDuckForPerchColor: string | null;
     selectTurtleForBeachColor: string | null;
     selectArtefactForItems: IArtefact | null;
@@ -137,6 +138,7 @@ interface IState extends ICommonPageState {
     disableSelectDuckForSuit: boolean;
     disableSelectDuckForArGlasses: boolean;
     disableSelectDuckForArtefact: boolean;
+    disableSelectArtefactForArtefact: boolean;
 
     stats: IStats;
 
@@ -232,7 +234,7 @@ class Portfolio extends React.Component<IProps, IState> {
         artModal: false,
         mantleModal: false,
         showSelectDuckForArtifactModal: false,
-
+        showSelectArtefactForArtifactModal: false,
         selectDuckForPerchColor: null,
         selectTurtleForBeachColor: null,
         selectArtefactForItems: null,
@@ -244,6 +246,7 @@ class Portfolio extends React.Component<IProps, IState> {
         disableSelectDuckForSuit: false,
         disableSelectDuckForArGlasses: false,
         disableSelectDuckForArtefact: false,
+        disableSelectArtefactForArtefact: false,
 
         stats: {
             eggProduction: '...',
@@ -800,6 +803,13 @@ class Portfolio extends React.Component<IProps, IState> {
         });
     };
 
+    closeSelectArtefactForArtifactModal = () => {
+        this.setState({
+            showSelectArtefactForArtifactModal: false,
+            selectedArtefact: null,
+        });
+    };
+
     clickOnPage = (pageNumber, e) => {
         const { currentPage } = this.state;
         currentPage[this.state.activeTab] = pageNumber;
@@ -1138,7 +1148,40 @@ class Portfolio extends React.Component<IProps, IState> {
         }
     };
 
-    // selectArtefactForModal = (artefactId: string) => {};
+    commonSelectArtefactForArtefact =
+        (
+            authServiceMethod: (
+                authType: string,
+                dupliArtefactId: string,
+                artefactId: string,
+                eggPayment,
+                extraFee,
+            ) => any,
+            messageKey: string,
+        ) =>
+        async (dupliArtefact: IArtefact, artefact: IArtefact) => {
+            const { auth } = this.props;
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authServiceMethod,
+                auth.type,
+                dupliArtefact.assetId,
+                artefact.assetId,
+                this.props.duplicatorFee,
+                this.props.extraFee,
+            );
+            await waitForTransaction();
+
+            this.updateDucks(this.state.address);
+            this.updateLootBoxes(this.state.address);
+
+            this.setState({
+                showSelectArtefactForArtifactModal: false,
+            });
+
+            showSuccessMessage(this.props.t, messageKey, {
+                artefactName: artefact.type,
+            });
+        };
 
     commonSelectDuckForArtefact =
         (
@@ -1170,6 +1213,11 @@ class Portfolio extends React.Component<IProps, IState> {
         };
 
     selectDuckForMirrorArtefact = this.commonSelectDuckForArtefact(authService.copyDuck, 'portfolio.duck_cloned');
+
+    selectArtefactForDupliArtefact = this.commonSelectArtefactForArtefact(
+        authService.copyArtefact,
+        'portfolio.artefact_copied',
+    );
 
     selectDuckForMutationArtefact = this.commonSelectDuckForArtefact(
         authService.addArtefactToDuck,
@@ -1203,6 +1251,24 @@ class Portfolio extends React.Component<IProps, IState> {
         });
     };
 
+    selectArtefactForArtifact = async (artefact: IArtefact, selectedArtefact: IArtefact) => {
+        this.setState({
+            disableSelectArtefactForArtefact: true,
+        });
+
+        try {
+            if (artefact.type === 'ART-ITEM_DUPLI') {
+                await this.selectArtefactForDupliArtefact(artefact, selectedArtefact);
+            }
+        } catch (e) {
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message));
+        }
+
+        this.setState({
+            disableSelectArtefactForArtefact: false,
+        });
+    };
+
     useArtefact = async (artefact: IArtefact) => {
         if (artefactService.isUsableOnDuck(artefact.type) || artefactService.isWearable(artefact.type)) {
             return this.setState({
@@ -1212,6 +1278,13 @@ class Portfolio extends React.Component<IProps, IState> {
         }
         if (artefactService.isUsableOnAccount(artefact.type)) {
             return this.removeOneArtefact(artefact.assetId);
+        }
+
+        if (artefactService.isUsableOnArtefact(artefact.type)) {
+            return this.setState({
+                showSelectArtefactForArtifactModal: true,
+                selectedArtefact: artefact,
+            });
         }
 
         if (artefactService.isStakeable(artefact.type)) {
@@ -1753,6 +1826,26 @@ class Portfolio extends React.Component<IProps, IState> {
                                                 </Button>
                                             </ModalFooter>
                                         </Modal>
+                                        {this.state.selectedArtefact &&
+                                            (artefactService.isUsableOnArtefact(this.state.selectedArtefact.type) ? (
+                                                <SelectArtefactForArtefactModal
+                                                    artefact={this.state.selectedArtefact}
+                                                    artefacts={Artefacts}
+                                                    isOpen={this.state.showSelectArtefactForArtifactModal}
+                                                    disableForm={this.state.disableSelectArtefactForArtefact}
+                                                    onSelect={this.selectArtefactForArtifact}
+                                                    onClose={this.closeSelectArtefactForArtifactModal}
+                                                />
+                                            ) : (
+                                                <SelectDuckForArtefactModal
+                                                    artefact={this.state.selectedArtefact}
+                                                    ducks={availableDucks}
+                                                    isOpen={this.state.showSelectDuckForArtifactModal}
+                                                    disableForm={this.state.disableSelectDuckForArtefact}
+                                                    onSelect={this.selectDuckForArtifact}
+                                                    onClose={this.closeSelectDuckForArtifactModal}
+                                                />
+                                            ))}
 
                                         <Modal isOpen={arModal} size="lg" toggle={this.toggleArGlassesModal}>
                                             <ModalHeader toggle={this.toggleArGlassesModal}>
@@ -1798,17 +1891,6 @@ class Portfolio extends React.Component<IProps, IState> {
                                                 </Button>
                                             </ModalFooter>
                                         </Modal>
-
-                                        {this.state.selectedArtefact && (
-                                            <SelectDuckForArtefactModal
-                                                artefact={this.state.selectedArtefact}
-                                                ducks={availableDucks}
-                                                isOpen={this.state.showSelectDuckForArtifactModal}
-                                                disableForm={this.state.disableSelectDuckForArtefact}
-                                                onSelect={this.selectDuckForArtifact}
-                                                onClose={this.closeSelectDuckForArtifactModal}
-                                            />
-                                        )}
                                     </>
                                 )}
 
@@ -1970,13 +2052,21 @@ const PortfolioWrapper = (props) => {
     const openCharityModal = useJuneFirstCharityModalOpener();
     const { userAddress } = useAuth();
     const { data: extraFee } = useOracleStaticValue('extraFee');
+    const { data: duplicatorFee } = useOracleStaticValue('duplicatorFee');
     const { address = userAddress } = useParams<{ address?: addressId }>();
 
     if (!isAddress(address)) {
         return <Redirect to={ROUTES.WELCOME} />;
     }
-
-    return <WrappedPortfolio {...props} address={address} extraFee={extraFee} openCharityModal={openCharityModal} />;
+    return (
+        <WrappedPortfolio
+            {...props}
+            address={address}
+            extraFee={extraFee}
+            openCharityModal={openCharityModal}
+            duplicatorFee={duplicatorFee}
+        />
+    );
 };
 
 export default PortfolioWrapper;
