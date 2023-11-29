@@ -28,31 +28,22 @@ class DuckAchievementParser(AchievementParser):
 		AchievementParser.__init__(self, nft_type, prefix, bred_gens, item_gens, finished_gens, colors, url_for)
 
 	def parse(self):
+		specialDaysList = [
+			{'name': 'VALENTINE', 'start': 1644796860000, 'end': 1644883140000, 'code': "valentine"}, #PAST VALENTINE
+			{'name': 'XMAS', 'start': 1640347200000, 'end': 1640476740000, 'code': "xmasrage"}, #PAST XMAS
+			{'name': 'HWEEN', 'start': 1698706801000, 'end': 1698879599000, 'code': "hween23"},
+			{'name': 'XMAS' , 'start': 1703419200000, 'end': 1703592000000, 'code': "xmas23"}, #DEC 23
+			{'name': 'XMAS' , 'start': 1704542400000, 'end': 1704715200000, 'code': "xmas23"}, #JAN 24
+		]
+
 		super().parse()
 		for i in range(len(self.full_list)):
-			# 24th 12:00 gmt
-			startXmas = 1640347200000
-			# 25th 23:59 gmt
-			endXmas = 1640476740000
-
-			if startXmas < self.full_list[i]['timestamp'] < endXmas:
-				self.nfts[self.full_list[i]["NFT"]]["a"].append("xmasrage")
-
-			# 14th 00:01 gmt
-			startValentine = 1644796860000
-			# 14th 23:59 gtm
-			endValentine = 1644883140000
+			filteredSpecialDays = set(filter(lambda specialDay: specialDay['start'] < self.full_list[i]['timestamp'] < specialDay['end'], specialDaysList))
+			if filteredSpecialDays != []:
+				for specialDay in filteredSpecialDays:
+					self.nfts[self.full_list[i]["NFT"]]["a"].append(specialDay['code'])
 
 			tsLastDuckBeforeL = 1665569299000
-
-			if startValentine < self.full_list[i]['timestamp'] < endValentine:
-				self.nfts[self.full_list[i]["NFT"]]["a"].append("valentine")
-
-			startHWEEN23 = 1698706801000
-			endHWEEN23 = 1698879599000
-			
-			if startHWEEN23 < self.full_list[i]['timestamp'] < endHWEEN23:
-				self.nfts[self.full_list[i]["NFT"]]["a"].append("hween23")
 
 			if "grownUp" in self.full_list[i] and self.full_list[i]["grownUp"] and self.full_list[i][
 				'timestamp'] < tsLastDuckBeforeL:

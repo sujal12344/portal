@@ -6,6 +6,10 @@ const TTL_MINUTES = 60;
 const FIRE_ITEMS_FULL_COUNT = 5;
 
 const PET_BONUS_MAP = {
+    'ART-PLR_BEAR': {
+        additionalLimit: 0,
+        additionalCapacity: 25,
+    },
     'ART-CAT': {
         additionalLimit: 5,
         additionalCapacity: 0,

@@ -11,6 +11,7 @@ export const ACHIEVEMENT_TYPES = {
     'xmasrage': { color: 'golden' },
     'valentine': { color: 'golden' },
     'hween23': { color: 'golden' },
+    'xmas23': { color: 'golden' },
     'first': { color: 'platinum' },
     'genotype1': { color: 'platinum' },
     'generation1': { color: 'platinum' },
