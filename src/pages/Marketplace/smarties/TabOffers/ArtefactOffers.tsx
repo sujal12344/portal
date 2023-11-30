@@ -84,7 +84,7 @@ const ArtefactOffers = (): JSX.Element => {
         return <Spinner className={st.spinner} />;
     }
 
-    if (!artefacts.length) {
+    if (!artefacts.length && !petesSorted.length) {
         return <EmptyIssue />;
     }
 
