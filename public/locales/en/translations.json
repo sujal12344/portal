@@ -1985,6 +1985,14 @@
                 "title": "Item Duplicator",
                 "description": "Single-use.\n\nCreate an exact copy of any Item."
             },
+            "art_tinsel": {
+                "title": "Xmas tinsel",
+                "description": "Convince your duck to instant lay a golden egg"
+            },
+            "art_snowball": {
+                "title": "Snowball",
+                "description": "Let's have a snowball fight!"
+            },
             "art_cust-cosm": {
                 "title": "Custom cosmetic",
                 "description": "We will design an item according to your desired design or other provided references"

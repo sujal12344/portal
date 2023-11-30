@@ -10,6 +10,7 @@ export type Assets = {
     USDT: string;
     XTN: string;
     WAVES: string;
+    PETE: string;
 };
 
 export const ASSET: RecordByEnv<Assets> = {
@@ -22,6 +23,7 @@ export const ASSET: RecordByEnv<Assets> = {
         USDT: '9wc3LXNA4TEBsXyKtoLE9mrbDD7WMHXvXrCjZvabLAsi',
         XTN: 'DG2xFkPdDwKUoBkzGAhQtLpSGzfXLiCYPEzeKH2Ad24p',
         WAVES: 'WAVES',
+        PETE: 'GAzAEjApmjMYZKPzri2g2VUXNvTiQGF7KDYZFFsP3AEq',
     },
     PRODUCTION: {
         OLD_EGG: 'JCGDtrVy64cCJ1wCKfCaiNQMnyYwii71TbE5QeAHfxgF',
@@ -32,6 +34,7 @@ export const ASSET: RecordByEnv<Assets> = {
         USDT: '9wc3LXNA4TEBsXyKtoLE9mrbDD7WMHXvXrCjZvabLAsi',
         XTN: 'DG2xFkPdDwKUoBkzGAhQtLpSGzfXLiCYPEzeKH2Ad24p',
         WAVES: 'WAVES',
+        PETE: 'GAzAEjApmjMYZKPzri2g2VUXNvTiQGF7KDYZFFsP3AEq',
     },
     TEST: {
         OLD_EGG: '53bLXGQhnMxAoiWnza2SJQRp7hNQZVHnyrRziLmwdVjb',
@@ -42,6 +45,7 @@ export const ASSET: RecordByEnv<Assets> = {
         USDT: '9wc3LXNA4TEBsXyKtoLE9mrbDD7WMHXvXrCjZvabLAsi',
         XTN: 'DG2xFkPdDwKUoBkzGAhQtLpSGzfXLiCYPEzeKH2Ad24p',
         WAVES: 'WAVES',
+        PETE: 'GAzAEjApmjMYZKPzri2g2VUXNvTiQGF7KDYZFFsP3AEq',
     },
 };
 
@@ -54,4 +58,5 @@ export const DECIMAL: Record<keyof Assets, integer> = {
     OLD_EGG: 1e2 as integer,
     USDT: 1e6 as integer,
     XTN: 1e6 as integer,
+    PETE: 1e8 as integer,
 };

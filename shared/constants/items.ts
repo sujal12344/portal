@@ -106,4 +106,5 @@ export const ITEM_GROUP: Record<`ART-${string}`, ItemGroupType> = {
     'ART-FEED100': 'CONSUMABLE',
     'ART-CURE': 'CONSUMABLE',
     'ART-CUST-COSM': 'CONSUMABLE',
+    'ART-TINSEL': 'CONSUMABLE',
 };
