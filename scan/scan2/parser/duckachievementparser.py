@@ -38,7 +38,7 @@ class DuckAchievementParser(AchievementParser):
 
 		super().parse()
 		for i in range(len(self.full_list)):
-			filteredSpecialDays = set(filter(lambda specialDay: specialDay['start'] < self.full_list[i]['timestamp'] < specialDay['end'], specialDaysList))
+			filteredSpecialDays = filter(lambda specialDay: specialDay['start'] < self.full_list[i]['timestamp'] < specialDay['end'], specialDaysList)
 			if filteredSpecialDays != []:
 				for specialDay in filteredSpecialDays:
 					self.nfts[self.full_list[i]["NFT"]]["a"].append(specialDay['code'])
