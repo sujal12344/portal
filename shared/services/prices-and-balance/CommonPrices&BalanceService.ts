@@ -28,7 +28,7 @@ const OLD_EGG_ASSET_ID = getAssetID('OLD_EGG');
 const BTC_ASSET_ID = getAssetID('BTC');
 const USDT_ASSET_ID = getAssetID('USDT');
 const ETH_ASSET_ID = getAssetID('ETH');
-
+const PETE_ASSET_ID = getAssetID('PETE');
 export const TOKEN_INFO: Record<keyof Assets, TokenInfo> = {
     WAVES: {
         assetId: null,
@@ -78,6 +78,12 @@ export const TOKEN_INFO: Record<keyof Assets, TokenInfo> = {
         title: 'SPICE',
         cover: '/static/img/token/spice.svg',
     },
+    PETE: {
+        assetId: PETE_ASSET_ID,
+        decimals: DECIMALS.PETE,
+        title: 'PETE',
+        cover: '/static/img/token/spice.svg',
+    },
 };
 
 const TOKEN_BALANCE: Record<keyof Assets, (balance: integer, price?: number) => TokenBalance> = {
@@ -121,6 +127,11 @@ const TOKEN_BALANCE: Record<keyof Assets, (balance: integer, price?: number) => 
         balance: balance / DECIMALS.SPICE,
         price,
     }),
+    PETE: (balance, price = 0) => ({
+        ...TOKEN_INFO.PETE,
+        balance: balance / DECIMALS.PETE,
+        price,
+    }),
 };
 
 const SWAP_FI_EXCHANGERS: Record<keyof Assets, string> = {
@@ -132,6 +143,7 @@ const SWAP_FI_EXCHANGERS: Record<keyof Assets, string> = {
     BTC: '',
     XTN: '',
     USDT: '',
+    PETE: '',
 };
 
 abstract class CommonPricesBalanceService {
