@@ -1,8 +1,12 @@
-import type { CacheApi, Sort, Duckling } from '$shared/types';
+import type { CacheApi, Duckling, Sort } from '$shared/types';
 import { generateDucklingName, getDucklingDescription } from '$shared/domain/ducks';
 
 import { IMAGES_SERVICE_URL } from '../constants';
 import cacheService from './CacheService';
+import NftOwnershipModel from '../models/mongo/temp/nft-ownerships';
+import DucklingPropsModel from '../models/mongo/temp/ducklings-props';
+import NftsModel, { assetIdData } from '../models/mongo/temp/nfts';
+import { DeleteResult } from 'mongodb';
 
 export class DucklingsService {
     protected injectNames = <T extends { assetId: ducklingId }>(
@@ -46,6 +50,25 @@ export class DucklingsService {
         const duckling = await cacheService.fetchDuckling(ducklingId);
 
         return this.injectFields(duckling);
+    }
+
+    async fetchFaultyDuckling(): Promise<CacheApi.Paged<CacheApi.FaultyDuckling[]>> {
+        const { data, pagination } = await cacheService.fetchFaultyDucklings();
+        return {
+            data,
+            pagination,
+        };
+    }
+
+    //TODO: MOVE THIS TO THE CACHE WRITER PROBABLY?
+    async cleanFaultyDuckling(
+        data: assetIdData,
+    ): Promise<{ ownerShipDelete: DeleteResult; nftsModelDelete: DeleteResult; ducklingsPropsModel: DeleteResult }> {
+        const assetId: string = data.assetId;
+        const ownerShipDelete = await NftOwnershipModel.deleteOne({ assetId }).exec();
+        const nftsModelDelete = await NftsModel.deleteOne({ assetId }).exec();
+        const ducklingsPropsModel = await DucklingPropsModel.deleteOne({ assetId }).exec();
+        return { ownerShipDelete, nftsModelDelete, ducklingsPropsModel };
     }
 }
 

@@ -5,6 +5,7 @@ import { NftOwnershipModel, NftsModel, DucklingPropsModel } from '../../../cache
 import type { Internal, Pagination, Sort, DucklingsFilters } from '../types';
 import { joinSingle, order, paginate, rebase, when } from '../utils/aggregate-helpers';
 import { totalSizeOf } from '../domain/api';
+import { FaultyDucklingEntity } from '../types/internal-entities';
 
 const projectDuckling = (): PipelineStage => ({
     $project: {
@@ -51,6 +52,29 @@ const ducklingsRepository = {
             ...order(sort),
             ...paginate(pagination),
             projectDuckling(),
+        ]).exec();
+    },
+
+    getFaultyDucklings: async (): Promise<Internal.FaultyDucklingEntity[]> => {
+        return NftsModel.aggregate([
+            {
+                $match: {
+                    type: 'DUCKLING',
+                },
+            },
+            {
+                $group: {
+                    _id: '$originTransactionId',
+                    ducklings: {
+                        $addToSet: '$assetId',
+                    },
+                },
+            },
+            {
+                $match: {
+                    $expr: { $gte: [{ $size: '$ducklings' }, 2] },
+                },
+            },
         ]).exec();
     },
 

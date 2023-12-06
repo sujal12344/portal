@@ -1,7 +1,8 @@
-import type { IMaxToFeedWithSignature, Duckling, EntityListResponse, EntityResponse } from '$shared/types';
+import type { Duckling, EntityListResponse, EntityResponse, IMaxToFeedWithSignature } from '$shared/types';
 import { int, urlString } from '$shared/utils';
 import { isAddress } from '$shared/domain/guards';
 import CommonBabyDuckService from '$shared/services/baby-duck';
+import { FaultyDuckling } from '$shared/types/ducklings';
 
 import { API_URL } from '$/constants/urls';
 
@@ -29,6 +30,13 @@ class FrontendBabyDuckService extends CommonBabyDuckService {
         return data;
     };
 
+    fetchFaultyBabyDucks = async (): Promise<FaultyDuckling[]> => {
+        const { data } = await this.helperService.http.get<EntityResponse<FaultyDuckling[]>>(
+            `${API_URL}/v2/ducklings/faulty`,
+        );
+
+        return data?.entity ?? [];
+    };
     /**
      * Returns detailed information about the baby duck
      * @param {string} ducklingId

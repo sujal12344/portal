@@ -46,6 +46,18 @@ ducklingsRoutes.get('/feed/:address', async (req, res) => {
     }
 });
 
+ducklingsRoutes.get('/faulty', async (req, res) => {
+    try {
+        const { data } = await ducklingsService.fetchFaultyDuckling();
+        return res.status(200).json({
+            entity: data,
+        });
+    } catch (e) {
+        logError(e, '[ERROR][GET FAULTY DUCKLING]');
+        httpClientErrorHandler(e, res);
+    }
+});
+
 ducklingsRoutes.get('/:ducklingId', async (req, res) => {
     const { ducklingId } = req.params;
 

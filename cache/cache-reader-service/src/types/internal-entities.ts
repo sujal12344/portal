@@ -90,6 +90,10 @@ export interface TurtleEntity extends NftEntity, TurtleProps {
     locks: NftLockEntity[];
 }
 
+export interface FaultyDucklingEntity {
+    _id: string;
+    ducklings: string[];
+}
 export interface DucklingEntity extends NftEntity {
     level: number;
     blacklisted: boolean;

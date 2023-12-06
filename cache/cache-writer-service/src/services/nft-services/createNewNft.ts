@@ -27,11 +27,7 @@ const ducklingsProcessor = DucklingsProcessor.getInstance();
 
 const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: AssetStateUpdate) => {
     const { id: originTransactionId, height: issueHeight, timestamp: createdAt } = transaction;
-    console.log(`${originTransactionId} origin transaction`);
     const { name, assetId, issuer } = getChangedAsset(assetStateUpdate);
-
-    console.log(`${assetId} assetId`);
-    console.log(`${issuer} issuer`);
     const type = getNftType(name, issuer);
     const owner =
         type === 'ACCESS'

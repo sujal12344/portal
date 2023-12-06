@@ -18,3 +18,6 @@ export const fetchUserDucklings = async (
 
 export const fetchDuckling = async (ducklingId: ducklingId): Promise<CacheApi.Duckling> =>
     get<CacheApi.Duckling>(`/v1/ducklings/${ducklingId}`);
+
+export const fetchFaultyDucklings = async (): Promise<CacheApi.Paged<CacheApi.FaultyDuckling[]>> =>
+    getPaginated<CacheApi.FaultyDuckling[]>(`/v1/ducklings-faulty`);

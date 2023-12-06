@@ -3,6 +3,7 @@ import express from 'express';
 import huntServiceGuard from '../middlewares/hunt-service-guard';
 import { adminHuntAuthGuard } from '../middlewares/authGuard';
 import adminService from '../services/AdminService';
+import ducklingsService from '../services/DucklingsService';
 
 const adminRouter = express.Router();
 
@@ -35,6 +36,23 @@ adminRouter.post('/admin/known-addresses', adminHuntAuthGuard, express.json(), a
         res.status(200).json({ entity: knownAddress });
     } catch (e) {
         res.status(500).json({ entity: null, error: e });
+    }
+});
+
+adminRouter.post('/admin/clean-duckling', adminHuntAuthGuard, express.json(), async (req, res) => {
+    try {
+        const deleteResult = await ducklingsService.cleanFaultyDuckling(req.body);
+        const data = {
+            body: req.body,
+            ownerShipDelete: deleteResult.ownerShipDelete.deletedCount,
+            nftsModelDelete: deleteResult.nftsModelDelete.deletedCount,
+            ducklingsPropsModel: deleteResult.ducklingsPropsModel.deletedCount,
+            status: 200,
+        };
+
+        res.status(200).json(data);
+    } catch (e) {
+        res.status(500).json({ status: 500, error: e });
     }
 });
 

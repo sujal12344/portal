@@ -15,6 +15,11 @@ export interface IDuckling extends AssetDetails, DucklingParams {
     pictureUrl: string;
 }
 
+export interface FaultyDuckling {
+    _id: string;
+    ducklings: string[];
+}
+
 export interface IWithLevel {
     level: number;
 }

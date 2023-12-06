@@ -1,1 +1,1 @@
-export { CacheApi } from '$shared/types';
+export { CacheApi, NftName } from '$shared/types';

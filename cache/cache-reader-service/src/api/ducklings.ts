@@ -1,7 +1,7 @@
 import express from 'express';
 
 import { apiEntityResolver, apiListResolver } from '../domain/api';
-import { getDuckling, getDucklingsProps } from '../services/ducklings-services';
+import { getDuckling, getDucklingsProps, getFaultyDucklings } from '../services/ducklings-services';
 import getQueryParams from '../utils/getQueryParams';
 
 const ducklingsRouter = express.Router();
@@ -25,6 +25,17 @@ ducklingsRouter.get('/ducklings-props', async (req, res) => {
         return {
             data: props,
             pagination: { page: 1, pageSize: props.length, totalSize: props.length },
+        };
+    }, res);
+});
+
+ducklingsRouter.get('/ducklings-faulty', async (req, res) => {
+    return apiListResolver(async () => {
+        const ducklings = await getFaultyDucklings();
+
+        return {
+            data: ducklings,
+            pagination: { page: 1, pageSize: ducklings.length, totalSize: ducklings.length },
         };
     }, res);
 });

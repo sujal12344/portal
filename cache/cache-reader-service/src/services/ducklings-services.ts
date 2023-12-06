@@ -57,3 +57,8 @@ export const getDucklingsProps = async (assetIds: string[], sort?: Sort) => {
 
     return ducklings.map(convertProps({ adultDucklingsCount }));
 };
+
+export const getFaultyDucklings = async () => {
+    const [faultyDucklings] = await Promise.all([ducklingsRepository.getFaultyDucklings()]);
+    return faultyDucklings;
+};

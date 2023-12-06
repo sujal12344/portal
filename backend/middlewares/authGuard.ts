@@ -2,7 +2,6 @@ import type { Handler, NextFunction, Request, Response } from 'express';
 import { address, address as decodeAddress, concat, stringToBytes, verifySignature } from '@waves/ts-lib-crypto';
 import { verifyCustomData } from '@waves/waves-transactions';
 
-import { isDevEnv } from '$shared/utils';
 import { SESSION_TTL } from '$shared/constants';
 
 import adminService from '../services/AdminService';
@@ -40,10 +39,6 @@ export const optionalAuthGuard: Handler = (req, res, next) => {
 
 export const adminHuntAuthGuard = async <T>(req: Request<T>, res: Response, next: NextFunction): Promise<any> => {
     const { k: publicKey } = req.query as any;
-
-    if (isDevEnv()) {
-        return next();
-    }
 
     const isAdmin = await adminService.isHuntAdmin(address({ publicKey }));
 
