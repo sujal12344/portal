@@ -108,6 +108,7 @@ export const antiCheatGuardMiddleware = middleware(async (context) => {
 
 export const adminAuthGuardMiddleware = middleware(async (context, res) => {
     console.log('huntadminAuthGuardMiddleware', context);
+    console.log('huntadminAuthGuardMiddleware query', context.query);
     const auth = getAuthParams(context);
     const { publicKey } = auth;
 
