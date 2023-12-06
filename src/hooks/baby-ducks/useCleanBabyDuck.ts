@@ -10,10 +10,9 @@ const useCleanBabyDuck = (): UseMutationResult<void, unknown, { assetId: string 
     return useMutation(
         async ({ assetId }) => {
             const { signature, timestamp } = await requireSignature();
+            const auth = { signature, timestamp, publicKey };
 
-            return adminService.cleanDuckling(assetId, {
-                authSignature: { publicKey, signature, timestamp },
-            });
+            return adminService.cleanDuckling(assetId, { authSignature: auth });
         },
         {
             onError: (e: any) => {

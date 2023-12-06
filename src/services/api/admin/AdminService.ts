@@ -23,6 +23,7 @@ export class AdminService {
     }
 
     async cleanDuckling(assetId: string, { authSignature }: { authSignature: AuthSignature }): Promise<void> {
+        console.log('CLEAN DUCKLING ADMINSERVICE', authSignature);
         return this.helperService.http.post(this.getUrl(`/clean-duckling`, authSignature), {
             assetId,
         });
