@@ -50,7 +50,7 @@ export const authGuardMiddleware = middleware((context) => {
     const { publicKey, signature, timestamp } = getAuthParams(context);
 
     if (!publicKey) {
-        throw new AuthorizationException('Forbidden', 'Public key is not defined');
+        throw new AuthorizationException('Forbidden', 'Public key is not defined, authGuardMiddleware');
     }
     checkAuthorization(address({ publicKey }), { publicKey, signature, timestamp });
     return context;
@@ -110,11 +110,8 @@ export const adminAuthGuardMiddleware = middleware(async (context, res) => {
     const auth = getAuthParams(context);
     const { publicKey } = auth;
 
-    if (!isProdEnv()) {
-        return context;
-    }
     if (!publicKey) {
-        throw new AuthorizationException('Forbidden', 'Public key is not defined');
+        throw new AuthorizationException('Forbidden', 'Public key is not defined, adminAuthGuardMiddleware');
     }
 
     const isAdmin = await adminService.isAdmin(address({ publicKey }));
