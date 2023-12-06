@@ -5,9 +5,14 @@ import helperService from './HelperService';
 class AdminService {
     protected helperService = helperService;
 
-    async isHuntAdmin(address: addressId): Promise<boolean> {
+    async isHuntAdmin(address: addressId, authSignature: { s: string; t: string; k: string }): Promise<boolean> {
         const { data = { isAdmin: false } } = await this.helperService.http.get(
             `${HUNT_SERVICE_URL}/api/v1/admin/${address}`,
+            {
+                params: {
+                    ...authSignature,
+                },
+            },
         );
 
         return data.isAdmin;
