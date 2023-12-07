@@ -9,15 +9,15 @@ import useQueryParam, { TUseQueryParams } from './useQueryParam';
 function useFilters<K extends keyof Filters>(paramName: K): TUseQueryParams<Filters[K]> {
     const [filters, setFilters] = useRecoilState(filtersAtom);
     const setPagination = useSetRecoilState(paginationAtom);
-
-    const { currentParam, handleChangeParam } = useQueryParam(paramName, filters, setFilters);
+    const listFilterName = `list-filter-${paramName}`;
+    const { currentParam, handleChangeParam, loadChanges } = useQueryParam(paramName, filters, setFilters);
 
     const onChange = useEffectiveCallback((value) => {
+        localStorage.setItem(listFilterName, JSON.stringify(value));
         handleChangeParam(value);
         setPagination({ page: 1 });
     });
-
-    return { currentParam, handleChangeParam: onChange };
+    return { currentParam, handleChangeParam: onChange, loadChanges };
 }
 
 export default useFilters;

@@ -34,7 +34,13 @@ const SidePanel = (): JSX.Element | null => {
     }
 
     const { assetId, title, onSale, auctionDescription, description } = item;
-
+    const getHyperLink = () => {
+        const itemName = item.name.toLocaleLowerCase();
+        const nameSplited = itemName.split('-');
+        return `https://waves-ducks-1.gitbook.io/guides/items-pets-artifacts-and-how-to-customize-your-duck#${
+            nameSplited[nameSplited.length - 1]
+        }`;
+    };
     return (
         <>
             <div className="main-info main-info-double-footer">
@@ -52,6 +58,10 @@ const SidePanel = (): JSX.Element | null => {
 
                 <div className="main-info__description">
                     <Trans i18nKey={description} />
+                    <br />
+                    <a href={getHyperLink()} target="_blank" rel="noreferrer">
+                        Guide description
+                    </a>
                 </div>
 
                 {auctionDescription && <div className="main-info__description">{auctionDescription}</div>}

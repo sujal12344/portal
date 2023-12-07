@@ -5,9 +5,9 @@ import useQueryParam, { TUseQueryParams } from './useQueryParam';
 
 function usePagination<K extends keyof Pagination>(paramName: K): TUseQueryParams<Pagination[K]> {
     const [pages, setPages] = useRecoilState(paginationAtom);
-    const { currentParam, handleChangeParam } = useQueryParam(paramName, pages, setPages);
+    const { currentParam, handleChangeParam, loadChanges } = useQueryParam(paramName, pages, setPages);
 
-    return { currentParam, handleChangeParam };
+    return { currentParam, handleChangeParam, loadChanges };
 }
 
 export default usePagination;

@@ -8,7 +8,7 @@ import { Worlds } from '$shared/enums';
 import { isBirthdayEvent } from '$shared/domain/events';
 import { RentalDuckStatus } from '$shared/types/marketplaces';
 
-import { useDuckParams } from '$/hooks/duck';
+import { useDuckDetails, useDuckParams } from '$/hooks/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import getUrl from '$/utils/getUrl';
 import { toFixed4 } from '$/utils/formatNumber';
@@ -63,7 +63,6 @@ const Duck: FC<IProps> = (props) => {
         overlay,
         params,
         params: {
-            achievements,
             assetId,
             canBreed,
             inWars,
@@ -98,14 +97,13 @@ const Duck: FC<IProps> = (props) => {
 
     const href = to || getUrl(ROUTES.DUCK, { nftId: assetId, tab: EDuckTabs.MAIN });
     const { name: title, image } = duckDetails || {};
-    const achievementsData = achievements || { a: [], n: null };
-
+    const achievementsData = useDuckDetails(assetId).data?.achievements;
     // TODO: ducks data in portfolio is missing hunt stats, we should find a smart and easy way to query it besides one by one. Therefor it will default to -1234
     const tagsParams = {
         assetId,
         bgColor,
         canBreed,
-        duckNumber: achievementsData.n,
+        duckNumber: achievementsData?.n,
         generationName,
         generationNumber,
         name,
@@ -116,7 +114,6 @@ const Duck: FC<IProps> = (props) => {
         huntCapacityLeft: hunt ? Math.max(hunt.totalCapacity - hunt.laidEggs, 0) : -1234,
         huntPower: huntPower || -1234,
     };
-
     const claim = useMemo(() => parseFloat(toFixed4((toClaim ?? 0) / 100)), [toClaim]);
     const clickHandler = useEffectiveCallback(async () => {
         await onClick?.(params);
@@ -173,7 +170,7 @@ const Duck: FC<IProps> = (props) => {
 
             <DuckTags data={tagsParams} className={st.tags} />
 
-            <Achievements className={st.achievements} items={achievementsData.a} itemClassName={st.achievement} />
+            <Achievements className={st.achievements} items={achievementsData?.a} itemClassName={st.achievement} />
 
             {children}
         </Component>

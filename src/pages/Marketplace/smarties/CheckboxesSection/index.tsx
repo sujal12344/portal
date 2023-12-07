@@ -25,10 +25,16 @@ interface IProps {
 const CheckboxesSection: FC<IProps> = ({ className, items, paramName, title: mainTitle }) => {
     const { t } = useTranslation();
 
-    const defaultValue = useMemo(() => items.map(({ name }) => name), [items]);
-
-    const { currentParam, handleChangeParam } = useFilters(paramName);
-
+    const defaultValue: string[] = useMemo(() => items.map(({ name }) => name), [items]);
+    const { currentParam, handleChangeParam, loadChanges } = useFilters(paramName);
+    useEffect(() => {
+        const listFilterName = `list-filter-${paramName}`;
+        const loadList = loadChanges(listFilterName).flat();
+        if (loadList.length > 0) {
+            defaultValue.splice(0, defaultValue.length);
+            defaultValue.push(...loadList);
+        }
+    }, [paramName, loadChanges, defaultValue]);
     useEffect(() => {
         handleChangeParam(defaultValue);
     }, [handleChangeParam, defaultValue]);

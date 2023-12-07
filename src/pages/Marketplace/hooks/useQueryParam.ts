@@ -11,6 +11,7 @@ import { Pagination } from '../state/pagination';
 export interface TUseQueryParams<V> {
     currentParam: V;
     handleChangeParam: (value: V) => void;
+    loadChanges: (value: string) => V[];
 }
 
 function useQueryParam(
@@ -48,6 +49,12 @@ function useQueryParam(
         history.replace(`${pathname}?${url.toString()}`);
     });
 
+    const loadChanges = useEffectiveCallback((cacheKeyName: string) => {
+        const stringList = localStorage.getItem(cacheKeyName);
+        const list = stringList ? JSON.parse(stringList) : [];
+        return list;
+    });
+
     const initializeState = useEffectiveCallback(() => {
         const url = new URLSearchParams(search);
 
@@ -70,7 +77,7 @@ function useQueryParam(
 
     useEffect(initializeState, [initializeState]);
 
-    return { currentParam, handleChangeParam };
+    return { currentParam, handleChangeParam, loadChanges };
 }
 
 export default useQueryParam;

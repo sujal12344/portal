@@ -6,7 +6,7 @@ import { ITurtlesDetails } from '$shared/types';
 import { TURTLE_COLORS } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
 
-import { useTurtleParams } from '$/hooks/turtle';
+import { useTurtleDetails, useTurtleParams } from '$/hooks/turtle';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import getUrl from '$/utils/getUrl';
 import ROUTES from '$/constants/routes';
@@ -59,7 +59,7 @@ const Turtle: FC<IProps> = (props) => {
         imageClassName,
         overlay,
         params,
-        params: { achievements, assetId, canBreed, name, onFarming, onSale, farmingPower, toClaim },
+        params: { assetId, canBreed, name, onFarming, onSale, farmingPower, toClaim },
         secondSection,
         secondSectionClassName,
         to,
@@ -79,11 +79,11 @@ const Turtle: FC<IProps> = (props) => {
 
     const href = to || getUrl(ROUTES.TURTLE, { nftId: assetId, tab: ETurtleTabs.MAIN });
     const { name: title, image } = turtleDetails || {};
-    const achievementsData = achievements || { a: [], n: null };
+    const achievementsData = useTurtleDetails(assetId).data?.achievements;
     const tagsParams = {
         assetId,
         bgColor,
-        turtleNumber: achievementsData.n,
+        turtleNumber: achievementsData?.n,
         generationName,
         generationNumber,
         name,
@@ -92,7 +92,6 @@ const Turtle: FC<IProps> = (props) => {
         withoutGeneration,
         canBreed,
     };
-
     const claim = 0;
     const clickHandler = useEffectiveCallback(async () => {
         await onClick?.(params);
@@ -141,7 +140,7 @@ const Turtle: FC<IProps> = (props) => {
                 {title}
             </Title>
             <TurtleTags data={tagsParams} className={st.tags} />
-            <Achievements className={st.achievements} items={achievementsData.a} itemClassName={st.achievement} />
+            <Achievements className={st.achievements} items={achievementsData?.a} itemClassName={st.achievement} />
             {children}
         </Component>
     );
