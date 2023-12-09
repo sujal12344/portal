@@ -5,7 +5,7 @@ import { IPlayerType } from './IPlayerType';
 /* eslint-disable @typescript-eslint/no-use-before-define */
 
 export interface IPlayerDocument extends IPlayerType, Document {}
-interface IPlayerModel extends Model<IPlayerDocument> {
+export interface IPlayerModel extends Model<IPlayerDocument> {
     FindOrCreate(address: string, project?: any): Promise<IPlayerDocument>;
     Create(address: string): Promise<IPlayerDocument>;
 }

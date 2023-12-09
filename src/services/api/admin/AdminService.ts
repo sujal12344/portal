@@ -28,6 +28,19 @@ export class AdminService {
         });
     }
 
+    async getBannedPlayers({ authSignature }: { authSignature: AuthSignature }): Promise<any> {
+        return this.helperService.http.get(this.getUrl(`/wars/banned`, authSignature));
+    }
+    async unban(
+        userAddress: string,
+        gameId: string,
+        { authSignature }: { authSignature: AuthSignature },
+    ): Promise<void> {
+        return this.helperService.http.post(this.getUrl(`/wars/unban`, authSignature), {
+            userAddress,
+            gameId,
+        });
+    }
     async disTrustAddress(address: addressId, { authSignature }: { authSignature: AuthSignature }): Promise<void> {
         return this.helperService.http.patch(this.getUrl(`/known-addresses/${address}`, authSignature), {
             trustworthy: false,

@@ -4,6 +4,7 @@ import huntServiceGuard from '../middlewares/hunt-service-guard';
 import { adminHuntAuthGuard } from '../middlewares/authGuard';
 import adminService from '../services/AdminService';
 import ducklingsService from '../services/DucklingsService';
+import warsService from '../services/WarsService';
 
 const adminRouter = express.Router();
 
@@ -47,6 +48,52 @@ adminRouter.post('/admin/clean-duckling', adminHuntAuthGuard, express.json(), as
             ownerShipDelete: deleteResult.ownerShipDelete.deletedCount,
             nftsModelDelete: deleteResult.nftsModelDelete.deletedCount,
             ducklingsPropsModel: deleteResult.ducklingsPropsModel.deletedCount,
+            status: 200,
+        };
+
+        res.status(200).json(data);
+    } catch (e) {
+        res.status(500).json({ status: 500, error: e });
+    }
+});
+
+adminRouter.get('/admin/wars/banned', adminHuntAuthGuard, express.json(), async (req, res) => {
+    try {
+        const bannedPlayers = await warsService.getBannedPlayers();
+        const data = {
+            bannedPlayers,
+            status: 200,
+        };
+
+        res.status(200).json(data);
+    } catch (e) {
+        res.status(500).json({ status: 500, error: e });
+    }
+});
+
+adminRouter.post('/admin/wars/unban', adminHuntAuthGuard, express.json(), async (req, res) => {
+    try {
+        const unbanResult = await warsService.unbanUser(req.body.userAddress, req.body.gameId);
+        const data = {
+            result: unbanResult,
+            body: req.body,
+            status: 200,
+        };
+
+        res.status(200).json(data);
+    } catch (e) {
+        res.status(500).json({ status: 500, error: e });
+    }
+});
+
+adminRouter.get('/admin/wars/laps/:address', adminHuntAuthGuard, async (req, res) => {
+    const { address } = req.params;
+
+    try {
+        const aggregate = await warsService.getLastXGames(address, 100);
+        const data = {
+            result: aggregate,
+            body: req.body,
             status: 200,
         };
 

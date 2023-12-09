@@ -74,6 +74,7 @@ const Routes = ({ location }) => (
             <Route path={ROUTES.PRIVACY_POLICY} component={PrivacyPolicyPage} />
 
             <Route path={ROUTES.ADMIN_HUNT} component={AppRoutes} />
+            <Route path={ROUTES.ADMIN_WARS} component={AppRoutes} />
 
             <Route path={ROUTES.HUNT} component={DuckHuntRoutes} />
 

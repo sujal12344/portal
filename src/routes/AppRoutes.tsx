@@ -46,6 +46,7 @@ const LostPage = lazy(() => import('../components/old-pages/Wars2/Lost/Lost'));
 const NoWinnersPage = lazy(() => import('../components/old-pages/Wars2/NoWinners/NoWinners'));
 const BuyEgg = lazy(() => import('../pages/BuyEggPage'));
 const AdminBabyDuckCleanPage = lazy(() => import('../pages/AdminBabyDuckCleanPage'));
+const AdminWarsBanPage = lazy(() => import('../pages/AdminWarsBanPage'));
 const AdminHuntCaughtEggsPage = lazy(() => import('../pages/AdminHuntCaughtEggsPage'));
 const AdminHuntDeletedEggsPage = lazy(() => import('../pages/AdminHuntDeletedEggsPage'));
 const AdminHuntDashboardPage = lazy(() => import('../pages/AdminHuntDashboardPage'));
@@ -112,6 +113,7 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.BUY_EGG} component={BuyEgg} />
 
                     <Route path={ROUTES.ADMIN_DUCKLING} component={AdminBabyDuckCleanPage} />
+                    <Route path={ROUTES.ADMIN_WARS} component={AdminWarsBanPage} />
                     <Route path={ROUTES.ADMIN_HUNT_CAUGHT_EGGS} component={AdminHuntCaughtEggsPage} />
                     <Route path={ROUTES.ADMIN_HUNT_DELETED_EGGS} component={AdminHuntDeletedEggsPage} />
                     <Route path={ROUTES.ADMIN_HUNT_DASHBOARD} component={AdminHuntDashboardPage} />

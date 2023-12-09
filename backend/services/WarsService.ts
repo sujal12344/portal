@@ -2,11 +2,63 @@ import CommonWarsService from '$shared/services/wars';
 
 import assetsService from './AssetsService';
 import helperService from './HelperService';
+import PlayerModel from '../game/models/player';
+import { IPlayerType } from '../game/models/player/IPlayerType';
 
 class BackendWarsService extends CommonWarsService {
     helperService = helperService;
 
     assetsService = assetsService;
+
+    async getBannedPlayers(): Promise<IPlayerType[]> {
+        return PlayerModel.find({ isBanned: true }).exec();
+    }
+
+    async unbanUser(userAddress: string, gameId: string): Promise<any> {
+        return PlayerModel.updateOne(
+            {
+                address: userAddress,
+            },
+            {
+                isBanned: false,
+                [`state.${gameId}.loses`]: 0,
+            },
+        ).exec();
+    }
+
+    async getLastXGames(userAddress: string, limit = 200): Promise<any> {
+        return PlayerModel.aggregate([
+            {
+                $project: {
+                    currentRound: '$match.currentRound',
+                    finishedAt: '$match.finishedAt',
+                    rounds: '$match.rounds',
+
+                    players: {
+                        $objectToArray: '$match.players',
+                    },
+                    winner: '$match.winner',
+                },
+            },
+            {
+                $match: {
+                    players: {
+                        $elemMatch: {
+                            'v.id': userAddress,
+                        },
+                    },
+                },
+            },
+            {
+                $sort: {
+                    startedAt: 1,
+                },
+            },
+            {
+                $limit: limit,
+            },
+        ]).exec();
+    }
 }
 
 const warsService = new BackendWarsService();
