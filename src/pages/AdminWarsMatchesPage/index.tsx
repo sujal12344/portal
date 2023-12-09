@@ -1,22 +1,20 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import cn from 'classnames';
+import { useLocation } from 'react-router-dom';
+import { useHistory } from 'react-router';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import st from './AdminWarsMatchesPage.module.css';
-import { useHistory } from 'react-router';
-import ROUTES from '../../constants/routes';
 import HuntCaughtEggsSearch from '$/components/admin/HuntCaughtEggsSearch';
 import useWarsLapInfo from '$/hooks/wars/useWarsLapInfo';
 
+import st from './AdminWarsMatchesPage.module.css';
+import ROUTES from '../../constants/routes';
+
 const AdminWarsMatchesPage = (): JSX.Element => {
-    const { mutateAsync: fetchLapsInfo, data, isLoading } = useWarsLapInfo();
+    const { mutateAsync: fetchLapsInfo, data } = useWarsLapInfo();
 
     const [address, setAddress] = useState('');
     const history = useHistory();
     const { search } = useLocation();
-    const { t } = useTranslation();
     useEffect(() => {
         const searchParams = new URLSearchParams(search);
         const newAddress = searchParams.getAll('address')[0];
@@ -36,7 +34,6 @@ const AdminWarsMatchesPage = (): JSX.Element => {
         history.push(`${ROUTES.ADMIN_WARS_MATCHES}?address=${searchValue}`);
     });
 
-    const onPay = useEffectiveCallback((userAddress: string, warsId: string | undefined) => {});
     console.log(data);
     return (
         <div className={st.container}>
@@ -48,8 +45,6 @@ const AdminWarsMatchesPage = (): JSX.Element => {
             {/*		{duckling && <Link to={generatePath(ROUTES.DUCKLING, {nftId: duckling})}>{duckling}</Link>}*/}
             {/*	</div>*/}
             {/*</div>*/}
-
-            <div className={st.tableContainer}></div>
         </div>
     );
 };
