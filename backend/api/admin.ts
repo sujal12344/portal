@@ -93,6 +93,7 @@ adminRouter.get('/admin/wars/laps/:address', adminHuntAuthGuard, async (req, res
         const aggregate = await warsService.getLastXGames(address, 100);
         const data = {
             result: aggregate,
+            address,
             body: req.body,
             status: 200,
         };

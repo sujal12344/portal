@@ -41,6 +41,9 @@ export class AdminService {
             gameId,
         });
     }
+    async getLapInfo(userAddress: string, { authSignature }: { authSignature: AuthSignature }): Promise<void> {
+        return this.helperService.http.get(this.getUrl(`/wars/laps/${userAddress}`, authSignature));
+    }
     async disTrustAddress(address: addressId, { authSignature }: { authSignature: AuthSignature }): Promise<void> {
         return this.helperService.http.patch(this.getUrl(`/known-addresses/${address}`, authSignature), {
             trustworthy: false,

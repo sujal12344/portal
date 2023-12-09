@@ -4,6 +4,7 @@ import assetsService from './AssetsService';
 import helperService from './HelperService';
 import PlayerModel from '../game/models/player';
 import { IPlayerType } from '../game/models/player/IPlayerType';
+import MatchModel from '../game/models/match';
 
 class BackendWarsService extends CommonWarsService {
     helperService = helperService;
@@ -27,7 +28,8 @@ class BackendWarsService extends CommonWarsService {
     }
 
     async getLastXGames(userAddress: string, limit = 200): Promise<any> {
-        return PlayerModel.aggregate([
+        console.log('GETTING LAST GAMES ', userAddress, limit);
+        return MatchModel.aggregate([
             {
                 $project: {
                     currentRound: '$match.currentRound',
