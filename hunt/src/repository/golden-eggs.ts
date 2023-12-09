@@ -895,7 +895,7 @@ const goldenEggRepository = {
             return;
         }
         await goldenEggModel.updateOne(
-            { eggId },
+            { eggId, freezedBy: null }, // DO not move freezed eggs
             {
                 $set: {
                     virtualLocations,
@@ -1123,6 +1123,28 @@ const goldenEggRepository = {
                 },
             },
         ]);
+    },
+
+    async freezeEggsInLocation({ location, boosterId }: { location: TLocation; boosterId: string }) {
+        return goldenEggModel.updateMany(
+            {
+                virtualLocationsMultiPoint: {
+                    $near: {
+                        $geometry: { type: 'Point', coordinates: [...location.coordinates] },
+                        $maxDistance: 5000, // 5k
+                    },
+                },
+                validTill: { $gt: new Date() },
+                ropeUsed: false,
+                opened: false,
+            },
+            {
+                $set: {
+                    freezedBy: boosterId,
+                    validTill: dayjs().add(1, 'y'),
+                },
+            },
+        );
     },
 };
 

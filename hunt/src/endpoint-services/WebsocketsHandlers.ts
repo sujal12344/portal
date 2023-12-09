@@ -23,6 +23,7 @@ type Egg = {
     ropePrice: number;
     isFromRentalDuck: boolean;
     farm?: Pick<IFarm, 'title' | 'address' | 'imageUrl'>;
+    isFreeze: boolean;
 };
 
 function arrayBufferToString(buffer: ArrayBuffer) {
@@ -88,6 +89,7 @@ class WebsocketsHandlers {
                     catchable: true,
                     own: true,
                     isFromRentalDuck: !!duck.assetOwner,
+                    isFreeze: !!egg.freezedBy,
                     ...ropeService.calcRopeStatusAndPrice(egg, ropeOptions),
                 };
             }),
@@ -102,6 +104,7 @@ class WebsocketsHandlers {
                     catchable: true,
                     own: false,
                     isFromRentalDuck: false,
+                    isFreeze: !!egg.freezedBy,
                     ...ropeService.calcRopeStatusAndPrice(egg, ropeOptions),
                 } as Egg;
 
@@ -156,6 +159,7 @@ class WebsocketsHandlers {
                     ropeStatus,
                     ropePrice,
                     isFromRentalDuck,
+                    isFreeze,
                     farm,
                 } = egg;
 
@@ -168,6 +172,7 @@ class WebsocketsHandlers {
                     own,
                     ropeStatus,
                     ropePrice,
+                    isFreeze,
                     isFromRentalDuck,
                     farm,
                 };

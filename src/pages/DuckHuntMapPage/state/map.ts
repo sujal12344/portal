@@ -17,7 +17,7 @@ export const mapLoadedAtom = atom<boolean>({
     default: false,
 });
 
-export const currentBottomDialogAtom = atom<'egg' | 'duck' | null>({
+export const currentBottomDialogAtom = atom<'egg' | 'duck' | 'boosters' | null>({
     key: 'duck-hunt.map.current-bottom-dialog',
     default: null,
 });

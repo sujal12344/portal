@@ -3197,6 +3197,23 @@
                 "bonus": "{{value}}% chance"
             }
         },
+        "boosters": {
+            "ART-SNOWBALL": {
+                "title": "Snowball",
+                "tooltip": "Snowballs, freeze all eggs in 5km range around",
+                "bonus": "Freeze all eggs in 5km range around"
+            },
+            "ART-GNGR_BREAD": {
+                "title": "Gingerbread",
+                "tooltip": "Gingerbread, makes all your ducks fly in a 2km range around you",
+                "bonus": "Makes all your ducks fly in a 2km range around you"
+            },
+            "ART-TINSELS": {
+                "title": "Tinsels",
+                "tooltip": "Tinsels, makes all your ducks instant lay an egg.",
+                "bonus": "Makes all your ducks instant lay an egg."
+            }
+        },
         "dialog": {
             "stealing": {
                 "title": "Stealing",

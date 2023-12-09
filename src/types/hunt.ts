@@ -102,3 +102,13 @@ export interface LivenessCheck {
     gesture: string;
     emoji: string;
 }
+
+export enum BoosterType {
+    Snowball = 'ART-SNOWBALL',
+    Gingerbread = 'ART-GNGR_BREAD',
+}
+
+export interface HuntBooster {
+    name: BoosterType;
+    assetId: string;
+}

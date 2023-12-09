@@ -14,6 +14,7 @@ interface Props {
         address: string;
         imageUrl: string;
     };
+    isFrozen?: boolean;
 }
 
 const eggShape = {
@@ -35,12 +36,12 @@ const eggShape = {
 
 const anchor = { x: 20, y: 30 };
 
-const goldenEgg = '/static/img/hunt/egg/golden.png';
-const otherEgg = '/static/img/hunt/egg/purple.png';
-const rentalEgg = '/static/img/hunt/egg/rental.png';
-const farmEgg = '/static/img/hunt/egg/collective_farm.png';
+const goldenEgg = '/static/img/hunt/egg/golden';
+const otherEgg = '/static/img/hunt/egg/purple';
+const rentalEgg = '/static/img/hunt/egg/rental';
+const farmEgg = '/static/img/hunt/egg/collective_farm';
 
-const getIconUrl = ({ own, isFromRentalDuck, farm }) => {
+const getIconUrl = ({ own, isFromRentalDuck, farm, isFrozen }) => {
     let iconUrl = goldenEgg;
 
     if (own && isFromRentalDuck) {
@@ -55,14 +56,18 @@ const getIconUrl = ({ own, isFromRentalDuck, farm }) => {
         iconUrl = farmEgg;
     }
 
-    return iconUrl;
+    if (isFrozen) {
+        iconUrl += '_frozen';
+    }
+
+    return `${iconUrl}.png`;
 };
 
-const Egg = ({ isFromRentalDuck, own, latitude, longitude, onClick, onClose, farm }: Props): JSX.Element => (
+const Egg = ({ isFrozen, isFromRentalDuck, own, latitude, longitude, onClick, onClose, farm }: Props): JSX.Element => (
     <MapMarker
         latitude={latitude}
         longitude={longitude}
-        iconUrl={getIconUrl({ isFromRentalDuck, own, farm })}
+        iconUrl={getIconUrl({ isFromRentalDuck, own, farm, isFrozen })}
         shape={eggShape}
         anchor={anchor}
         onSelect={onClick}

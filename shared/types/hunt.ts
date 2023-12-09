@@ -21,6 +21,7 @@ export type HuntEgg = {
     ropeStatus: RopeStatusEnum;
     ropePrice: number;
     isFromRentalDuck: boolean;
+    isFreeze: boolean;
     farm?: {
         title: string;
         address: string;

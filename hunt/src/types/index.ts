@@ -57,3 +57,4 @@ export type {
 } from './dapps';
 export type { MarketplaceDuck, CachedMarketplace, CachedMarketplaceDuck, CachedMarketplaceItem } from './marketplace';
 export type { RewardMultiplier, RewardMultiplierDuration } from './rewards';
+export type { ALL_BOOSTERS, BoosterType } from './boosters';

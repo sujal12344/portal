@@ -45,17 +45,22 @@ const getRopePrice = ({ discountedPrice, ropePrice, spentCoupons }) => {
 
 const EggDialogContent = () => {
     const [selectedEgg] = useSelectedEgg();
-    const { validTill, location: [lng, lat] = [0, 0] } = selectedEgg ?? {};
+    const { validTill, location: [lng, lat] = [0, 0], isFreeze } = selectedEgg ?? {};
     const { distance } = useDistanceFromUser({ lng, lat });
     const { ropeEgg, isRopeEnabled, ropeStatus, ropePrice = 0 } = useRopeEgg();
     const { discountedPrice, spentCoupons } = useDiscountedPrice(toEggsInt(ropePrice / 2));
 
     return (
         <>
-            <BottomDialogRow
-                name="Disappears in"
-                value={<Timer format={TimeFormatsEnum.HH_MM_SS} deadline={validTill} />}
-            />
+            {isFreeze ? (
+                <BottomDialogRow name="Frozen, will not disappear" value="" />
+            ) : (
+                <BottomDialogRow
+                    name="Disappears in"
+                    value={<Timer format={TimeFormatsEnum.HH_MM_SS} deadline={validTill} />}
+                />
+            )}
+
             <BottomDialogRow name="Distance" value={`~${Math.round(distance)}m`} />
             {isRopeEnabled && ropeStatus === RopeStatusEnum.Available && (
                 <BottomDialogButton

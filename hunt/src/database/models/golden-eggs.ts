@@ -78,6 +78,8 @@ export const goldenEggSchema = new Schema<IGoldenEgg>({
     ropedByUserAddress: { type: Schema.Types.String, sparse: true, index: true },
     userAddressAttachedAt: { type: Schema.Types.Date, required: false },
     blockedAt: { type: Schema.Types.Date, required: false },
+
+    freezedBy: { type: String, required: false, index: true },
 });
 
 goldenEggSchema.index({ 'reward.receiverAddress': 1, 'reward.paid': 1, 'blockedAt': 1 }, { sparse: true });

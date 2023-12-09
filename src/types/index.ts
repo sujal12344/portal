@@ -11,7 +11,7 @@ export type {
     MapCircle,
 } from './maps';
 export type { LongLat, ApproximateDistance, UserGeolocation } from './geolocation';
-export type { HuntUserSettings } from './hunt';
+export type { HuntUserSettings, HuntBooster } from './hunt';
 export type { QueryOptions } from './react-query';
 export type { HuntTheme } from './themes';
 export type { AsyncState } from './state';

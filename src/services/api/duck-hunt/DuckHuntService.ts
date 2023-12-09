@@ -18,7 +18,7 @@ import {
     AdminPlayerInfo,
     AdminUserWithEggs,
 } from '$/types/duck';
-import { LeaderboardRow, LeaderboardRes, Config, LivenessCheck, UserInfo } from '$/types/hunt';
+import { LeaderboardRow, LeaderboardRes, Config, LivenessCheck, UserInfo, HuntBooster } from '$/types/hunt';
 
 const HUNT_DAPP_ADDRESS = getAddress('NEW_HUNT_DAPP');
 const DUCK_CAPACITY_ADDRESS = getAddress('DUCK_CAPACITY_DAPP');
@@ -590,6 +590,46 @@ class FrontendDuckHuntService extends CommonThirdPartyService {
     getConfig = async (): Promise<Config> => {
         const { data } = await helperService.http.get<Config>(`${API_URL}/hunt/v1/config`);
         return data;
+    };
+
+    fetchHuntBoosters = async (userAddress: addressId): Promise<HuntBooster[]> => {
+        if (isAddress(userAddress)) {
+            const { data } = await helperService.http.get<HuntBooster[]>(
+                urlString(`${API_URL}/hunt/v1/address/${userAddress}/boosters`),
+            );
+            return data;
+        }
+
+        return [];
+    };
+
+    activateBooster = async ({
+        userAddress,
+        authSignature,
+        boosterType,
+        location: { lat, lng },
+    }: {
+        userAddress: string;
+        authSignature: AuthSignature;
+        boosterType: string;
+        location: LongLat;
+    }): Promise<void> => {
+        const url = `${API_URL}/hunt/v1/activate-booster`;
+
+        await helperService.http.post<void>(
+            url,
+            {
+                userAddress,
+                boosterType,
+                location: {
+                    type: 'Point',
+                    coordinates: [lng, lat],
+                },
+            },
+            {
+                params: this.getAuthParams(authSignature),
+            },
+        );
     };
 }
 

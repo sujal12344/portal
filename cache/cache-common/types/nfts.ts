@@ -18,3 +18,7 @@ export enum RentalplaceView {
     OFFERS = 'offers',
     MY_DUCKS = 'my_ducks',
 }
+
+export const ALL_BOOSTERS = ['ART-SNOWBALL', 'ART-GNGR_BREAD'] as const;
+type BoosterTuple = typeof ALL_BOOSTERS;
+export type BoosterType = BoosterTuple[number];

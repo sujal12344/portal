@@ -6,6 +6,7 @@ import useAppConfig from '$/hooks/useAppConfig';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useSelectedEgg from '$/hooks/hunt/useSelectedEgg';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
+import useIsEggFrozen from '$/hooks/hunt/useIsEggFrozen';
 
 import { currentBottomDialogAtom } from '../../../state';
 import Egg from './Egg';
@@ -35,6 +36,7 @@ const ActiveEgg = ({ egg }: Props): JSX.Element => {
         setCurrentBottomDialog(null);
         selectEgg(null);
     });
+    const isFrozen = useIsEggFrozen(egg);
 
     return (
         <>
@@ -50,6 +52,7 @@ const ActiveEgg = ({ egg }: Props): JSX.Element => {
                     longitude={longitude}
                     onClick={select}
                     onClose={deselect}
+                    isFrozen={isFrozen}
                 />
             )}
             {selectedEgg?.id === egg.id && (

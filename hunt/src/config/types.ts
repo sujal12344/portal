@@ -154,6 +154,8 @@ export interface IGoldenEgg {
     ropedByUserAddress?: string;
     userAddressAttachedAt?: Date;
     blockedAt?: Date | null;
+
+    freezedBy?: string;
 }
 
 export interface IDeletedEgg extends IGoldenEgg {

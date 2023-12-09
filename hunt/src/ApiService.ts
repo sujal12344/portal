@@ -169,6 +169,19 @@ export class ApiService {
             log('[ERROR][UPDATE DUCK PRODUCTIVITY]', e);
         }
     }
+
+    async getUserBoosters(userAddress: string): Promise<any[]> {
+        try {
+            const { data: { entity = [] } = {} } = await axios.get<{ entity: any[] }>(
+                `${CACHE_READER_URL}/api/v1/boosters/${userAddress}`,
+            );
+
+            return entity;
+        } catch (e) {
+            log('[ERROR][GET USER BOOSTERS]', e);
+            return null;
+        }
+    }
 }
 
 const apiService = new ApiService();

@@ -3,7 +3,7 @@ import * as https from 'https';
 import * as uws from 'uWebSockets.js';
 import { address as getAddressFromKey } from '@waves/ts-lib-crypto';
 
-import { IAuthorization, ICheat, ISocialNetwork, IUserSettings, TOpenEggRequest } from './config/types';
+import { IAuthorization, ICheat, ISocialNetwork, IUserSettings, TLocation, TOpenEggRequest } from './config/types';
 import { parseIntParam, log, isDevEnv, isStageEnv, checkDBConnection, checkServiceHealth } from './utils';
 import { jsonBodyParser } from './middlewares/parsers';
 import {
@@ -24,6 +24,7 @@ import marketplaceService from './services/marketplace';
 import ropeService from './services/rope';
 import huntService from './HuntService';
 import rewardsService from './RewardsService';
+import boostersService from './BoostersService';
 import shotsService from './ShotsService';
 import sentryLoggerService from './LoggerService';
 import userSettingsService from './UserSettingsService';
@@ -914,5 +915,42 @@ server.get('/health', async (context, res, resolve) => {
         resolve(errorResponse(err));
     }
 });
+
+server.get('/api/v1/address/:address/boosters', async (context, res, resolve) => {
+    try {
+        const { address } = context.params;
+
+        const result = await boostersService.getUserBoosters(address);
+
+        resolve(jsonResponse('200 OK', result));
+    } catch (e) {
+        log('[ERROR][GET EGG REWARD]', e);
+        resolve(errorResponse(e));
+    }
+});
+
+server.post(
+    '/api/v1/activate-booster',
+    authGuardMiddleware,
+    jsonBodyParser<{ boosterType: string; location: TLocation }>(),
+    async (context, res, resolve) => {
+        const auth = getAuthParams(context);
+        const userAddress = getAddressFromKey({ publicKey: auth.publicKey });
+        const { boosterType, location } = context.body;
+
+        await boostersService.activateBooster({
+            userAddress,
+            boosterType,
+            location,
+        });
+
+        try {
+            resolve(jsonResponse('200 OK', { status: 'Success' }));
+        } catch (e) {
+            log('[ERROR][REMOVE SUBMITTED CHEATS]', userAddress, e);
+            resolve(errorResponse(e));
+        }
+    },
+);
 
 export default startServer;
