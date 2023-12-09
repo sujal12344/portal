@@ -26,6 +26,7 @@ import ducksStorage from './local-storages/ducks';
 import dayjs from 'dayjs';
 import * as wt from '@waves/waves-transactions';
 import { configService } from './config/ConfigService';
+import wearableContractDataStorage from './contracts-storages/wearable';
 
 const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 const HUNT_TRANSFER_SEED = configService.getValue('HUNT_TRANSFER_SEED');
@@ -36,7 +37,7 @@ const MARKETING_EGG_ID_PREFIX =
 
 export class RewardsService {
     protected async validateEggOpening(openEggRequest: TOpenEggRequest, goldenEggDetails: IGoldenEgg) {
-        const eggOpeningDistance = appConfigService.getEggOpeningDistance();
+        const eggOpeningDistance = await appConfigService.getEggOpeningDistanceWithBoosts(openEggRequest.address);
         const lastUserLocation = await userLocationsRepository.getUserLastLocation(
             openEggRequest.address,
             openEggRequest.deviceId,
@@ -369,10 +370,16 @@ export class RewardsService {
             min: 0,
             max: 100,
         });
+        const userDucks = ducksStorage.getOwnedByUser(duck.owner);
+        const bonusses = await wearableContractDataStorage.getTotalBonusFromPets(userDucks);
+        const multiplier = Math.max(bonusses.easterEggCatchBonus, 1);
+
+        log('[CALCULATE_REWARD][EASTER MULTIPLIER]', bonusses.easterEggCatchBonus, multiplier);
+
         const isEasterEgg = easterEggGettingRandom <= easterEggChance;
 
         if (isEasterEgg) {
-            const easterEggReward = Math.min(rewardsLeft * 0.2, 10);
+            const easterEggReward = Math.min(rewardsLeft * 0.2 * multiplier, 10 * multiplier);
 
             return Math.round(easterEggReward * 1e8);
         }

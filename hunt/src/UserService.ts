@@ -19,12 +19,18 @@ import userSkillsStorage from './local-storages/user-skills';
 import apiService from './ApiService';
 import gameParamsServices from './services/game-params';
 import { HuntDuckDetails } from './types';
+import ducksStorage from './local-storages/ducks';
+import wearableContractDataStorage from './contracts-storages/wearable';
 
 const HUNT_DAPP_ADDRESS = configService.getValue('HUNT_DAPP');
 
 export class UserService {
-    getStealChance(address: string): number {
-        return this.getSkillSummary(address, SkillType.Stealing);
+    async getStealChance(address: string): Promise<number> {
+        const userDucks = ducksStorage.getOwnedByUser(address);
+        const bonusses = await wearableContractDataStorage.getTotalBonusFromPets(userDucks);
+        const baseChance = this.getSkillSummary(address, SkillType.Stealing);
+        log('[STEAL CHANCE]', bonusses.additionalSteal, baseChance);
+        return bonusses.additionalSteal + baseChance;
     }
 
     getMagnetismDistance(address: string): number {

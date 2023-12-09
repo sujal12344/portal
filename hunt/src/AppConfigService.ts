@@ -6,6 +6,9 @@ import { APP_CONFIGS } from './enums';
 import CacheMap from './structures/CacheMap';
 import sentryLoggerService, { SentryLoggingTags } from './LoggerService';
 import { attempt, log } from './utils';
+import ducksStorage from './local-storages/ducks';
+import wearableContractDataStorage from './contracts-storages/wearable';
+import { SkillType } from './config/types';
 
 class AppConfigService {
     protected cache = new CacheMap<keyof AppConfig, any>({ ttl: 2 * ONE_MINUTE });
@@ -104,6 +107,13 @@ class AppConfigService {
 
     getEggOpeningDistance(): number {
         return this.get(APP_CONFIGS.LOCATION_APPROXIMATION, 50);
+    }
+
+    async getEggOpeningDistanceWithBoosts(address: string): Promise<number> {
+        const userDucks = ducksStorage.getOwnedByUser(address);
+        const bonusses = await wearableContractDataStorage.getTotalBonusFromPets(userDucks);
+        log('[OPENINGSDISTANCE]', bonusses.additionalRange, this.getEggOpeningDistance());
+        return bonusses.additionalRange + this.getEggOpeningDistance();
     }
 
     getFreeEggMinReward(): number {

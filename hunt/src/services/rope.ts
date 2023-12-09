@@ -49,7 +49,7 @@ const getRopeOptions = async (options: {
 }): Promise<RopeOptions> => {
     const ropeMaxPrice = appConfigService.getRopeMaxPrice();
     const ropeMaxDistance = appConfigService.getRopeMaxDistance();
-    const ropeMinDistance = appConfigService.getEggOpeningDistance();
+    const ropeMinDistance = await appConfigService.getEggOpeningDistanceWithBoosts(options.userAddress);
     const discount = await huntDiscountsRepository.getRopeDiscount(options.userAddress);
 
     return {
