@@ -1312,6 +1312,34 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    finishRebirthDouble = async (authType, initTxId, artefactId, feeAmount) => {
+        const txOptions = {
+            dApp: REBIRTH_DAPP_ADDRESS,
+            // fee: await this.getTotalFee(500000),
+            call: {
+                function: 'finishRebirthDouble',
+                args: [
+                    {
+                        type: 'string',
+                        value: initTxId,
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId: artefactId,
+                    amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: feeAmount,
+                },
+            ],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     initTurtleRebirth = async (authType, assetId, wavesAmount, spiceAmount, rebirthPrice) => {
         const txOptions = {
             dApp: TURTLE_REBIRTH_DAPP_ADDRESS,
@@ -1342,6 +1370,33 @@ class AuthenticationService {
                     amount: rebirthPrice,
                 },
             ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    finishTurtleRebirthDouble = async (authType, initTxId, artefactId, feeAmount) => {
+        const txOptions = {
+            dApp: TURTLE_REBIRTH_DAPP_ADDRESS,
+            call: {
+                function: 'finishRebirthDouble',
+                args: [
+                    {
+                        type: 'string',
+                        value: initTxId,
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId: artefactId,
+                    amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: feeAmount,
+                },
+            ],
         };
 
         return this.doSign(authType, txOptions);

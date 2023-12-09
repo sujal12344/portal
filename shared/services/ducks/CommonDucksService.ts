@@ -750,7 +750,7 @@ abstract class CommonDucksService {
         return data;
     };
 
-    getJackpotImage = (name: string): string => `${this.helperService.API_URL}/v1/images/${name}.svg`;
+    getDuckImage = (name: string): string => `${this.helperService.API_URL}/v1/images/${name}.svg`;
 }
 
 export default CommonDucksService;

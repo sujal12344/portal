@@ -25,6 +25,7 @@ import Preloader from '$/components/common/Preloader';
 import ContentWrapper from '$/components/layout/ContentWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
 import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import artefactService from '$/services/api/artefact';
 
 import RebirthPreview from './RebirthPreview/RebirthPreview';
 import RebirthPreloader from './RebirthPreloader';
@@ -41,6 +42,7 @@ class RebirthTurtlePage extends Component {
         canBeClaimed: false,
         rebirth: null,
         claimedResult: false,
+        hasItemDouble: false,
     };
 
     async componentDidMount() {
@@ -66,7 +68,14 @@ class RebirthTurtlePage extends Component {
 
         const lastBlock = await helperService.getBlockchainLastBlockHeader();
         const canBeClaimed = lastBlock.height >= rebirth.finishBlock;
-
+        const items = await artefactService.fetchAllArtefactsForUser(this.props.auth.address);
+        const artDouble = items.filter((item) => item.type === 'ART-GIFT_DOUBL' && item.onSale !== true);
+        if (artDouble.length > 0) {
+            this.setState({
+                hasItemDouble: true,
+                artefact: artDouble[0],
+            });
+        }
         this.setState(
             {
                 turtle: nftDetails,
@@ -150,6 +159,61 @@ class RebirthTurtlePage extends Component {
                 OpenSwalWrapper(SwalType.Simple, {
                     title: 'Congratulations',
                     content: <RebirthPreview prize={rebirth?.win} rebirthDetails={rebirth} />,
+                    buttons: {
+                        cancel: {
+                            text: 'Close',
+                            value: 'close',
+                            visible: true,
+                            className: '',
+                            closeModal: true,
+                        },
+                    },
+                }).then((value) => {
+                    switch (value) {
+                        case 'close': {
+                            const pathToRedirect = generatePath(ROUTES.FARM, {
+                                address: this.props.auth.address,
+                                tab: 'turtles',
+                            });
+                            window.location.replace(pathToRedirect);
+                            break;
+                        }
+
+                        default:
+                            swal('Congratulations');
+                    }
+                });
+            }
+        } catch (e) {
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
+        }
+    };
+
+    finishRebirthGiftDouble = async () => {
+        try {
+            const extraFee = await oracleService.getStatic('extraFee');
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.finishTurtleRebirthDouble,
+                this.props.auth.type,
+                this.state.rebirth.initTx,
+                this.state.artefact.assetId,
+                extraFee,
+            );
+            OpenSwalWrapper(SwalType.ClaimLoader);
+            this.setState({
+                claimedResult: true,
+            });
+            showSuccessMessage(this.props.t, 'common.loading');
+            await waitForTransaction();
+
+            const rebirth = await rebirthTurtleService.getRebirthTurtleByAssetOnAddress(
+                this.props.auth.address,
+                this.state.turtle.assetId,
+            );
+            if (rebirth?.win) {
+                OpenSwalWrapper(SwalType.Simple, {
+                    title: 'Congratulations',
+                    content: <RebirthPreview prize={rebirth?.win} rebirthDetails={rebirth} giftDouble />,
                     buttons: {
                         cancel: {
                             text: 'Close',
@@ -280,6 +344,23 @@ class RebirthTurtlePage extends Component {
                                                         >
                                                             <Trans i18nKey="rebirth.claim_btn_text" />
                                                         </Button>
+                                                    </div>
+                                                )}
+                                                {this.state.hasItemDouble &&
+                                                    this.state.canBeClaimed &&
+                                                    !this.state.claimedResult && (
+                                                        <div className="price-card__button-container mt-4">
+                                                            <Button
+                                                                className="price-card__button mt-5"
+                                                                onClick={this.finishRebirthGiftDouble}
+                                                            >
+                                                                <Trans i18nKey="rebirth.claim_double_btn_text" />
+                                                            </Button>
+                                                        </div>
+                                                    )}
+                                                {this.state.hasItemDouble && this.state.canBeClaimed && (
+                                                    <div className="mt-5 text-center btn-double-txt">
+                                                        <Trans i18nKey="rebirth.item_double_text" />
                                                     </div>
                                                 )}
                                             </div>

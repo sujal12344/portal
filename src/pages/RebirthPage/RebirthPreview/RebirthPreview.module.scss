@@ -1,4 +1,21 @@
 @import 'src/styles/mixins';
+
+.contentContainer {
+    @include f-center();
+    flex-direction: row;
+    flex: 1;
+    min-width: 0;
+    position: sticky;
+    top: 0;
+    height: 100%;
+
+    @include media_768() {
+        position: relative;
+        height: auto;
+        margin-bottom: 20px;
+    }
+}
+
 .imageContainer {
     @include f-center();
     flex-direction: column;

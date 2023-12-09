@@ -83,15 +83,19 @@ const updateMarketplaceJob = new CronJob('*/30 * * * *', async () => {
             ),
         );
         const petes = await peteService.fetchPeteDetailsForAddress(AUCTION_DAPP_ADDRESS).then((petes) =>
-            petes.map((pete) =>
-                peteService.formatPeteData({
-                    assetDetails: pete,
+            petes.map((pete) => {
+                const originalName = pete.name;
+                const manipulateAssetDetails = { ...pete, name: 'ART-PETE' };
+                return peteService.formatPeteData({
+                    assetDetails: manipulateAssetDetails,
                     owner: AUCTION_DAPP_ADDRESS,
                     onSale: true,
-                    type: 'PETE',
-                }),
-            ),
+                    type: 'ART-PETE',
+                    title: originalName,
+                });
+            }),
         );
+
         const batches = [];
         const allNfts = [...artefacts, ...readyDucks, ...readyTurtles, ...petes];
         let i;

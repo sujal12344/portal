@@ -1097,8 +1097,10 @@
         "gates": "Rebirth gates for a duck",
         "started": "Rebirth started",
         "finished": "Rebirth finished",
+        "item_double_text": "Everything is doubled from rebirth besides Jackpots, Ar Glasses, level from ducklings is double. The item is used when finish rebirth.",
         "claim_the_result": "Click on the button below to see rebirth result",
         "claim_btn_text": "Claim",
+        "claim_double_btn_text": "Claim using ART-GIFT-DOUBL",
         "congratulations": "Congratulations!",
         "sorry": "We are sorry...",
         "sorry_text": "Your duck flew away and left you only its immense gratitude",
@@ -1996,6 +1998,10 @@
             "art_cust-cosm": {
                 "title": "Custom cosmetic",
                 "description": "We will design an item according to your desired design or other provided references"
+            },
+            "art_gift_doubl": {
+                "title": "Gift Double",
+                "description": "Everything is doubled from rebirth, except for jackpots, AR glasses, and the level from ducklings, which is double in SPICE fed but not in the number of ducklings. You are going to use Gift Double when claiming the reward."
             },
             "art_tophat": { "title": "Top Hat", "description": "" },
             "art_crown": { "title": "Crown", "description": "" },

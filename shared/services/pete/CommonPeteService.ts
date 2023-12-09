@@ -43,7 +43,7 @@ abstract class CommonPeteService {
         const [onSaleNfts] = await Promise.all([this.assetsService.fetchAssetsDetails(onSaleIds)]);
         return [
             ...onSaleNfts.map((item) =>
-                this.formatPeteData({ assetDetails: item, owner: address, onSale: true, type: 'PETE' }),
+                this.formatPeteData({ assetDetails: item, owner: address, onSale: true, type: 'ART-PETE' }),
             ),
         ];
     };
@@ -118,13 +118,27 @@ abstract class CommonPeteService {
         }
         if (onSale) {
             auctionDetails = await this.auctionService.fetchLastAuctionDetails(nftId);
+            if (onSale) {
+                auctionDetails = await this.auctionService.fetchLastAuctionDetails(nftId);
+            }
+            const originalName = assetDetails.name;
+            const manipulateAssetDetails = { ...assetDetails, name: 'ART-PETE' };
+            const peteDataFormated = this.formatPeteData({
+                assetDetails: manipulateAssetDetails,
+                owner: owner ?? (await this.helperService.getNftOwner(nftId)),
+                auctionDetails,
+                type: 'ART-PETE',
+                onSale,
+                title: originalName,
+            });
+            return { ...peteDataFormated, auction };
         }
 
         const peteDataFormated = this.formatPeteData({
             assetDetails,
             owner: owner ?? (await this.helperService.getNftOwner(nftId)),
             auctionDetails,
-            type: 'PETE',
+            type: 'ART-PETE',
             onSale,
         });
 
@@ -154,6 +168,7 @@ abstract class CommonPeteService {
         onSale?: boolean;
         isStaked?: boolean;
         auctionDetails?: Partial<AuctionDetails> | null;
+        title?: string;
     }): IPete => {
         return {
             ...assetDetails,

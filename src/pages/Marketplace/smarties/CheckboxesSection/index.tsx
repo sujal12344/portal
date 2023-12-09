@@ -40,11 +40,10 @@ const CheckboxesSection: FC<IProps> = ({ className, items, paramName, title: mai
     }, [handleChangeParam, defaultValue]);
 
     const isAllSelected = getCheckAll(currentParam, items);
-
     const handleChange = useCallback(
         ({ currentTarget: { name } }) => {
             if (currentParam.includes(name)) {
-                handleChangeParam(currentParam.filter((item) => name !== item));
+                handleChangeParam(currentParam.filter((item) => item !== name));
             } else {
                 handleChangeParam([...currentParam, name]);
             }
@@ -59,7 +58,6 @@ const CheckboxesSection: FC<IProps> = ({ className, items, paramName, title: mai
             handleChangeParam(defaultValue);
         }
     }, [isAllSelected, defaultValue, handleChangeParam]);
-
     return (
         <div className={className}>
             <div className={st.header}>

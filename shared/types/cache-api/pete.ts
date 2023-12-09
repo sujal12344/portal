@@ -26,4 +26,5 @@ export interface IPete extends AssetDetails {
     onSale: boolean;
     isStaked?: boolean;
     eggSell?: boolean;
+    title?: string;
 }

@@ -19,31 +19,26 @@ import { enrichAssetData } from '../../utils';
 import { EDealTypes } from '../../types';
 import getFooterConfig from './config';
 import st from './TabOffers.module.scss';
-import useFilteredPetes from '../../hooks/useFilteredPetes';
 
 const ArtefactOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
     const history = useHistory();
-
     const { currentParam: dealType } = useFilters('dealType');
 
     const eggPrice = usePrice('EGG/USDT');
     const wavesPrice = usePrice('WAVES/USDT');
     const { isLoading: isOffersLoading, data: { items } = {}, data: { petes } = {} } = useMarketplaceOffers();
-
+    const allItems = useMemo(() => [...(items ?? []), ...(petes ?? [])], [items, petes]);
     const { instantBuy } = useInstantBuy();
     const artefactsOnSale = useMemo(
-        () => items?.map((item) => enrichAssetData(wavesPrice, eggPrice, item)),
-        [items, eggPrice, wavesPrice],
+        () => allItems?.map((item) => enrichAssetData(wavesPrice, eggPrice, item)),
+        [allItems, eggPrice, wavesPrice],
     );
-    const petesOnSale = useMemo(
-        () => petes?.map((pete) => enrichAssetData(wavesPrice, eggPrice, pete)),
-        [petes, eggPrice, wavesPrice],
-    );
-    const filteredPetes = useFilteredPetes(petesOnSale);
+
     const filteredArtefacts = useFilteredArtefacts(artefactsOnSale);
-    const petesSorted = useSortedItems(filteredPetes);
+
     const artefacts = useSortedItems(filteredArtefacts);
+
     const {
         currentPage,
         startPosition,
@@ -57,10 +52,6 @@ const ArtefactOffers = (): JSX.Element => {
     const artefactsOnPage = useMemo(
         () => artefacts.slice(startPosition, endPosition),
         [artefacts, endPosition, startPosition],
-    );
-    const petesOnPage = useMemo(
-        () => petesSorted.slice(startPosition, endPosition),
-        [endPosition, petesSorted, startPosition],
     );
     const handleClick = useCallback(
         ({ auctionId, assetId, instantPrice, eggSell }) => {
@@ -84,7 +75,7 @@ const ArtefactOffers = (): JSX.Element => {
         return <Spinner className={st.spinner} />;
     }
 
-    if (!artefacts.length && !petesSorted.length) {
+    if (!artefacts.length) {
         return <EmptyIssue />;
     }
 
@@ -106,35 +97,7 @@ const ArtefactOffers = (): JSX.Element => {
                         handleInstantBuy,
                     });
 
-                    return (
-                        <AbstractArtefact
-                            isAuth
-                            key={assetId}
-                            artefact={artefactService.formatArtefactData({
-                                assetDetails: item,
-                                auctionDetails: item.auction,
-                                owner: item.owner,
-                            })}
-                            footer={footer}
-                            onClick={handleClick({ auctionId, instantPrice, eggSell })}
-                        />
-                    );
-                })}
-                {petesOnPage.map((item) => {
-                    const { assetId, auction, auctionId } = item;
-                    const { eggSell, instantPrice } = auction || {};
-
-                    const footer = getFooterConfig({
-                        isArtefact: true,
-                        item,
-                        address: userAddress,
-                        dealType,
-                        eggPrice,
-                        history,
-                        wavesPrice,
-                        handleInstantBuy,
-                    });
-                    return (
+                    return peteService.isPete(item.issuer) ? (
                         <PeteCard
                             isAuth
                             key={assetId}
@@ -143,6 +106,18 @@ const ArtefactOffers = (): JSX.Element => {
                                 auctionDetails: item.auction,
                                 owner: item.owner,
                                 type: 'PETE',
+                            })}
+                            footer={footer}
+                            onClick={handleClick({ auctionId, instantPrice, eggSell })}
+                        />
+                    ) : (
+                        <AbstractArtefact
+                            isAuth
+                            key={assetId}
+                            artefact={artefactService.formatArtefactData({
+                                assetDetails: item,
+                                auctionDetails: item.auction,
+                                owner: item.owner,
                             })}
                             footer={footer}
                             onClick={handleClick({ auctionId, instantPrice, eggSell })}

@@ -27,7 +27,6 @@ import { useFilters } from '../../hooks';
 import { EItemTypes } from '../../types';
 import {
     ACHIEVEMENTS_ITEMS,
-    ARTEFACT_ITEMS,
     BREEDING_ITEMS,
     COLORS_ITEMS,
     GENERATIONS_ITEMS,
@@ -48,26 +47,17 @@ const Sidebar: FC<IProps> = ({ className }) => {
     const [isOpened, setOpen] = useState(false);
 
     const { data: { items } = {}, data: { petes } = {} } = useMarketplaceOffers();
+    const allItems = useMemo(() => [...(items ?? []), ...(petes ?? [])], [items, petes]);
     const artefactTypes = useMemo(() => {
-        const arrayUniqueByKey = [
-            ...new Map([...(items ?? []), ...(petes ?? [])].map((item) => [item.type, item])).values(),
-        ];
+        const uniqueItemsMap = new Map((allItems ?? []).map((item) => [item.type, item]));
 
-        return (
-            arrayUniqueByKey.map((item) => {
-                if (peteService.isPete(item.issuer)) {
-                    return {
-                        name: item.type,
-                        title: t(item.type),
-                    };
-                }
-                return {
-                    name: item.name,
-                    title: t(item.title),
-                };
-            }) || ARTEFACT_ITEMS
-        );
-    }, [items, petes, t]);
+        const uniqueItems = [...uniqueItemsMap.values()];
+
+        return uniqueItems.map((item) => ({
+            name: peteService.isPete(item.issuer) ? item.type : item.name,
+            title: peteService.isPete(item.issuer) ? t(item.type) : t(item.title),
+        }));
+    }, [allItems, t]);
 
     const isItems = [EItemTypes.ITEMS, EItemTypes.STORE].includes(currentParam);
     const itemsGroups = useMemo(
@@ -80,7 +70,6 @@ const Sidebar: FC<IProps> = ({ className }) => {
     );
 
     const handleClick = useEffectiveCallback(() => setOpen((oldOpen) => !oldOpen));
-
     return (
         <div className={cn(st.sidebar, { [st.opened]: isOpened }, className)}>
             <div className={st.textContainer}>

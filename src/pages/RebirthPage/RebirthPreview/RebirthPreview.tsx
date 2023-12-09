@@ -14,46 +14,75 @@ import st from './RebirthPreview.module.scss';
 interface IRebirthPreview {
     prize: string;
     rebirthDetails: RebirthProps;
+    giftDouble?: boolean;
 }
 
-const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails }) => {
+const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, giftDouble }) => {
     const [name, setName] = useState('');
     const [img, setImg] = useState('');
+    const [name1, setName1] = useState('');
+    const [img1, setImg1] = useState('');
     useEffect(() => {
         let itemName = '';
         let itemImg = '';
+
         const prizeRebirth = (prize, imageFunction, char, type) => {
-            const itemNameArr = prize.split(char);
-            const itemName = itemNameArr ? itemNameArr[itemNameArr.length - 1].toUpperCase() : itemNameArr[0];
-            try {
-                const itemImg = type ? imageFunction(type, itemName) : imageFunction(itemName);
-                if (itemImg === '' || itemImg === undefined) {
+            if (prize) {
+                const itemNameArr = prize.split(char);
+                const itemNamePrize = itemNameArr ? itemNameArr[itemNameArr.length - 1].toUpperCase() : itemNameArr[0];
+                try {
+                    const itemImg = type ? imageFunction(type, itemNamePrize) : imageFunction(itemNamePrize);
+                    if (itemImg === '' || itemImg === undefined) {
+                        return null;
+                    }
+                    const itemName = itemNamePrize;
+                    return { itemName, itemImg };
+                } catch (error) {
                     return null;
                 }
-                return { itemName, itemImg };
-            } catch (error) {
-                return null;
             }
+            return null;
         };
-        const prizeDucklingRebirth = (prize) => {
-            const itemNameArr = prize.split('_');
+
+        const prizeDucklingRebirth = (prize, giftDouble) => {
+            if (prize) {
+                const itemNameArr = prize.split('_');
+                const maxLvlFeed =
+                    parseInt(itemNameArr[itemNameArr.length - 1], 10) * 2 > 100
+                        ? 100
+                        : parseInt(itemNameArr[itemNameArr.length - 1], 10) * 2;
+                try {
+                    const ducklingFeedingLvl = giftDouble
+                        ? maxLvlFeed
+                        : parseInt(itemNameArr[itemNameArr.length - 1], 10);
+                    if (ducklingFeedingLvl < 11) {
+                        itemName = `${itemNameArr[0]} $SPICE ${ducklingFeedingLvl}`;
+                        itemImg = `ducks/ducklings/duckling-1.svg`;
+                        return { itemName, itemImg };
+                    }
+                    if (ducklingFeedingLvl > 10 && ducklingFeedingLvl < 21) {
+                        itemName = `${itemNameArr[0]} $SPICE ${ducklingFeedingLvl}`;
+                        itemImg = `ducks/ducklings/duckling-2.svg`;
+                        return { itemName, itemImg };
+                    }
+                    if (ducklingFeedingLvl > 20) {
+                        itemName = `${itemNameArr[0]} $SPICE ${ducklingFeedingLvl}`;
+                        itemImg = `ducks/ducklings/duckling-3.svg`;
+                        return { itemName, itemImg };
+                    }
+                    return null;
+                } catch (error) {
+                    return null;
+                }
+            }
+            return null;
+        };
+
+        const prizeARRebirth = (prize) => {
             try {
-                if (parseInt(itemNameArr[itemNameArr.length - 1], 10) < 3) {
-                    itemName = `${itemNameArr[0]} $SPICE ${itemNameArr[itemNameArr.length - 1]}`;
-                    itemImg = `ducks/ducklings/duckling-1.svg`;
-                    return { itemName, itemImg };
-                }
-                if (
-                    parseInt(itemNameArr[itemNameArr.length - 1], 10) > 3 &&
-                    parseInt(itemNameArr[itemNameArr.length - 1], 10) < 11
-                ) {
-                    itemName = `${itemNameArr[0]} $SPICE ${itemNameArr[itemNameArr.length - 1]}`;
-                    itemImg = `ducks/ducklings/duckling-2.svg`;
-                    return { itemName, itemImg };
-                }
-                if (parseInt(itemNameArr[itemNameArr.length - 1], 10) > 11) {
-                    itemName = `${itemNameArr[0]} $SPICE ${itemNameArr[itemNameArr.length - 1]}`;
-                    itemImg = `ducks/ducklings/duckling-3.svg`;
+                if (prize === 'ar') {
+                    itemName = 'AR glasses';
+                    itemImg = arGlasses;
                     return { itemName, itemImg };
                 }
                 return null;
@@ -62,68 +91,104 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails }) =>
             }
         };
 
-        const functionsList = [
-            (prize) => prizeDucklingRebirth(prize),
-            (prize) => prizeRebirth(prize, staticsService.get, '_', 'REBIRTH_OUTCOMES'),
-            (prize) => prizeRebirth(prize, artefactService.getItemImage, '!', null),
-            (prize) => prizeRebirth(prize, staticsService.get, null, 'REBIRTH_OUTCOMES'),
-        ];
-        const result = functionsList.find((foo) => foo(prize));
-        switch (prize) {
-            case 'ar': {
-                itemName = 'AR glasses';
-                itemImg = arGlasses;
-                break;
-            }
-            case 'incubator': {
-                const newDuckId = rebirthDetails?.result;
-
-                if (newDuckId !== undefined) {
-                    ducksService
-                        .getOneDuckDetails(newDuckId)
-                        .then((oneDuckDetails) => {
-                            itemName = oneDuckDetails.name;
+        const prizeIncubatorRebirth = async (prize, result) => {
+            try {
+                if (prize === 'incubator') {
+                    const newDuckId = result;
+                    if (newDuckId !== undefined) {
+                        try {
+                            const oneDuckDetails = await ducksService.getOneDuckDetails(newDuckId);
                             const { duckDetails } = ducksService.getDuckParametersFromGenotype(oneDuckDetails.name);
-                            itemImg = duckDetails.image;
-                            setName(itemName);
-                            setImg(itemImg);
-                        })
-                        .catch((error) => {
+                            const itemName = oneDuckDetails.name;
+                            const itemImg = duckDetails.image;
+                            return { itemName, itemImg };
+                        } catch (error) {
                             showErrorMessage(error);
-                        });
+                            return null;
+                        }
+                    }
                 }
+                return null;
+            } catch (error) {
+                return null;
+            }
+        };
 
-                break;
+        const prizeJackpotRebirth = (prize) => {
+            try {
+                if (prize === 'phoenix') {
+                    const xmas = false;
+                    itemName = xmas ? 'Xmas Jackpot' : 'Phoenix';
+                    itemImg = xmas
+                        ? ducksService.getDuckImage('DUCK-WWWWXMAS-JU')
+                        : ducksService.getDuckImage('DUCK-WWWWWWWW-JU');
+
+                    return { itemName, itemImg };
+                }
+                return null;
+            } catch (error) {
+                return null;
             }
-            case 'phoenix': {
-                const xmas = false;
-                itemName = xmas ? 'Xmas Jackpot' : 'Phoenix';
-                itemImg = xmas
-                    ? ducksService.getJackpotImage('DUCK-WWWWXMAS-JU')
-                    : staticsService.get('REBIRTH_OUTCOMES', 'PHOENIX');
-                break;
+        };
+
+        const getPrize = async (prize, resultWin, giftDouble) => {
+            const functionsList = [
+                async (prize) => prizeIncubatorRebirth(prize, resultWin),
+                (prize) => prizeDucklingRebirth(prize, giftDouble),
+                (prize) => prizeARRebirth(prize),
+                (prize) => prizeJackpotRebirth(prize),
+                (prize) => prizeRebirth(prize, staticsService.get, null, 'REBIRTH_OUTCOMES'),
+                (prize) => prizeRebirth(prize, staticsService.get, '_', 'REBIRTH_OUTCOMES'),
+                (prize) => prizeRebirth(prize, artefactService.getItemImage, '!', null),
+            ];
+
+            const results = await Promise.all(functionsList.map(async (foo) => foo(prize)));
+
+            const result = results.find((resultObject) => resultObject);
+
+            if (result) {
+                itemName = result.itemName;
+                itemImg = result.itemImg;
+
+                return { itemName, itemImg };
             }
-            default: {
-                const resultObject = result?.(prize);
-                if (resultObject) {
-                    itemName = resultObject.itemName;
-                    itemImg = resultObject.itemImg;
+        };
+        const getResult = async () => {
+            const primaryResult = await getPrize(prize, rebirthDetails.result, giftDouble);
+            const secundaryResult = giftDouble
+                ? await getPrize(rebirthDetails.win1, rebirthDetails.result1, giftDouble)
+                : null;
+            if (primaryResult || secundaryResult) {
+                if (primaryResult) {
+                    setImg(primaryResult.itemImg);
+                    setName(primaryResult.itemName);
+                }
+                if (secundaryResult) {
+                    setName1(secundaryResult.itemName);
+                    setImg1(secundaryResult.itemImg);
                 }
             }
-        }
-        if (prize !== 'incubator') {
-            setName(itemName);
-            setImg(itemImg);
-        }
-    }, [prize, rebirthDetails?.result]);
+        };
+        getResult();
+    }, [giftDouble, prize, rebirthDetails, rebirthDetails.result]);
 
     return (
-        <div className={st.imageContainer}>
-            <img className={st.rebirthImage} src={img} alt={`${name}`} />
+        <div className={st.contentContainer}>
+            <div className={st.imageContainer}>
+                <img className={st.rebirthImage} src={img} alt={`${name}`} />
 
-            <Title size="h2" className={st.title}>
-                {name}
-            </Title>
+                <Title size="h2" className={st.title}>
+                    {name}
+                </Title>
+            </div>
+            {giftDouble && name1 !== '' && (
+                <div className={st.imageContainer}>
+                    <img className={st.rebirthImage} src={img1} alt={name1} />
+                    <Title size="h2" className={st.title}>
+                        {name1}
+                    </Title>
+                </div>
+            )}
         </div>
     );
 };

@@ -21,6 +21,7 @@ export enum ARTEFACT_TYPE {
     'CURE' = 'ART-CURE',
     'CUST-COSM' = 'ART-CUST-COSM',
     'ITEM-DUPLI' = 'ART-ITEM_DUPLI',
+    'PETE' = 'ART-PETE',
 }
 
 export enum ITEM_GROUP_TYPE {

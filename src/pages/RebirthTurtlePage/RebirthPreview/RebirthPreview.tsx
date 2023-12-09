@@ -15,35 +15,57 @@ import st from './RebirthPreview.module.scss';
 interface IRebirthPreview {
     prize: string;
     rebirthDetails: RebirthProps;
+    giftDouble?: boolean;
 }
 
-const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails }) => {
+const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, giftDouble }) => {
     const [name, setName] = useState('');
     const [img, setImg] = useState('');
+    const [name1, setName1] = useState('');
+    const [img1, setImg1] = useState('');
     useEffect(() => {
         let itemName = '';
         let itemImg = '';
         const prizeRebirth = (prize, imageFunction, char, type) => {
-            const itemNameArr = prize.split(char);
-            const itemName = itemNameArr ? itemNameArr[itemNameArr.length - 1].toUpperCase() : itemNameArr[0];
-            try {
-                const itemImg = type ? imageFunction(type, itemName) : imageFunction(itemName);
-                return { itemName, itemImg };
-            } catch (error) {
-                return null;
+            if (prize) {
+                const itemNameArr = prize.split(char);
+                const itemName = itemNameArr ? itemNameArr[itemNameArr.length - 1].toUpperCase() : itemNameArr[0];
+                try {
+                    const itemImg = type ? imageFunction(type, itemName) : imageFunction(itemName);
+                    return { itemName, itemImg };
+                } catch (error) {
+                    return null;
+                }
             }
+            return null;
         };
         const prizeStakeItem = (prize) => {
-            const itemNameArr = prize.split('_');
-            try {
-                if (itemNameArr[0].toUpperCase() === 'BEACH') {
-                    itemName = prize.toUpperCase();
-                    itemImg = getBeachUrl(itemNameArr[itemNameArr.length - 1]);
-                    return { itemName, itemImg };
+            if (prize) {
+                const itemNameArr = prize.split('_');
+                try {
+                    if (itemNameArr[0].toUpperCase() === 'BEACH') {
+                        itemName = prize.toUpperCase();
+                        itemImg = getBeachUrl(itemNameArr[itemNameArr.length - 1]);
+                        return { itemName, itemImg };
+                    }
+                    if (itemNameArr[0].toUpperCase() === 'PERCH') {
+                        itemName = prize.toUpperCase();
+                        itemImg = getPerchUrl(itemNameArr[itemNameArr.length - 1]);
+                        return { itemName, itemImg };
+                    }
+                    return null;
+                } catch (error) {
+                    return null;
                 }
-                if (itemNameArr[0].toUpperCase() === 'PERCH') {
-                    itemName = prize.toUpperCase();
-                    itemImg = getPerchUrl(itemNameArr[itemNameArr.length - 1]);
+            }
+            return null;
+        };
+
+        const prizeJackpot = (win) => {
+            try {
+                if (win === 'jackpot') {
+                    itemName = `Turtle XMAS JACKPOT`;
+                    itemImg = ducksService.getDuckImage('TRTL-WWWWXMAS-JU');
                     return { itemName, itemImg };
                 }
                 return null;
@@ -51,81 +73,102 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails }) =>
                 return null;
             }
         };
-        const functionsList = [
-            (prize) => prizeStakeItem(prize),
-            (prize) => prizeRebirth(prize, staticsService.get, '_', 'REBIRTH_OUTCOMES'),
-            (prize) => prizeRebirth(prize, artefactService.getItemImage, '!', null),
-        ];
-        const result = functionsList.find((foo) => foo(prize));
-        switch (prize) {
-            case 'incubator': {
-                const newTurtleId = rebirthDetails?.result;
+        const prizeIncubator = async (prize, result) => {
+            if (prize === 'incubator') {
+                try {
+                    const newTurtleId = result;
+                    if (newTurtleId !== undefined) {
+                        const oneTurtleDetails = await turtlesService.getOneTurtleDetails(newTurtleId);
+                        const { turtleDetails } = turtlesService.getTurtleParametersFromGenotype(oneTurtleDetails.name);
+                        const itemName = oneTurtleDetails.name;
+                        const itemImg = turtleDetails.image;
 
-                if (newTurtleId !== undefined) {
-                    turtlesService
-                        .getOneTurtleDetails(newTurtleId)
-                        .then((oneTurtleDetails) => {
-                            itemName = oneTurtleDetails.name;
-                            const { turtleDetails } = turtlesService.getTurtleParametersFromGenotype(
-                                oneTurtleDetails.name,
-                            );
-                            itemImg = turtleDetails.image;
-                            setName(itemName);
-                            setImg(itemImg);
-                        })
-                        .catch((error) => {
-                            showErrorMessage(error);
-                        });
+                        return { itemName, itemImg };
+                    }
+                } catch (error) {
+                    showErrorMessage(error);
                 }
-
-                break;
             }
-            case 'jackpot': {
-                itemName = `Turtle XMAS JACKPOT`;
-                itemImg = ducksService.getJackpotImage('TRTL-WWWWXMAS-JU');
-                break;
-            }
-            case 'duck_incubator': {
-                const newDuckId = rebirthDetails?.result;
+            return null;
+        };
 
-                if (newDuckId !== undefined) {
-                    ducksService
-                        .getOneDuckDetails(newDuckId)
-                        .then((oneDuckDetails) => {
-                            itemName = oneDuckDetails.name;
+        const prizeDuckIncubator = async (prize, result) => {
+            try {
+                if (prize === 'duck_incubator') {
+                    const newDuckId = result;
+                    if (newDuckId !== undefined) {
+                        try {
+                            const oneDuckDetails = await ducksService.getOneDuckDetails(newDuckId);
                             const { duckDetails } = ducksService.getDuckParametersFromGenotype(oneDuckDetails.name);
-                            itemImg = duckDetails.image;
-                            setName(itemName);
-                            setImg(itemImg);
-                        })
-                        .catch((error) => {
+                            const itemName = oneDuckDetails.name;
+                            const itemImg = duckDetails.image;
+                            return { itemName, itemImg };
+                        } catch (error) {
                             showErrorMessage(error);
-                        });
+                            return null;
+                        }
+                    }
                 }
-
-                break;
+                return null;
+            } catch (error) {
+                return null;
             }
-            default: {
-                const resultObject = result?.(prize);
-                if (resultObject) {
-                    itemName = resultObject.itemName;
-                    itemImg = resultObject.itemImg;
+        };
+        const getPrize = async (prize, resultWin) => {
+            const functionsList = [
+                async (prize) => prizeJackpot(prize),
+                async (prize) => prizeIncubator(prize, resultWin),
+                async (prize) => prizeDuckIncubator(prize, resultWin),
+                async (prize) => prizeStakeItem(prize),
+                async (prize) => prizeRebirth(prize, staticsService.get, '_', 'REBIRTH_OUTCOMES'),
+                async (prize) => prizeRebirth(prize, artefactService.getItemImage, '!', null),
+            ];
+            const results = await Promise.all(functionsList.map(async (foo) => foo(prize)));
+
+            const result = results.find((resultObject) => resultObject);
+
+            if (result) {
+                itemName = result.itemName;
+                itemImg = result.itemImg;
+                return { itemName, itemImg };
+            }
+        };
+        const getResult = async () => {
+            const win1 = rebirthDetails.win1;
+            const result1 = rebirthDetails.result1;
+            const primaryResult = await getPrize(prize, rebirthDetails.result);
+            const secundaryResult = giftDouble ? await getPrize(win1, result1) : null;
+            if (primaryResult || secundaryResult) {
+                if (primaryResult) {
+                    setImg(primaryResult.itemImg);
+                    setName(primaryResult.itemName);
+                }
+                if (secundaryResult) {
+                    setName1(secundaryResult.itemName);
+                    setImg1(secundaryResult.itemImg);
                 }
             }
-        }
-        if (prize !== 'incubator') {
-            setName(itemName);
-            setImg(itemImg);
-        }
-    }, [prize, rebirthDetails?.result]);
-
+        };
+        getResult();
+    }, [giftDouble, prize, rebirthDetails, rebirthDetails.result]);
     return (
-        <div className={st.imageContainer}>
-            <img className={st.rebirthImage} src={img} alt={`${name}`} />
+        <div className={st.contentContainer}>
+            <div className={st.imageContainer}>
+                <img className={st.rebirthImage} src={img} alt={`${name}`} />
 
-            <Title size="h2" className={st.title}>
-                {name}
-            </Title>
+                <Title size="h4" className={st.title}>
+                    {name}
+                </Title>
+            </div>
+            {giftDouble && name1 !== '' && (
+                <div className={st.imageContainer}>
+                    <img className={st.rebirthImage} src={img1} alt={`${name1}`} />
+
+                    <Title size="h4" className={st.title}>
+                        {name1}
+                    </Title>
+                </div>
+            )}
         </div>
     );
 };

@@ -21,6 +21,10 @@
     overflow: hidden;
 }
 
+.btn-double-txt {
+    word-wrap: break-word;
+}
+
 @include media-breakpoint-down(md) {
     .duck-page__card-col {
         margin-bottom: 0;
