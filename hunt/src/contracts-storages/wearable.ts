@@ -1,37 +1,120 @@
 import apiService from '../ApiService';
 import dayjs from 'dayjs';
 import { log } from '../utils';
+import { IDuck } from '../config/types';
 
 const TTL_MINUTES = 60;
 const FIRE_ITEMS_FULL_COUNT = 5;
+//TODO: probably cleaner way to implement this?
+const now = new Date().getMonth();
+const isWinterTime = now == 12 || now < 3;
 
 const PET_BONUS_MAP = {
     'ART-PLR_BEAR': {
         additionalLimit: 0,
         additionalCapacity: 25,
+        additionalRange: 0,
+        additionalSteal: 0,
+        easterEggCatchBonus: 0,
     },
     'ART-CAT': {
         additionalLimit: 5,
         additionalCapacity: 0,
+        additionalRange: 0,
+        additionalSteal: 0,
+        easterEggCatchBonus: 0,
     },
     'ART-PUG': {
         additionalLimit: 0,
         additionalCapacity: 5,
+        additionalRange: 0,
+        additionalSteal: 0,
+        easterEggCatchBonus: 0,
     },
     'ART-HAMSTER': {
         additionalLimit: 3,
         additionalCapacity: 3,
+        additionalRange: 0,
+        additionalSteal: 0,
+        easterEggCatchBonus: 0,
+    },
+    'ART-DEER': {
+        additionalLimit: 0,
+        additionalCapacity: 0,
+        additionalRange: 0,
+        additionalSteal: 3,
+        easterEggCatchBonus: 0,
+    },
+    //TODO: MAKE THIS 60 BONUS ONLY DURING WINTERIMTE!!!!
+    'ART-SLEDGE': {
+        additionalLimit: 0,
+        additionalCapacity: 0,
+        additionalRange: isWinterTime ? 60 : 0,
+        additionalSteal: 0,
+        easterEggCatchBonus: 0,
+    },
+    'ART-CRACKER': {
+        additionalLimit: 0,
+        additionalCapacity: 0,
+        additionalRange: 0,
+        additionalSteal: 0,
+        easterEggCatchBonus: isWinterTime ? 5 : 0,
+    },
+    'ART-PINGUIN': {
+        additionalLimit: 0,
+        additionalCapacity: 0,
+        additionalRange: 20,
+        additionalSteal: 0,
+        easterEggCatchBonus: 0,
     },
 };
 
 interface IBonusFromPets {
     additionalLimit: number;
     additionalCapacity: number;
+    additionalRange: number;
+    additionalSteal: number;
+    easterEggCatchBonus: number;
 }
 
 class WearableContractDataStorage {
     private recordByAddress = new Map<string, { lastConnectionDate: Date; cachedAt: Date }>();
     private recordByDuckId = new Map<string, IBonusFromPets & { cachedAt: Date }>();
+
+    async getTotalBonusFromPets(ducks: IDuck[]): Promise<IBonusFromPets> {
+        const allBonusses = await Promise.all(
+            ducks.map(function (d) {
+                return wearableContractDataStorage.getDuckABonusFromPets(d.assetId);
+            }),
+        );
+        const accumBonus = allBonusses.reduce(
+            (total, added) => {
+                return {
+                    additionalLimit: total.additionalLimit + added.additionalLimit,
+                    additionalCapacity: total.additionalCapacity + added.additionalCapacity,
+                    additionalRange: total.additionalRange + added.additionalRange,
+                    additionalSteal: total.additionalSteal + added.additionalSteal,
+                    easterEggCatchBonus: total.easterEggCatchBonus + added.easterEggCatchBonus,
+                };
+            },
+            {
+                additionalLimit: 0,
+                additionalCapacity: 0,
+                additionalRange: 0,
+                additionalSteal: 0,
+                easterEggCatchBonus: 0,
+            },
+        );
+        //TODO: CLEAN THIS TO LIMIT IT PROPERLY TO 1 SLEDGE AND 1 PINGUIN
+        //TODO: refactor this to make it more dynamic
+        return {
+            additionalLimit: accumBonus.additionalLimit,
+            additionalCapacity: accumBonus.additionalCapacity,
+            additionalRange: Math.max(accumBonus.additionalRange, isWinterTime ? 80 : 20),
+            additionalSteal: Math.max(accumBonus.additionalSteal, 3),
+            easterEggCatchBonus: Math.max(accumBonus.easterEggCatchBonus, 5),
+        };
+    }
 
     async getDuckABonusFromPets(duckId: string): Promise<IBonusFromPets> {
         const key = `${duckId}_bonus_from_pets`;
@@ -48,8 +131,12 @@ class WearableContractDataStorage {
                 const pet = PET_BONUS_MAP[connection.item.name];
                 if (pet) {
                     return {
+                        //TODO: MAKE SURE ONLY 1 PET WORKS/DUCK TO PREVENT ABUSE
                         additionalLimit: acc.additionalLimit + pet.additionalLimit,
                         additionalCapacity: acc.additionalCapacity + pet.additionalCapacity,
+                        additionalSteal: acc.additionalSteal + pet.additionalSteal,
+                        additionalRange: acc.additionalRange + pet.additionalRange,
+                        easterEggCatchBonus: acc.easterEggCatchBonus + pet.easterEggCatchBonus,
                     };
                 }
                 return acc;
@@ -57,6 +144,9 @@ class WearableContractDataStorage {
             {
                 additionalLimit: 0,
                 additionalCapacity: 0,
+                additionalRange: 0,
+                additionalSteal: 0,
+                easterEggCatchBonus: 0,
             },
         );
 

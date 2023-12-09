@@ -867,7 +867,6 @@ server.post(
 );
 
 server.get('/api/v1/admin/:address', adminAuthGuardMiddleware, async (context, res, resolve) => {
-    console.log('V1ADMIN ', context);
     const { address } = context.params;
 
     try {
