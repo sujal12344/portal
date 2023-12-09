@@ -7,8 +7,8 @@ import {
     type LogLevel,
 } from 'waves-grpc-services-client';
 
-import { ContractDataUpdate } from './types';
-import { LocationTypesEnum } from './config/types';
+import { BlockHeader, ContractDataUpdate } from './types';
+import { IDuck, LocationTypesEnum } from './config/types';
 import { configService } from './config/ConfigService';
 import sentryLoggerService, { SentryLoggingTags } from './LoggerService';
 import { AuthorizationException, RequestException } from './structures/exceptions';
@@ -146,76 +146,95 @@ export class HuntService {
             .start();
     }
 
+    async generateEggsForDuck(duck: IDuck, blockchainEntropyHeader: BlockHeader) {
+        try {
+            const totalCapacity = await gameParamsServices.getDuckTotalCapacity(duck);
+            const duckLaidEggs = await goldenEggRepository.getDuckLaidEggsCount(duck);
+            if (totalCapacity - duckLaidEggs <= 0) {
+                return;
+            }
+            const laidLast24h = await goldenEggRepository.getDuckLaidEggsLast24h(duck);
+            const duckProductivityPerDay = await gameParamsServices.getDuckDailyLimit(duck);
+            if (duckProductivityPerDay - laidLast24h.length <= 0) {
+                return;
+            }
+            const timeCoefficient =
+                laidLast24h.length === 0 ? 0.5 : getTimeDiffInHours(laidLast24h[0].createdAt, new Date()) / (24 * 2);
+            const layProbability =
+                ((duckProductivityPerDay - laidLast24h.length) / (duckProductivityPerDay + 1)) * timeCoefficient;
+            const layRangeOffsets = (1 - layProbability) / 2;
+            const layRange = [layRangeOffsets, 1 - layRangeOffsets];
+            const randomValue = getRandomValue(duck.owner + duck.assetId, blockchainEntropyHeader, 3);
+            if (randomValue < layRange[0] || randomValue > layRange[1]) {
+                return;
+            }
+            const randomCoefficient = randomFromSeed({
+                seed: getRandomInteger(duck.owner + duck.assetId, blockchainEntropyHeader, 4),
+                min: 0.5,
+                max: 1,
+            });
+            const validityLengthMs = Math.round(25 * Math.pow(duck.huntPower, 0.75 * randomCoefficient) * 60 * 1000);
+
+            if (!duck.nextLocation || !duck.currentLocation) {
+                return;
+            }
+
+            const coordinates: [number, number] = [...duck.nextLocation.coordinates];
+            const location = {
+                type: LocationTypesEnum.Point,
+                coordinates,
+            };
+            const virtualLocations = [location];
+            await goldenEggRepository.create({
+                eggId: `${duck.owner}-${duck.assetId}-${blockchainEntropyHeader.height}-${blockchainEntropyHeader.VRF}`,
+                createdByDuckId: duck.assetId,
+                createdByUserAddress: duck.owner,
+                createdAt: new Date(),
+                validTill: new Date(Date.now() + validityLengthMs),
+                opened: false,
+                location,
+                virtualLocations,
+                virtualLocationsMultiPoint: {
+                    type: LocationTypesEnum.MultiPoint,
+                    coordinates: [coordinates],
+                },
+            });
+        } catch (e) {
+            sentryLoggerService.captureException(e, {
+                extra: {
+                    message: `Cannot generate GoldenEggs for duck ${duck.assetId}`,
+                },
+            });
+        }
+    }
+
     async generateEggs() {
         try {
             const blockchainEntropyHeader = await blockchainService.getEntropyBlockHeader();
 
             await ducksStorage.each(async (duck) => {
-                try {
-                    const totalCapacity = await gameParamsServices.getDuckTotalCapacity(duck);
-                    const duckLaidEggs = await goldenEggRepository.getDuckLaidEggsCount(duck);
-                    if (totalCapacity - duckLaidEggs <= 0) {
-                        return;
-                    }
-                    const laidLast24h = await goldenEggRepository.getDuckLaidEggsLast24h(duck);
-                    const duckProductivityPerDay = await gameParamsServices.getDuckDailyLimit(duck);
-                    if (duckProductivityPerDay - laidLast24h.length <= 0) {
-                        return;
-                    }
-                    const timeCoefficient =
-                        laidLast24h.length === 0
-                            ? 0.5
-                            : getTimeDiffInHours(laidLast24h[0].createdAt, new Date()) / (24 * 2);
-                    const layProbability =
-                        ((duckProductivityPerDay - laidLast24h.length) / (duckProductivityPerDay + 1)) *
-                        timeCoefficient;
-                    const layRangeOffsets = (1 - layProbability) / 2;
-                    const layRange = [layRangeOffsets, 1 - layRangeOffsets];
-                    const randomValue = getRandomValue(duck.owner + duck.assetId, blockchainEntropyHeader, 3);
-                    if (randomValue < layRange[0] || randomValue > layRange[1]) {
-                        return;
-                    }
-                    const randomCoefficient = randomFromSeed({
-                        seed: getRandomInteger(duck.owner + duck.assetId, blockchainEntropyHeader, 4),
-                        min: 0.5,
-                        max: 1,
-                    });
-                    const validityLengthMs = Math.round(
-                        25 * Math.pow(duck.huntPower, 0.75 * randomCoefficient) * 60 * 1000,
-                    );
-
-                    if (!duck.nextLocation || !duck.currentLocation) {
-                        return;
-                    }
-
-                    const coordinates: [number, number] = [...duck.nextLocation.coordinates];
-                    const location = {
-                        type: LocationTypesEnum.Point,
-                        coordinates,
-                    };
-                    const virtualLocations = [location];
-                    await goldenEggRepository.create({
-                        eggId: `${duck.owner}-${duck.assetId}-${blockchainEntropyHeader.height}-${blockchainEntropyHeader.VRF}`,
-                        createdByDuckId: duck.assetId,
-                        createdByUserAddress: duck.owner,
-                        createdAt: new Date(),
-                        validTill: new Date(Date.now() + validityLengthMs),
-                        opened: false,
-                        location,
-                        virtualLocations,
-                        virtualLocationsMultiPoint: {
-                            type: LocationTypesEnum.MultiPoint,
-                            coordinates: [coordinates],
-                        },
-                    });
-                } catch (e) {
-                    sentryLoggerService.captureException(e, {
-                        extra: {
-                            message: `Cannot generate GoldenEggs for duck ${duck.assetId}`,
-                        },
-                    });
-                }
+                await this.generateEggsForDuck(duck, blockchainEntropyHeader);
             });
+        } catch (e) {
+            log('[ERROR][GENERATE EGGS]', e);
+            sentryLoggerService.captureException(e, {
+                extra: {
+                    message: `Cannot generate ducks`,
+                },
+            });
+        }
+    }
+
+    async generateEggForUserDucks(userAddress: string) {
+        try {
+            const blockchainEntropyHeader = await blockchainService.getEntropyBlockHeader();
+
+            const ducks = await ducksStorage.getOwnedByUser(userAddress);
+
+            for (const duck of ducks) {
+                console.log('lay egg for duck', duck);
+                await this.generateEggsForDuck(duck, blockchainEntropyHeader);
+            }
         } catch (e) {
             log('[ERROR][GENERATE EGGS]', e);
             sentryLoggerService.captureException(e, {

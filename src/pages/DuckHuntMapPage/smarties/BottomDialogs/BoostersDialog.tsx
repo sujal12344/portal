@@ -19,7 +19,9 @@ const BoostersDialogContent = () => {
     const { mutate } = useActivateBooster();
 
     const onBoosterUse = useEffectiveCallback(() => {
-        mutate({ boosterType: BoosterType.Snowball });
+        if (activeBooster) {
+            mutate({ boosterType: activeBooster });
+        }
     });
 
     return (

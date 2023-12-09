@@ -1441,7 +1441,7 @@
         "generation_tooltip": "Generation Number: {{number}}",
         "mantle_tooltip": "Mantle level {{lvl}}",
         "choose_duck": "Choose the duck",
-        "choose_artefact":"Choose an Artefact to copy.",
+        "choose_artefact": "Choose an Artefact to copy.",
         "rarity": {
             "common": "Common",
             "unique": "Absolutely Unique",
@@ -1981,7 +1981,7 @@
                 "title": "Cure potion",
                 "description": "Cures duck's sickness"
             },
-            "art_item_dupli":{
+            "art_item_dupli": {
                 "title": "Item Duplicator",
                 "description": "Single-use.\n\nCreate an exact copy of any Item."
             },
@@ -3208,8 +3208,8 @@
                 "tooltip": "Gingerbread, makes all your ducks fly in a 2km range around you",
                 "bonus": "Makes all your ducks fly in a 2km range around you"
             },
-            "ART-TINSELS": {
-                "title": "Tinsels",
+            "ART-TINSEL": {
+                "title": "Tinsel",
                 "tooltip": "Tinsels, makes all your ducks instant lay an egg.",
                 "bonus": "Makes all your ducks instant lay an egg."
             }

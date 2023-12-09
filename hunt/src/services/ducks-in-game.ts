@@ -7,6 +7,7 @@ import geolocationsServices from './geolocations';
 import blockchainService from './blockchain';
 import appConfigService from '../AppConfigService';
 import userService from '../UserService';
+import boosterService, { GingerbreadDucksRadius } from '../BoostersService';
 import ducksStorage from '../local-storages/ducks';
 import rentalDucksStorage from '../local-storages/rental-ducks';
 import farmStorage from '../local-storages/farms';
@@ -50,10 +51,12 @@ class DucksInGameService {
         const radius = getMaxRadius(duck.huntPower, duck.name);
 
         const ownerLocation = ownerLastLocation ?? (await this.getRandomOwnerLocation(duck));
+        const haveActiveGingerbread = await boosterService.doesUserHaveActiveGingerbread(duck.owner);
+        const r = radius - magnetismInMeters;
 
         return geolocationsServices.getNextLocation(ownerLocation, seed, {
             minimalDistance: eggMinDistance,
-            radius: radius - magnetismInMeters,
+            radius: haveActiveGingerbread ? Math.min(r, GingerbreadDucksRadius) : r,
         });
     };
 

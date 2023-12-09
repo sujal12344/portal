@@ -1,15 +1,22 @@
 import apiService from './ApiService';
+import huntService from './HuntService';
 import { RequestException } from './structures/exceptions';
 import boosterRepository from './repository/boosters';
 import goldenEggsRepository from './repository/golden-eggs';
-import { BoosterType } from './types';
 import { BoosterTypeEnum } from './types/boosters';
+
+export const GingerbreadDucksRadius = 2000;
 
 export class BoostersService {
     async getUserBoosters(address: string) {
         const data = await apiService.getUserBoosters(address);
 
         return data;
+    }
+
+    async doesUserHaveActiveGingerbread(address: string): Promise<boolean> {
+        const data = await boosterRepository.getActiveGingerbread({ owner: address });
+        return !!data;
     }
 
     async activateBooster({ userAddress, location, boosterType }) {
@@ -25,9 +32,14 @@ export class BoostersService {
             });
         }
 
+        await boosterRepository.activateBooster({ boosterId: booster.assetId, location });
+
         if (boosterType === BoosterTypeEnum.Snowball) {
-            await boosterRepository.activateBooster({ boosterId: booster.assetId, location });
             await goldenEggsRepository.freezeEggsInLocation({ boosterId: booster.assetId, location });
+        }
+
+        if (boosterType === BoosterTypeEnum.Tinsel) {
+            await huntService.generateEggForUserDucks(userAddress);
         }
     }
 }
