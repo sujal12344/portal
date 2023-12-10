@@ -41,6 +41,12 @@ export class AdminService {
             gameId,
         });
     }
+    async ban(userAddress: string, gameId: string, { authSignature }: { authSignature: AuthSignature }): Promise<void> {
+        return this.helperService.http.post(this.getUrl(`/wars/ban`, authSignature), {
+            userAddress,
+            gameId,
+        });
+    }
     async getLapInfo(userAddress: string, { authSignature }: { authSignature: AuthSignature }): Promise<void> {
         return this.helperService.http.get(this.getUrl(`/wars/laps/${userAddress}`, authSignature));
     }

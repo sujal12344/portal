@@ -86,6 +86,21 @@ adminRouter.post('/admin/wars/unban', adminHuntAuthGuard, express.json(), async 
     }
 });
 
+adminRouter.post('/admin/wars/ban', adminHuntAuthGuard, express.json(), async (req, res) => {
+    try {
+        const unbanResult = await warsService.banUser(req.body.userAddress, req.body.gameId);
+        const data = {
+            result: unbanResult,
+            body: req.body,
+            status: 200,
+        };
+
+        res.status(200).json(data);
+    } catch (e) {
+        res.status(500).json({ status: 500, error: e });
+    }
+});
+
 adminRouter.get('/admin/wars/laps/:address', adminHuntAuthGuard, async (req, res) => {
     const { address } = req.params;
 

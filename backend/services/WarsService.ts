@@ -27,6 +27,19 @@ class BackendWarsService extends CommonWarsService {
         ).exec();
     }
 
+    async banUser(userAddress: string, gameId: string): Promise<any> {
+        return PlayerModel.updateOne(
+            {
+                address: userAddress,
+            },
+            {
+                isBanned: true,
+                [`state.${gameId}.wins`]: 0,
+                [`state.${gameId}.winsFactor`]: 0,
+            },
+        ).exec();
+    }
+
     async getLastXGames(userAddress: string, limit = 200): Promise<any> {
         console.log('GETTING LAST GAMES ', userAddress, limit);
         return MatchModel.aggregate([

@@ -8,7 +8,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useBannedUser, { IPlayerType } from '$/hooks/wars/useBannedUser';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import useWars from '$/hooks/wars/useWars';
-import useUnban from '$/hooks/wars/useCleanBabyDuck';
+import useUnban from '$/hooks/wars/useUnban';
 
 import st from './AdminWarsBanPage.module.css';
 
@@ -52,13 +52,19 @@ const AdminWarsBanPage = (): JSX.Element => {
                             banned.map((item: IPlayerType) => (
                                 <tr key={item.address} className={st.tr}>
                                     <td className={st.td}>
+                                        {item.address}
+                                        <br />
                                         <Link
                                             to={{
                                                 pathname: `https://wavesexplorer.com/addresses/${item.address}?search=${item.address}`,
                                             }}
                                             target="_blank"
                                         >
-                                            {item.address}
+                                            Explorer
+                                        </Link>
+                                        <br />
+                                        <Link to={`/admin/wars/matches?address=${item.address}`} target="_blank">
+                                            Matches
                                         </Link>
                                     </td>
                                     <td className={st.td}>
