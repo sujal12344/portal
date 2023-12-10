@@ -28,7 +28,6 @@ export default class MatchmakingRoom extends Room<MatchmakingRoomSchema> {
             const country = _request.headers['cf-ipcountry'];
 
             console.log(`Address: ${address}  Ip1: ${ip} Ip2: ${ip2} Country: ${country}`);
-            console.log(_request.headers);
 
             if (!isAddress(address)) throw new Error('authentication failed');
 
@@ -54,7 +53,7 @@ export default class MatchmakingRoom extends Room<MatchmakingRoomSchema> {
                 .exec();
 
             if (!gameDocument) throw new Error('invalid game id');
-
+            await PlayerModel.updateOne({ address: auth.address }, { lastIp: auth.ip });
             const playerDocument = await PlayerModel.findOne(
                 { address: auth.address },
                 { isBanned: true, [`state.${gameDocument._id}`]: true },
@@ -62,8 +61,7 @@ export default class MatchmakingRoom extends Room<MatchmakingRoomSchema> {
                 .lean()
                 .exec();
             if (playerDocument && playerDocument.isBanned) {
-                console.log('Banned player tried to join the game!', auth.address);
-                throw new Error('Banned player not allowed to join!');
+                throw new Error('Banned player not allowed to join! ' + auth.address + ' ' + auth.ip);
             }
 
             const playerFarmContract = playerDocument?.state[gameDocument._id].selectedFarm;

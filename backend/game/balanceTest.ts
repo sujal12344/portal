@@ -53,7 +53,6 @@ export async function balanceTest() {
     marketplace.forEach(({ achievements }) => {
         achievements.a.forEach((a) => achievementsSet.add(a));
     });
-    console.log(Array.from(achievementsSet));
     //    const ducks = new CycledCollection(marketplace);
     for (let i = 0; i < MATCHES_COUNT; i++) {
         if (i % 150 === 0) {

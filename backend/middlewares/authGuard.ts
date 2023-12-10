@@ -38,7 +38,6 @@ export const optionalAuthGuard: Handler = (req, res, next) => {
 };
 
 export const adminHuntAuthGuard = async <T>(req: Request<T>, res: Response, next: NextFunction): Promise<any> => {
-    console.log('adminHuntAuthGuard', req.query);
     const { k: publicKey, s, t } = req.query as any;
 
     const isAdmin = await adminService.isHuntAdmin(address({ publicKey }), {
@@ -48,7 +47,6 @@ export const adminHuntAuthGuard = async <T>(req: Request<T>, res: Response, next
     });
 
     if (isAdmin) {
-        console.log('adminHuntAuthGuard is admin');
         return authGuard(req, res, next);
     }
 

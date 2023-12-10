@@ -170,8 +170,6 @@ export class PaymentService {
     };
 
     private isDeviationAllowable = (amount1, amount2): boolean => {
-        console.log('amount1', amount1);
-        console.log('amount2', amount2);
         return Math.abs(amount1 - amount2) / amount1 < ALLOWABLE_RATE_DEVIATION;
     };
 }

@@ -41,7 +41,6 @@ class BackendWarsService extends CommonWarsService {
     }
 
     async getLastXGames(userAddress: string, limit = 200): Promise<any> {
-        console.log('GETTING LAST GAMES ', userAddress, limit);
         return MatchModel.aggregate([
             {
                 $project: {
