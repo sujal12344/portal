@@ -42,7 +42,7 @@ class BackendWarsService extends CommonWarsService {
 
     async getLastXGames(userAddress: string, limit = 200): Promise<any> {
         //Last 2 weeks
-        const ms = 2 * 7 * 24 * 60 * 60 * 1000;
+        const ms = 10 * 7 * 24 * 60 * 60 * 1000;
         const dateToGet = Date.now() - ms;
         return MatchModel.aggregate([
             {

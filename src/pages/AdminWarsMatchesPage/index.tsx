@@ -42,14 +42,9 @@ const AdminWarsMatchesPage = (): JSX.Element => {
 
         if (newAddress) {
             setAddress(newAddress);
-            //TODO: FETCHLAPINFO
             fetchLapsInfo(newAddress);
         }
-    }, [
-        search,
-        //TODO: FETCHLAPINFO
-        fetchLapsInfo,
-    ]);
+    }, [search, fetchLapsInfo]);
 
     const handleSearch = useEffectiveCallback((searchValue: string) => {
         history.push(`${ROUTES.ADMIN_WARS_MATCHES}?address=${searchValue}`);
@@ -68,7 +63,7 @@ const AdminWarsMatchesPage = (): JSX.Element => {
     return (
         <div className={st.container}>
             <HuntCaughtEggsSearch onSearch={handleSearch} />
-            <p>{address}</p>
+            <p>Showing matches started in the last 10 weeks for: {address}</p>
             <Button color="rose" onClick={() => onBan(address, wars?._id)} disabled={false}>
                 Ban
             </Button>
