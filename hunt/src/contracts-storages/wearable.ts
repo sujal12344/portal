@@ -110,9 +110,13 @@ class WearableContractDataStorage {
         return {
             additionalLimit: accumBonus.additionalLimit,
             additionalCapacity: accumBonus.additionalCapacity,
-            additionalRange: Math.max(accumBonus.additionalRange, isWinterTime ? 80 : 20),
-            additionalSteal: Math.max(accumBonus.additionalSteal, 3),
-            easterEggCatchBonus: Math.max(accumBonus.easterEggCatchBonus, 5),
+            additionalRange: accumBonus.additionalRange
+                ? Math.max(accumBonus.additionalRange, isWinterTime ? 80 : 20)
+                : 0,
+            additionalSteal: accumBonus.additionalSteal ? Math.max(accumBonus.additionalSteal, 3) : 0,
+            easterEggCatchBonus: accumBonus.easterEggCatchBonus
+                ? Math.max(accumBonus.easterEggCatchBonus, 5)
+                : accumBonus.easterEggCatchBonus,
         };
     }
 
