@@ -50,6 +50,9 @@ export class AdminService {
     async getLapInfo(userAddress: string, { authSignature }: { authSignature: AuthSignature }): Promise<void> {
         return this.helperService.http.get(this.getUrl(`/wars/laps/${userAddress}`, authSignature));
     }
+    async getRoundsByWinner(winner: string, { authSignature }: { authSignature: AuthSignature }): Promise<void> {
+        return this.helperService.http.get(this.getUrl(`/wars/rounds/${winner}`, authSignature));
+    }
     async disTrustAddress(address: addressId, { authSignature }: { authSignature: AuthSignature }): Promise<void> {
         return this.helperService.http.patch(this.getUrl(`/known-addresses/${address}`, authSignature), {
             trustworthy: false,

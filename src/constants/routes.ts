@@ -116,6 +116,7 @@ const ROUTES = {
     ADMIN_DUCKLING: '/admin/hunt/duckling',
     ADMIN_WARS: '/admin/wars/banned',
     ADMIN_WARS_MATCHES: '/admin/wars/matches',
+    ADMIN_WARS_ROUNDS: '/admin/wars/rounds',
     ADMIN_HUNT_CAUGHT_EGGS: '/admin/hunt/caught-eggs',
     ADMIN_HUNT_DELETED_EGGS: '/admin/hunt/deleted-eggs',
     ADMIN_HUNT_DASHBOARD: '/admin/hunt/dashboard',

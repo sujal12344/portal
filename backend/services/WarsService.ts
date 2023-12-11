@@ -83,6 +83,21 @@ class BackendWarsService extends CommonWarsService {
             },
         ]).exec();
     }
+
+    async getRoundsByWinner(winner: string): Promise<any> {
+        return MatchModel.aggregate([
+            {
+                $match: {
+                    'match.winner': winner,
+                },
+            },
+            {
+                $project: {
+                    rounds: '$match.rounds',
+                },
+            },
+        ]).exec();
+    }
 }
 
 const warsService = new BackendWarsService();

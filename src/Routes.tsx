@@ -76,6 +76,7 @@ const Routes = ({ location }) => (
             <Route path={ROUTES.ADMIN_HUNT} component={AppRoutes} />
             <Route path={ROUTES.ADMIN_WARS} component={AppRoutes} />
             <Route path={ROUTES.ADMIN_WARS_MATCHES} component={AppRoutes} />
+            <Route path={ROUTES.ADMIN_WARS_ROUNDS} component={AppRoutes} />
 
             <Route path={ROUTES.HUNT} component={DuckHuntRoutes} />
 
