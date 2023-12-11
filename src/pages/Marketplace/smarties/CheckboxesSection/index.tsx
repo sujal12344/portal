@@ -24,7 +24,7 @@ interface IProps {
 
 const CheckboxesSection: FC<IProps> = ({ className, items, paramName, title: mainTitle }) => {
     const { t } = useTranslation();
-
+    const allValues: string[] = useMemo(() => items.map(({ name }) => name), [items]);
     const defaultValue: string[] = useMemo(() => items.map(({ name }) => name), [items]);
     const { currentParam, handleChangeParam, loadChanges } = useFilters(paramName);
     useEffect(() => {
@@ -55,9 +55,10 @@ const CheckboxesSection: FC<IProps> = ({ className, items, paramName, title: mai
         if (isAllSelected) {
             handleChangeParam([]);
         } else {
-            handleChangeParam(defaultValue);
+            handleChangeParam(allValues);
         }
-    }, [isAllSelected, defaultValue, handleChangeParam]);
+    }, [isAllSelected, allValues, handleChangeParam]);
+
     return (
         <div className={className}>
             <div className={st.header}>

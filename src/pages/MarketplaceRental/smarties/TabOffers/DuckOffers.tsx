@@ -36,7 +36,6 @@ const DuckOffers = (): JSX.Element => {
 
     const { isLoading: isOffersLoading, data: { ducks: offersOnPage, pagination } = {} } = useMarketplaceRentalOffers();
     const { isAuth } = useAuth();
-
     const { currentPage, pagesNumber, handlePrevPageClick, handleNextPageClick, handleOnPageClick } = usePaginationData(
         pagination?.totalSize ?? 0,
     );
@@ -93,7 +92,7 @@ const DuckOffers = (): JSX.Element => {
             <CardsContainer className={st.cardsContainer}>
                 {offersOnPage.map((item) => {
                     const { assetId, strategy: itemStrategy, status } = item;
-
+                    console.log(item);
                     return (
                         <Duck
                             isAuth

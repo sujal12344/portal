@@ -74,7 +74,6 @@ const Duck: FC<IProps> = (props) => {
             world,
             inRental,
             status,
-            hunt,
             huntPower,
         },
         secondSection,
@@ -97,7 +96,9 @@ const Duck: FC<IProps> = (props) => {
 
     const href = to || getUrl(ROUTES.DUCK, { nftId: assetId, tab: EDuckTabs.MAIN });
     const { name: title, image } = duckDetails || {};
-    const achievementsData = useDuckDetails(assetId).data?.achievements;
+    const duckDetailsData = useDuckDetails(assetId);
+    const achievementsData = duckDetailsData.data?.achievements;
+    const huntData = duckDetailsData.data?.hunt;
     // TODO: ducks data in portfolio is missing hunt stats, we should find a smart and easy way to query it besides one by one. Therefor it will default to -1234
     const tagsParams = {
         assetId,
@@ -110,8 +111,8 @@ const Duck: FC<IProps> = (props) => {
         rarity,
         rarityColor: getRarityColor(rarity),
         withoutGeneration,
-        huntCapacityTotal: hunt ? hunt.totalCapacity : -1234,
-        huntCapacityLeft: hunt ? Math.max(hunt.totalCapacity - hunt.laidEggs, 0) : -1234,
+        huntCapacityTotal: huntData ? huntData.totalCapacity : -1,
+        huntCapacityLeft: huntData ? Math.max(huntData.totalCapacity - huntData.laidEggs, 0) : -1,
         huntPower: huntPower || -1234,
     };
     const claim = useMemo(() => parseFloat(toFixed4((toClaim ?? 0) / 100)), [toClaim]);
