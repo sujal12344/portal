@@ -12,7 +12,7 @@ const useUnban = (): UseMutationResult<void, unknown, { userAddress: string; gam
             const { signature, timestamp } = await requireSignature();
             const auth = { signature, timestamp, publicKey };
 
-            return adminService.unban(userAddress, gameId, { authSignature: auth });
+            return adminService.ban(userAddress, gameId, { authSignature: auth });
         },
         {
             onError: (e: any) => {
