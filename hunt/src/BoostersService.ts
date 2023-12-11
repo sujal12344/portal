@@ -5,7 +5,7 @@ import boosterRepository from './repository/boosters';
 import goldenEggsRepository from './repository/golden-eggs';
 import { BoosterTypeEnum } from './types/boosters';
 
-export const GingerbreadDucksRadius = 2000;
+export const GingerbreadDucksRadius = 1000;
 
 export class BoostersService {
     async getUserBoosters(address: string) {

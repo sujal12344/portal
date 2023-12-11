@@ -208,6 +208,54 @@ export class HuntService {
         }
     }
 
+    async generateEggsForDuckWithoutChecks(duck: IDuck, blockchainEntropyHeader: BlockHeader) {
+        try {
+            const totalCapacity = await gameParamsServices.getDuckTotalCapacity(duck);
+            const duckLaidEggs = await goldenEggRepository.getDuckLaidEggsCount(duck);
+            if (totalCapacity - duckLaidEggs <= 0) {
+                return;
+            }
+
+            const randomCoefficient = randomFromSeed({
+                seed: getRandomInteger(duck.owner + duck.assetId, blockchainEntropyHeader, 4),
+                min: 0.5,
+                max: 1,
+            });
+            const validityLengthMs = Math.round(25 * Math.pow(duck.huntPower, 0.75 * randomCoefficient) * 60 * 1000);
+
+            if (!duck.nextLocation || !duck.currentLocation) {
+                return;
+            }
+
+            const coordinates: [number, number] = [...duck.nextLocation.coordinates];
+            const location = {
+                type: LocationTypesEnum.Point,
+                coordinates,
+            };
+            const virtualLocations = [location];
+            await goldenEggRepository.create({
+                eggId: `${duck.owner}-${duck.assetId}-${blockchainEntropyHeader.height}-${blockchainEntropyHeader.VRF}`,
+                createdByDuckId: duck.assetId,
+                createdByUserAddress: duck.owner,
+                createdAt: new Date(),
+                validTill: new Date(Date.now() + validityLengthMs),
+                opened: false,
+                location,
+                virtualLocations,
+                virtualLocationsMultiPoint: {
+                    type: LocationTypesEnum.MultiPoint,
+                    coordinates: [coordinates],
+                },
+            });
+        } catch (e) {
+            sentryLoggerService.captureException(e, {
+                extra: {
+                    message: `Cannot generate GoldenEggs for duck ${duck.assetId}`,
+                },
+            });
+        }
+    }
+
     async generateEggs() {
         try {
             const blockchainEntropyHeader = await blockchainService.getEntropyBlockHeader();
@@ -233,7 +281,7 @@ export class HuntService {
 
             for (const duck of ducks) {
                 console.log('lay egg for duck', duck);
-                await this.generateEggsForDuck(duck, blockchainEntropyHeader);
+                await this.generateEggsForDuckWithoutChecks(duck, blockchainEntropyHeader);
             }
         } catch (e) {
             log('[ERROR][GENERATE EGGS]', e);
