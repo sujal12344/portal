@@ -550,7 +550,7 @@ export class RewardsService {
         }
 
         const canAddressPlay = await cheatsDetectionService.canAddressPlay(goldenEggDetails.createdByUserAddress);
-        const stealChance = !canAddressPlay ? 1 : userService.getStealChance(receiverAddress);
+        const stealChance = !canAddressPlay ? 1 : await userService.getStealChance(receiverAddress);
         const isStolen = randomFromSeed({ seed: getRandomInteger(seed, blockHeader, 3) }) <= stealChance;
 
         const result = {
