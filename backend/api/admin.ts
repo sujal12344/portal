@@ -103,7 +103,7 @@ adminRouter.post('/admin/wars/ban', adminHuntAuthGuard, express.json(), async (r
 
 adminRouter.get('/admin/wars/laps/:address', adminHuntAuthGuard, async (req, res) => {
     const { address } = req.params;
-
+    console.log('QUERY LAPS', address);
     try {
         const aggregate = await warsService.getLastXGames(address, 50);
         const data = {
@@ -112,7 +112,7 @@ adminRouter.get('/admin/wars/laps/:address', adminHuntAuthGuard, async (req, res
             body: req.body,
             status: 200,
         };
-
+        console.log('QUERY DATA', data);
         res.status(200).json(data);
     } catch (e) {
         res.status(500).json({ status: 500, error: e });
