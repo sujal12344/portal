@@ -16,14 +16,14 @@ import st from './AdminWarsMatchesPage.module.css';
 import ROUTES from '../../constants/routes';
 
 const getJsonIndented = (obj) => JSON.stringify(obj, null, 4).replace(/["{[,\}\]]/g, '');
-const cleanObjectFromRounds = (obj) =>
-    obj.map(({ rounds, ...rest }) => {
-        return rest;
-    });
+// const cleanObjectFromRounds = (obj) =>
+//     obj.map(({ rounds, ...rest }) => {
+//         return rest;
+//     });
 
 const JSONDisplayer = ({ children }) => (
     <div>
-        <pre>{getJsonIndented(cleanObjectFromRounds(children))}</pre>
+        <pre>{getJsonIndented(children)}</pre>
     </div>
 );
 

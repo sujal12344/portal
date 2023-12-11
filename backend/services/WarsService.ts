@@ -56,7 +56,7 @@ class BackendWarsService extends CommonWarsService {
                 $project: {
                     currentRound: '$match.currentRound',
                     finishedAt: '$match.finishedAt',
-                    rounds: '$match.rounds',
+                    //rounds: '$match.rounds',
 
                     players: {
                         $objectToArray: '$match.players',
