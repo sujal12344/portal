@@ -42,7 +42,7 @@ const PET_BONUS_MAP = {
         additionalLimit: 0,
         additionalCapacity: 0,
         additionalRange: 0,
-        additionalSteal: 3,
+        additionalSteal: 0.3,
         easterEggCatchBonus: 0,
     },
     //TODO: MAKE THIS 60 BONUS ONLY DURING WINTERIMTE!!!!
@@ -113,7 +113,7 @@ class WearableContractDataStorage {
             additionalRange: accumBonus.additionalRange
                 ? Math.max(accumBonus.additionalRange, isWinterTime ? 80 : 20)
                 : 0,
-            additionalSteal: accumBonus.additionalSteal ? Math.max(accumBonus.additionalSteal, 3) : 0,
+            additionalSteal: accumBonus.additionalSteal ? Math.max(accumBonus.additionalSteal, 0.3) : 0,
             easterEggCatchBonus: accumBonus.easterEggCatchBonus
                 ? Math.max(accumBonus.easterEggCatchBonus, 5)
                 : accumBonus.easterEggCatchBonus,
