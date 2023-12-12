@@ -75,7 +75,7 @@ class BackendWarsService extends CommonWarsService {
             },
             {
                 $sort: {
-                    startedAt: 1,
+                    finishedAt: -1,
                 },
             },
             {
