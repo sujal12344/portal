@@ -591,7 +591,7 @@ export class RewardsService {
 
         // Validate egg location if it doesn't roped
         if (!ropeUsed) {
-            // await this.validateEggOpening(openEggRequest, goldenEggDetails);
+            await this.validateEggOpening(openEggRequest, goldenEggDetails);
         }
 
         //TODO: Don't let open to too fast guys
