@@ -3211,8 +3211,8 @@
             },
             "ART-GNGR_BREAD": {
                 "title": "Gingerbread",
-                "tooltip": "Gingerbread, makes all your ducks fly in a 2km range around you",
-                "bonus": "Makes all your ducks fly in a 2km range around you"
+                "tooltip": "Gingerbread, makes all your ducks fly in a 1km range around you",
+                "bonus": "Makes all your ducks fly in a 1km range around you"
             },
             "ART-TINSEL": {
                 "title": "Tinsel",
