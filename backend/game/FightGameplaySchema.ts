@@ -158,15 +158,30 @@ export class GameplayPlayerSchema extends Schema implements GameplayPlayer {
         this.max_hp = this.hp;
         this.bonusHeal = 0;
 
-        if (duck.items.find((item) => item === 'FIRE_SHIELD')) {
-            this.bonusShield += 5;
-        }
-        if (duck.items.find((item) => item === 'BORZOI')) {
-            this.healPerRound += 3;
-        }
-        if (duck.items.find((item) => item === 'PEACOCK')) {
-            this.bonusHeal += 3;
-        }
+        const pontuationFunctions = {
+            PLR_BEAR: () => {
+                this.bonusDamage += 1.5;
+            },
+            FIRE_SHIELD: () => {
+                this.bonusShield += 5;
+            },
+            BORZOI: () => {
+                this.healPerRound += 3;
+            },
+            PEACOCK: () => {
+                this.bonusHeal += 3;
+            },
+            DEER: () => {
+                this.hp += 10;
+            },
+        };
+
+        duck.items.forEach((item) => {
+            if (item in pontuationFunctions) {
+                pontuationFunctions[item]();
+            }
+        });
+
         if (duck.achievements.a.length > 0) {
             this.bonusHeal += Math.round(((100 - duck.rarity) / 100) * 3 + 1) * Math.min(duck.achievements.a.length, 1);
         }

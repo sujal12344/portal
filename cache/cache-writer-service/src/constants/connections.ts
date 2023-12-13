@@ -88,6 +88,8 @@ export const CONNECTION_BY_TYPE = {
 
     'ART-CAT': 'PET',
     'ART-BORZOI': 'PET',
+    'ART-PLR_BEAR': 'PET',
+    'ART-DEER': 'PET',
     'ART-HAMSTER': 'PET',
     'ART-PUG': 'PET',
     'ART-SNAKE': 'PET',

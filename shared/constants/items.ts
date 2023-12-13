@@ -87,6 +87,7 @@ export const WEARABLE_ITEM_GROUP: Record<`ART-${string}`, DuckConnectionType> = 
 
     'ART-CAT': 'PET',
     'ART-BORZOI': 'PET',
+    'ART-DEER': 'PET',
     'ART-HAMSTER': 'PET',
     'ART-PUG': 'PET',
     'ART-SNAKE': 'PET',
@@ -94,7 +95,7 @@ export const WEARABLE_ITEM_GROUP: Record<`ART-${string}`, DuckConnectionType> = 
     'ART-TURTLE': 'PET',
     'ART-SNOWMAN': 'PET',
     'ART-CUPID': 'PET',
-
+    'ART-PLR_BEAR': 'PET',
     'ART-PEACOCKTAIL': 'TAIL',
     'ART-FIRE_TAIL': 'TAIL',
 };

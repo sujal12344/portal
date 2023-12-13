@@ -2043,6 +2043,8 @@
             "art_wassermanvst": { "title": "Wasserman Vest", "description": "" },
             "art_snowman": { "title": "Snowman", "description": "" },
             "art_borzoi": { "title": "Borzoi", "description": "Let me do it for you" },
+            "art_plr_bear": { "title": "Polar Bear", "description": "+1.5 Attack in duck wars" },
+            "art_deer":{"title": "Deer", "description": ""},
             "art_jersey_braz": {
                 "title": "Brazil Jersey",
                 "description": "Specially made for World Cup 2022 Brazil Jersey. Gives your duck +20% to speed in Metarace"

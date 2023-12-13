@@ -29,7 +29,6 @@ const CosmeticItems = (): JSX.Element | null => {
     } = useDuckDetails(nftId);
     const { data: duckConnections = DEFAULT_CONNECTIONS } = useDuckConnections(nftId);
     const { data: usersCosmetics = DEFAULT_USER_COSMETICS } = useCosmeticItemsByGroup(userAddress);
-
     const connections = useMemo(
         () =>
             getWearableItemGroups().map((groupName) => {
