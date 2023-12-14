@@ -19,6 +19,7 @@ export interface IPlayerType {
     autoSelectFarm: string;
     state: { [key: string]: IPlayerStatsType };
     isBanned: boolean;
+    lastIp: string;
 }
 export const bannedUsersWarsQueryKey = (): unknown[] => ['banned-users-wars'];
 

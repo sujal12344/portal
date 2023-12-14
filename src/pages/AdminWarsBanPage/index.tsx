@@ -45,6 +45,7 @@ const AdminWarsBanPage = (): JSX.Element => {
                         <tr>
                             <th className={cn(st.td, st.th)}>Address:</th>
                             <th className={cn(st.td, st.th)}>Banned:</th>
+                            <th className={cn(st.td, st.th)}>Ip:</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -76,6 +77,9 @@ const AdminWarsBanPage = (): JSX.Element => {
                                         >
                                             Unban
                                         </Button>
+                                    </td>
+                                    <td className={st.td}>
+                                        <p>{item.lastIp} </p>
                                     </td>
                                 </tr>
                             ))}

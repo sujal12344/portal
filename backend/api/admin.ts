@@ -117,6 +117,22 @@ adminRouter.get('/admin/wars/laps/:address', adminHuntAuthGuard, async (req, res
     }
 });
 
+adminRouter.get('/admin/wars/ip/:lastIp', adminHuntAuthGuard, async (req, res) => {
+    const { lastIp } = req.params;
+    try {
+        const aggregate = await warsService.getPlayersByIp(lastIp);
+        const data = {
+            result: aggregate,
+            lastIp,
+            body: req.body,
+            status: 200,
+        };
+        res.status(200).json(data);
+    } catch (e) {
+        res.status(500).json({ status: 500, error: e });
+    }
+});
+
 adminRouter.get('/admin/wars/rounds/:winner', adminHuntAuthGuard, async (req, res) => {
     const { winner } = req.params;
     console.log('ROUNDS INFO', winner);

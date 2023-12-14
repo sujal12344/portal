@@ -15,6 +15,10 @@ class BackendWarsService extends CommonWarsService {
         return PlayerModel.find({ isBanned: true }).exec();
     }
 
+    async getPlayersByIp(ip: string): Promise<IPlayerType[]> {
+        return PlayerModel.find({ lastIp: ip }).exec();
+    }
+
     async unbanUser(userAddress: string, gameId: string): Promise<any> {
         return PlayerModel.updateOne(
             {
