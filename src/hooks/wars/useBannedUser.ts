@@ -20,6 +20,7 @@ export interface IPlayerType {
     state: { [key: string]: IPlayerStatsType };
     isBanned: boolean;
     lastIp: string;
+    linkedAccounts: any;
 }
 export const bannedUsersWarsQueryKey = (): unknown[] => ['banned-users-wars'];
 
@@ -33,7 +34,13 @@ const useBannedUsersWars = (): UseQueryResult<IPlayerType[]> => {
             const auth = { signature, timestamp, publicKey };
 
             const result = await adminService.getBannedPlayers({ authSignature: auth });
-            console.log('RESULTTTT ', result);
+            for (const player of result.data.bannedPlayers) {
+                if (player.lastIp) {
+                    const linked = await adminService.getByIp(player.lastIp, { authSignature: auth });
+                    player.linkedAccounts = linked.data;
+                }
+            }
+
             return result.data.bannedPlayers;
         },
         {

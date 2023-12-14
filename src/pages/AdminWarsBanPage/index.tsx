@@ -46,6 +46,7 @@ const AdminWarsBanPage = (): JSX.Element => {
                             <th className={cn(st.td, st.th)}>Address:</th>
                             <th className={cn(st.td, st.th)}>Banned:</th>
                             <th className={cn(st.td, st.th)}>Ip:</th>
+                            <th className={cn(st.td, st.th)}>Related:</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -80,6 +81,12 @@ const AdminWarsBanPage = (): JSX.Element => {
                                     </td>
                                     <td className={st.td}>
                                         <p>{item.lastIp} </p>
+                                    </td>
+                                    <td className={st.td}>
+                                        {item.linkedAccounts.result &&
+                                            item.linkedAccounts.result.map((item) => (
+                                                <p key={item.address}>{item.address} </p>
+                                            ))}
                                     </td>
                                 </tr>
                             ))}
