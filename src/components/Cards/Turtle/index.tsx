@@ -59,7 +59,7 @@ const Turtle: FC<IProps> = (props) => {
         imageClassName,
         overlay,
         params,
-        params: { assetId, canBreed, name, onFarming, onSale, farmingPower, toClaim },
+        params: { assetId, canBreed, name, onFarming, onSale, toClaim },
         secondSection,
         secondSectionClassName,
         to,
@@ -80,6 +80,7 @@ const Turtle: FC<IProps> = (props) => {
     const href = to || getUrl(ROUTES.TURTLE, { nftId: assetId, tab: ETurtleTabs.MAIN });
     const { name: title, image } = turtleDetails || {};
     const achievementsData = useTurtleDetails(assetId).data?.achievements;
+    const farmData = useTurtleDetails(assetId).data?.farmingPower;
     const tagsParams = {
         assetId,
         bgColor,
@@ -87,8 +88,8 @@ const Turtle: FC<IProps> = (props) => {
         generationName,
         generationNumber,
         name,
-        farmingPower,
-        farmingColor: getFPColor(farmingPower),
+        farmingPower: farmData !== undefined ? farmData : 0,
+        farmingColor: getFPColor(farmData),
         withoutGeneration,
         canBreed,
     };
@@ -97,7 +98,7 @@ const Turtle: FC<IProps> = (props) => {
         await onClick?.(params);
         setCacheTs(Date.now());
     });
-
+    // console.log(farmingPower);
     const Component = withoutAuth ? CardTemplate : Card;
     const bg = isBirthdayEvent()
         ? `center / cover url("/turtles/birthday-bg/${color}.svg")`

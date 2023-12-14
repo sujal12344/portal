@@ -10,6 +10,7 @@ export enum GameplayActionType {
     Reflect = 'Reflect',
     Deflect = 'Deflect',
     Bonus_Shield = 'Bonus_Shield',
+    Reduce_Effect = 'Reduce_Effect',
 }
 
 export enum GameplayActionTarget {

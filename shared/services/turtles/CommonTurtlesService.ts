@@ -135,19 +135,28 @@ abstract class CommonTurtlesService {
         return duckWithRarity;
     };
 
+    //getTurtleGeneration = (name: string): string => name.split('-')[2][0];
+    /*
     getTurtleFarmPower = (name: string) => {
         const gene = name.startsWith('TRTL-') ? name.split('-')[1] : name;
-        const geneArray: string[] = [];
-
-        for (let i = 0; i < gene.length; i++) {
-            if (!geneArray.includes(gene[i])) {
-                geneArray.push(gene[i]);
-            }
+        const generation = this.getTurtleGeneration(name);
+        if(generation==='J'){
+            return 2700;
         }
-        const farmPower = Math.pow(1.5, geneArray.length) * 100;
-        return Math.floor(farmPower);
-    };
+        else
+        {
+            const geneArray: string[] = [];
 
+            for (let i = 0; i < gene.length; i++) {
+                if (!geneArray.includes(gene[i])) {
+                    geneArray.push(gene[i]);
+                }
+            }
+            const farmPower = Math.pow(1.5, geneArray.length) * 100;
+            return Math.floor(farmPower);
+        }      
+    };
+    */
     getOneBreedingTurtle = async (
         callerAddress: addressId,
         hatchTxId: txId,
@@ -194,6 +203,7 @@ abstract class CommonTurtlesService {
         };
         const fullColor = TURTLE_COLORS[color];
         const fullColorName = TurtleColorNames[color];
+        //const farmPower = this.helperService.getTurtleFarmPower(name);
 
         return {
             genoType,
@@ -255,7 +265,9 @@ abstract class CommonTurtlesService {
 
         return [];
     };
-
+    getTurtleFp = (name) => {
+        return this.helperService.getTurtleFarmPower(name);
+    };
     getTurtleGeneration = (name: string) => {
         const [, , [generation]] = split(name, '-');
 
@@ -338,7 +350,7 @@ abstract class CommonTurtlesService {
                     onSale: nft.onSale ? nft.onSale : false,
                     isArtefact: false,
                     minSponsoredAssetFee: 0,
-                    farmingPower: this.getTurtleFarmPower(nft.name),
+                    farmingPower: this.helperService.getTurtleFarmPower(nft.name),
                 };
             });
         }
@@ -357,7 +369,7 @@ abstract class CommonTurtlesService {
                     a: [],
                     n: null,
                 },
-                farmingPower: this.getTurtleFarmPower(nft.name),
+                farmingPower: this.helperService.getTurtleFarmPower(nft.name),
             };
         });
     };
@@ -381,7 +393,8 @@ abstract class CommonTurtlesService {
 
         // _result.isOnOpensea = !!sDucks;
         _result.onSale = duckOnAuctionBalance > 0;
-        _result.farmingPower = this.getTurtleFarmPower(_result.name);
+        _result.farmingPower = this.helperService.getTurtleFarmPower(_result.name);
+        console.log(_result.farmingPower);
         if (farmingOwner) {
             const { owner, toClaim, perchColor, farmingParams } = await this.turtleFarmingService.fetchFarmingDetails(
                 nftId,

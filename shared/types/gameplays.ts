@@ -60,6 +60,7 @@ export interface GameplayPlayer {
     bonusShield: number;
     farm: string; // Farm contract
     healPerRound: number;
+    reduceEffect: { value: number; limitRounds: number };
     bonusDamage: number;
     bonusHeal: number;
     damagePrevention: number;

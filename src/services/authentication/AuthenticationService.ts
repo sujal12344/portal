@@ -2770,7 +2770,7 @@ class AuthenticationService {
         } else if (this.isTurtle(assetData.name)) {
             const marketData = (
                 await axios.get(
-                    `${SCAN_URL}/market/turtle/signature?rarities=${turtlesService.getTurtleFarmPower(
+                    `${SCAN_URL}/market/turtle/signature?rarities=${turtlesService.getTurtleFp(
                         assetData.name,
                     )}&canbreed=${assetData.canBreed}`,
                 )

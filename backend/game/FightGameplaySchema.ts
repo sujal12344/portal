@@ -15,6 +15,7 @@ import type {
     GameplayRoundResult,
     GameplayTurnState,
 } from '$shared/types';
+
 import { BASE_HP, CARDS_PER_ROUND } from '$shared/constants';
 import { GameplayActionTarget, GameplayActionType } from '$shared/enums';
 
@@ -131,6 +132,9 @@ export class GameplayPlayerSchema extends Schema implements GameplayPlayer {
     @type('uint8')
     healPerRound: number;
 
+    @type({ map: 'number' })
+    reduceEffect: { value: number; limitRounds: number };
+
     @type('number')
     bonusDamage: number;
 
@@ -151,9 +155,9 @@ export class GameplayPlayerSchema extends Schema implements GameplayPlayer {
         this.cardTurnsFrozen = 0;
         this.healPerRound = 0;
         this.bonusDamage = 0;
+        this.reduceEffect = { value: 1, limitRounds: 0 };
         this.damagePrevention = 0;
         this.farm = farm;
-
         this.hp += calculateBonusHp(duck);
         this.max_hp = this.hp;
         this.bonusHeal = 0;
@@ -172,7 +176,7 @@ export class GameplayPlayerSchema extends Schema implements GameplayPlayer {
                 this.bonusHeal += 3;
             },
             DEER: () => {
-                this.hp += 10;
+                this.reduceEffect = { value: 0.5, limitRounds: 3 };
             },
         };
 

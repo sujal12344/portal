@@ -92,7 +92,6 @@ const DuckOffers = (): JSX.Element => {
             <CardsContainer className={st.cardsContainer}>
                 {offersOnPage.map((item) => {
                     const { assetId, strategy: itemStrategy, status } = item;
-                    console.log(item);
                     return (
                         <Duck
                             isAuth

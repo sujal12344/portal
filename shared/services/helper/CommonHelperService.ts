@@ -177,13 +177,22 @@ abstract class CommonHelperService {
         }, {});
     };
 
-    getTurtleFarmPower = async (genotype: string): Promise<any> => {
-        const { data } = await this.http.post<string>(
-            `${this.NODE_URL}/utils/script/evaluate/${TURTLES_FARMING_DAPP_ADDRESS}`,
-            { expr: `calculateFarmPowerAssetName("${genotype}")` },
-            headersJson,
-        );
-        return data['result']['value']['_2']['value'];
+    getTurtleFarmPower = (name: string) => {
+        const gene = name.startsWith('TRTL-') ? name.split('-')[1] : name;
+        const generation = name.split('-')[2][0];
+        if (generation === 'J') {
+            return 2700;
+        } else {
+            const geneArray: string[] = [];
+
+            for (let i = 0; i < gene.length; i++) {
+                if (!geneArray.includes(gene[i])) {
+                    geneArray.push(gene[i]);
+                }
+            }
+            const farmPower = Math.pow(1.5, geneArray.length) * 100;
+            return Math.floor(farmPower);
+        }
     };
 
     numberFormatter = (num: number, digits = 0) => {

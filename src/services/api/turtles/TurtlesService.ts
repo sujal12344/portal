@@ -16,6 +16,7 @@ import scanService from '../scan';
 
 class FrontendTurtleService extends CommonTurtlesService {
     scanService = scanService;
+
     helperService = helperService;
 
     assetsService = assetsService;

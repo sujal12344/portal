@@ -26,6 +26,9 @@ export const calculateBonusHp = (duck: any): number => {
     if (duck?.items.find((item) => item === 'FIRE_TAIL')) {
         hp += 2;
     }
+    if (duck?.items.find((item) => item === 'DEER')) {
+        hp += 10;
+    }
     return hp;
 };
 

@@ -94,6 +94,7 @@ const SandProvider: FC<PerchProviderProps> = (props) => {
         },
         [turtleDetails, color],
     );
+
     const changeNftId = useCallback(
         (name: string) => {
             setNftId(name);
@@ -102,18 +103,13 @@ const SandProvider: FC<PerchProviderProps> = (props) => {
                 changeSandColor(color);
             }
             if (turtleDetails?.name !== undefined) {
-                const powerPromise = helperService.getTurtleFarmPower(turtleDetails?.name);
-                powerPromise
-                    .then((power) => {
-                        changeFarmPower(power);
-                    })
-                    .catch((error) => {
-                        console.error('Error Getting Farm Power', error);
-                    });
+                const farmPower = helperService.getTurtleFarmPower(turtleDetails?.name);
+                changeFarmPower(farmPower);
             }
         },
         [changeFarmPower, changeSandColor, changeSandColorLetter, color, turtleDetails?.name],
     );
+
     useEffect(() => {
         if (perches && Object.keys(perches).length > 0) {
             const checkHighPerch = Object.keys(perches).reduce((acc, key) => {

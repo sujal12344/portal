@@ -108,6 +108,7 @@ export const Ducks = {
     WWWWAVES: { name: 'Poseidon', unique: true },
     WWWADMIN: { name: 'Admin', unique: true },
     WWWWFARM: { name: 'Farm', unique: true },
+    WWWWXMAS: { name: 'XMAS DUCK 2023' },
     A: ['e', 'l', 'o', 'n', 'n', 'o', 'l', 'e'],
     B: ['s', 'a', 't', 'o', 's', 'h', 'i', 't'],
     C: ['d', 'o', 'g', 'e', 'e', 'g', 'o', 'd'],
@@ -141,6 +142,7 @@ export const TURTLE_COLORS = {
     G: 'a2d07c',
     D: 'cc7373',
     S: 'e4cd82',
+    U: 'E6D4EF',
 };
 
 export const CURRENT_GENESIS = ['LLLLLLLL', 'MMMMMMMM', 'NNNNNNNN', 'OOOOOOOO'];

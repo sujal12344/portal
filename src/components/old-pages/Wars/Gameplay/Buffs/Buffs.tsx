@@ -21,6 +21,7 @@ const Buffs: FC<BuffsProps> = ({ player, title }) => {
                 {player?.bonusDamage > 0 && <li>BonusDamage: {player?.bonusDamage}</li>}
                 {player?.damagePrevention > 0 && <li>DamagePrevention: {player?.damagePrevention}</li>}
                 {player?.bonusHeal > 0 && <li>BonusHeal: {player?.bonusHeal}</li>}
+                {player?.reduceEffect.limitRounds > 0 && <li>ReduceEffect: {player?.reduceEffect.limitRounds}</li>}
             </ul>
         </div>
     );

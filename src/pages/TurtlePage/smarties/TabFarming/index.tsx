@@ -15,10 +15,10 @@ import ContentBlock from '../../../DuckPage/components/ContentBlock';
 import LockedIfBusy from '../../../DuckPage/components/LockedIfBusy';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import { TRANSACTION_FEE } from '../../config';
-import SandBlock from '../SandBlock';
 import useFarmingHandlers from './hooks';
 import GUIDE_TEXT from './config';
 import st from './TabFarming.module.scss';
+import ListSands from '../SandBlock/ListSands/listSands';
 
 const TabFarming: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
@@ -56,7 +56,7 @@ const TabFarming: FC = () => {
 
             {isOwnedByCurrentAddress && (
                 <LockedIfBusy>
-                    <SandBlock />
+                    <ListSands />
 
                     {perchPrice != null && (
                         <Button

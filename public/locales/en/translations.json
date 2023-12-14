@@ -1024,6 +1024,7 @@
             "transaction_fee": "Transaction fee {{value}} EGG.",
             "beach": {
                 "with_beach_title": "You have an available beach.",
+                "with_perch_select":"Select beach color: ",
                 "without_beach_title": "You have no beach.",
                 "without_beach_text": "Cost of the beach is 2 EGG. The beach cannot be sold, but can be used on another turtle."
             },
@@ -2043,8 +2044,8 @@
             "art_wassermanvst": { "title": "Wasserman Vest", "description": "" },
             "art_snowman": { "title": "Snowman", "description": "" },
             "art_borzoi": { "title": "Borzoi", "description": "Let me do it for you" },
-            "art_plr_bear": { "title": "Polar Bear", "description": "+1.5 Attack in duck wars" },
-            "art_deer":{"title": "Deer", "description": ""},
+            "art_plr_bear": { "title": "Polar Bear", "description": "Grant +1.5 Attack in duck wars" },
+            "art_deer":{"title": "Deer", "description": "Grant a +10 health boost in Duck Wars, while effect cards exhibit only half of their usual impact in first 3 rounds."},
             "art_jersey_braz": {
                 "title": "Brazil Jersey",
                 "description": "Specially made for World Cup 2022 Brazil Jersey. Gives your duck +20% to speed in Metarace"

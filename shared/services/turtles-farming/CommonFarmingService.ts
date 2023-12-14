@@ -245,7 +245,7 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
         const possiblesTurtlesFarmPower: { name: string; genotype: string; farmPower: number; probability: number }[] =
             [];
         for (const turtle of data) {
-            const farmPower = await this.helperService.getTurtleFarmPower(turtle.name);
+            const farmPower = this.helperService.getTurtleFarmPower(turtle.name);
             possiblesTurtlesFarmPower.push({
                 name: turtle.name,
                 genotype: turtle.genotype,

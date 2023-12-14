@@ -442,6 +442,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         }
         return copyPlayer;
     }
+
     performBonusHeal(player: Player): Player {
         const copyPlayer = player;
         if (copyPlayer.model.healPerRound > 0) {
@@ -450,11 +451,17 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         }
         return copyPlayer;
     }
+
+    perfomReduceEffect(effect: number, reduceEffect: { value: number; limitRounds: number }): number {
+        return reduceEffect.limitRounds > 0 ? reduceEffect.value * effect : effect;
+    }
+
     performFreeze(attacker: Player, defender: Player, round: GameplayRoundSchema): Player {
         const copyDefender = defender;
         const selectedMove = this.selectMoveByKey(attacker, round);
         const freezeAction = selectedMove.actions.get(GameplayActionType.Freeze);
-        copyDefender.model.turnsFrozen += freezeAction?.factor || 0;
+        copyDefender.model.turnsFrozen +=
+            this.perfomReduceEffect(freezeAction?.factor, copyDefender.model.reduceEffect) || 0;
         return copyDefender;
     }
 
@@ -462,7 +469,6 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         const copyDefender = defender;
         const selectedMove = this.selectMoveByKey(attacker, round);
         const freezeAction = selectedMove.actions.get(GameplayActionType.Freeze_Card);
-
         if (freezeAction) {
             copyDefender.model.cardTurnsFrozen += freezeAction?.factor || 0;
         }
@@ -547,6 +553,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         copyAttacker.model.hp = Math.max(0, attacker.model.hp);
         return copyAttacker;
     }
+
     performAttacks(attacker: Player, defender: Player, round: GameplayRoundSchema): any[] {
         const copyAttacker = attacker;
         const copyDefender = defender;
@@ -618,7 +625,13 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         if (copyPlayer2.model.cardTurnsFrozen) {
             copyPlayer2.model.cardTurnsFrozen -= 1;
         }
+        if (copyPlayer1.model.reduceEffect.limitRounds) {
+            copyPlayer1.model.reduceEffect.limitRounds -= 1;
+        }
 
+        if (copyPlayer2.model.reduceEffect.limitRounds) {
+            copyPlayer2.model.reduceEffect.limitRounds -= 1;
+        }
         return [copyPlayer1, copyPlayer2];
     }
 

@@ -116,8 +116,7 @@ abstract class CommonProductionService {
         const mappedPromises = nfts.map(async (nft) => {
             const genotypeTemplate = this.helperService.getGenotypePattern(nft.name);
             const ducksWithSameGenes = byGenotypeAndGeneration[genotypeTemplate];
-            //console.log(nft.name);
-            const rarity = await this.helperService.getTurtleFarmPower(nft.name);
+            const rarity = this.getTurtleFarmPower(nft.name);
             const eggProduction = '0';
 
             return {
@@ -132,7 +131,24 @@ abstract class CommonProductionService {
         const mappedNfts = await Promise.all(mappedPromises);
         return mappedNfts;
     };
+    getTurtleFarmPower = (name: string) => {
+        const gene = name.startsWith('TRTL-') ? name.split('-')[1] : name;
+        const generation = name.startsWith('TRTL-') ? name.split('-')[0] : name;
+        console.log(generation);
+        if (generation === 'J') {
+            return 2700;
+        } else {
+            const geneArray: string[] = [];
 
+            for (let i = 0; i < gene.length; i++) {
+                if (!geneArray.includes(gene[i])) {
+                    geneArray.push(gene[i]);
+                }
+            }
+            const farmPower = Math.pow(1.5, geneArray.length) * 100;
+            return Math.floor(farmPower);
+        }
+    };
     addRarity = async <T extends { issuer: addressId; name: string }>(
         nfts: T[],
         { newDucks }: { newDucks: boolean } = { newDucks: false },
