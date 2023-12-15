@@ -77,7 +77,7 @@ const RebirthOutcomes = (): JSX.Element => {
                 <RebirthOutcome
                     title={t('turtlepage.rebirth_tab.chances.xmas_turtle_23')}
                     img={ducksService.getDuckImage('TRTL-WWWWXMAS-JU')}
-                    chance="30%"
+                    chance="3%"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
@@ -122,14 +122,14 @@ const RebirthOutcomes = (): JSX.Element => {
                 <RebirthOutcome
                     title={t('turtlepage.rebirth_tab.chances.beach_d')}
                     img={beachDImg}
-                    chance="7% each (Total: 14%)"
+                    chance="5% each (Total: 12%)"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
                     title={t('turtlepage.rebirth_tab.chances.beach_g')}
                     img={beachGImg}
-                    chance="7% each (Total: 14%)"
+                    chance="7% each (Total: 12%)"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>

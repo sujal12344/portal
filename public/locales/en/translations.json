@@ -2052,6 +2052,8 @@
             "art_wassermanvst": { "title": "Wasserman Vest", "description": "" },
             "art_snowman": { "title": "Snowman", "description": "" },
             "art_borzoi": { "title": "Borzoi", "description": "Let me do it for you" },
+            "art_snw_glbes": { "title": "Snow Globe", "description": "" },
+            "art_pinguin": { "title": "Pinguin", "description": "Increases hunt range" },
             "art_plr_bear": { "title": "Polar Bear", "description": "Grant +1.5 Attack in duck wars" },
             "art_deer":{"title": "Deer", "description": "Grant a +10 health boost in Duck Wars, while effect cards exhibit only half of their usual impact in first 3 rounds."},
             "art_gngr_bread":{ "title": "Gingerbread", "description": "" },

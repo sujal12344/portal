@@ -164,7 +164,7 @@ const RebirthOutcomes = (): JSX.Element => {
                 <RebirthOutcome
                     title={t('duckpage.rebirth_tab.chances.art_katana')}
                     img={katanaArtefactImg}
-                    chance="13%"
+                    chance="3%"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>

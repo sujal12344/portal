@@ -97,7 +97,7 @@ export const CONNECTION_BY_TYPE = {
     'ART-TURTLE': 'PET',
     'ART-SNOWMAN': 'PET',
     'ART-CUPID': 'PET',
-
+    'ART-PINGUIN': 'PET',
     'ART-PEACOCKTAIL': 'TAIL',
     'ART-FIRE_TAIL': 'TAIL',
 };
