@@ -970,7 +970,13 @@
                 "duckling_two": "40% Duckling",
                 "duckling_three": "80% Duckling",
                 "perch": "Perch",
-                "art_fire_armour": "Fire Suite Armour"
+                "art_fire_armour": "Fire Suite Armour",
+                "art_sledge": "Sledge",
+                "art_item_dupli": "Item Duplicator",
+                "art_gngr_bread": "Gingerbread",
+                "art_snowball": "Snowball",
+                "art_xmas_stble": "XMAS Stable",
+                "xmas_duck_23":"XMAS Duck 2023"
             }
         },
         "trade_tab": {
@@ -1085,7 +1091,9 @@
                 "beach_s": "Beach S",
                 "beach_r": "Beach R",
                 "beach_g": "Beach G",
-                "turtle_genesis": "Turtle Genesis"
+                "turtle_genesis": "Turtle Genesis",
+                "art_cracker": "Nutcracker",
+                "xmas_turtle_23": "XMAS Turtle 2023"
             }
         },
         "locked": {
@@ -2046,6 +2054,9 @@
             "art_borzoi": { "title": "Borzoi", "description": "Let me do it for you" },
             "art_plr_bear": { "title": "Polar Bear", "description": "Grant +1.5 Attack in duck wars" },
             "art_deer":{"title": "Deer", "description": "Grant a +10 health boost in Duck Wars, while effect cards exhibit only half of their usual impact in first 3 rounds."},
+            "art_gngr_bread":{ "title": "Gingerbread", "description": "" },
+            "art_cracker":{ "title": "Nutcracker", "description": "" },
+
             "art_jersey_braz": {
                 "title": "Brazil Jersey",
                 "description": "Specially made for World Cup 2022 Brazil Jersey. Gives your duck +20% to speed in Metarace"

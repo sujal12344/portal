@@ -117,7 +117,7 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, gift
         const prizeJackpotRebirth = (prize) => {
             try {
                 if (prize === 'phoenix') {
-                    const xmas = false;
+                    const xmas = true;
                     itemName = xmas ? 'Xmas Jackpot' : 'Phoenix';
                     itemImg = xmas
                         ? ducksService.getDuckImage('DUCK-WWWWXMAS-JU')
