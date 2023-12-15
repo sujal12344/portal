@@ -928,28 +928,4 @@ server.get('/api/v1/address/:address/boosters', async (context, res, resolve) =>
     }
 });
 
-server.post(
-    '/api/v1/activate-booster',
-    authGuardMiddleware,
-    jsonBodyParser<{ boosterType: string; location: TLocation }>(),
-    async (context, res, resolve) => {
-        const auth = getAuthParams(context);
-        const userAddress = getAddressFromKey({ publicKey: auth.publicKey });
-        const { boosterType, location } = context.body;
-
-        await boostersService.activateBooster({
-            userAddress,
-            boosterType,
-            location,
-        });
-
-        try {
-            resolve(jsonResponse('200 OK', { status: 'Success' }));
-        } catch (e) {
-            log('[ERROR][REMOVE SUBMITTED CHEATS]', userAddress, e);
-            resolve(errorResponse(e));
-        }
-    },
-);
-
 export default startServer;

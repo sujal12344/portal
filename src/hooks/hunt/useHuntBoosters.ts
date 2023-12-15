@@ -11,6 +11,7 @@ type TUserBoosters = { [key in HuntBooster['name']]: number };
 export const useHuntBoosters = (): {
     totalCount: number;
     boosters: TUserBoosters;
+    boostersArray: HuntBooster[];
 } => {
     const { userAddress } = useAuth();
 
@@ -31,6 +32,7 @@ export const useHuntBoosters = (): {
                 countByType[item.name] = (countByType[item.name] || 0) + 1;
                 return countByType;
             }, {} as TUserBoosters) ?? {},
+        boostersArray: data ?? [],
     };
 };
 

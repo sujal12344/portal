@@ -1,46 +1,48 @@
-import { useMutation, UseMutationResult } from 'react-query';
 import { useTranslation } from 'react-i18next';
 
+import transactionService from '$/services/api/transaction';
 import type { HuntBooster } from '$/types';
 import useAuth from '$/hooks/useAuth';
-import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import { authService } from '$/services/authentication';
 
-import useCurrentGeolocation from '../useCurrentGeolocation';
 import useInvalidateQueryCache from '../useInvalidateQueryCache';
 import { huntBoostersQueryKey } from './useHuntBoosters';
+import useEffectiveCallback from '../useEffectiveCallback';
+import useOracleStaticValue from '../oracle/useOracleStaticValue';
 
 export type TActivateBoosterArg = { boosterType: HuntBooster['name'] };
 
-export const useActivateBooster = (): UseMutationResult<void, unknown, TActivateBoosterArg> => {
-    const { requireSignature, publicKey, userAddress } = useAuth();
-    const {
-        coords: { latitude, longitude },
-    } = useCurrentGeolocation();
+export const useActivateBooster = (): { activateBooster: (boosterId: string) => Promise<void> } => {
+    const { authType, userAddress } = useAuth();
     const invalidateQueryCache = useInvalidateQueryCache();
     const { t } = useTranslation();
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
-    return useMutation(
-        async ({ boosterType }) => {
-            const { signature, timestamp } = await requireSignature();
+    const activateBooster = useEffectiveCallback(async (boosterId: string) => {
+        try {
+            if (!boosterId) {
+                return;
+            }
 
-            return duckHuntService.activateBooster({
-                authSignature: { publicKey, signature, timestamp },
-                location: { lat: latitude, lng: longitude },
-                boosterType,
-                userAddress,
-            });
-        },
-        {
-            onError: (e: any) => {
-                showErrorMessage(null, e?.message, e);
-            },
-            onSuccess: () => {
-                invalidateQueryCache(huntBoostersQueryKey(userAddress));
-                showSuccessMessage(t, 'Booster Activated!');
-            },
-        },
-    );
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.useBooster,
+                authType,
+                boosterId,
+                extraFee,
+            );
+            await waitForTransaction();
+
+            invalidateQueryCache(huntBoostersQueryKey(userAddress));
+            showSuccessMessage(t, 'Booster Activated!');
+        } catch (e) {
+            transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
+        }
+    });
+
+    return {
+        activateBooster,
+    };
 };
 
 export default useActivateBooster;

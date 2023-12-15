@@ -388,6 +388,34 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    useBooster = async (authType, boosterId: string, extraFee) => {
+        let dappArgs = [];
+        let dappAddress = ROPE_EGG_ADDRESS;
+        let functionToCall = 'useBooster';
+
+        const payments = [
+            {
+                assetId: WAVES_ASSET_ID,
+                amount: extraFee,
+            },
+            {
+                assetId: boosterId,
+                amount: 1,
+            },
+        ];
+
+        const txOptions = {
+            dApp: dappAddress,
+            call: {
+                function: functionToCall,
+                args: dappArgs,
+            },
+            payment: payment(payments),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     addCapacityToDuckInHunt = async (authType, duckId: string, addedCapacity: number, amount: number, extraFee) => {
         let dappArgs = [
             { type: 'string', value: duckId },

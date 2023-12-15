@@ -15,12 +15,16 @@ const BoostersDialogContent = () => {
     const onBoosterClick = useEffectiveCallback((type) => {
         setActiveBooster(type);
     });
-    const { boosters } = useHuntBoosters();
-    const { mutate } = useActivateBooster();
+    const { boosters, boostersArray } = useHuntBoosters();
+    const { activateBooster } = useActivateBooster();
 
     const onBoosterUse = useEffectiveCallback(() => {
         if (activeBooster) {
-            mutate({ boosterType: activeBooster });
+            const booster = boostersArray.find((booster) => booster.name === activeBooster);
+            if (!booster) {
+                return;
+            }
+            activateBooster(booster.assetId);
         }
     });
 

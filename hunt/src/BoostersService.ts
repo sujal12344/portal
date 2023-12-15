@@ -4,6 +4,7 @@ import { RequestException } from './structures/exceptions';
 import boosterRepository from './repository/boosters';
 import goldenEggsRepository from './repository/golden-eggs';
 import { BoosterTypeEnum } from './types/boosters';
+import userLocationsRepository from './repository/user-locations';
 
 export const GingerbreadDucksRadius = 1000;
 
@@ -19,23 +20,13 @@ export class BoostersService {
         return !!data;
     }
 
-    async activateBooster({ userAddress, location, boosterType }) {
-        const data = await apiService.getUserBoosters(userAddress);
-        const booster = data.find(({ name }) => boosterType === name);
+    async activateBooster({ userAddress, boosterId, boosterType }) {
+        const { location } = await userLocationsRepository.getUserLastLocation(userAddress);
 
-        if (!booster) {
-            throw new RequestException('Bad Request', 'You cannot use the booster', {
-                meta: {
-                    userAddress,
-                    boosterType,
-                },
-            });
-        }
-
-        await boosterRepository.activateBooster({ boosterId: booster.assetId, location });
+        await boosterRepository.activateBooster({ boosterId, location });
 
         if (boosterType === BoosterTypeEnum.Snowball) {
-            await goldenEggsRepository.freezeEggsInLocation({ boosterId: booster.assetId, location });
+            await goldenEggsRepository.freezeEggsInLocation({ boosterId, location });
         }
 
         if (boosterType === BoosterTypeEnum.Tinsel) {
