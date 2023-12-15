@@ -13,7 +13,10 @@ class FrontendStatisticsService extends CommonStatisticsService {
 
     fetchTimeSeries = async (): Promise<StatisticsTimeSeriesResult> => {
         const { data } = await this.helperService.http.get<StatisticsTimeSeriesResult>(
-            urlString(`${API_URL}/v1/statistics/time-series`),
+            urlString(`${API_URL}/v1/statistics/time-series`, {
+                from: dayjs().subtract(1, 'year').toDate().getTime(),
+                to: new Date().getTime().toString(),
+            }),
         );
 
         return data;
