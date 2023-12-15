@@ -60,7 +60,7 @@ const PET_BONUS_MAP = {
         additionalSteal: 0,
         easterEggCatchBonus: isWinterTime ? 5 : 0,
     },
-    'ART-PENGUIN': {
+    'ART-PINGUIN': {
         additionalLimit: 0,
         additionalCapacity: 0,
         additionalRange: 20,
@@ -105,7 +105,7 @@ class WearableContractDataStorage {
                 easterEggCatchBonus: 0,
             },
         );
-        //TODO: CLEAN THIS TO LIMIT IT PROPERLY TO 1 SLEDGE AND 1 PENGUIN
+        //TODO: CLEAN THIS TO LIMIT IT PROPERLY TO 1 SLEDGE AND 1 PINGUIN
         //TODO: refactor this to make it more dynamic
         return {
             additionalLimit: accumBonus.additionalLimit,

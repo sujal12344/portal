@@ -2055,7 +2055,7 @@
             "art_sledge": { "title": "Sledge", "description": "Increase user catch range"},
             "art_cndy_sword": { "title": "Candy Sword", "description": "" },
             "art_snw_glbes": { "title": "Snow Globe", "description": "" },
-            "art_penguin": { "title": "Penguin", "description": "Increases hunt range" },
+            "art_pinguin": { "title": "Penguin", "description": "Increases hunt range" },
             "art_plr_bear": { "title": "Polar Bear", "description": "Grant +1.5 Attack in duck wars" },
             "art_deer":{"title": "Deer", "description": "Grant a +10 health boost in Duck Wars, while effect cards exhibit only half of their usual impact in first 3 rounds."},
             "art_gngr_bread":{ "title": "Gingerbread", "description": "Attracts your ducks to fly within a 2 km radius around you." },
