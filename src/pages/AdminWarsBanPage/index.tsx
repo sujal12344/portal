@@ -83,7 +83,7 @@ const AdminWarsBanPage = (): JSX.Element => {
                                         <p>{item.lastIp} </p>
                                     </td>
                                     <td className={st.td}>
-                                        {item.linkedAccounts.result &&
+                                        {item?.linkedAccounts?.result &&
                                             item.linkedAccounts.result.map((item) => (
                                                 <p key={item.address}>{item.address} </p>
                                             ))}
