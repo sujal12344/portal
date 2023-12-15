@@ -1,6 +1,8 @@
 import type { ParsedTransaction } from '../../types';
 import nftsRepository from '../../repositories/nfts';
 import localCache from '../../services/local-cache';
+import { ALL_BOOSTERS, BoosterType } from '../../../../cache-common/types';
+import boosterRepository from '../../repositories/boosters';
 
 const processNftTransfers = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
@@ -10,6 +12,7 @@ const processNftTransfers = async (transactions: ParsedTransaction[]) => {
             }
             localCache.transferNft(asset, to);
             await nftsRepository.setOwner(asset, to);
+            await boosterRepository.setOwner(asset, to);
         }
     }
 };

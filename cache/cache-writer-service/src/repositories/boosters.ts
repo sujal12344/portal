@@ -1,4 +1,4 @@
-import { BoostersModel, type Booster } from '../../../cache-common/models';
+import { BoostersModel, type Booster, NftOwnershipModel } from '../../../cache-common/models';
 
 const boosterRepository = {
     saveBooster: ({ assetId, issueHeight, createdAt, owner, name, originTransactionId }: Partial<Booster>) => {
@@ -16,6 +16,9 @@ const boosterRepository = {
             },
             { upsert: true },
         ).exec();
+    },
+    setOwner: async (assetId: string, owner: string): Promise<void> => {
+        await BoostersModel.updateOne({ assetId }, { $set: { owner } }).exec();
     },
 };
 

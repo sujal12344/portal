@@ -21,7 +21,7 @@ const processBoosters = async (transactions: ParsedTransaction[]) => {
             .get();
 
         if (issueBoosterTransaction) {
-            const { id: transactionId, height: issueHeight, timestamp, stateUpdates } = transaction;
+            const { id: transactionId, height: issueHeight, timestamp, stateUpdates, sender } = transaction;
 
             const { assetId } = getChangedAsset(stateUpdates.assets[0]);
             const [name, owner] = issueBoosterTransaction.args;
@@ -32,7 +32,7 @@ const processBoosters = async (transactions: ParsedTransaction[]) => {
                     assetId,
                     createdAt: timestamp,
                     issueHeight,
-                    owner: owner as string,
+                    owner: owner ? (owner as string) : (sender as string),
                     originTransactionId: transactionId,
                 });
             }
