@@ -9,12 +9,16 @@ import { getChangedAsset } from '../../domain/nfts';
 const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 
 const ISSUE_ARTEFACT_METHOD_NAME = 'issueArtefact';
+const ISSUE_ARTEFACT_INDEX_METHOD_NAME = 'issueArtefactIndex';
+const DIRECT_BUY_METHOD = 'directBuyItem';
 
 const processBoosters = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
         const ifInvokedBy = getInvocation(transaction.invokeMethod);
 
-        const issueBoosterTransaction = ifInvokedBy(LOOT_BOXES_DAPP_ADDRESS).methods(ISSUE_ARTEFACT_METHOD_NAME).get();
+        const issueBoosterTransaction = ifInvokedBy(LOOT_BOXES_DAPP_ADDRESS)
+            .methods(ISSUE_ARTEFACT_METHOD_NAME, DIRECT_BUY_METHOD, ISSUE_ARTEFACT_INDEX_METHOD_NAME)
+            .get();
 
         if (issueBoosterTransaction) {
             const { id: transactionId, height: issueHeight, timestamp, stateUpdates } = transaction;
