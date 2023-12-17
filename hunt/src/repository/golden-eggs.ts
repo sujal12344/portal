@@ -103,13 +103,17 @@ const goldenEggRepository = {
     },
 
     async getUserEggs(address: string, filters: Object): Promise<IGoldenEgg[]> {
-        return goldenEggModel
-            .find({
-                $and: [filters, { createdByUserAddress: address }],
-            })
-            .sort({ openedAt: -1 })
-            .lean()
-            .exec();
+        return (
+            goldenEggModel
+                .find({
+                    $and: [filters, { createdByUserAddress: address }],
+                })
+                .sort({ openedAt: -1 })
+                //TODO: DO THIS PROPERLY!!!!!!!!!!!!!!
+                .limit(250)
+                .lean()
+                .exec()
+        );
     },
 
     async getOtherPlayerEggs(
