@@ -14,21 +14,33 @@ interface IVolumeChart {
 }
 
 const Chart: React.FC<IVolumeChart> = ({ timeSeriesData }) => {
-    const categories = new Set<string>();
-    Object.keys(timeSeriesData).forEach((key) => {
-        timeSeriesData[key].forEach((entry) => {
-            categories.add(entry.date);
-        });
-    });
+    function getYearlyDates() {
+        const dates: string[] = [];
+        for (let i = 0; i <= 366; i++) {
+            dates.push(new Date(Date.now() - 1000 * 3600 * (i * 24)).toISOString().split('T')[0]);
+        }
+        return dates;
+    }
+    const yearDates = getYearlyDates();
+    const sorted = yearDates
+        .sort((a, b) => new Date(a).getTime() - new Date(b).getTime())
+        .map((d: string) => dayjs(d).format('MMM D YYYY'));
 
+    const breedings = yearDates.map((date) => {
+        return timeSeriesData.breedings.find((a) => a.date === date) || { date, count: 0 };
+    });
+    const hatches = yearDates.map((date) => {
+        return timeSeriesData.hatches.find((a) => a.date === date) || { date, count: 0 };
+    });
+    const rebirths = yearDates.map((date) => {
+        return timeSeriesData.rebirths.find((a) => a.date === date) || { date, count: 0 };
+    });
     const options = {
         title: {
             text: 'Breeding - Hatches - Rebirths',
         },
         xAxis: {
-            categories: Array.from(categories)
-                .sort((a, b) => new Date(a).getTime() - new Date(b).getTime())
-                .map((d: string) => dayjs(d).format('MMM D YYYY')),
+            categories: sorted,
             gridLineWidth: 1,
             gridLineColor: '#404654',
         },
@@ -58,17 +70,17 @@ const Chart: React.FC<IVolumeChart> = ({ timeSeriesData }) => {
         series: [
             {
                 name: 'Breedings',
-                data: timeSeriesData.breedings?.map((entry) => entry.count || 0),
+                data: breedings?.map((entry) => entry.count || 0),
                 color: 'var(--color-yellow)',
             },
             {
                 name: 'Hatches',
-                data: timeSeriesData.hatches.map((entry) => entry.count || 0),
+                data: hatches.map((entry) => entry.count || 0),
                 color: 'var(--color-light-blue)',
             },
             {
                 name: 'Rebirths',
-                data: timeSeriesData.rebirths.map((entry) => entry.count || 0),
+                data: rebirths.map((entry) => entry.count || 0),
                 color: 'var(--color-pink)',
             },
         ],
