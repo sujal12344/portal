@@ -6,7 +6,7 @@ import { headersJson } from '$shared/constants';
 import CommonThirdPartyService from '$shared/services/third-party';
 import { IDuckUnstackRequestResponse, IRopeEggPriceWithSignature, IUnstakeDuckSignature } from '$shared/types/ducks';
 import { urlString } from '$shared/utils';
-import { ICheat } from '$shared/types/hunt';
+import { ICheat, RangeInfo } from '$shared/types/hunt';
 
 import type { HuntUserSettings, LongLat } from '$/types';
 import { API_URL, NODE_URL } from '$/constants';
@@ -145,6 +145,11 @@ class FrontendDuckHuntService extends CommonThirdPartyService {
             `${API_URL}/hunt/v1/devices/${getDeviceId()}/stats`,
         );
 
+        return data;
+    };
+
+    fetchUserRange = async (userAddress: addressId): Promise<RangeInfo> => {
+        const { data } = await helperService.http.get<RangeInfo>(`${API_URL}/hunt/v1/address/${userAddress}/range`);
         return data;
     };
 

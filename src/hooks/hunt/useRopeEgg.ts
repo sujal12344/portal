@@ -19,6 +19,7 @@ import useRopeEggPriceWithSignature from './useRopeEggPriceWithSignature';
 import useSelectedEgg from './useSelectedEgg';
 import useDistanceFromUser from '../geolocations/useDistanceFromUser';
 import useDiscountedPrice from '../balances/useDiscountedPrice';
+import useUserRange from './useUserRange';
 
 const useRopeEgg = (): {
     ropeEgg: () => void;
@@ -35,13 +36,18 @@ const useRopeEgg = (): {
     const setRopedEgg = useSetRecoilState(ropedEggAtom);
     const isRopeEnabled = useFeatureFlag('ROPE_ENABLED');
     const { refetch } = useRopeEggPriceWithSignature({ address: userAddress, eggId }, { deferred: true });
-    const locationApproximation = useAppConfig('DUCK_HUNT', 'LOCATION_APPROXIMATION');
+    const locationApproximation = useUserRange();
     const ropeMaxDistance = useAppConfig('DUCK_HUNT', 'ROPE_MAX_DISTANCE');
     const ropeMaxPrice = useAppConfig('DUCK_HUNT', 'ROPE_MAX_PRICE');
     const { discountedPrice } = useDiscountedPrice(toEggsInt(ropePrice / 2));
 
     const price = useMemo(
-        () => calculateRopePrice(distance, { ropeMinDistance: locationApproximation, ropeMaxDistance, ropeMaxPrice }),
+        () =>
+            calculateRopePrice(distance, {
+                ropeMinDistance: locationApproximation.data?.range,
+                ropeMaxDistance,
+                ropeMaxPrice,
+            }),
         [distance, locationApproximation, ropeMaxDistance, ropeMaxPrice],
     );
 

@@ -58,6 +58,11 @@ export type HuntUserStats = {
     totalOpened: integer;
 };
 
+export type RangeInfo = {
+    baseRange: integer;
+    range: integer;
+};
+
 export type WithHuntParams = {
     hunt: {
         dailyLimit: integer;

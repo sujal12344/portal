@@ -7,6 +7,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useSelectedEgg from '$/hooks/hunt/useSelectedEgg';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
 import useIsEggFrozen from '$/hooks/hunt/useIsEggFrozen';
+import useUserRange from '$/hooks/hunt/useUserRange';
 
 import { currentBottomDialogAtom } from '../../../state';
 import Egg from './Egg';
@@ -27,7 +28,9 @@ const ActiveEgg = ({ egg }: Props): JSX.Element => {
     const { value: huntTheme } = useHuntTheme();
     const [selectedEgg, selectEgg] = useSelectedEgg();
     const setCurrentBottomDialog = useSetRecoilState(currentBottomDialogAtom);
-    const locationApproximation = useAppConfig('DUCK_HUNT', 'LOCATION_APPROXIMATION');
+    const range = useUserRange();
+    const backupRange = useAppConfig('DUCK_HUNT', 'LOCATION_APPROXIMATION');
+    const locationApproximation = range.data?.range ? range.data?.range : backupRange;
     const select = useEffectiveCallback(() => {
         selectEgg(egg.id);
         setCurrentBottomDialog('egg');
