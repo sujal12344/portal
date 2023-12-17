@@ -2058,8 +2058,8 @@
             "art_pinguin": { "title": "Penguin", "description": "Increases hunt range" },
             "art_plr_bear": { "title": "Polar Bear", "description": "Grant +1.5 Attack in duck wars" },
             "art_deer":{"title": "Deer", "description": "Grant a +10 health boost in Duck Wars, while effect cards exhibit only half of their usual impact in first 3 rounds."},
-            "art_gngr_bread":{ "title": "Gingerbread", "description": "Attracts your ducks to fly within a 2 km radius around you." },
-            "art_cracker":{ "title": "Nutcracker", "description": "The item rewards for duck eggs laid have been increased from 1% to 5%." },
+            "art_gngr_bread":{ "title": "Gingerbread", "description": "Attracts your ducks to fly within a 1 km radius around you." },
+            "art_cracker":{ "title": "Nutcracker", "description": "The player his easter eggs will be lots bigger." },
             "art_jersey_braz": {
                 "title": "Brazil Jersey",
                 "description": "Specially made for World Cup 2022 Brazil Jersey. Gives your duck +20% to speed in Metarace"
