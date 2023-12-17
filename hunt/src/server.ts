@@ -132,6 +132,20 @@ server.get('/api/v1/address/:address/settings', addressGuardMiddleware, async (c
     }
 });
 
+server.get('/api/v1/address/:address/range', addressGuardMiddleware, async (context, res, resolve) => {
+    const { address } = context.params;
+
+    try {
+        const baseRange = appConfigService.getEggOpeningDistance();
+        const range = await appConfigService.getEggOpeningDistanceWithBoosts(address);
+
+        resolve(jsonResponse('200 OK', { baseRane: baseRange, range: range }));
+    } catch (e) {
+        log('[ERROR][GET SETTINGS]', address, e);
+        resolve(errorResponse(e));
+    }
+});
+
 server.get('/api/v1/devices/:deviceId/settings', async (context, res, resolve) => {
     const { deviceId } = context.params;
 
