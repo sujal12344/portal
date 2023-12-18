@@ -30,7 +30,7 @@ const ActiveEgg = ({ egg }: Props): JSX.Element => {
     const setCurrentBottomDialog = useSetRecoilState(currentBottomDialogAtom);
     const range = useUserRange();
     const backupRange = useAppConfig('DUCK_HUNT', 'LOCATION_APPROXIMATION');
-    const locationApproximation = range.data?.range ? range.data?.range : backupRange;
+    const locationApproximation = range.data?.range || backupRange;
     const select = useEffectiveCallback(() => {
         selectEgg(egg.id);
         setCurrentBottomDialog('egg');

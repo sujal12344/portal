@@ -19,7 +19,6 @@ class ActiveUsers {
         if (userLocation?.address === avoidAddress || userLocation?.deviceId === avoidDevice) {
             return this.getNext({ avoidAddress, avoidDevice });
         }
-
         return userLocation;
     }
 }

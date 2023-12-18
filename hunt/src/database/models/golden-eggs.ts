@@ -78,7 +78,7 @@ export const goldenEggSchema = new Schema<IGoldenEgg>({
     ropedByUserAddress: { type: Schema.Types.String, sparse: true, index: true },
     userAddressAttachedAt: { type: Schema.Types.Date, required: false },
     blockedAt: { type: Schema.Types.Date, required: false },
-
+    tinsel: { type: Boolean, required: false },
     freezedBy: { type: String, required: false, index: true },
 });
 

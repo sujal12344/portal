@@ -234,12 +234,15 @@ export class HuntService {
             };
             const virtualLocations = [location];
             await goldenEggRepository.create({
-                eggId: `${duck.owner}-${duck.assetId}-${blockchainEntropyHeader.height}-${blockchainEntropyHeader.VRF}`,
+                eggId: `${duck.owner}-${duck.assetId}-${blockchainEntropyHeader.height}-${
+                    blockchainEntropyHeader.VRF
+                }${(+new Date()).toString(36)}`,
                 createdByDuckId: duck.assetId,
                 createdByUserAddress: duck.owner,
                 createdAt: new Date(),
                 validTill: new Date(Date.now() + validityLengthMs),
                 opened: false,
+                tinsel: true,
                 location,
                 virtualLocations,
                 virtualLocationsMultiPoint: {
@@ -316,13 +319,27 @@ export class HuntService {
         }
         for (const egg of eggsWithoutVirtualLocations) {
             let virtualLocationsCount = egg.virtualLocations.length;
-
+            console.log('[START ADDING EGGS VLOCATIONS]', egg.eggId);
+            let knownUserLocations = [];
             for (let locationIndex = virtualLocationsCount; locationIndex < 6; locationIndex++) {
-                const userLocationToAdd = lastActiveUsers.getNext({ avoidAddress: egg.createdByUserAddress });
+                let userLocationToAdd = lastActiveUsers.getNext({ avoidAddress: egg.createdByUserAddress });
+                //TODO: WE CAN PROBABLY OFFLOAD THIS LOGIC TO THE AGGREGATE?
+                let attempts = 0;
+                while (knownUserLocations.includes(userLocationToAdd.address) && attempts <= 10) {
+                    userLocationToAdd = lastActiveUsers.getNext({ avoidAddress: egg.createdByUserAddress });
+                    attempts++;
+                }
+                console.log(
+                    '[ADDING EGG] adding egg for ' + userLocationToAdd.address,
+                    userLocationToAdd.location.coordinates,
+                );
+                knownUserLocations.push(userLocationToAdd.address);
+                const seed = base58Encode(stringToBytes(locationIndex + egg.eggId + userLocationToAdd.deviceId));
+
                 const duck = ducksStorage.get(egg.createdByDuckId);
 
                 const radiusInMeters = duck ? getMaxRadius(duck.huntPower, duck.name) : 5000;
-                const seed = base58Encode(stringToBytes(locationIndex + egg.eggId + userLocationToAdd.deviceId));
+
                 const angle = randomFromSeed({
                     seed: getRandomInteger(seed, entropyBlockHeader, 0),
                     min: 0,

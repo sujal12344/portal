@@ -138,6 +138,7 @@ server.get('/api/v1/address/:address/range', addressGuardMiddleware, async (cont
     try {
         const baseRange = appConfigService.getEggOpeningDistance();
         const range = await appConfigService.getEggOpeningDistanceWithBoosts(address);
+        console.log('[RANGE REQUEST]', address, baseRange, range);
 
         resolve(jsonResponse('200 OK', { baseRange: baseRange, range: range }));
     } catch (e) {

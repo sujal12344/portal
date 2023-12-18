@@ -1,6 +1,7 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
 import { RangeInfo } from '$shared/types/hunt';
+import { ONE_MINUTE } from '$shared/constants';
 
 import duckHuntService from '$/services/api/duck-hunt';
 
@@ -11,7 +12,7 @@ export const userRangeQueryKey = (userAddress: string): string[] => ['user-range
 const useUserRange = (): UseQueryResult<RangeInfo> => {
     const { userAddress } = useAuth();
     return useQuery(userRangeQueryKey(userAddress), () => duckHuntService.fetchUserRange(userAddress), {
-        staleTime: Infinity,
+        staleTime: 5 * ONE_MINUTE,
     });
 };
 

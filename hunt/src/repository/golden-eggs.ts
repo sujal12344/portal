@@ -86,6 +86,7 @@ const goldenEggRepository = {
                 createdByDuckId: duck.assetId,
                 createdAt: { $gt: new Date(Date.now() - ONE_DAY) },
                 blockedAt: null,
+                tinsel: { $ne: true },
             })
             .sort({ createdAt: -1 })
             .lean()
@@ -149,6 +150,7 @@ const goldenEggRepository = {
             .find({
                 'virtualLocations.4': { $exists: false },
                 'validTill': { $gt: new Date() },
+                'opened': false,
             })
             .lean()
             .exec();
@@ -898,8 +900,11 @@ const goldenEggRepository = {
         if (isReadonly()) {
             return;
         }
-        await goldenEggModel.updateOne(
-            { eggId, freezedBy: null }, // DO not move freezed eggs
+        const update = await goldenEggModel.updateOne(
+            {
+                eggId,
+                //, freezedBy: null // DO not move freezed eggs => TODO: commenting out since it makes no sense. We dont update locations, we just add them
+            },
             {
                 $set: {
                     virtualLocations,

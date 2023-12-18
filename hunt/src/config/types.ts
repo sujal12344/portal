@@ -155,6 +155,7 @@ export interface IGoldenEgg {
     userAddressAttachedAt?: Date;
     blockedAt?: Date | null;
 
+    tinsel?: boolean;
     freezedBy?: string;
 }
 
