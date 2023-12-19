@@ -7,74 +7,84 @@ const TTL_MINUTES = 60;
 const FIRE_ITEMS_FULL_COUNT = 5;
 //TODO: probably cleaner way to implement this?
 const now = new Date().getMonth();
-const isWinterTime = now == 12 || now < 3;
+const nowDay = new Date().getDate();
+const isWinterTime = (now == 11 && nowDay > 21) || now == 0 || now == 1 || (now == 2 && nowDay < 21);
 
 const PET_BONUS_MAP = {
     'ART-PLR_BEAR': {
         additionalLimit: 0,
         additionalCapacity: 25,
-        additionalRange: 0,
         additionalSteal: 0,
         easterEggCatchBonus: 0,
+        additionalRangePinguin: 0,
+        additionalRangeSledge: 0,
     },
     'ART-CAT': {
         additionalLimit: 5,
         additionalCapacity: 0,
-        additionalRange: 0,
         additionalSteal: 0,
         easterEggCatchBonus: 0,
+        additionalRangePinguin: 0,
+        additionalRangeSledge: 0,
     },
     'ART-PUG': {
         additionalLimit: 0,
         additionalCapacity: 5,
-        additionalRange: 0,
         additionalSteal: 0,
         easterEggCatchBonus: 0,
+        additionalRangePinguin: 0,
+        additionalRangeSledge: 0,
     },
     'ART-HAMSTER': {
         additionalLimit: 3,
         additionalCapacity: 3,
-        additionalRange: 0,
         additionalSteal: 0,
         easterEggCatchBonus: 0,
+        additionalRangePinguin: 0,
+        additionalRangeSledge: 0,
     },
     'ART-DEER': {
         additionalLimit: 0,
         additionalCapacity: 0,
-        additionalRange: 0,
         additionalSteal: 0.3,
         easterEggCatchBonus: 0,
+        additionalRangePinguin: 0,
+        additionalRangeSledge: 0,
     },
     //TODO: MAKE THIS 60 BONUS ONLY DURING WINTERIMTE!!!!
     'ART-SLEDGE': {
         additionalLimit: 0,
         additionalCapacity: 0,
-        additionalRange: isWinterTime ? 60 : 0,
         additionalSteal: 0,
         easterEggCatchBonus: 0,
+        additionalRangePinguin: 0,
+        additionalRangeSledge: isWinterTime ? 60 : 0,
     },
     'ART-CRACKER': {
         additionalLimit: 0,
         additionalCapacity: 0,
-        additionalRange: 0,
         additionalSteal: 0,
         easterEggCatchBonus: isWinterTime ? 5 : 0,
+        additionalRangePinguin: 0,
+        additionalRangeSledge: 0,
     },
     'ART-PINGUIN': {
         additionalLimit: 0,
         additionalCapacity: 0,
-        additionalRange: 20,
         additionalSteal: 0,
         easterEggCatchBonus: 0,
+        additionalRangePinguin: 20,
+        additionalRangeSledge: 0,
     },
 };
 
 interface IBonusFromPets {
     additionalLimit: number;
     additionalCapacity: number;
-    additionalRange: number;
     additionalSteal: number;
     easterEggCatchBonus: number;
+    additionalRangePinguin: number;
+    additionalRangeSledge: number;
 }
 
 class WearableContractDataStorage {
@@ -92,17 +102,19 @@ class WearableContractDataStorage {
                 return {
                     additionalLimit: total.additionalLimit + added.additionalLimit,
                     additionalCapacity: total.additionalCapacity + added.additionalCapacity,
-                    additionalRange: total.additionalRange + added.additionalRange,
                     additionalSteal: total.additionalSteal + added.additionalSteal,
                     easterEggCatchBonus: total.easterEggCatchBonus + added.easterEggCatchBonus,
+                    additionalRangePinguin: total.additionalRangePinguin + added.additionalRangePinguin,
+                    additionalRangeSledge: total.additionalRangeSledge + added.additionalRangeSledge,
                 };
             },
             {
                 additionalLimit: 0,
                 additionalCapacity: 0,
-                additionalRange: 0,
                 additionalSteal: 0,
                 easterEggCatchBonus: 0,
+                additionalRangePinguin: 0,
+                additionalRangeSledge: 0,
             },
         );
         //TODO: CLEAN THIS TO LIMIT IT PROPERLY TO 1 SLEDGE AND 1 PINGUIN
@@ -110,9 +122,8 @@ class WearableContractDataStorage {
         return {
             additionalLimit: accumBonus.additionalLimit,
             additionalCapacity: accumBonus.additionalCapacity,
-            additionalRange: accumBonus.additionalRange
-                ? Math.max(accumBonus.additionalRange, isWinterTime ? 80 : 20)
-                : 0,
+            additionalRangePinguin: accumBonus.additionalRangePinguin ? 20 : 0,
+            additionalRangeSledge: accumBonus.additionalRangeSledge ? 60 : 0,
             additionalSteal: accumBonus.additionalSteal ? Math.max(accumBonus.additionalSteal, 0.3) : 0,
             easterEggCatchBonus: accumBonus.easterEggCatchBonus
                 ? Math.max(accumBonus.easterEggCatchBonus, 5)
@@ -139,7 +150,8 @@ class WearableContractDataStorage {
                         additionalLimit: acc.additionalLimit + pet.additionalLimit,
                         additionalCapacity: acc.additionalCapacity + pet.additionalCapacity,
                         additionalSteal: acc.additionalSteal + pet.additionalSteal,
-                        additionalRange: acc.additionalRange + pet.additionalRange,
+                        additionalRangePinguin: acc.additionalRangePinguin + pet.additionalRangePinguin,
+                        additionalRangeSledge: acc.additionalRangeSledge + pet.additionalRangeSledge,
                         easterEggCatchBonus: acc.easterEggCatchBonus + pet.easterEggCatchBonus,
                     };
                 }
@@ -148,9 +160,10 @@ class WearableContractDataStorage {
             {
                 additionalLimit: 0,
                 additionalCapacity: 0,
-                additionalRange: 0,
                 additionalSteal: 0,
                 easterEggCatchBonus: 0,
+                additionalRangePinguin: 0,
+                additionalRangeSledge: 0,
             },
         );
 

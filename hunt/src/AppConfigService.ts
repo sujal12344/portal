@@ -112,8 +112,9 @@ class AppConfigService {
     async getEggOpeningDistanceWithBoosts(address: string): Promise<number> {
         const userDucks = ducksStorage.getOwnedByUser(address);
         const bonusses = await wearableContractDataStorage.getTotalBonusFromPets(userDucks);
-        log('[OPENINGSDISTANCE]', bonusses.additionalRange, this.getEggOpeningDistance());
-        return bonusses.additionalRange + this.getEggOpeningDistance();
+        const totalAdditionalRange = bonusses.additionalRangePinguin + bonusses.additionalRangeSledge;
+        log('[OPENINGSDISTANCE]', totalAdditionalRange, this.getEggOpeningDistance());
+        return totalAdditionalRange + this.getEggOpeningDistance();
     }
 
     getFreeEggMinReward(): number {
