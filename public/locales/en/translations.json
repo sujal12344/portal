@@ -2052,14 +2052,14 @@
             "art_wassermanvst": { "title": "Wasserman Vest", "description": "" },
             "art_snowman": { "title": "Snowman", "description": "" },
             "art_borzoi": { "title": "Borzoi", "description": "Let me do it for you" },
-            "art_sledge": { "title": "Sledge", "description": "Increase user catch range"},
+            "art_sledge": { "title": "Sledge", "description": "Increase user catch range during wintertime"},
             "art_cndy_sword": { "title": "Candy Sword", "description": "" },
             "art_snw_glbes": { "title": "Snow Globe", "description": "" },
             "art_pinguin": { "title": "Penguin", "description": "Increases hunt range" },
             "art_plr_bear": { "title": "Polar Bear", "description": "Grant +1.5 Attack in duck wars" },
             "art_deer":{"title": "Deer", "description": "Grant a +10 health boost in Duck Wars, while effect cards exhibit only half of their usual impact in first 3 rounds."},
             "art_gngr_bread":{ "title": "Gingerbread", "description": "Attracts your ducks to fly within a 1 km radius around you." },
-            "art_cracker":{ "title": "Nutcracker", "description": "The player his easter eggs will be lots bigger." },
+            "art_cracker":{ "title": "Nutcracker", "description": "The player his easter eggs will be lots bigger during wintertime." },
             "art_jersey_braz": {
                 "title": "Brazil Jersey",
                 "description": "Specially made for World Cup 2022 Brazil Jersey. Gives your duck +20% to speed in Metarace"
