@@ -538,7 +538,7 @@
             "title": "A duckling has born!"
         },
         "breed_button": {
-            "title": "Breed!"
+            "title": "Breed! Saved {{breedingSpentCoupons}} EGG"
         },
         "description": "Select 2 ducks to breed and get a new unique one. <br/>As a result of breeding, parent ducks will become sterile and won't be able to breed anymore.",
         "no_ducks_start": "You need at least 2 ducks to breed them. Earn more EGG tokens and ",
@@ -948,8 +948,8 @@
         "rebirth_tab": {
             "title": "Rebirth",
             "text": "Burn the duck for a chance to get one of the following rewards. The rebirth cannot be reversed.",
-            "btn_text": "Burn for {{rebirthPrice}} EGG",
-            "btn_free_text": "Burn",
+            "btn_text": "Burn for {{rebirthPrice}} EGG, you saved {{rebirthSpentCoupuns}} EGG",
+            "btn_free_text": "Burn, you saved {{rebirthSpentCoupuns}} EGG",
             "chances": {
                 "phoenix": "Phoenix Jackpot duck",
                 "genesis": "Genesis duck",
@@ -1062,8 +1062,8 @@
         "rebirth_tab": {
             "title": "Rebirth",
             "text": "Burn the Turtle for a chance to get one of the following rewards. The rebirth cannot be reversed.",
-            "btn_text": "Burn for {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE",
-            "btn_free_text": "Burn for {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE",
+            "btn_text": "Burn for {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE, saved {{rebirthSpentCoupuns}} EGG",
+            "btn_free_text": "Burn for {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE, saved {{rebirthSpentCoupuns}} EGG",
             "chances": {
                 "phoenix": "Phoenix Jackpot duck",
                 "genesis": "UNIQUE Genesis duck",
@@ -1334,6 +1334,7 @@
             "turtles": "Turtles"
         },
         "budget": "Budget <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow> Waves",
+        "farmPower": "Farm Power <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow>",
         "rarity": "Rarity <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow>",
         "strategy": "Strategy",
         "strategies": {

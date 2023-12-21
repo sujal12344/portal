@@ -1,7 +1,8 @@
 import { Trans, useTranslation } from 'react-i18next';
 
-import { noop, stringifyFloat } from '$shared/utils';
-import { DUCK_INCREASE_CAPACITY_LIMIT, EGG_DECIMALS } from '$shared/constants';
+import { noop, roundUp, stringifyFloat } from '$shared/utils';
+import { DUCK_INCREASE_CAPACITY_LIMIT } from '$shared/constants';
+import { toEggs } from '$shared/domain/amounts';
 
 import Modal from '$/components/common/Modal';
 import Title from '$/components/common/Title';
@@ -13,6 +14,7 @@ import { useSubmitOnEnterPress } from '$/hooks/form-elements';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import Range from '$/components/common/Range';
 import useDuckIncreaseCapacity from '$/pages/DuckPage/smarties/InDuckHunt/hooks/useDuckIncreaseCapacity';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 
 import classes from './DuckEggCapacityModal.module.css';
 
@@ -46,12 +48,10 @@ const DuckEggCapacityModal = ({
     const closeModal = useEffectiveCallback(() => setIsOpen(false));
     useSubmitOnEnterPress(submit);
     useOnEscapePress(isOpen ? closeModal : noop);
-
+    const { discountedPrice, spentCoupons } = useDiscountedPrice(roundUp(paymentAmount));
     const min = currentCapacity + 1;
     const max = currentCapacity + DUCK_INCREASE_CAPACITY_LIMIT;
     const disabled = loading;
-    const formattedAmount = (paymentAmount / EGG_DECIMALS).toFixed(4);
-
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
             <Title className={classes.title}>
@@ -87,7 +87,8 @@ const DuckEggCapacityModal = ({
                     <Trans i18nKey="duckpage.main_tab.in_duck_hunt.modal.close" />
                 </Button>
                 <Button color="default" onClick={submit} disabled={disabled}>
-                    {formattedAmount} EGG
+                    {toEggs(discountedPrice)} EGG <br />
+                    {toEggs(spentCoupons)} SAVED
                 </Button>
             </div>
         </Modal>

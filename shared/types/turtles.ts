@@ -92,5 +92,5 @@ export interface WithFarmPowerParams {
     turtlesWithSameGenes: number;
     rarity: number;
     globalFarmingPower: integer;
-    farmPower: number;
+    farmingPower: number;
 }

@@ -72,6 +72,7 @@ export interface ICachedMarketplaceDuck {
     ducksWithSameGenes: number;
     rarity: number;
     globalFarmingPower: number;
+    farmingPower: number;
     eggProduction: string;
     achievements: {
         a: string[];
@@ -108,6 +109,7 @@ export interface ICachedMarketplaceTurtle {
     ducksWithSameGenes: number;
     rarity: number;
     globalFarmingPower: number;
+    farmingPower: number;
     eggProduction: string;
     auctionId: string;
     auction: ICachedMarketplaceAuction;

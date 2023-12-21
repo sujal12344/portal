@@ -3,7 +3,7 @@ import { int } from '$shared/utils';
 import couponsService from '$/services/api/coupons';
 import useCoupons from '$/hooks/balances/useCoupons';
 
-interface PriceDetails {
+export interface PriceDetails {
     originalPrice: integer;
     discountedPrice: integer;
     spentCoupons: integer;

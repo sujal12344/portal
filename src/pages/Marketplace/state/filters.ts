@@ -5,6 +5,7 @@ import { ARTEFACT_TYPE } from '$shared/enums';
 import { getItemGroups } from '$shared/domain/items';
 
 import { MAX_BUDGET_TO } from '../constants';
+import { MAX_FARM_POWER_TO } from '../constants';
 import { EDealTypes, EItemTypes, EStrategies } from '../types';
 
 export type Filters = {
@@ -12,6 +13,8 @@ export type Filters = {
     breeding: string[];
     budgetFrom?: number;
     budgetTo?: number;
+    farmingPowerFrom?: number;
+    farmingPowerTo?: number;
     colors: string[];
     dealType: EDealTypes;
     generations: string[];
@@ -31,6 +34,8 @@ export const DEFAULT_FILTERS = {
     breeding: ['canBreed', 'sterile'],
     budgetFrom: 0,
     budgetTo: MAX_BUDGET_TO,
+    farmingPowerFrom: 0,
+    farmingPowerTo: MAX_FARM_POWER_TO,
     colors: ['G', 'Y', 'R', 'B', 'U'],
     dealType: EDealTypes.INSTANT,
     generations: GENERATIONS,

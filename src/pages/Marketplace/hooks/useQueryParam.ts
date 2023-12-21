@@ -26,7 +26,6 @@ function useQueryParam(
 
     const handleChangeParam = useEffectiveCallback((value) => {
         const url = new URLSearchParams(search);
-
         if (value != null) {
             if (Array.isArray(value)) {
                 if (value.length) {

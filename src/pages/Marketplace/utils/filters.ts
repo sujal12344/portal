@@ -9,15 +9,17 @@ import {
     WithFertility,
     WithRarityParams,
 } from '$shared/types';
+import { WithFarmPowerParams } from '$shared/types/turtles';
 
 import { Filters } from '../state/filters';
-import { MAX_BUDGET_TO } from '../constants';
+import { MAX_BUDGET_TO, MAX_FARM_POWER_TO } from '../constants';
 import { IWithDuckParams, WithUsdAuctionData } from '../types';
 
 type TFilteredOffers = ICachedMarketplaceDuck & WithUsdAuctionData & IWithDuckParams;
 type TFilteredBidOffers = AssetDetails &
     WithFertility &
     WithRarityParams &
+    WithFarmPowerParams &
     WithAchievements &
     WithAuctionDetails &
     WithUsdAuctionData &
@@ -32,6 +34,8 @@ const getDefaultFilters = <T extends TFilteredOffers | TFilteredBidOffers>(
         breeding,
         budgetFrom = 0,
         budgetTo = MAX_BUDGET_TO,
+        farmingPowerFrom = 0,
+        farmingPowerTo = MAX_FARM_POWER_TO,
         colors,
         generations,
         hasAchievements,
@@ -43,7 +47,6 @@ const getDefaultFilters = <T extends TFilteredOffers | TFilteredBidOffers>(
     if (!items) {
         return [];
     }
-
     return iterate(items)
         .filter(({ parameters }) => !parameters || generations.includes(parameters.generation))
         .filter(({ parameters }) => !parameters || colors.includes(parameters.color))
@@ -89,6 +92,9 @@ const getDefaultFilters = <T extends TFilteredOffers | TFilteredBidOffers>(
 
             return selectedGenes.some((selectedGene) => genes.includes(selectedGene));
         })
+        .filter(({ farmingPower }) =>
+            farmingPower ? farmingPower >= farmingPowerFrom && farmingPower <= farmingPowerTo : true,
+        )
         .toArray();
 };
 

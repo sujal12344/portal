@@ -1,10 +1,12 @@
-import useOracleStaticValue from '../oracle/useOracleStaticValue';
-import useDiscountedPrice from '../balances/useDiscountedPrice';
+import { int } from '$shared/utils';
 
-const useBreedingPrice = (): integer | undefined => {
+import useOracleStaticValue from '../oracle/useOracleStaticValue';
+import useDiscountedPrice, { PriceDetails } from '../balances/useDiscountedPrice';
+
+const useBreedingPrice = (): PriceDetails => {
     const { data: ducklingPrice } = useOracleStaticValue('ducklingPrice');
 
-    return useDiscountedPrice(ducklingPrice).discountedPrice;
+    return useDiscountedPrice(ducklingPrice ?? int(0));
 };
 
 export default useBreedingPrice;

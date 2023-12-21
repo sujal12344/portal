@@ -17,7 +17,7 @@ interface Props {
         name: string;
         genotype: string;
         probability: number;
-        farmPower: number;
+        farmingPower: number;
     }>;
 }
 

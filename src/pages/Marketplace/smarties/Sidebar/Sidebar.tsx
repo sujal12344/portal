@@ -35,6 +35,7 @@ import {
     TURTLE_GENES_ITEMS,
 } from './config';
 import st from './Sidebar.module.scss';
+import FarmPower from '../FarmPower';
 
 interface IProps {
     className?: string;
@@ -47,6 +48,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
     const [isOpened, setOpen] = useState(false);
 
     const { data: { items } = {}, data: { petes } = {} } = useMarketplaceOffers();
+
     const allItems = useMemo(() => [...(items ?? []), ...(petes ?? [])], [items, petes]);
     const artefactTypes = useMemo(() => {
         const uniqueItemsMap = new Map((allItems ?? []).map((item) => [item.type, item]));
@@ -68,7 +70,6 @@ const Sidebar: FC<IProps> = ({ className }) => {
             })),
         [],
     );
-
     const handleClick = useEffectiveCallback(() => setOpen((oldOpen) => !oldOpen));
     return (
         <div className={cn(st.sidebar, { [st.opened]: isOpened }, className)}>
@@ -136,6 +137,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
                     <AdvancedFilters className={st.section}>
                         {currentParam !== EItemTypes.TURTLES && <Rarity className={st.section} />}
 
+                        {currentParam === EItemTypes.TURTLES && <FarmPower className={st.section} />}
                         <CheckboxesSection
                             className={st.section}
                             paramName="colors"
