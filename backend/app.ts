@@ -39,6 +39,7 @@ import duxplorerProxyRouter from './api/duxplorer-proxy';
 import BullBoard from './game/bullmq/monitor/BullBoard';
 import BullQueues from './game/bullmq/BullQueues';
 import healthRouter from './api/health/health';
+import referralRouter from './api/referral';
 
 const startApp = async (): Promise<void> => {
     const app = express();
@@ -78,6 +79,7 @@ const startApp = async (): Promise<void> => {
     app.use('/api/v1', adminRouter);
     app.use('/api/v1', pricesRouter);
     app.use('/api', rentalDucksRouter);
+    app.use('/api', referralRouter);
     app.use('/api/v1/analytics', AnalyticsRoutes);
     app.use('/api/v1/cache', CacheRoutes);
     app.use('/api', paymentRouter);

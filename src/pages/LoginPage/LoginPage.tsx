@@ -38,6 +38,7 @@ class LoginPage extends Component<Props, State> {
         const returnUrl = qs.get('returnUrl');
 
         if (this.props.auth && this.props.auth.address) {
+            //TODO: either here push the referrer?
             this.setState({
                 redirectToPortfolio: true,
             });
@@ -149,6 +150,7 @@ class LoginPage extends Component<Props, State> {
                     </button>
                 )}
                 {this.state.redirectToPortfolio && (
+                    //TODO: either here push the referrer?
                     <Redirect to={returnUrl || `/portfolio/${this.props.auth.address}`} />
                 )}
 

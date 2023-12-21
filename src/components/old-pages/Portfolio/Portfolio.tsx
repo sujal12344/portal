@@ -59,6 +59,7 @@ import useJuneFirstCharityModalOpener from '$/hooks/useJuneFirstCharityModalOpen
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import turtlesService from '$/services/api/turtles';
 import PeteCard from '$/components/Cards/PeteCard/PeteCard';
+import { getReferrerAddressAndStore } from '$/browser/localStorage';
 
 import SelectDuckForArtefactModal from './components/Modals/DuckModal/SelectDuckForArtefactModal';
 import type { ICommonPageProps, ICommonPageState } from '../common.types';
@@ -268,6 +269,8 @@ class Portfolio extends React.Component<IProps, IState> {
             auth,
             match: { params },
         } = this.props;
+        console.log('AUTHHHH', auth);
+
         const address = params && params.address && params.address !== 'null' ? params.address : auth.address;
         const activeTab = params && params.tab && params.tab !== 'null' && TabNames[params.tab] ? params.tab : '';
 
@@ -2050,11 +2053,12 @@ const WrappedPortfolio = withTranslation('translations')(connect(mapStateToProps
 // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
 const PortfolioWrapper = (props) => {
     const openCharityModal = useJuneFirstCharityModalOpener();
-    const { userAddress } = useAuth();
+    const { userAddress, authType, publicKey } = useAuth();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { data: duplicatorFee } = useOracleStaticValue('duplicatorFee');
     const { address = userAddress } = useParams<{ address?: addressId }>();
 
+    getReferrerAddressAndStore(authType, publicKey);
     if (!isAddress(address)) {
         return <Redirect to={ROUTES.WELCOME} />;
     }

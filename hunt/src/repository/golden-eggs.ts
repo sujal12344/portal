@@ -109,9 +109,9 @@ const goldenEggRepository = {
                 .find({
                     $and: [filters, { createdByUserAddress: address }],
                 })
-                .sort({ openedAt: -1 })
+                .sort({ createdAt: -1 })
                 //TODO: DO THIS PROPERLY!!!!!!!!!!!!!!
-                .limit(250)
+                .limit(1000)
                 .lean()
                 .exec()
         );
