@@ -16,7 +16,7 @@ import st from './HatchTurtlePage.module.scss';
 
 const HatchTurtlePage: FC = () => {
     const { t } = useTranslation();
-    const { hatchingTurtles = [], lastBlock = {}, updatePageData, buyTurtle } = usePageData();
+    const { hatchingTurtles = [], lastBlock = {}, updatePageData, buyTurtle, spentCoupons } = usePageData();
 
     return (
         <div className={st.layout}>
@@ -70,7 +70,9 @@ const HatchTurtlePage: FC = () => {
                         onClick={buyTurtle}
                         startIcon={<img src={turtleIcon} alt="" className={st.icon} />}
                     >
-                        {t('hatch_turtle.buttons.buy')}
+                        {t('hatch_turtle.buttons.buy', {
+                            spentCoupons,
+                        })}
                     </Button>
                 </div>
             </div>

@@ -1,5 +1,7 @@
-import React, { FC, useState } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { FC, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { toEggsInt } from '$shared/domain/amounts';
 
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -31,7 +33,8 @@ const BreedButton: FC = (): JSX.Element => {
         couponsQueryKey(userAddress),
     );
     const { updatePageData } = usePageData();
-    const turtleIncubationPrice = useTurtleIncubationPrice();
+    const { discountedPrice } = useTurtleIncubationPrice();
+    const turtleIncubationPrice = toEggsInt(discountedPrice);
     const [firstTurtle, secondTurtle] = useSelectedTurtles();
     const disabled = isLoading || !firstTurtle || !secondTurtle;
 
@@ -64,7 +67,7 @@ const BreedButton: FC = (): JSX.Element => {
     });
     return (
         <Button color={disabled ? 'secondary' : 'default'} size="medium" fluid disabled={disabled} onClick={breed}>
-            {isLoading ? <Spinner /> : <Trans i18nKey="turtles_breeding.breed_button.title" />}
+            {isLoading ? <Spinner /> : t('turtles_breeding.breed_button.title', {})}
         </Button>
     );
 };

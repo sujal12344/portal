@@ -362,7 +362,7 @@
         },
         "buttons": {
             "hatch": "Hatch a turtle for ",
-            "buy": "Buy a Turtle"
+            "buy": "Buy a Turtle, saved {{spentCoupons}}"
         }
     },
     "hatch_duckling": {
@@ -863,7 +863,7 @@
         "farming_tab": {
             "title": "Send to farming <span>{{value}} EGG/mo</span>",
             "button_free_text": "Send to farming",
-            "button_text": "Send to farming for {{value}} EGG",
+            "button_text": "Send to farming for {{value}} EGG, saved {{spentValue}} EGG",
             "rules": {
                 "title": "Rules",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",

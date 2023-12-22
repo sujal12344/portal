@@ -274,7 +274,6 @@ class Portfolio extends React.Component<IProps, IState> {
             auth,
             match: { params },
         } = this.props;
-        console.log('AUTHHHH', auth);
 
         const address = params && params.address && params.address !== 'null' ? params.address : auth.address;
         const activeTab = params && params.tab && params.tab !== 'null' && TabNames[params.tab] ? params.tab : '';
@@ -925,7 +924,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 this.state.hasFreePerch ? authService.claimFreePerch : authService.buyPerch,
                 this.props.auth.type,
                 this.state.selectedPerchColor,
-                perchPrice,
+                perchPrice.discountedPrice,
                 this.props.extraFee,
             );
 

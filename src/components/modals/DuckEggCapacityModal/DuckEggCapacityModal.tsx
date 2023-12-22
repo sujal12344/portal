@@ -1,6 +1,6 @@
 import { Trans, useTranslation } from 'react-i18next';
 
-import { noop, roundUp, stringifyFloat } from '$shared/utils';
+import { noop, stringifyFloat } from '$shared/utils';
 import { DUCK_INCREASE_CAPACITY_LIMIT } from '$shared/constants';
 import { toEggs } from '$shared/domain/amounts';
 
@@ -14,7 +14,6 @@ import { useSubmitOnEnterPress } from '$/hooks/form-elements';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import Range from '$/components/common/Range';
 import useDuckIncreaseCapacity from '$/pages/DuckPage/smarties/InDuckHunt/hooks/useDuckIncreaseCapacity';
-import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 
 import classes from './DuckEggCapacityModal.module.css';
 
@@ -37,7 +36,7 @@ const DuckEggCapacityModal = ({
 }: DuckEggCapacityModalProps): JSX.Element => {
     const { t } = useTranslation();
 
-    const { submit, rangeRef, onRangeChange, onInputChange, paymentAmount, capacity, loading } =
+    const { submit, rangeRef, onRangeChange, onInputChange, paymentAmount, spentCoupons, capacity, loading } =
         useDuckIncreaseCapacity({
             currentCapacity,
             initialTotalCapacity,
@@ -48,7 +47,6 @@ const DuckEggCapacityModal = ({
     const closeModal = useEffectiveCallback(() => setIsOpen(false));
     useSubmitOnEnterPress(submit);
     useOnEscapePress(isOpen ? closeModal : noop);
-    const { discountedPrice, spentCoupons } = useDiscountedPrice(roundUp(paymentAmount));
     const min = currentCapacity + 1;
     const max = currentCapacity + DUCK_INCREASE_CAPACITY_LIMIT;
     const disabled = loading;
@@ -87,7 +85,7 @@ const DuckEggCapacityModal = ({
                     <Trans i18nKey="duckpage.main_tab.in_duck_hunt.modal.close" />
                 </Button>
                 <Button color="default" onClick={submit} disabled={disabled}>
-                    {toEggs(discountedPrice)} EGG <br />
+                    {paymentAmount} EGG <br />
                     {toEggs(spentCoupons)} SAVED
                 </Button>
             </div>

@@ -69,7 +69,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
                 authService.buyTurtleBeach,
                 authType,
                 sandColorLetter,
-                sandPrice,
+                sandPrice.discountedPrice,
                 extraFee,
             );
 

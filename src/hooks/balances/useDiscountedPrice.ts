@@ -23,7 +23,7 @@ function useDiscountedPrice(price: integer | undefined | null): Partial<PriceDet
     }
 
     return {
-        discountedPrice: couponsService.calculateDiscountedPrice(price, coupons),
+        discountedPrice: couponsService.calculateDiscountedPrice(price, coupons).discountedPrice,
         spentCoupons: couponsService.calculateSpentCoupons(price, coupons),
     };
 }

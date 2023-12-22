@@ -23,7 +23,8 @@ interface Props {
 const HatchButton: FC<Props> = ({ updatePageData }) => {
     const { t } = useTranslation();
     const { userAddress, authType } = useAuth();
-    const duckHatchPrice = useDuckHatchPrice();
+    const { discountedPrice } = useDuckHatchPrice();
+    const duckHatchPrice = discountedPrice;
     const invalidateQueryCache = useInvalidateQueryCache(duckHatchPriceQueryKey(), couponsQueryKey(userAddress));
     const swalOptions = useMemo(() => getConfirmHatchingModalOptions(t, duckHatchPrice), [duckHatchPrice, t]);
 

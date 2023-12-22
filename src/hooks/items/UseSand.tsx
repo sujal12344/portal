@@ -3,6 +3,7 @@ import { useQuery, UseQueryResult } from 'react-query';
 import React, { FC, useEffect, useState, useMemo, useCallback } from 'react';
 
 import { TURTLE_COLORS } from '$shared/constants';
+import { DiscountedPrice } from '$shared/services/coupons/CommonCouponsService';
 
 import { authAddressSelector } from '$/store/selectors';
 import farmingTurtlesService from '$/services/api/turtles-farming';
@@ -16,7 +17,7 @@ export const useSand = (): UseQueryResult<Record<string, number>> => {
     return useQuery(['sand', address], () => farmingTurtlesService.getEmptySands(address), { staleTime: Infinity });
 };
 
-export const useSandPrice = (): UseQueryResult<eggint> => {
+export const useSandPrice = (): UseQueryResult<DiscountedPrice> => {
     const address = useSelector(authAddressSelector);
     return useQuery(['sand-price', address], () => pricesAndBalanceService.getBeachPriceForUser(address), {
         staleTime: Infinity,

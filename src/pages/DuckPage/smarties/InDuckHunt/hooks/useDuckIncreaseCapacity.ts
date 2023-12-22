@@ -5,6 +5,7 @@ import debounce from 'lodash.debounce';
 import { useLocation } from 'react-router-dom';
 
 import { DUCK_INCREASE_CAPACITY_LIMIT } from '$shared/constants';
+import { toEggsInt } from '$shared/domain/amounts';
 
 import duckHuntService from '$/services/api/duck-hunt';
 import { authTypeSelector } from '$/store/selectors';
@@ -23,6 +24,7 @@ interface UseDuckIncreaseCapacity extends UseRangeWithInputReturnType {
     capacity: number;
     submit: () => void;
     paymentAmount: number;
+    spentCoupons: integer;
     loading: boolean;
 }
 
@@ -41,7 +43,9 @@ const useDuckIncreaseCapacity = ({
 
     const [capacity, setCapacity] = useState(currentCapacity + 1);
     const [paymentAmount, setPaymentAmount] = useState<integer>(0 as integer);
-    const discountedPaymentAmount = useDiscountedPrice(paymentAmount).discountedPrice;
+    const { discountedPrice, spentCoupons } = useDiscountedPrice(paymentAmount);
+    const discountedPaymentAmount = toEggsInt(discountedPrice);
+    const spentCouponsPaymentAmount = spentCoupons;
     const [loading, setLoading] = useState(false);
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const location = useLocation();
@@ -73,7 +77,6 @@ const useDuckIncreaseCapacity = ({
         () => debounce(calculateIncreaseEggsCapacity, 500),
         [calculateIncreaseEggsCapacity],
     );
-
     // Stop the invocation of the debounced function
     // // after unmounting
     useEffect(
@@ -126,13 +129,14 @@ const useDuckIncreaseCapacity = ({
             setIsOpen(true);
         }
     });
-
+    // console.log('OLD', rangeInput);
     return {
         calculateIncreaseEggsCapacity,
         ...rangeInput,
         capacity,
         submit,
         paymentAmount: discountedPaymentAmount,
+        spentCoupons: spentCouponsPaymentAmount,
         loading,
     };
 };

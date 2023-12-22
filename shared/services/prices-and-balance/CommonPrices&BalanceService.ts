@@ -18,6 +18,7 @@ import {
     getShareAssetPrice,
 } from './utils';
 import { log } from '../log';
+import { DiscountedPrice } from '../coupons/CommonCouponsService';
 
 const PUZZLE_POOLS = getAddress('PUZZLE_POOLS');
 
@@ -541,7 +542,7 @@ abstract class CommonPricesBalanceService {
         return isMistletoeStaked ? 10 : 0;
     };
 
-    getPerchPriceForUser = async (userAddress: addressId): Promise<eggint> => {
+    getPerchPriceForUser = async (userAddress: addressId): Promise<DiscountedPrice> => {
         const [discount, coupons] = await Promise.all([
             this.getPerchDiscount(userAddress),
             this.couponsService.fetchAvailableCoupons(userAddress),
@@ -551,7 +552,7 @@ abstract class CommonPricesBalanceService {
         return this.couponsService.calculateDiscountedPrice(discountedPrice, coupons);
     };
 
-    getBeachPriceForUser = async (userAddress: addressId): Promise<eggint> => {
+    getBeachPriceForUser = async (userAddress: addressId): Promise<DiscountedPrice> => {
         const [discount, coupons] = await Promise.all([
             this.getPerchDiscount(userAddress),
             this.couponsService.fetchAvailableCoupons(userAddress),
@@ -561,15 +562,15 @@ abstract class CommonPricesBalanceService {
         return this.couponsService.calculateDiscountedPriceTurtles(discountedPrice, coupons);
     };
 
-    calculateDuckHatchPrice = (lastDuckPrice: eggint, availableCoupons: integer): integer => {
+    calculateDuckHatchPrice = (lastDuckPrice: eggint, availableCoupons: integer): DiscountedPrice => {
         return this.couponsService.calculateDiscountedPrice(int(lastDuckPrice + 2e6), availableCoupons);
     };
 
-    calculateTurtleHatchPrice = (lastTurtlePrice: eggint, availableCoupons: integer): integer => {
+    calculateTurtleHatchPrice = (lastTurtlePrice: eggint, availableCoupons: integer): DiscountedPrice => {
         return this.couponsService.calculateDiscountedPrice(int(lastTurtlePrice), int(0));
     };
 
-    getDuckHatchPrice = async (userAddress: addressId): Promise<eggint> => {
+    getDuckHatchPrice = async (userAddress: addressId): Promise<DiscountedPrice> => {
         const [lastDuckPrice, availableCoupons] = await Promise.all([
             this.incubatorService.fetchLastDuckHatchPrice(),
             this.couponsService.fetchAvailableCoupons(userAddress),
