@@ -2057,7 +2057,7 @@ const PortfolioWrapper = (props) => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { data: duplicatorFee } = useOracleStaticValue('duplicatorFee');
     const { address = userAddress } = useParams<{ address?: addressId }>();
-
+    //TODO: WHY IS THIS 4 TIMES INVOKED
     getReferrerAddressAndStore(authType, publicKey);
     if (!isAddress(address)) {
         return <Redirect to={ROUTES.WELCOME} />;

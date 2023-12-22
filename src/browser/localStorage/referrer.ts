@@ -32,9 +32,7 @@ export const getReferrerAddress = (): string => {
 
 export const getReferrerAddressAndStore = (authType: string, publicKey: string): string => {
     const referrer = localStorage.getItem('referrer');
-    //TODO: do a call to the backend
     const getReferrer = referrer && referrer !== 'undefined' && referrer !== undefined ? referrer : '';
-    console.log('TESTTTTTTTTTT');
     if (getReferrer) {
         console.log('referrrerr foundd');
         if (publicKey) {
