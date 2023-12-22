@@ -1284,6 +1284,51 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    startShakeIt = async (authType, assetId, feeAmount) => {
+        const txOptions = {
+            dApp: LOOT_BOXES_DAPP_ADDRESS,
+            call: {
+                function: 'startShakeItBaby',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId,
+                    amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: feeAmount,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    finishShakeIt = async (authType, initTxId, feeAmount) => {
+        const txOptions = {
+            dApp: LOOT_BOXES_DAPP_ADDRESS,
+            call: {
+                function: 'finishShakeItBaby',
+                args: [
+                    {
+                        type: 'string',
+                        value: initTxId,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: feeAmount,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     initRebirth = async (authType, assetId, rebirthPrice: integer, feeAmount) => {
         const txOptions = {
             dApp: REBIRTH_DAPP_ADDRESS,

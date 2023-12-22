@@ -62,6 +62,8 @@ export const isTurtle = ({ name }: { name: string }) => name.startsWith('TRTL-')
 
 export const isDuckling = ({ name }: { name: string }) => name.startsWith('BABY-');
 
+export const isArtefact = ({ name }: { name: string }) => name.startsWith('ART-');
+
 export const isJackpot = (duck: { name: string } | { generation: string }): boolean =>
     'generation' in duck ? duck.generation === 'J' : getDuckGeneration(duck.name) === 'J';
 

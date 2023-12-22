@@ -40,6 +40,7 @@ const Routes = ({ location }) => (
             <Route path={ROUTES.DUCKLING} component={AppRoutes} />
             <Route path={ROUTES.REBIRTH_TURTLE} component={AppRoutes} />
             <Route path={ROUTES.REBIRTH} component={AppRoutes} />
+            <Route path={ROUTES.SHAKEIT} component={AppRoutes} />
             <Route path={ROUTES.ITEM} component={AppRoutes} />
             <Route path={ROUTES.PETE} component={AppRoutes} />
             <Route path={ROUTES.BREEDING} component={AppRoutes} />

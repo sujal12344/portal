@@ -71,6 +71,7 @@ const ROUTES = {
     METAVERSE_DAY: '/event/metaverse-day',
     REBIRTH_TURTLE: '/rebirth-turtle/:nftId',
     REBIRTH: '/rebirth/:nftId',
+    SHAKEIT: '/shake-it/:nftId',
     WELCOME: '/welcome',
     BUY_EGG: '/get-egg',
     BUY_EGG_EXCHANGES: '/get-egg/exchanges',

@@ -34,6 +34,7 @@ import warsService from '$/services/api/wars';
 import babyDuckService from '$/services/api/baby-duck';
 import scanService from '$/services/api/scan';
 import ducksService from '$/services/api/ducks';
+import shakeItService from '$/services/api/shakeIt';
 import metaraceService from '$/services/api/metarace';
 import duckHuntService from '$/services/api/duck-hunt';
 import referralService from '$/services/api/referral';
@@ -59,6 +60,7 @@ import useJuneFirstCharityModalOpener from '$/hooks/useJuneFirstCharityModalOpen
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import turtlesService from '$/services/api/turtles';
 import PeteCard from '$/components/Cards/PeteCard/PeteCard';
+import ShakeItGates from '$/components/Cards/ShakeItGates';
 import { getReferrerAddressAndStore } from '$/browser/localStorage';
 
 import SelectDuckForArtefactModal from './components/Modals/DuckModal/SelectDuckForArtefactModal';
@@ -173,6 +175,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.DucksIdle]: 0,
             [Tabs.RebirthsTurtles]: 0,
             [Tabs.Pete]: 0,
+            [Tabs.ShakeIt]: 0,
         },
         currentPage: {
             [Tabs.AllDucks]: 1,
@@ -194,6 +197,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.DucksIdle]: 1,
             [Tabs.RebirthsTurtles]: 1,
             [Tabs.Pete]: 1,
+            [Tabs.ShakeIt]: 1,
         },
         items: {
             [Tabs.AllDucks]: [],
@@ -219,6 +223,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.DucksIdle]: [],
             [Tabs.RebirthsTurtles]: [],
             [Tabs.Pete]: [],
+            [Tabs.ShakeIt]: [],
         },
 
         activeTab: Tabs.AllDucks,
@@ -321,6 +326,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 this.updateRebirths(address);
                 this.updateRebirthsTurtles(address);
                 this.updateBabyDucks(address);
+                this.updateShakeIt(address);
 
                 this.setState({
                     address,
@@ -446,6 +452,23 @@ class Portfolio extends React.Component<IProps, IState> {
             pagesNumber: {
                 ...pagesNumber,
                 [Tabs.Pete]: 0,
+            },
+        }));
+    }
+
+    async updateShakeIt(address) {
+        const allShakeIt = await shakeItService.getShakes(address);
+        const filteredShakeIt = allShakeIt.filter(
+            (shakeIt) => shakeIt.status === 'open' && shakeIt.assetId !== undefined,
+        );
+        this.setState(({ items, pagesNumber }) => ({
+            items: {
+                ...items,
+                [Tabs.ShakeIt]: filteredShakeIt,
+            },
+            pagesNumber: {
+                ...pagesNumber,
+                [Tabs.ShakeIt]: Math.ceil(filteredShakeIt.length / 4),
             },
         }));
     }
@@ -2006,7 +2029,10 @@ class Portfolio extends React.Component<IProps, IState> {
                                     itemsOnPage.map((rebirth: { assetId: string }) => (
                                         <RebirthTurtlesGates key={rebirth.assetId} assetId={rebirth.assetId} />
                                     ))}
-
+                                {activeTab === Tabs.ShakeIt &&
+                                    itemsOnPage.map((shakeIt: { assetId: string }) => (
+                                        <ShakeItGates key={shakeIt.assetId} assetId={shakeIt.assetId} />
+                                    ))}
                                 {(activeTab === Tabs.BabyDucks ||
                                     activeTab === Tabs.GenesisDuckling ||
                                     activeTab === Tabs.BredDucklings) &&

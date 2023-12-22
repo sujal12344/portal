@@ -87,3 +87,11 @@ export interface IRebirths {
     issueHeight: number;
     transactionId: string;
 }
+
+export interface IShakeIt {
+    assetType: 'ART';
+    assetId: string;
+    timestamp: Date;
+    issueHeight: number;
+    transactionId: string;
+}

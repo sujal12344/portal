@@ -22,6 +22,7 @@ export const Tabs = {
     DucksIdle: 20,
     RebirthsTurtles: 21,
     Pete: 22,
+    ShakeIt: 23,
 };
 
 export const TabNames = {
@@ -45,6 +46,7 @@ export const TabNames = {
     'ducks-idle': Tabs.DucksIdle,
     'rebirths-turtles': Tabs.RebirthsTurtles,
     'pete': Tabs.Pete,
+    'shake-it': Tabs.ShakeIt,
 };
 
 export const findTabNameByIndex = {
@@ -68,6 +70,7 @@ export const findTabNameByIndex = {
     [Tabs.DucksIdle]: 'ducks-idle',
     [Tabs.RebirthsTurtles]: 'rebirths-turtles',
     [Tabs.Pete]: 'pete',
+    [Tabs.ShakeIt]: 'shake-it',
 };
 
 export const PerchColor = {

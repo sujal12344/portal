@@ -16,6 +16,7 @@ interface IConfig {
     BABY_DUCKS_DAPP_ADDRESS: string;
     RENT_DAPP_ADDRESS: string;
     PETE_DAPP_ADDRESS: string;
+    LOOT_BOXES_DAPP_ADDRESS: string;
     NODE_URL: string;
 }
 

@@ -8,6 +8,7 @@ import localCache from '../../services/local-cache';
 
 const REBIRTH_DAPP_ADDRESS = configService.getValue('REBIRTH_DAPP_ADDRESS');
 const TURTLE_REBIRTH_DAPP_ADDRESS = configService.getValue('TURTLE_REBIRTH_DAPP_ADDRESS');
+const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 
 const processNfts = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
@@ -29,6 +30,11 @@ const processNfts = async (transactions: ParsedTransaction[]) => {
         }
         if (hasInvocationOf(TURTLE_REBIRTH_DAPP_ADDRESS).methods('initRebirth')) {
             for (const assetId of transaction.nftsTransfers.toAddress(TURTLE_REBIRTH_DAPP_ADDRESS)) {
+                await removeNft(assetId);
+            }
+        }
+        if (hasInvocationOf(LOOT_BOXES_DAPP_ADDRESS).methods('startShakeItBaby')) {
+            for (const assetId of transaction.nftsTransfers.toAddress(LOOT_BOXES_DAPP_ADDRESS)) {
                 await removeNft(assetId);
             }
         }

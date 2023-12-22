@@ -2,7 +2,15 @@ import { configService } from '../../../../cache-common/ConfigService';
 import type { AssetStateUpdate, ParsedTransaction } from '../../types';
 import { getChangedAsset, getNftType } from '../../domain/nfts';
 import { findDataEntryByKey, getNewOwnerOfAsset } from '../../domain/filters';
-import { getDuckColor, getDuckGeneration, getGenesTemplate, isDuck, isDuckling, isTurtle } from '../../domain/ducks';
+import {
+    getDuckColor,
+    getDuckGeneration,
+    getGenesTemplate,
+    isArtefact,
+    isDuck,
+    isDuckling,
+    isTurtle,
+} from '../../domain/ducks';
 import { getInvocation } from '../../domain/updates';
 import nftsRepository from '../../repositories/nfts';
 import ducksRepository from '../../repositories/ducks';
@@ -21,6 +29,7 @@ const TURTLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('TURTLES_INCUBATOR
 const BREEDER_DAPP_ADDRESS = configService.getValue('BREEDER_DAPP_ADDRESS');
 const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
 const BREEDING_BABY_DUCKS_DAPP_ADDRESS = configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS');
+//const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 
 const achievementsProcessor = DucksAchievementsProcessor.getInstance();
 const ducklingsProcessor = DucklingsProcessor.getInstance();

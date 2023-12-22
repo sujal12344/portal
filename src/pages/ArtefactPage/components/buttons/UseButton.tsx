@@ -11,6 +11,7 @@ import ActionButton from './ActionButton';
 import StakeButton from './StakeButton';
 import CooldownButton from './CooldownButton';
 import UseItemOnAccountButton from './UseItemOnAccountButton';
+import UseShakeItButton from './UseShakeItButton';
 
 const UseButton = (): JSX.Element | null => {
     const { userAddress } = useAuth();
@@ -46,6 +47,9 @@ const UseButton = (): JSX.Element | null => {
         return <UseItemOnAccountButton artefact={item} />;
     }
 
+    if (item.type === 'ART-SNW_GLBES') {
+        return <UseShakeItButton />;
+    }
     return (
         <ActionButton color="secondary" disabled>
             <Trans i18nKey="artefact.use" />

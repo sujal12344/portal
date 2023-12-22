@@ -21,4 +21,5 @@ export { default as RentalDucksModel, type RentalDucks } from './rental-ducks';
 export { default as BreedingsModel } from './breedings';
 export { default as HatchesModel } from './hatches';
 export { default as RebirthsModel } from './rebirths';
+export { default as shakeItModel } from './shakeIt';
 export { default as BoostersModel, type Booster } from './boosters';

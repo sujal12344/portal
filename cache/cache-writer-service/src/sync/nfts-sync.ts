@@ -16,6 +16,7 @@ import processBreeding from './processors/breeding-processor';
 import processHatches from './processors/hatches-processor';
 import processRebirths from './processors/rebirths-processor';
 import processBoosters from './processors/boosters-processor';
+import processShakeIt from './processors/shakeIt-processor';
 
 const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
     if (value.update === 'append') {
@@ -33,6 +34,7 @@ const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
                 processBreeding(transactions),
                 processHatches(transactions),
                 processRebirths(transactions),
+                processShakeIt(transactions),
                 processBoosters(transactions),
             ]);
             await nftsBlockchainCursor.setHeight(value.height);

@@ -246,7 +246,8 @@
             "turtles": "Turtles",
             "turtle_on_sale": "On sale",
             "ducks_idle": "Idle",
-            "rebirths_turtles": "Rebirths Turtles"
+            "rebirths_turtles": "Rebirths Turtles",
+            "shake_it": "Shake It!!"
         },
         "no_empty_perches": "There are no empty perches...",
         "no_free_mantles": "There are no free mantles...",
@@ -1100,6 +1101,14 @@
             "text": "Turtle is locked in another smart contract. To continue, unlock it first!",
             "link": "Back to the main tab"
         }
+    },
+    "shakeIt":{
+        "progress": "Shake it in progress",
+        "globe":"Snow Globe",
+        "started":"Shake it started",
+        "finished":"Shake it finished",
+        "claim_btn_text":"Claim",
+        "claim_the_result":"Click on the button below to see the shake result !!"
     },
     "rebirth": {
         "progress": "Rebirth in progress",
