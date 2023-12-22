@@ -8,7 +8,6 @@ import sentryLoggerService, { SentryLoggingTags } from './LoggerService';
 import { attempt, log } from './utils';
 import ducksStorage from './local-storages/ducks';
 import wearableContractDataStorage from './contracts-storages/wearable';
-import { SkillType } from './config/types';
 
 class AppConfigService {
     protected cache = new CacheMap<keyof AppConfig, any>({ ttl: 2 * ONE_MINUTE });
@@ -113,7 +112,13 @@ class AppConfigService {
         const userDucks = ducksStorage.getOwnedByUser(address);
         const bonusses = await wearableContractDataStorage.getTotalBonusFromPets(userDucks);
         const totalAdditionalRange = bonusses.additionalRangePinguin + bonusses.additionalRangeSledge;
-        log('[OPENINGSDISTANCE]', totalAdditionalRange, this.getEggOpeningDistance());
+        log(
+            '[OPENINGSDISTANCE]',
+            totalAdditionalRange,
+            bonusses.additionalRangePinguin,
+            bonusses.additionalRangeSledge,
+            this.getEggOpeningDistance(),
+        );
         return totalAdditionalRange + this.getEggOpeningDistance();
     }
 

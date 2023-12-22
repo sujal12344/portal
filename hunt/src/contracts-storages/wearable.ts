@@ -9,7 +9,7 @@ const FIRE_ITEMS_FULL_COUNT = 5;
 const now = new Date().getMonth();
 const nowDay = new Date().getDate();
 const isWinterTime = (now == 11 && nowDay > 21) || now == 0 || now == 1 || (now == 2 && nowDay < 21);
-
+console.log('[WINTERTIME]', isWinterTime);
 const PET_BONUS_MAP = {
     'ART-PLR_BEAR': {
         additionalLimit: 0,
@@ -145,6 +145,7 @@ class WearableContractDataStorage {
             (acc, connection) => {
                 const pet = PET_BONUS_MAP[connection.item.name];
                 if (pet) {
+                    console.log('[PET DUCKID]', duckId, pet);
                     return {
                         //TODO: MAKE SURE ONLY 1 PET WORKS/DUCK TO PREVENT ABUSE
                         additionalLimit: acc.additionalLimit + pet.additionalLimit,
