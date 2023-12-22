@@ -111,7 +111,7 @@ const goldenEggRepository = {
                 })
                 .sort({ createdAt: -1 })
                 //TODO: DO THIS PROPERLY!!!!!!!!!!!!!!
-                .limit(1000)
+                .limit(750)
                 .lean()
                 .exec()
         );
