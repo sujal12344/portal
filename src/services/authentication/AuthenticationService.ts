@@ -468,11 +468,14 @@ class AuthenticationService {
                 assetId: WAVES_ASSET_ID,
                 amount: extraFee,
             },
-            {
+        ];
+        if (amount > 0) {
+            payments.push({
                 assetId: EGG_ASSET_ID,
                 amount,
-            },
-        ];
+            });
+        }
+
         const txOptions = {
             dApp: dappAddress,
             call: {

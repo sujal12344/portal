@@ -41,8 +41,7 @@ const useDuckIncreaseCapacity = ({
 
     const [capacity, setCapacity] = useState(currentCapacity + 1);
     const [paymentAmount, setPaymentAmount] = useState<integer>(0 as integer);
-    const { discountedPrice, spentCoupons } = useDiscountedPrice(paymentAmount);
-    const spentCouponsPaymentAmount = spentCoupons;
+    const discountedPaymentAmount = useDiscountedPrice(paymentAmount).discountedPrice;
     const [loading, setLoading] = useState(false);
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const location = useLocation();
@@ -56,7 +55,7 @@ const useDuckIncreaseCapacity = ({
             setLoading(false);
 
             if (!Number.isInteger(newEggs)) {
-                return discountedPrice;
+                return discountedPaymentAmount;
             }
 
             if (newEggs <= 0) {
@@ -115,7 +114,7 @@ const useDuckIncreaseCapacity = ({
                 authType,
                 duckId,
                 capacity - currentCapacity,
-                discountedPrice,
+                discountedPaymentAmount,
                 extraFee,
             );
             await waitForTransaction();
@@ -133,8 +132,7 @@ const useDuckIncreaseCapacity = ({
         ...rangeInput,
         capacity,
         submit,
-        paymentAmount: discountedPrice,
-        spentCoupons: spentCouponsPaymentAmount,
+        paymentAmount: discountedPaymentAmount,
         loading,
     };
 };
