@@ -1,7 +1,5 @@
-import { FC, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-
-import { toEggsInt } from '$shared/domain/amounts';
+import React, { FC, useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -25,7 +23,6 @@ const BreedButton: FC = (): JSX.Element => {
     const { t } = useTranslation();
     const [isLoading, setIsLoading] = useState(false);
     const { authType, userAddress } = useAuth();
-    // const breedingPrice = useBreedingPrice();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const invalidateQueryCache = useInvalidateQueryCache(
         turtlesForBreedingQueryKey(userAddress),
@@ -33,8 +30,7 @@ const BreedButton: FC = (): JSX.Element => {
         couponsQueryKey(userAddress),
     );
     const { updatePageData } = usePageData();
-    const { discountedPrice } = useTurtleIncubationPrice();
-    const turtleIncubationPrice = toEggsInt(discountedPrice);
+    const turtleIncubationPrice = useTurtleIncubationPrice();
     const [firstTurtle, secondTurtle] = useSelectedTurtles();
     const disabled = isLoading || !firstTurtle || !secondTurtle;
 
