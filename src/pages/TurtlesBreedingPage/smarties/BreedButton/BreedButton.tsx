@@ -63,7 +63,7 @@ const BreedButton: FC = (): JSX.Element => {
     });
     return (
         <Button color={disabled ? 'secondary' : 'default'} size="medium" fluid disabled={disabled} onClick={breed}>
-            {isLoading ? <Spinner /> : t('turtles_breeding.breed_button.title', {})}
+            {isLoading ? <Spinner /> : <Trans i18nKey="turtles_breeding.breed_button.title" />}
         </Button>
     );
 };

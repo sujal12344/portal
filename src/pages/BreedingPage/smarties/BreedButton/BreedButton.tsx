@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { useSetRecoilState } from 'recoil';
-import { useTranslation } from 'react-i18next';
-
-import { toEggs, toEggsInt } from '$shared/domain/amounts';
+import { Trans, useTranslation } from 'react-i18next';
 
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -27,9 +25,7 @@ const BreedButton = (): JSX.Element => {
     const [isLoading, setIsLoading] = useState(false);
     const setBornDuckling = useSetRecoilState(bornDucklingAtom);
     const { authType, userAddress } = useAuth();
-    const { discountedPrice, spentCoupons } = useBreedingPrice();
-    const breedingPrice = toEggsInt(discountedPrice);
-    const breedingSpentCoupons = toEggs(spentCoupons);
+    const breedingPrice = useBreedingPrice();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const invalidateQueryCache = useInvalidateQueryCache(
         ducksForBreedingQueryKey(userAddress),
@@ -71,13 +67,7 @@ const BreedButton = (): JSX.Element => {
 
     return (
         <Button color={disabled ? 'secondary' : 'default'} size="medium" fluid disabled={disabled} onClick={breed}>
-            {isLoading ? (
-                <Spinner />
-            ) : (
-                t('breeding.breed_button.title', {
-                    breedingSpentCoupons,
-                })
-            )}
+            {isLoading ? <Spinner /> : <Trans i18nKey="breeding.breed_button.title" />}
         </Button>
     );
 };

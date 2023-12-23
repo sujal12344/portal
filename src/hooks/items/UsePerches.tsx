@@ -3,7 +3,6 @@ import { useQuery, UseQueryResult } from 'react-query';
 import React, { FC, useEffect, useState, useMemo, useCallback } from 'react';
 
 import { DUCK_COLORS } from '$shared/constants';
-import { DiscountedPrice } from '$shared/services/coupons/CommonCouponsService';
 
 import { useDuckDetails, useDuckParams } from '$/hooks/duck';
 import { authAddressSelector } from '$/store/selectors';
@@ -15,7 +14,7 @@ export const usePerches = (): UseQueryResult<Record<string, number>> => {
     return useQuery(['perches', address], () => farmingService.getEmptyPerches(address), { staleTime: Infinity });
 };
 
-export const usePerchPrice = (): UseQueryResult<DiscountedPrice> => {
+export const usePerchPrice = (): UseQueryResult<eggint> => {
     const address = useSelector(authAddressSelector);
     return useQuery(['perch-price', address], () => pricesAndBalanceService.getPerchPriceForUser(address), {
         staleTime: Infinity,
@@ -62,6 +61,7 @@ const PerchProvider: FC<PerchProviderProps> = (props) => {
 
     const changeUserHasPerches = useCallback((numPerch: number) => {
         setUserHasPerches(numPerch > 0);
+        console.log(`${numPerch} + numPerch`);
     }, []);
     const changePerchColor = useCallback(
         (duckDetails) => {
@@ -99,10 +99,15 @@ const PerchProvider: FC<PerchProviderProps> = (props) => {
         if (perches && Object.keys(perches).length > 0) {
             const checkHighPerch = Object.keys(perches).reduce((acc, key) => {
                 if (key === perchColorLetter) {
+                    console.log(`${perchColorLetter} + perchColorLetter`);
                     return perchColorLetter;
                 }
                 return acc;
             });
+
+            console.log(`${checkHighPerch} + checkHighPerch`);
+            console.log(`${perches[checkHighPerch]} + perches[checkHighPerch]`);
+            console.log(`${numPerch} + numPerch `);
             setNumPerch(perches[checkHighPerch]);
             changeUserHasPerches(numPerch);
         }

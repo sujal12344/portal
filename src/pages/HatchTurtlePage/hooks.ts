@@ -18,7 +18,6 @@ import useBreedingTurtles, { breedingTurtlesQueryKey } from '$/hooks/turtle/useB
 interface PageData {
     hatchingTurtles: HatchingTurtlesParams[] | undefined;
     breedingTurtles: HatchingTurtlesParams[] | undefined;
-    spentCoupons: integer;
     lastBlock: ILastBlockHeader | undefined | null;
     loading: boolean;
     updatePageData: () => void;
@@ -49,7 +48,7 @@ export const usePageData = (): PageData => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { authType } = useAuth();
     const turtleHatchPrice = useTurtleHatchPrice();
-    const spentCoupons = turtleHatchPrice.spentCoupons;
+
     const buyTurtle = useEffectiveCallback(async () => {
         if (turtleHatchPrice == null) {
             showErrorMessage(t, `Turtleling's price doesn't found`);
@@ -59,7 +58,7 @@ export const usePageData = (): PageData => {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.buyGenesisTurtle,
                 authType,
-                turtleHatchPrice.discountedPrice * 1500000 + 1500000,
+                turtleHatchPrice * 1500000 + 1500000,
                 extraFee,
             );
             await waitForTransaction();
@@ -72,7 +71,6 @@ export const usePageData = (): PageData => {
     return {
         hatchingTurtles,
         breedingTurtles,
-        spentCoupons,
         lastBlock,
         loading: isHatchingTurtlesLoading || isLastBlockLoading || isBreedingTurtlesLoading,
         updatePageData,

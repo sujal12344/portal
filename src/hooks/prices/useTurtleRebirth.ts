@@ -1,13 +1,12 @@
 import { int } from '$shared/utils';
 
-import useDiscountedPrice, { PriceDetails } from '$/hooks/balances/useDiscountedPrice';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
-const useTurtleRebirthPrice = (): PriceDetails => {
+const useTurtleRebirthPrice = (): eggint => {
     const { data: eggPrice } = useOracleStaticValue('turtleEggRebirthPrice');
-    const { originalPrice, discountedPrice, spentCoupons } = useDiscountedPrice(eggPrice ?? int(0));
-
-    return { originalPrice, discountedPrice, spentCoupons };
+    const rebirthWithDiscounted = useDiscountedPrice(eggPrice ?? int(0)).discountedPrice;
+    return rebirthWithDiscounted;
 };
 
 export default useTurtleRebirthPrice;

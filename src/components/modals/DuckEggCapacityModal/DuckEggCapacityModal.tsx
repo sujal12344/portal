@@ -1,8 +1,7 @@
 import { Trans, useTranslation } from 'react-i18next';
 
 import { noop, stringifyFloat } from '$shared/utils';
-import { DUCK_INCREASE_CAPACITY_LIMIT } from '$shared/constants';
-import { toEggs } from '$shared/domain/amounts';
+import { DUCK_INCREASE_CAPACITY_LIMIT, EGG_DECIMALS } from '$shared/constants';
 
 import Modal from '$/components/common/Modal';
 import Title from '$/components/common/Title';
@@ -36,7 +35,7 @@ const DuckEggCapacityModal = ({
 }: DuckEggCapacityModalProps): JSX.Element => {
     const { t } = useTranslation();
 
-    const { submit, rangeRef, onRangeChange, onInputChange, paymentAmount, spentCoupons, capacity, loading } =
+    const { submit, rangeRef, onRangeChange, onInputChange, paymentAmount, capacity, loading } =
         useDuckIncreaseCapacity({
             currentCapacity,
             initialTotalCapacity,
@@ -47,9 +46,12 @@ const DuckEggCapacityModal = ({
     const closeModal = useEffectiveCallback(() => setIsOpen(false));
     useSubmitOnEnterPress(submit);
     useOnEscapePress(isOpen ? closeModal : noop);
+
     const min = currentCapacity + 1;
     const max = currentCapacity + DUCK_INCREASE_CAPACITY_LIMIT;
     const disabled = loading;
+    const formattedAmount = (paymentAmount / EGG_DECIMALS).toFixed(4);
+
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
             <Title className={classes.title}>
@@ -85,8 +87,7 @@ const DuckEggCapacityModal = ({
                     <Trans i18nKey="duckpage.main_tab.in_duck_hunt.modal.close" />
                 </Button>
                 <Button color="default" onClick={submit} disabled={disabled}>
-                    {paymentAmount} EGG <br />
-                    {toEggs(spentCoupons)} SAVED
+                    {formattedAmount} EGG
                 </Button>
             </div>
         </Modal>

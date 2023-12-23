@@ -30,16 +30,16 @@ const TabRebirth: FC = () => {
     const { t } = useTranslation();
     const { authType } = useAuth();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const rebirthPriceInt = useTurtleRebirthPrice();
 
-    const { discountedPrice, spentCoupons } = useTurtleRebirthPrice();
-    const rebirthSpentCoupuns = toEggs(spentCoupons);
-    const rebirthPrice = useMemo(() => toEggs(discountedPrice), [discountedPrice]);
+    const rebirthPrice = useMemo(() => toEggs(rebirthPriceInt), [rebirthPriceInt]);
+
     const { data: { assetId } = {} } = useTurtleDetails(nftId);
     const { data: spicePrice } = useOracleStaticValue('turtleSpiceRebirthPrice');
     const { data: wavesPrice } = useOracleStaticValue('turtleWavesRebirthPrice');
     const showWavesPrice = (wavesPrice || 0) / 100000000;
     const showSpicePrice = (spicePrice || 0) / 100000000;
-    const showEggPrice = discountedPrice / 1000000;
+    const showEggPrice = rebirthPriceInt / 1000000;
     const handleReborn = useEffectiveCallback(async () => {
         if (!assetId) {
             return;
@@ -84,7 +84,7 @@ const TabRebirth: FC = () => {
                 assetId,
                 wavesPrice,
                 spicePrice,
-                discountedPrice,
+                rebirthPriceInt,
             );
 
             await waitForTransaction();
@@ -110,13 +110,11 @@ const TabRebirth: FC = () => {
                             {rebirthPrice === 0
                                 ? t('turtlepage.rebirth_tab.btn_free_text', {
                                       rebirthPrice,
-                                      rebirthSpentCoupuns,
                                       showWavesPrice,
                                       showSpicePrice,
                                   })
                                 : t('turtlepage.rebirth_tab.btn_text', {
                                       rebirthPrice,
-                                      rebirthSpentCoupuns,
                                       showWavesPrice,
                                       showSpicePrice,
                                   })}

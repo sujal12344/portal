@@ -30,9 +30,9 @@ const TabRebirth: FC = () => {
     const { t } = useTranslation();
     const { authType } = useAuth();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
-    const { discountedPrice, spentCoupons } = useRebirthPrice();
-    const rebirthSpentCoupuns = toEggs(spentCoupons);
-    const rebirthPrice = useMemo(() => toEggs(discountedPrice), [discountedPrice]);
+    const rebirthPriceInt = useRebirthPrice();
+    const rebirthPrice = useMemo(() => toEggs(rebirthPriceInt), [rebirthPriceInt]);
+
     const { data: { assetId } = {} } = useDuckDetails(nftId);
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
@@ -73,7 +73,7 @@ const TabRebirth: FC = () => {
                 authService.initRebirth,
                 authType,
                 assetId,
-                discountedPrice,
+                rebirthPriceInt,
                 extraFee,
             );
 
@@ -98,13 +98,8 @@ const TabRebirth: FC = () => {
                     <LockedIfBusy>
                         <Button fluid size="medium" onClick={handleReborn}>
                             {rebirthPrice === 0
-                                ? t('duckpage.rebirth_tab.btn_free_text', {
-                                      rebirthSpentCoupuns,
-                                  })
-                                : t('duckpage.rebirth_tab.btn_text', {
-                                      rebirthPrice,
-                                      rebirthSpentCoupuns,
-                                  })}
+                                ? t('duckpage.rebirth_tab.btn_free_text')
+                                : t('duckpage.rebirth_tab.btn_text', { rebirthPrice })}
                         </Button>
                     </LockedIfBusy>
                 )}

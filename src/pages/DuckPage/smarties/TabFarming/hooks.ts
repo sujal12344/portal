@@ -81,7 +81,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
                 authService.buyPerch,
                 authType,
                 perchColorLetter,
-                perchPrice.discountedPrice,
+                perchPrice,
                 extraFee,
             );
 

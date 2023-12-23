@@ -5,7 +5,6 @@ import debounce from 'lodash.debounce';
 import { useLocation } from 'react-router-dom';
 
 import { DUCK_INCREASE_CAPACITY_LIMIT } from '$shared/constants';
-import { toEggsInt } from '$shared/domain/amounts';
 
 import duckHuntService from '$/services/api/duck-hunt';
 import { authTypeSelector } from '$/store/selectors';
@@ -24,7 +23,6 @@ interface UseDuckIncreaseCapacity extends UseRangeWithInputReturnType {
     capacity: number;
     submit: () => void;
     paymentAmount: number;
-    spentCoupons: integer;
     loading: boolean;
 }
 
@@ -76,6 +74,7 @@ const useDuckIncreaseCapacity = ({
         () => debounce(calculateIncreaseEggsCapacity, 500),
         [calculateIncreaseEggsCapacity],
     );
+
     // Stop the invocation of the debounced function
     // // after unmounting
     useEffect(
@@ -128,6 +127,7 @@ const useDuckIncreaseCapacity = ({
             setIsOpen(true);
         }
     });
+
     return {
         calculateIncreaseEggsCapacity,
         ...rangeInput,

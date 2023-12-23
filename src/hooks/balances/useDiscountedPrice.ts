@@ -3,7 +3,7 @@ import { int } from '$shared/utils';
 import couponsService from '$/services/api/coupons';
 import useCoupons from '$/hooks/balances/useCoupons';
 
-export interface PriceDetails {
+interface PriceDetails {
     originalPrice: integer;
     discountedPrice: integer;
     spentCoupons: integer;
@@ -23,7 +23,7 @@ function useDiscountedPrice(price: integer | undefined | null): Partial<PriceDet
     }
 
     return {
-        discountedPrice: couponsService.calculateDiscountedPrice(price, coupons).discountedPrice,
+        discountedPrice: couponsService.calculateDiscountedPrice(price, coupons),
         spentCoupons: couponsService.calculateSpentCoupons(price, coupons),
     };
 }

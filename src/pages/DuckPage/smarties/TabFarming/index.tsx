@@ -2,7 +2,6 @@ import React, { FC, useContext, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 
-import { int } from '$shared/utils';
 import { toEggs } from '$shared/domain/amounts';
 
 import { useDuckDetails } from '$/hooks/duck';
@@ -30,8 +29,6 @@ const TabFarming: FC = () => {
 
     const { data: { eggProduction } = {} } = useDuckDetails(nftId);
     const { data: perchPrice } = usePerchPrice();
-    const price = toEggs(perchPrice?.discountedPrice || int(0));
-    const spent = toEggs(perchPrice?.spentCoupons || int(0));
     const { userHasPerches, changeNftId, perchColorLetter } = useContext(PerchContext);
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
     useEffect(() => {
@@ -39,6 +36,7 @@ const TabFarming: FC = () => {
     }, [changeNftId, nftId]);
 
     const { handleSend, handleBuyAndSend } = useFarmingHandlers();
+    console.log(`${userHasPerches} + userHasperche index`);
     return (
         <>
             <Header
@@ -74,11 +72,10 @@ const TabFarming: FC = () => {
                             className={st.btn}
                             onClick={userHasPerches ? handleSend : handleBuyAndSend}
                         >
-                            {userHasPerches || price === 0
-                                ? t('duckpage.farming_tab.button_free_text', {})
+                            {userHasPerches || perchPrice === 0
+                                ? t('duckpage.farming_tab.button_free_text')
                                 : t('duckpage.farming_tab.button_text', {
-                                      value: price.toFixed(1),
-                                      spentValue: spent,
+                                      value: toEggs(perchPrice).toFixed(1),
                                   })}
                         </Button>
                     ) : null}

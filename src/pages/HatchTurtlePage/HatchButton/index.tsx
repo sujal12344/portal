@@ -2,7 +2,6 @@ import React, { FC, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { toEggs } from '$shared/domain/amounts';
-import { int } from '$shared/utils';
 
 import { showErrorMessage } from '$/services/utils';
 import { authService } from '$/services/authentication';
@@ -25,8 +24,7 @@ interface Props {
 const HatchButton: FC<Props> = ({ updatePageData }) => {
     const { t } = useTranslation();
     const { userAddress, authType } = useAuth();
-    const { discountedPrice } = useDuckHatchPrice();
-    const duckHatchPrice = discountedPrice || int(0);
+    const duckHatchPrice = useDuckHatchPrice();
     const invalidateQueryCache = useInvalidateQueryCache(duckHatchPriceQueryKey(), couponsQueryKey(userAddress));
     const swalOptions = useMemo(() => getConfirmHatchingModalOptions(t, duckHatchPrice), [duckHatchPrice, t]);
 

@@ -1,15 +1,10 @@
 import { getAddress } from '../../domain/constants';
-import { int, roundUp, urlString } from '../../utils';
+import { int, urlString } from '../../utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import type { Available } from './data-types';
 import { ContractIntegerData } from '$shared/types';
 
 const COUPONS_DAPP_ADDRESS = getAddress('COUPONS_DAPP');
-
-export interface DiscountedPrice {
-    discountedPrice: integer;
-    spentCoupons: integer;
-}
 
 abstract class CommonCouponsService extends AbstractDataFetcher {
     protected DAPP_ADDRESS = COUPONS_DAPP_ADDRESS;
@@ -20,16 +15,13 @@ abstract class CommonCouponsService extends AbstractDataFetcher {
         return available?.value ?? int(0);
     };
 
-    calculateDiscountedPrice = (price: integer, availableCoupons: integer): DiscountedPrice => {
-        const discountedPrice = Math.max(price - availableCoupons, 0) as integer;
-        const spentCoupons = roundUp(price - discountedPrice);
-        return { discountedPrice, spentCoupons };
+    calculateDiscountedPrice = (price: integer, availableCoupons: integer): integer => {
+        return Math.max(price - availableCoupons, 0) as integer;
     };
 
-    calculateDiscountedPriceTurtles = (price: integer, availableCoupons: integer): DiscountedPrice => {
-        const discountedPrice = (price / 2 + Math.max(price / 2 - availableCoupons, 0)) as integer;
-        const spentCoupons = roundUp(price - discountedPrice);
-        return { discountedPrice, spentCoupons };
+    calculateDiscountedPriceTurtles = (price: integer, availableCoupons: integer): integer => {
+        const halfPrice = price / 2;
+        return (halfPrice + Math.max(halfPrice - availableCoupons, 0)) as integer;
     };
 
     calculateSpentCoupons = (price: integer, availableCoupons: integer): integer => {

@@ -3,7 +3,6 @@ import { useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { toEggs } from '$shared/domain/amounts';
-import { int } from '$shared/utils';
 
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
@@ -31,8 +30,6 @@ const TabFarming: FC = () => {
         changeNftId(nftId);
     }, [changeNftId, nftId]);
     const { data: perchPrice } = useSandPrice();
-    const turtlePrice = toEggs(perchPrice?.discountedPrice || int(0));
-    const turtleSpentCoupons = toEggs(perchPrice?.spentCoupons || int(0));
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
     const { handleSend, handleBuyAndSend } = useFarmingHandlers();
 
@@ -68,12 +65,9 @@ const TabFarming: FC = () => {
                             className={st.btn}
                             onClick={userHasSands ? handleSend : handleBuyAndSend}
                         >
-                            {userHasSands || turtlePrice === 0
-                                ? t('duckpage.farming_tab.button_free_text', {})
-                                : t('duckpage.farming_tab.button_text', {
-                                      value: turtlePrice.toFixed(),
-                                      spentValue: turtleSpentCoupons,
-                                  })}
+                            {userHasSands || perchPrice === 0
+                                ? t('duckpage.farming_tab.button_free_text')
+                                : t('duckpage.farming_tab.button_text', { value: toEggs(perchPrice).toFixed() })}
                         </Button>
                     )}
 
