@@ -92,5 +92,3 @@ const DuckEggCapacityModal = ({
         </Modal>
     );
 };
-
-export default DuckEggCapacityModal;

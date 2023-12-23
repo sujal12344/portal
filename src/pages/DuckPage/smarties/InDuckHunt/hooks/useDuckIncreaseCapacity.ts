@@ -129,7 +129,6 @@ const useDuckIncreaseCapacity = ({
             setIsOpen(true);
         }
     });
-    // console.log('OLD', rangeInput);
     return {
         calculateIncreaseEggsCapacity,
         ...rangeInput,
