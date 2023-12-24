@@ -9,7 +9,7 @@ const EGG_ASSET_ID = getAssetID('EGG');
 
 const useDirectMarketItemPrice = (
     itemType: ArtefactType,
-): { price: integer; assetId: assetId; assetName: keyof Assets } => {
+): { price: integer; assetId: assetId; assetName: keyof Assets; growPercentage: number } => {
     const { data, isLoading } = useDirectMarketItems();
 
     const {
@@ -22,14 +22,19 @@ const useDirectMarketItemPrice = (
     const assetName = ASSETS_BIMAP.getByValue(assetId) ?? 'EGG';
 
     if (isLoading) {
-        return { price: int(0), assetId, assetName };
+        return { price: int(0), assetId, assetName, growPercentage };
     }
 
     if (!soldQuantity || !growPercentage) {
-        return { price: basePrice, assetId, assetName };
+        return { price: basePrice, assetId, assetName, growPercentage };
     }
 
-    return { price: int((lastPrice || basePrice) + basePrice * (growPercentage / 100)), assetId, assetName };
+    return {
+        price: int((lastPrice || basePrice) + basePrice * (growPercentage / 100)),
+        assetId,
+        assetName,
+        growPercentage,
+    };
 };
 
 export default useDirectMarketItemPrice;

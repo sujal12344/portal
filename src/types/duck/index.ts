@@ -25,6 +25,7 @@ export type TDuckCardFooter = {
     buttonClassName?: string;
     buttonSize?: ComponentProps<typeof Button>['size'];
     className?: string;
+    dropdown?: JSX.Element | null;
     secondButton?: {
         disabled?: boolean;
         text: string | ReactNode;

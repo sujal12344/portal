@@ -821,6 +821,38 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    directBuyItemMultiple = async (
+        authType,
+        itemName: ArtefactType,
+        itemAmount,
+        price: integer,
+        priceAssetId: assetId,
+        extraFee,
+    ) => {
+        const txOptions = {
+            dApp: LOOT_BOXES_DAPP_ADDRESS,
+            call: {
+                function: 'directBuyItemMultiple',
+                args: [
+                    { type: 'string', value: itemName },
+                    { type: 'integer', value: itemAmount },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+                {
+                    assetId: priceAssetId,
+                    amount: price,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     startDuckBreeding = async (authType, duck1NftId, duck2NftId) => {
         const txOptions = {
             dApp: BREEDER_DAPP_ADDRESS,

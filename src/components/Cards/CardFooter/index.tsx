@@ -18,6 +18,7 @@ const CardFooter: FC<TDuckCardFooter> = ({
     bottomButton,
     text,
     to,
+    dropdown,
     onClick,
 }) => {
     if (hidden) {
@@ -34,9 +35,9 @@ const CardFooter: FC<TDuckCardFooter> = ({
     const { text: bottomButtonText, to: bottomButtonTo, onClick: onBottomButtonClick } = bottomButton || {};
 
     const btnProps = { fluid: true, disabled: !isAuth || disabled, size };
-
     return (
         <div className={cn(st.footer, className)}>
+            {dropdown}
             <Button
                 {...btnProps}
                 className={cn(st.btn, { [st.asLink]: asLink }, buttonClassName)}

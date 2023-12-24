@@ -32,3 +32,15 @@
     overflow: hidden;
     min-width: 0;
 }
+
+.selectBtn {
+    background-color: $color-yellow;
+    select-items {
+        background-color: $color-dark-gray;
+    }
+}
+
+.selectItem {
+    background-color: $color-grey;
+    color: $color-white;
+}
