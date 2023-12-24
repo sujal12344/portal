@@ -43,15 +43,20 @@ class FlaskAppWrapper(object):
 			DEFAULT_NS.add_resource(filterApi, '/' + item + '/', endpoint=item)
 		ACHIEVEMENT_NS.add_resource(achievementApi, '/achievements', endpoint='achievements',
 									resource_class_kwargs={'parser': self.duck_achievement_parser})
+		
 		ACHIEVEMENT_NS.add_resource(achievementApi, '/trtl/achievements', endpoint='/trtl/achievements',
 									resource_class_kwargs={'parser': self.turtle_achievement_parser})
+		
 		MARKET_NS.add_resource(genericMarketApi, '/market','/market-prices', endpoint='market',
 							   resource_class_kwargs={'parser': self.marketdata_parser})
+		
 		MARKET_NS.add_resource(ducksMarketPricesSignatureApi, '/market/signature', endpoint='/market/signature',
 							   resource_class_kwargs={'parser': self.marketdata_parser})
+		
 		MARKET_NS.add_resource(itemsMarketPricesSignatureApi, '/market/items/signature',
 							   endpoint='/market/items/signature',
 							   resource_class_kwargs={'parser': self.marketdata_parser})
+		
 		MARKET_NS.add_resource(turtleMarketPricesSignatureApi, '/market/turtle/signature',
 							   endpoint='/market/turtle/signature',
 							   resource_class_kwargs={'parser': self.marketdata_parser})

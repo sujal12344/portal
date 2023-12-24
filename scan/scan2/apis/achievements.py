@@ -15,7 +15,6 @@ class achievementApi(Resource):
 	def __repr__(self):
 		return self.__class__.__name__ + request.base_url
 
-	@cache.memoize(timeout=600)
 	def achievements(self, args):
 		print(request.base_url)
 		""" Method to load achievements and numbers from ducks """

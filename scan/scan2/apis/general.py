@@ -43,11 +43,10 @@ urlList = [bredUrl, auctionUrl, hatcherUrl, rebirthUrl, ducklingUrl, bredTrtlUrl
 
 parser = reqparse.RequestParser()
 parser.add_argument("start", type=int, default=1)
-parser.add_argument("end", type=int, default=time() * 1000)
+parser.add_argument("end", type=int, default=int(time() * 1000))
 parser.add_argument("reverse", type=bool, default=False)
 
 
-@cache.memoize(timeout=600)
 def get_data(path):
 	url_string = os.getenv("DUXPLORER_URL_ARRAY", "https://node2.duxplorer.com")
 	urls = url_string.split(',')
@@ -69,7 +68,7 @@ class filterApi(Resource):
 		return self.__class__.__name__ + request.base_url
 
 	@API.expect(parser)
-	@cache.cached(timeout=600, query_string=True)
+	@cache.cached(timeout=60, query_string=True)
 	def get(self):
 		path = request.path.split('/')[-2]
 		args = parser.parse_args()
