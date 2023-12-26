@@ -2078,13 +2078,10 @@ const WrappedPortfolio = withTranslation('translations')(connect(mapStateToProps
 // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
 const PortfolioWrapper = (props) => {
     const openCharityModal = useJuneFirstCharityModalOpener();
-    // authType, publicKey
     const { userAddress } = useAuth();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { data: duplicatorFee } = useOracleStaticValue('duplicatorFee');
     const { address = userAddress } = useParams<{ address?: addressId }>();
-    // TODO: WHY IS THIS 4 TIMES INVOKED
-    // getReferrerAddressAndStore(authType, publicKey);
     if (!isAddress(address)) {
         return <Redirect to={ROUTES.WELCOME} />;
     }

@@ -8,6 +8,7 @@ import { isMobile } from 'react-device-detect';
 
 import * as actions from '$/store/actions/actions';
 import ContentWrapper from '$/components/layout/ContentWrapper';
+import { getReferrerAddressAndStore } from '$/browser/localStorage';
 
 import TextBox from './components/TextBox/TextBox';
 import './LoginPage.scss';
@@ -16,6 +17,8 @@ interface Props {
     actions: any;
     auth: {
         address: string;
+        publicKey: string;
+        type: string;
     };
     match: {
         path: string;
@@ -38,7 +41,7 @@ class LoginPage extends Component<Props, State> {
         const returnUrl = qs.get('returnUrl');
 
         if (this.props.auth && this.props.auth.address) {
-            //TODO: either here push the referrer?
+            getReferrerAddressAndStore(this.props.auth.type, this.props.auth.publicKey);
             this.setState({
                 redirectToPortfolio: true,
             });
@@ -150,7 +153,6 @@ class LoginPage extends Component<Props, State> {
                     </button>
                 )}
                 {this.state.redirectToPortfolio && (
-                    //TODO: either here push the referrer?
                     <Redirect to={returnUrl || `/portfolio/${this.props.auth.address}`} />
                 )}
 

@@ -32,10 +32,9 @@ const DirectMarketOffer = ({ itemType }: Props): JSX.Element => {
     const type = useMemo(() => itemType.replace('-', '_').toLowerCase(), [itemType]);
     const title = useMemo(() => t(`artefacts.types.${type}.title`), [t, type]);
     const description = useMemo(() => t(`artefacts.types.${type}.description`), [t, type]);
-    console.log(priceAssetName, growPercentage);
     const footer = useMemo(() => {
         const dropdownOptions: JSX.Element[] = [];
-        for (let i = 1; i <= 15; i++) {
+        for (let i = 1; i <= 30; i++) {
             dropdownOptions.push(
                 <option className={st.selectItem} key={i} value={i}>
                     {i}

@@ -10,7 +10,6 @@ const sendReferrer = async (referrer: string, authType: string, publicKey: strin
         await AuthDataSignService.sign(authType, publicKey);
     }
     const userAddress: string = authService.getAccountAddress();
-
     await service.http.post(
         `${API_URL}/v1/referrer`,
         {
@@ -34,9 +33,7 @@ export const getReferrerAddressAndStore = (authType: string, publicKey: string):
     const referrer = localStorage.getItem('referrer');
     const getReferrer = referrer && referrer !== 'undefined' && referrer !== undefined ? referrer : '';
     if (getReferrer) {
-        console.log('referrrerr foundd');
         if (publicKey) {
-            console.log('pubkey foundd');
             void sendReferrer(getReferrer, authType, publicKey);
         }
     }
