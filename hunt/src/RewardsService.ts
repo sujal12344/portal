@@ -370,7 +370,7 @@ export class RewardsService {
             min: 0,
             max: 100,
         });
-        const userDucks = ducksStorage.getOwnedByUser(duck.owner);
+        const userDucks = ducksStorage.getOwnedByUser(openEggRequest.address);
         const bonusses = await wearableContractDataStorage.getTotalBonusFromPets(userDucks);
         const multiplier = Math.max(bonusses.easterEggCatchBonus, 1);
 
