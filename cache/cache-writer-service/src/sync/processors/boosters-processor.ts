@@ -11,6 +11,7 @@ const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS'
 const ISSUE_ARTEFACT_METHOD_NAME = 'issueArtefact';
 const ISSUE_ARTEFACT_INDEX_METHOD_NAME = 'issueArtefactIndex';
 const DIRECT_BUY_METHOD = 'directBuyItem';
+const BATCH_METHOD = 'directBuyItemMultiple';
 
 const processBoosters = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
@@ -35,6 +36,27 @@ const processBoosters = async (transactions: ParsedTransaction[]) => {
                     owner: owner ? (owner as string) : (sender as string),
                     originTransactionId: transactionId,
                 });
+            }
+        }
+
+        const batchIssueBoosterTransaction = ifInvokedBy(LOOT_BOXES_DAPP_ADDRESS).methods(BATCH_METHOD).get();
+
+        if (batchIssueBoosterTransaction) {
+            const { id: transactionId, height: issueHeight, timestamp, stateUpdates, sender } = transaction;
+            for (const update of stateUpdates.assets) {
+                const { assetId } = getChangedAsset(update);
+                const [name, owner] = batchIssueBoosterTransaction.args;
+
+                if (ALL_BOOSTERS.includes(name as BoosterType)) {
+                    await saveBoosters({
+                        name: name as BoosterType,
+                        assetId,
+                        createdAt: timestamp,
+                        issueHeight,
+                        owner: owner ? (owner as string) : (sender as string),
+                        originTransactionId: transactionId,
+                    });
+                }
             }
         }
     }

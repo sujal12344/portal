@@ -24,8 +24,10 @@ def filter_data_with_start_and_end(data, start_timestamp: float, end_timestamp: 
 		except:
 			print('Not a end timestamp ' + str(end_timestamp))
 			end_timestamp = time() * 1000
+		print("Unfiltered data",len(data))
 		data = [x for x in data if start_timestamp <= x['timestamp'] <= end_timestamp]
 		data.sort(key=lambda x: x['timestamp'], reverse=reverse)
+		print("Filtered data",len(data))
 		return data
 	except Exception as e:
 		print(e)
@@ -78,6 +80,7 @@ class filterApi(Resource):
 			end_timestamp = args.get('end')
 			reverse = args.get('reverse')
 			try:
+				print(start_timestamp,end_timestamp,reverse,path)
 				output = get_data(path)
 				data = filter_data_with_start_and_end(output, float(start_timestamp), float(end_timestamp), reverse)
 				output = data
