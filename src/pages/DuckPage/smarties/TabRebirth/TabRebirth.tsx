@@ -9,7 +9,7 @@ import { toEggs } from '$shared/domain/amounts';
 
 import useAuth from '$/hooks/useAuth';
 import { useDuckDetails } from '$/hooks/duck';
-import useRebirthPrice from '$/hooks/prices/useRebirthPrice';
+import useRebirthPrice, { useRebirthSpentCoupons } from '$/hooks/prices/useRebirthPrice';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { ROUTES } from '$/constants';
 import { authService } from '$/services/authentication';
@@ -31,8 +31,9 @@ const TabRebirth: FC = () => {
     const { authType } = useAuth();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
     const rebirthPriceInt = useRebirthPrice();
+    const rebirthSpentCoupunsInt = useRebirthSpentCoupons();
     const rebirthPrice = useMemo(() => toEggs(rebirthPriceInt), [rebirthPriceInt]);
-
+    const rebirthSpentCoupuns = useMemo(() => toEggs(rebirthSpentCoupunsInt), [rebirthSpentCoupunsInt]);
     const { data: { assetId } = {} } = useDuckDetails(nftId);
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
@@ -48,8 +49,8 @@ const TabRebirth: FC = () => {
                 confirm: {
                     text:
                         rebirthPrice === 0
-                            ? t('duckpage.rebirth_tab.btn_free_text')
-                            : t('duckpage.rebirth_tab.btn_text', { rebirthPrice }),
+                            ? t('duckpage.rebirth_tab.btn_free_text', { rebirthSpentCoupuns })
+                            : t('duckpage.rebirth_tab.btn_text', { rebirthPrice, rebirthSpentCoupuns }),
                     value: true,
                     visible: true,
                     className: 'bg-success',
@@ -98,8 +99,8 @@ const TabRebirth: FC = () => {
                     <LockedIfBusy>
                         <Button fluid size="medium" onClick={handleReborn}>
                             {rebirthPrice === 0
-                                ? t('duckpage.rebirth_tab.btn_free_text')
-                                : t('duckpage.rebirth_tab.btn_text', { rebirthPrice })}
+                                ? t('duckpage.rebirth_tab.btn_free_text', { rebirthSpentCoupuns })
+                                : t('duckpage.rebirth_tab.btn_text', { rebirthPrice, rebirthSpentCoupuns })}
                         </Button>
                     </LockedIfBusy>
                 )}

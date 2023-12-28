@@ -19,17 +19,18 @@ interface IProps {
     assetId?: assetId;
     availableItems: AssetDetails[];
     isLocked?: boolean;
+    disabled?: boolean;
 }
 
-const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableItems }) => {
+const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableItems, disabled }) => {
     const { t } = useTranslation();
     const { isOpen, ref, setOpen } = useToggleOpen();
     const handleSelectClick = useEffectiveCallback(() => {
-        if (assetId) {
-            setOpen(!isOpen);
+        if (isLocked || disabled) {
             return;
         }
-        if (isLocked) {
+        if (assetId) {
+            setOpen(!isOpen);
             return;
         }
 
@@ -64,7 +65,9 @@ const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableIte
                         {/* </Button> */}
                     </>
                 ) : (
-                    <span className={cn(st.selectText, { [st.isOpen]: isOpen })}>{t('cosmetic.select')}</span>
+                    <span className={cn(st.selectText, { [st.isOpen]: isOpen })}>
+                        {disabled ? t('cosmetic.blocked') : t('cosmetic.select')}
+                    </span>
                 )}
                 {!assetId && isOpen && (
                     <div className={st.selectionTooltip}>

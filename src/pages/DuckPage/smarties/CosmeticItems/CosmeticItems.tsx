@@ -21,6 +21,7 @@ const DEFAULT_CONNECTIONS: DuckConnection[] = [];
 const DEFAULT_USER_COSMETICS: Partial<Record<DuckConnectionType, AssetDetails[]>> = {};
 
 const CosmeticItems = (): JSX.Element | null => {
+    const forbiddenCombinationHeadTypes = ['HEAD', 'HELMET', 'MASK'];
     const { userAddress } = useAuth();
     const { nftId } = useRouteParams(ROUTES.DUCK);
     const {
@@ -52,18 +53,27 @@ const CosmeticItems = (): JSX.Element | null => {
             }),
         [duckConnections, usersCosmetics],
     );
-
     const isOwned = owner === userAddress;
     const isLocked = onSale || onFarming || lockedInGame || isOnOpensea || inWars || world !== Worlds.None;
+    const duckTypesFromDuckConnections = duckConnections.map(({ type }) => type);
+    const duckHasItemForbiddenCombination = duckTypesFromDuckConnections.some((duckItemType) =>
+        forbiddenCombinationHeadTypes.includes(duckItemType.toUpperCase()),
+    );
 
     if (!isOwned || isLoading) {
         return null;
     }
+    const hasForbiddenCombination = (typeGroup: string) => {
+        const itemIsForbiddenCombination = forbiddenCombinationHeadTypes.some(
+            (typeItem) => typeItem === typeGroup.toUpperCase(),
+        );
 
+        return duckHasItemForbiddenCombination && itemIsForbiddenCombination;
+    };
     return (
         <div className={cn(st.cosmeticItemsList, { [st.locked]: isLocked || isJackpot({ name }) })}>
             {connections.map((item) => (
-                <Item {...item} key={item.group} isLocked={isLocked} />
+                <Item {...item} key={item.group} isLocked={isLocked} disabled={hasForbiddenCombination(item.group)} />
             ))}
         </div>
     );

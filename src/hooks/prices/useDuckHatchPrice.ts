@@ -23,4 +23,18 @@ const useDuckHatchPrice = (): eggint => {
     return pricesAndBalanceService.calculateDuckHatchPrice(lastDuckHatchPrice, coupons);
 };
 
+export const useDuckHatchSpentCoupons = (): eggint => {
+    const { data: coupons } = useCoupons();
+    const { data: lastDuckHatchPrice } = useQuery(
+        duckHatchPriceQueryKey(),
+        () => incubatorService.fetchLastDuckHatchPrice(),
+        { staleTime: Infinity },
+    );
+
+    if (!lastDuckHatchPrice || !coupons) {
+        return lastDuckHatchPrice ?? int(0);
+    }
+    return pricesAndBalanceService.calculatedDuckHatchSpentCoupons(lastDuckHatchPrice, coupons);
+};
+
 export default useDuckHatchPrice;

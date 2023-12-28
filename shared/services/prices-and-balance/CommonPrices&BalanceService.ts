@@ -565,8 +565,16 @@ abstract class CommonPricesBalanceService {
         return this.couponsService.calculateDiscountedPrice(int(lastDuckPrice + 2e6), availableCoupons);
     };
 
+    calculatedDuckHatchSpentCoupons = (lastDuckPrice: eggint, availableCoupons: integer): integer => {
+        return this.couponsService.calculateSpentCoupons(int(lastDuckPrice + 2e6), availableCoupons);
+    };
+
     calculateTurtleHatchPrice = (lastTurtlePrice: eggint, availableCoupons: integer): integer => {
         return this.couponsService.calculateDiscountedPrice(int(lastTurtlePrice), int(0));
+    };
+
+    calculatedTurtleHatchSpentCoupons = (lastTurtlePrice: eggint, availableCoupons: integer): integer => {
+        return this.couponsService.calculateSpentCoupons(int(lastTurtlePrice + 2e6), availableCoupons);
     };
 
     getDuckHatchPrice = async (userAddress: addressId): Promise<eggint> => {

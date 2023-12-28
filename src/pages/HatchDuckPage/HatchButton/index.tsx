@@ -10,7 +10,7 @@ import useAuth from '$/hooks/useAuth';
 import { couponsQueryKey } from '$/hooks/balances/useCoupons';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import useDuckHatchPrice, { duckHatchPriceQueryKey } from '$/hooks/prices/useDuckHatchPrice';
+import useDuckHatchPrice, { duckHatchPriceQueryKey, useDuckHatchSpentCoupons } from '$/hooks/prices/useDuckHatchPrice';
 import Button from '$/components/common/Button';
 
 import { getConfirmHatchingModalOptions } from './config';
@@ -24,6 +24,7 @@ const HatchButton: FC<Props> = ({ updatePageData }) => {
     const { t } = useTranslation();
     const { userAddress, authType } = useAuth();
     const duckHatchPrice = useDuckHatchPrice();
+    const duckHatchSpentCoupons = useDuckHatchSpentCoupons();
     const invalidateQueryCache = useInvalidateQueryCache(duckHatchPriceQueryKey(), couponsQueryKey(userAddress));
     const swalOptions = useMemo(() => getConfirmHatchingModalOptions(t, duckHatchPrice), [duckHatchPrice, t]);
 
@@ -71,7 +72,10 @@ const HatchButton: FC<Props> = ({ updatePageData }) => {
             color="yellow"
             size="biggest"
         >
-            {t('hatch_duck.buttons.hatch')} {duckHatchPrice ? `${toEggs(duckHatchPrice).toFixed(2)} EGG` : 'free'}
+            {t('hatch_duck.buttons.hatch')}{' '}
+            {duckHatchPrice
+                ? `${toEggs(duckHatchPrice).toFixed(2)} EGG, saved ${toEggs(duckHatchSpentCoupons).toFixed(2)} `
+                : 'free'}
         </Button>
     );
 };

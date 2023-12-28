@@ -15,4 +15,11 @@ const useRebirthPrice = (): eggint => {
     return useDiscountedPrice(rebirthPrice ?? int(0)).discountedPrice;
 };
 
+export const useRebirthSpentCoupons = (): eggint => {
+    const { data: rebirthPrice } = useQuery(rebirthPriceQueryKey(), () => rebirthService.getRebirthPrice(), {
+        staleTime: Infinity,
+    });
+    return useDiscountedPrice(rebirthPrice ?? int(0)).spentCoupons;
+};
+
 export default useRebirthPrice;

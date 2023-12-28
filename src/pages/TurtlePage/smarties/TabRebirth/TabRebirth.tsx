@@ -15,7 +15,7 @@ import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import Button from '$/components/common/Button';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import useTurtleRebirthPrice from '$/hooks/prices/useTurtleRebirth';
+import useTurtleRebirthPrice, { useTurtleRebirthSpentCoupons } from '$/hooks/prices/useTurtleRebirth';
 import { showErrorMessage } from '$/services/utils';
 
 import Header from '../../components/Header';
@@ -31,9 +31,9 @@ const TabRebirth: FC = () => {
     const { authType } = useAuth();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
     const rebirthPriceInt = useTurtleRebirthPrice();
-
+    const rebirthSpentCoupunsInt = useTurtleRebirthSpentCoupons();
     const rebirthPrice = useMemo(() => toEggs(rebirthPriceInt), [rebirthPriceInt]);
-
+    const rebirthSpentCoupuns = useMemo(() => toEggs(rebirthSpentCoupunsInt), [rebirthSpentCoupunsInt]);
     const { data: { assetId } = {} } = useTurtleDetails(nftId);
     const { data: spicePrice } = useOracleStaticValue('turtleSpiceRebirthPrice');
     const { data: wavesPrice } = useOracleStaticValue('turtleWavesRebirthPrice');
@@ -56,8 +56,14 @@ const TabRebirth: FC = () => {
                                   showEggPrice,
                                   showWavesPrice,
                                   showSpicePrice,
+                                  rebirthSpentCoupuns,
                               })
-                            : t('turtlepage.rebirth_tab.btn_text', { showEggPrice, showWavesPrice, showSpicePrice }),
+                            : t('turtlepage.rebirth_tab.btn_text', {
+                                  showEggPrice,
+                                  showWavesPrice,
+                                  showSpicePrice,
+                                  rebirthSpentCoupuns,
+                              }),
                     value: true,
                     visible: true,
                     className: 'bg-success',
@@ -112,11 +118,13 @@ const TabRebirth: FC = () => {
                                       rebirthPrice,
                                       showWavesPrice,
                                       showSpicePrice,
+                                      rebirthSpentCoupuns,
                                   })
                                 : t('turtlepage.rebirth_tab.btn_text', {
                                       rebirthPrice,
                                       showWavesPrice,
                                       showSpicePrice,
+                                      rebirthSpentCoupuns,
                                   })}
                         </Button>
                     </LockedIfBusy>

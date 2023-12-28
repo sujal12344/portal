@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { useSetRecoilState } from 'recoil';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
+
+import { toEggs } from '$shared/domain/amounts';
 
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { ducksForBreedingQueryKey } from '$/hooks/duck/useDucksForBreeding';
-import useBreedingPrice from '$/hooks/prices/useBreedingPrice';
 import { couponsQueryKey } from '$/hooks/balances/useCoupons';
 import { userEGGBalanceQueryKey } from '$/hooks/balances';
 import Button from '$/components/common/Button';
@@ -16,6 +17,7 @@ import transactionService from '$/services/api/transaction';
 import babyDuckService from '$/services/api/baby-duck';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useBreedingPrice, { useBreedingPriceSpentCoupons } from '$/hooks/prices/useBreedingPrice';
 
 import { useSelectedDucks } from '../../hooks';
 import { bornDucklingAtom } from '../../states';
@@ -26,6 +28,8 @@ const BreedButton = (): JSX.Element => {
     const setBornDuckling = useSetRecoilState(bornDucklingAtom);
     const { authType, userAddress } = useAuth();
     const breedingPrice = useBreedingPrice();
+    const breedingSpentCouponsVal = useBreedingPriceSpentCoupons();
+    const breedingSpentCoupons = toEggs(breedingSpentCouponsVal as integer);
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const invalidateQueryCache = useInvalidateQueryCache(
         ducksForBreedingQueryKey(userAddress),
@@ -67,7 +71,7 @@ const BreedButton = (): JSX.Element => {
 
     return (
         <Button color={disabled ? 'secondary' : 'default'} size="medium" fluid disabled={disabled} onClick={breed}>
-            {isLoading ? <Spinner /> : <Trans i18nKey="breeding.breed_button.title" />}
+            {isLoading ? <Spinner /> : t('breeding.breed_button.title', { breedingSpentCoupons })}
         </Button>
     );
 };

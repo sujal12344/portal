@@ -22,7 +22,8 @@ const BuyDuckling = (): JSX.Element => {
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
     const { data: ducklingInitialPrice } = useOracleStaticValue('ducklingPrice');
-    const { discountedPrice: ducklingPrice } = useDiscountedPrice(ducklingInitialPrice);
+    const { discountedPrice: ducklingPrice, spentCoupons } = useDiscountedPrice(ducklingInitialPrice);
+    const ducklingSpentCoupons = toEggs(spentCoupons as integer);
     const history = useHistory();
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
@@ -52,9 +53,10 @@ const BuyDuckling = (): JSX.Element => {
             {ducklingPrice != null ? (
                 <Button fluid size="biggest" color="yellow" onClick={buyDuckling}>
                     {ducklingPrice === 0
-                        ? t('hatch_duckling.buy_free')
+                        ? t('hatch_duckling.buy_free', { ducklingSpentCoupons })
                         : t('hatch_duckling.buy', {
                               price: formatCryptoCurrency(toEggs(ducklingPrice), 'EGG'),
+                              ducklingSpentCoupons,
                           })}
                 </Button>
             ) : (

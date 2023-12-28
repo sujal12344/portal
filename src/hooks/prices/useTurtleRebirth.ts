@@ -9,4 +9,10 @@ const useTurtleRebirthPrice = (): eggint => {
     return rebirthWithDiscounted;
 };
 
+export const useTurtleRebirthSpentCoupons = (): eggint => {
+    const { data: eggPrice } = useOracleStaticValue('turtleEggRebirthPrice');
+    const spentCoupons = useDiscountedPrice(eggPrice ?? int(0)).spentCoupons;
+    return spentCoupons;
+};
+
 export default useTurtleRebirthPrice;

@@ -373,8 +373,8 @@
             "3": "The amount of feed available for purchase is limited and equals to your Metaverse games"
         },
         "full_guide": "Full Guide",
-        "buy_free": "Buy for free",
-        "buy": "Buy for {{price}}",
+        "buy_free": "Buy for free, saved {{ducklingSpentCoupons}} EGG",
+        "buy": "Buy for {{price}}, saved {{ducklingSpentCoupons}} EGG",
         "feed_limit": {
             "title": "Current Feed Limit",
             "action": "Increase"
@@ -539,7 +539,7 @@
             "title": "A duckling has born!"
         },
         "breed_button": {
-            "title": "Breed! Saved {{breedingSpentCoupons}} EGG"
+            "title": "Breed!, saved {{breedingSpentCoupons}} EGG"
         },
         "description": "Select 2 ducks to breed and get a new unique one. <br/>As a result of breeding, parent ducks will become sterile and won't be able to breed anymore.",
         "no_ducks_start": "You need at least 2 ducks to breed them. Earn more EGG tokens and ",
@@ -950,7 +950,7 @@
             "title": "Rebirth",
             "text": "Burn the duck for a chance to get one of the following rewards. The rebirth cannot be reversed.",
             "btn_text": "Burn for {{rebirthPrice}} EGG, you saved {{rebirthSpentCoupuns}} EGG",
-            "btn_free_text": "Burn, you saved {{rebirthSpentCoupuns}} EGG",
+            "btn_free_text": "Burn, saved {{rebirthSpentCoupuns}} EGG",
             "chances": {
                 "phoenix": "Phoenix Jackpot duck",
                 "genesis": "Genesis duck",
@@ -1554,7 +1554,8 @@
         "no_roboduck": "You don't have a Robo Duck",
         "burn_item": "Would you like to incinerate the item the duck is adorned with as well?",
         "remove_price_false": "Remove for one ROBODUCK and {{extraFeeRemoveUi}} WAVES",
-        "remove_price_true": "Remove for one ROBODUCK"
+        "remove_price_true": "Remove for one ROBODUCK",
+        "blocked": "Blocked"
     },
     "guide": {
         "farming": "How to farm",

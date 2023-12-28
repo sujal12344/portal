@@ -23,4 +23,18 @@ const useTurtleHatchPrice = (): eggint => {
     return pricesAndBalanceService.calculateTurtleHatchPrice(lastTurtleHatchPrice, coupons);
 };
 
+export const useTurtleHatchSpentCoupons = (): eggint => {
+    const { data: coupons } = useCoupons();
+    const { data: lastTurtleHatchPrice } = useQuery(
+        turtleHatchPriceQueryKey(),
+        () => turtlesIncubatorService.fetchLastTurtleHatchPrice(),
+        { staleTime: Infinity },
+    );
+
+    if (!lastTurtleHatchPrice || !coupons) {
+        return lastTurtleHatchPrice ?? int(0);
+    }
+
+    return pricesAndBalanceService.calculatedTurtleHatchSpentCoupons(lastTurtleHatchPrice, coupons);
+};
 export default useTurtleHatchPrice;

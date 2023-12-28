@@ -10,8 +10,8 @@ import useAuth from '$/hooks/useAuth';
 import { couponsQueryKey } from '$/hooks/balances/useCoupons';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import useDuckHatchPrice, { duckHatchPriceQueryKey } from '$/hooks/prices/useDuckHatchPrice';
 import Button from '$/components/common/Button';
+import useTurtleHatchPrice, { turtleHatchPriceQueryKey } from '$/hooks/prices/useTurtleHatchPrice';
 
 import { getConfirmHatchingModalOptions } from './config';
 import st from '../HatchTurtlePage.module.scss';
@@ -24,8 +24,8 @@ interface Props {
 const HatchButton: FC<Props> = ({ updatePageData }) => {
     const { t } = useTranslation();
     const { userAddress, authType } = useAuth();
-    const duckHatchPrice = useDuckHatchPrice();
-    const invalidateQueryCache = useInvalidateQueryCache(duckHatchPriceQueryKey(), couponsQueryKey(userAddress));
+    const duckHatchPrice = useTurtleHatchPrice();
+    const invalidateQueryCache = useInvalidateQueryCache(turtleHatchPriceQueryKey(), couponsQueryKey(userAddress));
     const swalOptions = useMemo(() => getConfirmHatchingModalOptions(t, duckHatchPrice), [duckHatchPrice, t]);
 
     const confirmHatch = useEffectiveCallback(async (isConfirm, swal) => {

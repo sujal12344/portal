@@ -35,7 +35,7 @@ const DuckEggCapacityModal = ({
 }: DuckEggCapacityModalProps): JSX.Element => {
     const { t } = useTranslation();
 
-    const { submit, rangeRef, onRangeChange, onInputChange, paymentAmount, capacity, loading } =
+    const { submit, rangeRef, onRangeChange, onInputChange, paymentAmount, eggsSaved, capacity, loading } =
         useDuckIncreaseCapacity({
             currentCapacity,
             initialTotalCapacity,
@@ -50,7 +50,9 @@ const DuckEggCapacityModal = ({
     const min = currentCapacity + 1;
     const max = currentCapacity + DUCK_INCREASE_CAPACITY_LIMIT;
     const disabled = loading;
-    const formattedAmount = (paymentAmount / EGG_DECIMALS).toFixed(4);
+    const formatValue = (value: number) => (value / EGG_DECIMALS).toFixed(4);
+    const formattedAmount = formatValue(paymentAmount);
+    const formattedEggsSaved = formatValue(eggsSaved);
 
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>
@@ -87,7 +89,8 @@ const DuckEggCapacityModal = ({
                     <Trans i18nKey="duckpage.main_tab.in_duck_hunt.modal.close" />
                 </Button>
                 <Button color="default" onClick={submit} disabled={disabled}>
-                    {formattedAmount} EGG
+                    {formattedAmount} EGG <br />
+                    {formattedEggsSaved} SAVED
                 </Button>
             </div>
         </Modal>

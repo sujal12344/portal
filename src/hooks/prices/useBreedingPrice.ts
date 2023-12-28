@@ -7,4 +7,9 @@ const useBreedingPrice = (): integer | undefined => {
     return useDiscountedPrice(ducklingPrice).discountedPrice;
 };
 
+export const useBreedingPriceSpentCoupons = (): integer | undefined => {
+    const { data: ducklingPrice } = useOracleStaticValue('ducklingPrice');
+    return useDiscountedPrice(ducklingPrice).spentCoupons;
+};
+
 export default useBreedingPrice;
