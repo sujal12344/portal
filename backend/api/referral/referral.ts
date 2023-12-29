@@ -2,7 +2,7 @@ import express from 'express';
 import { logError } from '$shared/services/log';
 import { httpClientErrorHandler } from '$shared/domain/exceptions';
 import authGuard from '../../middlewares/authGuard';
-// import duckHuntService from '../../../src/services/api/duck-hunt';
+import duckHuntService from 'backend/services/DuckHuntService';
 
 const referralsRouter = express.Router();
 
@@ -20,11 +20,11 @@ referralsRouter.post('/referrer', authGuard, async (req, res) => {
                 error: 'Auth and user dont match!',
             });
         }
-        // const userInfo = await duckHuntService.fetchHuntUserInfo({
-        //     address,
-        //     authSignature: { publicKey, signature, timestamp },
-        // });
-        console.log('[STORING REFERRER]', body, address, signature, publicKey, timestamp);
+        const userInfo = await duckHuntService.fetchHuntUserInfo({
+            address,
+            authSignature: { publicKey, signature, timestamp },
+        });
+        console.log('[STORING REFERRER]', body, address, userInfo);
         return res.status(200).json({
             body,
         });

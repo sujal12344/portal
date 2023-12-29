@@ -4,3 +4,4 @@ scanNew.iml
 *.lock
 cache
 !poetry.lock
+scripts
