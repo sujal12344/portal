@@ -52,7 +52,7 @@ const processBoosters = async (transactions: ParsedTransaction[]) => {
 
                 if (ALL_BOOSTERS.includes(name as BoosterType)) {
                     await saveBoosters({
-                        name: name ? (name as BoosterType) : (asssetName as String),
+                        name: name ? (name as BoosterType) : (asssetName as BoosterType),
                         assetId,
                         createdAt: timestamp,
                         issueHeight,
