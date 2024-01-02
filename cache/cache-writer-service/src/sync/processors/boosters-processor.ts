@@ -58,7 +58,7 @@ const processBoosters = async (transactions: ParsedTransaction[]) => {
                         issueHeight,
                         owner: owner ? (owner as string) : (sender as string),
                         originTransactionId: transactionId,
-                    });
+                    }).catch((e) => console.log('Saving booster ', assetId, e));
                 }
             }
         }
