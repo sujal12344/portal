@@ -46,7 +46,9 @@ const processBoosters = async (transactions: ParsedTransaction[]) => {
 
         if (batchIssueBoosterTransaction) {
             const { id: transactionId, height: issueHeight, timestamp, stateUpdates, sender } = transaction;
+            console.log('Batch tx found', transactionId);
             for (const update of stateUpdates.assets) {
+                console.log('Update found', update);
                 const { assetId, name: asssetName } = getChangedAsset(update);
                 const [name, owner] = batchIssueBoosterTransaction.args;
                 const boosterName = name ? (name as BoosterType) : (asssetName as BoosterType);
