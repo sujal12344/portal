@@ -12,6 +12,7 @@ const ISSUE_ARTEFACT_METHOD_NAME = 'issueArtefact';
 const ISSUE_ARTEFACT_INDEX_METHOD_NAME = 'issueArtefactIndex';
 const DIRECT_BUY_METHOD = 'directBuyItem';
 const BATCH_METHOD = 'directBuyItemMultiple';
+const SHAKEIT_BABY_METHOD = 'finishShakeItBaby';
 
 const processBoosters = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
@@ -39,7 +40,9 @@ const processBoosters = async (transactions: ParsedTransaction[]) => {
             }
         }
 
-        const batchIssueBoosterTransaction = ifInvokedBy(LOOT_BOXES_DAPP_ADDRESS).methods(BATCH_METHOD).get();
+        const batchIssueBoosterTransaction = ifInvokedBy(LOOT_BOXES_DAPP_ADDRESS)
+            .methods(BATCH_METHOD, SHAKE_IT_BABY_METHOD)
+            .get();
 
         if (batchIssueBoosterTransaction) {
             const { id: transactionId, height: issueHeight, timestamp, stateUpdates, sender } = transaction;
