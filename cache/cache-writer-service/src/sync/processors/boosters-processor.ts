@@ -49,10 +49,11 @@ const processBoosters = async (transactions: ParsedTransaction[]) => {
             for (const update of stateUpdates.assets) {
                 const { assetId, name: asssetName } = getChangedAsset(update);
                 const [name, owner] = batchIssueBoosterTransaction.args;
+                const boosterName = name ? (name as BoosterType) : (asssetName as BoosterType);
 
-                if (ALL_BOOSTERS.includes(name as BoosterType)) {
+                if (ALL_BOOSTERS.includes(boosterName)) {
                     await saveBoosters({
-                        name: name ? (name as BoosterType) : (asssetName as BoosterType),
+                        name: boosterName,
                         assetId,
                         createdAt: timestamp,
                         issueHeight,
