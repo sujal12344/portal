@@ -106,7 +106,9 @@ const ducksRepository = {
                 },
             },
             { upsert: true },
-        ).exec();
+        )
+            .exec()
+            .catch((e) => console.log('Error upserting duck with ' + assetId, e));
     },
 
     setParentingRelations: async (assetId: string, offspring: string): Promise<void> => {
