@@ -173,7 +173,7 @@ jobs:
         run: cd ./backend && npx tsc -p ./tsconfig.json --noEmit
         
   build-web:
-    name: Build staging image for web
+    name: Build docker image test
     runs-on: ubuntu-latest
     steps:
       -
