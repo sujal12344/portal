@@ -63,7 +63,7 @@ class BackendDuckHuntService extends CommonThirdPartyService {
         authSignature: AuthSignature;
     }): Promise<any> => {
         const baseUrl = await this.getBaseUrl();
-        const url = `${baseUrl}/api/v1/user-info/${address}`;
+        const url = `${baseUrl}/api/v1/users/${address}`;
         const { data } = await helperService.http.get<any>(url, {
             params: this.getAuthParams(authSignature),
         });

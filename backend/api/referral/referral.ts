@@ -25,12 +25,30 @@ referralsRouter.post('/referrer', authGuard, async (req, res) => {
             address,
             authSignature: { publicKey, signature, timestamp },
         });
-        const referrer = referralService.getReffererByReferral(address);
-        const create = referralService.insertReferral(req.body);
+        const referrer = await referralService.getReffererByReferral(address);
 
-        console.log('[STORING REFERRER]', body, address, userInfo, referrer, create);
+        if (userInfo['experience']) {
+            return res.status(200).json({
+                body,
+                userInfo,
+                msg: 'Old user, not creating referral!',
+            });
+        }
+        if (referrer) {
+            console.log('referrer', referrer);
+            return res.status(200).json({
+                body,
+                userInfo,
+                msg: 'Referrer already registered!',
+            });
+        }
+        console.log('[STORING REFERRER]', body, address, userInfo, referrer);
+        referralService.insertReferral({ address: body.user, referrer: body.referrer });
+
         return res.status(200).json({
             body,
+            userInfo,
+            msg: 'Referral created!',
         });
     } catch (e) {
         logError(e, '[ERROR][STORING REFERRER]');
