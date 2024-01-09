@@ -25,7 +25,7 @@ def filter_data_with_start_and_end(data, start_timestamp: float, end_timestamp: 
 			print('Not a end timestamp ' + str(end_timestamp))
 			end_timestamp = time() * 1000
 		print("Unfiltered data",len(data))
-		data = [x for x in data if start_timestamp <= x['timestamp'] <= end_timestamp]
+		data = [x for x in data if start_timestamp <= x['timestamp']]
 		data.sort(key=lambda x: x['timestamp'], reverse=reverse)
 		print("Filtered data",len(data))
 		return data
@@ -66,8 +66,6 @@ def get_data(path):
 
 
 class filterApi(Resource):
-	def __repr__(self):
-		return self.__class__.__name__ + request.base_url
 
 	@API.expect(parser)
 	@cache.cached(timeout=60, query_string=True)
@@ -77,12 +75,11 @@ class filterApi(Resource):
 		print(path)
 		if path in urlList:
 			start_timestamp = args.get('start')
-			end_timestamp = args.get('end')
 			reverse = args.get('reverse')
 			try:
-				print(start_timestamp,end_timestamp,reverse,path)
+				print(start_timestamp,reverse,path)
 				output = get_data(path)
-				data = filter_data_with_start_and_end(output, float(start_timestamp), float(end_timestamp), reverse)
+				data = filter_data_with_start_and_end(output, float(start_timestamp),  reverse)
 				output = data
 
 			except Exception as e:
