@@ -11,7 +11,7 @@ from scan2.tools.ext import cache
 API = Namespace("Default data calls", "Endpoints to query raw duxplorer data", path='/')
 
 
-def filter_data_with_start_and_end(data, start_timestamp: float, end_timestamp: float, reverse: bool):
+def filter_data_with_start_and_end(data, start_timestamp: float,  reverse: bool):
 	try:
 		try:
 			datetime.fromtimestamp(start_timestamp / 1000.0)
@@ -19,11 +19,6 @@ def filter_data_with_start_and_end(data, start_timestamp: float, end_timestamp: 
 			print('Not a start timestamp ' + str(start_timestamp))
 			start_timestamp = 1
 
-		try:
-			datetime.fromtimestamp(end_timestamp / 1000.0)
-		except:
-			print('Not a end timestamp ' + str(end_timestamp))
-			end_timestamp = time() * 1000
 		print("Unfiltered data",len(data))
 		data = [x for x in data if start_timestamp <= x['timestamp']]
 		data.sort(key=lambda x: x['timestamp'], reverse=reverse)
