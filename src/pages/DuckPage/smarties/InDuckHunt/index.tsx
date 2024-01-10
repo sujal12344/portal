@@ -32,6 +32,7 @@ const InDuckHunt: FC<IProps> = () => {
         hunt: {
             dailyLimit = 0,
             totalCapacity = 0,
+            rechargeBonusCapacity = 0,
             laidEggs = 0,
             maxRadius = 0,
             initialTotalCapacity = 0,
@@ -51,7 +52,7 @@ const InDuckHunt: FC<IProps> = () => {
         <div className={st.container}>
             {isOpen && (
                 <DuckEggCapacityModal
-                    currentCapacity={totalCapacity}
+                    currentCapacity={rechargeBonusCapacity}
                     initialTotalCapacity={initialTotalCapacity}
                     duckId={nftId}
                     isOpen={isOpen}

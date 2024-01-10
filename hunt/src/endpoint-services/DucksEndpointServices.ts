@@ -41,6 +41,7 @@ class DucksEndpointServices {
             dailyLimit: await gameParamsServices.getDuckDailyLimit(duck),
             initialTotalCapacity: gameParamsServices.getDuckInitialTotalCapacity(duck),
             totalCapacity: await gameParamsServices.getDuckTotalCapacity(duck),
+            rechargeBonusCapacity: await gameParamsServices.getDuckTotalRechargeCapacity(duck),
             laidEggs,
             laidEggLast24h,
             maxRadius: getMaxRadius(duck.huntPower, duck.name),
@@ -86,8 +87,8 @@ class DucksEndpointServices {
 
     getOne = async (duckId: string): Promise<ApiDuck & WithPartialHuntParams> => {
         const duck = await apiService.getOneDuckDetails(duckId);
-
-        return this.injectHuntParams(duck);
+        const duckWithInjectedHuntParams = this.injectHuntParams(duck);
+        return duckWithInjectedHuntParams;
     };
 
     getOneWithStats = async (duckId: string): Promise<ApiDuck & WithPartialHuntParams & WithHuntStats> => {

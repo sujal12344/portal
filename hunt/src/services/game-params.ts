@@ -94,8 +94,7 @@ class GameParamsServices {
     }
 
     getDuckTotalCapacity = async (duck: DuckLike): Promise<number> => {
-        const initialTotalCapacity = this.getDuckInitialTotalCapacity(duck);
-        const additionalCapacity = duckCapacityStorage.getAdditionalCapacityByDuck(duck.assetId);
+        const additionalCapacity = await this.getDuckTotalRechargeCapacity(duck);
         const capacityFromFireSuit = await wearableContractDataStorage.getDuckAdditionalCapacityFromFireSuit(
             duck.assetId,
         );
@@ -103,7 +102,13 @@ class GameParamsServices {
             duck.assetId,
         );
 
-        return additionalCapacity + initialTotalCapacity + capacityFromFireSuit + capacityFromPets;
+        return additionalCapacity + capacityFromFireSuit + capacityFromPets;
+    };
+
+    getDuckTotalRechargeCapacity = async (duck: DuckLike): Promise<number> => {
+        const initialTotalCapacity = this.getDuckInitialTotalCapacity(duck);
+        const additionalCapacity = duckCapacityStorage.getAdditionalCapacityByDuck(duck.assetId);
+        return initialTotalCapacity + additionalCapacity;
     };
 
     getDuckInitialTotalCapacity = (duck: DuckLike): number => {

@@ -3,6 +3,7 @@ import type { ApiDuck } from '../config/types';
 export type DuckHuntParams = {
     dailyLimit: number;
     totalCapacity: number;
+    rechargeBonusCapacity?: number;
     initialTotalCapacity: number;
     laidEggs: number;
     laidEggLast24h: number;

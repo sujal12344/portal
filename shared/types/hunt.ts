@@ -67,6 +67,7 @@ export type WithHuntParams = {
     hunt: {
         dailyLimit: integer;
         totalCapacity: integer;
+        rechargeBonusCapacity?: number;
         initialTotalCapacity: integer;
         laidEggs: integer;
         laidEggLast24h: integer;
