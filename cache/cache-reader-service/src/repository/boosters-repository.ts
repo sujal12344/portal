@@ -13,8 +13,8 @@ const boostersRepository = {
             },
             {
                 $match: {
-                    auction: { $eq: [] },
-                    owner: userAddress,
+                    'auction.status': { $ne: 'open' },
+                    'owner': userAddress,
                 },
             },
             {
