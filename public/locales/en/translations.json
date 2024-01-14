@@ -2011,6 +2011,14 @@
                 "title": "Xmas tinsel",
                 "description": "Convince your ducks to instantly lay golden eggs"
             },
+            "art_xtinsel": {
+                "title": "Xmas extreme tinsel",
+                "description": "Convince your ducks to instantly lay golden eggs"
+            },
+            "art_stinsel": {
+                "title": "Xmas super tinsel",
+                "description": "Convince your ducks to instantly lay golden eggs"
+            },
             "art_snowball": {
                 "title": "Snowball",
                 "description": "Let's have a snowball fight!"
@@ -3246,6 +3254,16 @@
                 "title": "Tinsel",
                 "tooltip": "Tinsels, makes all your ducks instant lay an egg.",
                 "bonus": "Makes all your ducks instant lay an egg."
+            },
+            "ART-STINSEL": {
+                "title": "Super Tinsel",
+                "tooltip": "Super Tinsels, makes all your ducks instant lay multiple eggs.",
+                "bonus": "Makes all your ducks instant lay multiple eggs."
+            },
+            "ART-XTINSEL": {
+                "title": "Extreme Tinsel",
+                "tooltip": "Extreme Tinsels, makes all your ducks instant lay many eggs.",
+                "bonus": "Makes all your ducks instant lay many eggs."
             }
         },
         "dialog": {

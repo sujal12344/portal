@@ -32,6 +32,16 @@ export class BoostersService {
         if (boosterType === BoosterTypeEnum.Tinsel) {
             await huntService.generateEggForUserDucks(userAddress);
         }
+        if (boosterType === BoosterTypeEnum.STinsel) {
+            for (var i = 0; i < 9; i++) {
+                await huntService.generateEggForUserDucks(userAddress);
+            }
+        }
+        if (boosterType === BoosterTypeEnum.XTinsel) {
+            for (var i = 0; i < 81; i++) {
+                await huntService.generateEggForUserDucks(userAddress);
+            }
+        }
     }
 }
 
