@@ -354,7 +354,7 @@ export default class LapWorker {
                 call: {
                     function: 'issueArtefact',
                     args: [
-                        { type: 'string', value: 'ART-CNDY_SWORD' },
+                        { type: 'string', value: 'ART-FIRE_SWORD' },
                         { type: 'string', value: winnerAddress },
                     ],
                 },
