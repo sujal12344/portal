@@ -42,9 +42,6 @@ jobs:
     needs: [check-changes]
     if: needs.check-changes.outputs.gameserver-has-changes == 'true'
     runs-on: self-hosted
-    permissions:
-      packages: write
-      contents: read
     steps:
       -
         name: Checkout
