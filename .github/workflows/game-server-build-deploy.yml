@@ -41,7 +41,7 @@ jobs:
     name: Build production image for game-server
     needs: [check-changes]
     if: needs.check-changes.outputs.gameserver-has-changes == 'true'
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     permissions:
       packages: write
       contents: read
