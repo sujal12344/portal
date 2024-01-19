@@ -13,7 +13,8 @@ export { default as TurtleConnectionModel, type TurtleConnection } from './turtl
 export { default as AuctionModel, type Auction } from './auctions';
 export { default as BidModel, type Bid } from './bids';
 export { default as DucklingPropsModel, type DucklingsProps } from './ducklings-props';
-export { default as PerchesModel, type Perch } from './perches';
+export { PerchesModel as default, PerchesModel, VPerchesModel } from './perches';
+export type { Perch, Perch as VPerch } from './perches';
 export { default as ItemPropsModel, type ItemsProps } from './items-props';
 export { default as DirectMarketProductModel, type DirectMarketProduct } from './direct-market-products';
 export { default as TransactionDetailsModel, type TransactionDetails } from './transactions-details';

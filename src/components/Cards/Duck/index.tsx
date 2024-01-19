@@ -68,6 +68,7 @@ const Duck: FC<IProps> = (props) => {
             inWars,
             name,
             onFarming,
+            onFarmingVegg,
             onSale,
             rarity,
             toClaim,
@@ -126,10 +127,11 @@ const Duck: FC<IProps> = (props) => {
 
     const defaultFooter = {
         buttonSize,
-        disabled: getButtonDisabled({ disabled, withoutLink, toClaim, onFarming, onClick }),
+        disabled: getButtonDisabled({ disabled, withoutLink, toClaim, onFarming, onClick, onFarmingVegg }),
         text: getButtonText({
             onSale,
             onFarming,
+            onFarmingVegg,
             inWars,
             world,
             claim,
@@ -163,7 +165,7 @@ const Duck: FC<IProps> = (props) => {
                     genoType === 'WWWWSXSR' ? <DuckSoundPlayer audioSrc="/audio/duck_WWWWSXSR.mp3" /> : secondSection,
             }}
             {...(!withoutLink && { to: href })}
-            {...(onClick && { onClick: getOnClick({ onFarming, claim, onClick: clickHandler }) })}
+            {...(onClick && { onClick: getOnClick({ onFarming, claim, onClick: clickHandler, onFarmingVegg }) })}
         >
             <Title as="h3" size="h2" className={st.title}>
                 {title}

@@ -10,6 +10,7 @@ export const DUCK_TABS = [
     Tabs.InGames,
     Tabs.CanBreed,
     Tabs.DucksIdle,
+    Tabs.OnVeggFarming,
 ];
 export const DUCKLING_TABS = [Tabs.BabyDucks, Tabs.GenesisDuckling, Tabs.BredDucklings];
 export const TURTLE_TABS = [
@@ -100,6 +101,10 @@ export const DUCK_STATUS_ITEMS = [
     {
         name: String(Tabs.OnFarming),
         title: 'portfolio.tabs.on_farming',
+    },
+    {
+        name: String(Tabs.OnVeggFarming),
+        title: 'portfolio.tabs.on_vegg_farming',
     },
     {
         name: String(Tabs.InWars),

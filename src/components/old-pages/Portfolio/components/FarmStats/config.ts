@@ -1,8 +1,10 @@
 import DECIMALS from '$shared/domain/decimals';
 
 import eggIcon from '$/assets/svg/egg.svg';
+import veggIcon from '$/assets/svg/vegg.svg';
 import spiceIcon from '$/assets/svg/spice.svg';
 import duckIcon from '$/assets/svg/duck.svg';
+import veggWithInfoIcon from '$/assets/svg/vegg-with-info.svg';
 import eggWithInfoIcon from '$/assets/svg/egg-with-info.svg';
 import capitalizationIcon from '$/assets/svg/farm-capitalization.svg';
 import { Tabs } from '$/components/old-pages/Portfolio/misc';
@@ -33,6 +35,9 @@ interface IGetItems {
         spiceProductionActive: string;
         globalTurtleFarmingPower: string;
         shareUserTurtleFarmPower: string;
+        userVeggFarmingPower: string;
+        globalFarmingPowerVegg: string;
+        toClaimVeggs: integer | string;
     };
     activeTab: number;
     availableToClaim: number;
@@ -56,6 +61,9 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
         spiceProductionActive,
         globalTurtleFarmingPower,
         shareUserTurtleFarmPower,
+        toClaimVeggs,
+        userVeggFarmingPower,
+        globalFarmingPowerVegg,
     } = stats;
     const turtleTabs = [
         Tabs.Turtles,
@@ -64,6 +72,48 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
         Tabs.TurtlesCanBreed,
         Tabs.TurtlesOnSale,
     ];
+    const toClaimVegg = (Number(toClaimVeggs) / 1e8).toFixed(2);
+    const shareVeggFarmingPower = (Number(userVeggFarmingPower) / Number(globalFarmingPowerVegg)) * 100;
+    const duckTab = [Tabs.OnVeggFarming];
+    const ducksFarmInfoStatsToclaim = duckTab.includes(activeTab)
+        ? {
+              isVisible: true,
+              icon: veggWithInfoIcon,
+              value: toClaimVeggs === '...' ? toClaimVeggs : toClaimVegg,
+              tooltipText: 'portfolio.tooltips.vegg_to_claim',
+              title: 'portfolio.vegg_to_claim',
+          }
+        : {
+              isVisible: true,
+              icon: eggWithInfoIcon,
+              value: toClaim === '...' ? toClaim : separateThousands(Number(toClaim)),
+              tooltipText: 'portfolio.tooltips.egg_to_claim',
+              title: 'portfolio.egg_to_claim',
+          };
+    const ducksFarmInfoStatsFarmPower = duckTab.includes(activeTab)
+        ? {
+              isVisible: true,
+              value:
+                  eggProductionActive === '...'
+                      ? userVeggFarmingPower
+                      : separateThousands(Number(userVeggFarmingPower)),
+              tooltipText: 'portfolio.tooltips.farming_power_vegg',
+              icon: veggIcon,
+              title: 'portfolio.farming_power',
+              tooltipValues: {
+                  globalDuckFarmPowerVegg: globalFarmingPowerVegg,
+                  share: shareVeggFarmingPower.toFixed(2),
+              },
+          }
+        : {
+              isVisible: true,
+              value:
+                  eggProductionActive === '...' ? eggProductionActive : separateThousands(Number(eggProductionActive)),
+              tooltipText: 'portfolio.tooltips.farming_power',
+              icon: eggIcon,
+              title: 'portfolio.farming_power',
+              tooltipValues: { perMonthProduction: eggProduction },
+          };
     return [
         turtleTabs.includes(activeTab)
             ? {
@@ -99,17 +149,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
                   icon: spiceIcon,
                   title: 'portfolio.farming_power',
               }
-            : {
-                  isVisible: true,
-                  value:
-                      eggProductionActive === '...'
-                          ? eggProductionActive
-                          : separateThousands(Number(eggProductionActive)),
-                  tooltipText: 'portfolio.tooltips.farming_power',
-                  icon: eggIcon,
-                  title: 'portfolio.farming_power',
-                  tooltipValues: { perMonthProduction: eggProduction },
-              },
+            : ducksFarmInfoStatsFarmPower,
         turtleTabs.includes(activeTab)
             ? {
                   isVisible: true,
@@ -118,13 +158,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
                   tooltipText: 'portfolio.tooltips.spice_to_claim',
                   title: 'portfolio.spice_to_claim',
               }
-            : {
-                  isVisible: true,
-                  icon: eggWithInfoIcon,
-                  value: toClaim === '...' ? toClaim : separateThousands(Number(toClaim)),
-                  tooltipText: 'portfolio.tooltips.egg_to_claim',
-                  title: 'portfolio.egg_to_claim',
-              },
+            : ducksFarmInfoStatsToclaim,
     ];
 };
 

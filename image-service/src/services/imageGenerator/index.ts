@@ -1,4 +1,5 @@
 export { default as getPerch } from './getPerch';
+export { default as getVPerch } from './getVPerch';
 export { default as getBeach } from './getBeach';
 export { default as generateItem } from './generateItem';
 export { default as generateDuckling } from './generateDuckling';

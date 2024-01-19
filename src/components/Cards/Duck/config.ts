@@ -9,6 +9,7 @@ import { checkTooLittleToClaim } from '$/utils/ducks';
 interface IGetButtonText {
     onSale?: boolean;
     onFarming?: boolean;
+    onFarmingVegg?: boolean;
     inWars?: boolean;
     world?: Worlds;
     claim: number;
@@ -19,7 +20,7 @@ interface IGetButtonText {
 }
 
 export const getButtonText = (data: IGetButtonText): ReactNode => {
-    const { onSale, onFarming, inWars, world, claim, buttonText = '', t, inRental, status = '' } = data;
+    const { onSale, onFarming, inWars, world, claim, buttonText = '', t, inRental, status = '', onFarmingVegg } = data;
 
     switch (true) {
         case Boolean(buttonText): {
@@ -58,6 +59,14 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
             return t('portfolio.cards.claim', { claim: claim.toFixed(4) });
         }
 
+        case onFarmingVegg: {
+            if (checkTooLittleToClaim(claim)) {
+                return t('portfolio.cards.on_farming_vegg');
+            }
+
+            return t('portfolio.cards.claim_vegg', { claim: (claim / 1e6).toFixed(4) });
+        }
+
         default: {
             return t('portfolio.cards.stake');
         }
@@ -67,20 +76,21 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
 interface IGetButtonDisabled {
     disabled?: boolean;
     onFarming?: boolean;
+    onFarmingVegg?: boolean;
     withoutLink?: boolean;
     toClaim?: number;
     onClick?: (...args: any[]) => void;
 }
 
 export const getButtonDisabled = (data: IGetButtonDisabled): boolean => {
-    const { disabled, withoutLink, toClaim, onFarming, onClick } = data;
+    const { disabled, withoutLink, toClaim, onFarming, onClick, onFarmingVegg } = data;
 
     if (disabled || (withoutLink && !onClick)) {
         return true;
     }
 
     if (toClaim) {
-        return Boolean(onFarming && parseFloat((Math.floor(toClaim) / 100).toFixed(4)) <= 0);
+        return Boolean((onFarming || onFarmingVegg) && parseFloat((Math.floor(toClaim) / 100).toFixed(4)) <= 0);
     }
 
     return false;
@@ -89,13 +99,14 @@ export const getButtonDisabled = (data: IGetButtonDisabled): boolean => {
 interface IGetOnClick {
     onFarming?: boolean;
     claim: number;
+    onFarmingVegg?: boolean;
     onClick?: (event: SyntheticEvent) => void;
 }
 
 export const getOnClick = (data: IGetOnClick): ((event: SyntheticEvent) => void) | undefined => {
-    const { onFarming, claim, onClick } = data;
+    const { onFarming, claim, onClick, onFarmingVegg } = data;
 
-    if (onFarming) {
+    if (onFarming || onFarmingVegg) {
         return checkTooLittleToClaim(claim) ? undefined : onClick;
     }
 

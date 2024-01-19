@@ -42,12 +42,16 @@ export interface IDuckDetails extends IAsset {
     isOnOpensea?: boolean;
     lockedInGame?: boolean;
     onFarming?: boolean;
+    onFarmingVegg?: boolean;
     onSale?: boolean;
     artefacts?: TArtefacts;
     auctionId?: string;
     eggProduction?: string;
     farmingParams?: {
         withdrawnAmount?: number;
+        farmingPower?: number;
+        lastCheckFarmedAmount?: number;
+        globalFarmingPower?: number;
     };
     gameUnlockTime?: number;
     instantPrice?: number;
@@ -68,6 +72,8 @@ export interface IDucksDetails {
     issueHeight: number;
     issueTimestamp: number;
     issuer: string;
+    onFarming?: boolean;
+    onFarmingVegg?: boolean;
     issuerPublicKey: string;
     name: string;
     description: string;
@@ -83,6 +89,7 @@ export interface IDucksDetails {
     title: string;
     onSale: boolean;
     isArtefact: boolean;
+    toClaim?: number;
     auctionId?: string;
     auction?: AuctionDetails & WithBids;
 }

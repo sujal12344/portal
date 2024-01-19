@@ -11,5 +11,5 @@ export const getTurtleParam = (id: string): string => (assetIdAsFloat(id) > 0.5 
 
 export const getTurtleColor = (duck: { name: string }): string => duck.name.split('-')[2].split('')[1];
 
-export const onFarmingTurtles = ({ locks }: { locks: CacheApi.Lock[] }) =>
+export const onFarmingTurtles = ({ locks }: { locks: CacheApi.Lock[] }): boolean =>
     locks.some(({ dApp }) => FARMING_SCS.includes(dApp));

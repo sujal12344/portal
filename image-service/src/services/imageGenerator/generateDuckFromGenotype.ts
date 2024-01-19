@@ -4,6 +4,7 @@ import { Worlds } from '$shared/enums';
 
 import PerchImageGenerator from '../PerchImageGenerator';
 import DuckImageGenerator from '../DuckImageGenerator';
+import VPerchImageGenerator from '../vPerchImageGenerator';
 
 const wrapper = ({
     contents = '',
@@ -13,8 +14,7 @@ const wrapper = ({
     styles?: string;
     contents?: string;
     grayscale?: boolean;
-}): string => {
-    return `<?xml version="1.0" encoding="utf-8"?>
+}): string => `<?xml version="1.0" encoding="utf-8"?>
 <svg
     version="1.1"
     xmlns="http://www.w3.org/2000/svg"
@@ -31,7 +31,6 @@ ${styles}
 ${contents}
 </svg>
 `;
-};
 
 const generateDuckFromGenotype = (
     genotype: string,
@@ -45,7 +44,10 @@ const generateDuckFromGenotype = (
 ): string => {
     const { perchColor, grayscale } = options;
     try {
-        const perchProperties = new PerchImageGenerator({ duckGenotype: genotype, perchColor });
+        const perchProperties =
+            perchColor === 'P'
+                ? new VPerchImageGenerator({ duckGenotype: genotype, perchColor })
+                : new PerchImageGenerator({ duckGenotype: genotype, perchColor });
         const duckImageGenerator = new DuckImageGenerator(genotype, { ...options, perchProperties });
         const styles = duckImageGenerator.getComputedStyles();
         const contents = duckImageGenerator.getComputedDuck();

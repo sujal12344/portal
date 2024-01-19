@@ -1,6 +1,6 @@
 import { AnyObject } from 'mongoose';
 
-import { NftOwnershipModel, NftsModel, Perch, PerchesModel } from '../../../cache-common/models';
+import { NftOwnershipModel, NftsModel, Perch, PerchesModel, VPerchesModel, VPerch } from '../../../cache-common/models';
 
 import type { Internal, Pagination, Sort } from '../types';
 import { join, joinSingle, rebase, order, paginate } from '../utils/aggregate-helpers';
@@ -76,6 +76,10 @@ const getAvailableItemsForUser = (userAddress: string, $match: AnyObject, pagina
 const itemsRepository = {
     getUserPerches: async (userAddress: string): Promise<Perch[]> => {
         return PerchesModel.find({ owner: userAddress }, { _id: false, __v: false });
+    },
+
+    getUserVPerches: async (userAddress: string): Promise<VPerch[]> => {
+        return VPerchesModel.find({ owner: userAddress }, { _id: false, __v: false });
     },
 
     getUserMantlesTotalSize: async (userAddress: string): Promise<number> => {

@@ -12,6 +12,7 @@ import TabRebirth from './smarties/TabRebirth';
 import TabMakeABid from './smarties/TabMakeABid';
 import TabHunt from './smarties/TabHunt';
 import TabDuckRent from './smarties/TabDuckRent';
+import TabVeggFarming from './smarties/TabVeggFarming';
 
 const TABS = {
     [EDuckTabs.MAIN]: <TabMain />,
@@ -19,6 +20,7 @@ const TABS = {
     [EDuckTabs.WARS]: <TabWars />,
     [EDuckTabs.SEND]: <TabSend />,
     [EDuckTabs.FARMING]: <TabFarming />,
+    [EDuckTabs.VEGG_FARMING]: <TabVeggFarming />,
     [EDuckTabs.TRADE]: <TabTrade />,
     [EDuckTabs.REBIRTH]: <TabRebirth />,
     [EDuckTabs.METARACE]: <TabMetarace />,

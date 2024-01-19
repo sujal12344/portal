@@ -98,7 +98,6 @@ const Turtle: FC<IProps> = (props) => {
         await onClick?.(params);
         setCacheTs(Date.now());
     });
-    // console.log(farmingPower);
     const Component = withoutAuth ? CardTemplate : Card;
     const bg = isBirthdayEvent()
         ? `center / cover url("/turtles/birthday-bg/${color}.svg")`

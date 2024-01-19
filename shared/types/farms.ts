@@ -85,3 +85,31 @@ export interface IFarmingDetails {
     toClaim: number;
     perchColor?: string;
 }
+
+export type IFarmingEntriesV2 = {
+    farmingPower: integer;
+    lastCheckInterest: integer;
+    claimed: integer;
+    perchColor?: string;
+};
+
+export interface IFarmingGlobalsV2 {
+    globalStaked: integer;
+    globalLastCheck: integer;
+}
+
+export interface IFarmingParamsV2 {
+    lastCheckFarmedAmount?: integer;
+    assetLastCheckInterest: integer;
+    farmingPower: integer;
+    globalFarmingPower: number;
+    globalLastCheck: number;
+}
+
+export interface IFarmingDetailsV2 {
+    owner: addressId;
+    farmingParams: IFarmingParamsV2;
+    toClaim: number;
+    farmingPower?: number;
+    perchColor?: string;
+}

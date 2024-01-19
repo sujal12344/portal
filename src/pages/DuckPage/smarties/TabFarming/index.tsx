@@ -10,7 +10,7 @@ import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
-import { PerchContext } from '$/hooks/items/UsePerches';
+import { PerchContext, usePerches } from '$/hooks/items/UsePerches';
 
 import Header from '../../components/Header';
 import BulletList from '../../components/BulletList';
@@ -36,7 +36,6 @@ const TabFarming: FC = () => {
     }, [changeNftId, nftId]);
 
     const { handleSend, handleBuyAndSend } = useFarmingHandlers();
-    console.log(`${userHasPerches} + userHasperche index`);
     return (
         <>
             <Header
@@ -64,7 +63,7 @@ const TabFarming: FC = () => {
 
             {isOwnedByCurrentAddress && (
                 <LockedIfBusy>
-                    <ListPerches />
+                    <ListPerches perchesList={usePerches} perchContext={PerchContext} isVeggFarming={false} />
                     {perchPrice != null && perchColorLetter !== '' ? (
                         <Button
                             fluid

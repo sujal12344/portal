@@ -394,7 +394,6 @@ abstract class CommonTurtlesService {
         // _result.isOnOpensea = !!sDucks;
         _result.onSale = duckOnAuctionBalance > 0;
         _result.farmingPower = this.helperService.getTurtleFarmPower(_result.name);
-        console.log(_result.farmingPower);
         if (farmingOwner) {
             const { owner, toClaim, perchColor, farmingParams } = await this.turtleFarmingService.fetchFarmingDetails(
                 nftId,

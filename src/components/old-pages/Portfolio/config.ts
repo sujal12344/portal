@@ -166,14 +166,15 @@ interface IGetDucksForSelectedPerch {
 }
 
 export const getDucksForSelectedPerch = ({ items, selectDuckForPerchColor }: IGetDucksForSelectedPerch): any[] =>
-    items[Tabs.AllDucks].filter(({ onSale, onFarming, inWars, name, world }) => {
-        const generation = name.split('-')[2][0];
-        const color = name.split('-')[2][1];
+    items[Tabs.AllDucks].filter(({ onSale, onFarming, inWars, name, world, onFarmingVegg }) => {
+        const generation = name.split('-')[2].charAt(0);
+        const color = name.split('-')[2].charAt(1);
 
         return (
             !onSale &&
             !onFarming &&
             !inWars &&
+            !onFarmingVegg &&
             world !== Worlds.Metarace &&
             (color === selectDuckForPerchColor || generation === 'J')
         );

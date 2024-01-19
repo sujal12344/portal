@@ -1,4 +1,4 @@
-import { model, Schema } from 'mongoose';
+import { model, Schema, Document, Model } from 'mongoose';
 
 export interface Perch {
     color: string;
@@ -8,14 +8,19 @@ export interface Perch {
 
 const { Types } = Schema;
 
-const perchesSchema = new Schema<Perch>({
-    color: { type: Types.String },
-    owner: { type: Types.String, index: true },
-    available: { type: Types.Number },
-});
+const createPerchModel = (modelName: string, collectionName: string): Model<Document & Perch> => {
+    const perchSchema = new Schema<Perch>({
+        color: { type: Types.String },
+        owner: { type: Types.String, index: true },
+        available: { type: Types.Number },
+    });
 
-perchesSchema.index({ owner: 1, color: 1 }, { unique: true });
+    perchSchema.index({ owner: 1, color: 1 }, { unique: true });
 
-const PerchesModel = model<Perch>('Perch', perchesSchema, 'perches');
+    return model<Document & Perch>(modelName, perchSchema, collectionName);
+};
 
-export default PerchesModel;
+const PerchesModel = createPerchModel('Perch', 'perches');
+const VPerchesModel = createPerchModel('VPerch', 'vperches');
+
+export { PerchesModel, VPerchesModel };

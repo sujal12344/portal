@@ -16,6 +16,7 @@ export enum EDuckTabs {
     METARACE = 'metarace',
     MAKE_A_BID = 'make-a-bid',
     RENT = 'rent',
+    VEGG_FARMING = 'vegg-farming',
 }
 
 export type TDuckCardFooter = {

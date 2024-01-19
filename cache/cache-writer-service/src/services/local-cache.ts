@@ -31,6 +31,7 @@ class LocalCache {
         configService.getValue('COUPONS_DAPP_ADDRESS'),
         configService.getValue('BREEDER_DAPP_ADDRESS'),
         configService.getValue('FARMING_DAPP_ADDRESS'),
+        configService.getValue('VEGG_FARMING_DAPP_ADDRESS'),
         configService.getValue('REFERRAL_DAPP_ADDRESS'),
         configService.getValue('REBIRTH_DAPP_ADDRESS'),
         configService.getValue('TURTLE_REBIRTH_DAPP_ADDRESS'),
@@ -74,6 +75,7 @@ class LocalCache {
     stakingDApps = [
         configService.getValue('AUCTION_DAPP_ADDRESS'),
         configService.getValue('FARMING_DAPP_ADDRESS'),
+        configService.getValue('VEGG_FARMING_DAPP_ADDRESS'),
         configService.getValue('TURTLES_FARMING_DAPP_ADDRESS'),
         configService.getValue('GAME_DAPP_ADDRESS'),
         configService.getValue('METARACE_DAPP_ADDRESS'),

@@ -23,12 +23,14 @@ export const Tabs = {
     RebirthsTurtles: 21,
     Pete: 22,
     ShakeIt: 23,
+    OnVeggFarming: 24,
 };
 
 export const TabNames = {
     '': Tabs.AllDucks,
     'all': Tabs.AllDucks,
     'on-farming': Tabs.OnFarming,
+    'on-vegg-farming': Tabs.OnVeggFarming,
     'on-sale': Tabs.OnSale,
     'items': Tabs.Artefacts,
     'rebirths': Tabs.Rebirths,
@@ -71,6 +73,7 @@ export const findTabNameByIndex = {
     [Tabs.RebirthsTurtles]: 'rebirths-turtles',
     [Tabs.Pete]: 'pete',
     [Tabs.ShakeIt]: 'shake-it',
+    [Tabs.OnVeggFarming]: 'on-vegg-farming',
 };
 
 export const PerchColor = {

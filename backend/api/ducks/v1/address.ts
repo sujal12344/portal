@@ -22,6 +22,7 @@ ducksOnAddressRoutes.get('/address/:address', async (req, res) => {
         (req.query.metaraceParams.toLowerCase() === 'true' || req.query.metaraceParams === '1');
     const withParam = parseStringArray(req.query.with);
     const withAllRentedDucks = withParam.includes('rentedDuck');
+    const withVeggFarming = withParam.includes('veggFarming');
 
     const ducks = await ducksService
         .getReadyDucks(address, {
@@ -31,6 +32,7 @@ ducksOnAddressRoutes.get('/address/:address', async (req, res) => {
             getAchievements: address !== HUNT_DAPP_ADDRESS,
             getInWarsDucks: !includeMetaraceParams,
             getOnMetarace: true,
+            getOnVeggFarming: withVeggFarming,
             getAllRentedDucks: withAllRentedDucks,
             getRented: withAllRentedDucks,
         })

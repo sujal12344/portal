@@ -2,31 +2,50 @@ import React, { FC, useState, useEffect, useContext } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { UseQueryResult } from 'react-query';
 
 import { isJackpot } from '$shared/domain/ducks';
 import { DUCK_COLORS } from '$shared/constants';
 
-import { PerchContext } from '$/hooks/items/UsePerches';
-import { usePerches } from '$/hooks/items';
+import { TUserPerches } from '$/hooks/items/UsePerches';
 import imgPerch from '$/assets/svg/perch.svg';
 import Title from '$/components/common/Title';
 import { useDuckDetails } from '$/hooks/duck';
 import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
+import { getVPerchUrl } from '$/utils/cards';
 
 import st from './listPerches.module.scss';
 import SelectedButton from '../SelectButton/SelectButton';
 
-const ListPerches: FC = () => {
+interface ListPerchesProps {
+    perchesList: () => UseQueryResult<Record<string, number>>;
+    perchContext: React.Context<TUserPerches>;
+    isVeggFarming: boolean;
+}
+
+const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFarming }) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { data: duckDetails } = useDuckDetails(nftId);
     const { t } = useTranslation();
-    const { userHasPerches, perchColor: backgroundColor, changePerchColorLetter } = useContext(PerchContext);
-    const { data: perches } = usePerches();
+    const { userHasPerches, perchColor: backgroundColor, changePerchColorLetter } = useContext(perchContext);
+    const { data: perches } = perchesList();
+
     const [availablePerch, setAvailablePerch] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState('');
-
+    const imgVPerch = getVPerchUrl();
+    const isTypePerch = isVeggFarming ? imgVPerch : imgPerch;
     if (!duckDetails?.name) throw Error('missing duck');
 
+    const titleInfoPerchJackpot = isVeggFarming
+        ? t('duckpage.farming_tab.vperch.with_vperch_select')
+        : t('duckpage.farming_tab.perch.with_perch_select');
+
+    const userHasPerchText = isVeggFarming
+        ? t('duckpage.farming_tab.vperch.with_vperch_title')
+        : t('duckpage.farming_tab.perch.with_perch_title');
+    const userHasNotPerchText = isVeggFarming
+        ? t('duckpage.farming_tab.vperch.without_vperch_title')
+        : t('duckpage.farming_tab.perch.without_perch_title');
     useEffect(() => {
         if (perches) {
             const listP = Object.keys(perches).filter((key) => perches[key] > 0);
@@ -48,8 +67,7 @@ const ListPerches: FC = () => {
                 <div key={index}>
                     <SelectedButton value={index} selectedValue={selectedValue} handleButtonClick={handleButtonClick}>
                         <div className={cn(st.perchImageContainer)} style={{ backgroundColor: perchColor }}>
-                            {/* Use imgPerch as it is, assuming it doesn't change frequently */}
-                            <img src={imgPerch} alt="" />
+                            <img src={isTypePerch} alt="Perch" />
                         </div>
                     </SelectedButton>
                 </div>
@@ -59,15 +77,12 @@ const ListPerches: FC = () => {
         return (
             <ContentBlock className={st.perches}>
                 <Title as="p" size="h2" className={cn(st.perchTitle)}>
-                    {t('duckpage.farming_tab.perch.with_perch_select')}
+                    {titleInfoPerchJackpot}
                 </Title>
                 <div className={st.listPerches}>{mappedPerchItems()}</div>
                 <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasPerches })}>
-                    {userHasPerches
-                        ? t('duckpage.farming_tab.perch.with_perch_title')
-                        : t('duckpage.farming_tab.perch.without_perch_title')}
+                    {userHasPerches ? userHasPerchText : userHasNotPerchText}
                 </Title>
-                {!userHasPerches && <p>{t('duckpage.farming_tab.perch.without_perch_text')}</p>}
             </ContentBlock>
         );
     }
@@ -75,16 +90,12 @@ const ListPerches: FC = () => {
     return (
         <ContentBlock>
             <div className={st.perchImageContainer} style={{ backgroundColor }}>
-                <img src={imgPerch} alt="" />
+                <img src={isTypePerch} alt="" />
             </div>
 
             <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasPerches })}>
-                {userHasPerches
-                    ? t('duckpage.farming_tab.perch.with_perch_title')
-                    : t('duckpage.farming_tab.perch.without_perch_title')}
+                {userHasPerches ? userHasPerchText : userHasNotPerchText}
             </Title>
-
-            {!userHasPerches && <p>{t('duckpage.farming_tab.perch.without_perch_text')}</p>}
         </ContentBlock>
     );
 };

@@ -17,6 +17,7 @@ import ExternalLink from '$/components/common/ExternalLink';
 import { IProps as StatisticsProps } from '../../components/Statistics';
 import icoHunt from './img/hunt.svg';
 import icoFarming from './img/farming.svg';
+import icoVeggFarming from './img/veggFarming.svg';
 import icoDuckWars from './img/duck-wars.svg';
 import icoMetarace from './img/metarace.png';
 import icoTrade from './img/trade.svg';
@@ -55,7 +56,8 @@ export const getActions = ({
     nftId,
     t,
 }: IGetActions): TGetActions => {
-    const { inWars = false, onFarming = false, onSale = false, eggProduction, world } = data;
+    const { inWars = false, onFarming = false, onSale = false, eggProduction, world, onFarmingVegg = false } = data;
+    const notAvailableVeggFarming: boolean = (data?.rarity ?? 0) < 69;
 
     return [
         {
@@ -82,6 +84,19 @@ export const getActions = ({
                     i18nKey="duckpage.main_tab.actions.farming"
                     components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
                     values={{ value: eggProduction }}
+                />
+            ),
+        },
+        {
+            id: 'veggFarming',
+            color: 'pink',
+            hidden: onFarmingVegg || notAvailableVeggFarming,
+            href: getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.VEGG_FARMING }),
+            icon: icoVeggFarming,
+            title: (
+                <Trans
+                    i18nKey="duckpage.main_tab.actions.vegg_farming"
+                    components={{ span: <Text color="pink" className={st.btnAdditionalInfo} /> }}
                 />
             ),
         },

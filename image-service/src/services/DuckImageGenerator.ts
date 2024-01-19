@@ -30,6 +30,8 @@ class DuckImageGenerator {
 
     protected isPerched?: boolean;
 
+    protected isVPerched?: boolean;
+
     protected perchColor?: string;
 
     protected perchProperties?: PerchProperties;
@@ -58,7 +60,8 @@ class DuckImageGenerator {
         this.genotype = genotype;
         this.geneParts = genotype.split('').map((gene) => (gene !== 'I' ? gene : `I_${druck}`));
         this.isPerched = !isInWorld && !!options.perchColor;
-        this.perchColor = options.perchColor ?? null;
+        this.isVPerched = options.perchColor === 'P';
+        this.perchColor = this.isVPerched ? 'P' : options.perchColor;
         this.perchProperties = !isInWorld ? options.perchProperties : { styles: '', back: '', front: '' };
         this.world = options.world ?? Worlds.None;
         this.druck = druck;
@@ -209,7 +212,12 @@ class DuckImageGenerator {
         if (this.genotype in JACKPOT_ALIAS) {
             return readFile(getStylesPath, JACKPOT_ALIAS[this.genotype]);
         }
-
+        if (this.isVPerched && STYLES.includes(`${this.genotype}_ON_VPERCH.css`)) {
+            return readFile(getStylesPath, `${this.genotype}_ON_VPERCH`);
+        }
+        if (this.isVPerched && STYLES.includes(`${this.genotype}_VPERCHED.css`)) {
+            return readFile(getStylesPath, `${this.genotype}_VPERCHED`);
+        }
         return unique(this.geneParts)
             .map((part) => COMMON_DUCK_STYLE[part])
             .concat(Object.values(this.items).map(getStyles))

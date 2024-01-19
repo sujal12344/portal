@@ -14,7 +14,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
 
     private farmingGlobalsCache = new Cache<IFarmingGlobals>({ ttl: 5_000 });
 
-    private addEntry = (
+    addEntry = (
         record: IFarmingEntries,
         paramName: keyof IFarmingEntries | 'without',
         value: string | integer | boolean,

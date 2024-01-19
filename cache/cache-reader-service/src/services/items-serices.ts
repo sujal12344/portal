@@ -21,6 +21,24 @@ export const getEmptyPerches = async (address: string): Promise<Record<string, n
     );
 };
 
+export const getEmptyVPerches = async (address: string): Promise<Record<string, number>> => {
+    const perches = await itemsRepository.getUserVPerches(address);
+
+    return perches.reduce(
+        (res, { color, available }) => {
+            res[color] = available;
+
+            return res;
+        },
+        {
+            R: 0,
+            G: 0,
+            B: 0,
+            Y: 0,
+        },
+    );
+};
+
 export const getItem = async (assetId: string): Promise<Internal.ItemEntity | undefined> => {
     const [item] = await itemsRepository.getItems([assetId]);
 

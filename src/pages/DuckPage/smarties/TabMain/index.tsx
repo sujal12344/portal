@@ -25,12 +25,14 @@ import { useOwnedByCurrentAddress } from '../../hooks';
 import { getActions, getStatistics } from './config';
 import st from './TabMain.module.scss';
 import InRental from '../InRental';
+import OnFarmingVegg from '../OnFarmingVegg';
 
 const TabMain: FC = () => {
     const { nftId } = useRouteParams(ROUTES.DUCK);
     const { t, i18n } = useTranslation();
 
-    const { data, data: { inWars, isOnOpensea, onFarming, onSale, world, rental } = {} } = useDuckDetails(nftId);
+    const { data, data: { inWars, isOnOpensea, onFarming, onSale, world, rental, onFarmingVegg } = {} } =
+        useDuckDetails(nftId);
     const parameters = useDuckParams(data);
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
@@ -38,11 +40,9 @@ const TabMain: FC = () => {
     const marketPrice = useMarketPrice();
 
     const isRentEnabled = useFeatureFlag('RENT_ENABLED');
-
     if (!data || !parameters) {
         return null;
     }
-
     return (
         <>
             <Header />
@@ -50,6 +50,8 @@ const TabMain: FC = () => {
             {rental && <InRental />}
 
             {onFarming && <OnFarming />}
+
+            {onFarmingVegg && <OnFarmingVegg />}
 
             {onSale && <OnSale />}
 

@@ -134,7 +134,6 @@ abstract class CommonProductionService {
     getTurtleFarmPower = (name: string) => {
         const gene = name.startsWith('TRTL-') ? name.split('-')[1] : name;
         const generation = name.startsWith('TRTL-') ? name.split('-')[0] : name;
-        console.log(generation);
         if (generation === 'J') {
             return 2700;
         } else {

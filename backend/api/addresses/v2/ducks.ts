@@ -16,6 +16,7 @@ const STAKING_CONTRACTS = {
     metarace: getAddress('METARACE_DAPP'),
     hunt: getAddress('HUNT_DAPP'),
     farming: getAddress('FARMING_DAPP'),
+    veggFarming: getAddress('VEGG_FARMING_DAPP'),
 };
 
 const parseFilters = (req: Request): { on: string[] } => {

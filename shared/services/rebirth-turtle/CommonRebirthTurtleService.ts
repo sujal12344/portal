@@ -24,7 +24,6 @@ abstract class CommonRebirthTurtleService extends AbstractDataFetcher {
 
             if (response && response.value > 0) {
                 this.rebirthPrice = response.value;
-                console.log(response.value);
                 return response.value;
             }
             return defaultPrice;

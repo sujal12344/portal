@@ -10,7 +10,7 @@ import { limit } from '$shared/utils';
 import wearablesService from '../services/WearablesService';
 import cacheService from '../services/CacheService';
 import * as generator from '../services/imageGenerator';
-import { getDruckParam, getDuckColor, onFarming } from '../domain/ducks';
+import { getDruckParam, getDuckColor, onFarming, onVeggFarming } from '../domain/ducks';
 import { onFarmingTurtles, getTurtleColor, getTurtleParam } from '../domain/turtles';
 import { render } from '../utils';
 
@@ -39,6 +39,12 @@ const generateDucksImage = async (duckName: string, params: ParsedQs): Promise<s
         } else {
             throw new Error('Bad color type for perch');
         }
+    }
+
+    if (params.onVPerch && (params.onVPerch as any).toLowerCase() === 'true') {
+        //TODO: VPerches are ALWAYS pink for now, so we dont have to check if color exists in duck colors. We just say it is pink
+        //example url http://localhost:8010/api/images/DUCK-LLLLLLLL-GG.svg?onVPerch=true
+        perchColor = 'P';
     }
 
     for (let k = 0; k < genotype.length; k++) {
@@ -146,7 +152,8 @@ imageRoutes.get('/ducks/:assetId.:type', async (req, res) => {
         const grayscale = exists === false || req.query.filter === 'grayscale';
         const genotype = name.split('-')[1];
         const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
-        const perchColor = onFarming(duck) ? getDuckColor(duck) : null;
+        const isVeggFarming = onVeggFarming(duck) ? 'P' : null;
+        const perchColor = onFarming(duck) ? getDuckColor(duck) : isVeggFarming;
         const druck = getDruckParam(assetId);
         const world = getWorld(locks);
 
@@ -211,6 +218,13 @@ imageRoutes.get('/perches/:color.:type', async (req, res) => {
     const { color, type } = req.params;
 
     const svgBody = generator.getPerch(color);
+    await render(svgBody, type, res);
+});
+
+imageRoutes.get('/vperches/:color.:type', async (req, res) => {
+    const { type } = req.params;
+
+    const svgBody = generator.getVPerch();
     await render(svgBody, type, res);
 });
 

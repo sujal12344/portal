@@ -207,10 +207,12 @@
         "no_free_ducks": "There are no free ducks to send to the Duck Wars!",
         "invitation_link_copied": "Invitation link copied to clipboard",
         "successfully_claimed_egg": "You have successfully claimed EGGs!",
+        "successfully_claimed_vegg": "You have successfully claimed VEGGs!",
         "transaction_link": "Here is the transaction",
         "farming_power": "Farming power",
         "spice_to_claim": "Spice to claim",
         "egg_to_claim": "EGG to claim",
+        "vegg_to_claim": "VEGG to claim",
         "ducks_number": "Ducks",
         "turtles_number": "Turtles",
         "ducks_price": "Capitalization",
@@ -228,6 +230,7 @@
             "all": "Ducks",
             "all_status": "All states",
             "on_farming": "On Farming",
+            "on_vegg_farming": "On Vegg Farming",
             "idle": "Idle",
             "on_sale": "On Sale",
             "reborn": "Reborn",
@@ -280,8 +283,10 @@
         "tooltips": {
             "spice_farming_power": "The total farming power from all your turtles on a beach combined. The global turtle farm power is {{globalTurtleFarmPower}}. And your percentage is {{share}}% .",
             "farming_power": "The number of EGG that can be farmed by your ducks on perches (per month). Total possible EGG to farm per month: {{perMonthProduction}}",
+            "farming_power_vegg": "The total farming power from all your ducks on a vperch combined. The global duck farm power is {{globalDuckFarmPowerVegg}}. And your percentage is {{share}}% .",
             "spice_to_claim": "Total number of SPICE that can be claimed now from your turtles",
             "egg_to_claim": "Total number of EGG that can be claimed now from your ducks",
+            "vegg_to_claim": "Total number of VEGG that can be claimed now from your ducks",
             "number_of_referrals": "The number of referrals joined Waves Ducks using your link and hatched a duck or bought a perch",
             "referrals_rewards": "The number of EGG was earned from your referrals (5% reward for duck hatching and perch buys)",
             "ducks_count": "Total number of ducks at your farm",
@@ -325,7 +330,9 @@
             "in_metarace": "In Metarace",
             "in_hunt": "In Duck Hunt",
             "on_farming": "On farming",
+            "on_farming_vegg": "On farming VEGG",
             "claim": "Claim {{claim}} EGG",
+            "claim_vegg": "Claim {{claim}} VEGG",
             "stake": "Use",
             "in_rental": "In Rental",
             "rented": "Rented"
@@ -362,7 +369,7 @@
         },
         "buttons": {
             "hatch": "Hatch a turtle for ",
-            "buy": "Buy a Turtle, saved {{spentCoupons}}"
+            "buy": "Buy a Turtle"
         }
     },
     "hatch_duckling": {
@@ -584,6 +591,12 @@
         "select_duck": "Select a Duck",
         "select_duck_alt": "Empty perch with a color"
     },
+    "vperch": {
+        "vperch": "VPerch",
+        "put_duck": "Put a duck in it to farm VEGG",
+        "select_duck": "Select a Duck",
+        "select_duck_alt": "Empty vperch with a color"
+    },
     "beach": {
         "beach": "Beach",
         "put_turtle": "Put a turtle in it to farm SPICE",
@@ -642,7 +655,8 @@
         "no_bids": "No bids",
         "farming": {
             "removed_from_farming": "You have removed the duck from farming.",
-            "successfully_claimed_egg": "You have successfully claimed EGGs!"
+            "successfully_claimed_egg": "You have successfully claimed EGGs!",
+            "successfully_claimed_vegg": "You have successfully claimed VEGGs!"
         },
         "start_auction": "Start auction",
         "loading_data": "Loading data from the blockchain – may take up to 30 seconds",
@@ -651,6 +665,7 @@
             "on_farming": {
                 "title": "On farming",
                 "claim_btn": "Claim {{value}} EGG",
+                "claim_btn_vegg": "Claim {{value}} VEGG",
                 "unstake_btn": "Unstake",
                 "statistics": {
                     "farming_power": "Farming power",
@@ -755,6 +770,7 @@
             "actions": {
                 "title": "Use",
                 "farming": "Farming <span>{{value}} EGG/mo</span>",
+                "vegg_farming": "Farming $VEGG",
                 "duckWars": "Duck Wars <span>Earn $vEGG</span>",
                 "metarace": "Metarace <span>Earn $RACE</span>",
                 "trade": "Trade <span>est {{price}}</span>",
@@ -881,11 +897,32 @@
                 "without_perch_title": "You have no perch.",
                 "without_perch_text": "Cost of the perch is 1 EGG. The perch cannot be sold, but can be used on another duck."
             },
+            "vperch": {
+                "with_vperch_select": "Select vPerch color :",
+                "with_vperch_title": "You have an available vPerch.",
+                "without_vperch_title": "You have no vPerch.",
+                "without_vperch_text": "Cost of the vPerch is 2 EGG. The vPerch cannot be sold"
+            },
             "beach": {
                 "with_beach_select": "Select beach type :",
                 "with_beach_title": "You have an available beach.",
                 "without_beach_title": "You have no beach.",
                 "without_beach_text": "Cost of the beach is 1 EGG. The beach cannot be sold, but can be used on another turtle."
+            }
+        },
+        "vegg_farming_tab": {
+            "title": "Send to farming $VEGG",
+            "important":"The duck is going to be locked forever in the smart contract. It will not be possible to unstake it!",
+            "automatically_purchase": "vPerch will be purchased automatically.",
+            "rules": {
+                "title": "Rules",
+                "guide_link":"https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs/how-to-produce-veggs",
+                "text_1": "To generate rewards, <span>you need a vPerch of the same color as the background of the duck that costs 2 EGG</span>. The vPerch cannot be sold.",
+                "text_2": "<span>Duck rarity may decrease</span>, due to the appearance of a duck with the same genes, and it's farming power will decrease also.",
+                "text_3": "The $VEGG comes from the spent $VEGG in the ecosystem, which is shared among all the ducks involved in farming.",
+                "text_4": "The <span>share of the duck</span> depends on its rarity and on the total number of ducks in farming.",
+                "text_5": "Duck farming power depreciates by approximately <span>1.1% per day</span>."
+
             }
         },
         "metarace_tab": {

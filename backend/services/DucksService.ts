@@ -11,6 +11,7 @@ import auctionService from './AuctionService';
 import { megaDuckHouseService, duckHouseService } from './DuckHouseService';
 import productionService from './ProductionService';
 import stakedDuckService from './StakedDuckService';
+import veggFarmingService from './VeggFarmingService';
 import metaraceService from './MetaraceService';
 import duckHuntService from './DuckHuntService';
 import warsService from './WarsService';
@@ -25,6 +26,8 @@ class BackendDucksService extends CommonDucksService {
     breedingService = breedingService;
 
     farmingService = farmingService;
+
+    veggFarmingService = veggFarmingService;
 
     artefactService = artefactService;
 

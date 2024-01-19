@@ -20,4 +20,4 @@ export type FarmingEntries =
     | WithdrawnAmount
     | PerchColor
     | WithoutPerch;
-export type FarmingGlobals = TotalLastCheckInterest | TotalFarmingPower | TotalLastCheckInterestHeight;
+export type FarmingGlobals = TotalLastCheckInterest | TotalFarmingPower;

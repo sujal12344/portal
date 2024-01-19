@@ -41,6 +41,7 @@ const ROUTES = {
     DUCK_HUNT_TAB: '/duck/:nftId/hunt',
     DUCK_WARS_TAB: '/duck/:nftId/wars',
     DUCK_FARMING_TAB: '/duck/:nftId/farming',
+    DUCK_VEGG_FARMING_TAB: '/duck/:nftId/vegg-farming',
     DUCK_TRADE_TAB: '/duck/:nftId/trade',
     DUCK_REBIRTH_TAB: '/duck/:nftId/rebirth',
     DUCK_SEND_TAB: '/duck/:nftId/send',

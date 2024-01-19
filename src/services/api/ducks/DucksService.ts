@@ -21,11 +21,14 @@ import rentalDucksService from '../rental-ducks';
 import warsService from '../wars';
 import incubatorService from '../incubator';
 import scanService from '../scan';
+import veggFarmingService from '../vegg-farming';
 
 class FrontendDucksService extends CommonDucksService {
     helperService = helperService;
 
     farmingService = farmingService;
+
+    veggFarmingService = veggFarmingService;
 
     artefactService = artefactService;
 
@@ -83,11 +86,20 @@ class FrontendDucksService extends CommonDucksService {
 
         const { data } = await this.helperService.http.get<IDuckDetails[]>(
             urlString(`${API_URL}/v1/address/${address}/ducks`, {
-                withStakedOn: ['none', 'auction', 'duckWars', 'metarace', 'farming', 'hunt', 'rental', 'rented'],
+                withStakedOn: [
+                    'none',
+                    'auction',
+                    'duckWars',
+                    'metarace',
+                    'farming',
+                    'hunt',
+                    'rental',
+                    'rented',
+                    'veggFarming',
+                ],
                 with: ['breedStatus', 'farmingStats', 'achievements'],
             }),
         );
-
         return data;
     };
 
