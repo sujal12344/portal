@@ -1685,18 +1685,25 @@ class Portfolio extends React.Component<IProps, IState> {
                                         const onClickProps =
                                             isCurrentUserPortfolio && duck.onFarming
                                                 ? {
-                                                      onClick: () => {
-                                                          if (duck.onFarming) {
-                                                              return this.claimRewardFunction(
+                                                      onClick: async () => {
+                                                          if (duck.onFarming === true) {
+                                                              await this.claimRewardFunction(
                                                                   duck.assetId,
-                                                                  duck.onFarming,
+                                                                  !duck.onFarming,
                                                               );
                                                           }
-
-                                                          return this.claimRewardFunction(duck.assetId, false);
                                                       },
                                                   }
-                                                : {};
+                                                : {
+                                                      onClick: async () => {
+                                                          if (isCurrentUserPortfolio && duck.onFarmingVegg) {
+                                                              await this.claimRewardFunction(
+                                                                  duck.assetId,
+                                                                  duck.onFarmingVegg,
+                                                              );
+                                                          }
+                                                      },
+                                                  };
                                         return <Duck key={duck.assetId} params={duck} {...onClickProps} />;
                                     })}
 
