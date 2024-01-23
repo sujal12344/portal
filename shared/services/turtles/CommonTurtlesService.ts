@@ -1,5 +1,5 @@
 import type CommonHelperService from '../helper';
-import { attempt, capitalize, split, urlString } from '../../utils';
+import { attempt, capitalize, getUrlToPNGithTimeStamp, getUrlToSVGWithTimeStamp, split, urlString } from '../../utils';
 import { TURTLE_GENERATION_NAMES, TurtleColorNames, Turtles } from '$shared/constants/turtles';
 import { Worlds } from '$shared/enums';
 import { TURTLE_COLORS } from '$shared/constants';
@@ -87,8 +87,8 @@ abstract class CommonTurtlesService {
             grayscale = false,
         } = options ?? {};
         const hasDruckGenes = genotype.includes('I');
-
-        return urlString(`${this.IMAGES_SERVICE_URL}/api/images/TRTL-${genotype}.svg`, {
+        const turtleName = `TRTL-${genotype}`;
+        return urlString(`${this.IMAGES_SERVICE_URL}/api/images/${getUrlToSVGWithTimeStamp(turtleName)}`, {
             onPerch,
             color,
             jedi,
@@ -106,13 +106,15 @@ abstract class CommonTurtlesService {
     ) => {
         if (assetId) {
             return urlString(
-                `${this.IMAGES_SERVICE_URL}/api${params.cacheTs ? '/uncached' : ''}/turtles/${assetId}.svg`,
+                `${this.IMAGES_SERVICE_URL}/api${params.cacheTs ? '/uncached' : ''}/turtles/${getUrlToSVGWithTimeStamp(
+                    assetId,
+                )}`,
                 { filter: params.filter },
                 params.cacheTs ? `t=${params.cacheTs}` : '',
             );
         }
 
-        return `${this.APP_URL}/img/metaverse/ducklization_img.png`;
+        return `${this.APP_URL}/img/metaverse/${getUrlToPNGithTimeStamp('ducklization_img')}`;
     };
 
     getOneTurtle = async (callerAddress: addressId, hatchTxId: txId): Promise<AssetDetails & WithRarityParams> => {

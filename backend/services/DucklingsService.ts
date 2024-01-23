@@ -7,6 +7,7 @@ import NftOwnershipModel from '../models/mongo/temp/nft-ownerships';
 import DucklingPropsModel from '../models/mongo/temp/ducklings-props';
 import NftsModel, { assetIdData } from '../models/mongo/temp/nfts';
 import { DeleteResult } from 'mongodb';
+import { getUrlToSVGWithTimeStamp } from '$shared/utils';
 
 export class DucklingsService {
     protected injectNames = <T extends { assetId: ducklingId }>(
@@ -27,7 +28,7 @@ export class DucklingsService {
 
         return {
             ...duckling,
-            picture: `${IMAGES_SERVICE_URL}/api/ducklings/${assetId}.svg`,
+            picture: `${IMAGES_SERVICE_URL}/api/ducklings/${getUrlToSVGWithTimeStamp(assetId)}`,
         };
     };
 
@@ -60,7 +61,7 @@ export class DucklingsService {
         };
     }
 
-    //TODO: MOVE THIS TO THE CACHE WRITER PROBABLY?
+    // TODO: MOVE THIS TO THE CACHE WRITER PROBABLY?
     async cleanFaultyDuckling(
         data: assetIdData,
     ): Promise<{ ownerShipDelete: DeleteResult; nftsModelDelete: DeleteResult; ducklingsPropsModel: DeleteResult }> {

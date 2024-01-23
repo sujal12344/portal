@@ -1,3 +1,4 @@
+import { getUrlToSVGWithTimeStamp } from '$shared/utils';
 import { getAddress } from './constants';
 
 const BABY_DUCKS_DAPP_ADDRESS = getAddress('BABY_DUCKS_DAPP');
@@ -14,6 +15,6 @@ export const isBredDuckling = ({ issuer }: { issuer: addressId }) => issuer === 
 export const getDucklingPicture = (growthLevel: number): string => {
     let fileIndex = Math.trunc(growthLevel / 25);
     fileIndex = fileIndex < 4 ? fileIndex : 3;
-
-    return `/ducks/ducklings/duckling-${fileIndex}.svg`;
+    const nameLink = `duckling-${fileIndex}`;
+    return `/ducks/ducklings/${getUrlToSVGWithTimeStamp(nameLink)}`;
 };

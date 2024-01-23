@@ -32,7 +32,7 @@ import {
 import { getAddress } from '../../domain/constants';
 import { isJackpot } from '../../domain/ducks';
 import { isAddress } from '../../domain/guards';
-import { attempt, capitalize, chunkUpBy, split, urlString } from '../../utils';
+import { attempt, capitalize, chunkUpBy, getUrlToSVGWithTimeStamp, split, urlString } from '../../utils';
 import { Worlds, PrizeEnum } from '../../enums';
 import { log } from '../log';
 import { RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
@@ -706,8 +706,8 @@ abstract class CommonDucksService {
             grayscale = false,
         } = options ?? {};
         const hasDruckGenes = genotype.includes('I');
-
-        return urlString(`${this.IMAGES_SERVICE_URL}/api/images/DUCK-${genotype}.svg`, {
+        const nameDuck = `DUCK-${genotype}`;
+        return urlString(`${this.IMAGES_SERVICE_URL}/api/images/${getUrlToSVGWithTimeStamp(nameDuck)}`, {
             onPerch,
             color,
             jedi,
@@ -803,7 +803,8 @@ abstract class CommonDucksService {
         return data;
     };
 
-    getDuckImage = (name: string): string => `${this.helperService.API_URL}/v1/images/${name}.svg`;
+    getDuckImage = (name: string): string =>
+        `${this.helperService.API_URL}/v1/images/${getUrlToSVGWithTimeStamp(name)}`;
 }
 
 export default CommonDucksService;

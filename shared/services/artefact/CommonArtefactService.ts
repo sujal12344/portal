@@ -4,7 +4,7 @@ import { getAddress } from '../../domain/constants';
 import { isAddress } from '../../domain/guards';
 import { getDataKeyPart, getKeyPart } from '../../domain/contract-data';
 import CacheMap from '../../structures/CacheMap';
-import { dedupe, split } from '../../utils';
+import { dedupe, getUrlToSVGWithTimeStamp, split } from '../../utils';
 import type CommonHelperService from '../helper';
 import type CommonAuctionService from '../auction';
 import type CommonAccountBoosterService from '../account-boosters';
@@ -313,9 +313,10 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
         };
     };
 
-    getArtefactImageUrl = (type: string): string => `${this.APP_URL}/ducks/artefacts/${type}.svg`;
+    getArtefactImageUrl = (type: string): string => `${this.APP_URL}/ducks/artefacts/${getUrlToSVGWithTimeStamp(type)}`;
 
-    getItemImage = (name: string): string => `${this.helperService.API_URL}/v1/images/${name}.svg`;
+    getItemImage = (name: string): string =>
+        `${this.helperService.API_URL}/v1/images/${getUrlToSVGWithTimeStamp(name)}`;
 
     getItemTitle = (name: string): string => `artefacts.types.${name.replace('-', '_').toLowerCase()}.title`;
 

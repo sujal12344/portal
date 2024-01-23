@@ -27,3 +27,13 @@ export const sortString = (fields: Record<string, 'ASC' | 'DESC'>): string =>
     Object.entries(fields)
         .map(([field, direction]) => `${field}:${direction}`)
         .join(',');
+
+const getUrlWithTimeStamp = (extention: string) => {
+    return (name: string): string => {
+        return `${name}.${extention}?${new Date().getTime()}`;
+    };
+};
+
+export const getUrlToSVGWithTimeStamp = getUrlWithTimeStamp('svg');
+
+export const getUrlToPNGithTimeStamp = getUrlWithTimeStamp('png');
