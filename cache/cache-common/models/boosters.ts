@@ -11,6 +11,7 @@ export interface Booster {
     originTransactionId: string;
 
     activatedAt: Date;
+    excluded?: boolean;
 }
 
 const { Types } = Schema;
@@ -24,6 +25,7 @@ const boosterSchema = new Schema<Booster>({
     originTransactionId: Schema.Types.String,
 
     activatedAt: { type: Schema.Types.Date, index: true },
+    excluded: { type: Types.Boolean, default: false },
 });
 
 const BoostersModel = model<Booster>('Booster', boosterSchema, 'boosters');
