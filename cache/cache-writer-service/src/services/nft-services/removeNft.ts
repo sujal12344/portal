@@ -5,6 +5,7 @@ import localCache from '../local-cache';
 import boosterRepository from '../../repositories/boosters';
 
 const removeNft = async (assetId: string): Promise<void> => {
+    console.log('attempting to remove ' + assetId);
     await ducksRepository.removeOne(assetId);
     await nftsRepository.removeOne(assetId);
     await itemsRepository.removeOne(assetId);
