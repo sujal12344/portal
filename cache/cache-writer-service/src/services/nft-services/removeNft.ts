@@ -2,11 +2,13 @@ import ducksRepository from '../../repositories/ducks';
 import nftsRepository from '../../repositories/nfts';
 import itemsRepository from '../../repositories/items';
 import localCache from '../local-cache';
+import boosterRepository from '../../repositories/boosters';
 
 const removeNft = async (assetId: string): Promise<void> => {
     await ducksRepository.removeOne(assetId);
     await nftsRepository.removeOne(assetId);
     await itemsRepository.removeOne(assetId);
+    await boosterRepository.removeOne(assetId);
 
     localCache.removeNft(assetId);
 };
