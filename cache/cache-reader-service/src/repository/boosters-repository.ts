@@ -14,6 +14,7 @@ const boostersRepository = {
             {
                 $match: {
                     'auction.status': { $ne: 'open' },
+                    'excluded': { $ne: true },
                     'owner': userAddress,
                 },
             },
