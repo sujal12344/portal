@@ -10,7 +10,7 @@ on:
 jobs:
   check-changes:
     name: Changes
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -49,7 +49,7 @@ jobs:
 
   frontend-lint:
     name: Frontend eslint
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     needs: [check-changes]
     if: needs.check-changes.outputs.frontend-has-changes == 'true'
     steps:
@@ -74,7 +74,7 @@ jobs:
 
   frontend-typescript:
     name: Frontend typescript
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     needs: [check-changes]
     if: needs.check-changes.outputs.frontend-has-changes == 'true'
     steps:
@@ -99,7 +99,7 @@ jobs:
 
   backend-lint:
     name: Backend eslint
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     needs: [check-changes]
     if: needs.check-changes.outputs.backend-has-changes == 'true'
     steps:
@@ -124,7 +124,7 @@ jobs:
 
   backend-integration-test:
     name: Backend integration test
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     needs: [check-changes]
     if: needs.check-changes.outputs.backend-has-changes == 'true'
     steps:
@@ -149,7 +149,7 @@ jobs:
 
   backend-typescript:
     name: Backend typescript
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     needs: [check-changes]
     if: needs.check-changes.outputs.backend-has-changes == 'true'
     steps:
@@ -174,7 +174,7 @@ jobs:
         
   build-web:
     name: Build docker image test
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -234,7 +234,7 @@ jobs:
           
 #  cache-reader-typescript:
 #    name: Cache reader typescript
-#    runs-on: ubuntu-latest
+#    runs-on: self-hosted
 #    needs: [check-changes]
 #    if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
 #    steps:
@@ -259,7 +259,7 @@ jobs:
 #
 #  cache-writer-typescript:
 #    name: Cache writer typescript
-#    runs-on: ubuntu-latest
+#    runs-on: self-hosted
 #    needs: [check-changes]
 #    if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
 #    steps:

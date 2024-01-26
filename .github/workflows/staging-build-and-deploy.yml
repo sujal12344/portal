@@ -365,7 +365,7 @@ jobs:
           needs.check-changes.outputs.hunt-has-changes == 'true' ||
           needs.check-changes.outputs.images-has-changes == 'true'
         )
-      runs-on: ubuntu-latest
+      runs-on: self-hosted
       steps:
         - name: Stop web tag
           #if: needs.check-changes.outputs.web-has-changes == 'true'

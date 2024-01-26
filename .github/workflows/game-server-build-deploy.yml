@@ -41,7 +41,7 @@ jobs:
     name: Build production image for game-server
     needs: [check-changes]
     if: needs.check-changes.outputs.gameserver-has-changes == 'true'
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       -
         name: Checkout
@@ -89,7 +89,7 @@ jobs:
         ${{ success() }} && (
           needs.check-changes.outputs.gameserver-has-changes == 'true'
         )
-      runs-on: ubuntu-latest
+      runs-on: self-hosted
       steps:
         - name: Deploy
           uses: appleboy/ssh-action@master

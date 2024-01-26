@@ -364,7 +364,7 @@ jobs:
           needs.check-changes.outputs.hunt-has-changes == 'true' ||
           needs.check-changes.outputs.images-has-changes == 'true'
         )
-      runs-on: ubuntu-latest
+      runs-on: self-hosted
       steps:
         - name: Deploy
           uses: appleboy/ssh-action@master
