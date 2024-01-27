@@ -4,6 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { TUseUpgradeMantle, useMantles } from '$/hooks/items';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import Title from '$/components/common/Title';
+import Button from '$/components/common/Button';
+import BuyMantle from '$/pages/DuckPage/smarties/BuyMantle';
+import { useToggleOpen } from '$/hooks/useToggleOpen';
 
 import Mantle from '../../components/Mantle';
 import st from './ChooseMantle.module.scss';
@@ -17,9 +20,12 @@ interface IProps {
 const ChooseMantle: FC<IProps> = ({ selectedLevel, selectedMantleId, setUpgradeData }) => {
     const { t } = useTranslation();
 
+    const { isOpen: isBuyMantle, setOpen: setBuyMantle } = useToggleOpen();
+
     const { data: mantles } = useMantles();
 
     const handleClick = useEffectiveCallback((id: string, newLevel: number) => {
+        setBuyMantle(false);
         setUpgradeData({
             selectedMantleId: id,
             currentLevel: newLevel,
@@ -30,6 +36,17 @@ const ChooseMantle: FC<IProps> = ({ selectedLevel, selectedMantleId, setUpgradeD
     const handleChange = useEffectiveCallback((newSelectedLevel) => {
         setUpgradeData({ selectedLevel: newSelectedLevel });
     });
+
+    const handleShowBuyMantle = useEffectiveCallback(() => {
+        setUpgradeData({
+            currentLevel: 1,
+            selectedLevel: 1,
+            selectedMantleId: '',
+        });
+        setBuyMantle(true);
+    });
+
+    const handleHideBuyMantle = () => setBuyMantle(false);
 
     return (
         <>
@@ -51,6 +68,15 @@ const ChooseMantle: FC<IProps> = ({ selectedLevel, selectedMantleId, setUpgradeD
                         onSelectedLevel={handleChange}
                     />
                 ))}
+            </div>
+            <div className={st.container}>
+                {!isBuyMantle && (
+                    <Button fluid size="big" color="darkGray" onClick={handleShowBuyMantle}>
+                        {t('duckpage.wars_tab.choose_mantle.buy_btn')}
+                    </Button>
+                )}
+
+                {isBuyMantle && <BuyMantle active onClose={handleHideBuyMantle} />}
             </div>
         </>
     );

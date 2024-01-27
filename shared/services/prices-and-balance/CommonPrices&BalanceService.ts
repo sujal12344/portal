@@ -160,7 +160,7 @@ abstract class CommonPricesBalanceService {
 
     PERCH_PRICE: eggint = int(1e8);
     BEACH_PRICE: eggint = int(2e8);
-    MANTLE_PRICE: eggint = int(1e6);
+    MANTLE_PRICE: eggint = int(1e8);
     METARACE_SUIT_PRICE: eggint = int(1e8);
 
     getTokenDetail = (asset: keyof Assets) => TOKEN_BALANCE[asset];

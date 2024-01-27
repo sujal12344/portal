@@ -12,7 +12,6 @@ import { mantlesQueryKey } from '$/hooks/items/useMantles';
 import useAuth from '$/hooks/useAuth';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 
 interface IUseCollectiveFarm {
     afterBuyMantle?: () => void;
@@ -26,7 +25,6 @@ type TUseBuyMantle = {
 const useBuyMantle = ({ afterBuyMantle }: IUseCollectiveFarm = {}): TUseBuyMantle => {
     const { t } = useTranslation();
     const { userAddress, authType } = useAuth();
-    const { discountedPrice: mantlePrice } = useDiscountedPrice(pricesAndBalanceService.MANTLE_PRICE);
     const invalidateQueryCache = useInvalidateQueryCache(couponsQueryKey(userAddress), mantlesQueryKey(userAddress));
 
     const handleBuyMantle = useEffectiveCallback(async () => {
@@ -34,7 +32,7 @@ const useBuyMantle = ({ afterBuyMantle }: IUseCollectiveFarm = {}): TUseBuyMantl
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.buyMantle,
                 authType,
-                mantlePrice,
+                pricesAndBalanceService.MANTLE_PRICE,
             );
 
             await waitForTransaction();
@@ -48,7 +46,7 @@ const useBuyMantle = ({ afterBuyMantle }: IUseCollectiveFarm = {}): TUseBuyMantl
         }
     });
 
-    return { mantlePrice: toEggs(mantlePrice), handleBuyMantle };
+    return { mantlePrice: toEggs(pricesAndBalanceService.MANTLE_PRICE), handleBuyMantle };
 };
 
 export default useBuyMantle;
