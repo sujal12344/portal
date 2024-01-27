@@ -5,7 +5,6 @@ import ROUTES from '$/constants/routes';
 import useWindowSize from '$/hooks/useWindowSize';
 import useAuth from '$/hooks/useAuth';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
-import iconTurtleIncubator from '$/assets/svg/eggturtle.svg';
 
 import SidebarNavItem from './SidebarNavItem';
 import MetaVerseBtn from '../MetaVerseBtn';
@@ -20,8 +19,10 @@ import icoBreeding from './img/breeding.svg';
 import icoCollectiveFarms from './img/collective-farms.svg';
 import icoGuide from './img/guide.svg';
 import icoBuyEgg from './img/buy-egg.svg';
-import icoFarmTurtle from './img/turtles_beach.svg';
+import icoFarmTurtle from './img/turtle-farm.svg';
 import icoStore from './img/store.png';
+import icoHatchTurtle from './img/turtle-hatching.svg';
+import icoTurtleBreeding from './img/turtle-breeding.svg';
 import st from './SidebarNav.module.scss';
 
 interface IProps {
@@ -81,20 +82,14 @@ const SidebarNav: FC<IProps> = ({ className }) => {
             )}
 
             {isTurtleEnabled && (
-                <SidebarNavItem
-                    isNew
-                    path={ROUTES.HATCH_TURTLE}
-                    textKey="sidebar.nav.hatch_turtle"
-                    icon={iconTurtleIncubator}
-                />
+                <SidebarNavItem path={ROUTES.HATCH_TURTLE} textKey="sidebar.nav.hatch_turtle" icon={icoHatchTurtle} />
             )}
             {isTurtleEnabled && isAuth && (
                 <SidebarNavItem
-                    isNew
                     imageClassName={st.turtlesBreedingImage}
                     path={ROUTES.TURTLES_BREEDING}
                     textKey="sidebar.nav.turtles_breeding"
-                    icon={icoBreeding}
+                    icon={icoTurtleBreeding}
                 />
             )}
             <SidebarNavItem

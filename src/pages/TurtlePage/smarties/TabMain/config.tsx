@@ -13,12 +13,12 @@ import Text from '$/components/common/Text';
 import ExternalLink from '$/components/common/ExternalLink';
 import { ETurtleTabs } from '$/types/turtle';
 import { getPrice } from '$/utils/ducks';
+import iconFarming from '$/assets/svg/turtles/turtle-farming.svg';
+import iconRebirth from '$/assets/svg/turtles/turtle-rebirth.svg';
 
 import { IProps as StatisticsProps } from '../../../DuckPage/components/Statistics';
-import icoFarming from '../../../DuckPage/smarties/TabMain/img/farming.svg';
-import icoSend from '../../../DuckPage/smarties/TabMain/img/send.svg';
-import icoTrade from '../../../DuckPage/smarties/TabMain/img/trade.svg';
-import icoRebirth from './img/rebirth.svg';
+import iconSend from '../../../DuckPage/smarties/TabMain/img/send.svg';
+import iconTrade from '../../../DuckPage/smarties/TabMain/img/trade.svg';
 import st from './TabMain.module.scss';
 
 interface IGetActions {
@@ -50,7 +50,7 @@ export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPric
             color: 'yellow',
             hidden: onFarming,
             href: getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.FARMING }),
-            icon: icoFarming,
+            icon: iconFarming,
             title: (
                 <Trans
                     i18nKey="turtlepage.main_tab.actions.farming"
@@ -64,7 +64,7 @@ export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPric
             id: 'trade',
             hidden: !isOwnedByCurrentAddress || onSale,
             href: getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.TRADE }),
-            icon: icoTrade,
+            icon: iconTrade,
             mod: st.btnTrade,
             title: (
                 <Trans
@@ -78,7 +78,7 @@ export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPric
             id: 'rebirth',
             hidden: false,
             href: getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.REBIRTH }),
-            icon: icoRebirth,
+            icon: iconRebirth,
             mod: st.btnRebirth,
             title: t('duckpage.main_tab.actions.rebirth'),
         },
@@ -86,7 +86,7 @@ export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPric
             id: 'send',
             hidden: !isOwnedByCurrentAddress,
             href: getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.SEND }),
-            icon: icoSend,
+            icon: iconSend,
             mod: st.btnSend,
             title: t('duckpage.main_tab.actions.send'),
         },

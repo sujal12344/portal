@@ -8,7 +8,6 @@ import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import { fixFloat } from '$/utils/formatNumber';
 import artefactService from '$/services/api/artefact';
 import staticsService from '$/services/statics';
-import ducksService from '$/services/api/ducks';
 
 import RebirthOutcome from '../../components/RebirthOutcome';
 import RebirthOutcomeWrapper from '../../components/RebirthOutcomeWrapper';
@@ -37,17 +36,16 @@ const THANKSGIVING_OUTCOME: OutcomeChances = {
 const feedLimit10Img = artefactService.getItemImage('ART-FEED10');
 const feedLimit50Img = artefactService.getItemImage('ART-FEED50');
 const feedLimit100Img = artefactService.getItemImage('ART-FEED100');
-// const snakeArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'SNAKE');
+const snakeArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'SNAKE');
 const roboduckArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'ROBODUCK');
 const crownArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'CROWN');
 const katanaArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'KATANA');
 const scepterArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'SCEPTER');
-// const imgPhoenix = staticsService.get('REBIRTH_OUTCOMES', 'PHOENIX');
+const imgPhoenix = staticsService.get('REBIRTH_OUTCOMES', 'PHOENIX');
 const imgGenesis = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS');
-// const imgGeneArtefact = staticsService.get('REBIRTH_OUTCOMES', 'GENE_ARTEFACT');
+const imgGeneArtefact = staticsService.get('REBIRTH_OUTCOMES', 'GENE_ARTEFACT');
 const imgGlasses = staticsService.get('REBIRTH_OUTCOMES', 'GLASSES');
 const fireArmour = staticsService.get('REBIRTH_OUTCOMES', 'ART_FIRE_ARMOUR');
-const imgSlege = artefactService.getItemImage('ART-SLEDGE');
 
 const builtbodyArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'BUILT_BODY');
 
@@ -66,48 +64,24 @@ const RebirthOutcomes = (): JSX.Element => {
         <div className={classes.items}>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.glasses')}
-                    img={imgGlasses}
-                    chance="11.6%"
-                    newChance={NEW_OUTCOMES.GLASSES}
-                />
-            </RebirthOutcomeWrapper>
-            <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.xmas_duck_23')}
-                    img={ducksService.getDuckImage('DUCK-WWWWXMAS-JU')}
+                    title={t('duckpage.rebirth_tab.chances.phoenix')}
+                    img={imgPhoenix}
                     chance={rarityBasedChance}
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.art_sledge')} img={imgSlege} chance="1%" />
-            </RebirthOutcomeWrapper>
-            <RebirthOutcomeWrapper>
                 <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.art_item_dupli')}
-                    img={artefactService.getItemImage('ART-ITEM_DUPLI')}
+                    title={t('duckpage.rebirth_tab.chances.gene_artefact')}
+                    img={imgGeneArtefact}
                     chance="1%"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.art_xmas_stble')}
-                    img={artefactService.getItemImage('ART-XMAS_STBLE')}
-                    chance="1%"
-                />
-            </RebirthOutcomeWrapper>
-            <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.art_snowball')}
-                    img={artefactService.getItemImage('ART-SNOWBALL')}
-                    chance="5%"
-                />
-            </RebirthOutcomeWrapper>
-            <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.art_gngr_bread')}
-                    img={artefactService.getItemImage('ART-GNGR_BREAD')}
-                    chance="5%"
+                    title={t('duckpage.rebirth_tab.chances.glasses')}
+                    img={imgGlasses}
+                    chance="11.6%"
+                    newChance={NEW_OUTCOMES.GLASSES}
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
@@ -152,7 +126,13 @@ const RebirthOutcomes = (): JSX.Element => {
                     chance="13%"
                 />
             </RebirthOutcomeWrapper>
-
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.art_snake')}
+                    img={snakeArtefactImg}
+                    chance="2%"
+                />
+            </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
                     title={t('duckpage.rebirth_tab.chances.art_roboduck')}
@@ -164,7 +144,7 @@ const RebirthOutcomes = (): JSX.Element => {
                 <RebirthOutcome
                     title={t('duckpage.rebirth_tab.chances.art_katana')}
                     img={katanaArtefactImg}
-                    chance="3%"
+                    chance="13%"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>

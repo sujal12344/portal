@@ -3,7 +3,9 @@ import DECIMALS from '$shared/domain/decimals';
 import eggIcon from '$/assets/svg/egg.svg';
 import veggIcon from '$/assets/svg/vegg.svg';
 import spiceIcon from '$/assets/svg/spice.svg';
+import turtleSpiceIcon from '$/assets/svg/turtles/turtle-spice.svg';
 import duckIcon from '$/assets/svg/duck.svg';
+import turtleIcon from '$/assets/svg/turtles/turtle-icon.svg';
 import veggWithInfoIcon from '$/assets/svg/vegg-with-info.svg';
 import eggWithInfoIcon from '$/assets/svg/egg-with-info.svg';
 import capitalizationIcon from '$/assets/svg/farm-capitalization.svg';
@@ -118,7 +120,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
         turtleTabs.includes(activeTab)
             ? {
                   isVisible: true,
-                  icon: duckIcon,
+                  icon: turtleIcon,
                   value: loaded ? items[Tabs.Turtles]?.length : '...',
                   tooltipText: 'portfolio.tooltips.turtles_count',
                   title: 'portfolio.turtles_number',
@@ -146,7 +148,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
                           : separateThousands(Number(spiceProductionActive)),
                   tooltipText: 'portfolio.tooltips.spice_farming_power',
                   tooltipValues: { share: shareUserTurtleFarmPower, globalTurtleFarmPower: globalTurtleFarmingPower },
-                  icon: spiceIcon,
+                  icon: turtleSpiceIcon,
                   title: 'portfolio.farming_power',
               }
             : ducksFarmInfoStatsFarmPower,

@@ -46,16 +46,10 @@ const SidebarNavItem = (props: Props): JSX.Element => {
     } else {
         link = (
             <Link to={path} className={cn(st.link, { [st.active]: pathname.includes(path) })}>
-                {isNew && (
-                    <div className={st.newContainer}>
-                        <span className={st.new}>NEW</span>
-                    </div>
-                )}
-                {isBeta && (
-                    <div className={st.newContainer}>
-                        <span className={st.new}>BETA</span>
-                    </div>
-                )}
+                <div className={st.newContainer}>
+                    {isNew && <span className={st.new}>NEW</span>}
+                    {isBeta && <span className={st.new}>BETA</span>}
+                </div>
                 {img}
             </Link>
         );

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo } from 'react';
 import { Trans } from 'react-i18next';
 import { useRecoilState, useSetRecoilState } from 'recoil';
 
+import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
 import { Turtle } from '$/components/Cards';
 import { CardTemplate } from '$/components/Cards/Card';
 
@@ -43,7 +44,7 @@ const TurtleSelection = ({ type }: Props): JSX.Element => {
                 <CardTemplate
                     isAuth
                     background="#444955"
-                    cover={<img src="/ducks/hatched.svg" alt={`${type} turtle`} />}
+                    cover={<img src={turtleShadow} alt={`${type} turtle`} />}
                     footer={footerParam}
                 />
             )}

@@ -2,8 +2,7 @@ import type { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
-import turtleIcon from '$/assets/svg/eggturtle.svg';
-// import ROUTES from '$/constants/routes';
+import turtleIcon from '$/assets/svg/turtles/turtle-hatching.svg';
 import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
