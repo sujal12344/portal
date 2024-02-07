@@ -90,19 +90,19 @@ const getSubCalls = (invokeScriptResult: InvokeScriptResult): SubCall[] => {
 };
 
 const convertInvoke = (meta: TransactionMetadata): InvokeMethod | undefined => {
-    const { invoke_script, metadata } = meta;
-
-    if (metadata !== 'invoke_script') {
+    const { invoke_script, ethereum, metadata } = meta;
+    if (metadata !== 'invoke_script' && (metadata !== 'ethereum' || ethereum.invoke == undefined)) {
         return;
     }
 
-    const { payments, result } = invoke_script;
+    const method = invoke_script ? invoke_script : ethereum.invoke;
+    const { payments, result } = method;
 
     return {
-        dApp: base58Encode(invoke_script.d_app_address),
-        functionName: invoke_script.function_name,
+        dApp: base58Encode(method.d_app_address),
+        functionName: method.function_name,
         payments: payments.map(({ amount, asset_id }) => ({ assetId: convertAssetId(asset_id), amount })),
-        args: invoke_script.arguments.map(convertArgument),
+        args: method.arguments.map(convertArgument),
         subCalls: getSubCalls(result),
     };
 };
@@ -177,8 +177,7 @@ export const convertTransactions = (
         const id = base58Encode(transaction_id);
         const { metadata: txType, sender_address } = update.transactions_metadata[i];
         const sender = base58Encode(sender_address);
-
-        if (['ethereum', 'lease'].includes(txType)) {
+        if (['lease'].includes(txType)) {
             return {
                 id,
                 type: txType,
@@ -193,9 +192,21 @@ export const convertTransactions = (
                 height,
             };
         }
+        const stateUpdates = convertStateUpdate(update.transaction_state_updates[i]);
+        if (['ethereum'].includes(txType)) {
+            return {
+                id,
+                type: txType,
+                sender,
+                invokeMethod: convertInvoke(update.transactions_metadata[i]),
+                nftsTransfers: new NftTransfers(stateUpdates.balances),
+                stateUpdates,
+                timestamp: new Date(),
+                height,
+            };
+        }
 
         const timestamp = new Date(getTransactionTimestamp(event, i));
-        const stateUpdates = convertStateUpdate(update.transaction_state_updates[i]);
 
         if (['mass_transfer', 'exchange'].includes(txType)) {
             return {

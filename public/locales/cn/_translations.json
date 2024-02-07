@@ -14,6 +14,7 @@
         "keeper_not_installed": "未安装",
         "keeper_description": "在你的浏览器上添加",
         "keeper_link": "Use Waves Keeper",
+        "MM_link": "Use Metamask",
         "when_register": "When you register on Waves Ducks you create the same account for Waves.Exchange"
     },
     "portfolio": {

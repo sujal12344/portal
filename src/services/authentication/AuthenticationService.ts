@@ -3,6 +3,7 @@ import axios from 'axios';
 import { Signer, UserData } from '@waves/signer';
 import { ProviderWeb as ExchangeWeb } from '@waves.exchange/provider-web';
 import { ProviderCloud as ExchangeCloud } from '@waves.exchange/provider-cloud';
+import { ProviderMetamask } from '@waves/provider-metamask';
 import { base58Encode, base64Encode, stringToBytes } from '@waves/ts-lib-crypto';
 import { ProviderKeeperMobile } from './provider-keeper-mobile';
 
@@ -15,7 +16,13 @@ import { toEggs, toEggsInt } from '$shared/domain/amounts';
 import { API_URL, NODE_URL, SCAN_URL } from '$/constants';
 import artefactService from '$/services/api/artefact';
 import collectiveFarmsService from '$/services/api/collective-farm';
-import { KEEPER_LOGIN, MOBILE_KEEPER_LOGIN, WX_EMAIL_LOGIN, WX_WEB_LOGIN } from '$/store/actions/auth.actions';
+import {
+    KEEPER_LOGIN,
+    MM_LOGIN,
+    MOBILE_KEEPER_LOGIN,
+    WX_EMAIL_LOGIN,
+    WX_WEB_LOGIN,
+} from '$/store/actions/auth.actions';
 import reachGoal from '$/utils/reachGoal';
 import { getReferrerAddress } from '$/browser/localStorage';
 import { getPublicKey } from '$/browser/localStorage/public-key';
@@ -90,6 +97,11 @@ class AuthenticationService {
             await this.signer[WX_WEB_LOGIN].setProvider(new ExchangeWeb());
             return;
         }
+        if (authType === MM_LOGIN && !(MM_LOGIN in this.signer)) {
+            this.signer[MM_LOGIN] = new Signer({ NODE_URL });
+            await this.signer[MM_LOGIN].setProvider(new ProviderMetamask());
+            return;
+        }
         if (authType === MOBILE_KEEPER_LOGIN && !(MOBILE_KEEPER_LOGIN in this.signer)) {
             this.signer[MOBILE_KEEPER_LOGIN] = new Signer({ NODE_URL });
             await this.signer[MOBILE_KEEPER_LOGIN].setProvider(new ProviderKeeperMobile());
@@ -107,6 +119,11 @@ class AuthenticationService {
     startWxWebLogin = async (): Promise<UserData> => {
         await this.init(WX_WEB_LOGIN);
         return this.signer[WX_WEB_LOGIN].login();
+    };
+
+    startMMLogin = async (): Promise<UserData> => {
+        await this.init(MM_LOGIN);
+        return this.signer[MM_LOGIN].login();
     };
 
     startKeeperLogin = async (): Promise<any> => {

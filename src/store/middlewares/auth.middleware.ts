@@ -12,6 +12,7 @@ import {
     MOBILE_KEEPER_LOGIN,
     UPDATE_BALANCES,
     WX_EMAIL_LOGIN,
+    MM_LOGIN,
     WX_WEB_LOGIN,
 } from '../actions/actions';
 
@@ -35,6 +36,19 @@ const auth: Middleware = (store) => (next) => (action) => {
                     type: FINISH_LOGIN,
                     payload: {
                         type: WX_EMAIL_LOGIN,
+                        ...authData,
+                    },
+                });
+            });
+            break;
+        }
+        case MM_LOGIN: {
+            removePublicKey();
+            authService.startMMLogin().then((authData) => {
+                store.dispatch({
+                    type: FINISH_LOGIN,
+                    payload: {
+                        type: MM_LOGIN,
                         ...authData,
                     },
                 });

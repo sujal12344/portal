@@ -71,6 +71,7 @@
         "@walletconnect/sign-client": "^2.10.1",
         "@waves.exchange/provider-cloud": "^1.2.0",
         "@waves.exchange/provider-web": "^1.4.0",
+        "@waves/provider-metamask": "^1.1.6",
         "@waves/signer": "^1.1.0",
         "@waves/ts-lib-crypto": "^1.4.4-beta.1",
         "@waves/waves-transactions": "^4.1.9-beta.3",

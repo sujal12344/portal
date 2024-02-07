@@ -97,6 +97,11 @@ class LoginPage extends Component<Props, State> {
         this.props.actions.startKeeperLogin();
     };
 
+    startMMLogin = (e) => {
+        e.preventDefault();
+        this.props.actions.startMMLogin();
+    };
+
     // eslint-disable-next-line react/no-unused-class-component-methods
     isIOS = () =>
         ['iPad Simulator', 'iPhone Simulator', 'iPod Simulator', 'iPad', 'iPhone', 'iPod'].includes(
@@ -193,7 +198,9 @@ class LoginPage extends Component<Props, State> {
                                         )}
                                     </a>
                                 )}
-
+                                <a href="#" className="login-page__authorization_method" onClick={this.startMMLogin}>
+                                    <Trans i18nKey="login.MM_link" />
+                                </a>
                                 {mobileKeeper && (
                                     <a
                                         href="#"
