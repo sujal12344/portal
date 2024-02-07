@@ -5,7 +5,7 @@ import { log } from '../../utils';
 
 export const groupByReceiverAddress = (eggs): { [key: string]: IGoldenEgg[] } =>
     eggs.reduce((acc, egg: IGoldenEgg) => {
-        const receiverAddress = egg.reward.receiverAddress;
+        const receiverAddress = egg.reward?.receiverAddress;
         if (acc[receiverAddress]) {
             acc[receiverAddress].push(egg);
         } else {

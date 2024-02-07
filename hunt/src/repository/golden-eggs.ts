@@ -267,6 +267,11 @@ const goldenEggRepository = {
                                 $multiply: ['$reward.amount', '$reward.multiplier'],
                             },
                         },
+                        referrerRewardAmount: {
+                            $sum: {
+                                $multiply: ['$reward.referrerRewardAmount'],
+                            },
+                        },
                     },
                 },
                 {
@@ -867,11 +872,12 @@ const goldenEggRepository = {
         deviceId: string;
         address: string;
         ropeUsed?: boolean;
+        referrer?: string;
     }): Promise<TReward & { _id: string }> {
         if (isReadonly()) {
             return;
         }
-        const { eggId, eggLocation, userLocation, deviceId, reward, address, ropeUsed = false } = data;
+        const { eggId, eggLocation, userLocation, deviceId, reward, address, ropeUsed = false, referrer } = data;
 
         log('[SAVE_OPEN_EGG]', data.eggId, data.reward?.amount);
 
@@ -887,6 +893,7 @@ const goldenEggRepository = {
                         openedUserLocation: userLocation,
                         openedByDeviceId: deviceId,
                         openedByUserAddress: address,
+                        referrerAddress: referrer,
                         ropeUsed,
                     },
                 },

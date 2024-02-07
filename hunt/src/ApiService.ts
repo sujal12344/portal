@@ -8,6 +8,7 @@ import { isPortTaken } from './domain/net';
 import CacheMap from './structures/CacheMap';
 import { RequestException, BackendException } from './structures/exceptions';
 import { isDevEnv, log, toRecord, singleton } from './utils';
+import { KnownReferrers } from '../../backend/models/mongo/known-referrer/types';
 
 const BACKEND_URL = configService.getValue('BACKEND_URL');
 const CACHE_READER_URL = configService.getValue('CACHE_READER_URL');
@@ -75,6 +76,18 @@ export class ApiService {
         );
 
         return toRecord(data, ({ address }) => address);
+    }
+
+    async getAddressRecordOfKnownReferrers(): Promise<Record<string, KnownReferrers>> {
+        if (!(await this.isBackendRunning())) {
+            return {};
+        }
+
+        const { data: { entity = [] } = {} } = await axios.get<{ entity: KnownReferrers[] }>(
+            `${BACKEND_URL}/api/v1/admin/known-of-refferer`,
+        );
+
+        return toRecord(entity, ({ address }) => address);
     }
 
     async getOneDuckDetails(duckId: string): Promise<ApiDuck> {

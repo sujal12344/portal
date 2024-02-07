@@ -86,3 +86,11 @@
     margin-left: 5px;
     font-size: 12px;
 }
+
+.list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    list-style-type: disc;
+    font-size: 12px;
+}

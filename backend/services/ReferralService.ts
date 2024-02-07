@@ -6,13 +6,12 @@ import ReferralModel, { Referral } from '../models/mongo/referral';
 class ReferralService extends CommonReferralService {
     helperService = helperService;
 
-    getReffererByReferral = async (referral: string): Promise<any> => {
-        return ReferralModel.findOne({ address: referral }).exec();
-    };
+    getReffererByReferral = async (referral: string): Promise<any> =>
+        ReferralModel.findOne({ address: referral }).exec();
 
-    insertReferral = (data: Referral) => {
-        return ReferralModel.create(data);
-    };
+    insertReferral = (data: Referral) => ReferralModel.create(data);
+
+    getReferralsbyReferrer = (referrer: string): Promise<any> => ReferralModel.find({ referrer }).exec();
 }
 
 const referralService = new ReferralService();

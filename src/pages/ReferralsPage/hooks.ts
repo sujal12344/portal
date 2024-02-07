@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
+import { UserReference } from '$shared/services/referrals/data-types';
+
 import referralService from '$/services/api/referral';
 import { showSuccessMessage } from '$/services/utils';
 import egg from '$/assets/svg/egg.svg';
@@ -52,4 +54,16 @@ export const usePageData = (): Array<{ title: string; icon?: string; value: stri
             value: state.earnedOnReferrals,
         },
     ];
+};
+
+export const useReferrerData = (address: string): UserReference[] => {
+    const [state, setState] = useState<UserReference[]>([]);
+
+    useEffect(() => {
+        referralService.getReferralsbyReferrer(address).then((res) => {
+            setState(res);
+        });
+    }, [address]);
+
+    return state;
 };

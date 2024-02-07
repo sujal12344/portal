@@ -13,6 +13,7 @@ import { ROUTES } from '$/constants';
 import { AdminHuntDailyCaughtEggsReward, AdminUserWithEggs, EHuntEggRewardStatus } from '$/types/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useToggleAddressTrust from '$/hooks/users/useToggleAddressTrust';
+import useToggleReferrerAddressTrust from '$/hooks/users/useToggleReferrerAddressTrust';
 
 import st from './HuntDailyCaughtEggsTableRow.module.css';
 
@@ -24,6 +25,7 @@ interface HuntDailyCaughtEggsTableRowProps {
     onBlockUser: (user) => void;
     onUnblockUser: (user) => void;
     linkToPlayerInfo?: boolean;
+    showReferrer: boolean;
 }
 
 const groupCheatsByReason = (cheats: ICheatAdmin[]) =>
@@ -43,6 +45,7 @@ const HuntDailyCaughtEggsTableRow = ({
     onBlockUser,
     onUnblockUser,
     linkToPlayerInfo,
+    showReferrer,
 }: HuntDailyCaughtEggsTableRowProps): JSX.Element => {
     const cheats = useMemo(() => groupCheatsByReason(user.cheats), [user.cheats]);
     const isUserBlocked = useMemo(
@@ -58,7 +61,16 @@ const HuntDailyCaughtEggsTableRow = ({
     const { mutateAsync: toggleAddressTrust } = useToggleAddressTrust(user.userAddress, {
         trustworthy: !user.trustworthy,
     });
+
+    const { mutateAsync: toggleReferrerAddressTrust } =
+        useToggleReferrerAddressTrust(user?.referrer ?? null, {
+            trustworthy: !user?.referrerTrustworthy,
+        }) ?? {};
     const name = user.name ?? user.nickname;
+
+    const parentReferrer = user?.levelOneReference;
+    const rewardReffer = user?.referrerRewardAmount ? user.referrerRewardAmount / DECIMAL.SPICE : 0;
+    const parentReferrerPaymentAmount = parentReferrer ? rewardReffer * 0.05 : 0;
 
     return (
         <tr
@@ -131,6 +143,73 @@ const HuntDailyCaughtEggsTableRow = ({
                         </div>
                     )}
             </td>
+
+            <td className={st.td}>
+                {!user.referrer ? (
+                    'No Referrer'
+                ) : (
+                    <ul className={st.list}>
+                        <li>
+                            Referrer:{' '}
+                            <Link
+                                to={
+                                    linkToPlayerInfo
+                                        ? `${ROUTES.ADMIN_HUNT_PLAYER}/?address=${user.referrer}`
+                                        : `${ROUTES.ADMIN_HUNT_CAUGHT_EGGS}/?addressId=${user.referrer}&date=${date}`
+                                }
+                            >
+                                {user.referrer}
+                            </Link>
+                        </li>
+                        <li>
+                            Reward: {parentReferrer ? rewardReffer - parentReferrerPaymentAmount : rewardReffer}{' '}
+                            <span className={st.spice}>SPICE</span>{' '}
+                        </li>
+                        {parentReferrer ? (
+                            <>
+                                <li>
+                                    Parent Referrer:{' '}
+                                    <Link
+                                        to={
+                                            linkToPlayerInfo
+                                                ? `${ROUTES.ADMIN_HUNT_PLAYER}/?address=${parentReferrer}`
+                                                : `${ROUTES.ADMIN_HUNT_CAUGHT_EGGS}/?addressId=${parentReferrer}&date=${date}`
+                                        }
+                                    >
+                                        {parentReferrer}
+                                    </Link>
+                                </li>
+                                <li>
+                                    Parent Referrer Payment: {parentReferrerPaymentAmount.toFixed(6)}{' '}
+                                    <span className={st.spice}>SPICE</span>
+                                </li>{' '}
+                            </>
+                        ) : null}
+                    </ul>
+                )}
+            </td>
+            {showReferrer ? (
+                <>
+                    <td className={st.td}>
+                        {(!eggReward || eggReward?.status === EHuntEggRewardStatus.Pending) &&
+                            !isSubmittedCheat &&
+                            !isUnknown &&
+                            !linkToPlayerInfo && (
+                                <div className={st.buttons}>
+                                    {user.referrerTrustworthy ? (
+                                        <Button color="darkGray" onClick={toggleReferrerAddressTrust}>
+                                            Distrust
+                                        </Button>
+                                    ) : (
+                                        <Button color="green" onClick={toggleReferrerAddressTrust}>
+                                            Trust
+                                        </Button>
+                                    )}
+                                </div>
+                            )}
+                    </td>{' '}
+                </>
+            ) : null}
         </tr>
     );
 };

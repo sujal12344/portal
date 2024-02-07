@@ -14,13 +14,19 @@ referralsRouter.post('/referrer', authGuard, async (req, res) => {
     const timestamp: number = +(<string>t);
     const address = res.locals.address;
     const body = req.body;
-    //TODO: implement logic
     try {
         if (address != body.user) {
             return res.status(404).json({
                 error: 'Auth and user dont match!',
             });
         }
+
+        if (body.user === body?.referrer) {
+            return res.status(404).json({
+                error: 'User and referrer are the same!',
+            });
+        }
+
         const userInfo = await duckHuntService.fetchHuntUserInfo({
             address,
             authSignature: { publicKey, signature, timestamp },
@@ -35,7 +41,6 @@ referralsRouter.post('/referrer', authGuard, async (req, res) => {
             });
         }
         if (referrer) {
-            console.log('referrer', referrer);
             return res.status(200).json({
                 body,
                 userInfo,
@@ -54,6 +59,13 @@ referralsRouter.post('/referrer', authGuard, async (req, res) => {
         logError(e, '[ERROR][STORING REFERRER]');
         httpClientErrorHandler(e, res);
     }
+});
+
+referralsRouter.get('/referrer/:address', async (req, res) => {
+    const { address } = req.params;
+
+    const referrer = await referralService.getReferralsbyReferrer(address);
+    return res.status(200).json(referrer);
 });
 
 export default referralsRouter;

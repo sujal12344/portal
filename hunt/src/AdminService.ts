@@ -19,6 +19,7 @@ import { paymentsService } from './payments/PaymentsService';
 import { groupByReceiverAddress } from './worker/paySubmittedRewards/utils';
 import { RequestException } from './structures/exceptions';
 import { KnownAddress } from './types';
+import referralRepository from './repository/referral';
 
 const BATCH_SIZE = 100;
 
@@ -139,15 +140,32 @@ class AdminService {
     }
 
     async getOpenedEggsByAddressByPeriod({ userAddress, from, to }: IGetOpenedEggsProps) {
-        const [knownAddressesRecord, openedEggsInfoByAddresses] = await Promise.all([
+        const [knownAddressesRecord, getAddressRecordOfKnownReferrers, openedEggsInfoByAddresses] = await Promise.all([
             this.getKnownAddressesRecord(),
+            this.getAddressRecordOfKnownReferrers(),
             goldenEggRepository.getOpenedEggsByPeriod({ userAddress, from, to }),
         ]);
 
+        const reffers = await referralRepository.getReferrers(openedEggsInfoByAddresses);
+        const getReferenceReferrer = await referralRepository.getReferrers(
+            reffers.map((ref) => ({ userAddress: ref.referrer })),
+        );
+
         return openedEggsInfoByAddresses.map((info) => {
             const { name, nickname, trustworthy } = knownAddressesRecord[info.userAddress] ?? {};
+            const referrer = reffers.find((ref) => ref.address === info.userAddress)?.referrer;
+            const levelOneReference = getReferenceReferrer.find((ref) => ref.address === referrer)?.referrer;
+            const { trustworthy: referrerTrustworthy } = getAddressRecordOfKnownReferrers[referrer] ?? {};
 
-            return { ...info, name, nickname, trustworthy };
+            return {
+                ...info,
+                name,
+                nickname,
+                trustworthy,
+                referrer,
+                referrerTrustworthy,
+                levelOneReference,
+            };
         });
     }
 
@@ -256,6 +274,8 @@ class AdminService {
         }
 
         await goldenEggRepository.setPaidTrue(eggIds);
+
+        await referralRepository.updateTheEarningsValueOfAllReferrers(eggs);
     }
 
     async payUserRewards(address: string) {
@@ -333,6 +353,14 @@ class AdminService {
 
     async getKnownAddressesRecord(): Promise<Record<string, KnownAddress>> {
         return apiService.getKnownAddressRecord().catch((e) => {
+            log('[ERROR][GET_KNOWN_ADDRESSES]', e);
+
+            return {};
+        });
+    }
+
+    async getAddressRecordOfKnownReferrers(): Promise<Record<string, KnownAddress>> {
+        return apiService.getAddressRecordOfKnownReferrers().catch((e) => {
             log('[ERROR][GET_KNOWN_ADDRESSES]', e);
 
             return {};

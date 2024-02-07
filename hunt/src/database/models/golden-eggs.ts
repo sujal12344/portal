@@ -20,10 +20,12 @@ export const rewardSchema = new Schema<TReward>({
         required: true,
         default: 1,
     },
+    referrerRewardAmount: {
+        type: Number,
+    },
     receiverAddress: {
         type: String,
         index: true,
-        required: true,
     },
     receiverDeviceId: {
         type: String,
@@ -68,6 +70,7 @@ export const goldenEggSchema = new Schema<IGoldenEgg>({
     opened: { type: Schema.Types.Boolean, required: true },
     openedAt: { type: Schema.Types.Date, required: false },
     openedByUserAddress: { type: String, required: false, index: true },
+    referrerAddress: { type: String, required: false, index: true },
     openedByDeviceId: { type: String, required: false, index: true },
     openedEggLocation: { type: pointSchema, required: false },
     openedUserLocation: { type: pointSchema, required: false },

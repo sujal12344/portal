@@ -41,6 +41,7 @@ const AdminHuntDashboardPage = (): JSX.Element => {
         }),
         [addressId, date, deviceId],
     );
+
     const { data = [], isFetching } = useCaughtEggsByPeriod(caughtEggsParams);
     const { data: eggReward } = useHuntEggReward({ date });
     const { mutateAsync: blockUser } = useBlockUser();

@@ -10,3 +10,10 @@ export type ReferralKeyAddress = ContractStringData<`key_${string}_refererAddres
 export type ReferrerFromReferralAmount = ContractIntegerData<`referer_${addressId}_referal_${addressId}_amount`>;
 export type ReferrerFromReferralDeliveredReward =
     ContractIntegerData<`referer_${addressId}_referal_${addressId}_deliveredReward`>;
+export type UserReference = {
+    _id: string;
+    address: string;
+    referrer: string;
+    earnings?: number;
+    lastEarnings?: number;
+};

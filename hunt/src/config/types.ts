@@ -119,8 +119,9 @@ export type TReward = {
     type: RewardTypesEnum;
     amount: number;
     multiplier: number;
+    referrerRewardAmount: number;
     meta?: Object;
-    receiverAddress: string;
+    receiverAddress?: string;
     receiverDeviceId?: string;
     paid: boolean;
     paymentDate?: Date;
@@ -138,6 +139,7 @@ export interface IGoldenEgg {
     validTill: Date;
     opened: boolean;
     openedByUserAddress?: string;
+    referrerAddress?: string;
     openedByDeviceId?: string;
     openedEggLocation?: TLocation;
     openedUserLocation?: TLocation;
@@ -389,4 +391,16 @@ export type IHuntEggRewardItem = {
     type: RewardTypesEnum;
     nonRope: boolean;
     enabled: boolean;
+};
+
+export type IReferral = {
+    address: string;
+    referrer: string;
+    earnings?: number;
+    lastEarnings: number;
+};
+
+export type KnownReferrers = {
+    address: string;
+    trustworthy?: boolean;
 };

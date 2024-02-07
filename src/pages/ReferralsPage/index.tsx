@@ -6,13 +6,15 @@ import { copyToClipboard, showSuccessMessage } from '$/services/utils';
 import Button from '$/components/common/Button';
 import StatsBar from '$/components/common/StatsBar';
 import StatsBarItem from '$/components/common/StatsBarItem';
+import UserReferenceTable from '$/components/UserReferenceTable';
 
-import { usePageData } from './hooks';
+import { usePageData, useReferrerData } from './hooks';
 import st from './Referrals.module.scss';
 
 const ReferralsPage: FC<WithTranslation> = ({ t }) => {
     const { address } = useParams<Record<string, string>>();
     const items = usePageData();
+    const referrals = useReferrerData(address);
 
     const copyReferralLink = (e) => {
         e.preventDefault();
@@ -46,6 +48,8 @@ const ReferralsPage: FC<WithTranslation> = ({ t }) => {
             </div>
 
             <StatsBar className={st.stats}>{getItems()}</StatsBar>
+
+            <UserReferenceTable references={referrals} />
         </div>
     );
 };

@@ -27,6 +27,7 @@ import dayjs from 'dayjs';
 import * as wt from '@waves/waves-transactions';
 import { configService } from './config/ConfigService';
 import wearableContractDataStorage from './contracts-storages/wearable';
+import referralRepository from './repository/referral';
 
 const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 const HUNT_TRANSFER_SEED = configService.getValue('HUNT_TRANSFER_SEED');
@@ -34,6 +35,8 @@ const NODE_URL = configService.getValue('NODE_URL');
 
 const MARKETING_EGG_ID_PREFIX =
     '3P4zJsq1XwHkRFjxH5QRVpc3AW8zGHJcNYY-X42gRyLVfACC5ZsKASHPGkKg8s5qfV5htFvejkAsz9W-3170635-E8R2gjv78MvVM8bUTJgQ2mmmZrm23LhuLkSSbH97XEjw';
+
+const PERCENTAGE_VALUE = 0.05;
 
 export class RewardsService {
     protected async validateEggOpening(openEggRequest: TOpenEggRequest, goldenEggDetails: IGoldenEgg) {
@@ -82,7 +85,6 @@ export class RewardsService {
                 distanceFromUserInMeters = distance;
             }
         });
-
         if (distanceFromUserInMeters > eggOpeningDistance) {
             throw new RequestException(
                 'Bad Request',
@@ -331,8 +333,9 @@ export class RewardsService {
     protected async calculateReward(
         openEggRequest: TOpenEggRequest,
         goldenEggDetails: IGoldenEgg,
+        referrer: any,
         { minReward, maxReward }: { minReward: number; maxReward: number },
-    ) {
+    ): Promise<{ amount: number; referrerPercentage: number }> {
         const [blockHeader, duck, easterEggChance, minRewardSpreadPercentage, maxRewardSpreadPercentage] =
             await Promise.all([
                 blockchainService.getEntropyBlockHeader(),
@@ -381,7 +384,10 @@ export class RewardsService {
         if (isEasterEgg) {
             const easterEggReward = Math.min(rewardsLeft * 0.2 * multiplier, 10 * multiplier);
 
-            return Math.round(easterEggReward * 1e8);
+            const calculateAmount = Math.round(easterEggReward * 1e8);
+            const referrerPercentage = calculateAmount * PERCENTAGE_VALUE;
+
+            return { amount: calculateAmount - referrerPercentage, referrerPercentage };
         }
 
         const [minSpreadThreshold, maxSpreadThreshold] = spread(
@@ -395,16 +401,23 @@ export class RewardsService {
             max: Math.min(maxReward, rewardsLeft, maxSpreadThreshold),
         });
 
-        return Math.max(Math.round(reward * 1e8), 0);
+        const referrerPercentage = !referrer ? 0 : Math.floor(reward * PERCENTAGE_VALUE * 1e8);
+        const amount = !referrer ? Math.round(reward * 1e8) : Math.round(reward * 1e8) - referrerPercentage;
+
+        return { amount, referrerPercentage };
     }
 
-    protected async openMarketingEgg(openEggRequest: TOpenEggRequest, goldenEggDetails: IGoldenEgg): Promise<TReward> {
+    protected async openMarketingEgg(
+        openEggRequest: TOpenEggRequest,
+        goldenEggDetails: IGoldenEgg,
+        referrer: any,
+    ): Promise<TReward> {
         const blockchainEntropyHeader = await blockchainService.getEntropyBlockHeader();
         const duckId = openEggRequest.eggId.split('-')[1];
         const marketingEggIndex = parseInt(openEggRequest.eggId.replace(MARKETING_EGG_ID_PREFIX, ''));
 
         if (isNaN(marketingEggIndex)) {
-            return this.openFreeEgg(openEggRequest, goldenEggDetails);
+            return this.openFreeEgg(openEggRequest, goldenEggDetails, referrer);
         }
         const unopenedMarketingEggs = await goldenEggRepository.getUnopenedMarketingEggs();
 
@@ -435,6 +448,7 @@ export class RewardsService {
                     type: RewardTypesEnum.DUCK,
                     amount: 1,
                     multiplier: 1,
+                    referrerRewardAmount: 0,
                     receiverAddress: openEggRequest.address,
                     receiverDeviceId: openEggRequest.deviceId,
                     meta: {
@@ -448,7 +462,7 @@ export class RewardsService {
         );
 
         if (!reward) {
-            return this.openFreeEgg(openEggRequest, goldenEggDetails);
+            return this.openFreeEgg(openEggRequest, goldenEggDetails, referrer);
         }
 
         await appConfigService.decrementMarketingDucksPoolSize();
@@ -456,18 +470,25 @@ export class RewardsService {
         return reward;
     }
 
-    protected async openFreeEgg(openEggRequest: TOpenEggRequest, goldenEggDetails: IGoldenEgg): Promise<TReward> {
+    protected async openFreeEgg(
+        openEggRequest: TOpenEggRequest,
+        goldenEggDetails: IGoldenEgg,
+        referrer: any,
+    ): Promise<TReward> {
         if (!this.isMarketingEgg(openEggRequest)) {
             await this.validateFreeEgg(openEggRequest);
         }
 
+        const calculateAmount = await this.calculateReward(openEggRequest, goldenEggDetails, referrer, {
+            minReward: appConfigService.getFreeEggMinReward(),
+            maxReward: appConfigService.getFreeEggMaxReward(),
+        });
+
         return {
             type: RewardTypesEnum.SPICE,
-            amount: await this.calculateReward(openEggRequest, goldenEggDetails, {
-                minReward: appConfigService.getFreeEggMinReward(),
-                maxReward: appConfigService.getFreeEggMaxReward(),
-            }),
+            amount: calculateAmount.amount,
             multiplier: multipliersContractDataStorage.getActiveMultiplier(openEggRequest.address),
+            referrerRewardAmount: calculateAmount.referrerPercentage,
             receiverAddress: openEggRequest.address,
             receiverDeviceId: openEggRequest.deviceId,
             paid: false,
@@ -475,7 +496,11 @@ export class RewardsService {
         };
     }
 
-    protected async openPaidEgg(openEggRequest: TOpenEggRequest, goldenEggDetails: IGoldenEgg): Promise<TReward> {
+    protected async openPaidEgg(
+        openEggRequest: TOpenEggRequest,
+        goldenEggDetails: IGoldenEgg,
+        referrer: any,
+    ): Promise<TReward> {
         const receiverAddress = openEggRequest.address;
 
         const [blockHeader, totalCapacity, { total: totalOpened, lastDay: openedLastDay }, maxEggsPerDay] =
@@ -527,6 +552,7 @@ export class RewardsService {
                 type,
                 amount: 1,
                 multiplier: 1,
+                referrerRewardAmount: 0,
                 receiverAddress,
                 receiverDeviceId: openEggRequest.deviceId,
                 paid: false,
@@ -542,6 +568,7 @@ export class RewardsService {
                 type,
                 amount: 1,
                 multiplier: 1,
+                referrerRewardAmount: 0,
                 receiverAddress,
                 receiverDeviceId: openEggRequest.deviceId,
                 paid: false,
@@ -553,13 +580,19 @@ export class RewardsService {
         const stealChance = !canAddressPlay ? 1 : await userService.getStealChance(receiverAddress);
         const isStolen = randomFromSeed({ seed: getRandomInteger(seed, blockHeader, 3) }) <= stealChance;
 
+        const referrerDuck = await referralRepository.getReffererByReferral(duck.owner);
+        const isReferrer = isStolen ? referrer : referrerDuck?.referrer;
+
+        const calculateAmount = await this.calculateReward(openEggRequest, goldenEggDetails, isReferrer, {
+            maxReward: appConfigService.getEggMaxReward(),
+            minReward: appConfigService.getEggMinReward(),
+        });
+
         const result = {
             type: RewardTypesEnum.SPICE,
-            amount: await this.calculateReward(openEggRequest, goldenEggDetails, {
-                maxReward: appConfigService.getEggMaxReward(),
-                minReward: appConfigService.getEggMinReward(),
-            }),
+            amount: calculateAmount.amount,
             multiplier: isStolen ? multipliersContractDataStorage.getActiveMultiplier(receiverAddress) : 1,
+            referrerRewardAmount: calculateAmount.referrerPercentage,
             receiverAddress: isStolen ? receiverAddress : duck.owner,
             receiverDeviceId: isStolen ? openEggRequest.deviceId : undefined,
             paid: false,
@@ -584,6 +617,7 @@ export class RewardsService {
 
     async openEgg(openEggRequest: TOpenEggRequest, version: IAppInfo): Promise<TReward> {
         await this.banUserIfLivenessDoesNotVerified(openEggRequest, version);
+        const referrer = await referralRepository.getReffererByReferral(openEggRequest.address);
 
         const goldenEggDetails = await goldenEggRepository.get(openEggRequest.eggId);
 
@@ -596,7 +630,7 @@ export class RewardsService {
 
         //TODO: Don't let open to too fast guys
         if (this.isMarketingEgg(openEggRequest)) {
-            const rewardObject = await this.openMarketingEgg(openEggRequest, goldenEggDetails);
+            const rewardObject = await this.openMarketingEgg(openEggRequest, goldenEggDetails, referrer);
 
             return this.saveReward(openEggRequest, rewardObject, ropeUsed);
         }
@@ -604,12 +638,12 @@ export class RewardsService {
         const userHaveDucks = this.userHaveDucks(openEggRequest.address);
 
         if (!userHaveDucks) {
-            const rewardObject = await this.openFreeEgg(openEggRequest, goldenEggDetails);
+            const rewardObject = await this.openFreeEgg(openEggRequest, goldenEggDetails, referrer);
 
             return this.saveReward(openEggRequest, rewardObject, ropeUsed);
         }
 
-        const rewardObject = await this.openPaidEgg(openEggRequest, goldenEggDetails);
+        const rewardObject = await this.openPaidEgg(openEggRequest, goldenEggDetails, referrer);
         const { id } = await this.saveReward(openEggRequest, rewardObject, ropeUsed);
 
         if (openEggRequest.address) {
@@ -649,6 +683,9 @@ export class RewardsService {
     async saveReward(openEggRequest: TOpenEggRequest, reward: TReward, ropeUsed: boolean): Promise<TReward> {
         const { eggId, location, address, deviceId } = openEggRequest;
         const userLocation = await userLocationsRepository.getUserLastLocation(address, deviceId);
+        const responseReferrer = await referralRepository.getReffererByReferral(reward.receiverAddress);
+
+        const referrer = responseReferrer?.referrer ?? null;
 
         const createdReward = await goldenEggRepository.openEgg({
             eggId,
@@ -658,6 +695,7 @@ export class RewardsService {
             eggLocation: location,
             userLocation: userLocation?.location,
             ropeUsed,
+            referrer,
         });
         reward.id = createdReward?._id;
 

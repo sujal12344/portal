@@ -2,12 +2,12 @@ import dayjs from 'dayjs';
 
 import { EHuntEggRewardStatus, IDateParams, IHuntEggReward } from '../config/types';
 import { huntEggRewardsModel } from '../database';
-import { isReadonly } from '../utils';
+import { isReadonly, log } from '../utils';
 
 const huntEggRewardsRepository = {
     async getEggReward(date: string): Promise<IHuntEggReward> {
         return huntEggRewardsModel
-            .findOne({ date: dayjs(date).startOf('day').toDate() })
+            .findOne({ date: new Date(date) })
             .populate('cheats')
             .lean();
     },
@@ -107,6 +107,7 @@ const huntEggRewardsRepository = {
     },
 
     async setIsPaid(id: string): Promise<void> {
+        log('Payment ID: ', id);
         await this.setStatus(id, EHuntEggRewardStatus.Paid);
     },
 

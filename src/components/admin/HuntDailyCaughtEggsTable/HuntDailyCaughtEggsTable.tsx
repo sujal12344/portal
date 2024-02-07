@@ -28,6 +28,7 @@ const HuntDailyCaughtEggsTable = (props: Props): JSX.Element => {
     const { data, date, onBlockUser, onUnblockUser, eggReward, isFetching, linkToPlayerInfo } = props;
     const [hideSubmittedCheats, setHideSubmittedCheats] = useCheckboxState(true);
     const [hideTrustworthy, setHideTrustworthy] = useCheckboxState(false);
+    const [showReferrer, setShowReferrer] = useCheckboxState(false);
 
     const tableData = useMemo(() => {
         const filters = pipe(
@@ -55,6 +56,11 @@ const HuntDailyCaughtEggsTable = (props: Props): JSX.Element => {
                     Hide trustworthy
                 </Text>
             </Checkbox>
+            <Checkbox className={st.checkbox} checked={showReferrer} onChange={setShowReferrer}>
+                <Text size="small" color="green">
+                    Show Referrer Buttons
+                </Text>
+            </Checkbox>
             <table className={st.table}>
                 <thead>
                     <tr>
@@ -65,6 +71,9 @@ const HuntDailyCaughtEggsTable = (props: Props): JSX.Element => {
                         <th className={cn(st.td, st.th)}>Ducks in hunt</th>
                         <th className={cn(st.td, st.th, st.screenshot)}>Cheats</th>
                         <th className={cn(st.td, st.th, st.screenshot)}>-</th>
+
+                        <th className={cn(st.td, st.th)}>Referrer</th>
+                        {showReferrer ? <th className={cn(st.td, st.th, st.screenshot)}>Approve Referrer</th> : null}
                     </tr>
                 </thead>
 
@@ -79,6 +88,7 @@ const HuntDailyCaughtEggsTable = (props: Props): JSX.Element => {
                             date={date}
                             eggReward={eggReward}
                             linkToPlayerInfo={linkToPlayerInfo}
+                            showReferrer={showReferrer}
                         />
                     ))}
 

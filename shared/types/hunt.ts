@@ -101,7 +101,7 @@ export type TReward = {
     type: RewardTypesEnum;
     amount: number;
     meta?: Object;
-    receiverAddress: string;
+    receiverAddress?: string;
     receiverDeviceId?: string;
     paid: boolean;
     paymentDate?: Date;

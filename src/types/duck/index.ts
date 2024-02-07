@@ -57,6 +57,12 @@ export type AdminUserWithEggs = {
     name?: string;
     nickname?: string;
     trustworthy?: boolean;
+    referrer?: string;
+    referrerName?: string;
+    referrerNickname?: string;
+    referrerTrustworthy?: boolean;
+    levelOneReference?: string;
+    referrerRewardAmount?: number;
 };
 
 export enum EHuntEggRewardStatus {

@@ -35,6 +35,7 @@ import adminService from './AdminService';
 import ducksEndpointServices, { DuckLike } from './endpoint-services/DucksEndpointServices';
 import statsEndpointServices from './endpoint-services/StatsEndpointServices';
 import websocketsHandlers from './endpoint-services/WebsocketsHandlers';
+import SyncRopedEggsWorker from './worker/paySubmittedRewards/PaySubmittedRewardsWorker';
 
 const server = createServer();
 

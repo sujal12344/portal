@@ -1,0 +1,42 @@
+@import 'src/styles/mixins';
+
+.sectionTable {
+    display: flex;
+    padding: 22px 20px 28px;
+    border-bottom: solid #353b47;
+    border-width: 1px 0;
+    justify-content: center;
+
+    @include media_768() {
+        padding: 20px $mobile-padding;
+    }
+
+    table {
+        width: 80%;
+        border-collapse: collapse;
+        font-size: 16px;
+        border: 1px solid gray;
+    }
+
+    thead {
+        font-size: 24px;
+        font-family: 'Suisse Intl', 'Arial', sans-serif;
+
+        th {
+            width: fit-content;
+            padding: 10px;
+            border: 1px solid gray;
+        }
+    }
+
+    tbody {
+        tr {
+            background-color: var(--color-dark-gray);
+        }
+    }
+
+    td {
+        padding: 10px;
+        border: 1px solid gray;
+    }
+}
