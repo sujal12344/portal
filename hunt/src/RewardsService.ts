@@ -404,7 +404,10 @@ export class RewardsService {
         const referrerPercentage = !referrer ? 0 : Math.floor(reward * PERCENTAGE_VALUE * 1e8);
         const amount = !referrer ? Math.round(reward * 1e8) : Math.round(reward * 1e8) - referrerPercentage;
 
-        return { amount, referrerPercentage };
+        if (amount < 0) {
+            return { amount: 100000, referrerPercentage: 0 };
+        }
+        return { amount: amount, referrerPercentage };
     }
 
     protected async openMarketingEgg(

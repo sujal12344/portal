@@ -72,12 +72,20 @@ export default async function SyncRopedEggsWorker(): Promise<void> {
 
             const payments = [...paymentsAddress, ...groupedByReferrerAddressWithValue.flat()];
 
+            log('Total payments:', payments.length);
+
             // Split the payments, eggsIds, and totalAmount into batches
             const paymentBatches = batchEntries(payments, BATCH_SIZE);
             const eggIdBatches = batchEntries(eggIds, BATCH_SIZE);
 
+            log('Total EGG batches:', eggIdBatches.length);
+
+            log('Total Payments batches:', paymentBatches.length);
+            console;
+            let count = 0;
+
             // Add each batch to the PayUserSubmittedRewards queue
-            for (let i = 0; i < paymentBatches.length; i++) {
+            eggIdBatches.forEach((_, i) => {
                 PayUserSubmittedRewards.add({
                     payments: paymentBatches[i],
                     eggIds: eggIdBatches[i],
@@ -85,10 +93,12 @@ export default async function SyncRopedEggsWorker(): Promise<void> {
                     totalEggsCount,
                     groupedByReferrerAddressWithValue: groupedByReferrerAddressWithValue,
                 });
-            }
+                count += 1;
+            });
 
             done();
         } catch (error) {
+            log('Error PayDailySubmittedRewards:', error);
             done(error);
         }
     });
@@ -97,23 +107,25 @@ export default async function SyncRopedEggsWorker(): Promise<void> {
         try {
             const { payments, eggIds, huntEggRewardId, totalEggsCount, groupedByReferrerAddressWithValue } = data;
 
-            const totalAmount = payments.reduce((acc, payment) => acc + payment.amount, 0);
-            logJobDetails(payments, eggIds, totalAmount);
+            if (payments?.length && payments?.length !== 0) {
+                const totalAmount = payments.reduce((acc, payment) => acc + payment.amount, 0);
+                logJobDetails(payments, eggIds, totalAmount);
 
-            await paymentsService.massTransferSpices(payments);
+                await paymentsService.massTransferSpices(payments);
+            }
 
             await goldenEggRepository.setPaidTrue(eggIds);
             const huntEggReward = await huntEggRewardsRepository.setPaidEggIds(huntEggRewardId, eggIds);
 
             done(null, {
                 eggIds,
-                totalAmount,
                 totalEggsCount,
                 huntEggReward,
                 huntEggRewardId,
                 groupedByReferrerAddressWithValue,
             });
         } catch (error) {
+            log('Error Process PayDailySubmittedRewards:', error);
             done(error, data);
         }
     });

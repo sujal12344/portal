@@ -115,6 +115,8 @@ const huntEggRewardsRepository = {
         if (isReadonly()) {
             return;
         }
+
+        log('EggIds - Count:', eggIds.length);
         return huntEggRewardsModel
             .findOneAndUpdate({ _id: id }, { $push: { paidEggs: eggIds } }, { returnDocument: 'after' })
             .lean()
