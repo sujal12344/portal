@@ -2,16 +2,17 @@ import { PipelineStage } from 'mongoose';
 import { BreedingsModel, HatchesModel, RebirthsModel } from '../../../cache-common/models';
 
 const statisticsRepository = {
-    async getTotalValues(
+    async getTotalValuesInternal(
         from: Date,
         to: Date,
+        type: string,
     ): Promise<{
         breedingCount: number;
         hatchesCount: number;
         rebirthsCount: number;
     } | null> {
         const match = {
-            assetType: 'DUCK',
+            assetType: type,
             timestamp: {
                 $gte: from,
                 $lt: to,
@@ -24,7 +25,28 @@ const statisticsRepository = {
         return { breedingCount, hatchesCount, rebirthsCount };
     },
 
-    async getTimeSeries(from: Date, to: Date): Promise<any> {
+    async getTotalValues(
+        from: Date,
+        to: Date,
+    ): Promise<{
+        breedingCount: number;
+        hatchesCount: number;
+        rebirthsCount: number;
+    } | null> {
+        return this.getTotalValuesInternal(from, to, 'DUCK');
+    },
+    async getTotalValuesTRTL(
+        from: Date,
+        to: Date,
+    ): Promise<{
+        breedingCount: number;
+        hatchesCount: number;
+        rebirthsCount: number;
+    } | null> {
+        return this.getTotalValuesInternal(from, to, 'TRTL');
+    },
+
+    async getTimeSeriesInternal(from: Date, to: Date, type: string): Promise<any> {
         const agg: PipelineStage[] = [
             {
                 $match: {
@@ -32,7 +54,7 @@ const statisticsRepository = {
                         $gte: from,
                         $lt: to,
                     },
-                    assetType: 'DUCK',
+                    assetType: type,
                 },
             },
             {
@@ -77,6 +99,12 @@ const statisticsRepository = {
             hatches,
             breedings,
         };
+    },
+    async getTimeSeries(from: Date, to: Date): Promise<any> {
+        return this.getTimeSeriesInternal(from, to, 'DUCK');
+    },
+    async getTimeSeriesTRTL(from: Date, to: Date): Promise<any> {
+        return this.getTimeSeriesInternal(from, to, 'TRTL');
     },
 };
 

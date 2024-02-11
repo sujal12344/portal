@@ -1174,9 +1174,12 @@
     },
     "statistics": {
         "total_item": {
-            "rebirths": "Rebirths",
-            "hatches": "Hatches",
-            "breeding": "Breeding"
+            "rebirths": "Rebirths (Duck)",
+            "hatches": "Hatches (Duck)",
+            "breeding": "Breeding (Duck)",
+            "rebirths_trtl": "Rebirths (Trtl)",
+            "hatches_trtl": "Hatches (Trtl)",
+            "breeding_trtl": "Breeding (Trtl)"
         }
     },
     "pool": {

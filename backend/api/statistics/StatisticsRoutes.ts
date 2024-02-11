@@ -24,4 +24,24 @@ StatisticsRoutes.get('/statistics/time-series', async (req, res) => {
     res.json(data);
 });
 
+StatisticsRoutes.get('/statistics/trtl/total-values', async (req, res) => {
+    const { from, to } = req.query;
+
+    const data = await cacheService.fetchStatisticsTotalValuesTRTL(
+        from && ({ from, to } as CacheApi.StatisticsTimeSeriesFilter),
+    );
+
+    res.json(data);
+});
+
+StatisticsRoutes.get('/statistics/trtl/time-series', async (req, res) => {
+    const { from, to } = req.query;
+
+    const data = await cacheService.fetchStatisticsTimeSeriesTRTL(
+        from && ({ from, to } as CacheApi.StatisticsTimeSeriesFilter),
+    );
+
+    res.json(data);
+});
+
 export default StatisticsRoutes;

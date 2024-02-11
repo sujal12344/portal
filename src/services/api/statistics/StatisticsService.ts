@@ -40,6 +40,36 @@ class FrontendStatisticsService extends CommonStatisticsService {
 
         return data;
     };
+
+    fetchTimeSeriesTRTL = async (): Promise<StatisticsTimeSeriesResult> => {
+        const { data } = await this.helperService.http.get<StatisticsTimeSeriesResult>(
+            urlString(`${API_URL}/v1/statistics/trtl/time-series`, {
+                from: dayjs().subtract(1, 'year').toDate().getTime(),
+                to: new Date().getTime().toString(),
+            }),
+        );
+
+        return data;
+    };
+
+    fetchTotalValuesTRTL = async (): Promise<StatisticsTotalValuesResult> => {
+        const { data } = await this.helperService.http.get<StatisticsTotalValuesResult>(
+            urlString(`${API_URL}/v1/statistics/trtl/total-values`),
+        );
+
+        return data;
+    };
+
+    fetchTotalValuesLastMonthTRTL = async (): Promise<StatisticsTotalValuesResult> => {
+        const { data } = await this.helperService.http.get<StatisticsTotalValuesResult>(
+            urlString(`${API_URL}/v1/statistics/trtl/total-values`, {
+                from: dayjs().startOf('M').toDate().getTime(),
+                to: dayjs().endOf('M').toDate().getTime(),
+            }),
+        );
+
+        return data;
+    };
 }
 
 export default FrontendStatisticsService;

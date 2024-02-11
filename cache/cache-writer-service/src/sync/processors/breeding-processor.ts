@@ -41,8 +41,8 @@ const processBreeding = async (transactions: ParsedTransaction[]) => {
             const { id: transactionId, height: issueHeight, timestamp } = transaction;
 
             await saveBreeding({
-                asset1Id: payments[0].assetId,
-                asset2Id: payments[1].assetId,
+                asset1Id: payments[1].assetId,
+                asset2Id: payments[2].assetId,
                 assetType: 'TRTL',
                 issueHeight,
                 timestamp,

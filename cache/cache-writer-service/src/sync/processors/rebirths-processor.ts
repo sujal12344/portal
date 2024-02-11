@@ -5,8 +5,9 @@ import { getInvocation } from '../../domain/updates';
 import { saveRebirths } from '../../services/rebirths';
 
 const REBIRTH_DAPP_ADDRESS = configService.getValue('REBIRTH_DAPP_ADDRESS');
-
+const TURTLE_REBIRTH_DAPP_ADDRESS = configService.getValue('TURTLE_REBIRTH_DAPP_ADDRESS');
 const DUCK_REBIRTH_METHOD_NAME = 'initRebirth';
+const TURTLE_REBIRTH_METHOD_NAME = 'initRebirth';
 
 const processRebirths = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
@@ -21,6 +22,23 @@ const processRebirths = async (transactions: ParsedTransaction[]) => {
             await saveRebirths({
                 assetId: payments[0].assetId,
                 assetType: 'DUCK',
+                issueHeight,
+                timestamp,
+                transactionId,
+            });
+        }
+
+        const turtleRebirthTransaction = ifInvokedBy(TURTLE_REBIRTH_DAPP_ADDRESS)
+            .methods(TURTLE_REBIRTH_METHOD_NAME)
+            .get();
+
+        if (turtleRebirthTransaction) {
+            const { payments } = turtleRebirthTransaction;
+            const { id: transactionId, height: issueHeight, timestamp } = transaction;
+
+            await saveRebirths({
+                assetId: payments[0].assetId,
+                assetType: 'TRTL',
                 issueHeight,
                 timestamp,
                 transactionId,

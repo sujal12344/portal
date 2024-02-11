@@ -11,9 +11,10 @@ import st from './Chart.module.css';
 
 interface IVolumeChart {
     timeSeriesData: StatisticsTimeSeriesResult;
+    timeSeriesDataTRTL: StatisticsTimeSeriesResult;
 }
 
-const Chart: React.FC<IVolumeChart> = ({ timeSeriesData }) => {
+const Chart: React.FC<IVolumeChart> = ({ timeSeriesData, timeSeriesDataTRTL }) => {
     function getYearlyDates() {
         const dates: string[] = [];
         for (let i = 0; i <= 366; i++) {
@@ -35,9 +36,19 @@ const Chart: React.FC<IVolumeChart> = ({ timeSeriesData }) => {
     const rebirths = yearDates.map((date) => {
         return timeSeriesData.rebirths.find((a) => a.date === date) || { date, count: 0 };
     });
+
+    const breedings_trtl = yearDates.map((date) => {
+        return timeSeriesDataTRTL.breedings.find((a) => a.date === date) || { date, count: 0 };
+    });
+    const hatches_trtl = yearDates.map((date) => {
+        return timeSeriesDataTRTL.hatches.find((a) => a.date === date) || { date, count: 0 };
+    });
+    const rebirths_trtl = yearDates.map((date) => {
+        return timeSeriesDataTRTL.rebirths.find((a) => a.date === date) || { date, count: 0 };
+    });
     const options = {
         title: {
-            text: 'Breeding - Hatches - Rebirths',
+            text: 'Breeding - Hatches - Rebirths (Duck and Turtle)',
         },
         xAxis: {
             categories: sorted,
@@ -69,19 +80,34 @@ const Chart: React.FC<IVolumeChart> = ({ timeSeriesData }) => {
         },
         series: [
             {
-                name: 'Breedings',
+                name: 'Breedings DUCK',
                 data: breedings?.map((entry) => entry.count || 0),
                 color: 'var(--color-yellow)',
             },
             {
-                name: 'Hatches',
+                name: 'Hatches DUCK',
                 data: hatches.map((entry) => entry.count || 0),
                 color: 'var(--color-light-blue)',
             },
             {
-                name: 'Rebirths',
+                name: 'Rebirths DUCK',
                 data: rebirths.map((entry) => entry.count || 0),
                 color: 'var(--color-pink)',
+            },
+            {
+                name: 'Breedings TRTL',
+                data: breedings_trtl?.map((entry) => entry.count || 0),
+                color: 'var(--color-green)',
+            },
+            {
+                name: 'Hatches TRTL',
+                data: hatches_trtl.map((entry) => entry.count || 0),
+                color: 'var(--color-black)',
+            },
+            {
+                name: 'Rebirths TRTL',
+                data: rebirths_trtl.map((entry) => entry.count || 0),
+                color: 'var(--color-orange)',
             },
         ],
     };

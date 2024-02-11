@@ -5,7 +5,7 @@ import { StatisticsTotalValuesResult } from '$shared/types/cache-api';
 
 import statisticsService from '$/services/api/statistics';
 
-export const totalValuesQueryKey = (): string[] => ['statistics', 'total-values'];
+export const totalValuesQueryKey = (): string[] => ['statistics', 'total-values', 'duck'];
 
 const useTotalValues = (): UseQueryResult<StatisticsTotalValuesResult> =>
     useQuery(totalValuesQueryKey(), () => statisticsService.fetchTotalValues(), {

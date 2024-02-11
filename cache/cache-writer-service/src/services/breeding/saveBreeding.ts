@@ -13,14 +13,18 @@ const saveBreeding = async ({
         return;
     }
 
-    await breedingsRepository.saveBreeding({
-        asset1Id,
-        asset2Id,
-        assetType,
-        issueHeight,
-        timestamp,
-        transactionId,
-    });
+    await breedingsRepository
+        .saveBreeding({
+            asset1Id,
+            asset2Id,
+            assetType,
+            issueHeight,
+            timestamp,
+            transactionId,
+        })
+        .catch((error) => {
+            console.log(error);
+        });
 };
 
 export default saveBreeding;

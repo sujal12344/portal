@@ -5,7 +5,7 @@ import { checkScriptInvocation } from '../../domain/updates';
 import { saveHatches } from '../../services/hatches';
 
 const INCUBATOR_DAPP_ADDRESS = configService.getValue('INCUBATOR_DAPP_ADDRESS');
-const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
+const TURTLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS');
 
 const FINISH_DUCK_HATCHING_METHOD_NAME = 'finishDuckHatching';
 const FINISH_TRTL_HATCHING_METHOD_NAME = 'finishTRTLHatching';
@@ -30,7 +30,7 @@ const processHatches = async (transactions: ParsedTransaction[]) => {
             });
         }
 
-        const finishTrtlHatchingTransaction = hasInvocationOf(TURTLES_BREEDER_DAPP_ADDRESS).methods(
+        const finishTrtlHatchingTransaction = hasInvocationOf(TURTLES_INCUBATOR_DAPP_ADDRESS).methods(
             FINISH_TRTL_HATCHING_METHOD_NAME,
         );
 
