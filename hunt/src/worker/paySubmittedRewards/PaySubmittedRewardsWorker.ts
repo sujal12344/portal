@@ -77,6 +77,7 @@ export default async function SyncRopedEggsWorker(): Promise<void> {
             // Split the payments, eggsIds, and totalAmount into batches
             const paymentBatches = batchEntries(payments, BATCH_SIZE);
             const eggIdBatches = batchEntries(eggIds, BATCH_SIZE);
+            const groupedByReferrerAddress = batchEntries(groupedByReferrerAddressWithValue, BATCH_SIZE);
 
             log('Total EGG batches:', eggIdBatches.length);
 
@@ -84,17 +85,20 @@ export default async function SyncRopedEggsWorker(): Promise<void> {
             console;
             let count = 0;
 
+            const maxBatchSize =
+                Math.max(payments?.length, eggIds?.length, groupedByReferrerAddressWithValue?.length) || 10;
+
             // Add each batch to the PayUserSubmittedRewards queue
-            eggIdBatches.forEach((_, i) => {
+            for (let i = 0; i < maxBatchSize; i++) {
                 PayUserSubmittedRewards.add({
-                    payments: paymentBatches[i],
-                    eggIds: eggIdBatches[i],
+                    payments: paymentBatches[i] || [],
+                    eggIds: eggIdBatches[i] || [],
                     huntEggRewardId: data.huntEggRewardId,
                     totalEggsCount,
-                    groupedByReferrerAddressWithValue: groupedByReferrerAddressWithValue,
+                    groupedByReferrerAddress: groupedByReferrerAddress[i] || [],
                 });
                 count += 1;
-            });
+            }
 
             done();
         } catch (error) {
@@ -105,7 +109,7 @@ export default async function SyncRopedEggsWorker(): Promise<void> {
 
     PayUserSubmittedRewards.process(1, async ({ data }: { data: PayUserSubmittedRewardsData }, done) => {
         try {
-            const { payments, eggIds, huntEggRewardId, totalEggsCount, groupedByReferrerAddressWithValue } = data;
+            const { payments, eggIds, huntEggRewardId, totalEggsCount, groupedByReferrerAddress } = data;
 
             if (payments?.length && payments?.length !== 0) {
                 const totalAmount = payments.reduce((acc, payment) => acc + payment.amount, 0);
@@ -122,7 +126,7 @@ export default async function SyncRopedEggsWorker(): Promise<void> {
                 totalEggsCount,
                 huntEggReward,
                 huntEggRewardId,
-                groupedByReferrerAddressWithValue,
+                groupedByReferrerAddress,
             });
         } catch (error) {
             log('Error Process PayDailySubmittedRewards:', error);
@@ -143,7 +147,9 @@ export default async function SyncRopedEggsWorker(): Promise<void> {
             await huntEggRewardsRepository.setIsPaid(
                 result.huntEggReward.__id ? result.huntEggReward.__id : result.huntEggRewardId,
             );
-            await referralRepository.updateReferrerEarningsValue(result.groupedByReferrerAddressWithValue);
+            if (result.groupedByReferrerAddress?.length) {
+                await referralRepository.updateReferrerEarningsValue(result.groupedByReferrerAddress);
+            }
         }
     });
 }

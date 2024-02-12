@@ -8,6 +8,6 @@ export interface PayUserSubmittedRewardsData {
     paymentsData: Array<[string, IGoldenEggWithId[]]>;
     totalEggsCount: number;
     eggIds: any;
-    groupedByReferrerAddressWithValue: Array<[string, IReferrerWithId[]]>;
+    groupedByReferrerAddress: Array<[string, IReferrerWithId[]]>;
     payments: any;
 }

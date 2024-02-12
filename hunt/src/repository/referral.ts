@@ -18,19 +18,24 @@ const referralRepository = {
         await ReferralModel.bulkWrite(bulkUpdate);
     },
 
-    updateReferrerEarningsValue: async (referrers: { address: string; amount: number }[]): Promise<void> => {
+    updateReferrerEarningsValue: async (
+        referrers: { address: string; amount: number; referred?: string }[],
+    ): Promise<void> => {
         if (!referrers || !referrers.length) return;
 
-        const addresses = referrers.map((ref) => ref.address);
-        const amount = referrers.map((ref) => ref.amount).reduce((acc, amount) => acc + amount, 0);
+        const bulkOperations = referrers.map((ref) => {
+            return {
+                updateOne: {
+                    filter: { referrer: ref.address, address: ref.referred },
+                    update: {
+                        $inc: { earnings: ref.amount },
+                        $set: { lastEarnings: ref.amount },
+                    },
+                },
+            };
+        });
 
-        await ReferralModel.updateMany(
-            { address: { $in: addresses } },
-            {
-                $inc: { earnings: amount },
-                $set: { lastEarnings: amount },
-            },
-        ).exec();
+        await ReferralModel.bulkWrite(bulkOperations);
     },
 
     groupedByReferrerAddressWithValue: async (eggs: IGoldenEgg[]): Promise<any[]> => {
@@ -48,7 +53,11 @@ const referralRepository = {
                 if (existingAddress) {
                     existingAddress.amount += referrerRewardAmount;
                 } else {
-                    accumulator.push({ address: referrerAddress, amount: referrerRewardAmount });
+                    accumulator.push({
+                        address: referrerAddress,
+                        amount: referrerRewardAmount,
+                        referred: egg.reward?.receiverAddress,
+                    });
                 }
             }
 
@@ -73,6 +82,7 @@ const referralRepository = {
                 const calculeAmount = amount - referenceValue;
                 found.amount = Math.floor(calculeAmount);
                 accumulator.push({
+                    referred: referrer.address,
                     address: referrer.referrer,
                     amount: Math.floor(referenceValue),
                 });
