@@ -61,6 +61,11 @@ referralsRouter.post('/referrer', authGuard, async (req, res) => {
     }
 });
 
+referralsRouter.get('/referrer/ranking', async (req, res) => {
+    const referrer = await referralService.getRankingReferrals();
+    return res.status(200).json(referrer);
+});
+
 referralsRouter.get('/referrer/:address', async (req, res) => {
     const { address } = req.params;
 

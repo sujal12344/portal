@@ -17,3 +17,9 @@ export type UserReference = {
     earnings?: number;
     lastEarnings?: number;
 };
+
+export type ReferralRanking = {
+    _id: string;
+    countEarnings: number;
+    countTotal: number;
+};

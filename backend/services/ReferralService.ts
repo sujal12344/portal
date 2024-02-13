@@ -12,6 +12,25 @@ class ReferralService extends CommonReferralService {
     insertReferral = (data: Referral) => ReferralModel.create(data);
 
     getReferralsbyReferrer = (referrer: string): Promise<any> => ReferralModel.find({ referrer }).exec();
+
+    getRankingReferrals = async (): Promise<any> =>
+        ReferralModel.aggregate([
+            {
+                $group: {
+                    _id: '$referrer',
+                    countEarnings: {
+                        $sum: '$earnings',
+                    },
+                    countTotal: {
+                        $sum: 1,
+                    },
+                },
+            },
+            {
+                $sort: { countEarnings: -1, countTotal: -1 },
+            },
+            { $limit: 10 },
+        ]).exec();
 }
 
 const referralService = new ReferralService();

@@ -4,17 +4,20 @@ import { useParams } from 'react-router-dom';
 
 import { copyToClipboard, showSuccessMessage } from '$/services/utils';
 import Button from '$/components/common/Button';
-import StatsBar from '$/components/common/StatsBar';
-import StatsBarItem from '$/components/common/StatsBarItem';
 import UserReferenceTable from '$/components/UserReferenceTable';
+import UserReferenceRankingTable from '$/components/UserReferenceRankingTable';
+import StatsBarItemReferral from '$/components/common/StatsBarItemReferral';
+import ExternalLink from '$/components/common/ExternalLink';
+import styles from '$/components/layout/DuckWarsBase/components/Sidebar/components/GuideLink/GuideLink.module.scss';
 
-import { usePageData, useReferrerData } from './hooks';
+import { usePageData, useReferrerData, useReferrerRanking } from './hooks';
 import st from './Referrals.module.scss';
 
 const ReferralsPage: FC<WithTranslation> = ({ t }) => {
     const { address } = useParams<Record<string, string>>();
     const items = usePageData();
     const referrals = useReferrerData(address);
+    const ranking = useReferrerRanking(address);
 
     const copyReferralLink = (e) => {
         e.preventDefault();
@@ -26,7 +29,7 @@ const ReferralsPage: FC<WithTranslation> = ({ t }) => {
     const getItems = useCallback(
         () =>
             items.map(({ title, value, icon }) => (
-                <StatsBarItem
+                <StatsBarItemReferral
                     titleClassName={st.statsTitle}
                     key={title}
                     title={t(title)}
@@ -39,17 +42,22 @@ const ReferralsPage: FC<WithTranslation> = ({ t }) => {
 
     return (
         <div className={st.container}>
-            <div className={st.content}>
-                <p className={st.text}>{t('referrals.title')}</p>
-
+            <h1 className={st.text}>{t('referrals.title')}</h1>
+            <div className={st.group}>
                 <Button fluid className={st.button} onClick={copyReferralLink}>
                     {t('referrals.copy_link')}
                 </Button>
+                <br />
+                <ExternalLink className={styles.Link} href={t('referrals.links.guide.href')}>
+                    {t('referrals.links.guide.title')}
+                </ExternalLink>
             </div>
-
-            <StatsBar className={st.stats}>{getItems()}</StatsBar>
-
+            <div className={st.stats}>
+                <h4 className={st.text}>{t('referrals.egg_title')}</h4>
+                {getItems()}
+            </div>
             <UserReferenceTable references={referrals} />
+            <UserReferenceRankingTable ranking={ranking} />
         </div>
     );
 };

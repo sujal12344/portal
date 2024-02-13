@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import { UserReference } from '$shared/services/referrals/data-types';
+import { ReferralRanking, UserReference } from '$shared/services/referrals/data-types';
 
 import referralService from '$/services/api/referral';
 import { showSuccessMessage } from '$/services/utils';
@@ -23,7 +23,7 @@ export const usePageData = (): Array<{ title: string; icon?: string; value: stri
             .then((res) => {
                 setState((oldState) => ({
                     ...oldState,
-                    earnedOnReferrals: (res / 1e2).toFixed(2),
+                    earnedOnReferrals: (res / 1e8).toFixed(4),
                 }));
             })
             .catch((e) => {
@@ -61,6 +61,18 @@ export const useReferrerData = (address: string): UserReference[] => {
 
     useEffect(() => {
         referralService.getReferralsbyReferrer(address).then((res) => {
+            setState(res);
+        });
+    }, [address]);
+
+    return state;
+};
+
+export const useReferrerRanking = (address: string): ReferralRanking[] => {
+    const [state, setState] = useState<ReferralRanking[]>([]);
+
+    useEffect(() => {
+        referralService.getReferralsRanking().then((res) => {
             setState(res);
         });
     }, [address]);

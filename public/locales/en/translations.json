@@ -402,7 +402,16 @@
         }
     },
     "referrals": {
-        "title": "Get 5% of all $EGG tokens spent by your referrals on hatching ducks or purchasing perches",
+        "title": "Referral stats page",
+        "egg_title": "Get 5% of all $EGG tokens spent by your referrals. (Whitelist/Partnership only)",
+        "hunt_title": "Get 5% of all $SPICE tokens earned by your referrals in hunt. (For all users)",
+        "ranking_title": "Top referrers",
+        "links": {
+            "guide": {
+                "title": "Referral guide",
+                "href": "https://waves-ducks-1.gitbook.io/guides/referral-program"
+            }
+        },
         "copy_link": "Copy my referral link",
         "link_copied": "Your referral link was copied to the clipboard",
         "joined_referrals": "Joined referrals",

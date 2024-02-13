@@ -1,0 +1,38 @@
+@import 'src/styles/mixins';
+
+.item {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+
+    @include media_1024() {
+        flex-direction: column-reverse;
+    }
+}
+
+.title {
+    color: $color-white;
+    line-height: 20px;
+    white-space: nowrap;
+
+    @include media_1024() {
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+    }
+}
+
+.number {
+    font-size: 32px;
+    line-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 10px;
+
+    @include media_1024() {
+        font-size: 24px;
+        line-height: 30px;
+        margin-bottom: 0;
+    }
+}

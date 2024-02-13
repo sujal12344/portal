@@ -2,7 +2,13 @@ import { getAddress } from '../../domain/constants';
 
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import type CommonHelperService from '../helper';
-import type { EarnedRewardAmount, ReferralKeyAddress, ReferrerFromReferralAmount, UserReference } from './data-types';
+import type {
+    EarnedRewardAmount,
+    ReferralKeyAddress,
+    ReferralRanking,
+    ReferrerFromReferralAmount,
+    UserReference,
+} from './data-types';
 
 const REFERRAL_DAPP_ADDRESS = getAddress('REFERRAL_DAPP');
 
@@ -41,6 +47,15 @@ abstract class CommonReferralService extends AbstractDataFetcher {
         try {
             const referrals = await this.fetchReferrals(address);
             return referrals;
+        } catch (error) {
+            return [];
+        }
+    };
+
+    getReferralsRanking = async (): Promise<Array<ReferralRanking>> => {
+        try {
+            const ranking = await this.fetchReferralsRanking();
+            return ranking;
         } catch (error) {
             return [];
         }

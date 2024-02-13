@@ -12,15 +12,20 @@
         padding: 20px $mobile-padding 0;
     }
 }
-
+.group {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
 .text {
     margin-bottom: 20px;
+    text-align: center;
 }
 
 .button {
-    max-width: 300px;
+    max-width: 50%;
     margin-bottom: 40px;
-
     @include media_768() {
         font-size: $m-font-size;
         padding: 0;
@@ -31,7 +36,6 @@
     width: 100%;
     border: solid $border-color;
     border-width: 1px 0;
-
     @include media_768() {
         gap: 40px;
     }

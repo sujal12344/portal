@@ -3,7 +3,7 @@ import { ONE_SECOND } from '../constants';
 import type CommonHelperService from './helper';
 import { urlString } from '../utils';
 import CacheMap from '../structures/CacheMap';
-import { UserReference } from './referrals/data-types';
+import { ReferralRanking, UserReference } from './referrals/data-types';
 
 type DataMap<Data extends ContractData> = { [T in Data as T['key']]: T['value'] };
 
@@ -95,6 +95,12 @@ abstract class AbstractDataFetcher<AllData extends ContractData = ContractData> 
     fetchReferrals = async (address: string) /* : Promise<Array<UserReference>> */ => {
         const { http, API_URL } = this.helperService;
         const { data } = await http.get<Array<UserReference>>(`${API_URL}/v1/referrer/${address}`);
+        return data;
+    };
+
+    fetchReferralsRanking = async () /* : Promise<Array<UserReference>> */ => {
+        const { http, API_URL } = this.helperService;
+        const { data } = await http.get<Array<ReferralRanking>>(`${API_URL}/v1/referrer/ranking`);
         return data;
     };
 }
