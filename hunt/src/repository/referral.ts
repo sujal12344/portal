@@ -1,5 +1,6 @@
 import { IGoldenEgg, IReferral } from '../config/types';
 import ReferralModel from '../database/models/referral';
+import { IReferrerWithId } from '../worker/paySubmittedRewards/types';
 
 const referralRepository = {
     updateTheEarningsValueOfAllReferrers: async (eggs: IGoldenEgg[]): Promise<void> => {
@@ -18,9 +19,7 @@ const referralRepository = {
         await ReferralModel.bulkWrite(bulkUpdate);
     },
 
-    updateReferrerEarningsValue: async (
-        referrers: { address: string; amount: number; referred?: string }[],
-    ): Promise<void> => {
+    updateReferrerEarningsValue: async (referrers: IReferrerWithId[]): Promise<void> => {
         if (!referrers || !referrers.length) return;
 
         const bulkOperations = referrers.map((ref) => {
@@ -56,7 +55,7 @@ const referralRepository = {
                     accumulator.push({
                         address: referrerAddress,
                         amount: referrerRewardAmount,
-                        referred: egg.reward?.receiverAddress,
+                        referred: egg.reward?.receiverAddress || egg.openedByUserAddress,
                     });
                 }
             }

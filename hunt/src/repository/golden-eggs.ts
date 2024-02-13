@@ -268,9 +268,7 @@ const goldenEggRepository = {
                             },
                         },
                         referrerRewardAmount: {
-                            $sum: {
-                                $multiply: ['$reward.referrerRewardAmount'],
-                            },
+                            $sum: '$reward.referrerRewardAmount',
                         },
                     },
                 },

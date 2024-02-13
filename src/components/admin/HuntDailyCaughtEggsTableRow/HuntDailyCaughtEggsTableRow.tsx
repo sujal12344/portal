@@ -162,7 +162,10 @@ const HuntDailyCaughtEggsTableRow = ({
                             </Link>
                         </li>
                         <li>
-                            Reward: {parentReferrer ? rewardReffer - parentReferrerPaymentAmount : rewardReffer}{' '}
+                            Reward:{' '}
+                            {parentReferrer
+                                ? ((rewardReffer - parentReferrerPaymentAmount) / DECIMAL.SPICE).toFixed(4)
+                                : (rewardReffer / DECIMAL.SPICE).toFixed(4)}{' '}
                             <span className={st.spice}>SPICE</span>{' '}
                         </li>
                         {parentReferrer ? (
