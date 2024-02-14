@@ -1,12 +1,13 @@
-import React from 'react';
 import cn from 'classnames';
 import dayjs from 'dayjs';
+import { Link, useLocation } from 'react-router-dom';
 
 import type { AdminEgg } from '$shared/types';
 import { urlString } from '$shared/utils';
+import { DECIMAL } from '$shared/constants';
 
 import { getMapLink, getStaticMap } from '$/utils/syntaxHighlight';
-import { HUMAN_READABLE_DATE_TIME } from '$/constants';
+import { HUMAN_READABLE_DATE_TIME, ROUTES } from '$/constants';
 import { calculateDistance } from '$/browser/geolocation';
 import Spinner from '$/components/common/Spinner';
 
@@ -22,6 +23,8 @@ interface Props {
 
 const HuntCaughtEggsTable = (props: Props): JSX.Element => {
     const { data, isFetching, publicKey, userSignatureTimestamp, userSignature } = props;
+    const { search } = useLocation();
+    const query = new URLSearchParams(search);
 
     return (
         <div className={st.tableContainer}>
@@ -35,6 +38,8 @@ const HuntCaughtEggsTable = (props: Props): JSX.Element => {
                         <th className={cn(st.td, st.th)}>Rope</th>
                         <th className={cn(st.td, st.th)}>Received</th>
                         <th className={cn(st.td, st.th)}>Paid</th>
+                        <th className={cn(st.td, st.th)}>Reward</th>
+                        <th className={cn(st.td, st.th)}>Receiver</th>
                     </tr>
                 </thead>
 
@@ -84,6 +89,16 @@ const HuntCaughtEggsTable = (props: Props): JSX.Element => {
                             </td>
 
                             <td className={st.td}>{egg.reward?.paid ? '✅' : '❌'}</td>
+                            <td className={st.td}>{egg?.reward?.amount ? egg.reward.amount / DECIMAL.SPICE : 0}</td>
+                            <td className={st.td}>
+                                <Link
+                                    to={`${ROUTES.ADMIN_HUNT_CAUGHT_EGGS}/?addressId=${
+                                        egg.reward?.receiverAddress
+                                    }&date=${query.get('date')}`}
+                                >
+                                    {egg.reward?.receiverAddress}
+                                </Link>
+                            </td>
                         </tr>
                     ))}
 
