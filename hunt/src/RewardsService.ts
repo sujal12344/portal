@@ -385,7 +385,7 @@ export class RewardsService {
             const easterEggReward = Math.min(rewardsLeft * 0.2 * multiplier, 10 * multiplier);
 
             const calculateAmount = Math.round(easterEggReward * 1e8);
-            const referrerPercentage = calculateAmount * PERCENTAGE_VALUE;
+            const referrerPercentage = !referrer ? 0 : calculateAmount * PERCENTAGE_VALUE;
 
             return { amount: calculateAmount - referrerPercentage, referrerPercentage };
         }
