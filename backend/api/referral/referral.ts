@@ -4,6 +4,7 @@ import { httpClientErrorHandler } from '$shared/domain/exceptions';
 import authGuard from '../../middlewares/authGuard';
 import duckHuntService from '../../services/DuckHuntService';
 import referralService from '../../services/ReferralService';
+import collectiveFarmService from '../../services/CollectiveFarmService';
 
 const referralsRouter = express.Router();
 
@@ -47,7 +48,16 @@ referralsRouter.post('/referrer', authGuard, async (req, res) => {
                 msg: 'Referrer already registered!',
             });
         }
+        const isCollectiveFarm = await collectiveFarmService.checkIsCollectiveFarm(address);
+        if (isCollectiveFarm) {
+            return res.status(200).json({
+                body,
+                userInfo,
+                msg: 'User is a collective farm!',
+            });
+        }
         console.log('[STORING REFERRER]', body, address, userInfo, referrer);
+
         referralService.insertReferral({ address: body.user, referrer: body.referrer });
 
         return res.status(200).json({

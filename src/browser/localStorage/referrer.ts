@@ -5,6 +5,11 @@ import helperService from '../../services/api/helper';
 import authService from '../../services/authentication/instance';
 
 const sendReferrer = async (referrer: string, authType: string, publicKey: string): Promise<void> => {
+    const cf = await authService.getIsCollectiveFarm();
+    if (cf) {
+        console.log('User is a collective farm');
+        return;
+    }
     const service = helperService;
     if (!AuthDataSignService.isAuthDataSigned()) {
         await AuthDataSignService.sign(authType, publicKey);
