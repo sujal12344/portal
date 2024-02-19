@@ -6,13 +6,15 @@ import { AssetDetails, AuctionDetails, HttpClient } from '$shared/types';
 import { Auction } from '$shared/types/cache-api';
 import { IPete, Pete } from '$shared/types/cache-api/pete';
 import { urlString } from '$shared/utils';
+import AbstractDataFetcher from '../AbstractDataFetcher';
 import CommonAssetsService from '../assets/CommonAssetsService';
 import CommonAuctionService from '../auction/CommonAuctionService';
 import CommonHelperService from '../helper/CommonHelperService';
+import { PeteClaimStakedNft, PeteStaked, PeteStakedNft } from './data-types';
 
 const PETE_DAPP_ADDRESS = getAddress('PETE_DAPP_ADDRESS');
 
-abstract class CommonPeteService {
+abstract class CommonPeteService extends AbstractDataFetcher {
     abstract helperService: CommonHelperService;
     abstract IMAGES_SERVICE_URL: string;
     abstract API_URL: string;
@@ -27,10 +29,11 @@ abstract class CommonPeteService {
         const allPete: any[] = [];
         const allItems = await this.helperService.getNftsOnAddress(address);
         const peteOnSale = await this.fetchLockedPeteForUsers(address);
+        const petesFarm = await this.getUserPeteStakedNft(address);
         allPete.push(...allItems);
         allPete.push(...peteOnSale);
+        allPete.push(...petesFarm);
         const petes = allPete.filter((item) => this.isPete(item.issuer));
-
         if (petes.length === 0) {
             return [];
         }
@@ -38,12 +41,28 @@ abstract class CommonPeteService {
     };
 
     fetchLockedPeteForUsers = async (address: string): Promise<any> => {
-        const [nftsOnSale] = await Promise.all([await this.auctionService.fetchLockedNftForUser(address)]);
+        const [nftsOnSale, nftsOnFarm] = await Promise.all([
+            await this.auctionService.fetchLockedNftForUser(address),
+            await this.getUserPeteStakedNft(address),
+        ]);
         const onSaleIds = nftsOnSale.map((kv) => kv.value).filter(Boolean);
-        const [onSaleNfts] = await Promise.all([this.assetsService.fetchAssetsDetails(onSaleIds)]);
+        const onStakedNfts = nftsOnFarm.filter((nft) => nft.value).map((nft) => nft.key.split('_')[1] as string);
+        const [onSaleNfts, onFarmNfts] = await Promise.all([
+            this.assetsService.fetchAssetsDetails(onSaleIds),
+            this.assetsService.fetchAssetsDetails(onStakedNfts),
+        ]);
         return [
             ...onSaleNfts.map((item) =>
                 this.formatPeteData({ assetDetails: item, owner: address, onSale: true, type: 'ART-PETE' }),
+            ),
+            ...onFarmNfts.map((item) =>
+                this.formatPeteData({
+                    assetDetails: item,
+                    owner: address,
+                    isStaked: true,
+                    onSale: false,
+                    type: 'ART-PETE',
+                }),
             ),
         ];
     };
@@ -94,18 +113,19 @@ abstract class CommonPeteService {
             tags.push('on_sale');
         }
 
-        return tags;
+        return tags.concat(['external']);
     };
 
     getPeteDetails = async (nftId: string): Promise<any> => {
-        const [assetDetails, onSale, itemDetails] = await Promise.all([
+        const [assetDetails, onSale, itemDetails, onFarm] = await Promise.all([
             this.assetsService.fetchAssetDetails<AssetDetails>(nftId),
             this.auctionService.isOnSale(nftId),
             this.getItem(nftId),
+            this.getPeteStakedNft(nftId),
         ]);
+
         let auctionDetails: AuctionDetails | null | undefined;
         let owner: addressId | undefined;
-        let isStaked = false;
         let createdAt = '';
         let auction: Auction | undefined;
         if (itemDetails) {
@@ -134,12 +154,24 @@ abstract class CommonPeteService {
             return { ...peteDataFormated, auction };
         }
 
+        if (onFarm && onFarm.value) {
+            return this.formatPeteData({
+                assetDetails: assetDetails,
+                owner: onFarm.key.split('_')[0],
+                auctionDetails,
+                type: 'ART-PETE',
+                isStaked: true,
+                title: assetDetails.name,
+            });
+        }
+
         const peteDataFormated = this.formatPeteData({
             assetDetails,
             owner: owner ?? (await this.helperService.getNftOwner(nftId)),
             auctionDetails,
             type: 'ART-PETE',
             onSale,
+            isStaked: false,
         });
 
         return { ...peteDataFormated, auction };
@@ -179,6 +211,42 @@ abstract class CommonPeteService {
             isStaked,
             ...auctionDetails,
         };
+    };
+
+    getPeteStakedToken = async (addressUser: string) => {
+        const token = `${addressUser}_userTokenStaked`;
+        const result = await this.fetchDataMatch<PeteStaked>(token, { avoidCache: true });
+        return result.length > 0 ? result[0].value : 0;
+    };
+
+    getPeteClaimAvaliable = async (addressUser: string) => {
+        const token = `${addressUser}_userAvailableClaim`;
+        const result = await this.fetchDataMatch<PeteStaked>(token, { avoidCache: true });
+        return result.length > 0 ? result[0].value : 0;
+    };
+
+    getPeteStakedNft = async (nftId: string) => {
+        const stakedNfts = await this.getPeteStakedNfts();
+        const nft = stakedNfts.find((stakedNft) => stakedNft.key.split('_')[1] === nftId);
+        return nft;
+    };
+
+    getPeteStakedNfts = async () => {
+        const token = `.*_.*_userNFTStakedId`;
+        const result = await this.fetchDataMatch<PeteStakedNft>(token, { avoidCache: true });
+        return result.length > 0 ? result : [];
+    };
+
+    getUserPeteStakedNft = async (addressUser: string) => {
+        const token = `${addressUser}_.*_userNFTStakedId`;
+        const result = await this.fetchDataMatch<PeteStakedNft>(token, { avoidCache: true });
+        return result.length > 0 ? result : [];
+    };
+
+    getNFTAvailableClaimPete = async (addressUser: string) => {
+        const token = `${addressUser}_NFTUserAvailableClaim`;
+        const result = await this.fetchDataMatch<PeteClaimStakedNft>(token, { avoidCache: true });
+        return result.length > 0 ? result[0].value : 0;
     };
 }
 

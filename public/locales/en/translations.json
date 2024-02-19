@@ -85,6 +85,7 @@
             "deposit": "Buy with crypto",
             "invest": "Invest",
             "stake": "Stake",
+            "unstake": "Unstake",
             "unlock": "Unlock"
         },
         "details": {
@@ -113,6 +114,18 @@
             "text": "Lock your CF tokens and get EGGs in return. Unlock at any time",
             "button": "Stake",
             "staking": "Est. reward for staking per year"
+        },
+        "pete_stake_modal": {
+            "title": "Stake Petes",
+            "text": "Lock your Pete. Unlock at any time",
+            "button": "Stake",
+            "staking": ""
+        },
+        "pete_unstake_modal": {
+            "title": "Unstake Petes",
+            "text": "Unlock your Pete",
+            "button": "Unstake",
+            "staking": ""
         },
         "unlock_modal": {
             "title": "Unlock tokens",
@@ -194,6 +207,8 @@
     },
     "portfolio": {
         "items": "Items",
+        "pete_stake": "You have successfully staked the petes",
+        "pete_unstake": "You have successfully unstaked the petes",
         "error_during_hatch": "An error occurred during hatch:",
         "no_ducks_yet": "This user has no ducks yet...",
         "not_enough_egg": "Not enough EGG to buy a perch",
@@ -1156,6 +1171,10 @@
         "finished":"Shake it finished",
         "claim_btn_text":"Claim",
         "claim_the_result":"Click on the button below to see the shake result !!"
+    },
+    "pete": {
+        "stake_nft": "Stake NFT",
+        "unstake_nft": "Unstake NFT"
     },
     "rebirth": {
         "progress": "Rebirth in progress",
@@ -2547,6 +2566,7 @@
         "sold": "Sold: {{ sold }}",
         "sold_with_max": "Sold: {{ sold }} / {{ max }}",
         "buy": "Buy for {{ instantBuyPrice }} {{ asset }}",
+        "external": "External",
         "modal": {
             "select_duck_for_duckhouse": {
                 "title": "Select duck to put it into duck house",

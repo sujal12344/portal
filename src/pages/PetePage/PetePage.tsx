@@ -30,7 +30,6 @@ const PetePage = (): JSX.Element => {
     }, [placeBid, showStartAuction, setShowPlaceBidPanel, setShowStartAuctionPanel]);
 
     const peteImageUrl = peteService.getPeteImage();
-
     if (!pete) {
         return (
             <div className="duck-page night-theme">

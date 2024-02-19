@@ -31,6 +31,7 @@ import AuthDataSignStore from './AuthDataSignStore';
 import DECIMALS from '$shared/domain/decimals';
 import turtlesService from '$/services/api/turtles';
 
+const PETE_ASSET_ID = getAssetID('PETE');
 const WAVES_ASSET_ID = null;
 const EGG_ASSET_ID = getAssetID('EGG');
 const SPICE_ASSET_ID = getAssetID('SPICE');
@@ -73,6 +74,7 @@ const LOTTERY_ASSET_ID = isDevEnv() ? EGG_ASSET_ID : USDT_ASSET_ID;
 const AMM_DAPP_ADDRESS = getAddress('AMM_DAPP_ADDRESS');
 const AMM_DAPP_LAYER_2_ADDRESS = getAddress('AMM_DAPP_LAYER_2_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
+const PETE_DAPP_ADDRESS = getAddress('PETE_DAPP_ADDRESS');
 
 const payment = (
     payments: Array<{
@@ -331,6 +333,89 @@ class AuthenticationService {
             ],
         };
 
+        return this.doSign(authType, txOptions);
+    };
+
+    claimPete = async (authType) => {
+        const txOptions = {
+            dApp: PETE_DAPP_ADDRESS,
+            call: {
+                function: 'claim',
+                args: [],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    stakePete = async (authType, amount) => {
+        const txOptions = {
+            dApp: PETE_DAPP_ADDRESS,
+            call: {
+                function: 'stake',
+                args: [],
+            },
+            payment: [
+                {
+                    assetId: PETE_ASSET_ID,
+                    amount: amount,
+                },
+            ],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    unstakePete = async (authType, amount) => {
+        const txOptions = {
+            dApp: PETE_DAPP_ADDRESS,
+            call: {
+                function: 'unstake',
+                args: [
+                    {
+                        type: 'integer',
+                        value: amount,
+                    },
+                ],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    stakeNFTPete = async (authType, assetId) => {
+        const txOptions = {
+            dApp: PETE_DAPP_ADDRESS,
+            call: {
+                function: 'stakeNFT',
+                args: [],
+            },
+            payment: [
+                {
+                    assetId: assetId,
+                    amount: 1,
+                },
+            ],
+        };
+        return this.doSign(authType, txOptions);
+    };
+
+    unstakeNFTPete = async (authType, peteId) => {
+        const txOptions = {
+            dApp: PETE_DAPP_ADDRESS,
+            call: {
+                function: 'unstakeNFT',
+                args: [
+                    {
+                        type: 'string',
+                        value: peteId,
+                    },
+                ],
+            },
+            payment: [],
+        };
         return this.doSign(authType, txOptions);
     };
 

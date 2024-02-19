@@ -1,0 +1,64 @@
+@import 'src/styles/app/common/variables';
+@import 'src/styles/colors';
+
+.modal {
+    text-align: center;
+}
+
+.cover {
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    margin-right: 5px;
+}
+
+.farmName {
+    font-size: $s-font-size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.title {
+    line-height: 40px;
+    margin-bottom: 20px;
+}
+
+.text {
+    max-width: 300px;
+    margin: 0 auto 30px;
+}
+
+.input {
+    background-color: $light-gray;
+    font-size: $l-font-size;
+    color: $color-white;
+    border: none;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    width: 100%;
+    height: 80px;
+    margin-bottom: 10px;
+}
+
+.staking {
+    font-size: $s-font-size;
+    opacity: 0.3;
+    letter-spacing: -0.2px;
+    line-height: 20px;
+    margin-bottom: 5px;
+}
+
+.range {
+    margin-bottom: 15px;
+}
+
+.button {
+    margin-bottom: 30px;
+}

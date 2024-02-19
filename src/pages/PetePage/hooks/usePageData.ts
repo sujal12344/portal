@@ -61,7 +61,6 @@ const usePageData = (): PageData => {
         await Promise.all([refetchArtefact(), refetchBids(), refetchEggBalance(), refetchWavesBalance()]);
         dispatch(updateBalances(userAddress));
     });
-
     return {
         wavesPrice,
         eggPrice,

@@ -13,6 +13,8 @@ import HighestBid from './components/HighestBid';
 import AcceptHighestBidButton from './components/buttons/AcceptHighestBidButton';
 import OpenBidPanelButton from './components/buttons/OpenBidPanelButton';
 import OpenAuctionPanelButton from './components/buttons/OpenAuctionPanelButton';
+import StakeNftButton from './components/buttons/StakeNftButton';
+import UnstakeNftButton from './components/buttons/UnstakeNftButton';
 
 const Footer = (): JSX.Element | null => {
     const { pete: item } = usePageData();
@@ -22,8 +24,7 @@ const Footer = (): JSX.Element | null => {
     if (!item) {
         return null;
     }
-
-    const { onSale } = item;
+    const { onSale, isStaked } = item;
 
     if (showPlaceBidPanel) {
         return (
@@ -51,6 +52,7 @@ const Footer = (): JSX.Element | null => {
             </div>
         );
     }
+
     if (onSale && !isOwnedByCurrentAddress) {
         return (
             <div className="price-card">
@@ -63,7 +65,8 @@ const Footer = (): JSX.Element | null => {
     if (isOwnedByCurrentAddress) {
         return (
             <div className="price-card">
-                <OpenAuctionPanelButton />
+                {!isStaked ? <OpenAuctionPanelButton /> : null}
+                {!isStaked ? <StakeNftButton /> : <UnstakeNftButton />}
             </div>
         );
     }

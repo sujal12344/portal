@@ -18,10 +18,13 @@ import pricesBalanceService from '$/services/api/prices-and-balance';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import { authAddressSelector, authTypeSelector } from '$/store/selectors';
-import { showErrorMessage } from '$/services/utils';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import { sweetSuccess } from '$/wrappers/swal';
 import { toFixed8 } from '$/utils/formatNumber';
+import showError from '$/utils/showError';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
+import { useImageCacheReset } from '../DuckPage/hooks';
 import { balancesState } from './state';
 
 const userTokenBalanceQueryKey = (currency: keyof Assets, authAddress: addressId): string[] => [
@@ -124,4 +127,48 @@ export const useClaimReward = (collectiveFarmBalance: CollectiveFarmBalance): ((
             showErrorMessage(t, e.message ?? '', e);
         }
     }, [t, authType, title, stakingContract, refreshTokensBalance, setPageState]);
+};
+
+export const usePetesHandler = (): {
+    handleClaim: () => void;
+    handleStake: (amount: number) => void;
+    handleStakeNFT: (nftId: string) => void;
+    handleUnstake: (amount: number) => void;
+    handleUnstakeNFT: (nftId: string) => void;
+} => {
+    const { t } = useTranslation();
+    const imageCacheReset = useImageCacheReset();
+
+    const authType = useSelector(authTypeSelector);
+
+    const processWaitForTransaction = async (process: any, amount: any = null, trad = 'pete_stake') => {
+        try {
+            const { waitForTransaction } = amount
+                ? await transactionService.invokeAuthService(process, authType, amount)
+                : await transactionService.invokeAuthService(process, authType);
+
+            await waitForTransaction();
+            imageCacheReset();
+            showSuccessMessage(t, `portfolio.${trad}`, { duckName: 'PETE' });
+        } catch (err) {
+            showError(err, t);
+        }
+    };
+    const handleClaim = useEffectiveCallback(async () => processWaitForTransaction(authService.claimPete));
+    const handleStake = useEffectiveCallback(async (amount) =>
+        processWaitForTransaction(authService.stakePete, amount),
+    );
+    const handleStakeNFT = useEffectiveCallback(async (nftId) =>
+        processWaitForTransaction(authService.stakeNFTPete, nftId),
+    );
+
+    const handleUnstake = useEffectiveCallback(async (amount) =>
+        processWaitForTransaction(authService.unstakePete, amount, 'pete_unstake'),
+    );
+
+    const handleUnstakeNFT = useEffectiveCallback(async (nftId) =>
+        processWaitForTransaction(authService.unstakeNFTPete, nftId, 'pete_unstake'),
+    );
+
+    return { handleClaim, handleStake, handleStakeNFT, handleUnstake, handleUnstakeNFT };
 };

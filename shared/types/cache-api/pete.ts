@@ -28,3 +28,9 @@ export interface IPete extends AssetDetails {
     eggSell?: boolean;
     title?: string;
 }
+
+export interface PeteStakedNft {
+    key: string;
+    type: string;
+    value: boolean;
+}

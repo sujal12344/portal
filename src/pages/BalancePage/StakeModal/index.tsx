@@ -25,14 +25,12 @@ const StakeModal: FC<IProps> = ({ collectiveFarmBalance }) => {
     const { contract, cover, apy = 0, title } = collectiveFarmBalance;
     const unstaked = getUnstaked(collectiveFarmBalance);
     const { t } = useTranslation();
-
     const { value, rangeRef, inputRef, onRangeChange, onInputChange } = useSliderHandler({ limit: unstaked });
 
     const [isOpen, setIsOpen] = useRecoilState(isStakeModalOpenAtom(contract));
     const closeModal = useCallback(() => setIsOpen(false), [setIsOpen]);
 
     const stake = useStakeFarmTokens(collectiveFarmBalance, value);
-
     useOnEscapePress(isOpen ? closeModal : noop);
 
     return (

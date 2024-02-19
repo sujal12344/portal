@@ -10,7 +10,6 @@ import classes from './tag.module.css';
 const Tags = (): JSX.Element => {
     const { pete: item } = usePageData();
     const tags = useMemo(() => peteService.getPeteTags(item), [item]);
-
     return (
         <div className={classes.tagsWrapper}>
             {tags.map((tag) => (
