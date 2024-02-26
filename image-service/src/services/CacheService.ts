@@ -16,7 +16,7 @@ class CacheService {
         if (!isDevOnlyEnv()) {
             return true;
         }
-        const isRunning = await isPortTaken(8005);
+        const isRunning: boolean = await isPortTaken(8005);
 
         if (!isRunning) {
             log('Local cache reader not running, use staging one');
