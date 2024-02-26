@@ -138,9 +138,6 @@ jobs:
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.web-has-changes == 'true'
     runs-on: self-hosted
-    permissions:
-      packages: write
-      contents: read
     steps:
       -
         name: Checkout
@@ -175,9 +172,6 @@ jobs:
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.scan-has-changes == 'true'
     runs-on: self-hosted
-    permissions:
-      packages: write
-      contents: read
     steps:
       -
         name: Checkout
@@ -211,9 +205,6 @@ jobs:
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
     runs-on: self-hosted
-    permissions:
-      packages: write
-      contents: read
     steps:
       -
         name: Checkout
@@ -248,9 +239,6 @@ jobs:
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
     runs-on: self-hosted
-    permissions:
-      packages: write
-      contents: read
     steps:
       -
         name: Checkout
@@ -285,9 +273,6 @@ jobs:
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.hunt-has-changes == 'true'
     runs-on: self-hosted
-    permissions:
-      packages: write
-      contents: read
     steps:
       -
         name: Checkout
@@ -321,9 +306,6 @@ jobs:
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.images-has-changes == 'true'
     runs-on: self-hosted
-    permissions:
-      packages: write
-      contents: read
     steps:
       -
         name: Checkout
