@@ -13,7 +13,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 2
 
@@ -54,7 +54,7 @@ jobs:
     if: needs.check-changes.outputs.frontend-has-changes == 'true'
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
@@ -79,7 +79,7 @@ jobs:
     if: needs.check-changes.outputs.frontend-has-changes == 'true'
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
@@ -104,7 +104,7 @@ jobs:
     if: needs.check-changes.outputs.backend-has-changes == 'true'
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
@@ -129,7 +129,7 @@ jobs:
     if: needs.check-changes.outputs.backend-has-changes == 'true'
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
@@ -154,7 +154,7 @@ jobs:
     if: needs.check-changes.outputs.backend-has-changes == 'true'
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
@@ -178,7 +178,7 @@ jobs:
     needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 1
       - name: Set up QEMU
