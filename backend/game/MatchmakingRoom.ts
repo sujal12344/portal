@@ -29,7 +29,7 @@ export default class MatchmakingRoom extends Room<MatchmakingRoomSchema> {
 
             console.log(`Address: ${address}  Ip1: ${ip} Ip2: ${ip2} Country: ${country}`);
 
-            if (!isAddress(address)) throw new Error('authentication failed');
+            if (!isAddress(address)) throw new Error('authentication failed, retry');
 
             return { address, ip: ip || ip2, country };
         } catch (e) {
