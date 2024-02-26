@@ -1,4 +1,4 @@
-name: Docker Image CI
+name: Cleanup repo
 
 on:
   workflow_dispatch:
