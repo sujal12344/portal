@@ -6,11 +6,29 @@ permissions:
   packages: write
 
 jobs:
-
-  build:
-
+  clean-staging-waves-ducks:
+    name: 'Clean staging waves ducks'
     runs-on: ubuntu-latest
-
+    steps:
+      - uses: actions/delete-package-versions@v4
+        with: 
+          package-name: 'staging-waves-ducks'
+          package-type: 'container'
+          min-versions-to-keep: 10
+          
+  clean-staging-waves-hunt:
+    name: 'Clean staging waves hunt'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/delete-package-versions@v4
+        with: 
+          package-name: 'staging-waves-ducks'
+          package-type: 'container'
+          min-versions-to-keep: 10
+          
+  clean-staging-waves-cache-reader:
+    name: 'Clean staging waves cache reader'
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/delete-package-versions@v4
         with: 
