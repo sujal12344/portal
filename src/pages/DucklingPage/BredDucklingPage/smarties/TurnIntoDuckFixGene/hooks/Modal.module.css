@@ -41,3 +41,11 @@
 .image {
     max-width: 300px;
 }
+
+.modal {
+    z-index: 9999 !important;
+}
+
+/* .buttonConfirm {
+    width: 40%;
+} */

@@ -46,21 +46,27 @@ const TurnIntoDuckFixGene = ({ item }: Props): JSX.Element | null => {
             return;
         }
         const fixGeneSwal = withReactContent(Swal);
-        fixGeneSwal.fire({
-            html: (
-                <ApplyBreedingVaccineModalContent
-                    activeBreedingTx={txId}
-                    item={item}
-                    ducklingId={nftId}
-                    authType={authType}
-                    userAddress={userAddress}
-                    extraFee={extraFee}
-                />
-            ),
-            showCloseButton: true,
-            showConfirmButton: false,
-            customClass: { closeButton: 'btn-close-modal' },
-        });
+        fixGeneSwal
+            .fire({
+                html: (
+                    <ApplyBreedingVaccineModalContent
+                        activeBreedingTx={txId}
+                        item={item}
+                        ducklingId={nftId}
+                        authType={authType}
+                        userAddress={userAddress}
+                        extraFee={extraFee}
+                    />
+                ),
+                showCloseButton: true,
+                showConfirmButton: false,
+                customClass: { closeButton: 'btn-close-modal' },
+            })
+            .then((result) => {
+                if (result?.dismiss === Swal?.DismissReason?.close) {
+                    setIsLoading(false);
+                }
+            });
         setIsLoading(true);
     };
 

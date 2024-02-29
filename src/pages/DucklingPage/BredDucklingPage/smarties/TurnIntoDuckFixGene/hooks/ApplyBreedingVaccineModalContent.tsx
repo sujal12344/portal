@@ -1,4 +1,5 @@
-import React, { memo, useEffect, useMemo, useState } from 'react';
+/* eslint-disable react/no-array-index-key */
+import { memo, useEffect, useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
 
@@ -17,6 +18,7 @@ import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { ROUTES } from '$/constants';
+import Modal from '$/components/common/Modal';
 
 import classes from './Modal.module.css';
 import Gene from './Gene';
@@ -30,6 +32,11 @@ interface Props {
     extraFee: number | undefined;
 }
 
+type Genes = {
+    parent: number;
+    genes: string;
+};
+
 const ApplyBreedingVaccineModalContent = ({
     activeBreedingTx,
     item,
@@ -40,25 +47,33 @@ const ApplyBreedingVaccineModalContent = ({
 }: Props): JSX.Element => {
     const [isLoading, setLoading] = useState(false);
     const [showDuck, setShowDuck] = useState(false);
+    const [isShown, setIsShown] = useState(false);
     const [duck, setDuck] = useState({ name: '', assetId: '', image: '' });
     const [parentsGenes, setParentsGenes] = useState<[string[], string[]]>([[], []]);
-    const [resultDuckGenes, setResultDuckGenes] = useState<string[]>([]);
-    const [fromParent, setFromParent] = useState<number>();
+    const [resultDuckGenes, setResultDuckGenes] = useState<Genes[]>([]);
+    const [fromParent, setFromParent] = useState<number>(0);
     const [fixedGenePosition, setFixedGenePosition] = useState<number>();
     const { t } = useTranslation();
+    const arrayEmpty = Array.from({ length: 8 }, () => ({ parent: 0, genes: '-' })) as Genes[];
+
+    const [arrayGenes, setArrayGenes] = useState<Genes[]>([]);
+
+    const onClose = () => {
+        setIsShown(false);
+    };
     const shuffleResultGene = useEffectiveCallback((...parents: [string[], string[]]) => {
         const [firstParent, secondParent] = parents;
 
         setResultDuckGenes(
             firstParent.map((_, position) => {
                 if (fromParent && fixedGenePosition === position) {
-                    return parents[fromParent][position];
+                    return { parent: fromParent, genes: parents[fromParent][position] };
                 }
 
                 const firstDuckGene = firstParent[position];
                 const secondDuckGene = secondParent[position];
 
-                return Math.random() < 0.5 ? firstDuckGene : secondDuckGene;
+                return Math.random() < 0.5 ? { parent: 0, genes: firstDuckGene } : { parent: 1, genes: secondDuckGene };
             }),
         );
     });
@@ -87,7 +102,6 @@ const ApplyBreedingVaccineModalContent = ({
             throw new Error('You need to pick a gene or item error');
         }
         setLoading(true);
-        const parentGene = fromParent === 1 ? 0 : 1;
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.applyBreedingVaccineArtefact,
@@ -95,7 +109,7 @@ const ApplyBreedingVaccineModalContent = ({
                 activeBreedingTx,
                 ducklingId,
                 item.assetId,
-                parentGene as integer,
+                fromParent as integer,
                 fixedGenePosition as integer,
                 extraFee,
             );
@@ -118,17 +132,26 @@ const ApplyBreedingVaccineModalContent = ({
 
     const vaccinate = useEffectiveCallback((parent: number, position: number) => {
         const newGenes = [...resultDuckGenes];
+        const selectConfirmeGene: Genes[] = [...arrayEmpty];
 
-        newGenes[position] = parentsGenes[parent][position];
+        const genes = parentsGenes[parent][position];
+        selectConfirmeGene[position] = { parent, genes };
+        newGenes[position] = { parent, genes };
+        setArrayGenes(selectConfirmeGene);
 
         setResultDuckGenes(newGenes);
         setFromParent(parent);
         setFixedGenePosition(position);
     });
 
-    const handleGeneClick = useEffectiveCallback((position: number) => vaccinate(fromParent === 1 ? 0 : 1, position));
+    const handleGeneClick = useEffectiveCallback((position: number, parent: number) => {
+        vaccinate(parent ? 0 : 1, position);
+    });
 
-    const resultDuckImg = useMemo(() => ducksService.getImageByGenotype(resultDuckGenes.join('')), [resultDuckGenes]);
+    const resultDuckImg = useMemo(
+        () => ducksService.getImageByGenotype(resultDuckGenes.map((g) => g.genes).join('')),
+        [resultDuckGenes],
+    );
     const exitClick = () => {
         const pathToRedirect = generatePath(ROUTES.DUCK_NO_TAB, {
             nftId: duck.assetId,
@@ -167,11 +190,17 @@ const ApplyBreedingVaccineModalContent = ({
                 </Text>
                 <div className={classes.genes}>
                     {resultDuckGenes
-                        .map((gene, position) => ({ key: `${gene}-${position}`, gene, position }))
-                        .map(({ key, position, gene }) => (
+                        .map(({ genes, parent }, position) => ({
+                            key: `${genes}-${position}`,
+                            genes,
+                            position,
+                            parent,
+                        }))
+                        .map(({ key, position, genes, parent }) => (
                             <Gene
                                 key={key}
-                                gene={gene}
+                                gene={genes}
+                                parent={parent}
                                 position={position}
                                 chosen={position === fixedGenePosition}
                                 onClick={handleGeneClick}
@@ -186,10 +215,36 @@ const ApplyBreedingVaccineModalContent = ({
                     fluid
                     size="big"
                     disabled={fromParent === undefined || fixedGenePosition === undefined}
-                    onClick={applyBreedingVaccine}
+                    onClick={() => {
+                        setIsShown(true);
+                    }}
                 >
                     <Trans i18nKey="breeding.breeding_vaccine.apply" />
                 </Button>
+                <div className="modal show" style={{ display: 'block', position: 'initial', zIndex: 9999 }}>
+                    <Modal isShown={isShown} onClose={onClose} overlayClassName={classes.modal}>
+                        <div>
+                            <Title as="h3" size="h2">
+                                The gene correct?
+                            </Title>
+                            <div className={classes.genes}>
+                                {arrayGenes.map(({ genes, parent }, index) => (
+                                    <Gene
+                                        key={index + genes}
+                                        gene={genes}
+                                        position={index}
+                                        parent={parent}
+                                        chosen={index === fixedGenePosition}
+                                        onClick={() => {}}
+                                    />
+                                ))}
+                            </div>
+                            <Button fluid size="big" className={classes.buttonConfirm} onClick={applyBreedingVaccine}>
+                                Confirm
+                            </Button>
+                        </div>
+                    </Modal>
+                </div>
             </div>
         </div>
     );

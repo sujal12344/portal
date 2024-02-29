@@ -9,12 +9,13 @@ interface Props {
     chosen: boolean;
     gene: string;
     position: number;
-    onClick: (position: number) => void;
+    onClick: (position: number, parent: number) => void;
+    parent: number;
 }
 
-const Gene = ({ gene, position, chosen, onClick }: Props): JSX.Element => {
+const Gene = ({ gene, position, chosen, onClick, parent }: Props): JSX.Element => {
     const clickHandler = useEffectiveCallback(() => {
-        onClick(position);
+        onClick(position, parent);
     });
 
     return (
