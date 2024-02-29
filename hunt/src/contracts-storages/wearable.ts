@@ -9,7 +9,6 @@ const FIRE_ITEMS_FULL_COUNT = 5;
 const now = new Date().getMonth();
 const nowDay = new Date().getDate();
 const isWinterTime = (now == 11 && nowDay > 21) || now == 0 || now == 1 || (now == 2 && nowDay < 21);
-console.log('[WINTERTIME]', isWinterTime);
 const PET_BONUS_MAP = {
     'ART-PLR_BEAR': {
         additionalLimit: 0,

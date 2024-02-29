@@ -37,25 +37,25 @@ def start_schedulers():
 	turtle_achievement_sched.start()
 
 
-# f1 = open("egg.lock", "wb")
-# try:
-# 	fcntl.flock(f1.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-# 	egg_price_sched = BackgroundScheduler(daemon=True)
-# 	egg_price_sched.add_job(app.egg_price_parser.parse, 'interval', seconds=60, next_run_time=next_run_time)
-# 	egg_price_sched.start()
-# 	print("Egg data started")
-# except:
-# 	print("Egg data locked")
-# 
-# f2 = open("marketdata.lock", "wb")
-# try:
-# 	fcntl.flock(f2.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-# 	marketdata_sched = BackgroundScheduler(daemon=True)
-# 	marketdata_sched.add_job(app.marketdata_parser.parse, 'interval', seconds=60, next_run_time=next_run_time)
-# 	marketdata_sched.start()
-# 	print("Marketdata started")
-# except:
-# 	print("Marketdata locked")
+f1 = open("egg.lock", "wb")
+try:
+	fcntl.flock(f1.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+	egg_price_sched = BackgroundScheduler(daemon=True)
+	egg_price_sched.add_job(app.egg_price_parser.parse, 'interval', seconds=60, next_run_time=next_run_time)
+	egg_price_sched.start()
+	print("Egg data started")
+except:
+	print("Egg data locked")
+
+f2 = open("marketdata.lock", "wb")
+try:
+	fcntl.flock(f2.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+	marketdata_sched = BackgroundScheduler(daemon=True)
+	marketdata_sched.add_job(app.marketdata_parser.parse, 'interval', seconds=60, next_run_time=next_run_time)
+	marketdata_sched.start()
+	print("Marketdata started")
+except:
+	print("Marketdata locked")
 
 try:
 	start_schedulers()

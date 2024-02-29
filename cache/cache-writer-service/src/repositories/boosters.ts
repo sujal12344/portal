@@ -21,7 +21,6 @@ const boosterRepository = {
         await BoostersModel.updateOne({ assetId }, { $set: { owner } }).exec();
     },
     removeOne: async (assetId: string): Promise<void> => {
-        console.log('DELETING BOOSTER WITH ' + assetId);
         await BoostersModel.updateOne({ assetId }, { $set: { excluded: true } }).exec();
     },
 };

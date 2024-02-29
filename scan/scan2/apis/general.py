@@ -67,7 +67,6 @@ class filterApi(Resource):
 	def get(self):
 		path = request.path.split('/')[-2]
 		args = parser.parse_args()
-		print(path)
 		if path in urlList:
 			start_timestamp = args.get('start')
 			reverse = args.get('reverse')
