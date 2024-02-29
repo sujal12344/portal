@@ -37,7 +37,7 @@ def start_schedulers():
 									 next_run_time=next_run_time, misfire_grace_time=None)
 	turtle_achievement_sched.start()
 
-
+next_run_time = datetime.now()
 f1 = open("egg.lock", "wb")
 try:
 	fcntl.flock(f1.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
