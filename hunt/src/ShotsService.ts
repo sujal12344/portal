@@ -14,6 +14,7 @@ const S3_USE_ENDPOINT = configService.getValue('S3_USE_ENDPOINT');
 export class ShotsService {
     s3Bucket: S3;
     constructor() {
+        console.log(S3_ACCESS_KEY, S3_BUCKET, S3_ENDPOINT, S3_USE_ENDPOINT);
         this.s3Bucket = new AWS.S3(
             S3_USE_ENDPOINT === 'true'
                 ? {
