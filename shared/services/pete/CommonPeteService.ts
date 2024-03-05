@@ -219,10 +219,16 @@ abstract class CommonPeteService extends AbstractDataFetcher {
         return result.length > 0 ? result[0].value : 0;
     };
 
-    getPeteClaimAvaliable = async (addressUser: string) => {
-        const token = `${addressUser}_userAvailableClaim`;
-        const result = await this.fetchDataMatch<PeteStaked>(token, { avoidCache: true });
-        return result.length > 0 ? result[0].value : 0;
+    getPeteClaimAvaliable = async (addressUser: string): Promise<integer> => {
+        const response = await this.helperService.http.post(
+            `${this.helperService.NODE_URL}/utils/script/evaluate/${PETE_DAPP_ADDRESS}`,
+            {
+                expr: `getStatsByUserREADONLY("${addressUser}")`,
+            },
+            headersJson,
+        );
+        // eslint-disable-next-line no-underscore-dangle
+        return response.data.result.value._2.value.split('__')[3];
     };
 
     getPeteStakedNft = async (nftId: string) => {
