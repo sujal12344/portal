@@ -1,4 +1,4 @@
-FROM node:14 as build-stage
+FROM node:16 as build-stage
 WORKDIR /app/
 COPY ./cache-writer-service/package.json /app/
 COPY ./cache-writer-service/yarn.lock /app/
