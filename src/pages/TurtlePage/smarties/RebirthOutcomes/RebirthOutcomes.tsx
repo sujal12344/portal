@@ -29,8 +29,12 @@ const THANKSGIVING_OUTCOME: OutcomeChances = {
     DUCKLING_10: '7%',
     DUCKLING_20: '2%',
 };
-
+const feedLimit5Img = artefactService.getItemImage('ART-FEED5');
 const feedLimit10Img = artefactService.getItemImage('ART-FEED10');
+const feedLimit15Img = artefactService.getItemImage('ART-FEED15');
+const feedLimit20Img = artefactService.getItemImage('ART-FEED20');
+const feedLimit25Img = artefactService.getItemImage('ART-FEED25');
+const feedLimit50Img = artefactService.getItemImage('ART-FEED50');
 const feedLimit100Img = artefactService.getItemImage('ART-FEED100');
 const imgGenesis = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS');
 const fireTailImg = staticsService.get('REBIRTH_OUTCOMES', 'ART_FIRE_TAIL');
@@ -101,7 +105,22 @@ const RebirthOutcomes = (): JSX.Element => {
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
+                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_5')} img={feedLimit5Img} chance="2%" />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
                 <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_10')} img={feedLimit10Img} chance="20%" />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_15')} img={feedLimit15Img} chance="2%" />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_20')} img={feedLimit20Img} chance="2%" />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_25')} img={feedLimit25Img} chance="2%" />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_50')} img={feedLimit50Img} chance="2%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_100')} img={feedLimit100Img} chance="8%" />
@@ -110,7 +129,7 @@ const RebirthOutcomes = (): JSX.Element => {
                 <RebirthOutcome
                     title={t('turtlepage.rebirth_tab.chances.perch')}
                     img={perchImg}
-                    chance="5.5% each (Total: 22%)"
+                    chance="3% each (Total: 12%)"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>

@@ -950,9 +950,25 @@
                 "title": "X-mas Tree",
                 "description": "+3% to the productivity of all ducks on the farm. Can be toggled on or off."
             },
+            "art_feed5": {
+                "title": "Feed limit +5",
+                "description": "Adds +5 to your feed limit"
+            },
             "art_feed10": {
                 "title": "Feed limit +10",
                 "description": "Adds +10 to your feed limit"
+            },
+            "art_feed15": {
+                "title": "Feed limit +15",
+                "description": "Adds +15 to your feed limit"
+            },
+            "art_feed20": {
+                "title": "Feed limit +20",
+                "description": "Adds +20 to your feed limit"
+            },
+            "art_feed25": {
+                "title": "Feed limit +25",
+                "description": "Adds +25 to your feed limit"
             },
             "art_feed50": {
                 "title": "Feed limit +50",
@@ -961,6 +977,10 @@
             "art_feed100": {
                 "title": "Feed limit +100",
                 "description": "Adds +100 to your feed limit"
+            },
+            "art_feed500": {
+                "title": "Feed limit +500",
+                "description": "Adds +500 to your feed limit"
             }
         }
     },

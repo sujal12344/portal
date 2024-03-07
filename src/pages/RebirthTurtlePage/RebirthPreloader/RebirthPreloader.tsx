@@ -43,13 +43,49 @@ const RebirthPreloader = (): JSX.Element => (
                 alt="preloader"
                 onDragStart={preventDragHandler}
                 className="rebirth-preloader__img"
+                src="https://staging.wavesducks.com/api/v1/images/ART-FEED500.svg"
+            />
+            <img
+                alt="preloader"
+                onDragStart={preventDragHandler}
+                className="rebirth-preloader__img"
                 src="https://staging.wavesducks.com/api/v1/images/ART-FEED100.svg"
             />
             <img
                 alt="preloader"
                 onDragStart={preventDragHandler}
                 className="rebirth-preloader__img"
+                src="https://staging.wavesducks.com/api/v1/images/ART-FEED50.svg"
+            />
+            <img
+                alt="preloader"
+                onDragStart={preventDragHandler}
+                className="rebirth-preloader__img"
+                src="https://staging.wavesducks.com/api/v1/images/ART-FEED25.svg"
+            />
+            <img
+                alt="preloader"
+                onDragStart={preventDragHandler}
+                className="rebirth-preloader__img"
+                src="https://staging.wavesducks.com/api/v1/images/ART-FEED20.svg"
+            />
+            <img
+                alt="preloader"
+                onDragStart={preventDragHandler}
+                className="rebirth-preloader__img"
+                src="https://staging.wavesducks.com/api/v1/images/ART-FEED15.svg"
+            />
+            <img
+                alt="preloader"
+                onDragStart={preventDragHandler}
+                className="rebirth-preloader__img"
                 src="https://staging.wavesducks.com/api/v1/images/ART-FEED10.svg"
+            />
+            <img
+                alt="preloader"
+                onDragStart={preventDragHandler}
+                className="rebirth-preloader__img"
+                src="https://staging.wavesducks.com/api/v1/images/ART-FEED5.svg"
             />
             <img
                 alt="preloader"

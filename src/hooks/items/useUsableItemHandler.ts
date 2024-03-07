@@ -49,8 +49,18 @@ const useFeedLimitHandler = <A extends Artefact>(artefact: A, params?: HandlerPa
 const useUsableItemHandler = <A extends Artefact>(artefact: A, params?: HandlerParams<A>): (() => void) => {
     const { type } = artefact;
     const feedLimitHandler = useFeedLimitHandler(artefact, params);
+    const artFeeds = [
+        'ART-FEED5',
+        'ART-FEED10',
+        'ART-FEED15',
+        'ART-FEED20',
+        'ART-FEED25',
+        'ART-FEED50',
+        'ART-FEED100',
+        'ART-FEED500',
+    ];
 
-    if (type === 'ART-FEED10' || type === 'ART-FEED50' || type === 'ART-FEED100') {
+    if (artFeeds.some((artFeed) => artFeed === type)) {
         return feedLimitHandler;
     }
 
