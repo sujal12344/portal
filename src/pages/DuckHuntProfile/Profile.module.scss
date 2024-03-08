@@ -60,13 +60,19 @@
 }
 
 .cards {
-    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    //gap: 15px;
+    //padding: 0 10px;
 }
 
 .duck {
     width: 320px;
-
+    height: 450px;
+    margin-top: 20px;
     & + & {
-        margin-left: 10px;
+        // margin-left: 10px;
     }
 }

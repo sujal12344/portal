@@ -18,6 +18,7 @@ import DuckHuntLandingRedirect from '$/pages/DuckHuntLanding/DuckHuntLandingRedi
 import DuckHuntProfileSkills from '$/pages/DuckHuntProfileSkills';
 import DuckHuntLaunchLanding from '$/pages/DuckHuntLaunchLanding';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
+import DuckHuntProfilePets from '$/pages/DuckHuntProfilePets';
 
 const DuckHuntLandingRoutes = () => (
     <Switch>
@@ -62,6 +63,7 @@ const DuckHuntRoutes = (): JSX.Element | null => {
             <Route path={ROUTES.HUNT_REWARDS} component={DuckHuntRewards} />
             <Route path={ROUTES.HUNT_GET_EGG} component={DuckHuntGetEgg} />
             {isSkillTreeEnabled && <Route path={ROUTES.HUNT_PROFILE_SKILL_TREE} component={DuckHuntProfileSkills} />}
+            <Route path={ROUTES.HUNT_PROFILE_PETS} component={DuckHuntProfilePets} />
             <Route path={ROUTES.HUNT_PROFILE} component={DuckHuntProfile} />
             <Route path={ROUTES.HUNT_NEED_DUCK_MARKETPLACE} component={MarketDucksPage} />
             <Route path={ROUTES.HUNT_NEED_DUCK_MY_DUCKS} component={MyDucksPage} />

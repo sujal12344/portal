@@ -1,0 +1,130 @@
+@import '/src/styles/mixins';
+
+.tableContainer {
+    overflow: auto;
+    max-width: calc(95vw - 50px);
+    color: var(--color-white);
+    margin-bottom: 200px;
+}
+
+.tr:nth-child(even) {
+    background-color: var(--color-grey-800);
+}
+
+.tr:nth-child(odd) {
+    background-color: var(--color-dark-gray);
+}
+
+.th {
+    padding: 5px 10px;
+    white-space: nowrap;
+    color: rgb(173, 173, 173);
+}
+
+.td {
+    padding: 20px;
+    border: solid var(--color-grey-dark);
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 8%;
+    margin-top: 50px;
+
+    .headerTitle {
+        h1 {
+            color: var(--color-yellow);
+            font-size: 50px;
+            line-height: 48px;
+            font-family: 'Druk Cond Cy', sans-serif;
+            text-transform: uppercase;
+        }
+    }
+    .containerMain {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .containerTable {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        h2 {
+            font-size: 50px;
+            line-height: 48px;
+            font-weight: 700;
+            color: rgb(150, 150, 150);
+        }
+    }
+    .cardsSection {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .cards {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: space-between;
+    }
+
+    .pets {
+        width: 300px;
+        image: {
+            width: 100%;
+        }
+    }
+
+    .containerCards {
+        display: flex;
+        gap: 20px;
+        border-radius: 20px;
+        background-color: #0d0f13;
+
+        .containerListSkills {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 20px;
+            background-color: #0d0f13;
+
+            h2 {
+                font-size: 50px;
+                line-height: 48px;
+                font-weight: 700;
+                color: rgb(150, 150, 150);
+            }
+
+            ul {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+
+                li {
+                    font-weight: 600;
+                    padding: 10px 0;
+                    border-radius: 20px;
+                    background-color: #0d0f13;
+                }
+            }
+        }
+    }
+}
+
+.TRUE {
+    font-weight: bold;
+    color: green;
+}
+
+.FALSE {
+    font-weight: bold;
+    color: red;
+}

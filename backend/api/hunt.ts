@@ -48,7 +48,23 @@ huntRouter.get('/v1/shot/:eggId', async (req, res) => {
     }
 });
 
-huntRouter.post('/v1/ducks/stats', async (req, res) => {
+huntRouter.get('/v1/pets/:address', async (req, res) => {
+    const { address } = req.params;
+    const baseUrl = await duckHuntService.getBaseUrl();
+
+    try {
+        const { data } = await axios.get(`${baseUrl}/api/v1/pets/${address}`, {
+            params: req.params,
+        });
+
+        return res.json(data);
+    } catch (e) {
+        logError(e, '[ERROR][GET PETS]');
+        httpClientErrorHandler(e, res);
+    }
+});
+
+huntRouter.get('/v1/ducks/stats', async (req, res) => {
     const url = req.originalUrl.replace('/api/hunt', '/api');
     const { ducks } = req.body;
     try {

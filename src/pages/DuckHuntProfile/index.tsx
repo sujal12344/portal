@@ -1,3 +1,4 @@
+/* eslint-disable react/no-array-index-key */
 import { useCallback, VFC } from 'react';
 import { generatePath, useHistory } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -73,13 +74,13 @@ const DuckHuntProfile: VFC = () => {
 
                 {Boolean(ducks.length) && (
                     <MobileScrollerContainer contentClassName={st.cards}>
-                        {ducks.map((duck) => (
+                        {ducks.map((duck, index) => (
                             <HuntDuck
                                 isAuth
                                 withoutAuth
                                 withoutGeneration
                                 className={st.duck}
-                                key={duck.assetId}
+                                key={duck.assetId + index}
                                 disabled={false}
                                 params={duck}
                                 to={generatePath(ROUTES.HUNT_DUCK, { nftId: duck.assetId })}

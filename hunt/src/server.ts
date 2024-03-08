@@ -26,6 +26,7 @@ import huntService from './HuntService';
 import rewardsService from './RewardsService';
 import boostersService from './BoostersService';
 import shotsService from './ShotsService';
+import petsService from './PetsService';
 import sentryLoggerService from './LoggerService';
 import userSettingsService from './UserSettingsService';
 import appConfigService from './AppConfigService';
@@ -586,11 +587,23 @@ server.get('/api/v1/marketplace', async (_, __, resolve) => {
 
 server.get('/api/v1/users/:address/ducks', addressGuardMiddleware, async (context, _, resolve) => {
     const { address } = context.params;
-
     try {
         const data = await userService.getLockedDucks(address);
 
         resolve(jsonResponse('200 OK', data));
+    } catch (e) {
+        log("[ERROR][GET USER'S LOCKED DUCKS]", address, e);
+        resolve(errorResponse(e));
+    }
+});
+
+server.get('/api/v1/pets/:address', addressGuardMiddleware, async (context, _, resolve) => {
+    const { address } = context.params;
+
+    try {
+        const data = await petsService.getPetsBonusses(address);
+
+        resolve(jsonResponse('200 OK', { data }));
     } catch (e) {
         log("[ERROR][GET USER'S LOCKED DUCKS]", address, e);
         resolve(errorResponse(e));

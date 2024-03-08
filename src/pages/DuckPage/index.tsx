@@ -81,7 +81,6 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
                     >
                         <div className={st.imageContainer}>
                             <BackLink className={st.backLink} />
-
                             {genoType === 'WWWWWZOE' ? (
                                 <video className={st.duckVideo} src="/static/duck/zoe.mp4" muted autoPlay loop />
                             ) : (
@@ -94,15 +93,12 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
                                     })}
                                 />
                             )}
-
                             {genoType === 'WWWWSXSR' && (
                                 <DuckSoundPlayer large className={st.soundPlayer} audioSrc="/audio/duck_WWWWSXSR.mp3" />
                             )}
-
                             <Title size="h2" className={st.title}>
                                 {title}
                             </Title>
-
                             <div className={st.tagsContainer}>
                                 <DuckTags
                                     className={st.tags}
@@ -117,7 +113,6 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
                                     itemClassName={st.achievement}
                                 />
                             </div>
-
                             {!isJackpot(data) && <CosmeticItems />}
                         </div>
 

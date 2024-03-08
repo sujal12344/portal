@@ -83,6 +83,11 @@ const SkillsBlock = (): JSX.Element => {
                         : ''}
                 </Button>
             </div>
+            <div>
+                <Button color="yellow" href={ROUTES.HUNT_PROFILE_PETS} fluid shape="rounded" disabled={false}>
+                    Pets
+                </Button>
+            </div>
         </div>
     );
 };

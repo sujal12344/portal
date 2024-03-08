@@ -104,6 +104,7 @@ const ROUTES = {
     HUNT_LANDING_KR: '/hunt/intro/kr',
     HUNT_PROFILE: '/hunt/profile',
     HUNT_PROFILE_SKILL_TREE: '/hunt/profile/skilltree',
+    HUNT_PROFILE_PETS: '/hunt/profile/pets',
     HUNT_REWARDS: '/hunt/rewards',
     HUNT_MARKETPLACE: '/hunt/marketplace',
     HUNT_MAP: '/hunt/map',

@@ -154,6 +154,31 @@ export interface DuckConnection {
     item: Nft;
 }
 
+export enum Season {
+    SPRING,
+    SUMMER,
+    AUTUMN,
+    WINTER,
+}
+
+export interface IBonusses {
+    pet?: string;
+    duckId?: string;
+    additionalCapacity: number;
+    additionalLimit: number;
+    additionalRangePinguin: number;
+    additionalRangeSledge: number;
+    additionalRangeBunny: number;
+    additionalSteal: number;
+    easterEggCatchBonus: number;
+    season?: Season;
+}
+
+export interface IPets {
+    pets: IBonusses[];
+    bonusses: IBonusses;
+}
+
 export interface IRopeEggPriceWithSignature {
     ropePrice: integer;
     distance: integer;

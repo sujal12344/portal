@@ -3,8 +3,9 @@ import { urlString } from '$shared/utils';
 import { isAddress } from '$shared/domain/guards';
 import CommonDucksService from '$shared/services/ducks';
 import { WithRentalParams } from '$shared/types/hunt';
+import { IPets } from '$shared/types/ducks';
 
-import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
+import { API_URL, APP_URL, HUNT_SERVICE_HOST, IMAGES_SERVICE_URL } from '$/constants';
 
 import helperService from '../helper';
 import auctionsService from '../auctions';
@@ -63,6 +64,8 @@ class FrontendDucksService extends CommonDucksService {
     API_URL = API_URL;
 
     IMAGES_SERVICE_URL = IMAGES_SERVICE_URL;
+
+    HUNT_SERVICE_HOST = HUNT_SERVICE_HOST;
 
     fetchOneDuckDetails = async (nftId: string): Promise<IDuckDetails & WithHuntParams & WithRentalParams> => {
         const [duck, data, rental] = await Promise.all([
@@ -133,6 +136,11 @@ class FrontendDucksService extends CommonDucksService {
         );
 
         return data;
+    };
+
+    fetchPetsBonusses = async (address: addressId): Promise<any> => {
+        const { data } = await this.helperService.http.get<{ data: IPets }>(`${API_URL}/hunt/v1/pets/${address}`);
+        return data?.data;
     };
 
     fetchDuckConnections = async (assetId: duckId): Promise<DuckConnection[]> => {
