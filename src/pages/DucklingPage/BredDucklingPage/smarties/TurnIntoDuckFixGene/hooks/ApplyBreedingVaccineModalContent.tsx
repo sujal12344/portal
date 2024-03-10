@@ -102,6 +102,8 @@ const ApplyBreedingVaccineModalContent = ({
             throw new Error('You need to pick a gene or item error');
         }
         setLoading(true);
+
+        const parent = fromParent === 0 ? 1 : 2;
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.applyBreedingVaccineArtefact,
@@ -109,7 +111,7 @@ const ApplyBreedingVaccineModalContent = ({
                 activeBreedingTx,
                 ducklingId,
                 item.assetId,
-                fromParent as integer,
+                parent as integer,
                 fixedGenePosition as integer,
                 extraFee,
             );
