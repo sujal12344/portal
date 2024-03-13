@@ -13,6 +13,7 @@ const EGG_ASSET_ID = configService.getValue('EGG_ASSET_ID');
 
 const xmasInterval = [new Date('2022-12-24T12:00:00Z'), new Date('2022-12-25T23:59:00Z')];
 const stValentineInterval = [new Date('2022-02-14T00:00:00Z'), new Date('2022-02-14T23:59:00Z')];
+const halloweenInterval = [new Date('2024-10-31T00:00:00Z'), new Date('2024-10-31T23:59:00Z')];
 const spiceIntegrationTime = new Date('2022-10-12T10:08:19.000Z');
 
 const FINISHED_GENES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
@@ -92,6 +93,14 @@ class DucksAchievementsProcessor {
         const [start, end] = stValentineInterval;
         const duckIssueDate = new Date(duck.createdAt.getTime());
         duckIssueDate.setFullYear(2022);
+
+        return start <= duckIssueDate && duckIssueDate <= end;
+    };
+
+    private createdOnHalloween = (duck: LocalCacheDuck): boolean => {
+        const [start, end] = halloweenInterval;
+        const duckIssueDate = new Date(duck.createdAt.getTime());
+        duckIssueDate.setFullYear(2024);
 
         return start <= duckIssueDate && duckIssueDate <= end;
     };
@@ -184,6 +193,10 @@ class DucksAchievementsProcessor {
 
         if (this.createdOnStValentinesDay(duck)) {
             achievementsUpdater.add(duck.assetId, 'valentine');
+        }
+
+        if (this.createdOnHalloween(duck)) {
+            achievementsUpdater.add(duck.assetId, 'halloween');
         }
 
         if (this.grownFromDuckling(duck)) {

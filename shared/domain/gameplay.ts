@@ -4,8 +4,29 @@ export const calculateDamage = (
     factor: number,
     rarity: number,
     damageBonus: number,
+    ultimateFocus: number,
     damagePrevention: number,
-): number => (BASE_POWER + Math.round((rarity / 100) * 4)) * (1 + factor * 0.5) + damageBonus - damagePrevention;
+): number => {
+    let damage = (BASE_POWER + Math.round((rarity / 100) * 4)) * (1 + factor * 0.5) + damageBonus - damagePrevention;
+    if (ultimateFocus > 0 && damage > 0) {
+        console.log(
+            'ultimateFocus',
+            ultimateFocus,
+            'damage',
+            damage,
+            'damageBonus',
+            damageBonus,
+            'factor',
+            factor,
+            'rarity',
+            rarity,
+            'damagePrevention',
+            damagePrevention,
+        );
+        damage += parseFloat(Math.floor((ultimateFocus / 100) * damage)?.toFixed(2));
+    }
+    return damage > 0 ? damage : 0;
+};
 
 export const calculateHeal = (factor: number, bonusHeal: number): number => {
     const bonusHealFactor = factor ? bonusHeal : 0;

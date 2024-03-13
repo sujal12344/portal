@@ -41,10 +41,10 @@ export class GameplayPlayerActionSchema extends Schema implements GameplayPlayer
 
 export class GameplayActionSchema extends Schema implements GameplayAction {
     @type('int8')
-    count: number;
+    count?: number;
 
     @type('number')
-    factor: number;
+    factor?: number;
 
     constructor(action: GameplayAction) {
         super();
@@ -58,7 +58,7 @@ export class GameplayPlayerDuckAchievementsSchema extends Schema implements Duck
     a: string[];
 
     @type('number')
-    n: number;
+    n: number | null;
 
     constructor(achievements: DuckAchievements) {
         super();
@@ -98,6 +98,24 @@ export class GameplayPlayerDuckSchema extends Schema implements GameplayPlayerDu
         this.issueHeight = duck.issueHeight;
         this.rarity = duck.rarity;
         this.lvl = duck.lvl;
+    }
+}
+
+export class Poison extends Schema {
+    @type('number')
+    damage: number;
+
+    @type('number')
+    rounds: number;
+
+    @type(['number'])
+    quantity: number[];
+
+    constructor() {
+        super();
+        this.damage = 0;
+        this.rounds = 0;
+        this.quantity = [];
     }
 }
 
@@ -144,6 +162,12 @@ export class GameplayPlayerSchema extends Schema implements GameplayPlayer {
     @type('number')
     damagePrevention: number;
 
+    @type({ map: 'number' })
+    ultimateFocus: { value: number; limitRounds: number };
+
+    @type(Poison)
+    poison: Poison;
+
     constructor(address: string, farm: string, duck: GameplayPlayerDuck) {
         super();
         this.id = address;
@@ -161,6 +185,8 @@ export class GameplayPlayerSchema extends Schema implements GameplayPlayer {
         this.hp += calculateBonusHp(duck);
         this.max_hp = this.hp;
         this.bonusHeal = 0;
+        this.ultimateFocus = { value: 0, limitRounds: 0 };
+        this.poison = new Poison();
 
         const pontuationFunctions = {
             PLR_BEAR: () => {
@@ -214,7 +240,7 @@ export class GameplayMoveSchema extends Schema implements GameplayMove {
             this.actions.set(key, new GameplayActionSchema(action));
         });
 
-        this.isFrozen = move.isFrozen;
+        this.isFrozen = move.isFrozen || false;
     }
 }
 
@@ -228,9 +254,18 @@ export class GameplayPlayerMoveSchema extends Schema implements GameplayPlayerMo
     @type('number')
     time: number;
 
-    constructor(move: GameplayMove, turnState: GameplayTurnState) {
+    constructor(
+        move: GameplayMove,
+        turnState: GameplayTurnState = {
+            selectedMove: null,
+            targets: {
+                [GameplayActionType.Attack]: [],
+                [GameplayActionType.Defense]: [],
+            },
+        },
+    ) {
         super();
-        this.moveKey = turnState.selectedMove.key;
+        this.moveKey = turnState && turnState.selectedMove ? turnState.selectedMove.key : '';
         this.time = Date.now();
         this.actions = new ArraySchema<GameplayPlayerActionSchema>() as any;
 
@@ -249,28 +284,35 @@ export class AvailableMovesSchema extends Schema {
         playerId: string,
         cardTurnsFrozen: number,
         prevRound: GameplayRoundSchema,
+        performCrazinessResult: boolean,
     ) {
         super();
         this.moves = new ArraySchema<GameplayMoveSchema>();
-        if (prevRound) {
+        if (prevRound || performCrazinessResult) {
             const moveKey = prevRound.playersMoves.get(playerId)?.moveKey;
-            if (moveKey && moveKey !== 'dummy') {
-                const prevRoundAvailableMoves = prevRound.availableMoves.get(playerId).moves;
-                const lastMoveIdx = prevRoundAvailableMoves.findIndex(({ key }) => key === moveKey);
+            if ((moveKey && moveKey !== 'dummy') || performCrazinessResult) {
+                const prevRoundAvailableMoves = prevRound?.availableMoves.get(playerId)?.moves;
+                const lastMoveIdx = prevRoundAvailableMoves?.findIndex(({ key }) => key === moveKey);
 
-                prevRoundAvailableMoves.forEach((move, idx) => {
-                    if (idx !== lastMoveIdx) {
-                        this.moves.push(new GameplayMoveSchema(move));
-                    }
-                });
+                if (!performCrazinessResult) {
+                    prevRoundAvailableMoves?.forEach((move, idx) => {
+                        if (idx !== lastMoveIdx) {
+                            this.moves.push(new GameplayMoveSchema(move));
+                        }
+                    });
+                }
 
-                deck.next(1).forEach((move) => {
+                const valueCards = performCrazinessResult ? 3 : 1;
+                deck.next(valueCards).forEach((move) => {
                     this.moves.push(new GameplayMoveSchema(move));
                 });
             } else {
-                prevRound.availableMoves.get(playerId).moves.forEach((move) => {
-                    this.moves.push(new GameplayMoveSchema(move));
-                });
+                const moves = prevRound?.availableMoves.get(playerId)?.moves;
+                if (moves) {
+                    moves.forEach((move) => {
+                        this.moves.push(new GameplayMoveSchema(move));
+                    });
+                }
             }
         } else {
             deck.next(CARDS_PER_ROUND).forEach((move) => {
@@ -312,6 +354,14 @@ export class GameplayRoundResultSchema extends Schema implements GameplayRoundRe
 
     @type('string')
     HealEnemy: string;
+
+    constructor() {
+        super();
+        this.Attack = '';
+        this.Defense = '';
+        this.Heal = '';
+        this.HealEnemy = '';
+    }
 }
 
 export class GameplayRoundSchema extends Schema implements GameplayRound {
@@ -332,15 +382,16 @@ export class GameplayRoundSchema extends Schema implements GameplayRound {
 
     @type({ map: GameplayRoundResultSchema })
     results: Map<string, GameplayRoundResult> = new MapSchema<GameplayRoundResult>();
+
+    constructor() {
+        super();
+        this.finishedAt = null;
+        this.startedAt = null;
+        this.finishIn = 0;
+    }
 }
 
 export default class FightGameplaySchema extends Schema implements Gameplay {
-    constructor(matchId: string) {
-        super();
-        this.id = matchId;
-        this.createdAt = Date.now();
-    }
-
     @type('string')
     id: string;
 
@@ -348,7 +399,7 @@ export default class FightGameplaySchema extends Schema implements Gameplay {
     currentRound: number;
 
     @type('number')
-    finishedAt: number | null;
+    finishedAt: number | null = null;
 
     @type({ map: GameplayPlayerSchema })
     players: Map<string, GameplayPlayer> = new MapSchema<GameplayPlayerSchema>();
@@ -357,11 +408,18 @@ export default class FightGameplaySchema extends Schema implements Gameplay {
     rounds = new ArraySchema<GameplayRoundSchema>() as any as GameplayRoundSchema[];
 
     @type('number')
-    startedAt: number | null;
+    startedAt: number | null = null;
 
     @type('number')
     createdAt: number | null;
 
     @type('string')
-    winner: string | null;
+    winner: string | null = null;
+
+    constructor(matchId: string) {
+        super();
+        this.id = matchId;
+        this.createdAt = Date.now();
+        this.currentRound = 0;
+    }
 }

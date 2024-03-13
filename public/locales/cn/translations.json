@@ -47,7 +47,7 @@
         "invest": "Invest",
         "buy_with_crypto": "Buy with crypto",
         "buy_with_card": "Buy with bank card"
-    },  
+    },
     "metaverse": {
         "cards": {
             "wars": {
@@ -507,6 +507,7 @@
         "genotype1": "初级配对",
         "generation1": "代际开拓者",
         "xmasrage": "Born on X-mas",
+        "halloween": "Born on Halloween",
         "grownup": "Raised from duckling",
         "pioneer_description": "前50只创创世鸭之一",
         "lasttrain_description": "最后10只创世鸭之一",
@@ -521,6 +522,7 @@
         "genotype1_description": "具有该基因型的第一只鸭子",
         "generation1_description": "具有同一代际的第一只鸭子",
         "xmasrage_description": "Born between 24/12 12:00 and 25/12 23:59",
+        "halloween_description": "Born between 31/10 12:00 and 01/11 23:59",
         "grownup_description": "Duck raised from duckling"
     },
     "guide": {
@@ -694,6 +696,7 @@
         "move_The_first_duck_ever": "The first duck",
         "move_The_first_duck_its_genotype": "First type",
         "move_The_first_duck_its_generation": "First Gen",
+        "move_Halloween_Elixir": "Halloween Elixir",
         "move_Ultimate": "Ultimate",
         "move_Grown_up": "Grown up",
         "move_Xmas_rage": "Xmas rage",
@@ -705,6 +708,11 @@
         "move_frozen": "❄️ This card is frozen by the snowman ❄️",
         "move_Reflector": "Reflector",
         "move_Lady_Power": "Lady Move",
+        "move_Zen_Wisdom": "Zen Wisdom",
+        "move_Craziness": "Craziness",
+        "move_Noise_Cancellation": "Noise Cancellation",
+        "move_Black_Hole": "Black Hole",
+        "move_Nerd_Attack": "Nerd Attack",
         "promo_fight_title": "Alpha test",
         "promo_fight_text": "<p>Welcome to the Duck Wars alpha test. Get familiar with the game, try to climb to the top of the leaderboard.</p>\n\n<p>Soon, we will announce Clash of Farms contest with the prizes. Follow our twitter to not miss exact time of start: <a href=\"https://twitter.com/wavesducks\">@wavesducks</a></p>\n\n<p>Join our Discord to report feedback: <a href=\"https://discord.gg/QuEkYhbWKx\">https://discord.gg/QuEkYhbWKx</a></p>",
         "promo_fight_caption": "Every win gives 1 point",

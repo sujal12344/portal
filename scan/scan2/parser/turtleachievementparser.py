@@ -12,6 +12,7 @@ class TurtleAchievementParser(AchievementParser):
 			{'name': 'HWEEN', 'start': 1698706801000, 'end': 1698879599000, 'code': "hween23"},
 			{'name': 'XMAS' , 'start': 1703419200000, 'end': 1703592000000, 'code': "xmas23"}, #DEC 23
 			{'name': 'XMAS' , 'start': 1704542400000, 'end': 1704715200000, 'code': "xmas23"}, #JAN 24
+			{'name': 'HWEEN', 'start': 1730329201000, 'end': 1730501999000, 'code': "hween24"}, #OCT 24
 			{'name': 'EASTER' , 'start': 1711638000000, 'end': 1712242800000, 'code': "easter24"},
 		]
 

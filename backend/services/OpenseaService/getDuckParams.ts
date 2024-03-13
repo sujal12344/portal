@@ -105,6 +105,7 @@ const ACHIEVEMENT_NAME = {
     'xmasrage': 'Born on X-mas',
     'grownup': 'Raised from duckling',
     'valentine': 'Born on Valentine 2022',
+    'halloween': 'Born on Halloween 2024',
 };
 
 const getDuckParams = async (duckId: string): Promise<OpenseaNftParams> => {

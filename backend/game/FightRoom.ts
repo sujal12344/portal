@@ -22,6 +22,7 @@ import FightGameplaySchema, {
     GameplayPlayerSchema,
     GameplayRoundResultSchema,
     GameplayRoundSchema,
+    Poison,
 } from './FightGameplaySchema';
 import { CycledCollection } from './CycledCollection';
 import PlayerModel, { IPlayerDocument } from './models/player';
@@ -63,6 +64,8 @@ export default class FightRoom extends Room<FightGameplaySchema> {
     winnerEarned = 0;
 
     isMatchingProcessStarted = false;
+
+    MAX_ROUND_POISON = 6;
 
     async onCreate(options: any): Promise<void> {
         // basicLog('ON CREATE START');
@@ -310,7 +313,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         this.isSignStage = false;
         this.playersMovesDecks = this.initPlayerMovesDeck();
         this.state.startedAt = Date.now();
-        this.nextRound();
+        this.nextRound(null);
 
         if (!this.isTestRoom) {
             this.onMessage(GameplayEvents.MAKE_TURN, (client: Client, turnState: GameplayTurnState) =>
@@ -321,10 +324,14 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         }
     }
 
-    nextRound(): void {
+    nextRound(players?: { player1: Player; player2: Player; round: GameplayRoundSchema }): void {
         this.state.currentRound = this.state.rounds?.length || 0;
         const round = new GameplayRoundSchema();
         const prevRound = this.state.currentRound > 0 ? this.state.rounds[this.state.currentRound - 1] : null;
+        const performCrazinessResponse = players
+            ? this.performCraziness(players.player1, players.round) ||
+              this.performCraziness(players.player2, players.round)
+            : false;
         this.playersMovesDecks.forEach((deck, playerId) => {
             const player = this.state.players.get(playerId);
             round.availableMoves.set(
@@ -334,10 +341,12 @@ export default class FightRoom extends Room<FightGameplaySchema> {
                     playerId,
                     player.cardTurnsFrozen,
                     prevRound,
+                    performCrazinessResponse,
                 ) as unknown as GameplayAvailableMoves,
             );
             round.results.set(playerId, new GameplayRoundResultSchema());
         });
+
         const roundDuration = this.state.currentRound === 0 ? ROUND_DURATION + 10e3 : ROUND_DURATION;
         round.finishIn = Date.now() + roundDuration;
         this.finishRoundTimeout = this.clock.setTimeout(() => {
@@ -362,21 +371,20 @@ export default class FightRoom extends Room<FightGameplaySchema> {
             const selectedMove =
                 availableMoves.find(({ key }) => key === turnState.selectedMove.key) ||
                 new GameplayMoveSchema(MOVE_DUMMY);
-
             if (round.playersMoves.has(client.sessionId)) {
                 throw new Error('Turn already made');
             }
             const player = this.state.players.get(client.sessionId);
-            const isValid = Array.from(selectedMove.actions.entries()).every(([actionType, actionData]) =>
+            const isValid = Array.from(selectedMove?.actions.entries()).every(([actionType, actionData]) =>
                 actionType === GameplayActionType.Defense
-                    ? turnState.targets[actionType]?.length ===
+                    ? turnState?.targets[actionType]?.length ===
                       calculateDefencePointsCount(
                           actionData.count || 0,
                           player.duck.rarity,
                           player.duck.achievements.a.length,
                           player.bonusShield,
                       )
-                    : actionData.count === turnState.targets[actionType]?.length,
+                    : actionData.count === turnState?.targets[actionType]?.length,
             );
 
             return isValid ? selectedMove : void 0;
@@ -417,9 +425,22 @@ export default class FightRoom extends Room<FightGameplaySchema> {
     }
 
     selectMoveByKey(player: Player, round: GameplayRoundSchema): GameplayMove {
-        const availableMoves = round.availableMoves.get(player.sessionId).moves;
-        const selectedMove =
-            availableMoves.find(({ key }) => key === player.move.moveKey) || new GameplayMoveSchema(MOVE_DUMMY);
+        if (!player || !player.move) {
+            return new GameplayMoveSchema(MOVE_DUMMY);
+        }
+
+        const availableMoves = round.availableMoves.get(player.sessionId)?.moves;
+
+        if (!availableMoves) {
+            return new GameplayMoveSchema(MOVE_DUMMY);
+        }
+
+        const selectedMove = availableMoves.find(({ key }) => key === player.move?.moveKey);
+
+        if (!selectedMove) {
+            return new GameplayMoveSchema(MOVE_DUMMY);
+        }
+
         return selectedMove;
     }
 
@@ -427,7 +448,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         let canDeflect = false;
         if (this.canPlayerMove(defender)) {
             const selectedMove = this.selectMoveByKey(defender, round);
-            canDeflect = selectedMove.actions.get(GameplayActionType.Deflect) && !this.isPlayerJackpotDuck(attacker);
+            canDeflect = selectedMove?.actions.get(GameplayActionType.Deflect) && !this.isPlayerJackpotDuck(attacker);
         }
         return canDeflect;
     }
@@ -435,7 +456,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
     performBonusShields(player: Player, round: GameplayRoundSchema): Player {
         const copyPlayer = player;
         const selectedMove = this.selectMoveByKey(player, round);
-        const bonusShieldAction = selectedMove.actions.get(GameplayActionType.Bonus_Shield);
+        const bonusShieldAction = selectedMove?.actions.get(GameplayActionType.Bonus_Shield);
         if (bonusShieldAction) {
             const factor = bonusShieldAction?.factor || 0;
             copyPlayer.model.bonusShield += factor;
@@ -459,7 +480,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
     performFreeze(attacker: Player, defender: Player, round: GameplayRoundSchema): Player {
         const copyDefender = defender;
         const selectedMove = this.selectMoveByKey(attacker, round);
-        const freezeAction = selectedMove.actions.get(GameplayActionType.Freeze);
+        const freezeAction = selectedMove?.actions.get(GameplayActionType.Freeze);
         copyDefender.model.turnsFrozen +=
             this.perfomReduceEffect(freezeAction?.factor, copyDefender.model.reduceEffect) || 0;
         return copyDefender;
@@ -468,11 +489,10 @@ export default class FightRoom extends Room<FightGameplaySchema> {
     performFreezeCard(attacker: Player, defender: Player, round: GameplayRoundSchema): Player {
         const copyDefender = defender;
         const selectedMove = this.selectMoveByKey(attacker, round);
-        const freezeAction = selectedMove.actions.get(GameplayActionType.Freeze_Card);
+        const freezeAction = selectedMove?.actions.get(GameplayActionType.Freeze_Card);
         if (freezeAction) {
             copyDefender.model.cardTurnsFrozen += freezeAction?.factor || 0;
         }
-
         return copyDefender;
     }
 
@@ -481,8 +501,8 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         const copyDefender = defender;
         const copyRound = round;
         const selectedMove = this.selectMoveByKey(attacker, round);
-        const healAction = selectedMove.actions.get(GameplayActionType.Heal);
-        const healEnemyAction = selectedMove.actions.get(GameplayActionType.HealEnemy);
+        const healAction = selectedMove?.actions.get(GameplayActionType.Heal);
+        const healEnemyAction = selectedMove?.actions.get(GameplayActionType.HealEnemy);
 
         if (healAction) {
             const heal = calculateHeal(healAction.factor, attacker.model.bonusHeal);
@@ -514,13 +534,17 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         attacker: Player,
         attackAction: GameplayAction,
         reflectOpponentAction: GameplayAction,
+        overHealAction: GameplayAction,
+        healPercentageAction: GameplayAction,
         notBlockedAttacks: number,
+        ultimateFocusValue: number,
         damagePrevention: number,
     ): number[] {
         let factor = 0;
         let damage = 0;
         let reflectDamage = 0;
-
+        let overHeal = 0;
+        let healPercentage = 0;
         if (reflectOpponentAction) {
             if (reflectOpponentAction.factor) {
                 factor = reflectOpponentAction.factor;
@@ -529,23 +553,39 @@ export default class FightRoom extends Room<FightGameplaySchema> {
                 (calculateDamage(
                     attackAction.factor,
                     attacker.model.duck.rarity,
+                    ultimateFocusValue,
                     attacker.model.bonusDamage,
                     damagePrevention,
                 ) *
                     notBlockedAttacks) /
                 (10 / factor);
         }
-
         damage =
             (calculateDamage(
                 attackAction.factor,
                 attacker.model.duck.rarity,
                 attacker.model.bonusDamage,
+                ultimateFocusValue,
                 damagePrevention,
             ) *
                 notBlockedAttacks) /
             (10 / (10 - factor));
-        return [damage, reflectDamage];
+
+        if (overHealAction) {
+            if (overHealAction.factor) {
+                factor = overHealAction.factor;
+            }
+            const valueOverHeal = factor * 10;
+            const calculateOverheal = damage - valueOverHeal;
+            damage = Math.max(calculateOverheal, 0);
+            overHeal = damage > 0 ? 0 : Math.abs(calculateOverheal);
+        }
+
+        if (healPercentageAction) {
+            const valueHeal = (healPercentageAction.factor * 7) / 100;
+            healPercentage = damage * valueHeal;
+        }
+        return [damage, reflectDamage, overHeal, healPercentage];
     }
 
     performRoundingHealth(attacker: Player): any {
@@ -554,23 +594,167 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         return copyAttacker;
     }
 
-    performAttacks(attacker: Player, defender: Player, round: GameplayRoundSchema): any[] {
+    removeUltimateFocus(attacker: Player): Player {
+        console.log('removeUltimateFocus', attacker.model.ultimateFocus, attacker.model.id);
         const copyAttacker = attacker;
+        if (copyAttacker.model.ultimateFocus.limitRounds > 0) copyAttacker.model.ultimateFocus.limitRounds -= 1;
+        if (copyAttacker.model.ultimateFocus.limitRounds === 0) {
+            copyAttacker.model.ultimateFocus.value = 0;
+        }
+        return copyAttacker;
+    }
+    performUltimateFocus(attacker: Player, round: GameplayRoundSchema): Player {
+        console.log('performUltimateFocus', attacker.model.ultimateFocus, attacker.model.id);
+        const copyAttacker = attacker;
+        const selectedMove = this.selectMoveByKey(attacker, round);
+        const ultimateFocusAction = selectedMove?.actions.get(GameplayActionType.Ultimate_Focus);
+        if (ultimateFocusAction) {
+            const factor = Number(ultimateFocusAction.factor) * 10 || 0;
+            copyAttacker.model.ultimateFocus.limitRounds += 2;
+            copyAttacker.model.ultimateFocus.value += factor;
+        }
+        return copyAttacker;
+    }
+
+    valuePoison(quantiy: number[]): number {
+        if (!quantiy?.length) return 4;
+        if (quantiy?.length === 1) return 8;
+        return 10;
+    }
+
+    performPoison(attacker: Player, round: GameplayRoundSchema): Player {
+        const copyAttacker = attacker;
+        const selectedMove = this.selectMoveByKey(attacker, round);
+        const poisonAction = selectedMove?.actions.get(GameplayActionType.Poison);
+        if (poisonAction && copyAttacker?.model) {
+            const poison = copyAttacker.model.poison;
+            const quantity = poison.rounds;
+            const damage = this.valuePoison(poison.quantity);
+
+            const newPoison = new Poison();
+            newPoison.damage = damage;
+            newPoison.rounds = this.MAX_ROUND_POISON;
+            newPoison.quantity = [...poison.quantity, quantity];
+
+            copyAttacker.model.poison = newPoison;
+        }
+
+        return copyAttacker;
+    }
+
+    performCraziness(player: Player, round: GameplayRoundSchema): boolean {
+        if (!player || !round) {
+            return false;
+        }
+
+        const selectedMovePlayer = this.selectMoveByKey(player, round);
+
+        const crazinessActionPlayer = selectedMovePlayer?.actions.get(GameplayActionType.Craziness);
+
+        if (crazinessActionPlayer) {
+            return true;
+        }
+        return false;
+    }
+
+    reverseActions(target: string): string {
+        if (target === 'Mid') return 'Down';
+        if (target === 'Up') return 'Mid';
+        return 'Up';
+    }
+
+    performReverseEnemyActions(player: Player): Player {
+        const copyPlayer = player;
+        const movesAttack = [];
+        const movesDefense = [];
+        player.move?.actions.forEach((action) => {
+            if (action.type === 'Attack') {
+                action?.targets.forEach((target) => movesAttack.push(this.reverseActions(target)));
+            } else {
+                action?.targets.forEach((target) => movesDefense.push(this.reverseActions(target)));
+            }
+        });
+
+        copyPlayer.move.actions.find(({ type }) => type === 'Attack').targets = movesAttack;
+        copyPlayer.move.actions.find(({ type }) => type === 'Defense').targets = movesDefense;
+        return copyPlayer;
+    }
+
+    calculateDamagePoison(attacker: Player, defender: Player, round: GameplayRoundSchema): Player {
+        const copyDefender = defender;
+        const copyAttacker = attacker;
+        const poison = copyAttacker?.model?.poison;
+        const defenderPoison = copyDefender?.move?.actions.find(({ type }) => type === 'Defense')?.targets?.length >= 3;
+
+        const selectedMove = this.selectMoveByKey(defender, round);
+        const reduceEffectAction = selectedMove?.actions.get(GameplayActionType.Reduce_Effect);
+        const healDefender = selectedMove?.actions.get(GameplayActionType.Heal);
+        const loveDefender = selectedMove?.actions.get(GameplayActionType.Love);
+
+        if (reduceEffectAction && poison.rounds > 0) {
+            const calculateEffect = Math.floor(poison.rounds / 2);
+            const calculateDamage = poison.damage / 2;
+            poison.damage = calculateEffect < 1 ? 1 : calculateDamage;
+            poison.rounds = calculateEffect < 1 ? 1 : calculateEffect;
+        }
+
+        if (healDefender) {
+            const damage = poison.damage;
+            poison.damage = damage > 1 ? damage - 1 : damage;
+        }
+
+        if (poison.rounds > 0 && !defenderPoison && !this.isPlayerJackpotDuck(defender) && !loveDefender) {
+            const reduceEffect = copyDefender.model.reduceEffect.limitRounds > 0 ? 2 : 1;
+            const damage = poison.damage / reduceEffect;
+            copyDefender.model.hp -= damage;
+        }
+        if (poison?.rounds > 0) {
+            const lastValue = poison.quantity[poison.quantity.length - 1];
+            if (lastValue && (lastValue === poison.rounds || lastValue < poison.rounds)) {
+                const reduceDamage = poison.damage === 10 ? 8 : 4;
+                poison.quantity.pop();
+                const newPoison = new Poison();
+                newPoison.damage = poison.damage === 4 ? 4 : reduceDamage;
+                newPoison.rounds = poison.rounds;
+                newPoison.quantity = poison.quantity;
+
+                copyAttacker.model.poison = newPoison;
+            }
+        }
+        if (copyDefender.model.poison.rounds) {
+            copyDefender.model.poison.rounds -= 1;
+        }
+
+        return copyDefender;
+    }
+
+    performAttacks(attacker: Player, defender: Player, round: GameplayRoundSchema): any[] {
+        let copyAttacker = attacker;
         const copyDefender = defender;
         const copyRound = round;
         const selectedMoveAttacker = this.selectMoveByKey(attacker, round);
-        const attackAction = selectedMoveAttacker.actions.get(GameplayActionType.Attack);
-        const pierceAction = selectedMoveAttacker.actions.get(GameplayActionType.Piercing_Attack);
+        const attackAction = selectedMoveAttacker?.actions.get(GameplayActionType.Attack);
+        const pierceAction = selectedMoveAttacker?.actions.get(GameplayActionType.Piercing_Attack);
+        const reverseEnemyActions = selectedMoveAttacker?.actions.get(GameplayActionType.Reverse_Enemy_Actions);
         let reflectOpponentAction: GameplayAction;
+        let overHealAction: GameplayAction;
+        let healPercentageAction: GameplayAction;
+
         if (defender.move) {
             const selectedMoveDefender = this.selectMoveByKey(defender, round);
-            reflectOpponentAction = selectedMoveDefender.actions.get(GameplayActionType.Reflect);
+            reflectOpponentAction = selectedMoveDefender?.actions.get(GameplayActionType.Reflect);
+            overHealAction = selectedMoveDefender?.actions.get(GameplayActionType.Over_Heal);
+        }
+
+        if (attacker.move) {
+            const selectedMoveAttacker = this.selectMoveByKey(attacker, round);
+            healPercentageAction = selectedMoveAttacker?.actions.get(GameplayActionType.Heal_Percentage);
         }
 
         if (attackAction) {
-            const attackPlayerAction = attacker.move.actions.find(({ type }) => type === GameplayActionType.Attack);
+            const attackPlayerAction = attacker.move?.actions.find(({ type }) => type === GameplayActionType.Attack);
             const defenseOpponentAction =
-                defender.move && defender.move.actions.find(({ type }) => type === GameplayActionType.Defense);
+                defender.move && defender.move?.actions.find(({ type }) => type === GameplayActionType.Defense);
             const playerAttackTargets = attackPlayerAction?.targets || [];
             const opponentDefenseTargets = defenseOpponentAction?.targets || [];
             const notBlockedAttacks = pierceAction
@@ -578,14 +762,24 @@ export default class FightRoom extends Room<FightGameplaySchema> {
                 : playerAttackTargets.filter((target) => opponentDefenseTargets.indexOf(target) === -1).length;
 
             if (notBlockedAttacks) {
-                const [damage, reflectDamage] = this.calculateWeightedDamage(
+                const ultimateFocusValue =
+                    attacker.model.ultimateFocus.limitRounds > 0 ? attacker.model.ultimateFocus.value : 0;
+                const [damage, reflectDamage, overHeal, healPercentage] = this.calculateWeightedDamage(
                     attacker,
                     attackAction,
                     reflectOpponentAction,
+                    overHealAction,
+                    healPercentageAction,
                     notBlockedAttacks,
+                    ultimateFocusValue,
                     defender.model.damagePrevention,
                 );
                 copyDefender.model.hp = defender.model.hp - damage;
+                const maxHpDefender = copyDefender.model.max_hp;
+                const maxHpAttacker = copyAttacker.model.max_hp;
+                copyDefender.model.hp += copyDefender.model.hp + overHeal < maxHpDefender ? overHeal : 0;
+
+                copyAttacker.model.hp += copyAttacker.model.hp + healPercentage < maxHpAttacker ? healPercentage : 0;
                 copyRound.results.get(attacker.sessionId).Attack = `${damage}`;
 
                 copyAttacker.model.hp = attacker.model.hp - reflectDamage;
@@ -593,6 +787,11 @@ export default class FightRoom extends Room<FightGameplaySchema> {
             } else {
                 copyRound.results.get(attacker.sessionId).Attack = 'NULL';
             }
+        }
+
+        this.performPoison(attacker, round);
+        if (reverseEnemyActions) {
+            copyAttacker = this.performReverseEnemyActions(defender);
         }
 
         return [copyAttacker, copyDefender, copyRound];
@@ -687,11 +886,16 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         });
     }
 
-    startNextRound(player1: Player, player2: Player): void {
+    startNextRound(player1: Player, player2: Player, round: GameplayRoundSchema): void {
+        let copyPlayer1 = player1;
+        let copyPlayer2 = player2;
+        copyPlayer2 = this.calculateDamagePoison(player1, player2, round);
+        copyPlayer1 = this.calculateDamagePoison(player2, player1, round);
         if (!this.isTestRoom) {
             this.broadcastPatch();
         }
-        this.nextRound();
+        this.nextRound({ player1: copyPlayer1, player2: copyPlayer2, round });
+
         if (!this.isTestRoom) {
             this.broadcastPatch();
             this.broadcast(GameplayEvents.NEXT_ROUND, this.state.currentRound);
@@ -709,10 +913,16 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         let [player1, player2] = this.getPlayersFromState(round);
         [player1, player2] = this.subtractRoundEffects(player1, player2);
 
+        player1 = this.removeUltimateFocus(player1);
+        player2 = this.removeUltimateFocus(player2);
+
         const canPlayer1Deflect = this.canPlayerDeflect(player2, player1, round);
         const canPlayer2Deflect = this.canPlayerDeflect(player1, player2, round);
         const canPlayer1Move = this.canPlayerMove(player1);
         const canPlayer2Move = this.canPlayerMove(player2);
+
+        player1 = this.performUltimateFocus(player1, round);
+        player2 = this.performUltimateFocus(player2, round);
 
         if (canPlayer1Move && !canPlayer2Deflect) {
             [player1, player2, round] = this.performHeals(player1, player2, round);
@@ -740,6 +950,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
 
         player1 = this.performBonusHeal(player1);
         player2 = this.performBonusHeal(player2);
+
         player1 = this.performRoundingHealth(player1);
         player2 = this.performRoundingHealth(player2);
 
@@ -748,7 +959,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         if (this.isGameOver()) {
             this.endGame(player1, player2);
         } else {
-            this.startNextRound(player1, player2);
+            this.startNextRound(player1, player2, round);
         }
     }
 

@@ -1,5 +1,6 @@
 import type { GameplayActionTarget, GameplayActionType } from '../enums';
 import type { DuckAchievements } from './scan';
+import { Poison } from '../../backend/game/FightGameplaySchema';
 
 export interface GameplayAction {
     count?: number;
@@ -15,6 +16,7 @@ export interface GameplayMove {
 export interface GameplayPlayerAction {
     type: GameplayActionType;
     targets?: GameplayActionTarget[];
+    focus?: number;
 }
 
 export interface GameplayPlayerMove {
@@ -64,6 +66,8 @@ export interface GameplayPlayer {
     bonusDamage: number;
     bonusHeal: number;
     damagePrevention: number;
+    ultimateFocus: { value: number; limitRounds: number };
+    poison: Poison;
 }
 
 export interface Gameplay {

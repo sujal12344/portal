@@ -913,17 +913,16 @@
         },
         "vegg_farming_tab": {
             "title": "Enviar a farming $VEGG",
-            "important":"El duck quedará encerrado para siempre en el contrato inteligente. ¡No será posible sacarlo del stake!",
+            "important": "El duck quedará encerrado para siempre en el contrato inteligente. ¡No será posible sacarlo del stake!",
             "automatically_purchase": "vPerch se comprará automáticamente.",
             "rules": {
                 "title": "Reglas",
-                "guide_link":"https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs/how-to-produce-veggs",
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs/how-to-produce-veggs",
                 "text_1": "Para generar recompensas, <span>necesitas una vPerch del mismo color que el fondo del duck que cuesta 2 EGGs</span>. La vPerch no se puede vender.",
                 "text_2": "<span>La rareza de los ducks puede disminuir</span>, debido a la aparición de un duck con los mismos genes, su poder de farming también disminuirá.",
                 "text_3": "El $VEGG proviene del $VEGG gastado en el ecosistema, que se comparte entre todos los ducks involucrados en la cría.",
                 "text_4": "La <span>parte del duck</span> depende de su rareza y del número total de ducks en granja.",
                 "text_5": "La capacidad de farming de ducks se deprecia aproximadamente <span>1.1% por día</span>."
-
             }
         },
         "metarace_tab": {
@@ -968,7 +967,7 @@
             "ratio": {
                 "title": "Proporción de recompensa",
                 "subtitle": "Elige la proporción de recompensas para ti y para el jugador. El jugador no puede recibir menos del 10% de la recompensa.",
-                "to_me":"Para mi",
+                "to_me": "Para mi",
                 "to_player": "Para el jugador."
             },
             "lock_time": {
@@ -1015,7 +1014,7 @@
                 "art_gngr_bread": "Pan de jengibre",
                 "art_snowball": "Bola de nieve",
                 "art_xmas_stble": "NAVIDAD Estable",
-                "xmas_duck_23":"Duck NAVIDAD 2023"
+                "xmas_duck_23": "Duck NAVIDAD 2023"
             }
         },
         "trade_tab": {
@@ -1069,14 +1068,14 @@
             "transaction_fee": "Tarifa de transacción {{value}} EGG.",
             "beach": {
                 "with_beach_title": "Tienes una playa disponible.",
-                "with_perch_select":"Seleccione color de playa: ",
+                "with_perch_select": "Seleccione color de playa: ",
                 " without_beach_title": "No tienes playa.",
                 " without_beach_text": "El costo de la playa es 2 EGG. La playa no se puede vender, pero se puede usar con otra tortuga."
             },
             "rules": {
                 "title": "Reglas",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "Para generar recompensas, <span>necesitas una playa del mismo color que el fondo de la tortuga que cuesta 2 eggs </span>. La playa no se puede vender, pero se puede usar con otra tortuga." ,
+                "text_1": "Para generar recompensas, <span>necesitas una playa del mismo color que el fondo de la tortuga que cuesta 2 eggs </span>. La playa no se puede vender, pero se puede usar con otra tortuga.",
                 "text_2": "<span>El poder de la granja de tortugas es fijo</span>, dependiendo de la cantidad de genes únicos.",
                 "text_3": "<span>50%</span> de todo el <span>SPICE</span> gastado se utiliza como recompensa para las tortugas.",
                 "text_4": "La <span>parte de la tortuga</span> depende de su poder de farming.",
@@ -1140,13 +1139,13 @@
             "link": "Volver a la pestaña principal"
         }
     },
-    "shakeIt":{
+    "shakeIt": {
         "progress": "Agitado en progreso",
         "globe": "Globo de nieve",
         "started": "Agitado ya comenzó",
         "finished": "Agitado terminado",
-        "claim_btn_text":"Reclamar",
-        "claim_the_result":"¡Haz clic en el botón de abajo para ver el resultado del agitado!"
+        "claim_btn_text": "Reclamar",
+        "claim_the_result": "¡Haz clic en el botón de abajo para ver el resultado del agitado!"
     },
     "rebirth": {
         "progress": "Renacimiento en progreso",
@@ -1757,15 +1756,16 @@
         "move_Perfect_Balance": "Equilibrio perfecto",
         "move_Fortress": "Fortaleza",
         "move_Love": "Amor",
-        "move_Mega_Heal": "Mega curación",
-        "move_Sharp_Wall": "Muro Nítido",
-        "move_Pioneer": "Pioneer",
-        "move_Last_Train": "Último Tren",
-        "move_Billionaire_Boys_Club": "Club de chicos multimillonarios",
-        "move_Anniversary_Duck": "Duck de aniversario",
-        "move_Colored_Anniversary": "Aniversario coloreado",
-        "move_High_five": "¡Choca esos cinco!",
-        "move_Rarity_Destroyer": "Destructor de rarezas",
+        "move_Mega_Heal": "Mega cura",
+        "move_Sharp_Wall": "Pared afilada",
+        "move_Pioneer": "Pionero",
+        "move_Last_Train": "Último tren",
+        "move_Billionaire_Boys_Club": "Club de los chicos millonarios",
+        "move_Anniversary_Duck": "Pato aniversario",
+        "move_Halloween_Elixir": "Elixir de Halloween",
+        "move_Colored_Anniversary": "Aniversario color",
+        "move_High_five": "Choca esos 5!",
+        "move_Rarity_Destroyer": "Destructor de rareza",
         "move_One_Step_From_Jackpot": "A un paso del Jackpot",
         "move_DNA_Guard": "Guardia de ADN",
         "move_The_first_duck_ever": "El primer duck",
@@ -1782,10 +1782,15 @@
         "move_frozen": "❄️ Esta tarjeta está congelada por el muñeco de nieve ❄️",
         "move_Reflector": "Reflector",
         "move_Lady_Power": "Lady Move",
-        "promo_fight_title": "Prueba alfa",
+        "move_Zen_Wisdom": "Zen Wisdom",
+        "move_Craziness": "Craziness",
+        "move_Noise_Cancellation": "Noise Cancellation",
+        "move_Black_Hole": "Black Hole",
+        "move_Nerd_Attack": "Nerd Attack",
+        "promo_fight_title": "Test alfa",
         "promo_fight_text": "<p>Bienvenido a la prueba alfa de Duck Wars. Familiarízate con el juego, intenta subir a la cima de la clasificación.</p>\n\n<p>Pronto anunciaremos Clash of Concurso de granjas con los premios. Sigue nuestro twitter para no perderte la hora exacta de inicio: <a href=\"https://twitter.com/wavesducks\">@wavesducks</a></p>\n\n< p>Únase a nuestro Discord para informar comentarios: <a href=\"https://discord.gg/QuEkYhbWKx\">https://discord.gg/QuEkYhbWKx</a></p>",
-        "promo_fight_caption": "Cada victoria otorga 1 punto",
-        "you": "tú",
+        "promo_fight_caption": "Cada victoria cuenta 1 punto",
+        "you": "Ustedes",
         "matchmaking_not_available_title": "El juego está en pausa",
         "matchmaking_not_available_text": "El juego no estará disponible durante unos minutos",
         "wait_for_opponent_sign": "Esperar la señal del oponente",

@@ -937,17 +937,16 @@
         },
         "vegg_farming_tab": {
             "title": "Send to farming $VEGG",
-            "important":"The duck is going to be locked forever in the smart contract. It will not be possible to unstake it!",
+            "important": "The duck is going to be locked forever in the smart contract. It will not be possible to unstake it!",
             "automatically_purchase": "vPerch will be purchased automatically.",
             "rules": {
                 "title": "Rules",
-                "guide_link":"https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs/how-to-produce-veggs",
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs/how-to-produce-veggs",
                 "text_1": "To generate rewards, <span>you need a vPerch of the same color as the background of the duck that costs 2 EGG</span>. The vPerch cannot be sold.",
                 "text_2": "<span>Duck rarity may decrease</span>, due to the appearance of a duck with the same genes, and it's farming power will decrease also.",
                 "text_3": "The $VEGG comes from the spent $VEGG in the ecosystem, which is shared among all the ducks involved in farming.",
                 "text_4": "The <span>share of the duck</span> depends on its rarity and on the total number of ducks in farming.",
                 "text_5": "Duck farming power depreciates by approximately <span>1.1% per day</span>."
-
             }
         },
         "metarace_tab": {
@@ -1044,7 +1043,7 @@
                 "art_gngr_bread": "Gingerbread",
                 "art_snowball": "Snowball",
                 "art_xmas_stble": "XMAS Stable",
-                "xmas_duck_23":"XMAS Duck 2023"
+                "xmas_duck_23": "XMAS Duck 2023"
             }
         },
         "trade_tab": {
@@ -1098,7 +1097,7 @@
             "transaction_fee": "Transaction fee {{value}} EGG.",
             "beach": {
                 "with_beach_title": "You have an available beach.",
-                "with_perch_select":"Select beach color: ",
+                "with_perch_select": "Select beach color: ",
                 "without_beach_title": "You have no beach.",
                 "without_beach_text": "Cost of the beach is 2 EGG. The beach cannot be sold, but can be used on another turtle."
             },
@@ -1174,13 +1173,13 @@
             "link": "Back to the main tab"
         }
     },
-    "shakeIt":{
+    "shakeIt": {
         "progress": "Shake it in progress",
-        "globe":"Snow Globe",
-        "started":"Shake it started",
-        "finished":"Shake it finished",
-        "claim_btn_text":"Claim",
-        "claim_the_result":"Click on the button below to see the shake result !!"
+        "globe": "Snow Globe",
+        "started": "Shake it started",
+        "finished": "Shake it finished",
+        "claim_btn_text": "Claim",
+        "claim_the_result": "Click on the button below to see the shake result !!"
     },
     "pete": {
         "stake_nft": "Stake NFT",
@@ -1593,6 +1592,7 @@
         "generation1": "Generation opener",
         "xmasrage": "Born on X-mas",
         "hween23": "Born on Halloween 2023",
+        "hween24": "Born on Halloween 2024",
         "xmas23": "Born on Christmas 2023",
         "grownup": "Raised from duckling",
         "valentine": "Born on Valentine 2022",
@@ -1610,6 +1610,7 @@
         "generation1_description": "The first duck of its whole generation",
         "xmasrage_description": "Born between 24/12 12:00 and 25/12 23:59",
         "hween23_description": "Born between 31/10 00:00 and 01/11 23:59",
+        "hween24_description": "Born between 31/10 00:00 and 01/11 23:59",
         "xmas23_description": "Born between 24/12 12:00 and 26/12 12:00 and born between 06/01 12:00 and 08/01 12:00",
         "grownup_description": "Duck raised from duckling",
         "valentine_description": "Born between 14/02/22 00:01 and 14/02/22 23:59"
@@ -1812,6 +1813,7 @@
         "move_The_first_duck_ever": "The first duck",
         "move_The_first_duck_its_genotype": "First type",
         "move_The_first_duck_its_generation": "First Gen",
+        "move_Halloween_Elixir": "Halloween Elixir",
         "move_Ultimate": "Ultimate",
         "move_Grown_up": "Grown up",
         "move_Xmas_rage": "Xmas rage",
@@ -1823,6 +1825,11 @@
         "move_frozen": "❄️ This card is frozen by the snowman ❄️",
         "move_Reflector": "Reflector",
         "move_Lady_Power": "Lady Move",
+        "move_Zen_Wisdom": "Zen Wisdom",
+        "move_Craziness": "Craziness",
+        "move_Noise_Cancellation": "Noise Cancellation",
+        "move_Black_Hole": "Black Hole",
+        "move_Nerd_Attack": "Nerd Attack",
         "promo_fight_title": "Alpha test",
         "promo_fight_text": "<p>Welcome to the Duck Wars alpha test. Get familiar with the game, try to climb to the top of the leaderboard.</p>\n\n<p>Soon, we will announce Clash of Farms contest with the prizes. Follow our twitter to not miss exact time of start: <a href=\"https://twitter.com/wavesducks\">@wavesducks</a></p>\n\n<p>Join our Discord to report feedback: <a href=\"https://discord.gg/QuEkYhbWKx\">https://discord.gg/QuEkYhbWKx</a></p>",
         "promo_fight_caption": "Every win gives 1 point",
@@ -2170,16 +2177,25 @@
             "art_wassermanvst": { "title": "Wasserman Vest", "description": "" },
             "art_snowman": { "title": "Snowman", "description": "" },
             "art_borzoi": { "title": "Borzoi", "description": "Let me do it for you" },
-            "art_lamb": {"title": "Lamb", "description": ""},
-            "art_bunny": {"title": "Bunny", "description": ""},
-            "art_sledge": { "title": "Sledge", "description": "Increase user catch range during wintertime"},
+            "art_lamb": { "title": "Lamb", "description": "" },
+            "art_bunny": { "title": "Bunny", "description": "" },
+            "art_sledge": { "title": "Sledge", "description": "Increase user catch range during wintertime" },
             "art_cndy_sword": { "title": "Candy Sword", "description": "" },
             "art_snw_glbes": { "title": "Snow Globe", "description": "" },
             "art_pinguin": { "title": "Penguin", "description": "Increases hunt range" },
             "art_plr_bear": { "title": "Polar Bear", "description": "Grant +1.5 Attack in duck wars" },
-            "art_deer":{"title": "Deer", "description": "Grant a +10 health boost in Duck Wars, while effect cards exhibit only half of their usual impact in first 3 rounds."},
-            "art_gngr_bread":{ "title": "Gingerbread", "description": "Attracts your ducks to fly within a 1 km radius around you." },
-            "art_cracker":{ "title": "Nutcracker", "description": "The player his easter eggs will be lots bigger during wintertime." },
+            "art_deer": {
+                "title": "Deer",
+                "description": "Grant a +10 health boost in Duck Wars, while effect cards exhibit only half of their usual impact in first 3 rounds."
+            },
+            "art_gngr_bread": {
+                "title": "Gingerbread",
+                "description": "Attracts your ducks to fly within a 1 km radius around you."
+            },
+            "art_cracker": {
+                "title": "Nutcracker",
+                "description": "The player his easter eggs will be lots bigger during wintertime."
+            },
             "art_jersey_braz": {
                 "title": "Brazil Jersey",
                 "description": "Specially made for World Cup 2022 Brazil Jersey. Gives your duck +20% to speed in Metarace"

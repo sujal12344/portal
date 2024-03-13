@@ -94,6 +94,15 @@ function getMoveDescription(move: GameplayMove, bonus: number): string[] {
             case GameplayActionType.Reflect:
                 texts.push(`Reflect damage for ${10 * (action.factor || 0)} %`);
                 break;
+            case GameplayActionType.Over_Heal:
+                texts.push(`Over Heal for ${10 * (action.factor || 0)}`);
+                break;
+            case GameplayActionType.Craziness:
+                texts.push(`Craziness mixes up both players hands`);
+                break;
+            case GameplayActionType.Ultimate_Focus:
+                texts.push(`Increases damage by ${10 * (action.factor || 0)}% for 2 turn(s)`);
+                break;
             case GameplayActionType.Heal: {
                 const factor = action.factor || 0;
                 if (factor > 0) texts.push(`Heal for ${BASE_POWER * 0.5 * factor} HP`);
@@ -105,6 +114,9 @@ function getMoveDescription(move: GameplayMove, bonus: number): string[] {
                 break;
             case GameplayActionType.Freeze_Card:
                 texts.push(`Freezes a card from your opponent for ${action.factor} turns`);
+                break;
+            case GameplayActionType.Heal_Percentage:
+                texts.push(`Heal for ${action?.factor ? action.factor * 7 : 0}% of your max HP`);
                 break;
         }
     });

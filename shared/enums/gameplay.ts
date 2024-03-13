@@ -11,6 +11,13 @@ export enum GameplayActionType {
     Deflect = 'Deflect',
     Bonus_Shield = 'Bonus_Shield',
     Reduce_Effect = 'Reduce_Effect',
+    Over_Heal = 'Over_Heal',
+    Heal_Percentage = 'Heal_Percentage',
+    Ultimate_Focus = 'Ultimate_Focus',
+    Craziness = 'Craziness',
+    Reverse_Enemy_Actions = 'Reverse_Enemy_Actions',
+    Poison = 'Poison',
+    Love = 'Love',
 }
 
 export enum GameplayActionTarget {
@@ -19,6 +26,11 @@ export enum GameplayActionTarget {
     Down = 'Down',
     Heal = 'Heal',
     HealEnemy = 'HealEnemy',
+    Craziness = 'Craziness',
+    Over_Heal = 'Over_Heal',
+    Heal_Percentage = 'Heal_Percentage',
+    Reverse_Enemy_Actions = 'Reverse_Enemy_Actions',
+    Ultimate_Focus = 'Ultimate_Focus',
 }
 
 export enum GameplayEvents {

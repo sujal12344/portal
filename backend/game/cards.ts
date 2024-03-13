@@ -147,6 +147,7 @@ const MOVES_CARDS: GameplayMove[] = [
             [GameplayActionType.Defense, { count: 2 }],
             [GameplayActionType.Heal, { factor: 1 }],
             [GameplayActionType.HealEnemy, { factor: 1 }],
+            [GameplayActionType.Love, { factor: 1 }],
         ]),
     },
     {
@@ -293,8 +294,9 @@ const MOVES_CARDS: GameplayMove[] = [
     {
         key: 'Quacker_Hat',
         actions: new Map<string, GameplayAction>([
-            [GameplayActionType.Attack, { factor: 0, count: 2 }],
-            [GameplayActionType.Bonus_Shield, { factor: 3 }],
+            [GameplayActionType.Attack, { factor: 1, count: 2 }],
+            [GameplayActionType.Defense, { count: 0 }],
+            [GameplayActionType.Bonus_Shield, { factor: 3, count: 3 }],
         ]),
     },
     {
@@ -321,6 +323,55 @@ const MOVES_CARDS: GameplayMove[] = [
             [GameplayActionType.Freeze_Card, { factor: 3 }],
         ]),
     },
+    {
+        key: 'Zen_Wisdom',
+        actions: new Map<string, GameplayAction>([
+            [GameplayActionType.Defense, { count: 1 }],
+            [GameplayActionType.Attack, { factor: 0, count: 0 }],
+            [GameplayActionType.Over_Heal, { factor: 4 }],
+        ]),
+    },
+    {
+        key: 'Craziness',
+        actions: new Map<string, GameplayAction>([
+            [GameplayActionType.Defense, { count: 1 }],
+            [GameplayActionType.Attack, { factor: 0, count: 2 }],
+            [GameplayActionType.Heal, { factor: 3 }],
+            [GameplayActionType.Craziness, { factor: 1 }],
+        ]),
+    },
+    {
+        key: 'Noise_Cancellation',
+        actions: new Map<string, GameplayAction>([
+            [GameplayActionType.Defense, { count: 1 }],
+            [GameplayActionType.Attack, { factor: 0, count: 1 }],
+            [GameplayActionType.Ultimate_Focus, { factor: 1 }],
+        ]),
+    },
+    {
+        key: 'Black_Hole',
+        actions: new Map<string, GameplayAction>([
+            [GameplayActionType.Defense, { count: 1 }],
+            [GameplayActionType.Attack, { factor: 0, count: 3 }],
+            [GameplayActionType.Heal_Percentage, { factor: 1 }],
+        ]),
+    },
+    {
+        key: 'Nerd_Attack',
+        actions: new Map<string, GameplayAction>([
+            [GameplayActionType.Defense, { count: 2 }],
+            [GameplayActionType.Attack, { factor: 0, count: 2 }],
+            [GameplayActionType.Reverse_Enemy_Actions, { factor: 1 }],
+        ]),
+    },
+    {
+        key: 'Halloween_Elixir',
+        actions: new Map<string, GameplayAction>([
+            [GameplayActionType.Defense, { count: 0 }],
+            [GameplayActionType.Attack, { factor: 0, count: 0 }],
+            [GameplayActionType.Poison, { factor: 1 }],
+        ]),
+    },
 ];
 const MOVES_CARDS_MAP: { [key: string]: GameplayMove } = MOVES_CARDS.reduce((acc, move) => {
     // eslint-disable-next-line no-param-reassign
@@ -328,7 +379,7 @@ const MOVES_CARDS_MAP: { [key: string]: GameplayMove } = MOVES_CARDS.reduce((acc
     return acc;
 }, {} as any);
 
-type GeneKey = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'K' | 'T';
+type GeneKey = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'K' | 'L' | 'M' | 'N' | 'O' | 'T' | 'Z';
 
 const GENE_SPEC_MOVES: {
     [key: string]: { [key in GeneKey]?: number } & { generation?: string; achievement?: string; item?: string };
@@ -344,6 +395,11 @@ const GENE_SPEC_MOVES: {
     'Reflector': { I: 1 },
     'Lady_Power': { K: 1 },
     'Xmas_hat': { T: 1 },
+    'Zen_Wisdom': { L: 1 },
+    'Craziness': { M: 1 },
+    'Noise_Cancellation': { N: 1 },
+    'Black_Hole': { O: 1 },
+    'Nerd_Attack': { Z: 1 },
 
     'Stone_Wall': { generation: 'G' },
     'Safe_Is_Priority': { generation: 'H' },
@@ -369,6 +425,7 @@ const GENE_SPEC_MOVES: {
     'Xmas_rage': { achievement: 'xmasrage' },
     'Grown_up': { achievement: 'grownup' },
     'Valentine': { achievement: 'valentine' },
+    'Halloween_Elixir': { achievement: 'hween23' },
 
     'Magic_Cape': { item: 'CAPE' },
     'Quacker_Hat': { item: 'HAT' },
@@ -408,7 +465,7 @@ export const getCardsByGene = (duck: GameplayPlayerDuck): GameplayMove[] => {
             : Object.entries(GENE_SPEC_MOVES)
                   .filter(
                       ([, rule]) =>
-                          Object.entries(rule).some(([geneKey, count]) => duckGene.genes[geneKey] >= count) ||
+                          Object.entries(rule).some(([geneKey, count]) => duckGene.genes[geneKey] >= Number(count)) ||
                           (rule.generation ? duckGene.generation === rule.generation : false) ||
                           duck.achievements.a?.some((achievement) => rule.achievement === achievement) ||
                           duck.items?.some((item) => rule.item?.toLowerCase() === item.toLowerCase()),
