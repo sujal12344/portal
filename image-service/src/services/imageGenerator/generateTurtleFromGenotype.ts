@@ -36,7 +36,6 @@ const generateTurtleFromGenotype = (
     options: {
         beachColor?: string;
         world?: Worlds;
-        druck?: string;
         items?: DuckConnections;
         grayscale?: boolean;
     } = {},

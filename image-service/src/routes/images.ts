@@ -101,15 +101,52 @@ const generateTurtleImage = async (turtleName: string, params: ParsedQs): Promis
 
     if (params.jedi === 'true') {
         world = Worlds.Wars;
-    } else if (params.world === 'metarace') {
-        world = Worlds.Metarace;
     } else if (params.world === 'hunt') {
         world = Worlds.Hunt;
     }
     return generator.generateTurtleFromGenotype(genotype, {
         beachColor,
         world,
-        druck: params.druck?.toString(),
+        items,
+        grayscale,
+    });
+};
+
+const generateMutantImage = async (turtleName: string, params: ParsedQs): Promise<string> => {
+    const grayscale = params.grayscale?.toString().toLowerCase() === 'true';
+    const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
+
+    let beachColor = null;
+    const genotype = turtleName.split('.')[0];
+
+    if (genotype.length !== 8) {
+        throw new Error('Filename is not 8 genes');
+    }
+
+    if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
+        if (params.color && TURTLE_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            beachColor = (params.color as any).toUpperCase();
+        } else {
+            throw new Error('Bad color type for perch');
+        }
+    }
+
+    for (let k = 0; k < genotype.length; k++) {
+        if (possibleGenes.indexOf(genotype[k].toUpperCase()) === -1) {
+            throw new Error('Not existing duck genome');
+        }
+    }
+
+    let world = Worlds.None;
+
+    if (params.jedi === 'true') {
+        world = Worlds.Wars;
+    } else if (params.world === 'hunt') {
+        world = Worlds.Hunt;
+    }
+    return generator.generateMutantFromGenotype(genotype, {
+        beachColor,
+        world,
         items,
         grayscale,
     });
@@ -131,8 +168,11 @@ const getSvg = async (name: string, queryParams: ParsedQs): Promise<string> => {
     }
     if (name.startsWith('DUCK')) {
         const [, genotype] = name.split('-');
-
         return generateDucksImage(genotype, queryParams);
+    }
+    if (name.startsWith('MTNT')) {
+        const [, genotype] = name.split('-');
+        return generateMutantImage(genotype, queryParams);
     }
     if (name.startsWith('BABY')) {
         return generator.generateDuckling(name, {
@@ -182,13 +222,11 @@ imageRoutes.get('/turtles/:assetId.:type', async (req, res) => {
         const genotype = name.split('-')[1];
         const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
         const beachColor = onFarmingTurtles(turtle) ? getTurtleColor(turtle) : null;
-        const druck = getTurtleParam(assetId);
         const world = getWorld(locks);
 
         const svgBody = generator.generateTurtleFromGenotype(genotype, {
             beachColor,
             world,
-            druck,
             items,
             grayscale,
         });

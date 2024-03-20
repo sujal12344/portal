@@ -5,7 +5,7 @@ import { unique } from '$shared/utils';
 import type { BeachProperties } from '../types';
 import { WORLD } from './imageGenerator/constants';
 import { COMMON_TURTLE_STYLE, TURTLE_PARAMETER } from './imageGenerator/constantsTurtle';
-import { fileResolver, folderContents, isInMetarace, isInWars, readFile } from '../utils';
+import { fileResolver, folderContents, isInWars, readFile } from '../utils';
 
 const JACKPOTS = folderContents('/turtles/complete');
 const STYLES = folderContents('/styles');
@@ -35,8 +35,6 @@ class TurtleImageGenerator {
 
     protected world?: Worlds;
 
-    protected druck?: string;
-
     protected items?: DuckConnections;
 
     protected grayscale?: boolean;
@@ -47,42 +45,31 @@ class TurtleImageGenerator {
             beachColor?: string;
             beachProperties?: BeachProperties;
             world?: Worlds;
-            druck?: string;
             items?: DuckConnections;
             grayscale?: boolean;
         } = {},
     ) {
-        const druck = options.druck ?? '1';
         const isInWorld = options.world !== Worlds.None;
         this.genotype = genotype;
-        this.geneParts = genotype.split('').map((gene) => (gene !== 'I' ? gene : `I_${druck}`));
+        this.geneParts = genotype.split('').map((gene) => gene);
         this.isPerched = !isInWorld && !!options.beachColor;
         this.beachColor = options.beachColor ?? null;
         this.beachProperties = !isInWorld ? options.beachProperties : { styles: '', image: '' };
         this.world = options.world ?? Worlds.None;
-        this.druck = druck;
         this.items = options.items ?? {};
         this.grayscale = options.grayscale;
     }
 
     protected getBackground(): string {
-        if (this.world === Worlds.Metarace) {
-            return readFile(getTurtleBackgroundPath, 'SUIT');
-        }
-
         return '';
     }
 
     protected getFirstLayer(): string {
-        if (this.world === Worlds.Metarace) {
-            return readFile(getTurtleFirstLayerPath, 'SUIT');
-        }
-
         return '';
     }
 
     protected getLeftWing(): string {
-        if (isInWars(this.world) || isInMetarace(this.world)) {
+        if (isInWars(this.world)) {
             return '';
         }
         if ('LEFT_WING' in this.items) {
@@ -93,9 +80,6 @@ class TurtleImageGenerator {
     }
 
     protected getTail(): string {
-        if (isInMetarace(this.world)) {
-            return '';
-        }
         if ('TAIL' in this.items) {
             return getItem(this.items.TAIL) ?? TURTLE_PARAMETER.tail[this.geneParts[7]];
         }
@@ -104,9 +88,6 @@ class TurtleImageGenerator {
     }
 
     protected getRightWing(): string {
-        if (isInMetarace(this.world)) {
-            return '';
-        }
         if ('RIGHT_WING' in this.items) {
             return getItem(this.items.RIGHT_WING) ?? TURTLE_PARAMETER.rightWing[this.geneParts[6]];
         }
