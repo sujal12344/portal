@@ -62,6 +62,22 @@ const DuckHuntProfilePets: VFC = () => {
         }
     };
 
+    const seasonBonus = (name, pet) => {
+        if (name === pet.pet) return pet.seasonBonus;
+        return 0;
+    };
+
+    const increaseRopeSize = (): number => {
+        let increase = 0;
+
+        const selectedPets = new Set(pets?.pets.map((pet) => pet.pet));
+        if (selectedPets.has('ART-LAMB') && selectedPets.has('ART-BUNNY')) {
+            increase += 100;
+        }
+
+        return increase;
+    };
+
     return (
         <main className={st.main}>
             <header className={st.headerTitle}>
@@ -80,15 +96,17 @@ const DuckHuntProfilePets: VFC = () => {
                                     <th className={cn(st.td, st.th)}>Full Range</th>
                                     <th className={cn(st.td, st.th)}>Additional Steal</th>
                                     <th className={cn(st.td, st.th)}>Easter Egg Catch Bonus</th>
+                                    <th className={cn(st.td, st.th)}>Increase Size of Rope</th>
                                 </tr>
                             </thead>
 
                             <tbody className={cn(st.fetching)}>
-                                <td className={st.td}>{pets?.bonusses.additionalLimit}</td>
-                                <td className={st.td}>{pets?.bonusses.additionalCapacity}</td>
+                                <td className={st.td}>{pets?.bonusses.additionalLimit || 0}</td>
+                                <td className={st.td}>{pets?.bonusses.additionalCapacity || 0}</td>
                                 <td className={st.td}>{ducksWithPets.length ? totalRange() : 0}</td>
-                                <td className={st.td}>{pets?.bonusses.additionalSteal}</td>
-                                <td className={st.td}>{pets?.bonusses.easterEggCatchBonus}</td>
+                                <td className={st.td}>{pets?.bonusses.additionalSteal || 0}</td>
+                                <td className={st.td}>{pets?.bonusses.easterEggCatchBonus || 0}</td>
+                                <td className={st.td}>{increaseRopeSize() || 0}</td>
                             </tbody>
                         </table>
                     </MobileScrollerContainer>
@@ -121,7 +139,8 @@ const DuckHuntProfilePets: VFC = () => {
                                                 <li>Additional Limit: {pet.additionalLimit}</li>
                                                 <li>Additional Capacity: {pet.additionalCapacity}</li>
                                                 <li>Additional Range Pinguin: {pet.additionalRangePinguin}</li>
-                                                <li>Additional Range Sledge: {pet.additionalRangeSledge}</li>
+                                                <li>Additional Range Sledge: {seasonBonus('ART-SLEDGE', pet)}</li>
+                                                <li>Additional Range Bunny: {seasonBonus('ART-BUNNY', pet)}</li>
                                                 <li>Additional Steal: {pet.additionalSteal}</li>
                                                 <li>Easter Egg Catch Bonus: {pet.easterEggCatchBonus}</li>
                                             </ul>

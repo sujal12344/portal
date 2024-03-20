@@ -114,11 +114,6 @@ class DucksStorage {
         }
         await ducksRepository.dumpDucksToCache([...this.ducks.values()]).catch((e) => {
             log('[ERROR][SAVING DUCKS INTO CACHE]', e);
-            sentryLoggerService.captureException(e, {
-                extra: {
-                    message: `Cannot dump ducks cache`,
-                },
-            });
         });
     };
 }

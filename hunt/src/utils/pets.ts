@@ -9,6 +9,15 @@ export const PetsName = [
     'ART-SLEDGE',
     'ART-CRACKER',
     'ART-PINGUIN',
+    'ART-BORZOI',
+    'ART-PLR_BEAR',
+    'ART-SNAKE',
+    'ART-ROBODUCK',
+    'ART-TURTLE',
+    'ART-SNOWMAN',
+    'ART-CUPID',
+    'ART-BUNNY',
+    'ART-LAMB',
 ];
 
 export enum Season {
@@ -45,6 +54,7 @@ function createPetBonusPattern({
     additionalRangeBunny = 0,
     easterEggCatchBonus = 0,
     season = null,
+    seasonBonus = 0,
 }): IPetBonus {
     return {
         additionalLimit,
@@ -55,6 +65,7 @@ function createPetBonusPattern({
         additionalRangeSledge,
         additionalRangeBunny,
         season,
+        seasonBonus,
     };
 }
 
@@ -67,16 +78,26 @@ export const PET_BONUS_MAP = {
     'ART-SLEDGE': createPetBonusPattern({
         additionalRangeSledge: isInSeason(new Date(), Season.WINTER) ? 60 : 0,
         season: Season.WINTER,
+        seasonBonus: 60,
     }),
     'ART-CRACKER': createPetBonusPattern({
         easterEggCatchBonus: isInSeason(new Date(), Season.WINTER) ? 5 : 0,
         season: Season.WINTER,
+        seasonBonus: 5,
     }),
     'ART-PINGUIN': createPetBonusPattern({ additionalRangePinguin: 20 }),
     'ART-BUNNY': createPetBonusPattern({
         additionalRangeBunny: isInSeason(new Date(), Season.SUMMER) ? 30 : 0,
-        season: Season.WINTER,
+        season: Season.SUMMER,
+        seasonBonus: 30,
     }),
+    'ART-BORZOI': createPetBonusPattern({}),
+    'ART-SNAKE': createPetBonusPattern({}),
+    'ART-ROBODUCK': createPetBonusPattern({}),
+    'ART-TURTLE': createPetBonusPattern({}),
+    'ART-SNOWMAN': createPetBonusPattern({}),
+    'ART-CUPID': createPetBonusPattern({}),
+    'ART-LAMB': createPetBonusPattern({}),
 };
 
 export const filterPets = (bonussesPets: IPetBonus[]): IPetBonus[] => {

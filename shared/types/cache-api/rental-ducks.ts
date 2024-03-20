@@ -18,6 +18,7 @@ export type RentalDuck = {
     rewardRatio: number;
     totalCapacity: number;
     type: 'DUCK';
+    huntPower?: number;
 };
 
 export interface RentalDucksFilters extends Pagination {

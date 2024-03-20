@@ -50,4 +50,22 @@ TurtleDetailsRoutes.get('/:address/turtles', async (req, res) => {
     }
 });
 
+TurtleDetailsRoutes.get('/:address/turtles/farming', async (req, res) => {
+    const { address } = req.params;
+
+    try {
+        const withStakedOn = parseStringArray(req.query.withStakedOn);
+        const inFarming = withStakedOn.includes('farming');
+
+        const turtles = await turtlesService.getReadyTurtles(address, {
+            getOnFarming: inFarming,
+        });
+
+        res.status(200).json(turtles);
+    } catch (e) {
+        logError(e, '[GET_TURTLES_API][ERROR]', address);
+        httpClientErrorHandler(e, res);
+    }
+});
+
 export default TurtleDetailsRoutes;

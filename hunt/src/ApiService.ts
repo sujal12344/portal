@@ -36,7 +36,6 @@ export class ApiService {
         }
         try {
             const { data } = await axios.get(`${BACKEND_URL}/api/v2/ducks/${address}/connections`, {});
-
             return data.data;
         } catch (e) {
             log('[ERROR][GET DUCKS CONNECTION ON ADDRESS]', e);
@@ -136,6 +135,43 @@ export class ApiService {
                 params: {
                     withStakedOn: ['hunt', 'rented'],
                     with: ['achievements', 'breedStatus'],
+                },
+            });
+
+            return data;
+        } catch (e) {
+            log('[ERROR][GET LOCKED DUCKS DATA]', e);
+            return null;
+        }
+    }
+    async getHuntDucks(address: string): Promise<DuckDetails[]> {
+        if (!(await this.isBackendRunning())) {
+            return null;
+        }
+
+        try {
+            const { data } = await axios.get(`${BACKEND_URL}/api/v1/address/${address}/ducks/hunt`, {
+                params: {
+                    withStakedOn: ['hunt'],
+                },
+            });
+
+            return data;
+        } catch (e) {
+            log('[ERROR][GET LOCKED DUCKS DATA]', e);
+            return null;
+        }
+    }
+
+    async getFarmingTurtles(address: string): Promise<DuckDetails[]> {
+        if (!(await this.isBackendRunning())) {
+            return null;
+        }
+
+        try {
+            const { data } = await axios.get(`${BACKEND_URL}/api/v1/address/${address}/turtles`, {
+                params: {
+                    withStakedOn: ['farming'],
                 },
             });
 

@@ -40,6 +40,7 @@ ducksOnAddressRoutes.get('/address/:address', async (req, res) => {
             logError(e, '[ERROR][DUCKS ON ADDRESS]', address);
             return [];
         });
+
     if (ducks.length === 0) {
         return res.json([]);
     }
@@ -69,16 +70,19 @@ ducksOnAddressRoutes.get('/address/:address', async (req, res) => {
         );
     }
     if (HUNT_DAPP_ADDRESS === req.params.address) {
-        const ducksProps = await cacheService.fetchDucksProps({ lockedOn: HUNT_DAPP_ADDRESS }).catch((e) => {
-            logError(e, '[ERROR][DUCKS ON ADDRESS][GET DUCK PROPS]', address);
-            return {};
-        });
+        const ducksIds = ducks.map((duck) => duck.assetId);
+        const ducksProps = await cacheService
+            .fetchDucksProps({ lockedOn: HUNT_DAPP_ADDRESS, assetId: ducksIds })
+            .catch((e) => {
+                logError(e, '[ERROR][DUCKS ON ADDRESS][GET DUCK PROPS]', address);
+                return {};
+            });
         const owners = await duckHuntService.fetchLockedDucksOwners();
 
         return res.json(
             ducks.map((duck) => ({
                 ...duck,
-                huntPower: ducksProps[duck.assetId]?.rarity ?? 0,
+                huntPower: duck.huntPower || ducksProps[duck.assetId]?.rarity || duck.rarity,
                 owner: owners[duck.assetId],
             })),
         );

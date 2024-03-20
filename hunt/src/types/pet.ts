@@ -23,6 +23,7 @@ export interface IPetBonus {
     additionalRangeSledge: number;
     additionalRangeBunny: number;
     season?: Season;
+    seasonBonus?: number;
 }
 
 export interface IBonusFromPets extends IPet, IPetBonus {}

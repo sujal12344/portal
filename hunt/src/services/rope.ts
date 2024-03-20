@@ -6,9 +6,10 @@ import rewardsService from '../RewardsService';
 import appConfigService from '../AppConfigService';
 import huntService from '../HuntService';
 import userLocationsService from './user-locations';
-import goldenEggRepository from '../repository/golden-eggs';
 import { AuthorizationException } from '../structures/exceptions';
 import goldenEggsServices from './golden-eggs';
+import PetsService from '../PetsService';
+import apiService from '../ApiService';
 
 interface RopeOptions {
     ownerLastLocation: TLocation;
@@ -42,15 +43,40 @@ const isRopeEnabledForUser = async (
     return rewardsService.canUserOpenEgg(userAddress, deviceId);
 };
 
+const increaseRopeSize = async (address: string): Promise<number> => {
+    const petsPromise = PetsService.getPetsInHunt(address);
+    const ducksPromise = apiService.getHuntDucks(address);
+    const turtlesPromise = apiService.getFarmingTurtles(address);
+
+    const [pets, ducks, turtles] = await Promise.all([petsPromise, ducksPromise, turtlesPromise]);
+
+    let increase = 0;
+
+    const findEasterDuck = ducks.some((duck) => duck.name === 'DUCK-WWEASTER-JU');
+    const findEasterTurtle = turtles.some((turtle) => turtle.name === 'TRTL-WWEASTER-JU' && turtle.onFarming);
+
+    if (findEasterDuck || findEasterTurtle) increase += 100;
+
+    const selectedPets = new Set(pets.map((pet) => pet.pet));
+    if (selectedPets.has('ART-LAMB') && selectedPets.has('ART-BUNNY')) {
+        increase += 100;
+    }
+
+    return increase;
+};
+
 const getRopeOptions = async (options: {
     userAddress: string;
     ownerLastLocation: TLocation;
     isRopeEnabledForUser: boolean;
 }): Promise<RopeOptions> => {
     const ropeMaxPrice = appConfigService.getRopeMaxPrice();
-    const ropeMaxDistance = appConfigService.getRopeMaxDistance();
+    let ropeMaxDistance = appConfigService.getRopeMaxDistance();
     const ropeMinDistance = await appConfigService.getEggOpeningDistanceWithBoosts(options.userAddress);
     const discount = await huntDiscountsRepository.getRopeDiscount(options.userAddress);
+    ropeMaxDistance += await increaseRopeSize(options.userAddress);
+
+    console.log('ropeMaxDistance', { ropeMaxDistance });
 
     return {
         ownerLastLocation: options.ownerLastLocation,

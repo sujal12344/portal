@@ -285,7 +285,6 @@ server.get('/api/v1/ducks/:duckId', async (context, res, resolve) => {
 
     try {
         const duck = await ducksEndpointServices.getOne(duckId);
-
         resolve(jsonResponse('200 OK', duck));
     } catch (e) {
         log('[ERROR][GET DUCK]', duckId, e);
@@ -344,7 +343,7 @@ server.post('/api/v1/open', playAbilityMiddleware, jsonBodyParser<TOpenEggReques
 
 server.get('/api/v1/rope/egg/price/:eggId/:address', addressGuardMiddleware, async (context, res, resolve) => {
     const { address, eggId } = context.params;
-
+    console.log('ROPE EGG REQUEST', address, eggId);
     try {
         const { ropePrice, ropeStatus, distance } = await ropeService.getRopePrice(eggId, address);
 
@@ -619,6 +618,7 @@ const startServer = (): Promise<void> => {
                 log('Listening to port', port);
                 resolve();
             }
+            // SyncRopedEggsWorker();
         });
     });
 };

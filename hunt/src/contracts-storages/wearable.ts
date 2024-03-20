@@ -86,6 +86,7 @@ class WearableContractDataStorage {
                         additionalRangeBunny: acc.additionalRangeBunny + pet.additionalRangeBunny,
                         easterEggCatchBonus: acc.easterEggCatchBonus + pet.easterEggCatchBonus,
                         season: pet.season,
+                        seasonBonus: pet.seasonBonus,
                     };
                 }
                 return acc;
@@ -99,6 +100,7 @@ class WearableContractDataStorage {
                 additionalRangeSledge: 0,
                 additionalRangeBunny: 0,
                 season: null,
+                seasonBonus: 0,
             },
         );
 

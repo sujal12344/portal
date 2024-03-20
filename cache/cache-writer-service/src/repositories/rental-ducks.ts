@@ -14,6 +14,7 @@ const rentalDucksRepository = {
         eggProduction,
         totalCapacity,
         dailyLimit,
+        huntPower,
     }: Partial<RentalDucks>) => {
         return RentalDucksModel.updateOne(
             { duckId },
@@ -30,6 +31,7 @@ const rentalDucksRepository = {
                     eggProduction,
                     totalCapacity,
                     dailyLimit,
+                    huntPower,
                     status: RentalDuckStatus.IDLE,
                 },
             },

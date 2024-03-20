@@ -87,7 +87,7 @@ class DucksEndpointServices {
 
     getOne = async (duckId: string): Promise<ApiDuck & WithPartialHuntParams> => {
         const duck = await apiService.getOneDuckDetails(duckId);
-        const duckWithInjectedHuntParams = this.injectHuntParams(duck);
+        const duckWithInjectedHuntParams = await this.injectHuntParams(duck);
         return duckWithInjectedHuntParams;
     };
 

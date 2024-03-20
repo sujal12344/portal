@@ -1,4 +1,4 @@
-import type { IDuck, TLocation, WithLastUpdated } from '../config/types';
+import type { ApiDuck, IDuck, TLocation, WithLastUpdated } from '../config/types';
 import { LocationTypesEnum } from '../config/types';
 import userLocationsRepository from '../repository/user-locations';
 import duckLocationsRepository from '../repository/duck-locations';
@@ -12,6 +12,7 @@ import ducksStorage from '../local-storages/ducks';
 import rentalDucksStorage from '../local-storages/rental-ducks';
 import farmStorage from '../local-storages/farms';
 import { getRandomInteger, randomFromSeed, toRecord } from '../utils';
+import { configService } from '../config/ConfigService';
 
 class DucksInGameService {
     private getRandomOwnerLocation = async (duck: IDuck): Promise<TLocation> => {
@@ -86,6 +87,16 @@ class DucksInGameService {
                 duck.currentLocation = duck.nextLocation;
                 duck.nextLocation = nextLocation;
             }
+            //TODO: UGLY FIX, HOPING THAT THIS WILL FIX THE ISSUE THAT HUNTPOWER IS 0, ALTHO THIS CAN HAVE WRONG SIDE EFFECTS!!!
+            /* if (duck.huntPower == 0) {
+                console.log(
+                    '[ERROR] duck huntPower is 0, setting to rarity value. Duck: ',
+                    duck.assetId,
+                    ' Rarity: ',
+                    duck.rarity,
+                );
+               // duck.huntPower = duck.rarity;
+            } */
 
             const direction = getBearing(duck.currentLocation.coordinates, duck.nextLocation.coordinates);
 

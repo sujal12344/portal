@@ -17,6 +17,7 @@ export interface Duck extends CommonNft {
     auction: Auction;
     connections: Connection[];
     locks: Lock[];
+    huntPower?: number;
 }
 
 export interface DucksFilters extends Pagination {

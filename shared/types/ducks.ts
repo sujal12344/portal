@@ -172,6 +172,7 @@ export interface IBonusses {
     additionalSteal: number;
     easterEggCatchBonus: number;
     season?: Season;
+    seasonBonus?: number;
 }
 
 export interface IPets {

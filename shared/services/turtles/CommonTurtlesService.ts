@@ -375,6 +375,7 @@ abstract class CommonTurtlesService {
             };
         });
     };
+
     // TODO: turtles
     getOneTurtleDetails = async (nftId: string): Promise<ITurtlesDetails> => {
         let _result = await this.assetsService.fetchAssetDetails<ITurtlesDetails>(nftId);

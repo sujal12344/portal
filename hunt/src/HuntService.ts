@@ -186,7 +186,9 @@ export class HuntService {
             };
             const virtualLocations = [location];
             await goldenEggRepository.create({
-                eggId: `${duck.owner}-${duck.assetId}-${blockchainEntropyHeader.height}-${blockchainEntropyHeader.VRF}`,
+                eggId: `${duck.owner}-${duck.assetId}-${blockchainEntropyHeader.height}-${
+                    blockchainEntropyHeader.VRF
+                }${(+new Date()).toString(36)}`,
                 createdByDuckId: duck.assetId,
                 createdByUserAddress: duck.owner,
                 createdAt: new Date(),
@@ -213,6 +215,7 @@ export class HuntService {
             const totalCapacity = await gameParamsServices.getDuckTotalCapacity(duck);
             const duckLaidEggs = await goldenEggRepository.getDuckLaidEggsCount(duck);
             if (totalCapacity - duckLaidEggs <= 0) {
+                console.log('no capacity for duck', duck.assetId);
                 return;
             }
 
@@ -221,6 +224,7 @@ export class HuntService {
                 min: 0.5,
                 max: 1,
             });
+            console.log('validity length', duck.huntPower, randomCoefficient);
             const validityLengthMs = Math.round(25 * Math.pow(duck.huntPower, 0.75 * randomCoefficient) * 60 * 1000);
 
             if (!duck.nextLocation || !duck.currentLocation) {
@@ -233,23 +237,28 @@ export class HuntService {
                 coordinates,
             };
             const virtualLocations = [location];
-            await goldenEggRepository.create({
-                eggId: `${duck.owner}-${duck.assetId}-${blockchainEntropyHeader.height}-${
-                    blockchainEntropyHeader.VRF
-                }${(+new Date()).toString(36)}`,
-                createdByDuckId: duck.assetId,
-                createdByUserAddress: duck.owner,
-                createdAt: new Date(),
-                validTill: new Date(Date.now() + validityLengthMs),
-                opened: false,
-                tinsel: true,
-                location,
-                virtualLocations,
-                virtualLocationsMultiPoint: {
-                    type: LocationTypesEnum.MultiPoint,
-                    coordinates: [coordinates],
-                },
-            });
+            const output = await goldenEggRepository
+                .create({
+                    eggId: `${duck.owner}-${duck.assetId}-${blockchainEntropyHeader.height}-${
+                        blockchainEntropyHeader.VRF
+                    }${(+new Date()).toString(36)}`,
+                    createdByDuckId: duck.assetId,
+                    createdByUserAddress: duck.owner,
+                    createdAt: new Date(),
+                    validTill: new Date(Date.now() + validityLengthMs),
+                    opened: false,
+                    tinsel: true,
+                    location,
+                    virtualLocations,
+                    virtualLocationsMultiPoint: {
+                        type: LocationTypesEnum.MultiPoint,
+                        coordinates: [coordinates],
+                    },
+                })
+                .catch((e) => {
+                    console.log('error laying egg', e);
+                });
+            console.log('egg created');
         } catch (e) {
             sentryLoggerService.captureException(e, {
                 extra: {
@@ -284,15 +293,12 @@ export class HuntService {
 
             for (const duck of ducks) {
                 console.log('lay egg for duck', duck);
-                await this.generateEggsForDuckWithoutChecks(duck, blockchainEntropyHeader);
+                await this.generateEggsForDuckWithoutChecks(duck, blockchainEntropyHeader).catch((e) =>
+                    console.log('error laying egg', e),
+                );
             }
         } catch (e) {
             log('[ERROR][GENERATE EGGS]', e);
-            sentryLoggerService.captureException(e, {
-                extra: {
-                    message: `Cannot generate ducks`,
-                },
-            });
         }
     }
 
