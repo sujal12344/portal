@@ -22,6 +22,7 @@ const Buffs: FC<BuffsProps> = ({ player, title }) => (
             {player?.bonusHeal > 0 && <li>BonusHeal: {player?.bonusHeal}</li>}
             {player?.ultimateFocus.limitRounds > 0 && <li>Bonus Ultimate Focus: {player?.ultimateFocus.value}%</li>}
             {player?.reduceEffect.limitRounds > 0 && <li>ReduceEffect: {player?.reduceEffect.limitRounds}</li>}
+            {player?.enchantedProtection && <li>Enchanted Protection: -30% damage</li>}
             {player?.poison.rounds > 0 && (
                 <li>
                     Poison: {player?.poison.rounds} Damage: {player.poison.damage}

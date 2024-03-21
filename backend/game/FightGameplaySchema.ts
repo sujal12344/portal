@@ -168,6 +168,9 @@ export class GameplayPlayerSchema extends Schema implements GameplayPlayer {
     @type(Poison)
     poison: Poison;
 
+    @type('boolean')
+    enchantedProtection: boolean;
+
     constructor(address: string, farm: string, duck: GameplayPlayerDuck) {
         super();
         this.id = address;
@@ -187,6 +190,7 @@ export class GameplayPlayerSchema extends Schema implements GameplayPlayer {
         this.bonusHeal = 0;
         this.ultimateFocus = { value: 0, limitRounds: 0 };
         this.poison = new Poison();
+        this.enchantedProtection = false;
 
         const pontuationFunctions = {
             PLR_BEAR: () => {
@@ -203,6 +207,9 @@ export class GameplayPlayerSchema extends Schema implements GameplayPlayer {
             },
             DEER: () => {
                 this.reduceEffect = { value: 0.5, limitRounds: 3 };
+            },
+            LAMB: () => {
+                this.enchantedProtection = true;
             },
         };
 

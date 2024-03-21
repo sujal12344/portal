@@ -91,7 +91,9 @@ const HUD: FC<HUDProps> = ({ wars, gameplayState, turnState, updateTurnState, cu
                     </p>
                     <div
                         className={classes.hp__bar}
-                        style={{ width: `${(innerPlayer.hp / initiateHealth(innerPlayer)) * 100}%` }}
+                        style={{
+                            width: `${innerPlayer.hp <= 0 ? 0 : (innerPlayer.hp / initiateHealth(innerPlayer)) * 100}%`,
+                        }}
                     />
                     <div className={classes.hp__text}>
                         {innerPlayer.hp}/{initiateHealth(innerPlayer)}

@@ -33,10 +33,31 @@ const DamageAndHeal: FC<DamageAndHealProps> = ({ gameplay, playerId, opponentId,
     const reverseEnemyActions = useRef(0);
     const performedReverseEnemyActions = useRef(0);
 
+    const calculateEnchantedDamageReduction = (
+        damage: number,
+        playerAttack: GameplayPlayer,
+        playerEnemy: GameplayPlayer,
+    ) => {
+        let calculation = damage;
+        if (playerEnemy?.enchantedProtection && (playerEnemy.turnsFrozen || playerAttack?.poison?.damage > 0)) {
+            const reduction = damage * 0.3;
+            calculation -= Math.round(reduction * 100) / 100;
+        }
+        return calculation;
+    };
+
     useEffect(() => {
         const unsubscribeFeedback = RoundFeedback.getFeedbackFromGameplay(gameplay, setFeedback, setTimeout);
-        receivedDamage.current = RoundFeedback.getRoundDamage(feedback[opponentId]);
-        performedDamage.current = RoundFeedback.getRoundDamage(feedback[playerId]);
+        receivedDamage.current = calculateEnchantedDamageReduction(
+            RoundFeedback.getRoundDamage(feedback[opponentId]),
+            enemy,
+            player,
+        );
+        performedDamage.current = calculateEnchantedDamageReduction(
+            RoundFeedback.getRoundDamage(feedback[playerId]),
+            player,
+            enemy,
+        );
 
         receivedReflectDamage.current = RoundFeedback.getRoundReflectDamage(feedback[playerId]);
         performedReflectDamage.current = RoundFeedback.getRoundReflectDamage(feedback[opponentId]);

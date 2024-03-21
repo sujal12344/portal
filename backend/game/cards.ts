@@ -314,6 +314,7 @@ const MOVES_CARDS: GameplayMove[] = [
             [GameplayActionType.Piercing_Attack, {}],
             [GameplayActionType.Defense, { count: 1 }],
             [GameplayActionType.Reflect, { factor: 3 }],
+            [GameplayActionType.Heal, { factor: 2 }],
         ]),
     },
     {

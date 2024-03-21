@@ -539,6 +539,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         notBlockedAttacks: number,
         ultimateFocusValue: number,
         damagePrevention: number,
+        defender: GameplayPlayer,
     ): number[] {
         let factor = 0;
         let damage = 0;
@@ -585,6 +586,11 @@ export default class FightRoom extends Room<FightGameplaySchema> {
             const valueHeal = (healPercentageAction.factor * 7) / 100;
             healPercentage = damage * valueHeal;
         }
+        const { enchantedProtection, turnsFrozen } = defender;
+        if (enchantedProtection && (turnsFrozen || attacker.model?.poison?.damage > 0)) {
+            const reduction = damage * 0.3;
+            damage -= Math.round(reduction * 100) / 100;
+        }
         return [damage, reflectDamage, overHeal, healPercentage];
     }
 
@@ -595,7 +601,6 @@ export default class FightRoom extends Room<FightGameplaySchema> {
     }
 
     removeUltimateFocus(attacker: Player): Player {
-        console.log('removeUltimateFocus', attacker.model.ultimateFocus, attacker.model.id);
         const copyAttacker = attacker;
         if (copyAttacker.model.ultimateFocus.limitRounds > 0) copyAttacker.model.ultimateFocus.limitRounds -= 1;
         if (copyAttacker.model.ultimateFocus.limitRounds === 0) {
@@ -603,8 +608,8 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         }
         return copyAttacker;
     }
+
     performUltimateFocus(attacker: Player, round: GameplayRoundSchema): Player {
-        console.log('performUltimateFocus', attacker.model.ultimateFocus, attacker.model.id);
         const copyAttacker = attacker;
         const selectedMove = this.selectMoveByKey(attacker, round);
         const ultimateFocusAction = selectedMove?.actions.get(GameplayActionType.Ultimate_Focus);
@@ -617,12 +622,12 @@ export default class FightRoom extends Room<FightGameplaySchema> {
     }
 
     valuePoison(quantiy: number[]): number {
-        if (!quantiy?.length) return 4;
-        if (quantiy?.length === 1) return 8;
-        return 10;
+        if (!quantiy?.length) return 6;
+        if (quantiy?.length === 1) return 10;
+        return 12;
     }
 
-    performPoison(attacker: Player, round: GameplayRoundSchema): Player {
+    performPoison(attacker: Player, defender: Player, round: GameplayRoundSchema): Player {
         const copyAttacker = attacker;
         const selectedMove = this.selectMoveByKey(attacker, round);
         const poisonAction = selectedMove?.actions.get(GameplayActionType.Poison);
@@ -706,15 +711,21 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         if (poison.rounds > 0 && !defenderPoison && !this.isPlayerJackpotDuck(defender) && !loveDefender) {
             const reduceEffect = copyDefender.model.reduceEffect.limitRounds > 0 ? 2 : 1;
             const damage = poison.damage / reduceEffect;
-            copyDefender.model.hp -= damage;
+            const { enchantedProtection } = copyDefender.model;
+            if (enchantedProtection) {
+                const reduction = damage * 0.3;
+                copyDefender.model.hp -= damage - Math.round(reduction * 100) / 100;
+            } else {
+                copyDefender.model.hp -= damage;
+            }
         }
         if (poison?.rounds > 0) {
             const lastValue = poison.quantity[poison.quantity.length - 1];
             if (lastValue && (lastValue === poison.rounds || lastValue < poison.rounds)) {
-                const reduceDamage = poison.damage === 10 ? 8 : 4;
+                const reduceDamage = poison.damage === 12 ? 10 : 6;
                 poison.quantity.pop();
                 const newPoison = new Poison();
-                newPoison.damage = poison.damage === 4 ? 4 : reduceDamage;
+                newPoison.damage = poison.damage === 6 ? 6 : reduceDamage;
                 newPoison.rounds = poison.rounds;
                 newPoison.quantity = poison.quantity;
 
@@ -724,6 +735,12 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         if (copyDefender.model.poison.rounds) {
             copyDefender.model.poison.rounds -= 1;
         }
+
+        //  const { enchantedProtection } = copyDefender.model;
+        // if (enchantedProtection) {
+        //    const reduction = copyAttacker.model.poison.damage * 0.3;
+        //    copyAttacker.model.poison.damage -= Math.round(reduction * 100) / 100;
+        // }
 
         return copyDefender;
     }
@@ -773,7 +790,9 @@ export default class FightRoom extends Room<FightGameplaySchema> {
                     notBlockedAttacks,
                     ultimateFocusValue,
                     defender.model.damagePrevention,
+                    copyDefender?.model,
                 );
+
                 copyDefender.model.hp = defender.model.hp - damage;
                 const maxHpDefender = copyDefender.model.max_hp;
                 const maxHpAttacker = copyAttacker.model.max_hp;
@@ -789,7 +808,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
             }
         }
 
-        this.performPoison(attacker, round);
+        this.performPoison(attacker, defender, round);
         if (reverseEnemyActions) {
             copyAttacker = this.performReverseEnemyActions(defender);
         }
@@ -887,14 +906,10 @@ export default class FightRoom extends Room<FightGameplaySchema> {
     }
 
     startNextRound(player1: Player, player2: Player, round: GameplayRoundSchema): void {
-        let copyPlayer1 = player1;
-        let copyPlayer2 = player2;
-        copyPlayer2 = this.calculateDamagePoison(player1, player2, round);
-        copyPlayer1 = this.calculateDamagePoison(player2, player1, round);
         if (!this.isTestRoom) {
             this.broadcastPatch();
         }
-        this.nextRound({ player1: copyPlayer1, player2: copyPlayer2, round });
+        this.nextRound({ player1, player2, round });
 
         if (!this.isTestRoom) {
             this.broadcastPatch();
@@ -911,7 +926,6 @@ export default class FightRoom extends Room<FightGameplaySchema> {
 
         let round = this.state.rounds[this.state.currentRound];
         let [player1, player2] = this.getPlayersFromState(round);
-        [player1, player2] = this.subtractRoundEffects(player1, player2);
 
         player1 = this.removeUltimateFocus(player1);
         player2 = this.removeUltimateFocus(player2);
@@ -923,6 +937,12 @@ export default class FightRoom extends Room<FightGameplaySchema> {
 
         player1 = this.performUltimateFocus(player1, round);
         player2 = this.performUltimateFocus(player2, round);
+
+        player1 = this.calculateDamagePoison(player2, player1, round);
+        player2 = this.calculateDamagePoison(player1, player2, round);
+
+        console.log('PLAYER 1', player1.model.hp);
+        console.log('PLAYER 2', player2.model.hp);
 
         if (canPlayer1Move && !canPlayer2Deflect) {
             [player1, player2, round] = this.performHeals(player1, player2, round);
@@ -953,7 +973,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
 
         player1 = this.performRoundingHealth(player1);
         player2 = this.performRoundingHealth(player2);
-
+        [player1, player2] = this.subtractRoundEffects(player1, player2);
         round.finishedAt = Date.now();
 
         if (this.isGameOver()) {

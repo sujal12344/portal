@@ -68,6 +68,7 @@ export interface GameplayPlayer {
     damagePrevention: number;
     ultimateFocus: { value: number; limitRounds: number };
     poison: Poison;
+    enchantedProtection: boolean;
 }
 
 export interface Gameplay {
