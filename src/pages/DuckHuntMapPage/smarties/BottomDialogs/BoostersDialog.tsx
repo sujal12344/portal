@@ -7,6 +7,7 @@ import { BoosterType } from '$/types/hunt';
 import BottomDialogButton from '$/components/duck-hunt/BottomDialogButton';
 import useActivateBooster from '$/hooks/hunt/useActivateBooster';
 
+import styles from './BoostersDialog.module.css';
 import { activeBoosterSelectedAtom, currentBottomDialogAtom } from '../../state';
 import BoosterItem from '../../components/BoosterItem';
 
@@ -30,15 +31,18 @@ const BoostersDialogContent = () => {
 
     return (
         <>
-            {Object.entries(boosters).map(([type, count]) => (
-                <BoosterItem
-                    isActive={activeBooster === type}
-                    key={type}
-                    type={type as BoosterType}
-                    onClick={onBoosterClick}
-                    count={count}
-                />
-            ))}
+            <div className={styles.root}>
+                {Object.entries(boosters).map(([type, count]) => (
+                    <BoosterItem
+                        isActive={activeBooster === type}
+                        key={type}
+                        type={type as BoosterType}
+                        onClick={onBoosterClick}
+                        count={count}
+                    />
+                ))}
+            </div>
+
             <BottomDialogButton title="Use Booster" disabled={!activeBooster} onClick={onBoosterUse} />
         </>
     );
