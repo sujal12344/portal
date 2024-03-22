@@ -17,6 +17,7 @@ import { useFilteredOffers, useFilters, useInstantBuy, usePaginationData, useSor
 import { enrichOfferData } from '../../utils';
 import getFooterConfig from './config';
 import st from './TabOffers.module.scss';
+import useFilteredGenes from '../../hooks/useFilteredGenes';
 
 const DuckOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
@@ -37,7 +38,10 @@ const DuckOffers = (): JSX.Element => {
     );
 
     const filteredOffers = useFilteredOffers(ducksOnSale);
-    const offers = useSortedItems(filteredOffers);
+
+    const filterGenes = useFilteredGenes(filteredOffers);
+
+    const offers = useSortedItems(filterGenes);
 
     const {
         currentPage,

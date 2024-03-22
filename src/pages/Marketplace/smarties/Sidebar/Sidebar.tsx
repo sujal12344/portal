@@ -70,6 +70,15 @@ const Sidebar: FC<IProps> = ({ className }) => {
             })),
         [],
     );
+
+    const uniqueGenes = useMemo(() => {
+        const genes = Array.from({ length: 8 }, (_, i) => ({
+            name: String(i + 1),
+            title: String(i + 1),
+        }));
+        return genes;
+    }, []);
+
     const handleClick = useEffectiveCallback(() => setOpen((oldOpen) => !oldOpen));
     return (
         <div className={cn(st.sidebar, { [st.opened]: isOpened }, className)}>
@@ -134,47 +143,56 @@ const Sidebar: FC<IProps> = ({ className }) => {
                 )}
 
                 {!isItems && (
-                    <AdvancedFilters className={st.section}>
-                        {currentParam !== EItemTypes.TURTLES && <Rarity className={st.section} />}
+                    <>
+                        <AdvancedFilters className={st.section}>
+                            {currentParam !== EItemTypes.TURTLES && <Rarity className={st.section} />}
 
-                        {currentParam === EItemTypes.TURTLES && <FarmPower className={st.section} />}
-                        <CheckboxesSection
-                            className={st.section}
-                            paramName="colors"
-                            title={t('marketplace.color')}
-                            items={currentParam !== EItemTypes.TURTLES ? COLORS_ITEMS : TURTLE_COLORS_ITEMS}
-                        />
-
-                        <CheckboxesSection
-                            className={st.section}
-                            paramName="generations"
-                            title={t('marketplace.generations')}
-                            items={GENERATIONS_ITEMS}
-                        />
-
-                        <CheckboxesSection
-                            className={st.section}
-                            paramName="breeding"
-                            title={t('marketplace.breeding')}
-                            items={BREEDING_ITEMS}
-                        />
-
-                        <CheckboxesSection
-                            className={st.section}
-                            paramName="selectedGenes"
-                            title={t('marketplace.has_genes.title')}
-                            items={currentParam !== EItemTypes.TURTLES ? GENES_ITEMS : TURTLE_GENES_ITEMS}
-                        />
-
-                        {currentParam !== EItemTypes.TURTLES && (
+                            {currentParam === EItemTypes.TURTLES && <FarmPower className={st.section} />}
                             <CheckboxesSection
                                 className={st.section}
-                                paramName="hasAchievements"
-                                title={t('marketplace.has_achievements.title')}
-                                items={ACHIEVEMENTS_ITEMS}
+                                paramName="colors"
+                                title={t('marketplace.color')}
+                                items={currentParam !== EItemTypes.TURTLES ? COLORS_ITEMS : TURTLE_COLORS_ITEMS}
                             />
-                        )}
-                    </AdvancedFilters>
+
+                            <CheckboxesSection
+                                className={st.section}
+                                paramName="generations"
+                                title={t('marketplace.generations')}
+                                items={GENERATIONS_ITEMS}
+                            />
+
+                            <CheckboxesSection
+                                className={st.section}
+                                paramName="breeding"
+                                title={t('marketplace.breeding')}
+                                items={BREEDING_ITEMS}
+                            />
+
+                            <CheckboxesSection
+                                className={st.section}
+                                paramName="selectedGenes"
+                                title={t('marketplace.has_genes.title')}
+                                items={currentParam !== EItemTypes.TURTLES ? GENES_ITEMS : TURTLE_GENES_ITEMS}
+                            />
+
+                            {currentParam !== EItemTypes.TURTLES && (
+                                <CheckboxesSection
+                                    className={st.section}
+                                    paramName="hasAchievements"
+                                    title={t('marketplace.has_achievements.title')}
+                                    items={ACHIEVEMENTS_ITEMS}
+                                />
+                            )}
+                        </AdvancedFilters>
+
+                        <CheckboxesSection
+                            className={st.section}
+                            paramName="uniqueGenes"
+                            title={t('marketplace.uniqueGenes')}
+                            items={uniqueGenes}
+                        />
+                    </>
                 )}
             </div>
         </div>

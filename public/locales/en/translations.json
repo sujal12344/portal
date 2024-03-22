@@ -1509,7 +1509,8 @@
             "pet": "Pet",
             "consumable": "Consumable"
         },
-        "cataloguePlacement": "Catalogue"
+        "cataloguePlacement": "Catalogue",
+        "uniqueGenes": "Unique Genes"
     },
     "settings": {
         "address": "Wallet Address",

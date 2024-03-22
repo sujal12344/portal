@@ -33,6 +33,11 @@
 .h5 {
     font-size: 40px;
     line-height: 48px;
+
+    @media (max-width: 370px) {
+        font-size: 30px;
+        line-height: 36px;
+    }
 }
 
 .h6 {

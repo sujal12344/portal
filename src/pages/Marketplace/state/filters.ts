@@ -4,8 +4,7 @@ import { GENERATIONS, genesisDucks } from '$shared/constants';
 import { ARTEFACT_TYPE } from '$shared/enums';
 import { getItemGroups } from '$shared/domain/items';
 
-import { MAX_BUDGET_TO } from '../constants';
-import { MAX_FARM_POWER_TO } from '../constants';
+import { MAX_BUDGET_TO, MAX_FARM_POWER_TO } from '../constants';
 import { EDealTypes, EItemTypes, EStrategies } from '../types';
 
 export type Filters = {
@@ -25,6 +24,7 @@ export type Filters = {
     selectedGenes: string[];
     strategy: EStrategies;
     cataloguePlacement: string[];
+    uniqueGenes: string[];
 };
 
 const getDefaultValues = (obj: Record<string, unknown>): string[] => Object.keys(obj).map((key) => key);
@@ -46,6 +46,7 @@ export const DEFAULT_FILTERS = {
     selectedGenes: getDefaultValues(genesisDucks),
     strategy: EStrategies.JUST_TO_HAVE,
     cataloguePlacement: getItemGroups(),
+    uniqueGenes: ['0', '1', '2', '3', '4', '5', '6', '7', '8'],
 };
 
 const filtersAtom = atom<Filters>({
