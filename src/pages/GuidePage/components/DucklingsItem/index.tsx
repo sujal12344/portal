@@ -35,7 +35,7 @@ const DucklingsItem: FC<Props> = ({ activeId, onClick }) => {
                 type="icon-rounded"
                 color="cyan"
                 startIcon={<img src={ducklingIcon} alt="" className={cn(st.icon, st.iconBtnImg)} />}
-                href={ROUTES.HATCH_DUCKLING}
+                href={ROUTES.HATCH_DUCK}
             >
                 <Trans i18nKey="guide_page.accordion.ducklings.buttons.hatch" />
             </Button>

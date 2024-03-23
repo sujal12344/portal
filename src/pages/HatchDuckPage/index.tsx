@@ -1,18 +1,18 @@
-import type { FC } from 'react';
+import React, { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
-import duckIcon from '$/assets/svg/duck.svg';
-import ROUTES from '$/constants/routes';
-import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
+import ducklingImg from '$/assets/svg/ducks/duckling-with-bg.svg';
+import HatchedCardPlaceholder from '$/components/Cards/HatchedCardPlaceHolder';
 
 import PreviewCard from './PreviewCard';
 import HatchingDuck from './HatchingDuck';
 import { usePageData } from './hooks';
 import { cardsData } from './config';
 import st from './HatchDuckPage.module.scss';
+import BuyDuckling from './BuyDuckling';
 
 const HatchDuckPage: FC = () => {
     const { t } = useTranslation();
@@ -22,12 +22,13 @@ const HatchDuckPage: FC = () => {
         <div className={st.layout}>
             <div className={st.content}>
                 <div className={st.block}>
-                    <p className={st.text}>{t('hatch_duck.p1')}</p>
-
+                    <p className={st.text}>{t('hatch_duck.p2_white')}</p>
                     <p className={st.text}>
-                        <span className={st.pink}>{t('hatch_duck.p2_pink')}</span>
-
-                        {t('hatch_duck.p2_white')}
+                        <ol className={st.list}>
+                            <li className={st.item}>{t('hatch_duckling.steps.1')}</li>
+                            <li className={st.item}>{t('hatch_duckling.steps.2')}</li>
+                            <li className={st.item}>{t('hatch_duckling.steps.3')}</li>
+                        </ol>
                     </p>
 
                     <div className={st.links}>
@@ -38,10 +39,19 @@ const HatchDuckPage: FC = () => {
                         <ExternalLink href={t('hatch_duck.links.get_strong_duck.link')}>
                             {t('hatch_duck.links.get_strong_duck.title')}
                         </ExternalLink>
+                        <ExternalLink className={st.link} href={t('guide.grow_link')}>
+                            {t('hatch_duckling.full_guide')}
+                        </ExternalLink>
+                    </div>
+                    <div className={st.layout}>
+                        <div className={st.duckling}>
+                            <img src={ducklingImg} alt="new duckling" />
+                        </div>
+                        <BuyDuckling />
                     </div>
                 </div>
 
-                {Boolean(hatchingDucks.length) && (
+                {hatchingDucks.length ? (
                     <div className={cn(st.block, st.hatchedDucksList)}>
                         {hatchingDucks.map((params) => (
                             <HatchingDuck
@@ -52,23 +62,15 @@ const HatchDuckPage: FC = () => {
                             />
                         ))}
                     </div>
+                ) : (
+                    <div className={st.block}>
+                        <HatchedCardPlaceholder />
+                    </div>
                 )}
-
-                <div className={st.block}>
-                    <Button
-                        fluid
-                        className={st.button}
-                        href={ROUTES.MARKETPLACE_OFFERS}
-                        color="pink"
-                        type="icon-rounded"
-                        startIcon={<img src={duckIcon} alt="" className={st.icon} />}
-                    >
-                        {t('hatch_duck.buttons.buy')}
-                    </Button>
-                </div>
             </div>
 
             <div className={cn(st.cards)}>
+                <p className={st.text}>{t('hatch_duck.p3')}</p>
                 <MobileScrollerContainer className={st.cardsMiddle}>
                     <div className={st.cardsInner}>
                         {cardsData.map(({ gene, name, background, img }) => (

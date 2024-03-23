@@ -1,8 +1,6 @@
 import type { Middleware } from 'redux';
 import { toast } from 'react-toastify';
 
-import { EConvertFormat } from 'waves-helper/lib/interface';
-
 import { getAssetID } from '$shared/domain/constants';
 
 import buyEggsService, {
@@ -86,14 +84,8 @@ const buyEggsMiddleware: Middleware = (store) => (next) => (action) => {
                     if (assetId)
                         apiService
                             .getAssetBalance(assetId, address)
-                            .then((e) => {
-                                const balance =
-                                    buyEggsService.lazyWavesHelper.convertAmount(
-                                        EConvertFormat.blockchain,
-                                        EConvertFormat.code,
-                                        asset,
-                                        e ?? 0,
-                                    ) || 0;
+                            .then(() => {
+                                const balance = 0;
                                 if (startBalance === null) {
                                     startBalance = balance;
                                 } else if (startBalance !== balance) {
@@ -121,13 +113,7 @@ const buyEggsMiddleware: Middleware = (store) => (next) => (action) => {
             } else if (step === BuyEggsEnum.PENDING_TRANSFER_EGGS) {
                 clearInterval(window.buyEggGetAssetBalance);
                 store.dispatch(buyEggsSetStep(BuyEggsEnum.LOADING));
-                const amount =
-                    buyEggsService.lazyWavesHelper.convertAmount(
-                        EConvertFormat.code,
-                        EConvertFormat.blockchain,
-                        asset,
-                        amountOfDeposit,
-                    ) || 0;
+                const amount = 0;
                 buyEggsService
                     .buyEggs(amount, authType, assetId)
                     .then(() => {

@@ -14,7 +14,6 @@ import icoRentalplace from './img/rentalplace.svg';
 import icoPool from './img/pool.svg';
 import icoMyBids from './img/my-bids.png';
 import icoIncubator from './img/incubator.svg';
-import icoDuckling from './img/duckling.svg';
 import icoBreeding from './img/breeding.svg';
 import icoCollectiveFarms from './img/collective-farms.svg';
 import icoGuide from './img/guide.svg';
@@ -74,7 +73,6 @@ const SidebarNav: FC<IProps> = ({ className }) => {
                 />
             )}
             <SidebarNavItem path={ROUTES.HATCH_DUCK} textKey="sidebar.nav.hatch_duck" icon={icoIncubator} />
-            <SidebarNavItem path={ROUTES.HATCH_DUCKLING} textKey="sidebar.nav.hatch_duckling" icon={icoDuckling} />
             {isAuth && <SidebarNavItem path={ROUTES.BREEDING} textKey="sidebar.nav.breeding" icon={icoBreeding} />}
             {isPoolEnabled && <SidebarNavItem path={ROUTES.POOL} textKey="sidebar.nav.pool" icon={icoPool} isBeta />}
             {isStatisticsEnabled && (

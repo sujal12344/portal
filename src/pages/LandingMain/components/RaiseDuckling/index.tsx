@@ -38,7 +38,7 @@ const RaiseDuckling = forwardRef<HTMLDivElement, Props>(({ id }, ref): JSX.Eleme
                 ))}
             </div>
 
-            <Button external size="big" className={cn(commonSt.button, st.button)} href={ROUTES.HATCH_DUCKLING}>
+            <Button external size="big" className={cn(commonSt.button, st.button)} href={ROUTES.HATCH_DUCK}>
                 {t('landing_main.raise_duckling.button')}
             </Button>
         </section>

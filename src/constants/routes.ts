@@ -17,7 +17,6 @@ const ROUTES = {
     FARM: '/portfolio/:address/:tab?',
     HATCH_DUCK: '/hatch-duck',
     HATCH_TURTLE: '/hatch-turtle',
-    HATCH_DUCKLING: '/hatch-duckling',
     BREEDING: '/breeding',
     TURTLES_BREEDING: '/turtles-breeding',
     COLLECTIVE_FARMS: '/collective-farms',

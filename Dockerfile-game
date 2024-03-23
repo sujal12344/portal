@@ -1,7 +1,6 @@
 FROM node:16-slim
 WORKDIR /app
 COPY ./src /app/src
-COPY ./patches /app/patches
 COPY ./backend /app/backend
 COPY ./shared /app/shared
 WORKDIR /app/backend

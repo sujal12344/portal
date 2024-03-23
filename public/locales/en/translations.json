@@ -357,7 +357,8 @@
     "hatch_duck": {
         "p1": "Ducks are unique NFTs, collectible items serving as a source of passive or active income. Each duck has a set of genes determining their rarity, farming power and abilities within the Metaverse’s worlds.",
         "p2_pink": "Newly-hatched ducks are mainly used to get a rarer duck through breeding. ",
-        "p2_white": "There are 4 first-generation ducks available in the incubator, all of which have 8 genes of one kind. The probability of each duck hatching is 25%. The background color also plays a role and is selected randomly.",
+        "p2_white": "Each duck has a set of genes determining their rarity, farming power. Newly-hatched ducks are mainly used to get a rarer duck through breeding. The background color also plays a role and is selected randomly.",
+        "p3": "There are 4 first-generation ducks available in the incubator:",
         "links": {
             "about_ducks": {
                 "title": "About ducks",
@@ -390,14 +391,13 @@
     },
     "hatch_duckling": {
         "steps": {
-            "0": "A duckling can be raised into a valuable NFT duck, which require less EGG than hatching",
-            "1": "You will also need the duckling to participate in some games",
-            "2": "A duckling turns into an NFT duck after you provide certain feed amount in SPICE",
-            "3": "The amount of feed available for purchase is limited and equals to your Metaverse games"
+            "1": "Buy a duckling for $EGG, $vEGG or win it in a game.",
+            "2": "Feed the duckling a certain amount of $SPICE, and convert him into a genesis duck",
+            "3": "Wait a few blocks and convert your completed duckling into one of the 4 genesis"
         },
-        "full_guide": "Full Guide",
-        "buy_free": "Buy for free, saved {{ducklingSpentCoupons}} EGG",
-        "buy": "Buy for {{price}}, saved {{ducklingSpentCoupons}} EGG",
+        "full_guide": "Duckling Guide",
+        "buy_free": "Get duckling for {{ducklingSpentCoupons}} $vEGG",
+        "buy": "Buy duckling for {{price}}, saved {{ducklingSpentCoupons}} EGG",
         "feed_limit": {
             "title": "Current Feed Limit",
             "action": "Increase"
@@ -508,6 +508,7 @@
         },
         "claim": {
             "claim_btn_ready": "Claim the duck",
+            "claim_btn_empty": "Nothing to claim",
             "claim_btn_in_progress": "Raising a duck..."
         }
     },
@@ -1037,7 +1038,7 @@
                 "duckling_two": "40% Duckling",
                 "duckling_three": "80% Duckling",
                 "perch": "Perch",
-                "art_fire_armour": "Fire Suite Armour",
+                "art_fire_armour": "Fire Suit Armour",
                 "art_sledge": "Sledge",
                 "art_item_dupli": "Item Duplicator",
                 "art_gngr_bread": "Gingerbread",
@@ -1156,9 +1157,9 @@
                 "duckling_two": "40% Duckling",
                 "duckling_three": "80% Duckling",
                 "perch": "Perch",
-                "art_fire_armour": "Fire Suite Armour",
-                "art_fire_shield": "Fire Suite Shield",
-                "art_fire_tail": "Fire Suite Tail",
+                "art_fire_armour": "Fire Suit Armour",
+                "art_fire_shield": "Fire Suit Shield",
+                "art_fire_tail": "Fire Suit Tail",
                 "beach_d": "Beach D",
                 "beach_s": "Beach S",
                 "beach_r": "Beach R",
@@ -2334,23 +2335,23 @@
             "art_cupid": { "title": "Cupid", "description": "Beware of his mighty power" },
             "art_peacocktail": { "title": "Peacocktail", "description": "Beautiful tail with enigmatic secret" },
             "art_fire_armour": {
-                "title": "Fire Suite Armour",
+                "title": "Fire Suit Armour",
                 "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
             },
             "art_fire_helmet": {
-                "title": "Fire Suite Helmet",
+                "title": "Fire Suit Helmet",
                 "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
             },
             "art_fire_shield": {
-                "title": "Fire Suite Shield",
+                "title": "Fire Suit Shield",
                 "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
             },
             "art_fire_sword": {
-                "title": "Fire Suite Sword",
+                "title": "Fire Suit Sword",
                 "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
             },
             "art_fire_tail": {
-                "title": "Fire Suite Tail",
+                "title": "Fire Suit Tail",
                 "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
             }
         }

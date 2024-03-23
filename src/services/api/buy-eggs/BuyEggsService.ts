@@ -1,7 +1,5 @@
 import axios from 'axios';
-import { WavesHelper } from 'waves-helper';
 
-import type { Assets } from '$shared/constants';
 import { isAddress } from '$shared/domain/guards';
 import { urlString } from '$shared/utils';
 
@@ -9,45 +7,12 @@ import { API_URL } from '$/constants';
 
 import type { IPaymentLog, TransferAddress, TransferPlatform } from './types';
 import { authService } from '../../authentication';
-import { DepositAddressPairEnum, DepositTypeEnum } from './enums';
-
-type Rates = {
-    BTC: number;
-    EGG: number;
-    ETH: number;
-    WAVES: number;
-    XTN: number;
-    USDT: number;
-};
+import { DepositAddressPairEnum } from './enums';
 
 class BuyEggsService {
     accessToken: string | null = null;
 
     baseUrl = 'https://api.waves.exchange';
-
-    rateUsdt: Rates = {
-        BTC: 0,
-        EGG: 0,
-        ETH: 0,
-        WAVES: 0,
-        XTN: 0,
-        USDT: 1,
-    };
-
-    private wavesHelper?: WavesHelper;
-
-    get lazyWavesHelper(): WavesHelper {
-        if (!this.wavesHelper) {
-            this.wavesHelper = new WavesHelper();
-        }
-        return this.wavesHelper;
-    }
-
-    constructor() {
-        setTimeout(() => {
-            this.getRate();
-        }, 3000);
-    }
 
     async setLog(data: IPaymentLog): Promise<void> {
         axios
@@ -71,30 +36,6 @@ class BuyEggsService {
             console.error('[ERROR] Trying to get payment log for', address, e);
             return [];
         }
-    }
-
-    async getWavesPrice(): Promise<number | null> {
-        return this.lazyWavesHelper.getRate('WAVES');
-    }
-
-    async getRate(): Promise<Rates> {
-        this.rateUsdt = {
-            BTC: this.lazyWavesHelper.getRate('BTC') ?? 0,
-            EGG: this.lazyWavesHelper.getRate('EGG') ?? 0,
-            ETH: this.lazyWavesHelper.getRate('ETH') ?? 0,
-            WAVES: this.lazyWavesHelper.getRate('WAVES') ?? 0,
-            XTN: this.lazyWavesHelper.getRate('XTN') ?? 0,
-            USDT: 1,
-        };
-        return this.rateUsdt;
-    }
-
-    calculateExchangeAmount(currencyFrom: DepositTypeEnum, amount: number): number {
-        let rateUsdt;
-        if (currencyFrom === DepositTypeEnum.USDT) {
-            rateUsdt = this.rateUsdt[currencyFrom];
-        }
-        return (amount * rateUsdt) / this.rateUsdt.EGG;
     }
 
     async fetchAccessToken(publicKey: string, authType: string): Promise<string | void> {
@@ -126,47 +67,6 @@ class BuyEggsService {
                     return response.access_token;
                 });
         }
-    }
-
-    async getAllDepositAddress(
-        publicKey: string,
-        authType: string,
-    ): Promise<Partial<Record<keyof Assets, TransferAddress>>> {
-        if (this.accessToken === null) {
-            this.accessToken = (await this.fetchAccessToken(publicKey, authType)) || null;
-        }
-        const ETH = await axios
-            .get(`${this.baseUrl}/v1/deposit/addresses/ETH/ETH`, {
-                headers: { Authorization: `Bearer ${this.accessToken}` },
-            })
-            .then((e) => ({
-                address: e.data.deposit_addresses[0],
-                depositLimits: e.data.currency.allowed_amount,
-            }));
-
-        const USDT = await axios
-            .get(`${this.baseUrl}/v1/deposit/addresses/USDT/ETH`, {
-                headers: { Authorization: `Bearer ${this.accessToken}` },
-            })
-            .then((e) => ({
-                address: e.data.deposit_addresses[0],
-                depositLimits: e.data.currency.allowed_amount,
-            }));
-
-        const BTC = await axios
-            .get(`${this.baseUrl}/v1/deposit/addresses/BTC/BTC`, {
-                headers: { Authorization: `Bearer ${this.accessToken}` },
-            })
-            .then((e) => ({
-                address: e.data.deposit_addresses[0],
-                depositLimits: e.data.currency.allowed_amount,
-            }));
-
-        return {
-            BTC,
-            USDT,
-            ETH,
-        };
     }
 
     casheETH;

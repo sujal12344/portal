@@ -6,7 +6,6 @@ import { WelcomeContent } from '$/components/WelcomeView';
 import Text from '$/components/common/Text';
 import marketplaceIcon from '$/assets/svg/button-circles/marketplace.svg';
 import eggsIcon from '$/assets/svg/button-circles/eggs.svg';
-import ducklingIcon from '$/assets/svg/button-circles/duckling.svg';
 import WelcomeLink from '$/components/WelcomeView/WelcomeLink';
 
 import Page from '../../components/Page';
@@ -35,12 +34,6 @@ const SuccessPage = (): JSX.Element => {
                     color="pink"
                 />
                 <WelcomeLink href={ROUTES.HATCH_DUCK} title="portfolio.empty.hatch" icon={eggsIcon} color="yellow" />
-                <WelcomeLink
-                    href={ROUTES.HATCH_DUCKLING}
-                    title="portfolio.empty.raise"
-                    icon={ducklingIcon}
-                    color="cyan"
-                />
             </WelcomeContent>
         </Page>
     );

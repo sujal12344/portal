@@ -1,6 +1,5 @@
 FROM node:16 as build-stage
 WORKDIR /app
-COPY ./patches /app/patches
 COPY package.json /app/
 COPY tsconfig.json /app/
 COPY yarn.lock /app/
@@ -51,7 +50,6 @@ COPY tsconfig.json /app/
 COPY yarn.lock /app/
 COPY config-overrides.js /app/
 COPY ./src /app/src
-COPY ./patches /app/patches
 WORKDIR /app
 RUN yarn install
 

@@ -1,6 +1,5 @@
 FROM node:16 as build-stage
 WORKDIR /app
-COPY ./patches /app/patches
 COPY package.json /app/
 COPY tsconfig.json /app/
 COPY yarn.lock /app/
@@ -32,7 +31,6 @@ COPY --from=build-stage /app/build/ /app/build
 COPY ./src /app/src
 COPY ./backend /app/backend
 COPY ./shared /app/shared
-COPY ./patches /app/patches
 WORKDIR /app/backend
 RUN yarn --prod
 

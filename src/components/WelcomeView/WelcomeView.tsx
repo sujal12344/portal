@@ -4,7 +4,6 @@ import { generatePath } from 'react-router';
 import guideIcon from '$/assets/svg/button-circles/guide.svg';
 import marketplaceIcon from '$/assets/svg/button-circles/marketplace.svg';
 import eggsIcon from '$/assets/svg/button-circles/eggs.svg';
-import ducklingIcon from '$/assets/svg/button-circles/duckling.svg';
 
 import WelcomeContent from './WelcomeContent';
 import WelcomeLink from './WelcomeLink';
@@ -29,7 +28,6 @@ const WelcomeView: FC<Props> = ({ title, className }) => (
             color="pink"
         />
         <WelcomeLink href={ROUTES.HATCH_DUCK} title="portfolio.empty.hatch" icon={eggsIcon} color="yellow" />
-        <WelcomeLink href={ROUTES.HATCH_DUCKLING} title="portfolio.empty.raise" icon={ducklingIcon} color="cyan" />
     </WelcomeContent>
 );
 

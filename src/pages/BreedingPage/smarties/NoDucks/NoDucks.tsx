@@ -6,7 +6,6 @@ import { ROUTES } from '$/constants';
 import guideIcon from '$/assets/svg/button-circles/guide.svg';
 import marketplaceIcon from '$/assets/svg/button-circles/marketplace.svg';
 import eggsIcon from '$/assets/svg/button-circles/eggs.svg';
-import ducklingIcon from '$/assets/svg/button-circles/duckling.svg';
 import useAuth from '$/hooks/useAuth';
 import useAppConfig from '$/hooks/useAppConfig';
 import useDucksForBreeding from '$/hooks/duck/useDucksForBreeding';
@@ -35,7 +34,6 @@ const NoDucks = (): JSX.Element => {
                 icon={marketplaceIcon}
             />
             <WelcomeLink color="yellow" href={ROUTES.HATCH_DUCK} title="breeding.empty.hatch" icon={eggsIcon} />
-            <WelcomeLink color="cyan" href={ROUTES.HATCH_DUCKLING} title="breeding.empty.raise" icon={ducklingIcon} />
         </WelcomeContent>
     );
 };

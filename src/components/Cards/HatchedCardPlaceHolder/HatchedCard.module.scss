@@ -1,0 +1,36 @@
+@import '/src/styles/mixins';
+
+.card {
+    background: conic-gradient(
+            from 212.73deg at 50% 47.92%,
+            #21275f -77.33deg,
+            #8e918f 6.19deg,
+            #8e918f 131.25deg,
+            #8e918f 209.74deg,
+            #21275f 282.67deg,
+            #8e918f 366.19deg
+        ),
+        #e742c2;
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        backdrop-filter: blur(100px);
+        pointer-events: none;
+    }
+}
+
+.img,
+.footer {
+    position: relative;
+    z-index: 1;
+}
+
+.btn {
+    border-top: 1px solid transparentize($color-white, 0.8);
+}

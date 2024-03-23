@@ -40,7 +40,7 @@ const getLinks = (address: addressId, logOut: () => void): Block[] => [
             },
             {
                 external: false,
-                href: ROUTES.HATCH_DUCKLING,
+                href: ROUTES.HATCH_DUCK,
                 title: 'Incubator',
             },
             {

@@ -16,7 +16,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 
-import st from '../HatchDucklingPage.module.scss';
+import st from './HatchDuckPage.module.scss';
 
 const BuyDuckling = (): JSX.Element => {
     const { t } = useTranslation();

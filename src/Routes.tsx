@@ -52,7 +52,6 @@ const Routes = ({ location }) => (
             <Route path={ROUTES.ONBOARDING} component={AppRoutes} />
             <Route path={ROUTES.HATCH_DUCK} component={AppRoutes} />
             <Route path={ROUTES.HATCH_TURTLE} component={AppRoutes} />
-            <Route path={ROUTES.HATCH_DUCKLING} component={AppRoutes} />
             <Route path={ROUTES.SETTINGS} component={AppRoutes} />
             <Route path={ROUTES.REFERRALS} component={AppRoutes} />
             <Route path={ROUTES.BALANCE} component={AppRoutes} />

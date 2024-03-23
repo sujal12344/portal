@@ -1,0 +1,44 @@
+diff --git a/node_modules/react-scripts/scripts/utils/verifyTypeScriptSetup.js b/node_modules/react-scripts/scripts/utils/verifyTypeScriptSetup.js
+index 949f34a..d650656 100644
+--- a/node_modules/react-scripts/scripts/utils/verifyTypeScriptSetup.js
++++ b/node_modules/react-scripts/scripts/utils/verifyTypeScriptSetup.js
+@@ -128,7 +128,7 @@ function verifyTypeScriptSetup() {
+     allowSyntheticDefaultImports: { suggested: true },
+     strict: { suggested: true },
+     forceConsistentCasingInFileNames: { suggested: true },
+-    noFallthroughCasesInSwitch: { suggested: true },
++    // noFallthroughCasesInSwitch: { suggested: true },
+
+     // These values are required and cannot be changed by the user
+     // Keep this in sync with the webpack config
+@@ -145,18 +145,18 @@ function verifyTypeScriptSetup() {
+     resolveJsonModule: { value: true, reason: 'to match webpack loader' },
+     isolatedModules: { value: true, reason: 'implementation limitation' },
+     noEmit: { value: true },
+-    jsx: {
+-      parsedValue:
+-        hasJsxRuntime && semver.gte(ts.version, '4.1.0-beta')
+-          ? ts.JsxEmit.ReactJSX
+-          : ts.JsxEmit.React,
+-      value:
+-        hasJsxRuntime && semver.gte(ts.version, '4.1.0-beta')
+-          ? 'react-jsx'
+-          : 'react',
+-      reason: 'to support the new JSX transform in React 17',
+-    },
+-    paths: { value: undefined, reason: 'aliased imports are not supported' },
++    // jsx: {
++    //   parsedValue:
++    //     hasJsxRuntime && semver.gte(ts.version, '4.1.0-beta')
++    //       ? ts.JsxEmit.ReactJSX
++    //       : ts.JsxEmit.React,
++    //   value:
++    //     hasJsxRuntime && semver.gte(ts.version, '4.1.0-beta')
++    //       ? 'react-jsx'
++    //       : 'react',
++    //   reason: 'to support the new JSX transform in React 17',
++    // },
++    // paths: { value: undefined, reason: 'aliased imports are not supported' },
+   };
+
+   const formatDiagnosticHost = {
