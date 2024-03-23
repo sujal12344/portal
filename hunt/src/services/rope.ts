@@ -126,7 +126,6 @@ const calcRopeStatusAndPrice = (
     if (currentDistance < ropeMinDistance) {
         ropeStatus = RopeStatusEnum.NotAvailable;
     }
-    console.log('ropeMaxPrice', ropeMaxPrice, (ropeMaxPrice / 1000) * ropeMaxDistance);
     const price =
         (ropeMaxPrice / 1000) *
         ropeMaxDistance *
