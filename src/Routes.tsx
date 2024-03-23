@@ -4,7 +4,6 @@ import { Route, Switch, withRouter } from 'react-router-dom';
 import ROUTES from '$/constants/routes';
 import PageLoader from '$/components/common/PageLoader';
 
-const SpecificLandingRoutes = lazy(() => import('./routes/SpecificLandingRoutes'));
 const LoginRoutes = lazy(() => import('./routes/LoginRoutes'));
 const DuckWarsRoutes = lazy(() => import('./routes/DuckWarsRoutes'));
 const AppRoutes = lazy(() => import('./routes/AppRoutes'));
@@ -19,11 +18,6 @@ const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 const Routes = ({ location }) => (
     <Suspense fallback={<PageLoader />}>
         <Switch location={location}>
-            <Route path="/spencerx" component={SpecificLandingRoutes} />
-            <Route path="/pokraslampas" component={SpecificLandingRoutes} />
-            <Route path="/yan" component={SpecificLandingRoutes} />
-            <Route path="/maikel" component={SpecificLandingRoutes} />
-
             <Route path={ROUTES.LOGIN_SEED} component={LoginRoutes} />
             <Route path={ROUTES.LOGIN} component={LoginRoutes} />
 
