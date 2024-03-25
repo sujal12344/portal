@@ -228,7 +228,7 @@ abstract class CommonPricesBalanceService {
                 } = await this.helperService.http.get(`${this.API_URL}/v1/prices/${ofAssetName}`));
             }
         } catch (error: any) {
-            log('[ERROR] getAssetPrice', ofAssetName, inAssetName ?? '', error.message);
+            log('[ERROR] getAssetPrice', ofAssetName, inAssetName, this.API_URL ?? '', error.message);
         }
 
         return { price, decimals };
