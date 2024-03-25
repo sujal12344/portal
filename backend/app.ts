@@ -88,6 +88,7 @@ const startApp = async (): Promise<void> => {
     app.use(healthRouter);
 
     if (process.env.NODE_ENV === 'development') {
+        console.log('Starting in development mode');
         const { createServer } = require('http');
         const { Server } = require('@colyseus/core');
         const basicAuth = require('express-basic-auth');
@@ -136,10 +137,11 @@ const startApp = async (): Promise<void> => {
         require('./game/bullmq/index');
         // balanceTest();
     } else {
+        console.log('Starting in production mode');
         connectGameMongoose().catch(console.error);
         app.get('*', IndexRoutes);
         app.listen(port, () => {
-            console.log(`Ducks backend at http://localhost:${port}`);
+            console.log(`Ducks backend prd at http://localhost:${port}`);
         });
     }
 };
