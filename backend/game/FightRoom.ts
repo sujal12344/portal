@@ -926,6 +926,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
 
         let round = this.state.rounds[this.state.currentRound];
         let [player1, player2] = this.getPlayersFromState(round);
+        [player1, player2] = this.subtractRoundEffects(player1, player2);
 
         player1 = this.removeUltimateFocus(player1);
         player2 = this.removeUltimateFocus(player2);
@@ -973,7 +974,7 @@ export default class FightRoom extends Room<FightGameplaySchema> {
 
         player1 = this.performRoundingHealth(player1);
         player2 = this.performRoundingHealth(player2);
-        [player1, player2] = this.subtractRoundEffects(player1, player2);
+
         round.finishedAt = Date.now();
 
         if (this.isGameOver()) {
