@@ -17,4 +17,5 @@ export const ACHIEVEMENT_TYPES = {
     'genotype1': { color: 'platinum' },
     'generation1': { color: 'platinum' },
     'grownup': { color: 'platinum' },
+    'easter24': { color: 'golden' },
 };
