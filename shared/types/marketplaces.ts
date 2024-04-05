@@ -14,6 +14,7 @@ export interface ICachedMarketplaceBid {
 
 export interface ICachedMarketplaceAuction {
     auctionId: auctionId;
+    amount?: number;
     assetId: string;
     highestBid: integer;
     bids?: Record<bidId, ICachedMarketplaceBid>;

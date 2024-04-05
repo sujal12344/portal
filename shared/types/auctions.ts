@@ -12,6 +12,18 @@ export interface AuctionDetails {
     eggSell: boolean;
 }
 
+export interface AuctionEntity {
+    auctionId: string;
+    assetId: string;
+    currency: string;
+    description: string;
+    instantPrice: number;
+    startPrice: number;
+    startedAt: number;
+    status: string;
+    type: string;
+}
+
 export interface WithBids {
     highestBid: number;
     bids: Record<bidId, { bidId: bidId; amount: integer; author: addressId; status: BidStatusType }>;

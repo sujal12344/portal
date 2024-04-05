@@ -8,6 +8,7 @@ import {
     ICachedRentalMarketplaceResponse,
 } from '$shared/types/marketplaces';
 import { urlString } from '$shared/utils';
+// import { AuctionEntity } from '$shared/types/auctions';
 
 import { ascend, descend, sort } from '$/utils/functional';
 import { Filters } from '$/pages/MarketplaceRental/state/filters';

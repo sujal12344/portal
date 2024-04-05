@@ -1,0 +1,145 @@
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { AuctionEntity } from '$shared/types/auctions';
+
+import helperService from '$/services/api/helper';
+import useAuctions from '$/hooks/marketplace/useAuctions';
+
+import st from './Statistics.module.css';
+import TotalItem from './TotalItem';
+import Chart from './Chart';
+
+const Statistics: FC = () => {
+    const { t } = useTranslation();
+
+    const resAuctions = useAuctions([]);
+
+    const { data: allAuctions = [] } = resAuctions;
+
+    const monthAuctions = allAuctions.filter((obj) => {
+        const currentDate = new Date();
+        const objDate = new Date(obj.startedAt);
+        return objDate.getMonth() >= currentDate.getMonth() - 1 && objDate.getFullYear() === currentDate.getFullYear();
+    });
+
+    const yearAuctions = allAuctions.filter((auction) => {
+        const currentYear = new Date().getFullYear();
+        const auctionDate = new Date(auction.startedAt);
+        return auctionDate.getFullYear() >= currentYear - 1;
+    });
+
+    const getAmountAuctionsByType = (auctions, type: string): number => {
+        const filteredAuctions = auctions.filter((obj) => obj.type === type);
+        return filteredAuctions.length;
+    };
+
+    const getTotalAuctionsByStatus = (auctionsList: AuctionEntity[], status: string): number => {
+        const auctions = auctionsList ? auctionsList.filter((obj) => obj.status === status) : [];
+        return auctions.length;
+    };
+
+    const getTimeSeriesArr = (arr: AuctionEntity[], type: string): Array<[number, number]> => {
+        const result: Array<[number, number]> = [];
+        const auctions = arr.filter((obj) => obj.type === type).sort((a, b) => a.startedAt - b.startedAt);
+        const arrayDaysPassed = auctions.map((auction) => helperService.getDaysPassed(auction.startedAt));
+        const distinctDaysPassed = new Set(arrayDaysPassed);
+        distinctDaysPassed.forEach((daysPassed) => {
+            const arrRes = arrayDaysPassed.filter((days) => days === daysPassed);
+            result.push([daysPassed, arrRes.length]);
+        });
+        return result;
+    };
+
+    const timeSeriesItems = getTimeSeriesArr(yearAuctions, 'ARTEFACT');
+    const timeSeriesPetes = getTimeSeriesArr(yearAuctions, 'PETE');
+    const timeSeriesDucks = getTimeSeriesArr(yearAuctions, 'DUCK');
+    const timeSeriesTurtles = getTimeSeriesArr(yearAuctions, 'TRTL');
+
+    const sincronyzeArray = (arr) => {
+        const sincArr = [...arr];
+        const getPassedDays = (arr) => arr.map((obj) => obj[0]);
+        const passedDays = getPassedDays(timeSeriesItems)
+            .concat(getPassedDays(timeSeriesPetes))
+            .concat(getPassedDays(timeSeriesDucks))
+            .concat(getPassedDays(timeSeriesTurtles))
+            .sort((a, b) => b[0] - a[0]);
+        for (let i = 0; i < passedDays.length; i++) {
+            if (!sincArr.some((obj) => obj[0] === passedDays[i])) {
+                sincArr.splice(i, 0, [passedDays[i], 0]);
+            }
+        }
+        return sincArr.filter((obj) => obj[0] && obj[0] <= 366).sort((a, b) => b[0] - a[0]);
+    };
+
+    const sincItems = sincronyzeArray(timeSeriesItems);
+    const sincPetes = sincronyzeArray(timeSeriesPetes);
+    const sincDucks = sincronyzeArray(timeSeriesDucks);
+    const sincTurtles = sincronyzeArray(timeSeriesTurtles);
+
+    return (
+        <div className={st.container}>
+            <h2 className={st.label}>{t('statistics.marketplace.all_time')}</h2>
+            <div className={st.totals}>
+                <TotalItem
+                    title={t('statistics.marketplace.items')}
+                    value={String(getAmountAuctionsByType(allAuctions, 'ARTEFACT'))}
+                />
+                <TotalItem
+                    title={t('statistics.marketplace.petes')}
+                    value={String(getAmountAuctionsByType(allAuctions, 'PETE'))}
+                />
+                <TotalItem
+                    title={t('statistics.marketplace.ducks')}
+                    value={String(getAmountAuctionsByType(allAuctions, 'DUCK'))}
+                />
+                <TotalItem
+                    title={t('statistics.marketplace.turtles')}
+                    value={String(getAmountAuctionsByType(allAuctions, 'TRTL'))}
+                />
+                <TotalItem
+                    title={t('statistics.marketplace.total_open')}
+                    value={String(getTotalAuctionsByStatus(allAuctions, 'open'))}
+                />
+                <TotalItem
+                    title={t('statistics.marketplace.total_finished')}
+                    value={String(getTotalAuctionsByStatus(allAuctions, 'finished'))}
+                />
+                <TotalItem title={t('statistics.marketplace.total')} value={String(allAuctions.length)} />
+            </div>
+            <h2 className={st.label}>{t('statistics.marketplace.last_month')}</h2>
+            <div className={st.totals}>
+                <TotalItem
+                    title={t('statistics.marketplace.items')}
+                    value={String(getAmountAuctionsByType(monthAuctions, 'ARTEFACT'))}
+                />
+                <TotalItem
+                    title={t('statistics.marketplace.petes')}
+                    value={String(getAmountAuctionsByType(monthAuctions, 'PETE'))}
+                />
+                <TotalItem
+                    title={t('statistics.marketplace.ducks')}
+                    value={String(getAmountAuctionsByType(monthAuctions, 'DUCK'))}
+                />
+                <TotalItem
+                    title={t('statistics.marketplace.turtles')}
+                    value={String(getAmountAuctionsByType(monthAuctions, 'TRTL'))}
+                />
+                <TotalItem
+                    title={t('statistics.marketplace.total_open')}
+                    value={String(getTotalAuctionsByStatus(monthAuctions, 'open'))}
+                />
+                <TotalItem
+                    title={t('statistics.marketplace.total_finished')}
+                    value={String(getTotalAuctionsByStatus(monthAuctions, 'finished'))}
+                />
+                <TotalItem title={t('statistics.marketplace.total')} value={String(monthAuctions.length)} />
+            </div>
+            <div className={st.main}>
+                <Chart items={sincItems} petes={sincPetes} ducks={sincDucks} turtles={sincTurtles} />
+            </div>
+        </div>
+    );
+};
+
+export default Statistics;

@@ -1,5 +1,5 @@
 import { FC, useMemo, useState } from 'react';
-import { Route } from 'react-router-dom';
+import { Link, Route } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
@@ -86,8 +86,9 @@ const Sidebar: FC<IProps> = ({ className }) => {
                 <p>{t('marketplace.description')}</p>
 
                 <ExternalLink href={t('marketplace.trading_chat_link')}>{t('marketplace.trading_chat')}</ExternalLink>
+                <br />
+                <Link to={ROUTES.MARKETPLACE_STATISTICS}>{t('marketplace.statistics')}</Link>
             </div>
-
             {currentParam !== EItemTypes.STORE && (
                 <div className={st.sortingContainer}>
                     <OrderBy

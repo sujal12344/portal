@@ -9,6 +9,7 @@ const ROUTES = {
     MARKETPLACE_OFFERS_STORE: '/marketplace/offers?itemType=store&cataloguePlacement=CONSUMABLE',
     MARKETPLACE_BIDS: '/marketplace/my-bids',
     MARKETPLACE_RENT: '/marketplace/rent',
+    MARKETPLACE_STATISTICS: '/marketplace/statistics',
     OLD_MARKETPLACE: '/old/marketplace',
 
     LANDING: '/landing',

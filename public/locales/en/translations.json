@@ -1218,6 +1218,17 @@
             "rebirths_trtl": "Rebirths (Trtl)",
             "hatches_trtl": "Hatches (Trtl)",
             "breeding_trtl": "Breeding (Trtl)"
+        },
+        "marketplace": {
+            "all_time": "All Time",
+            "last_month": "Last Month",
+            "items": "Items - Created",
+            "petes": "Petes - Created",
+            "ducks": "Ducks - Created",
+            "turtles": "Turtles - Created",
+            "total": "Total",
+            "total_open": "Total - Open",
+            "total_finished": "Total - Finished"
         }
     },
     "pool": {
@@ -1315,6 +1326,7 @@
         }
     },
     "marketplace": {
+        "statistics": "Statistics",
         "loading_data": "Loading data from the blockchain – may take up to 30 seconds",
         "sort_by": "Sort by:",
         "background_color": "Background Color",

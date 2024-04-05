@@ -1176,6 +1176,17 @@
             "rebirth": "Renacimientos",
             "hatches": "Incubaciones",
             "breeding": "Cría"
+        },
+        "marketplace": {
+            "all_time": "En Todo",
+            "last_month": "El Mes Pasado",
+            "items": "Elementos - Criados",
+            "petes": "Petes - Criados",
+            "ducks": "Patas - Criados",
+            "turtles": "Tortugas - Criados",
+            "total": "Total",
+            "total_open": "Total - Abierta",
+            "total_finished": "Total - Finalizada"
         }
     },
     "pool": {

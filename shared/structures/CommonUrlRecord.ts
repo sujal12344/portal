@@ -7,6 +7,7 @@ abstract class CommonUrlRecord {
     abstract get APP_URL(): string;
     abstract get SCAN_URL(): string;
     abstract get BLOCKCHAIN_URL(): string;
+    abstract get CACHE_READER_URL(): string;
 
     STATICS_URL = 'https://static.wavesducks.com';
 

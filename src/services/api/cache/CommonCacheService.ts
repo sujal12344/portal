@@ -1,0 +1,23 @@
+import { AuctionEntity } from '$shared/types/auctions';
+
+import helperService from '../helper';
+
+class FrontendCacheService {
+    protected helperService = helperService;
+
+    fetchAuctions = async (auctionIds: string[]): Promise<AuctionEntity[]> => {
+        try {
+            const params = { params: auctionIds, size: 1000 };
+            const data = await this.helperService.http.get<AuctionEntity[]>(
+                `${this.helperService.API_URL}/v1/auctions`,
+                params,
+            );
+            return data.data;
+        } catch (error: any) {
+            console.error('An error occurred in method fetchAuction:', error.message);
+            throw error;
+        }
+    };
+}
+
+export default FrontendCacheService;

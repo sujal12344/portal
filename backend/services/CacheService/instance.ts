@@ -7,3 +7,4 @@ export * from './rental-ducks';
 export * from './transactions';
 export * from './turtles';
 export * from './statistics';
+export * from './auctions';

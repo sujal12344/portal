@@ -39,7 +39,6 @@ auctionsRouter.get('/auctions', async (req, res) => {
             size: { type: 'number' },
             page: { type: 'number' },
         });
-
         return getAuctions({ auctionIds: auctionId, assetIds: assetId, statuses: status }, { size, page }, sort);
     }, res);
 });

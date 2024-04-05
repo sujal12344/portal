@@ -1,5 +1,5 @@
 import CommonUrlRecord from '$shared/structures/CommonUrlRecord';
-import { isDevOnlyEnv } from '$shared/utils';
+import { isDevEnv, isDevOnlyEnv } from '$shared/utils';
 
 class FrontendUrlRecord extends CommonUrlRecord {
     get DOMAIN_HOST() {
@@ -39,6 +39,11 @@ class FrontendUrlRecord extends CommonUrlRecord {
     get IMAGES_SERVICE_URI() {
         return process.env.IMAGES_SERVICE_URI || this.IMAGES_SERVICE_URL;
     }
+
+    get CACHE_READER_URL() {
+        const STAGING_CACHE_READER_URL = 'https://cache.staging.wavesducks.com';
+        return process.env.CACHE_READER_URL || (isDevEnv() ? `http://localhost:8005` : STAGING_CACHE_READER_URL);
+    }
 }
 
 export const {
@@ -64,4 +69,5 @@ export const {
     RESERVE_DUXPLORER_URL,
     IMAGES_SERVICE_URL,
     STATICS_URL,
+    CACHE_READER_URL,
 } = new FrontendUrlRecord();

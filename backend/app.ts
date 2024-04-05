@@ -31,6 +31,7 @@ import turtlesRouter from './api/turtles';
 import itemsRouter from './api/items';
 import adminRouter from './api/admin';
 import statisticsRouter from './api/statistics';
+import auctionsRoutes from './api/auctions';
 import paymentRouter from './api/payment';
 import pricesRouter from './api/prices';
 import rentalDucksRouter from './api/rental-ducks';
@@ -85,6 +86,7 @@ const startApp = async (): Promise<void> => {
     app.use('/api', paymentRouter);
     app.use('/api', duxplorerProxyRouter);
     app.use('/api/v1', statisticsRouter);
+    app.use('/api/v1', auctionsRoutes);
     app.use(healthRouter);
 
     if (process.env.NODE_ENV === 'development') {

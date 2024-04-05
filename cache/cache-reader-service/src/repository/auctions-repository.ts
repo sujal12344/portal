@@ -29,6 +29,28 @@ const auctionsRepository = {
             ...join({ from: 'bids', to: 'bids', on: '$auctionId=bids.auctionId' }),
             ...order(sort),
             ...paginate(pagination),
+            {
+                $lookup: {
+                    from: 'nfts',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'nft',
+                },
+            },
+            {
+                $unwind: {
+                    path: '$nft',
+                    preserveNullAndEmptyArrays: false,
+                },
+            },
+            {
+                $addFields: {
+                    type: '$nft.type',
+                },
+            },
+            {
+                $unset: 'nft',
+            },
             { $unset: ['_id', '__v'] },
         ]);
     },

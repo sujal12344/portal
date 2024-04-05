@@ -29,5 +29,4 @@ apiRouter.use('/api/v1', rentalDucksRouter);
 apiRouter.use('/api/v1', turtlesRouter);
 apiRouter.use('/api/v1', statisticsRouter);
 apiRouter.use('/api/v1', boostersRouter);
-
 export default apiRouter;

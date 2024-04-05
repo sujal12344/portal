@@ -7,7 +7,7 @@ export interface StatisticsTimeSeriesFilter {
     to: string;
 }
 
-type TimeSeriesResultItem = { date: string; count: number };
+export type TimeSeriesResultItem = { date: string; count: number };
 
 export type StatisticsTimeSeriesResult = {
     hatches: TimeSeriesResultItem[];
@@ -19,4 +19,16 @@ export interface StatisticsTotalValuesResult {
     breedingCount: number;
     hatchesCount: number;
     rebirthsCount: number;
+}
+
+export interface AuctionEntity {
+    auctionId: string;
+    assetId: string;
+    currency: string;
+    description: string;
+    instantPrice: number;
+    startPrice: number;
+    startedAt: number;
+    status: string;
+    type: string;
 }
