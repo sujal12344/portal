@@ -93,12 +93,7 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
             }
             payments.push({
                 assetId: options[i].assetId,
-                amount:
-                    Math.ceil(
-                        (payments[0].amount / balances[minValueId.current].decimals) *
-                            options[i].index *
-                            (1 / options[minValueId.current].index),
-                    ) * options[i].decimals,
+                amount: Math.ceil(payments[0].amount * options[i].index * (1 / options[minValueId.current].index)),
             });
         }
         onDeposit(payments);
