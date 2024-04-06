@@ -130,7 +130,18 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
 
             <div className={classes.list}>
                 {options.map((poolItem, i) => (
-                    <div key={poolItem.title} className={cn(classes.listItem, !poolItem.available && classes.warning)}>
+                    <div
+                        key={poolItem.title}
+                        className={cn(
+                            classes.listItem,
+                            (!poolItem.available ||
+                                ((percentage * options[minValueId.current].available) / 100) *
+                                    poolItem.index *
+                                    (1 / options[minValueId.current].index) >
+                                    poolItem.available) &&
+                                classes.warning,
+                        )}
+                    >
                         <div className={classes.col}>
                             <img className={classes.img} src={poolItem.cover} alt="" />
                             <div>
