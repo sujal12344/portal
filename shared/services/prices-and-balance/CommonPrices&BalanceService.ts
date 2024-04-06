@@ -53,12 +53,6 @@ export const TOKEN_INFO: Record<keyof Assets, TokenInfo> = {
         title: 'WAVES',
         cover: '/static/img/token/waves.svg',
     },
-    EGG: {
-        assetId: EGG_ASSET_ID,
-        decimals: DECIMALS.EGG,
-        title: 'EGG',
-        cover: '/static/img/token/egg.svg',
-    },
     OLD_EGG: {
         assetId: OLD_EGG_ASSET_ID,
         decimals: DECIMALS.OLD_EGG,
@@ -142,6 +136,12 @@ export const TOKEN_INFO: Record<keyof Assets, TokenInfo> = {
         decimals: DECIMALS.DUXPLORER,
         title: 'DUXPLORER',
         cover: '/static/img/token/waves.svg',
+    },
+    EGG: {
+        assetId: EGG_ASSET_ID,
+        decimals: DECIMALS.EGG,
+        title: 'EGG',
+        cover: '/static/img/token/egg.svg',
     },
 };
 

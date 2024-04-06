@@ -56,20 +56,6 @@ abstract class CommonAMMPoolService {
         const calculatePrice1Procent = calculateEggShare / eggWeight;
         const calculateValueOtherAsset = calculatePrice1Procent * shareOtherAsset;
         const price = (calculateValueOtherAsset / otherAssetAmount) * Math.pow(10, otherAssetDecimals);
-        console.log(
-            'price calc',
-            price,
-            assetId,
-            eggWeight,
-            amountEgg,
-            shareOtherAsset,
-            otherAssetAmount,
-            eggDecimals,
-            otherAssetDecimals,
-            calculateEggShare,
-            calculatePrice1Procent,
-            calculateValueOtherAsset,
-        );
         return price;
     };
 
@@ -225,16 +211,6 @@ abstract class CommonAMMPoolService {
                 globalBalances.find(({ key }) => key === 'global_' + assetList[token].tokenId + '_balance')?.value,
                 8,
                 8,
-            );
-            console.log(
-                'price',
-                price,
-                assetList[token].tokenId,
-                assetList[token].value / Math.pow(10, 8),
-                eggWeight,
-                eggBalance,
-                tokenWeights.find(({ key }) => key === `static_${assetList[token].tokenId}_weight`)?.value,
-                globalBalances.find(({ key }) => key === 'global_' + assetList[token].tokenId + '_balance')?.value,
             );
             return price * (assetList[token].value / Math.pow(10, 8));
         });
