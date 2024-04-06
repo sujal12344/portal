@@ -88,7 +88,7 @@ export const useAMMStats = ({
                     0,
                 );
                 setUserShare(
-                    (dataMap.get(`${userAddress}_indexStaked`) ?? 0) / (dataMap.get(`global_indexStaked`) ?? 1),
+                    (dataMap.get(`${userAddress}_indexStaked`) ?? 0) / (dataMap.get(`global_poolToken_amount`) ?? 1),
                 );
                 setUserIndexStacked(dataMap.get(`${userAddress}_indexStaked`) ?? 0);
                 setAlreadyClaimed(alreadyClaimed);
