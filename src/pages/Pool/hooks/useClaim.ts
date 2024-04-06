@@ -7,14 +7,14 @@ import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
 const useClaim = (): {
-    claim: () => void;
+    claim: (amm: string) => void;
 } => {
     const { authType } = useAuth();
     const { t } = useTranslation();
 
-    const claim = useEffectiveCallback(async () => {
+    const claim = useEffectiveCallback(async (amm) => {
         try {
-            await transactionService.invokeAuthService(authService.AMMClaim, authType);
+            await transactionService.invokeAuthService(authService.AMMClaim, authType, amm);
 
             showSuccessMessage(t, 'Claim successfully!');
         } catch (e) {

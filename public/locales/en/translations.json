@@ -1233,7 +1233,8 @@
     },
     "pool": {
         "header": {
-            "trade": "Trade"
+            "trade": "Trade",
+            "select": "Select a pool"
         },
         "trade_modal": {
             "title": "Trade",
@@ -1260,8 +1261,8 @@
         },
         "total_item": {
             "liquidity": "Liquidity",
-            "volume": "Volume",
-            "fees": "Fees",
+            "volume": "Volume - Today",
+            "fees": "Fees - Today",
             "APY": "APY"
         },
         "main": {

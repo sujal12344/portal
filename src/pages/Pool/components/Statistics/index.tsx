@@ -1,4 +1,5 @@
-import { FC } from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+import { FC, useContext, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { sleep } from '$shared/utils';
@@ -16,8 +17,10 @@ import PoolComposition from './PoolComposition';
 import st from './Statistics.module.css';
 import TotalItem from './TotalItem';
 import useClaim from '../../hooks/useClaim';
+import { BuyWithCryptoContext } from '../../context';
 
 const Statistics: FC = () => {
+    const { selectedPool, detailsAssets } = useContext(BuyWithCryptoContext);
     const { t } = useTranslation();
     const { isAuth } = useAuth();
 
@@ -32,28 +35,39 @@ const Statistics: FC = () => {
         dailyRevenue,
         dailyVolume,
         monthlyVolume,
-    } = useAMMStats();
+    } = useAMMStats({ pool: selectedPool, detailsAssets });
+
     const { deposit } = useDeposit();
     const { withdraw } = useWithdraw();
     const { claim } = useClaim();
 
     const onWithdraw = useEffectiveCallback(async (amount) => {
-        await withdraw(amount);
-        await sleep(3000);
-        refetch();
+        if (selectedPool) {
+            await withdraw(amount, selectedPool.address);
+            await sleep(3000);
+            refetch();
+        }
     });
 
     const onDeposit = useEffectiveCallback(async (payments) => {
-        await deposit(payments);
-        await sleep(3000);
-        refetch();
+        if (selectedPool) {
+            await deposit(payments, selectedPool.address);
+            await sleep(3000);
+            refetch();
+        }
     });
 
     const onClaim = useEffectiveCallback(async () => {
-        await claim();
-        await sleep(3000);
-        refetch();
+        if (selectedPool) {
+            await claim(selectedPool.address);
+            await sleep(3000);
+            refetch();
+        }
     });
+
+    useEffect(() => {
+        refetch();
+    }, [selectedPool, detailsAssets]);
 
     return (
         <div className={st.container}>

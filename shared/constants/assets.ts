@@ -11,6 +11,13 @@ export type Assets = {
     XTN: string;
     WAVES: string;
     PETE: string;
+    STREET: string;
+    FOMO: string;
+    KHOLKHOZ: string;
+    TURTLE: string;
+    LATAM: string;
+    EGGPOINT: string;
+    DUXPLORER: string;
 };
 
 export const ASSET: RecordByEnv<Assets> = {
@@ -24,6 +31,13 @@ export const ASSET: RecordByEnv<Assets> = {
         XTN: 'DG2xFkPdDwKUoBkzGAhQtLpSGzfXLiCYPEzeKH2Ad24p',
         WAVES: 'WAVES',
         PETE: 'GAzAEjApmjMYZKPzri2g2VUXNvTiQGF7KDYZFFsP3AEq',
+        STREET: 'BZwEiYViUJR1uBigfaX6CukijBqnNwCzfTNEoGDwyRJB',
+        FOMO: '4YjKK22V4MMDjPh6HmF6nG7CQ6DrAxDzBaiikC4qyidQ',
+        KHOLKHOZ: '6aYkdeQtKXhZ2eyy9JpuLsFjjuXYSe7Tamdk49H2uzvU',
+        TURTLE: 'DtdhNw3fQNFriXidkLaoU5uCQBa7MiahjyQzxqms7GHy',
+        LATAM: '3pR8ATgoDzGC6NYMbxPgekGpyDRREKVTMhZB2w4762SZ',
+        EGGPOINT: 'FNMf6j59bWuJVbeG3ScygjncusccrCcAEbXYtB7C9Rth',
+        DUXPLORER: '45CYij99p2V8sdiRszj9oq5Z2E8GqbFmQ8MakUbaJ8Nw',
     },
     PRODUCTION: {
         OLD_EGG: 'JCGDtrVy64cCJ1wCKfCaiNQMnyYwii71TbE5QeAHfxgF',
@@ -35,6 +49,13 @@ export const ASSET: RecordByEnv<Assets> = {
         XTN: 'DG2xFkPdDwKUoBkzGAhQtLpSGzfXLiCYPEzeKH2Ad24p',
         WAVES: 'WAVES',
         PETE: 'GAzAEjApmjMYZKPzri2g2VUXNvTiQGF7KDYZFFsP3AEq',
+        STREET: '',
+        FOMO: '',
+        KHOLKHOZ: '',
+        TURTLE: '',
+        LATAM: '',
+        EGGPOINT: '',
+        DUXPLORER: '',
     },
     TEST: {
         OLD_EGG: '53bLXGQhnMxAoiWnza2SJQRp7hNQZVHnyrRziLmwdVjb',
@@ -46,6 +67,13 @@ export const ASSET: RecordByEnv<Assets> = {
         XTN: 'DG2xFkPdDwKUoBkzGAhQtLpSGzfXLiCYPEzeKH2Ad24p',
         WAVES: 'WAVES',
         PETE: 'GAzAEjApmjMYZKPzri2g2VUXNvTiQGF7KDYZFFsP3AEq',
+        STREET: 'BZwEiYViUJR1uBigfaX6CukijBqnNwCzfTNEoGDwyRJB',
+        FOMO: '4YjKK22V4MMDjPh6HmF6nG7CQ6DrAxDzBaiikC4qyidQ',
+        KHOLKHOZ: '6aYkdeQtKXhZ2eyy9JpuLsFjjuXYSe7Tamdk49H2uzvU',
+        TURTLE: 'DtdhNw3fQNFriXidkLaoU5uCQBa7MiahjyQzxqms7GHy',
+        LATAM: '3pR8ATgoDzGC6NYMbxPgekGpyDRREKVTMhZB2w4762SZ',
+        EGGPOINT: 'FNMf6j59bWuJVbeG3ScygjncusccrCcAEbXYtB7C9Rth',
+        DUXPLORER: '45CYij99p2V8sdiRszj9oq5Z2E8GqbFmQ8MakUbaJ8Nw',
     },
 };
 
@@ -59,4 +87,11 @@ export const DECIMAL: Record<keyof Assets, integer> = {
     USDT: 1e6 as integer,
     XTN: 1e6 as integer,
     PETE: 1e8 as integer,
+    STREET: 1e8 as integer,
+    FOMO: 1e8 as integer,
+    KHOLKHOZ: 1e8 as integer,
+    TURTLE: 1e8 as integer,
+    LATAM: 1e8 as integer,
+    EGGPOINT: 1e8 as integer,
+    DUXPLORER: 1e8 as integer,
 };

@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { FC, useContext, useEffect, useMemo, useState } from 'react';
 import { Trans } from 'react-i18next';
 
 import { noop } from '$shared/utils';
@@ -19,17 +19,18 @@ import { TradeData } from '../../types';
 import useBuyWithCrypto from '../../hooks';
 import Footer from './Footer';
 import { useTradeOptions } from '../../hooks/useTradeOptions';
-import getExchangeRate from '../../utils';
+import { BuyWithCryptoContext } from '../../context';
 
 export type Props = { isOpen: boolean; setIsOpen: (boolean) => void };
 
 const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
+    const { selectedPool } = useContext(BuyWithCryptoContext);
     const closeModal = useEffectiveCallback(() => setIsOpen(false));
-    const [rateAfterTrade, setRateAfterTrade] = useState(0);
+    const [baseRate, setBaseRate] = useState(0);
 
     useOnEscapePress(isOpen ? closeModal : noop);
 
-    const { pending, options, refetch } = useTradeOptions();
+    const { pending, options, refetch } = useTradeOptions({ amm: selectedPool?.address || '' });
     const { tradeData, setTradeData } = useBuyWithCrypto();
 
     const activeFromOption = useMemo(
@@ -42,13 +43,33 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
         [tradeData.cryptoTo, options],
     );
 
-    const calculateRateAfterTrade = useEffectiveCallback((data) => {
+    const calculateRateAfterTrade = useEffectiveCallback((data, field?) => {
+        if (selectedPool?.address === undefined) return;
         AMMPoolService.calculateRateAfterTrade({
             asset1: getAssetID(data.cryptoFrom),
             asset2: getAssetID(data.cryptoTo),
             amountToSwap: data.fromCount * DECIMALS[data.cryptoFrom],
+            amm: selectedPool?.address,
         }).then((toCount) => {
-            setRateAfterTrade(toCount / (data.fromCount * DECIMALS[data.cryptoFrom]));
+            const value = toCount / (data.fromCount * DECIMALS[data.cryptoFrom]);
+            // setRateAfterTrade(value);
+            if (field) {
+                setTradeData({
+                    ...data,
+                    cryptoFrom: data.cryptoFrom,
+                    toCount: value * data.fromCount,
+                    [field]: data[field],
+                });
+            }
+        });
+
+        AMMPoolService.calculateRateAfterTrade({
+            asset1: getAssetID(data.cryptoFrom),
+            asset2: getAssetID(data.cryptoTo),
+            amountToSwap: 10000,
+            amm: selectedPool?.address,
+        }).then((toCount) => {
+            setBaseRate(toCount / 10000);
         });
     });
 
@@ -62,15 +83,7 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
             return;
         }
 
-        AMMPoolService.getAssetToAssetPrice(getAssetID(data.cryptoFrom), getAssetID(data.cryptoTo)).then((realRate) => {
-            setTradeData({
-                ...data,
-                cryptoFrom: data.cryptoFrom,
-                toCount: realRate * data.fromCount,
-                [field]: data[field],
-            });
-        });
-        calculateRateAfterTrade(data);
+        calculateRateAfterTrade(data, field);
     });
 
     const handleExchangeFromSelected = useEffectiveCallback((data: TradeData) => {
@@ -85,20 +98,25 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
 
     useEffect(() => {
         calculateRateAfterTrade(tradeData);
-        AMMPoolService.getAssetToAssetPrice(getAssetID(tradeData.cryptoFrom), getAssetID(tradeData.cryptoTo)).then(
-            (realRate) => {
+        if (selectedPool?.address) {
+            AMMPoolService.getAssetToAssetPrice(
+                getAssetID(tradeData.cryptoFrom),
+                getAssetID(tradeData.cryptoTo),
+                selectedPool?.address || '',
+            ).then((realRate) => {
                 setTradeData({
                     ...tradeData,
                     toCount: realRate * tradeData.fromCount,
                 });
-            },
-        );
+            });
+        }
+
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    const [minToReceivePercentage, setMinToReceivePercentage] = useState(-10);
+    const [minToReceivePercentage, setMinToReceivePercentage] = useState(-1);
 
-    const minimumToReceive = (tradeData.toCount * (100 + Number(minToReceivePercentage))) / 100;
+    const minimumToReceive = tradeData.toCount - tradeData.toCount * (Math.abs(Number(minToReceivePercentage)) / 100);
 
     const onTrade = useEffectiveCallback(async () => {
         await trade(
@@ -106,13 +124,13 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
             Math.ceil(minimumToReceive * DECIMALS[tradeData.cryptoTo]),
             Math.ceil(tradeData.fromCount * DECIMALS[tradeData.cryptoFrom]),
             getAssetID(tradeData.cryptoFrom),
+            selectedPool?.address || '',
         );
         refetch();
     });
 
     const disabled = tradeData.cryptoFrom === tradeData.cryptoTo || tradeData.fromCount <= 0;
-    const exchangeRate = getExchangeRate(tradeData);
-    const priceImpact = !Number.isNaN(rateAfterTrade) ? ((exchangeRate - rateAfterTrade) / rateAfterTrade) * 100 : 0;
+    const priceImpact = (baseRate / (minimumToReceive / tradeData.fromCount)) * 100 - 100;
 
     return (
         <Modal isShown={isOpen} onClose={closeModal} className={classes.content} overlayClassName={classes.overlay}>

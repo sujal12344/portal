@@ -10,6 +10,13 @@ const DECIMALS: Record<keyof Assets, number> = {
     WAVES: 1e8,
     SPICE: 1e8,
     PETE: 1e8,
+    STREET: 1e8,
+    FOMO: 1e8,
+    KHOLKHOZ: 1e8,
+    TURTLE: 1e8,
+    LATAM: 1e8,
+    EGGPOINT: 1e8,
+    DUXPLORER: 1e8,
 };
 
 export default DECIMALS;

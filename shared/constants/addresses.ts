@@ -46,7 +46,6 @@ export type Addresses = {
     BURN_DAPP: string;
     LOTTERY_DAPP_ADDRESS: string;
     RENT_DAPP_ADDRESS: string;
-    AMM_DAPP_ADDRESS: string;
     AMM_DAPP_LAYER_2_ADDRESS: string;
     PETE_DAPP_ADDRESS: string;
 };
@@ -98,7 +97,6 @@ const ADDRESS: RecordByEnv<Addresses> = {
         BURN_DAPP: '3PFq5vswexHUS15BXYaKMXtTDVhkUfPXoG2',
         LOTTERY_DAPP_ADDRESS: '3PAoGogbTXt7nC4mvK7C8fQPJ1sQ5Yww21a',
         RENT_DAPP_ADDRESS: '3P8FgFUEvZCD1c6FkZM3zT5eYezocydyxDD',
-        AMM_DAPP_ADDRESS: '3P5s8fYvGZuf8WGv5SVJYqyo5mbXUhhtKWj',
         AMM_DAPP_LAYER_2_ADDRESS: '3PApVHkhfXbtavRDKEmUnQ6erZ3FqvTmvTs',
         PETE_DAPP_ADDRESS: '3PBf2jd3ZEPX7NHQvVarscTjLQ8bk43uAfn',
     },
@@ -148,7 +146,6 @@ const ADDRESS: RecordByEnv<Addresses> = {
         BURN_DAPP: '3PFq5vswexHUS15BXYaKMXtTDVhkUfPXoG2',
         LOTTERY_DAPP_ADDRESS: '3PCVPZDhdLoGNvxNivQ2Cn1Rq6rJn1RKy6P',
         RENT_DAPP_ADDRESS: '3P355gZeQTTSwE5Cynz9FQekvWJRhASBHFC',
-        AMM_DAPP_ADDRESS: '3PAZsTidSJHjo1xxqY9t3Rvuk144u3EHQXQ',
         AMM_DAPP_LAYER_2_ADDRESS: '3PJwsxCtCXTxex5dPSFjYGp95mxF1BDJDnq',
         PETE_DAPP_ADDRESS: '3PBf2jd3ZEPX7NHQvVarscTjLQ8bk43uAfn',
     },
@@ -198,7 +195,6 @@ const ADDRESS: RecordByEnv<Addresses> = {
         BURN_DAPP: '3PFq5vswexHUS15BXYaKMXtTDVhkUfPXoG2',
         LOTTERY_DAPP_ADDRESS: '3PAoGogbTXt7nC4mvK7C8fQPJ1sQ5Yww21a',
         RENT_DAPP_ADDRESS: '3P8FgFUEvZCD1c6FkZM3zT5eYezocydyxDD',
-        AMM_DAPP_ADDRESS: '3P5s8fYvGZuf8WGv5SVJYqyo5mbXUhhtKWj',
         AMM_DAPP_LAYER_2_ADDRESS: '3PApVHkhfXbtavRDKEmUnQ6erZ3FqvTmvTs',
         PETE_DAPP_ADDRESS: '3PBf2jd3ZEPX7NHQvVarscTjLQ8bk43uAfn',
     },

@@ -58,7 +58,7 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
     useEffect(() => {
         pricesBalanceService.getUserTokensBalance(userAddress).then((userBalances) => {
             const options = balances.map((balance) => {
-                const { balance: available = 0, price = 0 } =
+                const { balance: available = 0 } =
                     userBalances.find(
                         (userBalance) =>
                             userBalance.assetId === balance.assetId ||
@@ -68,7 +68,7 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                 return {
                     available,
                     ...balance,
-                    price,
+                    price: balance.price,
                 };
             });
             const arr = options.map((options) => options.available);
@@ -93,7 +93,12 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
             }
             payments.push({
                 assetId: options[i].assetId,
-                amount: Math.ceil(payments[0].amount * options[i].index * (1 / options[minValueId.current].index)),
+                amount:
+                    Math.ceil(
+                        (payments[0].amount / balances[minValueId.current].decimals) *
+                            options[i].index *
+                            (1 / options[minValueId.current].index),
+                    ) * options[i].decimals,
             });
         }
         onDeposit(payments);
@@ -157,7 +162,7 @@ const DepositModal: FC<Props> = ({ isOpen, setIsOpen, balances, onDeposit }) => 
                                         ((percentage * options[minValueId.current].available) / 100) *
                                         poolItem.index *
                                         (1 / options[minValueId.current].index)
-                                    ).toFixed(2)}
+                                    ).toFixed(4)}
                                 </div>
                                 <div className={classes.available}>
                                     <Trans

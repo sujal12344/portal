@@ -2,6 +2,10 @@ import type { Asset, ExchangeSubscriber, Pair, PriceChangeHandler } from './type
 import PriceDetector from './PriceDetector';
 
 abstract class CommonExchangersService {
+    static readonly ASSETS = ['EGG', 'WAVES', 'USDT', 'XTN', 'SPICE', 'PETE'];
+    /**
+     * Represents the constructor for the exchange subscriber.
+     */
     protected abstract ExchangeSubscriberConstructor: { new (): ExchangeSubscriber };
 
     protected detectors: Partial<Record<Pair, PriceDetector>> = {};
@@ -9,10 +13,8 @@ abstract class CommonExchangersService {
     protected getPriceDetector(ofAsset: Asset, inAsset: Asset): PriceDetector {
         const pair = `${ofAsset}/${inAsset}` as const;
         const { [pair]: detector } = this.detectors;
-
         if (!detector) {
             const exchangeSubscriber = new this.ExchangeSubscriberConstructor();
-
             const detector = new PriceDetector(exchangeSubscriber, { ofAsset, inAsset });
             this.detectors[pair] = detector;
 
@@ -22,19 +24,16 @@ abstract class CommonExchangersService {
         return detector;
     }
 
-    isKnownAsset = (asset: string): asset is Asset =>
-        asset === 'EGG' || asset === 'WAVES' || asset === 'USDT' || asset === 'XTN' || asset === 'SPICE';
+    isKnownAsset = (asset: string): asset is Asset => CommonExchangersService.ASSETS.includes(asset as Asset);
 
     getPrice = async (ofAsset: Asset, inAsset: Asset = 'USDT'): Promise<integer> => {
-        const priceDetector = this.getPriceDetector(ofAsset, inAsset);
-
-        return priceDetector.getPrice();
+        const priceDetector = await this.getPriceDetector(ofAsset, inAsset);
+        return await priceDetector.getPrice();
     };
 
     onPriceChange = (options: { ofAsset: Asset; inAsset?: Asset }, onPriceChange: PriceChangeHandler): (() => void) => {
         const { ofAsset, inAsset = 'USDT' } = options;
         const priceDetector = this.getPriceDetector(ofAsset, inAsset);
-
         return priceDetector.onPriceChange(onPriceChange);
     };
 }

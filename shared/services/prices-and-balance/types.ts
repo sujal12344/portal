@@ -56,3 +56,9 @@ export type Estimated = {
           toAmount: number;
       }
 );
+
+export interface IContractStateKey {
+    key: string;
+    value: number | boolean | string;
+    type: 'integer' | 'string' | 'boolean';
+}

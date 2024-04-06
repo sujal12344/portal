@@ -77,7 +77,14 @@ class PriceDetector {
     }
 
     async getPrice(): Promise<integer> {
-        await this.initPromise;
+        /* const timeoutPromise = new Promise<void>((_, reject) => {
+            setTimeout(() => {
+                reject();
+            }, 5000);
+        });
+
+        await Promise.race([this.initPromise, timeoutPromise]); */
+
         return this.calculatePrice(this.prices);
     }
 

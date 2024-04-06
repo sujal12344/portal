@@ -47,6 +47,19 @@ export interface ExchangeSubscriber {
 
 export type PriceChangeHandler = (price: integer, unsubscribe: () => void) => void;
 
-export type Asset = 'EGG' | 'WAVES' | 'USDT' | 'XTN' | 'SPICE';
+export type Asset =
+    | 'EGG'
+    | 'WAVES'
+    | 'USDT'
+    | 'XTN'
+    | 'SPICE'
+    | 'PETE'
+    | 'STREET'
+    | 'FOMO'
+    | 'KHOLKHOZ'
+    | 'TURTLE'
+    | 'LATAM'
+    | 'EGGPOINT'
+    | 'DUXPLORER';
 
 export type Pair = `${Asset}/${Asset}`;

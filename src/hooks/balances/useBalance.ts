@@ -17,6 +17,13 @@ export const userWavesBalanceQueryKey = createUserBalanceQueryKey('WAVES');
 export const userEGGBalanceQueryKey = createUserBalanceQueryKey('EGG');
 export const userOldEGGBalanceQueryKey = createUserBalanceQueryKey('OLD_EGG');
 export const userSPICEBalanceQueryKey = createUserBalanceQueryKey('SPICE');
+export const userSTREETBalanceQueryKey = createUserBalanceQueryKey('STREET');
+export const userFOMOBalanceQueryKey = createUserBalanceQueryKey('FOMO');
+export const userKHOLKHOZBalanceQueryKey = createUserBalanceQueryKey('KHOLKHOZ');
+export const userTURTLEBalanceQueryKey = createUserBalanceQueryKey('TURTLE');
+export const userLATAMBalanceQueryKey = createUserBalanceQueryKey('LATAM');
+export const userEGGPOINTBalanceQueryKey = createUserBalanceQueryKey('EGGPOINT');
+export const userDUXPLORERBalanceQueryKey = createUserBalanceQueryKey('DUXPLORER');
 
 export const wavesPriceQueryKey = (): string[] => ['price', 'WAVES'];
 export const eggPriceQueryKey = (): string[] => ['price', 'EGG'];

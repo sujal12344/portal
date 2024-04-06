@@ -1,8 +1,9 @@
 import { FC, useMemo, useState, useCallback } from 'react';
 
 import { roundAmount } from '$shared/domain/amounts';
+import { AssetDetails } from '$shared/types';
 
-import { TradeData } from './types';
+import { AMMDetails, TokenList, TradeData } from './types';
 import { Context, BuyWithCryptoContext } from './context';
 import { BuyCryptoStepsEnum } from '../BuyEggPage/features/types';
 
@@ -32,6 +33,9 @@ const BuyWithCryptoProvider: FC<Props> = ({
     const [currentStep, setCurrentStep] = useState(initialStep);
     const [depositTimeStart, setDepositTimeStart] = useState(initialDepositTimeStart);
     const [receivedAmount, setReceivedAmount] = useState(initialReceivedAmount);
+    const [tokenList, setTokenList] = useState<TokenList[]>([]);
+    const [selectedPool, setSelectedPool] = useState<AMMDetails | null>(null);
+    const [detailsAssets, setDetailsAssets] = useState<AssetDetails[]>([]);
 
     const setDefaultData = useCallback(() => {
         setTradeData(defaultTradeData);
@@ -51,8 +55,23 @@ const BuyWithCryptoProvider: FC<Props> = ({
             setReceivedAmount,
             setDefaultData,
             missingAmount: Math.max(roundAmount(tradeData.toCount - tradeData.balance, tradeData.cryptoTo), 0),
+            tokenList,
+            setTokenList,
+            selectedPool,
+            setSelectedPool,
+            detailsAssets,
+            setDetailsAssets,
         }),
-        [depositTimeStart, tradeData, currentStep, receivedAmount, setDefaultData],
+        [
+            depositTimeStart,
+            tradeData,
+            currentStep,
+            receivedAmount,
+            setDefaultData,
+            tokenList,
+            selectedPool,
+            detailsAssets,
+        ],
     );
 
     return <BuyWithCryptoContext.Provider value={value}>{children}</BuyWithCryptoContext.Provider>;

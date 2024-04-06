@@ -12,12 +12,19 @@ import {
     userWavesBalanceQueryKey,
     userSPICEBalanceQueryKey,
     userEGGBalanceQueryKey,
+    userTURTLEBalanceQueryKey,
+    userFOMOBalanceQueryKey,
+    userSTREETBalanceQueryKey,
+    userKHOLKHOZBalanceQueryKey,
+    userLATAMBalanceQueryKey,
+    userDUXPLORERBalanceQueryKey,
+    userEGGPOINTBalanceQueryKey,
 } from '$/hooks/balances/useBalance';
 
 import { AMMStatsQueryKey } from './useAMMStats';
 
 const useTrade = (): {
-    trade: (assetOut: string, minimum: number, amount: number, assetIn: string) => void;
+    trade: (assetOut: string, minimum: number, amount: number, assetIn: string, amm: string) => void;
 } => {
     const { authType, userAddress } = useAuth();
     const { t } = useTranslation();
@@ -26,26 +33,36 @@ const useTrade = (): {
         userWavesBalanceQueryKey(userAddress),
         userSPICEBalanceQueryKey(userAddress),
         userEGGBalanceQueryKey(userAddress),
+        userSTREETBalanceQueryKey(userAddress),
+        userFOMOBalanceQueryKey(userAddress),
+        userKHOLKHOZBalanceQueryKey(userAddress),
+        userTURTLEBalanceQueryKey(userAddress),
+        userLATAMBalanceQueryKey(userAddress),
+        userEGGPOINTBalanceQueryKey(userAddress),
+        userDUXPLORERBalanceQueryKey(userAddress),
     );
 
-    const trade = useEffectiveCallback(async (assetOut: string, minimum: number, amount: number, assetIn: string) => {
-        try {
-            await transactionService.invokeAuthService(
-                authService.swapAsset,
-                authType,
-                assetOut,
-                minimum,
-                amount,
-                assetIn,
-            );
+    const trade = useEffectiveCallback(
+        async (assetOut: string, minimum: number, amount: number, assetIn: string, amm: string) => {
+            try {
+                await transactionService.invokeAuthService(
+                    authService.swapAsset,
+                    authType,
+                    assetOut,
+                    minimum,
+                    amount,
+                    assetIn,
+                    amm,
+                );
 
-            showSuccessMessage(t, 'Trade successfully!');
-            await sleep(2000);
-            invalidateQueryCache();
-        } catch (e) {
-            transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
-        }
-    });
+                showSuccessMessage(t, 'Trade successfully!');
+                await sleep(2000);
+                invalidateQueryCache();
+            } catch (e) {
+                transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
+            }
+        },
+    );
 
     return { trade };
 };

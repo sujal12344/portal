@@ -2,15 +2,25 @@ import { useState, useEffect } from 'react';
 import { useQuery } from 'react-query';
 
 import { Balance } from '$shared/services/AMM-pool';
+import { AssetDetails } from '$shared/types';
 
 import AMMPoolService from '$/services/api/AMM-pool';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
+import { TokenList } from '../types';
+
 export const AMMStatsQueryKey = (): string[] => ['AMM-stats'];
 
+type AMMStats = {
+    pool?: TokenList | null;
+    detailsAssets: AssetDetails[] | null;
+};
 // eslint-disable-next-line import/prefer-default-export
-export const useAMMStats = (): {
+export const useAMMStats = ({
+    pool,
+    detailsAssets,
+}: AMMStats): {
     liquidity: number;
     balances: Balance[];
     userShare: number;
@@ -36,9 +46,11 @@ export const useAMMStats = (): {
     const [dailyRevenue, setDailyRevenue] = useState<number>(0);
     const [dailyVolume, setDailyVolume] = useState<number>(0);
     const [monthlyVolume, setMonthlyVolume] = useState<Array<[number, number]>>([[0, 0]]);
+    const [globalBalances, setGlobalBalances] = useState<Array<{ key: string; value: any; address?: string }>>([]);
+    const [tokenWeights, setTokenWeights] = useState<Array<{ key: string; value: any; address?: string }>>([]);
 
-    const downloadBlockchainBalances = useEffectiveCallback(async () => {
-        const data = await AMMPoolService.getBlockchainBalances();
+    const downloadBlockchainBalances = useEffectiveCallback(async (address) => {
+        const data = await AMMPoolService.getBlockchainBalances(address);
         const dataMap = new Map();
         data.forEach((kv: any) => {
             dataMap.set(kv.assetId, kv.balance);
@@ -46,39 +58,44 @@ export const useAMMStats = (): {
         setBlockchainBalances(dataMap);
     });
 
-    const downloadPoolState = useEffectiveCallback(async () => {
-        const data = await AMMPoolService.getState();
-        const dataMap = new Map();
-        const globalBalances: Array<{ key: string; value: any }> = [];
-        const tokenWeights: Array<{ key: string; value: any }> = [];
+    const downloadPoolState = useEffectiveCallback(async (address) => {
+        if (pool?.address && detailsAssets?.length) {
+            const data = await AMMPoolService.getState(address);
+            const dataMap = new Map();
+            const globalBalances: Array<{ key: string; value: any; address?: string }> = [];
+            const tokenWeights: Array<{ key: string; value: any; address?: string }> = [];
 
-        data.forEach((kv) => {
-            dataMap.set(kv.key, kv.value);
-            if (kv.key.match('global_.*?_balance')) {
-                globalBalances.push(kv);
+            data.forEach((kv) => {
+                dataMap.set(kv.key, kv.value);
+                if (kv.key.match('global_.*?_balance')) {
+                    globalBalances.push(kv);
+                }
+                if (kv.key.match('static_.*?_weight')) {
+                    // TODO: Issue, tokens can have the exac
+                    tokenWeights.push(kv);
+                }
+            });
+
+            const balances = await AMMPoolService.getBalances(globalBalances, tokenWeights, detailsAssets);
+            setBalances(balances);
+            setLiquidity(balances.reduce((acc, { value }) => acc + value, 0));
+            if (isAuth) {
+                const alreadyClaimed = balances.reduce(
+                    (acc, balance) =>
+                        acc +
+                        ((dataMap.get(`${userAddress}_lastCheck_${balance.assetId}_claimed`) ?? 0) / balance.decimals) *
+                            balance.price,
+                    0,
+                );
+                setUserShare(
+                    (dataMap.get(`${userAddress}_indexStaked`) ?? 0) / (dataMap.get(`global_indexStaked`) ?? 1),
+                );
+                setUserIndexStacked(dataMap.get(`${userAddress}_indexStaked`) ?? 0);
+                setAlreadyClaimed(alreadyClaimed);
             }
-            if (kv.key === 'static_tokenWeights') {
-                tokenWeights.push(kv);
-            }
-        });
-
-        const balances = await AMMPoolService.getBalances(globalBalances, tokenWeights);
-        setBalances(balances);
-        setLiquidity(balances.reduce((acc, { value }) => acc + value, 0));
-
-        setPoolState(dataMap);
-
-        if (isAuth) {
-            const alreadyClaimed = balances.reduce(
-                (acc, balance) =>
-                    acc +
-                    ((dataMap.get(`${userAddress}_lastCheck_${balance.assetId}_claimed`) ?? 0) / balance.decimals) *
-                        balance.price,
-                0,
-            );
-            setUserShare((dataMap.get(`${userAddress}_indexStaked`) ?? 0) / (dataMap.get(`global_indexStaked`) ?? 1));
-            setUserIndexStacked(dataMap.get(`${userAddress}_indexStaked`) ?? 0);
-            setAlreadyClaimed(alreadyClaimed);
+            setGlobalBalances(globalBalances);
+            setTokenWeights(tokenWeights);
+            setPoolState(dataMap);
         }
     });
 
@@ -120,27 +137,38 @@ export const useAMMStats = (): {
     });
 
     const getRevenueTokensValue = useEffectiveCallback(async () => {
-        const poolRevenue = await AMMPoolService.getPoolDailyRevenue();
+        const poolRevenue = await AMMPoolService.getPoolDailyRevenue(pool?.address || '', tokenWeights, globalBalances);
         setDailyRevenue(poolRevenue);
     });
 
     const getVolumeTokensValue = useEffectiveCallback(async () => {
-        const poolDailyVolume = await AMMPoolService.getPoolDailyVolume();
+        const poolDailyVolume = await AMMPoolService.getPoolDailyVolume(
+            pool?.address || '',
+            tokenWeights,
+            globalBalances,
+        );
         setDailyVolume(poolDailyVolume);
     });
 
     const getMonthlyVolumeData = useEffectiveCallback(async () => {
-        const poolMonthlyVolume = await AMMPoolService.getPoolMonthlyVolume();
+        const poolMonthlyVolume = await AMMPoolService.getPoolMonthlyVolume(
+            pool?.address || '',
+            tokenWeights,
+            globalBalances,
+        );
         setMonthlyVolume(poolMonthlyVolume);
     });
+
     const fetchData = useEffectiveCallback(async () => {
-        await Promise.all([
-            downloadPoolState(),
-            downloadBlockchainBalances(),
-            getRevenueTokensValue(),
-            getVolumeTokensValue(),
-            getMonthlyVolumeData(),
-        ]);
+        if (pool?.address && detailsAssets?.length) {
+            await Promise.all([
+                downloadPoolState(pool?.address),
+                downloadBlockchainBalances(pool?.address),
+                getRevenueTokensValue(),
+                getVolumeTokensValue(),
+                getMonthlyVolumeData(),
+            ]);
+        }
     });
 
     useQuery(AMMStatsQueryKey(), () => fetchData(), { staleTime: 5000, refetchInterval: 10000 });

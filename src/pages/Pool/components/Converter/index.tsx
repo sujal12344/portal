@@ -1,4 +1,4 @@
-import { useState, ChangeEvent, MouseEvent, useCallback } from 'react';
+import { useState, ChangeEvent, MouseEvent, useCallback, useEffect } from 'react';
 import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
 
@@ -91,6 +91,14 @@ const Converter = ({
             fromCount: Number(activeFromOption?.balance),
         });
     }, [activeFromOption?.balance, currentValue, onExchangeFromSelected]);
+
+    useEffect(() => {
+        onExchangeFromSelected({
+            ...currentValue,
+            balance: Number(activeFromOption?.balance),
+        });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     return (
         <div className={className}>

@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC, useContext, useEffect, useState } from 'react';
 import { Trans } from 'react-i18next';
 
 import pool from '$/assets/sprite/pool.svg';
@@ -9,30 +9,63 @@ import useAuth from '$/hooks/useAuth';
 
 import TradeModal from '../TradeModal';
 import st from './Header.module.css';
-import BuyWithCryptoProvider from '../../provider';
+import useAMMTokens from '../../hooks/useAMMTokens';
+import { BuyWithCryptoContext } from '../../context';
+import SelectPool from '../SelectPool/SelectPool';
+import useAssetsDetails from '../../hooks/useAssetsDetails';
 
 const Header: FC = () => {
     const { isAuth } = useAuth();
+    const { setSelectedPool, selectedPool, setDetailsAssets } = useContext(BuyWithCryptoContext);
+
+    const AMMTokens = useAMMTokens();
+    const AssetDetails = useAssetsDetails(
+        AMMTokens.isSuccess ? AMMTokens.data.map((pool) => pool.details.tokens).flat() : [],
+    );
 
     const [isTradeModalOpen, setIsTradeModalOpen] = useState(false);
     const handleTradeButtonClick = useEffectiveCallback(() => {
         setIsTradeModalOpen(true);
     });
 
+    const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
+    const handleSelectButtonClick = useEffectiveCallback(() => {
+        setIsSelectModalOpen(true);
+    });
+
+    useEffect(() => {
+        if (!selectedPool) {
+            if (AMMTokens.isSuccess) setSelectedPool(AMMTokens.data[0].details);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [AMMTokens, AssetDetails, selectedPool]);
+
+    useEffect(() => {
+        if (AssetDetails.isSuccess && AssetDetails.data) {
+            setDetailsAssets(AssetDetails.data);
+        }
+    }, [AssetDetails, setDetailsAssets]);
+
     return (
         <>
             <div className={st.header}>
                 <div className={st.right}>
                     <Icon className={st.icon} item={pool} />
-                    <h3 className={st.text}>EGG / SPICE / Waves</h3>
+                    <h3 className={st.text}>{selectedPool?.name}</h3>
                 </div>
+
+                <Button className={st.button} color="yellow" onClick={handleSelectButtonClick} disabled={!isAuth}>
+                    <Trans i18nKey="pool.header.select" />
+                </Button>
+
                 <Button className={st.button} color="yellow" onClick={handleTradeButtonClick} disabled={!isAuth}>
                     <Trans i18nKey="pool.header.trade" />
                 </Button>
             </div>
-            <BuyWithCryptoProvider>
-                <TradeModal isOpen={isTradeModalOpen} setIsOpen={setIsTradeModalOpen} />
-            </BuyWithCryptoProvider>
+            <TradeModal isOpen={isTradeModalOpen} setIsOpen={setIsTradeModalOpen} />
+            {AMMTokens.isSuccess && (
+                <SelectPool isOpen={isSelectModalOpen} setIsOpen={setIsSelectModalOpen} pools={AMMTokens.data} />
+            )}
         </>
     );
 };

@@ -71,7 +71,6 @@ const LOTTERY_DAPP_ADDRESS = getAddress('LOTTERY_DAPP_ADDRESS');
 const RENT_ADDRESS = getAddress('RENT_DAPP_ADDRESS');
 const USDT_ASSET_ID = getAssetID('USDT');
 const LOTTERY_ASSET_ID = isDevEnv() ? EGG_ASSET_ID : USDT_ASSET_ID;
-const AMM_DAPP_ADDRESS = getAddress('AMM_DAPP_ADDRESS');
 const AMM_DAPP_LAYER_2_ADDRESS = getAddress('AMM_DAPP_LAYER_2_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
 const PETE_DAPP_ADDRESS = getAddress('PETE_DAPP_ADDRESS');
@@ -2963,12 +2962,12 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    swapAsset = async (authType, assetOut: string, minimum: number, amount: number, assetIn: string) => {
+    swapAsset = async (authType, assetOut: string, minimum: number, amount: number, assetIn: string, amm: string) => {
         let dappArgs = [
             { type: 'string', value: assetOut },
             { type: 'integer', value: minimum },
         ];
-        let dappAddress = AMM_DAPP_ADDRESS;
+        let dappAddress = amm;
         let functionToCall = 'swap';
 
         const txOptions = {
@@ -2988,8 +2987,8 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    AMMDeposit = async (authType, payments: Array<{ assetId: string; amount: number }>) => {
-        let dappArgs = [];
+    AMMDeposit = async (authType, payments: Array<{ assetId: string; amount: number }>, amm) => {
+        let dappArgs = [{ type: 'string', value: amm }];
         let dappAddress = AMM_DAPP_LAYER_2_ADDRESS;
         let functionToCall = 'generateAndStakeIndex';
 
@@ -3005,10 +3004,14 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    AMMWithdraw = async (authType, amount) => {
-        let dappArgs = [{ type: 'integer', value: amount }];
+    AMMWithdraw = async (authType, amount, amm) => {
+        let dappArgs = [
+            { type: 'string', value: amm },
+            { type: 'integer', value: amount },
+        ];
         let dappAddress = AMM_DAPP_LAYER_2_ADDRESS;
         let functionToCall = 'unstakeAndRedeemIndex';
+        console.log('dappAddress', dappAddress);
 
         const txOptions = {
             dApp: dappAddress,
@@ -3022,9 +3025,9 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    AMMClaim = async (authType) => {
+    AMMClaim = async (authType, amm) => {
         let dappArgs = [];
-        let dappAddress = AMM_DAPP_ADDRESS;
+        let dappAddress = amm;
         let functionToCall = 'claimIndexRewards';
 
         const txOptions = {

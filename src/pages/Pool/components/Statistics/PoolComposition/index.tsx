@@ -22,10 +22,10 @@ const PoolComposition: FC<{ balances: Balance[] }> = ({ balances }) => {
                         <th className={cn(st.td, st.th)}>{t('pool.main.pool_composition.value')}</th>
                     </tr>
                 </thead>
-
                 <tbody className={cn()}>
-                    {balances.map((poolItem) => (
-                        <tr key={poolItem.title} className={st.listItem}>
+                    {balances.map((poolItem, index) => (
+                        // eslint-disable-next-line react/no-array-index-key
+                        <tr key={poolItem.title + index} className={st.listItem}>
                             <td className={st.td}>
                                 <img className={st.img} src={poolItem.cover} alt="" />
                                 <span className={st.assetName}>{poolItem.title}</span>

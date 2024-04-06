@@ -20,8 +20,8 @@ export type Props = {
 };
 
 const DANGER_PRICE_IMPACT = 100;
-const PERCENTAGE_1 = -15;
-const PERCENTAGE_2 = -10;
+const PERCENTAGE_1 = -1;
+const PERCENTAGE_2 = -2;
 
 const Footer: FC<Props> = ({
     priceImpact,

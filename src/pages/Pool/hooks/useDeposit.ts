@@ -7,14 +7,14 @@ import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
 const useDeposit = (): {
-    deposit: (payments: Array<{ assetId: string; amount: number }>) => void;
+    deposit: (payments: Array<{ assetId: string; amount: number }>, amm: string) => void;
 } => {
     const { authType } = useAuth();
     const { t } = useTranslation();
 
-    const deposit = useEffectiveCallback(async (payments: Array<{ assetId: string; amount: number }>) => {
+    const deposit = useEffectiveCallback(async (payments: Array<{ assetId: string; amount: number }>, amm: string) => {
         try {
-            await transactionService.invokeAuthService(authService.AMMDeposit, authType, payments);
+            await transactionService.invokeAuthService(authService.AMMDeposit, authType, payments, amm);
 
             showSuccessMessage(t, 'Deposit successfully!');
         } catch (e) {

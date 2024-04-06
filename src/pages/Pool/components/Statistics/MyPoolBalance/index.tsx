@@ -56,8 +56,9 @@ const MyPoolBalance: FC<Props> = ({
             <div className={st.title}>{t('pool.main.my_pool_balance.title')}</div>
 
             <div className={st.list}>
-                {balances.map((poolItem) => (
-                    <div key={poolItem.title} className={st.listItem}>
+                {balances.map((poolItem, index) => (
+                    // eslint-disable-next-line react/no-array-index-key
+                    <div key={poolItem.title + index} className={st.listItem}>
                         <div className={st.col}>
                             <img className={st.img} src={poolItem.cover} alt="" />
                             <span className={st.assetName}>{poolItem.title}</span>

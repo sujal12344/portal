@@ -18,15 +18,15 @@ export interface Nft {
 
 export type AssetDetails = {
     assetId: assetId;
-    decimals: integer;
+    decimals: number;
     description: string;
-    issueHeight: integer;
+    issueHeight: number;
     issueTimestamp: timestamp;
     issuer: addressId;
     issuerPublicKey: publicKey;
     name: string;
     originTransactionId: txId;
-    quantity: integer;
+    quantity: number;
     reissuable: boolean;
     scripted: boolean;
 };

@@ -1,7 +1,9 @@
 import { createContext, Dispatch, SetStateAction } from 'react';
 
+import { AssetDetails } from '$shared/types';
+
 import { BuyCryptoStepsEnum } from '../BuyEggPage/features/types';
-import { TradeData } from './types';
+import { AMMDetails, TokenList, TradeData } from './types';
 
 export interface Context {
     tradeData: TradeData;
@@ -14,6 +16,12 @@ export interface Context {
     depositTimeStart: number;
     setDepositTimeStart: Dispatch<SetStateAction<number>>;
     setDefaultData: () => void;
+    tokenList: TokenList[];
+    setTokenList: Dispatch<SetStateAction<TokenList[]>>;
+    selectedPool: AMMDetails | null;
+    setSelectedPool: Dispatch<SetStateAction<AMMDetails | null>>;
+    detailsAssets: AssetDetails[];
+    setDetailsAssets: Dispatch<SetStateAction<AssetDetails[]>>;
 }
 
-export const BuyWithCryptoContext = createContext<Context | undefined>(undefined);
+export const BuyWithCryptoContext = createContext<Context>({} as Context);

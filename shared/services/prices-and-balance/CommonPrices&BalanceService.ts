@@ -5,7 +5,14 @@ import type CommonArtefactService from '../artefact';
 import type CommonAccountBoosterService from '../account-boosters';
 import type CommonIncubatorService from '../incubator';
 import type CommonCouponsService from '../coupons';
-import type { CollectiveFarmBalance, Estimated, TokenBalance, CommonCollectiveFarms, TokenInfo } from './types';
+import type {
+    CollectiveFarmBalance,
+    Estimated,
+    TokenBalance,
+    CommonCollectiveFarms,
+    TokenInfo,
+    IContractStateKey,
+} from './types';
 import { ASSET, Assets } from '../../constants';
 import { ASSETS_BIMAP, getAddress, getAssetID } from '../../domain/constants';
 import { isAddress } from '../../domain/guards';
@@ -21,6 +28,8 @@ import { log } from '../log';
 
 const PUZZLE_POOLS = getAddress('PUZZLE_POOLS');
 
+export const API_URL = 'https://wavesducks.wavesnodes.com';
+
 const XTN_ASSET_ID = getAssetID('XTN');
 const EGG_ASSET_ID = getAssetID('EGG');
 const SPICE_ASSET_ID = getAssetID('SPICE');
@@ -29,6 +38,14 @@ const BTC_ASSET_ID = getAssetID('BTC');
 const USDT_ASSET_ID = getAssetID('USDT');
 const ETH_ASSET_ID = getAssetID('ETH');
 const PETE_ASSET_ID = getAssetID('PETE');
+const STREET_ASSET_ID = getAssetID('STREET');
+const FOMO_ASSET_ID = getAssetID('FOMO');
+const KHOLKHOZ_ASSET_ID = getAssetID('KHOLKHOZ');
+const TURTLE_ASSET_ID = getAssetID('TURTLE');
+const LATAM_ASSET_ID = getAssetID('LATAM');
+const EGGPOINT_ASSET_ID = getAssetID('EGGPOINT');
+const DUXPLORER_ASSET_ID = getAssetID('DUXPLORER');
+
 export const TOKEN_INFO: Record<keyof Assets, TokenInfo> = {
     WAVES: {
         assetId: null,
@@ -84,54 +101,75 @@ export const TOKEN_INFO: Record<keyof Assets, TokenInfo> = {
         title: 'PETE',
         cover: '/static/img/token/spice.svg',
     },
+    STREET: {
+        assetId: STREET_ASSET_ID,
+        decimals: DECIMALS.STREET,
+        title: 'STREET',
+        cover: '/static/img/token/waves.svg',
+    },
+    FOMO: {
+        assetId: FOMO_ASSET_ID,
+        decimals: DECIMALS.FOMO,
+        title: 'FOMO',
+        cover: '/static/img/token/waves.svg',
+    },
+    KHOLKHOZ: {
+        assetId: KHOLKHOZ_ASSET_ID,
+        decimals: DECIMALS.KHOLKHOZ,
+        title: 'KHOLKHOZ',
+        cover: '/static/img/token/waves.svg',
+    },
+    TURTLE: {
+        assetId: TURTLE_ASSET_ID,
+        decimals: DECIMALS.TURTLE,
+        title: 'TURTLE',
+        cover: '/static/img/token/waves.svg',
+    },
+    LATAM: {
+        assetId: LATAM_ASSET_ID,
+        decimals: DECIMALS.LATAM,
+        title: 'LATAM',
+        cover: '/static/img/token/waves.svg',
+    },
+    EGGPOINT: {
+        assetId: EGGPOINT_ASSET_ID,
+        decimals: DECIMALS.EGGPOINT,
+        title: 'EGGPOINT',
+        cover: '/static/img/token/waves.svg',
+    },
+    DUXPLORER: {
+        assetId: DUXPLORER_ASSET_ID,
+        decimals: DECIMALS.DUXPLORER,
+        title: 'DUXPLORER',
+        cover: '/static/img/token/waves.svg',
+    },
 };
 
+const createTokenBalance =
+    (token) =>
+    (balance, price = 0) => ({
+        ...TOKEN_INFO[token],
+        balance: balance / DECIMALS[token],
+        price,
+    });
+
 const TOKEN_BALANCE: Record<keyof Assets, (balance: integer, price?: number) => TokenBalance> = {
-    WAVES: (balance, price = 0) => ({
-        ...TOKEN_INFO.WAVES,
-        balance: balance / DECIMALS.WAVES,
-        price,
-    }),
-    EGG: (balance, price = 0) => ({
-        ...TOKEN_INFO.EGG,
-        balance: balance / DECIMALS.EGG,
-        price,
-    }),
-    OLD_EGG: (balance, price = 0) => ({
-        ...TOKEN_INFO.OLD_EGG,
-        balance: balance / DECIMALS.OLD_EGG,
-        price,
-    }),
-    USDT: (balance, price = 0) => ({
-        ...TOKEN_INFO.USDT,
-        balance: balance / DECIMALS.USDT,
-        price,
-    }),
-    XTN: (balance, price = 0) => ({
-        ...TOKEN_INFO.XTN,
-        balance: balance / DECIMALS.XTN,
-        price,
-    }),
-    ETH: (balance, price = 0) => ({
-        ...TOKEN_INFO.ETH,
-        balance: balance / DECIMALS.ETH,
-        price,
-    }),
-    BTC: (balance, price = 0) => ({
-        ...TOKEN_INFO.BTC,
-        balance: balance / DECIMALS.BTC,
-        price,
-    }),
-    SPICE: (balance, price = 0) => ({
-        ...TOKEN_INFO.SPICE,
-        balance: balance / DECIMALS.SPICE,
-        price,
-    }),
-    PETE: (balance, price = 0) => ({
-        ...TOKEN_INFO.PETE,
-        balance: balance / DECIMALS.PETE,
-        price,
-    }),
+    WAVES: createTokenBalance('WAVES'),
+    EGG: createTokenBalance('EGG'),
+    OLD_EGG: createTokenBalance('OLD_EGG'),
+    USDT: createTokenBalance('USDT'),
+    XTN: createTokenBalance('XTN'),
+    ETH: createTokenBalance('ETH'),
+    BTC: createTokenBalance('BTC'),
+    SPICE: createTokenBalance('SPICE'),
+    PETE: createTokenBalance('PETE'),
+    STREET: createTokenBalance('STREET'),
+    FOMO: createTokenBalance('FOMO'),
+    KHOLKHOZ: createTokenBalance('KHOLKHOZ'),
+    TURTLE: createTokenBalance('TURTLE'),
+    LATAM: createTokenBalance('LATAM'),
+    EGGPOINT: createTokenBalance('EGGPOINT'),
+    DUXPLORER: createTokenBalance('DUXPLORER'),
 };
 
 const SWAP_FI_EXCHANGERS: Record<keyof Assets, string> = {
@@ -144,6 +182,13 @@ const SWAP_FI_EXCHANGERS: Record<keyof Assets, string> = {
     XTN: '',
     USDT: '',
     PETE: '',
+    STREET: '',
+    FOMO: '',
+    KHOLKHOZ: '',
+    TURTLE: '',
+    LATAM: '',
+    EGGPOINT: '',
+    DUXPLORER: '',
 };
 
 abstract class CommonPricesBalanceService {
@@ -157,6 +202,9 @@ abstract class CommonPricesBalanceService {
     protected abstract ROUTING_SWOPFI_URL: string;
     protected abstract DUXPLORER_URL: string;
     protected abstract API_URL: string;
+
+    poolData: any = {};
+    data = new Map<any, any>();
 
     PERCH_PRICE: eggint = int(1e8);
     BEACH_PRICE: eggint = int(2e8);
@@ -438,24 +486,19 @@ abstract class CommonPricesBalanceService {
         });
 
     getTokenBalance = async (asset: keyof Assets, address: addressId): Promise<TokenBalance> => {
-        const [balance, price] = await Promise.all([
-            this.getAssetBalance(getAssetID(asset), address),
-            this.getAssetToDollarPrice(asset),
-        ]);
-
-        return TOKEN_BALANCE[asset](balance, price);
+        const [balance] = await Promise.all([this.getAssetBalance(getAssetID(asset), address)]);
+        return TOKEN_BALANCE[asset](balance, balance / DECIMALS[asset]);
     };
 
     getTokenInfo = (asset: keyof Assets): TokenInfo => TOKEN_INFO[asset];
 
     getUserTokensBalance = async (address: string): Promise<TokenBalance[]> => {
-        return Promise.all([
-            this.getTokenBalance('EGG', address),
-            this.getTokenBalance('WAVES', address),
-            this.getTokenBalance('SPICE', address),
-            this.getTokenBalance('XTN', address),
-            this.getTokenBalance('USDT', address),
-        ]);
+        const keys: (keyof Assets)[] = Object.keys(TOKEN_BALANCE) as (keyof Assets)[];
+        return Promise.all(
+            keys.map((key) => {
+                return this.getTokenBalance(key, address);
+            }),
+        );
     };
 
     getCommonCollectiveFarms = async (): Promise<CommonCollectiveFarms[]> => {
@@ -569,15 +612,6 @@ abstract class CommonPricesBalanceService {
 
     calculatedTurtleHatchSpentCoupons = (lastTurtlePrice: eggint, availableCoupons: integer): integer => {
         return this.couponsService.calculateSpentCoupons(int(lastTurtlePrice + 2e6), availableCoupons);
-    };
-
-    getDuckHatchPrice = async (userAddress: addressId): Promise<eggint> => {
-        const [lastDuckPrice, availableCoupons] = await Promise.all([
-            this.incubatorService.fetchLastDuckHatchPrice(),
-            this.couponsService.fetchAvailableCoupons(userAddress),
-        ]);
-
-        return this.calculateDuckHatchPrice(lastDuckPrice, availableCoupons);
     };
 }
 

@@ -7,14 +7,14 @@ import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
 const useWithdraw = (): {
-    withdraw: (amount: number) => void;
+    withdraw: (amount: number, amm: string) => void;
 } => {
     const { authType } = useAuth();
     const { t } = useTranslation();
 
-    const withdraw = useEffectiveCallback(async (amount: number) => {
+    const withdraw = useEffectiveCallback(async (amount: number, amm: string) => {
         try {
-            await transactionService.invokeAuthService(authService.AMMWithdraw, authType, amount);
+            await transactionService.invokeAuthService(authService.AMMWithdraw, authType, amount, amm);
 
             showSuccessMessage(t, 'Withdraw successfully!');
         } catch (e) {

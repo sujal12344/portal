@@ -10,4 +10,5 @@ export interface Balance {
     decimals: number;
     tokenValue: number;
     index: number;
+    address?: string;
 }

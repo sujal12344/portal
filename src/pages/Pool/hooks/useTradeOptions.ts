@@ -11,8 +11,11 @@ import { useSwitch } from '$/hooks/react';
 import { Option } from '$/pages/BuyEggPage/features/components/Converter/CryptoDropdown';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
+interface TradeOptions {
+    amm: string;
+}
 // eslint-disable-next-line import/prefer-default-export
-export const useTradeOptions = (): { pending: boolean; options: Option[]; refetch } => {
+export const useTradeOptions = ({ amm }: TradeOptions): { pending: boolean; options: Option[]; refetch } => {
     const authAddress = useSelector(authAddressSelector);
     const [pending, turnPendingOn, turnPendingOff] = useSwitch(false);
     const [options, setOptions] = useState<Option[]>([]);
@@ -30,7 +33,11 @@ export const useTradeOptions = (): { pending: boolean; options: Option[]; refetc
 
     const fetch = useEffectiveCallback(() => {
         turnPendingOn();
-        Promise.all([AMMPoolService.getAvailableAssets(), pricesBalanceService.getUserTokensBalance(authAddress)])
+        if (!amm) return;
+        Promise.all([
+            AMMPoolService.getAvailableAssets(String(amm)),
+            pricesBalanceService.getUserTokensBalance(authAddress),
+        ])
             .then(([availableAssets, balances]) => {
                 setOptions(
                     availableAssets.map((assetId) => {
@@ -54,7 +61,7 @@ export const useTradeOptions = (): { pending: boolean; options: Option[]; refetc
 
     useEffect(() => {
         fetch();
-    }, [fetch, authAddress, turnPendingOff, turnPendingOn]);
+    }, [fetch, authAddress, turnPendingOff, turnPendingOn, amm]);
 
     return { pending, options, refetch: fetch };
 };
