@@ -54,7 +54,7 @@ const AdminHuntNotPaidUsersPage = lazy(() => import('../pages/AdminHuntNotPaidUs
 const AdminHuntEggsCalendarPage = lazy(() => import('../pages/AdminHuntEggsCalendarPage'));
 const AdminHuntPlayerPage = lazy(() => import('../pages/AdminHuntPlayerPage'));
 const Statistics = lazy(() => import('../pages/Statistics'));
-const MarketplaceStatistics = lazy(() => import('../pages/Marketplace/components/Statistics'));
+const MarketplaceStatistics = lazy(() => import('../pages/Statistics/components/MarketplaceStatistics'));
 const AppRoutes = (): JSX.Element => {
     const [onboardingWasCompleted] = useLocalStorage(ONBOARDING, Boolean);
 

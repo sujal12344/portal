@@ -150,7 +150,6 @@
         "time_and_date": "Time and date",
         "token": "Token"
     },
-
     "metaverse": {
         "title": "Play&Earn",
         "message": "If you are a game developer and want to integrate with Waves Duck Metaverse, write to us hi@wavesducks.com",
@@ -1090,7 +1089,9 @@
             "successfully_claimed_spice": "You have successfully claimed Spice!"
         },
         "main_tab": {
-            "actions": { "farming": "Farming Spice" }
+            "actions": {
+                "farming": "Farming Spice"
+            }
         },
         "farming_tab": {
             "title": "Send to farming: <span>{{value}} Farming Power</span>",
@@ -2154,53 +2155,182 @@
                 "title": "Gift Double",
                 "description": "Everything is doubled from rebirth, except for jackpots, AR glasses, and the level from ducklings, which is double in SPICE fed but not in the number of ducklings. You are going to use Gift Double when claiming the reward."
             },
-            "art_tophat": { "title": "Top Hat", "description": "" },
-            "art_crown": { "title": "Crown", "description": "" },
-            "art_jesterhat": { "title": "Jester Hat", "description": "" },
-            "art_panamahat": { "title": "Panama Hat", "description": "" },
-            "art_pepehat": { "title": "Pepe Hat", "description": "" },
-            "art_sombrero": { "title": "Sombrero", "description": "" },
-            "art_mafiahat": { "title": "Mafia Hat", "description": "" },
-            "art_pilgrimhat": { "title": "Pilgrim Hat", "description": "" },
-            "art_pumpkin": { "title": "Pumpkin head", "description": "" },
-            "art_fawkesmask": { "title": "Guy Fawkes mask", "description": "" },
-            "art_xscarf": { "title": "X-mas Scarf", "description": "+69% to a farming power of one duck" },
-            "art_icecream": { "title": "Icecream", "description": "" },
-            "art_orb": { "title": "Orb", "description": "" },
-            "art_tommygun": { "title": "Tommy Gun", "description": "" },
-            "art_umbrella": { "title": "Umbrella", "description": "" },
-            "art_katana": { "title": "Katana", "description": "" },
-            "art_saber-grn": { "title": "Green lightsaber", "description": "Jedi Guardians choice" },
-            "art_saber-red": { "title": "Red lightsaber", "description": "Choice of mostly misunderstood guys" },
-            "art_saber-yel": { "title": "Yellow lightsaber", "description": "Jedi Sentinels choice" },
-            "art_saber-pur": { "title": "Purple lightsaber", "description": "You might get purple" },
-            "art_saber-blu": { "title": "Blue lightsaber", "description": "Jedi Consulars choice" },
-            "art_scepter": { "title": "Scepter", "description": "" },
-            "art_shopbag": { "title": "Shop bag", "description": "" },
+            "art_tophat": {
+                "title": "Top Hat",
+                "description": ""
+            },
+            "art_crown": {
+                "title": "Crown",
+                "description": ""
+            },
+            "art_jesterhat": {
+                "title": "Jester Hat",
+                "description": ""
+            },
+            "art_panamahat": {
+                "title": "Panama Hat",
+                "description": ""
+            },
+            "art_pepehat": {
+                "title": "Pepe Hat",
+                "description": ""
+            },
+            "art_sombrero": {
+                "title": "Sombrero",
+                "description": ""
+            },
+            "art_mafiahat": {
+                "title": "Mafia Hat",
+                "description": ""
+            },
+            "art_pilgrimhat": {
+                "title": "Pilgrim Hat",
+                "description": ""
+            },
+            "art_pumpkin": {
+                "title": "Pumpkin head",
+                "description": ""
+            },
+            "art_fawkesmask": {
+                "title": "Guy Fawkes mask",
+                "description": ""
+            },
+            "art_xscarf": {
+                "title": "X-mas Scarf",
+                "description": "+69% to a farming power of one duck"
+            },
+            "art_icecream": {
+                "title": "Icecream",
+                "description": ""
+            },
+            "art_orb": {
+                "title": "Orb",
+                "description": ""
+            },
+            "art_tommygun": {
+                "title": "Tommy Gun",
+                "description": ""
+            },
+            "art_umbrella": {
+                "title": "Umbrella",
+                "description": ""
+            },
+            "art_katana": {
+                "title": "Katana",
+                "description": ""
+            },
+            "art_saber-grn": {
+                "title": "Green lightsaber",
+                "description": "Jedi Guardians choice"
+            },
+            "art_saber-red": {
+                "title": "Red lightsaber",
+                "description": "Choice of mostly misunderstood guys"
+            },
+            "art_saber-yel": {
+                "title": "Yellow lightsaber",
+                "description": "Jedi Sentinels choice"
+            },
+            "art_saber-pur": {
+                "title": "Purple lightsaber",
+                "description": "You might get purple"
+            },
+            "art_saber-blu": {
+                "title": "Blue lightsaber",
+                "description": "Jedi Consulars choice"
+            },
+            "art_scepter": {
+                "title": "Scepter",
+                "description": ""
+            },
+            "art_shopbag": {
+                "title": "Shop bag",
+                "description": ""
+            },
             "art_xsweater": {
                 "title": "X-mas Sweater",
                 "description": "Put on a duck on farming and it will be able to farm and take part in the Duck Wars simultaneously"
             },
-            "art_blueshirt": { "title": "Blue Shirt", "description": "" },
-            "art_builtbody": { "title": "Built Body", "description": "" },
-            "art_fredysweater": { "title": "Freddy Sweater", "description": "" },
-            "art_guardsuit": { "title": "Guard Suit", "description": "" },
-            "art_leatherjcket": { "title": "Leather Jacket", "description": "" },
-            "art_pepeshirt": { "title": "Pepe Shirt", "description": "" },
-            "art_royalcoat": { "title": "Royal Coat", "description": "" },
-            "art_tanktop": { "title": "Tank Top", "description": "" },
-            "art_trenchcoat": { "title": "Trench Coat", "description": "" },
-            "art_tuxedo": { "title": "Tuxedo", "description": "" },
-            "art_wassermanvst": { "title": "Wasserman Vest", "description": "" },
-            "art_snowman": { "title": "Snowman", "description": "" },
-            "art_borzoi": { "title": "Borzoi", "description": "Let me do it for you" },
-            "art_lamb": { "title": "Lamb", "description": "" },
-            "art_bunny": { "title": "Bunny", "description": "" },
-            "art_sledge": { "title": "Sledge", "description": "Increase user catch range during wintertime" },
-            "art_cndy_sword": { "title": "Candy Sword", "description": "" },
-            "art_snw_glbes": { "title": "Snow Globe", "description": "" },
-            "art_pinguin": { "title": "Penguin", "description": "Increases hunt range" },
-            "art_plr_bear": { "title": "Polar Bear", "description": "Grant +1.5 Attack in duck wars" },
+            "art_blueshirt": {
+                "title": "Blue Shirt",
+                "description": ""
+            },
+            "art_builtbody": {
+                "title": "Built Body",
+                "description": ""
+            },
+            "art_fredysweater": {
+                "title": "Freddy Sweater",
+                "description": ""
+            },
+            "art_guardsuit": {
+                "title": "Guard Suit",
+                "description": ""
+            },
+            "art_leatherjcket": {
+                "title": "Leather Jacket",
+                "description": ""
+            },
+            "art_pepeshirt": {
+                "title": "Pepe Shirt",
+                "description": ""
+            },
+            "art_royalcoat": {
+                "title": "Royal Coat",
+                "description": ""
+            },
+            "art_tanktop": {
+                "title": "Tank Top",
+                "description": ""
+            },
+            "art_trenchcoat": {
+                "title": "Trench Coat",
+                "description": ""
+            },
+            "art_tuxedo": {
+                "title": "Tuxedo",
+                "description": ""
+            },
+            "art_wassermanvst": {
+                "title": "Wasserman Vest",
+                "description": ""
+            },
+            "art_snowman": {
+                "title": "Snowman",
+                "description": ""
+            },
+            "art_borzoi": {
+                "title": "Borzoi",
+                "description": "Let me do it for you"
+            },
+            "art_lamb": {
+                "title": "Lamb",
+                "description": ""
+            },
+            "art_bunny": {
+                "title": "Bunny",
+                "description": ""
+            },
+            "art_sledge": {
+                "title": "Sledge",
+                "description": "Increase user catch range during wintertime"
+            },
+            "art_cndy_sword": {
+                "title": "Candy Sword",
+                "description": ""
+            },
+            "art_snw_glbes": {
+                "title": "Snow Globe",
+                "description": ""
+            },
+            "art_pinguin": {
+                "title": "Penguin",
+                "description": "Increases hunt range"
+            },
+            "art_plr_bear": {
+                "title": "Polar Bear",
+                "description": "Grant +1.5 Attack in duck wars"
+            },
             "art_deer": {
                 "title": "Deer",
                 "description": "Grant a +10 health boost in Duck Wars, while effect cards exhibit only half of their usual impact in first 3 rounds."
@@ -2341,14 +2471,38 @@
                 "title": "Tunisia Jersey",
                 "description": "Specially made for World Cup 2022 Tunisia Jersey. Gives your duck +20% to speed in Metarace"
             },
-            "art_cat": { "title": "Cat", "description": "" },
-            "art_hamster": { "title": "Hamster", "description": "" },
-            "art_pug": { "title": "Pug", "description": "" },
-            "art_snake": { "title": "Snake", "description": "" },
-            "art_roboduck": { "title": "Robo Duck", "description": "" },
-            "art_turtle": { "title": "Turtle", "description": "" },
-            "art_cupid": { "title": "Cupid", "description": "Beware of his mighty power" },
-            "art_peacocktail": { "title": "Peacocktail", "description": "Beautiful tail with enigmatic secret" },
+            "art_cat": {
+                "title": "Cat",
+                "description": ""
+            },
+            "art_hamster": {
+                "title": "Hamster",
+                "description": ""
+            },
+            "art_pug": {
+                "title": "Pug",
+                "description": ""
+            },
+            "art_snake": {
+                "title": "Snake",
+                "description": ""
+            },
+            "art_roboduck": {
+                "title": "Robo Duck",
+                "description": ""
+            },
+            "art_turtle": {
+                "title": "Turtle",
+                "description": ""
+            },
+            "art_cupid": {
+                "title": "Cupid",
+                "description": "Beware of his mighty power"
+            },
+            "art_peacocktail": {
+                "title": "Peacocktail",
+                "description": "Beautiful tail with enigmatic secret"
+            },
             "art_fire_armour": {
                 "title": "Fire Suit Armour",
                 "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
@@ -2556,7 +2710,6 @@
             "place_bid_button": "Place a bid",
             "buyout_button": "Buyout for 50000 waves",
             "steps_question": "How to buy the unique Super Rare Maikel Duck?",
-
             "game": "Waves Ducks is a game on the Waves blockchain. So, you need a Waves wallet to get started. ",
             "create_account": "Create Waves Ducks account",
             "details": "Details here",
@@ -2567,13 +2720,11 @@
             "step_1": "Step 1",
             "step_2": "Step 2",
             "step_3": "Step 3",
-
             "bottom_text": "The holder of this NFT will be eligible for free tickets to Maikel's concert and one personal backstage meeting.",
             "quoteTitle": "Waves Ducks is a great project!",
             "quoteContent": "Various game mechanics make it fun and easy to become a part of this world, as well as get a unique experience and valuable prizes. And now I am part of the Waves Ducks Metaverse",
             "quoteName": "Maikel Delacalle",
             "quoteText": "famous spanish artist",
-
             "faq_1_title": "1. What is an NFT?",
             "faq_1_text": "An NFT is a unique digital asset stored on the blockchain",
             "faq_2_title": "2. But what does that mean?",

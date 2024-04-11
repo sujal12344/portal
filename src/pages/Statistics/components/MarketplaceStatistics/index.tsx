@@ -6,13 +6,12 @@ import { AuctionEntity } from '$shared/types/auctions';
 import helperService from '$/services/api/helper';
 import useAuctions from '$/hooks/marketplace/useAuctions';
 
-import st from './Statistics.module.css';
+import st from './MarketplaceStatistics.module.css';
 import TotalItem from './TotalItem';
 import Chart from './Chart';
 
 const Statistics: FC = () => {
     const { t } = useTranslation();
-
     const resAuctions = useAuctions([]);
 
     //TODO: do this with an aggregate query and count it, so the load is a lot lighter
