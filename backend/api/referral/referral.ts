@@ -83,4 +83,10 @@ referralsRouter.get('/referrer/:address', async (req, res) => {
     return res.status(200).json(referrer);
 });
 
+referralsRouter.get('/referrerByReferral/:address', async (req, res) => {
+    const { address } = req.params;
+    const referrer = await referralService.getReffererByReferral(address);
+    return res.status(200).json(referrer);
+});
+
 export default referralsRouter;
