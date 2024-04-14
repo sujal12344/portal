@@ -29,9 +29,16 @@ export const setReferrerAddress = (referral: string): string => {
     return referral;
 };
 
-export const getReferrerAddress = (): string => {
+export const getReferrerAddress = async (): Promise<string> => {
     const referrer = localStorage.getItem('referrer');
-    return referrer && referrer !== 'undefined' && referrer !== undefined ? referrer : '';
+    const service = helperService;
+    const userAddress: string = authService.getAccountAddress();
+    const output = await service.http.get(`${API_URL}/v1/referrerByReferral/${userAddress}`);
+    return referrer && referrer !== 'undefined' && referrer !== undefined
+        ? referrer
+        : output.data?.referrer
+        ? output.data.referrer
+        : '';
 };
 
 export const getReferrerAddressAndStore = (authType: string, publicKey: string): string => {

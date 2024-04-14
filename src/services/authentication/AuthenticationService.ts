@@ -233,7 +233,7 @@ class AuthenticationService {
                 args: [
                     {
                         type: 'string',
-                        value: getReferrerAddress(),
+                        value: await getReferrerAddress(),
                     },
                 ],
             },
@@ -524,7 +524,7 @@ class AuthenticationService {
             { type: 'integer', value: addedCapacity },
             {
                 type: 'string',
-                value: getReferrerAddress(),
+                value: await getReferrerAddress(),
             },
         ];
         let dappAddress = RECHARGE_TOTAL_CAPACITY_ADDRESS;
@@ -556,7 +556,7 @@ class AuthenticationService {
             { type: 'integer', value: addedCapacity },
             {
                 type: 'string',
-                value: getReferrerAddress(),
+                value: await getReferrerAddress(),
             },
         ];
         let dappAddress = RECHARGE_TOTAL_CAPACITY_ADDRESS;
@@ -964,7 +964,7 @@ class AuthenticationService {
                 args: [
                     {
                         type: 'string',
-                        value: getReferrerAddress(),
+                        value: await getReferrerAddress(),
                     },
                 ],
             },
@@ -997,7 +997,7 @@ class AuthenticationService {
                 args: [
                     {
                         type: 'string',
-                        value: getReferrerAddress(),
+                        value: await getReferrerAddress(),
                     },
                 ],
             },
@@ -1032,7 +1032,7 @@ class AuthenticationService {
                 args: [
                     {
                         type: 'string',
-                        value: getReferrerAddress(),
+                        value: await getReferrerAddress(),
                     },
                 ],
             },
@@ -1118,7 +1118,7 @@ class AuthenticationService {
                     },
                     {
                         type: 'string',
-                        value: getReferrerAddress(),
+                        value: await getReferrerAddress(),
                     },
                 ],
             },
@@ -1149,7 +1149,7 @@ class AuthenticationService {
                     },
                     {
                         type: 'string',
-                        value: getReferrerAddress(),
+                        value: await getReferrerAddress(),
                     },
                 ],
             },
@@ -1180,7 +1180,7 @@ class AuthenticationService {
                     },
                     {
                         type: 'string',
-                        value: getReferrerAddress(),
+                        value: await getReferrerAddress(),
                     },
                 ],
             },
@@ -1556,7 +1556,7 @@ class AuthenticationService {
                 args: [
                     {
                         type: 'string',
-                        value: getReferrerAddress(),
+                        value: await getReferrerAddress(),
                     },
                 ],
             },
@@ -1639,7 +1639,7 @@ class AuthenticationService {
                 args: [
                     {
                         type: 'string',
-                        value: getReferrerAddress(),
+                        value: await getReferrerAddress(),
                     },
                 ],
             },
@@ -2113,7 +2113,7 @@ class AuthenticationService {
                 args: [
                     {
                         type: 'string',
-                        value: getReferrerAddress(),
+                        value: await getReferrerAddress(),
                     },
                 ],
             },
@@ -2140,7 +2140,7 @@ class AuthenticationService {
                 args: [
                     {
                         type: 'string',
-                        value: getReferrerAddress(),
+                        value: await getReferrerAddress(),
                     },
                 ],
             },
