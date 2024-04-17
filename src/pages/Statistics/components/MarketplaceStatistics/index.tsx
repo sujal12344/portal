@@ -16,7 +16,7 @@ const Statistics: FC = () => {
 
     //TODO: do this with an aggregate query and count it, so the load is a lot lighter
     const { data: allAuctions = [] } = resAuctions;
-
+    console.log('allAuctions', allAuctions);
     const monthAuctions = allAuctions.filter((obj) => {
         const currentDate = new Date();
         const objDate = new Date(obj.startedAt);

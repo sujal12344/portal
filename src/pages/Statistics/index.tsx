@@ -20,7 +20,7 @@ const Pool: FC = () => {
         MARKETPLACE: (value: boolean) => {
             setMarketplace(value);
         },
-        BURNED_EGGS: (value: boolean) => {
+        BURNED: (value: boolean) => {
             setBurnedEggs(value);
         },
     };
@@ -58,10 +58,10 @@ const Pool: FC = () => {
                     className={st.button}
                     fluid
                     color="default"
-                    onClick={() => openOneCloseOthers('BURNED_EGGS')}
+                    onClick={() => openOneCloseOthers('BURNED')}
                     disabled={false}
                 >
-                    Burned Eggs
+                    Burned
                 </Button>
             </div>
             {isNftStatisticOpen ? <Statistics /> : <div />}

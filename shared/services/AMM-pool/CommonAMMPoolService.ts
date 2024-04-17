@@ -1,6 +1,10 @@
+import { ADDRESS, ASSET } from '$shared/constants';
 import { ASSETS_BIMAP, getAddress, getAssetID } from '$shared/domain/constants';
 import { AssetDetails } from '$shared/types';
-import { urlString } from '$shared/utils';
+import { IDappAddress } from '$shared/types/burnedEggs';
+import { getEnv, urlString } from '$shared/utils';
+import AbstractDataFetcher from '../AbstractDataFetcher';
+import { BurnedAmmPool } from '../burn/data-types';
 import type CommonHelperService from '../helper';
 import type CommonPricesAndBalanceService from '../prices-and-balance';
 import { TOKEN_INFO } from '../prices-and-balance/CommonPrices&BalanceService';
@@ -220,6 +224,31 @@ abstract class CommonAMMPoolService {
 
         return total;
     };
+
+    fetchAmmPool = async (): Promise<IDappAddress[]> => {
+        const contractsData = await this.helperService.fetchContractDataByMatch<BurnedAmmPool>(
+            getAddress('CF_AMM_DAPP'),
+            `global_.*_burned`,
+            {
+                avoidCache: true,
+            },
+        );
+        const burnedAmmPoolList = contractsData.map((contractData) => {
+            const value = Number((contractData.value / 1e8).toFixed(2));
+            const key = this.getAssetNameByKey(contractData.key.split('_')[1]);
+            return { key, value };
+        });
+
+        return burnedAmmPoolList;
+    };
+
+    private getAssetNameByKey(key: string): string {
+        const envAssets = ASSET[getEnv().toUpperCase()];
+        let name = Object.keys(envAssets).find((envAssetKey) => envAssets[envAssetKey] === key);
+        if (!name) return key;
+        name = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+        return name;
+    }
 }
 
 export default CommonAMMPoolService;
