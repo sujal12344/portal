@@ -6,7 +6,7 @@ import BottomDialogRow from '$/components/duck-hunt/BottomDialogRow';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useDistanceFromUser from '$/hooks/geolocations/useDistanceFromUser';
 
-import { selectedDuckAtom, currentBottomDialogAtom } from '../../state';
+import { currentBottomDialogAtom, selectedDuckAtom } from '../../state';
 
 const DuckDialogContent = () => {
     const { name, currentLocation } = useRecoilValue(selectedDuckAtom) ?? {};

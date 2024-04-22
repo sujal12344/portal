@@ -9,6 +9,7 @@ export enum EDuckTabs {
     HUNT = 'hunt',
     MAIN = 'main',
     WARS = 'wars',
+    LEGACY_FARMING = 'legacy-farming',
     FARMING = 'farming',
     TRADE = 'trade',
     REBIRTH = 'rebirth',

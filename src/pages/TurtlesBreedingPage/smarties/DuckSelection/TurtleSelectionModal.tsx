@@ -1,7 +1,7 @@
 import React from 'react';
 import { useRecoilState } from 'recoil';
 import { Trans } from 'react-i18next';
-import { ModalBody, ModalHeader, Modal } from 'reactstrap';
+import { Modal, ModalBody, ModalHeader } from 'reactstrap';
 
 import { ITurtlesDetails } from '$shared/types';
 

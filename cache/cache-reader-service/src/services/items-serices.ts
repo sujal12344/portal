@@ -1,4 +1,4 @@
-import type { Internal, Paged, Pagination, Sort, ItemsFilters } from '../types';
+import type { Internal, ItemsFilters, Paged, Pagination, Sort } from '../types';
 import itemsRepository from '../repository/items-repository';
 import { withFallbackPaging } from '../domain/api';
 import NotFoundException from '../exceptions/NotFoundException';

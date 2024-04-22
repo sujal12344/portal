@@ -1,5 +1,3 @@
-import { NftName } from './nfts';
-
 export interface IOneContractStateKey {
     contract: string;
     key: string;

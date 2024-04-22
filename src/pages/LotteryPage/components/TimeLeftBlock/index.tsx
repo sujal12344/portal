@@ -1,4 +1,4 @@
-import { memo, FC } from 'react';
+import { FC, memo } from 'react';
 import dayjs from 'dayjs';
 
 import Timer, { TimeFormatsEnum } from '$/components/common/Timer';

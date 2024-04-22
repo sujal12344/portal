@@ -21,7 +21,7 @@ const useOnFarmingHandlers = (): (() => void) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
-    const { data: { assetId } = {} } = useDuckDetails(nftId);
+    const { data: { assetId, duckHouseType } = {} } = useDuckDetails(nftId);
     const openCharityModal = useJuneFirstCharityModalOpener();
     const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId));
 
@@ -31,17 +31,30 @@ const useOnFarmingHandlers = (): (() => void) => {
 
     return useEffectiveCallback(async () => {
         try {
-            const { transaction, waitForTransaction } = await transactionService.invokeAuthService(
-                authService.farmingClaim,
-                authType,
-                assetId,
-                extraFee,
-            );
+            if (duckHouseType) {
+                const { transaction, waitForTransaction } = await transactionService.invokeAuthService(
+                    authService.claimRewardDuckIntoHouse,
+                    authType,
+                    duckHouseType,
+                    assetId || '',
+                    extraFee,
+                );
+                await waitForTransaction();
+                await invalidateCache();
+                await swal(getSuccessClaimMessage({ transaction, t }));
+            } else {
+                const { transaction, waitForTransaction } = await transactionService.invokeAuthService(
+                    authService.farmingClaim,
+                    authType,
+                    assetId,
+                    extraFee,
+                );
 
-            await waitForTransaction();
-            await invalidateCache();
+                await waitForTransaction();
+                await invalidateCache();
+                await swal(getSuccessClaimMessage({ transaction, t }));
+            }
 
-            await swal(getSuccessClaimMessage({ transaction, t }));
             openCharityModal();
         } catch (err) {
             showError(err, t);

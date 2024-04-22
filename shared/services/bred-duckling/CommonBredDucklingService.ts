@@ -1,8 +1,8 @@
-import type { IDuckling, IWithLevel, DucklingParams } from '../../types';
+import type { DucklingParams, IDuckling, IWithLevel } from '../../types';
 import { getAddress } from '../../domain/constants';
 import { split } from '../../utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
-import type { DucklingLevel, DucklingStartPercentage, DucklingBlacklisted, AllData } from './data-types';
+import type { AllData, DucklingBlacklisted, DucklingLevel, DucklingStartPercentage } from './data-types';
 
 const BREEDING_BABY_DUCKS_DAPP_ADDRESS = getAddress('BREEDING_BABY_DUCKS_DAPP');
 

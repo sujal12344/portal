@@ -1,6 +1,6 @@
-import { useMemo, useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 
-import type { SkillNode, SkillItem } from '$/types/hunt';
+import type { SkillItem, SkillNode } from '$/types/hunt';
 import { getDirections } from '$/utils/skills';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 

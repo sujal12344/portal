@@ -1,9 +1,9 @@
-import type { HttpClient, IAsset, ILastBlockHeader, ContractData, AssetDetails } from '../../types';
+import type { AssetDetails, ContractData, HttpClient, IAsset, ILastBlockHeader } from '../../types';
 import { headersJson, possibleGenes } from '../../constants';
 import CacheMap from '../../structures/CacheMap';
 import { isAddress } from '../../domain/guards';
 import { getAddress } from '../../domain/constants';
-import { chunkUpBy, urlString, int, withCache } from '../../utils';
+import { chunkUpBy, int, urlString, withCache } from '../../utils';
 
 const SWOP_PROMO_ADDRESS = getAddress('SWOP_PROMO');
 const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');

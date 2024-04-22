@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { Redirect, generatePath } from 'react-router';
+import { generatePath, Redirect } from 'react-router';
 
 import { DUCK_COLORS } from '$shared/constants';
 

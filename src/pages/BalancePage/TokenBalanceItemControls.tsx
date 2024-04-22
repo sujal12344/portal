@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { BuyViaCryptoButton, DepositLink, BuyInPool } from './buttons';
+import { BuyInPool, BuyViaCryptoButton, DepositLink } from './buttons';
 import classes from './BalancePage.module.scss';
 
 interface Props {

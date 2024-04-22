@@ -1,5 +1,5 @@
 import type { Pagination } from '../api';
-import type { Connection, Lock, CommonNft } from './common';
+import type { CommonNft, Connection, Lock } from './common';
 import type { Auction } from './auctions';
 
 export interface Turtle extends CommonNft {

@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import Preloader from '$/components/common/Preloader';
 
 import 'swiper/swiper.scss'; // core Swiper
-
 import Economy from './components/Economy';
 import GradientSection from './components/GradientSection';
 import InGameNumbers from './components/InGameNumbers';

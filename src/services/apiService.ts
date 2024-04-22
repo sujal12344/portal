@@ -6,7 +6,7 @@ import userPageService from './api/user-page';
 import ducksService from './api/ducks';
 import breedingService from './api/breeding';
 import artefactService from './api/artefact';
-import farmingService from './api/farming';
+import farmingService from './api/legacyFarming';
 
 /**
  * @deprecated use concrete service import instead

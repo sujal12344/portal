@@ -1,10 +1,10 @@
-import { FC, useMemo, useState, useCallback } from 'react';
+import { FC, useCallback, useMemo, useState } from 'react';
 
 import { roundAmount } from '$shared/domain/amounts';
 import { AssetDetails } from '$shared/types';
 
 import { AMMDetails, TokenList, TradeData } from './types';
-import { Context, BuyWithCryptoContext } from './context';
+import { BuyWithCryptoContext, Context } from './context';
 import { BuyCryptoStepsEnum } from '../BuyEggPage/features/types';
 
 const defaultTradeData: TradeData = {

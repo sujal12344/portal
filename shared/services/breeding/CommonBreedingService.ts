@@ -1,4 +1,4 @@
-import type { ContractStringData, AssetDetails, ITransaction, PossibleDuck } from '../../types';
+import type { AssetDetails, ContractStringData, ITransaction, PossibleDuck } from '../../types';
 import type CommonAssetsService from '../assets';
 import type CommonTransactionService from '../transaction';
 import { DUCK_GENERATION_NAMES } from '../../constants';
@@ -9,7 +9,7 @@ import { getDataKeyPart, getKeyPart } from '../../domain/contract-data';
 import { isJackpot } from '../../domain/ducks';
 import { withCache } from '../../utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
-import type { GenotypeAmount, Children, BreedingDuckling } from './data-types';
+import type { BreedingDuckling, Children, GenotypeAmount } from './data-types';
 
 const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
 const BREEDER_DAPP_ADDRESS = getAddress('BREEDER_DAPP');
@@ -153,6 +153,7 @@ abstract class CommonBreedingService extends AbstractDataFetcher {
             name,
             issuer: INCUBATOR_DAPP_ADDRESS,
             genotype: getGenotypePattern(name),
+            assetId: '',
         }));
         let genoTypeList = {};
         possibleDucks.forEach((duck) => {

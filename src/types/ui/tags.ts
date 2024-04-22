@@ -13,6 +13,13 @@ export type TTagsData = {
     huntCapacityLeft: number;
     huntCapacityTotal: number;
     huntPower: number;
+    farmingPower: number;
+    stakedBefore: boolean;
+};
+
+export type TUpperTagsData = {
+    assetId: string;
+    onLegacyFarming?: boolean;
 };
 
 export type TTagsTurtleData = {
@@ -39,4 +46,5 @@ export type TagTheme =
     | 'purple'
     | 'black'
     | 'fancy'
-    | 'silver';
+    | 'silver'
+    | 'blue';

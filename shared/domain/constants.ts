@@ -1,5 +1,5 @@
-import type { Assets, Addresses, EthereumVars } from '../constants';
-import { ASSET, ADDRESS, ETHEREUM_VARS } from '../constants';
+import type { Addresses, Assets, EthereumVars } from '../constants';
+import { ADDRESS, ASSET, ETHEREUM_VARS } from '../constants';
 import BiMap from '../structures/BiMap';
 import { getEnv } from '../utils';
 

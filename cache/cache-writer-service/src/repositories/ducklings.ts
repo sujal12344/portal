@@ -1,4 +1,4 @@
-import { type DucklingsProps, DucklingPropsModel, NftsModel } from '../../../cache-common/models';
+import { DucklingPropsModel, type DucklingsProps, NftsModel } from '../../../cache-common/models';
 
 import type { LocalCacheDuckling } from '../types';
 

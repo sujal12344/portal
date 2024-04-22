@@ -1,4 +1,4 @@
-import { Switch, Route } from 'react-router-dom';
+import { Route, Switch } from 'react-router-dom';
 
 import ROUTES from '$/constants/routes';
 import MainLandingPage from '$/pages/LandingMain';

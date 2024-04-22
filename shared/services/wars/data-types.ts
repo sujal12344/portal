@@ -1,4 +1,4 @@
-import type { ContractStringData, ContractIntegerData, ContractBooleanData } from '../../types';
+import type { ContractBooleanData, ContractIntegerData, ContractStringData } from '../../types';
 
 export type WarsItemType = 'mantle';
 

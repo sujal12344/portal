@@ -1,11 +1,11 @@
-import type { IFarmingGlobals, IFarmingParams, IFarmingDetails, IFarmingEntries } from '../../types';
-import { REWARD_PER_BLOCK, SCALE, headersJson } from '../../constants';
-import { capitalize, int, roundUp, split, urlString } from '../../utils';
+import type { IFarmingDetails, IFarmingEntries, IFarmingGlobals, IFarmingParams } from '../../types';
+import { REWARD_PER_BLOCK, SCALE } from '../../constants';
+import { int, roundUp, split, urlString } from '../../utils';
 import { getAddress } from '../../domain/constants';
 import { getKeyPart } from '../../domain/contract-data';
 import Cache from '../../structures/Cache';
 import AbstractDataFetcher from '../AbstractDataFetcher';
-import type { FarmingPower, FarmingEntries, FarmingGlobals, Owner } from './data-types';
+import type { FarmingEntries, FarmingGlobals, FarmingPower, Owner } from './data-types';
 
 const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
 
@@ -47,7 +47,7 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
     };
 
     fetchFarmingEntriesOfTurtles = (turtleId: turtleId, address: addressId) =>
-        this.fetchDataMatch<FarmingEntries>(`assetId_${turtleId}_owner_${address}_.*?`, { avoidCache: true });
+        this.fetchDataMatch<FarmingEntries>(`${turtleId}_owner_${address}_.*?`, { avoidCache: true });
 
     fetchFarmingEntriesOnAddress = (address: addressId) =>
         this.fetchDataMatch<FarmingEntries>(`assetId_.*?_owner_${address}_.*?`, { avoidCache: true });

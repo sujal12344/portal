@@ -9,7 +9,7 @@ import { MapMarker } from '$/components/Map';
 import ducksService from '$/services/api/ducks';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import { selectedDuckAtom, currentBottomDialogAtom } from '../../../state';
+import { currentBottomDialogAtom, selectedDuckAtom } from '../../../state';
 
 interface Props {
     duck: HuntDuck;

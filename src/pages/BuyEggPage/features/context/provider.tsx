@@ -1,9 +1,9 @@
-import { FC, useMemo, useState, useCallback } from 'react';
+import { FC, useCallback, useMemo, useState } from 'react';
 
 import { roundAmount } from '$shared/domain/amounts';
 
-import { ExchangeData, BuyCryptoStepsEnum } from '../types';
-import { Context, BuyWithCryptoContext } from './context';
+import { BuyCryptoStepsEnum, ExchangeData } from '../types';
+import { BuyWithCryptoContext, Context } from './context';
 
 const defaultExchangeData: ExchangeData = {
     cryptoCount: 0,

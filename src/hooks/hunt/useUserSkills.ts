@@ -3,8 +3,8 @@ import { useQuery, UseQueryResult } from 'react-query';
 import useAuth from '$/hooks/useAuth';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import userService from '$/services/api/user';
-import { SkillType } from '$/types/hunt';
 import type { ActivatedSkills } from '$/types/hunt';
+import { SkillType } from '$/types/hunt';
 
 const initialData: ActivatedSkills = {
     skills: [],

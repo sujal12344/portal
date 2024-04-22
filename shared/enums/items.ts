@@ -2,6 +2,7 @@ export enum ARTEFACT_TYPE {
     'LAKE' = 'ART-LAKE',
     'HOUSE' = 'ART-HOUSE',
     'BIGHOUSE' = 'ART-BIGHOUSE',
+    'XMAS-STBLE' = 'ART-XMAS_STBLE',
     'FIXGENE' = 'ART-FIXGENE',
     'FREEGENE' = 'ART-FREEGENE',
     'MIRROR' = 'ART-MIRROR',

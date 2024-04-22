@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-import type { IFarmType, IPlayerState, IDucksStatsItem, IDuckType, WarsState, IDucksDetails } from '$shared/types';
+import type { IDucksDetails, IDucksStatsItem, IDuckType, IFarmType, IPlayerState, WarsState } from '$shared/types';
 
 import { API_URL } from '$/constants';
 

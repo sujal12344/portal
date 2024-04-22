@@ -1,15 +1,15 @@
-import { describe, expect, it, beforeEach } from '@jest/globals';
+import { beforeEach, describe, expect, it } from '@jest/globals';
 
 import IndexedSet from './IndexedSet';
 import {
-    getEntries,
     addEntry,
-    removeEntry,
     addEntryToIndex,
+    getEntries,
     hash,
     hashObject,
-    removeEntryFromIndex,
     removeEntries,
+    removeEntry,
+    removeEntryFromIndex,
 } from './utils';
 
 const entry1 = { assetId: 'assetId1', address: 'address1', name: 'name1' };

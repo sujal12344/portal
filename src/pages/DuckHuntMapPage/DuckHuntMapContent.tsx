@@ -14,11 +14,11 @@ import useHideChatbot from '$/hooks/service-desk/useHideChatbot';
 
 import {
     arSceneOpenedAtom,
+    isAccountBlockedAtom,
+    mapLoadedAtom,
     nearestEggAtom,
     rewardAtom,
     rewardErrorAtom,
-    mapLoadedAtom,
-    isAccountBlockedAtom,
 } from './state';
 import useEggApproach from './hooks/useEggApproach';
 import MapHeader from './smarties/MapHeader';

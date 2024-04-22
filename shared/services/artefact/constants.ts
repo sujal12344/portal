@@ -16,4 +16,4 @@ export const USABLE_ON_ACCOUNT_ITEMS: ArtefactType[] = [
 ];
 export const USABLE_ON_ARTEFACT_ITEMS: ArtefactType[] = ['ART-ITEM_DUPLI'];
 export const BREEDING_ITEMS: ArtefactType[] = ['ART-FREEGENE', 'ART-FIXGENE'];
-export const CONTAINABLE_ITEMS: ArtefactType[] = ['ART-BIGHOUSE', 'ART-HOUSE'];
+export const CONTAINABLE_ITEMS: ArtefactType[] = ['ART-BIGHOUSE', 'ART-HOUSE', 'ART-XMAS_STBLE'];

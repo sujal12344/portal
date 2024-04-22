@@ -8,7 +8,7 @@ import Title from '$/components/common/Title';
 import ExternalLink from '$/components/common/ExternalLink';
 import Text from '$/components/common/Text';
 import Button from '$/components/common/Button';
-import { VPerchContext, useVPerches } from '$/hooks/items/useVPerches';
+import { useVPerches, VPerchContext } from '$/hooks/items/useVPerches';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useDuckDetails } from '$/hooks/duck';
 import { ROUTES } from '$/constants';

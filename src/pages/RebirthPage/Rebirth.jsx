@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { Redirect } from 'react-router-dom';
 import { generatePath } from 'react-router';
-import { withTranslation, Trans } from 'react-i18next';
+import { Trans, withTranslation } from 'react-i18next';
 import { bindActionCreators } from 'redux';
 import { Button } from 'reactstrap';
 import { connect } from 'react-redux';

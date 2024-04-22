@@ -246,6 +246,7 @@
             "all_status": "All states",
             "on_farming": "On Farming",
             "on_vegg_farming": "On Vegg Farming",
+            "on_legacy_farming": "On Legacy Farming",
             "idle": "Idle",
             "on_sale": "On Sale",
             "reborn": "Reborn",
@@ -437,6 +438,7 @@
     "duck": {
         "rarity": "Rarity: ",
         "capacity": "Capacity: ",
+        "farmPower": "Farm Power: ",
         "huntPower": "Hunt Power: ",
         "genotype": "Genotype",
         "no_ducks_yet": "This user has no ducks yet...",
@@ -616,6 +618,12 @@
         "select_duck": "Select a Duck",
         "select_duck_alt": "Empty perch with a color"
     },
+    "legacy_perch": {
+        "legacy_perch": "Legacy Perch",
+        "put_duck": "Put a duck in it to farm EGG",
+        "select_duck": "Select a Duck",
+        "select_duck_alt": "Empty perch with a color"
+    },
     "vperch": {
         "vperch": "VPerch",
         "put_duck": "Put a duck in it to farm VEGG",
@@ -695,7 +703,8 @@
                 "statistics": {
                     "farming_power": "Farming power",
                     "total_claimed": "Total claimed",
-                    "to_be_claimed": "To be claimed"
+                    "to_be_claimed": "To be claimed",
+                    "estimated_earning": "Estimated earning"
                 }
             },
             "on_sale": {
@@ -794,7 +803,8 @@
             },
             "actions": {
                 "title": "Use",
-                "farming": "Farming <span>{{value}} EGG/mo</span>",
+                "farming": "Farming Power <span>{{value}}</span> est: ~{{est}} EGG/mo",
+                "legacy_farming": "Legacy Farming <span>{{value}} EGG/mo</span>",
                 "vegg_farming": "Farming $VEGG",
                 "duckWars": "Duck Wars <span>Earn $vEGG</span>",
                 "metarace": "Metarace <span>Earn $RACE</span>",
@@ -902,13 +912,14 @@
             "button_text": "Send for {{value}} WAVES"
         },
         "farming_tab": {
+            "legacy_title":"Send to farming <span>{{value}} EGG/mo</span>",
             "title": "Send to farming <span>{{value}} EGG/mo</span>",
             "button_free_text": "Send to farming",
             "button_text": "Send to farming for {{value}} EGG, saved {{spentValue}} EGG",
             "rules": {
                 "title": "Rules",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "To generate rewards, <span>you need a perch of the same color as the background of the duck that costs 1 EGG</span>. The perch cannot be sold, but can be used with another duck.",
+                "text_1": "To generate rewards, <span>you need a perch of the same color as the background of the duck that costs 1.5 EGG</span>. The perch cannot be sold, but can be used with another duck.",
                 "text_2": "<span>Duck rarity may decrease</span>, due to the appearance of a duck with the same genes, and its farming power will decrease also.",
                 "text_3": "There is a common <span>pool of 40 EGGs</span> per day, which is shared among all the ducks involved in farming.",
                 "text_4": "The <span>share of the duck</span> depends on its rarity and on the total number of ducks in farming.",
@@ -2330,6 +2341,10 @@
             "art_plr_bear": {
                 "title": "Polar Bear",
                 "description": "Grant +1.5 Attack in duck wars"
+            },
+            "art_xmas_stble": {
+                "title":"XMAS Stable",
+                "description":"Duck on Xmas Stable is farming and hunting at the same time."
             },
             "art_deer": {
                 "title": "Deer",

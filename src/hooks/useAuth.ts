@@ -5,8 +5,8 @@ import { isAddress } from '$shared/domain/guards';
 import { int } from '$shared/utils';
 import { RequireSignatureResult } from '$shared/types/auth';
 
-import { authAddressSelector, authTypeSelector, authPublicKeySelector } from '$/store/selectors';
-import { authService, AuthDataSignStore } from '$/services/authentication';
+import { authAddressSelector, authPublicKeySelector, authTypeSelector } from '$/store/selectors';
+import { AuthDataSignStore, authService } from '$/services/authentication';
 import state from '$/state';
 
 import useEffectiveCallback from './useEffectiveCallback';

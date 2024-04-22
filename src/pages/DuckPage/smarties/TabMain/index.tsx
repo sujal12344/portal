@@ -4,7 +4,7 @@ import cn from 'classnames';
 
 import { ROUTES } from '$/constants';
 import { useDuckDetails, useDuckParams } from '$/hooks/duck';
-import { checkMetaRace, checkDuckHunt } from '$/utils/ducks';
+import { checkDuckHunt, checkMetaRace } from '$/utils/ducks';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
@@ -16,7 +16,6 @@ import Statistics from '../../components/Statistics';
 import OnSale from '../OnSale';
 import InWars from '../InWars';
 import OnOpensea from '../OnOpensea';
-import OnFarming from '../OnFarming';
 import InMetarace from '../InMetarace';
 import InDuckHunt from '../InDuckHunt';
 import BidsHistory from '../BidsHistory';
@@ -26,16 +25,21 @@ import { getActions, getStatistics } from './config';
 import st from './TabMain.module.scss';
 import InRental from '../InRental';
 import OnFarmingVegg from '../OnFarmingVegg';
+import OnLegacyFarming from '../OnLegacyFarming';
+import OnFarming from '../OnFarming';
 
 const TabMain: FC = () => {
     const { nftId } = useRouteParams(ROUTES.DUCK);
     const { t, i18n } = useTranslation();
 
-    const { data, data: { inWars, isOnOpensea, onFarming, onSale, world, rental, onFarmingVegg } = {} } =
-        useDuckDetails(nftId);
+    const {
+        data,
+        data: { inWars, isOnOpensea, onFarming, onSale, world, rental, onFarmingVegg, onLegacyFarming, toClaim } = {},
+    } = useDuckDetails(nftId);
     const parameters = useDuckParams(data);
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    console.log('isOwnedByCurrentAddress', isOwnedByCurrentAddress, data?.owner);
 
     const marketPrice = useMarketPrice();
 
@@ -43,13 +47,16 @@ const TabMain: FC = () => {
     if (!data || !parameters) {
         return null;
     }
+
     return (
         <>
             <Header />
 
             {rental && <InRental />}
 
-            {onFarming && <OnFarming />}
+            {onFarming && <OnFarming data={data} toClaim={toClaim} />}
+
+            {onLegacyFarming && <OnLegacyFarming />}
 
             {onFarmingVegg && <OnFarmingVegg />}
 

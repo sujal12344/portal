@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Trans } from 'react-i18next';
-import { Input, FormGroup, Label } from 'reactstrap';
+import { FormGroup, Input, Label } from 'reactstrap';
 import { useHistory } from 'react-router';
 import cn from 'classnames';
 import dayjs from 'dayjs';

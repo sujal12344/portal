@@ -4,7 +4,7 @@ import { getAddress } from '../../domain/constants';
 import { collectContractDataToObject } from '../../domain/contract-data';
 import { int, split, withCache } from '../../utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
-import type { GenotypeAmount, DuckId, HatchingStatus, HatchingFinishHeight, LastDucksPrice } from './data-types';
+import type { DuckId, GenotypeAmount, HatchingFinishHeight, HatchingStatus, LastDucksPrice } from './data-types';
 
 const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
 

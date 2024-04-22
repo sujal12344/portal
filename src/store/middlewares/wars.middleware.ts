@@ -12,7 +12,6 @@ import {
     CHANGE_FARM,
     cleanupGameplay,
     GAMEPLAY_INITIALIZED,
-    // GAMEPLAY_STARTING,
     INIT_GAMEPLAY,
     LOAD_FARMS,
     LOAD_GAME_DATA,

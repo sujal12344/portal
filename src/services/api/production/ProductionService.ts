@@ -2,11 +2,12 @@ import CommonProductionService from '$shared/services/production';
 
 import helperService from '../helper';
 import breedingService from '../breeding';
-import farmingService from '../farming';
 import incubatorService from '../incubator';
 import breedingTurtlesService from '../turtles-breeding';
 import farmingTurtlesService from '../turtles-farming';
 import incubatorTurtlesService from '../turtles-incubator';
+import legacyFarmingService from '../legacyFarming';
+import farmingService from '../farming';
 
 class FrontendProductionService extends CommonProductionService {
     helperService = helperService;
@@ -14,6 +15,8 @@ class FrontendProductionService extends CommonProductionService {
     breedingService = breedingService;
 
     farmingService = farmingService;
+
+    legacyFarmingService = legacyFarmingService;
 
     incubatorService = incubatorService;
 

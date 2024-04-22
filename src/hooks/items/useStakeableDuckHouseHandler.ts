@@ -8,14 +8,19 @@ import artefactService from '$/services/api/artefact';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
-import useEffectiveCallback from './useEffectiveCallback';
-import useInvalidateQueryCache from './useInvalidateQueryCache';
-import { artefactQueryKey } from './items/useArtefact';
-import { userWavesBalanceQueryKey } from './balances/useBalance';
-import useAuth from './useAuth';
-import useOracleStaticValue from './oracle/useOracleStaticValue';
+import useEffectiveCallback from '../useEffectiveCallback';
+import useInvalidateQueryCache from '../useInvalidateQueryCache';
+import { artefactQueryKey } from './useArtefact';
+import { userWavesBalanceQueryKey } from '../balances/useBalance';
+import useAuth from '../useAuth';
+import useOracleStaticValue from '../oracle/useOracleStaticValue';
 
-const useStakeableDuckHouseHandler = ({ assetId, type, isStaked }: IArtefact): (() => Promise<void>) => {
+const useStakeableDuckHouseHandler = ({
+    assetId,
+    type,
+    isStaked,
+    isLegacyStaked,
+}: IArtefact): (() => Promise<void>) => {
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
     const invalidateQueryCache = useInvalidateQueryCache(
@@ -46,7 +51,7 @@ const useStakeableDuckHouseHandler = ({ assetId, type, isStaked }: IArtefact): (
     const deactivate = useEffectiveCallback(async () => {
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.unstakeDuckHouse,
+                isLegacyStaked ? authService.unstakeLegacyDuckHouse : authService.unstakeDuckHouse,
                 authType,
                 type,
                 assetId,

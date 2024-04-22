@@ -3,7 +3,7 @@ import { atom, selector } from 'recoil';
 import { RentalplaceView } from '$shared/types/marketplaces';
 import { toRecord } from '$shared/utils';
 
-import { MAX_PRODUCTIVITY, MAX_CAPACITY, MAX_DAILY_EGG } from '../constants';
+import { MAX_CAPACITY, MAX_DAILY_EGG, MAX_PRODUCTIVITY } from '../constants';
 import lockButtons from '../smarties/LockTimeInDays/lockButtons';
 import staticKeysAtom from './rentStaticKeys';
 

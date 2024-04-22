@@ -42,7 +42,6 @@ const AdminWarsMatchesPage = (): JSX.Element => {
         history.push(`${ROUTES.ADMIN_WARS_ROUNDS}?winner=${searchValue}`);
     });
 
-    console.log(data?.data);
     const resultData = data?.data;
     return (
         <div className={st.container}>

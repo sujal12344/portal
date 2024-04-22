@@ -6,7 +6,7 @@ import type { CollectiveFarmBalance } from '$shared/services/prices-and-balance'
 import { getUnstaked } from '$/services/collective-farms';
 import { omitZeros, toFixed8 } from '$/utils/formatNumber';
 
-import { ClaimButton, StakeButton, UnlockButton, InvestLink } from './buttons';
+import { ClaimButton, InvestLink, StakeButton, UnlockButton } from './buttons';
 import Detail from './Detail';
 import BalanceItemTemplate from './BalanceItemTemplate';
 import UnlockModal from './UnlockModal';

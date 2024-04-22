@@ -1,4 +1,4 @@
-import type { ContractStringData, ContractIntegerData } from '../../types';
+import type { ContractIntegerData, ContractStringData } from '../../types';
 
 export type AssetId = ContractStringData<`address_${addressId}_initTx_${txId}_assetId`, assetId>;
 export type FinishBlock = ContractIntegerData<`address_${addressId}_initTx_${txId}_finishBlock`>;

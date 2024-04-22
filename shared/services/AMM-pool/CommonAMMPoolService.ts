@@ -1,9 +1,8 @@
-import { ADDRESS, ASSET } from '$shared/constants';
+import { ASSET } from '$shared/constants';
 import { ASSETS_BIMAP, getAddress, getAssetID } from '$shared/domain/constants';
 import { AssetDetails } from '$shared/types';
 import { IDappAddress } from '$shared/types/burnedEggs';
 import { getEnv, urlString } from '$shared/utils';
-import AbstractDataFetcher from '../AbstractDataFetcher';
 import { BurnedAmmPool } from '../burn/data-types';
 import type CommonHelperService from '../helper';
 import type CommonPricesAndBalanceService from '../prices-and-balance';

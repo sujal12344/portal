@@ -11,10 +11,16 @@ import helperService from '../helper';
 import auctionsService from '../auctions';
 import breedingService from '../breeding';
 import artefactService from '../artefact';
-import farmingService from '../farming';
+import legacyFarmingService from '../legacyFarming';
 import assetsService from '../assets';
 import productionService from '../production';
-import { duckHouseService, megaDuckHouseService } from '../duck-houses';
+import {
+    duckHouseService,
+    legacyDuckHouseService,
+    legacyMegaDuckHouseService,
+    megaDuckHouseService,
+    xmasStbleService,
+} from '../duck-houses';
 import stakedDuckService from '../staked-duck';
 import metaraceService from '../metarace';
 import duckHuntService from '../duck-hunt';
@@ -23,13 +29,17 @@ import warsService from '../wars';
 import incubatorService from '../incubator';
 import scanService from '../scan';
 import veggFarmingService from '../vegg-farming';
+import farmingService from '../farming';
+import { getAddress } from '$shared/domain/constants';
 
 class FrontendDucksService extends CommonDucksService {
     helperService = helperService;
 
-    farmingService = farmingService;
+    legacyFarmingService = legacyFarmingService;
 
     veggFarmingService = veggFarmingService;
+
+    farmingService = farmingService;
 
     artefactService = artefactService;
 
@@ -42,6 +52,12 @@ class FrontendDucksService extends CommonDucksService {
     duckHouseService = duckHouseService;
 
     megaDuckHouseService = megaDuckHouseService;
+
+    legacyDuckHouseService = legacyDuckHouseService;
+
+    legacyMegaDuckHouseService = legacyMegaDuckHouseService;
+
+    xmasStbleService = xmasStbleService;
 
     auctionService = auctionsService;
 
@@ -67,6 +83,33 @@ class FrontendDucksService extends CommonDucksService {
 
     HUNT_SERVICE_HOST = HUNT_SERVICE_HOST;
 
+    DAPPS_CONTRACTS = {
+        auction: getAddress('AUCTION_DAPP'),
+        wars: getAddress('GAME_DAPP'),
+        metarace: getAddress('METARACE_DAPP'),
+        hunt: getAddress('NEW_HUNT_DAPP'),
+        legacyFarming: getAddress('LEGACY_FARMING_DAPP'),
+        veggFarming: getAddress('VEGG_FARMING_DAPP'),
+        farming: getAddress('FARMING_DAPP'),
+        rental: getAddress('RENT_DAPP_ADDRESS'),
+    };
+
+    fetchOneDuckHuntDetails = async (nftId: string): Promise<WithHuntParams> => {
+        const data = await this.duckHuntService.fetchStatsOnDuck(nftId);
+        return {
+            hunt: data.hunt,
+            huntPower: data.huntPower,
+        };
+    };
+
+    fetchOneDuckDetailsWithoutExtra = async (nftId: string): Promise<IDuckDetails> => {
+        const [duck] = await Promise.all([this.getOneDuckDetails(nftId)]);
+
+        return {
+            ...duck,
+        };
+    };
+
     fetchOneDuckDetails = async (nftId: string): Promise<IDuckDetails & WithHuntParams & WithRentalParams> => {
         const [duck, data, rental] = await Promise.all([
             this.getOneDuckDetails(nftId),
@@ -82,32 +125,68 @@ class FrontendDucksService extends CommonDucksService {
         };
     };
 
-    fetchUserPageDucks = async (address: addressId): Promise<IDuckDetails[]> => {
+    fetchUserPageDucksV2 = async (address: addressId): Promise<any> => {
+        const allDucksFromUser: Array<{ [key: string]: any }> = [];
         if (!isAddress(address)) {
             return [];
         }
 
-        const { data } = await this.helperService.http.get<IDuckDetails[]>(
-            urlString(`${API_URL}/v1/address/${address}/ducks`, {
-                withStakedOn: [
-                    'none',
-                    'auction',
-                    'duckWars',
-                    'metarace',
-                    'farming',
-                    'hunt',
-                    'rental',
-                    'rented',
-                    'veggFarming',
-                ],
-                with: ['breedStatus', 'farmingStats', 'achievements'],
-            }),
+        const { data } = await this.helperService.http.get<any>(
+            urlString(`${API_URL}/v2/addresses/${address}/ducks/locked`),
+            {
+                params: { size: 200_000 },
+            },
         );
-        return data;
+        const { data: result } = data;
+
+        const AddAchievementsPromises = result.data.map((duck) => duck);
+        const resultDuckWithAch = await scanService.fetchAchievementsForDucks(AddAchievementsPromises);
+        //TODO: check if rental is correct
+        AddAchievementsPromises.forEach((duck) => {
+            const duckDetails = {
+                ...duck,
+                achievements: resultDuckWithAch[duck.assetId],
+
+                onFarming: duck.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+                ),
+                onLegacyFarming: duck.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.legacyFarming,
+                ),
+                onFarmingVegg: duck.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.veggFarming,
+                ),
+                onSale: duck.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                ),
+                //TODO: check if rental is correct
+                inRental: duck.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.rental,
+                ),
+                inWars: duck.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.wars,
+                ),
+                //TODO: hunt does not appear to be correct in locks?
+                inHunt: duck.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.hunt,
+                ),
+                inMetaRace: duck.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.metarace,
+                ),
+            };
+
+            allDucksFromUser.push(duckDetails);
+        });
+
+        return allDucksFromUser;
     };
 
     fetchUserPageDucksHuntParams = async (ducks: any): Promise<IDuckDetails[]> => this.getDucksHuntParams(ducks);
 
+    /*
+        const duckDetails = {
+            ...duck,
+            achievements: resultDuckWithAch, */
     fetchDuckHuntFreeDucks = async (address: addressId): Promise<IDuckDetails[]> => {
         if (!isAddress(address)) {
             return [];

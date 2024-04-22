@@ -15,7 +15,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import StatisticItem from '../../components/StatisticItem';
 import ContentBlock from '../../components/ContentBlock';
-import { useUnlockData, useDuckHuntHandlers } from './hooks';
+import { useDuckHuntHandlers, useUnlockData } from './hooks';
 import qrCodeImg from './assets/qr-code.svg';
 import st from './InDuckHunt.module.scss';
 

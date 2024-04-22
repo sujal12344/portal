@@ -1,4 +1,4 @@
-import type { ContractStringData, ContractIntegerData, ContractBooleanData } from '../../types';
+import type { ContractBooleanData, ContractIntegerData, ContractStringData } from '../../types';
 
 export type AccessItemAssetId = ContractStringData<`static_accessItemAssetId`, assetId>;
 export type AccessItemPrice = ContractIntegerData<`static_accessItemPrice`>;

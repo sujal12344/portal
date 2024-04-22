@@ -1,7 +1,8 @@
 import type { Pagination } from '../api';
 import type { Auction } from './auctions';
-import type { Connection, CommonNft, Lock } from './common';
+import type { CommonNft, Connection, Lock } from './common';
 import type { Pete } from './pete';
+
 export interface Mantle extends CommonNft {
     name: 'DUCK-MANTLE-0';
     type: 'MANTLE';

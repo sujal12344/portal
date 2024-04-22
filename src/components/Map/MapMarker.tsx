@@ -1,4 +1,4 @@
-import { useEffect, useMemo, type ReactElement } from 'react';
+import { type ReactElement, useEffect, useMemo } from 'react';
 
 import { renderToString } from 'react-dom/server';
 

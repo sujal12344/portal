@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import React from 'react';
 
+import { isJackpot } from '$shared/domain/ducks';
+
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
@@ -11,6 +13,7 @@ import { duckHouseQueryCacheKey } from '$/hooks/items/useDuckHouseDucks';
 import useDucksForDuckhouse, { ducksForDuckhouseQueryKey } from '$/hooks/duck/useDucksForDuckhouse';
 import { Duck } from '$/components/Cards';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { usePerches } from '$/hooks/items';
 
 import usePageData from '../../hooks/usePageData';
 import { DUCK_LIST_MODAL_TYPE } from '../../constants';
@@ -22,11 +25,17 @@ const DuckCard = ({ duck }: { duck }) => {
     const type = artefact?.type ?? 'ART-HOUSE';
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
+    const { data: perches } = usePerches();
     const invalidateQueryCache = useInvalidateQueryCache(
         duckHouseQueryCacheKey(artefactId),
         ducksForDuckhouseQueryKey(userAddress),
     );
     const { data: extraFee } = useOracleStaticValue('extraFee');
+    const jackpotPerchColor = (perches) => {
+        const availablePerches = perches;
+        const color = Object.keys(availablePerches).find((key) => availablePerches[key] > 0);
+        return color;
+    };
     const selectDuck = useEffectiveCallback(async () => {
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -35,6 +44,7 @@ const DuckCard = ({ duck }: { duck }) => {
                 type,
                 artefactId,
                 duck.assetId,
+                isJackpot(duck) ? jackpotPerchColor(perches) : duck.name.split('-')[2][1],
                 extraFee,
             );
             await waitForTransaction();
@@ -45,7 +55,7 @@ const DuckCard = ({ duck }: { duck }) => {
         }
     });
 
-    return <Duck buttonText="Select" params={duck} onClick={selectDuck} isAuth withoutLink withoutAuth />;
+    return <Duck buttonText="Select" params={duck} onClick={selectDuck} isAuth withoutLink withoutAuth withoutExtra />;
 };
 
 const SelectDuckForDuckhouseModal = (): JSX.Element => {

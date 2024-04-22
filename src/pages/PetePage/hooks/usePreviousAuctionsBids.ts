@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import type { IAuctionBidForAsset, BidStatusType } from '$shared/types';
+import type { BidStatusType, IAuctionBidForAsset } from '$shared/types';
 
 import usePageData from './usePageData';
 

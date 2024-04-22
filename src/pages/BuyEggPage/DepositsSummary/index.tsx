@@ -2,7 +2,7 @@ import dayjs from 'dayjs';
 import { NavLink } from 'react-router-dom';
 import { SyntheticEvent, useCallback, useMemo } from 'react';
 import cn from 'classnames';
-import { useTranslation, TFunction } from 'react-i18next';
+import { TFunction, useTranslation } from 'react-i18next';
 
 import { ASSETS_BIMAP } from '$shared/domain/constants';
 import { roundAmount } from '$shared/domain/amounts';

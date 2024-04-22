@@ -1,4 +1,4 @@
-import type { ContractIntegerData, ContractStringData, ContractBooleanData } from '../../types';
+import type { ContractBooleanData, ContractIntegerData, ContractStringData } from '../../types';
 
 export type TotalLastCheckInterest = ContractIntegerData<'total_lastCheckInterest'>;
 export type TotalFarmingPower = ContractIntegerData<'total_farmingPower'>;

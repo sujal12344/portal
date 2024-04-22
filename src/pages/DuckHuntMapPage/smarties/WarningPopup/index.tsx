@@ -1,4 +1,4 @@
-import { useState, VFC, useCallback } from 'react';
+import { useCallback, useState, VFC } from 'react';
 
 import { getHuntWarningWasRead, setHuntWarningWasRead } from '$/browser/localStorage';
 import { useToggle } from '$/hooks/react';

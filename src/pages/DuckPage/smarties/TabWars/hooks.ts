@@ -7,7 +7,7 @@ import { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
 
 import { useDuckDetails } from '$/hooks/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { useUpgradeMantle, TUseUpgradeMantle } from '$/hooks/items';
+import { TUseUpgradeMantle, useUpgradeMantle } from '$/hooks/items';
 import { showSuccessMessage } from '$/services/utils';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';

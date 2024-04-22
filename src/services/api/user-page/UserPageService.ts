@@ -16,6 +16,7 @@ const OLD_EGG_ASSET_ID = getAssetID('OLD_EGG');
 const AUCTION_DAPP_ADDRESS = getAddress('AUCTION_DAPP');
 const BABY_DUCKS_DAPP_ADDRESS = getAddress('BABY_DUCKS_DAPP');
 const FARMING_DAPP_ADDRESS = getAddress('FARMING_DAPP');
+const LEGACY_FARMING_DAPP_ADDRESS = getAddress('LEGACY_FARMING_DAPP');
 const GAME_DAPP_ADDRESS = getAddress('GAME_DAPP');
 const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
 const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
@@ -30,10 +31,15 @@ class UserPageService {
         [AUCTION_DAPP_ADDRESS]: {
             instantBuy: 'Duck buy', // может быть за EGG и Waves
         },
-        [FARMING_DAPP_ADDRESS]: {
+        [LEGACY_FARMING_DAPP_ADDRESS]: {
             claimReward: 'Farming reward claimed', // приход
             unstakeNFT: 'Farming reward claimed', // приход
             unstakeJackpot: 'Farming reward claimed', // приход
+            buyPerch: 'Perch bought',
+        },
+        [FARMING_DAPP_ADDRESS]: {
+            claimReward: 'Farming reward claimed', // приход
+            unstakeNFT: 'Farming reward claimed', // приход
             buyPerch: 'Perch bought',
         },
         [REBIRTH_DAPP_ADDRESS]: {

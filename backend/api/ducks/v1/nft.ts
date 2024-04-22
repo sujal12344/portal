@@ -17,7 +17,6 @@ nftRoutes.get('/nft/:id', async (req, res) => {
         }),
         ducksService.getOneDuckDetails(duckId).catch(() => null),
     ]);
-
     if (duckDetails == null) {
         return res.sendStatus(404);
     }

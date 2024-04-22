@@ -4,7 +4,7 @@ import { toEggsInt } from '../../domain/amounts';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import { maybe, split } from '../../utils';
 import type { RebirthProps } from '../../types';
-import type { RebirthTxParams, AssetId, CurrentPrice } from './data-types';
+import type { AssetId, CurrentPrice, RebirthTxParams } from './data-types';
 
 const TURTLE_REBIRTH_DAPP_ADDRESS = getAddress('TURTLE_REBIRTH_DAPP');
 

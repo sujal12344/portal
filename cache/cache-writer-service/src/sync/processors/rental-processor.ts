@@ -17,6 +17,7 @@ const CLAIM_DUCK_METHOD_NAME = 'claimDuckBack';
 const PUT_FOR_RENT_METHOD_NAME = 'putForRent';
 const BUY_GLASSES_AND_PUT_FOR_RENT_METHOD_NAME = 'buyGlassesAndPutForRent';
 const SEND_DUCK_BACK_METHOD_NAME = 'sendDuckBack';
+const SEND_DUCK_BACK_METHOD_ADMIN_NAME = 'sendDuckBackOther';
 
 const processRental = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
@@ -70,7 +71,9 @@ const processRental = async (transactions: ParsedTransaction[]) => {
             await unlockFromRent({ duckId });
         }
 
-        const sendDuckBackTransaction = ifInvokedBy(RENT_DAPP_ADDRESS).methods(SEND_DUCK_BACK_METHOD_NAME).get();
+        const sendDuckBackTransaction = ifInvokedBy(RENT_DAPP_ADDRESS)
+            .methods(SEND_DUCK_BACK_METHOD_NAME, SEND_DUCK_BACK_METHOD_ADMIN_NAME)
+            .get();
         if (sendDuckBackTransaction) {
             const { args } = sendDuckBackTransaction;
             const duckId = args[0].toString();

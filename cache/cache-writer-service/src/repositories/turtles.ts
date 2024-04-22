@@ -1,10 +1,9 @@
 import {
-    type TurtleProps,
+    NftsModel,
     type TurtleConnection,
     TurtleConnectionModel,
+    type TurtleProps,
     TurtlePropsModel,
-    NftsModel,
-    DuckPropsModel,
 } from '../../../cache-common/models';
 import type { LocalCacheTurtle } from '../types';
 

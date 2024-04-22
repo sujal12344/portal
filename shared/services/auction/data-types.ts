@@ -1,7 +1,7 @@
 import type {
-    ContractStringData,
-    ContractIntegerData,
     ContractBooleanData,
+    ContractIntegerData,
+    ContractStringData,
     IAssetAuctionBidDataValue,
 } from '../../types';
 

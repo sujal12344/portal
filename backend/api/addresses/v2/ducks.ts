@@ -15,13 +15,13 @@ const STAKING_CONTRACTS = {
     wars: getAddress('GAME_DAPP'),
     metarace: getAddress('METARACE_DAPP'),
     hunt: getAddress('HUNT_DAPP'),
-    farming: getAddress('FARMING_DAPP'),
+    legacyFarming: getAddress('LEGACY_FARMING_DAPP'),
     veggFarming: getAddress('VEGG_FARMING_DAPP'),
+    farming: getAddress('FARMING_DAPP'),
 };
 
 const parseFilters = (req: Request): { on: string[] } => {
     const stakedOn = parseStringArray(req.query.on);
-
     return {
         on: stakedOn.map((contract) => STAKING_CONTRACTS[contract] || contract),
     };
@@ -32,7 +32,6 @@ addressDucksRouter.get('/:address/ducks/locked', addressGuard, async (req, res) 
     const { on } = parseFilters(req);
     const { page, size } = parsePagination(req);
     const sort = parseSort(req);
-
     try {
         const ducks = await ducksService.fetchDucksOnAddress(address, { on, page, size }, sort);
 

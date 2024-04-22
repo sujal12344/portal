@@ -4,11 +4,7 @@ import { useSelector } from 'react-redux';
 import { useQueryClient } from 'react-query';
 import { useTranslation } from 'react-i18next';
 
-import { isJackpot } from '$shared/domain/ducks';
-
-import { PerchContext } from '$/hooks/items/UsePerches';
 import { useDuckDetails } from '$/hooks/duck';
-import { usePerchPrice } from '$/hooks/items';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
@@ -20,6 +16,7 @@ import { ROUTES } from '$/constants';
 import { EDuckTabs } from '$/types/duck';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { ETurtleTabs } from '$/types/turtle';
+import { PerchContext, usePerchPrice } from '$/hooks/items/UsePerches';
 
 import { useImageCacheReset } from '../../hooks';
 
@@ -31,7 +28,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
     const imageCacheReset = useImageCacheReset();
 
     const { data, data: { assetId, name } = {} } = useDuckDetails(nftId);
-    const { data: perchPrice } = usePerchPrice();
+    const { data: perchPriceInfo } = usePerchPrice();
 
     const { pathname } = useLocation();
     const isDuck = pathname.includes('duck');
@@ -48,11 +45,12 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
         }
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.stakeNFT,
+                authService.stakeNftFarming,
                 authType,
-                assetId,
-                isJackpot(data),
+                assetId || '',
                 perchColorLetter,
+                false,
+                false,
                 extraFee,
             );
 
@@ -72,7 +70,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
     });
 
     const handleBuyAndSend = useEffectiveCallback(async () => {
-        if (perchPrice == null) {
+        if (perchPriceInfo?.perchPriceForUser == null) {
             return;
         }
 
@@ -81,7 +79,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
                 authService.buyPerch,
                 authType,
                 perchColorLetter,
-                perchPrice,
+                perchPriceInfo.perchPriceForUser as integer,
                 extraFee,
             );
 

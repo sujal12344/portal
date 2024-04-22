@@ -12,7 +12,6 @@ import pricesBalanceService from '../services/Prices&BalanceService';
 import collectiveFarmService from '../services/CollectiveFarmService';
 import auctionService from '../services/AuctionService';
 import MarketplaceModel from '../game/models/marketplace';
-import { updateDucksWithFarmingPower } from './farming-power-oracle';
 import { collectFarmingReward } from './collective-farms-oracle';
 import { loadLastPurchasesLog } from './last-purchases-log';
 import collectRewards from './collect-rewards';
@@ -27,16 +26,6 @@ const isMasterProcess = process.env.pm_id ? parseInt(process.env.pm_id, 10) === 
 
 const AUCTION_DAPP_ADDRESS = getAddress('AUCTION_DAPP');
 const PETE_DAPP_ADDRESS = getAddress('PETE_DAPP_ADDRESS');
-
-const updateDuckRaritiesJob = new CronJob('0 0 * * *', () => {
-    updateDucksWithFarmingPower()
-        .then(() => {
-            log('(FPO) Farming power successfully updated');
-        })
-        .catch((e) => {
-            log('(FPO) [ERROR] Cannot update farming power', e.message.toString(), e);
-        });
-});
 
 const payCollectiveFarmsRewardsJob = new CronJob('1 0 * * *', () => {
     collectFarmingReward()
@@ -226,7 +215,6 @@ const startCronJobs = (): void => {
         updateMarketplaceJob.start();
 
         if (process.env.NODE_ENV === 'production') {
-            updateDuckRaritiesJob.start();
             // bidCancelled.start();
             payCollectiveFarmsRewardsJob.start();
         } else {

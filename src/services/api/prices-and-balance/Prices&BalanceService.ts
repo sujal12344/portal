@@ -2,7 +2,7 @@ import CommonPricesBalanceService from '$shared/services/prices-and-balance';
 import { EGG_DECIMALS } from '$shared/constants';
 
 import { reachGoalOnce } from '$/utils/reachGoal';
-import { BACKEND_SWOPFI_URL, ROUTING_SWOPFI_URL, DUXPLORER_URL, API_URL } from '$/constants';
+import { API_URL, BACKEND_SWOPFI_URL, DUXPLORER_URL, ROUTING_SWOPFI_URL } from '$/constants';
 
 import type { IBalances } from './types';
 import helperService from '../helper';

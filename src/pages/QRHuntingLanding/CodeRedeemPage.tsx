@@ -8,7 +8,7 @@ import { APP_URL } from '$/constants';
 import useAuth from '$/hooks/useAuth';
 import PageLoader from '$/components/common/PageLoader';
 
-import { IncorrectLink, AlreadyRedeemed } from './components/FailedScreen';
+import { AlreadyRedeemed, IncorrectLink } from './components/FailedScreen';
 import Intro from './components/Intro';
 import { collectAtom } from './state/participants';
 import { useIsFinished } from './hooks';

@@ -1,9 +1,9 @@
-import { FC, MouseEvent, FocusEvent, useState, useMemo, useCallback } from 'react';
+import { FC, FocusEvent, MouseEvent, useCallback, useMemo, useState } from 'react';
 import cn from 'classnames';
 
 import ducksService from '$/services/api/ducks';
 
-import { INITIAL_GENOTYPE, bodyParts } from './constants';
+import { bodyParts, INITIAL_GENOTYPE } from './constants';
 import { getRandomGenotype } from './utils';
 import reloadImg from './assets/reload.svg';
 import st from './DucksContent.module.scss';

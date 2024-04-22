@@ -1,4 +1,4 @@
-import type { ContractStringData, ContractIntegerData } from '../../types';
+import type { ContractIntegerData, ContractStringData } from '../../types';
 
 export type CurrentPrice = ContractIntegerData<'currentPrice', eggint>;
 

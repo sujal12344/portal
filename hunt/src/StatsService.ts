@@ -25,11 +25,10 @@ class StatsService {
         const freeLimit = appConfigService.getDefaultCapacityLimitPerDevice();
         const userHatchingValue = userService.getHatchingValue(address);
         const userDucks = ducksStorage.getOwnedByUser(address);
-
+        console.log('userDucks LOG ', userDucks, userHatchingValue, freeLimit);
         if (userDucks.length === 0) {
             return freeLimit;
         }
-
         const ducksWithTotalCapacity = await Promise.all(userDucks.map(gameParamsServices.getDuckTotalCapacity));
         return ducksWithTotalCapacity.reduce((total, capacity) => total + capacity, freeLimit + userHatchingValue);
     }

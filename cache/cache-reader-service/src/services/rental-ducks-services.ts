@@ -1,4 +1,4 @@
-import type { Internal, Paged, Pagination, Sort, RentalDucksFilters } from '../types';
+import type { Internal, Paged, Pagination, RentalDucksFilters, Sort } from '../types';
 import rentalDucksRepository from '../repository/rental-ducks-repository';
 import { withFallbackPaging } from '../domain/api';
 

@@ -1,5 +1,5 @@
-import { useMemo, type SyntheticEvent } from 'react';
-import { useRecoilState, type RecoilState } from 'recoil';
+import { type SyntheticEvent, useMemo } from 'react';
+import { type RecoilState, useRecoilState } from 'recoil';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 

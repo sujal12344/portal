@@ -23,6 +23,7 @@ const DuckCard: VFC<Props> = ({ duck, disableForm, onSelect }) => {
         <Duck
             withoutLink
             withoutGeneration
+            withoutExtra
             key={duck.assetId}
             disabled={disableForm}
             buttonText="Select"

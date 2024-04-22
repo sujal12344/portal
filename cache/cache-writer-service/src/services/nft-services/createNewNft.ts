@@ -2,15 +2,7 @@ import { configService } from '../../../../cache-common/ConfigService';
 import type { AssetStateUpdate, ParsedTransaction } from '../../types';
 import { getChangedAsset, getNftType } from '../../domain/nfts';
 import { findDataEntryByKey, getNewOwnerOfAsset } from '../../domain/filters';
-import {
-    getDuckColor,
-    getDuckGeneration,
-    getGenesTemplate,
-    isArtefact,
-    isDuck,
-    isDuckling,
-    isTurtle,
-} from '../../domain/ducks';
+import { getDuckColor, getDuckGeneration, getGenesTemplate, isDuck, isDuckling, isTurtle } from '../../domain/ducks';
 import { getInvocation } from '../../domain/updates';
 import nftsRepository from '../../repositories/nfts';
 import ducksRepository from '../../repositories/ducks';

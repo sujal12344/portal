@@ -1,4 +1,4 @@
-import { useRef, useState, VFC, useCallback, useMemo, RefObject } from 'react';
+import { RefObject, useCallback, useMemo, useRef, useState, VFC } from 'react';
 import { Tooltip } from 'reactstrap';
 import cn from 'classnames';
 import dayjs from 'dayjs';

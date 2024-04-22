@@ -9,10 +9,10 @@ import {
     FINISH_LOGIN,
     KEEPER_LOGIN,
     LOGOUT,
+    MM_LOGIN,
     MOBILE_KEEPER_LOGIN,
     UPDATE_BALANCES,
     WX_EMAIL_LOGIN,
-    MM_LOGIN,
     WX_WEB_LOGIN,
 } from '../actions/actions';
 

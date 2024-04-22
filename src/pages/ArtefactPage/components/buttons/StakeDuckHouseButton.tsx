@@ -3,7 +3,7 @@ import { Trans } from 'react-i18next';
 
 import type { IArtefact } from '$shared/types';
 
-import useStakeableDuckHouseHandler from '$/hooks/useStakeableDuckHouseHandler';
+import useStakeableDuckHouseHandler from '$/hooks/items/useStakeableDuckHouseHandler';
 import useDuckHouseDucks from '$/hooks/items/useDuckHouseDucks';
 
 import ActionButton from './ActionButton';
@@ -14,7 +14,11 @@ interface Props {
 
 const StakeDuckHouseButton = ({ artefact }: Props): JSX.Element => {
     const { isStaked } = artefact;
-    const { data: stakedDucks = [] } = useDuckHouseDucks(artefact.assetId, artefact.type);
+    const { data: stakedDucks = [] } = useDuckHouseDucks(
+        artefact.assetId,
+        artefact.type,
+        artefact.isLegacyStaked || false,
+    );
     const handler = useStakeableDuckHouseHandler(artefact);
 
     return (

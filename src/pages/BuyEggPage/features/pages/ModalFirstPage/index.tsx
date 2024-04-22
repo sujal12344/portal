@@ -1,4 +1,4 @@
-import { useCallback, useState, useEffect, SyntheticEvent } from 'react';
+import { SyntheticEvent, useCallback, useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import openAnotherWebsite from '$/browser/links';

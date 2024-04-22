@@ -1,4 +1,4 @@
-import { EGG_DECIMALS, WAVES_DECIMALS, Assets, SPICE_DECIMALS } from '../constants';
+import { Assets, EGG_DECIMALS, SPICE_DECIMALS, WAVES_DECIMALS } from '../constants';
 import { roundUp } from '../utils';
 import DECIMALS from './decimals';
 

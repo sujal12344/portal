@@ -1,4 +1,4 @@
-import type { AssetDetails, HuntReward, WithHuntParams, HuntUserStats, AuthSignature, AdminEgg } from '$shared/types';
+import type { AdminEgg, AssetDetails, AuthSignature, HuntReward, HuntUserStats, WithHuntParams } from '$shared/types';
 import { isAddress } from '$shared/domain/guards';
 import { getAddress } from '$shared/domain/constants';
 import { encodeHuntShot } from '$shared/domain/hunt';
@@ -18,7 +18,7 @@ import {
     AdminPlayerInfo,
     AdminUserWithEggs,
 } from '$/types/duck';
-import { LeaderboardRow, LeaderboardRes, Config, LivenessCheck, UserInfo, HuntBooster } from '$/types/hunt';
+import { Config, HuntBooster, LeaderboardRes, LeaderboardRow, LivenessCheck, UserInfo } from '$/types/hunt';
 
 const HUNT_DAPP_ADDRESS = getAddress('NEW_HUNT_DAPP');
 const DUCK_CAPACITY_ADDRESS = getAddress('DUCK_CAPACITY_DAPP');

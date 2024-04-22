@@ -27,7 +27,6 @@ const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableIte
     const { isOpen, ref, setOpen } = useToggleOpen();
     const handleSelectClick = useEffectiveCallback(() => {
         if (!assetId && (isLocked || disabled)) {
-            console.log('isLocked or disabled');
             return;
         }
         if (assetId) {

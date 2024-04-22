@@ -51,10 +51,11 @@ export const fetchUsersDucks = async (
     if (!isAddress(address)) {
         throw new BadRequestException(`${address} is not a valid mainnet address`);
     }
-    return getPaginated<CacheApi.Duck>(`/v1/addresses/${address}/ducks`, {
+    const result = getPaginated<CacheApi.Duck>(`/v1/addresses/${address}/ducks`, {
         ...filters,
         sort: sorts,
     });
+    return result;
 };
 
 export const fetchLockedOnAddressesDucks = async (

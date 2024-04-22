@@ -1,4 +1,4 @@
-import { BoostersModel, type Booster, NftOwnershipModel, ItemPropsModel } from '../../../cache-common/models';
+import { type Booster, BoostersModel } from '../../../cache-common/models';
 
 const boosterRepository = {
     saveBooster: ({ assetId, issueHeight, createdAt, owner, name, originTransactionId }: Partial<Booster>) => {

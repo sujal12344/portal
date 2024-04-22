@@ -3,7 +3,7 @@ import { ITurtlesDetails } from '$shared/types';
 import { urlString } from '$shared/utils';
 import { isAddress } from '$shared/domain/guards';
 
-import { IMAGES_SERVICE_URL, APP_URL, API_URL } from '$/constants';
+import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
 
 import helperService from '../helper';
 import assetsService from '../assets';

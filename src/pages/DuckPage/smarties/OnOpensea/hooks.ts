@@ -6,7 +6,7 @@ import { sleep } from '$shared/utils';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useOpenseaDuck from '$/hooks/opensea/useOpenseaDuck';
 import { openseaBridgeService } from '$/services/ethereum';
-import { showErrorMessage, showSuccessMessage, showInfoMessage } from '$/services/utils';
+import { showErrorMessage, showInfoMessage, showSuccessMessage } from '$/services/utils';
 import { authAddressSelector } from '$/store/selectors';
 
 interface Props {

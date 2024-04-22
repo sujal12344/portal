@@ -1,6 +1,4 @@
 import React from 'react';
-// import { useTranslation } from 'react-i18next';
-// import cn from 'classnames';
 
 import imgPerch from '$/assets/svg/perch.svg';
 import SandImage from '$/assets/svg/beaches/S.svg';

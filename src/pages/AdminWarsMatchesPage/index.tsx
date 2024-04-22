@@ -58,7 +58,6 @@ const AdminWarsMatchesPage = (): JSX.Element => {
             showErrorMessage(t, 'No wars id seems to be specified, cannot reset loses!');
         }
     });
-    console.log(data?.data);
     const resultData = data?.data;
     return (
         <div className={st.container}>

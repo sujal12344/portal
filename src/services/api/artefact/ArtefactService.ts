@@ -9,7 +9,13 @@ import auctionService from '../auctions';
 import accountBoosterService from '../account-boosters';
 import assetsService from '../assets';
 import wearablesService from '../wearables';
-import { duckHouseService, megaDuckHouseService } from '../duck-houses';
+import {
+    duckHouseService,
+    legacyDuckHouseService,
+    legacyMegaDuckHouseService,
+    megaDuckHouseService,
+    xmasStbleService,
+} from '../duck-houses';
 
 class FrontendArtefactService extends CommonArtefactService {
     APP_URL = APP_URL;
@@ -25,6 +31,12 @@ class FrontendArtefactService extends CommonArtefactService {
     duckHouseService = duckHouseService;
 
     megaDuckHouseService = megaDuckHouseService;
+
+    legacyDuckHouseService = legacyDuckHouseService;
+
+    legacyMegaDuckHouseService = legacyMegaDuckHouseService;
+
+    xmasStbleService = xmasStbleService;
 
     wearablesService = wearablesService;
 
@@ -59,7 +71,7 @@ class FrontendArtefactService extends CommonArtefactService {
         if (!artefact) {
             return tags;
         }
-        const { isStaked, owner, onSale } = artefact;
+        const { isStaked, owner, onSale, isLegacyStaked } = artefact;
 
         if (owner === this.DAPP_ADDRESS) {
             tags.push('old_sc');
@@ -71,6 +83,9 @@ class FrontendArtefactService extends CommonArtefactService {
 
         if (onSale) {
             tags.push('on_sale');
+        }
+        if (isLegacyStaked) {
+            tags.push('old_sc');
         }
 
         return tags;

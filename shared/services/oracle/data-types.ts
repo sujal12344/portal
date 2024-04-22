@@ -34,6 +34,7 @@ export type TurtleSpiceRebirthPrice = ContractIntegerData<'static_turtleSpiceReb
 export type TurtleWavesRebirthPrice = ContractIntegerData<'static_turtleWavesRebirthPrice'>;
 export type TurtleEggRebirthPrice = ContractIntegerData<'static_turtleEggRebirthPrice'>;
 export type VeggPerchPrice = ContractIntegerData<'static_veggPerchFee'>;
+export type PerchPrice = ContractIntegerData<'static_perchFee'>;
 export type AllData =
     | AccBoosterAddress
     | AuctionsAddress
@@ -68,7 +69,8 @@ export type AllData =
     | TurtleSpiceRebirthPrice
     | TurtleWavesRebirthPrice
     | TurtleEggRebirthPrice
-    | VeggPerchPrice;
+    | VeggPerchPrice
+    | PerchPrice;
 
 type GetKey<T> = T extends `static_${infer K}` ? K : never;
 

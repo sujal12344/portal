@@ -1,5 +1,5 @@
 import { base58Encode } from '@waves/ts-lib-crypto';
-import type { StateUpdate, _waves_events_StateUpdate_DataEntryUpdate } from 'waves-grpc-services-client';
+import type { _waves_events_StateUpdate_DataEntryUpdate, StateUpdate } from 'waves-grpc-services-client';
 
 import type { IOneContractStateKey } from '../../../../cache-common/types';
 import { getSuffixesForKey } from '../../../../cache-common/utils';

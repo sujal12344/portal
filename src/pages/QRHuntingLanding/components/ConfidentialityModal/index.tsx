@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import cn from 'classnames';
 
 import { getPConfidentiality, setPConfidentiality } from '$/browser/localStorage';

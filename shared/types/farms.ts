@@ -105,6 +105,10 @@ export interface IFarmingParamsV2 {
     globalFarmingPower: number;
     globalLastCheck: number;
 }
+export interface IFarmingParamsV3 {
+    farmingPower: number;
+    globalFarmingPower: number;
+}
 
 export interface IFarmingDetailsV2 {
     owner: addressId;

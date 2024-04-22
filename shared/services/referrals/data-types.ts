@@ -1,4 +1,4 @@
-import type { ContractStringData, ContractIntegerData } from '../../types';
+import type { ContractIntegerData, ContractStringData } from '../../types';
 
 export type EarnedRewardAmount = ContractIntegerData<`address_${addressId}_earnedReward`>;
 export type AvailableReward = ContractIntegerData<`address_${addressId}_availableReward`>;

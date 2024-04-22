@@ -1,4 +1,4 @@
-import type { BidStatusType, AuctionStatusType } from '$shared/types';
+import type { AuctionStatusType, BidStatusType } from '$shared/types';
 
 export interface Bid {
     bidId: bidId;

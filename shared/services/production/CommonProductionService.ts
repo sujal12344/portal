@@ -5,12 +5,12 @@ import type CommonTurtlesBreedingService from '../turtles-breeding';
 import type CommonIncubatorService from '../incubator';
 import type CommonTurtlesIncubatorService from '../turtles-incubator';
 import type CommonTurtlesFarmingService from '../turtles-farming';
-import type CommonFarmingService from '../farming';
-import { REWARD_PER_BLOCK, SCALE } from '../../constants';
+
 import { isFakeDuck, isJackpot } from '../../domain/ducks';
 import { getKeyPart } from '../../domain/contract-data';
 import { withCache } from '../../utils';
-import { WithFarmPowerParams } from '$shared/types/turtles';
+import CommonLegacyFarmingService from '../legacyFarming';
+import CommonFarmingService from '../farming/CommonFarmingService';
 
 type GenotypeAmounts = {
     byGenotypeAndGeneration: Record<string, number>;
@@ -29,6 +29,7 @@ const calculateRarity = <T extends { issuer: addressId; name: string }>(amountOf
 
 abstract class CommonProductionService {
     protected abstract helperService: CommonHelperService;
+    protected abstract legacyFarmingService: CommonLegacyFarmingService;
     protected abstract farmingService: CommonFarmingService;
     protected abstract farmingTurtlesService: CommonTurtlesFarmingService;
     protected abstract breedingService: CommonBreedingService;
@@ -84,25 +85,39 @@ abstract class CommonProductionService {
         };
     }, 30_000);
 
-    calcEggProduction = (rarity: number, totalFarmingPower: integer): string => {
-        return (((rarity * (REWARD_PER_BLOCK / SCALE)) / totalFarmingPower) * 1441 * 30).toFixed(4);
+    calcEggProduction = (farmingPower: number, globalFarmingPower: number): string => {
+        return (((40 * 30) / globalFarmingPower) * farmingPower).toFixed(4);
     };
 
-    getEggProduction = async (rarity: number) => {
-        const { globalFarmingPower } = await this.farmingService.fetchFarmingGlobals();
+    getEggProduction = async (farmingPower: number) => {
+        const { globalStaked } = await this.farmingService.fetchFarmingGlobals();
 
-        return this.calcEggProduction(rarity, globalFarmingPower);
+        return this.calcEggProduction(farmingPower, globalStaked);
     };
 
-    addEggProduction = async <T extends { oldRarity: number }>(
+    addEggProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
         ducks: T[],
     ): Promise<Array<T & { eggProduction: string }>> => {
-        const { globalFarmingPower } = await this.farmingService.fetchFarmingGlobals();
+        const ducksWithEggProduction = ducks.map(async (duck) => {
+            const { fp, global, stakedBefore, toClaim, globalInterest, assetInterest } =
+                await this.farmingService.fetchFarmingPower(duck.assetId, duck.name);
 
-        return ducks.map((duck) => ({
-            ...duck,
-            eggProduction: this.calcEggProduction(duck.oldRarity, globalFarmingPower),
-        }));
+            const eggProduction = this.calcEggProduction(fp, global);
+
+            return {
+                ...duck,
+                eggProduction,
+                farmingParams: {
+                    farmingPower: (fp / 100) * duck.oldRarity,
+                    globalFarmingPower: global,
+                    stakedBefore: stakedBefore,
+                    toClaim,
+                    globalInterest,
+                    assetInterest,
+                },
+            };
+        });
+        return Promise.all(ducksWithEggProduction);
     };
 
     addTurtleRarity = async <T extends { issuer: addressId; name: string }>(
@@ -148,29 +163,47 @@ abstract class CommonProductionService {
             return Math.floor(farmPower);
         }
     };
-    addRarity = async <T extends { issuer: addressId; name: string }>(
+    addRarity = async <T extends { issuer: addressId; name: string; assetId: string }>(
         nfts: T[],
         { newDucks }: { newDucks: boolean } = { newDucks: false },
     ): Promise<Array<T & WithRarityParams>> => {
-        const [{ byGenotypeAndGeneration }, { globalFarmingPower }] = await Promise.all([
+        const [{ byGenotypeAndGeneration }, { globalStaked }] = await Promise.all([
             this.getGenotypeAmounts(),
             this.farmingService.fetchFarmingGlobals(),
         ]);
-
-        return nfts.map((nft) => {
+        const result = nfts.map(async (nft) => {
+            if (!nft?.assetId) {
+                console.log('NFT', nft);
+            }
             const genotypeTemplate = this.helperService.getGenotypePattern(nft.name);
             const ducksWithSameGenes = byGenotypeAndGeneration[genotypeTemplate];
             const rarity = calculateRarity(newDucks ? ducksWithSameGenes + 1 : ducksWithSameGenes, nft);
-            const eggProduction = this.calcEggProduction(rarity, globalFarmingPower);
-
+            const {
+                fp,
+                global,
+                stakedBefore: stakedBefore,
+                toClaim,
+                globalInterest,
+                assetInterest,
+            } = await this.farmingService.fetchFarmingPower(nft.assetId, nft.name);
+            const editedFp = (fp / 100) * rarity;
+            const eggProduction = this.calcEggProduction(editedFp, global);
             return {
                 ...nft,
                 ducksWithSameGenes,
                 rarity,
-                globalFarmingPower,
+                farmingParams: {
+                    farmingPower: editedFp,
+                    globalFarmingPower: global,
+                    stakedBefore: stakedBefore,
+                    toClaim,
+                    globalInterest,
+                    assetInterest,
+                },
                 eggProduction,
             };
         });
+        return await Promise.all(result);
     };
 }
 

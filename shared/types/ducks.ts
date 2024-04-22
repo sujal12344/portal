@@ -4,7 +4,7 @@ import type { AuctionDetails, WithBids } from './auctions';
 import type { DuckAchievements } from './scan';
 import type { RopeStatusEnum } from './hunt';
 import { PrizeEnum } from '$shared/enums';
-import { RentalDuckStatus } from './marketplaces';
+import { IFarmingParamsV3 } from '$shared/types/farms';
 
 export interface WithAchievements {
     achievements: DuckAchievements;
@@ -41,7 +41,7 @@ export interface IDuckDetails extends IAsset {
     inWars?: boolean;
     isOnOpensea?: boolean;
     lockedInGame?: boolean;
-    onFarming?: boolean;
+    onLegacyFarming?: boolean;
     onFarmingVegg?: boolean;
     onSale?: boolean;
     artefacts?: TArtefacts;
@@ -52,6 +52,8 @@ export interface IDuckDetails extends IAsset {
         farmingPower?: number;
         lastCheckFarmedAmount?: number;
         globalFarmingPower?: number;
+        stakedBefore?: boolean;
+        toClaim?: number;
     };
     gameUnlockTime?: number;
     instantPrice?: number;
@@ -65,6 +67,8 @@ export interface IDuckDetails extends IAsset {
     toClaim?: number;
     inRental?: boolean;
     status?: string;
+    achievements?: DuckAchievements;
+    oldRarity?: number;
 }
 
 export interface IDucksDetails {
@@ -72,7 +76,7 @@ export interface IDucksDetails {
     issueHeight: number;
     issueTimestamp: number;
     issuer: string;
-    onFarming?: boolean;
+    onLegacyFarming?: boolean;
     onFarmingVegg?: boolean;
     issuerPublicKey: string;
     name: string;
@@ -122,12 +126,14 @@ export interface PossibleDuck {
     issuer: addressId;
     genotype: string;
     probability: number;
+    assetId: string;
 }
 
 export interface WithRarityParams {
     ducksWithSameGenes: number;
     rarity: number;
-    globalFarmingPower: integer;
+    farmingParams?: IFarmingParamsV3;
+    globalFarmingPower?: number;
     eggProduction: string;
 }
 

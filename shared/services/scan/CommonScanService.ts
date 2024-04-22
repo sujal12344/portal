@@ -1,7 +1,6 @@
-import type { DuckAchievements, TurtleAchievements } from '../../types';
+import type { DuckAchievements, IMarketPrice, TurtleAchievements } from '../../types';
 import type CommonHelperService from '../helper';
 import { chunkUpBy, urlString } from '../../utils';
-import type { IMarketPrice } from '../../types';
 
 abstract class CommonScanService {
     protected abstract SCAN_URL: string;
@@ -62,7 +61,7 @@ abstract class CommonScanService {
                 ducksBatch.forEach((duck) => {
                     rarities.push(Math.round(duck.rarity ?? 0));
                     canBreed.push(duck.canBreed ? duck.canBreed : false);
-                    hasAchievement.push((duck.achievements?.a.length ?? 0) > 0);
+                    hasAchievement.push((duck.achievements?.a?.length ?? 0) > 0);
                     genes.push(duck.name.split('-')[1]);
                 });
 

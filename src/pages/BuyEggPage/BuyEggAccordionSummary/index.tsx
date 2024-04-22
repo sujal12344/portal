@@ -1,4 +1,4 @@
-import { FC, ComponentProps, useCallback } from 'react';
+import { ComponentProps, FC, useCallback } from 'react';
 import cn from 'classnames';
 import { NavLink } from 'react-router-dom';
 

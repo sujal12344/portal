@@ -1,4 +1,4 @@
-import { useCallback, VFC, useRef } from 'react';
+import { useCallback, useRef, VFC } from 'react';
 import { useSelector } from 'react-redux';
 import { Trans, useTranslation } from 'react-i18next';
 

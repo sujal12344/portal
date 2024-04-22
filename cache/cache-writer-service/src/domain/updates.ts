@@ -1,4 +1,4 @@
-import type { InvokeMethod, DataEntryUpdate, ParsedTransaction, SubCall } from '../types';
+import type { DataEntryUpdate, InvokeMethod, ParsedTransaction, SubCall } from '../types';
 import { CONNECTION_BY_TYPE } from '../constants';
 
 type Prop = {

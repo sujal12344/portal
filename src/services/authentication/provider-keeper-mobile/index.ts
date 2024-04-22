@@ -1,7 +1,7 @@
 import mitt from 'mitt';
 
 import { createAddress } from '@keeper-wallet/waves-crypto/dist/createAddress';
-import { base64Encode, base58Decode, base58Encode } from '@waves/ts-lib-crypto';
+import { base58Decode, base58Encode, base64Encode } from '@waves/ts-lib-crypto';
 import { Web3Modal } from '@web3modal/standalone';
 import Client from '@walletconnect/sign-client';
 import type { SessionTypes } from '@walletconnect/types';

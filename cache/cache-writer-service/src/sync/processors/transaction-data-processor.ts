@@ -5,13 +5,14 @@ import { REGEXP } from '../../constants';
 import { getKeyPart } from '../../domain/filters';
 import { processUpdates } from '../../domain/updates';
 import DucklingsProcessor from '../../services/ducklings/DucklingsProcessor';
-import { setPerchByColor, setDirectMarket } from '../../services/items-services';
+import { setDirectMarket, setPerchByColor } from '../../services/items-services';
 import itemsRepository from '../../repositories/items';
 
 const GAME_DAPP_ADDRESS = configService.getValue('GAME_DAPP_ADDRESS');
 const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 const FARMING_DAPP_ADDRESS = configService.getValue('FARMING_DAPP_ADDRESS');
-const VEEG_FARMING_DAPP_ADDRESS = configService.getValue('VEGG_FARMING_DAPP_ADDRESS');
+const LEGACY_FARMING_DAPP_ADDRESS = configService.getValue('LEGACY_FARMING_DAPP_ADDRESS');
+const VEGG_LEGACY_FARMING_DAPP_ADDRESS = configService.getValue('VEGG_FARMING_DAPP_ADDRESS');
 
 const getDirectMarketItemKey = ({ key }: { key: string }): string => {
     const match = key.match(/direct_cosmetic_([A-Z0-9-_]*[A-Z0-9])_?(.*)/);
@@ -73,7 +74,8 @@ const processTransactionData = async (transactions: ParsedTransaction[]) => {
             processMantlesData(transaction),
             processDirectMarketData(transaction),
             processPerchesData(transaction, FARMING_DAPP_ADDRESS),
-            processPerchesData(transaction, VEEG_FARMING_DAPP_ADDRESS),
+            processPerchesData(transaction, LEGACY_FARMING_DAPP_ADDRESS),
+            processPerchesData(transaction, VEGG_LEGACY_FARMING_DAPP_ADDRESS),
         ]);
     }
 };

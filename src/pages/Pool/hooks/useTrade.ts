@@ -9,16 +9,16 @@ import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import {
-    userWavesBalanceQueryKey,
-    userSPICEBalanceQueryKey,
+    userDUXPLORERBalanceQueryKey,
     userEGGBalanceQueryKey,
-    userTURTLEBalanceQueryKey,
+    userEGGPOINTBalanceQueryKey,
     userFOMOBalanceQueryKey,
-    userSTREETBalanceQueryKey,
     userKHOLKHOZBalanceQueryKey,
     userLATAMBalanceQueryKey,
-    userDUXPLORERBalanceQueryKey,
-    userEGGPOINTBalanceQueryKey,
+    userSPICEBalanceQueryKey,
+    userSTREETBalanceQueryKey,
+    userTURTLEBalanceQueryKey,
+    userWavesBalanceQueryKey,
 } from '$/hooks/balances/useBalance';
 
 import { AMMStatsQueryKey } from './useAMMStats';

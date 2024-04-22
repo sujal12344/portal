@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 
 import { useDuckDetails } from '$/hooks/duck';
-import { useUpgradeMantle, TUseUpgradeMantle } from '$/hooks/items';
+import { TUseUpgradeMantle, useUpgradeMantle } from '$/hooks/items';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 interface IUseUpgradeMantle {

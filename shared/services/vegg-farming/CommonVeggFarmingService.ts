@@ -1,12 +1,9 @@
 import { getAddress } from '$shared/domain/constants';
-import { IFarmingDetails } from '$shared/types';
-import { IFarmingGlobalsV2, IFarmingDetailsV2, IFarmingParamsV2, IFarmingEntriesV2 } from '$shared/types/farms';
-import CommonFarmingService from '../farming/CommonFarmingService';
+import { IFarmingDetailsV2, IFarmingEntriesV2, IFarmingGlobalsV2, IFarmingParamsV2 } from '$shared/types/farms';
 import Cache from '../../structures/Cache';
 import { Claimed, FarmingEntries, FarmingGlobals, FarmingPower, LastCheckInterest, Owner } from './data-types';
-import { capitalize, int, roundUp, split } from '$shared/utils';
+import { capitalize, int, split } from '$shared/utils';
 import { getKeyPart } from '$shared/domain/contract-data';
-import { REWARD_PER_BLOCK, SCALE } from '$shared/constants';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 
 const VEGG_FARMING_DAPP_ADDRESS = getAddress('VEGG_FARMING_DAPP');

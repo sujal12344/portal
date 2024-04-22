@@ -1,4 +1,17 @@
 import FrontendDuckHouseService from './DuckHouseService';
-import { duckHouseService, megaDuckHouseService } from './instance';
+import {
+    duckHouseService,
+    legacyDuckHouseService,
+    legacyMegaDuckHouseService,
+    megaDuckHouseService,
+    xmasStbleService,
+} from './instance';
 
-export { FrontendDuckHouseService, duckHouseService, megaDuckHouseService };
+export {
+    FrontendDuckHouseService,
+    duckHouseService,
+    megaDuckHouseService,
+    legacyDuckHouseService,
+    legacyMegaDuckHouseService,
+    xmasStbleService,
+};

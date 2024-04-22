@@ -5,8 +5,8 @@ import { useQuery } from 'react-query';
 import { useSetRecoilState } from 'recoil';
 
 import type { Assets } from '$shared/constants';
-import type { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
 import { ONE_MINUTE } from '$shared/constants';
+import type { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
 
 import { ASYNC_STATE } from '$/constants';
 import useWindowSize from '$/hooks/useWindowSize';

@@ -1,5 +1,5 @@
-import type { WavesError, SignerError, HttpServerResponse } from '../types';
-import type { WAVES_ERORR_CODE, SIGNER_ERROR_CODE } from '../enums';
+import type { HttpServerResponse, SignerError, WavesError } from '../types';
+import type { SIGNER_ERROR_CODE, WAVES_ERORR_CODE } from '../enums';
 
 export const isWavesError = (e: unknown): e is WavesError =>
     typeof e === 'object' && e !== null && 'error' in e && 'message' in e && 'transaction' in e;

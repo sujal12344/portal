@@ -23,7 +23,8 @@ ducksOnAddressRoutes.get('/address/:address', async (req, res) => {
     const withParam = parseStringArray(req.query.with);
     const withAllRentedDucks = withParam.includes('rentedDuck');
     const withVeggFarming = withParam.includes('veggFarming');
-
+    const withFarming = withParam.includes('farming');
+    const withLegacyFarming = withParam.includes('legacyFarming');
     const ducks = await ducksService
         .getReadyDucks(address, {
             getOnSale: !includeMetaraceParams,
@@ -32,6 +33,8 @@ ducksOnAddressRoutes.get('/address/:address', async (req, res) => {
             getAchievements: address !== HUNT_DAPP_ADDRESS,
             getInWarsDucks: !includeMetaraceParams,
             getOnMetarace: true,
+            getOnFarming: withFarming,
+            getOnLegacyFarming: withLegacyFarming,
             getOnVeggFarming: withVeggFarming,
             getAllRentedDucks: withAllRentedDucks,
             getRented: withAllRentedDucks,
@@ -69,6 +72,7 @@ ducksOnAddressRoutes.get('/address/:address', async (req, res) => {
             })),
         );
     }
+    console.log('BACKEND DUCKS', ducks.length, ducks, HUNT_DAPP_ADDRESS, req.params.address);
     if (HUNT_DAPP_ADDRESS === req.params.address) {
         const ducksIds = ducks.map((duck) => duck.assetId);
         const ducksProps = await cacheService

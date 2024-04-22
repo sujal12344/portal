@@ -1,4 +1,4 @@
-import type { ItemGroupType, DuckConnectionType } from '$shared/types';
+import type { DuckConnectionType, ItemGroupType } from '$shared/types';
 
 export const WEARABLE_ITEM_GROUP: Record<`ART-${string}`, DuckConnectionType> = {
     'ART-CAPE': 'BACK',

@@ -2,7 +2,7 @@ import React, { ReactNode, useEffect, useState } from 'react';
 import type { Store } from 'redux';
 import { QueryClient } from 'react-query';
 
-import { ErrorBoundary, default as loggerService } from '$/services/LoggerService';
+import { default as loggerService, ErrorBoundary } from '$/services/LoggerService';
 import appConfigsService from '$/services/api/app-configs';
 
 import ReactReduxProvider from './ReactReduxProvider';

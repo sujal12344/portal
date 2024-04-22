@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
 import { useQuery, UseQueryResult } from 'react-query';
-import React, { FC, useEffect, useState, useMemo, useCallback } from 'react';
+import React, { FC, useCallback, useEffect, useMemo, useState } from 'react';
 
 import { DUCK_COLORS } from '$shared/constants';
 
@@ -9,16 +9,39 @@ import { authAddressSelector } from '$/store/selectors';
 import farmingService from '$/services/api/farming';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
 
+import useOracleStaticValue from '../oracle/useOracleStaticValue';
+
+interface PerchPriceData {
+    price: number;
+    perchPriceForUser: number;
+    saved: number;
+}
 export const usePerches = (): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
     return useQuery(['perches', address], () => farmingService.getEmptyPerches(address), { staleTime: Infinity });
 };
 
-export const usePerchPrice = (): UseQueryResult<eggint> => {
+export const usePerchPrice = (): UseQueryResult<PerchPriceData | null> => {
     const address = useSelector(authAddressSelector);
-    return useQuery(['perch-price', address], () => pricesAndBalanceService.getPerchPriceForUser(address), {
-        staleTime: Infinity,
+    const { data: price } = useOracleStaticValue('perchFee');
+    const [perchPriceData, setPerchPriceData] = useState<PerchPriceData | null>(null);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            if (typeof price !== 'undefined') {
+                const perchPriceForUser = await pricesAndBalanceService.getPerchPriceForUser(address, price);
+                const saved = Math.abs(perchPriceForUser - price);
+                setPerchPriceData({ price, perchPriceForUser, saved });
+            }
+        };
+
+        fetchData();
+    }, [address, price]);
+    const queryResult = useQuery(['perch-price', address], async () => perchPriceData, {
+        enabled: perchPriceData !== null,
     });
+
+    return queryResult;
 };
 
 export type TUserPerches = {

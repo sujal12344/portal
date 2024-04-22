@@ -4,14 +4,12 @@ import cn from 'classnames';
 
 import { IDuckDetails } from '$shared/types';
 import { DUCK_COLORS } from '$shared/constants';
-import { Worlds } from '$shared/enums';
 import { isBirthdayEvent } from '$shared/domain/events';
 import { RentalDuckStatus } from '$shared/types/marketplaces';
 
 import { useDuckDetails, useDuckParams } from '$/hooks/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import getUrl from '$/utils/getUrl';
-import { toFixed4 } from '$/utils/formatNumber';
 import ROUTES from '$/constants/routes';
 import { getRarityColor } from '$/components/old-pages/Portfolio/misc';
 import { EDuckTabs, TDuckCardFooter } from '$/types/duck';
@@ -20,16 +18,21 @@ import DuckSoundPlayer from '$/components/duck/DuckSoundPlayer';
 import DuckTags from '$/components/duck/DuckTags';
 import Achievements from '$/components/duck/Achievements';
 import { Props as ButtonProps } from '$/components/common/Button';
+import DuckUpperTags from '$/components/duck/DuckUpperTags';
+import { getToClaim } from '$/utils/ducks';
 
 import { Card, CardTemplate } from '../Card';
 import { getButtonDisabled, getButtonText, getOnClick } from './config';
 import st from './Duck.module.scss';
 import DuckCoverContent from './DuckCoverContent';
+import useDuckHuntDetails from '$/hooks/duck/useHuntDetails';
+import useDuckDetailsWithoutExtra from '$/hooks/duck/useDuckDetailsWithoutExtra';
 
 export interface IProps {
     isAuth?: boolean;
     disabled?: boolean;
     withoutGeneration?: boolean;
+    withoutExtra?: boolean;
     withoutLink?: boolean;
     withoutAuth?: boolean;
     buttonText?: ReactNode;
@@ -51,6 +54,7 @@ const Duck: FC<IProps> = (props) => {
         isAuth,
         disabled,
         withoutGeneration,
+        withoutExtra,
         withoutLink,
         withoutAuth,
         buttonSize,
@@ -68,14 +72,19 @@ const Duck: FC<IProps> = (props) => {
             inWars,
             name,
             onFarming,
+            onLegacyFarming,
             onFarmingVegg,
             onSale,
             rarity,
+            oldRarity,
             toClaim,
-            world,
             inRental,
             status,
             huntPower,
+            inMetarace,
+            inHunt,
+            farmingParams,
+            achievements,
         },
         secondSection,
         secondSectionClassName,
@@ -97,10 +106,26 @@ const Duck: FC<IProps> = (props) => {
 
     const href = to || getUrl(ROUTES.DUCK, { nftId: assetId, tab: EDuckTabs.MAIN });
     const { name: title, image } = duckDetails || {};
-    const duckDetailsData = useDuckDetails(assetId);
-    const achievementsData = duckDetailsData.data?.achievements;
-    const huntData = duckDetailsData.data?.hunt;
-    // TODO: ducks data in portfolio is missing hunt stats, we should find a smart and easy way to query it besides one by one. Therefor it will default to -1234
+    let achievementsData = achievements;
+    let huntData;
+    let fp = farmingParams?.farmingPower;
+    if (withoutExtra && (!achievements || !fp)) {
+        console.log('REQUEST WITHOUT HUNT', achievements, fp, assetId);
+        const duckDetailsData = useDuckDetailsWithoutExtra(assetId);
+        achievementsData = duckDetailsData.data?.achievements;
+        fp = duckDetailsData.data?.farmingParams?.farmingPower;
+    } else if (!achievements || !fp) {
+        console.log('MISSING INFO', achievements, fp, assetId);
+        const duckDetailsData = useDuckDetails(assetId);
+        achievementsData = duckDetailsData.data?.achievements;
+        huntData = duckDetailsData.data?.hunt;
+        fp = duckDetailsData.data?.farmingParams?.farmingPower;
+    } else if (!withoutExtra) {
+        console.log('NEED EXTRA INFO', achievements, fp, assetId);
+        huntData = useDuckHuntDetails(assetId);
+    } else {
+        console.log('ALL INFO', achievements, fp, assetId);
+    }
     const tagsParams = {
         assetId,
         bgColor,
@@ -109,14 +134,26 @@ const Duck: FC<IProps> = (props) => {
         generationName,
         generationNumber,
         name,
-        rarity,
+        rarity: oldRarity ? oldRarity : rarity,
         rarityColor: getRarityColor(rarity),
         withoutGeneration,
         huntCapacityTotal: huntData ? huntData.totalCapacity : -1,
         huntCapacityLeft: huntData ? Math.max(huntData.totalCapacity - huntData.laidEggs, 0) : -1,
         huntPower: huntPower || -1234,
+        farmingPower: fp || 0,
+        stakedBefore: farmingParams?.stakedBefore === true,
     };
-    const claim = useMemo(() => parseFloat(toFixed4((toClaim ?? 0) / 100)), [toClaim]);
+    const upperTagsParams = {
+        assetId,
+        onLegacyFarming,
+    };
+    const claim = useMemo(() => {
+        if (onFarming) {
+            return Number((getToClaim(farmingParams?.toClaim || toClaim) / 1e6).toFixed(4));
+        }
+        return Number(((toClaim ?? 0) / 100).toFixed(4));
+    }, [onFarming, toClaim]);
+
     const clickHandler = useEffectiveCallback(async () => {
         await onClick?.(params);
         setCacheTs(Date.now());
@@ -127,18 +164,28 @@ const Duck: FC<IProps> = (props) => {
 
     const defaultFooter = {
         buttonSize,
-        disabled: getButtonDisabled({ disabled, withoutLink, toClaim, onFarming, onClick, onFarmingVegg }),
+        disabled: getButtonDisabled({
+            disabled,
+            withoutLink,
+            toClaim,
+            onLegacyFarming,
+            onClick,
+            onFarmingVegg,
+            onFarming,
+        }),
         text: getButtonText({
             onSale,
             onFarming,
+            onLegacyFarming,
             onFarmingVegg,
             inWars,
-            world,
             claim,
             buttonText,
             t,
             inRental,
             status: status as RentalDuckStatus,
+            inHunt,
+            inMetarace,
         }),
     };
 
@@ -148,10 +195,7 @@ const Duck: FC<IProps> = (props) => {
             secondSectionClassName={secondSectionClassName}
             isAuth={isAuth}
             background={bg}
-            coverClassName={cn(
-                { [st.inMetarace]: world === Worlds.Metarace, [st.video]: genoType === 'WWWWWZOE' },
-                imageClassName,
-            )}
+            coverClassName={cn({ [st.inMetarace]: inMetarace, [st.video]: genoType === 'WWWWWZOE' }, imageClassName)}
             cover={
                 <>
                     <DuckCoverContent genoType={genoType} image={image} title={title} />
@@ -165,8 +209,11 @@ const Duck: FC<IProps> = (props) => {
                     genoType === 'WWWWSXSR' ? <DuckSoundPlayer audioSrc="/audio/duck_WWWWSXSR.mp3" /> : secondSection,
             }}
             {...(!withoutLink && { to: href })}
-            {...(onClick && { onClick: getOnClick({ onFarming, claim, onClick: clickHandler, onFarmingVegg }) })}
+            {...(onClick && {
+                onClick: getOnClick({ onLegacyFarming, claim, onClick: clickHandler, onFarmingVegg, onFarming }),
+            })}
         >
+            <DuckUpperTags data={upperTagsParams} className={st.tags} />
             <Title as="h3" size="h2" className={st.title}>
                 {title}
             </Title>

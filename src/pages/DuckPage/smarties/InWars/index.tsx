@@ -2,7 +2,7 @@ import { FC, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import { useDuckDetails, useDuckAtWarsDetails, useDuckAtWarsStats } from '$/hooks/duck';
+import { useDuckAtWarsDetails, useDuckAtWarsStats, useDuckDetails } from '$/hooks/duck';
 import { useCollectiveFarmsBalance } from '$/hooks/farms';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { ROUTES } from '$/constants';
@@ -17,7 +17,7 @@ import ContentBlock from '../../components/ContentBlock';
 import { useCollectiveFarm } from '../../hooks';
 import { getCurrentFarmData } from '../../config';
 import ChooseCollectiveFarm from '../ChooseCollectiveFarm';
-import { useWarsTabHandlers, useMantle } from './hooks';
+import { useMantle, useWarsTabHandlers } from './hooks';
 import getStatistics from './config';
 import st from './InWars.module.scss';
 

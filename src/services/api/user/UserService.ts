@@ -6,7 +6,7 @@ import { authParams } from '$shared/domain/auth';
 import { headersJson } from '$shared/constants';
 import { urlString } from '$shared/utils';
 
-import type { ActivatedSkills, ActivatedSkill, UserInfo, SkillId } from '$/types/hunt';
+import type { ActivatedSkill, ActivatedSkills, SkillId, UserInfo } from '$/types/hunt';
 import { API_URL, NODE_URL } from '$/constants';
 
 import helperService from '../helper';

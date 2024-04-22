@@ -1,5 +1,5 @@
 import type { ITransactionData } from '../../../cache-common/types';
-import { TransactionModel, TransactionDetailsModel } from '../../../cache-common/models';
+import { TransactionDetailsModel, TransactionModel } from '../../../cache-common/models';
 
 import type { ParsedTransaction } from '../types';
 

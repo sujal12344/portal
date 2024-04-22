@@ -259,6 +259,13 @@ imageRoutes.get('/perches/:color.:type', async (req, res) => {
     await render(svgBody, type, res);
 });
 
+imageRoutes.get('/legacy-perches/:color.:type', async (req, res) => {
+    const { color, type } = req.params;
+
+    const svgBody = generator.getPerch(color);
+    await render(svgBody, type, res);
+});
+
 imageRoutes.get('/vperches/:color.:type', async (req, res) => {
     const { type } = req.params;
 

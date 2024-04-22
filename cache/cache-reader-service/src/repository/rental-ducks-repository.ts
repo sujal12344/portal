@@ -1,11 +1,11 @@
 import { RentalDucksModel } from '../../../cache-common/models';
 import { RentalDuckStatus } from '../../../cache-common/models/rental-ducks';
-import { RentalplaceView } from '../../../cache-common/types';
 import { totalSizeOf } from '../domain/api';
 
 import type { Internal, Pagination, RentalDucksFilters, Sort } from '../types';
-import { joinSingle, rebase, order, paginate } from '../utils/aggregate-helpers';
+import { joinSingle, order, paginate, rebase } from '../utils/aggregate-helpers';
 import { projectRentalDuck } from './ducks-repository/utils';
+
 const ONE_DAY = 24 * 60 * 60 * 1000;
 const MAX_CAPACITY = 500;
 

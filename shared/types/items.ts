@@ -1,4 +1,4 @@
-import type { ArtefactType, ArtefactDetails, ItemGroupType } from './artefacts';
+import type { ArtefactDetails, ArtefactType, ItemGroupType } from './artefacts';
 
 export interface ILootBox {
     boxId: lootBoxId;
@@ -20,6 +20,7 @@ export interface IArtefact extends ArtefactDetails {
     type: ArtefactType;
     onSale: boolean;
     isStaked?: boolean;
+    isLegacyStaked?: boolean;
     cooldown?: minute;
     isArtefact: true;
     eggSell?: boolean;

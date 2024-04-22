@@ -5,7 +5,7 @@ import { int } from '$shared/utils';
 import { IPete } from '$shared/types/cache-api/pete';
 
 import { updateBalances } from '$/store/actions/auth.actions';
-import { useWavesPrice, useEggPrice } from '$/hooks/exchangers/prices';
+import { useEggPrice, useWavesPrice } from '$/hooks/exchangers/prices';
 import { useEggBalance, useWavesBalance } from '$/hooks/balances';
 import useBidsForAsset from '$/hooks/auctions/useBidsForAsset';
 import useAuth from '$/hooks/useAuth';

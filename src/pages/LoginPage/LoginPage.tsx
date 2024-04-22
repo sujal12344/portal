@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Row, Card, CardBody } from 'reactstrap';
+import { Card, CardBody, Row } from 'reactstrap';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
 import { Trans, withTranslation } from 'react-i18next';

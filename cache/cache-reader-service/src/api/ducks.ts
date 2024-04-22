@@ -14,7 +14,6 @@ ducksRouter.get('/ducks', async (req, res) => {
             size: { type: 'number' },
             page: { type: 'number' },
         });
-
         return getDucks({ lockedOn }, { size, page }, sort);
     }, res);
 });

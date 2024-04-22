@@ -11,13 +11,13 @@ import { join, joinSingle, order, paginate, rebase, when } from '../../utils/agg
 import { totalSizeOf } from '../../domain/api';
 import { exists } from '../../utils/guards';
 import {
-    projectTurtle,
-    joinTurtleConnections,
-    userTurtlesFilters,
     countTurtlesWithSameProp,
-    rebaseNftWithLocks,
     joinActiveAuction,
+    joinTurtleConnections,
     projectConnection,
+    projectTurtle,
+    rebaseNftWithLocks,
+    userTurtlesFilters,
 } from './utils';
 import { configService } from '../../../../cache-common/ConfigService';
 

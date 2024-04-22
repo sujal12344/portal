@@ -1,12 +1,12 @@
 import { model, Schema } from 'mongoose';
 
 import type {
+    Amount,
+    AssetDetails,
     AssetStateUpdate,
     BalanceUpdate,
     DataEntryUpdate,
     InvokeArgument,
-    Amount,
-    AssetDetails,
     SubCall,
 } from '../types';
 

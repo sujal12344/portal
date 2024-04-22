@@ -1,4 +1,4 @@
-import type { WarsArtefactLevels, WarsArtefactDetails } from '../../types';
+import type { WarsArtefactDetails, WarsArtefactLevels } from '../../types';
 import type CommonAssetsService from '../assets';
 import { getAddress } from '../../domain/constants';
 import { getKeyPart } from '../../domain/contract-data';

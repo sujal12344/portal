@@ -241,5 +241,8 @@ module.exports = {
 
         /** Enforce 'onClick' is accompanied by at least one of the following: 'onKeyUp', 'onKeyDown', 'onKeyPress' {@link https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/blob/main/docs/rules/click-events-have-key-events.md} */
         'jsx-a11y/click-events-have-key-events': WARN,
+
+        /** New rules **/
+        '@typescript-eslint/no-explicit-any': WARN,
     },
 };

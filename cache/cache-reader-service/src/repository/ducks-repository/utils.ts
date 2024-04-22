@@ -140,7 +140,7 @@ export const rebaseNftWithLocks = (): PipelineStage => {
 };
 
 export const userDucksFilters = (filters: UserDucksFilters): Expression | Record<string, Expression> => {
-    const byLocks = { $or: [{}] };
+    const byLocks = { $or: [] };
     const byExistence = filters.includeExtinct
         ? {}
         : { $and: [{ 'props.excluded': { $ne: true as any } }, { owner: { $ne: '' } }] };
@@ -154,7 +154,9 @@ export const userDucksFilters = (filters: UserDucksFilters): Expression | Record
 
         byLocks.$or.push(...on.map((dApp) => ({ locks: { $elemMatch: { dApp } } })));
     }
-
+    if (byLocks.$or.length === 0) {
+        byLocks.$or.push({});
+    }
     return {
         $and: [byLocks, byExistence],
     };

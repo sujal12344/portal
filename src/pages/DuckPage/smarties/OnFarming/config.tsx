@@ -3,27 +3,36 @@ import { TFunction } from 'react-i18next';
 import { IDuckDetails } from '$shared/types';
 
 import { ITransactions } from '$/types';
-import { TSwalOptions } from '$/types/swal';
 import getWavesExplorerLink from '$/utils/links';
 import { getToClaim } from '$/utils/ducks';
+import { TSwalOptions } from '$/types/swal';
 
 import { IProps as StatisticsProps } from '../../components/Statistics';
 
 export const getStatistics = ({ data, t }: { data: IDuckDetails; t: TFunction }): StatisticsProps['items'] => {
-    const { eggProduction, toClaim, farmingParams: { withdrawnAmount = 0 } = {} } = data;
-
+    const { toClaim, farmingParams } = data || {};
     return [
         {
             title: t('duckpage.main_tab.on_farming.statistics.farming_power'),
-            value: `${eggProduction} EGG/mo`,
+            value: `${farmingParams?.farmingPower !== undefined ? farmingParams?.farmingPower : 0} Farming Power`,
         },
         {
             title: t('duckpage.main_tab.on_farming.statistics.total_claimed'),
-            value: `${withdrawnAmount / 1e8} EGG`,
+            value: `${
+                farmingParams?.lastCheckFarmedAmount !== undefined ? farmingParams.lastCheckFarmedAmount / 1e8 : 0 / 1e8
+            } EGG`,
         },
         {
             title: t('duckpage.main_tab.on_farming.statistics.to_be_claimed'),
-            value: `${getToClaim(toClaim)} EGG`,
+            value: `${(getToClaim(toClaim) / 1e6).toFixed(4)} EGG`,
+        },
+        {
+            title: t('duckpage.main_tab.on_farming.statistics.estimated_earning'),
+            value: `~${
+                farmingParams?.globalFarmingPower && farmingParams?.farmingPower
+                    ? (((40 * 30) / farmingParams.globalFarmingPower) * farmingParams.farmingPower).toFixed(4)
+                    : 0
+            } EGG`,
         },
     ];
 };

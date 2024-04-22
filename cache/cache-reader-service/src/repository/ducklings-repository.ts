@@ -1,11 +1,10 @@
 import type { PipelineStage } from 'mongoose';
 
-import { NftOwnershipModel, NftsModel, DucklingPropsModel } from '../../../cache-common/models';
+import { DucklingPropsModel, NftOwnershipModel, NftsModel } from '../../../cache-common/models';
 
-import type { Internal, Pagination, Sort, DucklingsFilters } from '../types';
+import type { DucklingsFilters, Internal, Pagination, Sort } from '../types';
 import { joinSingle, order, paginate, rebase, when } from '../utils/aggregate-helpers';
 import { totalSizeOf } from '../domain/api';
-import { FaultyDucklingEntity } from '../types/internal-entities';
 
 const projectDuckling = (): PipelineStage => ({
     $project: {

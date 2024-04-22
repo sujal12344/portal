@@ -42,6 +42,8 @@ const getTags = (params: IGetTags): TGetTags[] => {
         huntCapacityLeft,
         huntCapacityTotal,
         huntPower,
+        farmingPower,
+        stakedBefore,
     } = params;
 
     return [
@@ -99,6 +101,28 @@ const getTags = (params: IGetTags): TGetTags[] => {
                 </>
             ),
             id: `power_${assetId}`,
+            theme: 'genotype',
+        },
+        {
+            isRender: stakedBefore,
+            content: (
+                <>
+                    {t('duck.farmPower')}
+                    <strong>{farmingPower.toFixed(0)}</strong>
+                </>
+            ),
+            id: `fp_${assetId}`,
+            theme: 'genotype',
+        },
+        {
+            isRender: !stakedBefore,
+            content: (
+                <>
+                    {t('duck.farmPower')}
+                    <strong>~{farmingPower.toFixed(0)}</strong>
+                </>
+            ),
+            id: `fp_${assetId}`,
             theme: 'genotype',
         },
         {

@@ -1,4 +1,4 @@
-import { UseQueryResult, useQuery } from 'react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 
 import { ONE_MINUTE } from '$shared/constants';
 

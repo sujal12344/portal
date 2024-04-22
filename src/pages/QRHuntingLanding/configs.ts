@@ -1,7 +1,7 @@
 import { QR_HUNT_EVENT } from '$shared/enums';
 
 import { ROUTES } from '$/constants';
-import { permissionlessService, consensusService, nftNycService } from '$/services/api/qr-hunts';
+import { consensusService, nftNycService, permissionlessService } from '$/services/api/qr-hunts';
 
 const CONFIG = {
     [QR_HUNT_EVENT.PERMISSIONLESS]: {

@@ -2,7 +2,7 @@ import { useRecoilValue, useSetRecoilState } from 'recoil';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import { filtersAtom, filtersAtomSelector, Filters } from '../state/filters';
+import { Filters, filtersAtom, filtersAtomSelector } from '../state/filters';
 import useQueryParam, { TUseQueryParams } from './useQueryParam';
 import paginationAtom from '../state/pagination';
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, MouseEvent, useCallback } from 'react';
+import React, { MouseEvent, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 

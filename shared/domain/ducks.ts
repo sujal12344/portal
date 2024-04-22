@@ -1,5 +1,5 @@
 import type { IDuckDetails } from '../types';
-import { DucklingAdjectives, DucklingsDescription, FREE_DUCKLING_ID } from '../constants';
+import { DucklingAdjectives, DucklingsDescription } from '../constants';
 import { capitalize } from '../utils';
 import { getAddress } from './constants';
 

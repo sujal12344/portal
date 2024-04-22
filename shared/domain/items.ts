@@ -1,4 +1,4 @@
-import type { DuckConnectionType, ItemGroupType, ArtefactDetails } from '../types';
+import type { ArtefactDetails, DuckConnectionType, ItemGroupType } from '../types';
 import { ITEM_GROUP, WEARABLE_ITEM_GROUP } from '../constants';
 import { keys, unique } from '../utils';
 

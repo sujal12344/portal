@@ -1,4 +1,4 @@
-import type { Internal, External, Sort, UserTurtlesFilters, Pagination, Paged } from '../types';
+import type { External, Internal, Paged, Pagination, Sort, UserTurtlesFilters } from '../types';
 import turtlesRepository from '../repository/turtles-repository';
 import { calculateRarity } from '../domain/ducks'; // TODO: turtles
 import { withFallbackPaging } from '../domain/api';

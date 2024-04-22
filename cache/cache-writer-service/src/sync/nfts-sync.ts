@@ -1,7 +1,7 @@
-import { BlockchainUpdates, type BlockchainUpdated } from 'waves-grpc-services-client';
+import { type BlockchainUpdated, BlockchainUpdates } from 'waves-grpc-services-client';
 
 import { nftsBlockchainCursor } from '../services/locator';
-import { withDate } from '../services/logger';
+import sentryLoggerService, { withDate } from '../services/logger';
 import { convertTransactions } from '../domain/converters';
 import processNfts from './processors/nft-processor';
 import processNftLocks from './processors/nft-locking-processor';
@@ -11,7 +11,6 @@ import processTransactionData from './processors/transaction-data-processor';
 import processNftAuctions from './processors/nft-auctions-processor';
 import processRental from './processors/rental-processor';
 import { configService } from '../../../cache-common/ConfigService';
-import sentryLoggerService from '../services/logger';
 import processBreeding from './processors/breeding-processor';
 import processHatches from './processors/hatches-processor';
 import processRebirths from './processors/rebirths-processor';

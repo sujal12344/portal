@@ -9,7 +9,7 @@ export const checkMetaRace = (world = Worlds.None): boolean => world === Worlds.
 
 export const checkDuckHunt = (world = Worlds.None): boolean => world === Worlds.Hunt;
 
-export const checkTooLittleToClaim = (amount: number): boolean => amount < 0.01;
+export const checkTooLittleToClaim = (amount: number): boolean => amount < 0.0001;
 
 export const getToClaim = (toClaim = 0): number => Math.floor(toClaim) / 100;
 

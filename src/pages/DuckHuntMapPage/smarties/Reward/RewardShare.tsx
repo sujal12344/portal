@@ -2,10 +2,10 @@ import { useRecoilValue } from 'recoil';
 import {
     FacebookIcon,
     FacebookShareButton,
-    TelegramShareButton,
     TelegramIcon,
-    TwitterShareButton,
+    TelegramShareButton,
     TwitterIcon,
+    TwitterShareButton,
 } from 'react-share';
 import { FC } from 'react';
 

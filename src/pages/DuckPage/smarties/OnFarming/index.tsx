@@ -1,9 +1,8 @@
-import React, { FC } from 'react';
+import React, { FC, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ROUTES } from '$/constants';
 import { useRouteParams } from '$/hooks/react-router';
-import { useDuckDetails } from '$/hooks/duck';
 import { checkTooLittleToClaim, getToClaim } from '$/utils/ducks';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
@@ -11,21 +10,22 @@ import Button from '$/components/common/Button';
 import Statistics from '../../components/Statistics';
 import ContentBlock from '../../components/ContentBlock';
 import { useOwnedByCurrentAddress } from '../../hooks';
-import useClaimHandler from './hooks/useClaimHandler';
-import useUnstakeHandler from './hooks/useUnstakeHandler';
-import { getStatistics } from './config';
+import useClaimHandler from './hooks/useClaimHandlers';
 import st from './OnFarming.module.scss';
+import { getStatistics } from './config';
+import useUnstakeHandler from './hooks/useUnstakeHandler';
 
-const OnFarming: FC = () => {
+export interface IProps {
+    data?: any;
+    toClaim?: any;
+}
+const OnFarming: FC<IProps> = ({ data, toClaim }) => {
     const { nftId } = useRouteParams(ROUTES.DUCK);
     const { t } = useTranslation();
 
-    const { data, data: { toClaim } = {} } = useDuckDetails(nftId);
     const handleClaim = useClaimHandler();
-    const handleUnstake = useUnstakeHandler();
-
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
-
+    const handleUnstake = useUnstakeHandler();
     if (!data) {
         return null;
     }
@@ -49,9 +49,10 @@ const OnFarming: FC = () => {
                         size="big"
                         onClick={handleClaim}
                     >
-                        {t('duckpage.main_tab.on_farming.claim_btn', { value: getToClaim(toClaim) })}
+                        {t('duckpage.main_tab.on_farming.claim_btn', {
+                            value: (getToClaim(toClaim) / 1e6).toFixed(4),
+                        })}
                     </Button>
-
                     <Button fluid className={st.btn} color="darkGray" size="big" onClick={handleUnstake}>
                         {t('duckpage.main_tab.on_farming.unstake_btn')}
                     </Button>

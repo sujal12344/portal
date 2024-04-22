@@ -1,6 +1,6 @@
 import { configService } from '../../../cache-common/ConfigService';
 
-import type { External, Sort, Pagination, Paged, ContractIntegerData } from '../types';
+import type { ContractIntegerData, External, Paged, Pagination, Sort } from '../types';
 import ducklingsRepository from '../repository/ducklings-repository';
 import ducksRepository from '../repository/ducks-repository';
 import { withFallbackPaging } from '../domain/api';

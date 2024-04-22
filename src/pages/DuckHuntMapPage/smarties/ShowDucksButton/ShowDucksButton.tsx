@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { RoundButton } from '$/components/duck-hunt/controls';
 import Icon from '$/components/common/Icon';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { useHuntUserSettings, useChangeHuntUserSetting } from '$/hooks/hunt/hunt-user-settings';
+import { useChangeHuntUserSetting, useHuntUserSettings } from '$/hooks/hunt/hunt-user-settings';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
 import { showSuccessMessage } from '$/services/utils';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';

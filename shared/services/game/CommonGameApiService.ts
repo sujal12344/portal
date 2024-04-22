@@ -1,4 +1,4 @@
-import type { IFarmType, IPlayerState, IDucksStatsItem, IDuckType, WarsState, IDuckWarsStats } from '../../types';
+import type { IDucksStatsItem, IDuckType, IDuckWarsStats, IFarmType, IPlayerState, WarsState } from '../../types';
 import { isDevEnv } from '../../utils';
 import type CommonHelperService from '../helper/CommonHelperService';
 

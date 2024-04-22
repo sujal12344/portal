@@ -1,4 +1,4 @@
-import { SetStateAction, SyntheticEvent, Dispatch } from 'react';
+import { Dispatch, SetStateAction, SyntheticEvent } from 'react';
 import { TFunction } from 'react-i18next';
 
 import { ASSETS_BIMAP } from '$shared/domain/constants';
@@ -14,7 +14,7 @@ import BuyEggAccordionSummary from './BuyEggAccordionSummary';
 import BuyWithCryptoContent from './BuyWithCryptoContent';
 import DepositsSummary from './DepositsSummary';
 import ExchangeContent from './ExchangeContent';
-import { Summary, Details } from './types';
+import { Details, Summary } from './types';
 import getDepositTabId from './utils';
 import { ProviderProps } from './features/context';
 // import BANK_CARD_LINK from './features/constants';

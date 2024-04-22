@@ -14,10 +14,10 @@ import { totalSizeOf } from '../../domain/api';
 import { exists } from '../../utils/guards';
 import {
     countDucksWithSameProp,
-    projectDuck,
-    joinDuckConnections,
     joinActiveAuction,
+    joinDuckConnections,
     projectConnection,
+    projectDuck,
     rebaseNftWithLocks,
     userDucksFilters,
 } from './utils';
@@ -71,8 +71,7 @@ const ducksRepository = {
             return [];
         }
         const { page = 1, size = 16 } = pagination ?? {};
-
-        return NftOwnershipModel.aggregate([
+        const aggregate = NftOwnershipModel.aggregate([
             { $match: { owner: addressId } },
             ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
             { $match: { 'nft.type': 'DUCK' } },
@@ -86,7 +85,8 @@ const ducksRepository = {
             projectDuck(),
             ...order(sort),
             ...paginate({ page, size }),
-        ]).exec();
+        ]);
+        return aggregate.exec();
     },
 
     getDucksOnSaleTotalSize: async (filters?: {}): Promise<number> => {

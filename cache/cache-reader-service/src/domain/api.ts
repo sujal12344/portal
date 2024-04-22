@@ -2,7 +2,7 @@ import type { ParsedQs } from 'qs';
 import type { Response } from 'express';
 import type { Model, PipelineStage } from 'mongoose';
 
-import type { Sort, Pagination, PaginationInfo } from '../types';
+import type { Pagination, PaginationInfo, Sort } from '../types';
 
 const hasDirection = (field: string | ParsedQs): boolean =>
     field.toString().includes(':ASC') || field.toString().includes(':DESC');

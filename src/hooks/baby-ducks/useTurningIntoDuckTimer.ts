@@ -26,7 +26,7 @@ const getCooldownByIssuer = (duckling: Duckling | undefined | null) => {
         return null;
     }
 
-    return duckling.issuer === BABY_DUCKS_DAPP_ADDRESS ? 7 * ONE_MINUTE : 3 * ONE_MINUTE;
+    return duckling.issuer === BABY_DUCKS_DAPP_ADDRESS ? ONE_MINUTE : 1.5 * ONE_MINUTE;
 };
 
 const useTurningIntoDuckTimer = (

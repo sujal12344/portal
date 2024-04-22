@@ -1,4 +1,4 @@
-import type { ContractStringData, ContractIntegerData, ContractBooleanData } from '../../types';
+import type { ContractBooleanData, ContractIntegerData, ContractStringData } from '../../types';
 
 export type StatsAmount = ContractIntegerData<'stats_amount'>;
 export type GlobalIssuedTimestamp = ContractIntegerData<'global_issued_timestamp'>;

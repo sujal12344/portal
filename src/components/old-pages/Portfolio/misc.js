@@ -1,6 +1,6 @@
 export const Tabs = {
     AllDucks: 0,
-    OnFarming: 1,
+    OnLegacyFarming: 1,
     OnSale: 2,
     Artefacts: 3,
     Rebirths: 4,
@@ -24,12 +24,13 @@ export const Tabs = {
     Pete: 22,
     ShakeIt: 23,
     OnVeggFarming: 24,
+    OnFarming: 25,
 };
 
 export const TabNames = {
     '': Tabs.AllDucks,
     'all': Tabs.AllDucks,
-    'on-farming': Tabs.OnFarming,
+    'on-legacy-farming': Tabs.OnLegacyFarming,
     'on-vegg-farming': Tabs.OnVeggFarming,
     'on-sale': Tabs.OnSale,
     'items': Tabs.Artefacts,
@@ -49,12 +50,13 @@ export const TabNames = {
     'rebirths-turtles': Tabs.RebirthsTurtles,
     'pete': Tabs.Pete,
     'shake-it': Tabs.ShakeIt,
+    'on-farming': Tabs.OnFarming,
 };
 
 export const findTabNameByIndex = {
     [Tabs.AllDucks]: '',
     [Tabs.AllDucks]: 'all',
-    [Tabs.OnFarming]: 'on-farming',
+    [Tabs.OnLegacyFarming]: 'on-legacy-farming',
     [Tabs.OnSale]: 'on-sale',
     [Tabs.Artefacts]: 'items',
     [Tabs.Rebirths]: 'rebirths',
@@ -74,6 +76,7 @@ export const findTabNameByIndex = {
     [Tabs.Pete]: 'pete',
     [Tabs.ShakeIt]: 'shake-it',
     [Tabs.OnVeggFarming]: 'on-vegg-farming',
+    [Tabs.OnFarming]: 'on-farming',
 };
 
 export const PerchColor = {

@@ -1,4 +1,4 @@
-import type { IndexedRecord, Primitive, FlatObject } from './types';
+import type { FlatObject, IndexedRecord, Primitive } from './types';
 import { addEntry, getEntries, removeEntries } from './utils';
 
 class IndexedSet<T extends FlatObject> {

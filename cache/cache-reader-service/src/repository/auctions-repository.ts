@@ -1,6 +1,6 @@
 import { AuctionModel } from '../../../cache-common/models';
 
-import type { Internal, AuctionsFilters, Pagination, Sort } from '../types';
+import type { AuctionsFilters, Internal, Pagination, Sort } from '../types';
 import { join, order, paginate, when } from '../utils/aggregate-helpers';
 import { totalSizeOf } from '../domain/api';
 

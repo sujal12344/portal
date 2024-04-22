@@ -1,11 +1,9 @@
 import { useTranslation } from 'react-i18next';
 
-import { isJackpot } from '$shared/domain/ducks';
-
 import { ROUTES } from '$/constants';
 import useAuth from '$/hooks/useAuth';
 import { useRouteParams } from '$/hooks/react-router';
-import { useDuckDetails, duckDetailsQueryKey } from '$/hooks/duck';
+import { duckDetailsQueryKey, useDuckDetails } from '$/hooks/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import useJuneFirstCharityModalOpener from '$/hooks/useJuneFirstCharityModalOpener';
@@ -28,7 +26,7 @@ const useInvokeUnstake = (duckId: duckId) => {
         if (!duck) {
             return;
         }
-
+        console.log('duck', duck);
         if (duck.duckHouseType) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.unstakeDuckFromHouse,
@@ -45,7 +43,6 @@ const useInvokeUnstake = (duckId: duckId) => {
             authService.unstakeNFT,
             authType,
             duck.assetId,
-            isJackpot(duck),
             extraFee,
         );
 

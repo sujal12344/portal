@@ -9,6 +9,7 @@ interface IConfig {
     BREEDER_DAPP_ADDRESS: string;
     TURTLES_BREEDER_DAPP: string;
     FARMING_DAPP_ADDRESS: string;
+    LEGACY_FARMING_DAPP_ADDRESS: string;
     VEGG_FARMING_DAPP_ADDRESS: string;
     TURTLES_FARMING_DAPP_ADDRESS: string;
     REFERRAL_DAPP_ADDRESS: string;
@@ -36,7 +37,6 @@ export class ConfigService {
         console.log(`Reading configuration for ${env} at ${this.filePath}`);
         const fileContent = JSON.parse(fs.readFileSync(this.filePath, { encoding: 'utf8' }));
         this.config = fileContent[env];
-        console.log(this.config);
     }
 
     getValue(key: string): string {

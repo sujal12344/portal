@@ -1,4 +1,4 @@
-import type { ArtefactType, AuctionDetails, IArtefact, ArtefactDetails, ILootBox, AssetDetails } from '../../types';
+import type { ArtefactDetails, ArtefactType, AssetDetails, AuctionDetails, IArtefact, ILootBox } from '../../types';
 import { BOXES_COUNT } from '../../constants';
 import { getAddress } from '../../domain/constants';
 import { isAddress } from '../../domain/guards';
@@ -13,23 +13,23 @@ import type CommonDuckHouseService from '../duck-house';
 import type CommonWearablesService from '../wearables';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import type {
-    UserBoost,
     ArtefactAmount,
     ArtefactId,
     ArtefactOwner,
+    CosmeticItemData,
     DuckBoost,
     FinishHeight,
     LootboxStatus,
-    CosmeticItemData,
+    UserBoost,
 } from './data-types';
 import {
-    STAKEABLE_ITEMS,
-    WEARABLE_ITEMS,
-    CONTAINABLE_ITEMS,
-    USABLE_ON_DUCK_ITEMS,
-    USABLE_ON_ARTEFACT_ITEMS,
     BREEDING_ITEMS,
+    CONTAINABLE_ITEMS,
+    STAKEABLE_ITEMS,
     USABLE_ON_ACCOUNT_ITEMS,
+    USABLE_ON_ARTEFACT_ITEMS,
+    USABLE_ON_DUCK_ITEMS,
+    WEARABLE_ITEMS,
 } from './constants';
 
 const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
@@ -42,6 +42,9 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
     abstract accountBoosterService: CommonAccountBoosterService;
     abstract duckHouseService: CommonDuckHouseService;
     abstract megaDuckHouseService: CommonDuckHouseService;
+    abstract legacyDuckHouseService: CommonDuckHouseService;
+    abstract legacyMegaDuckHouseService: CommonDuckHouseService;
+    abstract xmasStbleService: CommonDuckHouseService;
     abstract wearablesService: CommonWearablesService;
 
     abstract APP_URL: string;
@@ -83,6 +86,10 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
 
     isMegaDuckHouse = (type: ArtefactType) => {
         return type === 'ART-BIGHOUSE';
+    };
+
+    isXmasStble = (type: ArtefactType) => {
+        return type === 'ART-XMAS_STBLE';
     };
 
     isInCooldown = ({ cooldown = 0 }: { cooldown?: minute }) => {
@@ -181,14 +188,25 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
     };
 
     fetchLockedArtefactsForUsers = async (address: addressId): Promise<IArtefact[]> => {
-        const [nftsOnSale, stakedOnItems, stakedOnAccountBoosters, stakedOnDuckHouse, stakedOnMegaDuckHouse] =
-            await Promise.all([
-                this.auctionService.fetchLockedNftForUser(address),
-                this.fetchDataMatch<ArtefactOwner>(`.*?_${address}_owner`),
-                this.accountBoosterService.fetchStakedForUser(address),
-                this.duckHouseService.fetchStakedForUser(address),
-                this.megaDuckHouseService.fetchStakedForUser(address),
-            ]);
+        const [
+            nftsOnSale,
+            stakedOnItems,
+            stakedOnAccountBoosters,
+            stakedOnDuckHouse,
+            stakedOnMegaDuckHouse,
+            stakedOnLegacyDuckHouse,
+            stakedOnLegacyMegaDuckHouse,
+            stakedOnXmasStble,
+        ] = await Promise.all([
+            this.auctionService.fetchLockedNftForUser(address),
+            this.fetchDataMatch<ArtefactOwner>(`.*?_${address}_owner`),
+            this.accountBoosterService.fetchStakedForUser(address),
+            this.duckHouseService.fetchStakedForUser(address),
+            this.megaDuckHouseService.fetchStakedForUser(address),
+            this.legacyDuckHouseService.fetchStakedForUser(address),
+            this.legacyMegaDuckHouseService.fetchStakedForUser(address),
+            this.xmasStbleService.fetchStakedForUser(address),
+        ]);
 
         const onSaleIds = nftsOnSale.map((kv) => kv.value).filter(Boolean);
         const stakedIds = dedupe([
@@ -196,11 +214,18 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
             ...stakedOnAccountBoosters.map((kv) => kv.value),
             ...stakedOnDuckHouse.map(getDataKeyPart(0)),
             ...stakedOnMegaDuckHouse.map(getDataKeyPart(0)),
+            ...stakedOnXmasStble.map(getDataKeyPart(0)),
         ]).filter(Boolean);
 
-        const [onSaleNfts, stakedArtefacts] = await Promise.all([
+        const stakedLegacyId = dedupe([
+            ...stakedOnLegacyDuckHouse.map(getDataKeyPart(0)),
+            ...stakedOnLegacyMegaDuckHouse.map(getDataKeyPart(0)),
+        ]).filter(Boolean);
+
+        const [onSaleNfts, stakedArtefacts, stakedLegacyArtefacts] = await Promise.all([
             this.assetsService.fetchAssetsDetails(onSaleIds),
             this.fetchArtefactDetails(stakedIds),
+            this.fetchArtefactDetails(stakedLegacyId),
         ]);
 
         return [
@@ -209,6 +234,9 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
                 .map((item) => this.formatArtefactData({ assetDetails: item, owner: address, onSale: true })),
             ...stakedArtefacts.map((item) =>
                 this.formatArtefactData({ assetDetails: item, owner: address, isStaked: true }),
+            ),
+            ...stakedLegacyArtefacts.map((item) =>
+                this.formatArtefactData({ assetDetails: item, owner: address, isStaked: true, isLegacyStaked: true }),
             ),
         ];
     };
@@ -243,6 +271,7 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
         let owner: addressId | undefined;
         let cooldown: minute | undefined;
         let isStaked = false;
+        let isLegacyStaked = false;
 
         if (onSale) {
             auctionDetails = await this.auctionService.fetchLastAuctionDetails(nftId);
@@ -259,14 +288,26 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
             isStaked = Boolean(itemOwner);
         }
         if (this.isDuckHouse(assetDetails.name)) {
-            const itemOwner = await this.duckHouseService.stakedItemOwner(nftId);
+            const itemOwner = (await this.duckHouseService.isStakedLegacyDapp(nftId))
+                ? await this.legacyDuckHouseService.stakedItemOwner(nftId)
+                : await this.duckHouseService.stakedItemOwner(nftId);
 
             owner = itemOwner;
+            isLegacyStaked = await this.duckHouseService.isStakedLegacyDapp(nftId);
             isStaked = Boolean(itemOwner);
         }
         if (this.isMegaDuckHouse(assetDetails.name)) {
-            const itemOwner = await this.megaDuckHouseService.stakedItemOwner(nftId);
+            const itemOwner = (await this.megaDuckHouseService.isStakedLegacyDapp(nftId))
+                ? await this.legacyMegaDuckHouseService.stakedItemOwner(nftId)
+                : await this.megaDuckHouseService.stakedItemOwner(nftId);
 
+            owner = itemOwner;
+            isLegacyStaked = await this.megaDuckHouseService.isStakedLegacyDapp(nftId);
+            isStaked = Boolean(itemOwner);
+        }
+
+        if (this.isXmasStble(assetDetails.name)) {
+            const itemOwner = await this.xmasStbleService.stakedItemOwner(nftId);
             owner = itemOwner;
             isStaked = Boolean(itemOwner);
         }
@@ -277,6 +318,7 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
             auctionDetails,
             onSale,
             isStaked,
+            isLegacyStaked,
             cooldown,
         });
     };
@@ -287,12 +329,14 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
         owner,
         onSale = false,
         isStaked = false,
+        isLegacyStaked = false,
         cooldown = 0,
     }: {
         assetDetails: ArtefactDetails;
         owner: string;
         onSale?: boolean;
         isStaked?: boolean;
+        isLegacyStaked?: boolean;
         auctionDetails?: Partial<AuctionDetails> | null;
         cooldown?: minute;
     }): IArtefact => {
@@ -306,6 +350,7 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
             description: `artefacts.types.${lowerCaseName}.description`,
             onSale,
             isStaked,
+            isLegacyStaked,
             cooldown,
             owner,
             ...auctionDetails,

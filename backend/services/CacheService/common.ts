@@ -38,7 +38,6 @@ export const getMany = async <E>(path: `/${string}`, params?: UrlParams): Promis
 
 export const getPaginated = async <E>(path: `/${string}`, params?: UrlParams): Promise<CacheApi.Paged<E>> => {
     const baseUrl = await getBaseUrl();
-
     const { data: { data = [], pagination } = {} } = await helperService.http.get<CacheApi.Paged<E>>(
         urlString(`${baseUrl}/api${path}`, params),
     );

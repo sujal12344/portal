@@ -1,9 +1,18 @@
 import { AnyObject } from 'mongoose';
 
-import { NftOwnershipModel, NftsModel, Perch, PerchesModel, VPerchesModel, VPerch } from '../../../cache-common/models';
+import {
+    LegacyPerch,
+    LegacyPerchesModel,
+    NftOwnershipModel,
+    NftsModel,
+    Perch,
+    PerchesModel,
+    VPerch,
+    VPerchesModel,
+} from '../../../cache-common/models';
 
 import type { Internal, Pagination, Sort } from '../types';
-import { join, joinSingle, rebase, order, paginate } from '../utils/aggregate-helpers';
+import { join, joinSingle, order, paginate, rebase } from '../utils/aggregate-helpers';
 import { totalSizeOf } from '../domain/api';
 
 const projectItem = () => ({
@@ -78,6 +87,9 @@ const itemsRepository = {
         return PerchesModel.find({ owner: userAddress }, { _id: false, __v: false });
     },
 
+    getUserLegacyPerches: async (userAddress: string): Promise<LegacyPerch[]> => {
+        return LegacyPerchesModel.find({ owner: userAddress }, { _id: false, __v: false });
+    },
     getUserVPerches: async (userAddress: string): Promise<VPerch[]> => {
         return VPerchesModel.find({ owner: userAddress }, { _id: false, __v: false });
     },

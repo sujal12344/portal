@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useCallback, useState } from 'react';
 
 import Layout from '$/components/duck-hunt/Layout';
 import TabsMenu from '$/components/TabsMenu';

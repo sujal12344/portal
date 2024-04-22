@@ -18,7 +18,7 @@ interface IProps extends ICommonPageProps {
     items: { [index: number]: any[] };
     disableBuyBtn: boolean;
     toggleBuyPerch: MouseEventHandler;
-    buyPerch: MouseEventHandler;
+    buyPerch?: MouseEventHandler;
     isFreePerch?: boolean;
 }
 

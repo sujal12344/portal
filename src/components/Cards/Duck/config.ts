@@ -9,18 +9,33 @@ import { checkTooLittleToClaim } from '$/utils/ducks';
 interface IGetButtonText {
     onSale?: boolean;
     onFarming?: boolean;
+    onLegacyFarming?: boolean;
     onFarmingVegg?: boolean;
     inWars?: boolean;
-    world?: Worlds;
     claim: number;
     buttonText?: ReactNode;
     t: TFunction;
     inRental?: boolean;
+    inHunt?: boolean;
+    inMetarace?: boolean;
     status?: RentalDuckStatus;
 }
 
 export const getButtonText = (data: IGetButtonText): ReactNode => {
-    const { onSale, onFarming, inWars, world, claim, buttonText = '', t, inRental, status = '', onFarmingVegg } = data;
+    const {
+        onSale,
+        onLegacyFarming,
+        inWars,
+        claim,
+        buttonText = '',
+        t,
+        inRental,
+        inHunt,
+        inMetarace,
+        status = '',
+        onFarmingVegg,
+        onFarming,
+    } = data;
 
     switch (true) {
         case Boolean(buttonText): {
@@ -43,14 +58,19 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
             return t('portfolio.cards.in_wars');
         }
 
-        case world === Worlds.Metarace: {
+        case inMetarace: {
             return t('portfolio.cards.in_metarace');
         }
 
-        case world === Worlds.Hunt: {
+        case inHunt: {
             return t('portfolio.cards.in_hunt');
         }
 
+        case onLegacyFarming: {
+            return t('portfolio.cards.on_farming');
+        }
+
+        //TODO; do some maths in the backend to fix this!
         case onFarming: {
             if (checkTooLittleToClaim(claim)) {
                 return t('portfolio.cards.on_farming');
@@ -76,6 +96,7 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
 interface IGetButtonDisabled {
     disabled?: boolean;
     onFarming?: boolean;
+    onLegacyFarming?: boolean;
     onFarmingVegg?: boolean;
     withoutLink?: boolean;
     toClaim?: number;
@@ -83,14 +104,16 @@ interface IGetButtonDisabled {
 }
 
 export const getButtonDisabled = (data: IGetButtonDisabled): boolean => {
-    const { disabled, withoutLink, toClaim, onFarming, onClick, onFarmingVegg } = data;
+    const { disabled, withoutLink, toClaim, onLegacyFarming, onClick, onFarmingVegg, onFarming } = data;
 
     if (disabled || (withoutLink && !onClick)) {
         return true;
     }
 
     if (toClaim) {
-        return Boolean((onFarming || onFarmingVegg) && parseFloat((Math.floor(toClaim) / 100).toFixed(4)) <= 0);
+        return Boolean(
+            (onLegacyFarming || onFarmingVegg || onFarming) && parseFloat((Math.floor(toClaim) / 100).toFixed(4)) <= 0,
+        );
     }
 
     return false;
@@ -98,15 +121,16 @@ export const getButtonDisabled = (data: IGetButtonDisabled): boolean => {
 
 interface IGetOnClick {
     onFarming?: boolean;
+    onLegacyFarming?: boolean;
     claim: number;
     onFarmingVegg?: boolean;
     onClick?: (event: SyntheticEvent) => void;
 }
 
 export const getOnClick = (data: IGetOnClick): ((event: SyntheticEvent) => void) | undefined => {
-    const { onFarming, claim, onClick, onFarmingVegg } = data;
+    const { onLegacyFarming, claim, onClick, onFarmingVegg, onFarming } = data;
 
-    if (onFarming || onFarmingVegg) {
+    if (onLegacyFarming || onFarmingVegg || onFarming) {
         return checkTooLittleToClaim(claim) ? undefined : onClick;
     }
 

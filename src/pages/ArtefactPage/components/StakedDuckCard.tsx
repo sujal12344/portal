@@ -35,7 +35,7 @@ const StakedDuckCard = ({ duckHouse, duck }: Props): JSX.Element => {
 
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.unstakeDuckFromHouse,
+                duckHouse.isLegacyStaked ? authService.unstakeLegacyDuckFromHouse : authService.unstakeDuckFromHouse,
                 authType,
                 duckHouse.type,
                 duck.assetId,
@@ -58,6 +58,7 @@ const StakedDuckCard = ({ duckHouse, duck }: Props): JSX.Element => {
             isAuth={isCurrentUsersItem}
             disabled={isDisabled}
             withoutAuth
+            withoutExtra
         />
     );
 };

@@ -1,4 +1,4 @@
-import type { Internal, NftsAuctionsFilters, AuctionsFilters, Paged, Pagination, Sort } from '../types';
+import type { AuctionsFilters, Internal, NftsAuctionsFilters, Paged, Pagination, Sort } from '../types';
 import auctionsRepository from '../repository/auctions-repository';
 import { withFallbackPaging } from '../domain/api';
 import NotFoundException from '../exceptions/NotFoundException';

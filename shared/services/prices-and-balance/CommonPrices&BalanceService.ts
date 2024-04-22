@@ -172,25 +172,6 @@ const TOKEN_BALANCE: Record<keyof Assets, (balance: integer, price?: number) => 
     DUXPLORER: createTokenBalance('DUXPLORER'),
 };
 
-const SWAP_FI_EXCHANGERS: Record<keyof Assets, string> = {
-    WAVES: '3PHaNgomBkrvEL2QnuJarQVJa71wjw9qiqG',
-    EGG: '3PEeJQRJT4v4XvSUBPmxhdWKz439nae7KtQ',
-    SPICE: '',
-    OLD_EGG: '',
-    ETH: '',
-    BTC: '',
-    XTN: '',
-    USDT: '',
-    PETE: '',
-    STREET: '',
-    FOMO: '',
-    KHOLKHOZ: '',
-    TURTLE: '',
-    LATAM: '',
-    EGGPOINT: '',
-    DUXPLORER: '',
-};
-
 abstract class CommonPricesBalanceService {
     protected abstract helperService: CommonHelperService;
     protected abstract collectiveFarmService: CommonCollectiveFarmService;
@@ -578,14 +559,14 @@ abstract class CommonPricesBalanceService {
         return isMistletoeStaked ? 10 : 0;
     };
 
-    getPerchPriceForUser = async (userAddress: addressId): Promise<eggint> => {
+    getPerchPriceForUser = async (userAddress: addressId, pricePerch): Promise<eggint> => {
         const [discount, coupons] = await Promise.all([
             this.getPerchDiscount(userAddress),
             this.couponsService.fetchAvailableCoupons(userAddress),
         ]);
-        const discountedPrice = roundUp(subtractPercent(this.PERCH_PRICE, discount));
-
-        return this.couponsService.calculateDiscountedPrice(discountedPrice, coupons);
+        const discountedPrice = roundUp(subtractPercent(pricePerch, discount));
+        const result = this.couponsService.calculateDiscountedPrice(discountedPrice, coupons);
+        return result;
     };
 
     getBeachPriceForUser = async (userAddress: addressId): Promise<eggint> => {

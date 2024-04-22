@@ -10,7 +10,7 @@ import { currentUserHuntStats } from '$/hooks/hunt/useCurrentUserHuntStats';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 
-import { arSceneOpenedAtom, nearestEggAtom, rewardErrorAtom, rewardAtom } from '../../state';
+import { arSceneOpenedAtom, nearestEggAtom, rewardAtom, rewardErrorAtom } from '../../state';
 import classes from './Reward.module.css';
 import RewardShare from './RewardShare';
 

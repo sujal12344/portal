@@ -63,6 +63,8 @@ export interface IAsset {
     toClaim?: number;
     rarity?: any;
     huntPower?: any;
+    inMetarace?: any;
+    inHunt?: any;
 }
 
 export interface INft {

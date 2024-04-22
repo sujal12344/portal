@@ -1,6 +1,6 @@
 import { v4 as uuid } from 'uuid';
 
-import type { IMapController, ICircleController, IBoundCircleController } from './types';
+import type { IBoundCircleController, ICircleController, IMapController } from './types';
 
 class CircleController implements ICircleController {
     id: string;

@@ -1,6 +1,6 @@
 import type { AccumulatorOperator, AnyObject, PipelineStage } from 'mongoose';
 
-import type { Sort, Pagination } from '../types';
+import type { Pagination, Sort } from '../types';
 import { convertPagination, convertSort } from './mongoose-helpers';
 
 interface JoinParams<T extends string> {

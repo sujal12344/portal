@@ -1,5 +1,5 @@
 import { useMemo, useRef } from 'react';
-import { generatePath, type ExtractRouteParams } from 'react-router';
+import { type ExtractRouteParams, generatePath } from 'react-router';
 import { useHistory, useLocation, useParams } from 'react-router-dom';
 
 import type { ROUTES } from '$/constants';

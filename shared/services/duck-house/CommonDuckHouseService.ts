@@ -4,11 +4,15 @@ import type CommonProductionService from '../../services/production';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import type { ArtefactType, AssetDetails } from '../../types';
 import type { ArtefactOwner, StakedDuck } from './data-types';
+import { getAddress } from '$shared/domain/constants';
 
 const MAX_DUCKS = {
     'ART-HOUSE': 4,
     'ART-BIGHOUSE': 10,
+    'ART-XMAS_STBLE': 6,
 };
+const LEGACY_DUCK_HOUSE_DAPP = getAddress('LEGACY_DUCK_HOUSE_DAPP');
+const LEGACY_MEGA_DUCK_HOUSE_DAPP = getAddress('LEGACY_MEGA_DUCK_HOUSE_DAPP');
 
 abstract class CommonDuckHouseService extends AbstractDataFetcher {
     protected DAPP_ADDRESS;
@@ -49,6 +53,16 @@ abstract class CommonDuckHouseService extends AbstractDataFetcher {
         );
 
         return this.productionService.addRarity(ducks);
+    };
+
+    getUserDuckOwner = async (assetId: string) => {
+        const itemHouseStaked = await this.fetchDucksHouse(assetId);
+        const itemOwner = await this.stakedItemOwner(itemHouseStaked || '');
+        return itemOwner;
+    };
+    isStakedLegacyDapp = async (artefactId: assetId) => {
+        const owner = await this.helperService.getNftOwner(artefactId);
+        return owner === LEGACY_MEGA_DUCK_HOUSE_DAPP || owner === LEGACY_DUCK_HOUSE_DAPP;
     };
 }
 

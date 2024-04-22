@@ -1,4 +1,4 @@
-import { Switch, Route, Redirect } from 'react-router-dom';
+import { Redirect, Route, Switch } from 'react-router-dom';
 
 import ROUTES from '$/constants/routes';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';

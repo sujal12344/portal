@@ -17,13 +17,14 @@ import Achievements from '$/components/duck/Achievements';
 import BackLink from '$/components/common/BackLink';
 import { isAssetId } from '$/utils/assets';
 import { VPerchProvider } from '$/hooks/items/useVPerches';
+import { LegacyPerchProvider } from '$/hooks/items/useLegacyPerches';
 
 import ImageCacheContext from './contexts/ImageCacheContext';
 import CosmeticItems from './smarties/CosmeticItems/CosmeticItems';
 import TabMain from './smarties/TabMain';
 import TabWars from './smarties/TabWars';
 import TabSend from './smarties/TabSend';
-import TabFarming from './smarties/TabFarming';
+import TabLegacyFarming from './smarties/TabLegacyFarming';
 import TabMetarace from './smarties/TabMetarace';
 import TabTrade from './smarties/TabTrade';
 import TabRebirth from './smarties/TabRebirth';
@@ -33,6 +34,7 @@ import { getTagsParams } from './config';
 import st from './DuckPage.module.scss';
 import TabDuckRent from './smarties/TabDuckRent';
 import TabVeggFarming from './smarties/TabVeggFarming';
+import TabFarming from './smarties/TabFarming';
 
 interface Props {
     withoutHeader: boolean;
@@ -73,70 +75,82 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
     const availableVeggFarming = data?.rarity ?? 0 > 69;
     return (
         <ImageCacheContext.Provider value={contextValue}>
-            <PerchProvider>
-                <VPerchProvider>
-                    <div
-                        className={cn(st.duckPage, { [st.loading]: isLoading, [st.withoutHeader]: withoutHeader })}
-                        style={{ backgroundColor: `#${DUCK_COLORS[color]}` }}
-                    >
-                        <div className={st.imageContainer}>
-                            <BackLink className={st.backLink} />
-                            {genoType === 'WWWWWZOE' ? (
-                                <video className={st.duckVideo} src="/static/duck/zoe.mp4" muted autoPlay loop />
-                            ) : (
-                                <img
-                                    className={st.duckImage}
-                                    src={duckDetails?.image}
-                                    alt={`Duck with genotype ${genoType}`}
-                                    {...(genoType === 'WWWWLUCK' && {
-                                        style: { backgroundImage: 'url("/ducks/pokras-background.svg")' },
-                                    })}
-                                />
-                            )}
-                            {genoType === 'WWWWSXSR' && (
-                                <DuckSoundPlayer large className={st.soundPlayer} audioSrc="/audio/duck_WWWWSXSR.mp3" />
-                            )}
-                            <Title size="h2" className={st.title}>
-                                {title}
-                            </Title>
-                            <div className={st.tagsContainer}>
-                                <DuckTags
-                                    className={st.tags}
-                                    tagClassName={st.tag}
-                                    data={getTagsParams({ data, parameters })}
-                                    size="medium"
-                                />
+            <LegacyPerchProvider>
+                <PerchProvider>
+                    <VPerchProvider>
+                        <div
+                            className={cn(st.duckPage, { [st.loading]: isLoading, [st.withoutHeader]: withoutHeader })}
+                            style={{ backgroundColor: `#${DUCK_COLORS[color]}` }}
+                        >
+                            <div className={st.imageContainer}>
+                                <BackLink className={st.backLink} />
 
-                                <Achievements
-                                    className={st.achievements}
-                                    items={achievements?.a}
-                                    itemClassName={st.achievement}
-                                />
-                            </div>
-                            {!isJackpot(data) && <CosmeticItems />}
-                        </div>
-
-                        <div className={st.content}>
-                            <Switch>
-                                <Route path={ROUTES.DUCK_MAIN_TAB} component={TabMain} />
-                                <Route path={ROUTES.DUCK_HUNT_TAB} component={TabHunt} />
-                                <Route path={ROUTES.DUCK_WARS_TAB} component={TabWars} />
-                                <Route path={ROUTES.DUCK_SEND_TAB} component={TabSend} />
-                                <Route path={ROUTES.DUCK_FARMING_TAB} component={TabFarming} />
-                                {availableVeggFarming && (
-                                    <Route path={ROUTES.DUCK_VEGG_FARMING_TAB} component={TabVeggFarming} />
+                                {genoType === 'WWWWWZOE' ? (
+                                    <video className={st.duckVideo} src="/static/duck/zoe.mp4" muted autoPlay loop />
+                                ) : (
+                                    <img
+                                        className={st.duckImage}
+                                        src={duckDetails?.image}
+                                        alt={`Duck with genotype ${genoType}`}
+                                        {...(genoType === 'WWWWLUCK' && {
+                                            style: { backgroundImage: 'url("/ducks/pokras-background.svg")' },
+                                        })}
+                                    />
                                 )}
-                                <Route path={ROUTES.DUCK_TRADE_TAB} component={TabTrade} />
-                                <Route path={ROUTES.DUCK_REBIRTH_TAB} component={TabRebirth} />
-                                <Route path={ROUTES.DUCK_METARACE_TAB} component={TabMetarace} />
-                                <Route path={ROUTES.DUCK_MAKE_A_BID_TAB} component={TabMakeABid} />
-                                <Route path={ROUTES.DUCK_RENT_TAB} component={TabDuckRent} />
-                                <Redirect from={ROUTES.DUCK_NO_TAB} to={ROUTES.DUCK_MAIN_TAB} />
-                            </Switch>
+
+                                {genoType === 'WWWWSXSR' && (
+                                    <DuckSoundPlayer
+                                        large
+                                        className={st.soundPlayer}
+                                        audioSrc="/audio/duck_WWWWSXSR.mp3"
+                                    />
+                                )}
+
+                                <Title size="h2" className={st.title}>
+                                    {title}
+                                </Title>
+
+                                <div className={st.tagsContainer}>
+                                    <DuckTags
+                                        className={st.tags}
+                                        tagClassName={st.tag}
+                                        data={getTagsParams({ data, parameters })}
+                                        size="medium"
+                                    />
+
+                                    <Achievements
+                                        className={st.achievements}
+                                        items={achievements?.a}
+                                        itemClassName={st.achievement}
+                                    />
+                                </div>
+
+                                {!isJackpot(data) && <CosmeticItems />}
+                            </div>
+
+                            <div className={st.content}>
+                                <Switch>
+                                    <Route path={ROUTES.DUCK_MAIN_TAB} component={TabMain} />
+                                    <Route path={ROUTES.DUCK_HUNT_TAB} component={TabHunt} />
+                                    <Route path={ROUTES.DUCK_WARS_TAB} component={TabWars} />
+                                    <Route path={ROUTES.DUCK_SEND_TAB} component={TabSend} />
+                                    <Route path={ROUTES.DUCK_FARMING_TAB} component={TabFarming} />
+                                    <Route path={ROUTES.DUCK_LEGACY_FARMING_TAB} component={TabLegacyFarming} />
+                                    {availableVeggFarming && (
+                                        <Route path={ROUTES.DUCK_VEGG_FARMING_TAB} component={TabVeggFarming} />
+                                    )}
+                                    <Route path={ROUTES.DUCK_TRADE_TAB} component={TabTrade} />
+                                    <Route path={ROUTES.DUCK_REBIRTH_TAB} component={TabRebirth} />
+                                    <Route path={ROUTES.DUCK_METARACE_TAB} component={TabMetarace} />
+                                    <Route path={ROUTES.DUCK_MAKE_A_BID_TAB} component={TabMakeABid} />
+                                    <Route path={ROUTES.DUCK_RENT_TAB} component={TabDuckRent} />
+                                    <Redirect from={ROUTES.DUCK_NO_TAB} to={ROUTES.DUCK_MAIN_TAB} />
+                                </Switch>
+                            </div>
                         </div>
-                    </div>
-                </VPerchProvider>
-            </PerchProvider>
+                    </VPerchProvider>
+                </PerchProvider>
+            </LegacyPerchProvider>
         </ImageCacheContext.Provider>
     );
 };

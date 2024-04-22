@@ -30,5 +30,7 @@ export const getTagsParams = ({ data, parameters }: { data: IDuckDetails; parame
         huntCapacityTotal: hunt ? hunt.totalCapacity : 0,
         huntCapacityLeft: hunt ? Math.max(hunt.totalCapacity - hunt.laidEggs, 0) : 0,
         huntPower,
+        farmingPower: data.farmingParams?.farmingPower || 0,
+        stakedBefore: data.farmingParams?.stakedBefore !== false,
     };
 };

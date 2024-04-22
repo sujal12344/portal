@@ -1,7 +1,7 @@
 import React from 'react';
 import { useRecoilState } from 'recoil';
 import { Trans } from 'react-i18next';
-import { ModalBody, ModalHeader, Modal } from 'reactstrap';
+import { Modal, ModalBody, ModalHeader } from 'reactstrap';
 
 import { IDuckDetails } from '$shared/types';
 
@@ -36,7 +36,7 @@ const DuckSelectionModal = ({ type }: Props): JSX.Element => {
             <ModalBody>
                 <CardsContainer>
                     {selectableDucks.map((duck) => (
-                        <Duck key={duck.assetId} params={duck} isAuth withoutLink onClick={select} />
+                        <Duck withoutExtra key={duck.assetId} params={duck} isAuth withoutLink onClick={select} />
                     ))}
                 </CardsContainer>
             </ModalBody>

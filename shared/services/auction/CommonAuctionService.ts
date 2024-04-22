@@ -1,18 +1,18 @@
 import type {
     AuctionDetails,
-    IAssetAuctionBidDataValue,
-    IAuctionBidWithAssetId,
-    IAuctionBidForAsset,
     BidStatusType,
-    WithBids,
+    IAssetAuctionBidDataValue,
+    IAuctionBidForAsset,
+    IAuctionBidWithAssetId,
     WithAuctionDetails,
+    WithBids,
 } from '../../types';
 import { dedupe, parseJSON, split, toInt, toRecord } from '../../utils';
 import { getAddress } from '../../domain/constants';
 import { collectContractDataToObject, getDataKeyPart, getKeyPart } from '../../domain/contract-data';
 import CacheMap from '../../structures/CacheMap';
 import AbstractDataFetcher from '../AbstractDataFetcher';
-import type { Details, NftLastAuction, AssetBidData, BidStatus, EggSell, LockedNft, AssetIdByBid } from './data-types';
+import type { AssetBidData, AssetIdByBid, BidStatus, Details, EggSell, LockedNft, NftLastAuction } from './data-types';
 
 const AUCTION_DAPP_ADDRESS = getAddress('AUCTION_DAPP');
 

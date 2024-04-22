@@ -96,7 +96,6 @@ export class ApiService {
         return this.ducksCache.getOr(duckId, async () => {
             try {
                 const { data } = await axios.get<ApiDuck>(`${BACKEND_URL}/api/v1/ducks/nft/${duckId}`);
-
                 return data;
             } catch (e) {
                 if (axios.isAxiosError(e)) {

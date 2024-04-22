@@ -1,41 +1,42 @@
-import React, { FC, useContext, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { FC, useContext, useEffect } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { useParams } from 'react-router';
 
 import { toEggs } from '$shared/domain/amounts';
 
-import { useDuckDetails } from '$/hooks/duck';
-import { usePerchPrice } from '$/hooks/items';
-import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
-import { PerchContext, usePerches } from '$/hooks/items/UsePerches';
+import Text from '$/components/common/Text';
+import Button from '$/components/common/Button';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { PerchContext, usePerches, usePerchPrice } from '$/hooks/items/UsePerches';
 
-import Header from '../../components/Header';
-import BulletList from '../../components/BulletList';
 import ContentBlock from '../../components/ContentBlock';
-import LockedIfBusy from '../../components/LockedIfBusy';
-import { useOwnedByCurrentAddress } from '../../hooks';
-import { TRANSACTION_FEE } from '../../config';
-import useFarmingHandlers from './hooks';
-import GUIDE_TEXT from './config';
+import BulletList from '../../components/BulletList';
 import st from './TabFarming.module.scss';
+import GUIDE_TEXT from './config';
+import Header from '../../components/Header';
+import { useOwnedByCurrentAddress } from '../../hooks';
+import useFarmingHandlers from './hooks';
+import LockedIfBusy from '../../components/LockedIfBusy';
 import ListPerches from '../PerchBlock/ListPerches/listPerches';
+import { TRANSACTION_FEE } from '../../config';
 
 const TabFarming: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
-
-    const { data: { eggProduction } = {} } = useDuckDetails(nftId);
-    const { data: perchPrice } = usePerchPrice();
     const { userHasPerches, changeNftId, perchColorLetter } = useContext(PerchContext);
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const { data: perchPriceInfo } = usePerchPrice();
+    const { data: perchPrice } = useOracleStaticValue('perchFee');
+
+    const { handleSend, handleBuyAndSend } = useFarmingHandlers();
     useEffect(() => {
         changeNftId(nftId);
     }, [changeNftId, nftId]);
-
-    const { handleSend, handleBuyAndSend } = useFarmingHandlers();
+    if (!perchPriceInfo || perchPriceInfo['price'] === undefined) {
+        return null;
+    }
     return (
         <>
             <Header
@@ -43,24 +44,20 @@ const TabFarming: FC = () => {
                     <Trans
                         i18nKey="duckpage.farming_tab.title"
                         components={{ span: <Text className={st.transparentBlack} /> }}
-                        values={{ value: eggProduction }}
                     />
                 }
                 titleClassName={st.title}
             />
-
             <ContentBlock>
                 <Title as="h3" size="h3" className={st.title}>
                     {t('duckpage.farming_tab.rules.title')}
                 </Title>
 
                 <BulletList items={GUIDE_TEXT} className={st.list} />
-
                 <ExternalLink href={t('duckpage.farming_tab.rules.guide_link')}>
                     {t('duckpage.full_guide_link')}
                 </ExternalLink>
             </ContentBlock>
-
             {isOwnedByCurrentAddress && (
                 <LockedIfBusy>
                     <ListPerches perchesList={usePerches} perchContext={PerchContext} isVeggFarming={false} />
@@ -71,10 +68,11 @@ const TabFarming: FC = () => {
                             className={st.btn}
                             onClick={userHasPerches ? handleSend : handleBuyAndSend}
                         >
-                            {userHasPerches || perchPrice === 0
+                            {userHasPerches || perchPriceInfo['price'] === 0
                                 ? t('duckpage.farming_tab.button_free_text')
                                 : t('duckpage.farming_tab.button_text', {
-                                      value: toEggs(perchPrice).toFixed(1),
+                                      value: toEggs(perchPriceInfo['perchPriceForUser'] as integer).toFixed(2),
+                                      spentValue: toEggs(perchPriceInfo['saved'] as integer).toFixed(2),
                                   })}
                         </Button>
                     ) : null}
@@ -88,5 +86,4 @@ const TabFarming: FC = () => {
         </>
     );
 };
-
 export default TabFarming;

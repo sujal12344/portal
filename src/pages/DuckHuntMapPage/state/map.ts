@@ -1,6 +1,6 @@
 import { atom } from 'recoil';
 
-import type { HuntEgg, HuntDuck } from '$shared/types';
+import type { HuntDuck, HuntEgg } from '$shared/types';
 
 export const eggIsNearAtom = atom<boolean>({
     key: 'duck-hunt.egg.is-near',

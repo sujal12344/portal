@@ -1,15 +1,15 @@
 import type { Long } from '@grpc/proto-loader';
 import { address, base58Encode } from '@waves/ts-lib-crypto';
 import type {
-    StateUpdate,
-    BlockchainUpdated,
-    InvokeScriptResult,
-    TransactionMetadata,
     _waves_DataTransactionData_DataEntry,
     _waves_events_StateUpdate_AssetDetails,
     _waves_events_StateUpdate_BalanceUpdate,
     _waves_events_StateUpdate_DataEntryUpdate,
     _waves_InvokeScriptResult_Call_Argument,
+    BlockchainUpdated,
+    InvokeScriptResult,
+    StateUpdate,
+    TransactionMetadata,
 } from 'waves-grpc-services-client';
 
 import type { NftName } from '../../../cache-common/types';

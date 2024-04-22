@@ -2,11 +2,11 @@ import express from 'express';
 
 import { apiEntityResolver, apiListResolver, isSort } from '../domain/api';
 import {
+    getOneTurtle,
     getTurtles,
     getTurtlesConnections,
     getTurtlesOnSale,
     getTurtlesProps,
-    getOneTurtle,
 } from '../services/turtles-services';
 import getQueryParams from '../utils/getQueryParams';
 

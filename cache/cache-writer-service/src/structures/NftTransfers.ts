@@ -1,6 +1,6 @@
 import type { NftName } from '../../../cache-common/types';
 
-import type { BalanceUpdate, Transfer, INftTransfers } from '../types';
+import type { BalanceUpdate, INftTransfers, Transfer } from '../types';
 import localCache from '../services/local-cache';
 
 const emptyTransfer: Transfer = { from: '', to: '' };

@@ -1,4 +1,4 @@
-import { model, Schema, Document, Model } from 'mongoose';
+import { Document, model, Model, Schema } from 'mongoose';
 
 export interface Perch {
     color: string;
@@ -20,7 +20,8 @@ const createPerchModel = (modelName: string, collectionName: string): Model<Docu
     return model<Document & Perch>(modelName, perchSchema, collectionName);
 };
 
-const PerchesModel = createPerchModel('Perch', 'perches');
+const LegacyPerchesModel = createPerchModel('LegacyPerch', 'legacy_perches');
 const VPerchesModel = createPerchModel('VPerch', 'vperches');
+const PerchesModel = createPerchModel('Perch', 'perches');
 
-export { PerchesModel, VPerchesModel };
+export { LegacyPerchesModel, VPerchesModel, PerchesModel };

@@ -1,6 +1,6 @@
 import { createContext, Dispatch, SetStateAction } from 'react';
 
-import { ExchangeData, BuyCryptoStepsEnum } from '../types';
+import { BuyCryptoStepsEnum, ExchangeData } from '../types';
 
 export interface Context {
     exchangeData: ExchangeData;

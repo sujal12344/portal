@@ -1,7 +1,7 @@
 import {
-    type DuckProps,
     type DuckConnection,
     DuckConnectionModel,
+    type DuckProps,
     DuckPropsModel,
     NftsModel,
 } from '../../../cache-common/models';

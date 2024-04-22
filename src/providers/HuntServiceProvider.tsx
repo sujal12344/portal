@@ -10,7 +10,7 @@ import { HuntServiceContextProvider } from '$/hooks/useWebSocketHuntService';
 import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { ROPED_EGG_DISTANCE } from '$/constants';
-import { ropedEggAtom, isAccountBlockedAtom } from '$/pages/DuckHuntMapPage/state';
+import { isAccountBlockedAtom, ropedEggAtom } from '$/pages/DuckHuntMapPage/state';
 
 interface Props {
     children: ReactNode | ReactNode[];

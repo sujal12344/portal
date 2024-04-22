@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
 import { useQuery, UseQueryResult } from 'react-query';
-import React, { FC, useEffect, useState, useMemo, useCallback } from 'react';
+import React, { FC, useCallback, useEffect, useMemo, useState } from 'react';
 
 import { DUCK_COLORS } from '$shared/constants';
 

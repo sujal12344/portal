@@ -1,11 +1,10 @@
-import { BlockchainUpdates, type BlockchainUpdated } from 'waves-grpc-services-client';
+import { type BlockchainUpdated, BlockchainUpdates } from 'waves-grpc-services-client';
 
-import { withDate } from '../services/logger';
+import sentryLoggerService, { withDate } from '../services/logger';
 import { txsBlockchainCursor } from '../services/locator';
 import { convertTransactions } from '../domain/converters';
 import processTransactionsDetails from './processors/transactions-details-processor';
 import { configService } from '../../../cache-common/ConfigService';
-import sentryLoggerService from '../services/logger';
 
 const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
     try {

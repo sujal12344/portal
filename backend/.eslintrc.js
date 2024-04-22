@@ -67,5 +67,8 @@ module.exports = {
 
         /** Disallow unsupported Node.js built-in APIs on the specified version {@link https://github.com/mysticatea/eslint-plugin-node/blob/master/docs/rules/no-unsupported-features/node-builtins.md} */
         'node/no-unsupported-features/node-builtins': OFF, // TODO: Can be customized
+
+        /** New rules **/
+        '@typescript-eslint/no-explicit-any': WARN,
     },
 };

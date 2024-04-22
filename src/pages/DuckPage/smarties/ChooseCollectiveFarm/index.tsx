@@ -5,8 +5,8 @@ import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
 import icoArrow from '$/assets/svg/arrow.svg';
-import { useCollectiveFarmsWithStats, TFarmsWithStats } from '$/hooks/farms';
-import { useDuckDetails, useDuckAtWarsDetails } from '$/hooks/duck';
+import { TFarmsWithStats, useCollectiveFarmsWithStats } from '$/hooks/farms';
+import { useDuckAtWarsDetails, useDuckDetails } from '$/hooks/duck';
 import { useToggleOpen } from '$/hooks/useToggleOpen';
 import { separateThousands } from '$/utils/formatNumber';
 import Text from '$/components/common/Text';

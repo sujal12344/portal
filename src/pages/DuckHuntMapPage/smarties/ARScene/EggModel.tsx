@@ -1,5 +1,5 @@
 import React, { MutableRefObject, useEffect, useRef, useState } from 'react';
-import { AnimationMixer, LoopOnce, Vector3, type Group } from 'three';
+import { AnimationMixer, type Group, LoopOnce, Vector3 } from 'three';
 
 import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';

@@ -1,6 +1,6 @@
 import { generatePath } from 'react-router-dom';
 
-import { TWITTER_LINK, COMMUNITY_LINK, TELEGRAM_LINK } from '$shared/constants';
+import { COMMUNITY_LINK, TELEGRAM_LINK, TWITTER_LINK } from '$shared/constants';
 
 import ROUTES from '$/constants/routes';
 

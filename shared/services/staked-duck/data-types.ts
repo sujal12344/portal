@@ -1,4 +1,4 @@
-import type { ContractStringData, ContractIntegerData, ContractBooleanData } from '../../types';
+import type { ContractIntegerData, ContractStringData } from '../../types';
 
 export type StakedDuck = ContractStringData<`duck_${duckId}_sduckId`, sduckId>;
 

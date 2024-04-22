@@ -5,6 +5,7 @@ import { Tabs, getOrderByTypes } from '$/components/old-pages/Portfolio/misc';
 export const DUCK_TABS = [
     Tabs.AllDucks,
     Tabs.OnFarming,
+    Tabs.OnLegacyFarming,
     Tabs.InWars,
     Tabs.OnSale,
     Tabs.InGames,
@@ -101,6 +102,10 @@ export const DUCK_STATUS_ITEMS = [
     {
         name: String(Tabs.OnFarming),
         title: 'portfolio.tabs.on_farming',
+    },
+    {
+        name: String(Tabs.OnLegacyFarming),
+        title: 'portfolio.tabs.on_legacy_farming',
     },
     {
         name: String(Tabs.OnVeggFarming),

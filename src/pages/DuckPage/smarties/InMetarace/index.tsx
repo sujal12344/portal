@@ -7,7 +7,7 @@ import Button from '$/components/common/Button';
 
 import Statistics from '../../components/Statistics';
 import ContentBlock from '../../components/ContentBlock';
-import { useUnlockData, useMetaraceHandlers } from './hooks';
+import { useMetaraceHandlers, useUnlockData } from './hooks';
 import getStatisticsItems from './config';
 import st from './InMetarace.module.scss';
 

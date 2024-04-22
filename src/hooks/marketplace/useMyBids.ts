@@ -3,10 +3,10 @@ import { useSelector } from 'react-redux';
 
 import type {
     AssetDetails,
-    WithFertility,
-    WithRarityParams,
     WithAchievements,
     WithAuctionDetails,
+    WithFertility,
+    WithRarityParams,
 } from '$shared/types';
 import { ONE_MINUTE } from '$shared/constants';
 import { chunkUpBy } from '$shared/utils';

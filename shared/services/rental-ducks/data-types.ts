@@ -1,3 +1,3 @@
-import type { ContractStringData, ContractIntegerData } from '../../types';
+import type { ContractStringData } from '../../types';
 
 export type AssetDebtId = ContractStringData<`access_funded${assetId}`>;

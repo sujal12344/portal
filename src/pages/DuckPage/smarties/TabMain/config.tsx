@@ -56,7 +56,15 @@ export const getActions = ({
     nftId,
     t,
 }: IGetActions): TGetActions => {
-    const { inWars = false, onFarming = false, onSale = false, eggProduction, world, onFarmingVegg = false } = data;
+    const {
+        inWars = false,
+        onFarming = false,
+        onSale = false,
+        farmingParams,
+        world,
+        onFarmingVegg = false,
+        eggProduction,
+    } = data;
     const notAvailableVeggFarming: boolean = (data?.rarity ?? 0) < 69;
 
     return [
@@ -75,15 +83,15 @@ export const getActions = ({
         },
         {
             id: 'farming',
-            color: 'yellow',
-            hidden: onFarming,
+            color: 'green',
+            hidden: onFarming || false,
             href: getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.FARMING }),
             icon: icoFarming,
             title: (
                 <Trans
                     i18nKey="duckpage.main_tab.actions.farming"
                     components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
-                    values={{ value: eggProduction }}
+                    values={{ value: farmingParams?.farmingPower?.toFixed(0), est: eggProduction }}
                 />
             ),
         },

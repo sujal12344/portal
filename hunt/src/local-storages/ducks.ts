@@ -38,7 +38,7 @@ class DucksStorage {
         const { start, logTime } = measureTimeSpent();
         start('[DUCKS STORAGE][SYNC] Getting ducks on hunt DApp...');
         const ducksOnContract = await apiService.getDucksOnAddress(HUNT_DAPP);
-
+        log('ducksOnContract', ducksOnContract, HUNT_DAPP);
         if (ducksOnContract.length === 0) {
             log('[DUCKS STORAGE][SYNC] FOUND NO DUCKS ON CONTRACT');
         } else {

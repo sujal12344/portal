@@ -5,12 +5,12 @@ import { useSetRecoilState } from 'recoil';
 import type { IArtefact } from '$shared/types';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { duckHouseService, megaDuckHouseService } from '$/services/api/duck-houses';
 import useDuckHouseDucks from '$/hooks/items/useDuckHouseDucks';
 
 import { duckListModalTypeAtom } from '../../state/modals';
 import { DUCK_LIST_MODAL_TYPE } from '../../constants';
 import ActionButton from './ActionButton';
+import maxAmountHouse from '../../utils/maxAmountHouse';
 
 interface Props {
     artefact: IArtefact;
@@ -18,10 +18,13 @@ interface Props {
 
 const AddDuckToHouseButton = ({ artefact }: Props): JSX.Element => {
     const setModalVisibility = useSetRecoilState(duckListModalTypeAtom);
-    const { data: stakedDucks = [] } = useDuckHouseDucks(artefact.assetId, artefact.type);
+    const { data: stakedDucks = [] } = useDuckHouseDucks(
+        artefact.assetId,
+        artefact.type,
+        artefact.isLegacyStaked || false,
+    );
     const handler = useEffectiveCallback(() => setModalVisibility(DUCK_LIST_MODAL_TYPE.SELECT_DUCK_FOR_DUCKHOUSE));
-    const maxAmount =
-        artefact.type === 'ART-HOUSE' ? duckHouseService.getMaxAmount() : megaDuckHouseService.getMaxAmount();
+    const maxAmount = maxAmountHouse(artefact);
 
     return (
         <ActionButton color="primary" onClick={handler} disabled={stakedDucks?.length >= maxAmount}>
