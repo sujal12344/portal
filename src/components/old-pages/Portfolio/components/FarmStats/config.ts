@@ -86,7 +86,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
 
     const toClaimVegg = (Number(toClaimVeggs) / 1e8).toFixed(2);
     const toClaimLegacy = Number(toClaimLegacys).toFixed(2);
-    const toClaims = (Number(toClaim) / 1e6).toFixed(2);
+    const toClaims = (Number(toClaim) / 1e8).toFixed(2);
     const shareVeggFarmingPower = (Number(userVeggFarmingPower) / Number(globalFarmingPowerVegg)) * 100;
     const shareLegacyFarmingPower = (Number(legacyFarmingPowers) / Number(globalLegacyFarmingPowers)) * 100;
     const duckVeggFarmingTab = [Tabs.OnVeggFarming];
@@ -186,7 +186,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
         {
             isVisible: duckLegacyFarming.includes(activeTab),
             icon: eggWithInfoIcon,
-            value: toClaimLegacys === '...' ? null : toClaimLegacy,
+            value: 'DISABLED',
             tooltipText: 'portfolio.tooltips.egg_to_claim',
             title: 'portfolio.egg_to_claim',
         },

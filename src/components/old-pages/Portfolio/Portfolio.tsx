@@ -661,9 +661,6 @@ class Portfolio extends React.Component<IProps, IState> {
         }
     };
 
-    filterDucks = (listDucks, dappContracts: string[]) =>
-        listDucks.filter((duck) => duck.locks.some((resul) => dappContracts.includes(resul.dApp)));
-
     async updateDucks(address) {
         const { stats } = this.state;
 
@@ -705,7 +702,6 @@ class Portfolio extends React.Component<IProps, IState> {
         let spiceProduction = 0;
         let eggProductionActive = 0;
         let toClaim = 0;
-        let toClaimLegacy = 0;
         let legacyFarmingPower = 0;
         let globalLegacyFarmingPower = 0;
         let toClaimVegg = 0;
@@ -713,7 +709,6 @@ class Portfolio extends React.Component<IProps, IState> {
         let globalVeggFarmingPower = 0;
         let globalFarmingPower = 0;
         let farmingPower = 0;
-        console.log(readyDucks);
         ducksOnVeggFarming.forEach((duck) => {
             if (duck.toClaim) {
                 toClaimVegg += duck.onFarmingVegg && duck.toClaim && duck.toClaim > 0 ? duck.toClaim : 0;
@@ -726,21 +721,12 @@ class Portfolio extends React.Component<IProps, IState> {
             }
         });
 
-        ducksOnLegacyFarming.forEach((duck) => {
-            if (duck.toClaim) {
-                toClaimLegacy += duck.onLegacyFarming && duck.toClaim && duck.toClaim > 0 ? duck.toClaim : 0;
-            }
-            if (duck.farmingParams?.farmingPower !== undefined) {
-                legacyFarmingPower += duck.farmingParams.farmingPower;
-            }
-            if (duck.farmingParams?.globalFarmingPower !== undefined) {
-                globalLegacyFarmingPower = duck.farmingParams.globalFarmingPower;
-            }
-        });
-
         ducksOnFarming.forEach((duck) => {
-            if (duck.toClaim) {
-                toClaimLegacy += duck.onFarming && duck.toClaim && duck.toClaim > 0 ? duck.toClaim : 0;
+            if (duck.farmingParams.toClaim) {
+                toClaim +=
+                    duck.onFarming && duck.farmingParams.toClaim && duck.farmingParams.toClaim
+                        ? duck.farmingParams.toClaim
+                        : 0;
             }
             if (duck.farmingParams?.farmingPower !== undefined) {
                 farmingPower += duck.farmingParams.farmingPower;
@@ -846,7 +832,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     toClaimVeggs: toClaimVegg,
                     userVeggFarmingPower: veggFarmingPower,
                     globalFarmingPowerVegg: globalVeggFarmingPower,
-                    toClaimLegacys: toClaimLegacy,
+                    toClaimLegacys: toClaim,
                     legacyFarmingPowers: legacyFarmingPower,
                     globalLegacyFarmingPowers: globalLegacyFarmingPower,
                     globalFarmingPower,

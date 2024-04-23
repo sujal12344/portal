@@ -45,7 +45,7 @@ class BackendTurtlesService extends CommonTurtlesService {
         return cacheService
             .fetchUsersTurtles(address, { on, unlocked, page, size }, sort)
             .then(({ data, pagination }) => ({
-                data: this.productionService.addEggProduction(data),
+                data,
                 pagination,
             }));
     };

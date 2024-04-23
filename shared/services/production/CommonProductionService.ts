@@ -95,6 +95,30 @@ abstract class CommonProductionService {
         return this.calcEggProduction(farmingPower, globalStaked);
     };
 
+    /*    addVEggProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
+        ducks: T[],
+    ): Promise<Array<T & { eggProduction: string }>> => {
+        const ducksWithEggProduction = ducks.map(async (duck) => {
+            //TODO CALC VEGG STATS ONLY IF ON VEGG
+            //const { fp, global, stakedBefore, toClaim, globalInterest, assetInterest } = TODO
+
+            //const eggProduction = this.calcEggProduction(fp, global);
+
+            return {
+                ...duck,
+                veggFarmingParams: {
+                    farmingPower: (fp / 100) * duck.oldRarity,
+                    globalFarmingPower: global,
+                    stakedBefore: stakedBefore,
+                    toClaim,
+                    globalInterest,
+                    assetInterest,
+                },
+            };
+        });
+        return Promise.all(ducksWithEggProduction);
+    }*/
+
     addEggProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
         ducks: T[],
     ): Promise<Array<T & { eggProduction: string }>> => {

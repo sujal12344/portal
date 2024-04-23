@@ -122,7 +122,8 @@ const Duck: FC<IProps> = (props) => {
         fp = duckDetailsData.data?.farmingParams?.farmingPower;
     } else if (!withoutExtra) {
         console.log('NEED EXTRA INFO', achievements, fp, assetId);
-        huntData = useDuckHuntDetails(assetId);
+        huntData = useDuckHuntDetails(assetId).data;
+        huntData = huntData?.hunt;
     } else {
         console.log('ALL INFO', achievements, fp, assetId);
     }
