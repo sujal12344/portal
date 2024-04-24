@@ -8,7 +8,7 @@ import './FarmPowerProbabilityDiagram.scss';
 
 variablePie(Highcharts);
 
-const FarmPowerProbabilityDiagram = ({ data }: any): JSX.Element => (
+const FarmPowerProbabilityDiagram = ({ data }: { data: unknown }): JSX.Element => (
     <div className="farm-power-probability-diagram ">
         <HighchartsReact highcharts={Highcharts} options={data} />
     </div>

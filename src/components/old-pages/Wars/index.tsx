@@ -19,11 +19,19 @@ import Error from './Error';
 import ChooseCollectiveFarm from '../Wars2/ChooseCollectiveFarm/ChooseCollectiveFarm';
 import ChooseDuck from '../Wars2/ChooseDuck/ChooseDuck';
 
+type AuthType = {
+    auth: {
+        type: string;
+        address: string;
+        publicKey: string;
+    };
+};
+
 type WarsProps = RouteComponentProps;
 const Wars: FC<WarsProps> = ({ match }) => {
     const [isAuthDataSigned, setIsAuthDataSigned] = useState(AuthDataSignService.isAuthDataSigned());
-    const auth = useSelector((state) => (state as any).auth, shallowEqual);
-    const wars = useSelector((state) => (state as any).wars, shallowEqual) as WarsState;
+    const auth = useSelector((state) => (state as AuthType).auth, shallowEqual);
+    const wars = useSelector((state) => (state as { wars: unknown }).wars, shallowEqual) as WarsState;
     const dispatch = useDispatch();
 
     useEffect(() => {

@@ -4,15 +4,15 @@ import { isDevEnv } from '$shared/utils';
 let sessionUnificationEnabled = false;
 declare global {
     interface Window {
-        ym: any;
-        gtag: any;
-        mainMetrikaId: any;
+        ym;
+        gtag;
+        mainMetrikaId: string;
     }
 }
 
 export default function reachGoal(
     goal: string,
-    params: Record<string, any> | null,
+    params: Record<string, unknown> | null,
     action?: string,
     label?: string,
 ): void {
@@ -32,8 +32,8 @@ export default function reachGoal(
 
 export function reachGoalOnce(goal: string, action?: string, label?: string): void {
     try {
-        const rawValue: any = localStorage.getItem(`${goal}_GOAL_SENT`);
-        const result: boolean = JSON.parse(rawValue);
+        const rawValue: string | null = localStorage.getItem(`${goal}_GOAL_SENT`);
+        const result: boolean = JSON.parse(rawValue as string);
         if (result) return;
         reachGoal(goal, null, action, label);
         localStorage.setItem(`${goal}_GOAL_SENT`, JSON.stringify(true));

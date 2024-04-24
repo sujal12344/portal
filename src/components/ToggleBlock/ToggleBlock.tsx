@@ -7,7 +7,7 @@ import './ToggleBlock.scss';
 interface IProps {
     size?: 'min' | 'mid' | 'max';
     title: string;
-    children: any;
+    children: React.ReactNode;
 }
 
 const ToggleBlock = (props: IProps): JSX.Element => {

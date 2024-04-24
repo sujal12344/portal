@@ -15,7 +15,7 @@ interface VictoryProps {
 const Victory: FC<VictoryProps> = (props) => {
     const { t } = useTranslation();
     const dispatch = useDispatch();
-    const wars = useSelector((state) => (state as any).wars, shallowEqual) as WarsState;
+    const wars = useSelector((state) => (state as { wars: unknown }).wars, shallowEqual) as WarsState;
     const interval = useTimer(wars.endDate);
     const estReward = Math.trunc((wars.playersStats.winsFactor / wars.poolWinsFactor) * (wars.budget * 12) * 1e8) / 1e8;
 

@@ -24,7 +24,7 @@ const REBIRTH_DAPP_ADDRESS = getAddress('REBIRTH_DAPP');
 const SWOP_DAPP_ADDRESS = getAddress('SWOP_DAPP');
 
 class UserPageService {
-    getMethodsForHistory = (): { [key: string]: { [key2: string]: any } } => ({
+    getMethodsForHistory = (): { [key: string]: { [key2: string]: string } } => ({
         [INCUBATOR_DAPP_ADDRESS]: {
             startDuckHatching: 'Duck hatching started',
         },
@@ -190,7 +190,7 @@ class UserPageService {
 
     getInvokesWithDucks = async (
         address: string,
-        collectiveFarmsByContract: { [key: string]: any },
+        collectiveFarmsByContract: { [key: string]: unknown },
     ): Promise<ITransactions[]> => {
         let after;
         let isLastPage = false;

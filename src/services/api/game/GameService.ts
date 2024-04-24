@@ -16,7 +16,7 @@ class FrontendGameService extends CommonGameApiService {
         publicKey: string;
         duckId: string;
         farmContract: string;
-    }): Promise<any> => {
+    }): Promise<null | void | undefined | unknown> => {
         const { authType, publicKey, duckId, farmContract } = params;
 
         if (!AuthDataSignService.isAuthDataSigned()) {

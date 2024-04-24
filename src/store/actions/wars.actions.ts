@@ -34,7 +34,7 @@ export const loadFarmsSuccess = (payload: IFarmType[]): AnyAction => ({ type: LO
 export const loadFarmsError = (): AnyAction => ({ type: LOAD_FARMS_ERROR });
 export const changeFarm = (farm: IFarmType): AnyAction => ({ type: CHANGE_FARM, payload: farm });
 export const initGameplay = (): AnyAction => ({ type: INIT_GAMEPLAY });
-export const endGame = (isWin: boolean, winner: string, winnerEarned: number): AnyAction => ({
+export const endGame = (isWin: boolean, winner: string | null, winnerEarned?: number | null): AnyAction => ({
     type: GAME_OVER,
     payload: { isWin, winner, winnerEarned },
 });

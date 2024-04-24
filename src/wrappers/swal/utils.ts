@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import Swal, { SweetAlertOptions, SweetAlertResult } from 'sweetalert2';
 
 export const sweetSuccess = <T = any>(

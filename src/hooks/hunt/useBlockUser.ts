@@ -20,7 +20,7 @@ const useBlockUser = (): UseMutationResult<ICheat, unknown, { cheat: ICheat; dat
             });
         },
         {
-            onError: (e: any) => {
+            onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);
             },
         },

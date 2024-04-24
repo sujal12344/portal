@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const DeviceOrientation: any = window.DeviceOrientationEvent;
 
 // eslint-disable-next-line import/prefer-default-export

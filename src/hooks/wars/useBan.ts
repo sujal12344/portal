@@ -15,7 +15,7 @@ const useUnban = (): UseMutationResult<void, unknown, { userAddress: string; gam
             return adminService.ban(userAddress, gameId, { authSignature: auth });
         },
         {
-            onError: (e: any) => {
+            onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);
             },
         },

@@ -8,7 +8,11 @@ import showError from '$/utils/showError';
 
 import Tasks from '../Tasks';
 
-const useTasksHandler = (): any => {
+type useTaskHandlerType = {
+    infoTasks: (userAddress: string) => void;
+};
+
+const useTasksHandler = (): useTaskHandlerType => {
     const { t } = useTranslation();
     const infoTasks = useEffectiveCallback(async (userAddress: string) => {
         try {

@@ -40,7 +40,7 @@ const useCaughtEggs = ({
             });
         },
         {
-            onError: (e: any) => {
+            onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);
             },
             refetchOnMount: false,

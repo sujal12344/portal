@@ -19,6 +19,11 @@ import useGameplayState from './useGameplayState';
 import classes from './Gameplay.module.sass';
 import { MOVE_DUMMY } from './RoundFeedback';
 
+type GameData = {
+    winner: string | null;
+    winnerEarned?: number | null;
+};
+
 const Gameplay: FC = () => {
     const dispatch = useDispatch();
     const [currentRound, setCurrentRound] = useState(0);
@@ -169,7 +174,7 @@ const Gameplay: FC = () => {
             setTurnState(GameplayService.getInitialTurnState());
         });
 
-        const unsubscribeGameOver = GameplayService.subscribeForMessage(GameplayEvents.GAME_OVER, (data: any) => {
+        const unsubscribeGameOver = GameplayService.subscribeForMessage(GameplayEvents.GAME_OVER, (data: GameData) => {
             dispatch(endGame(data.winner === wars.playerId, data.winner, data.winnerEarned));
         });
 

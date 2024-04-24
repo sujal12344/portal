@@ -23,7 +23,7 @@ const useCaughtEggsByMonth = (): UseMutationResult<
             });
         },
         {
-            onError: (e: any) => {
+            onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);
             },
         },

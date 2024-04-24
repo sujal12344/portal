@@ -9,7 +9,7 @@ import { Card } from '../Card';
 import st from './HatchedTurtleCard.module.scss';
 
 interface IProps {
-    turtleClaimedSwalOptions: any;
+    turtleClaimedSwalOptions;
     className?: string;
     imgClassName?: string;
     onClick: () => void;

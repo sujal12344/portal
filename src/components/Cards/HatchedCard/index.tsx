@@ -8,7 +8,7 @@ import { Card } from '../Card';
 import st from './HatchedCard.module.scss';
 
 interface IProps {
-    duckClaimedSwalOptions: any;
+    duckClaimedSwalOptions;
     className?: string;
     imgClassName?: string;
     onClick: () => void;

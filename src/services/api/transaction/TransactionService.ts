@@ -18,7 +18,7 @@ export const parseTx = <T extends ITransaction>(tx: T | stringed<T>): T => {
 
     try {
         return JSON.parse(tx);
-    } catch (e: any) {
+    } catch (e: unknown) {
         console.error(e);
 
         throw e;
@@ -83,7 +83,7 @@ class TransactionService extends CommonTransactionService {
             )
         ).data.data.map((t) => t.data);
 
-    invokeAuthService = async <Args extends any[], T extends ITransaction>(
+    invokeAuthService = async <Args extends unknown[], T extends ITransaction>(
         service: (...args: Args) => Promise<T | stringed<T>>,
         ...args: Args
     ): Promise<{

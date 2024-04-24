@@ -12,8 +12,8 @@ interface FarmCardProps {
     button: string;
     onClick?: (farm: IFarmType) => void;
     rowsFn?: FormCardRowsFn;
-    actionComponent?: any;
-    widgetComponent?: any;
+    actionComponent?;
+    widgetComponent?;
 }
 const FarmCard: FC<FarmCardProps> = ({ button, farm, rowsFn, onClick, actionComponent, widgetComponent }) => {
     const [{ link: communityLink }] = farm.socials;

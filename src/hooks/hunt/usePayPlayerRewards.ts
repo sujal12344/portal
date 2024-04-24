@@ -17,7 +17,7 @@ const usePayPlayerRewards = (): UseMutationResult<void, unknown, { userAddress: 
             });
         },
         {
-            onError: (e: any) => {
+            onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);
             },
         },

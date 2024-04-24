@@ -46,7 +46,7 @@ const useBannedUsersWars = (): UseQueryResult<IPlayerType[]> => {
         {
             enabled: !!publicKey,
             refetchOnMount: false,
-            onError: (e: any) => {
+            onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);
             },
         },

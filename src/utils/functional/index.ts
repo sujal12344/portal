@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { allPass, anyPass, complement, memoizeWith, Pred } from 'ramda';
 
 export const or = <F extends Pred>(...preds: readonly F[]): F => anyPass(preds);

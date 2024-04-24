@@ -38,7 +38,7 @@ export const useChangeHuntUserSetting = (): UseMutationResult<void, unknown, Par
         },
         {
             onSuccess: () => invalidateQueryCache(),
-            onError: (e: any) => {
+            onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);
             },
         },

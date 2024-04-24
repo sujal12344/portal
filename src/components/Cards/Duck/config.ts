@@ -1,10 +1,11 @@
 import { SyntheticEvent, ReactNode } from 'react';
 import { TFunction } from 'react-i18next';
 
-import { Worlds } from '$shared/enums';
 import { RentalDuckStatus } from '$shared/types/marketplaces';
 
 import { checkTooLittleToClaim } from '$/utils/ducks';
+
+import { IDuckDetails } from '../../../../shared/types/ducks';
 
 interface IGetButtonText {
     onSale?: boolean;
@@ -70,7 +71,7 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
             return t('portfolio.cards.on_farming');
         }
 
-        //TODO; do some maths in the backend to fix this!
+        // TODO; do some maths in the backend to fix this!
         case onFarming: {
             if (checkTooLittleToClaim(claim)) {
                 return t('portfolio.cards.on_farming');
@@ -100,7 +101,7 @@ interface IGetButtonDisabled {
     onFarmingVegg?: boolean;
     withoutLink?: boolean;
     toClaim?: number;
-    onClick?: (...args: any[]) => void;
+    onClick?: (...args: IDuckDetails[]) => void;
 }
 
 export const getButtonDisabled = (data: IGetButtonDisabled): boolean => {

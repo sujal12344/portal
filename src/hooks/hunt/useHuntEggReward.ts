@@ -27,7 +27,7 @@ const useHuntEggReward = (params: HuntEggRewardParams): UseQueryResult<AdminHunt
         {
             enabled: !!publicKey,
             refetchOnMount: true,
-            onError: (e: any) => {
+            onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);
             },
         },

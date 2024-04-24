@@ -7,6 +7,7 @@ type CustomBooleanData = { type: 'boolean'; key: string; value: boolean };
 type CustomData = CustomBinaryData | CustomStringData | CustomIntegerData | CustomBooleanData;
 
 declare var WavesKeeper: {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     signAndPublishTransaction: any;
     signCustomData(customData: {
         version: 1;

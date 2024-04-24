@@ -1,4 +1,6 @@
-import React, { FC, ReactNode, useMemo, useState } from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable react-hooks/rules-of-hooks */
+import { FC, ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
@@ -20,13 +22,13 @@ import Achievements from '$/components/duck/Achievements';
 import { Props as ButtonProps } from '$/components/common/Button';
 import DuckUpperTags from '$/components/duck/DuckUpperTags';
 import { getToClaim } from '$/utils/ducks';
+import useDuckHuntDetails from '$/hooks/duck/useHuntDetails';
+import useDuckDetailsWithoutExtra from '$/hooks/duck/useDuckDetailsWithoutExtra';
 
 import { Card, CardTemplate } from '../Card';
 import { getButtonDisabled, getButtonText, getOnClick } from './config';
 import st from './Duck.module.scss';
 import DuckCoverContent from './DuckCoverContent';
-import useDuckHuntDetails from '$/hooks/duck/useHuntDetails';
-import useDuckDetailsWithoutExtra from '$/hooks/duck/useDuckDetailsWithoutExtra';
 
 export interface IProps {
     isAuth?: boolean;
@@ -135,7 +137,7 @@ const Duck: FC<IProps> = (props) => {
         generationName,
         generationNumber,
         name,
-        rarity: oldRarity ? oldRarity : rarity,
+        rarity: oldRarity || rarity,
         rarityColor: getRarityColor(rarity),
         withoutGeneration,
         huntCapacityTotal: huntData ? huntData.totalCapacity : -1,

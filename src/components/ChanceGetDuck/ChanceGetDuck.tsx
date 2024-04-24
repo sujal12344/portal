@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Trans, useTranslation, withTranslation } from 'react-i18next';
 
 import type { PossibleDuck, WithRarityParams } from '$shared/types';
@@ -6,6 +6,7 @@ import type { PossibleDuck, WithRarityParams } from '$shared/types';
 import breedingService from '$/services/api/breeding';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import ButtonGroup from '$/components/common/ButtonGroup';
+import { FarmPowerProbabilityDiagramData } from '$/types/browser/farmPowerProbabilityDiagramData';
 
 import GenotypeRarityProbabilityTable from './GenotypeRarityProbabilityTable';
 import RarityProbabilityTable from './RarityProbabilityTable';
@@ -54,7 +55,7 @@ const ChanceGetDuck = ({ data }: Props): JSX.Element => {
         );
     }
 
-    const rarityProbabilityDiagramData: any = {
+    const rarityProbabilityDiagramData: FarmPowerProbabilityDiagramData = {
         chart: {
             type: 'pie',
             backgroundColor: 'transparent',

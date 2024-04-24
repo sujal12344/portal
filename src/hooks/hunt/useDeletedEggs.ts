@@ -21,7 +21,7 @@ const useDeletedEggs = (): UseMutationResult<AdminEgg[], unknown, addressId | st
         {
             onSuccess: (_, userAddressOrDeviceId) =>
                 queryClient.invalidateQueries(deletedEggsQueryKey(userAddressOrDeviceId)),
-            onError: (e: any) => {
+            onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);
             },
         },

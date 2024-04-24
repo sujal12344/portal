@@ -2,7 +2,7 @@ import './LinearBlock.scss';
 
 interface IProps {
     title: string;
-    children: any;
+    children: string | JSX.Element;
     hidden?: boolean;
     bgColor?: string;
     paintPercentage?: number;

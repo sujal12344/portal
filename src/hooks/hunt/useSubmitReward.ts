@@ -17,7 +17,7 @@ const useSubmitReward = (): UseMutationResult<any, unknown, { date: string }> =>
             });
         },
         {
-            onError: (e: any) => {
+            onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);
             },
         },

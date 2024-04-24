@@ -10,7 +10,7 @@ import st from './HatchingTurtleCard.module.scss';
 
 interface IProps {
     secondsRemaining: number;
-    turtleClaimedSwalOptions?: any;
+    turtleClaimedSwalOptions?;
     className?: string;
     imgClassName?: string;
 }

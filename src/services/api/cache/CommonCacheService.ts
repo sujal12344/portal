@@ -13,8 +13,8 @@ class FrontendCacheService {
                 params,
             );
             return data.data;
-        } catch (error: any) {
-            console.error('An error occurred in method fetchAuction:', error.message);
+        } catch (error: unknown | Error) {
+            console.error('An error occurred in method fetchAuction:', (error as Error)?.message);
             throw error;
         }
     };

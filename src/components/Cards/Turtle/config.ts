@@ -42,7 +42,7 @@ interface IGetButtonDisabled {
     onFarming?: boolean;
     withoutLink?: boolean;
     toClaim?: number;
-    onClick?: (...args: any[]) => void;
+    onClick?: (...args: object[]) => void;
 }
 
 export const getButtonDisabled = (data: IGetButtonDisabled): boolean => {

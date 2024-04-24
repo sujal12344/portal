@@ -49,7 +49,7 @@ const useInstantBuy = (): {
                 userWavesBalanceQueryKey(userAddress),
             );
             showSuccessMessage(t, 'duckpage.auction.bought_instantly');
-        } catch (e: any) {
+        } catch (e: Error | unknown) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
         setDisabledInstantBuyBtn(false);

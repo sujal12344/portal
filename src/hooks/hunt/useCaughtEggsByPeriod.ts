@@ -32,7 +32,7 @@ const useCaughtEggsByPeriod = (params: CaughtEggsByPeriodParams): UseQueryResult
         {
             enabled: !!publicKey,
             refetchOnMount: false,
-            onError: (e: any) => {
+            onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);
             },
         },

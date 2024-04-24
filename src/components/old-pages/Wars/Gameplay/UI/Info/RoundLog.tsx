@@ -6,8 +6,11 @@ import { GameplayActionType } from '$shared/enums';
 
 import classes from '../UI.module.sass';
 
+type valType = {
+    val: string;
+};
 interface RoundLogProps {
-    t: any;
+    t: (string, vale: valType | undefined) => string;
     idx: number;
     wars: WarsState;
     round: GameplayRound;
@@ -16,9 +19,15 @@ interface RoundLogProps {
 const RoundLog: FC<RoundLogProps> = ({ idx, round, wars, isCurrent, t }) => {
     const playerMove = round.playersMoves.get(wars.playerId);
     const opponentMove = round.playersMoves.get(wars.opponentId);
-    const playerResults = round.results.get(wars.playerId) as any;
-    const opponentResults = round.results.get(wars.opponentId) as any;
-    const summary = getRoundSummary(playerMove as any, opponentMove as any, playerResults, opponentResults, t);
+    const playerResults = round.results.get(wars.playerId) as GameplayRoundResult;
+    const opponentResults = round.results.get(wars.opponentId) as GameplayRoundResult;
+    const summary = getRoundSummary(
+        playerMove as GameplayPlayerMove,
+        opponentMove as GameplayPlayerMove,
+        playerResults,
+        opponentResults,
+        t,
+    );
 
     return (
         <div className={classes.info__round}>
@@ -47,7 +56,7 @@ function getRoundSummary(
     opponentMove: GameplayPlayerMove,
     playerResults: GameplayRoundResult,
     opponentResults: GameplayRoundResult,
-    t: any,
+    t: (string, vale?: valType | undefined) => string,
 ): Array<{ type?: string; text: string }> {
     const summary = new Array<{ type?: string; text: string }>();
     const attackAction = playerMove && playerMove.actions.find(({ type }) => type === GameplayActionType.Attack);

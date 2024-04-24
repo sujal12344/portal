@@ -15,7 +15,7 @@ import classes from './PersonalLeaderboard.module.sass';
 const PersonalLeaderboard: FC = () => {
     const dispatch = useDispatch();
     const wars = useSelector<RootState>((state) => state.wars) as WarsState;
-    const auth = useSelector<RootState>((state) => state.auth) as any;
+    const auth = useSelector<RootState>((state) => state.auth) as { address: string };
 
     useEffect(() => {
         dispatch({ type: LOAD_LEADERBOARD });

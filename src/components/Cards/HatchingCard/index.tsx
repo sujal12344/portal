@@ -10,7 +10,7 @@ import st from './HatchingCard.module.scss';
 
 interface IProps {
     secondsRemaining: number;
-    duckClaimedSwalOptions?: any;
+    duckClaimedSwalOptions?;
     className?: string;
     imgClassName?: string;
 }

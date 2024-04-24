@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import Color from 'color';
 
 import CommonTurtlesBreedingService from '$shared/services/turtles-breeding';

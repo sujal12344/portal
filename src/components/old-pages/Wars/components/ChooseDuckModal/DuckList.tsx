@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { Trans } from 'react-i18next';
 
 import type { IDuckType } from '$shared/types';
@@ -47,7 +47,7 @@ const DuckList: FC<DuckListProps> = ({ ducks, onDuckSelect, fetchDucks, children
             ) : (
                 <div className={classes.list}>
                     {ducks.sort(orderBy).map((duck) => {
-                        const params = ducksService.getDuckParametersFromGenotype(duck.name) as any;
+                        const params = ducksService.getDuckParametersFromGenotype(duck.name);
                         const isNotAvailable = !!duck.rentedBy && duck.rentedBy.length > 0;
                         const { achievements } = duck;
 

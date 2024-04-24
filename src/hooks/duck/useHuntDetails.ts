@@ -1,6 +1,5 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import type { IDuckDetails, WithHuntParams } from '$shared/types';
 import { ONE_SECOND } from '$shared/constants';
 import { WithRentalParams } from '$shared/types/hunt';
 

@@ -37,7 +37,7 @@ const Camera = ({ onConfirm, loading }: { loading: boolean; onConfirm: (image: s
                 interAttemptsSleepTime: 1000,
                 isResultSatisfies: (stream) => !!stream?.active,
             });
-        } catch (e: any) {
+        } catch (e: Error) {
             if (e.name === 'OverconstrainedError') {
                 throw new Error('Device does not support camera');
             }

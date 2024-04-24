@@ -23,7 +23,7 @@ const useActivateSkill = (): UseMutationResult<ActivatedSkill[], unknown, string
         },
         {
             onSuccess: () => invalidateQueryCache(activatedSkillsQueryKey(userAddress)),
-            onError: (e: any) => {
+            onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);
             },
         },

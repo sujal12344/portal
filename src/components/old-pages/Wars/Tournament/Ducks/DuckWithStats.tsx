@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 import { Trans } from 'react-i18next';
 
-import type { IDucksStatsItem } from '$shared/types';
+import type { IDuckParamsFromGenotype, IDucksStatsItem } from '$shared/types';
 import { DUCK_COLORS } from '$shared/constants';
 
 import LapService from '$/services/Wars/LapService';
@@ -14,8 +14,12 @@ interface DuckWithStatsProps {
     duck: IDucksStatsItem;
 }
 
+type DuckParams = IDuckParamsFromGenotype;
+
 const DuckWithStats: FC<DuckWithStatsProps> = ({ duck, overall }) => {
-    const duckParams: any = overall ? {} : ducksService.getDuckParametersFromGenotype(duck.name);
+    const duckParams = overall
+        ? ({} as DuckParams)
+        : (ducksService.getDuckParametersFromGenotype(duck.name) as DuckParams);
     const stats: Array<{ title: string; value: string | number }> = [
         { title: 'fight.matches', value: duck.games || 0 },
         { title: 'fight.wins', value: duck.wins || 0 },

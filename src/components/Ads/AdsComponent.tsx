@@ -2,9 +2,14 @@ import { FC, useEffect } from 'react';
 
 import st from './AdsComponent.module.scss';
 
+type windowsWithAds = Window &
+    typeof globalThis & {
+        adsbygoogle: object[];
+    };
+
 const AdsComponent: FC = () => {
     useEffect(() => {
-        ((window as any).adsbygoogle = (window as any).adsbygoogle || []).push({});
+        ((window as windowsWithAds).adsbygoogle = (window as windowsWithAds).adsbygoogle || []).push({});
     }, []);
 
     return (

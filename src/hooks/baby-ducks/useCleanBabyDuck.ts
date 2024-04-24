@@ -15,7 +15,7 @@ const useCleanBabyDuck = (): UseMutationResult<void, unknown, { assetId: string 
             return adminService.cleanDuckling(assetId, { authSignature: auth });
         },
         {
-            onError: (e: any) => {
+            onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);
             },
         },

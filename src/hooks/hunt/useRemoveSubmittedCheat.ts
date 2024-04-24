@@ -17,7 +17,7 @@ const useRemoveSubmittedCheat = (): UseMutationResult<void, unknown, { userAddre
             });
         },
         {
-            onError: (e: any) => {
+            onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);
             },
         },

@@ -12,6 +12,7 @@ interface InfoProps {
     wars: WarsState;
     gameplayState: Gameplay;
 }
+
 const Info: FC<InfoProps> = ({ gameplayState, wars }) => {
     const rounds = gameplayState?.rounds || [];
     const scrollRef = createRef<HTMLDivElement>();
@@ -20,7 +21,10 @@ const Info: FC<InfoProps> = ({ gameplayState, wars }) => {
     useEffect(() => {
         const scrollElement = scrollRef.current;
         if (!scrollElement) return;
-        scrollElement.scrollTo(0, scrollElement.scrollHeight - (scrollElement.parentElement as any).offsetHeight * 2);
+        scrollElement.scrollTo(
+            0,
+            scrollElement.scrollHeight - (scrollElement.parentElement as HTMLDivElement).offsetHeight * 2,
+        );
     }, [scrollRef]);
 
     return (

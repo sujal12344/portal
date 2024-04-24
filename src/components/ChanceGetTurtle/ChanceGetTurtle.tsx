@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import farmingTurtlesService from '$/services/api/turtles-farming/instance';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import breedingService from '$/services/api/breeding';
+import { FarmPowerProbabilityDiagramData } from '$/types/browser/farmPowerProbabilityDiagramData';
 
 import ButtonGroup from '../common/ButtonGroup/ButtonGroup';
 import GenotypeTable from './GenotypeTable/GenotypeTable';
@@ -67,7 +68,7 @@ const ChanceGetTurtle = ({ data }: Props): JSX.Element => {
     });
     useEffect(() => {
         if (turtlesPower.length !== 0) {
-            const farmPowerProbabilityDiagramData: any = {
+            const farmPowerProbabilityDiagramData: FarmPowerProbabilityDiagramData = {
                 chart: {
                     type: 'pie',
                     backgroundColor: 'transparent',

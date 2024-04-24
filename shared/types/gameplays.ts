@@ -80,6 +80,7 @@ export interface Gameplay {
     finishedAt: number | null;
     startedAt: number | null;
     createdAt: number | null;
+    winnerEarned?: number | null;
 }
 
 export interface GameplayTurnState {

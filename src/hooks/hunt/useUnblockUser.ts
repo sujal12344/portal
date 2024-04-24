@@ -18,7 +18,7 @@ const useUnblockUser = (): UseMutationResult<any, unknown, { userAddress: string
             });
         },
         {
-            onError: (e: any) => {
+            onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);
             },
         },
