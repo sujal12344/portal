@@ -56,7 +56,7 @@ export type Asset =
     | 'PETE'
     | 'STREET'
     | 'FOMO'
-    | 'KHOLKHOZ'
+    | 'KOLKHOZ'
     | 'TURTLE'
     | 'LATAM'
     | 'EGGPOINT'

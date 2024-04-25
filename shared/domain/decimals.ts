@@ -12,7 +12,7 @@ const DECIMALS: Record<keyof Assets, number> = {
     PETE: 1e8,
     STREET: 1e8,
     FOMO: 1e8,
-    KHOLKHOZ: 1e8,
+    KOLKHOZ: 1e8,
     TURTLE: 1e8,
     LATAM: 1e8,
     EGGPOINT: 1e8,

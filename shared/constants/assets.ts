@@ -13,7 +13,7 @@ export type Assets = {
     PETE: string;
     STREET: string;
     FOMO: string;
-    KHOLKHOZ: string;
+    KOLKHOZ: string;
     TURTLE: string;
     LATAM: string;
     EGGPOINT: string;
@@ -33,7 +33,7 @@ export const ASSET: RecordByEnv<Assets> = {
         PETE: 'GAzAEjApmjMYZKPzri2g2VUXNvTiQGF7KDYZFFsP3AEq',
         STREET: 'BZwEiYViUJR1uBigfaX6CukijBqnNwCzfTNEoGDwyRJB',
         FOMO: '4YjKK22V4MMDjPh6HmF6nG7CQ6DrAxDzBaiikC4qyidQ',
-        KHOLKHOZ: '6aYkdeQtKXhZ2eyy9JpuLsFjjuXYSe7Tamdk49H2uzvU',
+        KOLKHOZ: '6aYkdeQtKXhZ2eyy9JpuLsFjjuXYSe7Tamdk49H2uzvU',
         TURTLE: 'DtdhNw3fQNFriXidkLaoU5uCQBa7MiahjyQzxqms7GHy',
         LATAM: '3pR8ATgoDzGC6NYMbxPgekGpyDRREKVTMhZB2w4762SZ',
         EGGPOINT: 'FNMf6j59bWuJVbeG3ScygjncusccrCcAEbXYtB7C9Rth',
@@ -51,7 +51,7 @@ export const ASSET: RecordByEnv<Assets> = {
         PETE: 'GAzAEjApmjMYZKPzri2g2VUXNvTiQGF7KDYZFFsP3AEq',
         STREET: 'DAGQvqQg4F5YTQCQ5JFaVJdZEVoTvecuw2W9ybL5P1hR',
         FOMO: 'J4iWJS2kGmAqLC4dYFuHvmqXK1E6rBJaRTA6nd1VmFkj',
-        KHOLKHOZ: 'BwCk5zUMTuYtFFu3euo3g6Fwdk7TALrr5C8wvdzps8R5',
+        KOLKHOZ: 'BwCk5zUMTuYtFFu3euo3g6Fwdk7TALrr5C8wvdzps8R5',
         TURTLE: '9mFbBseP3RSC2veLrBgiLJMXDjahwBiH44WnqMfdkgid',
         LATAM: '5JQ8yUY4vnB19s4bXSGVYsNEyA9Bag6jbMtVEgFHvYM7',
         EGGPOINT: '6pHc1PyBcXyS74eBEo95V3ecQvhAypL9RfsUUKtHDUq2',
@@ -69,7 +69,7 @@ export const ASSET: RecordByEnv<Assets> = {
         PETE: 'GAzAEjApmjMYZKPzri2g2VUXNvTiQGF7KDYZFFsP3AEq',
         STREET: 'BZwEiYViUJR1uBigfaX6CukijBqnNwCzfTNEoGDwyRJB',
         FOMO: '4YjKK22V4MMDjPh6HmF6nG7CQ6DrAxDzBaiikC4qyidQ',
-        KHOLKHOZ: '6aYkdeQtKXhZ2eyy9JpuLsFjjuXYSe7Tamdk49H2uzvU',
+        KOLKHOZ: '6aYkdeQtKXhZ2eyy9JpuLsFjjuXYSe7Tamdk49H2uzvU',
         TURTLE: 'DtdhNw3fQNFriXidkLaoU5uCQBa7MiahjyQzxqms7GHy',
         LATAM: '3pR8ATgoDzGC6NYMbxPgekGpyDRREKVTMhZB2w4762SZ',
         EGGPOINT: 'FNMf6j59bWuJVbeG3ScygjncusccrCcAEbXYtB7C9Rth',
@@ -89,7 +89,7 @@ export const DECIMAL: Record<keyof Assets, integer> = {
     PETE: 1e8 as integer,
     STREET: 1e8 as integer,
     FOMO: 1e8 as integer,
-    KHOLKHOZ: 1e8 as integer,
+    KOLKHOZ: 1e8 as integer,
     TURTLE: 1e8 as integer,
     LATAM: 1e8 as integer,
     EGGPOINT: 1e8 as integer,

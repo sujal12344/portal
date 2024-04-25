@@ -40,7 +40,7 @@ const ETH_ASSET_ID = getAssetID('ETH');
 const PETE_ASSET_ID = getAssetID('PETE');
 const STREET_ASSET_ID = getAssetID('STREET');
 const FOMO_ASSET_ID = getAssetID('FOMO');
-const KHOLKHOZ_ASSET_ID = getAssetID('KHOLKHOZ');
+const KOLKHOZ_ASSET_ID = getAssetID('KOLKHOZ');
 const TURTLE_ASSET_ID = getAssetID('TURTLE');
 const LATAM_ASSET_ID = getAssetID('LATAM');
 const EGGPOINT_ASSET_ID = getAssetID('EGGPOINT');
@@ -107,10 +107,10 @@ export const TOKEN_INFO: Record<keyof Assets, TokenInfo> = {
         title: 'FOMO',
         cover: '/static/img/token/waves.svg',
     },
-    KHOLKHOZ: {
-        assetId: KHOLKHOZ_ASSET_ID,
-        decimals: DECIMALS.KHOLKHOZ,
-        title: 'KHOLKHOZ',
+    KOLKHOZ: {
+        assetId: KOLKHOZ_ASSET_ID,
+        decimals: DECIMALS.KOLKHOZ,
+        title: 'KOLKHOZ',
         cover: '/static/img/token/waves.svg',
     },
     TURTLE: {
@@ -165,7 +165,7 @@ const TOKEN_BALANCE: Record<keyof Assets, (balance: integer, price?: number) => 
     PETE: createTokenBalance('PETE'),
     STREET: createTokenBalance('STREET'),
     FOMO: createTokenBalance('FOMO'),
-    KHOLKHOZ: createTokenBalance('KHOLKHOZ'),
+    KOLKHOZ: createTokenBalance('KOLKHOZ'),
     TURTLE: createTokenBalance('TURTLE'),
     LATAM: createTokenBalance('LATAM'),
     EGGPOINT: createTokenBalance('EGGPOINT'),
