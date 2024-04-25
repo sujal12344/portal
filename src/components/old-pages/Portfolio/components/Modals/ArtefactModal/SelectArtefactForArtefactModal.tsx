@@ -34,9 +34,8 @@ const SelectArtefactForArtefactModal = ({
 
     const arrayArtifacts = useMemo(() => {
         if (type === 'ART-ITEM_DUPLI') {
-            return artefacts.filter((item) => item.type !== 'ART-ITEM_DUPLI');
+            return artefacts.filter((item) => item.type !== 'ART-ITEM_DUPLI' && !item.onSale && !item.isStaked);
         }
-
         return artefacts;
     }, [artefacts, type]);
     const lowerCaseType = artefact.type?.replace('-', '_').toLowerCase();
