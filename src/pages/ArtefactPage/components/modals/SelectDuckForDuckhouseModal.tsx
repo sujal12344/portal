@@ -34,7 +34,7 @@ const DuckCard = ({ duck }: { duck }) => {
     const jackpotPerchColor = (perches) => {
         const availablePerches = perches;
         const color = Object.keys(availablePerches).find((key) => availablePerches[key] > 0);
-        return color;
+        return color || 'R';
     };
     const selectDuck = useEffectiveCallback(async () => {
         try {

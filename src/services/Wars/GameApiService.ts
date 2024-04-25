@@ -55,7 +55,7 @@ export default class GameApiService {
     }
 
     static fetchPlayerState(): Promise<IPlayerState> {
-        return axios.get(`http://localhost:8000/api/player/state`).then(({ data }) => data);
+        return axios.get(`${this.API_PREFIX}/player/state`).then(({ data }) => data);
     }
 
     static toggleAutoSelectFarm(farmContract: string | null): Promise<void> {
