@@ -82,6 +82,7 @@ class BackendDucksService extends CommonDucksService {
             on?: string[];
             unlocked?: boolean;
             rentedByMe?: boolean;
+            details?: boolean;
         },
         sort?: Sort,
     ) => {
@@ -92,7 +93,7 @@ class BackendDucksService extends CommonDucksService {
             sort,
         );
         return {
-            data: rentedByMe ? data : await this.productionService.addEggProduction(data),
+            data: rentedByMe ? data : filters.details ? await this.productionService.addEggProduction(data) : data,
             pagination,
         };
     };

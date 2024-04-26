@@ -66,24 +66,4 @@ DuckDetailsRoutes.get('/:address/ducks', async (req, res) => {
     }
 });
 
-DuckDetailsRoutes.get('/:address/ducks/hunt', async (req, res) => {
-    const { address } = req.params;
-
-    try {
-        const withStakedOn = parseStringArray(req.query.withStakedOn);
-        const inHunt = withStakedOn.includes('hunt');
-
-        const ducks = await ducksService.getReadyDucks(address, {
-            getOnHunt: inHunt,
-        });
-
-        const response = ducks.filter((duck) => duck.world === 'hunt');
-
-        return res.status(200).json(response);
-    } catch (e) {
-        logError(e, '[GET_DUCKS_API][ERROR]', address);
-        httpClientErrorHandler(e, res);
-    }
-});
-
 export default DuckDetailsRoutes;

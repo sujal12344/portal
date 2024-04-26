@@ -25,7 +25,6 @@ class StatsService {
         const freeLimit = appConfigService.getDefaultCapacityLimitPerDevice();
         const userHatchingValue = userService.getHatchingValue(address);
         const userDucks = ducksStorage.getOwnedByUser(address);
-        console.log('userDucks LOG ', userDucks, userHatchingValue, freeLimit);
         if (userDucks.length === 0) {
             return freeLimit;
         }

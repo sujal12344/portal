@@ -149,9 +149,11 @@ export class ApiService {
         }
 
         try {
-            const { data } = await axios.get(`${BACKEND_URL}/api/v1/address/${address}/ducks/hunt`, {
+            const { data } = await axios.get(`${BACKEND_URL}/api/v2/addresses/${address}/ducks/locked`, {
                 params: {
                     withStakedOn: ['hunt'],
+                    details: false,
+                    size: 200_000,
                 },
             });
 

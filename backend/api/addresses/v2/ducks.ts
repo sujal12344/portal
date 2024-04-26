@@ -6,7 +6,7 @@ import { logError } from '$shared/services/log';
 
 import addressGuard from '../../../middlewares/address-guard';
 import ducksService from '../../../services/DucksService';
-import { parseStringArray, parseSort, parsePagination } from '../../../utils';
+import { parseStringArray, parseSort, parsePagination, parseDetails } from '../../../utils';
 
 const addressDucksRouter = express.Router();
 
@@ -14,7 +14,7 @@ const STAKING_CONTRACTS = {
     auction: getAddress('AUCTION_DAPP'),
     wars: getAddress('GAME_DAPP'),
     metarace: getAddress('METARACE_DAPP'),
-    hunt: getAddress('HUNT_DAPP'),
+    hunt: getAddress('NEW_HUNT_DAPP'),
     legacyFarming: getAddress('LEGACY_FARMING_DAPP'),
     veggFarming: getAddress('VEGG_FARMING_DAPP'),
     farming: getAddress('FARMING_DAPP'),
@@ -31,9 +31,10 @@ addressDucksRouter.get('/:address/ducks/locked', addressGuard, async (req, res) 
     const { address } = req.params;
     const { on } = parseFilters(req);
     const { page, size } = parsePagination(req);
+    const details: boolean = parseDetails(req);
     const sort = parseSort(req);
     try {
-        const ducks = await ducksService.fetchDucksOnAddress(address, { on, page, size }, sort);
+        const ducks = await ducksService.fetchDucksOnAddress(address, { on, page, size, details }, sort);
 
         return res.status(200).json({ data: ducks, error: null });
     } catch (error) {
@@ -63,7 +64,11 @@ addressDucksRouter.get('/:address/ducks/rentedByMe', addressGuard, async (req, r
     const sort = parseSort(req);
 
     try {
-        const ducks = await ducksService.fetchDucksOnAddress(address, { rentedByMe: true, page, size }, sort);
+        const ducks = await ducksService.fetchDucksOnAddress(
+            address,
+            { rentedByMe: true, page, size, details: false },
+            sort,
+        );
         return res.status(200).json({ data: ducks, error: null });
     } catch (error) {
         logError(error, '[ERROR][GET RENTED DUCKS]', address);

@@ -10,6 +10,7 @@ import { AuthorizationException } from '../structures/exceptions';
 import goldenEggsServices from './golden-eggs';
 import PetsService from '../PetsService';
 import apiService from '../ApiService';
+import duck from '../../../backend/game/models/duck';
 
 interface RopeOptions {
     ownerLastLocation: TLocation;
@@ -51,9 +52,11 @@ const increaseRopeSize = async (address: string): Promise<number> => {
     const [pets, ducks, turtles] = await Promise.all([petsPromise, ducksPromise, turtlesPromise]);
 
     let increase = 0;
-
-    const findEasterDuck = ducks.some((duck) => duck.name === 'DUCK-WWEASTER-JU');
-    const findEasterTurtle = turtles.some((turtle) => turtle.name === 'TRTL-WWEASTER-JU' && turtle.onFarming);
+    const findEasterDuck = ducks && ducks.length > 0 && ducks.some((duck) => duck.name === 'DUCK-WWEASTER-JU');
+    const findEasterTurtle =
+        turtles &&
+        turtles.length > 0 &&
+        turtles.some((turtle) => turtle.name === 'TRTL-WWEASTER-JU' && turtle.onFarming);
 
     if (findEasterDuck || findEasterTurtle) increase += 100;
 

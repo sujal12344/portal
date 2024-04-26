@@ -61,3 +61,11 @@ export const parsePagination = (request: Request): Pagination => {
         size,
     };
 };
+
+export const parseDetails = (request: Request): boolean => {
+    const details = request.query.details;
+    if (typeof details === 'string') {
+        return details.toLowerCase() == 'true';
+    }
+    return true;
+};
