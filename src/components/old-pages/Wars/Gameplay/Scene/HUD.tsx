@@ -22,12 +22,16 @@ interface HUDProps {
     updateTurnState: (turnState: GameplayTurnState) => void;
 }
 
-function getPlayerId(playerIdFromState: string, gameplayState: Gameplay): string {
+function getPlayerId(
+    playerIdFromState: string,
+    gameplayState: Gameplay,
+    gameplayStateWorking: null | Gameplay,
+): string {
     let playerId = '';
 
     if (playerIdFromState) {
         playerId = playerIdFromState;
-    } else if (gameplayState) {
+    } else if (gameplayState && gameplayStateWorking) {
         playerId = String(Array.from(gameplayState.players.keys())[0]);
     }
 
@@ -51,11 +55,12 @@ function setOpponentJedi(opponent: GameplayPlayer): string | null {
 }
 
 const HUD: FC<HUDProps> = ({ wars, gameplayState, turnState, updateTurnState, currentRound }) => {
-    const round = gameplayState ? gameplayState.rounds[gameplayState.currentRound] : null;
-    const playerId = getPlayerId(wars.playerId, gameplayState);
-    const player: GameplayPlayer = !gameplayState ? null : gameplayState.players[playerId];
+    const gameplayStateWorking = gameplayState && Object.values(gameplayState).length ? gameplayState : null;
+    const round = gameplayStateWorking ? gameplayState.rounds[gameplayState.currentRound] : null;
+    const playerId = getPlayerId(wars.playerId, gameplayState, gameplayStateWorking);
+    const player: GameplayPlayer = !gameplayStateWorking ? null : gameplayState.players[playerId];
     const playerJedi = !player ? null : ducksService.getDuckImageByAssetId(player.duck.assetId);
-    const opponent: GameplayPlayer = !gameplayState ? null : gameplayState.players[wars.opponentId];
+    const opponent: GameplayPlayer = !gameplayStateWorking ? null : gameplayState.players[wars.opponentId];
     const opponentJedi = setOpponentJedi(opponent);
     const roundTimer = useRoundTimer(round);
     const players = !opponent ? [] : [player, opponent];
@@ -102,6 +107,7 @@ const HUD: FC<HUDProps> = ({ wars, gameplayState, turnState, updateTurnState, cu
             ))}
 
             {wars.stage === WarsStage.Battle &&
+            gameplayStateWorking &&
             (turnState.selectedMove || currentRound !== gameplayState.currentRound) ? (
                 <>
                     <TargetPoints

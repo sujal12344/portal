@@ -17,7 +17,7 @@ const LevelBlock = ({ growth, feedNeeded }: Props): JSX.Element => {
             bgColor="#569C3A"
             paintPercentage={Math.min((growth / feedNeeded) * 100, 100)}
         >
-            {growth} / {feedNeeded}
+            <span>{growth / feedNeeded}</span>
         </LinearBlock>
     );
 };

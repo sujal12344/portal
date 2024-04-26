@@ -17,7 +17,7 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded }: Props): JSX.Element =
     const { t } = useTranslation();
     return (
         <LinearBlock hidden={growth >= feedNeeded} title={t('duckling_page.blocks.feed_limit.title')}>
-            {maxToFeed} 🥐
+            <span>{maxToFeed}</span>
             <span className="yellow-color">
                 <Link to="/hunt" className={classes.increaseLink}>
                     <Trans i18nKey="duckling_page.blocks.feed_limit.duck_hunt" />

@@ -37,18 +37,19 @@ const Camera = ({ onConfirm, loading }: { loading: boolean; onConfirm: (image: s
                 interAttemptsSleepTime: 1000,
                 isResultSatisfies: (stream) => !!stream?.active,
             });
-        } catch (e: Error) {
-            if (e.name === 'OverconstrainedError') {
+        } catch (e) {
+            const error = e as Error;
+            if (error.name === 'OverconstrainedError') {
                 throw new Error('Device does not support camera');
             }
-            if (e.name === 'AbortError') {
+            if (error.name === 'AbortError') {
                 throw new Error('You have aborted camera');
             }
-            if (e.name === 'NotAllowedError') {
+            if (error.name === 'NotAllowedError') {
                 throw new Error('Access to the camera is required');
             }
 
-            throw new Error(e.message);
+            throw new Error(error.message);
         }
 
         await sleep(300);
@@ -61,7 +62,7 @@ const Camera = ({ onConfirm, loading }: { loading: boolean; onConfirm: (image: s
     });
 
     useEffect(() => {
-        play().catch((e: any) => showErrorMessage(t, e.message, e));
+        play().catch((e) => showErrorMessage(t, e.message, e));
     }, [play, t]);
 
     const takeSnapshot = (video) => {

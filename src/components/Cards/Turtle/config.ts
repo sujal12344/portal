@@ -1,6 +1,8 @@
 import { SyntheticEvent, ReactNode } from 'react';
 import { TFunction } from 'react-i18next';
 
+import { ITurtlesDetails } from '$shared/types';
+
 import { checkTooLittleToClaim } from '$/utils/ducks';
 
 interface IGetButtonText {
@@ -42,7 +44,7 @@ interface IGetButtonDisabled {
     onFarming?: boolean;
     withoutLink?: boolean;
     toClaim?: number;
-    onClick?: (...args: object[]) => void;
+    onClick?: (...args: ITurtlesDetails[]) => void;
 }
 
 export const getButtonDisabled = (data: IGetButtonDisabled): boolean => {
