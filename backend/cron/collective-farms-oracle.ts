@@ -53,6 +53,7 @@ const getDucksWithFarmingReward = async (farmAddress): Promise<EnrichedDuck[]> =
     const { data: ducks } = await ducksService.fetchDucksOnAddress(farmAddress, {
         on: [getAddress('FARMING_DAPP')],
         details: true,
+        size: 200_000,
     });
     function isEnrichedDuck(duck: Duck | EnrichedDuck): duck is EnrichedDuck {
         return (duck as EnrichedDuck).farmingParams !== undefined;
