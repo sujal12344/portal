@@ -11,6 +11,7 @@ import { getKeyPart } from '../../domain/contract-data';
 import { withCache } from '../../utils';
 import CommonLegacyFarmingService from '../legacyFarming';
 import CommonFarmingService from '../farming/CommonFarmingService';
+import { Duck, EnrichedDuck } from '$shared/types/cache-api';
 
 type GenotypeAmounts = {
     byGenotypeAndGeneration: Record<string, number>;
@@ -120,10 +121,10 @@ abstract class CommonProductionService {
     }*/
 
     addEggProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
-        ducks: T[],
-    ): Promise<Array<T & { eggProduction: string }>> => {
+        ducks: Duck[],
+    ): Promise<Array<EnrichedDuck>> => {
         const ducksWithEggProduction = ducks.map(async (duck) => {
-            const { fp, global, stakedBefore, toClaim, globalInterest, assetInterest } =
+            const { fp, global, stakedBefore, toClaim, globalInterest, assetInterest, claimed } =
                 await this.farmingService.fetchFarmingPower(duck.assetId, duck.name);
 
             const eggProduction = this.calcEggProduction(fp, global);
@@ -138,6 +139,7 @@ abstract class CommonProductionService {
                     toClaim,
                     globalInterest,
                     assetInterest,
+                    claimed,
                 },
             };
         });
@@ -209,6 +211,7 @@ abstract class CommonProductionService {
                 toClaim,
                 globalInterest,
                 assetInterest,
+                claimed,
             } = await this.farmingService.fetchFarmingPower(nft.assetId, nft.name);
             const editedFp = (fp / 100) * rarity;
             const eggProduction = this.calcEggProduction(editedFp, global);
@@ -223,6 +226,7 @@ abstract class CommonProductionService {
                     toClaim,
                     globalInterest,
                     assetInterest,
+                    claimed,
                 },
                 eggProduction,
             };

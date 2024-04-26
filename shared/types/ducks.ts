@@ -54,6 +54,7 @@ export interface IDuckDetails extends IAsset {
         globalFarmingPower?: number;
         stakedBefore?: boolean;
         toClaim?: number;
+        claimed?: number;
     };
     gameUnlockTime?: number;
     instantPrice?: number;

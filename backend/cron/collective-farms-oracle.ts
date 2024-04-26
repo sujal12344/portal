@@ -6,6 +6,8 @@ import { NODE_URL } from '../constants';
 import { getCollectiveFarmsObject } from '../models/mongo/farm';
 import helperService from '../services/HelperService';
 import ducksService from '../services/DucksService';
+import { Duck, EnrichedDuck } from '$shared/types/cache-api';
+import { getAddress } from '$shared/domain/constants';
 
 const getMasterAccountSeed = (): string => {
     if (process.env.NODE_ENV !== 'development') {
@@ -47,16 +49,18 @@ const collectFarmingRewardProxy = async (farmAddress, duckIds) => {
     await wt.waitForTx(invoke.id, { apiBase: NODE_URL });
 };
 
-const getDucksWithFarmingReward = async (farmAddress) => {
-    const ducks = await ducksService.getReadyDucks(farmAddress, {
-        getOnSale: true,
-        getCanBreedStatus: true,
-        getFarmingRewards: true,
-        getAchievements: false,
+const getDucksWithFarmingReward = async (farmAddress): Promise<EnrichedDuck[]> => {
+    const { data: ducks } = await ducksService.fetchDucksOnAddress(farmAddress, {
+        on: [getAddress('FARMING_DAPP')],
+        details: true,
     });
-    return ducks.filter((duck) => {
-        const toClaimEggLets = typeof duck.toClaim === 'string' ? parseInt(duck.toClaim, 10) : duck.toClaim ?? 0;
-        return !(Number.isNaN(toClaimEggLets) || toClaimEggLets < 1);
+    function isEnrichedDuck(duck: Duck | EnrichedDuck): duck is EnrichedDuck {
+        return (duck as EnrichedDuck).farmingParams !== undefined;
+    }
+    const enrichedDucks: EnrichedDuck[] = ducks.filter(isEnrichedDuck) as EnrichedDuck[];
+    return enrichedDucks.filter((duck) => {
+        const toClaimEggLets = duck.farmingParams.toClaim ?? 0;
+        return toClaimEggLets > 0;
     });
 };
 
@@ -76,11 +80,10 @@ const callCollectFarmingReward = async (farmAddress, ducksWithReward) => {
 const payCollectiveFarmReward = async (farmAddress: addressId) => {
     log(`(CFRD) [${farmAddress}] Getting ducks with rewards`);
 
-    const ducksWithReward = await getDucksWithFarmingReward(farmAddress);
+    const ducksWithReward: EnrichedDuck[] = await getDucksWithFarmingReward(farmAddress);
     const totalReward =
         ducksWithReward.reduce((acc, duck) => {
-            const toClaim = typeof duck.toClaim === 'string' ? parseInt(duck.toClaim, 10) : duck.toClaim;
-
+            const toClaim = duck.farmingParams.toClaim;
             return acc + toClaim;
         }, 0) * 1e6;
     log(`(CFRD) [${farmAddress}] Found ${ducksWithReward.length} ducks with total reward ${totalReward}`);

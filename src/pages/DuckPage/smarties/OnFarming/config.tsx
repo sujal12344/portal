@@ -14,13 +14,13 @@ export const getStatistics = ({ data, t }: { data: IDuckDetails; t: TFunction })
     return [
         {
             title: t('duckpage.main_tab.on_farming.statistics.farming_power'),
-            value: `${farmingParams?.farmingPower !== undefined ? farmingParams?.farmingPower : 0} Farming Power`,
+            value: `${
+                farmingParams?.farmingPower !== undefined ? farmingParams?.farmingPower.toFixed(2) : 0
+            } Farming Power`,
         },
         {
             title: t('duckpage.main_tab.on_farming.statistics.total_claimed'),
-            value: `${
-                farmingParams?.lastCheckFarmedAmount !== undefined ? farmingParams.lastCheckFarmedAmount / 1e8 : 0 / 1e8
-            } EGG`,
+            value: `${farmingParams?.claimed !== undefined ? farmingParams.claimed / 1e8 : 0 / 1e8} EGG`,
         },
         {
             title: t('duckpage.main_tab.on_farming.statistics.to_be_claimed'),

@@ -26,6 +26,7 @@ import incubatorService from './IncubatorService';
 import scanService from './ScanService';
 import cacheService from './CacheService';
 import rentalDucksService from './RentalDucksService';
+import { Duck, EnrichedDuck } from '$shared/types/cache-api';
 
 class BackendDucksService extends CommonDucksService {
     helperService = helperService;
@@ -85,7 +86,7 @@ class BackendDucksService extends CommonDucksService {
             details?: boolean;
         },
         sort?: Sort,
-    ) => {
+    ): Promise<{ data: EnrichedDuck[] | Duck[]; pagination: Pagination }> => {
         const { unlocked, on, rentedByMe, size, page } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersDucks(
             address,

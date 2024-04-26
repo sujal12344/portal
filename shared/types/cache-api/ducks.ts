@@ -20,6 +20,19 @@ export interface Duck extends CommonNft {
     huntPower?: number;
 }
 
+export interface EnrichedDuck extends Duck {
+    eggProduction: string;
+    farmingParams: {
+        farmingPower: number;
+        globalFarmingPower: number;
+        stakedBefore: boolean;
+        toClaim: number;
+        globalInterest: number;
+        assetInterest: number;
+        claimed: number;
+    };
+}
+
 export interface DucksFilters extends Pagination {
     canBreed?: boolean;
 }

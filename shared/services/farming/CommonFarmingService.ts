@@ -120,6 +120,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
         toClaim: number;
         globalInterest: number;
         assetInterest: number;
+        claimed: number;
     }> => {
         const farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([
             `total_staked`,
@@ -131,9 +132,10 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
         const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;
         if (fp) {
             const data = (await this.fetchDataByKey<Owner>(`${duckId}_owner`))?.value || '';
-            const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower>([
+            const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
                 `address_${data}_asset_${duckId}_lastCheckInterest`,
                 `address_${data}_asset_${duckId}_farmingPower`,
+                `${data}_asset_${duckId}_claimed`,
             ]);
             const assetInterest = assetInfo.find(
                 (entry) => entry.key === `address_${data}_asset_${duckId}_lastCheckInterest`,
@@ -141,6 +143,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
             const fullFP = assetInfo.find(
                 (entry) => entry.key === `address_${data}_asset_${duckId}_farmingPower`,
             )?.value;
+            const claimed = assetInfo.find((entry) => entry.key === `${data}_asset_${duckId}_claimed`)?.value;
             const toClaim = this.calculateToClaim({
                 currentInterest: globalInterest || 0,
                 assetLastCheckInterest: assetInterest,
@@ -155,6 +158,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
                 globalInterest: globalInterest || 0,
                 assetInterest: assetInterest || 0,
                 exactFp: fullFP || 0,
+                claimed: claimed || 0,
             };
         } else {
             const height = await this.helperService.getBlockchainHeight();
@@ -171,6 +175,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
                 globalInterest: globalInterest || 0,
                 assetInterest: 0,
                 exactFp: 0,
+                claimed: 0,
             };
         }
     };
