@@ -30,10 +30,14 @@ export const setReferrerAddress = (referral: string): string => {
 
 export const getReferrerAddress = async (): Promise<string> => {
     const referrer = localStorage.getItem('referrer');
+    if (referrer) {
+        return referrer;
+    }
+
     const service = helperService;
     const userAddress: string = authService.getAccountAddress();
     const output = await service.http.get(`${API_URL}/v1/referrerByReferral/${userAddress}`);
-    return (referrer && referrer !== 'undefined') || output.data?.referrer || '';
+    return output.data?.referrer ? output.data.referrer : '';
 };
 
 export const getReferrerAddressAndStore = (authType: string, publicKey: string): string => {

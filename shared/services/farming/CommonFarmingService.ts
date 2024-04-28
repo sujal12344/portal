@@ -143,6 +143,8 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
             const fullFP = assetInfo.find(
                 (entry) => entry.key === `address_${data}_asset_${duckId}_farmingPower`,
             )?.value;
+            //TODO: We might put it in mongodb how much has been claimed for a certain user I guess.
+            //TODO; I guess this logic becomes easier if we know its locked in a duck house or not.
             const claimed = assetInfo.find((entry) => entry.key === `${data}_asset_${duckId}_claimed`)?.value;
             const toClaim = this.calculateToClaim({
                 currentInterest: globalInterest || 0,
