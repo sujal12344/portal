@@ -20,7 +20,7 @@ const BANNED_SENTENCES = [
 
 const consoleInterceptors: { [T in keyof typeof console]?: Array<(typeof console)[T]> } = {
     log: [
-        (...args: any[]): void => {
+        (...args): void => {
             const shouldBan = args.some((arg) => {
                 const strArg = arg?.toString();
 

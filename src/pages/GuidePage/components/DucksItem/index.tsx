@@ -1,4 +1,4 @@
-import { FC, SyntheticEvent } from 'react';
+import { FC } from 'react';
 import cn from 'classnames';
 import { Trans, useTranslation } from 'react-i18next';
 
@@ -14,7 +14,8 @@ import st from '../../GuidePage.module.scss';
 
 interface Props {
     activeId: GuideEnum;
-    onClick: (e: SyntheticEvent<HTMLButtonElement>) => void;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    onClick: any;
 }
 
 const DucksItem: FC<Props> = ({ activeId, onClick }) => {

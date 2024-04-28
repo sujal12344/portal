@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ChangeEventHandler, useCallback, useMemo } from 'react';
 import { RecoilState, useRecoilState } from 'recoil';
 

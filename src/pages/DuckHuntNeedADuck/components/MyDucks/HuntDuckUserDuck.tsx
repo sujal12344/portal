@@ -54,8 +54,9 @@ const HuntDuckUserDuck = ({ duck }: Props): JSX.Element => {
 
             await waitForTransaction();
             history.push(ROUTES.HUNT_MAP);
-        } catch (e: any) {
-            showErrorMessage(t, e.message, e);
+        } catch (e) {
+            const error = e as Error;
+            showErrorMessage(t, error.message, e);
         }
     });
 

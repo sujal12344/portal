@@ -37,6 +37,7 @@ export class AdminService {
         });
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     async getBannedPlayers({ authSignature }: { authSignature: AuthSignature }): Promise<any> {
         return this.helperService.http.get(this.getUrl(`/wars/banned`, authSignature));
     }
@@ -63,6 +64,7 @@ export class AdminService {
         return this.helperService.http.get(this.getUrl(`/wars/laps/${userAddress}`, authSignature));
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     async getByIp(lastIP: string, { authSignature }: { authSignature: AuthSignature }): Promise<any> {
         return this.helperService.http.get(this.getUrl(`/wars/ip/${lastIP}`, authSignature));
     }

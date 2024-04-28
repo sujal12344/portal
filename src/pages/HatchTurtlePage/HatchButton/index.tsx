@@ -26,7 +26,8 @@ const HatchButton: FC<Props> = ({ updatePageData }) => {
     const { userAddress, authType } = useAuth();
     const duckHatchPrice = useTurtleHatchPrice();
     const invalidateQueryCache = useInvalidateQueryCache(turtleHatchPriceQueryKey(), couponsQueryKey(userAddress));
-    const swalOptions = useMemo(() => getConfirmHatchingModalOptions(t, duckHatchPrice), [duckHatchPrice, t]);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const swalOptions = useMemo(() => getConfirmHatchingModalOptions(t, duckHatchPrice), [duckHatchPrice, t]) as any;
 
     const confirmHatch = useEffectiveCallback(async (isConfirm, swal) => {
         if (isConfirm && typeof duckHatchPrice === 'number') {

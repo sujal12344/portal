@@ -29,6 +29,7 @@ export default class RoundFeedback {
         const attack = move.actions.find(({ type }) => type === GameplayActionType.Attack);
         const pierce = move.actions.find(({ type }) => type === GameplayActionType.Piercing_Attack);
 
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const attackCard: GameplayMove = (round.availableMoves.get(sessionId) as any).moves.find(
             ({ key }) => key === move.moveKey,
         );
@@ -60,6 +61,7 @@ export default class RoundFeedback {
                     const opponentSessionId = opponent[0];
                     const opponentMoveKey = round.playersMoves.get(opponentSessionId);
                     const opponentCard: GameplayMove =
+                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
                         (round.availableMoves.get(opponentSessionId) as any).moves.find(
                             ({ key }) => key === opponentMoveKey?.moveKey,
                         ) || MOVE_DUMMY;
@@ -95,7 +97,7 @@ export default class RoundFeedback {
                               ) /
                               (10 / (10 - reflectFactor));
                     return copyAcc;
-                }, {} as any);
+                }, {});
 
                 if (reflectFactor) {
                     feedback[GameplayActionType.Reflect] = attack.targets.reduce((acc, item) => {
@@ -113,7 +115,7 @@ export default class RoundFeedback {
                                   ) /
                                   (10 / reflectFactor);
                         return copyAcc;
-                    }, {} as any);
+                    }, {});
                 }
 
                 feedback[GameplayActionType.Heal] = {
@@ -159,7 +161,7 @@ export default class RoundFeedback {
             }>
         >,
         setTimeout: React.Dispatch<React.SetStateAction<number>>,
-    ): any {
+    ) {
         let timeout: number;
         let unsubscribe;
 
@@ -171,7 +173,7 @@ export default class RoundFeedback {
                     const feedbackItem: { [key: string]: RoundFeedbackItem } = roundPlayerMoves.reduce(
                         (acc, [sessionId, move], idx, array) =>
                             RoundFeedback.accumulator(acc, [sessionId, move], idx, array, gameplay, round),
-                        {} as any,
+                        {},
                     );
 
                     setFeedback(feedbackItem);

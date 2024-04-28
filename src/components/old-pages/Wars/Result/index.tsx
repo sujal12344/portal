@@ -16,7 +16,13 @@ import NoWinners from '../../Wars2/NoWinners/NoWinners';
 
 interface ResultProps {
     wars: WarsState;
-    auth: any;
+    auth: {
+        eggsBalance: number;
+        wavesBalance: number;
+        publicKey: string;
+        type: string;
+        address: string;
+    };
 }
 const Result: FC<ResultProps> = ({ auth, wars }) => {
     const dispatch = useDispatch();

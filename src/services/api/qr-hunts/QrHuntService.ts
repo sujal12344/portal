@@ -7,6 +7,19 @@ import { API_URL } from '$/constants';
 import getDeviceId from '$/browser/localStorage/deviceId';
 import { axiosErrorHandler } from '$/utils/axios';
 
+interface ApiError {
+    message: string;
+    code: QR_HUNT_ERROR_CODE;
+}
+
+interface ErrorResponse {
+    redeemedAmount: number;
+    error?: ApiError;
+}
+
+// Defining 'addressId' if not already defined
+type addressId = string; // or whatever your actual type is
+
 class QrHuntService {
     private readonly eventType: QR_HUNT_EVENT;
 
@@ -26,7 +39,7 @@ class QrHuntService {
 
     fetchParticipantInfo = async (
         address?: addressId | undefined | null,
-    ): Promise<QRHuntParticipant & { error?: any }> => {
+    ): Promise<QRHuntParticipant & { error?: ApiError }> => {
         const deviceId = getDeviceId();
 
         try {
@@ -53,10 +66,7 @@ class QrHuntService {
         }
     };
 
-    savePhoneNumber = async (
-        address: addressId,
-        phoneNumber: string,
-    ): Promise<{ redeemedAmount: number; error?: any }> => {
+    savePhoneNumber = async (address: addressId, phoneNumber: string): Promise<ErrorResponse> => {
         const deviceId = getDeviceId();
 
         try {
@@ -110,10 +120,7 @@ class QrHuntService {
         }
     };
 
-    redeemCode = async (
-        code: string,
-        address?: addressId | undefined | null,
-    ): Promise<{ redeemedAmount: number; error?: any }> => {
+    redeemCode = async (code: string, address?: addressId | undefined | null): Promise<ErrorResponse> => {
         const deviceId = getDeviceId();
 
         try {
@@ -136,7 +143,7 @@ class QrHuntService {
         }
     };
 
-    redeemPrize = async (address: addressId): Promise<QRHuntParticipant & { error?: any }> => {
+    redeemPrize = async (address: addressId): Promise<QRHuntParticipant & { error?: ApiError }> => {
         try {
             const { data } = await axios.post<QRHuntParticipant>(`${this.baseUrl}/participants/${address}/prizes`);
 

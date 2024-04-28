@@ -16,6 +16,7 @@ export default class GameApiService {
         return result;
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static fetchLeaderboardData(gid: string): Promise<any[]> {
         return axios.get(`${this.API_PREFIX}/leaderboard/${gid}`).then(({ data }) => data);
     }

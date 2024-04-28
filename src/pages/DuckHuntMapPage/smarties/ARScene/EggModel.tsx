@@ -14,6 +14,7 @@ const eggModelScale = new Vector3(1, 1, 1);
 
 interface Props {
     egg: HuntEgg;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     threexRef: MutableRefObject<any>;
     onCapture: (image: string) => Promise<HuntReward | void>;
     changeCaptureAbility?: (canCapture: boolean) => void;

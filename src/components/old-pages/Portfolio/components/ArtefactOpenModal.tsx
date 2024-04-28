@@ -1,6 +1,6 @@
 import React, { FC, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import withReactContent from 'sweetalert2-react-content';
+import withReactContent, { ReactSweetAlert } from 'sweetalert2-react-content';
 import Swal from 'sweetalert2';
 
 import transactionService from '$/services/api/transaction';
@@ -75,7 +75,7 @@ const ArtefactOpenModalBody: FC<Props> = ({ onOpen, afterOpen, txId, boxId, addr
 };
 
 class ArtefactOpenModal {
-    public static fire(props: Props): Promise<any> {
+    public static fire(props: Props): Promise<void | (typeof Swal & ReactSweetAlert)> {
         const curtain = document.createElement('div');
         curtain.classList.add('lootbox-curtain');
 

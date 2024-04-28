@@ -25,6 +25,7 @@ const DuckHuntProfilePets: VFC = () => {
     const { data: pets }: { data?: IPets } = useGetPets();
     const { data: ducks = [] } = useLockedDucks();
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const ducksWithPets: IDucksWithPets[] = ducks.reduce((acc: any, duck) => {
         const petsForThisDuck = pets?.pets.find((pet) => pet.duckId === duck.assetId);
         const duckResponse = { ...duck, pets: {} };

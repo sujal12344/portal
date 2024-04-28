@@ -1,4 +1,4 @@
-import { SyntheticEvent, VFC, ComponentProps } from 'react';
+import { VFC, ComponentProps } from 'react';
 
 import Dropdown from '$/components/Dropdown';
 
@@ -7,7 +7,8 @@ import st from './SortBy.module.scss';
 interface Props {
     options: ComponentProps<typeof Dropdown>['items'];
     current: string;
-    onClick: (e: SyntheticEvent<HTMLButtonElement>) => void;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    onClick: any;
 }
 
 const SortBy: VFC<Props> = ({ options, current, onClick }) => (

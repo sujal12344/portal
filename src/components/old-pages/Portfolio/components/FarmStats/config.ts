@@ -27,6 +27,7 @@ const getDuckPrice = ({ loaded, ducksPrice, items }) => {
 
 interface IGetItems {
     loaded: boolean;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     items: { [index: number]: any[] };
     stats: {
         ducksPrice: string;
@@ -56,6 +57,7 @@ type TGetItem = {
     value: string;
     tooltipText: string;
     title: string;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     tooltipValues?: string | number | Record<string, any>;
 };
 
@@ -71,7 +73,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
         toClaimVeggs,
         userVeggFarmingPower,
         globalFarmingPowerVegg,
-        toClaimLegacys,
+        // toClaimLegacys,
         legacyFarmingPowers,
         globalLegacyFarmingPowers,
     } = stats;
@@ -85,7 +87,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
     ];
 
     const toClaimVegg = (Number(toClaimVeggs) / 1e8).toFixed(2);
-    const toClaimLegacy = Number(toClaimLegacys).toFixed(2);
+    // const toClaimLegacy = Number(toClaimLegacys).toFixed(2);
     const toClaims = (Number(toClaim) / 1e8).toFixed(2);
     const shareVeggFarmingPower = (Number(userVeggFarmingPower) / Number(globalFarmingPowerVegg)) * 100;
     const shareLegacyFarmingPower = (Number(legacyFarmingPowers) / Number(globalLegacyFarmingPowers)) * 100;

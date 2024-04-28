@@ -7,6 +7,7 @@ import { selectedEggIdAtom } from '$/pages/DuckHuntMapPage/state';
 
 import useWebSocketHuntService from '../useWebSocketHuntService';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const useSelectedEgg = (): [HuntEgg | null, any] => {
     const [selectedEggId, setSelectedEggId] = useRecoilState(selectedEggIdAtom);
     const { eggs } = useWebSocketHuntService();

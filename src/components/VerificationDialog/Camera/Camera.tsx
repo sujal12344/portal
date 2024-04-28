@@ -10,12 +10,12 @@ import { showErrorMessage } from '$/services/utils';
 import classes from './Camera.module.css';
 
 const Camera = ({ onConfirm, loading }: { loading: boolean; onConfirm: (image: string) => void }): JSX.Element => {
-    const videoElement = useRef<HTMLVideoElement | any>(null);
-    const rootElement = useRef<any>(null);
-    const currentStream = useRef<any>(null);
+    const videoElement = useRef<HTMLVideoElement>(null);
+    const rootElement = useRef<HTMLDivElement | null>(null);
+    const currentStream = useRef<MediaStream | null>(null);
     const { t } = useTranslation();
 
-    const getBoundaries = (): DOMRect => rootElement.current.getBoundingClientRect();
+    const getBoundaries = (): DOMRect | null => rootElement?.current?.getBoundingClientRect() as DOMRect;
 
     const play = useEffectiveCallback(async (): Promise<void> => {
         currentStream?.current?.getVideoTracks()[0].stop();

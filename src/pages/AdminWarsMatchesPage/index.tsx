@@ -76,7 +76,7 @@ const AdminWarsMatchesPage = (): JSX.Element => {
                     </thead>
                     <tbody>
                         {resultData?.result &&
-                            resultData?.result.map((item: any) => (
+                            resultData?.result.map((item: { _id: string | number }) => (
                                 <tr key={item._id} className={st.tr}>
                                     <td className={st.td}>{item._id}</td>
                                     <td>

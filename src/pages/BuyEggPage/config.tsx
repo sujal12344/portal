@@ -23,7 +23,7 @@ export const getSummaries = (
     t: TFunction,
     activeId: string,
     deposits: IPaymentLog[],
-    onClick: (e: SyntheticEvent<any>) => void,
+    onClick: (e: SyntheticEvent) => void,
     turnOffRouting?: boolean,
 ): Summary[] => [
     {

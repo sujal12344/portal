@@ -5,6 +5,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 type Getter<T> = (value: string | null) => T;
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const localStorageAtom = atomFamily<any, string>({
     key: 'local-storage',
     default: (key: string) => localStorage.getItem(key),

@@ -92,7 +92,7 @@ const StartAuctionButton = (): JSX.Element => {
                 userEGGBalanceQueryKey(userAddress),
             );
             showSuccessMessage(t, 'duckpage.auction.started');
-        } catch (e: any) {
+        } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
         setDisabledForm(false);

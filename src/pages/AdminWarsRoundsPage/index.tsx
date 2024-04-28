@@ -57,7 +57,7 @@ const AdminWarsMatchesPage = (): JSX.Element => {
                     </thead>
                     <tbody>
                         {resultData?.result[0]?.rounds &&
-                            resultData?.result[0]?.rounds.map((item: any) => (
+                            resultData?.result[0]?.rounds.map((item) => (
                                 <tr key={item.finishedAt} className={st.tr}>
                                     <td className={st.td}>{item.finishedAt}</td>
                                     <td>

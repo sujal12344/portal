@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { useHistory } from 'react-router-dom';
 
-import { ITurtlesDetails } from '$shared/types';
+import { ICachedMarketplaceDuck, ITurtlesDetails } from '$shared/types';
 
 import useAuth from '$/hooks/useAuth';
 import usePrice from '$/hooks/exchangers/usePrice';
@@ -20,6 +20,9 @@ import { enrichOfferData } from '../../utils';
 import getFooterConfig from './config';
 import st from './TabOffers.module.scss';
 import useFilteredGenes from '../../hooks/useFilteredGenes';
+import { IWithDuckParams, WithUsdAuctionData } from '../../types';
+
+type TFilteredOffers = ICachedMarketplaceDuck & WithUsdAuctionData & IWithDuckParams;
 
 const TurtleOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
@@ -37,7 +40,7 @@ const TurtleOffers = (): JSX.Element => {
         () => turtles?.map((turtle) => enrichOfferData(wavesPrice, eggPrice, turtle)),
         [turtles, eggPrice, wavesPrice],
     );
-    const filteredOffers = useFilteredOffers(turtlesOnSale as any);
+    const filteredOffers = useFilteredOffers(turtlesOnSale as TFilteredOffers[] | undefined);
     const filterGenes = useFilteredGenes(filteredOffers);
     const offers = useSortedItems(filterGenes);
 

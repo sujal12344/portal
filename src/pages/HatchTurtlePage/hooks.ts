@@ -64,7 +64,7 @@ export const usePageData = (): PageData => {
             await waitForTransaction();
             updatePageData();
             showSuccessMessage(t, 'turtles.hatch_success');
-        } catch (e: any) {
+        } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
     });

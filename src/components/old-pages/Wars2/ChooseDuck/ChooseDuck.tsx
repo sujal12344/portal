@@ -45,8 +45,10 @@ const filterDucks = (ducks: IDuckTypeExtended[], tab: ChooseDuckTab, address: st
 
 const ChooseDuck = (): JSX.Element => {
     const [playerState, setPlayerState] = useState<IPlayerState | null>(null);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const auth = useSelector((state) => (state as any).auth, shallowEqual);
-    const wars = useSelector((state) => (state as any).wars, shallowEqual) as WarsState;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const wars = useSelector((state) => (state as { wars: WarsState }).wars, shallowEqual) as WarsState;
     const [refreshLaps, setRefreshLaps] = useState<number>(0);
 
     const dispatch = useDispatch();
@@ -69,7 +71,7 @@ const ChooseDuck = (): JSX.Element => {
             ducksData.forEach((duck) => {
                 const params = ducksService.getDuckParametersFromGenotype(duck.name, {
                     assetId: duck.assetId,
-                }) as any;
+                });
                 // eslint-disable-next-line no-param-reassign
                 duck.backgroundColor = `#${DUCK_COLORS[params.color]}`;
                 // eslint-disable-next-line no-param-reassign

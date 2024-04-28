@@ -7,7 +7,8 @@ import paginationAtom from '../state/pagination';
 import useQueryParam, { TUseQueryParams } from './useQueryParam';
 
 function useFilters<K extends keyof Filters>(paramName: K): TUseQueryParams<Filters[K]> {
-    const [filters, setFilters] = useRecoilState(filtersAtom);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const [filters, setFilters] = useRecoilState<any>(filtersAtom);
     const setPagination = useSetRecoilState(paginationAtom);
     const listFilterName = `list-filter-${paramName}`;
     const { currentParam, handleChangeParam, loadChanges } = useQueryParam(paramName, filters, setFilters);

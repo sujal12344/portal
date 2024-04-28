@@ -19,15 +19,15 @@ import TurtlePreview from '../TurtlePreview';
 import st from './HatchingTurtle.module.scss';
 
 interface State {
-    turtleClaimedSwalOptions: any;
-    progressElement: any;
+    turtleClaimedSwalOptions: null;
+    progressElement: null;
     secondsRemaining: number;
 }
 
 interface Props {
     turtle: HatchingTurtlesParams;
     updatePageData: () => void;
-    lastBlock: any;
+    lastBlock;
 }
 
 const HatchingTurtle: FC<Props> = ({ turtle, updatePageData, lastBlock }) => {
@@ -119,7 +119,7 @@ const HatchingTurtle: FC<Props> = ({ turtle, updatePageData, lastBlock }) => {
             className={st.hatchedTurtle}
             imgClassName={st.hatchedTurtleImg}
             onClick={claimTheTurtle}
-            turtleClaimedSwalOptions={state.turtleClaimedSwalOptions as any}
+            turtleClaimedSwalOptions={state.turtleClaimedSwalOptions}
         />
     );
 };

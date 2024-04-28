@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import Color from 'color';
 
 import CommonBreedingService from '$shared/services/breeding';

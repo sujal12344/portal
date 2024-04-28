@@ -68,7 +68,7 @@ const MakeBidButton = (): JSX.Element => {
 
             setShowPlaceBidPanel(false);
             showSuccessMessage(t, 'duckpage.auction.bid_placed');
-        } catch (e: any) {
+        } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
         setDisabledBidPrice(false);

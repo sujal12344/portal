@@ -33,7 +33,7 @@ const loggerService = {
             attachStacktrace: true,
         });
     },
-    captureException: (exception: any): string | void =>
+    captureException: (exception): string | void =>
         isDevEnv() ? console.error(exception) : Sentry.captureException(exception),
 };
 

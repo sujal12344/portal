@@ -19,14 +19,15 @@ import st from './HatchingDuck.module.scss';
 import DuckPreview from '../DuckPreview/DuckPreview';
 
 interface State {
-    duckClaimedSwalOptions: any;
-    progressElement: any;
+    duckClaimedSwalOptions: null;
+    progressElement: null;
     secondsRemaining: number;
 }
 
 interface Props {
     duck: HatchingDuckParams;
     updatePageData: () => void;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     lastBlock: any;
 }
 

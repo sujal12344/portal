@@ -6,7 +6,7 @@ const use100RarityEggProduction = (): string => {
     const [eggProduction, setEggProduction] = useState('...');
 
     useEffect(() => {
-        //TODO; calculate this dynamiccaly
+        // TODO; calculate this dynamiccaly
         productionService.getEggProduction(8000).then(setEggProduction);
     }, []);
 

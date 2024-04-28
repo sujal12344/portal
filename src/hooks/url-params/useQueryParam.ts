@@ -9,6 +9,7 @@ export interface TUseQueryParams<V> {
     handleChangeParam: (value: V) => void;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function useQueryParam<Params extends Record<string, any>, P extends string & keyof Params>(
     paramName: P,
     filters: Params,

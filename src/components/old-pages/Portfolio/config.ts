@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { TFunction } from 'react-i18next';
 
 import { Worlds } from '$shared/enums';

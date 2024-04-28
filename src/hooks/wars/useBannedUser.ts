@@ -20,7 +20,9 @@ export interface IPlayerType {
     state: { [key: string]: IPlayerStatsType };
     isBanned: boolean;
     lastIp: string;
-    linkedAccounts: any;
+    linkedAccounts: {
+        result: Array<{ address: string }>;
+    };
 }
 export const bannedUsersWarsQueryKey = (): unknown[] => ['banned-users-wars'];
 

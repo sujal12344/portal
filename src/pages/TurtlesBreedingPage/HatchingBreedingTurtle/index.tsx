@@ -2,7 +2,7 @@ import { FC, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
-import type { HatchingTurtlesParams } from '$shared/types';
+import type { HatchingTurtlesParams, ILastBlockHeader } from '$shared/types';
 
 import { authService } from '$/services/authentication';
 import turtlesService from '$/services/api/turtles';
@@ -19,15 +19,16 @@ import TurtlePreview from '$/pages/HatchTurtlePage/TurtlePreview';
 import st from './HatchingTurtle.module.scss';
 
 interface State {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     turtleClaimedSwalOptions: any;
-    progressElement: any;
+    progressElement: null;
     secondsRemaining: number;
 }
 
 interface Props {
     turtle: HatchingTurtlesParams;
     updatePageData: () => void;
-    lastBlock: any;
+    lastBlock: ILastBlockHeader;
 }
 
 const HatchingBreedingTurtle: FC<Props> = ({ turtle, updatePageData, lastBlock }) => {
@@ -120,7 +121,7 @@ const HatchingBreedingTurtle: FC<Props> = ({ turtle, updatePageData, lastBlock }
             className={st.hatchedTurtle}
             imgClassName={st.hatchedTurtleImg}
             onClick={claimTheTurtle}
-            turtleClaimedSwalOptions={state.turtleClaimedSwalOptions as any}
+            turtleClaimedSwalOptions={state.turtleClaimedSwalOptions}
         />
     );
 };

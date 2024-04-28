@@ -47,7 +47,7 @@ const useCancelAuction = (): {
             );
 
             showSuccessMessage(t, 'duckpage.auction.canceled_auction');
-        } catch (e: any) {
+        } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
         setDisabledCancelAuctionBtn(false);

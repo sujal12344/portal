@@ -1,4 +1,3 @@
-import { SyntheticEvent } from 'react';
 import cn from 'classnames';
 
 import Dropdown from '$/components/Dropdown';
@@ -7,7 +6,8 @@ import st from './BuyVariantsDropdown.module.scss';
 
 interface Props {
     className?: string;
-    onClick: (e: SyntheticEvent<HTMLButtonElement>) => void;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    onClick: any;
     options: Array<{ name: string; title: string }>;
     current: string;
 }

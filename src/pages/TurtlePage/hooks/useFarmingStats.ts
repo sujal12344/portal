@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 
@@ -37,7 +38,7 @@ export const useFarmingStats = (): {
     const downloadPoolState = useEffectiveCallback(async () => {
         const data = await TurtlesFarmingService.getState();
         const dataMap = new Map();
-        const globalBalances: Array<{ key: string; value: any }> = [];
+        const globalBalances: Array<{ key: string; value: number }> = [];
         // let globalEarnings = 0;
 
         data.forEach((kv) => {

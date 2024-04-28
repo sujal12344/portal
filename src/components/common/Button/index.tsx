@@ -1,4 +1,5 @@
-import { useMemo, SyntheticEvent, forwardRef, ReactNode } from 'react';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React, { useMemo, SyntheticEvent, forwardRef, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import cn from 'classnames';
 
@@ -30,7 +31,7 @@ export interface Props {
     className?: string;
     color?: ButtonColor;
     href?: string;
-    startIcon?: any;
+    startIcon?: React.ReactNode;
     type?: 'icon-rounded';
     shape?: 'round' | 'square' | 'rounded' | 'oval';
     size?: 'small' | 'medium' | 'big' | 'biggest';

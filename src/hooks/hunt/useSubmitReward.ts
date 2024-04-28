@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useMutation, UseMutationResult } from 'react-query';
 
 import duckHuntService from '$/services/api/duck-hunt';

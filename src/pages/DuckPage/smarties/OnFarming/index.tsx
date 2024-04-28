@@ -1,8 +1,9 @@
-import React, { FC, ReactNode } from 'react';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ROUTES } from '$/constants';
-import { useRouteParams } from '$/hooks/react-router';
+import { WithHuntParams } from '$shared/types';
+import { WithRentalParams } from '$shared/types/hunt';
+
 import { checkTooLittleToClaim, getToClaim } from '$/utils/ducks';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
@@ -14,13 +15,14 @@ import useClaimHandler from './hooks/useClaimHandlers';
 import st from './OnFarming.module.scss';
 import { getStatistics } from './config';
 import useUnstakeHandler from './hooks/useUnstakeHandler';
+import { IDuckDetails } from '../../../../../shared/types/ducks';
 
 export interface IProps {
-    data?: any;
-    toClaim?: any;
+    data?: IDuckDetails & WithHuntParams & WithRentalParams;
+    toClaim?: number;
 }
 const OnFarming: FC<IProps> = ({ data, toClaim }) => {
-    const { nftId } = useRouteParams(ROUTES.DUCK);
+    // const { nftId } = useRouteParams(ROUTES.DUCK);
     const { t } = useTranslation();
 
     const handleClaim = useClaimHandler();

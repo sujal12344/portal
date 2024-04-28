@@ -95,7 +95,7 @@ const AdminHuntCaughtEggsPage = (): JSX.Element => {
                     </div>
                 </div>
             ) : (
-                <HuntCaughtEggsSearch onSearch={handleSearch} error={(error as any)?.message} />
+                <HuntCaughtEggsSearch onSearch={handleSearch} error={(error as Error)?.message} />
             )}
 
             <HuntCaughtEggsTable

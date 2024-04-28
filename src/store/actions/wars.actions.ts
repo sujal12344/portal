@@ -1,6 +1,6 @@
 import { AnyAction } from 'redux';
 
-import type { IFarmType, WarsState } from '$shared/types';
+import type { IDuckType, IFarmType, WarsState } from '$shared/types';
 
 export const LOAD_GAME_DATA = 'LOAD_GAME_DATA';
 export const LOAD_GAME_DATA_SUCCESS = 'LOAD_GAME_DATA_SUCCESS';
@@ -61,5 +61,14 @@ export type WarsActionType =
 
 export interface WarsAction {
     type: WarsActionType;
-    payload: any;
+    payload: {
+        error: string;
+        silent?: boolean;
+        winner: string;
+        winnerEarned: number;
+        isWin: boolean;
+        playerId: string;
+        opponentId: string;
+    } & IFarmType[] &
+        IDuckType;
 }

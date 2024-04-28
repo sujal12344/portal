@@ -122,9 +122,10 @@ export const useClaimReward = (collectiveFarmBalance: CollectiveFarmBalance): ((
             });
             await refreshTokensBalance();
             setPageState(ASYNC_STATE.SUCCESS);
-        } catch (e: any) {
+        } catch (e) {
+            const error = e as Error;
             setPageState(ASYNC_STATE.FAILURE);
-            showErrorMessage(t, e.message ?? '', e);
+            showErrorMessage(t, error.message ?? '', e);
         }
     }, [t, authType, title, stakingContract, refreshTokensBalance, setPageState]);
 };
@@ -141,6 +142,7 @@ export const usePetesHandler = (): {
 
     const authType = useSelector(authTypeSelector);
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const processWaitForTransaction = async (process: any, amount: any = null, trad = 'pete_stake') => {
         try {
             const { waitForTransaction } = amount

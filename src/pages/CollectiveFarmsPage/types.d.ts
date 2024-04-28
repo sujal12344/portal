@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { ICommonPageProps, ICommonPageState } from '$/components/old-pages/common.types';
 
 import type { ICollectiveFarmType } from '../../../cache/cache-common/types';

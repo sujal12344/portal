@@ -6,7 +6,7 @@ import { EGG_DECIMALS, TELEGRAM_LINK } from '$shared/constants';
 
 import { Tabs } from '../misc';
 
-export const TriggerBlock = (props: any): JSX.Element => {
+export const TriggerBlock = (props): JSX.Element => {
     const body = (
         <div
             className={`card ${props.className ? props.className : ''}`}
@@ -65,7 +65,7 @@ export const TriggerBlock = (props: any): JSX.Element => {
     );
 };
 
-export const getTriggerBlocks = ({ state, props }: any): JSX.Element | undefined | null => {
+export const getTriggerBlocks = ({ state, props }): JSX.Element | undefined | null => {
     if (!state.loaded || !state.duckLastPrice) return null;
     if (!state.auth || !state.auth.address || state.auth.address !== state.address) return null;
     const userEggBalance = parseFloat(props.auth.eggsBalance);
@@ -126,6 +126,7 @@ export const getTriggerBlocks = ({ state, props }: any): JSX.Element | undefined
     }
     if (state.activeTab === Tabs.AllDucks || state.activeTab === Tabs.OnFarming || state.activeTab === Tabs.OnSale) {
         //    show ways how to spend EGG on hatching
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const triggerBlockTips: any[] = [];
         if (userEggBalance > 5) {
             triggerBlockTips.push(

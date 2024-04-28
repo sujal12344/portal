@@ -23,7 +23,7 @@ interface Props {
     id: string;
     activeId: string;
     deposit: IPaymentLog;
-    onClick: (e: SyntheticEvent<any>) => void;
+    onClick: (e: SyntheticEvent) => void;
     turnOffRouting?: boolean;
 }
 

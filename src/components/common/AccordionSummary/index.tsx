@@ -5,7 +5,7 @@ import st from './AccordionSummary.module.scss';
 
 export type TitleProps = {
     id: string;
-    onClick?: (e: SyntheticEvent<any>) => void;
+    onClick?: (e: SyntheticEvent) => void;
     titleClassName: string;
 };
 
@@ -16,7 +16,7 @@ interface Props {
     className?: string;
     openClassName?: string;
     titleClassName?: string;
-    onClick?: (e: SyntheticEvent<any>) => void;
+    onClick?: (e: SyntheticEvent) => void;
     getTitleComponent?: (props: TitleProps) => ReactNode;
 }
 

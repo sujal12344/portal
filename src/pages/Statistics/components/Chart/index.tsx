@@ -27,25 +27,23 @@ const Chart: React.FC<IVolumeChart> = ({ timeSeriesData, timeSeriesDataTRTL }) =
         .sort((a, b) => new Date(a).getTime() - new Date(b).getTime())
         .map((d: string) => dayjs(d).format('MMM D YYYY'));
 
-    const breedings = yearDates.map((date) => {
-        return timeSeriesData.breedings.find((a) => a.date === date) || { date, count: 0 };
-    });
-    const hatches = yearDates.map((date) => {
-        return timeSeriesData.hatches.find((a) => a.date === date) || { date, count: 0 };
-    });
-    const rebirths = yearDates.map((date) => {
-        return timeSeriesData.rebirths.find((a) => a.date === date) || { date, count: 0 };
-    });
+    const breedings = yearDates.map(
+        (date) => timeSeriesData.breedings.find((a) => a.date === date) || { date, count: 0 },
+    );
+    const hatches = yearDates.map((date) => timeSeriesData.hatches.find((a) => a.date === date) || { date, count: 0 });
+    const rebirths = yearDates.map(
+        (date) => timeSeriesData.rebirths.find((a) => a.date === date) || { date, count: 0 },
+    );
 
-    const breedings_trtl = yearDates.map((date) => {
-        return timeSeriesDataTRTL.breedings.find((a) => a.date === date) || { date, count: 0 };
-    });
-    const hatches_trtl = yearDates.map((date) => {
-        return timeSeriesDataTRTL.hatches.find((a) => a.date === date) || { date, count: 0 };
-    });
-    const rebirths_trtl = yearDates.map((date) => {
-        return timeSeriesDataTRTL.rebirths.find((a) => a.date === date) || { date, count: 0 };
-    });
+    const breedings_trtl = yearDates.map(
+        (date) => timeSeriesDataTRTL.breedings.find((a) => a.date === date) || { date, count: 0 },
+    );
+    const hatches_trtl = yearDates.map(
+        (date) => timeSeriesDataTRTL.hatches.find((a) => a.date === date) || { date, count: 0 },
+    );
+    const rebirths_trtl = yearDates.map(
+        (date) => timeSeriesDataTRTL.rebirths.find((a) => a.date === date) || { date, count: 0 },
+    );
     const options = {
         title: {
             text: 'Breeding - Hatches - Rebirths (Duck and Turtle)',

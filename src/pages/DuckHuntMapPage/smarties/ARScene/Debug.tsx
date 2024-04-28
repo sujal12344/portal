@@ -4,7 +4,7 @@ import arSceneEventBus from './ARSceneEventBus';
 import classes from './debug.module.scss';
 
 const Debug: FC = () => {
-    const [debug, setDebug] = useState<any>({
+    const [debug, setDebug] = useState<{ distance: number }>({
         distance: -99999,
     });
 

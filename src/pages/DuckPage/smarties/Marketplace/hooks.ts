@@ -76,7 +76,7 @@ const useInitAuction = ({
 
             onTradeSendSuccess?.();
             showSuccessMessage(t, 'duckpage.auction.started');
-        } catch (e: any) {
+        } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
         onTradeSendEnd?.();

@@ -27,6 +27,7 @@ export default class GameplayService {
 
     private static messagesHandlers: { [key in GameplayEvents]?: Array<(state: Gameplay) => void> } = {};
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static matchmakingRoom: Room<any>;
 
     static hasPlayerSignedMatch = false;
@@ -53,6 +54,7 @@ export default class GameplayService {
 
     static subscribeForMessage(msgType: GameplayEvents, handler: (state: Gameplay) => void): () => void {
         if (!this.messagesHandlers[msgType]) this.messagesHandlers[msgType] = [];
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const handlers = this.messagesHandlers[msgType] as any;
         handlers.push(handler);
         return () => {
@@ -85,7 +87,7 @@ export default class GameplayService {
     //     } catch (e) {}
     // }
 
-    static async matchMaking(client: Client, options: any): Promise<Room> {
+    static async matchMaking(client: Client, options): Promise<Room> {
         const matchmakingRoom = await client.joinOrCreate('MatchmakingRoom', options);
         this.matchmakingRoom = matchmakingRoom;
 
@@ -113,6 +115,7 @@ export default class GameplayService {
         }
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static async joinGame(server: string, fightId: string): Promise<any> {
         if (this.fightRoom) await this.leaveGame();
         const ssl = window.location.protocol === 'https:' || !server.includes('localhost');
@@ -158,7 +161,9 @@ export default class GameplayService {
             this.handlers.forEach((handler) => handler(state));
         });
         this.fightRoom.onMessage('*', (type, data) => {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             if (this.messagesHandlers.hasOwnProperty(type as any)) {
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 this.messagesHandlers[type as any].forEach((handler) => handler(data));
             }
         });
@@ -170,7 +175,7 @@ export default class GameplayService {
         //         });
         //     });
         // }
-
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         return new Promise<any>((resolve) => {
             this.fightRoom?.onMessage(GameplayEvents.WAIT_FOR_SIGN, () => {
                 log('wait for sign');
@@ -185,6 +190,7 @@ export default class GameplayService {
             await this.fightRoom.leave(true);
             // localStorage.removeItem(PREVIOUS_SESSION_KEY);
         }
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         this.fightRoom = undefined as any;
     }
 
@@ -262,7 +268,7 @@ export default class GameplayService {
             const winner =
                 this.gameplayState?.winner === 'NOBODY'
                     ? 'NOBODY'
-                    : this.gameplayState?.players[this.gameplayState?.winner as any].id;
+                    : this.gameplayState?.players[this.gameplayState?.winner as string].id;
             const encodedWinner = new TextEncoder().encode(
                 winner + (this.gameplayState?.id ? this.gameplayState.id : 'gameplayStateIdNotAvailable'),
             );
@@ -274,7 +280,7 @@ export default class GameplayService {
             });
         }
         const signature = await authService.signGameData(authType, txData);
-        const { k: publicKey } = AuthDataSignService.authParams as any;
+        const { k: publicKey } = AuthDataSignService.authParams as { k: string };
         GameplayService.signGame(
             {
                 timestamp,

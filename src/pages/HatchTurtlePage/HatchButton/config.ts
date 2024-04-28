@@ -2,8 +2,25 @@ import type { WithTranslation } from 'react-i18next';
 
 import { toEggs } from '$shared/domain/amounts';
 
+interface ButtonOptions {
+    text: string;
+    value: boolean | null;
+    visible: boolean;
+    className: string;
+    closeModal: boolean;
+}
+
+interface ModalOptions {
+    title: string;
+    text: string;
+    buttons: {
+        cancel: ButtonOptions;
+        confirm: ButtonOptions;
+    };
+}
+
 // eslint-disable-next-line import/prefer-default-export
-export const getConfirmHatchingModalOptions = (t: WithTranslation['t'], lastDuckPrice: eggint): any => ({
+export const getConfirmHatchingModalOptions = (t: WithTranslation['t'], lastDuckPrice: eggint): ModalOptions => ({
     title: t('incubator.hatching.hatch_confirmation'),
     text: t('incubator.hatching.confirmation_text', {
         duckPrice: toEggs(lastDuckPrice),

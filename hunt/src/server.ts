@@ -51,8 +51,8 @@ server.ws('/live', {
             const result = await websocketsHandlers.handleMessage(message);
 
             ws.send(JSON.stringify(result), isBinary, true);
-        } catch (error: any) {
-            if (error.message !== 'Invalid access of closed uWS.WebSocket/SSLWebSocket.') {
+        } catch (error: unknown) {
+            if (error instanceof Error) {
                 log('[ERROR][WS]', error);
                 sentryLoggerService.captureException(error);
             }

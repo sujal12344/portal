@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import APP_CONFIGS, { AppConfigs } from '$shared/constants/configs';
 
 import configsMap from './configsMap';
@@ -21,7 +22,7 @@ function getConfig<
 function getConfig<Keys extends [keyof AppConfigs, ...string[]]>(...keys: Keys): Get<Keys, AppConfigs> {
     const key = keys.reduce((config: AppConfigs | string, key) => config[key], APP_CONFIGS as any);
 
-    return configsMap.get(key);
+    return configsMap?.get(key) as Get<Keys, AppConfigs>;
 }
 
 export default getConfig;

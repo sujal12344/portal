@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react';
 import { bindActionCreators } from 'redux';
 import { Alert, Button, Modal, ModalBody, ModalFooter, ModalHeader } from 'reactstrap';
@@ -702,8 +703,8 @@ class Portfolio extends React.Component<IProps, IState> {
         let spiceProduction = 0;
         let eggProductionActive = 0;
         let toClaim = 0;
-        let legacyFarmingPower = 0;
-        let globalLegacyFarmingPower = 0;
+        const legacyFarmingPower = 0;
+        const globalLegacyFarmingPower = 0;
         let toClaimVegg = 0;
         let veggFarmingPower = 0;
         let globalVeggFarmingPower = 0;

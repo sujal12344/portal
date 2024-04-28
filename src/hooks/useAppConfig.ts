@@ -23,7 +23,7 @@ function useAppConfig<
 function useAppConfig<Keys extends [keyof AppConfigs, ...string[]]>(...keys: Keys): Get<Keys, AppConfigs> {
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
-    return useMemo(() => appConfigs.getConfig(...keys), [keys]) as any;
+    return useMemo(() => appConfigs.getConfig(...keys), [keys]);
 }
 
 export default useAppConfig;

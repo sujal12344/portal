@@ -23,10 +23,10 @@ import {
     loadGameDataSuccess,
     START_GAME,
     START_MATCHMAKING,
-    WarsAction,
 } from '../actions/wars.actions';
 
-const warsMiddleware: Middleware = (store) => (next) => async (action: WarsAction) => {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const warsMiddleware: Middleware = (store) => (next) => async (action: any) => {
     const result = next(action);
     const auth = store.getState().auth;
     const fetchAvailableGame = (silent = false) =>

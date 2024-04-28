@@ -4,10 +4,22 @@ import Jdenticon from 'react-jdenticon';
 import { Button } from 'reactstrap';
 
 import { WAVES_DECIMALS } from '$shared/constants';
+import { IAuctionBidForAsset } from '$shared/types';
 
 import { shortAddress } from '$/services/utils';
 
-const BidOption = (props: any): JSX.Element => {
+interface IProps {
+    currentAuction: boolean;
+    wavesPrice: number;
+    eggPrice: number;
+    duckOwner: string;
+    currentUserAddress: string;
+    acceptBid: (auctionId: string, bidId: string) => void;
+    cancelBid: (auctionId: string, bidId: string) => void;
+    bid: IAuctionBidForAsset;
+}
+
+const BidOption = (props: IProps): JSX.Element => {
     const bidAssetName = props.bid.eggSell ? 'EGG' : 'WAVES';
     const assetPrice = props.bid.eggSell ? props.eggPrice : props.wavesPrice;
 

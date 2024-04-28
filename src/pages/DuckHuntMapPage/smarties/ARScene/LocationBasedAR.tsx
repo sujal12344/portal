@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { MutableRefObject, RefObject, useEffect, useRef } from 'react';
 import * as THREE from 'three';
 

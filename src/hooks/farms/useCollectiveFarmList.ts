@@ -6,10 +6,9 @@ import collectiveFarmsService from '$/services/api/collective-farm';
 
 export const collectiveFarmListQueryKey = (): string[] => ['collective-farms'];
 
-const useCollectiveFarmList = (): UseQueryResult<ICollectiveFarms[]> => {
-    return useQuery(collectiveFarmListQueryKey(), async () => collectiveFarmsService.getActiveCollectiveFarms(), {
+const useCollectiveFarmList = (): UseQueryResult<ICollectiveFarms[]> =>
+    useQuery(collectiveFarmListQueryKey(), async () => collectiveFarmsService.getActiveCollectiveFarms(), {
         staleTime: Infinity,
     });
-};
 
 export default useCollectiveFarmList;

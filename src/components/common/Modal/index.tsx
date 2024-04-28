@@ -18,6 +18,7 @@ interface IProps {
 }
 
 const Modal: FC<IProps> = ({ isShown, hideCloseButton, children, className, overlayClassName, onClose }) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const ref = useOnclickOutside(onClose as any);
 
     useLockBodyScroll(isShown);

@@ -9,7 +9,7 @@ import st from './DuckPreview.module.scss';
 interface Props {
     name: string;
     assetId: string;
-    duckImg: any;
+    duckImg: string;
 }
 
 const DuckPreview: FC<Props> = ({ name, assetId, duckImg }) => (

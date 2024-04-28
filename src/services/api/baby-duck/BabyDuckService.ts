@@ -37,6 +37,7 @@ class FrontendBabyDuckService extends CommonBabyDuckService {
 
         return data?.entity ?? [];
     };
+
     /**
      * Returns detailed information about the baby duck
      * @param {string} ducklingId

@@ -348,7 +348,7 @@ export class ProviderKeeperMobile implements Provider {
 
             openAnotherWebsite(url);
         }
-        return request as any;
+        return request as T;
     }
 
     private async canOpenKeeperApp() {

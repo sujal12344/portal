@@ -25,9 +25,9 @@ const CalendarCells = ({ currentMonth, caughtEggs, rewards, onDayClick }: Props)
     const startDate = dayjs(monthStart).startOf('week').add(1, 'day');
     const endDate = dayjs(monthEnd).endOf('week');
 
-    const rows = [] as any;
+    const rows = [] as JSX.Element[];
 
-    let days = [] as any;
+    let days = [] as JSX.Element[];
     let day = startDate;
     let formattedDate = '';
 

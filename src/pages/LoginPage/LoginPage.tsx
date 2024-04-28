@@ -14,7 +14,7 @@ import TextBox from './components/TextBox/TextBox';
 import './LoginPage.scss';
 
 interface Props {
-    actions: any;
+    actions;
     auth: {
         address: string;
         publicKey: string;

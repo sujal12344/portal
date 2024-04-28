@@ -22,20 +22,20 @@ const AdminBabyDuckCleanPage = (): JSX.Element => {
 
     const onPay = useEffectiveCallback((ducklingId: string) => {
         payRewards({ assetId: ducklingId }).then(() => {
-            showSuccessMessage(t, 'Deleted successfully ' + ducklingId);
+            showSuccessMessage(t, `Deleted successfully ${ducklingId}`);
         });
     });
 
     return (
         <div className={st.container}>
-            {/*<HuntCaughtEggsSearch onSearch={handleSearch}/>*/}
+            {/* <HuntCaughtEggsSearch onSearch={handleSearch}/> */}
 
-            {/*<div className={st.card}>*/}
-            {/*	<div className={st.raw}>*/}
-            {/*		<Label>Duckling </Label>*/}
-            {/*		{duckling && <Link to={generatePath(ROUTES.DUCKLING, {nftId: duckling})}>{duckling}</Link>}*/}
-            {/*	</div>*/}
-            {/*</div>*/}
+            {/* <div className={st.card}> */}
+            {/*	<div className={st.raw}> */}
+            {/*		<Label>Duckling </Label> */}
+            {/*		{duckling && <Link to={generatePath(ROUTES.DUCKLING, {nftId: duckling})}>{duckling}</Link>} */}
+            {/*	</div> */}
+            {/* </div> */}
 
             <div className={st.tableContainer}>
                 <table className={st.table}>

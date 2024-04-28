@@ -49,9 +49,10 @@ const useStakeFarmTokens = (
             await refreshTokensBalance();
             setPageState(ASYNC_STATE.SUCCESS);
             setModalVisibility(false);
-        } catch (e: any) {
+        } catch (e) {
+            const error = e as Error;
             setPageState(ASYNC_STATE.FAILURE);
-            showErrorMessage(t, e.message ?? '', e);
+            showErrorMessage(t, error.message ?? '', e);
         }
     }, [
         t,

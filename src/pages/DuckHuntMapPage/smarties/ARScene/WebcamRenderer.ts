@@ -92,18 +92,19 @@ export default class WebcamRenderer {
                 interAttemptsSleepTime: 1000,
                 isResultSatisfies: (stream) => !!stream?.active,
             });
-        } catch (e: any) {
-            if (e.name === 'OverconstrainedError') {
+        } catch (e) {
+            const error = e as Error;
+            if (error.name === 'OverconstrainedError') {
                 throw new Error('Device does not support AR');
             }
-            if (e.name === 'AbortError') {
+            if (error.name === 'AbortError') {
                 throw new Error('You have aborted AR scene');
             }
-            if (e.name === 'NotAllowedError') {
+            if (error.name === 'NotAllowedError') {
                 throw new Error('Access to the camera is required');
             }
 
-            throw new Error(e.message);
+            throw new Error(error.message);
         }
 
         await sleep(300);

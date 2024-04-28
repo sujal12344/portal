@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react';
 
 import swal from '@sweetalert/with-react';
@@ -10,7 +11,7 @@ import './SwalWrapper.scss';
 function OpenSwalWrapper(
     type: SwalType = SwalType.Simple,
     data: SwalWrapperExtendedInterface | Record<string, any> = {},
-): any {
+) {
     if (type === SwalType.Simple) {
         return swal(data);
     }

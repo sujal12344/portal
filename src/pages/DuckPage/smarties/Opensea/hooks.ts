@@ -61,8 +61,9 @@ const useSendToOpensea = ({
 
             onTradeSendSuccess?.();
             showSuccessMessage(t, 'duckpage.opensea.started');
-        } catch (e: any) {
-            showErrorMessage(t, e.message.toString());
+        } catch (e) {
+            const error = e as Error;
+            showErrorMessage(t, error.message.toString());
         }
         onTradeSendEnd?.();
     });

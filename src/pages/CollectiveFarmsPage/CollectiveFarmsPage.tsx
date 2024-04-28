@@ -143,8 +143,10 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
 
     updatePageData = async () => {
         try {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             let collectiveFarms: any[] = await collectiveFarmService.getActiveCollectiveFarms();
             const rewardsByCollectiveFarmMap = new Map<string, number>();
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const paymentsByCollectiveFarms = new Map<string, any[]>();
             const balancesMap = new Map<string, number>();
             if (this.props.auth.address) {
@@ -207,6 +209,7 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
                 },
             );
 
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const updatedCollectiveFarms: any = [];
             //     load kinda async
             for (const farm of collectiveFarms) {

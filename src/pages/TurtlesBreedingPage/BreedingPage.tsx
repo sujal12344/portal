@@ -1,6 +1,8 @@
 import React from 'react';
 import cn from 'classnames';
 
+import { ILastBlockHeader } from '$shared/types';
+
 import useAuth from '$/hooks/useAuth';
 import PageLoader from '$/components/common/PageLoader';
 import ContentWrapper from '$/components/layout/ContentWrapper';
@@ -37,7 +39,7 @@ const BreedingPage = (): JSX.Element => {
                         <HatchingBreedingTurtle
                             key={params.txId}
                             updatePageData={updatePageData}
-                            lastBlock={lastBlock}
+                            lastBlock={lastBlock as ILastBlockHeader}
                             turtle={params}
                         />
                     ))}
@@ -64,7 +66,7 @@ const BreedingPage = (): JSX.Element => {
                         <HatchingBreedingTurtle
                             key={params.txId}
                             updatePageData={updatePageData}
-                            lastBlock={lastBlock}
+                            lastBlock={lastBlock as ILastBlockHeader}
                             turtle={params}
                         />
                     ))}

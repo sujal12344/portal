@@ -34,7 +34,8 @@ const BuyEggPage: VFC<Props> = ({ turnOffRouting, isHuntDuck, onFillingDeposit }
             setTabInitialValue(undefined);
         },
         [setTabInitialValue],
-    );
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    ) as any;
 
     const summaries = useMemo(
         () => getSummaries(t, activeId, deposits, handleClick, turnOffRouting),

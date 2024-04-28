@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ChangeEventHandler, FormEventHandler, KeyboardEventHandler, SyntheticEvent, useState } from 'react';
 
 import useEffectiveCallback from './useEffectiveCallback';

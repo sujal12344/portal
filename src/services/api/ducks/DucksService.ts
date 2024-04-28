@@ -1,9 +1,11 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { DuckConnection, IDuckDetails, WithHuntParams } from '$shared/types';
 import { urlString } from '$shared/utils';
 import { isAddress } from '$shared/domain/guards';
 import CommonDucksService from '$shared/services/ducks';
 import { WithRentalParams } from '$shared/types/hunt';
 import { IPets } from '$shared/types/ducks';
+import { getAddress } from '$shared/domain/constants';
 
 import { API_URL, APP_URL, HUNT_SERVICE_HOST, IMAGES_SERVICE_URL } from '$/constants';
 
@@ -30,7 +32,6 @@ import incubatorService from '../incubator';
 import scanService from '../scan';
 import veggFarmingService from '../vegg-farming';
 import farmingService from '../farming';
-import { getAddress } from '$shared/domain/constants';
 
 class FrontendDucksService extends CommonDucksService {
     helperService = helperService;
@@ -141,7 +142,7 @@ class FrontendDucksService extends CommonDucksService {
 
         const AddAchievementsPromises = result.data.map((duck) => duck);
         const resultDuckWithAch = await scanService.fetchAchievementsForDucks(AddAchievementsPromises);
-        //TODO: check if rental is correct
+        // TODO: check if rental is correct
         AddAchievementsPromises.forEach((duck) => {
             const duckDetails = {
                 ...duck,
@@ -159,14 +160,14 @@ class FrontendDucksService extends CommonDucksService {
                 onSale: duck.locks.some(
                     (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
                 ),
-                //TODO: check if rental is correct
+                // TODO: check if rental is correct
                 inRental: duck.locks.some(
                     (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.rental,
                 ),
                 inWars: duck.locks.some(
                     (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.wars,
                 ),
-                //TODO: hunt does not appear to be correct in locks?
+                // TODO: hunt does not appear to be correct in locks?
                 inHunt: duck.locks.some(
                     (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.hunt,
                 ),

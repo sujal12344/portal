@@ -24,7 +24,7 @@ interface Props {
 
 const ARScene = ({ egg }: Props): JSX.Element => {
     const { userAddress, signature } = useAuth();
-    const threexRef = useRef<any>();
+    const threexRef = useRef();
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const arVideoRef = createRef<HTMLVideoElement>();
     const setReward = useSetRecoilState(rewardAtom);

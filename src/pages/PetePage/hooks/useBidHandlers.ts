@@ -45,7 +45,7 @@ const useBidHandlers = (): {
             await waitForTransaction();
             await invalidateQueryCache();
             showSuccessMessage(t, 'duckpage.auction.bid_accepted');
-        } catch (e: any) {
+        } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
     });
@@ -65,7 +65,7 @@ const useBidHandlers = (): {
             await waitForTransaction();
             await invalidateQueryCache();
             showSuccessMessage(t, 'duckpage.auction.canceled_bid');
-        } catch (e: any) {
+        } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
         setDisabledCancelBid(false);

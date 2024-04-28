@@ -7,6 +7,7 @@ import { WAVES_DECIMALS } from '$shared/constants';
 
 import { shortAddress } from '$/services/utils';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const BidOption = (props: any): JSX.Element => {
     const bidAssetName = props.bid.eggSell ? 'EGG' : 'WAVES';
     const assetPrice = props.bid.eggSell ? props.eggPrice : props.wavesPrice;

@@ -17,7 +17,8 @@ export interface TUseQueryParams<V> {
 function useQueryParam(
     paramName: string,
     filters: Filters | Sorts | Pagination,
-    setFilters: SetterOrUpdater<any>,
+    setFilters: SetterOrUpdater<Sorts>,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): TUseQueryParams<any> {
     const { pathname, search } = useLocation();
     const history = useHistory();

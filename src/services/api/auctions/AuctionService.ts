@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import Cache from '$shared/structures/Cache';
 import CommonAuctionService from '$shared/services/auction';
 import type { ICachedMarketplace } from '$shared/types';
@@ -92,8 +93,9 @@ class FrontendAuctionService extends CommonAuctionService {
             };
 
             return dataWithStrategy;
-        } catch (error: any) {
-            console.error('An error occurred in method fetchCachedMarketplace:', error.message);
+        } catch (error) {
+            const err = error as Error;
+            console.error('An error occurred in method fetchCachedMarketplace:', err);
             return {};
         }
     };
@@ -121,8 +123,9 @@ class FrontendAuctionService extends CommonAuctionService {
             };
 
             return dataWithStrategy;
-        } catch (error: any) {
-            console.error('An error occurred in method fetchCachedMarketplaceRentalMyDucks:', error.message);
+        } catch (error) {
+            const err = error as Error;
+            console.error('An error occurred in method fetchCachedMarketplaceRentalMyDucks:', err.message);
             return {};
         }
     };
@@ -145,8 +148,9 @@ class FrontendAuctionService extends CommonAuctionService {
 
             this.marketplaceCache.data = dataWithStrategy;
             return dataWithStrategy;
-        } catch (error: any) {
-            console.error('An error occurred in method fetchCachedMarketplace:', error.message);
+        } catch (error) {
+            const err = error as Error;
+            console.error('An error occurred in method fetchCachedMarketplace:', err.message);
             return {};
         }
     };

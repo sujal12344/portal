@@ -96,7 +96,7 @@ const TabRebirth: FC = () => {
             await waitForTransaction();
             swal.close();
             history.replace(generatePath(ROUTES.REBIRTH_TURTLE, { nftId: assetId }));
-        } catch (e: any) {
+        } catch (e) {
             swal.close();
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

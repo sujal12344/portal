@@ -56,8 +56,9 @@ const HuntDuckOnSale = ({ duck, disabled, className }: Props): JSX.Element => {
             showSuccessMessage(t, 'duckpage.auction.bought_instantly');
 
             history.push(ROUTES.HUNT_NEED_DUCK_MY_DUCKS);
-        } catch (e: any) {
-            showErrorMessage(t, e.message, e);
+        } catch (e) {
+            const error = e as Error;
+            showErrorMessage(t, error.message, e);
         }
     });
 

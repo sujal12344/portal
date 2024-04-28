@@ -47,7 +47,7 @@ const BidItemButton = ({ auction }: Props): JSX.Element => {
             }
             await invalidateQueryCache();
             showSuccessMessage(t, 'duckpage.auction.canceled_bid');
-        } catch (e: any) {
+        } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
         setDisabled(false);

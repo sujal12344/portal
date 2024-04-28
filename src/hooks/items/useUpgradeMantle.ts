@@ -25,6 +25,7 @@ export type TUseUpgradeMantle = {
     currentLevel: number;
     selectedLevel: number;
     upgradePrice: number;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     handleUpgradeMantle: () => Promise<any>;
     setUpgradeData: Dispatch<SetStateAction<Partial<TUpgradeMantle>>>;
 };

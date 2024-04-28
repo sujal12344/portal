@@ -1,3 +1,5 @@
+import { AxiosError } from 'axios';
+
 import type { AdminEgg, AssetDetails, AuthSignature, HuntReward, HuntUserStats, WithHuntParams } from '$shared/types';
 import { isAddress } from '$shared/domain/guards';
 import { getAddress } from '$shared/domain/constants';
@@ -22,6 +24,14 @@ import { Config, HuntBooster, LeaderboardRes, LeaderboardRow, LivenessCheck, Use
 
 const HUNT_DAPP_ADDRESS = getAddress('NEW_HUNT_DAPP');
 const DUCK_CAPACITY_ADDRESS = getAddress('DUCK_CAPACITY_DAPP');
+
+type UserStats = {
+    maxEggsPerDay: number;
+    totalCapacity: number;
+    openedEggsLast24h: number;
+    totalEarned: number;
+    totalOpened: number;
+};
 
 class FrontendDuckHuntService extends CommonThirdPartyService {
     protected DAPP_ADDRESS = HUNT_DAPP_ADDRESS;
@@ -62,8 +72,9 @@ class FrontendDuckHuntService extends CommonThirdPartyService {
             );
 
             return data;
-        } catch (e: any) {
-            throw new Error(e?.response?.data?.message);
+        } catch (e) {
+            const error = e as AxiosError;
+            throw new Error(error?.response?.data?.message as string | undefined);
         }
     };
 
@@ -111,7 +122,7 @@ class FrontendDuckHuntService extends CommonThirdPartyService {
         return data;
     };
 
-    fetchStatsOnDeviceId = async (deviceId: string): Promise<any> => {
+    fetchStatsOnDeviceId = async (deviceId: string): Promise<UserStats> => {
         const { data } = await helperService.http.get(`${API_URL}/hunt/v1/devices/${deviceId}/stats`);
 
         return data;
@@ -527,8 +538,9 @@ class FrontendDuckHuntService extends CommonThirdPartyService {
             );
 
             return data;
-        } catch (e: any) {
-            throw new Error(e?.response?.data?.message);
+        } catch (e: unknown) {
+            const error = e as AxiosError;
+            throw new Error(error?.response?.data?.message);
         }
     };
 
@@ -545,8 +557,9 @@ class FrontendDuckHuntService extends CommonThirdPartyService {
             );
 
             return data;
-        } catch (e: any) {
-            throw new Error(e?.response?.data?.message);
+        } catch (e: unknown) {
+            const error = e as AxiosError;
+            throw new Error(error?.response?.data?.message);
         }
     };
 
@@ -557,7 +570,7 @@ class FrontendDuckHuntService extends CommonThirdPartyService {
         publicKey,
         timestamp,
     }: {
-        image: any;
+        image: string;
         address: addressId;
         signature: string;
         publicKey: string;

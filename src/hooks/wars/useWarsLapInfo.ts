@@ -3,6 +3,7 @@ import { useMutation, UseMutationResult } from 'react-query';
 import useAuth from '$/hooks/useAuth';
 import adminService from '$/services/api/admin/AdminService';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const useWarsLapInfo = (): UseMutationResult<any, unknown, string> => {
     const { requireSignature, publicKey } = useAuth();
 

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { FC } from 'react';
 import { Button } from 'reactstrap';
 import { Trans } from 'react-i18next';

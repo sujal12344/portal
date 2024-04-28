@@ -18,7 +18,7 @@ enum DucksTab {
 }
 
 const Ducks: FC = () => {
-    const auth = useSelector<RootState>((state) => state.auth, shallowEqual) as any;
+    const auth = useSelector<RootState>((state) => state.auth, shallowEqual) as RootState['auth'];
     const [ducksStats, setDucksStats] = useState<IDucksStatsItem[] | null>(null);
     const [activeTab, setActiveTab] = useState<DucksTab>(DucksTab.CurrentRound);
     const tabs = [DucksTab.CurrentRound, DucksTab.Overall];

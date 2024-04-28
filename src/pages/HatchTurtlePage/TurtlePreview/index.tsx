@@ -9,7 +9,7 @@ import st from './TurtlePreview.module.scss';
 interface Props {
     name: string;
     assetId: string;
-    turtleImg: any;
+    turtleImg: string;
 }
 
 const TurtlePreview: FC<Props> = ({ name, assetId, turtleImg }) => (

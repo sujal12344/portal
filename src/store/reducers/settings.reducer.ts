@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { Reducer } from 'react';
 
 import { CHANGE_SETTING, TOGGLE_SETTING } from '../actions/actions';

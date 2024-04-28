@@ -1,5 +1,5 @@
 import React, { FC, useEffect, useState } from 'react';
-import withReactContent from 'sweetalert2-react-content';
+import withReactContent, { ReactSweetAlert } from 'sweetalert2-react-content';
 import Swal from 'sweetalert2';
 import { Alert } from 'reactstrap';
 
@@ -15,8 +15,10 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 const SwalWithReact = withReactContent(Swal);
 
 interface ArtefactOpenModalBody {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     t: any;
     afterClaim: (type: string) => void;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     auth: any;
 }
 
@@ -93,7 +95,7 @@ const ClaimMantleModalBody: FC<ArtefactOpenModalBody> = ({ t, afterClaim, auth }
 };
 
 class ClaimMantleModal {
-    public static fire(props: ArtefactOpenModalBody): Promise<any> {
+    public static fire(props: ArtefactOpenModalBody): Promise<void | (typeof Swal & ReactSweetAlert) | null> {
         return SwalWithReact.fire({
             title: 'Claim your free Mantle!',
             html: <ClaimMantleModalBody t={props.t} auth={props.auth} afterClaim={props.afterClaim} />,
