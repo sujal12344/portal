@@ -2,7 +2,6 @@ import { getAddress } from '$shared/domain/constants';
 import { IFarmingDetailsV2, IFarmingEntriesV2, IFarmingGlobalsV2, IFarmingParamsV2 } from '$shared/types/farms';
 import Cache from '../../structures/Cache';
 import {
-    BasePower,
     Claimed,
     FarmingEntries,
     FarmingGlobals,
@@ -46,19 +45,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
     };
 
     fetchDuckOwnerForFarming = async (duckId: duckId) => {
-        const houses = [
-            getAddress('DUCK_HOUSE_DAPP'),
-            getAddress('MEGA_DUCK_HOUSE_DAPP'),
-            getAddress('LEGACY_DUCK_HOUSE_DAPP'),
-        ];
-        const owner = await this.fetchDataByKey<Owner>(`${duckId}_owner`);
-        if (owner?.key && owner?.value) {
-            if (houses.includes(owner.value)) {
-                const data = await this.helperService.fetchContractDataByKeys<Owner>(owner.value, [`${duckId}_owner`]);
-                return data[0];
-            }
-        }
-        return owner;
+        return await this.fetchDataByKey<Owner>(`${duckId}_owner`);
     };
 
     //TODO: we should refactor this and fully use the cache service to determine the ducks, not go to the database itself anymore.

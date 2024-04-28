@@ -647,12 +647,10 @@ abstract class CommonDucksService {
         if (duckHouseOwner || legacyDuckHouse) {
             _result.duckHouseType = 'ART-HOUSE';
             duckOwner = duckHouseOwner;
-        }
-        if (megaDuckHouseOwner || legacyMegaduckHouse) {
+        } else if (megaDuckHouseOwner || legacyMegaduckHouse) {
             _result.duckHouseType = 'ART-BIGHOUSE';
             duckOwner = megaDuckHouseOwner;
-        }
-        if (xmasStbleOwner) {
+        } else if (xmasStbleOwner) {
             _result.duckHouseType = 'ART-XMAS_STBLE';
             duckOwner = xmasStbleOwner;
         }
