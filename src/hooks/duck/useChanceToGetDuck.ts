@@ -23,9 +23,8 @@ const useChanceToGetDuck = (
                 ({ genotype }) => genotype,
                 await breedingService
                     .getPossibleDucks(firstDuckName, secondDuckName)
-                    .then((ducks) => productionService.addRarity(ducks, { newDucks: true })),
+                    .then((ducks) => productionService.addRarityClean(ducks, { newDucks: true })),
             ),
         { staleTime: Infinity },
     );
-
 export default useChanceToGetDuck;

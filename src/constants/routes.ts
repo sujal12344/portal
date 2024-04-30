@@ -135,6 +135,7 @@ const ROUTES = {
     PRIVACY_POLICY: '/privacy-policy',
 
     STATISTICS: '/statistics',
+    BREEDING_CALCULATOR: '/breeding-calculator',
 } as const;
 
 export default ROUTES;

@@ -1,0 +1,31 @@
+.headerContainer {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin: 20px 0;
+    position: relative;
+
+    .buttonsContainer {
+        align-self: center;
+        width: max-content;
+        border-radius: 10px;
+        button {
+            padding: 10px 30px;
+            background: #51586c;
+            transition: 0.4s ease-out;
+
+            &:first-child {
+                border-radius: 10px 0px 0px 10px;
+            }
+            &:last-child {
+                border-radius: 0px 10px 10px 0px;
+            }
+        }
+
+        .activeButton {
+            transition: 0.4s ease-in;
+            background: #3377ff;
+        }
+    }
+}

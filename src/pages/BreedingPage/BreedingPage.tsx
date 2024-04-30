@@ -1,4 +1,4 @@
-import React from 'react';
+import { IDuckDetails } from '$shared/types';
 
 import useAuth from '$/hooks/useAuth';
 import useDucksForBreeding from '$/hooks/duck/useDucksForBreeding';
@@ -47,7 +47,12 @@ const BreedingPage = (): JSX.Element => {
                     </CardsContainer>
                     <BreedButton />
 
-                    {firstDuck && secondDuck && <Probability firstDuck={firstDuck} secondDuck={secondDuck} />}
+                    {firstDuck && secondDuck && (
+                        <Probability
+                            firstDuck={firstDuck as unknown as IDuckDetails}
+                            secondDuck={secondDuck as unknown as IDuckDetails}
+                        />
+                    )}
                 </div>
             </ContentWrapper>
             <BornDucklingModal />

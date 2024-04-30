@@ -1,0 +1,64 @@
+.table {
+    margin: 50px 25px;
+    padding: 20px;
+    box-sizing: border-box;
+    height: max-content;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #242c3d;
+    border-radius: 8px;
+
+    h5 {
+        text-align: center;
+    }
+    > div {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+
+        .tableRow {
+            width: 100%;
+            padding: 8px 0 8px 20%;
+            border-radius: 10px;
+            display: flex;
+            gap: 8px;
+            font-weight: 600;
+
+            &:nth-child(even) {
+                background: #3f4555;
+            }
+
+            &:nth-child(odd) {
+                background: #18a3ff;
+            }
+
+            span:first-child {
+                width: 8px;
+                text-align: center;
+            }
+        }
+    }
+    @media (max-width: 768px) {
+        h5 {
+            font-size: 16px;
+        }
+        .tableRow {
+            padding-left: 25% !important;
+            padding-right: 0 !important;
+
+            span {
+                font-size: 14px;
+            }
+        }
+    }
+
+    @media (max-width: 425px) {
+        .tableRow {
+            padding-left: 0 !important;
+            justify-content: center;
+        }
+    }
+}

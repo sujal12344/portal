@@ -25,6 +25,7 @@ const TITLES = {
     [ROUTES.MARKETPLACE_RENT]: 'header.marketplace_rent',
     [ROUTES.POOL]: 'header.pool',
     [ROUTES.STATISTICS]: 'header.statistics',
+    [ROUTES.BREEDING_CALCULATOR]: 'header.breeding_calculator',
 };
 
 const CUSTOM_PAGE_TITLE = 'pageTitle';

@@ -1,16 +1,14 @@
-import React from 'react';
-
 import type { RarityProbabilityTablePropsInterface } from './interface';
 
 import './RarityProbabilityTable.scss';
 
-const RarityProbabilityTable = ({ data }: RarityProbabilityTablePropsInterface): JSX.Element => (
+const RarityProbabilityTable = ({ data, t }: RarityProbabilityTablePropsInterface): JSX.Element => (
     <table className="table rarity-probability-table">
         <thead>
             <tr>
                 <th scope="col" />
-                <th scope="col">Rarity</th>
-                <th scope="col">Probability</th>
+                <th scope="col">{t('genotype_probabilty_table.rarity')}</th>
+                <th scope="col">{t('genotype_probabilty_table.probability')}</th>
             </tr>
         </thead>
         <tbody>

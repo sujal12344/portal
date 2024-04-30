@@ -13,7 +13,8 @@ export const useSelectableDucksForBreeding = (
     type: 'first' | 'second',
 ): [IDuckDetails[], SetterOrUpdater<IDuckDetails | null>] => {
     const { userAddress } = useAuth();
-    const { data: userDucks = [] } = useDucksForBreeding(userAddress);
+    const { data: userDucksV2 = [] } = useDucksForBreeding(userAddress);
+    const userDucks = userDucksV2 as unknown as IDuckDetails[];
     const setSelectedDuck = useSetRecoilState(type === 'first' ? firstSelectedDuckAtom : secondSelectedDuckAtom);
     const otherSelectedDuck = useRecoilValue(type === 'first' ? secondSelectedDuckAtom : firstSelectedDuckAtom);
 

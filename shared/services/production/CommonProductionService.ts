@@ -189,6 +189,7 @@ abstract class CommonProductionService {
             return Math.floor(farmPower);
         }
     };
+
     addRarity = async <T extends { issuer: addressId; name: string; assetId: string }>(
         nfts: T[],
         { newDucks }: { newDucks: boolean } = { newDucks: false },
@@ -229,6 +230,24 @@ abstract class CommonProductionService {
                     claimed,
                 },
                 eggProduction,
+            };
+        });
+        return await Promise.all(result);
+    };
+
+    addRarityClean = async <T extends { issuer: addressId; name: string; assetId: string }>(
+        nfts: T[],
+        { newDucks }: { newDucks: boolean } = { newDucks: false },
+    ): Promise<Array<T & { rarity: number }>> => {
+        const [{ byGenotypeAndGeneration }] = await Promise.all([this.getGenotypeAmounts()]);
+        const result = nfts.map(async (nft) => {
+            const genotypeTemplate = this.helperService.getGenotypePattern(nft.name);
+            const ducksWithSameGenes = byGenotypeAndGeneration[genotypeTemplate];
+            const rarity = calculateRarity(newDucks ? ducksWithSameGenes + 1 : ducksWithSameGenes, nft);
+            return {
+                ...nft,
+                ducksWithSameGenes,
+                rarity,
             };
         });
         return await Promise.all(result);

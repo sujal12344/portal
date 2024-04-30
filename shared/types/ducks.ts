@@ -72,6 +72,9 @@ export interface IDuckDetails extends IAsset {
     oldRarity?: number;
 }
 
+/**
+ * @deprecated
+ */
 export interface IDucksDetails {
     assetId: string;
     issueHeight: number;
@@ -99,6 +102,29 @@ export interface IDucksDetails {
     auction?: AuctionDetails & WithBids;
 }
 
+//Used for V2 calls like /v2/address/{address}/ducks
+export interface IDuckDetailsV2 {
+    assetId: string;
+    oldRarity: number;
+    rarity: number;
+    canBreed: boolean;
+    offspring: string | null;
+    parents: string[];
+    issueNumber: number;
+    achievements: string[];
+    grownFrom: string | null;
+    genotype: string;
+    issueHeight: number;
+    createdAt: string;
+    issuer: string;
+    name: string;
+    originTransactionId: string;
+    type: string;
+    owner: string;
+    exists: boolean;
+    connections: any[];
+    locks: any[];
+}
 export interface HatchingDuckParams {
     txId: txId;
     address: addressId;

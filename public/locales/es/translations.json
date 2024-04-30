@@ -25,7 +25,8 @@
         "marketplace_rent": "Alquiler",
         "capacity": "Capacidad",
         "pool": "Pool",
-        "statistics": "Estadísticas"
+        "statistics": "Estadísticas",
+        "breeding_calculator": "Calculadora de Cría"
     },
     "login": {
         "title": "Conectar billetera",
@@ -137,7 +138,6 @@
         "time_and_date": "Hora y fecha",
         "token": "Token"
     },
-
     "metaverse": {
         "title": "Juegue&Gané",
         "message": "Si eres un desarrollador de juegos y quieres integrarte con Waves Duck Metaverse, escríbenos a hi@wavesducks.com",
@@ -585,6 +585,23 @@
             "metaverse": "Explore el Metaverso",
             "guide": "Cómo criar"
         }
+    },
+    "breeding_calculator": {
+        "duck": "Pato",
+        "ducks": "Patos",
+        "turtle": "Tortuga",
+        "turtles": "Tortugas",
+        "duck_description": "Selecciona 2 patos para verificar tu probabilidad de obtener un nuevo pato único.",
+        "turtle_description": "Selecciona 2 tortugas para verificar tu probabilidad de obtener una nueva tortuga única."
+    },
+    "genotype_probabilty_table":{
+        "genotype":"Genotipo",
+        "rarity": "Raridad",
+        "probability": "Probabilidad"
+    },
+    "unique_genes_table":{
+        "title": "Número posible de genes únicos",
+        "unique_genes": "Genes Únicos"
     },
     "perch": {
         "perch": "Percha",
@@ -1060,7 +1077,9 @@
             "successfully_claimed_spice": "¡Has reclamado Spice con éxito!"
         },
         "main_tab": {
-            "actions": { "farming": "Farming Spice" }
+            "actions": {
+                "farming": "Farming Spice"
+            }
         },
         "farming_tab": {
             "title": "Enviar al farming: <span>{{value}} Poder de Farming</span>",
@@ -1545,7 +1564,8 @@
             "play_and_earn": "Juega y gana",
             "raffle": "Rifa",
             "marketplace_rent": "Alquiler",
-            "pool": "Pool"
+            "pool": "Pool",
+            "breeding_calculator": "Calculadora de Cría"
         }
     },
     "achievement": {

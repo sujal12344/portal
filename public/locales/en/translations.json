@@ -25,7 +25,8 @@
         "marketplace_rent": "Rental",
         "capacity": "Capacity",
         "pool": "Pool",
-        "statistics": "Statistics"
+        "statistics": "Statistics",
+        "breeding_calculator": "Breeding Calculator"
     },
     "login": {
         "title": "Connect Wallet",
@@ -611,6 +612,23 @@
             "metaverse": "Explore the Metaverse",
             "guide": "How to Breed"
         }
+    },
+    "breeding_calculator": {
+        "duck": "Duck",
+        "ducks": "Ducks",
+        "turtle": "Turtle",
+        "turtles": "Turtles",
+        "duck_description": "Select 2 ducks to check your probability of getting a new unique duck.",
+        "turtle_description": "Select 2 turtles to check your probability of getting a new unique turtle."
+    },
+    "genotype_probabilty_table":{
+        "genotype":"Genotype",
+        "rarity": "Rarity",
+        "probability": "Probability"
+    },
+    "unique_genes_table":{
+        "title": "Possible number of unique genes",
+        "unique_genes": "Unique Genes"
     },
     "perch": {
         "perch": "Perch",
@@ -1601,7 +1619,8 @@
             "play_and_earn": "Play and Earn",
             "raffle": "Raffle",
             "marketplace_rent": "Rental",
-            "pool": "Pool"
+            "pool": "Pool",
+            "breeding_calculator": "Breeding Calculator"
         }
     },
     "achievement": {

@@ -406,6 +406,10 @@ abstract class CommonDucksService {
         return this.rentalDucksService.fetchDucksRentedByUser(address);
     };
 
+    /**
+     *
+     * @deprecated
+     */
     // 3PQf8xUsCEfKtvpRNX9PZN3jK961gapuJNz true false false true false
     // async getReadyDucks(address, getOnSaleStatus = true, getCanBreedStatus = false, getFarmingRewards = false, getAchievements = true, getInWarsDucks = false): Promise<INft[]> {
     getReadyDucks = async (

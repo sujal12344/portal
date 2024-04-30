@@ -138,14 +138,14 @@ const ChanceGetDuck = ({ data }: Props): JSX.Element => {
                         <RarityProbabilityDiagram data={rarityProbabilityDiagramData} />
                     </div>
                     <div className="chance-get-duck__rarity_probability_table">
-                        <RarityProbabilityTable data={dataGroupedByRarity} />
+                        <RarityProbabilityTable data={dataGroupedByRarity} t={t} />
                     </div>
                 </div>
             )}
 
             {buttonGroupData[1].checked && (
                 <div className="chance-get-duck__genotype-rarity_probability_table">
-                    <GenotypeRarityProbabilityTable data={data} />
+                    <GenotypeRarityProbabilityTable data={data} t={t} />
                 </div>
             )}
         </div>

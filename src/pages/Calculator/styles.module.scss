@@ -1,0 +1,32 @@
+main {
+    color: var(--color-white);
+}
+
+.calculatorContainer {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+}
+
+.breedingInfoContainer {
+    display: flex;
+    justify-content: center;
+}
+
+@media (min-width: 768px) {
+    .breedingInfoContainer {
+        gap: 100px;
+    }
+}
+
+@media (max-width: 768px) {
+    .calculatorContainer {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .breedingInfoContainer {
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+}

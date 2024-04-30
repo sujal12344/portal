@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { TFunction } from 'react-i18next';
 
 import type { PossibleDuck, WithRarityParams } from '$shared/types';
 
@@ -6,11 +7,11 @@ import './GenotypeRarityProbabilityTable.scss';
 
 interface Props {
     data: Array<PossibleDuck & WithRarityParams>;
+    t: TFunction;
 }
 
-const GenotypeRarityProbabilityTable = ({ data }: Props): JSX.Element => {
+const GenotypeRarityProbabilityTable = ({ data, t }: Props): JSX.Element => {
     const [currentPage, setCurrentPage] = useState(0);
-
     const trOnPage = 7;
     const numberOfPages: number = Math.ceil(data.length / trOnPage);
 
@@ -53,9 +54,9 @@ const GenotypeRarityProbabilityTable = ({ data }: Props): JSX.Element => {
                 <thead>
                     <tr>
                         {/* <th scope="col"></th> */}
-                        <th scope="col">Genotype</th>
-                        <th scope="col">Rarity</th>
-                        <th scope="col">Probability</th>
+                        <th scope="col">{t('genotype_probabilty_table.genotype')}</th>
+                        <th scope="col">{t('genotype_probabilty_table.rarity')}</th>
+                        <th scope="col">{t('genotype_probabilty_table.probability')}</th>
                     </tr>
                 </thead>
                 <tbody>{generateTr()}</tbody>
@@ -65,7 +66,7 @@ const GenotypeRarityProbabilityTable = ({ data }: Props): JSX.Element => {
                     <li
                         key={num}
                         onClick={() => setCurrentPage(num - 1)}
-                        onKeyPress={() => setCurrentPage(num - 1)}
+                        onKeyUp={() => setCurrentPage(num - 1)}
                         className={currentPage + 1 === num ? 'current' : ''}
                     >
                         {num}

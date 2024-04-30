@@ -1,3 +1,5 @@
+import { TFunction } from 'react-i18next';
+
 export interface RarityProbabilityTablePropsInterface {
     data: Array<{
         genotype: string;
@@ -5,4 +7,5 @@ export interface RarityProbabilityTablePropsInterface {
         rarity: number;
         probability: number;
     }>;
+    t: TFunction;
 }

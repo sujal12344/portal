@@ -1,0 +1,86 @@
+.shelfContainer {
+    background: #242c3d;
+    width: 340px;
+    height: 420px;
+    padding-top: 40px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: rotatecard 1s ease-in;
+    backface-visibility: hidden;
+    position: relative;
+    z-index: 1;
+
+    h4 {
+        width: 100%;
+        text-align: center;
+    }
+
+    img {
+        position: sticky;
+        width: 250px;
+        height: 250px;
+        z-index: -1;
+    }
+
+    span {
+        height: 24px;
+        border-radius: 20px;
+        font-size: 14px;
+        padding: 1px 24px;
+        margin-bottom: 10px;
+    }
+
+    &:not(:has(span)) {
+        img {
+            margin-bottom: 34px;
+        }
+    }
+}
+
+div:has(> .inputGenesis) {
+    height: 100%;
+    width: 100%;
+    border-top: 1px solid #00000040;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .inputGenesis {
+        border: none;
+        border-radius: 10px;
+        padding: 4px 8px;
+        width: 200px;
+        box-sizing: border-box;
+        padding-left: 20px;
+        background: #19202e;
+        color: white;
+
+        &::placeholder {
+            color: #a3a3a3;
+        }
+    }
+}
+
+@keyframes rotatecard {
+    from {
+        transform: rotate3d(0, 0, 0, 0deg);
+    }
+
+    to {
+        transform: rotate3d(0, 1, 0, 360deg);
+    }
+}
+
+@media (max-width: 425px) {
+    .shelfContainer {
+        width: 270px;
+        height: 350px;
+
+        img {
+            width: 180px;
+            height: 180px;
+        }
+    }
+}

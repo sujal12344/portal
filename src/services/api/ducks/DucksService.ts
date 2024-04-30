@@ -4,7 +4,7 @@ import { urlString } from '$shared/utils';
 import { isAddress } from '$shared/domain/guards';
 import CommonDucksService from '$shared/services/ducks';
 import { WithRentalParams } from '$shared/types/hunt';
-import { IPets } from '$shared/types/ducks';
+import { IDuckDetailsV2, IPets } from '$shared/types/ducks';
 import { getAddress } from '$shared/domain/constants';
 
 import { API_URL, APP_URL, HUNT_SERVICE_HOST, IMAGES_SERVICE_URL } from '$/constants';
@@ -124,6 +124,21 @@ class FrontendDucksService extends CommonDucksService {
             huntPower: data.huntPower,
             rental,
         };
+    };
+
+    fetchFreeDucksBreeding = async (address: addressId): Promise<IDuckDetailsV2[]> => {
+        if (!isAddress(address)) {
+            return [];
+        }
+
+        const { data } = await this.helperService.http.get<any>(urlString(`${API_URL}/v2/addresses/${address}/ducks`), {
+            params: {
+                size: 200_000,
+                details: false,
+            },
+        });
+        const { data: result } = data;
+        return result.data.filter((duck: IDuckDetailsV2) => duck.canBreed && !this.isLastGeneration(duck.name));
     };
 
     fetchUserPageDucksV2 = async (address: addressId): Promise<any> => {
