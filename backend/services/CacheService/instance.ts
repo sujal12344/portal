@@ -8,3 +8,4 @@ export * from './transactions';
 export * from './turtles';
 export * from './statistics';
 export * from './auctions';
+export * from './richlist';

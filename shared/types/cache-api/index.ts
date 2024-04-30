@@ -9,3 +9,4 @@ export * from './rental-ducks';
 export * from './turtles';
 export * from './statistics';
 export * from './nfts';
+export * from './richlist';

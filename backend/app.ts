@@ -41,6 +41,7 @@ import BullBoard from './game/bullmq/monitor/BullBoard';
 import BullQueues from './game/bullmq/BullQueues';
 import healthRouter from './api/health/health';
 import referralRouter from './api/referral';
+import richlistRoutes from './api/richlist';
 
 const startApp = async (): Promise<void> => {
     const app = express();
@@ -87,6 +88,7 @@ const startApp = async (): Promise<void> => {
     app.use('/api', duxplorerProxyRouter);
     app.use('/api/v1', statisticsRouter);
     app.use('/api/v1', auctionsRoutes);
+    app.use('/api/v1', richlistRoutes);
     app.use(healthRouter);
 
     if (process.env.NODE_ENV === 'development') {

@@ -12,6 +12,7 @@ import rentalDucksRouter from './rental-ducks';
 import healthRouter from './health';
 import statisticsRouter from './statistics';
 import boostersRouter from './boosters';
+import richlistRouter from './richlist';
 
 const apiRouter = express.Router();
 
@@ -29,4 +30,5 @@ apiRouter.use('/api/v1', rentalDucksRouter);
 apiRouter.use('/api/v1', turtlesRouter);
 apiRouter.use('/api/v1', statisticsRouter);
 apiRouter.use('/api/v1', boostersRouter);
+apiRouter.use('/api/v1', richlistRouter);
 export default apiRouter;

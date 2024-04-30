@@ -37,6 +37,7 @@ const Statistics: FC = () => {
     const { data: totalValuesLastMonth = defaultValues } = useTotalValuesLastMonth();
     const { data: totalValuesTrtl = defaultValues } = useTotalValuesTRTL();
     const { data: totalValuesLastMonthTrtl = defaultValues } = useTotalValuesLastMonthTRTL();
+
     return (
         <div className={st.container}>
             <h2 className={st.label}>All Time</h2>

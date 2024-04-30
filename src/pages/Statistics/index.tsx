@@ -1,18 +1,24 @@
 import { FC, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
+import useAssetsRichlist from '$/hooks/richlist/useAssetQuantity';
+import useMaxEggsSupply from '$/hooks/richlist/useMaxEggsSupply';
 
 import Header from './components/Header';
 import Statistics from './components/Statistics';
 import MarketplaceStatistics from './components/MarketplaceStatistics';
 import BurnedEggsStatistics from './components/BurnedEggsStatistics';
 import st from './Statistics.module.css';
+import TotalItem from './components/MarketplaceStatistics/TotalItem';
 
 const Pool: FC = () => {
+    const { t } = useTranslation();
     const [isNftStatisticOpen, setNft] = useState(false);
     const [isMarketplaceStatisticOpen, setMarketplace] = useState(false);
     const [isBurnedEggsStatisticOpen, setBurnedEggs] = useState(false);
-
+    const { data: totalEggsValue = 0 } = useAssetsRichlist();
+    const { data: maxEggsSupply = 0 } = useMaxEggsSupply();
     const relationOpen = {
         NFT: (value: boolean) => {
             setNft(value);
@@ -35,6 +41,17 @@ const Pool: FC = () => {
     return (
         <div className={st.pool}>
             <Header />
+            <div className={st.containerCent}>
+                <h2 className={st.label}>{t('statistics.total_item.circulating_eggs')}</h2>
+                <div className={st.totalsCent}>
+                    <TotalItem
+                        title={t('statistics.total_item.total_circulating_eggs')}
+                        value={String(totalEggsValue)}
+                    />
+                    <TotalItem title={t('statistics.total_item.max_eggs_supply')} value={String(maxEggsSupply)} />
+                </div>
+            </div>
+
             <div className={st.headerButton}>
                 <Button
                     className={st.button}
