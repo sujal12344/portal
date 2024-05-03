@@ -10,9 +10,10 @@ export interface IProps {
     children?: ReactNode;
     className?: string;
     size?: TTitleSizes;
+    onClick?: () => void;
 }
 
-const Title: FC<IProps> = ({ children, as = 'h1', size = 'h1', className, ...rest }) =>
-    createElement(as, { className: cn(st[size], className), ...rest }, children);
+const Title: FC<IProps> = ({ children, as = 'h1', size = 'h1', className, onClick, ...rest }) =>
+    createElement(as, { className: cn(st[size], className), onClick, ...rest }, children);
 
 export default Title;

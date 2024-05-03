@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useMemo } from 'react';
+import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import Title from '$/components/common/Title';
@@ -26,6 +26,7 @@ interface IProps {
 const CheckboxesSection: FC<IProps> = ({ className, items, paramName, title: mainTitle }) => {
     const { t } = useTranslation();
     const allValues: string[] = useMemo(() => items.map(({ name }) => name), [items]);
+    const [isCheckboxVisible, setCheckboxVisible] = useState(false);
     const defaultValue: string[] = useMemo(() => items.map(({ name }) => name), [items]);
     const { currentParam, handleChangeParam, loadChanges } = useFilters(paramName);
     useEffect(() => {
@@ -63,26 +64,45 @@ const CheckboxesSection: FC<IProps> = ({ className, items, paramName, title: mai
     return (
         <div className={className}>
             <div className={st.header}>
-                <Title as="p" size="h3">
-                    {mainTitle}
+                <Title
+                    as="p"
+                    size="h3"
+                    onClick={() => {
+                        setCheckboxVisible(!isCheckboxVisible);
+                    }}
+                    className={st.clickedTitle}
+                >
+                    {mainTitle}{' '}
+                    {isCheckboxVisible ? (
+                        <span className="material-symbols-outlined clicked-icon">expand_less</span>
+                    ) : (
+                        <span className="material-symbols-outlined clicked-icon">expand_more</span>
+                    )}
                 </Title>
-
-                <button type="button" className={st.toggleBtn} onClick={handleToggleAll}>
+                <button
+                    type="button"
+                    className={isCheckboxVisible ? st.toggleBtn : st.diplayNone}
+                    onClick={handleToggleAll}
+                >
                     {t(isAllSelected ? 'marketplace.unselect_all' : 'marketplace.select_all')}
                 </button>
             </div>
 
-            {items.map(({ title, name }) => (
-                <Checkbox
-                    key={name}
-                    checked={currentParam.includes(name)}
-                    className={st.checkbox}
-                    name={name}
-                    onChange={handleChange}
-                >
-                    {t(title)}
-                </Checkbox>
-            ))}
+            {isCheckboxVisible ? (
+                items.map(({ title, name }) => (
+                    <Checkbox
+                        key={name}
+                        checked={currentParam.includes(name)}
+                        className={st.checkbox}
+                        name={name}
+                        onChange={handleChange}
+                    >
+                        {t(title)}
+                    </Checkbox>
+                ))
+            ) : (
+                <div />
+            )}
         </div>
     );
 };
