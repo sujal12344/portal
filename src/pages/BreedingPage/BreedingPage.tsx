@@ -14,6 +14,7 @@ import Probability from './smarties/Probability';
 import BornDucklingModal from './smarties/BornDucklingModal';
 import Header from './components/Header';
 import classes from './BreedingPage.module.css';
+import UniqueGenesTable from '../Calculator/components/UniqueGenesTable';
 
 const BreedingPage = (): JSX.Element => {
     const { userAddress: address } = useAuth();
@@ -39,21 +40,21 @@ const BreedingPage = (): JSX.Element => {
         <>
             <ContentWrapper>
                 <Header />
+                <CardsContainer className={classes.ducksCardWrapper}>
+                    <DuckSelection type="first" />
+                    <DuckSelection type="second" />
+                </CardsContainer>
+                <BreedButton />
 
-                <div className={classes.wrapper}>
-                    <CardsContainer className={classes.ducksCardWrapper}>
-                        <DuckSelection type="first" />
-                        <DuckSelection type="second" />
-                    </CardsContainer>
-                    <BreedButton />
-
-                    {firstDuck && secondDuck && (
+                {firstDuck && secondDuck && (
+                    <section className={classes.breedingInfoContainer}>
                         <Probability
                             firstDuck={firstDuck as unknown as IDuckDetails}
                             secondDuck={secondDuck as unknown as IDuckDetails}
                         />
-                    )}
-                </div>
+                        <UniqueGenesTable genotypes={[firstDuck.name, secondDuck.name]} />
+                    </section>
+                )}
             </ContentWrapper>
             <BornDucklingModal />
         </>

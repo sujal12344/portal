@@ -112,22 +112,22 @@ const Duck: FC<IProps> = (props) => {
     let huntData;
     let fp = farmingParams?.farmingPower;
     if (withoutExtra && (!achievements || !fp)) {
-        console.log('REQUEST WITHOUT HUNT', achievements, fp, assetId);
+        // console.log('REQUEST WITHOUT HUNT', achievements, fp, assetId);
         const duckDetailsData = useDuckDetailsWithoutExtra(assetId);
         achievementsData = duckDetailsData.data?.achievements;
         fp = duckDetailsData.data?.farmingParams?.farmingPower;
     } else if (!achievements || !fp) {
-        console.log('MISSING INFO', achievements, fp, assetId);
+        // console.log('MISSING INFO', achievements, fp, assetId);
         const duckDetailsData = useDuckDetails(assetId);
         achievementsData = duckDetailsData.data?.achievements;
         huntData = duckDetailsData.data?.hunt;
         fp = duckDetailsData.data?.farmingParams?.farmingPower;
     } else if (!withoutExtra) {
-        console.log('NEED EXTRA INFO', achievements, fp, assetId);
+        // console.log('NEED EXTRA INFO', achievements, fp, assetId);
         huntData = useDuckHuntDetails(assetId).data;
         huntData = huntData?.hunt;
     } else {
-        console.log('ALL INFO', achievements, fp, assetId);
+        // console.log('ALL INFO', achievements, fp, assetId);
     }
     const tagsParams = {
         assetId,

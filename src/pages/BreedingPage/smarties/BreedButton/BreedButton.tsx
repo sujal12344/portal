@@ -21,6 +21,7 @@ import useBreedingPrice, { useBreedingPriceSpentCoupons } from '$/hooks/prices/u
 
 import { useSelectedDucks } from '../../hooks';
 import { bornDucklingAtom } from '../../states';
+import styles from './styles.module.scss';
 
 const BreedButton = (): JSX.Element => {
     const { t } = useTranslation();
@@ -70,7 +71,14 @@ const BreedButton = (): JSX.Element => {
     });
 
     return (
-        <Button color={disabled ? 'secondary' : 'default'} size="medium" fluid disabled={disabled} onClick={breed}>
+        <Button
+            color={disabled ? 'secondary' : 'default'}
+            size="medium"
+            fluid
+            disabled={disabled}
+            onClick={breed}
+            className={styles.breedButton}
+        >
             {isLoading ? <Spinner /> : t('breeding.breed_button.title', { breedingSpentCoupons })}
         </Button>
     );

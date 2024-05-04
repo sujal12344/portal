@@ -1,11 +1,23 @@
-.wrapper {
-    display: grid;
-    gap: 30px;
-    max-width: 800px;
-    margin: auto auto 60px;
+.turtlesCardWrapper {
+    justify-content: center;
+    gap: 120px;
+    margin-bottom: 40px;
 }
 
-.ducksCardWrapper {
-    justify-content: space-between;
-    gap: 42px;
+.breedingInfoContainer {
+    display: flex;
+    justify-content: center;
+}
+
+@media (min-width: 768px) {
+    .breedingInfoContainer {
+        gap: 100px;
+    }
+}
+
+@media (max-width: 768px) {
+    .breedingInfoContainer {
+        flex-direction: column-reverse;
+        align-items: center;
+    }
 }

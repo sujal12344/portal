@@ -18,6 +18,7 @@ import useTurtleIncubationPrice from '$/hooks/prices/useTurtleIncubationPrice';
 import { usePageData } from '$/pages/HatchTurtlePage/hooks';
 
 import { useSelectedTurtles } from '../../hooks';
+import styles from './styles.module.scss';
 
 const BreedButton: FC = (): JSX.Element => {
     const { t } = useTranslation();
@@ -62,7 +63,14 @@ const BreedButton: FC = (): JSX.Element => {
         setIsLoading(false);
     });
     return (
-        <Button color={disabled ? 'secondary' : 'default'} size="medium" fluid disabled={disabled} onClick={breed}>
+        <Button
+            color={disabled ? 'secondary' : 'default'}
+            size="medium"
+            fluid
+            disabled={disabled}
+            onClick={breed}
+            className={styles.breedButton}
+        >
             {isLoading ? <Spinner /> : t('turtles_breeding.breed_button.title')}
         </Button>
     );

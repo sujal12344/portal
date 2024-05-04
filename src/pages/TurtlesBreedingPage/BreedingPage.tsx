@@ -19,6 +19,7 @@ import Probability from './smarties/Probability';
 import Header from './components/Header';
 import classes from './BreedingPage.module.css';
 import TurtleSelection from './smarties/DuckSelection/TurtleSelection';
+import UniqueGenesTable from '../Calculator/components/UniqueGenesTable';
 
 const BreedingPage = (): JSX.Element => {
     const { userAddress: address } = useAuth();
@@ -50,16 +51,18 @@ const BreedingPage = (): JSX.Element => {
     return (
         <ContentWrapper>
             <Header />
+            <CardsContainer className={classes.turtlesCardWrapper}>
+                <TurtleSelection type="first" />
+                <TurtleSelection type="second" />
+            </CardsContainer>
+            <BreedButton />
 
-            <div className={classes.wrapper}>
-                <CardsContainer className={classes.ducksCardWrapper}>
-                    <TurtleSelection type="first" />
-                    <TurtleSelection type="second" />
-                </CardsContainer>
-                <BreedButton />
-
-                {firstTurtle && secondTurtle && <Probability firstTurtle={firstTurtle} secondTurtle={secondTurtle} />}
-            </div>
+            {firstTurtle && secondTurtle && (
+                <section className={classes.breedingInfoContainer}>
+                    <Probability firstTurtle={firstTurtle} secondTurtle={secondTurtle} />
+                    <UniqueGenesTable genotypes={[firstTurtle.name, secondTurtle.name]} />
+                </section>
+            )}
             {Boolean(breedingTurtles.length) && (
                 <div className={cn(st.block, st.hatchedDucksList)}>
                     {breedingTurtles.map((params) => (
