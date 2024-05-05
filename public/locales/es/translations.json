@@ -334,6 +334,8 @@
         "p1": "Los ducks son NFT únicos, artículos coleccionables que sirven como fuente de ingresos pasivos o activos. Cada duck tiene un conjunto de genes que determinan su rareza, poder de farming y habilidades dentro de los mundos del Metaverso.",
         "p2_pink": "Los ducks recién nacidos se utilizan principalmente para obtener un duck más raro mediante la reproducción. ",
         "p2_white": "Hay 4 ducks de primera generación disponibles en la incubadora, todos los cuales tienen 8 genes de un tipo. La probabilidad de que cada duck nazca es del 25%. El color de fondo también influye y se selecciona al azar.",
+        "p3": "En la incubadora hay 4 patos de primera generación disponibles:",
+        "p4": "Tus 4 patitos de mayor nivel:",
         "links": {
             "about_ducks": {
                 "title": "Sobre ducks",
@@ -374,6 +376,7 @@
         "full_guide": "Guía completa",
         "buy_free": "Compra gratis, ahorra {{ducklingSpentCoupons}} EGG",
         "buy": "Comprar para {{price}}, ahorra {{ducklingSpentCoupons}} EGG",
+        "duckling_overview": "Resumen de Patitos",
         "feed_limit": {
             "title": "Límite de alimentación actual",
             "action": "Aumentar"

@@ -350,6 +350,7 @@
         "p2_pink": "Newly-hatched ducks are mainly used to get a rarer duck through breeding. ",
         "p2_white": "Each duck has a set of genes determining their rarity, farming power. Newly-hatched ducks are mainly used to get a rarer duck through breeding. The background color also plays a role and is selected randomly.",
         "p3": "There are 4 first-generation ducks available in the incubator:",
+        "p4": "Your 4 highest level ducklings:",
         "links": {
             "about_ducks": {
                 "title": "About ducks",
@@ -389,6 +390,7 @@
         "full_guide": "Duckling Guide",
         "buy_free": "Get duckling for {{ducklingSpentCoupons}} $vEGG",
         "buy": "Buy duckling for {{price}}, saved {{ducklingSpentCoupons}} EGG",
+        "duckling_overview":"Duckling overview",
         "feed_limit": {
             "title": "Current Feed Limit",
             "action": "Increase"

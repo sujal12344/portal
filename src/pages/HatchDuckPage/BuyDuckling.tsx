@@ -49,9 +49,9 @@ const BuyDuckling = (): JSX.Element => {
     });
 
     return (
-        <div className={st.block}>
+        <div className={st.buttonsContainer}>
             {ducklingPrice != null ? (
-                <Button fluid size="biggest" color="yellow" onClick={buyDuckling}>
+                <Button fluid color="yellow" onClick={buyDuckling} className={st.hatchButtons}>
                     {ducklingPrice === 0
                         ? t('hatch_duckling.buy_free', { ducklingSpentCoupons })
                         : t('hatch_duckling.buy', {
@@ -62,6 +62,13 @@ const BuyDuckling = (): JSX.Element => {
             ) : (
                 'Error: duckling price is not defined'
             )}
+            <Button
+                className={st.hatchButtons}
+                color="yellow"
+                onClick={() => history.push(`portfolio/${userAddress}/genesis-baby-duck`)}
+            >
+                {t('hatch_duckling.duckling_overview')}
+            </Button>
         </div>
     );
 };

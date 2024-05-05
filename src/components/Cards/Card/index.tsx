@@ -1,4 +1,4 @@
-import React, { FC, ReactNode, SyntheticEvent } from 'react';
+import { FC, ReactNode, SyntheticEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import cn from 'classnames';
@@ -10,6 +10,7 @@ import { CardFooter } from '$/components/Cards';
 import st from './Card.module.scss';
 
 interface IDuckCard {
+    isPageWithNoParams?: boolean;
     isAuth?: boolean;
     background?: string;
     className?: string;
@@ -80,9 +81,9 @@ export const CardTemplate: FC<IDuckCard> = (props) => {
 };
 
 export const Card: FC<IDuckCard> = (props) => {
-    const { isAuth } = props;
+    const { isAuth, isPageWithNoParams } = props;
     const { address } = useParams<Record<string, string>>();
     const authAddress = useSelector(authAddressSelector);
 
-    return <CardTemplate {...props} isAuth={isAuth || address === authAddress} />;
+    return <CardTemplate {...props} isAuth={isAuth || address === authAddress || isPageWithNoParams} />;
 };

@@ -16,14 +16,7 @@ import { Card } from '../Card';
 import st from './Duckling.module.scss';
 
 interface IProps {
-    /**
-     * @deprecated
-     */
-    id?: string;
-    /**
-     * @deprecated
-     */
-    address?: string;
+    isPageWithNoParams?: boolean;
     duckling: {
         assetId: string;
         growth: number;
@@ -40,10 +33,10 @@ interface IProps {
 
 const DucklingCard: FC<IProps> = (props) => {
     const {
-        address,
+        isPageWithNoParams,
         duckling: { assetId, growth, feedNeeded, generation, name, givenName, owner, picture, blacklisted },
     } = props;
-    const id = assetId ?? props.id ?? '';
+    const id = assetId;
     const currentUser = useAuth().userAddress;
 
     const { t } = useTranslation();
@@ -100,10 +93,11 @@ const DucklingCard: FC<IProps> = (props) => {
             secondSection={secondSection}
             secondSectionClassName={st.secondSection}
             footer={{
-                disabled: (currentUser ?? address) !== owner,
+                disabled: currentUser !== owner,
                 text: t(fedEnough ? 'baby_duck.btn.turn' : 'baby_duck.btn.feed'),
             }}
             to={generatePath(ROUTES.DUCKLING, { nftId: id })}
+            isPageWithNoParams={isPageWithNoParams}
         >
             <Title as="h3" size="h2">
                 {givenName}

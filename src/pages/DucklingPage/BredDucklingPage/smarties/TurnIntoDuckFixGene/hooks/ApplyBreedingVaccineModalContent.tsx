@@ -13,7 +13,7 @@ import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
 import Preloader from '$/components/common/Preloader';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import DuckPreview from '$/pages/HatchDuckPage/DuckPreview/DuckPreview';
+import DuckPreview from '$/pages/HatchDuckPage/components/DuckPreview/DuckPreview';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';

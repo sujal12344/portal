@@ -2061,12 +2061,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                     activeTab === Tabs.GenesisDuckling ||
                                     activeTab === Tabs.BredDucklings) &&
                                     itemsOnPage.map((baby: Duckling) => (
-                                        <DucklingCard
-                                            key={baby.assetId}
-                                            id={baby.assetId}
-                                            address={auth && auth.address ? auth.address : null}
-                                            duckling={baby}
-                                        />
+                                        <DucklingCard key={baby.assetId} duckling={baby} />
                                     ))}
                             </CardsContainer>
 

@@ -23,7 +23,7 @@ import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
 import ducksService from '$/services/api/ducks';
-import DuckPreview from '$/pages/HatchDuckPage/DuckPreview/DuckPreview';
+import DuckPreview from '$/pages/HatchDuckPage/components/DuckPreview/DuckPreview';
 import { usePageData } from '$/pages/HatchTurtlePage/hooks';
 import breedingService from '$/services/api/breeding';
 import Spinner from '$/components/common/Spinner';

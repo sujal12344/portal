@@ -1,22 +1,46 @@
-import React, { FC } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
+import { Duckling } from '$shared/types';
+
+import babyDuckService from '$/services/api/baby-duck';
+import useAuth from '$/hooks/useAuth';
+import { DucklingCard } from '$/components/Cards';
 import ExternalLink from '$/components/common/ExternalLink';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
-import ducklingImg from '$/assets/svg/ducks/duckling-with-bg.svg';
 import HatchedCardPlaceholder from '$/components/Cards/HatchedCardPlaceHolder';
 
-import PreviewCard from './PreviewCard';
-import HatchingDuck from './HatchingDuck';
+import PreviewCard from './components/PreviewCard';
+import HatchingDuck from './components/HatchingDuck';
 import { usePageData } from './hooks';
 import { cardsData } from './config';
-import st from './HatchDuckPage.module.scss';
 import BuyDuckling from './BuyDuckling';
+import st from './HatchDuckPage.module.scss';
 
 const HatchDuckPage: FC = () => {
     const { t } = useTranslation();
     const { hatchingDucks = [], lastBlock = {}, updatePageData } = usePageData();
+    const { userAddress } = useAuth();
+    const [babyDucks, setBabyDucks] = useState([] as Duckling[]);
+
+    const getBabies = async () => {
+        try {
+            const { data: babyDucks } = await babyDuckService.fetchBabyDucksForAddress(userAddress);
+            const mostGrowthBabies = babyDucks
+                .filter((baby) => baby.feedNeeded === 100)
+                .sort((a, b) => b.level - a.level)
+                .slice(0, 4);
+            setBabyDucks(mostGrowthBabies);
+        } catch (error) {
+            console.error('Error fetching baby ducks:', error);
+        }
+    };
+
+    useEffect(() => {
+        getBabies();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     return (
         <div className={st.layout}>
@@ -44,9 +68,6 @@ const HatchDuckPage: FC = () => {
                         </ExternalLink>
                     </div>
                     <div className={st.layout}>
-                        <div className={st.duckling}>
-                            <img src={ducklingImg} alt="new duckling" />
-                        </div>
                         <BuyDuckling />
                     </div>
                 </div>
@@ -70,21 +91,33 @@ const HatchDuckPage: FC = () => {
             </div>
 
             <div className={cn(st.cards)}>
-                <p className={st.text}>{t('hatch_duck.p3')}</p>
-                <MobileScrollerContainer className={st.cardsMiddle}>
-                    <div className={st.cardsInner}>
-                        {cardsData.map(({ gene, name, background, img }) => (
-                            <PreviewCard
-                                className={st.card}
-                                key={gene}
-                                background={background}
-                                img={img}
-                                title={name}
-                                meta={gene}
-                            />
-                        ))}
-                    </div>
-                </MobileScrollerContainer>
+                <div>
+                    <h5 className={st.text}>{t('hatch_duck.p3')}</h5>
+                    <MobileScrollerContainer className={st.cardsMiddle}>
+                        <div className={st.duckCardsContainer}>
+                            {cardsData.map(({ gene, name, background, img }) => (
+                                <PreviewCard
+                                    className={st.card}
+                                    key={gene}
+                                    background={background}
+                                    img={img}
+                                    title={name}
+                                    meta={gene}
+                                />
+                            ))}
+                        </div>
+                    </MobileScrollerContainer>
+                </div>
+                <div>
+                    <h5 className={st.text}>{t('hatch_duck.p4')}</h5>
+                    <MobileScrollerContainer className={st.cardsMiddle}>
+                        <div className={st.ducklingCardsContainer}>
+                            {babyDucks.map((duckling) => (
+                                <DucklingCard duckling={duckling} key={duckling.assetId} isPageWithNoParams />
+                            ))}
+                        </div>
+                    </MobileScrollerContainer>
+                </div>
             </div>
         </div>
     );
