@@ -1,7 +1,6 @@
 export enum Worlds {
     None = 'None',
     Wars = 'wars',
-    Metarace = 'metarace',
     Hunt = 'hunt',
 }
 

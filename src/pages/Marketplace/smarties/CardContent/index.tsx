@@ -4,7 +4,6 @@ import cn from 'classnames';
 import { IDuckStrategy } from '$shared/types/marketplaces';
 
 import CardFarming from '../../components/CardFarming';
-import CardMetaRace from '../../components/CardMetaRace';
 import CardDuckWars from '../../components/CardDuckWars';
 import CardDuckHunt from '../../components/CardDuckHunt';
 import CardDuckH from '../../components/CardDuckH';
@@ -18,12 +17,11 @@ interface IProps {
 }
 
 const getComponentsMap = (data: IDuckStrategy) => {
-    const { duckWarsCards, farming: { farmingPower } = {}, duckHunt: { total, eggsPerDay } = {}, metaRace } = data;
+    const { duckWarsCards, farming: { farmingPower } = {}, duckHunt: { total, eggsPerDay } = {} } = data;
 
     return {
         [EStrategies.FARMING]: <CardFarming farmingPower={farmingPower} />,
         [EStrategies.DUCK_WARS]: <CardDuckWars cards={duckWarsCards} />,
-        [EStrategies.METARACE]: <CardMetaRace params={metaRace?.params} />,
         [EStrategies.DUCK_HUNT]: <CardDuckHunt eggsPerDay={eggsPerDay} />,
         [EStrategies.JUST_TO_HAVE]: <CardDuckH total={total} eggsPerDay={eggsPerDay} />,
     };

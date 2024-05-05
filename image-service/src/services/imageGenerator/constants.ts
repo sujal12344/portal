@@ -541,6 +541,5 @@ export const ITEM_PARTS = {
 export const WORLD = {
     [Worlds.Wars]: 'JEDI',
     [Worlds.Hunt]: 'GLASSES',
-    [Worlds.Metarace]: 'SUIT',
     [Worlds.None]: '',
 } as const;

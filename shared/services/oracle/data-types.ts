@@ -18,7 +18,6 @@ export type MarketplaceAddress = ContractStringData<'static_marketplaceAddress',
 export type FeeAggregatorAddress = ContractStringData<'static_feeAggregator', addressId>;
 export type MarketPlaceFee = ContractIntegerData<'static_marketPlaceFee'>;
 export type MarketPlaceFeeArtefacts = ContractIntegerData<'static_marketPlaceFeeArtefacts'>;
-export type MetaRaceAddress = ContractStringData<'static_metaRaceAddress', addressId>;
 export type RebirthAddress = ContractStringData<'static_rebirthAddress', addressId>;
 export type RefContractAddress = ContractStringData<'static_refContractAddress', addressId>;
 export type SeaGateway = ContractStringData<'static_seaGateway', addressId>;
@@ -54,7 +53,6 @@ export type AllData =
     | FeeAggregatorAddress
     | MarketPlaceFee
     | MarketPlaceFeeArtefacts
-    | MetaRaceAddress
     | RebirthAddress
     | RefContractAddress
     | SeaGateway

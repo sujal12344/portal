@@ -3,10 +3,9 @@ import { Worlds } from '$shared/enums';
 import { unique } from '$shared/utils';
 
 import type { BeachProperties } from '../types';
-import { WORLD } from './imageGenerator/constants';
 import { COMMON_TURTLE_STYLE, TURTLE_PARAMETER } from './imageGenerator/constantsTurtle';
-import { COMMON_DUCK_STYLE, DUCK_PARAMETER } from './imageGenerator/constants';
-import { fileResolver, folderContents, isInMetarace, isInWars, readFile } from '../utils';
+import { COMMON_DUCK_STYLE, DUCK_PARAMETER, WORLD } from './imageGenerator/constants';
+import { fileResolver, folderContents, readFile } from '../utils';
 
 const STYLES = folderContents('/styles');
 const ITEMS = folderContents('/items');

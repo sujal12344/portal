@@ -85,23 +85,6 @@ const Strategies: FC<IProps> = ({ className }) => {
                 </Switcher>
             </StrategyItem>
 
-            <StrategyItem type={EStrategies.METARACE}>
-                <Trans
-                    i18nKey="marketplace.strategies.metarace.content"
-                    components={{
-                        blue: <Text color="blue" />,
-                        magenta: <Text color="magenta" />,
-                        br: <br />,
-                        guide: (
-                            <ExternalLink
-                                className={st.externalLink}
-                                href={getUrl(ROUTES.GUIDE, { tab: GuideEnum.PLAY_AND_EARN })}
-                            />
-                        ),
-                    }}
-                />
-            </StrategyItem>
-
             <StrategyItem type={EStrategies.DUCK_HUNT}>
                 <Trans
                     i18nKey="marketplace.strategies.duck_hunt.content"

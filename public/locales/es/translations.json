@@ -150,10 +150,6 @@
                 "title": "WavesLands",
                 "description": "Simulador económico"
             },
-            "metarace": {
-                "title": "Metarace",
-                "description": "Carreras locas de criptos en 3D"
-            },
             "duck_hunt": {
                 "title": "Duck Hunt",
                 "description": "Juego AR con recompensas RL"
@@ -199,7 +195,6 @@
         "not_enough_egg": "No hay suficiente EGG para comprar una percha",
         "perch_bought": "¡Felicidades! ¡Has comprado una percha nueva!",
         "sent_to_farming": "Has enviado correctamente {{duckName}} al farming!",
-        "sent_to_metarace": "Has enviado correctamente {{duckName}} a Metarace!",
         "sent_to_duck_hunt": "Has enviado correctamente {{duckName}} a Duck Hunt!",
         "sent_to_wars": "Has enviado correctamente {{duckName}} a Duck Wars!",
         "duck_cloned": "Has clonado con éxito {{duckName}}!",
@@ -258,7 +253,6 @@
         "buy_a_perch": "Percha",
         "buy_a_mantle": "Manto",
         "buy_a_loot_box": "Caja de botín",
-        "buy_metarace_suit": "Traje de corredor",
         "buy_a_perch_btn": "Comprar por {{perchPrice}} $EGG",
         "you_bought_mantle": "¡Felicitaciones, ha comprado exitosamente un nuevo manto!",
         "you_bought_loot_box": "¡Felicitaciones, ha comprado con éxito una caja de botín!",
@@ -269,13 +263,11 @@
         "buy_a_loot_box_btn": "Comprar por {{lootBoxPrice}} $EGG",
         "buy_perch_desc": "Poner un duck a poner EGG",
         "buy_mantle_desc": "Para enviar un duck a Duck Wars",
-        "buy_metarace_suit_desc": "Para enviar un duck a Metarace",
         "buy_loot_box_desc": "Obtén uno de los elementos aleatorios y mejora tu ducks",
         "select_duck_for_farming": "Selecciona un Duck para poner en Farming",
         "select_artefact_to_use": "Seleccione un artefacto para usar",
         "select_turtle_for_farming": "Selecciona una Tortuga para poner en Farming",
         "select_duck_for_wars": "Seleccione un Duck para poner un manto",
-        "select_duck_for_metarace": "Seleccine un Duck para poner un Traje de Corredor",
         "select_duck_for_hunt": "Seleccione un Duck para poner Gafas Ar",
         "no_duck_with_same_color": "No hay ducks en su granja del mismo color que la percha seleccionada.",
         "no_turtles_with_same_color": "No hay tortugas en tu granja del mismo color que la playa seleccionada.",
@@ -328,7 +320,6 @@
         "cards": {
             "on_sale": "En venta",
             "in_wars": "En Duck Wars",
-            "in_metarace": "En Metarace",
             "in_hunt": "En Duck Hunt",
             "on_farming": "En farming",
             "on_farming_vegg": "En farming VEGG",
@@ -594,12 +585,12 @@
         "duck_description": "Selecciona 2 patos para verificar tu probabilidad de obtener un nuevo pato único.",
         "turtle_description": "Selecciona 2 tortugas para verificar tu probabilidad de obtener una nueva tortuga única."
     },
-    "genotype_probabilty_table":{
-        "genotype":"Genotipo",
+    "genotype_probabilty_table": {
+        "genotype": "Genotipo",
         "rarity": "Raridad",
         "probability": "Probabilidad"
     },
-    "unique_genes_table":{
+    "unique_genes_table": {
         "title": "Número posible de genes únicos",
         "unique_genes": "Genes Únicos"
     },
@@ -620,12 +611,6 @@
         "put_turtle": "Ponle una tortuga para cultivar SPICE",
         "select_turtle": "Seleccionar una Tortuga",
         "select_turtle_alt": "Playa vacía con un color"
-    },
-    "suit": {
-        "suit": "Traje de corredor",
-        "put_duck": "Ponlo en un duck para jugar Metarace",
-        "select_duck": "Seleccionar un Duck",
-        "select_duck_alt": "Traje vacío con un color"
     },
     "ar_glasses": {
         "ar_glasses": "Gafas Ar",
@@ -734,15 +719,6 @@
                 "save_mantle_btn": "Actualizar para {{upgradePrice}} EGG",
                 "unstake_btn": "Unstake"
             },
-            "in_metarace": {
-                "title": "En Metarace",
-                "statistics": {
-                    "can_be_unstaked": "Se puede quitar el stake en ",
-                    "now": "Ahora"
-                },
-                "play_btn": "Jugar",
-                "unstake_btn": "Unstake"
-            },
             "in_duck_hunt": {
                 "title": "En Duck Hunt",
                 "statistics": {
@@ -790,7 +766,6 @@
                 "farming": "Farming <span>{{value}} EGG/mo</span>",
                 "vegg_farming": "Farming $VEGG",
                 "duckWars": "Duck Wars <span>Earn $vEGG</span>",
-                "metarace": "Metarace <span>Earn $RACE</span>",
                 "trade": "Trade <span>est {{price}}</span>",
                 "rent": "Enviar <span>to rental</span>",
                 "rent_subtitle": "Obtén recompensas alquilando un duck",
@@ -940,32 +915,6 @@
                 "text_3": "El $VEGG proviene del $VEGG gastado en el ecosistema, que se comparte entre todos los ducks involucrados en la cría.",
                 "text_4": "La <span>parte del duck</span> depende de su rareza y del número total de ducks en granja.",
                 "text_5": "La capacidad de farming de ducks se deprecia aproximadamente <span>1.1% por día</span>."
-            }
-        },
-        "metarace_tab": {
-            "title": "Enviar a Metarace",
-            "rules": {
-                "title": "Reglas",
-                "guide_link": "https://help.wavesducks.com/en/articles/6024728-metarace-how-to-send-your-duck-to-3d-races",
-                "knowledge_link": "https://auspicious-spring-c6a.notion.site/Metarace-Space-cf31af87aa314c56ac5886721eda592f",
-                "community_link": "https://t.me/metarace_com",
-                "knowledge_base": "Base de conocimientos",
-                "community_chat": "Chat comunitario",
-                "text_1": "Corre con geniales camiones y compite con otros por premios en múltiples modos de juego",
-                "text_2": "Los jugadores solo pueden usar sus propios ducks",
-                "text_3": "Las estadísticas de su camión (como velocidad, control y peso) dependen directamente de la <span>rareza del duck</span>",
-                "text_4": "Para enviar un duck a una carrera necesitarás un <span>traje de carrera profesional</span>para ello",
-                "text_5": "Después de ponerte el traje, tu duck estará disponible en MetaRace <span>solo después de 48 horas</span>",
-                "text_6": "Para participar <span>en los modos con recompensas reales</span>,necesitarás comprar un boleto para el token $RACE"
-            },
-            "button_with_suit_text": "Enviar a Metarace",
-            "button_without_suit_text": "Enviar a Metarace por 1 EGG",
-            "automatically_purchase": "El traje se comprará automáticamente.",
-            "transaction_fee": "Tarifa de transacción {{value}} EGG.",
-            "suit": {
-                "with_suit_title": "Tienes un traje disponible",
-                "without_suit_title": "No tienes traje",
-                "without_suit_text": "El costo del traje es 1 EGG. El traje no se puede vender, pero se puede usar con otro duck."
             }
         },
         "rent_tab": {
@@ -1434,10 +1383,6 @@
                 "content": "<blue>Juego de cartas táctico</blue>. La <magenta>rareza, generación, logros</magenta> y <magenta>genes</magenta> del Duck le dan al jugador diferentes cartas y amplificación de daño. Los ducks pueden ser automáticamente alquilado a otros jugadores.<br /><guide>Guía</guide>",
                 "maximize_reward": "Maximizar recompensa/mes"
             },
-            "metarace": {
-                "title": "Metarace",
-                "content": "<blue>Juego de carreras en 3D</blue> que combina ciberdeporte y NFT. Corre con geniales camiones y compite con otros para obtener recompensas en $RACE en múltiples modos de juego. Las estadísticas de tu camión, <magenta>como velocidad, control, y peso</magenta>, depende directamente de la <magenta>rareza del duck</magenta>.<br /><guide>Guía</guide>"
-            },
             "collection": {
                 "títle": "Colección",
                 "content": "<blue>Estrategia para crear una colección</blue> de ducks raros y únicos creados en colaboración con los jugadores y artistas más populares de WavesDucks."
@@ -1463,11 +1408,6 @@
             "farming": {
                 "title": "Poder de farming",
                 "value": "{{valor}} EGG/mes"
-            },
-            "metarace": {
-                "speed": "Velocidad",
-                "weight": "Peso",
-                "control": "Control"
             },
             "duck hunt": {
                 "per_day": "Por día"
@@ -2293,134 +2233,6 @@
                 "title": "Cascanueces",
                 "description": "Los secretos ocultos del jugador serán mucho más visibles durante el invierno"
             },
-            "art_jersey_braz": {
-                "title": "Camiseta de Brasil",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Brasil. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_fran": {
-                "title": "Camiseta de Francia",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Francia. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_arg": {
-                "title": "Camiseta de Argentina",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Argentina. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_eng": {
-                "title": "Camiseta de Inglaterra",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Inglaterra. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_spain": {
-                "title": "Camiseta de España",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de España. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_germ": {
-                "title": "Camiseta de Alemania",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Alemania. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_neth": {
-                "title": "Camiseta de Paises Bajos",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Paises Bajos. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_port": {
-                "title": "Camiseta de Portugal",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Portugal. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_belg": {
-                "title": "Camiseta de Belgica",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Belgica. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_denm": {
-                "title": "Camiseta de Dinamarca",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Dinamarca. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_croat": {
-                "title": "Camiseta de Croacia",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Croacia. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_urug": {
-                "title": "Camiseta de Uruguay",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Uruguay. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_switz": {
-                "title": "Camiseta de Suiza",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Suiza. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_serb": {
-                "title": "Camiseta de Serbia",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Serbia. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_mexic": {
-                "title": "Camiseta de Mexico",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Mexico. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_wales": {
-                "title": "Camiseta de Gales",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Gales. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_usa": {
-                "title": "Camiseta de Usa",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Usa. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_pol": {
-                "title": "Camiseta de Polonia",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Polonia. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_seneg": {
-                "title": "Camiseta de Senegal",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Senegal. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_ecuad": {
-                "title": "Camiseta de Ecuador",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Ecuador. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_moroc": {
-                "title": "Camiseta de Marruecos",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Marruecos. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_camer": {
-                "title": "Camiseta de Camerún",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Camerún. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_canad": {
-                "title": "Camiseta de Canada",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Canada. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_japan": {
-                "title": "Camiseta de Japón",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Japón. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_ghana": {
-                "title": "Camiseta de Ghana",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Ghana. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_skor": {
-                "title": "Camiseta de Corea del Sur",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Corea del sur. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_qatar": {
-                "title": "Camiseta de Qatar",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Qatar. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_iran": {
-                "title": "Camiseta de Iran",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Iran. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_saudi": {
-                "title": "Camiseta de Arabia Saudí",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Arabia Saudí. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_costa": {
-                "title": "Camiseta de Costa Rica",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Costa Rica. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_astrl": {
-                "title": "Camiseta de Australia",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Australia. Le da a tu duck +20% de velocidad en Metarace"
-            },
-            "art_jersey_tunis": {
-                "title": "Camiseta de Túnez",
-                "description": "Camiseta hecha especialmente para la Copa Mundial 2022 de Túnez. Le da a tu duck +20% de velocidad en Metarace"
-            },
             "art_cat": {
                 "title": "Gato",
                 "description": ""
@@ -2783,10 +2595,6 @@
                 "wars": {
                     "title": "Duck Wars",
                     "description": "Juego de batalla de cartas"
-                },
-                "metarace": {
-                    "title": "Metarace",
-                    "description": "Carreras 3D de criptos"
                 }
             }
         },
@@ -3036,10 +2844,6 @@
                     "duck_wars": {
                         "title": "Duck Wars: Cómo enviar tu duck a las batallas",
                         "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
-                    },
-                    "meta_race": {
-                        "title": "MetaRace: Cómo enviar tu duck a las carreras 3D",
-                        "link": "https://help.wavesducks.com/en/articles/6024728-metarace-how-to-send-your-duck-to-3d-races"
                     }
                 }
             },
@@ -3067,10 +2871,6 @@
                     "how_to_play_duck_wars": {
                         "title": "Cómo jugar Duck Wars",
                         "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
-                    },
-                    "how_to_play_metarace": {
-                        "title": "Cómo jugar Metarace",
-                        "link": "https://auspicious-spring-c6a.notion.site/Metarace-is-launched-Genesis-Tournament-e8f67771f0544363a77917c56d5879df"
                     }
                 }
             },
@@ -3101,10 +2901,6 @@
                 "share_token": {
                     "title": "Tokens de participación en granjas colectivas",
                     "text": "Es un tipo especial de tokens que le dan derecho a pagos regulares en EGG. Los obtienes como recompensa por ganar en Duck Wars o al invertir directamente en una de las granjas colectivas."
-                },
-                "game_token": {
-                    "title": "Tokens de juego de terceros",
-                    "text": "Tokens personalizados introducidos por los desarrolladores del modo de juego dentro del Metaverso. Uno de esos tokens es RACE, diseñado específicamente para premiar a los ganadores en MetaRace."
                 }
             },
             "monetization": {
@@ -3375,31 +3171,18 @@
                 "play_and_earn": {
                     "item": {
                         "title": "2. Juega y gana",
-                        "text": "Metarace es un juego 3D juega-para-ganar que combina eSports y NFTs. Tienes que recoger EGGs mientras conduces un camión. Cuanto más único sea tu conductor de ducks, mejor será el rendimiento de tu vehículo.",
                         "buttons": {
-                            "metarace": {
-                                "title": "Metarace <span>Gana $RACE</span>",
-                                "description": "Carreras de criptomonedas en 3D"
-                            },
                             "duck_wars": {
                                 "title": "Duck Wars <span>Gana $vEGG</span>",
                                 "description": "Batallas tácticas de cartas"
                             }
                         },
                         "links": {
-                            "metarace": {
-                                "title": "Cómo jugar a Metarace",
-                                "link": "https://auspicious-spring-c6a.notion.site/Metarace-is-launched-Genesis-Tournament-e8f67771f0544363a77917c56d5879df"
-                            },
                             "duck_wars": {
                                 "title": "Cómo jugar a Duck Wars",
                                 "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
                             }
                         }
-                    },
-                    "content": {
-                        "pros": "¡Diversión extrema! Las carreras contra amigos u otros jugadores rivales pueden ser una forma estupenda de romper tu rutina diaria. Metarace organiza regularmente torneos en los que puedes ganar valiosos premios.",
-                        "cons": "Los ingresos provienen únicamente de las ganancias en los torneos, fuera de ellos, el juego es un pasatiempo divertido."
                     }
                 },
                 "move_and_earn": {

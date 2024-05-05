@@ -32,7 +32,6 @@ export type WithPartialHuntParams = {
 enum Worlds {
     None = 'None',
     Wars = 'wars',
-    Metarace = 'metarace',
     Hunt = 'hunt',
 }
 

@@ -24,7 +24,6 @@ export const PATHS = {
     },
     PLAY_AND_EARN: {
         WARS: '/metaverse/play-and-earn/wars.png',
-        METARACE: '/metaverse/play-and-earn/metarace.png',
         HUNT: '/metaverse/play-and-earn/hunt.png',
         WAVESLANDS: '/metaverse/play-and-earn/waveslands.png',
         ROUNDS: '/metaverse/play-and-earn/squid.png',

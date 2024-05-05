@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { TFunction } from 'react-i18next';
 
-import { Worlds } from '$shared/enums';
 import { IArtefact } from '$shared/types';
 
 import ducksService from '$/services/api/ducks';
@@ -167,7 +166,7 @@ interface IGetDucksForSelectedPerch {
 }
 
 export const getDucksForSelectedPerch = ({ items, selectDuckForPerchColor }: IGetDucksForSelectedPerch): any[] =>
-    items[Tabs.AllDucks].filter(({ onSale, onFarming, inWars, name, world, onFarmingVegg }) => {
+    items[Tabs.AllDucks].filter(({ onSale, onFarming, inWars, name, onFarmingVegg }) => {
         const generation = name.split('-')[2].charAt(0);
         const color = name.split('-')[2].charAt(1);
 
@@ -176,7 +175,6 @@ export const getDucksForSelectedPerch = ({ items, selectDuckForPerchColor }: IGe
             !onFarming &&
             !inWars &&
             !onFarmingVegg &&
-            world !== Worlds.Metarace &&
             (color === selectDuckForPerchColor || generation === 'J')
         );
     });

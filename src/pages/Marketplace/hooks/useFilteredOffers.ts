@@ -10,7 +10,7 @@ import getDefaultFilters from '../utils/filters';
 import { EDealTypes, EStrategies, IWithDuckParams, WithUsdAuctionData } from '../types';
 import useFilters from './useFilters';
 
-const { FARMING, METARACE, COLLECTION, DUCK_HUNT } = EStrategies;
+const { FARMING, COLLECTION, DUCK_HUNT } = EStrategies;
 
 type TFilteredOffers = ICachedMarketplaceDuck & WithUsdAuctionData & IWithDuckParams;
 
@@ -28,14 +28,10 @@ const useFilteredOffers = (
     const filteredByStrategy = useMemo(
         () =>
             items?.filter(({ strategy }) => {
-                const { collection, farming, estBuyback, metaRace, duckHunt: { eggsPerDay } = {} } = strategy;
+                const { collection, farming, estBuyback, duckHunt: { eggsPerDay } = {} } = strategy;
                 switch (currentStrategy) {
                     case FARMING: {
                         return isAuction ? farming && estBuyback : farming;
-                    }
-
-                    case METARACE: {
-                        return metaRace;
                     }
 
                     case COLLECTION: {

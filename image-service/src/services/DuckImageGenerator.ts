@@ -4,7 +4,7 @@ import { unique } from '$shared/utils';
 
 import type { PerchProperties } from '../types';
 import { COMMON_DUCK_STYLE, DUCK_PARAMETER, ITEM_PARTS, JACKPOT_ALIAS, WORLD } from './imageGenerator/constants';
-import { fileResolver, folderContents, isInMetarace, isInWars, readFile } from '../utils';
+import { fileResolver, folderContents, isInWars, readFile } from '../utils';
 
 const JACKPOTS = folderContents('/ducks/complete');
 const STYLES = folderContents('/styles');
@@ -74,10 +74,6 @@ class DuckImageGenerator {
             return readFile(getDuckBackgroundPath, this.genotype);
         }
 
-        if (this.world === Worlds.Metarace) {
-            return readFile(getDuckBackgroundPath, 'SUIT');
-        }
-
         return '';
     }
 
@@ -85,15 +81,12 @@ class DuckImageGenerator {
         if (FIRST_LAYERS.includes(`${this.genotype}.svg`)) {
             return readFile(getDuckFirstLayerPath, this.genotype);
         }
-        if (this.world === Worlds.Metarace) {
-            return readFile(getDuckFirstLayerPath, 'SUIT');
-        }
 
         return '';
     }
 
     protected getLeftWing(): string {
-        if (isInWars(this.world) || isInMetarace(this.world)) {
+        if (isInWars(this.world)) {
             return '';
         }
         if ('LEFT_WING' in this.items) {
@@ -107,9 +100,7 @@ class DuckImageGenerator {
         if (isInWars(this.world)) {
             return ITEM_PARTS.JEDI.tail;
         }
-        if (isInMetarace(this.world)) {
-            return '';
-        }
+
         if ('TAIL' in this.items) {
             return getItem(this.items.TAIL) ?? DUCK_PARAMETER.tail[this.geneParts[7]];
         }
@@ -121,9 +112,7 @@ class DuckImageGenerator {
         if (isInWars(this.world)) {
             return ITEM_PARTS.JEDI.rightWing;
         }
-        if (isInMetarace(this.world)) {
-            return '';
-        }
+
         if ('RIGHT_WING' in this.items) {
             return getItem(this.items.RIGHT_WING) ?? DUCK_PARAMETER.rightWing[this.geneParts[6]];
         }
@@ -153,9 +142,6 @@ class DuckImageGenerator {
         if (isInWars(this.world)) {
             return ITEM_PARTS.JEDI.body;
         }
-        if (isInMetarace(this.world)) {
-            return ITEM_PARTS.SUIT.body;
-        }
 
         return DUCK_PARAMETER.body[this.geneParts[4]];
     }
@@ -163,9 +149,6 @@ class DuckImageGenerator {
     protected getHead(): string {
         if (isInWars(this.world)) {
             return ITEM_PARTS.JEDI.head;
-        }
-        if (isInMetarace(this.world)) {
-            return ITEM_PARTS.SUIT.head;
         }
 
         return DUCK_PARAMETER.head[this.geneParts[4]];
@@ -175,9 +158,7 @@ class DuckImageGenerator {
         if (isInWars(this.world)) {
             return ITEM_PARTS.JEDI.accessories;
         }
-        if (isInMetarace(this.world)) {
-            return ITEM_PARTS.SUIT.accessories;
-        }
+
         if ('TOP' in this.items) {
             return getItem(this.items.TOP) ?? DUCK_PARAMETER.body[this.geneParts[4]];
         }
@@ -186,9 +167,6 @@ class DuckImageGenerator {
     }
 
     protected getOnHead(): string {
-        if (isInMetarace(this.world)) {
-            return ITEM_PARTS.SUIT.onHead;
-        }
         if ('HELMET' in this.items) {
             return getItem(this.items.HELMET) ?? DUCK_PARAMETER.onHead[this.geneParts[0]];
         }

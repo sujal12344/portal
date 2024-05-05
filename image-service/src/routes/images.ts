@@ -17,7 +17,6 @@ import { render } from '../utils';
 const WORLD = {
     [getAddress('NEW_HUNT_DAPP')]: Worlds.Hunt,
     [getAddress('GAME_DAPP')]: Worlds.Wars,
-    [getAddress('METARACE_DAPP')]: Worlds.Metarace,
 };
 
 const imageRoutes = express.Router();
@@ -42,8 +41,8 @@ const generateDucksImage = async (duckName: string, params: ParsedQs): Promise<s
     }
 
     if (params.onVPerch && (params.onVPerch as any).toLowerCase() === 'true') {
-        //TODO: VPerches are ALWAYS pink for now, so we dont have to check if color exists in duck colors. We just say it is pink
-        //example url http://localhost:8010/api/images/DUCK-LLLLLLLL-GG.svg?onVPerch=true
+        // TODO: VPerches are ALWAYS pink for now, so we dont have to check if color exists in duck colors. We just say it is pink
+        // example url http://localhost:8010/api/images/DUCK-LLLLLLLL-GG.svg?onVPerch=true
         perchColor = 'P';
     }
 
@@ -57,8 +56,6 @@ const generateDucksImage = async (duckName: string, params: ParsedQs): Promise<s
 
     if (params.jedi === 'true') {
         world = Worlds.Wars;
-    } else if (params.world === 'metarace') {
-        world = Worlds.Metarace;
     } else if (params.world === 'hunt') {
         world = Worlds.Hunt;
     }

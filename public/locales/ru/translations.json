@@ -50,9 +50,6 @@
         "cards": {
             "wars": {
                 "description": "Карточные бои"
-            },
-            "metarace": {
-                "description": "Безумные крипто 3D гонки"
             }
         },
         "btn": {
@@ -130,7 +127,6 @@
         "buy_a_perch": "Насест",
         "buy_a_mantle": "Мантия",
         "buy_a_loot_box": "Лутбокс",
-        "buy_metarace_suit": "Гоночный костюм",
         "buy_a_perch_btn": "Купить за {{perchPrice}} $EGG",
         "you_bought_mantle": "Поздравляем, вы успешно купили новую мантию!",
         "you_bought_loot_box": "Поздравляем, вы успешно купили лутбокс!",
@@ -139,7 +135,6 @@
         "buy_a_loot_box_btn": "Купить за {{lootBoxPrice}} $EGG",
         "buy_perch_desc": "Для отправить утки на фарминг",
         "buy_mantle_desc": "Для отправки утки в Duck Wars",
-        "buy_metarace_suit_desc": "Для отправки утки в Metarace",
         "buy_loot_box_desc": "Дает шанс получить из случайных предметов, который усилит ваших уток",
         "select_duck_for_farming": "Выберите утку, чтобы посадить на насест",
         "select_duck_for_wars": "Выберите утку, чтобы надеть мантию",
@@ -1203,10 +1198,6 @@
                 "wars": {
                     "title": "Duck Wars",
                     "description": "Карточные бои"
-                },
-                "metarace": {
-                    "title": "Metarace",
-                    "description": "Крипто-гонки в 3D"
                 }
             }
         },
@@ -1434,10 +1425,6 @@
                     "duck_wars": {
                         "title": "Duck Wars: How to send your duck into battles",
                         "link": "https://wavesducks.notion.site/Duck-Wars-28aaf65be3b24ff09e78ce3a72a1dd30"
-                    },
-                    "meta_race": {
-                        "title": "MetaRace: How to send your duck to 3D races",
-                        "link": "https://wavesducks.notion.site/MetaRace-a6646da6d85e491e85f2ead0da37f4d7"
                     }
                 }
             },
@@ -1465,10 +1452,6 @@
                     "how_to_play_duck_wars": {
                         "title": "How to play Duck Wars",
                         "link": "https://wavesducks.notion.site/Duck-Wars-28aaf65be3b24ff09e78ce3a72a1dd30"
-                    },
-                    "how_to_play_metarace": {
-                        "title": "How to play Metarace",
-                        "link": "https://auspicious-spring-c6a.notion.site/Metarace-is-launched-Genesis-Tournament-e8f67771f0544363a77917c56d5879df"
                     }
                 }
             },
@@ -1499,10 +1482,6 @@
                 "share_token": {
                     "title": "Collective farm share tokens",
                     "text": "Special kind of tokens that entitles you to regular payouts in EGG. You get them as a reward for winning in Duck Wars or when investing directly in one of the collective farms."
-                },
-                "game_token": {
-                    "title": "Third-party game tokens",
-                    "text": "Custom tokens introduced by the game mode developers within the Metaverse. One of such tokens is RACE, specifically designed to award the winners in MetaRace."
                 }
             },
             "monetization": {

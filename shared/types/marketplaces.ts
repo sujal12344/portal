@@ -27,12 +27,6 @@ export interface ICachedMarketplaceAuction {
     status: BidStatusType;
 }
 
-export enum EMetaRaceParams {
-    SPEED = 'speed',
-    WEIGHT = 'weight',
-    CONTROL = 'control',
-}
-
 export interface IDuckStrategy {
     collection: boolean;
     buyback: number;
@@ -44,10 +38,6 @@ export interface IDuckStrategy {
         farmingPower: number;
         price: number;
         priceWithPerch: number;
-    };
-    metaRace?: {
-        userHasSuit?: boolean;
-        params: Record<EMetaRaceParams, number>;
     };
     duckHunt?: {
         eggsPerDay: number;

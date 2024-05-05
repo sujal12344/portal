@@ -11,7 +11,6 @@ import { getNumberValue } from '../../domain/converters';
 import { log } from '../../services/logger';
 import { nftsBlockchainCursor } from '../../services/locator';
 
-const METARACE_DAPP_ADDRESS = configService.getValue('METARACE_DAPP_ADDRESS');
 const NEW_HUNT_DAPP_ADDRESS = configService.getValue('NEW_HUNT_DAPP_ADDRESS');
 const RENT_DAPP_ADDRESS = configService.getValue('RENT_DAPP_ADDRESS');
 const PETE_DAPP_ADDRESS = configService.getValue('PETE_DAPP_ADDRESS');
@@ -115,10 +114,8 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                 }
             }
 
-            await thirdPartyLock(METARACE_DAPP_ADDRESS, 'ACCESS-RACE');
             await thirdPartyLock(NEW_HUNT_DAPP_ADDRESS, 'ACCESS-HUNT');
             await thirdPartyRentLock(RENT_DAPP_ADDRESS);
-            await thirdPartyUnlock(METARACE_DAPP_ADDRESS, 'ACCESS-RACE');
             await thirdPartyUnlock(NEW_HUNT_DAPP_ADDRESS, 'ACCESS-HUNT');
 
             await ifInvokeBy(GAME_DAPP_ADDRESS)
@@ -212,10 +209,7 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                     LEGACY_MEGA_DUCK_HOUSE_DAPP_ADDRESS,
                     XMAS_STBLE_DAPP_ADDRESS,
                 ).methods('unstakeDuckHouse') ||
-                hasInvocationOf(METARACE_DAPP_ADDRESS, NEW_HUNT_DAPP_ADDRESS).methods(
-                    'unlockDuck',
-                    'unlockDuckOther',
-                ) ||
+                hasInvocationOf(NEW_HUNT_DAPP_ADDRESS).methods('unlockDuck', 'unlockDuckOther') ||
                 hasInvocationOf(AUCTION_DAPP_ADDRESS).methods('acceptBid', 'instantBuy', 'cancelAuction') ||
                 hasInvocationOf(OPENSEA_GATEWAY_DAPP_ADDRESS).methods('sendFromGateway', 'unstakeAndSendFromGateway') ||
                 hasInvocationOf(LEGACY_FARMING_DAPP_ADDRESS).methods(

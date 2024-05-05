@@ -24,7 +24,6 @@ import {
     xmasStbleService,
 } from '../duck-houses';
 import stakedDuckService from '../staked-duck';
-import metaraceService from '../metarace';
 import duckHuntService from '../duck-hunt';
 import rentalDucksService from '../rental-ducks';
 import warsService from '../wars';
@@ -64,8 +63,6 @@ class FrontendDucksService extends CommonDucksService {
 
     stakedDuckService = stakedDuckService;
 
-    metaraceService = metaraceService;
-
     duckHuntService = duckHuntService;
 
     rentalDucksService = rentalDucksService;
@@ -87,7 +84,6 @@ class FrontendDucksService extends CommonDucksService {
     DAPPS_CONTRACTS = {
         auction: getAddress('AUCTION_DAPP'),
         wars: getAddress('GAME_DAPP'),
-        metarace: getAddress('METARACE_DAPP'),
         hunt: getAddress('NEW_HUNT_DAPP'),
         legacyFarming: getAddress('LEGACY_FARMING_DAPP'),
         veggFarming: getAddress('VEGG_FARMING_DAPP'),
@@ -185,9 +181,6 @@ class FrontendDucksService extends CommonDucksService {
                 // TODO: hunt does not appear to be correct in locks?
                 inHunt: duck.locks.some(
                     (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.hunt,
-                ),
-                inMetaRace: duck.locks.some(
-                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.metarace,
                 ),
             };
 

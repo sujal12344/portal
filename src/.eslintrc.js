@@ -244,5 +244,7 @@ module.exports = {
 
         /** New rules **/
         '@typescript-eslint/no-explicit-any': WARN,
+
+        'prettier/prettier': 0,
     },
 };

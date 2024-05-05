@@ -7,7 +7,7 @@ import { generatePath } from 'react-router-dom';
 import { IDuckDetails } from '$shared/types';
 
 import getUrl from '$/utils/getUrl';
-import { checkDuckHunt, checkMetaRace, getPrice } from '$/utils/ducks';
+import { checkDuckHunt, getPrice } from '$/utils/ducks';
 import ROUTES from '$/constants/routes';
 import { EDuckTabs } from '$/types/duck';
 import { Props as ButtonProps } from '$/components/common/Button';
@@ -19,7 +19,6 @@ import icoHunt from './img/hunt.svg';
 import icoFarming from './img/farming.svg';
 import icoVeggFarming from './img/veggFarming.svg';
 import icoDuckWars from './img/duck-wars.svg';
-import icoMetarace from './img/metarace.png';
 import icoTrade from './img/trade.svg';
 import icoRent from './img/rent.svg';
 import icoRebirth from './img/rebirth.svg';
@@ -117,19 +116,6 @@ export const getActions = ({
             title: (
                 <Trans
                     i18nKey="duckpage.main_tab.actions.duckWars"
-                    components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
-                />
-            ),
-        },
-        {
-            id: 'metarace',
-            hidden: checkMetaRace(world),
-            href: getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.METARACE }),
-            icon: icoMetarace,
-            mod: st.btnMetarace,
-            title: (
-                <Trans
-                    i18nKey="duckpage.main_tab.actions.metarace"
                     components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
                 />
             ),

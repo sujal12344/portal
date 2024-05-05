@@ -16,7 +16,6 @@ export enum EStrategies {
     JUST_TO_HAVE = 'just_to_have',
     FARMING = 'farming',
     DUCK_WARS = 'duck_wars',
-    METARACE = 'metarace',
     COLLECTION = 'collection',
     DUCK_HUNT = 'duck_hunt',
 }

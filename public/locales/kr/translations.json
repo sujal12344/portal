@@ -99,10 +99,6 @@
                 "title": "오리 전쟁",
                 "description": "전술 카드 전투"
             },
-            "metarace": {
-                "title": "메타레이스",
-                "description": "광란의 크립토 3D 경주"
-            },
             "duck_hunt": {
                 "title": "오리 사냥",
                 "description": "RL 보상이 있는 AR 게임"
@@ -148,7 +144,6 @@
         "not_enough_egg": "자리를 사기에는 EGG가 충분하지 않습니다",
         "perch_bought": "축하합니다! 새 자리를 구입하셨습니다!",
         "sent_to_farming": "{{duckName}}을(를) 성공적으로 농업에 보냈습니다!",
-        "sent_to_metarace": "{{duckName}}을(를) Metarace에 성공적으로 보냈습니다!",
         "sent_to_duck_hunt": "{{duckName}}을(를) 오리 사냥에 성공적으로 보냈습니다!",
         "sent_to_wars": "{{duckName}}을(를) 오리 전쟁에 성공적으로 보냈습니다!",
         "duck_cloned": "{{duckName}} 복제에 성공했습니다!",
@@ -191,7 +186,6 @@
         "buy_a_perch": "자리",
         "buy_a_mantle": "망토",
         "buy_a_loot_box": "전리품 상자",
-        "buy_metarace_suit": "레이서 슈트",
         "buy_a_perch_btn": "{{perchPrice}} $EGG에 구매",
         "you_bought_mantle": "축하합니다. 새 망토을 성공적으로 구입하셨습니다!",
         "you_bought_loot_box": "축하합니다. 전리품 상자를 성공적으로 구입하셨습니다!",
@@ -202,11 +196,9 @@
         "buy_a_loot_box_btn": "{{lootBoxPrice}} $EGG에 구매",
         "buy_perch_desc": "오리를 낳기 위해 EGG를 놓습니다",
         "buy_mantle_desc": "오리 전쟁에 오리를 내보냅니다.",
-        "buy_metarace_suit_desc": "메타레이스에 오리를 내보냅니다.",
         "buy_loot_box_desc": "무작위 아이템 중 하나를 얻고 오리를 강화하세요",
         "select_duck_for_farming": "농사할 오리를 고르세요",
         "select_duck_for_wars": "망토를 걸칠 오리를 선택하세요",
-        "select_duck_for_metarace": "레이서 슈트를 입을 오리를 선택하세요",
         "no_duck_with_same_color": "선택한 자리에 같은 색상의 오리가 농장에 없습니다.",
         "no_proper_duck": "당신은 아이템에 적합한 오리가 없습니다.",
         "tooltips": {
@@ -251,7 +243,6 @@
         "cards": {
             "on_sale": "판매중",
             "in_wars": "오리 전쟁에서",
-            "in_metarace": "메타레이스에서",
             "in_hunt": "오리 사냥에서",
             "on_farming": "파밍중",
             "claim": "{{claim}} EGG 클레임",
@@ -503,15 +494,6 @@
                 "save_mantle_btn": "{{upgradePrice}} EGG로 업그레이드",
                 "unstake_btn": "언스테이크"
             },
-            "in_metarace": {
-                "title": "메타레이스에서",
-                "statistics": {
-                    "can_be_unstaked": "언스테이킹 가능",
-                    "now": "Now"
-                },
-                "play_btn": "플레이",
-                "unstake_btn": "언스테이크"
-            },
             "in_duck_hunt": {
                 "title": "오리 사냥에서",
                 "statistics": {
@@ -535,7 +517,6 @@
                 "title": "사용",
                 "farming": "<span>{{value}} EGG/월</span> 경작",
                 "duckWars": "Duck Wars <span>$vEGG 적립</span>",
-                "metarace": "메타레이스 <span>$RACE 적립</span>",
                 "trade": "<span>예상 {{price}}</span> 거래",
                 "rebirth": "부활",
                 "send": "다른 사용자에게 보내기",
@@ -655,32 +636,6 @@
                 "with_perch_title": "사용 가능한 자리가 있습니다",
                 "without_perch_title": "너는 자리가 없다",
                 "without_perch_text": "자리 가격은 EGG 1개입니다. 자리는 판매할 수 없지만 다른 오리에 사용할 수 있습니다."
-            }
-        },
-        "metarace_tab": {
-            "title": "메타레이스로 보내기",
-            "rules": {
-                "title": "규칙",
-                "guide_link": "https://help.wavesducks.com/en/articles/6024728-metarace-how-to-send-your-duck-to-3d-races",
-                "knowledge_link": "https://auspicious-spring-c6a.notion.site/Metarace-Space-cf31af87aa314c56ac5886721eda592f",
-                "community_link": "https://t.me/metarace_com",
-                "knowledge_base": "지식 기반",
-                "community_chat": "커뮤니티 채팅",
-                "text_1": "멋진 트럭을 경주하고 다양한 게임 모드에서 다른 사람들과 경품을 놓고 경쟁하세요",
-                "text_2": "선수는 자신의 오리만 사용할 수 있습니다",
-                "text_3": "트럭 통계(예: 속도, 제어, 무게)는 <span>오리의 희귀도</span>에 직접적으로 의존합니다.",
-                "text_4": "경주에 오리를 보내려면 <span>전문 경주복</span>이 필요합니다.",
-                "text_5": "수트를 입으면 <span>48시간 후에</span> MetaRace에서 사용할 수 있게 됩니다.",
-                "text_6": "<span>실제 보상이 있는 모드</span>에 참여하려면 $RACE 토큰 티켓을 구매해야 합니다."
-            },
-            "button_with_suit_text": "메타레이스로 보내기",
-            "button_without_suit_text": "메타레이스에 1개의 EGG로 보내기",
-            "automatically_purchase": "수트는 자동으로 구매됩니다.",
-            "transaction_fee": "거래 수수료 {{value}} EGG.",
-            "suit": {
-                "with_suit_title": "사용 가능한 슈트가 있습니다",
-                "without_suit_title": "당신은 슈트이 없습니다",
-                "without_suit_text": "수트의 가격은 EGG 1개입니다. 이 수트를 판매할 수는 없지만 다른 오리에 사용할 수 있습니다."
             }
         },
         "rebirth_tab": {
@@ -855,10 +810,6 @@
                 "title": "오리 전쟁",
                 "content": "<blue>전술 카드 게임</blue>. 오리의 <마젠타>희귀도, 세대, 업적</magenta> 및 <마젠타>유전자</magenta>는 플레이어에게 다른 카드와 피해 증폭을 제공합니다. 오리는 자동으로 다른 플레이어에게 임대될 수 있습니다. .<br /><guide>가이드</guide>",
                 "maximize_reward": "최대 보상/월"
-            },
-            "metarace": {
-                "title": "메타레이스",
-                "content": "<blue>3D 레이싱 게임</blue> 사이버 스포츠와 NFT를 결합합니다. 다양한 게임 모드에서 $RACE에서 멋진 트럭을 경주하고 다른 사람들과 보상을 위해 경쟁하세요. 트럭 통계(예: 속도, 제어, 무게</magenta>예: <자홍색>) 마젠타>, <마젠타>오리의 희귀도</magenta>에 직접적으로 의존합니다.<br /><guide>가이드</guide>"
             },
             "collect": {
                 "title": "수집",
@@ -1662,10 +1613,6 @@
                 "wars": {
                     "title": "오리 전쟁",
                     "description": "카드 배틀 게임"
-                },
-                "metarace": {
-                    "title": "메타레이스",
-                    "description": "3D 크립토 경주"
                 }
             }
         },
@@ -1898,10 +1845,6 @@
                     "duck_wars": {
                         "title": "Duck Wars: 오리를 전투에 보내는 방법",
                         "link": "https://help.wavesducks.com/en/articles/5903563-duck-wars-how-to-send-your-duck-into-battles"
-                    },
-                    "meta_race": {
-                        "title": "MetaRace: 오리를 3D 경주로 보내는 방법",
-                        "link": "https://help.wavesducks.com/en/articles/6024728-metarace-how-to-send-your-duck-to-3d-races"
                     }
                 }
             },
@@ -1929,10 +1872,6 @@
                     "how_to_play_duck_wars": {
                         "title": "오리 전쟁 게임 방법",
                         "link": "https://help.wavesducks.com/en/articles/5901658-duck-wars-how-to-fight"
-                    },
-                    "how_to_play_metarace": {
-                        "title": "메타레이스 플레이 방법",
-                        "link": "https://auspicious-spring-c6a.notion.site/Metarace-is-launched-Genesis-Tournament-e8f67771f0544363a77917c56d5879df"
                     }
                 }
             },
@@ -1963,10 +1902,6 @@
                 "share_token": {
                     "title": "집합 재산 공유",
                     "text": "EGG에서 정기적으로 지불할 수 있는 특별한 종류의 토큰입니다. Duck Wars에서 승리하거나 집단 농장 중 하나에 직접 투자할 때 보상으로 받습니다."
-                },
-                "game_token": {
-                    "title": "타사 게임 토큰",
-                    "text": "Metaverse 내에서 게임 모드 개발자가 도입한 사용자 정의 토큰입니다. 이러한 토큰 중 하나는 RACE이며, MetaRace의 승자를 수여하기 위해 특별히 고안되었습니다."
                 }
             },
             "monetization": {

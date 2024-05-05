@@ -36,16 +36,6 @@ const getStrategyMocks = () => ({
         },
     }),
     ...(getRandomBool() && {
-        metaRace: {
-            userHasSuit: getRandomBool(),
-            params: {
-                speed: Math.floor(getRandom(0, 100)),
-                weight: Math.floor(getRandom(0, 100)),
-                control: Math.floor(getRandom(0, 100)),
-            },
-        },
-    }),
-    ...(getRandomBool() && {
         duckHunt: {
             eggsPerDay: Number(`${Math.round(Math.random())}${Math.random().toFixed(3).replace('0.', '.')}`),
             total: `${Math.floor(getRandom(0, 50))}/${Math.floor(getRandom(0, 200))}`,

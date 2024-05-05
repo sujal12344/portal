@@ -44,7 +44,6 @@ class LocalCache {
         configService.getValue('COMMUNITY_DUCK_DAPP_ADDRESS'),
         configService.getValue('PUZZLE_POOL1'),
         configService.getValue('PUZZLE_POOL2'),
-        configService.getValue('METARACE_DAPP_ADDRESS'),
         configService.getValue('NEW_HUNT_DAPP_ADDRESS'),
         configService.getValue('WEARABLES_DAPP_ADDRESS'),
         configService.getValue('ACCOUNT_BOOSTER_DAPP_ADDRESS'),
@@ -71,7 +70,6 @@ class LocalCache {
         configService.getValue('TURTLE_REBIRTH_DAPP_ADDRESS'),
         configService.getValue('LOOT_BOXES_DAPP_ADDRESS'),
         configService.getValue('GAME_DAPP_ADDRESS'),
-        configService.getValue('METARACE_DAPP_ADDRESS'),
         configService.getValue('NEW_HUNT_DAPP_ADDRESS'),
         configService.getValue('PETE_DAPP_ADDRESS'),
     ];
@@ -83,7 +81,6 @@ class LocalCache {
         configService.getValue('VEGG_FARMING_DAPP_ADDRESS'),
         configService.getValue('TURTLES_FARMING_DAPP_ADDRESS'),
         configService.getValue('GAME_DAPP_ADDRESS'),
-        configService.getValue('METARACE_DAPP_ADDRESS'),
         configService.getValue('NEW_HUNT_DAPP_ADDRESS'),
         configService.getValue('WEARABLES_DAPP_ADDRESS'),
         configService.getValue('ACCOUNT_BOOSTER_DAPP_ADDRESS'),

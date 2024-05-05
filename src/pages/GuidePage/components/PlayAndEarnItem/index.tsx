@@ -33,10 +33,6 @@ const PlayAndEarnItem: FC<Props> = ({ activeId, onClick }) => {
                 <ExternalLink href={t('guide_page.accordion.playAndEarn.links.how_to_play_duck_wars.link')}>
                     <Trans i18nKey="guide_page.accordion.playAndEarn.links.how_to_play_duck_wars.title" />
                 </ExternalLink>
-
-                <ExternalLink href={t('guide_page.accordion.playAndEarn.links.how_to_play_metarace.link')}>
-                    <Trans i18nKey="guide_page.accordion.playAndEarn.links.how_to_play_metarace.title" />
-                </ExternalLink>
             </div>
         </GuideAccordionSummary>
     );

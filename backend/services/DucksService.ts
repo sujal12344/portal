@@ -19,7 +19,6 @@ import {
 import productionService from './ProductionService';
 import stakedDuckService from './StakedDuckService';
 import veggFarmingService from './VeggFarmingService';
-import metaraceService from './MetaraceService';
 import duckHuntService from './DuckHuntService';
 import warsService from './WarsService';
 import incubatorService from './IncubatorService';
@@ -59,8 +58,6 @@ class BackendDucksService extends CommonDucksService {
 
     stakedDuckService = stakedDuckService;
 
-    metaraceService = metaraceService;
-
     duckHuntService = duckHuntService;
 
     rentalDucksService = rentalDucksService;
@@ -93,8 +90,9 @@ class BackendDucksService extends CommonDucksService {
             { on, unlocked, rentedByMe, page, size },
             sort,
         );
+
         return {
-            data: rentedByMe ? data : filters.details ? await this.productionService.addEggProduction(data) : data,
+            data: filters.details && !rentedByMe ? await this.productionService.addEggProduction(data) : data,
             pagination,
         };
     };

@@ -18,7 +18,6 @@ interface IGetButtonText {
     t: TFunction;
     inRental?: boolean;
     inHunt?: boolean;
-    inMetarace?: boolean;
     status?: RentalDuckStatus;
 }
 
@@ -32,7 +31,6 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
         t,
         inRental,
         inHunt,
-        inMetarace,
         status = '',
         onFarmingVegg,
         onFarming,
@@ -57,10 +55,6 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
 
         case inWars: {
             return t('portfolio.cards.in_wars');
-        }
-
-        case inMetarace: {
-            return t('portfolio.cards.in_metarace');
         }
 
         case inHunt: {

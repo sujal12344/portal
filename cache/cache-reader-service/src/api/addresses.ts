@@ -2,13 +2,7 @@ import express from 'express';
 
 import { apiEntityResolver, apiListResolver, isSort } from '../domain/api';
 import { getUsersDucks } from '../services/ducks-services';
-import {
-    getEmptyPerches,
-    getUserArGlasses,
-    getUserItems,
-    getUserMantles,
-    getUserRaceSuites,
-} from '../services/items-serices';
+import { getEmptyPerches, getUserArGlasses, getUserItems, getUserMantles } from '../services/items-serices';
 import keysService from '../services/keys-service';
 import { getUsersDucklings } from '../services/ducklings-services';
 import getQueryParams from '../utils/getQueryParams';
@@ -77,21 +71,6 @@ addressesRouter.get('/addresses/:address/ar-glasses', (req, res) => {
         });
 
         return getUserArGlasses(address, { onlyAvailable }, sort, { page, size });
-    }, res);
-});
-
-addressesRouter.get('/addresses/:address/race-suites', (req, res) => {
-    const { address } = req.params;
-
-    return apiListResolver(() => {
-        const { onlyAvailable, sort, page, size } = getQueryParams(req.query, {
-            onlyAvailable: { type: 'boolean' },
-            sort: { type: isSort },
-            size: { type: 'number' },
-            page: { type: 'number' },
-        });
-
-        return getUserRaceSuites(address, { onlyAvailable }, sort, { page, size });
     }, res);
 });
 

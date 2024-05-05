@@ -49,27 +49,6 @@ export const getItem = async (assetId: string): Promise<Internal.ItemEntity | un
     return item;
 };
 
-export const getUserRaceSuites = async (
-    address: string,
-    filter?: ItemsFilters,
-    sort?: Sort,
-    pagination?: Pagination,
-): Promise<Paged<Internal.AccessItemEntity>> => {
-    const { onlyAvailable = false } = filter ?? {};
-    const { page, size } = withFallbackPaging(pagination);
-    const [items, totalSize] = onlyAvailable
-        ? await Promise.all([
-              itemsRepository.getAvailableUserRaceSuites(address, { page, size }, sort),
-              itemsRepository.getAvailableUserRaceSuitesTotalSize(address),
-          ])
-        : await Promise.all([
-              itemsRepository.getUserRaceSuites(address, { page, size }, sort),
-              itemsRepository.getUserRaceSuitesTotalSize(address),
-          ]);
-
-    return { data: items, pagination: { totalSize, page, pageSize: size } };
-};
-
 export const getUserArGlasses = async (
     address: string,
     filter?: ItemsFilters,

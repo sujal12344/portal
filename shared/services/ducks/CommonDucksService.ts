@@ -57,7 +57,6 @@ abstract class CommonDucksService {
     abstract incubatorService: CommonIncubatorService;
     abstract productionService: CommonProductionService;
     abstract warsService: CommonWarsService;
-    abstract metaraceService: CommonThirdPartyService;
     abstract duckHuntService: CommonThirdPartyService;
     abstract stakedDuckService: CommonStakedDuckService;
     abstract auctionService: CommonAuctionService;
@@ -424,7 +423,6 @@ abstract class CommonDucksService {
             getFarmingRewards?: boolean;
             getAchievements?: boolean;
             getInWarsDucks?: boolean;
-            getOnMetarace?: boolean;
             getOnHunt?: boolean;
             getOnRental?: boolean;
             getAllRentedDucks?: boolean;
@@ -444,7 +442,6 @@ abstract class CommonDucksService {
             getFarmingRewards = false,
             getAchievements = true,
             getInWarsDucks = false,
-            getOnMetarace = false,
             getOnHunt = false,
             getOnRental = false,
             getAllRentedDucks = false,
@@ -455,7 +452,6 @@ abstract class CommonDucksService {
             freeDucks,
             ducksOnSale,
             ducksOnWars,
-            ducksOnMetarace,
             ducksOnHunt,
             ducksOnFarming,
             ducksOnLegacyFarming,
@@ -467,7 +463,6 @@ abstract class CommonDucksService {
             getFreeDucks ? this.helperService.getNftsOnAddress(address) : [],
             getOnSale ? this.getUsersDucksOnSale(address) : [],
             getInWarsDucks ? this.getUsersDucksOnWars(address) : [],
-            getOnMetarace ? this.getUsersDucksOnGame(address, Worlds.Metarace, this.metaraceService) : [],
             getOnHunt ? this.getUsersDucksOnGame(address, Worlds.Hunt, this.duckHuntService) : [],
             getOnFarming ? this.getDucksOnFarming(address, { withRewards: getFarmingRewards }) : [],
             getOnLegacyFarming ? this.getDucksOnLegacyFarming(address, { withRewards: getFarmingRewards }) : [],
@@ -480,7 +475,6 @@ abstract class CommonDucksService {
             ...freeDucks,
             ...ducksOnSale,
             ...ducksOnWars,
-            ...ducksOnMetarace,
             ...ducksOnHunt,
             ...ducksOnFarming,
             ...ducksOnLegacyFarming,
@@ -614,7 +608,6 @@ abstract class CommonDucksService {
         _result.description = '';
         const [
             warsDAppResponse,
-            metaraceDAppResponse,
             duckHuntDAppResponse,
             sDucks,
             duckOnAuctionBalance,
@@ -629,7 +622,6 @@ abstract class CommonDucksService {
             rentalDuck,
         ] = await Promise.all([
             this.warsService.fetchWornMantleParams(nftId),
-            this.metaraceService.fetchLockedDuckParams(nftId),
             this.duckHuntService.fetchLockedDuckParams(nftId),
             this.stakedDuckService.fetchDuckOwner(nftId),
             this.auctionService.fetchAssetBalance(nftId),
@@ -645,7 +637,6 @@ abstract class CommonDucksService {
         ]);
         _result.isOnOpensea = !!sDucks;
         _result.inWars = !!warsDAppResponse;
-        _result.lockedInGame = !!metaraceDAppResponse;
         _result.onSale = duckOnAuctionBalance > 0;
         _result.artefacts = {};
         if (duckHouseOwner || legacyDuckHouse) {
@@ -666,10 +657,6 @@ abstract class CommonDucksService {
                 level: warsDAppResponse.level ?? 0,
             };
             _result.world = Worlds.Wars;
-        } else if (metaraceDAppResponse) {
-            _result.world = Worlds.Metarace;
-            duckOwner = metaraceDAppResponse.owner;
-            _result.gameUnlockTime = metaraceDAppResponse.unlockTime;
         } else if (duckHuntDAppResponse) {
             _result.world = Worlds.Hunt;
             duckOwner = duckHuntDAppResponse.owner;

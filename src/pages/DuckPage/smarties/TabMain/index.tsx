@@ -4,7 +4,7 @@ import cn from 'classnames';
 
 import { ROUTES } from '$/constants';
 import { useDuckDetails, useDuckParams } from '$/hooks/duck';
-import { checkDuckHunt, checkMetaRace } from '$/utils/ducks';
+import { checkDuckHunt } from '$/utils/ducks';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
@@ -16,7 +16,6 @@ import Statistics from '../../components/Statistics';
 import OnSale from '../OnSale';
 import InWars from '../InWars';
 import OnOpensea from '../OnOpensea';
-import InMetarace from '../InMetarace';
 import InDuckHunt from '../InDuckHunt';
 import BidsHistory from '../BidsHistory';
 import useMarketPrice from '../OnSale/hooks/useMarketPrice';
@@ -39,7 +38,6 @@ const TabMain: FC = () => {
     const parameters = useDuckParams(data);
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
-    console.log('isOwnedByCurrentAddress', isOwnedByCurrentAddress, data?.owner);
 
     const marketPrice = useMarketPrice();
 
@@ -65,8 +63,6 @@ const TabMain: FC = () => {
             {isOnOpensea && <OnOpensea />}
 
             {inWars && <InWars />}
-
-            {checkMetaRace(world) && <InMetarace />}
 
             {!rental && checkDuckHunt(world) && <InDuckHunt />}
 

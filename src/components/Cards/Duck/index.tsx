@@ -83,7 +83,6 @@ const Duck: FC<IProps> = (props) => {
             inRental,
             status,
             huntPower,
-            inMetarace,
             inHunt,
             farmingParams,
             achievements,
@@ -188,7 +187,6 @@ const Duck: FC<IProps> = (props) => {
             inRental,
             status: status as RentalDuckStatus,
             inHunt,
-            inMetarace,
         }),
     };
 
@@ -198,7 +196,7 @@ const Duck: FC<IProps> = (props) => {
             secondSectionClassName={secondSectionClassName}
             isAuth={isAuth}
             background={bg}
-            coverClassName={cn({ [st.inMetarace]: inMetarace, [st.video]: genoType === 'WWWWWZOE' }, imageClassName)}
+            coverClassName={cn({ [st.video]: genoType === 'WWWWWZOE' }, imageClassName)}
             cover={
                 <>
                     <DuckCoverContent genoType={genoType} image={image} title={title} />

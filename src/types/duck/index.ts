@@ -14,7 +14,6 @@ export enum EDuckTabs {
     TRADE = 'trade',
     REBIRTH = 'rebirth',
     SEND = 'send',
-    METARACE = 'metarace',
     MAKE_A_BID = 'make-a-bid',
     RENT = 'rent',
     VEGG_FARMING = 'vegg-farming',

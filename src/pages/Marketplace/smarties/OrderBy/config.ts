@@ -31,21 +31,6 @@ const estReward = {
     title: 'marketplace.order_by.est_reward',
 };
 
-const speed = {
-    name: EMarketplaceSorting.SPEED,
-    title: 'marketplace.order_by.speed',
-};
-
-const weight = {
-    name: EMarketplaceSorting.WEIGHT,
-    title: 'marketplace.order_by.weight',
-};
-
-const control = {
-    name: EMarketplaceSorting.CONTROL,
-    title: 'marketplace.order_by.control',
-};
-
 const eggsPerDay = {
     name: EMarketplaceSorting.EGGS_PER_DAY,
     title: 'marketplace.order_by.eggs_per_day',
@@ -80,10 +65,6 @@ const getSortingItems = ({
             return [rarity, price, estReward];
         }
 
-        if (strategy === EStrategies.METARACE) {
-            return [rarity, price, speed, weight, control];
-        }
-
         if (strategy === EStrategies.COLLECTION) {
             return [price];
         }
@@ -93,10 +74,6 @@ const getSortingItems = ({
         }
 
         return [rarity, price];
-    }
-
-    if (strategy === EStrategies.METARACE) {
-        return [...baseItems, speed, weight, control];
     }
 
     if (strategy === EStrategies.COLLECTION) {

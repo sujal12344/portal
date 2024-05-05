@@ -106,18 +106,6 @@ const itemsRepository = {
         return getItemsForUser(userAddress, { 'nft.name': 'DUCK-MANTLE-0' }, pagination, sort);
     },
 
-    getUserRaceSuitesTotalSize: async (userAddress: string): Promise<number> => {
-        return getTotalSizeOfItemsForUser(userAddress, { 'nft.name': 'ACCESS-RACE' });
-    },
-
-    getUserRaceSuites: async (
-        userAddress: string,
-        pagination?: Pagination,
-        sort?: Sort,
-    ): Promise<Internal.AccessItemEntity[]> => {
-        return getItemsForUser(userAddress, { 'nft.name': 'ACCESS-RACE' }, pagination, sort);
-    },
-
     getUserArGlassesTotalSize: async (userAddress: string): Promise<number> => {
         return getTotalSizeOfItemsForUser(userAddress, { 'nft.name': 'ACCESS-HUNT' });
     },
@@ -148,18 +136,6 @@ const itemsRepository = {
         sort?: Sort,
     ): Promise<Internal.MantleEntity[]> => {
         return getAvailableItemsForUser(userAddress, { 'nft.name': 'DUCK-MANTLE-0' }, pagination, sort);
-    },
-
-    getAvailableUserRaceSuitesTotalSize: async (userAddress: string): Promise<number> => {
-        return getTotalSizeOfAvailableItemsForUser(userAddress, { 'nft.name': 'ACCESS-RACE' });
-    },
-
-    getAvailableUserRaceSuites: async (
-        userAddress: string,
-        pagination?: Pagination,
-        sort?: Sort,
-    ): Promise<Internal.AccessItemEntity[]> => {
-        return getAvailableItemsForUser(userAddress, { 'nft.name': 'ACCESS-RACE' }, pagination, sort);
     },
 
     getAvailableUserArGlassesTotalSize: async (userAddress: string): Promise<number> => {

@@ -30,14 +30,6 @@ const PlayAndEarn = ({ id }, ref): JSX.Element => {
                     buttonType="play"
                     external
                 />
-                <MetaverseCard
-                    id="landing_main.play_and_earn.items.metarace"
-                    img="/img/metaverse/metarace_img.png"
-                    className={st.card}
-                    url={ROUTES.METARACE}
-                    buttonType="play"
-                    external
-                />
             </div>
         </section>
     );

@@ -2,10 +2,7 @@ import { ReactElement } from 'react';
 
 import { ROUTES } from '$/constants';
 
-import videoImg from './assets/video.png';
 import st from './HowToUse.module.scss';
-
-const METARACE_VIDEO_LINK = 'https://dl.dropboxusercontent.com/s/l90kavu11pan0ze/MetaRace_by_fireheadz_v11_ido.mov';
 
 type TData = {
     id: string;
@@ -38,16 +35,11 @@ const data: TData[] = [
         text: (
             <>
                 Ducks give access to a growing metaverse of different games. Play using your duck in multiple
-                play-to-earn modes, such as <span className={st.yellow}>Duckwars</span>, or{' '}
-                <span className={st.yellow}>Metarace</span>.
+                play-to-earn modes, such as <span className={st.yellow}>Duckwars</span>
             </>
         ),
         className: st.yellow,
         link: ROUTES.PLAY_AND_EARN_MODAL,
-        video: {
-            link: METARACE_VIDEO_LINK,
-            imgSrc: videoImg,
-        },
     },
     {
         id: 'collect',

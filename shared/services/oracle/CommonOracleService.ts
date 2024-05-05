@@ -26,7 +26,6 @@ abstract class CommonOracleService extends AbstractDataFetcher<AllData> {
         feeAggregator: 'static_feeAggregator',
         marketPlaceFee: 'static_marketPlaceFee',
         marketPlaceFeeArtefacts: 'static_marketPlaceFeeArtefacts',
-        metaRaceAddress: 'static_metaRaceAddress',
         rebirthAddress: 'static_rebirthAddress',
         refContractAddress: 'static_refContractAddress',
         seaGateway: 'static_seaGateway',

@@ -5,8 +5,6 @@ export const getSellAssetName = (eggSell: boolean | undefined): 'EGG' | 'WAVES' 
 
 export const getGenes = (name = ''): string => name.split('-')[1];
 
-export const checkMetaRace = (world = Worlds.None): boolean => world === Worlds.Metarace;
-
 export const checkDuckHunt = (world = Worlds.None): boolean => world === Worlds.Hunt;
 
 export const checkTooLittleToClaim = (amount: number): boolean => amount < 0.0001;

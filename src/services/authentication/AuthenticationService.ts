@@ -50,7 +50,6 @@ const LEGACY_FARMING_DAPP_ADDRESS = getAddress('LEGACY_FARMING_DAPP');
 const VEGG_FARMING_DAPP_ADDRESS = getAddress('VEGG_FARMING_DAPP');
 const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
 const GAME_DAPP_ADDRESS = getAddress('GAME_DAPP');
-const METARACE_DAPP_ADDRESS = getAddress('METARACE_DAPP');
 const HUNT_ADDRESS = getAddress('NEW_HUNT_DAPP');
 const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
 const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
@@ -1854,9 +1853,7 @@ class AuthenticationService {
 
     unlockFromGame = async (authType: string, duckId: string, gameName: Worlds) => {
         let DAPP_ADDRESS = '';
-        if (gameName === Worlds.Metarace) {
-            DAPP_ADDRESS = METARACE_DAPP_ADDRESS;
-        }
+
         if (gameName === Worlds.Hunt) {
             DAPP_ADDRESS = HUNT_ADDRESS;
         }
@@ -1998,24 +1995,6 @@ class AuthenticationService {
                 {
                     assetId: EGG_ASSET_ID,
                     amount: price,
-                },
-            ]),
-        };
-
-        return this.doSign(authType, txOptions);
-    };
-
-    buyRacerSuit = async (authType) => {
-        const txOptions = {
-            dApp: METARACE_DAPP_ADDRESS,
-            call: {
-                function: 'buyAccessItem',
-                args: [],
-            },
-            payment: payment([
-                {
-                    assetId: EGG_ASSET_ID,
-                    amount: 1e8,
                 },
             ]),
         };
@@ -2290,24 +2269,6 @@ class AuthenticationService {
                 {
                     assetId: WAVES_ASSET_ID,
                     amount: extraFee,
-                },
-            ]),
-        };
-
-        return this.doSign(authType, txOptions);
-    };
-
-    lockDuckForMetarace = async (authType, duckId) => {
-        const txOptions = {
-            dApp: METARACE_DAPP_ADDRESS,
-            call: {
-                function: 'lockDuck',
-                args: [],
-            },
-            payment: payment([
-                {
-                    assetId: duckId,
-                    amount: 1,
                 },
             ]),
         };

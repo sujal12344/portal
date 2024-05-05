@@ -35,7 +35,6 @@ import babyDuckService from '$/services/api/baby-duck';
 import scanService from '$/services/api/scan';
 import ducksService from '$/services/api/ducks';
 import shakeItService from '$/services/api/shakeIt';
-import metaraceService from '$/services/api/metarace';
 import duckHuntService from '$/services/api/duck-hunt';
 import veggFarmingService from '$/services/api/vegg-farming';
 import farmingService from '$/services/api/farming';
@@ -51,7 +50,6 @@ import {
     LootBox,
     RebirthGates,
     RebirthTurtlesGates,
-    Suit,
     Turtle,
     AbstractArtefact,
     Artefact,
@@ -124,7 +122,6 @@ interface IState extends ICommonPageState {
 
     perchModal: boolean;
     beachModal: boolean;
-    suitModal: boolean;
     arModal: boolean;
     mantleModal: boolean;
     artModal: boolean;
@@ -140,7 +137,6 @@ interface IState extends ICommonPageState {
     disableSelectDuckForPerch: boolean;
     disableSelectTurtleForBeach: boolean;
     disableSelectDuckForMantle: boolean;
-    disableSelectDuckForSuit: boolean;
     disableSelectDuckForArGlasses: boolean;
     disableSelectDuckForArtefact: boolean;
     disableSelectArtefactForArtefact: boolean;
@@ -243,7 +239,6 @@ class Portfolio extends React.Component<IProps, IState> {
 
         perchModal: false,
         beachModal: false,
-        suitModal: false,
         arModal: false,
         artModal: false,
         mantleModal: false,
@@ -258,7 +253,6 @@ class Portfolio extends React.Component<IProps, IState> {
         disableSelectDuckForPerch: false,
         disableSelectTurtleForBeach: false,
         disableSelectDuckForMantle: false,
-        disableSelectDuckForSuit: false,
         disableSelectDuckForArGlasses: false,
         disableSelectDuckForArtefact: false,
         disableSelectArtefactForArtefact: false,
@@ -304,7 +298,6 @@ class Portfolio extends React.Component<IProps, IState> {
                 this.updateEmptyPerches(address);
                 this.updateLootBoxes(address);
                 this.updateFreeMantles(address);
-                this.updateAvailableSuits(address);
                 this.updateAvailableArGlasses(address);
                 this.updatePete(address);
                 this.updateRebirths(address);
@@ -484,18 +477,6 @@ class Portfolio extends React.Component<IProps, IState> {
                 ...pagesNumber,
                 [Tabs.ShakeIt]: Math.ceil(filteredShakeIt.length / 4),
             },
-        }));
-    }
-
-    async updateAvailableSuits(address) {
-        const availableSuitsNumber = await metaraceService.fetchAvailableItemsNumber(address);
-
-        this.setState(({ items, pagesNumber }) => ({
-            items: {
-                ...items,
-                [Tabs.Suits]: new Array(availableSuitsNumber).fill('Suit'),
-            },
-            pagesNumber,
         }));
     }
 
@@ -684,9 +665,7 @@ class Portfolio extends React.Component<IProps, IState> {
         const ducksInWars = readyDucks.filter((duck) => duck.inWars);
         const fertileDucks = readyDucks.filter((duck) => duck.canBreed);
         const fertileTurtles = turtles.filter((turtle) => turtle.canBreed);
-        const ducksInGames = readyDucks.filter(
-            (duck) => duck.inWars || duck.inHunt || duck.inRental || duck.inMetaRace,
-        );
+        const ducksInGames = readyDucks.filter((duck) => duck.inWars || duck.inHunt || duck.inRental);
         const ducksIdle = readyDucks.filter(
             (duck) =>
                 !duck.onLegacyFarming &&
@@ -696,7 +675,6 @@ class Portfolio extends React.Component<IProps, IState> {
                 !duck.onFarmingVegg &&
                 !duck.onFarming &&
                 !duck.stakedOnDuckHouse &&
-                !duck.inMetaRace &&
                 !duck.inHunt,
         );
         let eggProductionTotal = 0;
@@ -740,7 +718,7 @@ class Portfolio extends React.Component<IProps, IState> {
             }
         });
         eggProductionTotal = 40 * 30;
-        console.log(readyDucks);
+
         readyDucks.forEach((duck) => {
             toClaim +=
                 duck.onFarming && duck.toClaim && duck.toClaim > parseFloat((Math.floor(duck.toClaim) / 100).toFixed(2))
@@ -950,12 +928,6 @@ class Portfolio extends React.Component<IProps, IState> {
         }));
     };
 
-    toggleSuitModal = () => {
-        this.setState(({ suitModal }) => ({
-            suitModal: !suitModal,
-        }));
-    };
-
     toggleArGlassesModal = () => {
         this.setState(({ arModal }) => ({
             arModal: !arModal,
@@ -988,12 +960,6 @@ class Portfolio extends React.Component<IProps, IState> {
             selectTurtleForBeachColor: color,
         });
     }
-
-    selectDuckForSuitClick = () => {
-        this.setState({
-            suitModal: true,
-        });
-    };
 
     selectDuckForArClick = () => {
         this.setState({
@@ -1117,37 +1083,6 @@ class Portfolio extends React.Component<IProps, IState> {
             transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
             this.setState({
                 disableSelectTurtleForBeach: false,
-            });
-        }
-    };
-
-    selectDuckForSuit = async (genotype, assetId) => {
-        this.setState({
-            disableSelectDuckForSuit: true,
-        });
-        try {
-            let stakeTx = await authService.lockDuckForMetarace(this.props.auth.type, assetId);
-
-            if (typeof stakeTx === 'string') {
-                stakeTx = JSON.parse(stakeTx);
-            }
-
-            await apiService.waitForTx(stakeTx.id);
-
-            this.updateAvailableSuits(this.state.address);
-            this.updateDucks(this.state.address);
-            this.setState({
-                disableSelectDuckForSuit: false,
-                suitModal: false,
-            });
-            const duckName = ducksService.getDuckParametersFromGenotype(genotype).duckDetails.name;
-            showSuccessMessage(this.props.t, 'portfolio.sent_to_metarace', {
-                duckName,
-            });
-        } catch (e) {
-            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
-            this.setState({
-                disableSelectDuckForSuit: false,
             });
         }
     };
@@ -1515,7 +1450,6 @@ class Portfolio extends React.Component<IProps, IState> {
             disableSelectDuckForMantle,
             disableSelectDuckForPerch,
             disableSelectTurtleForBeach,
-            disableSelectDuckForSuit,
             disableSelectDuckForArGlasses,
             hasFreePerch,
             items,
@@ -1529,11 +1463,9 @@ class Portfolio extends React.Component<IProps, IState> {
             selectedPerchColor,
             showBuyPerch,
             stats,
-            suitModal,
             arModal,
             artModal,
         } = this.state;
-        const numberOfSuits = items[Tabs.Suits].length;
         const mantles = items[Tabs.Mantles];
         const allPete = items[Tabs.Pete];
         const arrayMantles = this.reduceListItemsWar(mantles);
@@ -1716,13 +1648,6 @@ class Portfolio extends React.Component<IProps, IState> {
                                         {allPete.map((pete) => (
                                             <PeteCard key={pete.assetId} nft={pete} />
                                         ))}
-                                        {numberOfSuits > 0 && (
-                                            <Suit
-                                                key={String(0)}
-                                                onClick={this.selectDuckForSuitClick}
-                                                num={numberOfSuits}
-                                            />
-                                        )}
                                         {numberOfArGlasses > 0 && (
                                             <ArGlasses
                                                 key={String(0)}
@@ -1924,47 +1849,6 @@ class Portfolio extends React.Component<IProps, IState> {
                                             </ModalFooter>
                                         </Modal>
 
-                                        <Modal isOpen={suitModal} size="lg" toggle={this.toggleSuitModal}>
-                                            <ModalHeader toggle={this.toggleSuitModal}>
-                                                <Trans i18nKey="portfolio.select_duck_for_metarace" />
-                                            </ModalHeader>
-
-                                            <ModalBody>
-                                                <Alert color="warning">
-                                                    Please note: ducks locked for Metarace can be unlocked only after 48
-                                                    hours!
-                                                </Alert>
-
-                                                <CardsContainer>
-                                                    {availableDucks.map((duck: IDuckDetails) => (
-                                                        <Duck
-                                                            withoutLink
-                                                            withoutGeneration
-                                                            key={duck.assetId}
-                                                            disabled={disableSelectDuckForSuit}
-                                                            buttonText="Select"
-                                                            params={duck}
-                                                            {...(!disableSelectDuckForSuit && {
-                                                                onClick: () =>
-                                                                    this.selectDuckForSuit(duck.name, duck.assetId),
-                                                            })}
-                                                        />
-                                                    ))}
-                                                </CardsContainer>
-
-                                                {availableDucks.length === 0 && (
-                                                    <Alert color="warning text-center">
-                                                        <Trans i18nKey="portfolio.no_duck_with_same_color" />
-                                                    </Alert>
-                                                )}
-                                            </ModalBody>
-
-                                            <ModalFooter>
-                                                <Button color="secondary" size="lg" onClick={this.togglePerchModal}>
-                                                    <Trans i18nKey="common.close" />
-                                                </Button>
-                                            </ModalFooter>
-                                        </Modal>
                                         {this.state.selectedArtefact &&
                                             (artefactService.isUsableOnArtefact(this.state.selectedArtefact.type) ? (
                                                 <SelectArtefactForArtefactModal

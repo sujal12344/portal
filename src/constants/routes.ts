@@ -46,7 +46,6 @@ const ROUTES = {
     DUCK_TRADE_TAB: '/duck/:nftId/trade',
     DUCK_REBIRTH_TAB: '/duck/:nftId/rebirth',
     DUCK_SEND_TAB: '/duck/:nftId/send',
-    DUCK_METARACE_TAB: '/duck/:nftId/metarace',
     DUCK_MAKE_A_BID_TAB: '/duck/:nftId/make-a-bid',
     DUCK_RENT_TAB: '/duck/:nftId/rent',
 
@@ -90,8 +89,6 @@ const ROUTES = {
     VICTORY: '/promo/victory',
     LOST: '/promo/lost',
     NO_WINNER: '/promo/no-winners',
-
-    METARACE: 'https://metarace.com/game',
 
     HUNT: '/hunt',
     HUNT_LANDING: '/hunt/intro/:lang?',

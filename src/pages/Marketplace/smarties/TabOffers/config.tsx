@@ -157,28 +157,6 @@ const getFooterConfig = ({
                         ),
                     },
                 };
-            case EStrategies.METARACE:
-                return {
-                    disabled,
-                    className: st.btn,
-                    text: (
-                        <CardFooterButton leftText topText={<Trans i18nKey="marketplace.card_button.earning_token" />}>
-                            $RACE
-                        </CardFooterButton>
-                    ),
-                    secondButton: {
-                        to,
-                        text: (
-                            <CardFooterButton
-                                leftText
-                                topText={<Trans i18nKey="marketplace.price" />}
-                                bottomText={instantPriceDollarsText}
-                            >
-                                {instantPriceText}
-                            </CardFooterButton>
-                        ),
-                    },
-                };
             case EStrategies.DUCK_HUNT:
                 return {
                     disabled,

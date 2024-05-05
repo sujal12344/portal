@@ -163,10 +163,6 @@
                 "title": "WavesLands",
                 "description": "Economic simulator"
             },
-            "metarace": {
-                "title": "Metarace",
-                "description": "Crazy crypto 3D races"
-            },
             "duck_hunt": {
                 "title": "Duck Hunt",
                 "description": "AR game with RL rewards"
@@ -214,7 +210,6 @@
         "not_enough_egg": "Not enough EGG to buy a perch",
         "perch_bought": "Congratulations! You have bought a new perch!",
         "sent_to_farming": "You have successfully sent {{duckName}} to farming!",
-        "sent_to_metarace": "You have successfully sent {{duckName}} to Metarace!",
         "sent_to_duck_hunt": "You have successfully sent {{duckName}} to Duck Hunt!",
         "sent_to_wars": "You have successfully sent {{duckName}} to Duck Wars!",
         "duck_cloned": "You have successfully cloned {{duckName}}!",
@@ -274,24 +269,20 @@
         "buy_a_perch": "Perch",
         "buy_a_mantle": "Mantle",
         "buy_a_loot_box": "Loot Box",
-        "buy_metarace_suit": "Racer suit",
         "buy_a_perch_btn": "Buy for {{perchPrice}} $EGG",
         "you_bought_mantle": "Congratulations, you have successfully bought a new mantle!",
         "you_bought_loot_box": "Congratulations, you have successfully bought a loot box!",
-        "you_bought_suit": "Congratulations, you have successfully bought a new racer suit!",
         "you_bought_glasses": "Congratulations, you have successfully bought a new AR glasses!",
         "buy_a_suit_btn": "Buy for {{suitPrice}} $EGG",
         "buy_a_mantle_btn": "Buy for {{mantlePrice}} $EGG",
         "buy_a_loot_box_btn": "Buy for {{lootBoxPrice}} $EGG",
         "buy_perch_desc": "To put a duck to lay EGG",
         "buy_mantle_desc": "To send a duck to Duck Wars",
-        "buy_metarace_suit_desc": "To send a duck to Metarace",
         "buy_loot_box_desc": "Get one of the random items and boost your ducks",
         "select_duck_for_farming": "Select a Duck to Put in Farming",
         "select_artefact_to_use": "Select an Artefact to use",
         "select_turtle_for_farming": "Select a Turtle to Put in Farming",
         "select_duck_for_wars": "Select a Duck to put mantle on",
-        "select_duck_for_metarace": "Select a Duck to put Racer Suit on",
         "select_duck_for_hunt": "Select a Duck to put Ar Glasses on",
         "no_duck_with_same_color": "There are no ducks in your farm with the same color as selected perch.",
         "no_turtles_with_same_color": "There are no turtles in your farm with the same color as selected beach.",
@@ -344,7 +335,6 @@
         "cards": {
             "on_sale": "On sale",
             "in_wars": "In Duck Wars",
-            "in_metarace": "In Metarace",
             "in_hunt": "In Duck Hunt",
             "on_farming": "On farming",
             "on_farming_vegg": "On farming VEGG",
@@ -654,12 +644,6 @@
         "select_turtle": "Select a Turtle",
         "select_turtle_alt": "Empty beach with a color"
     },
-    "suit": {
-        "suit": "Racer Suit",
-        "put_duck": "Put it on a duck to play Metarace",
-        "select_duck": "Select a Duck",
-        "select_duck_alt": "Empty suit with a color"
-    },
     "ar_glasses": {
         "ar_glasses": "Ar Glasses",
         "put_duck": "Put it on a duck to play Duck Hunt",
@@ -768,15 +752,6 @@
                 "save_mantle_btn": "Upgrade for {{upgradePrice}} EGG",
                 "unstake_btn": "Unstake"
             },
-            "in_metarace": {
-                "title": "In Metarace",
-                "statistics": {
-                    "can_be_unstaked": "Can be unstaked in",
-                    "now": "Now"
-                },
-                "play_btn": "Play",
-                "unstake_btn": "Unstake"
-            },
             "in_duck_hunt": {
                 "title": "In Duck Hunt",
                 "statistics": {
@@ -825,7 +800,6 @@
                 "legacy_farming": "Legacy Farming <span>{{value}} EGG/mo</span>",
                 "vegg_farming": "Farming $VEGG",
                 "duckWars": "Duck Wars <span>Earn $vEGG</span>",
-                "metarace": "Metarace <span>Earn $RACE</span>",
                 "trade": "Trade <span>est {{price}}</span>",
                 "rent": "Send <span>to rental</span>",
                 "rent_subtitle": "Get rewards by renting a duck",
@@ -978,32 +952,6 @@
                 "text_5": "Duck farming power depreciates by approximately <span>1.1% per day</span>."
             }
         },
-        "metarace_tab": {
-            "title": "Send to Metarace",
-            "rules": {
-                "title": "Rules",
-                "guide_link": "https://help.wavesducks.com/en/articles/6024728-metarace-how-to-send-your-duck-to-3d-races",
-                "knowledge_link": "https://auspicious-spring-c6a.notion.site/Metarace-Space-cf31af87aa314c56ac5886721eda592f",
-                "community_link": "https://t.me/metarace_com",
-                "knowledge_base": "Knowledge base",
-                "community_chat": "Community Chat",
-                "text_1": "Race cool trucks and compete with others for prizes in multiple game modes",
-                "text_2": "Players can use only their own ducks",
-                "text_3": "Your truck stats (such as speed, control, and weight) directly depend on the <span>rarity of the duck</span>",
-                "text_4": "To send a duck to a race you will need a <span>professional racing suit</span> for it",
-                "text_5": "After putting the suit on, your duck you will become available in MetaRace <span>only after 48 hours</span>",
-                "text_6": "To participate <span>in the modes with real rewards</span>, you will need to buy a ticket for the $RACE token"
-            },
-            "button_with_suit_text": "Send to Metarace",
-            "button_without_suit_text": "Send to Metarace for 1 EGG",
-            "automatically_purchase": "Suit will be purchased automatically.",
-            "transaction_fee": "Transaction fee {{value}} EGG.",
-            "suit": {
-                "with_suit_title": "You have an available suit",
-                "without_suit_title": "You have no suit",
-                "without_suit_text": "Cost of the suit is 1 EGG. The suit cannot be sold, but can be used on another duck."
-            }
-        },
         "rent_tab": {
             "title": "Send to Rental",
             "rules": {
@@ -1060,7 +1008,6 @@
                 "art_scepter": "Scepter",
                 "art_builtbody": "Built body",
                 "glasses": "AR Glasses",
-                "suit": "Racer Suit",
                 "duckling": "{{ level }} $SPICE Duckling",
                 "duckling_one": "20% Duckling",
                 "duckling_two": "40% Duckling",
@@ -1181,7 +1128,6 @@
                 "art_scepter": "Scepter",
                 "art_builtbody": "Built body",
                 "glasses": "AR Glasses",
-                "suit": "Racer Suit",
                 "duckling": "{{ level }} $SPICE Duckling",
                 "duckling_one": "20% Duckling",
                 "duckling_two": "40% Duckling",
@@ -3124,10 +3070,6 @@
                     "duck_wars": {
                         "title": "Duck Wars: How to send your duck into battles",
                         "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
-                    },
-                    "meta_race": {
-                        "title": "MetaRace: How to send your duck to 3D races",
-                        "link": "https://help.wavesducks.com/en/articles/6024728-metarace-how-to-send-your-duck-to-3d-races"
                     }
                 }
             },
