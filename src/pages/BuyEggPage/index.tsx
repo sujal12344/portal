@@ -6,25 +6,19 @@ import { useRecoilState } from 'recoil';
 import AccordionContainer from '$/components/common/AccordionContainer';
 import { ROUTES } from '$/constants';
 import useAuth from '$/hooks/useAuth';
-import { useActiveDepositsList } from '$/hooks/deposits/useDepositsList';
 
 import { getDetails, getSummaries } from './config';
-import { useWaitForFillingBalance } from './features/hooks';
 import cryptoTabInitialValueAtom from './state';
 
 interface Props {
     turnOffRouting?: boolean;
     isHuntDuck?: boolean;
-    onFillingDeposit?: () => void;
 }
 
-const BuyEggPage: VFC<Props> = ({ turnOffRouting, isHuntDuck, onFillingDeposit }) => {
-    useWaitForFillingBalance(onFillingDeposit);
-
+const BuyEggPage: VFC<Props> = ({ turnOffRouting, isHuntDuck }) => {
     const { needAuth } = useAuth();
     const { t } = useTranslation();
     const { pathname } = useLocation();
-    const { data: deposits = [] } = useActiveDepositsList();
     const [cryptoTabInitialValue, setTabInitialValue] = useRecoilState(cryptoTabInitialValueAtom);
     const [activeId, setActiveId] = useState(turnOffRouting ? ROUTES.BUY_EGG : pathname);
 
@@ -38,14 +32,11 @@ const BuyEggPage: VFC<Props> = ({ turnOffRouting, isHuntDuck, onFillingDeposit }
     ) as any;
 
     const summaries = useMemo(
-        () => getSummaries(t, activeId, deposits, handleClick, turnOffRouting),
-        [t, activeId, deposits, handleClick, turnOffRouting],
+        () => getSummaries(t, activeId, handleClick, turnOffRouting),
+        [t, activeId, handleClick, turnOffRouting],
     );
 
-    const details = useMemo(
-        () => getDetails(deposits, setActiveId, turnOffRouting, cryptoTabInitialValue, isHuntDuck),
-        [cryptoTabInitialValue, deposits, turnOffRouting, isHuntDuck],
-    );
+    const details = useMemo(() => getDetails(cryptoTabInitialValue, isHuntDuck), [cryptoTabInitialValue, isHuntDuck]);
 
     if (needAuth()) {
         return null;

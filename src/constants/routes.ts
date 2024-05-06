@@ -76,7 +76,6 @@ const ROUTES = {
     WELCOME: '/welcome',
     BUY_EGG: '/get-egg',
     BUY_EGG_EXCHANGES: '/get-egg/exchanges',
-    BUY_EGG_DEPOSIT: '/get-egg/deposit/:id',
     SWAP_EGG: '/swap',
 
     PLAY_AND_EARN_MODAL: '/play-and-earn',

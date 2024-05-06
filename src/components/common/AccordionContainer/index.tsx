@@ -29,6 +29,8 @@ const Accordion = ({ activeId, summaries, details, summariesClassName }: Props):
         [activeId, details, isVertical, summaries],
     );
 
+    console.log('AccordionContainer', summaries);
+
     return (
         <div className={st.layout}>
             <div className={cn(st.summaries, summariesClassName)}>{itemsList}</div>

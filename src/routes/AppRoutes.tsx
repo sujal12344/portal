@@ -109,7 +109,6 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.PLAY_AND_EARN_MODAL} component={PlayAndEarnModal} />
                     <Route path={ROUTES.WELCOME} component={WelcomePage} />
                     <Route path={ROUTES.BUY_EGG_EXCHANGES} component={BuyEgg} />
-                    <Route path={ROUTES.BUY_EGG_DEPOSIT} component={BuyEgg} />
                     <Route path={ROUTES.BUY_EGG} component={BuyEgg} />
 
                     <Route path={ROUTES.ADMIN_DUCKLING} component={AdminBabyDuckCleanPage} />

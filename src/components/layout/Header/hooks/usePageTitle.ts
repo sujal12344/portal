@@ -19,7 +19,6 @@ const TITLES = {
     [ROUTES.HISTORY]: 'header.history',
     [ROUTES.SETTINGS]: 'header.settings',
     [ROUTES.BUY_EGG]: 'header.buy_egg',
-    [ROUTES.BUY_EGG_DEPOSIT]: 'header.buy_egg',
     [ROUTES.BUY_EGG_EXCHANGES]: 'header.buy_egg',
     [ROUTES.ADMIN_HUNT_CAUGHT_EGGS]: 'header.admin_hunt_caught_eggs',
     [ROUTES.MARKETPLACE_RENT]: 'header.marketplace_rent',

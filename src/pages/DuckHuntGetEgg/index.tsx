@@ -1,11 +1,10 @@
-import { VFC, useCallback, useEffect } from 'react';
+import { VFC, useEffect } from 'react';
 import { useSetRecoilState } from 'recoil';
 import { useLocation } from 'react-router';
 
 import cryptoTabInitialValueAtom from '$/pages/BuyEggPage/state';
 import BuyEggPage from '$/pages/BuyEggPage';
 import Layout from '$/components/duck-hunt/Layout';
-import { useEggBalance } from '$/hooks/balances';
 
 import PageHeader from './components/PageHeader';
 
@@ -13,9 +12,6 @@ const DuckHuntGetEgg: VFC = () => {
     const {
         state: { missingEggs },
     } = useLocation<{ missingEggs: number }>();
-    const { refetch } = useEggBalance();
-
-    const handleFillingDeposit = useCallback(() => refetch(), [refetch]);
 
     const setInitialValue = useSetRecoilState(cryptoTabInitialValueAtom);
 
@@ -34,7 +30,7 @@ const DuckHuntGetEgg: VFC = () => {
         <Layout withHeader color="black">
             <PageHeader />
 
-            <BuyEggPage turnOffRouting isHuntDuck onFillingDeposit={handleFillingDeposit} />
+            <BuyEggPage turnOffRouting isHuntDuck />
         </Layout>
     );
 };

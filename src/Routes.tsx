@@ -59,7 +59,6 @@ const Routes = ({ location }) => (
             <Route path={ROUTES.PLAY_AND_EARN_MODAL} component={AppRoutes} />
             <Route path={ROUTES.WELCOME} component={AppRoutes} />
             <Route path={ROUTES.BUY_EGG_EXCHANGES} component={AppRoutes} />
-            <Route path={ROUTES.BUY_EGG_DEPOSIT} component={AppRoutes} />
             <Route path={ROUTES.BUY_EGG} component={AppRoutes} />
             <Route path={ROUTES.RAFFLE} component={AppRoutes} />
             <Route path={ROUTES.POOL} component={AppRoutes} />

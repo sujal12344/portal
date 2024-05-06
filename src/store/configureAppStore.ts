@@ -6,7 +6,6 @@ import reducers from './reducers/reducers';
 import settingsMiddleware from './middlewares/settings.middleware';
 import authMiddleware from './middlewares/auth.middleware';
 import warsMiddleware from './middlewares/wars.middleware';
-import buyEggsMiddleware from './middlewares/buyEggs.middleware';
 import { persistedState, saveState } from './persisted.store';
 
 function configureAppStore(): Store {
@@ -21,8 +20,7 @@ function configureAppStore(): Store {
             })
                 .concat(settingsMiddleware)
                 .concat(authMiddleware)
-                .concat(warsMiddleware)
-                .concat(buyEggsMiddleware),
+                .concat(warsMiddleware),
     });
 
     store.subscribe(() => {
