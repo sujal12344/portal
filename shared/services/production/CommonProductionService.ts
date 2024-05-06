@@ -127,13 +127,14 @@ abstract class CommonProductionService {
             const { fp, global, stakedBefore, toClaim, globalInterest, assetInterest, claimed } =
                 await this.farmingService.fetchFarmingPower(duck.assetId, duck.name);
 
-            const eggProduction = this.calcEggProduction(fp, global);
+            const farmingPower = Math.floor((fp / 100) * Math.floor(duck.oldRarity));
+            const eggProduction = this.calcEggProduction(farmingPower, global);
 
             return {
                 ...duck,
                 eggProduction,
                 farmingParams: {
-                    farmingPower: Math.floor((fp / 100) * Math.floor(duck.oldRarity)),
+                    farmingPower,
                     globalFarmingPower: global,
                     stakedBefore: stakedBefore,
                     toClaim,
