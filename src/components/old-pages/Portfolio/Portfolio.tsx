@@ -717,7 +717,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 eggProductionActive += parseFloat(duck.eggProduction);
             }
         });
-        eggProductionTotal = 40 * 30;
+        eggProductionTotal = 40 * 30.4;
 
         readyDucks.forEach((duck) => {
             toClaim +=

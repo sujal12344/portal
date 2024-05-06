@@ -30,7 +30,7 @@ export const getStatistics = ({ data, t }: { data: IDuckDetails; t: TFunction })
             title: t('duckpage.main_tab.on_farming.statistics.estimated_earning'),
             value: `~${
                 farmingParams?.globalFarmingPower && farmingParams?.farmingPower
-                    ? (((40 * 30) / farmingParams.globalFarmingPower) * farmingParams.farmingPower).toFixed(4)
+                    ? (((40 * 30.4) / farmingParams.globalFarmingPower) * farmingParams.farmingPower).toFixed(4)
                     : 0
             } EGG`,
         },

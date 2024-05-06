@@ -87,7 +87,7 @@ abstract class CommonProductionService {
     }, 30_000);
 
     calcEggProduction = (farmingPower: number, globalFarmingPower: number): string => {
-        return (((40 * 30) / globalFarmingPower) * farmingPower).toFixed(4);
+        return (((40 * 30.4) / globalFarmingPower) * farmingPower).toFixed(4);
     };
 
     getEggProduction = async (farmingPower: number) => {
