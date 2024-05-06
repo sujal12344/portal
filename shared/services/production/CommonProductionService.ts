@@ -133,7 +133,7 @@ abstract class CommonProductionService {
                 ...duck,
                 eggProduction,
                 farmingParams: {
-                    farmingPower: (fp / 100) * duck.oldRarity,
+                    farmingPower: Math.floor((fp / 100) * Math.floor(duck.oldRarity)),
                     globalFarmingPower: global,
                     stakedBefore: stakedBefore,
                     toClaim,
@@ -214,7 +214,7 @@ abstract class CommonProductionService {
                 assetInterest,
                 claimed,
             } = await this.farmingService.fetchFarmingPower(nft.assetId, nft.name);
-            const editedFp = (fp / 100) * rarity;
+            const editedFp = Math.floor((fp / 100) * Math.floor(rarity));
             const eggProduction = this.calcEggProduction(editedFp, global);
             return {
                 ...nft,
