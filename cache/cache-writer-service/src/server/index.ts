@@ -6,6 +6,7 @@ import bodyParser from 'body-parser';
 import { configService } from '../../../cache-common/ConfigService';
 import apiRouter from './router';
 import healthRouter from './health';
+import parentsRouter from './parents';
 
 const port = process.env.PORT || configService.getValue('WRITER_PORT') || 8006;
 
@@ -15,6 +16,7 @@ app.use(cors());
 app.use(bodyParser.json());
 app.use('/api', apiRouter);
 app.use(healthRouter);
+app.use(parentsRouter);
 
 app.get('*', (req, res) => {
     console.log(`Proxying request to ${req.url}`);

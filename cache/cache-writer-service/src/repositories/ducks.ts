@@ -138,6 +138,17 @@ const ducksRepository = {
 
         await DuckPropsModel.bulkWrite(updateParams);
     },
+
+    //{ assetId: "BzfhxSvQusqyj47UQoPbZa8BztggiiRGPUdHK4t3deDM" }
+    getNoParents: async (): Promise<DuckProps[]> => {
+        const duck = await DuckPropsModel.find({ offspring: null }).exec();
+        return duck;
+    },
+
+    updateOffspring: async (assetId: string, offspring: string, parents: string[]): Promise<void> => {
+        await DuckPropsModel.updateOne({ assetId }, { $set: { offspring } }).exec();
+        await DuckPropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
+    },
 };
 
 export default ducksRepository;
