@@ -1198,7 +1198,8 @@
             "breeding_trtl": "Breeding (Trtl)",
             "circulating_eggs": "Circulating eggs",
             "total_circulating_eggs": "Total circulating eggs",
-            "max_eggs_supply": "max eggs supply"
+            "max_eggs_supply": "max eggs supply",
+            "hunt_opened_eggs": "Opened eggs"
         },
         "marketplace": {
             "all_time": "All Time",

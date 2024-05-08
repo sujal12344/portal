@@ -11,12 +11,14 @@ import MarketplaceStatistics from './components/MarketplaceStatistics';
 import BurnedEggsStatistics from './components/BurnedEggsStatistics';
 import st from './Statistics.module.css';
 import TotalItem from './components/MarketplaceStatistics/TotalItem';
+import HuntStatistics from './components/HuntStatistics';
 
 const Pool: FC = () => {
     const { t } = useTranslation();
     const [isNftStatisticOpen, setNft] = useState(false);
     const [isMarketplaceStatisticOpen, setMarketplace] = useState(false);
     const [isBurnedEggsStatisticOpen, setBurnedEggs] = useState(false);
+    const [isHuntStatisticOpen, setHunt] = useState(false);
     const { data: totalEggsValue = 0 } = useAssetsRichlist();
     const { data: maxEggsSupply = 0 } = useMaxEggsSupply();
     const relationOpen = {
@@ -28,6 +30,9 @@ const Pool: FC = () => {
         },
         BURNED: (value: boolean) => {
             setBurnedEggs(value);
+        },
+        HUNT: (value: boolean) => {
+            setHunt(value);
         },
     };
 
@@ -80,10 +85,20 @@ const Pool: FC = () => {
                 >
                     Burned
                 </Button>
+                <Button
+                    className={st.button}
+                    fluid
+                    color="default"
+                    onClick={() => openOneCloseOthers('HUNT')}
+                    disabled={false}
+                >
+                    Hunt
+                </Button>
             </div>
             {isNftStatisticOpen ? <Statistics /> : <div />}
             {isMarketplaceStatisticOpen ? <MarketplaceStatistics /> : <div />}
             {isBurnedEggsStatisticOpen ? <BurnedEggsStatistics /> : <div />}
+            {isHuntStatisticOpen ? <HuntStatistics /> : <div />}
         </div>
     );
 };

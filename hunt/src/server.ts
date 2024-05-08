@@ -727,6 +727,19 @@ server.get('/api/v1/caught-eggs/calendar', adminAuthGuardMiddleware, async (cont
     }
 });
 
+server.get('/api/v1/opened-eggs/calendar', async (context, res, resolve) => {
+    const params = getDateParams(context);
+
+    try {
+        const result = await adminService.getOpenedEggsCalendar(params);
+
+        resolve(jsonResponse('200 OK', result));
+    } catch (e) {
+        log('[ERROR][GET CAUGHT EGGS CALENDAR]', e);
+        resolve(errorResponse(e));
+    }
+});
+
 server.get('/api/v1/egg-reward/:date', adminAuthGuardMiddleware, async (context, res, resolve) => {
     const { date } = context.params;
 

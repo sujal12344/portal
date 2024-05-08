@@ -1147,13 +1147,14 @@
             "rebirth": "Renacimientos",
             "hatches": "Incubaciones",
             "breeding": "Cría",
-            "rebirths": "Renascimentos (Pato)",
-            "rebirths_trtl": "Renascimentos (Trtl)",
-            "hatches_trtl": "Escotilhas (Trtl)",
-            "breeding_trtl": "Reprodução (Trtl)",
-            "circulating_eggs": "Ovos circulantes",
-            "total_circulating_eggs": "Total de ovos circulantes",
-            "max_eggs_supply": "fornecimento máximo de ovos"
+            "rebirths": "Renacimientos (Pato)",
+            "rebirths_trtl": "Renacimientos (Trtl)",
+            "hatches_trtl": "Escotillas (Trtl)",
+            "breeding_trtl": "Reproducción (Trtl)",
+            "circulating_eggs": "Huevos circulantes",
+            "total_circulating_eggs": "Total de Huevos circulantes",
+            "max_eggs_supply": "Suministro máximo de huevos",
+            "hunt_opened_eggs": "Huevos abiertos"
         },
         "marketplace": {
             "all_time": "En Todo",

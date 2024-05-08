@@ -327,6 +327,23 @@ class FrontendDuckHuntService extends CommonThirdPartyService {
         return data;
     };
 
+    fetchOpenedEggsCalendar = async ({
+        from,
+        to,
+    }: {
+        from?: string;
+        to?: string;
+    }): Promise<AdminHuntCaughtEggsStatsForCalendar[]> => {
+        const url = `${API_URL}/hunt/v1/opened-eggs/calendar`;
+        const { data } = await helperService.http.get<AdminHuntCaughtEggsStatsForCalendar[]>(url, {
+            params: {
+                from,
+                to,
+            },
+        });
+        return data;
+    };
+
     blockUser = async ({
         cheat,
         date,
