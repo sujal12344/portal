@@ -18,7 +18,6 @@ const Header = () => {
         setIsRotated(animal);
         setTimeout(() => setAnimal(animal), 700);
     };
-
     return (
         <section className={styles.headerContainer}>
             <p>{description}</p>

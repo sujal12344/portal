@@ -20,7 +20,6 @@ const BreedingPage = (): JSX.Element => {
     const { userAddress: address } = useAuth();
     const { data: userDucks = [], isLoading } = useDucksForBreeding(address);
     const [firstDuck, secondDuck] = useSelectedDucks();
-
     if (isLoading) {
         return <PageLoader />;
     }
@@ -45,7 +44,6 @@ const BreedingPage = (): JSX.Element => {
                     <DuckSelection type="second" />
                 </CardsContainer>
                 <BreedButton />
-
                 {firstDuck && secondDuck && (
                     <section className={classes.breedingInfoContainer}>
                         <Probability

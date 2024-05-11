@@ -1,4 +1,5 @@
 import { createContext, Dispatch, SetStateAction, useMemo, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 
 import AnimalsType from './types';
 
@@ -12,8 +13,14 @@ interface BreedingContext {
 export const breedingContext = createContext({} as BreedingContext);
 
 export const BreedingProvider = ({ children }) => {
-    const [animal, setAnimal] = useState(AnimalsType.DUCKS);
-    const [isRotated, setIsRotated] = useState(AnimalsType.DUCKS);
+    const location = useLocation();
+    let currentAnimal = AnimalsType.DUCKS;
+    if (location.state) {
+        const { isDuck = true } = location.state as { isDuck?: boolean };
+        currentAnimal = isDuck ? AnimalsType.DUCKS : AnimalsType.TURTLES;
+    }
+    const [animal, setAnimal] = useState(currentAnimal);
+    const [isRotated, setIsRotated] = useState(currentAnimal);
 
     const value = useMemo(
         () => ({
