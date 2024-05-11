@@ -2,6 +2,8 @@ import axios from 'axios';
 import { configService } from '../../../../cache-common/ConfigService';
 import ducksRepository from '../../repositories/ducks';
 import { DuckProps } from '../../../../cache-common/models';
+import { error } from 'console';
+//import pLimit from 'p-limit';
 
 const BREEDER_DAPP_ADDRESS = configService.getValue('BREEDER_DAPP_ADDRESS');
 const NODE_URL = configService.getValue('NODE_URL');
@@ -31,7 +33,7 @@ export async function processDuck(duck: DuckProps, parentData) {
 
             if (child) {
                 const parents = [parent.value, siblingParent.value];
-                await ducksRepository.updateOffspring(parent.value, child.value, parents);
+                ducksRepository.updateOffspring(parent.value, child.value, parents);
             }
         }
     }
@@ -42,8 +44,11 @@ async function parentsToDuckProcessor() {
     try {
         const [ducks, parentData] = await Promise.all([ducksRepository.getNoParents(), fetchParentData()]);
 
-        await Promise.all(ducks.map((duck) => processDuck(duck, parentData)));
-        console.log('=== All offspring updated ===');
+        Promise.all(ducks.map((duck) => processDuck(duck, parentData))).then(() => {
+            console.log('=== All offspring updated ===');
+        });
+    } catch (error) {
+        console.log('ERROR offspring updated', error);
     } finally {
         setTimeout(parentsToDuckProcessor, 43200000);
     }
