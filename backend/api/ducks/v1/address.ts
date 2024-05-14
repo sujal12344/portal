@@ -20,6 +20,7 @@ ducksOnAddressRoutes.get('/address/:address', async (req, res) => {
     const withVeggFarming = withParam.includes('veggFarming');
     const withFarming = withParam.includes('farming');
     const withLegacyFarming = withParam.includes('legacyFarming');
+    const withOnXmasStble = withParam.includes('onXmasStable');
     const ducks = await ducksService
         .getReadyDucks(address, {
             getOnSale: true,
@@ -30,6 +31,7 @@ ducksOnAddressRoutes.get('/address/:address', async (req, res) => {
             getOnFarming: withFarming,
             getOnLegacyFarming: withLegacyFarming,
             getOnVeggFarming: withVeggFarming,
+            getOnXmasStble: withOnXmasStble,
             getAllRentedDucks: withAllRentedDucks,
             getRented: withAllRentedDucks,
         })

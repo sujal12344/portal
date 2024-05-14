@@ -1,0 +1,83 @@
+import { FC, useState } from 'react';
+import cn from 'classnames';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
+
+import { DUCK_COLORS } from '$shared/constants';
+
+import Title from '$/components/common/Title';
+import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
+import imgPerch from '$/assets/svg/perch.svg';
+import Button from '$/components/common/Button';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { usePerchPrice } from '$/hooks/items/UsePerches';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { authTypeSelector } from '$/store/selectors';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { showSuccessMessage } from '$/services/utils';
+import showError from '$/utils/showError';
+
+import st from './perchList.module.scss';
+import SelectedButton from '../SelectedButton/SelectedButton';
+
+const PerchList: FC = () => {
+    const authType = useSelector(authTypeSelector);
+    const [selectedValue, setSelectedValue] = useState('');
+    const { t } = useTranslation();
+    const { data: extraFee } = useOracleStaticValue('extraFee');
+    const handleButtonClick = (value: string) => {
+        setSelectedValue(value);
+    };
+    const { data: perchPriceInfo } = usePerchPrice();
+    const availablePerch = ['B', 'R', 'Y', 'G'];
+
+    const handleBuy = useEffectiveCallback(async () => {
+        if (perchPriceInfo?.perchPriceForUser == null) {
+            return;
+        }
+
+        try {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.buyPerch,
+                authType,
+                selectedValue,
+                perchPriceInfo.perchPriceForUser as integer,
+                extraFee,
+            );
+
+            await waitForTransaction();
+
+            showSuccessMessage(t, 'portfolio.perch_bought');
+        } catch (err) {
+            showError(err, t);
+        }
+    });
+
+    const titleBuyPerchText = t('duckpage.farming_tab.perch.with_perch_select');
+    const mappedPerchItems = () =>
+        availablePerch.map((index) => {
+            const perchColor = `#${DUCK_COLORS[index]}`;
+            return (
+                <div key={index}>
+                    <SelectedButton value={index} selectedValue={selectedValue} handleButtonClick={handleButtonClick}>
+                        <div className={cn(st.perchImageContainer)} style={{ backgroundColor: perchColor }}>
+                            <img src={imgPerch} alt="Perch" />
+                        </div>
+                    </SelectedButton>
+                </div>
+            );
+        });
+
+    return (
+        <ContentBlock className={st.perches}>
+            <Title as="p" size="h2" className={cn(st.perchTitle)}>
+                {titleBuyPerchText}
+            </Title>
+            <div className={st.listPerches}>{mappedPerchItems()}</div>
+            <Button onClick={handleBuy}>{t(`artefact.buy_perch`)}</Button>
+        </ContentBlock>
+    );
+};
+
+export default PerchList;

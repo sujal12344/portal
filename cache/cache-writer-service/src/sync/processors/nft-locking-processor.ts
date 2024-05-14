@@ -48,7 +48,6 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                     const until = getNumberValue(entry);
 
                     await lockNft({ intoDApp: dapp, assetId: duckId, until });
-                    console.log('LOCKED DUCK IN LEGACY LOOP', duckId);
                     for (const assetId of nftsTransfers.getTransferredNftIds(accessItemName)) {
                         console.log('LOCKED ASSET IN SOME WEIRD INTERNAL LOOP', assetId);
                         await lockNft({ intoDApp: dapp, assetId, until });
@@ -57,7 +56,6 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                 for (const duckId of nftsTransfers.toAddress(NEW_HUNT_DAPP_ADDRESS)) {
                     const entry = findDataEntryByKey(`duck_${duckId}_unlockTime`, stateUpdates.dataEntries);
                     const until = getNumberValue(entry);
-                    console.log('LOCKED DUCK IN NEW LOOP', duckId);
                     await lockNft({ intoDApp: dapp, assetId: duckId, until });
                 }
             }
@@ -107,6 +105,35 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
             }
         };
 
+        const lockXmasStableDuck = async (dapp: string) => {
+            if (hasInvocationOf(dapp).methods('stakeDuck')) {
+                for (const assetId of nftsTransfers.toAddress(FARMING_DAPP_ADDRESS)) {
+                    await lockNft({ intoDApp: NEW_HUNT_DAPP_ADDRESS, assetId: assetId });
+                    await lockNft({ intoDApp: FARMING_DAPP_ADDRESS, assetId: assetId });
+                    await lockNft({ intoDApp: XMAS_STBLE_DAPP_ADDRESS, assetId: assetId });
+                }
+            }
+        };
+        const lockHousesDuck = async (dapp: string) => {
+            if (hasInvocationOf(dapp).methods('stakeDuck')) {
+                for (const assetId of nftsTransfers.toAddress(FARMING_DAPP_ADDRESS)) {
+                    await lockNft({ intoDApp: FARMING_DAPP_ADDRESS, assetId: assetId });
+                    await lockNft({ intoDApp: dapp, assetId: assetId });
+                }
+            }
+        };
+
+        const unlockHouses = async (dapp: string) => {
+            if (hasInvocationOf(dapp).methods('unstakeDuck')) {
+                for (const assetId of nftsTransfers.fromAddress(FARMING_DAPP_ADDRESS)) {
+                    await unlockNft({
+                        assetId: assetId,
+                        dApps: [dapp, FARMING_DAPP_ADDRESS, NEW_HUNT_DAPP_ADDRESS],
+                    });
+                }
+            }
+        };
+
         try {
             if (hasInvocationOf(AUCTION_DAPP_ADDRESS).methods('initAuction')) {
                 for (const assetId of nftsTransfers.toAddress(AUCTION_DAPP_ADDRESS)) {
@@ -146,6 +173,12 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
             await duckHouseStake(LEGACY_DUCK_HOUSE_DAPP_ADDRESS);
             await duckHouseStake(LEGACY_MEGA_DUCK_HOUSE_DAPP_ADDRESS);
             await duckHouseStake(XMAS_STBLE_DAPP_ADDRESS);
+            await lockXmasStableDuck(XMAS_STBLE_DAPP_ADDRESS);
+            await unlockHouses(XMAS_STBLE_DAPP_ADDRESS);
+            await lockHousesDuck(DUCK_HOUSE_DAPP_ADDRESS);
+            await unlockHouses(DUCK_HOUSE_DAPP_ADDRESS);
+            await lockHousesDuck(MEGA_DUCK_HOUSE_DAPP_ADDRESS);
+            await unlockHouses(MEGA_DUCK_HOUSE_DAPP_ADDRESS);
             await peteNftStake(PETE_DAPP_ADDRESS);
             await peteNftUnstake(PETE_DAPP_ADDRESS);
 

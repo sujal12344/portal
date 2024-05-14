@@ -69,6 +69,7 @@ const ducksRepository = {
                 .upsert()
                 .updateOne({ $set: { ...duck, lastSeen: ts } });
         });
+
         await bulkOp.execute();
         await ducksCacheModel.deleteMany({ lastSeen: { $ne: ts } }).exec();
     },

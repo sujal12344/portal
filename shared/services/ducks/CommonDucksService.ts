@@ -271,12 +271,6 @@ abstract class CommonDucksService {
     getUsersDucksOnGame = async (address: addressId, world: Worlds, service: CommonThirdPartyService) => {
         const ducksInGames = await service.fetchLockedDucksIds(address);
         const allDucks = [...ducksInGames];
-        /*
-        if (world == 'hunt') {
-            const ducksInStble = await this.xmasStbleService.fetchStakedForUser(address);
-            ducksInStble.map((duck) => allDucks.push(duck.key.split("_")[0]));
-        }
-        */
         const ducksInGamesDetails = await this.assetsService.fetchAssetsDetails(allDucks);
 
         return ducksInGamesDetails.map((duck) => ({ ...duck, lockedInGame: true, world }));
@@ -405,6 +399,10 @@ abstract class CommonDucksService {
         return this.rentalDucksService.fetchDucksRentedByUser(address);
     };
 
+    getUsersDucksOnXmasStable = async (address: addressId) => {
+        return this.xmasStbleService.fetchUserAllDucksFromXmasStable(address);
+    };
+
     /**
      *
      * @deprecated
@@ -425,6 +423,7 @@ abstract class CommonDucksService {
             getInWarsDucks?: boolean;
             getOnHunt?: boolean;
             getOnRental?: boolean;
+            getOnXmasStble?: boolean;
             getAllRentedDucks?: boolean;
             getRented?: boolean;
         },
@@ -444,6 +443,7 @@ abstract class CommonDucksService {
             getInWarsDucks = false,
             getOnHunt = false,
             getOnRental = false,
+            getOnXmasStble = false,
             getAllRentedDucks = false,
             getRented = false,
         } = options;
@@ -457,6 +457,7 @@ abstract class CommonDucksService {
             ducksOnLegacyFarming,
             ducksOnVeggFarming,
             ducksOnRental,
+            ducksOnXmasStble,
             rentedDucks,
             allRentedDucks,
         ] = await Promise.all([
@@ -468,6 +469,7 @@ abstract class CommonDucksService {
             getOnLegacyFarming ? this.getDucksOnLegacyFarming(address, { withRewards: getFarmingRewards }) : [],
             getOnVeggFarming ? this.getDucksOnFarmingVegg(address, { withRewards: getFarmingRewards }) : [],
             getOnRental ? this.getUsersDucksOnRental(address) : [], // Ducks locked in rentalplace
+            getOnXmasStble ? this.getUsersDucksOnXmasStable(address) : [],
             getRented ? this.getUserRentedDucks(address) : [], // Rented ducks
             getAllRentedDucks ? this.getAllRentedDucks() : [], // For Duck Hunt, cause request is come with HUNT_DAPP_ADDRESS
         ]);
@@ -480,6 +482,7 @@ abstract class CommonDucksService {
             ...ducksOnLegacyFarming,
             ...ducksOnVeggFarming,
             ...rentedDucks,
+            ...ducksOnXmasStble,
         ];
         // NFT list deduplication
         // May occur due to slow cache invalidation
@@ -619,6 +622,7 @@ abstract class CommonDucksService {
             legacyDuckHouse,
             legacyMegaduckHouse,
             xmasStbleOwner,
+            duckOnXmasStable,
             rentalDuck,
         ] = await Promise.all([
             this.warsService.fetchWornMantleParams(nftId),
@@ -633,6 +637,7 @@ abstract class CommonDucksService {
             this.legacyDuckHouseService.fetchDucksHouse(nftId),
             this.legacyMegaDuckHouseService.fetchDucksHouse(nftId),
             this.xmasStbleService.getUserDuckOwner(nftId),
+            this.xmasStbleService.fetchStakedDucks(nftId),
             this.rentalDucksService.fetchOneRentalDuck(nftId),
         ]);
         _result.isOnOpensea = !!sDucks;
@@ -649,7 +654,9 @@ abstract class CommonDucksService {
             _result.duckHouseType = 'ART-XMAS_STBLE';
             duckOwner = xmasStbleOwner;
         }
-
+        if (duckOnXmasStable) {
+            _result.onXmasStable = true;
+        }
         if (warsDAppResponse) {
             duckOwner = warsDAppResponse.owner;
             _result.artefacts.mantle = {

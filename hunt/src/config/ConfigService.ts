@@ -29,6 +29,7 @@ interface IConfig {
     SKILL_TREE_DAPP: string;
     RENT_DAPP_ADDRESS: string;
     AUCTION_DAPP_ADDRESS: string;
+    XMAS_STBLE_DAPP_ADDRESS: string;
 }
 
 export enum PresetConfigsEnum {

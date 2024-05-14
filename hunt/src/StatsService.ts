@@ -11,7 +11,7 @@ class StatsService {
         const defaultDailyLimit = appConfigService.getDefaultMaxRewardsPerDevicePerDay();
         const userHatchingValue = userService.getHatchingValue(address);
         const userDucks = ducksStorage.getOwnedByUser(address);
-
+        console.log(userDucks, `user stats`);
         if (userDucks.length === 0) {
             return defaultDailyLimit;
         }

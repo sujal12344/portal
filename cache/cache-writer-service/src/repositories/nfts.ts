@@ -27,7 +27,13 @@ const nftsRepository = {
             },
         ]).exec();
     },
-
+    /*
+    getByDapp: async (dapp:string) => {
+        return LockedNftsModel.find({
+            dApp:dapp
+        });
+    },
+    */
     getTemporaryLocked: async () => {
         return LockedNftsModel.find({
             $or: [{ lockedTill: { $ne: null } }, { unlockedTill: { $ne: null } }],

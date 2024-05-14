@@ -124,19 +124,6 @@ class AppConfigService {
         return totalAdditionalRange + this.getEggOpeningDistance();
     }
 
-    async getPetsBonusses(address: string) {
-        const userDucks = await ducksStorage.getOwnedByUser(address);
-        const petResponse = await Promise.all(
-            userDucks.map(function (d) {
-                return wearableContractDataStorage.getDuckABonusFromPets(d.assetId);
-            }),
-        );
-
-        const pets = petResponse.filter(({ pet }) => pet);
-        const bonusses = await wearableContractDataStorage.getTotalBonusFromPets(userDucks);
-        return { pets, bonusses };
-    }
-
     getFreeEggMinReward(): number {
         return this.get(APP_CONFIGS.FREE_EGG_MIN_REWARD, 0.005);
     }

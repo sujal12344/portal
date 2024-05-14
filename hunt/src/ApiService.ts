@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, { AxiosResponse } from 'axios';
 
 import type { ApiDuck } from './config/types';
 import type { CachedMarketplace, DuckDetails, DuckProps, KnownAddress } from './types';
@@ -8,12 +8,21 @@ import { isPortTaken } from './domain/net';
 import CacheMap from './structures/CacheMap';
 import { RequestException, BackendException } from './structures/exceptions';
 import { isDevEnv, log, toRecord, singleton } from './utils';
-import { KnownReferrers } from '../../backend/models/mongo/known-referrer/types';
+import { KnownReferrers } from '../../backend/models/mongo/known-referrer';
 
 const BACKEND_URL = configService.getValue('BACKEND_URL');
 const CACHE_READER_URL = configService.getValue('CACHE_READER_URL');
 const CACHE_WRITER_URL = configService.getValue('CACHE_WRITER_URL');
 
+interface Pagination {
+    page: number;
+    pageSize: number;
+    totalSize: number;
+}
+interface DataResponse {
+    data: ApiDuck[];
+    pagination: Pagination;
+}
 export class ApiService {
     protected ducksCache = new CacheMap<string, Promise<ApiDuck>>({ ttl: ONE_MINUTE });
 
@@ -110,6 +119,22 @@ export class ApiService {
         });
     }
 
+    async getAllXmasStbleDucks(address: string): Promise<any> {
+        try {
+            const baseUrl = `${BACKEND_URL}/api/v2/ducks/locked-on/${address}`;
+            const { data } = await axios.get<any>(baseUrl, {
+                params: {
+                    size: 200_000,
+                },
+            });
+
+            const { data: result } = data;
+            return result.data;
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    }
+
     async getCachedMarketplace(): Promise<CachedMarketplace> {
         if (!(await this.isBackendRunning())) {
             return null;
@@ -136,13 +161,13 @@ export class ApiService {
                     with: ['achievements', 'breedStatus'],
                 },
             });
-
             return data;
         } catch (e) {
             log('[ERROR][GET LOCKED DUCKS DATA]', e);
             return null;
         }
     }
+
     async getHuntDucks(address: string): Promise<DuckDetails[]> {
         if (!(await this.isBackendRunning())) {
             return null;

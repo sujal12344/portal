@@ -688,6 +688,7 @@ class Portfolio extends React.Component<IProps, IState> {
         let globalVeggFarmingPower = 0;
         let globalFarmingPower = 0;
         let farmingPower = 0;
+
         ducksOnVeggFarming.forEach((duck) => {
             if (duck.toClaim) {
                 toClaimVegg += duck.onFarmingVegg && duck.toClaim && duck.toClaim > 0 ? duck.toClaim : 0;

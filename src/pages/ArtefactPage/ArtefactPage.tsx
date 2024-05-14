@@ -17,6 +17,7 @@ import Tags from './components/Tags';
 import DuckListModal from './components/modals/DuckListModal';
 import SidePanel from './SidePanel';
 import Footer from './Footer';
+import PerchListModal from './components/modals/PerchListModal';
 
 const ArtefactPage = (): JSX.Element => {
     const {
@@ -93,6 +94,7 @@ const ArtefactPage = (): JSX.Element => {
                 </div>
             </ContentWrapper>
             <DuckListModal />
+            <PerchListModal />
         </div>
     );
 };

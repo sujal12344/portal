@@ -43,6 +43,7 @@ export interface IDuckDetails extends IAsset {
     lockedInGame?: boolean;
     onLegacyFarming?: boolean;
     onFarmingVegg?: boolean;
+    onXmasStable?: boolean;
     onSale?: boolean;
     artefacts?: TArtefacts;
     auctionId?: string;
@@ -82,6 +83,7 @@ export interface IDucksDetails {
     issuer: string;
     onLegacyFarming?: boolean;
     onFarmingVegg?: boolean;
+    onXmasStable?: boolean;
     issuerPublicKey: string;
     name: string;
     description: string;

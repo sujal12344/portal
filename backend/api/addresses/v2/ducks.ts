@@ -17,6 +17,9 @@ const STAKING_CONTRACTS = {
     legacyFarming: getAddress('LEGACY_FARMING_DAPP'),
     veggFarming: getAddress('VEGG_FARMING_DAPP'),
     farming: getAddress('FARMING_DAPP'),
+    duckHouse: getAddress('DUCK_HOUSE_DAPP'),
+    megaDuckHouse: getAddress('MEGA_DUCK_HOUSE_DAPP'),
+    xmasStble: getAddress('XMAS_STBLE_DAPP'),
 };
 
 const parseFilters = (req: Request): { on: string[] } => {

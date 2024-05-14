@@ -6,7 +6,6 @@ import Duck from './Duck';
 
 const Ducks = (): JSX.Element => {
     const { ducks } = useWebSocketHuntService();
-
     return (
         <>
             {ducks.map((duck) => (

@@ -144,7 +144,6 @@ class WebsocketsHandlers {
                 }),
             ];
         }
-
         return {
             isBlocked: false,
             ducks: ducksToShow,

@@ -12,6 +12,7 @@ const lockNft = async ({
     if (!assetId) {
         return;
     }
+
     await nftsRepository.lock({ assetId, dApp, lockedTill }).catch((e) => {
         // During resync this error can come up many times
         if (e?.message?.includes?.('E11000 duplicate key')) {

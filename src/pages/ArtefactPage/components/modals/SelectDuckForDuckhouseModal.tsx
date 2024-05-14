@@ -25,16 +25,16 @@ const DuckCard = ({ duck }: { duck }) => {
     const type = artefact?.type ?? 'ART-HOUSE';
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
-    const { data: perches } = usePerches();
+    const { data: perches = {} } = usePerches();
     const invalidateQueryCache = useInvalidateQueryCache(
         duckHouseQueryCacheKey(artefactId),
         ducksForDuckhouseQueryKey(userAddress),
     );
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const jackpotPerchColor = (perches) => {
-        const availablePerches = perches;
-        const color = Object.keys(availablePerches).find((key) => availablePerches[key] > 0);
-        return color || 'R';
+        const color = Object.keys(perches).find((key) => perches[key] > 0);
+
+        return color === undefined ? 'R' : color;
     };
     const selectDuck = useEffectiveCallback(async () => {
         try {
@@ -55,7 +55,18 @@ const DuckCard = ({ duck }: { duck }) => {
         }
     });
 
-    return <Duck buttonText="Select" params={duck} onClick={selectDuck} isAuth withoutLink withoutAuth withoutExtra />;
+    return (
+        <Duck
+            buttonText="Select"
+            params={duck}
+            onClick={selectDuck}
+            isAuth
+            withoutLink
+            withoutAuth
+            withoutExtra
+            disabled={!jackpotPerchColor(perches)}
+        />
+    );
 };
 
 const SelectDuckForDuckhouseModal = (): JSX.Element => {

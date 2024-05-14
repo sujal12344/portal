@@ -89,6 +89,7 @@ class FrontendDucksService extends CommonDucksService {
         veggFarming: getAddress('VEGG_FARMING_DAPP'),
         farming: getAddress('FARMING_DAPP'),
         rental: getAddress('RENT_DAPP_ADDRESS'),
+        xmasStble: getAddress('XMAS_STBLE_DAPP'),
     };
 
     fetchOneDuckHuntDetails = async (nftId: string): Promise<WithHuntParams> => {
@@ -215,14 +216,12 @@ class FrontendDucksService extends CommonDucksService {
         if (!isAddress(address)) {
             return [];
         }
-
         const { data } = await this.helperService.http.get<IDuckDetails[]>(
             urlString(`${API_URL}/v1/address/${address}/ducks`, {
-                withStakedOn: ['hunt'],
+                withStakedOn: ['hunt', 'onXmasStable'],
                 with: ['achievements', 'breedStatus'],
             }),
         );
-
         return data;
     };
 

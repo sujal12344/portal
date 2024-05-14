@@ -111,22 +111,18 @@ const Duck: FC<IProps> = (props) => {
     let huntData;
     let fp = farmingParams?.farmingPower;
     if (withoutExtra && (!achievements || !fp)) {
-        // console.log('REQUEST WITHOUT HUNT', achievements, fp, assetId);
         const duckDetailsData = useDuckDetailsWithoutExtra(assetId);
         achievementsData = duckDetailsData.data?.achievements;
         fp = duckDetailsData.data?.farmingParams?.farmingPower;
     } else if (!achievements || !fp) {
-        // console.log('MISSING INFO', achievements, fp, assetId);
         const duckDetailsData = useDuckDetails(assetId);
         achievementsData = duckDetailsData.data?.achievements;
         huntData = duckDetailsData.data?.hunt;
         fp = duckDetailsData.data?.farmingParams?.farmingPower;
     } else if (!withoutExtra) {
-        // console.log('NEED EXTRA INFO', achievements, fp, assetId);
-        huntData = useDuckHuntDetails(assetId).data;
-        huntData = huntData?.hunt;
+        huntData = useDuckHuntDetails(assetId);
     } else {
-        // console.log('ALL INFO', achievements, fp, assetId);
+        console.log(`Duck without extra`);
     }
     const tagsParams = {
         assetId,
@@ -137,6 +133,7 @@ const Duck: FC<IProps> = (props) => {
         generationNumber,
         name,
         rarity: oldRarity || rarity,
+
         rarityColor: getRarityColor(rarity),
         withoutGeneration,
         huntCapacityTotal: huntData ? huntData.totalCapacity : -1,

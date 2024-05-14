@@ -18,6 +18,7 @@ import UseButton from './components/buttons/UseButton';
 import OpenAuctionPanelButton from './components/buttons/OpenAuctionPanelButton';
 import StakeDuckHouseButton from './components/buttons/StakeDuckHouseButton';
 import AddDuckToHouseButton from './components/buttons/AddDuckToHouseButton';
+import BuyPerchButton from './components/buttons/BuyPerchButton';
 
 const Footer = (): JSX.Element | null => {
     const { artefact: item } = usePageData();
@@ -75,6 +76,7 @@ const Footer = (): JSX.Element | null => {
                 <div className="price-card">
                     <AddDuckToHouseButton artefact={item} />
                     <StakeDuckHouseButton artefact={item} />
+                    <BuyPerchButton />
                 </div>
             ) : (
                 <div className="price-card">

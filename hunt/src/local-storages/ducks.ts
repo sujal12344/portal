@@ -2,10 +2,11 @@ import type { IDuck } from '../config/types';
 import { configService } from '../config/ConfigService';
 import ducksRepository from '../repository/ducks';
 import apiService from '../ApiService';
-import sentryLoggerService from '../LoggerService';
+
 import { log, measureTimeSpent, unique } from '../utils';
 
 const HUNT_DAPP = configService.getValue('HUNT_DAPP');
+const XMAS_STBLE_DAPP_ADDRESS = configService.getValue('XMAS_STBLE_DAPP_ADDRESS');
 
 class DucksStorage {
     protected ducks = new Map<string, IDuck>();
@@ -38,13 +39,19 @@ class DucksStorage {
         const { start, logTime } = measureTimeSpent();
         start('[DUCKS STORAGE][SYNC] Getting ducks on hunt DApp...');
         const ducksOnContract = await apiService.getDucksOnAddress(HUNT_DAPP);
-        log('ducksOnContract', ducksOnContract, HUNT_DAPP);
-        if (ducksOnContract.length === 0) {
+        const ducksOnXmasStable = await apiService.getAllXmasStbleDucks(XMAS_STBLE_DAPP_ADDRESS);
+
+        const duckOnXmasStableNormalizedToOldApi = ducksOnXmasStable.map((duck) => {
+            return { ...duck, huntPower: duck.rarity, rarity: duck.oldRarity };
+        });
+
+        const ducksOnHunt = [...ducksOnContract, ...duckOnXmasStableNormalizedToOldApi];
+        if (ducksOnHunt.length === 0) {
             log('[DUCKS STORAGE][SYNC] FOUND NO DUCKS ON CONTRACT');
         } else {
             logTime((spentTime) => [
                 '[DUCKS STORAGE][SYNC] Got',
-                ducksOnContract.length,
+                ducksOnHunt.length,
                 'ducks on DApp in',
                 spentTime.fromLast,
                 'seconds',
@@ -53,7 +60,7 @@ class DucksStorage {
         const storedDucks = this.ducks;
         this.empty();
 
-        for (const duck of ducksOnContract) {
+        for (const duck of ducksOnHunt) {
             this.add({
                 ...storedDucks.get(duck.assetId),
                 assetId: duck.assetId,

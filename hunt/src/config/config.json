@@ -32,7 +32,8 @@
         "AUCTION_DAPP_ADDRESS": "3P8gsxa1xt1xSjDP4HR728y7o9QQginK2eU",
         "HUNT_MULTIPLIERS_DAPP_ADDRESS": "3P72nw1iM5qsPzdwFQndAMKLX3rCnGyD2Qi",
         "WEARABLES_DAPP_ADDRESS": "3PHUMZkr66B38WxHV1boULaEjjF7giGgVy7",
-        "LOOT_BOXES_DAPP_ADDRESS": "3PAi1ePLQrYrY3jj9omBtT6isMkZsapbmks"
+        "LOOT_BOXES_DAPP_ADDRESS": "3PAi1ePLQrYrY3jj9omBtT6isMkZsapbmks",
+        "XMAS_STBLE_DAPP_ADDRESS": "3PHK4X9r8U6GYQBADf6iXaz9VnL2yFU2ERr"
     },
     "local-production": {
         "NODE_URL": "https://cluster.node.turtlenetwork.eu",
@@ -67,7 +68,8 @@
         "AUCTION_DAPP_ADDRESS": "3PEBtiSVLrqyYxGd76vXKu8FFWWsD1c5uYG",
         "HUNT_MULTIPLIERS_DAPP_ADDRESS": "3PKT5NZDqGVLuetk8J94Mqz5w9oCr8m3Z1h",
         "WEARABLES_DAPP_ADDRESS": "3PCxXZk5r9nL8ppcqRjDAqeYWzRQSDapxWw",
-        "LOOT_BOXES_DAPP_ADDRESS": "3P5E9xamcWoymiqLx8ZdmR7o4fJSRMGp1WR"
+        "LOOT_BOXES_DAPP_ADDRESS": "3P5E9xamcWoymiqLx8ZdmR7o4fJSRMGp1WR",
+        "XMAS_STBLE_DAPP_ADDRESS": "3PPyYYmEkvneaAoBPLCe3BEmtzTiKdco91x"
     },
     "production": {
         "NODE_URL": "https://cluster.node.turtlenetwork.eu",
@@ -97,6 +99,7 @@
         "AUCTION_DAPP_ADDRESS": "3PEBtiSVLrqyYxGd76vXKu8FFWWsD1c5uYG",
         "HUNT_MULTIPLIERS_DAPP_ADDRESS": "3PKT5NZDqGVLuetk8J94Mqz5w9oCr8m3Z1h",
         "WEARABLES_DAPP_ADDRESS": "3PCxXZk5r9nL8ppcqRjDAqeYWzRQSDapxWw",
-        "LOOT_BOXES_DAPP_ADDRESS": "3P5E9xamcWoymiqLx8ZdmR7o4fJSRMGp1WR"
+        "LOOT_BOXES_DAPP_ADDRESS": "3P5E9xamcWoymiqLx8ZdmR7o4fJSRMGp1WR",
+        "XMAS_STBLE_DAPP_ADDRESS": "3PPyYYmEkvneaAoBPLCe3BEmtzTiKdco91x"
     }
 }

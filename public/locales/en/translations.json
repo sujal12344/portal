@@ -913,7 +913,7 @@
             "rules": {
                 "title": "Rules",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "To generate rewards, <span>you need a perch of the same color as the background of the duck that costs 1.5 EGG</span>. The perch cannot be sold, but can be used with another duck.",
+                "text_1": "To generate rewards, <span>you need a perch of the same color as the background of the duck that costs 1 EGG</span>. The perch cannot be sold, but can be used with another duck.",
                 "text_2": "<span>Duck rarity may decrease</span>, due to the appearance of a duck with the same genes, and its farming power will decrease also.",
                 "text_3": "There is a common <span>pool of 40 EGGs</span> per day, which is shared among all the ducks involved in farming.",
                 "text_4": "The <span>share of the duck</span> depends on its rarity and on the total number of ducks in farming.",
@@ -2315,7 +2315,7 @@
             },
             "art_xmas_stble": {
                 "title":"XMAS Stable",
-                "description":"Duck on Xmas Stable is farming and hunting at the same time."
+                "description":"Duck on Xmas Stable is farming and hunting at the same time.  You need a perch to put it in the Xmas Stable"
             },
             "art_deer": {
                 "title": "Deer",
@@ -2756,6 +2756,7 @@
         "use": "Use",
         "select_a_duck": "Select a Duck",
         "add-duck-to-house": "Add duck to house",
+        "buy_perch":"Buy perch",
         "go_to_breeding": "To breeding",
         "cooldown": "Cooldown (~{{ cooldown }} min)",
         "activate": "Activate",
