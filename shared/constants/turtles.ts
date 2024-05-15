@@ -7,12 +7,16 @@ export const Turtles = {
     DDDDDDDD: { name: 'Windwhisper Warden' },
     EEEEEEEE: { name: 'Arbor Shell Defender' },
     FFFFFFFF: { name: 'Aurelian Tortoisescale' },
+    GGGGGGGG: { name: 'Glaciradiantus' },
+    HHHHHHHH: { name: 'Plutortoise' },
     A: ['Ear', 'ths', 'hie', 'ld', ' ', 'Pro', 'tec', 'tor'],
     B: ['Aq', 'ua', 'fl', 'ow', ' ', 'Sent', 'in', 'el'],
     C: ['Fla', 'me', 'hea', 'rt', ' ', 'Gu', 'ard', 'ian'],
     D: ['Win', 'dwh', 'isp', 'er', ' ', 'War', 'de', 'n'],
     E: ['Ar', 'bor', ' She', 'll', ' ', 'Def', 'en', 'der'],
     F: ['Au', 're', 'li', 'an', ' ', 'Torto', 'ise', 'scale'],
+    G: ['Gla', 'ci', 'ra', 'dian', 'tus'],
+    H: ['Plu', 'tor', 'toi', 'se'],
 };
 
 export const genesisTurtles = {
@@ -34,9 +38,21 @@ export const genesisTurtles = {
     F: {
         languageTag: 'marketplace.has_genes.gold',
     },
+    G: {
+        languageTag: 'marketplace.has_genes.ice',
+    },
+    H: {
+        languageTag: 'marketplace.has_genes.radiation',
+    },
 };
 
-export const TURTLE_CURRENT_GENESIS = ['CCCCCCCC', 'DDDDDDDD', 'EEEEEEEE', 'FFFFFFFF'];
+export const TURTLE_CURRENT_GENESIS = [
+    'DDDDDDDD',
+    'EEEEEEEE',
+    'FFFFFFFF',
+    'GGGGGGGG',
+    // 'HHHHHHHH'
+];
 
 export const TurtleColorNames = {
     B: 'Blue',
