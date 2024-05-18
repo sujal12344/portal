@@ -2595,6 +2595,28 @@ class AuthenticationService {
 
         return this.doSign(authType, txOptions);
     };
+    claimRewardDuckIntoHouseAddresss = async (authType, address: String, duckId: duckId, extraFee) => {
+        const txOptions = {
+            dApp: address,
+            call: {
+                function: 'claimDuckRewards',
+                args: [
+                    {
+                        type: 'string',
+                        value: duckId,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
 
     claimRewardDuckIntoHouse = async (authType, type: ArtefactType, duckId: duckId, extraFee) => {
         const txOptions = {

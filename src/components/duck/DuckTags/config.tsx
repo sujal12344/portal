@@ -44,6 +44,7 @@ const getTags = (params: IGetTags): TGetTags[] => {
         huntPower,
         farmingPower,
         stakedBefore,
+        houseType,
     } = params;
 
     return [
@@ -142,6 +143,12 @@ const getTags = (params: IGetTags): TGetTags[] => {
             content: t('common.sterile'),
             id: `sterile_${assetId}`,
             theme: 'red',
+        },
+        {
+            isRender: houseType !== '',
+            content: houseType,
+            id: `house_type_${assetId}`,
+            theme: 'green',
         },
     ];
 };

@@ -57,6 +57,14 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
             return t('portfolio.cards.in_wars');
         }
 
+        case onFarming: {
+            if (checkTooLittleToClaim(claim)) {
+                return t('portfolio.cards.on_farming');
+            }
+
+            return t('portfolio.cards.claim', { claim: claim.toFixed(4) });
+        }
+
         case inHunt: {
             return t('portfolio.cards.in_hunt');
         }
@@ -66,13 +74,6 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
         }
 
         // TODO; do some maths in the backend to fix this!
-        case onFarming: {
-            if (checkTooLittleToClaim(claim)) {
-                return t('portfolio.cards.on_farming');
-            }
-
-            return t('portfolio.cards.claim', { claim: claim.toFixed(4) });
-        }
 
         case onFarmingVegg: {
             if (checkTooLittleToClaim(claim)) {

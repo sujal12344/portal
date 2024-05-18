@@ -190,14 +190,8 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
             }
             if (hasInvocationOf(FARMING_DAPP_ADDRESS).methods('stakeNFT')) {
                 for (const assetId of nftsTransfers.toAddress(FARMING_DAPP_ADDRESS)) {
+                    console.log('TRANSACTION LOG', transaction);
                     await lockNft({ intoDApp: FARMING_DAPP_ADDRESS, assetId });
-                }
-            }
-            if (
-                hasInvocationOf(LEGACY_FARMING_DAPP_ADDRESS).methods('stakeJackpot', 'stakeNFTWithoutPerch', 'stakeNFT')
-            ) {
-                for (const assetId of nftsTransfers.toAddress(LEGACY_FARMING_DAPP_ADDRESS)) {
-                    await lockNft({ intoDApp: LEGACY_FARMING_DAPP_ADDRESS, assetId });
                 }
             }
             if (hasInvocationOf(VEGG_FARMING_DAPP_ADDRESS).methods('stakeNFT')) {

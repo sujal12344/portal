@@ -8,6 +8,7 @@ import { IDuckDetails } from '$shared/types';
 import { DUCK_COLORS } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
 import { RentalDuckStatus } from '$shared/types/marketplaces';
+import { getAddress } from '$shared/domain/constants';
 
 import { useDuckDetails, useDuckParams } from '$/hooks/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -124,6 +125,22 @@ const Duck: FC<IProps> = (props) => {
     } else {
         console.log(`Duck without extra`);
     }
+    let house = '';
+    const megaHouse = getAddress('MEGA_DUCK_HOUSE_DAPP');
+    const duckHouse = getAddress('DUCK_HOUSE_DAPP');
+    const xmasStable = getAddress('XMAS_STBLE_DAPP');
+    const locks = (params as unknown as { locks: Array<{ dApp: String }> }).locks;
+    if (locks) {
+        for (const lock of locks)
+            if (lock.dApp === megaHouse) {
+                house = 'MEGA DUCK HOUSE';
+            } else if (lock.dApp === duckHouse) {
+                house = 'DUCK HOUSE';
+            } else if (lock.dApp === xmasStable) {
+                house = 'XMAS STABLE';
+            }
+    }
+
     const tagsParams = {
         assetId,
         bgColor,
@@ -141,6 +158,7 @@ const Duck: FC<IProps> = (props) => {
         huntPower: huntPower || -1234,
         farmingPower: fp || 0,
         stakedBefore: farmingParams?.stakedBefore === true,
+        houseType: house,
     };
     const upperTagsParams = {
         assetId,

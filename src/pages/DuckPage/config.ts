@@ -16,7 +16,6 @@ export const getCurrentFarmData = (
 export const getTagsParams = ({ data, parameters }: { data: IDuckDetails; parameters: IDuckParameters }): TTagsData => {
     const { assetId, achievements, canBreed, name, rarity, hunt, huntPower } = data;
     const { bgColor, generationName, generationNumber } = parameters;
-
     return {
         assetId,
         bgColor,
@@ -32,5 +31,6 @@ export const getTagsParams = ({ data, parameters }: { data: IDuckDetails; parame
         huntPower,
         farmingPower: data.farmingParams?.farmingPower || 0,
         stakedBefore: data.farmingParams?.stakedBefore !== false,
+        houseType: '',
     };
 };

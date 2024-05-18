@@ -12,6 +12,7 @@ import type { IArtefact, IDuckDetails, Duckling, ITurtlesDetails } from '$shared
 import { WEARABLE_ITEMS } from '$shared/services/artefact';
 import { isAddress } from '$shared/domain/guards';
 import { isBredDuckling } from '$shared/domain/ducklings';
+import { getAddress } from '$shared/domain/constants';
 
 import peteService from '$/services/api/pete';
 import useAuth from '$/hooks/useAuth';
@@ -982,15 +983,36 @@ class Portfolio extends React.Component<IProps, IState> {
         });
     }
 
-    claimRewardFunction = async (assetId: string, isVeggFarming: boolean, isFarming: boolean) => {
+    checkIfDuckIsOnHouseAndReturnDapp = (duck) => {
+        const mega_house = getAddress('MEGA_DUCK_HOUSE_DAPP');
+        const duck_house = getAddress('DUCK_HOUSE_DAPP');
+        const xmas_stable = getAddress('XMAS_STBLE_DAPP');
+        for (const lock of duck.locks) {
+            if (lock.dApp === mega_house || lock.dApp === duck_house || lock.dApp === xmas_stable) {
+                return lock.dApp;
+            }
+        }
+        return null;
+    };
+    claimRewardFunction = async (duck: any, isVeggFarming: boolean, isFarming: boolean) => {
+        const isOnHouse = this.checkIfDuckIsOnHouseAndReturnDapp(duck);
+        console.log('claimRewardFunction', duck, isVeggFarming, isFarming, isOnHouse);
         try {
             const typeClaim = async (assetId, isVeggFarming: boolean, isFarming: boolean) => {
+                if (isOnHouse) {
+                    return authService.claimRewardDuckIntoHouseAddresss(
+                        this.props.auth.type,
+                        isOnHouse,
+                        assetId,
+                        this.props.extraFee,
+                    );
+                }
                 if (isFarming) {
                     return authService.farmingClaim(this.props.auth.type, assetId, this.props.extraFee);
                 }
                 return authService.farmingVeggClaim(this.props.auth.type, assetId, this.props.extraFee);
             };
-            let claimTx = await typeClaim(assetId, isVeggFarming, isFarming);
+            let claimTx = await typeClaim(duck.assetId, isVeggFarming, isFarming);
 
             if (typeof claimTx === 'string') {
                 claimTx = JSON.parse(claimTx);
@@ -1623,7 +1645,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                                               duck.onFarming === true
                                                           ) {
                                                               await this.claimRewardFunction(
-                                                                  duck.assetId,
+                                                                  duck,
                                                                   false,
                                                                   duck.onFarming || duck.onLegacyFarming,
                                                               );
@@ -1634,7 +1656,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                                       onClick: async () => {
                                                           if (isCurrentUserPortfolio && duck.onFarmingVegg) {
                                                               await this.claimRewardFunction(
-                                                                  duck.assetId,
+                                                                  duck,
                                                                   duck.onFarmingVegg,
                                                                   false,
                                                               );
@@ -1967,7 +1989,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                             params={duck}
                                             onClick={
                                                 isCurrentUserPortfolio
-                                                    ? () => this.claimRewardFunction(duck.assetId, false, true)
+                                                    ? () => this.claimRewardFunction(duck, false, true)
                                                     : undefined
                                             }
                                         />
@@ -1980,7 +2002,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                             params={duck}
                                             onClick={
                                                 isCurrentUserPortfolio
-                                                    ? () => this.claimRewardFunction(duck.assetId, false, false)
+                                                    ? () => this.claimRewardFunction(duck, false, false)
                                                     : undefined
                                             }
                                         />
@@ -1993,7 +2015,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                             params={duck}
                                             onClick={
                                                 isCurrentUserPortfolio
-                                                    ? () => this.claimRewardFunction(duck.assetId, true, false)
+                                                    ? () => this.claimRewardFunction(duck, true, false)
                                                     : undefined
                                             }
                                         />
@@ -2006,7 +2028,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                             params={duck}
                                             onClick={
                                                 isCurrentUserPortfolio
-                                                    ? () => this.claimRewardFunction(duck.assetId, false, true)
+                                                    ? () => this.claimRewardFunction(duck, false, true)
                                                     : undefined
                                             }
                                         />
@@ -2025,8 +2047,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                             params={turtle}
                                             {...(isCurrentUserPortfolio &&
                                                 turtle.onFarming && {
-                                                    onClick: () =>
-                                                        this.claimRewardFunction(turtle.assetId, false, true),
+                                                    onClick: () => this.claimRewardFunction(turtle, false, true),
                                                 })}
                                         />
                                     ))}
@@ -2039,7 +2060,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                             params={turtle}
                                             onClick={
                                                 isCurrentUserPortfolio
-                                                    ? () => this.claimRewardFunction(turtle.assetId, false, true)
+                                                    ? () => this.claimRewardFunction(turtle, false, true)
                                                     : undefined
                                             }
                                         />
