@@ -398,7 +398,7 @@ abstract class CommonPricesBalanceService {
     getETHBalance = this.getAssetBalanceNumber(ETH_ASSET_ID);
 
     getDuxplorerCollectiveJsonData = async (): Promise<DuxplorerCollectiveStat[]> =>
-        (await this.helperService.http.get(`${this.DUXPLORER_URL}/collective/json`)).data;
+        (await this.helperService.http.get(`${this.DUXPLORER_URL}/collective2/json`)).data;
 
     getStakingContractParameter = async <T>({
         paramName,
