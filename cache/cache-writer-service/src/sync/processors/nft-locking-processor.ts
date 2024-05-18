@@ -190,7 +190,7 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
             }
             if (hasInvocationOf(FARMING_DAPP_ADDRESS).methods('stakeNFT')) {
                 for (const assetId of nftsTransfers.toAddress(FARMING_DAPP_ADDRESS)) {
-                    console.log('TRANSACTION LOG', transaction);
+                    console.log('TRANSACTION LOG', transaction, transaction.stateUpdates.dataEntries);
                     await lockNft({ intoDApp: FARMING_DAPP_ADDRESS, assetId });
                 }
             }
