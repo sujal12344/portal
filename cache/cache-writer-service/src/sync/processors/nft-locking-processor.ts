@@ -207,7 +207,6 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                     if (basePower) {
                         await ducksRepository.addBasePower(assetId, getNumberValue(basePower));
                     }
-                    await ducksRepository.addBasePower(assetId, 1);
                     await lockNft({ intoDApp: FARMING_DAPP_ADDRESS, assetId });
                 }
             }
