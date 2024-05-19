@@ -13,6 +13,8 @@ export interface DuckProps {
     grownFrom?: string;
     excluded?: boolean;
     productivity?: number;
+    basePower?: number;
+    veggBasePower?: number;
 }
 
 const { Types } = Schema;
@@ -30,6 +32,8 @@ const duckPropSchema = new Schema<DuckProps>({
     grownFrom: { type: Types.String, required: false, index: true, sparse: true },
     excluded: { type: Types.Boolean, default: false },
     productivity: { type: Types.Number },
+    basePower: { type: Types.Number },
+    veggBasePower: { type: Types.Number },
 });
 
 const DuckPropsModel = model<DuckProps>('DuckProps', duckPropSchema, 'duck-props');

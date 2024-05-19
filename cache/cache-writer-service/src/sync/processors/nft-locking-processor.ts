@@ -10,6 +10,7 @@ import localCache from '../../services/local-cache';
 import { getNumberValue } from '../../domain/converters';
 import { log } from '../../services/logger';
 import { nftsBlockchainCursor } from '../../services/locator';
+import ducksRepository from '../../repositories/ducks';
 
 const NEW_HUNT_DAPP_ADDRESS = configService.getValue('NEW_HUNT_DAPP_ADDRESS');
 const RENT_DAPP_ADDRESS = configService.getValue('RENT_DAPP_ADDRESS');
@@ -43,20 +44,13 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
 
         const thirdPartyLock = async (dapp: string, accessItemName: NftName) => {
             if (hasInvocationOf(dapp).methods('lockDuck', 'buyAccessItemAndLockDuck')) {
-                for (const duckId of nftsTransfers.toAddress(LEGACY_FARMING_DAPP_ADDRESS)) {
-                    const entry = findDataEntryByKey(`duck_${duckId}_unlockTime`, stateUpdates.dataEntries);
-                    const until = getNumberValue(entry);
-
-                    await lockNft({ intoDApp: dapp, assetId: duckId, until });
-                    for (const assetId of nftsTransfers.getTransferredNftIds(accessItemName)) {
-                        console.log('LOCKED ASSET IN SOME WEIRD INTERNAL LOOP', assetId);
-                        await lockNft({ intoDApp: dapp, assetId, until });
-                    }
-                }
                 for (const duckId of nftsTransfers.toAddress(NEW_HUNT_DAPP_ADDRESS)) {
                     const entry = findDataEntryByKey(`duck_${duckId}_unlockTime`, stateUpdates.dataEntries);
                     const until = getNumberValue(entry);
                     await lockNft({ intoDApp: dapp, assetId: duckId, until });
+                    for (const assetId of nftsTransfers.getTransferredNftIds(accessItemName)) {
+                        await lockNft({ intoDApp: dapp, assetId, until });
+                    }
                 }
             }
         };
@@ -196,11 +190,24 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
             }
             if (hasInvocationOf(VEGG_FARMING_DAPP_ADDRESS).methods('stakeNFT')) {
                 for (const assetId of nftsTransfers.toAddress(VEGG_FARMING_DAPP_ADDRESS)) {
+                    const basePower = transaction.stateUpdates.dataEntries.find(
+                        (entry) => entry.key === `${assetId}_basePower`,
+                    );
+                    if (basePower) {
+                        await ducksRepository.addVeggBasePower(assetId, getNumberValue(basePower));
+                    }
                     await lockNft({ intoDApp: VEGG_FARMING_DAPP_ADDRESS, assetId });
                 }
             }
             if (hasInvocationOf(FARMING_DAPP_ADDRESS).methods('stakeNFT')) {
                 for (const assetId of nftsTransfers.toAddress(FARMING_DAPP_ADDRESS)) {
+                    const basePower = transaction.stateUpdates.dataEntries.find(
+                        (entry) => entry.key === `${assetId}_basePower`,
+                    );
+                    if (basePower) {
+                        await ducksRepository.addBasePower(assetId, getNumberValue(basePower));
+                    }
+                    await ducksRepository.addBasePower(assetId, 1);
                     await lockNft({ intoDApp: FARMING_DAPP_ADDRESS, assetId });
                 }
             }

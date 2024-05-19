@@ -149,6 +149,14 @@ const ducksRepository = {
         await DuckPropsModel.updateOne({ assetId }, { $set: { offspring } }).exec();
         await DuckPropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
     },
+
+    addBasePower: async (assetId: string, basePower: number): Promise<void> => {
+        await DuckPropsModel.updateOne({ assetId }, { $set: { basePower } }).exec();
+    },
+
+    addVeggBasePower: async (assetId: string, veggBasePower: number): Promise<void> => {
+        await DuckPropsModel.updateOne({ assetId }, { $set: { veggBasePower } }).exec();
+    },
 };
 
 export default ducksRepository;
