@@ -35,17 +35,6 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
         return record;
     };
 
-    isActualFarmingPower = (entry: FarmingEntries): entry is FarmingPower =>
-        entry.key.includes('farmingPower') && entry.value > 0;
-
-    fetchAllFarmingPowers = () => {
-        return this.fetchDataMatch<FarmingPower>('address_.*?_asset_.*?_farmingPower', { avoidCache: true });
-    };
-
-    fetchAllFarmingEntries = () => {
-        return this.fetchDataMatch<FarmingEntries>('address_.*?_asset_.*?', { avoidCache: true });
-    };
-
     fetchFarmingEntriesOfTurtles = (turtleId: turtleId, address: addressId) =>
         this.fetchDataMatch<FarmingEntries>(`${turtleId}_owner_${address}_.*?`, { avoidCache: true });
 

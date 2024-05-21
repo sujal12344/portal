@@ -89,21 +89,6 @@ abstract class CommonDucksService {
         }, Object.create(null));
     };
 
-    getCommunityDuckVotes2023 = async (): Promise<any> => {
-        const { fetchData } = this.helperService;
-        const url = urlString(`addresses/data/${COMMUNITY_DUCK_DAPP_ADDRESS_2023}`, {
-            matches: 'candidate_.*?_sum',
-        });
-
-        const { data: candidatesSum } = await fetchData(url);
-        return candidatesSum.reduce((acc, kv) => {
-            const [, slug] = kv.key.split('_');
-            // eslint-disable-next-line no-param-reassign
-            acc[slug] = kv.value;
-            return acc;
-        }, Object.create(null));
-    };
-
     getLotteryData = async (
         address: string,
     ): Promise<{ total: number; endTime: number; startTime: number; tickets: string[]; winners: Winners | null }> => {
@@ -327,10 +312,7 @@ abstract class CommonDucksService {
             return ducksOnFarmingDetails.map((duck) => {
                 const { farmingParams, toClaim } = this.veggFarmingService.calculateVeggFarmingDetails(
                     farmingEntriesByDuckId[duck.assetId],
-                    address,
-                    duck.assetId,
                     totalValues,
-                    blockchainHeight,
                 );
                 return {
                     ...duck,
@@ -722,7 +704,7 @@ abstract class CommonDucksService {
         }
         const [fullData] = await this.productionService.addRarity([_result]);
         if (!_result.onFarming) {
-            const fp = await this.farmingService.fetchFarmingPower(nftId, _result.name);
+            const fp = await this.farmingService.fetchFarmingPower(nftId, _result.name, undefined);
             const result = (fp.fp / 100) * fullData.rarity;
             fullData.farmingParams = {
                 farmingPower: result,

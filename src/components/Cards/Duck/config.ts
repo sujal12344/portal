@@ -14,6 +14,7 @@ interface IGetButtonText {
     onFarmingVegg?: boolean;
     inWars?: boolean;
     claim: number;
+    veggClaim: number;
     buttonText?: ReactNode;
     t: TFunction;
     inRental?: boolean;
@@ -27,6 +28,7 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
         onLegacyFarming,
         inWars,
         claim,
+        veggClaim,
         buttonText = '',
         t,
         inRental,
@@ -76,11 +78,11 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
         // TODO; do some maths in the backend to fix this!
 
         case onFarmingVegg: {
-            if (checkTooLittleToClaim(claim)) {
+            if (checkTooLittleToClaim(claim || veggClaim)) {
                 return t('portfolio.cards.on_farming_vegg');
             }
 
-            return t('portfolio.cards.claim_vegg', { claim: (claim / 1e6).toFixed(4) });
+            return t('portfolio.cards.claim_vegg', { claim: (veggClaim / 1e8 || claim / 1e6).toFixed(4) });
         }
 
         default: {
@@ -96,20 +98,22 @@ interface IGetButtonDisabled {
     onFarmingVegg?: boolean;
     withoutLink?: boolean;
     toClaim?: number;
+    veggClaim?: number;
     onClick?: (...args: IDuckDetails[]) => void;
 }
 
 export const getButtonDisabled = (data: IGetButtonDisabled): boolean => {
-    const { disabled, withoutLink, toClaim, onLegacyFarming, onClick, onFarmingVegg, onFarming } = data;
+    const { disabled, withoutLink, toClaim, veggClaim, onLegacyFarming, onClick, onFarmingVegg, onFarming } = data;
 
     if (disabled || (withoutLink && !onClick)) {
         return true;
     }
 
     if (toClaim) {
-        return Boolean(
-            (onLegacyFarming || onFarmingVegg || onFarming) && parseFloat((Math.floor(toClaim) / 100).toFixed(4)) <= 0,
-        );
+        return Boolean((onLegacyFarming || onFarming) && parseFloat((Math.floor(toClaim) / 100).toFixed(4)) <= 0);
+    }
+    if (veggClaim) {
+        return Boolean(onFarmingVegg && parseFloat((Math.floor(veggClaim) / 100).toFixed(4)) <= 0);
     }
 
     return false;
@@ -119,15 +123,16 @@ interface IGetOnClick {
     onFarming?: boolean;
     onLegacyFarming?: boolean;
     claim: number;
+    veggClaim: number;
     onFarmingVegg?: boolean;
     onClick?: (event: SyntheticEvent) => void;
 }
 
 export const getOnClick = (data: IGetOnClick): ((event: SyntheticEvent) => void) | undefined => {
-    const { onLegacyFarming, claim, onClick, onFarmingVegg, onFarming } = data;
+    const { onLegacyFarming, claim, veggClaim, onClick, onFarmingVegg, onFarming } = data;
 
     if (onLegacyFarming || onFarmingVegg || onFarming) {
-        return checkTooLittleToClaim(claim) ? undefined : onClick;
+        return checkTooLittleToClaim(claim || veggClaim) ? undefined : onClick;
     }
 
     return onClick;

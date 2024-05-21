@@ -18,11 +18,24 @@ export interface Duck extends CommonNft {
     connections: Connection[];
     locks: Lock[];
     huntPower?: number;
+    basePower?: number;
+    veggBasePower?: number;
 }
 
 export interface EnrichedDuck extends Duck {
     eggProduction: string;
     farmingParams: {
+        farmingPower: number;
+        globalFarmingPower: number;
+        stakedBefore: boolean;
+        toClaim: number;
+        globalInterest: number;
+        assetInterest: number;
+        claimed: number;
+    };
+}
+export interface veggEnrichedDuck extends Duck {
+    veggFarmingParams: {
         farmingPower: number;
         globalFarmingPower: number;
         stakedBefore: boolean;

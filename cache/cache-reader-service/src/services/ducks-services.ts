@@ -17,6 +17,8 @@ const convertDuckProps = (duckProps: Internal.DuckProps): External.DuckProps => 
     grownFrom: duckProps.grownFrom,
     genotype: duckProps.genotype,
     productivity: duckProps.productivity,
+    basePower: duckProps.basePower,
+    veggBasePower: duckProps.veggBasePower,
 });
 
 const convertDuck = (duck: Internal.DuckEntity): External.DuckEntity => ({
@@ -60,7 +62,6 @@ export const getUsersDucks = async (
         ducksRepository.getUsersDucks(address, filters, sort, { page, size }),
         ducksRepository.getUsersDucksTotalSize(address, filters),
     ]);
-
     return {
         data: ducks.map(convertDuck),
         pagination: { totalSize, page, pageSize: size },

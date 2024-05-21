@@ -60,6 +60,8 @@ export interface DuckProps {
     ducksWithSameGenesTemplate: number;
     excluded: boolean;
     productivity?: number;
+    basePower?: number;
+    veggBasePower?: number;
 }
 
 export interface TurtleProps {

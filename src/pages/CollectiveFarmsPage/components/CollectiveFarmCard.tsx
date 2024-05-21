@@ -71,15 +71,6 @@ const CollectiveFarmCard: FC<IProps> = (props) => {
                                         {(props.farm.totalLiquidity / 1e8).toFixed(2)}
                                     </span>
                                 </div>
-                                <div className="collective-farms__card--parameter">
-                                    <span className="collective-farms__card--parameter-name">
-                                        <Trans i18nKey="collective_farms.your_share_of_capital" />
-                                    </span>
-                                    <span className="collective-farms__card--parameter-underline" />
-                                    <span className="collective-farms__card--parameter-value">
-                                        ~{props.farm.user.sharePercentage}% / {props.farm.ducks.shareInCapitalFormatted}
-                                    </span>
-                                </div>
                                 {props.farm.user.totalEarned && (
                                     <div className="collective-farms__card--parameter">
                                         <span className="collective-farms__card--parameter-name">

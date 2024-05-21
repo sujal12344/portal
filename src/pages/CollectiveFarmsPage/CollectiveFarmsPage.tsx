@@ -13,7 +13,6 @@ import { COMMUNITY_LINK } from '$shared/constants';
 
 import ROUTES from '$/constants/routes';
 import collectiveFarmService from '$/services/api/collective-farm';
-import scanService from '$/services/api/scan';
 import ducksService from '$/services/api/ducks';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import { authService } from '$/services/authentication';
@@ -167,7 +166,6 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
                     paymentsByCollectiveFarms.set(payment.collectiveFarm, currentValue.concat([payment]));
                 });
             }
-            const wavesPrice = await pricesAndBalanceService.getWavesPrice();
 
             collectiveFarms = shuffle(
                 collectiveFarms.map((farm) => {
@@ -211,39 +209,10 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
 
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const updatedCollectiveFarms: any = [];
-            //     load kinda async
             for (const farm of collectiveFarms) {
-                // eslint-disable-next-line no-await-in-loop
-                const ducks = await ducksService.getReadyDucks(farm.contract, {
-                    getOnSale: false,
-                    getCanBreedStatus: false,
-                    getFarmingRewards: false,
-                    getAchievements: false,
-                });
-                // eslint-disable-next-line no-await-in-loop
-                const duckPrices = await scanService.getDucksMarketPrice(ducks);
-
-                const totalPriceInWaves = duckPrices.reduce(
-                    (accumulator, duckMarketPrice) => accumulator + duckMarketPrice.marketPrice,
-                    0,
-                );
-                const capitalization = (totalPriceInWaves / 100000000) * wavesPrice;
-                const shareInCapital = farm.user ? capitalization * (farm.user.shareTokens / farm.totalLiquidity) : 0;
+                const ducks = await ducksService.fetchUserDuckOnFarming(farm.contract);
                 const eggProduction = ducks.reduce((acc, duck) => acc + parseFloat(duck.eggProduction ?? '0'), 0);
                 farm.ducks = {
-                    items: ducks,
-                    capitalization,
-                    capitalizationFormatted: new Intl.NumberFormat('en-US', {
-                        style: 'currency',
-                        currency: 'USD',
-                        minimumFractionDigits: 0,
-                    }).format(Math.trunc(capitalization)),
-                    shareInCapital,
-                    shareInCapitalFormatted: new Intl.NumberFormat('en-US', {
-                        style: 'currency',
-                        currency: 'USD',
-                        minimumFractionDigits: 0,
-                    }).format(Math.trunc(shareInCapital)),
                     numberOfDucks: ducks.length,
                     eggProduction: eggProduction.toFixed(2),
                     apy: (((eggProduction * 12) / (farm.totalLiquidity / 1e8)) * 100).toFixed(0),

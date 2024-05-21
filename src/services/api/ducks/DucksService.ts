@@ -138,6 +138,38 @@ class FrontendDucksService extends CommonDucksService {
         return result.data.filter((duck: IDuckDetailsV2) => duck.canBreed && !this.isLastGeneration(duck.name));
     };
 
+    fetchFreeDucks = async (address: addressId): Promise<IDuckDetailsV2[]> => {
+        if (!isAddress(address)) {
+            return [];
+        }
+
+        const { data } = await this.helperService.http.get<any>(urlString(`${API_URL}/v2/addresses/${address}/ducks`), {
+            params: {
+                size: 200_000,
+                details: false,
+            },
+        });
+        const { data: result } = data;
+        return result.data;
+    };
+
+    fetchUserDuckOnFarming = async (address: addressId): Promise<IDuckDetailsV2[]> => {
+        if (!isAddress(address)) {
+            return [];
+        }
+
+        const { data } = await this.helperService.http.get<any>(
+            urlString(`${API_URL}/v2/addresses/${address}/ducks/locked`),
+            {
+                params: {
+                    size: 200_000,
+                    withStakedOn: ['farming'],
+                },
+            },
+        );
+        const { data: result } = data;
+        return result.data;
+    };
     fetchUserPageDucksV2 = async (address: addressId): Promise<any> => {
         const allDucksFromUser: Array<{ [key: string]: any }> = [];
         if (!isAddress(address)) {
@@ -192,25 +224,6 @@ class FrontendDucksService extends CommonDucksService {
     };
 
     fetchUserPageDucksHuntParams = async (ducks: any): Promise<IDuckDetails[]> => this.getDucksHuntParams(ducks);
-
-    /*
-        const duckDetails = {
-            ...duck,
-            achievements: resultDuckWithAch, */
-    fetchDuckHuntFreeDucks = async (address: addressId): Promise<IDuckDetails[]> => {
-        if (!isAddress(address)) {
-            return [];
-        }
-
-        const { data } = await this.helperService.http.get<IDuckDetails[]>(
-            urlString(`${API_URL}/v1/address/${address}/ducks`, {
-                withStakedOn: 'none',
-                with: ['breedStatus', 'achievements'],
-            }),
-        );
-
-        return data;
-    };
 
     fetchDuckHuntLockedDucks = async (address: addressId): Promise<IDuckDetails[]> => {
         if (!isAddress(address)) {

@@ -87,6 +87,7 @@ const Duck: FC<IProps> = (props) => {
             inHunt,
             farmingParams,
             achievements,
+            veggFarmingParams,
         },
         secondSection,
         secondSectionClassName,
@@ -171,6 +172,13 @@ const Duck: FC<IProps> = (props) => {
         return Number(((toClaim ?? 0) / 100).toFixed(4));
     }, [onFarming, toClaim]);
 
+    const veggClaim = useMemo(() => {
+        if (onFarmingVegg) {
+            return Number((getToClaim(veggFarmingParams?.toClaim || toClaim) / 1e8).toFixed(4));
+        }
+        return Number(((veggFarmingParams?.toClaim ?? 0) / 100).toFixed(4));
+    }, [onFarmingVegg, veggFarmingParams?.toClaim]);
+
     const clickHandler = useEffectiveCallback(async () => {
         await onClick?.(params);
         setCacheTs(Date.now());
@@ -185,6 +193,7 @@ const Duck: FC<IProps> = (props) => {
             disabled,
             withoutLink,
             toClaim,
+            veggClaim: veggFarmingParams?.toClaim || 0,
             onLegacyFarming,
             onClick,
             onFarmingVegg,
@@ -197,6 +206,7 @@ const Duck: FC<IProps> = (props) => {
             onFarmingVegg,
             inWars,
             claim,
+            veggClaim: veggFarmingParams?.toClaim || 0,
             buttonText,
             t,
             inRental,
@@ -226,7 +236,14 @@ const Duck: FC<IProps> = (props) => {
             }}
             {...(!withoutLink && { to: href })}
             {...(onClick && {
-                onClick: getOnClick({ onLegacyFarming, claim, onClick: clickHandler, onFarmingVegg, onFarming }),
+                onClick: getOnClick({
+                    onLegacyFarming,
+                    claim,
+                    veggClaim,
+                    onClick: clickHandler,
+                    onFarmingVegg,
+                    onFarming,
+                }),
             })}
         >
             <DuckUpperTags data={upperTagsParams} className={st.tags} />

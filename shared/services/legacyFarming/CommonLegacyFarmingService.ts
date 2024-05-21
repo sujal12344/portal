@@ -35,17 +35,6 @@ abstract class CommonLegacyFarmingService extends AbstractDataFetcher {
         return record;
     };
 
-    isActualFarmingPower = (entry: FarmingEntries): entry is FarmingPower =>
-        entry.key.includes('farmingPower') && entry.value > 0;
-
-    fetchAllFarmingPowers = () => {
-        return this.fetchDataMatch<FarmingPower>('address_.*?_asset_.*?_farmingPower', { avoidCache: true });
-    };
-
-    fetchAllFarmingEntries = () => {
-        return this.fetchDataMatch<FarmingEntries>('address_.*?_asset_.*?', { avoidCache: true });
-    };
-
     fetchFarmingEntriesOfDuck = (duckId: duckId, address: addressId) =>
         this.fetchDataMatch<FarmingEntries>(`address_${address}_asset_${duckId}_.*?`);
 

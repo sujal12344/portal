@@ -4,6 +4,7 @@ import { Trans } from 'react-i18next';
 import { useRecoilState } from 'recoil';
 
 import type { IDuckDetails } from '$shared/types';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
 
 import Preloader from '$/components/common/Preloader';
 import { CardsContainer } from '$/components/Cards';
@@ -14,7 +15,7 @@ import { DUCK_LIST_MODAL_TYPE } from '../../constants';
 
 interface Props {
     type: DUCK_LIST_MODAL_TYPE;
-    ducks: IDuckDetails[] | undefined;
+    ducks: IDuckDetails[] | IDuckDetailsV2[] | undefined;
     isLoading: boolean;
     children: ReactNode;
 }

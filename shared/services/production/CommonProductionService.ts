@@ -11,7 +11,9 @@ import { getKeyPart } from '../../domain/contract-data';
 import { withCache } from '../../utils';
 import CommonLegacyFarmingService from '../legacyFarming';
 import CommonFarmingService from '../farming/CommonFarmingService';
-import { Duck, EnrichedDuck } from '$shared/types/cache-api';
+
+import { Duck, EnrichedDuck, veggEnrichedDuck } from '$shared/types/cache-api';
+import CommonVeggFarmingService from '$shared/services/vegg-farming';
 
 type GenotypeAmounts = {
     byGenotypeAndGeneration: Record<string, number>;
@@ -32,6 +34,7 @@ abstract class CommonProductionService {
     protected abstract helperService: CommonHelperService;
     protected abstract legacyFarmingService: CommonLegacyFarmingService;
     protected abstract farmingService: CommonFarmingService;
+    protected abstract veggFarmingService: CommonVeggFarmingService;
     protected abstract farmingTurtlesService: CommonTurtlesFarmingService;
     protected abstract breedingService: CommonBreedingService;
     protected abstract breedingTurtlesService: CommonTurtlesBreedingService;
@@ -96,36 +99,55 @@ abstract class CommonProductionService {
         return this.calcEggProduction(farmingPower, globalStaked);
     };
 
-    /*    addVEggProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
-        ducks: T[],
-    ): Promise<Array<T & { eggProduction: string }>> => {
+    addVEggProduction = async (ducks: Array<EnrichedDuck>): Promise<Array<veggEnrichedDuck>> => {
         const ducksWithEggProduction = ducks.map(async (duck) => {
-            //TODO CALC VEGG STATS ONLY IF ON VEGG
-            //const { fp, global, stakedBefore, toClaim, globalInterest, assetInterest } = TODO
-
-            //const eggProduction = this.calcEggProduction(fp, global);
-
-            return {
-                ...duck,
-                veggFarmingParams: {
-                    farmingPower: (fp / 100) * duck.oldRarity,
-                    globalFarmingPower: global,
-                    stakedBefore: stakedBefore,
-                    toClaim,
-                    globalInterest,
-                    assetInterest,
-                },
-            };
+            console.log('ADD VEGG DUCK', duck);
+            if (duck.veggBasePower) {
+                //TODO: Query the vegg farming stats
+                const { global, toClaim, globalInterest, assetInterest, claimed } =
+                    await this.veggFarmingService.fetchFarmingPower(
+                        duck.assetId,
+                        duck.name,
+                        duck.owner,
+                        duck.veggBasePower,
+                    );
+                return {
+                    ...duck,
+                    veggFarmingParams: {
+                        farmingPower: (duck.veggBasePower / 100) * duck.oldRarity,
+                        globalFarmingPower: global,
+                        stakedBefore: true,
+                        toClaim,
+                        globalInterest,
+                        assetInterest,
+                        claimed,
+                    },
+                };
+            } else {
+                return {
+                    ...duck,
+                    veggFarmingParams: {
+                        farmingPower: 0,
+                        globalFarmingPower: 0,
+                        stakedBefore: false,
+                        toClaim: 0,
+                        globalInterest: 0,
+                        assetInterest: 0,
+                        claimed: 0,
+                    },
+                };
+            }
         });
         return Promise.all(ducksWithEggProduction);
-    }*/
+    };
 
     addEggProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
         ducks: Duck[],
     ): Promise<Array<EnrichedDuck>> => {
+        console.log('EGG PRODUCTION ADD', ducks);
         const ducksWithEggProduction = ducks.map(async (duck) => {
-            const { fp, global, stakedBefore, toClaim, globalInterest, assetInterest, claimed } =
-                await this.farmingService.fetchFarmingPower(duck.assetId, duck.name);
+            const { fp, global, toClaim, globalInterest, assetInterest, claimed } =
+                await this.farmingService.fetchFarmingPower(duck.assetId, duck.name, duck.veggBasePower);
 
             const farmingPower = Math.floor((fp / 100) * Math.floor(duck.oldRarity));
             const eggProduction = this.calcEggProduction(farmingPower, global);
@@ -136,7 +158,7 @@ abstract class CommonProductionService {
                 farmingParams: {
                     farmingPower,
                     globalFarmingPower: global,
-                    stakedBefore: stakedBefore,
+                    stakedBefore: !!duck.basePower,
                     toClaim,
                     globalInterest,
                     assetInterest,
@@ -170,8 +192,7 @@ abstract class CommonProductionService {
             };
         });
 
-        const mappedNfts = await Promise.all(mappedPromises);
-        return mappedNfts;
+        return await Promise.all(mappedPromises);
     };
     getTurtleFarmPower = (name: string) => {
         const gene = name.startsWith('TRTL-') ? name.split('-')[1] : name;
@@ -195,6 +216,7 @@ abstract class CommonProductionService {
         nfts: T[],
         { newDucks }: { newDucks: boolean } = { newDucks: false },
     ): Promise<Array<T & WithRarityParams>> => {
+        console.log('ADD RARITY', nfts);
         const [{ byGenotypeAndGeneration }, { globalStaked }] = await Promise.all([
             this.getGenotypeAmounts(),
             this.farmingService.fetchFarmingGlobals(),
@@ -214,7 +236,7 @@ abstract class CommonProductionService {
                 globalInterest,
                 assetInterest,
                 claimed,
-            } = await this.farmingService.fetchFarmingPower(nft.assetId, nft.name);
+            } = await this.farmingService.fetchFarmingPower(nft.assetId, nft.name, undefined);
             const editedFp = Math.floor((fp / 100) * Math.floor(rarity));
             const eggProduction = this.calcEggProduction(editedFp, global);
             return {

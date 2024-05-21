@@ -5,6 +5,7 @@ import { Claimed, FarmingEntries, FarmingGlobals, FarmingPower, LastCheckInteres
 import { capitalize, int, split } from '$shared/utils';
 import { getKeyPart } from '$shared/domain/contract-data';
 import AbstractDataFetcher from '../AbstractDataFetcher';
+import { FarmingGlobalsV2 } from '$shared/services/farming/data-types';
 
 const VEGG_FARMING_DAPP_ADDRESS = getAddress('VEGG_FARMING_DAPP');
 
@@ -36,17 +37,6 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
     };
 
     fetchDuckOwnerForVegg = (duckId: duckId) => this.fetchDataByKey<Owner>(`${duckId}_owner`);
-
-    isActualFarmingPower = (entry: FarmingEntries): entry is FarmingPower =>
-        entry.key.includes('farmingPower') && entry.value > 0;
-
-    fetchAllFarmingPowers = () => {
-        return this.fetchDataMatch<FarmingPower>('address_.*?_asset_.*?_farmingPower', { avoidCache: true });
-    };
-
-    fetchAllFarmingEntries = () => {
-        return this.fetchDataMatch<FarmingEntries>('address_.*?_asset_.*?', { avoidCache: true });
-    };
 
     fetchFarmingEntriesOnAddress = (address: addressId) =>
         this.fetchDataMatch<FarmingEntries>(`address_${address}_asset_.*?`);
@@ -124,10 +114,7 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
         }, {} as IFarmingEntriesV2);
         const { farmingParams, toClaim } = this.calculateVeggFarmingDetails(
             farmingEntriesByKeys as unknown as IFarmingEntriesV2,
-            owner,
-            duckId,
             totalValues,
-            blockchainHeight,
         );
         return {
             owner,
@@ -158,10 +145,7 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
 
     calculateVeggFarmingDetails = (
         currentBlockchainStateByKeys: IFarmingEntriesV2,
-        address: string,
-        nftId: string,
         farmingGlobalsV2: IFarmingGlobalsV2,
-        blockchainHeight: number,
     ): { farmingParams: IFarmingParamsV2; toClaim: number } => {
         const farmingParams: IFarmingParamsV2 = {
             lastCheckFarmedAmount: currentBlockchainStateByKeys.claimed,
@@ -207,6 +191,74 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
             }
         });
         return result;
+    };
+
+    fetchFarmingPower = async (
+        duckId: duckId,
+        name: string,
+        owner: string,
+        basePower: number,
+    ): Promise<{
+        production: number;
+        exactFp: number;
+        fp: number;
+        global: number;
+        toClaim: number;
+        globalInterest: number;
+        assetInterest: number;
+        claimed: number;
+    }> => {
+        const farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([
+            `total_staked`,
+            'global_lastCheck_interest',
+        ]);
+        const global = farmingPower.find((entry) => entry.key === 'total_staked')?.value;
+        const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;
+        if (basePower) {
+            const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
+                `address_${owner}_asset_${duckId}_lastCheckInterest`,
+                `address_${owner}_asset_${duckId}_farmingPower`,
+                `${owner}_asset_${duckId}_claimed`,
+            ]);
+            const assetInterest = assetInfo.find(
+                (entry) => entry.key === `address_${owner}_asset_${duckId}_lastCheckInterest`,
+            )?.value;
+            const fullFP = assetInfo.find(
+                (entry) => entry.key === `address_${owner}_asset_${duckId}_farmingPower`,
+            )?.value;
+            const claimed = assetInfo.find((entry) => entry.key === `${owner}_asset_${duckId}_claimed`)?.value;
+            const toClaim = this.calculateToClaim({
+                currentInterest: globalInterest || int(0),
+                assetLastCheckInterest: assetInterest,
+                farmingPower: fullFP,
+            });
+            return {
+                fp: basePower,
+                global: global || 0,
+                production: 0,
+                toClaim: toClaim,
+                globalInterest: globalInterest || 0,
+                assetInterest: assetInterest || 0,
+                exactFp: fullFP || 0,
+                claimed: claimed || 0,
+            };
+        } else {
+            const height = await this.helperService.getBlockchainHeight();
+            const multplier = ((height - 3750000) * 100) / (60 * 24 * 30 * 3);
+            const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
+            //WE DO IT *97/100 because of rounding and users otherwise cry with wrong rounding
+            const output = (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
+            return {
+                fp: output,
+                global: global || 0,
+                production: 0,
+                toClaim: 0,
+                globalInterest: globalInterest || 0,
+                assetInterest: 0,
+                exactFp: 0,
+                claimed: 0,
+            };
+        }
     };
 }
 

@@ -57,6 +57,15 @@ export interface IDuckDetails extends IAsset {
         toClaim?: number;
         claimed?: number;
     };
+    veggFarmingParams?: {
+        farmingPower: number;
+        globalFarmingPower: number;
+        stakedBefore: boolean;
+        toClaim: number;
+        globalInterest: number;
+        assetInterest: number;
+        claimed: number;
+    };
     gameUnlockTime?: number;
     instantPrice?: number;
     name: string;
@@ -126,6 +135,25 @@ export interface IDuckDetailsV2 {
     exists: boolean;
     connections: any[];
     locks: any[];
+    farmingParams?: {
+        withdrawnAmount?: number;
+        farmingPower?: number;
+        lastCheckFarmedAmount?: number;
+        globalFarmingPower?: number;
+        stakedBefore?: boolean;
+        toClaim?: number;
+        claimed?: number;
+    };
+    veggFarmingParams?: {
+        farmingPower: number;
+        globalFarmingPower: number;
+        stakedBefore: boolean;
+        toClaim: number;
+        globalInterest: number;
+        assetInterest: number;
+        claimed: number;
+    };
+    eggProduction?: string;
 }
 export interface HatchingDuckParams {
     txId: txId;

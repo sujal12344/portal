@@ -8,6 +8,7 @@ import farmingTurtlesService from '../turtles-farming';
 import incubatorTurtlesService from '../turtles-incubator';
 import legacyFarmingService from '../legacyFarming';
 import farmingService from '../farming';
+import veggFarmingService from '../vegg-farming';
 
 class FrontendProductionService extends CommonProductionService {
     helperService = helperService;
@@ -25,6 +26,7 @@ class FrontendProductionService extends CommonProductionService {
     farmingTurtlesService = farmingTurtlesService;
 
     incubatorTurtlesService = incubatorTurtlesService;
+    protected veggFarmingService = veggFarmingService;
 }
 
 export default FrontendProductionService;

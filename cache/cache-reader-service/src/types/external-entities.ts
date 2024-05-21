@@ -57,6 +57,8 @@ export interface DuckProps {
     offspring?: string;
     grownFrom?: string;
     productivity?: number;
+    basePower?: number;
+    veggBasePower?: number;
 }
 
 export interface TurtleProps {

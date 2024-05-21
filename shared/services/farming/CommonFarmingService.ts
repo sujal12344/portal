@@ -98,6 +98,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
     fetchFarmingPower = async (
         duckId: duckId,
         name: string,
+        basePower: number | undefined,
     ): Promise<{
         production: number;
         stakedBefore: boolean;
@@ -109,13 +110,21 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
         assetInterest: number;
         claimed: number;
     }> => {
-        const farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([
-            `total_staked`,
-            `${duckId}_basePower`,
-            'global_lastCheck_interest',
-        ]);
+        let farmingPower: Array<FarmingGlobalsV2>;
+        let fp: number;
+        if (basePower) {
+            farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([`total_staked`, 'global_lastCheck_interest']);
+            fp = basePower;
+        } else {
+            farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([
+                `total_staked`,
+                `${duckId}_basePower`,
+                'global_lastCheck_interest',
+            ]);
+            fp = farmingPower.find((entry) => entry.key === `${duckId}_basePower`)?.value || 0;
+        }
+        //Optimialisation; query it 1 time outside the method, and then pass it to the method
         const global = farmingPower.find((entry) => entry.key === 'total_staked')?.value;
-        const fp = farmingPower.find((entry) => entry.key === `${duckId}_basePower`)?.value;
         const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;
         if (fp) {
             const data = (await this.fetchDataByKey<Owner>(`${duckId}_owner`))?.value || '';

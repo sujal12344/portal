@@ -25,7 +25,7 @@ import incubatorService from './IncubatorService';
 import scanService from './ScanService';
 import cacheService from './CacheService';
 import rentalDucksService from './RentalDucksService';
-import { Duck, EnrichedDuck } from '$shared/types/cache-api';
+import { Duck, EnrichedDuck, veggEnrichedDuck } from '$shared/types/cache-api';
 
 class BackendDucksService extends CommonDucksService {
     helperService = helperService;
@@ -83,7 +83,7 @@ class BackendDucksService extends CommonDucksService {
             details?: boolean;
         },
         sort?: Sort,
-    ): Promise<{ data: EnrichedDuck[] | Duck[]; pagination: Pagination }> => {
+    ): Promise<{ data: EnrichedDuck[] | Duck[] | veggEnrichedDuck[]; pagination: Pagination }> => {
         const { unlocked, on, rentedByMe, size, page } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersDucks(
             address,
@@ -91,8 +91,17 @@ class BackendDucksService extends CommonDucksService {
             sort,
         );
 
+        if (filters.details && !rentedByMe) {
+            const eggPrdInfo = await this.productionService.addEggProduction(data);
+            const allInfo = await this.productionService.addVEggProduction(eggPrdInfo);
+            return {
+                data: allInfo,
+                pagination,
+            };
+        }
+
         return {
-            data: filters.details && !rentedByMe ? await this.productionService.addEggProduction(data) : data,
+            data,
             pagination,
         };
     };
