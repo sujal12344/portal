@@ -12,7 +12,7 @@ manyDucksRouter.get('/locked-on/:addressId', (req, res) => {
     const { addressId } = req.params;
     const sort = parseSort(req);
 
-    return cacheService.fetchLockedOnAddressesDucks([addressId], {}, sort).then(
+    return cacheService.fetchLockedOnAddressesDucks([addressId], { size: 200_0000 }, sort).then(
         (data) => res.status(200).json({ data }),
         (error) => {
             logError(error, '[ERROR][GET LOCKED DUCKS]', addressId);
