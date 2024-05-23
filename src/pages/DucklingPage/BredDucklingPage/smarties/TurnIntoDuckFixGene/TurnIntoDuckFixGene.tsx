@@ -72,7 +72,12 @@ const TurnIntoDuckFixGene = ({ item }: Props): JSX.Element | null => {
 
     return (
         <div className={st.wrapper}>
-            <Button fluid className="mt-3 text-center font-size-13" onClick={turnDucklingIntoDuckFixGene}>
+            <Button
+                fluid
+                className="mt-3 text-center font-size-13"
+                onClick={turnDucklingIntoDuckFixGene}
+                disabled={isLoading || cooldownIsLoading || !timerIsFinished}
+            >
                 {buttonContent}
             </Button>
         </div>
