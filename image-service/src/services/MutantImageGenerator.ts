@@ -148,8 +148,9 @@ class MutantImageGenerator {
     }
 
     protected getAccessory(): string {
-        const gene = this.geneParts[4];
-        if (this.isLowerCase(gene)) {
+        const geneClass = this.geneParts[8];
+        const gene = this.geneParts[9];
+        if (geneClass == 'D') {
             return DUCK_PARAMETER.accessories[gene.toUpperCase()];
         }
         return TURTLE_PARAMETER.accessories[gene];
@@ -214,6 +215,7 @@ ${this.getTail()}
 ${this.getLeftWing()}
 ${this.getBody()}
 ${this.getHead()}
+${this.getAccessory()}
 ${getItem(this.items.BACK) ?? ''}
 ${getItem(this.items.ACCESSORY) ?? ''}
 ${this.getEyes()}
