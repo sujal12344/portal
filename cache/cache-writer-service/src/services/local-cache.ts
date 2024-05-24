@@ -94,6 +94,16 @@ class LocalCache {
         configService.getValue('RENT_DAPP_ADDRESS'),
     ];
 
+    async init() {
+        const [lastIssuedDuckNumber, lastIssuedTurtleNumber] = await Promise.all([
+            ducksRepository.getLastIssuedNumber(),
+            turtlesRepository.getLastIssuedNumber(),
+        ]);
+
+        this.lastIssuedDuckNumber = lastIssuedDuckNumber;
+        this.lastIssuedTurtleNumber = lastIssuedTurtleNumber;
+    }
+
     async setup({ currentNftHeight }: { currentNftHeight: number }): Promise<void> {
         const [dapps, collectiveFarmAddresses, nftCache] = await Promise.all([
             DappModel.find({}).lean(),
@@ -112,8 +122,8 @@ class LocalCache {
         this.collectiveFarmAddresses = collectiveFarmAddresses;
         const [tokens, lastIssuedDuckNumber, lastIssuedTurtleNumber] = await Promise.all([
             getShareTokensForCF(collectiveFarmAddresses),
-            ducksRepository.getLastIssuedNumber(currentNftHeight),
-            turtlesRepository.getLastIssuedNumber(currentNftHeight),
+            ducksRepository.getLastIssuedNumber(),
+            turtlesRepository.getLastIssuedNumber(),
         ]);
         this.lastIssuedDuckNumber = lastIssuedDuckNumber;
         this.lastIssuedTurtleNumber = lastIssuedTurtleNumber;

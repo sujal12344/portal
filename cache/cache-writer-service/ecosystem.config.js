@@ -19,4 +19,14 @@ module.exports = [
         error: './logs/server-error.log',
         log: './logs/server-combined.log',
     },
+    {
+        script: '/app/build/cache-writer-service/src/cache-write-continuous-processes.js',
+        name: 'continuous-processes',
+        env: {
+            NODE_ENV: process.env.NODE_ENV || 'production',
+        },
+        output: './logs/continuous-processes-out.log',
+        error: './logs/continuous-processes-error.log',
+        log: './logs/continuous-processes-combined.log',
+    },
 ];

@@ -8,24 +8,13 @@ import {
 import type { LocalCacheDuck } from '../types';
 
 const ducksRepository = {
-    getLastIssuedNumber: async (fromHeight: number) => {
-        const [duck] = await NftsModel.aggregate([
-            { $match: { type: 'DUCK', issueHeight: { $lt: fromHeight } } },
-            { $sort: { issueHeight: -1 } },
-            { $limit: 20 },
-            {
-                $lookup: {
-                    from: 'duck-props',
-                    localField: 'assetId',
-                    foreignField: 'assetId',
-                    as: 'props',
-                },
-            },
-            { $unwind: { path: '$props', preserveNullAndEmptyArrays: true } },
-            { $sort: { 'props.issueNumber': -1 } },
-        ]).exec();
-
-        return duck?.props?.issueNumber ?? 0;
+    getLastIssuedNumber: async (assetId?: string | null) => {
+        if (assetId) {
+            const duck = await DuckPropsModel.findOne({ assetId }).lean().exec();
+            return duck?.issueNumber ?? 0;
+        }
+        const duck = await DuckPropsModel.findOne().lean().sort({ issueNumber: -1 }).exec();
+        return duck?.issueNumber ?? 0;
     },
 
     getUntilHeight: async (height: number): Promise<LocalCacheDuck[]> => {
@@ -120,6 +109,36 @@ const ducksRepository = {
         await DuckPropsModel.updateOne({ assetId }, { $set: { excluded: true } }).exec();
     },
 
+    batchRemove: async (assetIds: string[]): Promise<void> => {
+        await DuckPropsModel.deleteMany({ assetId: { $in: assetIds } }).exec();
+    },
+
+    addCleaningCheck: async (assetIds: string[]): Promise<void> => {
+        await DuckPropsModel.updateMany(
+            { assetId: { $in: assetIds } },
+            { $set: { cleaningCheckDate: new Date() } },
+        ).exec();
+    },
+
+    updateIssueNumber: async (
+        ducks: Array<{ assetId: string; issueNumber: number }>,
+        threeDaysAgo: Date,
+    ): Promise<boolean> => {
+        const bulkOperations = ducks.map((update) => ({
+            updateOne: {
+                filter: { assetId: update.assetId, cleaningCheckDate: { $lt: threeDaysAgo } },
+                update: { $set: { issueNumber: update.issueNumber } },
+            },
+        }));
+        try {
+            const updates = await DuckPropsModel.bulkWrite(bulkOperations);
+            return updates.isOk();
+        } catch (error) {
+            console.log('ERROR ON UPDATE ISSUE NUMBER', error);
+            return false;
+        }
+    },
+
     removeConnection: async (connection: Partial<DuckConnection>) => {
         return DuckConnectionModel.deleteMany(connection).exec();
     },
@@ -139,14 +158,17 @@ const ducksRepository = {
         await DuckPropsModel.bulkWrite(updateParams);
     },
 
-    //{ assetId: "BzfhxSvQusqyj47UQoPbZa8BztggiiRGPUdHK4t3deDM" }
+    getAllDuckProps: async (filter = {}): Promise<DuckProps[]> => {
+        return DuckPropsModel.find(filter).exec();
+    },
+
     getNoParents: async (): Promise<DuckProps[]> => {
-        const duck = await DuckPropsModel.find({ offspring: null }).exec();
+        const duck = await DuckPropsModel.find().exec();
         return duck;
     },
 
-    updateOffspring: async (assetId: string, offspring: string, parents: string[]): Promise<void> => {
-        await DuckPropsModel.updateOne({ assetId }, { $set: { offspring } }).exec();
+    updateOffspring: async (parent1: string, parent2: string, offspring: string, parents: string[]): Promise<void> => {
+        await DuckPropsModel.updateMany({ assetId: { $in: [parent1, parent2] } }, { $set: { offspring } }).exec();
         await DuckPropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
     },
 

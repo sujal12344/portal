@@ -54,7 +54,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         const color = getDuckColor(name);
         const generation = getDuckGeneration(name);
         const genotype = `${genesTemplate}-${generation}`;
-        const issueNumber = localCache.lastIssuedDuckNumber + 1;
+        const issueNumber = (await ducksRepository.getLastIssuedNumber(assetId)) + 1;
         const finishDuckHatching = ifInvokedBy(INCUBATOR_DAPP_ADDRESS, BREEDER_DAPP_ADDRESS)
             .methods(
                 'finishDuckHatching',
@@ -84,8 +84,6 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         });
         await setDucksParentingRelations(parents, assetId);
 
-        localCache.lastIssuedDuckNumber = issueNumber;
-
         await achievementsProcessor.processNewDuck({
             assetId,
             color,
@@ -105,7 +103,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         const color = getDuckColor(name);
         const generation = getDuckGeneration(name);
         const genotype = `${genesTemplate}-${generation}`;
-        const issueNumber = localCache.lastIssuedTurtleNumber + 1;
+        const issueNumber = (await turtlesRepository.getLastIssuedNumber(assetId)) + 1;
 
         const finishDuckHatching = ifInvokedBy(TURTLES_INCUBATOR_DAPP_ADDRESS, TURTLES_BREEDER_DAPP_ADDRESS)
             .methods('finishTRTLHatching', 'finishRebirth')

@@ -8,24 +8,17 @@ import {
 import type { LocalCacheTurtle } from '../types';
 
 const turtlesRepository = {
-    getLastIssuedNumber: async (fromHeight: number) => {
-        const [turtle] = await NftsModel.aggregate([
-            { $match: { type: 'TRTL', issueHeight: { $lt: fromHeight } } },
-            { $sort: { issueHeight: -1 } },
-            { $limit: 20 },
-            {
-                $lookup: {
-                    from: 'turtle-props',
-                    localField: 'assetId',
-                    foreignField: 'assetId',
-                    as: 'props',
-                },
-            },
-            { $unwind: { path: '$props', preserveNullAndEmptyArrays: true } },
-            { $sort: { 'props.issueNumber': -1 } },
-        ]).exec();
-
-        return turtle?.props?.issueNumber ?? 0;
+    getLastIssuedNumber: async (assetId?: string) => {
+        if (assetId) {
+            const turtle = await TurtlePropsModel.findOne({
+                assetId,
+            })
+                .lean()
+                .exec();
+            return turtle?.issueNumber ?? 0;
+        }
+        const turtle = await TurtlePropsModel.findOne().lean().sort({ issueNumber: -1 }).exec();
+        return turtle?.issueNumber ?? 0;
     },
 
     getUntilHeight: async (height: number): Promise<LocalCacheTurtle[]> => {
@@ -132,6 +125,35 @@ const turtlesRepository = {
         }));
 
         await TurtlePropsModel.bulkWrite(updateParams);
+    },
+
+    batchRemove: async (assetIds: string[]): Promise<void> => {
+        await TurtlePropsModel.deleteMany({ assetId: { $in: assetIds } }).exec();
+    },
+
+    getAllTurtlesProps: async (filter): Promise<TurtleProps[]> => {
+        return TurtlePropsModel.find(filter).exec();
+    },
+
+    addCleaningCheck: async (assetIds: string[]): Promise<void> => {
+        await TurtlePropsModel.updateMany(
+            { assetId: { $in: assetIds } },
+            { $set: { cleaningCheckDate: new Date() } },
+        ).exec();
+    },
+
+    updateIssueNumber: async (
+        turtles: Array<{ assetId: string; issueNumber: number }>,
+        threeDaysAgo: Date,
+    ): Promise<boolean> => {
+        const bulkOperations = turtles.map((update) => ({
+            updateOne: {
+                filter: { assetId: update.assetId, cleaningCheckDate: { $lt: threeDaysAgo } },
+                update: { $set: { issueNumber: update.issueNumber } },
+            },
+        }));
+        const updates = await TurtlePropsModel.bulkWrite(bulkOperations);
+        return updates.isOk();
     },
 };
 

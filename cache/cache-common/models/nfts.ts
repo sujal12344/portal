@@ -10,6 +10,7 @@ export interface Nft {
     type: NftType;
     createdAt: Date;
     originTransactionId: string;
+    cleaningCheckDate?: Date;
 }
 
 const { Types } = Schema;
@@ -22,6 +23,7 @@ const nftSchema = new Schema<Nft>({
     name: { type: Schema.Types.String, index: true },
     createdAt: { type: Schema.Types.Date, index: true },
     originTransactionId: Schema.Types.String,
+    cleaningCheckDate: { type: Schema.Types.Date, required: false },
 });
 
 const NftsModel = model<Nft>('NFT', nftSchema, 'nfts');

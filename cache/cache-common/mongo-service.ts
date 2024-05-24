@@ -23,7 +23,6 @@ const connectMongoose = (): Promise<Mongoose> => {
 
         const mongoUri =
             process.env.MONGO_URI || `mongodb://${username}:${password}@${host}:${port}/${db}?authSource=admin`;
-        console.log(mongoUri);
 
         const connect = async () =>
             mongoose.connect(mongoUri).catch((err) => {

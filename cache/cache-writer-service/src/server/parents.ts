@@ -1,6 +1,6 @@
 import express from 'express';
 import ducksRepository from '../repositories/ducks';
-import { fetchParentData, processDuck } from '../sync/processors/parents-to-ducks-processor';
+import { fetchParentData, processDuck } from '../sync/processors/parents-processor';
 
 const parentsRouter = express.Router();
 

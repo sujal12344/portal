@@ -13,6 +13,7 @@ export interface DuckProps {
     grownFrom?: string;
     excluded?: boolean;
     productivity?: number;
+    cleaningCheckDate?: Date;
     basePower?: number;
     veggBasePower?: number;
 }
@@ -25,13 +26,14 @@ const duckPropSchema = new Schema<DuckProps>({
     genesTemplate: { type: Types.String, index: true },
     generation: { type: Types.String, index: true },
     color: { type: Types.String, index: true },
-    issueNumber: { type: Types.Number, index: true, unique: true, sparse: true },
+    issueNumber: { type: Types.Number, index: true, sparse: true, unique: false },
     achievements: [{ type: Types.String, index: true, default: [] }],
     parents: [{ type: Types.String, index: true, default: [] }],
     offspring: { type: Types.String, index: true, sparse: true },
     grownFrom: { type: Types.String, required: false, index: true, sparse: true },
     excluded: { type: Types.Boolean, default: false },
     productivity: { type: Types.Number },
+    cleaningCheckDate: { type: Types.Date, required: false },
     basePower: { type: Types.Number },
     veggBasePower: { type: Types.Number },
 });

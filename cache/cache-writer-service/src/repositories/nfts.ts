@@ -94,6 +94,22 @@ const nftsRepository = {
     removeOne: async (assetId: string): Promise<void> => {
         await NftOwnershipModel.updateOne({ assetId }, { $set: { owner: '' } }).exec();
     },
+
+    batchRemove: async (assetIds: string[]): Promise<void> => {
+        await NftsModel.deleteMany({ assetId: { $in: assetIds } }).exec();
+    },
+
+    getAllNftProps: async (filter): Promise<Nft[]> => {
+        return NftsModel.find(filter).exec();
+    },
+
+    addCleaningCheck: async (assetIds: string[]): Promise<void> => {
+        await NftsModel.updateMany({ assetId: { $in: assetIds } }, { $set: { cleaningCheckDate: new Date() } }).exec();
+    },
+
+    getNftByAssetId: async (assetId: string): Promise<Nft> => {
+        return NftsModel.findOne({ assetId }).exec();
+    },
 };
 
 export default nftsRepository;

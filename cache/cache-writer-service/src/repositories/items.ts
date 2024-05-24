@@ -1,4 +1,4 @@
-import { ItemPropsModel, PerchesModel, VPerchesModel } from '../../../cache-common/models';
+import { ItemPropsModel, ItemsProps, PerchesModel, VPerchesModel } from '../../../cache-common/models';
 
 const itemsRepository = {
     upsertMantleProps: async (assetId: string, data: { level: number }): Promise<void> => {
@@ -23,6 +23,14 @@ const itemsRepository = {
 
     removeOne: async (assetId: string): Promise<void> => {
         await ItemPropsModel.updateOne({ assetId }, { $set: { excluded: true } }).exec();
+    },
+
+    batchRemove: async (assetIds: string[]): Promise<void> => {
+        await ItemPropsModel.deleteMany({ assetId: { $in: assetIds } }).exec();
+    },
+
+    getAllItemProps: async (): Promise<ItemsProps[]> => {
+        return ItemPropsModel.find().exec();
     },
 };
 

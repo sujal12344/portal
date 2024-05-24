@@ -11,6 +11,7 @@ export interface DucklingsProps {
     blacklisted?: boolean;
     startPercentage?: number;
     issuedByFeedCall?: boolean;
+    cleaningCheckDate?: Date;
 }
 
 const { Types } = Schema;
@@ -26,6 +27,7 @@ const ducklingPropSchema = new Schema<DucklingsProps>({
     blacklisted: { type: Types.Boolean, required: false, default: false },
     startPercentage: { type: Types.Number, required: false, default: 0 },
     issuedByFeedCall: { type: Types.Boolean, required: false, default: false },
+    cleaningCheckDate: { type: Types.Date, required: false },
 });
 
 const DucklingPropsModel = model<DucklingsProps>('DucklingProps', ducklingPropSchema, 'ducklings-props');

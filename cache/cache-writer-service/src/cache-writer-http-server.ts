@@ -8,5 +8,6 @@ process.on('unhandledRejection', (reason, p) => {
     log('Unhandled Rejection at: Promise', p, 'reason:', reason, 'stack', reason.stack);
 });
 
-connectMongoose();
-startServer();
+connectMongoose().then(startServer);
+
+console.log('Cache Writer HTTP Server started');

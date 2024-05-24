@@ -12,6 +12,7 @@ export interface TurtleProps {
     offspring?: string;
     excluded?: boolean;
     productivity?: number;
+    cleaningCheckDate?: Date;
 }
 
 const { Types } = Schema;
@@ -22,12 +23,13 @@ const turtlePropSchema = new Schema<TurtleProps>({
     genesTemplate: { type: Types.String, index: true },
     generation: { type: Types.String, index: true },
     color: { type: Types.String, index: true },
-    issueNumber: { type: Types.Number, index: true, unique: true, sparse: true },
+    issueNumber: { type: Types.Number, index: true, unique: false, sparse: true },
     achievements: [{ type: Types.String, index: true, default: [] }],
     parents: [{ type: Types.String, index: true, default: [] }],
     offspring: { type: Types.String, index: true, sparse: true },
     excluded: { type: Types.Boolean, default: false },
     productivity: { type: Types.Number },
+    cleaningCheckDate: { type: Types.Date, required: false },
 });
 
 const TurtlePropsModel = model<TurtleProps>('TurtleProps', turtlePropSchema, 'turtle-props');
