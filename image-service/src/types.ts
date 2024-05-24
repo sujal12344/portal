@@ -14,3 +14,8 @@ export interface BeachProperties {
     styles: string;
     image: string;
 }
+
+export interface MutariumProperties {
+    styles: string;
+    image: string;
+}

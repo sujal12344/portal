@@ -2,7 +2,7 @@ import type { DuckConnections } from '$shared/types';
 import { log } from '$shared/services/log';
 import { Worlds } from '$shared/enums';
 
-import BeachImageGenerator from '../BeachImageGenerator';
+import MutariumImageGenerator from '../MutariumImageGenerator';
 import MutantImageGenerator from '../MutantImageGenerator';
 
 const wrapper = ({
@@ -32,20 +32,20 @@ ${contents}
 `;
 
 const generateMutantFromGenotype = (
-    turtleGenotype: string,
+    mutantGenotype: string,
     options: {
-        beachColor?: string;
+        mutariumColor?: string;
         world?: Worlds;
         items?: DuckConnections;
         grayscale?: boolean;
     } = {},
 ): string => {
-    const { beachColor, grayscale } = options;
+    const { mutariumColor, grayscale } = options;
     try {
-        const beachProperties = new BeachImageGenerator({ turtleGenotype, beachColor });
-        const turtleImageGenerator = new MutantImageGenerator(turtleGenotype, { ...options, beachProperties });
-        const styles = turtleImageGenerator.getComputedStyles();
-        const contents = turtleImageGenerator.getComputedTurtle();
+        const mutariumProperties = new MutariumImageGenerator({ mutantGenotype, mutariumColor });
+        const mutantImageGenerator = new MutantImageGenerator(mutantGenotype, { ...options, mutariumProperties });
+        const styles = mutantImageGenerator.getComputedStyles();
+        const contents = mutantImageGenerator.getComputedMutant();
 
         return wrapper({ styles, contents, grayscale });
     } catch (e) {

@@ -138,14 +138,6 @@ export const DUCK_COLORS = {
     U: 'E6D4EF',
 };
 
-export const TURTLE_COLORS = {
-    R: 'b9b9b9',
-    G: 'a2d07c',
-    D: 'cc7373',
-    S: 'e4cd82',
-    U: 'E6D4EF',
-};
-
 export const CURRENT_GENESIS = ['LLLLLLLL', 'MMMMMMMM', 'NNNNNNNN', 'OOOOOOOO'];
 
 export const genesisDucks = {

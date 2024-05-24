@@ -54,6 +54,14 @@ export const TURTLE_CURRENT_GENESIS = [
     // 'HHHHHHHH'
 ];
 
+export const TURTLE_COLORS = {
+    R: 'b9b9b9',
+    G: 'a2d07c',
+    D: 'cc7373',
+    S: 'e4cd82',
+    U: 'E6D4EF',
+};
+
 export const TurtleColorNames = {
     B: 'Blue',
     R: 'Red',

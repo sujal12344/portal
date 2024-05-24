@@ -13,6 +13,7 @@ import * as generator from '../services/imageGenerator';
 import { getDruckParam, getDuckColor, onFarming, onVeggFarming } from '../domain/ducks';
 import { onFarmingTurtles, getTurtleColor, getTurtleParam } from '../domain/turtles';
 import { render } from '../utils';
+import { MUTANT_COLORS } from '$shared/constants/mutants';
 
 const WORLD = {
     [getAddress('NEW_HUNT_DAPP')]: Worlds.Hunt,
@@ -109,28 +110,28 @@ const generateTurtleImage = async (turtleName: string, params: ParsedQs): Promis
     });
 };
 
-const generateMutantImage = async (turtleName: string, params: ParsedQs): Promise<string> => {
+const generateMutantImage = async (mutantName: string, params: ParsedQs): Promise<string> => {
     const grayscale = params.grayscale?.toString().toLowerCase() === 'true';
-    const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
+    //const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
 
-    let beachColor = null;
-    const genotype = turtleName.split('.')[0];
+    let mutariumColor = null;
+    const genotype = mutantName.split('.')[0];
 
-    if (genotype.length !== 8) {
-        throw new Error('Filename is not 8 genes');
+    if (genotype.length !== 16) {
+        throw new Error('Filename is not 16 genes');
     }
-
-    if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
-        if (params.color && TURTLE_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
-            beachColor = (params.color as any).toUpperCase();
+    console.log(params.color);
+    if (params.onMutarium && (params.onMutarium as any).toLowerCase() === 'true') {
+        if (params.color && MUTANT_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            mutariumColor = (params.color as any).toUpperCase();
         } else {
-            throw new Error('Bad color type for perch');
+            throw new Error(`Bad color type for Mutariums ${mutariumColor}`);
         }
     }
 
     for (let k = 0; k < genotype.length; k++) {
         if (possibleGenes.indexOf(genotype[k].toUpperCase()) === -1) {
-            throw new Error('Not existing duck genome');
+            throw new Error('Not existing mutant genome');
         }
     }
 
@@ -142,9 +143,9 @@ const generateMutantImage = async (turtleName: string, params: ParsedQs): Promis
         world = Worlds.Hunt;
     }
     return generator.generateMutantFromGenotype(genotype, {
-        beachColor,
+        mutariumColor,
         world,
-        items,
+        //items,
         grayscale,
     });
 };
@@ -169,6 +170,7 @@ const getSvg = async (name: string, queryParams: ParsedQs): Promise<string> => {
     }
     if (name.startsWith('MTNT')) {
         const [, genotype] = name.split('-');
+        console.log(queryParams);
         return generateMutantImage(genotype, queryParams);
     }
     if (name.startsWith('BABY')) {

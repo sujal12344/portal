@@ -1,8 +1,7 @@
 import type { DuckConnections } from '$shared/types';
 import { Worlds } from '$shared/enums';
-import { unique } from '$shared/utils';
 
-import type { BeachProperties } from '../types';
+import type { MutariumProperties } from '../types';
 import { COMMON_TURTLE_STYLE, TURTLE_PARAMETER } from './imageGenerator/constantsTurtle';
 import { COMMON_DUCK_STYLE, DUCK_PARAMETER, WORLD } from './imageGenerator/constants';
 import { fileResolver, folderContents, readFile } from '../utils';
@@ -26,9 +25,9 @@ class MutantImageGenerator {
 
     protected isPerched?: boolean;
 
-    protected beachColor?: string;
+    protected mutariumColor?: string;
 
-    protected beachProperties?: BeachProperties;
+    protected mutariumProperties?: MutariumProperties;
 
     protected world?: Worlds;
 
@@ -38,11 +37,15 @@ class MutantImageGenerator {
 
     protected grayscale?: boolean;
 
+    protected countStyle: number;
+
+    protected classStyle: string;
+
     constructor(
         genotype: string,
         options: {
-            beachColor?: string;
-            beachProperties?: BeachProperties;
+            mutariumColor?: string;
+            mutariumProperties?: MutariumProperties;
             world?: Worlds;
             druck?: string;
             items?: DuckConnections;
@@ -51,11 +54,13 @@ class MutantImageGenerator {
     ) {
         const druck = options.druck ?? '1';
         const isInWorld = options.world !== Worlds.None;
+        this.countStyle = 0;
+        this.classStyle = '';
         this.genotype = genotype;
         this.geneParts = genotype.split('').map((gene) => (gene !== 'I' ? gene : `I_${druck}`));
-        this.isPerched = !isInWorld && !!options.beachColor;
-        this.beachColor = options.beachColor ?? null;
-        this.beachProperties = !isInWorld ? options.beachProperties : { styles: '', image: '' };
+        this.isPerched = !isInWorld && !!options.mutariumColor;
+        this.mutariumColor = options.mutariumColor ?? null;
+        this.mutariumProperties = !isInWorld ? options.mutariumProperties : { styles: '', image: '' };
         this.world = options.world ?? Worlds.None;
         this.druck = druck;
         this.items = options.items ?? {};
@@ -71,64 +76,72 @@ class MutantImageGenerator {
     }
 
     protected getLeftWing(): string {
-        const gene = this.geneParts[5];
-        if (this.isLowerCase(gene)) {
+        const geneClass = this.geneParts[10];
+        const gene = this.geneParts[11];
+        if (geneClass == 'D') {
             return DUCK_PARAMETER.leftWing[gene.toUpperCase()];
         }
         return TURTLE_PARAMETER.leftWing[gene];
     }
 
     protected getTail(): string {
-        const gene = this.geneParts[7];
-        if (this.isLowerCase(gene)) {
+        const geneClass = this.geneParts[14];
+        const gene = this.geneParts[15];
+        if (geneClass == 'D') {
             return DUCK_PARAMETER.tail[gene.toUpperCase()];
         }
         return TURTLE_PARAMETER.tail[gene];
     }
 
     protected getRightWing(): string {
-        const gene = this.geneParts[6];
-        if (this.isLowerCase(gene)) {
+        const geneClass = this.geneParts[12];
+        const gene = this.geneParts[13];
+        if (geneClass == 'D') {
             return DUCK_PARAMETER.rightWing[gene.toUpperCase()];
         }
         return TURTLE_PARAMETER.rightWing[gene];
     }
 
     protected getEyes(): string {
-        const gene = this.geneParts[2];
-        if (this.isLowerCase(gene)) {
+        const geneClass = this.geneParts[4];
+        const gene = this.geneParts[5];
+        if (geneClass == 'D') {
             return DUCK_PARAMETER.eyes[gene.toUpperCase()];
         }
         return TURTLE_PARAMETER.eyes[gene];
     }
 
     protected getBeak(): string {
-        const gene = this.geneParts[3];
-        if (this.isLowerCase(gene)) {
+        const geneClass = this.geneParts[6];
+        const gene = this.geneParts[7];
+        if (geneClass == 'D') {
             return DUCK_PARAMETER.beak[gene.toUpperCase()];
         }
         return TURTLE_PARAMETER.beak[gene];
     }
 
     protected getEyebrows(): string {
-        const gene = this.geneParts[1];
-        if (this.isLowerCase(gene)) {
+        const geneClass = this.geneParts[2];
+        const gene = this.geneParts[3];
+        if (geneClass == 'D') {
             return DUCK_PARAMETER.eyebrows[gene.toUpperCase()];
         }
         return TURTLE_PARAMETER.eyebrows[gene];
     }
 
     protected getBody(): string {
-        const gene = this.geneParts[4];
-        if (this.isLowerCase(gene)) {
+        const geneClass = this.geneParts[8];
+        const gene = this.geneParts[9];
+        if (geneClass == 'D') {
             return DUCK_PARAMETER.body[gene.toUpperCase()];
         }
         return TURTLE_PARAMETER.body[gene];
     }
 
     protected getHead(): string {
-        const gene = this.geneParts[4];
-        if (this.isLowerCase(gene)) {
+        const geneClass = this.geneParts[8];
+        const gene = this.geneParts[9];
+        if (geneClass == 'D') {
             return DUCK_PARAMETER.head[gene.toUpperCase()];
         }
         return TURTLE_PARAMETER.head[gene];
@@ -143,14 +156,15 @@ class MutantImageGenerator {
     }
 
     protected getOnHead(): string {
-        const gene = this.geneParts[0];
-        if (this.isLowerCase(gene)) {
+        const geneClass = this.geneParts[0];
+        const gene = this.geneParts[1];
+        if (geneClass == 'D') {
             return DUCK_PARAMETER.onHead[gene.toUpperCase()];
         }
         return TURTLE_PARAMETER.onHead[gene];
     }
 
-    protected getTurtleStyles(): string {
+    protected getMutantStyles(): string {
         if (this.isPerched && STYLES.includes(`${this.genotype}_PERCHED.css`)) {
             return readFile(getStylesPath, `${this.genotype}_PERCHED`);
         }
@@ -162,10 +176,36 @@ class MutantImageGenerator {
             return readFile(getStylesPath, this.genotype);
         }
 
-        return unique(this.geneParts)
-            .map((part) => (this.isLowerCase(part) ? COMMON_DUCK_STYLE[part.toUpperCase()] : COMMON_TURTLE_STYLE[part]))
-            .concat(Object.values(this.items).map(getStyles))
-            .join('\n');
+        const getFinalStyle = () => {
+            const getPairStyles = (geneParts, index) => {
+                const geneClass = geneParts[index];
+                const gene = geneParts[index + 1];
+
+                if (!gene) {
+                    console.error(`Undefined gene at index ${index + 1}`);
+                    return [];
+                }
+
+                if (geneClass == 'D') {
+                    return COMMON_DUCK_STYLE[gene.toUpperCase()] || [];
+                }
+                return COMMON_TURTLE_STYLE[gene.toUpperCase()] || [];
+            };
+
+            let styles = [];
+
+            for (let i = 0; i < this.geneParts.length; i += 2) {
+                styles = styles.concat(getPairStyles(this.geneParts, i));
+            }
+
+            styles = styles.concat(Object.values(this.items).map(getStyles));
+
+            const result = styles.join('\n');
+
+            return result;
+        };
+
+        return getFinalStyle();
     }
 
     getComputedBodyParts(): string {
@@ -174,7 +214,6 @@ ${this.getTail()}
 ${this.getLeftWing()}
 ${this.getBody()}
 ${this.getHead()}
-${this.getAccessory()}
 ${getItem(this.items.BACK) ?? ''}
 ${getItem(this.items.ACCESSORY) ?? ''}
 ${this.getEyes()}
@@ -188,8 +227,8 @@ ${getItem(WORLD[this.world]) ?? ''}`;
 
     getComputedStyles(): string {
         return `
-${this.getTurtleStyles()}
-${this.beachProperties.styles}
+${this.getMutantStyles()}
+${this.mutariumProperties.styles}
 ${getStyles(WORLD[this.world]) ?? ''}`;
     }
 
@@ -197,10 +236,10 @@ ${getStyles(WORLD[this.world]) ?? ''}`;
         return this.getComputedBodyParts();
     }
 
-    getComputedTurtle(): string {
+    getComputedMutant(): string {
         return `
 ${this.getBackground()}
-${this.beachProperties.image}
+${this.mutariumProperties.image}
 ${this.getBodyParts()}
 ${this.getFirstLayer()}
 `;
