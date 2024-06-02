@@ -15,6 +15,7 @@ import getDucksParents from './getDucksParents';
 import turtlesRepository from '../../repositories/turtles';
 import setTurtlesParentingRelations from './setTurtlesParentingRelations';
 import getTurtlesParents from './getTurtlesParents';
+import { sendMessage } from '../telegram';
 
 const INCUBATOR_DAPP_ADDRESS = configService.getValue('INCUBATOR_DAPP_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS');
@@ -84,19 +85,25 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         });
         await setDucksParentingRelations(parents, assetId);
 
-        await achievementsProcessor.processNewDuck({
-            assetId,
-            color,
-            name,
-            generation,
-            genesTemplate,
-            issuer,
-            issueHeight,
-            issueNumber,
-            createdAt,
-            grownFrom,
-            parents,
-        });
+        await achievementsProcessor
+            .processNewDuck({
+                assetId,
+                color,
+                name,
+                generation,
+                genesTemplate,
+                issuer,
+                issueHeight,
+                issueNumber,
+                createdAt,
+                grownFrom,
+                parents,
+            })
+            .catch((error) => {
+                sendMessage({
+                    text: `Error processing new duck ${assetId}: ${error.message}. ENV: ${process.env.NODE_ENV}`,
+                });
+            });
     }
     if (isTurtle({ name })) {
         const genesTemplate = getGenesTemplate(name);

@@ -10,18 +10,18 @@ export default async function continuosProcesses() {
 
     await localCache.init();
     // Execute the processes immediately
-    if (process.env.NODE_ENV === 'production') await sendMessage({ text: 'SYNCING DATA STARTED' });
+    sendMessage({ text: 'SYNCING DATA STARTED ' + process.env.NODE_ENV });
     for (const process of processes) {
         await process();
     }
-    if (process.env.NODE_ENV === 'production') await sendMessage({ text: 'SYNCING DATA FINISHED' });
+    await sendMessage({ text: `SYNCING DATA FINISHED ${process.env.NODE_ENV}` });
 
     // Then execute them every 12 hours
     setInterval(async () => {
-        if (process.env.NODE_ENV === 'production') await sendMessage({ text: 'SYNCING DATA STARTED' });
+        sendMessage({ text: `SYNCING DATA STARTED ${process.env.NODE_ENV}` });
         for (const process of processes) {
             await process();
         }
-        if (process.env.NODE_ENV === 'production') await sendMessage({ text: 'SYNCING DATA FINISHED' });
+        await sendMessage({ text: `SYNCING DATA FINISHED ${process.env.NODE_ENV}` });
     }, 43200000);
 }
