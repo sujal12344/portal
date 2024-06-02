@@ -10,7 +10,7 @@ export default async function continuosProcesses() {
 
     await localCache.init();
     // Execute the processes immediately
-    sendMessage({ text: 'SYNCING DATA STARTED ' + process.env.NODE_ENV });
+    sendMessage({ text: `SYNCING DATA STARTED ${process.env.NODE_ENV}` });
     for (const process of processes) {
         await process();
     }
