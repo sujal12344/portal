@@ -109,7 +109,7 @@ ImageRoutes.get('/perches/:filename', (req, res) => {
 });
 
 ImageRoutes.get('/vperches/:filename', (req, res) => {
-    //const { filename } = req.params;
+    // const { filename } = req.params;
 
     res.redirect(urlString(`${IMAGES_SERVICE_URL}/api/vperches/P.svg`, { ...req.query } as any));
 });
@@ -118,6 +118,12 @@ ImageRoutes.get('/beaches/:filename', (req, res) => {
     const { filename } = req.params;
 
     res.redirect(urlString(`${IMAGES_SERVICE_URL}/api/beaches/${filename}`, { ...req.query } as any));
+});
+
+ImageRoutes.get('/mutariums/:filename', (req, res) => {
+    const { filename } = req.params;
+
+    res.redirect(urlString(`${IMAGES_SERVICE_URL}/api/mutariums/${filename}`, { ...req.query } as any));
 });
 
 ImageRoutes.get('/images/:filename', async (req, res) => {

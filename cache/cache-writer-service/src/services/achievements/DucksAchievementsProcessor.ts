@@ -162,6 +162,23 @@ class DucksAchievementsProcessor {
         const finishedGenesisMap = FINISHED_GENES.reduce((map, gene) => map.set(gene, []), new Map<string, string[]>());
 
         for (const duck of ducksCache) {
+            /* if (!duck?.generation) {
+                console.log('=========GENERATION=========');
+                console.log(duck);
+                console.log('++++++++++++END GENERATION++++++++++++');
+            }
+            if (!duck?.name) {
+                console.log('=========GENES Name=========');
+                console.log(duck);
+                console.log('++++++++++++END GENES Name++++++++++++');
+            }
+
+            if (!duck?.generation && !duck?.name) {
+                console.log('=========GENES Generation=========');
+                console.log(duck);
+                console.log('++++++++++++END GENES Generation++++++++++++');
+            } */
+
             this.previousWasJackpot = isJackpot(duck);
             if (isGenesis(duck)) {
                 const gene = getGenesisGene(duck);

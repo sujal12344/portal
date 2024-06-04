@@ -1,4 +1,4 @@
-export type ItemType = 'MANTLE' | 'ARTEFACT' | 'ACCESS' | 'PETE';
+export type ItemType = 'MANTLE' | 'ARTEFACT' | 'ACCESS' | 'PETE' | 'MUTARIUM';
 
 export type NftType = ItemType | 'DUCK' | 'DUCKLING' | 'TRTL';
 
@@ -22,3 +22,5 @@ export enum RentalplaceView {
 export const ALL_BOOSTERS = ['ART-SNOWBALL', 'ART-GNGR_BREAD', 'ART-TINSEL', 'ART-STINSEL', 'ART-XTINSEL'] as const;
 type BoosterTuple = typeof ALL_BOOSTERS;
 export type BoosterType = BoosterTuple[number];
+
+export const ALL_MUTANTS = ['ART-MUTARIUM-D', 'ART-MUTARIUM-G'];

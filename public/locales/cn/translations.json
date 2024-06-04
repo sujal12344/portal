@@ -985,6 +985,14 @@
             "art_feed500": {
                 "title": "Feed limit +500",
                 "description": "Adds +500 to your feed limit"
+            },
+            "art_mutarium-g": {
+                "title": "Mutarium G",
+                "description": "This nft can be redeemed into a mutarium"
+            },
+            "art_mutarium-d": {
+                "title": "Mutarium D",
+                "description": "This nft can be redeemed into a mutarium"
             }
         }
     },

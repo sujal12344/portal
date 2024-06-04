@@ -11,7 +11,7 @@ import wearablesService from '../services/WearablesService';
 import cacheService from '../services/CacheService';
 import * as generator from '../services/imageGenerator';
 import { getDruckParam, getDuckColor, onFarming, onVeggFarming } from '../domain/ducks';
-import { onFarmingTurtles, getTurtleColor, getTurtleParam } from '../domain/turtles';
+import { onFarmingTurtles, getTurtleColor } from '../domain/turtles';
 import { render } from '../utils';
 import { MUTANT_COLORS } from '$shared/constants/mutants';
 
@@ -112,7 +112,7 @@ const generateTurtleImage = async (turtleName: string, params: ParsedQs): Promis
 
 const generateMutantImage = async (mutantName: string, params: ParsedQs): Promise<string> => {
     const grayscale = params.grayscale?.toString().toLowerCase() === 'true';
-    //const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
+    // const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
 
     let mutariumColor = null;
     const genotype = mutantName.split('.')[0];
@@ -145,10 +145,12 @@ const generateMutantImage = async (mutantName: string, params: ParsedQs): Promis
     return generator.generateMutantFromGenotype(genotype, {
         mutariumColor,
         world,
-        //items,
+        // items,
         grayscale,
     });
 };
+
+const isMutarium = (name: string): boolean => name.startsWith('ART-MUTARIUM');
 
 const getWorld = (locks: CacheApi.Lock[]): Worlds => {
     const lock = locks.find(({ dApp }) => dApp in WORLD);
@@ -170,7 +172,6 @@ const getSvg = async (name: string, queryParams: ParsedQs): Promise<string> => {
     }
     if (name.startsWith('MTNT')) {
         const [, genotype] = name.split('-');
-        console.log(queryParams);
         return generateMutantImage(genotype, queryParams);
     }
     if (name.startsWith('BABY')) {
@@ -279,13 +280,25 @@ imageRoutes.get('/beaches/:color.:type', async (req, res) => {
     await render(svgBody, type, res);
 });
 
+imageRoutes.get('/mutariums/:color.:type', async (req, res) => {
+    const { color, type } = req.params;
+
+    const svgBody = generator.getMutarium(color);
+    await render(svgBody, type, res);
+});
+
 imageRoutes.get('/images/:name.:type', async (req, res) => {
     const { name, type } = req.params;
 
+    let svgBody = '';
     try {
-        const svgBody = await getSvg(name, req.query);
+        if (isMutarium(name)) {
+            svgBody = generator.getMutarium(name.split('-').at(-1));
+        } else {
+            svgBody = await getSvg(name, req.query);
+        }
 
-        await render(svgBody, type, res);
+        return await render(svgBody, type, res);
     } catch (e) {
         return res.status(404).send(e.message);
     }

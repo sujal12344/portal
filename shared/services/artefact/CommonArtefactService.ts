@@ -30,6 +30,7 @@ import {
     USABLE_ON_ARTEFACT_ITEMS,
     USABLE_ON_DUCK_ITEMS,
     WEARABLE_ITEMS,
+    MUTARIUM_ITEMS,
 } from './constants';
 
 const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
@@ -78,6 +79,10 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
 
     isContainable = (type: ArtefactType) => {
         return CONTAINABLE_ITEMS.includes(type);
+    };
+
+    isMutarium = (type: ArtefactType) => {
+        return MUTARIUM_ITEMS.includes(type);
     };
 
     isDuckHouse = (type: ArtefactType) => {

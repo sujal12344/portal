@@ -29,6 +29,8 @@ export enum ARTEFACT_TYPE {
     'ITEM-DUPLI' = 'ART-ITEM_DUPLI',
     'PETE' = 'ART-PETE',
     'SNW-GLBES' = 'ART-SNW_GLBES',
+    'MUTARIUM-D' = 'ART-MUTARIUM-D',
+    'MUTARIUM-G' = 'ART-MUTARIUM-G',
 }
 
 export enum ITEM_GROUP_TYPE {

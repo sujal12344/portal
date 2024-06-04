@@ -390,7 +390,7 @@
         "full_guide": "Duckling Guide",
         "buy_free": "Get duckling for {{ducklingSpentCoupons}} $vEGG",
         "buy": "Buy duckling for {{price}}, saved {{ducklingSpentCoupons}} EGG",
-        "duckling_overview":"Duckling overview",
+        "duckling_overview": "Duckling overview",
         "feed_limit": {
             "title": "Current Feed Limit",
             "action": "Increase"
@@ -613,12 +613,12 @@
         "duck_description": "Select 2 ducks to check your probability of getting a new unique duck.",
         "turtle_description": "Select 2 turtles to check your probability of getting a new unique turtle."
     },
-    "genotype_probabilty_table":{
-        "genotype":"Genotype",
+    "genotype_probabilty_table": {
+        "genotype": "Genotype",
         "rarity": "Rarity",
         "probability": "Probability"
     },
-    "unique_genes_table":{
+    "unique_genes_table": {
         "title": "Possible number of unique genes",
         "unique_genes": "Unique Genes"
     },
@@ -645,6 +645,12 @@
         "put_turtle": "Put a turtle in it to farm SPICE",
         "select_turtle": "Select a Turtle",
         "select_turtle_alt": "Empty beach with a color"
+    },
+    "mutarium": {
+        "mutarium": "Mutarium",
+        "put_duck": "Put a duck in it to mutate",
+        "select_duck": "Select a Duck",
+        "select_duck_alt": "Empty mutarium with a color"
     },
     "ar_glasses": {
         "ar_glasses": "Ar Glasses",
@@ -906,7 +912,7 @@
             "button_text": "Send for {{value}} WAVES"
         },
         "farming_tab": {
-            "legacy_title":"Send to farming <span>{{value}} EGG/mo</span>",
+            "legacy_title": "Send to farming <span>{{value}} EGG/mo</span>",
             "title": "Send to farming <span>{{value}} EGG/mo</span>",
             "button_free_text": "Send to farming",
             "button_text": "Send to farming for {{value}} EGG, saved {{spentValue}} EGG",
@@ -2313,8 +2319,8 @@
                 "description": "Grant +1.5 Attack in duck wars"
             },
             "art_xmas_stble": {
-                "title":"XMAS Stable",
-                "description":"Duck on Xmas Stable is farming and hunting at the same time.  You need a perch to put it in the Xmas Stable"
+                "title": "XMAS Stable",
+                "description": "Duck on Xmas Stable is farming and hunting at the same time.  You need a perch to put it in the Xmas Stable"
             },
             "art_deer": {
                 "title": "Deer",
@@ -2507,6 +2513,14 @@
             "art_fire_tail": {
                 "title": "Fire Suit Tail",
                 "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
+            },
+            "art_mutarium-g": {
+                "title": "Mutarium G",
+                "description": "This nft can be redeemed into a mutarium"
+            },
+            "art_mutarium-d": {
+                "title": "Mutarium D",
+                "description": "This nft can be redeemed into a mutarium"
             }
         }
     },
@@ -2755,7 +2769,7 @@
         "use": "Use",
         "select_a_duck": "Select a Duck",
         "add-duck-to-house": "Add duck to house",
-        "buy_perch":"Buy perch",
+        "buy_perch": "Buy perch",
         "go_to_breeding": "To breeding",
         "cooldown": "Cooldown (~{{ cooldown }} min)",
         "activate": "Activate",

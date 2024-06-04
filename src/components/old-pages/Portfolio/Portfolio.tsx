@@ -994,6 +994,7 @@ class Portfolio extends React.Component<IProps, IState> {
         }
         return null;
     };
+
     claimRewardFunction = async (duck: any, isVeggFarming: boolean, isFarming: boolean) => {
         const isOnHouse = this.checkIfDuckIsOnHouseAndReturnDapp(duck);
         console.log('claimRewardFunction', duck, isVeggFarming, isFarming, isOnHouse);
@@ -1352,7 +1353,6 @@ class Portfolio extends React.Component<IProps, IState> {
                 return obj;
             }, {}),
         );
-
         return reducedItemsArray;
     };
 
@@ -1527,6 +1527,7 @@ class Portfolio extends React.Component<IProps, IState> {
             }
             return accumulator;
         }, []);
+
         const arrayEmptyBeaches: Array<{ color: string; count: number }> =
             this.reduceListItemsFarming(numberOfEmptyBeaches);
 

@@ -615,6 +615,12 @@
         "select_turtle": "Seleccionar una Tortuga",
         "select_turtle_alt": "Playa vacía con un color"
     },
+    "mutarium": {
+        "mutarium": "Mutarium",
+        "put_duck": "Pon un duck en él para mutar",
+        "select_duck": "Seleccionar un Duck",
+        "select_duck_alt": "Mutarium vacío con un color"
+    },
     "ar_glasses": {
         "ar_glasses": "Gafas Ar",
         "put_duck": "Ponlo en un duck para jugar Duck Hunt",

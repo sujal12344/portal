@@ -55,6 +55,7 @@ const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
 const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
 const WEARABLES_DAPP_ADDRESS = getAddress('WEARABLES_DAPP');
 const ACCOUNT_BOOSTER_DAPP_ADDRESS = getAddress('ACCOUNT_BOOSTER_DAPP');
+const MUTANT_STAKING_DAPP_ADDRESS = getAddress('MUTANT_STAKING_DAPP_ADDRESS');
 const DUCK_HOUSE_DAPP_ADDRESS = getAddress('DUCK_HOUSE_DAPP');
 const MEGA_DUCK_HOUSE_DAPP_ADDRESS = getAddress('MEGA_DUCK_HOUSE_DAPP');
 const LEGACY_DUCK_HOUSE_DAPP_ADDRESS = getAddress('LEGACY_DUCK_HOUSE_DAPP');
@@ -2393,6 +2394,28 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    redeemMutuarium = async (authType, artefactId: assetId, extraFee) => {
+        const txOptions = {
+            dApp: MUTANT_STAKING_DAPP_ADDRESS,
+            call: {
+                function: 'redeemMutuarium',
+                args: [],
+            },
+            payment: payment([
+                {
+                    assetId: artefactId,
+                    amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     stakeItem = async (authType, artefactId: assetId, extraFee) => {
         const txOptions = {
             dApp: ACCOUNT_BOOSTER_DAPP_ADDRESS,
@@ -3105,7 +3128,6 @@ class AuthenticationService {
         ];
         let dappAddress = AMM_DAPP_LAYER_2_ADDRESS;
         let functionToCall = 'unstakeAndRedeemIndex';
-        console.log('dappAddress', dappAddress);
 
         const txOptions = {
             dApp: dappAddress,
