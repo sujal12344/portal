@@ -990,7 +990,10 @@
             "button": "Send to Rental for 1 EGG",
             "button_with_glasses_text": "Send to Rental",
             "button_without_glasses_text": "Send to Rental for {{price}} EGG",
-            "sent_to_rental": "You have successfully sent {{duckName}} to Rentalplace!"
+            "sent_to_rental": "You have successfully sent {{duckName}} to Rentalplace!",
+            "rent_a_duck":{
+                "title": "How to rent a duck"
+            }
         },
         "rebirth_tab": {
             "title": "Rebirth",
@@ -1156,7 +1159,8 @@
         "locked": {
             "text": "Turtle is locked in another smart contract. To continue, unlock it first!",
             "link": "Back to the main tab"
-        }
+        },
+        "full_guide_link": "Full Guide"
     },
     "shakeIt": {
         "progress": "Shake it in progress",
@@ -1277,6 +1281,7 @@
         }
     },
     "marketplace_rental": {
+        "how_rent_duck": "How to rent a duck", 
         "description": "Rent a duck to instantly start playing",
         "reward_ratio": "Reward ratio <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow> %",
         "productivity": "Productivity <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow> SPICE",
@@ -1660,11 +1665,8 @@
         "income_text": "How to get income",
         "income_link": "https://help.wavesducks.com/en/articles/5824814-collective-farms-how-to-get-rewards-even-if-you-don-t-have-a-duck-yet",
         "fight_text": "How to fight",
-        "fight_link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles",
         "grow_text": "How to grow a baby duck",
-        "grow_link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/incubator-how-to-hatch-a-duckling-and-grow-adult-nft-duck",
-        "yan_link": "https://wavesducks.notion.site/How-to-place-a-bid-c886cce7d5164c769d65c80ccd571815",
-        "place_bid": "https://wavesducks.notion.site/How-to-place-a-bid-c886cce7d5164c769d65c80ccd571815",
+        "grow_link": "https://waves-ducks-1.gitbook.io/guides/items-pets-artifacts-and-how-to-customize-your-duck",
         "login_to_game": "https://waves-ducks-1.gitbook.io/guides/account-how-to-log-in-to-the-game",
         "details": "Details here",
         "about_ducks_link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/incubator-how-to-hatch-a-duckling-and-grow-adult-nft-duck",
@@ -1706,6 +1708,7 @@
         "tokens": "Collective farm share tokens"
     },
     "fight": {
+        "guide_link":"How to send a Duck in the Wars Fighting Cards",
         "prize": "Prize",
         "time_left": "Time Left",
         "your_place": "Your Place",
@@ -3087,6 +3090,9 @@
                     "duck_wars": {
                         "title": "Duck Wars: How to send your duck into battles",
                         "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
+                    },
+                    "duck_hunt": {
+                        "title": "Duck Hunt: How to catch eggs"
                     }
                 }
             },
@@ -3114,10 +3120,6 @@
                     "how_to_play_duck_wars": {
                         "title": "How to play Duck Wars",
                         "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
-                    },
-                    "how_to_play_metarace": {
-                        "title": "How to play Metarace",
-                        "link": "https://auspicious-spring-c6a.notion.site/Metarace-is-launched-Genesis-Tournament-e8f67771f0544363a77917c56d5879df"
                     }
                 }
             },
@@ -3434,10 +3436,6 @@
                             }
                         },
                         "links": {
-                            "metarace": {
-                                "title": "How to play Metarace",
-                                "link": "https://auspicious-spring-c6a.notion.site/Metarace-is-launched-Genesis-Tournament-e8f67771f0544363a77917c56d5879df"
-                            },
                             "duck_wars": {
                                 "title": "How to play Duck Wars",
                                 "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"

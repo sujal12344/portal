@@ -9,6 +9,7 @@ import { EventEmitter } from 'colyseus.js/lib/core/signal';
 import type { IPlayerState, IDuckType, WarsState } from '$shared/types';
 import { WarsStage } from '$shared/enums';
 import { MAX_ROUND, ROUND_DURATION } from '$shared/constants';
+import { DuckWarsLinks } from '$shared/utils/links';
 
 import LapService from '$/services/Wars/LapService';
 import history from '$/services/history';
@@ -121,7 +122,12 @@ const TournamentAside: FC<TournamentAsideProps> = ({ wars, playerState }) => {
 
     return (
         <div className={classes.root}>
-            <a className="content-heading-guide" rel="noreferrer noopener" target="_blank" href={t('guide.fight_link')}>
+            <a
+                className="content-heading-guide"
+                rel="noreferrer noopener"
+                target="_blank"
+                href={DuckWarsLinks.HowToFight}
+            >
                 <Trans i18nKey="guide.fight_text" />
             </a>
             <h2>

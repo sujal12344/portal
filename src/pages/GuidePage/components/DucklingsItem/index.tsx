@@ -2,6 +2,8 @@ import { FC } from 'react';
 import cn from 'classnames';
 import { Trans, useTranslation } from 'react-i18next';
 
+import { GuideLinks } from '$shared/utils/links';
+
 import GuideEnum from '$/pages/GuidePage/config';
 import ExternalLink from '$/components/common/ExternalLink';
 import ducklingIcon from '$/assets/svg/duckling.svg';
@@ -42,7 +44,7 @@ const DucklingsItem: FC<Props> = ({ activeId, onClick }) => {
             </Button>
 
             <div className={st.links}>
-                <ExternalLink href={t('guide_page.accordion.ducklings.links.grow_duck.link')}>
+                <ExternalLink href={GuideLinks.HowGrowDuck_4}>
                     <Trans i18nKey="guide_page.accordion.ducklings.links.grow_duck.title" />
                 </ExternalLink>
             </div>

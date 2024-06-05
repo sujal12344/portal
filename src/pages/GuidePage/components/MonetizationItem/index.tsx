@@ -1,6 +1,8 @@
 import { FC } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
+import { GuideLinks } from '$shared/utils/links';
+
 import GuideEnum from '$/pages/GuidePage/config';
 import ExternalLink from '$/components/common/ExternalLink';
 
@@ -26,20 +28,24 @@ const MonetizationItem: FC<Props> = ({ activeId, onClick }) => {
             <Trans i18nKey="guide_page.accordion.monetization.text" />
 
             <div className={st.links}>
-                <ExternalLink href={t('guide_page.accordion.monetization.links.produce_eggs.link')}>
+                <ExternalLink href={GuideLinks.Farming_3}>
                     <Trans i18nKey="guide_page.accordion.monetization.links.produce_eggs.title" />
                 </ExternalLink>
 
-                <ExternalLink href={t('guide_page.accordion.monetization.links.sell_duck.link')}>
+                <ExternalLink href={GuideLinks.Marketplace_3}>
                     <Trans i18nKey="guide_page.accordion.monetization.links.sell_duck.title" />
                 </ExternalLink>
 
-                <ExternalLink href={t('guide_page.accordion.monetization.links.open_sea.link')}>
+                <ExternalLink href={GuideLinks.OpenSea_3}>
                     <Trans i18nKey="guide_page.accordion.monetization.links.open_sea.title" />
                 </ExternalLink>
 
-                <ExternalLink href={t('guide_page.accordion.monetization.links.duck_wars.link')}>
+                <ExternalLink href={GuideLinks.DuckWars_3}>
                     <Trans i18nKey="guide_page.accordion.monetization.links.duck_wars.title" />
+                </ExternalLink>
+
+                <ExternalLink href={GuideLinks.DuckHuntNdRentalIMO_3}>
+                    <Trans i18nKey="guide_page.accordion.monetization.links.duck_hunt.title" />
                 </ExternalLink>
             </div>
         </GuideAccordionSummary>

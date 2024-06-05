@@ -2,11 +2,14 @@ import { FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
+import { MarketplaceLinks } from '$shared/utils/links';
+
 import icoSliders from '$/assets/sprite/sliders.svg';
 import icoClose from '$/assets/sprite/close.svg';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import Icon from '$/components/common/Icon';
 import useAuth from '$/hooks/useAuth';
+import ExternalLink from '$/components/common/ExternalLink';
 
 import Productivity from '../Productivity';
 import RewardRatio from '../RewardRatio';
@@ -33,6 +36,9 @@ const Sidebar: FC<IProps> = ({ className }) => {
     return (
         <div className={cn(st.sidebar, { [st.opened]: isOpened }, className)}>
             <div className={st.textContainer}>
+                <ExternalLink href={MarketplaceLinks.Rental_HowRentDuck}>
+                    {t('marketplace_rental.how_rent_duck')}
+                </ExternalLink>
                 <p>{t('marketplace_rental.description')}</p>
             </div>
 

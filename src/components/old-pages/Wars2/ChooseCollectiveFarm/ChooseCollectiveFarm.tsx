@@ -6,6 +6,7 @@ import { Redirect } from 'react-router';
 
 import type { IFarmType, IPlayerState } from '$shared/types';
 import { WarsStage } from '$shared/enums';
+import { DuckWarsLinks } from '$shared/utils/links';
 
 import type { RootState } from '$/store';
 import { changeFarm, cleanupGameplay, loadFarms, loadGameData } from '$/store/actions/wars.actions';
@@ -14,6 +15,7 @@ import GameApiService from '$/services/Wars/GameApiService';
 import FarmsStatsService from '$/services/Wars/FarmsStatsService';
 import LapService from '$/services/Wars/LapService';
 import { apiService } from '$/services/apiService';
+import ExternalLink from '$/components/common/ExternalLink';
 
 import type { FormCardRowsFn } from '../../Wars/components/FarmCard';
 import PageLoader from '../../../common/PageLoader';
@@ -72,55 +74,63 @@ const ChooseCollectiveFarm = (): JSX.Element => {
                     alt="logo"
                 />
             </div>
-            <div className="choose-collective-farm-info mt-4 mb-4 ml-auto mr-auto  pt-4 pb-4 pl-4 pr-4">
-                <span id="tour-farm-1">
-                    <TooltipItem content={<Trans i18nKey="fight.tooltip_lap_ends_in" />} id="tooltip_lap_ends_in">
+            <div className="divteste">
+                <ExternalLink href={DuckWarsLinks.HowSendDuckInWars} className="guide-link">
+                    <Trans i18nKey="fight.guide_link" />
+                </ExternalLink>
+                <div className="choose-collective-farm-info mt-4 mb-4 pt-4 pb-4 pl-4 pr-4">
+                    <span id="tour-farm-1">
+                        <TooltipItem content={<Trans i18nKey="fight.tooltip_lap_ends_in" />} id="tooltip_lap_ends_in">
+                            <div className="choose-collective-farm-info__el">
+                                <div className="choose-collective-farm-info__el__title">
+                                    <Trans i18nKey="fight.tournament_time_left_until_lap" />
+                                </div>
+                                <div className="choose-collective-farm-info__el__value">{timeLeftUntilLap}</div>
+                            </div>
+                        </TooltipItem>
                         <div className="choose-collective-farm-info__el">
                             <div className="choose-collective-farm-info__el__title">
-                                <Trans i18nKey="fight.tournament_time_left_until_lap" />
+                                <Trans i18nKey="fight.total_matches" />
                             </div>
-                            <div className="choose-collective-farm-info__el__value">{timeLeftUntilLap}</div>
+                            <div className="choose-collective-farm-info__el__value">{wars.wins}</div>
                         </div>
-                    </TooltipItem>
-                    <div className="choose-collective-farm-info__el">
-                        <div className="choose-collective-farm-info__el__title">
-                            <Trans i18nKey="fight.total_matches" />
-                        </div>
-                        <div className="choose-collective-farm-info__el__value">{wars.wins}</div>
-                    </div>
-                    <TooltipItem content={<Trans i18nKey="fight.tooltip_reward_pool" />} id="tooltip_reward_pool">
-                        <div className="choose-duck-info__el">
-                            <div className="choose-duck-info__el__title">
-                                <Trans i18nKey="fight.tournament_round_pool" />
+                        <TooltipItem content={<Trans i18nKey="fight.tooltip_reward_pool" />} id="tooltip_reward_pool">
+                            <div className="choose-duck-info__el">
+                                <div className="choose-duck-info__el__title">
+                                    <Trans i18nKey="fight.tournament_round_pool" />
+                                </div>
+                                <div className="choose-duck-info__el__value">{wars.budget * 12}&nbsp;$vEGG</div>
                             </div>
-                            <div className="choose-duck-info__el__value">{wars.budget * 12}&nbsp;$vEGG</div>
-                        </div>
-                    </TooltipItem>
-                </span>
+                        </TooltipItem>
+                    </span>
 
-                <TooltipItem content={<Trans i18nKey="fight.tooltip_current_fight_prize" />} id="tooltip_tokens_earned">
-                    <div className="choose-collective-farm-info__el">
-                        <div className="choose-collective-farm-info__el__title">
-                            <Trans i18nKey="fight.tournament_round_prize" />
+                    <TooltipItem
+                        content={<Trans i18nKey="fight.tooltip_current_fight_prize" />}
+                        id="tooltip_tokens_earned"
+                    >
+                        <div className="choose-collective-farm-info__el">
+                            <div className="choose-collective-farm-info__el__title">
+                                <Trans i18nKey="fight.tournament_round_prize" />
+                            </div>
+                            <div className="choose-collective-farm-info__el__value">
+                                ~
+                                {LapService.format(
+                                    LapService.calculatePrize(
+                                        wars.base,
+                                        wars.coefficient,
+                                        wars.subSum,
+                                        wars.budget,
+                                        wars.winsFactor,
+                                        10,
+                                    ) /
+                                        4 /
+                                        5,
+                                )}{' '}
+                                $vEGG
+                            </div>
                         </div>
-                        <div className="choose-collective-farm-info__el__value">
-                            ~
-                            {LapService.format(
-                                LapService.calculatePrize(
-                                    wars.base,
-                                    wars.coefficient,
-                                    wars.subSum,
-                                    wars.budget,
-                                    wars.winsFactor,
-                                    10,
-                                ) /
-                                    4 /
-                                    5,
-                            )}{' '}
-                            $vEGG
-                        </div>
-                    </div>
-                </TooltipItem>
+                    </TooltipItem>
+                </div>
             </div>
             <div>
                 <div className="choose-collective-farm__mid-text pt-4">

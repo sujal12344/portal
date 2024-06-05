@@ -3,6 +3,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
 import { toEggs } from '$shared/domain/amounts';
+import { DuckLinks } from '$shared/utils/links';
 
 import Title from '$/components/common/Title';
 import ExternalLink from '$/components/common/ExternalLink';
@@ -55,7 +56,7 @@ const TabFarming: FC = () => {
 
                 <BulletList items={GUIDE_TEXT} className={st.list} />
                 <ExternalLink href={t('duckpage.farming_tab.rules.guide_link')}>
-                    {t('duckpage.full_guide_link')}
+                    {DuckLinks.SendToFarmingFullGuide}
                 </ExternalLink>
             </ContentBlock>
             {isOwnedByCurrentAddress && (

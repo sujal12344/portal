@@ -2,6 +2,8 @@ import { FC } from 'react';
 import cn from 'classnames';
 import { Trans, useTranslation } from 'react-i18next';
 
+import { GuideLinks } from '$shared/utils/links';
+
 import GuideEnum from '$/pages/GuidePage/config';
 import ExternalLink from '$/components/common/ExternalLink';
 import eggsIcon from '$/assets/svg/eggs.svg';
@@ -55,11 +57,11 @@ const DucksItem: FC<Props> = ({ activeId, onClick }) => {
             </Button>
 
             <div className={st.links}>
-                <ExternalLink href={t('guide_page.accordion.ducks.links.about_ducks.link')}>
+                <ExternalLink href={GuideLinks.EveryThingAboutDucks_1}>
                     <Trans i18nKey="guide_page.accordion.ducks.links.about_ducks.title" />
                 </ExternalLink>
 
-                <ExternalLink href={t('guide_page.accordion.ducks.links.get_strong_duck.link')}>
+                <ExternalLink href={GuideLinks.HowGetStrongDuck_1}>
                     <Trans i18nKey="guide_page.accordion.ducks.links.get_strong_duck.title" />
                 </ExternalLink>
             </div>

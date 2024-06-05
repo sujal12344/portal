@@ -5,6 +5,7 @@ enum GuideEnum {
     MONETIZATION = 'monetization',
     DUCKLINGS = 'ducklings',
     COLLECTIVE_FARMS = 'collective-farms',
+    TURTLES = 'turtles',
 }
 
 export default GuideEnum;

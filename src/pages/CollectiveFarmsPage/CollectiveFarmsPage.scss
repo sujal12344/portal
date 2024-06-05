@@ -1,4 +1,5 @@
 @import 'src/styles/mixins';
+@import 'src/styles/colors';
 
 .collective-farms {
     &__card {
@@ -98,21 +99,21 @@
         line-height: 32px;
         letter-spacing: -0.8px;
     }
-    
-    .btn-swop{
+
+    .btn-swop {
         &:hover {
-            background-color:#808080;
-            transition: 200ms linear; 
-        }        
+            background-color: #808080;
+            transition: 200ms linear;
+        }
     }
 
-    .btn-rounds{
+    .btn-rounds {
         &:hover {
-            background-color:#808080;
-            transition: 200ms linear; 
-        }        
+            background-color: #808080;
+            transition: 200ms linear;
+        }
     }
-    
+
     &__header {
         margin: 0;
     }
@@ -123,5 +124,9 @@
         @include media_768() {
             padding: 0 $mobile-padding;
         }
+    }
+
+    .linkToIncome {
+        color: $color-yellow;
     }
 }

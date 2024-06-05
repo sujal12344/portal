@@ -10,6 +10,7 @@ import withReactContent from 'sweetalert2-react-content';
 import { waitForTx } from '@waves/waves-transactions';
 
 import { COMMUNITY_LINK } from '$shared/constants';
+import { CollectiveFarmsLinks } from '$shared/utils/links';
 
 import ROUTES from '$/constants/routes';
 import collectiveFarmService from '$/services/api/collective-farm';
@@ -23,6 +24,7 @@ import * as actions from '$/store/actions/actions';
 import type { ICollectiveFarmsPageProps, ICollectiveFarmsPageState } from './types';
 import ContentWrapper from '../../components/layout/ContentWrapper';
 import CollectiveFarmCard from './components/CollectiveFarmCard';
+
 import './CollectiveFarmsPage.scss';
 
 const SwalWithReact = withReactContent(Swal);
@@ -236,10 +238,10 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
                     <div className="content-heading row collective-farms__header">
                         <div className="col-12 text-right">
                             <a
-                                className="content-heading-guide"
+                                className="content-heading-guide linkToIncome"
                                 rel="noreferrer noopener"
                                 target="_blank"
-                                href={this.props.t('guide.income_link')}
+                                href={CollectiveFarmsLinks.HowGetIncome}
                             >
                                 <Trans i18nKey="guide.income_text" />
                             </a>

@@ -3,11 +3,13 @@ import { useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { toEggs } from '$shared/domain/amounts';
+import { TurtleLinks } from '$shared/utils/links';
 
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
 import { SandContext, useSandPrice } from '$/hooks/items/UseSand';
+import ExternalLink from '$/components/common/ExternalLink';
 
 import Header from '../../../DuckPage/components/Header';
 import BulletList from '../../../DuckPage/components/BulletList';
@@ -52,6 +54,10 @@ const TabFarming: FC = () => {
                 </Title>
 
                 <BulletList items={GUIDE_TEXT} className={st.list} />
+
+                <ExternalLink className={st.link} href={TurtleLinks.FarmingFullGuide}>
+                    {t('turtlepage.full_guide_link')}
+                </ExternalLink>
             </ContentBlock>
 
             {isOwnedByCurrentAddress && (

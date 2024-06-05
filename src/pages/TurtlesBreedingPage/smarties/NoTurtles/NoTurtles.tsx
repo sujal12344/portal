@@ -2,18 +2,18 @@ import React from 'react';
 import { generatePath } from 'react-router';
 import { Trans } from 'react-i18next';
 
+import { TurtleBreedingLinks } from '$shared/utils/links';
+
 import { ROUTES } from '$/constants';
 import guideIcon from '$/assets/svg/button-circles/guide.svg';
 import marketplaceIcon from '$/assets/svg/button-circles/marketplace.svg';
 import eggsIcon from '$/assets/svg/button-circles/eggs.svg';
 import useAuth from '$/hooks/useAuth';
-import useAppConfig from '$/hooks/useAppConfig';
 import useDucksForBreeding from '$/hooks/duck/useDucksForBreeding';
 import { WelcomeContent, WelcomeLink } from '$/components/WelcomeView';
 
 const NoTurtles = (): JSX.Element => {
     const { userAddress: address } = useAuth();
-    const BREEDING_GUIDE_LINK = useAppConfig('GUIDE_LINK', 'BREEDING');
     const { data: userDucks = [] } = useDucksForBreeding(address);
 
     const transKey = userDucks.length
@@ -24,7 +24,7 @@ const NoTurtles = (): JSX.Element => {
         <WelcomeContent title={<Trans i18nKey={transKey} />}>
             <WelcomeLink
                 color="violet"
-                href={BREEDING_GUIDE_LINK}
+                href={TurtleBreedingLinks.HowToBreed}
                 title="turtles_breeding.empty.guide"
                 icon={guideIcon}
                 external

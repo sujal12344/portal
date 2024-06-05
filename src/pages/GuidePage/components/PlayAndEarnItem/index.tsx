@@ -1,6 +1,8 @@
 import { FC } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
+import { GuideLinks } from '$shared/utils/links';
+
 import GuideEnum from '$/pages/GuidePage/config';
 import ExternalLink from '$/components/common/ExternalLink';
 
@@ -26,11 +28,7 @@ const PlayAndEarnItem: FC<Props> = ({ activeId, onClick }) => {
             <Trans i18nKey="guide_page.accordion.playAndEarn.text" />
 
             <div className={st.links}>
-                <ExternalLink href={t('guide_page.accordion.playAndEarn.links.duck_paper.link')}>
-                    <Trans i18nKey="guide_page.accordion.playAndEarn.links.duck_paper.title" />
-                </ExternalLink>
-
-                <ExternalLink href={t('guide_page.accordion.playAndEarn.links.how_to_play_duck_wars.link')}>
+                <ExternalLink href={GuideLinks.HowToPlayDuckWars_5}>
                     <Trans i18nKey="guide_page.accordion.playAndEarn.links.how_to_play_duck_wars.title" />
                 </ExternalLink>
             </div>

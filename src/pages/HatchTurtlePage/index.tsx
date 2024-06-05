@@ -2,6 +2,8 @@ import type { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
+import { HatchTurtleLinks } from '$shared/utils/links';
+
 import turtleIcon from '$/assets/svg/turtles/turtle-hatching.svg';
 import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
@@ -30,7 +32,7 @@ const HatchTurtlePage: FC = () => {
                     </p>
 
                     <div className={st.links}>
-                        <ExternalLink href={t('hatch_turtle.links.about_ducks.link')}>
+                        <ExternalLink href={HatchTurtleLinks.AboutTurtles}>
                             {t('hatch_turtle.links.about_ducks.title')}
                         </ExternalLink>
                     </div>

@@ -2,12 +2,14 @@ import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { DECIMAL } from '$shared/constants';
+import { DuckLinks } from '$shared/utils/links';
 
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
 import { useGlasses } from '$/hooks/items/useGlasses';
 import useDappStatic from '$/hooks/dapp/useDappStatic';
 import duckHuntService from '$/services/api/duck-hunt';
+import ExternalLink from '$/components/common/ExternalLink';
 
 import Header from '../../components/Header';
 import BulletList from '../../components/BulletList';
@@ -43,6 +45,10 @@ const TabDuckRent: FC = () => {
                     </Title>
 
                     <BulletList className={st.list} items={GUIDE_TEXT} />
+
+                    <ExternalLink className={st.link} href={DuckLinks.Rental_SendToRental}>
+                        {t('duckpage.rent_tab.rent_a_duck.title')}
+                    </ExternalLink>
                 </ContentBlock>
                 {isOwnedByCurrentAddress && (
                     <>

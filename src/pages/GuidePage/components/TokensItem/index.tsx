@@ -1,6 +1,8 @@
 import { FC } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
+import { GuideLinks } from '$shared/utils/links';
+
 import GuideEnum from '$/pages/GuidePage/config';
 import ExternalLink from '$/components/common/ExternalLink';
 
@@ -26,12 +28,8 @@ const TokensItem: FC<Props> = ({ activeId, onClick }) => {
             <Trans i18nKey="guide_page.accordion.tokens.text" />
 
             <div className={st.links}>
-                <ExternalLink href={t('guide_page.accordion.tokens.links.get_or_exchange_tokens.link')}>
+                <ExternalLink href={GuideLinks.ExchangeTokens_2}>
                     <Trans i18nKey="guide_page.accordion.tokens.links.get_or_exchange_tokens.title" />
-                </ExternalLink>
-
-                <ExternalLink href={t('guide_page.accordion.tokens.links.eggnomics.link')}>
-                    <Trans i18nKey="guide_page.accordion.tokens.links.eggnomics.title" />
                 </ExternalLink>
             </div>
         </GuideAccordionSummary>

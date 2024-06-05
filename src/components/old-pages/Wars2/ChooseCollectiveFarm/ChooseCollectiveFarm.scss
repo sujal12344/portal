@@ -11,6 +11,29 @@ $duckWidth: 280px;
         background: radial-gradient(100% 45.12% at 50% 40%, #d0f4fd 0%, #83cbee 30.73%, #19202e 93.95%), #c4c4c4;
     }
 
+    .divteste {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        margin-right: 200px;
+
+        .guide-link {
+            width: 200px;
+            left: 20%;
+        }
+
+        @media (max-width: 1000px) {
+            flex-direction: column;
+            gap: 0;
+            margin-right: 0;
+
+            .guide-link {
+                width: max-content;
+            }
+        }
+    }
+
     .row {
         margin: auto;
     }

@@ -194,12 +194,10 @@
         "p2_white": "В инкубаторе доступны 4 утки первого поколения, каждая из которых имеет 8 генов одного вида. Вероятность вылупления каждой утки составляет 25%. Цвет фона также играет роль и выбирается случайным образом.",
         "links": {
             "about_ducks": {
-                "title": "Об утках",
-                "link": "https://wavesducks.notion.site/d9ff0fcd48f64a1fbe174c71344f8c44"
+                "title": "Об утках"
             },
             "get_strong_duck": {
-                "title": "Как получить сильную утку",
-                "link": "https://wavesducks.notion.site/b58a11d32a714768bd4f97bbcdd63fa7"
+                "title": "Как получить сильную утку"
             }
         },
         "buttons": {
@@ -530,24 +528,11 @@
         "incubator": "Как вырастить утку",
         "marketplace": "Как купить / продать утку",
         "rebirth": "Гайд по перерождению",
-        "farming_link": "https://wavesducks.notion.site/5ec56d2774224e10a5387b12d03d082a",
-        "guide_link": "https://wavesducks.notion.site/Waves-Ducks-796aa08c2141404c9c2553d876216b1f",
         "duxplorer_link": "https://duxplorer.com",
-        "breeding_link": "https://wavesducks.notion.site/b1b2b419256e4851bbb5dbf317a9e1ae",
-        "incubator_link": "https://wavesducks.notion.site/2fd82260fb274ae5894141d410d6343b",
-        "marketplace_link": "https://wavesducks.notion.site/2d7bf4b1e806436ab0b7576004ffe156",
-        "rebirth_link": "https://www.notion.so/wavesducks/eb1520a4e5904bc3841f2498f3d44b5e",
         "income_text": "Как получать доход",
-        "income_link": "https://wavesducks.notion.site/e525e39ef9e3445d959a7a6149c5a778",
         "fight_text": "Как сражаться",
-        "fight_link": "https://wavesducks.notion.site/Duck-Wars-28aaf65be3b24ff09e78ce3a72a1dd30",
         "grow_text": "Как растить утенка",
-        "grow_link": "https://wavesducks.notion.site/ae7ae75fac5446aeaa6ce39a0ee31f46",
-        "yan_link": "https://wavesducks.notion.site/How-to-place-a-bid-c886cce7d5164c769d65c80ccd571815",
-        "place_bid": "https://wavesducks.notion.site/How-to-place-a-bid-c886cce7d5164c769d65c80ccd571815",
-        "login_to_game": "https://help.wavesducks.com/en/articles/5824810-account-how-to-log-in-to-the-game",
-        "about_ducks_link": "https://wavesducks.notion.site/Incubator-How-to-hatch-a-duck-39b64bb467c042da9c28048b803c5293",
-        "strong_duck_link": "https://www.notion.so/wavesducks/Breeding-How-to-create-a-unique-duck-5e4e817063364e1fbe35d56fe1db072c"
+        "login_to_game": "https://help.wavesducks.com/en/articles/5824810-account-how-to-log-in-to-the-game"
     },
     "collective_farms": {
         "title": "Коллективные фермы",
@@ -1382,12 +1367,10 @@
                 },
                 "links": {
                     "about_ducks": {
-                        "title": "Everything about ducks",
-                        "link": "https://wavesducks.notion.site/d9ff0fcd48f64a1fbe174c71344f8c44"
+                        "title": "Everything about ducks"
                     },
                     "get_strong_duck": {
-                        "title": "How to get a strong duck",
-                        "link": "https://wavesducks.notion.site/b58a11d32a714768bd4f97bbcdd63fa7"
+                        "title": "How to get a strong duck"
                     }
                 }
             },
@@ -1396,8 +1379,7 @@
                 "text": "Waves Ducks is a world with its own economy. We have several types of tokens here.",
                 "links": {
                     "get_or_exchange_tokens": {
-                        "title": "How to get or exchange tokens",
-                        "link": "https://wavesducks.notion.site/5a9248754f904a11bd9f25afdd54c00"
+                        "title": "How to get or exchange tokens"
                     },
                     "eggnomics": {
                         "title": "EGGnomics",
@@ -1410,20 +1392,16 @@
                 "text": "Once you get yourself a strong duck, you will have several monetization strategies.",
                 "links": {
                     "produce_eggs": {
-                        "title": "Farming: how to produce EGGs",
-                        "link": "https://wavesducks.notion.site/5ec56d2774224e10a5387b12d03d082a"
+                        "title": "Farming: how to produce EGGs"
                     },
                     "sell_duck": {
-                        "title": "Marketpalce: how to sell a duck",
-                        "link": "https://wavesducks.notion.site/EGG-2d7bf4b1e806436ab0b7576004ffe156"
+                        "title": "Marketpalce: how to sell a duck"
                     },
                     "open_sea": {
-                        "title": "OpenSea: How to transfer duck",
-                        "link": "https://wavesducks.notion.site/OpenSea-1ea2dbddcfda4bf698cad346e8136f5b"
+                        "title": "OpenSea: How to transfer duck"
                     },
                     "duck_wars": {
-                        "title": "Duck Wars: How to send your duck into battles",
-                        "link": "https://wavesducks.notion.site/Duck-Wars-28aaf65be3b24ff09e78ce3a72a1dd30"
+                        "title": "Duck Wars: How to send your duck into battles"
                     }
                 }
             },
@@ -1435,8 +1413,7 @@
                 },
                 "links": {
                     "grow_duck": {
-                        "title": "How to grow a duck from a chick",
-                        "link": "https://wavesducks.notion.site/ae7ae75fac5446aeaa6ce39a0ee31f46"
+                        "title": "How to grow a duck from a chick"
                     }
                 }
             },
@@ -1449,8 +1426,7 @@
                         "link": "https://medium.com/wavesprotocol/metaverse-duckpaper-f3e7fc9992b2"
                     },
                     "how_to_play_duck_wars": {
-                        "title": "How to play Duck Wars",
-                        "link": "https://wavesducks.notion.site/Duck-Wars-28aaf65be3b24ff09e78ce3a72a1dd30"
+                        "title": "How to play Duck Wars"
                     }
                 }
             },
@@ -1462,8 +1438,7 @@
                 },
                 "links": {
                     "invest": {
-                        "title": "How to invest",
-                        "link": "https://wavesducks.notion.site/e525e39ef9e3445d959a7a6149c5a778"
+                        "title": "How to invest"
                     }
                 }
             }

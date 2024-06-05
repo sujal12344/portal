@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
 import { Duckling } from '$shared/types';
+import { HatchDuckLinks } from '$shared/utils/links';
 
 import babyDuckService from '$/services/api/baby-duck';
 import useAuth from '$/hooks/useAuth';
@@ -56,7 +57,7 @@ const HatchDuckPage: FC = () => {
                     </p>
 
                     <div className={st.links}>
-                        <ExternalLink href={t('hatch_duck.links.about_ducks.link')}>
+                        <ExternalLink href={HatchDuckLinks.AboutDucks}>
                             {t('hatch_duck.links.about_ducks.title')}
                         </ExternalLink>
 

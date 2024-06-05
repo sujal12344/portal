@@ -1,6 +1,8 @@
 import React, { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { DuckLinks } from '$shared/utils/links';
+
 import { useMantles } from '$/hooks/items';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
@@ -43,7 +45,7 @@ const TabWars: FC = () => {
             <Header className={st.container} titleClassName={st.container} title={t('duckpage.wars_tab.title')}>
                 <ContentBlock>
                     <Title as="p" size="h3" className={st.container}>
-                        {t('duckpage.wars_tab.rules.title')}
+                        {DuckLinks.DuckWarsFullGuide}
                     </Title>
 
                     <BulletList items={RULES} className={st.container} />

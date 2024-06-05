@@ -2,6 +2,8 @@ import { FC } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
+import { GuideLinks } from '$shared/utils/links';
+
 import GuideEnum from '$/pages/GuidePage/config';
 import ExternalLink from '$/components/common/ExternalLink';
 import Button from '$/components/common/Button';
@@ -42,7 +44,7 @@ const CollectiveFarmsItem: FC<Props> = ({ activeId, onClick }) => {
             </Button>
 
             <div className={st.links}>
-                <ExternalLink href={t('guide_page.accordion.collective_farms.links.invest.link')}>
+                <ExternalLink href={GuideLinks.HowToInvest_6}>
                     <Trans i18nKey="guide_page.accordion.collective_farms.links.invest.title" />
                 </ExternalLink>
             </div>
