@@ -30,6 +30,10 @@
     flex: 1;
     min-width: 0;
     padding-right: 30px;
+
+    @media (max-width: 450px) {
+        max-width: 240px;
+    }
 }
 
 .btnAdditionalInfo {
