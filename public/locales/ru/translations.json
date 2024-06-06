@@ -25,9 +25,11 @@
         "keeper_not_installed": "не установлено",
         "keeper_link": "Используйте Waves Keeper",
         "when_register": "Создавая учетную запись в Waves Ducks Game, вы автоматически создаете учетную запись в Waves.Exchange. НИКОГДА не заходите на подозрительные веб-сайты. Вы можете получить доступ к функциям игры Waves Ducks только через веб-сайты Waves.Exchange и wavesducks.com.",
+        "when_register_title": "Создавая учетную запись в Waves Ducks Game",
         "description": "Чтобы увидеть ваших уток, вылупить новых или скрестить уже имеющиеся, войдите используя ваш <br/> Waves аккаунт. Выберите удобный способ авторизации:",
         "wx_seed_description": "",
-        "keeper_description": ""
+        "keeper_description": "",
+        "more_options": "больше вариантов"
     },
     "balance": {
         "buttons": {

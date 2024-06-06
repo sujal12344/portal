@@ -8,10 +8,7 @@
     display: flex;
     justify-content: flex-start;
     align-items: center;
-
-    @media (max-height: 700px) {
-        display: none;
-    }
+    min-width: 30%;
 
     &__img,
     &__text {

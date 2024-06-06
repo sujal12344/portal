@@ -27,7 +27,8 @@
         "when_register": "当你在Waves Duck上注册账户时，Waves.Exchange账户也会同步创建。",
         "description": "连接你的<br/> Waves钱包，以查看你现有的鸭子，或孵化、哺育新鸭子。\n选择你认为方便的方式：",
         "wx_seed_description": "你在Waves Exchange的种子钱包账户",
-        "keeper_description": "在你的浏览器上添加"
+        "keeper_description": "在你的浏览器上添加",
+        "more_options": "更多的选择"
     },
     "user_page": {
         "APY": "APY",

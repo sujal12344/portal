@@ -38,9 +38,11 @@
         "MM_link": "Use Metamask",
         "mobile_keeper_link": "Use Waves Keeper Mobile",
         "when_register": "Al crear una cuenta en Waves Ducks Game, automáticamente crea una cuenta en Waves.Exchange. NUNCA inicie sesión en ningún sitio web sospechoso.  Puedes acceder a las funciones del juego Waves Ducks solo a través de los sitios web Waves.Exchange y Wavesducks.com.",
+        "when_register_title": "Al crear una cuenta en Waves Ducks Game...",
         "description": "",
         "wx_seed_description": "",
-        "keeper_description": ""
+        "keeper_description": "",
+        "more_options": "Mas opciones"
     },
     "tasks": {
         "title": "Tasks",

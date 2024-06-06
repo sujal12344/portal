@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import { Card, CardBody, Row } from 'reactstrap';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
-import { Trans, withTranslation } from 'react-i18next';
+import { withTranslation } from 'react-i18next';
 import { Redirect } from 'react-router-dom';
 import { isMobile } from 'react-device-detect';
 
@@ -10,8 +10,8 @@ import * as actions from '$/store/actions/actions';
 import ContentWrapper from '$/components/layout/ContentWrapper';
 import { getReferrerAddressAndStore } from '$/browser/localStorage';
 
-import TextBox from './components/TextBox/TextBox';
 import './LoginPage.scss';
+import LinkSection from './components/LinkSection/LinkSection';
 
 interface Props {
     actions;
@@ -63,6 +63,7 @@ class LoginPage extends Component<Props, State> {
                     signerIframe = iframes.item(k);
                 }
             }
+
             intervalPointer = setInterval(() => {
                 if (
                     (!signerIframe || (signerIframe && signerIframe.style && signerIframe.style.display === 'none')) &&
@@ -134,7 +135,6 @@ class LoginPage extends Component<Props, State> {
         const returnUrl = qs.get('returnUrl');
         const wavesKeeper = window.WavesKeeper;
         const mobileKeeper = isMobile;
-
         return (
             <ContentWrapper
                 style={{
@@ -166,51 +166,16 @@ class LoginPage extends Component<Props, State> {
                         <div className="col col-xl-2" />
                         <Card className="card-default col-12 col-xl-auto login-card">
                             <CardBody>
-                                {this.props.match.path !== '/login' && (
-                                    <a
-                                        href="/login"
-                                        className="login-page__authorization_method login-page__authorization_method_first_line"
-                                    >
-                                        <Trans i18nKey="login.wx_email_name" />
-                                    </a>
-                                )}
-                                {this.props.match.path === '/login' && (
-                                    <a
-                                        href={`/login/seed${returnUrl ? `?returnUrl=${returnUrl}` : ''}`}
-                                        // onClick={(e) => this.startWXWebLogin(e)}
-                                        onClick={this.doLogin}
-                                        className="login-page__authorization_method login-page__authorization_method_first_line"
-                                    >
-                                        <Trans i18nKey="login.wx_seed_name" />
-                                    </a>
-                                )}
-
-                                {wavesKeeper && (
-                                    <a
-                                        href="#"
-                                        className="login-page__authorization_method"
-                                        onClick={this.startKeeperLogin}
-                                    >
-                                        {wavesKeeper ? (
-                                            <Trans i18nKey="login.keeper_link" />
-                                        ) : (
-                                            <Trans i18nKey="login.keeper_not_installed" />
-                                        )}
-                                    </a>
-                                )}
-                                <a href="#" className="login-page__authorization_method" onClick={this.startMMLogin}>
-                                    <Trans i18nKey="login.MM_link" />
-                                </a>
-                                {mobileKeeper && (
-                                    <a
-                                        href="#"
-                                        className="login-page__authorization_method"
-                                        onClick={this.startMobileKeeperLogin}
-                                    >
-                                        <Trans i18nKey="login.mobile_keeper_link" />
-                                    </a>
-                                )}
-                                <TextBox img="/img/svgIcons/waves.svg" text="login.when_register" />
+                                <LinkSection
+                                    path={this.props.match.path}
+                                    returnUrl={returnUrl}
+                                    mobileKeeper={mobileKeeper}
+                                    wavesKeeper={wavesKeeper}
+                                    doLogin={this.doLogin}
+                                    startKeeperLogin={this.startKeeperLogin}
+                                    startMMLogin={this.startMMLogin}
+                                    startMobileKeeperLogin={this.startMobileKeeperLogin}
+                                />
                             </CardBody>
                         </Card>
                         <div className="col col-xl-2" />

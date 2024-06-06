@@ -27,9 +27,11 @@
         "keeper_link": "웨이브 키퍼 사용",
         "MM_link": "Use Metamask",
         "when_register": "Waves Ducks 게임에서 계정을 만들면 Waves.Exchange에서 자동으로 계정이 생성됩니다. 의심스러운 웹사이트에는 절대 로그인하지 마세요. Waves.Exchange 및 wavesducks.com 웹사이트를 통해서만 Waves Ducks 게임 기능에 액세스할 수 있습니다.",
+        "when_register_title": "Waves Ducks 게임에서 계정을 만들면 Waves",
         "description": "",
         "wx_seed_description": "",
-        "keeper_description": ""
+        "keeper_description": "",
+        "more_options": "더 많은 옵션"
     },
     "balance": {
         "buttons": {

@@ -1,0 +1,29 @@
+@import 'src/styles/colors';
+
+.text-box {
+    border: 1px solid $color-grey-dark;
+    border-radius: 5px;
+    padding: 10px 20px;
+    text-align: left;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    @media (max-height: 700px) {
+        display: none;
+    }
+
+    &__img,
+    &__text {
+        display: inline-block;
+    }
+
+    &__img {
+        margin-right: 20px;
+        height: 28px;
+    }
+
+    &__text {
+        color: $color-grey;
+    }
+}

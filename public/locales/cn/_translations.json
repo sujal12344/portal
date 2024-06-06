@@ -15,7 +15,9 @@
         "keeper_description": "在你的浏览器上添加",
         "keeper_link": "Use Waves Keeper",
         "MM_link": "Use Metamask",
-        "when_register": "When you register on Waves Ducks you create the same account for Waves.Exchange"
+        "when_register": "When you register on Waves Ducks you create the same account for Waves.Exchange",
+        "when_register_title": "When you register on Waves Ducks",
+        "more_options": "更多的选择"
     },
     "portfolio": {
         "error_during_hatch": "孵化过程出现错误：",

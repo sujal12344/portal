@@ -1,0 +1,55 @@
+@import 'src/styles/colors';
+
+.expand-button {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+}
+
+.links-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #272c38eb;
+    border: 1px solid $color-grey-dark;
+    border-radius: 5px;
+}
+
+.option-icons-exp {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    margin-right: 20%;
+    margin-top: 5px;
+    @media screen and (max-width: 750px) {
+        margin-right: 15%;
+    }
+}
+
+#metamask-a {
+    position: relative;
+    bottom: 3px;
+}
+
+#black-keeper-img {
+    display: flex;
+    width: 40px;
+}
+
+#mobile-keeper {
+    display: none;
+
+    @media screen and (max-width: 750px) {
+        display: block;
+    }
+}
+
+#keeper_link {
+    margin-top: 10px;
+}
+
+#mobile-keeper-img {
+    width: 45px;
+}
