@@ -46,7 +46,7 @@ const getSettingsItems = (data: IGetSettingsItems): TGetSettingsItems[] => {
         {
             i18nKey: 'settings.other',
             component: (
-                <Button external size="small" href="https://waves.exchange/" className={st.btn}>
+                <Button external size="small" href="https://wx.network/" className={st.btn}>
                     <Trans i18nKey="settings.btn" />
                 </Button>
             ),
