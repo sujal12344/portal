@@ -36,7 +36,12 @@ const NoDucks = (): JSX.Element => {
                 icon={marketplaceIcon}
             />
             <WelcomeLink color="yellow" href={ROUTES.HATCH_DUCK} title="breeding.empty.hatch" icon={eggsIcon} />
-            <WelcomeLink color="pink" href={ROUTES.BREEDING_CALCULATOR} title="breeding.empty.hatch" icon={eggsIcon} />
+            <WelcomeLink
+                color="pink"
+                href={ROUTES.BREEDING_CALCULATOR}
+                title="breeding.empty.calculator"
+                icon={eggsIcon}
+            />
         </WelcomeContent>
     );
 };

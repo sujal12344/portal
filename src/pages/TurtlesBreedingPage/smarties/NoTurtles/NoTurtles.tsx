@@ -41,6 +41,12 @@ const NoTurtles = (): JSX.Element => {
                 title="turtles_breeding.empty.hatch"
                 icon={eggsIcon}
             />
+            <WelcomeLink
+                color="pink"
+                href={ROUTES.BREEDING_CALCULATOR}
+                title="breeding.empty.calculator"
+                icon={eggsIcon}
+            />
         </WelcomeContent>
     );
 };

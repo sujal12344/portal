@@ -579,7 +579,8 @@
             "hatch": "Incubar un duck",
             "raise": "Criar un duckling",
             "metaverse": "Explore el Metaverso",
-            "guide": "Cómo criar"
+            "guide": "Cómo criar",
+            "calculator": "Calculadora de cria"
         }
     },
     "breeding_calculator": {

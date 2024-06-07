@@ -604,7 +604,8 @@
             "hatch": "Hatch a duck",
             "raise": "Raise a duckling",
             "metaverse": "Explore the Metaverse",
-            "guide": "How to Breed"
+            "guide": "How to Breed",
+            "calculator": "Breeding calculator"
         }
     },
     "breeding_calculator": {
