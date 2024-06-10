@@ -16,6 +16,7 @@ interface Props {
     disableForm: boolean;
     onSelect: (dupliArtefact: IArtefact, artefact: IArtefact) => Promise<void>;
     onClose: () => void;
+    isPageWithNoParams?: boolean;
 }
 
 const SelectArtefactForArtefactModal = ({
@@ -25,6 +26,7 @@ const SelectArtefactForArtefactModal = ({
     disableForm,
     onSelect,
     onClose,
+    isPageWithNoParams,
 }: Props): JSX.Element => {
     const { type } = artefact;
     const select = useCallback(
@@ -60,6 +62,7 @@ const SelectArtefactForArtefactModal = ({
                             key={artefact.assetId}
                             disableForm={disableForm}
                             onSelect={select}
+                            isPageWithNoParams={isPageWithNoParams}
                         />
                     ))}
                 </CardsContainer>

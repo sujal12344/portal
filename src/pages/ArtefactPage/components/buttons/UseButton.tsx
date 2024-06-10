@@ -1,4 +1,3 @@
-import React from 'react';
 import { Trans } from 'react-i18next';
 import { generatePath, Link } from 'react-router-dom';
 
@@ -17,44 +16,43 @@ const UseButton = (): JSX.Element | null => {
     const { userAddress } = useAuth();
     const { artefact: item } = usePageData();
 
-    if (!item || item.owner !== userAddress) {
-        return null;
+    if (!item) return null;
+
+    switch (true) {
+        case item.owner !== userAddress:
+            return null;
+
+        case artefactService.isInCooldown(item):
+            return <CooldownButton artefact={item} />;
+
+        case artefactService.isStakeable(item.type):
+            return <StakeButton artefact={item} />;
+
+        case artefactService.isBreeding(item.type):
+            return (
+                <Link
+                    to={generatePath(ROUTES.DUCKLINGS, {
+                        address: userAddress,
+                    })}
+                >
+                    <ActionButton color="secondary">
+                        <Trans i18nKey="artefact.go_to_breeding" />
+                    </ActionButton>
+                </Link>
+            );
+
+        case artefactService.isUsableOnAccount(item.type):
+            return <UseItemOnAccountButton artefact={item} />;
+
+        case item.type === 'ART-SNW_GLBES':
+            return <UseShakeItButton />;
     }
 
-    if (artefactService.isInCooldown(item)) {
-        return <CooldownButton artefact={item} />;
-    }
-
-    if (artefactService.isStakeable(item.type)) {
-        return <StakeButton artefact={item} />;
-    }
-
-    if (artefactService.isBreeding(item.type)) {
-        return (
-            <Link
-                to={generatePath(ROUTES.DUCKLINGS, {
-                    address: userAddress,
-                })}
-            >
-                <ActionButton color="secondary">
-                    <Trans i18nKey="artefact.go_to_breeding" />
-                </ActionButton>
-            </Link>
-        );
-    }
-
-    if (artefactService.isUsableOnAccount(item.type)) {
-        return <UseItemOnAccountButton artefact={item} />;
-    }
-
-    if (item.type === 'ART-SNW_GLBES') {
-        return <UseShakeItButton />;
-    }
-    return (
+    return null; /* (
         <ActionButton color="secondary" disabled>
             <Trans i18nKey="artefact.use" />
         </ActionButton>
-    );
+    ); */
 };
 
 export default UseButton;

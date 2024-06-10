@@ -1,4 +1,3 @@
-import React from 'react';
 import { useRecoilValue } from 'recoil';
 
 import artefactService from '$/services/api/artefact';
@@ -14,11 +13,14 @@ import StartAuctionButton from './components/buttons/StartAuctionButton';
 import HighestBid from './components/HighestBid';
 import AcceptHighestBidButton from './components/buttons/AcceptHighestBidButton';
 import OpenBidPanelButton from './components/buttons/OpenBidPanelButton';
-import UseButton from './components/buttons/UseButton';
 import OpenAuctionPanelButton from './components/buttons/OpenAuctionPanelButton';
 import StakeDuckHouseButton from './components/buttons/StakeDuckHouseButton';
 import AddDuckToHouseButton from './components/buttons/AddDuckToHouseButton';
+import SelectDuckButton from './components/buttons/SelectDuckButton';
+import SelectArtefactToUseButton from './components/buttons/SelectArtefactToUseButton';
+import { DUCK_LIST_MODAL_TYPE } from './constants';
 import BuyPerchButton from './components/buttons/BuyPerchButton';
+import UseButton from './components/buttons/UseButton';
 
 const Footer = (): JSX.Element | null => {
     const { artefact: item } = usePageData();
@@ -29,6 +31,11 @@ const Footer = (): JSX.Element | null => {
     if (!item) {
         return null;
     }
+
+    const isWearable = artefactService.isWearable(item.name);
+    const isUsableOnArtefact = artefactService.isUsableOnArtefact(item.name);
+    const isMirror = artefactService.isSplitMirror(item.name);
+    const isScarf = artefactService.isXmasScarf(item.name);
 
     const { onSale } = item;
 
@@ -81,6 +88,51 @@ const Footer = (): JSX.Element | null => {
             ) : (
                 <div className="price-card">
                     <StakeDuckHouseButton artefact={item} />
+                    <OpenAuctionPanelButton />
+                </div>
+            );
+        }
+
+        if (isWearable) {
+            return (
+                <div className="price-card">
+                    <SelectDuckButton
+                        transKey="artefact.modal.select_duck_to_dress.title"
+                        modelType={DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_DRESS}
+                    />
+                    <OpenAuctionPanelButton />
+                </div>
+            );
+        }
+
+        if (isMirror) {
+            return (
+                <div className="price-card">
+                    <SelectDuckButton
+                        transKey="artefact.modal.select_duck_to_copy.title"
+                        modelType={DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY}
+                    />
+                    <OpenAuctionPanelButton />
+                </div>
+            );
+        }
+
+        if (isScarf) {
+            return (
+                <div className="price-card">
+                    <SelectDuckButton
+                        transKey="artefact.modal.add_69_farming_power_to_a_duck.title"
+                        modelType={DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY}
+                    />
+                    <OpenAuctionPanelButton />
+                </div>
+            );
+        }
+
+        if (isUsableOnArtefact) {
+            return (
+                <div className="price-card">
+                    <SelectArtefactToUseButton />
                     <OpenAuctionPanelButton />
                 </div>
             );

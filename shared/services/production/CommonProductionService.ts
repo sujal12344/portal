@@ -216,7 +216,7 @@ abstract class CommonProductionService {
         nfts: T[],
         { newDucks }: { newDucks: boolean } = { newDucks: false },
     ): Promise<Array<T & WithRarityParams>> => {
-        console.log('ADD RARITY', nfts);
+        // console.log('ADD RARITY', nfts);
         const [{ byGenotypeAndGeneration }, { globalStaked }] = await Promise.all([
             this.getGenotypeAmounts(),
             this.farmingService.fetchFarmingGlobals(),

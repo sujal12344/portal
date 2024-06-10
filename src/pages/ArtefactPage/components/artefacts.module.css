@@ -11,3 +11,22 @@
 .cardsContainer {
     justify-content: space-evenly;
 }
+
+.selectDuckModal-textContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.selectDuckModal-textContainer > span {
+    text-align: center;
+}
+
+.chooseDuckText {
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5;
+}

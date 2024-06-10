@@ -9,10 +9,11 @@ import { Redirect, useParams } from 'react-router-dom';
 import { Trans, withTranslation } from 'react-i18next';
 
 import type { IArtefact, IDuckDetails, Duckling, ITurtlesDetails } from '$shared/types';
-import { WEARABLE_ITEMS } from '$shared/services/artefact';
+import { WEARABLE_ITEM_GROUP } from '$shared/constants';
 import { isAddress } from '$shared/domain/guards';
 import { isBredDuckling } from '$shared/domain/ducklings';
 import { getAddress } from '$shared/domain/constants';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
 
 import peteService from '$/services/api/pete';
 import useAuth from '$/hooks/useAuth';
@@ -148,7 +149,19 @@ interface IState extends ICommonPageState {
     orderByAsc: boolean;
 
     redirectToSwap?: boolean;
+
+    availableDucks: IDuckDetailsV2[];
 }
+
+type ItemWarArray = {
+    artefactId: string;
+    invested: number;
+    level: string;
+    type: string;
+    count: number;
+    status: string;
+    artefact: { id: string; level: number };
+};
 
 class Portfolio extends React.Component<IProps, IState> {
     state: IState = {
@@ -271,6 +284,8 @@ class Portfolio extends React.Component<IProps, IState> {
         orderBy: getOrderByTypes(this.props.t).hatchDate,
         orderByAsc: true,
         redirectToSwap: false,
+
+        availableDucks: [],
     };
 
     async componentDidMount() {
@@ -305,6 +320,8 @@ class Portfolio extends React.Component<IProps, IState> {
                 this.updateRebirthsTurtles(address);
                 this.updateBabyDucks(address);
                 this.updateShakeIt(address);
+
+                this.setState({ availableDucks: await this.updateAvailableDucks(address) });
 
                 this.setState({
                     address,
@@ -595,6 +612,12 @@ class Portfolio extends React.Component<IProps, IState> {
                 [Tabs.BredDucklings]: Math.ceil(bredDucklings.length / 12),
             },
         }));
+    }
+
+    async updateAvailableDucks(address: addressId) {
+        const availableDucks = await ducksService.fetchFreeDucks(address);
+
+        return availableDucks;
     }
 
     injectHuntParams = async () => {
@@ -984,11 +1007,11 @@ class Portfolio extends React.Component<IProps, IState> {
     }
 
     checkIfDuckIsOnHouseAndReturnDapp = (duck) => {
-        const mega_house = getAddress('MEGA_DUCK_HOUSE_DAPP');
-        const duck_house = getAddress('DUCK_HOUSE_DAPP');
-        const xmas_stable = getAddress('XMAS_STBLE_DAPP');
+        const MEGA_HOUSE = getAddress('MEGA_DUCK_HOUSE_DAPP');
+        const DUCK_HOUSE = getAddress('DUCK_HOUSE_DAPP');
+        const XMAS_STABLE = getAddress('XMAS_STBLE_DAPP');
         for (const lock of duck.locks) {
-            if (lock.dApp === mega_house || lock.dApp === duck_house || lock.dApp === xmas_stable) {
+            if (lock.dApp === MEGA_HOUSE || lock.dApp === DUCK_HOUSE || lock.dApp === XMAS_STABLE) {
                 return lock.dApp;
             }
         }
@@ -997,7 +1020,7 @@ class Portfolio extends React.Component<IProps, IState> {
 
     claimRewardFunction = async (duck: any, isVeggFarming: boolean, isFarming: boolean) => {
         const isOnHouse = this.checkIfDuckIsOnHouseAndReturnDapp(duck);
-        console.log('claimRewardFunction', duck, isVeggFarming, isFarming, isOnHouse);
+        // console.log('claimRewardFunction', duck, isVeggFarming, isFarming, isOnHouse);
         try {
             const typeClaim = async (assetId, isVeggFarming: boolean, isFarming: boolean) => {
                 if (isOnHouse) {
@@ -1269,7 +1292,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 await this.selectDuckForMirrorArtefact(artefact, duck);
             } else if (artefact.type === 'ART-XHAT' || artefact.type === 'ART-POMP') {
                 await this.selectDuckForMutationArtefact(artefact, duck);
-            } else if (WEARABLE_ITEMS.includes(artefact.type)) {
+            } else if (Object.keys(WEARABLE_ITEM_GROUP).includes(artefact.type)) {
                 await this.selectDuckForWearableArtefact(artefact, duck);
             }
         } catch (e) {
@@ -1356,25 +1379,7 @@ class Portfolio extends React.Component<IProps, IState> {
         return reducedItemsArray;
     };
 
-    reduceListItemsWar = (
-        arrayItems: Array<{
-            artefactId: string;
-            invested: number;
-            level: string;
-            type: string;
-            count: number;
-            status: string;
-            artefact: { id: string; level: number };
-        }>,
-    ): Array<{
-        artefactId: string;
-        invested: number;
-        level: string;
-        type: string;
-        count: number;
-        status: string;
-        artefact: { id: string; level: number };
-    }> => {
+    reduceListItemsWar = (arrayItems: ItemWarArray[]): ItemWarArray[] => {
         const reducedItemsArray = Object.values(
             arrayItems.reduce((obj, item) => {
                 const level = item.level;
@@ -1389,15 +1394,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 obj[level].count++;
                 return obj;
             }, {}),
-        ) as Array<{
-            artefactId: string;
-            invested: number;
-            level: string;
-            type: string;
-            count: number;
-            status: string;
-            artefact: { id: string; level: number };
-        }>;
+        ) as ItemWarArray[];
 
         return reducedItemsArray;
     };
@@ -1572,13 +1569,11 @@ class Portfolio extends React.Component<IProps, IState> {
             orderByAsc,
             t,
         });
+
         const { selectDuckForPerchColor, selectTurtleForBeachColor, selectArtefactForItems } = this.state;
         const ducksForSelectedPerch = getDucksForSelectedPerch({ items, selectDuckForPerchColor });
         const turtlesForSelectedBeach = getTurtlesForSelectedBeach({ items, selectTurtleForBeachColor });
         const artefactsForSelectedItem = getArtefactsForSelectedItem({ Artefacts, selectArtefactForItems });
-        const availableDucks = items[Tabs.AllDucks].filter(
-            (duck: IDuckDetails) => !duck.onSale && !duck.onLegacyFarming && !duck.inWars && !duck.lockedInGame,
-        );
         const ducksForSelectedVPerch = ducksForSelectedPerch.filter((duck) => duck?.rarity > 60);
         const validateDuckList = () => (this.state.isVPerch ? ducksForSelectedVPerch : ducksForSelectedPerch);
         return (
@@ -1764,8 +1759,14 @@ class Portfolio extends React.Component<IProps, IState> {
                                             <AbstractArtefact
                                                 artefact={artefact.item}
                                                 key={artefact.item.assetId}
-                                                onClick={() => this.selectArtefactForItemsClick(artefact.item)}
-                                                footerButtonText={t('artefact.more')}
+                                                onClick={() =>
+                                                    artefact.count === 1
+                                                        ? this.useArtefact(artefact.item)
+                                                        : this.selectArtefactForItemsClick(artefact.item)
+                                                }
+                                                footerButtonText={
+                                                    artefact.count === 1 ? t('artefact.use') : t('artefact.more')
+                                                }
                                                 num={artefact.count}
                                             />
                                         ))}
@@ -1886,7 +1887,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                             ) : (
                                                 <SelectDuckForArtefactModal
                                                     artefact={this.state.selectedArtefact}
-                                                    ducks={availableDucks}
+                                                    ducks={this.state.availableDucks as any}
                                                     isOpen={this.state.showSelectDuckForArtifactModal}
                                                     disableForm={this.state.disableSelectDuckForArtefact}
                                                     onSelect={this.selectDuckForArtifact}
@@ -1906,7 +1907,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                                 </Alert>
 
                                                 <CardsContainer>
-                                                    {availableDucks.map((duck: IDuckDetails) => (
+                                                    {this.state.availableDucks.map((duck: any) => (
                                                         <Duck
                                                             withoutLink
                                                             withoutGeneration
@@ -1925,7 +1926,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                                     ))}
                                                 </CardsContainer>
 
-                                                {availableDucks.length === 0 && (
+                                                {this.state.availableDucks.length === 0 && (
                                                     <Alert color="warning text-center">
                                                         <Trans i18nKey="portfolio.no_duck_with_same_color" />
                                                     </Alert>
@@ -1949,7 +1950,7 @@ class Portfolio extends React.Component<IProps, IState> {
 
                                         <ModalBody>
                                             <CardsContainer>
-                                                {availableDucks.map((duck: IDuckDetails) => (
+                                                {this.state.availableDucks.map((duck: any) => (
                                                     <Duck
                                                         withoutGeneration
                                                         withoutLink
@@ -1964,7 +1965,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                                 ))}
                                             </CardsContainer>
 
-                                            {availableDucks.length === 0 && (
+                                            {this.state.availableDucks.length === 0 && (
                                                 <Alert color="warning text-center">
                                                     <Trans i18nKey="portfolio.no_free_ducks" />
                                                 </Alert>

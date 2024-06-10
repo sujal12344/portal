@@ -39,3 +39,8 @@ export const disabledCancelBidAtom = atom({
     key: 'artefact-page.view.disabled-cancel-bid',
     default: false,
 });
+
+export const isDuckToDressModalOpened = atom({
+    key: 'artefact-page.view.is.duck-modal-opened',
+    default: false,
+});

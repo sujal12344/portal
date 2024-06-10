@@ -8,9 +8,10 @@ interface Props {
     artefact: IArtefact;
     disableForm: boolean;
     onSelect: (artefact: IArtefact) => Promise<void>;
+    isPageWithNoParams?: boolean;
 }
 
-const ArtefactCard: VFC<Props> = ({ artefact, disableForm, onSelect }) => {
+const ArtefactCard: VFC<Props> = ({ artefact, disableForm, onSelect, isPageWithNoParams }) => {
     const selectArtefact = useMemo(() => {
         if (disableForm) {
             return;
@@ -27,6 +28,7 @@ const ArtefactCard: VFC<Props> = ({ artefact, disableForm, onSelect }) => {
             footerButtonText="Select"
             artefact={artefact}
             onClick={selectArtefact}
+            isPageWithNoParams={isPageWithNoParams}
         />
     );
 };

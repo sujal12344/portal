@@ -2561,7 +2561,25 @@
             "select_duck_for_duckhouse": {
                 "title": "Selecciona duck para ponerlo en la casa de ducks.",
                 "empty": "No puedes poner ningun duck en la casa"
+            },
+            "select_duck_to_dress":{
+                "title": "Selecciona un pato",
+                "empty": "No hay pato que puedas vestir"
+            },
+            "select_artefact_to_use":{
+                "title": "Selecciona un artefacto",
+                "empty": "No hay artefacto para usar"
+            },
+            "select_duck_to_copy": {
+                "title": "Selecciona un pato para copiar",
+                "empty": "No hay pato que copiar"
+            },
+            "add_69_farming_power_to_a_duck": {
+                "title": "Agrega un 69% de poder de cultivo a un pato",
+                "empty": "No hay pato disponible"
             }
+            
+                     
         }
     },
     "landing_main": {

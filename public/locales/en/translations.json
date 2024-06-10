@@ -2797,6 +2797,22 @@
             "select_duck_for_duckhouse": {
                 "title": "Select duck to put it into duck house",
                 "empty": "No duck you can put into house"
+            },
+            "select_duck_to_dress": {
+                "title": "Select a duck",
+                "empty": "No duck you can dress"
+            },
+            "select_artefact_to_use": {
+                "title": "Select an artefact to copy",
+                "empty": "No artefact to use"
+            },
+            "select_duck_to_copy": {
+                "title": "Select a duck to copy",
+                "empty": "No duck to be copied"
+            },
+            "add_69_farming_power_to_a_duck": {
+                "title": "Adds 69% farming power to a duck",
+                "empty": "No duck available"
             }
         }
     },

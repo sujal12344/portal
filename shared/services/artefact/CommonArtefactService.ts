@@ -1,5 +1,5 @@
 import type { ArtefactDetails, ArtefactType, AssetDetails, AuctionDetails, IArtefact, ILootBox } from '../../types';
-import { BOXES_COUNT } from '../../constants';
+import { BOXES_COUNT, WEARABLE_ITEM_GROUP } from '../../constants';
 import { getAddress } from '../../domain/constants';
 import { isAddress } from '../../domain/guards';
 import { getDataKeyPart, getKeyPart } from '../../domain/contract-data';
@@ -60,7 +60,7 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
     };
 
     isWearable = (type: ArtefactType) => {
-        return WEARABLE_ITEMS.includes(type);
+        return Object.keys(WEARABLE_ITEM_GROUP).includes(type);
     };
 
     isUsableOnDuck = (type: ArtefactType) => {
@@ -95,6 +95,14 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
 
     isXmasStble = (type: ArtefactType) => {
         return type === 'ART-XMAS_STBLE';
+    };
+
+    isSplitMirror = (type: ArtefactType) => {
+        return type === 'ART-MIRROR';
+    };
+
+    isXmasScarf = (type: ArtefactType) => {
+        return type === 'ART-XSCARF';
     };
 
     isInCooldown = ({ cooldown = 0 }: { cooldown?: minute }) => {
@@ -246,16 +254,14 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
         ];
     };
 
-    fetchAllArtefactsForUser = async (address: addressId): Promise<Array<ILootBox | IArtefact>> => {
-        const [lootBoxes, artefacts, lockedArtefacts] = await Promise.all([
-            this.getClosedLootBoxes(address),
+    fetchAllArtefactsForUser = async (address: addressId): Promise<IArtefact[]> => {
+        const [artefacts, lockedArtefacts] = await Promise.all([
             this.fetchArtefactDetailsForAddress(address),
             this.fetchLockedArtefactsForUsers(address),
         ]);
         const cooldowns = await this.accountBoosterService.getCooldowns(artefacts.filter(this.isStakeable));
 
         return [
-            ...lootBoxes,
             ...artefacts.map((item) =>
                 this.formatArtefactData({
                     assetDetails: item,

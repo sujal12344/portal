@@ -24,6 +24,7 @@ interface IProps {
     onClick?: () => void;
     disabled?: boolean;
     num?: number;
+    isPageWithNoParams?: boolean;
 }
 
 const AbstractArtefact: FC<IProps> = ({
@@ -36,6 +37,7 @@ const AbstractArtefact: FC<IProps> = ({
     disabled,
     onClick,
     num,
+    isPageWithNoParams,
 }) => {
     const { assetId, description, onSale, title, type } = artefact ?? {};
     const { t } = useTranslation();
@@ -77,6 +79,7 @@ const AbstractArtefact: FC<IProps> = ({
             footer={footer || defaultFooter}
             footerEl={footerEl}
             onClick={onClick}
+            isPageWithNoParams={isPageWithNoParams}
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
                 <span className={st.title}>{t(title)}</span>
