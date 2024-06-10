@@ -16,7 +16,7 @@ import { render } from '../utils';
 import { MUTANT_COLORS } from '$shared/constants/mutants';
 
 const WORLD = {
-    [getAddress('NEW_HUNT_DAPP')]: Worlds.Hunt,
+    [getAddress('HUNT_DAPP')]: Worlds.Hunt,
     [getAddress('GAME_DAPP')]: Worlds.Wars,
 };
 

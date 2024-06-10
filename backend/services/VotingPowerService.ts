@@ -14,7 +14,7 @@ import helperService from './HelperService';
 
 const FARMING_DAPP_ADDRESS = getAddress('FARMING_DAPP');
 const GAME_DAPP_ADDRESS = getAddress('GAME_DAPP');
-const HUNT_DAPP_ADDRESS = getAddress('NEW_HUNT_DAPP');
+const HUNT_DAPP_ADDRESS = getAddress('HUNT_DAPP');
 
 class VotingPowerService {
     async updateVotingPower(seed: string, data: DataTransactionEntry[]): Promise<string> {

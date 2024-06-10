@@ -10,7 +10,7 @@ import axios from 'axios';
 import { TRewardPreview } from '$shared/types/hunt';
 import { AuthSignature } from '$shared/types';
 
-const HUNT_DAPP = getAddress('NEW_HUNT_DAPP');
+const HUNT_DAPP = getAddress('HUNT_DAPP');
 
 class BackendDuckHuntService extends CommonThirdPartyService {
     protected MAIN_HUNT_URL = HUNT_SERVICE_URL;

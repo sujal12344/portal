@@ -19,7 +19,6 @@ export type Addresses = {
     BREEDING_BABY_DUCKS_DAPP: string;
     GAME_DAPP: string;
     HUNT_DAPP: string;
-    NEW_HUNT_DAPP: string;
     LOOT_BOXES_DAPP: string;
     ACCOUNT_BOOSTER_DAPP: string;
     MEGA_DUCK_HOUSE_DAPP: string;
@@ -75,7 +74,6 @@ const ADDRESS: RecordByEnv<Addresses> = {
         BREEDING_BABY_DUCKS_DAPP: '3P36HH7i6BBuuNp7FHQd6WX8gzfogi778i6',
         GAME_DAPP: '3PCoF5ZnsQJKAJJCoSqUcVVqJ2Dm4fvn9ar',
         HUNT_DAPP: '3P96rN9M2g7E8WtgLC6XQgoJ2rz341tpkbG',
-        NEW_HUNT_DAPP: '3P96rN9M2g7E8WtgLC6XQgoJ2rz341tpkbG',
         LOOT_BOXES_DAPP: '3PAi1ePLQrYrY3jj9omBtT6isMkZsapbmks',
         WEARABLES_DAPP: '3PHUMZkr66B38WxHV1boULaEjjF7giGgVy7',
         ACCOUNT_BOOSTER_DAPP: '3PG7U7XXBt4yLq3toAtcxmXjYZNergS29uQ',
@@ -128,8 +126,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         BABY_DUCKS_DAPP: '3PKmLiGEfqLWMC1H9xhzqvAZKUXfFm8uoeg',
         BREEDING_BABY_DUCKS_DAPP: '3PKdgEHMR7HzTQdXkHqTPRUWtBXhYF1NihS',
         GAME_DAPP: '3PR87TwfWio6HVUScSaHGMnFYkGyaVdFeqT',
-        HUNT_DAPP: '3PAHWHrKToiirbcQpggaf7xX582wEJHH1s4',
-        NEW_HUNT_DAPP: '3P3Gtbq2raMqBkks8tr6sTZH9uHCoVTBfQ8',
+        HUNT_DAPP: '3P3Gtbq2raMqBkks8tr6sTZH9uHCoVTBfQ8',
         LOOT_BOXES_DAPP: '3P5E9xamcWoymiqLx8ZdmR7o4fJSRMGp1WR',
         WEARABLES_DAPP: '3PCxXZk5r9nL8ppcqRjDAqeYWzRQSDapxWw',
         ACCOUNT_BOOSTER_DAPP: '3PNbBGH1omxP5yMewxvDcuLrb4RAKgKt1uD',
@@ -183,7 +180,6 @@ const ADDRESS: RecordByEnv<Addresses> = {
         BREEDING_BABY_DUCKS_DAPP: '3P36HH7i6BBuuNp7FHQd6WX8gzfogi778i6',
         GAME_DAPP: '3PCoF5ZnsQJKAJJCoSqUcVVqJ2Dm4fvn9ar',
         HUNT_DAPP: '3P96rN9M2g7E8WtgLC6XQgoJ2rz341tpkbG',
-        NEW_HUNT_DAPP: '3P96rN9M2g7E8WtgLC6XQgoJ2rz341tpkbG',
         LOOT_BOXES_DAPP: '3PAi1ePLQrYrY3jj9omBtT6isMkZsapbmks',
         WEARABLES_DAPP: '3PHUMZkr66B38WxHV1boULaEjjF7giGgVy7',
         MUTANT_STAKING_DAPP_ADDRESS: '3PH1jsDiwuCB18go9PN6hpgiLRGQCf1A22h',

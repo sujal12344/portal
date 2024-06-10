@@ -9,7 +9,7 @@ import cacheService from '../../../services/CacheService';
 import duckHuntService from '../../../services/DuckHuntService';
 import { parseStringArray } from '../../../utils';
 
-const HUNT_DAPP_ADDRESS = getAddress('NEW_HUNT_DAPP');
+const HUNT_DAPP_ADDRESS = getAddress('HUNT_DAPP');
 
 const ducksOnAddressRoutes = express.Router();
 

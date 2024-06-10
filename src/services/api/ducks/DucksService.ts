@@ -84,7 +84,7 @@ class FrontendDucksService extends CommonDucksService {
     DAPPS_CONTRACTS = {
         auction: getAddress('AUCTION_DAPP'),
         wars: getAddress('GAME_DAPP'),
-        hunt: getAddress('NEW_HUNT_DAPP'),
+        hunt: getAddress('HUNT_DAPP'),
         legacyFarming: getAddress('LEGACY_FARMING_DAPP'),
         veggFarming: getAddress('VEGG_FARMING_DAPP'),
         farming: getAddress('FARMING_DAPP'),
@@ -170,6 +170,7 @@ class FrontendDucksService extends CommonDucksService {
         const { data: result } = data;
         return result.data;
     };
+
     fetchUserPageDucksV2 = async (address: addressId): Promise<any> => {
         const allDucksFromUser: Array<{ [key: string]: any }> = [];
         if (!isAddress(address)) {

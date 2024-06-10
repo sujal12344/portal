@@ -22,7 +22,7 @@ import {
 } from '$/types/duck';
 import { Config, HuntBooster, LeaderboardRes, LeaderboardRow, LivenessCheck, UserInfo } from '$/types/hunt';
 
-const HUNT_DAPP_ADDRESS = getAddress('NEW_HUNT_DAPP');
+const HUNT_DAPP_ADDRESS = getAddress('HUNT_DAPP');
 const DUCK_CAPACITY_ADDRESS = getAddress('DUCK_CAPACITY_DAPP');
 
 type UserStats = {
