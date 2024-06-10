@@ -69,7 +69,6 @@ abstract class CommonRebirthService extends AbstractDataFetcher {
                     `address_${address}_initTx_${txId}_win`,
                     `address_${address}_initTx_${txId}_win1`,
                 ]);
-
                 const params: RebirthProps = txParams.reduce((result: any, { key, value }) => {
                     result[getKeyPart(key, 4)] = value;
 
@@ -78,7 +77,7 @@ abstract class CommonRebirthService extends AbstractDataFetcher {
 
                 params.initTx = txId;
                 params.assetId = assetId;
-
+                console.log(params);
                 return params;
             })
             .get();

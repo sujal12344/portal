@@ -17,6 +17,25 @@ interface IRebirthPreview {
     giftDouble?: boolean;
 }
 
+const itemNames = {
+    'AR': 'Ar Glasses',
+    'ART-FIRE_ARMOUR': 'Fire Armor Suit',
+    'ART-FEED5': '+5 Feed Limit',
+    'ART-FEED10': '+10 Feed Limit',
+    'ART-FEED15': '+15 Feed Limit',
+    'ART-FEED20': '+20 Feed Limit',
+    'ART-FEED50': '+50 Feed Limit',
+    'ART-FEED100': '+100 Feed Limit',
+    'ART-CROWN': 'Crown',
+    'ART-BUILTBODY': 'Built Body',
+    'ART-SCEPTER': 'Scepter',
+    'ART-SNAKE': 'Snake Pet',
+    'ART-ROBODUCK': 'Roboduck Pet',
+    'ART-KATANA': 'Katana',
+    'ART-MUTARIUM-D': 'Mutarium D',
+    'ART-MUTARIUM-G': 'Mutarium G',
+};
+
 const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, giftDouble }) => {
     const [name, setName] = useState('');
     const [img, setImg] = useState('');
@@ -29,9 +48,14 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, gift
         const prizeRebirth = (prize, imageFunction, char, type) => {
             if (prize) {
                 const itemNameArr = prize.split(char);
-                const itemNamePrize = itemNameArr ? itemNameArr[itemNameArr.length - 1].toUpperCase() : itemNameArr[0];
+
+                let itemNamePrize = itemNameArr ? itemNameArr[itemNameArr.length - 1].toUpperCase() : itemNameArr[0];
                 try {
+                    if (itemNameArr.includes('MUTARIUM-D') || itemNameArr.includes('MUTARIUM-G')) {
+                        itemNamePrize = `ART-${itemNamePrize}`;
+                    }
                     const itemImg = type ? imageFunction(type, itemNamePrize) : imageFunction(itemNamePrize);
+                    console.log('img', itemNamePrize);
                     if (itemImg === '' || itemImg === undefined) {
                         return null;
                     }
@@ -81,7 +105,7 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, gift
         const prizeARRebirth = (prize) => {
             try {
                 if (prize === 'ar') {
-                    itemName = 'AR glasses';
+                    itemName = 'Ar Glasses';
                     itemImg = arGlasses;
                     return { itemName, itemImg };
                 }
@@ -158,6 +182,7 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, gift
             const secundaryResult = giftDouble
                 ? await getPrize(rebirthDetails.win1, rebirthDetails.result1, giftDouble)
                 : null;
+
             if (primaryResult || secundaryResult) {
                 if (primaryResult) {
                     setImg(primaryResult.itemImg);
@@ -178,14 +203,14 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, gift
                 <img className={st.rebirthImage} src={img} alt={`${name}`} />
 
                 <Title size="h2" className={st.title}>
-                    {name}
+                    {itemNames[name] || name}
                 </Title>
             </div>
             {giftDouble && name1 !== '' && (
                 <div className={st.imageContainer}>
                     <img className={st.rebirthImage} src={img1} alt={name1} />
                     <Title size="h2" className={st.title}>
-                        {name1}
+                        {itemNames[name1] || name1}
                     </Title>
                 </div>
             )}

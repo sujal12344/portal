@@ -50,6 +50,8 @@ const imgGenesis = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS');
 const imgGeneArtefact = staticsService.get('REBIRTH_OUTCOMES', 'GENE_ARTEFACT');
 const imgGlasses = staticsService.get('REBIRTH_OUTCOMES', 'GLASSES');
 const fireArmour = staticsService.get('REBIRTH_OUTCOMES', 'ART_FIRE_ARMOUR');
+const imgMutariumD = artefactService.getItemImage('ART-MUTARIUM-D');
+const imgMutariumG = artefactService.getItemImage('ART-MUTARIUM-G');
 
 const builtbodyArtefactImg = staticsService.get('REBIRTH_OUTCOMES', 'BUILT_BODY');
 
@@ -63,7 +65,7 @@ const RebirthOutcomes = (): JSX.Element => {
     const isThanksgivingEventEnabled = useFeatureFlag('THANKSGIVING_EVENT_ENABLED');
     const rarityBasedChance = useMemo(() => `${calculateBasedOnRarity({ rarity, min: 0.1, max: 0.2 })}%`, [rarity]);
     const NEW_OUTCOMES: OutcomeChances = isThanksgivingEventEnabled ? THANKSGIVING_OUTCOME : {};
-
+    const MUTARIUM_D_OUTCOMES_BY_RARITY = rarity > 50 ? `${(11 + 5 + 6).toString()}%` : '6%';
     return (
         <div className={classes.items}>
             <RebirthOutcomeWrapper>
@@ -135,13 +137,15 @@ const RebirthOutcomes = (): JSX.Element => {
                     newChance={NEW_OUTCOMES.GENESIS}
                 />
             </RebirthOutcomeWrapper>
-            <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.art_builtbody')}
-                    img={builtbodyArtefactImg}
-                    chance="11%"
-                />
-            </RebirthOutcomeWrapper>
+            {rarity < 50 && (
+                <RebirthOutcomeWrapper>
+                    <RebirthOutcome
+                        title={t('duckpage.rebirth_tab.chances.art_builtbody')}
+                        img={builtbodyArtefactImg}
+                        chance="11%"
+                    />
+                </RebirthOutcomeWrapper>
+            )}
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
                     title={t('duckpage.rebirth_tab.chances.art_snake')}
@@ -153,7 +157,7 @@ const RebirthOutcomes = (): JSX.Element => {
                 <RebirthOutcome
                     title={t('duckpage.rebirth_tab.chances.art_roboduck')}
                     img={roboduckArtefactImg}
-                    chance="5%"
+                    chance="3%"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
@@ -163,11 +167,29 @@ const RebirthOutcomes = (): JSX.Element => {
                     chance="11%"
                 />
             </RebirthOutcomeWrapper>
+            {rarity < 50 && (
+                <RebirthOutcomeWrapper>
+                    {' '}
+                    {/* ALTERAR ESSE DAQUI */}
+                    <RebirthOutcome
+                        title={t('duckpage.rebirth_tab.chances.art_scepter')}
+                        img={scepterArtefactImg}
+                        chance="5%"
+                    />
+                </RebirthOutcomeWrapper>
+            )}
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.art_scepter')}
-                    img={scepterArtefactImg}
-                    chance="10%"
+                    title={t('duckpage.rebirth_tab.chances.art_mutarium_d')}
+                    img={imgMutariumD}
+                    chance={MUTARIUM_D_OUTCOMES_BY_RARITY}
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('duckpage.rebirth_tab.chances.art_mutarium_g')}
+                    img={imgMutariumG}
+                    chance="1%"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper row>

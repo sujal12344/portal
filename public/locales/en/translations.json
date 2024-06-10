@@ -1033,7 +1033,9 @@
                 "art_gngr_bread": "Gingerbread",
                 "art_snowball": "Snowball",
                 "art_xmas_stble": "XMAS Stable",
-                "xmas_duck_23": "XMAS Duck 2023"
+                "xmas_duck_23": "XMAS Duck 2023",
+                "art_mutarium_d": "Mutarium D",
+                "art_mutarium_g": "Mutarium G"
             }
         },
         "trade_tab": {
