@@ -18,6 +18,22 @@ interface IRebirthPreview {
     giftDouble?: boolean;
 }
 
+const formatName = (name: string): string => {
+    if (name.includes('ART-FEED')) {
+        return name.replace('ART-FEED', 'FEED ');
+    }
+
+    if (name.includes('-')) {
+        const withoutPrefix = name.substring(name.indexOf('-') + 1);
+
+        const formatted = withoutPrefix.replace(/_/g, ' ');
+
+        return formatted;
+    }
+
+    return name;
+};
+
 const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, giftDouble }) => {
     const [name, setName] = useState('');
     const [img, setImg] = useState('');
@@ -30,9 +46,11 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, gift
             if (prize) {
                 const itemNameArr = prize.split(char);
                 const itemName = itemNameArr ? itemNameArr[itemNameArr.length - 1].toUpperCase() : itemNameArr[0];
+                const name = formatName(itemName);
                 try {
-                    const itemImg = type ? imageFunction(type, itemName) : imageFunction(itemName);
-                    return { itemName, itemImg };
+                    const nameImg = itemName.includes('ART-') ? itemName : `ART-${itemName}`;
+                    const itemImg = type ? imageFunction(type, nameImg) : imageFunction(nameImg);
+                    return { itemName: name, itemImg };
                 } catch (error) {
                     return null;
                 }
@@ -44,12 +62,12 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, gift
                 const itemNameArr = prize.split('_');
                 try {
                     if (itemNameArr[0].toUpperCase() === 'BEACH') {
-                        itemName = prize.toUpperCase();
+                        itemName = itemNameArr?.join(' ')?.toUpperCase() ?? prize.toUpperCase();
                         itemImg = getBeachUrl(itemNameArr[itemNameArr.length - 1]);
                         return { itemName, itemImg };
                     }
                     if (itemNameArr[0].toUpperCase() === 'PERCH') {
-                        itemName = prize.toUpperCase();
+                        itemName = itemNameArr?.join(' ')?.toUpperCase() ?? prize.toUpperCase();
                         itemImg = getPerchUrl(itemNameArr[itemNameArr.length - 1]);
                         return { itemName, itemImg };
                     }

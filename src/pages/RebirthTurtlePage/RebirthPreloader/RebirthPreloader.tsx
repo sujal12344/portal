@@ -39,36 +39,7 @@ const RebirthPreloader = (): JSX.Element => (
                 className="rebirth-preloader__img"
                 src="https://static.wavesducks.com/img/rebirth/outcomes/art_fire_shield.svg"
             />
-            <img
-                alt="preloader"
-                onDragStart={preventDragHandler}
-                className="rebirth-preloader__img"
-                src="https://staging.wavesducks.com/api/v1/images/ART-FEED500.svg"
-            />
-            <img
-                alt="preloader"
-                onDragStart={preventDragHandler}
-                className="rebirth-preloader__img"
-                src="https://staging.wavesducks.com/api/v1/images/ART-FEED100.svg"
-            />
-            <img
-                alt="preloader"
-                onDragStart={preventDragHandler}
-                className="rebirth-preloader__img"
-                src="https://staging.wavesducks.com/api/v1/images/ART-FEED50.svg"
-            />
-            <img
-                alt="preloader"
-                onDragStart={preventDragHandler}
-                className="rebirth-preloader__img"
-                src="https://staging.wavesducks.com/api/v1/images/ART-FEED25.svg"
-            />
-            <img
-                alt="preloader"
-                onDragStart={preventDragHandler}
-                className="rebirth-preloader__img"
-                src="https://staging.wavesducks.com/api/v1/images/ART-FEED20.svg"
-            />
+
             <img
                 alt="preloader"
                 onDragStart={preventDragHandler}
@@ -86,12 +57,6 @@ const RebirthPreloader = (): JSX.Element => (
                 onDragStart={preventDragHandler}
                 className="rebirth-preloader__img"
                 src="https://staging.wavesducks.com/api/v1/images/ART-FEED5.svg"
-            />
-            <img
-                alt="preloader"
-                onDragStart={preventDragHandler}
-                className="rebirth-preloader__img"
-                src="https://static.wavesducks.com/img/rebirth/outcomes/beach_s.svg"
             />
         </div>
     </div>

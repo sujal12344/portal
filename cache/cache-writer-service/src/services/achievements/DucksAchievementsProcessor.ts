@@ -8,6 +8,7 @@ import { unique } from '../../utils/lists';
 import AchievementsDucksLocalCache from './AchievementsDucksLocalCache';
 import AchievementsUpdater from './AchievementsUpdater';
 import { blockchainCursor, nftsBlockchainCursor } from '../locator';
+import IgnoreDucks from '../../files-error/ignore-ducks.json';
 
 const EGG_ASSET_ID = configService.getValue('EGG_ASSET_ID');
 
@@ -156,12 +157,20 @@ class DucksAchievementsProcessor {
         });
     }
 
+    private filterBrokenDucks = (ducks: LocalCacheDuck[]): LocalCacheDuck[] => {
+        const ENV_TYPE = process.env.NODE_ENV || 'production';
+        console.log('ENV_TYPE', ENV_TYPE);
+        return ducks.filter((duck) => !IgnoreDucks[ENV_TYPE].includes(duck.assetId));
+    };
+
     setup = async ({ currentHeight }: { currentHeight: number }): Promise<void> => {
         const ducksCache = await ducksRepository.getUntilHeight(currentHeight);
-        this.ducksCache.add(...ducksCache);
+        const filteredDucks = this.filterBrokenDucks(ducksCache);
+
+        this.ducksCache.add(...filteredDucks);
         const finishedGenesisMap = FINISHED_GENES.reduce((map, gene) => map.set(gene, []), new Map<string, string[]>());
 
-        for (const duck of ducksCache) {
+        for (const duck of filteredDucks) {
             /* if (!duck?.generation) {
                 console.log('=========GENERATION=========');
                 console.log(duck);

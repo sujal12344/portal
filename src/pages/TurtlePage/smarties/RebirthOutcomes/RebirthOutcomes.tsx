@@ -36,6 +36,8 @@ const feedLimit20Img = artefactService.getItemImage('ART-FEED20');
 const feedLimit25Img = artefactService.getItemImage('ART-FEED25');
 const feedLimit50Img = artefactService.getItemImage('ART-FEED50');
 const feedLimit100Img = artefactService.getItemImage('ART-FEED100');
+const mutariumDImg = artefactService.getItemImage('ART-MUTARIUM-D');
+const mutariumGImg = artefactService.getItemImage('ART-MUTARIUM-G');
 const imgGenesis = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS');
 const fireTailImg = staticsService.get('REBIRTH_OUTCOMES', 'ART_FIRE_TAIL');
 const fireShieldImg = staticsService.get('REBIRTH_OUTCOMES', 'ART_FIRE_SHIELD');
@@ -80,28 +82,28 @@ const RebirthOutcomes = (): JSX.Element => {
                 <RebirthOutcome
                     title={t('turtlepage.rebirth_tab.chances.beach_d')}
                     img={beachDImg}
-                    chance="7% each (Total: 28%)"
+                    chance="5% each (Total: 20%)"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
                     title={t('turtlepage.rebirth_tab.chances.beach_r')}
                     img={beachRImg}
-                    chance="7% each (Total: 28%)"
+                    chance="5% each (Total: 20%)"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
                     title={t('turtlepage.rebirth_tab.chances.beach_g')}
                     img={beachGImg}
-                    chance="7% each (Total: 28%)"
+                    chance="5% each (Total: 20%)"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
                     title={t('turtlepage.rebirth_tab.chances.beach_s')}
                     img={beachSImg}
-                    chance="7% each (Total: 28%)"
+                    chance="5% each (Total: 20%)"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
@@ -129,7 +131,7 @@ const RebirthOutcomes = (): JSX.Element => {
                 <RebirthOutcome
                     title={t('turtlepage.rebirth_tab.chances.perch')}
                     img={perchImg}
-                    chance="3% each (Total: 12%)"
+                    chance="2% each (Total: 8%)"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
@@ -141,6 +143,22 @@ const RebirthOutcomes = (): JSX.Element => {
                     img={genesisTurtleImg}
                     chance="6%"
                     newChance={NEW_OUTCOMES.GENESIS}
+                />
+            </RebirthOutcomeWrapper>
+
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('turtlepage.rebirth_tab.chances.art_mutarium_d')}
+                    img={mutariumDImg}
+                    chance="4%"
+                />
+            </RebirthOutcomeWrapper>
+
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t('turtlepage.rebirth_tab.chances.art_mutarium_g')}
+                    img={mutariumGImg}
+                    chance="8%"
                 />
             </RebirthOutcomeWrapper>
         </div>

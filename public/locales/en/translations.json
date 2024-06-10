@@ -994,7 +994,7 @@
             "button_with_glasses_text": "Send to Rental",
             "button_without_glasses_text": "Send to Rental for {{price}} EGG",
             "sent_to_rental": "You have successfully sent {{duckName}} to Rentalplace!",
-            "rent_a_duck":{
+            "rent_a_duck": {
                 "title": "How to rent a duck"
             }
         },
@@ -1156,7 +1156,9 @@
                 "beach_g": "Beach G",
                 "turtle_genesis": "Turtle Genesis",
                 "art_cracker": "Nutcracker",
-                "xmas_turtle_23": "XMAS Turtle 2023"
+                "xmas_turtle_23": "XMAS Turtle 2023",
+                "art_mutarium_d": "Mutarium D",
+                "art_mutarium_g": "Mutarium G"
             }
         },
         "locked": {
@@ -1284,7 +1286,7 @@
         }
     },
     "marketplace_rental": {
-        "how_rent_duck": "How to rent a duck", 
+        "how_rent_duck": "How to rent a duck",
         "description": "Rent a duck to instantly start playing",
         "reward_ratio": "Reward ratio <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow> %",
         "productivity": "Productivity <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow> SPICE",
@@ -1711,7 +1713,7 @@
         "tokens": "Collective farm share tokens"
     },
     "fight": {
-        "guide_link":"How to send a Duck in the Wars Fighting Cards",
+        "guide_link": "How to send a Duck in the Wars Fighting Cards",
         "prize": "Prize",
         "time_left": "Time Left",
         "your_place": "Your Place",
