@@ -109,7 +109,7 @@ const InRental: FC<IProps> = () => {
                 <StatisticItem title="duckpage.main_tab.in_duck_hunt.statistics.eggs_capacity" value={eggsCapacity} />
             </ContentBlock>
 
-            {isOwner && status === RentalDuckStatus.RENTED && (
+            {isOwner && (status === RentalDuckStatus.RENTED || status === RentalDuckStatus.IDLE) && (
                 <Button
                     fluid
                     disabled={lockExpiration > dayjs().valueOf() || loading}

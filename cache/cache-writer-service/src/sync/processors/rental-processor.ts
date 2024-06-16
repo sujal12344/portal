@@ -7,7 +7,7 @@ import setDuckStatusAsRent from '../../services/rental/setDuckStatusAsRent';
 import { findDataEntryByMatch } from '../../domain/filters';
 import { REGEXP } from '../../constants';
 import sendDuckBack from '../../services/rental/sendDuckBack';
-import { unlockNft } from '../../services/nft-services';
+import { lockNft, unlockNft } from '../../services/nft-services';
 
 const RENT_DAPP_ADDRESS = configService.getValue('RENT_DAPP_ADDRESS');
 const NEW_HUNT_DAPP_ADDRESS = configService.getValue('NEW_HUNT_DAPP_ADDRESS');
@@ -38,6 +38,7 @@ const processRental = async (transactions: ParsedTransaction[]) => {
                 lockDuration: args[0].valueOf() as number,
                 rewardRatio: args[1].valueOf() as number,
             });
+            await lockNft({ intoDApp: RENT_DAPP_ADDRESS, assetId: payments[0].assetId });
         }
 
         const rentDuckTransaction = ifInvokedBy(RENT_DAPP_ADDRESS).methods(RENT_DUCK_METHOD_NAME).get();
@@ -67,7 +68,7 @@ const processRental = async (transactions: ParsedTransaction[]) => {
         if (claimDuckTransaction) {
             const { args } = claimDuckTransaction;
             const duckId = args[0].toString();
-            await unlockNft({ assetId: duckId, dApps: [NEW_HUNT_DAPP_ADDRESS] });
+            await unlockNft({ assetId: duckId, dApps: [NEW_HUNT_DAPP_ADDRESS, RENT_DAPP_ADDRESS] });
             await unlockFromRent({ duckId });
         }
 
