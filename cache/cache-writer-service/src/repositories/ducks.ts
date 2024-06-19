@@ -100,6 +100,31 @@ const ducksRepository = {
             .catch((e) => console.log('Error upserting duck with ' + assetId, e));
     },
 
+    processDuckProps: async ({
+        assetId,
+        color,
+        genotype,
+        generation,
+        genesTemplate,
+        issueNumber,
+    }: { assetId: string } & Partial<DuckProps>): Promise<void> => {
+        await DuckPropsModel.updateOne(
+            { assetId },
+            {
+                $set: {
+                    color,
+                    genotype,
+                    generation,
+                    genesTemplate,
+                    issueNumber,
+                },
+            },
+            { upsert: true },
+        )
+            .exec()
+            .catch((e) => console.log('Error upserting duck with ' + assetId, e));
+    },
+
     setParentingRelations: async (assetId: string, offspring: string): Promise<void> => {
         await DuckPropsModel.updateOne({ assetId }, { $set: { offspring } }, { upsert: true }).exec();
         await DuckPropsModel.updateOne({ assetId: offspring }, { $addToSet: { parents: assetId } }).exec();
@@ -163,12 +188,23 @@ const ducksRepository = {
     },
 
     getNoParents: async (): Promise<DuckProps[]> => {
-        const duck = await DuckPropsModel.find().exec();
-        return duck;
+        const ducks = await DuckPropsModel.find({
+            $or: [{ offspring: null }, { offspring: { $exists: false } }],
+        }).exec();
+        return ducks;
     },
 
-    updateOffspring: async (parent1: string, parent2: string, offspring: string, parents: string[]): Promise<void> => {
-        await DuckPropsModel.updateMany({ assetId: { $in: [parent1, parent2] } }, { $set: { offspring } }).exec();
+    updateOffspring: async (
+        parent1: string,
+        parent2: string,
+        offspring: string,
+        parents: string[],
+        isDuckling = false,
+    ): Promise<void> => {
+        await DuckPropsModel.updateMany(
+            { assetId: { $in: [parent1, parent2] } },
+            { $set: { offspring, offspringIsDuckling: isDuckling } },
+        ).exec();
         await DuckPropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
     },
 

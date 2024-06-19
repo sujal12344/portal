@@ -97,14 +97,14 @@ const processBatch = async (batch) => {
                 if (isDuck({ name })) {
                     await processAnimal({
                         animal: process,
-                        repository: ducksRepository.upsertDuckProps,
+                        repository: ducksRepository.processDuckProps,
                         lastIssuedNumber: await ducksRepository.getLastIssuedNumber(),
                     });
                 }
                 if (isTurtle({ name })) {
                     await processAnimal({
                         animal: process,
-                        repository: turtlesRepository.upsertTurtleProps,
+                        repository: turtlesRepository.processTurtleProps,
                         lastIssuedNumber: await turtlesRepository.getLastIssuedNumber(),
                     });
                 }

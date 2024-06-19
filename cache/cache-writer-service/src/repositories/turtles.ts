@@ -99,6 +99,30 @@ const turtlesRepository = {
         ).exec();
     },
 
+    processTurtleProps: async ({
+        assetId,
+        color,
+        genotype,
+        generation,
+        genesTemplate,
+        issueNumber,
+    }: { assetId: string } & Partial<TurtleProps>): Promise<void> => {
+        await TurtlePropsModel.updateOne(
+            { assetId },
+            {
+                $set: {
+                    assetId,
+                    color,
+                    genotype,
+                    generation,
+                    genesTemplate,
+                    issueNumber,
+                },
+            },
+            { upsert: true },
+        ).exec();
+    },
+
     setParentingRelations: async (assetId: string, offspring: string): Promise<void> => {
         await TurtlePropsModel.updateOne({ assetId }, { $set: { offspring } }, { upsert: true }).exec();
         await TurtlePropsModel.updateOne({ assetId: offspring }, { $addToSet: { parents: assetId } }).exec();

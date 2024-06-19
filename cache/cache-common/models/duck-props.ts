@@ -10,6 +10,7 @@ export interface DuckProps {
     achievements: string[];
     parents: string[];
     offspring?: string;
+    offspringIsDuckling?: boolean;
     grownFrom?: string;
     excluded?: boolean;
     productivity?: number;
@@ -30,6 +31,7 @@ const duckPropSchema = new Schema<DuckProps>({
     achievements: [{ type: Types.String, index: true, default: [] }],
     parents: [{ type: Types.String, index: true, default: [] }],
     offspring: { type: Types.String, index: true, sparse: true },
+    offspringIsDuckling: { type: Types.Boolean, default: false },
     grownFrom: { type: Types.String, required: false, index: true, sparse: true },
     excluded: { type: Types.Boolean, default: false },
     productivity: { type: Types.Number },
