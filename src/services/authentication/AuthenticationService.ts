@@ -1,7 +1,7 @@
 /* eslint-disable */
 import axios from 'axios';
 import { Signer, UserData } from '@waves/signer';
-import { ProviderWeb as ExchangeWeb } from '@waves.exchange/provider-web';
+import { ProviderWeb as ExchangeWeb, ProviderWeb } from '@waves.exchange/provider-web';
 import { ProviderCloud as ExchangeCloud } from '@waves.exchange/provider-cloud';
 import { ProviderMetamask } from '@waves/provider-metamask';
 import { base58Encode, base64Encode, stringToBytes } from '@waves/ts-lib-crypto';
@@ -79,6 +79,7 @@ const LOTTERY_ASSET_ID = isDevEnv() ? EGG_ASSET_ID : USDT_ASSET_ID;
 const AMM_DAPP_LAYER_2_ADDRESS = getAddress('AMM_DAPP_LAYER_2_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
 const PETE_DAPP_ADDRESS = getAddress('PETE_DAPP_ADDRESS');
+const LEASE_DAPP_ADDRESS = getAddress('LEASING_ADDRESS');
 
 const payment = (
     payments: Array<{
@@ -3156,6 +3157,52 @@ class AuthenticationService {
         };
 
         return this.doSign(authType, txOptions);
+    };
+
+    leaseWaves = async (authType, amount) => {
+        await this.init(authType);
+        const txOptions = {
+            recipient: LEASE_DAPP_ADDRESS,
+            amount: 1,
+        };
+
+        if (authType === KEEPER_LOGIN) {
+            return window.WavesKeeper.signAndPublishTransaction({
+                type: 8,
+                data: {
+                    amount: {
+                        tokens: amount,
+                    },
+                    recipient: txOptions.recipient,
+                    fee: {
+                        tokens: await this.getTotalFee('0.001'),
+                        assetId: 'WAVES',
+                    },
+                },
+            });
+        }
+        return this.signer[authType].lease(txOptions).broadcast();
+    };
+
+    cancelLease = async (authType, leaseId) => {
+        await this.init(authType);
+        const txOptions = {
+            leaseId,
+        };
+
+        if (authType === KEEPER_LOGIN) {
+            return window.WavesKeeper.signAndPublishTransaction({
+                type: 9,
+                data: {
+                    leaseId: txOptions.leaseId,
+                    fee: {
+                        tokens: await this.getTotalFee('0.001'),
+                        assetId: 'WAVES',
+                    },
+                },
+            });
+        }
+        return this.signer[authType].cancelLease(txOptions).broadcast();
     };
 
     private getMarketSignData = async (assetId: string, isTurtle?: boolean) => {

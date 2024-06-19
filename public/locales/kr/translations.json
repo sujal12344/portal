@@ -34,6 +34,16 @@
         "more_options": "더 많은 옵션"
     },
     "balance": {
+        "leasing": {
+            "title": "Leasing",
+            "button_lease": "Lease",
+            "button_my_leases": "My Leases",
+            "button_cancel": "Cancel Lease",
+            "button_lease_now": "Lease Now",
+            "text_fee": "*Transaction fee",
+            "success_leasing": "Successfully Leasing",
+            "succes_cancel_leasing": "Successfully Cancel Leasing"
+        },
         "buttons": {
             "buy_with_card": "은행 카드로 구매",
             "buy_with_crypto": "암호화폐로 구매",

@@ -80,6 +80,16 @@
         }
     },
     "balance": {
+        "leasing": {
+            "title": "Leasing",
+            "button_lease": "Lease",
+            "button_my_leases": "My Leases",
+            "button_cancel": "Cancel Lease",
+            "button_lease_now": "Lease Now",
+            "text_fee": "*Transaction fee",
+            "success_leasing": "Successfully Leasing",
+            "succes_cancel_leasing": "Successfully Cancel Leasing"
+        },
         "buttons": {
             "buy_with_card": "Buy with bank card",
             "buy_with_crypto": "Buy with crypto",

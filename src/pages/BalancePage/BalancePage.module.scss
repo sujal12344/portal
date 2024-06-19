@@ -38,6 +38,10 @@
     &.loading {
         opacity: 0.4;
     }
+
+    @media (max-width: 580px) {
+        padding-bottom: 5px;
+    }
 }
 
 .spinner {

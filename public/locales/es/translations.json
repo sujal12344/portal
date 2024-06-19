@@ -80,6 +80,16 @@
         }
     },
     "balance": {
+        "leasing": {
+            "title": "Aluguel",
+            "button_lease": "Alugar",
+            "button_my_leases": "Meus Aluguéis",
+            "button_cancel": "Cancelar Aluguel",
+            "button_lease_now": "Alugar Agora",
+            "text_fee": "*Taxa de Transação",
+            "success_leasing": "Aluguel bem-sucedido",
+            "succes_cancel_leasing": "Aluguel cancelado com sucesso"
+        },
         "buttons": {
             "buy_with_card": "Comprar con tarjeta bancaria",
             "buy_with_crypto": "Comprar con cripto",
@@ -2562,11 +2572,11 @@
                 "title": "Selecciona duck para ponerlo en la casa de ducks.",
                 "empty": "No puedes poner ningun duck en la casa"
             },
-            "select_duck_to_dress":{
+            "select_duck_to_dress": {
                 "title": "Selecciona un pato",
                 "empty": "No hay pato que puedas vestir"
             },
-            "select_artefact_to_use":{
+            "select_artefact_to_use": {
                 "title": "Selecciona un artefacto",
                 "empty": "No hay artefacto para usar"
             },
@@ -2578,8 +2588,6 @@
                 "title": "Agrega un 69% de poder de cultivo a un pato",
                 "empty": "No hay pato disponible"
             }
-            
-                     
         }
     },
     "landing_main": {

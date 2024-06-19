@@ -1,0 +1,265 @@
+@import 'src/styles/mixins';
+
+.sectionMain {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 20px;
+    background-color: $color-dark;
+    padding: 2% 3%;
+    margin-bottom: 60px;
+
+    .containerLease {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        h4 {
+            color: $color-white;
+            font-size: 34px;
+            font-weight: 700;
+            line-height: 24px;
+            letter-spacing: -0.2px;
+
+            @media (max-width: 580px) {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 580px) {
+            padding: 10px;
+        }
+    }
+
+    .containerButtonsLease {
+        display: flex;
+        width: 98%;
+        padding: 8px;
+        background-color: $color-dark-gray;
+        border-radius: 20px;
+        justify-content: space-between;
+
+        button {
+            font-size: 26px;
+            font-weight: 600;
+            border-radius: 10px;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: background-color 0.15s linear;
+            width: 45%;
+            padding: 3px 10px;
+            font-weight: 800;
+
+            @media (max-width: 580px) {
+                font-size: 18px;
+            }
+        }
+
+        #selectButtonLease {
+            background-color: $color-grey-dark;
+        }
+    }
+
+    .containerInputLease {
+        display: flex;
+        flex-direction: column;
+
+        justify-content: center;
+        gap: 20px;
+        width: 98%;
+
+        .containerInput {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        button {
+            height: 50px;
+            font-size: x-large;
+            font-weight: 600;
+            border-radius: 10px;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: background-color 0.15s linear;
+            will-change: background-color;
+            width: 45%;
+            background-color: $color-dark-yellow;
+            color: $color-dark;
+
+            @media (max-width: 580px) {
+                font-size: 18px;
+            }
+        }
+        span {
+            color: $color-white;
+            font-size: 14px;
+            font-weight: 700;
+
+            @media (max-width: 580px) {
+                font-size: 12px;
+            }
+        }
+
+        .inputNumber {
+            width: 45%;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            background-color: $color-dark-gray;
+            border: 2px solid $color-dark-gray;
+            border-radius: 20px;
+
+            button {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 12px;
+                color: white;
+                border: 1px solid $color-grey-dark;
+                box-sizing: border-box;
+                border-radius: 6px;
+                height: 24px;
+                padding: 0px 8px;
+                box-shadow: none;
+                background: transparent;
+                margin-right: 10px;
+                cursor: pointer;
+                width: 65px;
+            }
+
+            input {
+                display: flex;
+                align-items: center;
+                height: 100%;
+                width: 100%;
+                border-radius: 10px;
+                padding: 0 10px;
+                font-size: 20px;
+                font-weight: 600;
+                color: $color-gray-white;
+                background-color: transparent;
+                outline: none;
+                border: none;
+                margin-bottom: -2px;
+            }
+
+            @media (max-width: 580px) {
+                width: 60%;
+
+                button {
+                    font-size: 10px;
+                }
+
+                input {
+                    font-size: 16px;
+                }
+            }
+        }
+    }
+
+    .containerMyLease {
+        overflow: auto;
+        max-height: 400px;
+
+        &::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background-color: $light-gray;
+            border-radius: 10px;
+        }
+
+        &::-webkit-scrollbar-track {
+            border-radius: 10px;
+            background-color: $color-dark-gray;
+        }
+    }
+
+    .leaseItem {
+        display: flex;
+        align-items: center;
+        background-color: $color-dark-gray;
+        margin-top: 20px;
+        padding: 14px 20px;
+        border-radius: 20px;
+        justify-content: space-between;
+        width: 98%;
+
+        &:nth-child(1) {
+            margin-top: 0;
+        }
+
+        .leaseValue {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: 45%;
+        }
+
+        .img {
+            width: 15%;
+            @media (max-width: 580px) {
+                width: 30%;
+            }
+        }
+
+        .value {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            p {
+                color: $color-white;
+                font-size: 20px;
+                font-weight: 700;
+                line-height: 24px;
+            }
+
+            span {
+                color: $color-grey;
+                font-size: 16px;
+                font-weight: 600;
+                line-height: 24px;
+            }
+
+            @media (max-width: 580px) {
+                p {
+                    font-size: 16px;
+                }
+                span {
+                    font-size: 14px;
+                }
+            }
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 20px;
+            font-weight: 600;
+            border-radius: 10px;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: background-color 0.15s linear;
+            will-change: background-color;
+            width: 45%;
+            background-color: $color-dark-yellow;
+            color: $color-dark;
+            margin: 0;
+
+            @media (max-width: 580px) {
+                padding: 10px 10px;
+                font-size: 14px;
+            }
+        }
+    }
+
+    @media (max-width: 580px) {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}
