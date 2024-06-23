@@ -7,9 +7,14 @@ env:
   
 jobs:
   check-changes:
-    name: Check changes
-    runs-on: self-hosted
+    name: Changes changes
+    container:
+      image: tkhoa2711/debian-curl
+    runs-on: ubuntu
     steps:
+      - name: Install git
+        run: apt-get update && apt-get install -y git
+        
       - name: Checkout
         uses: actions/checkout@v4
         with:
