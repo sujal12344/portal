@@ -11,7 +11,7 @@ jobs:
     name: Clean up staging server
     runs-on: self-hosted
     container:
-      image: debian:bookworm
+      image: alpine/curl
     steps:
       - name: Executing remote commands
         uses: appleboy/ssh-action@master
