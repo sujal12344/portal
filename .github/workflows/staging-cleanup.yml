@@ -1,10 +1,10 @@
 name: Staging Cleanup
 
-#on:
-#  workflow_run:
-#    workflows: ["Build and deploy staging"]
-#    types:
-#      - completed
+on:
+  workflow_run:
+    workflows: ["Build and deploy staging"]
+    types:
+      - completed
 
 jobs:
   clean-up-staging-server:
