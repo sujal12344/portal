@@ -129,7 +129,7 @@ jobs:
 
   prepare:
     name: Prepare for build
-    runs-on: self-hosted
+    runs-on: ubuntu
     steps:
       - name: Tagging current build run
         uses: mathieudutour/github-tag-action@v6.1
@@ -142,7 +142,7 @@ jobs:
     name: Build staging image for web
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.web-has-changes == 'true'
-    runs-on: self-hosted
+    runs-on: ubuntu
     steps:
       -
         name: Checkout
@@ -176,7 +176,7 @@ jobs:
     name: Build staging image for scan
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.scan-has-changes == 'true'
-    runs-on: self-hosted
+    runs-on: ubuntu
     steps:
       -
         name: Checkout
@@ -209,7 +209,7 @@ jobs:
     name: Build staging image for cache writer
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
-    runs-on: self-hosted
+    runs-on: ubuntu
     steps:
       -
         name: Checkout
@@ -243,7 +243,7 @@ jobs:
     name: Build staging image for cache reader
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
-    runs-on: self-hosted
+    runs-on: ubuntu
     steps:
       -
         name: Checkout
@@ -277,7 +277,7 @@ jobs:
     name: Build staging image for hunt
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.hunt-has-changes == 'true'
-    runs-on: self-hosted
+    runs-on: ubuntu
     steps:
       -
         name: Checkout
@@ -310,7 +310,7 @@ jobs:
     name: Build staging image for images
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.images-has-changes == 'true'
-    runs-on: self-hosted
+    runs-on: ubuntu
     steps:
       -
         name: Checkout
@@ -352,7 +352,7 @@ jobs:
           needs.check-changes.outputs.hunt-has-changes == 'true' ||
           needs.check-changes.outputs.images-has-changes == 'true'
         )
-      runs-on: self-hosted
+      runs-on: ubuntu
       steps:
         - name: Stop web tag
           #if: needs.check-changes.outputs.web-has-changes == 'true'
