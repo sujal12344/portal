@@ -1,0 +1,247 @@
+name: Checks-docker
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - master
+      - release/*
+
+jobs:
+  check-changes:
+    name: Changes
+    runs-on: self-hosted
+    container:
+      image: tkhoa2711/debian-curl
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Check if frontend files have changes
+        uses: marceloprado/has-changed-path@v1
+        id: frontend-has-changes
+        with:
+          paths: src shared
+
+      - name: Check if backend files have changes
+        uses: marceloprado/has-changed-path@v1
+        id: backend-has-changes
+        with:
+          paths: backend shared
+
+      - name: Check if cache reader files have changes
+        uses: marceloprado/has-changed-path@v1
+        id: cache-reader-has-changes
+        with:
+          paths: cache/cache-common cache/cache-reader-service
+
+      - name: Check if cache writer files have changes
+        uses: marceloprado/has-changed-path@v1
+        id: cache-writer-has-changes
+        with:
+          paths: cache/cache-common cache/cache-writer-service
+
+    outputs:
+      frontend-has-changes: ${{ steps.frontend-has-changes.outputs.changed }}
+      backend-has-changes: ${{ steps.backend-has-changes.outputs.changed }}
+      cache-reader-has-changes: ${{ steps.cache-reader-has-changes.outputs.changed }}
+      cache-writer-has-changes: ${{ steps.cache-writer-has-changes.outputs.changed }}
+
+  frontend-lint:
+    name: Frontend eslint
+    runs-on: self-hosted
+    container:
+      image: tkhoa2711/debian-curl
+    needs: [check-changes]
+    if: needs.check-changes.outputs.frontend-has-changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install nodejs
+        uses: actions/setup-node@v2
+        with:
+          node-version: '16'
+
+      - name: Install yarn, if not exists
+        run: if ! command -v yarn; then npm -g install yarn; fi
+
+      - name: Install modules
+        run: yarn
+
+      - name: Run eslint
+        run: cd ./src && npx eslint . --color
+
+  frontend-typescript:
+    name: Frontend typescript
+    runs-on: self-hosted
+    container:
+      image: tkhoa2711/debian-curl
+    needs: [check-changes]
+    if: needs.check-changes.outputs.frontend-has-changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install nodejs
+        uses: actions/setup-node@v2
+        with:
+          node-version: '16'
+
+      - name: Install yarn, if not exists
+        run: if ! command -v yarn; then npm -g install yarn; fi
+
+      - name: Install modules
+        run: yarn
+
+      - name: Run typescript
+        run: npx tsc -p ./tsconfig.json --noEmit
+
+  backend-lint:
+    name: Backend eslint
+    runs-on: self-hosted
+    container:
+      image: tkhoa2711/debian-curl
+    needs: [check-changes]
+    if: needs.check-changes.outputs.backend-has-changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install nodejs
+        uses: actions/setup-node@v2
+        with:
+          node-version: '16'
+
+      - name: Install yarn, if not exists
+        run: if ! command -v yarn; then npm -g install yarn; fi
+
+      - name: Install modules
+        run: cd ./backend && yarn
+
+      - name: Run eslint
+        run: cd ./backend && npx eslint . --color
+
+  backend-integration-test:
+    name: Backend integration test
+    runs-on: ubuntu-latest
+    container:
+      image: tkhoa2711/debian-curl
+    needs: [check-changes]
+    if: needs.check-changes.outputs.backend-has-changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install nodejs
+        uses: actions/setup-node@v2
+        with:
+          node-version: '18'
+
+      - name: Install yarn, if not exists
+        run: if ! command -v yarn; then npm -g install yarn; fi
+
+      - name: Install modules
+        run: cd ./backend && yarn
+
+      - name: Run test
+        run: cd ./backend && npm run test:mongodb
+
+  backend-typescript:
+    name: Backend typescript
+    runs-on: self-hosted
+    container:
+      image: tkhoa2711/debian-curl
+    needs: [check-changes]
+    if: needs.check-changes.outputs.backend-has-changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install nodejs
+        uses: actions/setup-node@v2
+        with:
+          node-version: '16'
+
+      - name: Install yarn, if not exists
+        run: if ! command -v yarn; then npm -g install yarn; fi
+
+      - name: Install modules
+        run: cd ./backend && yarn
+
+      - name: Run typescript
+        run: cd ./backend && npx tsc -p ./tsconfig.json --noEmit
+        
+  build-web:
+    name: Build docker image test
+    runs-on: self-hosted
+    needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v2
+        
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+        
+      - name: Build web image
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          platforms: linux/amd64
+          push: false
+          file: staging.Dockerfile
+          
+      - name: Build scan image
+        uses: docker/build-push-action@v4
+        with:
+          context: ./scan
+          platforms: linux/amd64
+          push: false
+          
+      - name: Build cache writer
+        uses: docker/build-push-action@v4
+        with:
+          context: ./cache
+          platforms: linux/amd64
+          push: false
+          file: ./cache/writer.Dockerfile
+          
+      - name: Build cache reader
+        uses: docker/build-push-action@v4
+        with:
+          context: ./cache
+          platforms: linux/amd64
+          push: false
+          file: ./cache/reader.Dockerfile
+      
+      - name: Build hunt
+        uses: docker/build-push-action@v4
+        with:
+          context: ./hunt
+          platforms: linux/amd64
+          push: false
+          
+      - name: Build images
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          platforms: linux/amd64
+          push: false
+          file: images.Dockerfile
+          
