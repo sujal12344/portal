@@ -51,9 +51,6 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, gift
 
                 let itemNamePrize = itemNameArr ? itemNameArr[itemNameArr.length - 1].toUpperCase() : itemNameArr[0];
                 try {
-                    if (itemNameArr.includes('MUTARIUM-D') || itemNameArr.includes('MUTARIUM-G')) {
-                        itemNamePrize = `ART-${itemNamePrize}`;
-                    }
                     const itemImg = type ? imageFunction(type, itemNamePrize) : imageFunction(itemNamePrize);
                     console.log('img', itemNamePrize);
                     if (itemImg === '' || itemImg === undefined) {
