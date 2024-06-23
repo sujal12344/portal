@@ -11,6 +11,8 @@ jobs:
   check-changes:
     name: Changes
     runs-on: self-hosted
+    container:
+      image: tkhoa2711/debian-curl
     steps:
       - name: Checkout
         uses: actions/checkout@v4
