@@ -10,7 +10,7 @@ on:
 jobs:
   check-changes:
     name: Changes
-    runs-on: self-hosted
+    runs-on: ubuntu
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -49,7 +49,7 @@ jobs:
 
   frontend-lint:
     name: Frontend eslint
-    runs-on: self-hosted
+    runs-on: ubuntu
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -76,7 +76,7 @@ jobs:
 
   frontend-typescript:
     name: Frontend typescript
-    runs-on: self-hosted
+    runs-on: ubuntu
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -103,7 +103,7 @@ jobs:
 
   backend-lint:
     name: Backend eslint
-    runs-on: self-hosted
+    runs-on: ubuntu
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -157,7 +157,7 @@ jobs:
 
   backend-typescript:
     name: Backend typescript
-    runs-on: self-hosted
+    runs-on: ubuntu
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -184,7 +184,7 @@ jobs:
         
   build-web:
     name: Build docker image test
-    runs-on: self-hosted
+    runs-on: ubuntu
     needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
     steps:
       - name: Checkout
