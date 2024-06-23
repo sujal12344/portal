@@ -110,6 +110,7 @@ export const Ducks = {
     WWWWFARM: { name: 'Farm', unique: true },
     WWWWXMAS: { name: 'XMAS DUCK 2023', unique: true },
     WWEASTER: { name: 'EASTER DUCK 2024', unique: true },
+    WWWWPAIN: { name: 'Pain Duck', unique: true },
     A: ['e', 'l', 'o', 'n', 'n', 'o', 'l', 'e'],
     B: ['s', 'a', 't', 'o', 's', 'h', 'i', 't'],
     C: ['d', 'o', 'g', 'e', 'e', 'g', 'o', 'd'],

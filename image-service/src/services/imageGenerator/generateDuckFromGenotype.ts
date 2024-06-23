@@ -44,10 +44,15 @@ const generateDuckFromGenotype = (
 ): string => {
     const { perchColor, grayscale } = options;
     try {
-        const perchProperties =
-            perchColor === 'P'
-                ? new VPerchImageGenerator({ duckGenotype: genotype, perchColor })
-                : new PerchImageGenerator({ duckGenotype: genotype, perchColor });
+        let perchProperties;
+        if (genotype.includes('WWWWPAIN')) {
+            perchProperties = '';
+        } else {
+            perchProperties =
+                perchColor === 'P'
+                    ? new VPerchImageGenerator({ duckGenotype: genotype, perchColor })
+                    : new PerchImageGenerator({ duckGenotype: genotype, perchColor });
+        }
         const duckImageGenerator = new DuckImageGenerator(genotype, { ...options, perchProperties });
         const styles = duckImageGenerator.getComputedStyles();
         const contents = duckImageGenerator.getComputedDuck();
