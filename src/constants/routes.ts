@@ -20,6 +20,7 @@ const ROUTES = {
     HATCH_TURTLE: '/hatch-turtle',
     BREEDING: '/breeding',
     TURTLES_BREEDING: '/turtles-breeding',
+    BREEDING_CALCULATOR: '/breeding-calculator',
     COLLECTIVE_FARMS: '/collective-farms',
     GUIDE: '/guide/:tab?',
     RAFFLE: '/raffle',
@@ -128,10 +129,11 @@ const ROUTES = {
 
     POOL: '/pool',
 
+    ITEM_CRAFTING: '/item-crafting',
+
     PRIVACY_POLICY: '/privacy-policy',
 
     STATISTICS: '/statistics',
-    BREEDING_CALCULATOR: '/breeding-calculator',
 } as const;
 
 export default ROUTES;

@@ -1,0 +1,122 @@
+.headerContent {
+    color: white;
+    margin: 20px;
+}
+
+.itemsContainer {
+    display: grid;
+    grid-template-columns: 360px 120px 360px;
+    grid-template-rows: 40px 1fr;
+    color: white;
+    row-gap: 40px;
+    position: absolute;
+    left: 50%;
+    translate: -50%;
+
+    & > span {
+        text-align: center;
+        font-size: 24px;
+
+        &:nth-child(2) {
+            grid-column: 3 / 4;
+        }
+    }
+}
+
+.recipeContainer {
+    display: grid;
+    grid-column: 1 / 4;
+    grid-template-columns: 1fr auto 1fr;
+}
+
+.prizeContainer,
+.itemContainer {
+    display: grid;
+    place-items: center;
+}
+
+.prizeContainer {
+    grid-column: 3;
+}
+
+.itemContainer {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.arrowContainer {
+    display: flex;
+    width: 120px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.paramsContainer {
+    background: var(--color-purple);
+    display: flex;
+    align-items: center;
+    border-radius: 20px;
+    position: relative;
+    color: black;
+    font-size: 22px;
+    border-radius: 50%;
+
+    .amount {
+        background: var(--color-red);
+        width: 46px;
+        height: 28px;
+        text-align: center;
+        border-radius: 50%;
+        position: absolute;
+        top: 65%;
+        left: 60%;
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        font-weight: 400;
+    }
+
+    .image {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+.arrow {
+    width: 60px;
+    height: 40px;
+    filter: invert(1);
+}
+
+@media (max-width: 1024px) {
+    .itemsContainer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        & > span:nth-child(1) {
+            display: none;
+        }
+    }
+
+    .youCraft {
+        margin-top: 20px;
+    }
+
+    .recipeContainer {
+        display: flex;
+    }
+
+    .arrowContainer {
+        display: none;
+    }
+
+    .itemContainer {
+        display: none;
+    }
+}

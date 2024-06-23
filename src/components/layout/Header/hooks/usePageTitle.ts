@@ -25,6 +25,7 @@ const TITLES = {
     [ROUTES.POOL]: 'header.pool',
     [ROUTES.STATISTICS]: 'header.statistics',
     [ROUTES.BREEDING_CALCULATOR]: 'header.breeding_calculator',
+    [ROUTES.ITEM_CRAFTING]: 'header.item_crafting',
 };
 
 const CUSTOM_PAGE_TITLE = 'pageTitle';

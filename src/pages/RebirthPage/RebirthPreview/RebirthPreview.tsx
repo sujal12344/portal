@@ -49,7 +49,7 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, gift
             if (prize) {
                 const itemNameArr = prize.split(char);
 
-                let itemNamePrize = itemNameArr ? itemNameArr[itemNameArr.length - 1].toUpperCase() : itemNameArr[0];
+                const itemNamePrize = itemNameArr ? itemNameArr[itemNameArr.length - 1].toUpperCase() : itemNameArr[0];
                 try {
                     const itemImg = type ? imageFunction(type, itemNamePrize) : imageFunction(itemNamePrize);
                     console.log('img', itemNamePrize);

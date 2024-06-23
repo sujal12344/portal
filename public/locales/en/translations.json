@@ -26,7 +26,8 @@
         "capacity": "Capacity",
         "pool": "Pool",
         "statistics": "Statistics",
-        "breeding_calculator": "Breeding Calculator"
+        "breeding_calculator": "Breeding Calculator",
+        "item_crafting": "Item Crafting"
     },
     "login": {
         "title": "Connect Wallet",
@@ -2543,6 +2544,16 @@
                 "description": "This nft can be redeemed into a mutarium"
             }
         }
+    },
+    "item_crafting": {
+        "subtitle": "Select a item to be crafted",
+        "how_crafting_text":"If you collect enough items you will be able to craft a new powerful item!",
+        "how_crafting_text_mobile":"Check the quantity needed by clicking on the desired item",
+        "you_craft": "You craft",
+        "you_craft_mobile": "Select an item to craft",
+        "you_need": "You need",
+        "craft_btn": "Craft Item",
+        "popover_header": "You need to have:"
     },
     "vmodals": {
         "buy_eggs": {

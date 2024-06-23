@@ -21,12 +21,15 @@ import SelectArtefactToUseButton from './components/buttons/SelectArtefactToUseB
 import { DUCK_LIST_MODAL_TYPE } from './constants';
 import BuyPerchButton from './components/buttons/BuyPerchButton';
 import UseButton from './components/buttons/UseButton';
+import CraftButton from './components/buttons/CraftButton';
+import useFetchMergingItemsByDataTx from '../ItemMergingPage/assets/useFetchMergingItemsByDataTx';
 
 const Footer = (): JSX.Element | null => {
     const { artefact: item } = usePageData();
     const showPlaceBidPanel = useRecoilValue(isPlaceBidPanelOpenedAtom);
     const { showStartAuctionPanel } = useAuctionHandlers();
     const { isOwnedByCurrentAddress } = useItemOwnership();
+    const { data: recipe } = useFetchMergingItemsByDataTx();
 
     if (!item) {
         return null;
@@ -36,8 +39,10 @@ const Footer = (): JSX.Element | null => {
     const isUsableOnArtefact = artefactService.isUsableOnArtefact(item.name);
     const isMirror = artefactService.isSplitMirror(item.name);
     const isScarf = artefactService.isXmasScarf(item.name);
+    const isRecipe = recipe.some((recipe) => recipe.name === item.name);
 
     const { onSale } = item;
+    const craftButton = isRecipe ? <CraftButton itemName={item.name} /> : null;
 
     if (showPlaceBidPanel) {
         return (
@@ -101,6 +106,7 @@ const Footer = (): JSX.Element | null => {
                         modelType={DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_DRESS}
                     />
                     <OpenAuctionPanelButton />
+                    {craftButton}
                 </div>
             );
         }
@@ -134,6 +140,7 @@ const Footer = (): JSX.Element | null => {
                 <div className="price-card">
                     <SelectArtefactToUseButton />
                     <OpenAuctionPanelButton />
+                    {craftButton}
                 </div>
             );
         }
@@ -142,6 +149,7 @@ const Footer = (): JSX.Element | null => {
             <div className="price-card">
                 <UseButton />
                 <OpenAuctionPanelButton />
+                {craftButton}
             </div>
         );
     }

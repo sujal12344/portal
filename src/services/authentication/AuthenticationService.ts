@@ -10,7 +10,7 @@ import { ProviderKeeperMobile } from './provider-keeper-mobile';
 import type { ArtefactType } from '$shared/types';
 import { getAddress, getAssetID } from '$shared/domain/constants';
 import { Worlds } from '$shared/enums';
-import { int, isDevEnv, roundUp, stringifyFloat } from '$shared/utils';
+import { getEnv, int, isDevEnv, roundUp, stringifyFloat } from '$shared/utils';
 import { toEggs, toEggsInt } from '$shared/domain/amounts';
 
 import { API_URL, NODE_URL, SCAN_URL } from '$/constants';
@@ -31,6 +31,7 @@ import AuthDataSignStore from './AuthDataSignStore';
 import DECIMALS from '$shared/domain/decimals';
 import turtlesService from '$/services/api/turtles';
 import typeHouse from './utils/utils';
+import { ASSET } from '$shared/constants';
 
 const PETE_ASSET_ID = getAssetID('PETE');
 const WAVES_ASSET_ID = null;
@@ -902,6 +903,27 @@ class AuthenticationService {
                 args: dappArgs,
             },
             payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    mergeItem = async (authType, itemName: string, assetsIds: string[], assetId: string, fee: number) => {
+        const payments = assetsIds.map((assetId) => ({ assetId, amount: 1 }));
+
+        const txOptions = {
+            dApp: LOOT_BOXES_DAPP_ADDRESS,
+            call: {
+                function: 'instanMergeItem',
+                args: [{ type: 'string', value: itemName }],
+            },
+            payment: payment([
+                ...payments,
+                {
+                    assetId,
+                    amount: fee,
+                },
+            ]),
         };
 
         return this.doSign(authType, txOptions);

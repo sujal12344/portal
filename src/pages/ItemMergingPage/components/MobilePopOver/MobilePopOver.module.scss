@@ -1,0 +1,38 @@
+.pHeader {
+    color: black;
+}
+
+.pBody {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+}
+
+.imgContainer {
+    border-radius: 50%;
+    background: var(--color-purple);
+    position: relative;
+
+    .image {
+        width: 100px;
+        height: 100px;
+    }
+
+    .amount {
+        position: absolute;
+        background: #19202e;
+        color: white;
+        text-align: center;
+        border-radius: 50%;
+        width: 38px;
+        height: 22px;
+        top: 60%;
+        left: 60%;
+    }
+}
+
+.name {
+    color: black;
+    font-size: 16px;
+}

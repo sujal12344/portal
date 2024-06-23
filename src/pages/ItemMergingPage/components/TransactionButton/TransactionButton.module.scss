@@ -1,0 +1,16 @@
+.button {
+    background: var(--color-blue);
+    padding: 8px;
+    border-radius: 10px;
+    transition: 0.3s ease-in;
+
+    &:hover {
+        filter: opacity(0.6);
+        transition: 0.3s ease-out;
+    }
+
+    &:disabled {
+        background: #999;
+        cursor: not-allowed;
+    }
+}

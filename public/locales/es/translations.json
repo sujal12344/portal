@@ -26,7 +26,8 @@
         "capacity": "Capacidad",
         "pool": "Pool",
         "statistics": "Estadísticas",
-        "breeding_calculator": "Calculadora de Cría"
+        "breeding_calculator": "Calculadora de Cría",
+        "item_crafting": "Fabricación de artículos"
     },
     "login": {
         "title": "Conectar billetera",
@@ -2310,6 +2311,17 @@
             }
         }
     },
+    "item_crafting": {
+        "subtitle": "Selecciona un ítem para crear",
+        "how_crafting_text": "Si recolectas suficientes artículos, ¡podrás fabricar un nuevo y poderoso artículo!",
+        "how_crafting_text_mobile": "Verifica la cantidad necesaria haciendo clic en el ítem deseado",
+        "you_craft": "Tú creas",
+        "you_craft_mobile": "Selecciona un ítem para crear",
+        "you_need": "Necesitas",
+        "craft_btn": "Crear ítem",
+        "popover_header": "Necesitas tener:"
+    }
+    ,
     "vmodals": {
         "buy_eggs": {
             "log": {
