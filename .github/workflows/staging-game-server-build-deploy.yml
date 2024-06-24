@@ -63,18 +63,14 @@ jobs:
           }
           EOF
           
-          /kaniko/executor --dockerfile="./cache/writer.Dockerfile" \
-            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}/cache"  \
+          /kaniko/executor --dockerfile="./Dockerfile-game-staging" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --destination="$IMAGE_NAME" \
-#            --destination="$IMAGE_NAME2" \
-#            --destination="$IMAGE_NAME3" \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
           GIT_USERNAME: ${{ github.repository_owner }}
           GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
           GH_REGISTRY: "ghcr.io"
-#          IMAGE_NAME: "ghcr.io/gameserver/staging/v${{ github.run_number }}"
-#          IMAGE_NAME2: "ghcr.io/gameserver/staging/current"
           IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-gameserver:latest"
           
   deploy:
