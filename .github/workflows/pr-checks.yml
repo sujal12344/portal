@@ -207,7 +207,8 @@ jobs:
           }
           EOF
 
-          /kaniko/executor --dockerfile="images.Dockerfile" \
+          /kaniko/executor --dockerfile="staging.Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --destination="$IMAGE_NAME" \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
