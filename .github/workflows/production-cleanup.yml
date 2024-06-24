@@ -9,7 +9,7 @@ on:
 jobs:
   clean-up-production-server:
     name: Clean up production server
-    runs-on: self-hosted
+    runs-on: ubuntu
     steps:
       - name: Executing remote commands
         uses: appleboy/ssh-action@master

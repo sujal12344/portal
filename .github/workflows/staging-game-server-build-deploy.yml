@@ -46,7 +46,7 @@ jobs:
     name: Build staging image for game-server
     needs: [check-changes]
     if: needs.check-changes.outputs.gameserver-has-changes == 'true'
-    runs-on: self-hosted
+    runs-on: ubuntu
     steps:
       -
         name: Checkout

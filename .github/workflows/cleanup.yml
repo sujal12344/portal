@@ -6,7 +6,7 @@ on:
 jobs:
   clean-up-build-server:
     name: Clean up build server
-    runs-on: self-hosted
+    runs-on: ubuntu
     steps:
       - name: Executing remote commands
         uses: appleboy/ssh-action@master
