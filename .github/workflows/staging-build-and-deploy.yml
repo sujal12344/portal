@@ -129,7 +129,13 @@ jobs:
 
   prepare:
     name: Prepare for build
-    runs-on: ubuntu
+    runs-on: waves
+    container:
+      image: tkhoa2711/debian-curl
+    permissions:
+      contents: write
+      pull-requests: write
+      repository-projects: write
     steps:
       - name: Tagging current build run
         uses: mathieudutour/github-tag-action@v6.1
@@ -352,7 +358,9 @@ jobs:
           needs.check-changes.outputs.hunt-has-changes == 'true' ||
           needs.check-changes.outputs.images-has-changes == 'true'
         )
-      runs-on: ubuntu
+      runs-on: waves
+      container:
+        image: tkhoa2711/debian-curl
       steps:
         - name: Stop web tag
           #if: needs.check-changes.outputs.web-has-changes == 'true'
