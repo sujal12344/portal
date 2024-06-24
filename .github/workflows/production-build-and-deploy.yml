@@ -131,8 +131,9 @@ jobs:
     name: Prepare for build
     runs-on: waves
     permissions:
-      packages: write
-      contents: read
+      contents: write
+      pull-requests: write
+      repository-projects: write
     container:
       image: tkhoa2711/debian-curl
     steps:
