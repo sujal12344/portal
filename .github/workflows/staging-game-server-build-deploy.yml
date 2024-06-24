@@ -42,53 +42,39 @@ jobs:
     outputs:
       gameserver-has-changes: ${{ steps.gameserver.outputs.has-changes }}
 
-  build-game-server:
-    name: Build staging image for game-server
-    needs: [check-changes]
+  build-game-server-kaniko-test:
+    name: Build docker kaniko gameserver image
+    runs-on: waves
     if: needs.check-changes.outputs.gameserver-has-changes == 'true'
-    runs-on: ubuntu
+    container:
+      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
     steps:
-      -
-        name: Checkout
-        uses: actions/checkout@v4
-      -
-        name: Set up QEMU
-        uses: docker/setup-qemu-action@v2
-      -
-        name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v2
-      -
-        name: Login to GitHub Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      -
-        name: Build and push
-        uses: docker/build-push-action@v4
-        with:
-          context: .
-          platforms: linux/amd64
-          push: true
-          tags: ghcr.io/waves-ducks-core/staging-gameserver:latest
-          file: ./Dockerfile-game-staging
+      - name: Build and Push Image to GHCR with kaniko
+        run: |
+          cat <<EOF > /kaniko/.docker/config.json
+          {
+            "auths": {
+              "ghcr.io": {
+                "auth": "$(echo -n "$GIT_USERNAME:$GIT_PASSWORD" | base64 -w0)"
+              }
+            }
+          }
+          EOF
           
-      - name: Bump version and push version tag
-        uses: mathieudutour/github-tag-action@v6.1
-        if: needs.check-changes.outputs.gameserver-has-changes == 'true'
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: gameserver/staging/v${{ github.run_number }}
-          tag_prefix:
-            
-      - name: Bump version and push currnet tag
-        uses: mathieudutour/github-tag-action@v6.1
-        if: needs.check-changes.outputs.gameserver-has-changes == 'true'
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: gameserver/staging/current
-          tag_prefix:
+          /kaniko/executor --dockerfile="./cache/writer.Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}/cache"  \
+            --destination="$IMAGE_NAME" \
+            --destination="$IMAGE_NAME2" \
+            --destination="$IMAGE_NAME3" \
+            ${{ env.KANIKO_CACHE_ARGS }} \
+        env: # needed to authenticate to github and download the repo
+          GIT_USERNAME: ${{ github.repository_owner }}
+          GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          GH_REGISTRY: "ghcr.io"
+          IMAGE_NAME: "ghcr.io/gameserver/staging/v${{ github.run_number }}"
+          IMAGE_NAME2: "ghcr.io/gameserver/staging/current"
+          IMAGE_NAME3: "ghcr.io/waves-ducks-core/staging-gameserver:latest"
+          
   deploy:
       name: Deploy on staging
       needs: [check-changes, build-game-server]
