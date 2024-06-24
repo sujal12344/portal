@@ -12,7 +12,7 @@ on:
 jobs:
   check-changes:
     name: Changes
-    runs-on: waves
+    runs-on: self-hosted
     container:
       image: tkhoa2711/debian-curl
     steps:
@@ -56,7 +56,7 @@ jobs:
 
   frontend-lint:
     name: Frontend eslint
-    runs-on: waves
+    runs-on: self-hosted
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -83,7 +83,7 @@ jobs:
 
   frontend-typescript:
     name: Frontend typescript
-    runs-on: waves
+    runs-on: self-hosted
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -110,7 +110,7 @@ jobs:
 
   backend-lint:
     name: Backend eslint
-    runs-on: waves
+    runs-on: self-hosted
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -137,7 +137,7 @@ jobs:
 
   backend-integration-test:
     name: Backend integration test
-    runs-on: waves
+    runs-on: self-hosted
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -164,7 +164,7 @@ jobs:
 
   backend-typescript:
     name: Backend typescript
-    runs-on: waves
+    runs-on: self-hosted
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -189,37 +189,39 @@ jobs:
       - name: Run typescript
         run: cd ./backend && npx tsc -p ./tsconfig.json --noEmit
         
-#  build-web-kaniko-test:
-#    name: Build docker kaniko web image
-#    runs-on: waves
-#    container:
-#      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
-#    steps:
-#      - name: Build and Push Image to GHCR with kaniko
-#        run: |
-#          cat <<EOF > /kaniko/.docker/config.json
-#          {
-#            "auths": {
-#              "ghcr.io": {
-#                "auth": "$(echo -n "$GIT_USERNAME:$GIT_PASSWORD" | base64 -w0)"
-#              }
-#            }
-#          }
-#          EOF
-#
-#          /kaniko/executor --dockerfile="staging.Dockerfile" \
-#            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
-#            --destination="$IMAGE_NAME" \
-#            ${{ env.KANIKO_CACHE_ARGS }} \
-#        env: # needed to authenticate to github and download the repo
-#          GIT_USERNAME: ${{ github.repository_owner }}
-#          GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
-#          GH_REGISTRY: "ghcr.io"
-#          IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-ducks-image-service:pr-check"
+  build-web-kaniko-test:
+    name: Build docker kaniko web image
+    runs-on: self-hosted
+    needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
+    container:
+      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+    steps:
+      - name: Build and Push Image to GHCR with kaniko
+        run: |
+          cat <<EOF > /kaniko/.docker/config.json
+          {
+            "auths": {
+              "ghcr.io": {
+                "auth": "$(echo -n "$GIT_USERNAME:$GIT_PASSWORD" | base64 -w0)"
+              }
+            }
+          }
+          EOF
+
+          /kaniko/executor --dockerfile="staging.Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
+            --destination="$IMAGE_NAME" \
+            ${{ env.KANIKO_CACHE_ARGS }} \
+        env: # needed to authenticate to github and download the repo
+          GIT_USERNAME: ${{ github.repository_owner }}
+          GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          GH_REGISTRY: "ghcr.io"
+          IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-waves-ducks:pr-check"
 
   build-scan-kaniko-test:
-    name: Build docker kaniko web image
-    runs-on: waves
+    name: Build docker kaniko scan image
+    runs-on: self-hosted
+    needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
     container:
       image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
     steps:
@@ -243,48 +245,121 @@ jobs:
           GIT_USERNAME: ${{ github.repository_owner }}
           GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
           GH_REGISTRY: "ghcr.io"
-          IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-ducks-image-service:pr-check"
+          IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-waves-scan:pr-check"
           
-  build-web:
-    name: Build docker image test
-    runs-on: ubuntu
+  build-cache-kaniko-test:
+    name: Build docker kaniko cache image
+    runs-on: self-hosted
     needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
+    container:
+      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
     steps:
+      - name: Build and Push Image to GHCR with kaniko
+        run: |
+          cat <<EOF > /kaniko/.docker/config.json
+          {
+            "auths": {
+              "ghcr.io": {
+                "auth": "$(echo -n "$GIT_USERNAME:$GIT_PASSWORD" | base64 -w0)"
+              }
+            }
+          }
+          EOF
 
-      - name: Build scan image
-        uses: docker/build-push-action@v4
-        with:
-          context: ./scan
-          platforms: linux/amd64
-          push: false
+          /kaniko/executor --dockerfile="./cache/writer.Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}/cache"  \
+            --destination="$IMAGE_NAME" \
+            ${{ env.KANIKO_CACHE_ARGS }} \
+        env: # needed to authenticate to github and download the repo
+          GIT_USERNAME: ${{ github.repository_owner }}
+          GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          GH_REGISTRY: "ghcr.io"
+          IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-waves-cache-writer:pr-check"
+          
+  build-cache-reader-kaniko-test:
+    name: Build docker kaniko cache reader image
+    runs-on: self-hosted
+    needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
+    container:
+      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+    steps:
+      - name: Build and Push Image to GHCR with kaniko
+        run: |
+          cat <<EOF > /kaniko/.docker/config.json
+          {
+            "auths": {
+              "ghcr.io": {
+                "auth": "$(echo -n "$GIT_USERNAME:$GIT_PASSWORD" | base64 -w0)"
+              }
+            }
+          }
+          EOF
+          
+          /kaniko/executor --dockerfile="./cache/writer.Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}/cache"  \
+            --destination="$IMAGE_NAME" \
+            ${{ env.KANIKO_CACHE_ARGS }} \
+        env: # needed to authenticate to github and download the repo
+          GIT_USERNAME: ${{ github.repository_owner }}
+          GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          GH_REGISTRY: "ghcr.io"
+          IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-waves-cache-reader:pr-check"
+          
+  build-hunt-kaniko-test:
+    name: Build docker kaniko hunt image
+    runs-on: self-hosted
+    needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
+    container:
+      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+    steps:
+      - name: Build and Push Image to GHCR with kaniko
+        run: |
+          cat <<EOF > /kaniko/.docker/config.json
+          {
+            "auths": {
+              "ghcr.io": {
+                "auth": "$(echo -n "$GIT_USERNAME:$GIT_PASSWORD" | base64 -w0)"
+              }
+            }
+          }
+          EOF
+          
+          /kaniko/executor --dockerfile="Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}/hunt"  \
+            --destination="$IMAGE_NAME" \
+            ${{ env.KANIKO_CACHE_ARGS }} \
+        env: # needed to authenticate to github and download the repo
+          GIT_USERNAME: ${{ github.repository_owner }}
+          GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          GH_REGISTRY: "ghcr.io"
+          IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-waves-hunt:pr-check"
+  
+  build-images-kaniko-test:
+    name: Build docker kaniko images image
+    runs-on: self-hosted
+    needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
+    container:
+      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+    steps:
+      - name: Build and Push Image to GHCR with kaniko
+        run: |
+          cat <<EOF > /kaniko/.docker/config.json
+          {
+            "auths": {
+              "ghcr.io": {
+                "auth": "$(echo -n "$GIT_USERNAME:$GIT_PASSWORD" | base64 -w0)"
+              }
+            }
+          }
+          EOF
 
-      - name: Build cache writer
-        uses: docker/build-push-action@v4
-        with:
-          context: ./cache
-          platforms: linux/amd64
-          push: false
-          file: ./cache/writer.Dockerfile
+          /kaniko/executor --dockerfile="images.Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
+            --destination="$IMAGE_NAME" \
+            ${{ env.KANIKO_CACHE_ARGS }} \
+        env: # needed to authenticate to github and download the repo
+          GIT_USERNAME: ${{ github.repository_owner }}
+          GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          GH_REGISTRY: "ghcr.io"
+          IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-ducks-image-service:pr-check"        
 
-      - name: Build cache reader
-        uses: docker/build-push-action@v4
-        with:
-          context: ./cache
-          platforms: linux/amd64
-          push: false
-          file: ./cache/reader.Dockerfile
-
-      - name: Build hunt
-        uses: docker/build-push-action@v4
-        with:
-          context: ./hunt
-          platforms: linux/amd64
-          push: false
-
-      - name: Build images
-        uses: docker/build-push-action@v4
-        with:
-          context: .
-          platforms: linux/amd64
-          push: false
-          file: images.Dockerfile
