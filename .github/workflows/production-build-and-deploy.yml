@@ -130,6 +130,9 @@ jobs:
   prepare:
     name: Prepare for build
     runs-on: waves
+    permissions:
+      packages: write
+      contents: read
     container:
       image: tkhoa2711/debian-curl
     steps:
