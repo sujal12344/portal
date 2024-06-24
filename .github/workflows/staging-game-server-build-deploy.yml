@@ -9,7 +9,6 @@ jobs:
   check-changes:
     name: Changes
     runs-on: waves
-    needs: [check-changes]
     container:
       image: tkhoa2711/debian-curl
     steps:
@@ -46,6 +45,7 @@ jobs:
   build-game-server-kaniko-test:
     name: Build docker kaniko gameserver image
     runs-on: waves
+    needs: [check-changes]
     if: needs.check-changes.outputs.gameserver-has-changes == 'true'
     container:
       image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
