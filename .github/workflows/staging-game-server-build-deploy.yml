@@ -9,6 +9,7 @@ jobs:
   check-changes:
     name: Changes
     runs-on: waves
+    needs: [check-changes]
     container:
       image: tkhoa2711/debian-curl
     steps:
