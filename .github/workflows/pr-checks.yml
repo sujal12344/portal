@@ -1,6 +1,6 @@
 name: Checks
 env:
-  KANIKO_CACHE_ARGS: "--cache=true --cache-copy-layers=true -"
+  KANIKO_CACHE_ARGS: "--cache=true --cache-copy-layers=true"
   
 on:
   workflow_dispatch:
