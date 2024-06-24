@@ -1,5 +1,7 @@
 name: Checks
-
+env:
+  KANIKO_CACHE_ARGS: "--cache=true --cache-copy-layers=true -"
+  
 on:
   workflow_dispatch:
   pull_request:
@@ -186,7 +188,34 @@ jobs:
 
       - name: Run typescript
         run: cd ./backend && npx tsc -p ./tsconfig.json --noEmit
-  
+        
+  build-kaniko-test:
+    name: Build docker image test kaniko
+    runs-on: waves
+    container:
+      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+    steps:
+      - name: Build and Push Image to GHCR with kaniko
+        run: |
+          cat <<EOF > /kaniko/.docker/config.json
+          {
+            "auths": {
+              "ghcr.io": {
+                "auth": "$(echo -n "$GIT_USERNAME:$GIT_PASSWORD" | base64 -w0)"
+              }
+            }
+          }
+          EOF
+
+          /kaniko/executor --dockerfile="images.Dockerfile" \
+            --destination="$IMAGE_NAME" \
+            ${{ env.KANIKO_CACHE_ARGS }} \
+        env: # needed to authenticate to github and download the repo
+          GIT_USERNAME: ${{ github.repository_owner }}
+          GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          GH_REGISTRY: "ghcr.io"
+          IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-ducks-image-service:pr-check"
+          
   build-web:
     name: Build docker image test
     runs-on: ubuntu
