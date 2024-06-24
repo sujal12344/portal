@@ -7,9 +7,14 @@ env:
   
 jobs:
   check-changes:
-    name: Check changes
-    runs-on: ubuntu
+    name: Changes
+    runs-on: waves
+    container:
+      image: tkhoa2711/debian-curl
     steps:
+      - name: Install git
+        run: apt-get update && apt-get install -y git
+        
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -352,6 +357,7 @@ jobs:
         - name: Stop web tag
           #if: needs.check-changes.outputs.web-has-changes == 'true'
           uses: appleboy/ssh-action@master
+          continue-on-error: true
           with:
             host: ${{ secrets.STAGING_HOST }}
             username: ${{ secrets.STAGING_USERNAME }}
@@ -367,6 +373,7 @@ jobs:
         - name: Stop scan tag
           if: needs.check-changes.outputs.scan-has-changes == 'true'
           uses: appleboy/ssh-action@master
+          continue-on-error: true
           with:
             host: ${{ secrets.STAGING_HOST }}
             username: ${{ secrets.STAGING_USERNAME }}
@@ -382,6 +389,7 @@ jobs:
         - name: Stop cache-writer tag
           if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
           uses: appleboy/ssh-action@master
+          continue-on-error: true
           with:
             host: ${{ secrets.STAGING_HOST }}
             username: ${{ secrets.STAGING_USERNAME }}
@@ -397,6 +405,7 @@ jobs:
         - name: Stop cache-reader tag
           if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
           uses: appleboy/ssh-action@master
+          continue-on-error: true
           with:
             host: ${{ secrets.STAGING_HOST }}
             username: ${{ secrets.STAGING_USERNAME }}
@@ -412,6 +421,7 @@ jobs:
         - name: Stop hunt tag
           #if: needs.check-changes.outputs.hunt-has-changes == 'true'
           uses: appleboy/ssh-action@master
+          continue-on-error: true
           with:
             host: ${{ secrets.STAGING_HOST }}
             username: ${{ secrets.STAGING_USERNAME }}
@@ -427,6 +437,7 @@ jobs:
         - name: Stop images tag
           if: needs.check-changes.outputs.images-has-changes == 'true'
           uses: appleboy/ssh-action@master
+          continue-on-error: true
           with:
             host: ${{ secrets.STAGING_HOST }}
             username: ${{ secrets.STAGING_USERNAME }}
