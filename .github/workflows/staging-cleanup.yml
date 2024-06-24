@@ -9,7 +9,7 @@ on:
 jobs:
   clean-up-staging-server:
     name: Clean up staging server
-    runs-on: waves
+    runs-on: self-hosted
     container:
       image: tkhoa2711/debian-curl
     steps:

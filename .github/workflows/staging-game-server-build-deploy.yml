@@ -7,9 +7,14 @@ env:
   
 jobs:
   check-changes:
-    name: Check changes
+    name: Changes
     runs-on: self-hosted
+    container:
+      image: tkhoa2711/debian-curl
     steps:
+      - name: Install git
+        run: apt-get update && apt-get install -y git
+        
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -90,7 +95,12 @@ jobs:
           needs.check-changes.outputs.gameserver-has-changes == 'true'
         )
       runs-on: self-hosted
+      container:
+        image: tkhoa2711/debian-curl
       steps:
+        - name: Install git
+          run: apt-get update && apt-get install -y git
+          
         - name: Deploy
           uses: appleboy/ssh-action@master
           with:
