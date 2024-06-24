@@ -77,7 +77,7 @@ jobs:
           
   deploy:
       name: Deploy on staging
-      needs: [check-changes, build-game-server]
+      needs: [check-changes, build-game-server-kaniko-test]
       if: |
         ${{ success() }} && (
           needs.check-changes.outputs.gameserver-has-changes == 'true'
