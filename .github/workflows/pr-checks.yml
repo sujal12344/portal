@@ -12,7 +12,7 @@ on:
 jobs:
   check-changes:
     name: Changes
-    runs-on: self-hosted
+    runs-on: waves
     container:
       image: tkhoa2711/debian-curl
     steps:
@@ -56,7 +56,7 @@ jobs:
 
   frontend-lint:
     name: Frontend eslint
-    runs-on: self-hosted
+    runs-on: waves
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -83,7 +83,7 @@ jobs:
 
   frontend-typescript:
     name: Frontend typescript
-    runs-on: self-hosted
+    runs-on: waves
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -110,7 +110,7 @@ jobs:
 
   backend-lint:
     name: Backend eslint
-    runs-on: self-hosted
+    runs-on: waves
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -137,7 +137,7 @@ jobs:
 
   backend-integration-test:
     name: Backend integration test
-    runs-on: self-hosted
+    runs-on: waves
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -164,7 +164,7 @@ jobs:
 
   backend-typescript:
     name: Backend typescript
-    runs-on: self-hosted
+    runs-on: waves
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -191,7 +191,7 @@ jobs:
         
   build-web-kaniko-test:
     name: Build docker kaniko web image
-    runs-on: self-hosted
+    runs-on: waves
     needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
     container:
       image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
@@ -220,7 +220,7 @@ jobs:
 
   build-scan-kaniko-test:
     name: Build docker kaniko scan image
-    runs-on: self-hosted
+    runs-on: waves
     needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
     container:
       image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
@@ -249,7 +249,7 @@ jobs:
           
   build-cache-kaniko-test:
     name: Build docker kaniko cache image
-    runs-on: self-hosted
+    runs-on: waves
     needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
     container:
       image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
@@ -278,7 +278,7 @@ jobs:
           
   build-cache-reader-kaniko-test:
     name: Build docker kaniko cache reader image
-    runs-on: self-hosted
+    runs-on: waves
     needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
     container:
       image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
@@ -307,7 +307,7 @@ jobs:
           
   build-hunt-kaniko-test:
     name: Build docker kaniko hunt image
-    runs-on: self-hosted
+    runs-on: waves
     needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
     container:
       image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
@@ -336,7 +336,7 @@ jobs:
   
   build-images-kaniko-test:
     name: Build docker kaniko images image
-    runs-on: self-hosted
+    runs-on: waves
     needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
     container:
       image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image

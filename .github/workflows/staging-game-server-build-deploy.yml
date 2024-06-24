@@ -8,7 +8,7 @@ env:
 jobs:
   check-changes:
     name: Changes
-    runs-on: self-hosted
+    runs-on: waves
     container:
       image: tkhoa2711/debian-curl
     steps:
@@ -96,7 +96,7 @@ jobs:
         ${{ success() }} && (
           needs.check-changes.outputs.gameserver-has-changes == 'true'
         )
-      runs-on: self-hosted
+      runs-on: waves
       container:
         image: tkhoa2711/debian-curl
       steps:
