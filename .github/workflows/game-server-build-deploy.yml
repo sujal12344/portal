@@ -62,7 +62,7 @@ jobs:
           }
           EOF
           
-          /kaniko/executor --dockerfile="./Dockerfile-game-staging" \
+          /kaniko/executor --dockerfile="./Dockerfile-game" \
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --destination="$IMAGE_NAME" \
             ${{ env.KANIKO_CACHE_ARGS }} \
