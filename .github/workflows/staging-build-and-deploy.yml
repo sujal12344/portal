@@ -197,7 +197,7 @@ jobs:
 
           /kaniko/executor --dockerfile="./scan.Dockerfile" \
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
-            --context-sub-path="./cache" \
+            --context-sub-path="./scan" \
             --destination="$IMAGE_NAME" \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
