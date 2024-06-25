@@ -32,7 +32,7 @@ jobs:
         run: |
           if git show-ref --tags "refs/tags/web/staging/current" >/dev/null 2>&1
             then
-                if git diff --shortstat web/staging/current -- shared/ src/ backend/ public/ | grep ""; then
+                if git diff --shortstat web/staging/current -- shared/ src/ backend/ public/ .github/  | grep ""; then
                         echo "::set-output name=has-changes::true";
                       else
                         echo "::set-output name=has-changes::false";
@@ -48,7 +48,7 @@ jobs:
         run: |
           if git show-ref --tags "refs/tags/cache-reader/staging/current" >/dev/null 2>&1
             then
-                if git diff --shortstat cache-reader/staging/current -- cache/cache-common/ cache/cache-reader-service/ cache/reader.Dockerfile | grep ""; then
+                if git diff --shortstat cache-reader/staging/current -- cache/cache-common/ cache/cache-reader-service/ cache/reader.Dockerfile .github/ | grep ""; then
                         echo "::set-output name=has-changes::true";
                       else
                         echo "::set-output name=has-changes::false";
@@ -64,7 +64,7 @@ jobs:
         run: |
           if git show-ref --tags "refs/tags/cache-writer/staging/current" >/dev/null 2>&1
             then
-                if git diff --shortstat cache-writer/staging/current -- cache/cache-common/ cache/cache-writer-service/ cache/writer.Dockerfile | grep ""; then
+                if git diff --shortstat cache-writer/staging/current -- cache/cache-common/ cache/cache-writer-service/ cache/writer.Dockerfile .github/  | grep ""; then
                         echo "::set-output name=has-changes::true";
                       else
                         echo "::set-output name=has-changes::false";
@@ -80,7 +80,7 @@ jobs:
         run: |
           if git show-ref --tags "refs/tags/scan/staging/current" >/dev/null 2>&1
             then
-                if git diff --shortstat scan/staging/current -- scan/ | grep ""; then
+                if git diff --shortstat scan/staging/current -- scan/ .github/  | grep ""; then
                         echo "::set-output name=has-changes::true";
                       else
                         echo "::set-output name=has-changes::false";
@@ -95,7 +95,7 @@ jobs:
         run: |
           if git show-ref --tags "refs/tags/hunt/staging/current" >/dev/null 2>&1
             then
-                if git diff --shortstat hunt/staging/current -- hunt/ | grep ""; then
+                if git diff --shortstat hunt/staging/current -- hunt/ .github/ | grep ""; then
                         echo "::set-output name=has-changes::true";
                       else
                         echo "::set-output name=has-changes::false";
@@ -110,7 +110,7 @@ jobs:
         run: |
           if git show-ref --tags "refs/tags/images/staging/current" >/dev/null 2>&1
             then
-                if git diff --shortstat images/staging/current -- image-service/ | grep ""; then
+                if git diff --shortstat images/staging/current -- image-service/ .github/ | grep ""; then
                         echo "::set-output name=has-changes::true";
                       else
                         echo "::set-output name=has-changes::false";
