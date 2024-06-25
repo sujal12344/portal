@@ -297,7 +297,7 @@ jobs:
           }
           EOF
           
-          /kaniko/executor --dockerfile="./writer.Dockerfile" \
+          /kaniko/executor --dockerfile="./reader.Dockerfile" \
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --context-sub-path="./cache" \
             --destination="$IMAGE_NAME" \
