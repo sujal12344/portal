@@ -195,7 +195,7 @@ jobs:
           }
           EOF
 
-          /kaniko/executor --dockerfile="./Dockerfile" \
+          /kaniko/executor --dockerfile="./scan/Dockerfile" \
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --context-sub-path="./scan" \          
             --destination="$IMAGE_NAME" \
@@ -288,7 +288,7 @@ jobs:
           }
           EOF
           
-          /kaniko/executor --dockerfile="./Dockerfile" \
+          /kaniko/executor --dockerfile="./hunt/Dockerfile" \
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --context-sub-path="./hunt" \
             --destination="$IMAGE_NAME" \
