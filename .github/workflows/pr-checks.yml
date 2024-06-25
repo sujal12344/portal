@@ -28,25 +28,25 @@ jobs:
         uses: marceloprado/has-changed-path@v1
         id: frontend-has-changes
         with:
-          paths: src shared
+          paths: src shared .github
 
       - name: Check if backend files have changes
         uses: marceloprado/has-changed-path@v1
         id: backend-has-changes
         with:
-          paths: backend shared
+          paths: backend shared .github
 
       - name: Check if cache reader files have changes
         uses: marceloprado/has-changed-path@v1
         id: cache-reader-has-changes
         with:
-          paths: cache/cache-common cache/cache-reader-service
+          paths: cache/cache-common cache/cache-reader-service .github
 
       - name: Check if cache writer files have changes
         uses: marceloprado/has-changed-path@v1
         id: cache-writer-has-changes
         with:
-          paths: cache/cache-common cache/cache-writer-service
+          paths: cache/cache-common cache/cache-writer-service .github
 
     outputs:
       frontend-has-changes: ${{ steps.frontend-has-changes.outputs.changed }}

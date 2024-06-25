@@ -197,14 +197,14 @@ jobs:
 
           /kaniko/executor --dockerfile="./scan/Dockerfile" \
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
-            --context-sub-path="./scan" \          
+            --context-sub-path="./scan" \  
             --destination="$IMAGE_NAME" \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
           GIT_USERNAME: ${{ github.repository_owner }}
           GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
           GH_REGISTRY: "ghcr.io"
-          IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-waves-scan:latest"
+          IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-waves-scan:latest"    
 
   build-cache-writer-kaniko:
     name: Build docker kaniko cache image
