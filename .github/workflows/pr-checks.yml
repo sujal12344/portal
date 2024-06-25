@@ -237,8 +237,9 @@ jobs:
           }
           EOF
 
-          /kaniko/executor --dockerfile="Dockerfile" \
-            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}/scan"  \
+          /kaniko/executor --dockerfile="./scan.Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
+            --context-sub-path="./scan" \
             --destination="$IMAGE_NAME" \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
@@ -266,8 +267,9 @@ jobs:
           }
           EOF
 
-          /kaniko/executor --dockerfile="./cache/writer.Dockerfile" \
-            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}/cache"  \
+          /kaniko/executor --dockerfile="./writer.Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
+            --context-sub-path="./cache" \
             --destination="$IMAGE_NAME" \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
@@ -295,8 +297,9 @@ jobs:
           }
           EOF
           
-          /kaniko/executor --dockerfile="./cache/writer.Dockerfile" \
-            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}/cache"  \
+          /kaniko/executor --dockerfile="./writer.Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
+            --context-sub-path="./cache" \
             --destination="$IMAGE_NAME" \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
@@ -324,8 +327,9 @@ jobs:
           }
           EOF
           
-          /kaniko/executor --dockerfile="Dockerfile" \
-            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}/hunt"  \
+          /kaniko/executor --dockerfile="./hunt/Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
+            --context-sub-path="./hunt" \
             --destination="$IMAGE_NAME" \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
