@@ -224,8 +224,9 @@ jobs:
           }
           EOF
 
-          /kaniko/executor --dockerfile="./cache/writer.Dockerfile" \
-            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}/cache"  \
+          /kaniko/executor --dockerfile="./writer.Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
+            --context-sub-path="./cache" \
             --destination="$IMAGE_NAME" \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
@@ -254,8 +255,9 @@ jobs:
           }
           EOF
 
-          /kaniko/executor --dockerfile="./cache/writer.Dockerfile" \
-            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}/cache"  \
+          /kaniko/executor --dockerfile="./writer.Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
+            --context-sub-path="./cache" \
             --destination="$IMAGE_NAME" \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
