@@ -9,7 +9,9 @@ on:
 jobs:
   clean-up-production-server:
     name: Clean up production server
-    runs-on: ubuntu
+    runs-on: waves
+    container:
+      image: tkhoa2711/debian-curl
     steps:
       - name: Executing remote commands
         uses: appleboy/ssh-action@master
