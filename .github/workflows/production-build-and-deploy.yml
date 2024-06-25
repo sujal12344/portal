@@ -360,14 +360,14 @@ jobs:
       name: Deploy on production
       needs: [check-changes, build-web-kaniko-test, build-scan-kaniko-test, build-cache-writer, build-cache-reader, build-hunt, build-images]
       if: |
-        ${{ success() }} && (
+        ${{ success()  && (
           needs.check-changes.outputs.web-has-changes == 'true' ||
           needs.check-changes.outputs.scan-has-changes == 'true' ||
           needs.check-changes.outputs.cache-writer-has-changes == 'true' ||
           needs.check-changes.outputs.cache-reader-has-changes == 'true' ||
           needs.check-changes.outputs.hunt-has-changes == 'true' ||
           needs.check-changes.outputs.images-has-changes == 'true'
-        )
+        )}}
       runs-on: waves
       container:
         image: tkhoa2711/debian-curl

@@ -333,14 +333,14 @@ jobs:
       name: Deploy on staging
       needs: [check-changes, build-web-kaniko, build-scan-kaniko, build-cache-writer-kaniko, build-cache-reader-kaniko, build-hunt-kaniko, build-images-kaniko]
       if: |
-        ${{ success() }} && (
+        ${{ success()  && (
           needs.check-changes.outputs.web-has-changes == 'true' ||
           needs.check-changes.outputs.scan-has-changes == 'true' ||
           needs.check-changes.outputs.cache-writer-has-changes == 'true' ||
           needs.check-changes.outputs.cache-reader-has-changes == 'true' ||
           needs.check-changes.outputs.hunt-has-changes == 'true' ||
           needs.check-changes.outputs.images-has-changes == 'true'
-        )
+        )}}
       runs-on: waves
       container:
         image: tkhoa2711/debian-curl
