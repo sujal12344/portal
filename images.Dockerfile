@@ -1,4 +1,4 @@
-FROM ghcr.io/puppeteer/puppeteer:latest
+FROM node:18-slim
 WORKDIR /app
 USER root
 COPY image-service/package.json /app/
