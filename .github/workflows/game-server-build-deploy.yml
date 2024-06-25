@@ -4,7 +4,8 @@ on: [workflow_dispatch]
 
 env:
   GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
-
+  KANIKO_CACHE_ARGS: "--cache=true --cache-copy-layers=true"
+  
 jobs:
   check-changes:
     name: Changes
