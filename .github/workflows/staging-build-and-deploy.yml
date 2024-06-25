@@ -195,11 +195,11 @@ jobs:
           }
           EOF
 
-          /kaniko/executor --dockerfile="./scan/Dockerfile" \
+          /kaniko/executor --dockerfile="./scan.Dockerfile" \
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --context-sub-path="./scan" \  
             --destination="$IMAGE_NAME" \
-            ${{ env.KANIKO_CACHE_ARGS }} \
+            ${{ env.KANIKO_CACHE_ARGS }} 
         env: # needed to authenticate to github and download the repo
           GIT_USERNAME: ${{ github.repository_owner }}
           GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
