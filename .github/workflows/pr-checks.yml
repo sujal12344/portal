@@ -266,7 +266,7 @@ jobs:
           }
           EOF
 
-          /kaniko/executor --dockerfile="./cache/writer.Dockerfile" \
+          /kaniko/executor --dockerfile="./writer.Dockerfile" \
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}/cache"  \
             --destination="$IMAGE_NAME" \
             ${{ env.KANIKO_CACHE_ARGS }} \
@@ -295,7 +295,7 @@ jobs:
           }
           EOF
           
-          /kaniko/executor --dockerfile="./cache/writer.Dockerfile" \
+          /kaniko/executor --dockerfile="./writer.Dockerfile" \
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}/cache"  \
             --destination="$IMAGE_NAME" \
             ${{ env.KANIKO_CACHE_ARGS }} \
