@@ -3,6 +3,9 @@ env:
   KANIKO_CACHE_ARGS: "--cache=true --cache-copy-layers=true"
   
 on:
+  push:
+    branches:
+      - master
   workflow_dispatch:
   pull_request:
     branches:
@@ -191,6 +194,9 @@ jobs:
         
   build-web-kaniko-test:
     name: Build docker kaniko web image
+    ##This is a known issue and so we need to disable for pull_request
+    #https://github.com/GoogleContainerTools/kaniko/issues/3011
+    if: github.event_name != 'pull_request'
     runs-on: waves
     needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
     container:
@@ -221,6 +227,9 @@ jobs:
   build-scan-kaniko-test:
     name: Build docker kaniko scan image
     runs-on: waves
+    ##This is a known issue and so we need to disable for pull_request
+    #https://github.com/GoogleContainerTools/kaniko/issues/3011
+    if: github.event_name != 'pull_request'
     needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
     container:
       image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
@@ -251,6 +260,9 @@ jobs:
   build-cache-kaniko-test:
     name: Build docker kaniko cache image
     runs-on: waves
+    ##This is a known issue and so we need to disable for pull_request
+    #https://github.com/GoogleContainerTools/kaniko/issues/3011
+    if: github.event_name != 'pull_request'
     needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
     container:
       image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
@@ -281,6 +293,9 @@ jobs:
   build-cache-reader-kaniko-test:
     name: Build docker kaniko cache reader image
     runs-on: waves
+    ##This is a known issue and so we need to disable for pull_request
+    #https://github.com/GoogleContainerTools/kaniko/issues/3011
+    if: github.event_name != 'pull_request'
     needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
     container:
       image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
@@ -311,6 +326,9 @@ jobs:
   build-hunt-kaniko-test:
     name: Build docker kaniko hunt image
     runs-on: waves
+    ##This is a known issue and so we need to disable for pull_request
+    #https://github.com/GoogleContainerTools/kaniko/issues/3011
+    if: github.event_name != 'pull_request'
     needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
     container:
       image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
@@ -341,6 +359,9 @@ jobs:
   build-images-kaniko-test:
     name: Build docker kaniko images image
     runs-on: waves
+    ##This is a known issue and so we need to disable for pull_request
+    #https://github.com/GoogleContainerTools/kaniko/issues/3011
+    if: github.event_name != 'pull_request'
     needs: [backend-typescript,backend-integration-test,backend-lint,frontend-typescript,frontend-lint]
     container:
       image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
