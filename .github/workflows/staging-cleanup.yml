@@ -5,7 +5,11 @@ on:
     workflows: ["Build and deploy staging"]
     types:
       - completed
-
+      - 
+concurrency:
+  group: ci-clean-${{ github.ref }}
+  cancel-in-progress: true
+  
 jobs:
   clean-up-staging-server:
     name: Clean up staging server

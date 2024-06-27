@@ -12,6 +12,10 @@ on:
       - master
       - release/*
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+  
 jobs:
   check-changes:
     name: Changes

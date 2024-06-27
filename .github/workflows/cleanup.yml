@@ -2,6 +2,10 @@ name: Cleanup
 
 on:
   workflow_dispatch:
+    
+concurrency:
+  group: ci-clean-prd-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   clean-up-build-server:
