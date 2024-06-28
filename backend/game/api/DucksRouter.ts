@@ -58,6 +58,12 @@ DucksRouter.get('/stats/:duckId', async (req, res) => {
     res.json(duck);
 });
 
+DucksRouter.get('/stats/all', async (req, res) => {
+    const duck = await DuckModel.find({ stats: true }).lean();
+
+    res.json(duck);
+});
+
 /**
  * Смена фермы
  * axios.put(`${this.API_PREFIX}/ducks/selectedFarm/:duckId/:farmContract`)

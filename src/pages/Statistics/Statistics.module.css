@@ -48,6 +48,23 @@
     }
 }
 
+@media (max-width: 750px) {
+    .totals,
+    .totalsCent {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .totalsCent > * {
+        margin-top: 5px;
+    }
+
+    .label {
+        margin-right: 6%;
+    }
+}
+
 @media (max-width: 1250px) {
     .main {
         grid-template-columns: 1fr;

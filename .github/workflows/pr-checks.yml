@@ -1,6 +1,6 @@
 name: Checks
 env:
-  KANIKO_CACHE_ARGS: "--cache=true --cache-copy-layers=true"
+  KANIKO_CACHE_ARGS: "--cache=true --cache-copy-layers=true --verbosity=debug"
   
 on:
   push:
@@ -217,7 +217,6 @@ jobs:
             }
           }
           EOF
-
           /kaniko/executor --dockerfile="staging.Dockerfile" \
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --destination="$IMAGE_NAME" \
@@ -390,5 +389,5 @@ jobs:
           GIT_USERNAME: ${{ github.repository_owner }}
           GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
           GH_REGISTRY: "ghcr.io"
-          IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-ducks-image-service:pr-check"        
+          IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-ducks-image-service:pr-check"
 

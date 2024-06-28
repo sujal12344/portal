@@ -63,6 +63,8 @@ const Routes = ({ location }) => (
             <Route path={ROUTES.RAFFLE} component={AppRoutes} />
             <Route path={ROUTES.POOL} component={AppRoutes} />
             <Route path={ROUTES.STATISTICS} component={AppRoutes} />
+            <Route path={ROUTES.WARS_STATS_DETAILS} component={AppRoutes} />
+            <Route path={ROUTES.WARS_STATS_PLAYERS_DETAILS} component={AppRoutes} />
             <Route path={ROUTES.BREEDING_CALCULATOR} component={AppRoutes} />
             <Route path={ROUTES.ITEM_CRAFTING} component={AppRoutes} />
 

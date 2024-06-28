@@ -1,3 +1,4 @@
+import { IGameType } from '$shared/types/games';
 import type { IDucksStatsItem, IDuckType, IDuckWarsStats, IFarmType, IPlayerState, WarsState } from '../../types';
 import { isDevEnv } from '../../utils';
 import type CommonHelperService from '../helper/CommonHelperService';
@@ -50,6 +51,9 @@ abstract class CommonGameApiService {
 
     fetchDuckAtWarsDetails = (duckId: string): Promise<IDuckWarsStats> =>
         this.helperService.http.get(`${this.API_PREFIX}/ducks/details/${duckId}`).then(({ data }) => data);
+
+    fetchAllStats = (): Promise<IGameType[]> =>
+        this.helperService.http.get(`${this.API_URL}/v1/laps`).then(({ data }) => data);
 }
 
 export default CommonGameApiService;

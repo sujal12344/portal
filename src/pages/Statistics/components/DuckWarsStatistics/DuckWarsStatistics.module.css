@@ -1,0 +1,37 @@
+.tableContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.link {
+    color: black;
+    text-decoration: none;
+}
+
+.link:hover {
+    color: black;
+    text-decoration: none;
+}
+
+.tdCenter {
+    text-align: center;
+}
+
+.searchLap {
+    display: flex;
+    flex-direction: row;
+    width: 50%;
+    margin-bottom: 15px;
+}
+
+.searchButton {
+    margin-left: 10px;
+    position: relative;
+    bottom: 10px;
+}
+
+.statsTable {
+    font-size: 12pt;
+}

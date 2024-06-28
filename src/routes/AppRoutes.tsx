@@ -6,6 +6,8 @@ import Base from '$/components/layout/Base';
 import PageLoader from '$/components/common/PageLoader';
 import { ONBOARDING } from '$/browser/localStorage';
 import useLocalStorage from '$/hooks/local-storage';
+import StatisticsStatsDetails from '$/pages/StatisticsStatsDetails';
+import StatsPlayerDetails from '$/pages/StatsPlayersDetails';
 
 const Guide = lazy(() => import('../pages/GuidePage'));
 const Lottery = lazy(() => import('../pages/LotteryPage'));
@@ -92,6 +94,8 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.MARKETPLACE_RENT} component={MarketplaceRental} />
                     <Route path={ROUTES.POOL} component={Pool} />
                     <Route path={ROUTES.STATISTICS} component={Statistics} />
+                    <Route path={ROUTES.WARS_STATS_DETAILS} component={StatisticsStatsDetails} />
+                    <Route path={ROUTES.WARS_STATS_PLAYERS_DETAILS} component={StatsPlayerDetails} />
                     <Route path={ROUTES.BREEDING_CALCULATOR} component={Calculator} />
                     <Route path={ROUTES.MARKETPLACE_STATISTICS} component={MarketplaceStatistics} />
                     <Route path={ROUTES.COLLECTIVE_FARMS} component={CollectiveFarms} />

@@ -1190,6 +1190,35 @@
             "total": "Total",
             "total_open": "Total - Abierta",
             "total_finished": "Total - Finalizada"
+        },
+        "wars": {
+            "start_date": "Fecha de inicio",
+            "end_date": "Fecha final",
+            "actions": "Comportamiento",
+            "lap_id": "Lap id",
+            "details": {
+                "farm": "Farm",
+                "ducks_count": "Cantidad de patos",
+                "position": "Posición",
+                "name": "Nombre",
+                "no_data_available": "Datos no disponibles"
+            },
+            "players": {
+                "title": "Detalles del jugador",
+                "position": "Posición",
+                "address": "Dirección",
+                "farm": "Farm",
+                "calculated_reward": "Recompensa calculada",
+                "win_rate": "Ratio de victorias",
+                "wins": "Victorias",
+                "loses": "Pierde"
+            },
+            "monthly": {
+                "position": "Posición",
+                "address": "Dirección",
+                "wins": "Victorias",
+                "month-date": "Mes"
+            }
         }
     },
     "pool": {

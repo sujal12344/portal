@@ -1,0 +1,101 @@
+.tableContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.buttonComeBack {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    margin-left: 30px;
+}
+
+.link {
+    color: white;
+    text-decoration: none;
+}
+
+.link:hover {
+    color: white;
+    text-decoration: none;
+}
+
+.tableDesktop {
+    display: block;
+}
+
+.tableMobile {
+    display: none;
+}
+
+.tableDesktop,
+.tableMobile {
+    font-size: 12pt;
+}
+
+.totalItemDesktop {
+    display: grid;
+    justify-content: space-between;
+    margin: 30px 20px;
+    gap: 10px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.totalItemDates {
+    display: flex;
+    flex-direction: row;
+}
+
+.totalItemDates > * {
+    margin-right: 5px;
+}
+
+.totalItemMobile {
+    display: none;
+}
+
+@media screen and (max-width: 750px) {
+    .generalData {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .generalData > * {
+        margin-top: 5px;
+    }
+
+    .tableDesktop {
+        display: none;
+    }
+
+    .tableMobile {
+        display: block;
+        margin-left: 4px;
+    }
+
+    .totalItemDates {
+        display: flex;
+        flex-direction: row;
+    }
+
+    .totalItemDates > * {
+        margin-right: 5px;
+    }
+
+    .totalItemDesktop {
+        display: none;
+    }
+
+    .totalItemMobile {
+        display: block;
+        margin-left: 5%;
+        margin-bottom: 10px;
+    }
+
+    .totalItemMobile > * {
+        margin-top: 5px;
+    }
+}

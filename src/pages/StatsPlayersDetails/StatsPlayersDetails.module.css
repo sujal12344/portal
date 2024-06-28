@@ -1,0 +1,53 @@
+.tableContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.buttonComeBack {
+    margin-top: 5px;
+    margin-bottom: 15px;
+    margin-left: 30px;
+}
+
+.link {
+    color: white;
+    text-decoration: none;
+}
+
+.link:hover {
+    color: white;
+    text-decoration: none;
+}
+
+.generalData {
+    display: grid;
+    justify-content: space-between;
+    margin: 30px 20px;
+    gap: 10px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.tableMobile {
+    display: none;
+}
+
+.tableDesktop {
+    display: block;
+}
+
+@media screen and (max-width: 750px) {
+    .tableDesktop {
+        display: none;
+    }
+
+    .tableMobile {
+        display: block;
+    }
+}

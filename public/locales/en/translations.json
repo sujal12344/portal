@@ -1239,6 +1239,32 @@
             "total": "Total",
             "total_open": "Total - Open",
             "total_finished": "Total - Finished"
+        },
+        "wars": {
+            "start_date": "Start date",
+            "end_date": "End date",
+            "actions": "Actions",
+            "lap_id": "Lap id",
+            "wins": "Wins",
+            "details": {
+                "farm": "Farm",
+                "ducks_count": "Ducks count",
+                "earned": "Earned",
+                "players": "Players",
+                "position": "Position",
+                "name": "Name",
+                "no_data_available": "No data available"
+            },
+            "players": {
+                "title": "Player details",
+                "position": "Position",
+                "address": "Address",
+                "farm": "Farm",
+                "calculated_reward": "Calculated Reward",
+                "win_rate": "Win Rate",
+                "wins": "Wins",
+                "loses": "Loses"
+            }
         }
     },
     "pool": {
