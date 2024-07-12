@@ -335,7 +335,7 @@ jobs:
 
   deploy:
       name: Deploy on production
-      needs: [check-changes, build-web-kaniko-test, build-scan-kaniko-test, build-cache-writer, build-cache-reader, build-hunt, build-images]
+      needs: [check-changes, build-web-kaniko, build-scan-kaniko, build-cache-writer-kaniko, build-cache-reader-kaniko, build-hunt-kaniko, build-images-kaniko]
       if: |
         ${{ success()  && (
           needs.check-changes.outputs.web-has-changes == 'true' ||
