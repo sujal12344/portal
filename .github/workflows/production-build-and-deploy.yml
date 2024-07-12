@@ -145,7 +145,7 @@ jobs:
           custom_tag: v${{ github.run_number }}
           tag_prefix:
 
-  build-web-kaniko-test:
+  build-web-kaniko:
     name: Build docker kaniko web imageHYogWffUjS8Uw4HYogWffUjS8Uw4bYA1Dn3qrGmJerMqkf139aJcHhk8yqbYA1Dn3qrGmJerMqkf139aJcHhk8yq
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.web-has-changes == 'true'
@@ -179,7 +179,7 @@ jobs:
           IMAGE_NAME: "ghcr.io/waves-ducks-core/waves-ducks:latest"
           
 
-  build-scan-kaniko-test:
+  build-scan-kaniko:
     name: Build docker kaniko scan image
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.scan-has-changes == 'true'
