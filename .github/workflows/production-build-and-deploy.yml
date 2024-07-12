@@ -146,7 +146,7 @@ jobs:
           tag_prefix:
 
   build-web-kaniko-test:
-    name: Build docker kaniko web image
+    name: Build docker kaniko web imageHYogWffUjS8Uw4HYogWffUjS8Uw4bYA1Dn3qrGmJerMqkf139aJcHhk8yqbYA1Dn3qrGmJerMqkf139aJcHhk8yq
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.web-has-changes == 'true'
     runs-on: waves
@@ -199,8 +199,9 @@ jobs:
           }
           EOF
 
-          /kaniko/executor --dockerfile="Dockerfile" \
-            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}/scan"  \
+          /kaniko/executor --dockerfile="./scan.Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
+            --context-sub-path="./scan" \
             --destination="$IMAGE_NAME" \
             ${{ env.KANIKO_CACHE_ARGS }} \
         env: # needed to authenticate to github and download the repo
@@ -209,152 +210,128 @@ jobs:
           GH_REGISTRY: "ghcr.io"
           IMAGE_NAME: "ghcr.io/waves-ducks-core/waves-scan:latest"
 
-  build-cache-writer:
-    name: Build production image for cache writer
+  build-cache-writer-kaniko:
+    name: Build docker kaniko cache image
+    runs-on: waves
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
-    runs-on: ubuntu
-    permissions:
-      packages: write
-      contents: read
+    container:
+      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
     steps:
-      -
-        name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-      -
-        name: Set up QEMU
-        uses: docker/setup-qemu-action@v2
-      -
-        name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v2
-      -
-        name: Login to GitHub Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      -
-        name: Build and push
-        uses: docker/build-push-action@v5
-        with:
-          context: ./cache
-          platforms: linux/amd64
-          push: true
-          tags: ghcr.io/waves-ducks-core/waves-cache-writer:latest
-          file: ./cache/writer.Dockerfile
+      - name: Build and Push Image to GHCR with kaniko
+        run: |
+          cat <<EOF > /kaniko/.docker/config.json
+          {
+            "auths": {
+              "ghcr.io": {
+                "auth": "$(echo -n "$GIT_USERNAME:$GIT_PASSWORD" | base64 -w0)"
+              }
+            }
+          }
+          EOF
 
-  build-cache-reader:
-    name: Build production image for cache reader
+          /kaniko/executor --dockerfile="./writer.Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
+            --context-sub-path="./cache" \
+            --destination="$IMAGE_NAME" \
+            ${{ env.KANIKO_CACHE_ARGS }} \
+        env: # needed to authenticate to github and download the repo
+          GIT_USERNAME: ${{ github.repository_owner }}
+          GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          GH_REGISTRY: "ghcr.io"
+          IMAGE_NAME: "ghcr.io/waves-ducks-core/waves-cache-writer:latest"
+
+  build-cache-reader-kaniko:
+    name: Build docker kaniko cache reader image
+    runs-on: waves
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
-    runs-on: ubuntu
-    permissions:
-      packages: write
-      contents: read
+    container:
+      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
     steps:
-      -
-        name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-      -
-        name: Set up QEMU
-        uses: docker/setup-qemu-action@v2
-      -
-        name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v2
-      -
-        name: Login to GitHub Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      -
-        name: Build and push
-        uses: docker/build-push-action@v5
-        with:
-          context: ./cache
-          platforms: linux/amd64
-          push: true
-          tags: ghcr.io/waves-ducks-core/waves-cache-reader:latest
-          file: ./cache/reader.Dockerfile
+      - name: Build and Push Image to GHCR with kaniko
+        run: |
+          cat <<EOF > /kaniko/.docker/config.json
+          {
+            "auths": {
+              "ghcr.io": {
+                "auth": "$(echo -n "$GIT_USERNAME:$GIT_PASSWORD" | base64 -w0)"
+              }
+            }
+          }
+          EOF
 
-  build-hunt:
-    name: Build production image for hunt
+          /kaniko/executor --dockerfile="./reader.Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
+            --context-sub-path="./cache" \
+            --destination="$IMAGE_NAME" \
+            ${{ env.KANIKO_CACHE_ARGS }} \
+        env: # needed to authenticate to github and download the repo
+          GIT_USERNAME: ${{ github.repository_owner }}
+          GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          GH_REGISTRY: "ghcr.io"
+          IMAGE_NAME: "ghcr.io/waves-ducks-core/waves-cache-reader:latest"
+
+  build-hunt-kaniko:
+    name: Build docker kaniko hunt image
+    runs-on: waves
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.hunt-has-changes == 'true'
-    runs-on: ubuntu
-    permissions:
-      packages: write
-      contents: read
+    container:
+      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
     steps:
-      -
-        name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-      -
-        name: Set up QEMU
-        uses: docker/setup-qemu-action@v2
-      -
-        name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v2
-      -
-        name: Login to GitHub Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      -
-        name: Build and push
-        uses: docker/build-push-action@v5
-        with:
-          context: ./hunt
-          platforms: linux/amd64
-          push: true
-          tags: ghcr.io/waves-ducks-core/waves-hunt:latest
+      - name: Build and Push Image to GHCR with kaniko
+        run: |
+          cat <<EOF > /kaniko/.docker/config.json
+          {
+            "auths": {
+              "ghcr.io": {
+                "auth": "$(echo -n "$GIT_USERNAME:$GIT_PASSWORD" | base64 -w0)"
+              }
+            }
+          }
+          EOF
+          
+          /kaniko/executor --dockerfile="./hunt/Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
+            --context-sub-path="./hunt" \
+            --destination="$IMAGE_NAME" \
+            ${{ env.KANIKO_CACHE_ARGS }} \
+        env: # needed to authenticate to github and download the repo
+          GIT_USERNAME: ${{ github.repository_owner }}
+          GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          GH_REGISTRY: "ghcr.io"
+          IMAGE_NAME: "ghcr.io/waves-ducks-core/waves-hunt:latest"
 
-  build-images:
-    name: Build production image for images
+  build-images-kaniko:
+    name: Build docker kaniko images image
+    runs-on: waves
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.images-has-changes == 'true'
-    runs-on: ubuntu
-    permissions:
-      packages: write
-      contents: read
+    container:
+      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
     steps:
-      -
-        name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-      -
-        name: Set up QEMU
-        uses: docker/setup-qemu-action@v2
-      -
-        name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v2
-      -
-        name: Login to GitHub Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      -
-        name: Build and push
-        uses: docker/build-push-action@v5
-        with:
-          context: .
-          platforms: linux/amd64
-          push: true
-          tags: ghcr.io/waves-ducks-core/ducks-image-service:latest
-          file: images.Dockerfile
+      - name: Build and Push Image to GHCR with kaniko
+        run: |
+          cat <<EOF > /kaniko/.docker/config.json
+          {
+            "auths": {
+              "ghcr.io": {
+                "auth": "$(echo -n "$GIT_USERNAME:$GIT_PASSWORD" | base64 -w0)"
+              }
+            }
+          }
+          EOF
+
+          /kaniko/executor --dockerfile="images.Dockerfile" \
+            --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
+            --destination="$IMAGE_NAME" \
+            ${{ env.KANIKO_CACHE_ARGS }} \
+        env: # needed to authenticate to github and download the repo
+          GIT_USERNAME: ${{ github.repository_owner }}
+          GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          GH_REGISTRY: "ghcr.io"
+          IMAGE_NAME: "ghcr.io/waves-ducks-core/ducks-image-service:latest"
 
   deploy:
       name: Deploy on production
