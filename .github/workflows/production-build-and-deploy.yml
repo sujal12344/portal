@@ -168,7 +168,7 @@ jobs:
           }
           EOF
 
-          /kaniko/executor --dockerfile="staging.Dockerfile" \
+          /kaniko/executor --dockerfile="Dockerfile" \
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --destination="$IMAGE_NAME" \
             ${{ env.KANIKO_CACHE_ARGS }} \
