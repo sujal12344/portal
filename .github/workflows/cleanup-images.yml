@@ -8,7 +8,9 @@ permissions:
 jobs:
   clean-staging-waves-ducks:
     name: 'Clean staging waves ducks'
-    runs-on: ubuntu-latest
+    runs-on: waves
+    container:
+      image: tkhoa2711/debian-curl
     steps:
       - uses: actions/delete-package-versions@v4
         with: 
@@ -18,7 +20,9 @@ jobs:
           
   clean-staging-waves-hunt:
     name: 'Clean staging waves hunt'
-    runs-on: ubuntu-latest
+    runs-on: waves
+    container:
+      image: tkhoa2711/debian-curl
     steps:
       - uses: actions/delete-package-versions@v4
         with: 
