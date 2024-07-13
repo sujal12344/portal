@@ -1,6 +1,6 @@
 name: Checks
 env:
-  KANIKO_CACHE_ARGS: "--cache=true --cache-copy-layers=true --verbosity=debug"
+  KANIKO_CACHE_ARGS: "--cache=true --cache-copy-layers=true"
   
 on:
   push:
