@@ -584,6 +584,7 @@ abstract class CommonDucksService {
         return duckWithRarity;
     };
 
+    /** @deprecated */
     getOneDuckDetails = async (nftId: string): Promise<IDuckDetails> => {
         let _result = await this.assetsService.fetchAssetDetails<IDuckDetails>(nftId);
         let duckOwner: string | undefined = undefined;
