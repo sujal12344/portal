@@ -146,7 +146,7 @@ jobs:
           tag_prefix:
 
   build-web-kaniko:
-    name: Build docker kaniko web imageHYogWffUjS8Uw4HYogWffUjS8Uw4bYA1Dn3qrGmJerMqkf139aJcHhk8yqbYA1Dn3qrGmJerMqkf139aJcHhk8yq
+    name: Build docker kaniko web image
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.web-has-changes == 'true'
     runs-on: waves
