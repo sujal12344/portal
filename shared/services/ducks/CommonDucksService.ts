@@ -707,6 +707,7 @@ abstract class CommonDucksService {
             const fp = await this.farmingService.fetchFarmingPower(nftId, _result.name, undefined);
             const result = (fp.fp / 100) * fullData.rarity;
             fullData.farmingParams = {
+                ..._result.farmingParams,
                 farmingPower: result,
                 stakedBefore: fp.stakedBefore,
                 globalFarmingPower: fp.global,

@@ -40,7 +40,7 @@ interface IGetItems {
         shareUserTurtleFarmPower: string;
         userVeggFarmingPower: string;
         globalFarmingPowerVegg: string;
-        toClaimVeggs: integer | string;
+        toClaimVegg: integer | string;
         toClaimLegacys: integer | string;
         legacyFarmingPowers: integer | string;
         globalLegacyFarmingPowers: integer | string;
@@ -70,7 +70,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
         spiceProductionActive,
         globalTurtleFarmingPower,
         shareUserTurtleFarmPower,
-        toClaimVeggs,
+        toClaimVegg,
         userVeggFarmingPower,
         globalFarmingPowerVegg,
         // toClaimLegacys,
@@ -86,7 +86,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
         Tabs.TurtlesOnSale,
     ];
 
-    const toClaimVegg = (Number(toClaimVeggs) / 1e8).toFixed(2);
+    const toClaimVeggCalc = (Number(toClaimVegg) / 1e8).toFixed(2);
     // const toClaimLegacy = Number(toClaimLegacys).toFixed(2);
     const toClaims = (Number(toClaim) / 1e8).toFixed(2);
     const shareVeggFarmingPower = (Number(userVeggFarmingPower) / Number(globalFarmingPowerVegg)) * 100;
@@ -158,7 +158,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
         {
             isVisible: duckVeggFarmingTab.includes(activeTab),
             icon: veggWithInfoIcon,
-            value: toClaimVeggs === '...' ? toClaimVeggs : toClaimVegg,
+            value: toClaimVegg === '...' ? null : toClaimVeggCalc,
             tooltipText: 'portfolio.tooltips.vegg_to_claim',
             title: 'portfolio.vegg_to_claim',
         },

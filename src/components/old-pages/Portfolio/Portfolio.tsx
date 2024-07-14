@@ -89,6 +89,7 @@ interface IStats {
     eggProduction: string | number;
     eggProductionActive: string | number;
     toClaim: string | number;
+    toClaimVegg: string | number;
     referrals: string | number;
     earnedOnReferrals: string | number;
     ducksCount: string | number;
@@ -275,6 +276,7 @@ class Portfolio extends React.Component<IProps, IState> {
             eggProduction: '...',
             eggProductionActive: '...',
             toClaim: '...',
+            toClaimVegg: '...',
             referrals: '...',
             earnedOnReferrals: '...',
             ducksCount: '...',
@@ -714,8 +716,9 @@ class Portfolio extends React.Component<IProps, IState> {
         let farmingPower = 0;
 
         ducksOnVeggFarming.forEach((duck) => {
-            if (duck.toClaim) {
-                toClaimVegg += duck.onFarmingVegg && duck.toClaim && duck.toClaim > 0 ? duck.toClaim : 0;
+            console.log(duck);
+            if (duck.veggFarmingParams?.toClaim) {
+                toClaimVegg += duck.veggFarmingParams?.toClaim > 0 ? duck.veggFarmingParams.toClaim : 0;
             }
             if (duck.farmingParams?.farmingPower !== undefined) {
                 veggFarmingPower += duck.farmingParams.farmingPower;
@@ -723,6 +726,7 @@ class Portfolio extends React.Component<IProps, IState> {
             if (duck.farmingParams?.globalFarmingPower !== undefined) {
                 globalVeggFarmingPower = duck.farmingParams.globalFarmingPower;
             }
+            console.log(toClaimVegg);
         });
 
         ducksOnFarming.forEach((duck) => {
@@ -833,7 +837,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     spiceProductionActive: userTurtleFarmingPower,
                     globalTurtleFarmingPower: globalTurtleFarmPower,
                     shareUserTurtleFarmPower: percentageUserFarm,
-                    toClaimVeggs: toClaimVegg,
+                    toClaimVegg,
                     userVeggFarmingPower: veggFarmingPower,
                     globalFarmingPowerVegg: globalVeggFarmingPower,
                     toClaimLegacys: toClaim,
