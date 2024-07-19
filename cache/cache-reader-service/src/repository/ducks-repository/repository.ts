@@ -122,6 +122,14 @@ const ducksRepository = {
         ]).exec();
     },
 
+    getFarmStats: async (filters?: {}, sort?: Sort, pagination?: Pagination): Promise<Internal.FarmStats[]> => {
+        return LockedNftsModel.aggregate([
+            {
+                $group: { _id: '$dApp', count: { $sum: 1 } },
+            },
+        ]).exec();
+    },
+
     getOpenedBidDucks: async (author: string, sort?: Sort): Promise<Internal.DuckEntity[]> => {
         return BidModel.aggregate([
             { $match: { author, status: 'open' } },

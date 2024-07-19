@@ -122,3 +122,10 @@ export interface DucklingEntity extends NftEntity {
     startPercentage: number;
     issuedByFeedCall: boolean;
 }
+
+export interface FarmStats {
+    oldRarity: number;
+    rarity: number;
+    canBreed: boolean;
+    exists: boolean;
+}

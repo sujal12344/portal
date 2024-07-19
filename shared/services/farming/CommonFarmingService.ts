@@ -14,6 +14,9 @@ import {
 import { capitalize, int, split } from '$shared/utils';
 import { getKeyPart } from '$shared/domain/contract-data';
 import AbstractDataFetcher from '../AbstractDataFetcher';
+import { FarmStats } from '$shared/types/cache-api';
+import { getEnv } from '$shared/utils';
+import { ADDRESS } from '$shared/constants';
 
 const FARMING_DAPP_ADDRESS = getAddress('FARMING_DAPP');
 
@@ -276,6 +279,27 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
             }
         });
         return result;
+    };
+
+    fetchFarmStats = async (): Promise<FarmStats[]> => {
+        const url = `${this.helperService.API_URL}/v1/collective-farms/stats`;
+        const data = await this.helperService.http.get<FarmStats[]>(url);
+        const { data: farmStats = [] } = data;
+        const updatedFarmStats = farmStats.map((farm) => ({
+            ...farm,
+            // eslint-disable-next-line no-underscore-dangle
+            getId: () => this.getNameAddressByValue(farm._id),
+        }));
+        return updatedFarmStats;
+    };
+
+    private getNameAddressByValue = (value: string): string => {
+        const address = ADDRESS[getEnv().toUpperCase()];
+        const name = Object.keys(address).find((key) => address[key] === value);
+        if (!name) return value;
+        let formattedName = name.toLowerCase().split('_').join(' ');
+        formattedName = formattedName.charAt(0).toUpperCase() + formattedName.slice(1);
+        return formattedName;
     };
 }
 

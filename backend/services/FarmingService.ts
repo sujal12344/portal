@@ -1,9 +1,15 @@
 import CommonFarmingService from '$shared/services/farming';
+import { fetchFarmStats } from './CacheService/farms';
 
 import helperService from './HelperService';
 
 class BackendFarmingService extends CommonFarmingService {
     protected helperService = helperService;
+
+    fetchFarmStats = async () => {
+        const result = await fetchFarmStats();
+        return result;
+    };
 }
 
 const farmingService = new BackendFarmingService();

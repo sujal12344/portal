@@ -191,3 +191,10 @@ export type RentalDuck = {
     totalCapacity: number;
     type: string;
 };
+
+export interface FarmStats {
+    oldRarity: number;
+    rarity: number;
+    canBreed: boolean;
+    exists: boolean;
+}

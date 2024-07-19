@@ -66,4 +66,14 @@ CollectiveFarmsRoutes.get('/collective-farms/rewards/:address', async (req, res)
     }
 });
 
+CollectiveFarmsRoutes.get('/collective-farms/stats', async (req, res) => {
+    try {
+        const farmStats = await cacheService.fetchFarmStats();
+        res.json(farmStats);
+    } catch (e) {
+        logError(e, '[ERROR][GET COLLECTIVE FARM STATS]');
+        httpClientErrorHandler(e, res);
+    }
+});
+
 export default CollectiveFarmsRoutes;

@@ -13,6 +13,7 @@ import healthRouter from './health';
 import statisticsRouter from './statistics';
 import boostersRouter from './boosters';
 import richlistRouter from './richlist';
+import nftsRouter from './nfts';
 import caninesRouter from './canines';
 import felinesRouter from './felines';
 
@@ -35,4 +36,5 @@ apiRouter.use('/api/v1', felinesRouter);
 apiRouter.use('/api/v1', statisticsRouter);
 apiRouter.use('/api/v1', boostersRouter);
 apiRouter.use('/api/v1', richlistRouter);
+apiRouter.use('/api/v1', nftsRouter);
 export default apiRouter;

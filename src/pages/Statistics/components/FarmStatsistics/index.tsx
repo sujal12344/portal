@@ -1,0 +1,26 @@
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import useFarmStats from '$/hooks/farms/useFarmStats';
+
+import st from './FarmStatistics.module.css';
+import TotalItem from './TotalItem';
+
+const FarmStatistics: FC = () => {
+    const { t } = useTranslation();
+    const { data: farmStatsList = [] } = useFarmStats();
+    return (
+        <div className={st.container}>
+            <h2 className={st.label}>{t('statistics.farm-stats.title')}</h2>
+            <div className={st.totals}>
+                {farmStatsList.map((farmStats, i) => (
+                    <div key={`${farmStats.getId()}_${i + 1}`}>
+                        <TotalItem title={farmStats.getId()} value={`${farmStats.count || 0}`} />
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+};
+
+export default FarmStatistics;

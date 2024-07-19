@@ -1345,6 +1345,9 @@
                 "wins": "Victorias",
                 "month-date": "Mes"
             }
+        },
+        "farm-stats": {
+            "title": "NFT bloqueados en contratos inteligentes"
         }
     },
     "pool": {

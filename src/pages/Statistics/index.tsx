@@ -14,6 +14,7 @@ import st from './Statistics.module.css';
 import TotalItem from './components/MarketplaceStatistics/TotalItem';
 import HuntStatistics from './components/HuntStatistics';
 import DuckWarsStatistics from './components/DuckWarsStatistics';
+import FarmStatistics from './components/FarmStatsistics';
 
 interface IParams {
     option: string;
@@ -27,6 +28,7 @@ const Pool: FC = () => {
     const [isBurnedEggsStatisticOpen, setBurnedEggs] = useState(false);
     const [isHuntStatisticOpen, setHunt] = useState(false);
     const [isDuckWarsOpen, setDuckWars] = useState(false);
+    const [isFarmOpen, setFarm] = useState(false);
     const { data: totalEggsValue = 0 } = useAssetsRichlist();
     const { data: maxEggsSupply = 0 } = useMaxEggsSupply();
     const relationOpen = useMemo(
@@ -36,6 +38,7 @@ const Pool: FC = () => {
             BURNED: (value: boolean) => setBurnedEggs(value),
             HUNT: (value: boolean) => setHunt(value),
             DUCK_WARS: (value: boolean) => setDuckWars(value),
+            FARM: (value: boolean) => setFarm(value),
         }),
         [],
     );
@@ -112,12 +115,22 @@ const Pool: FC = () => {
                 >
                     Wars
                 </Button>
+                <Button
+                    className={st.button}
+                    fluid
+                    color="default"
+                    onClick={() => openOneCloseOthers('FARM')}
+                    disabled={false}
+                >
+                    Farms
+                </Button>
             </div>
             {isNftStatisticOpen ? <Statistics /> : <div />}
             {isMarketplaceStatisticOpen ? <MarketplaceStatistics /> : <div />}
             {isBurnedEggsStatisticOpen ? <BurnedEggsStatistics /> : <div />}
             {isHuntStatisticOpen ? <HuntStatistics /> : <div />}
             {isDuckWarsOpen ? <DuckWarsStatistics /> : <div />}
+            {isFarmOpen ? <FarmStatistics /> : <div />}
         </div>
     );
 };

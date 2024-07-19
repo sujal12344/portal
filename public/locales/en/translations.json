@@ -1398,6 +1398,9 @@
                 "wins": "Wins",
                 "loses": "Loses"
             }
+        },
+        "farm-stats": {
+            "title": "NFTs locked in Smart Contracts"
         }
     },
     "pool": {

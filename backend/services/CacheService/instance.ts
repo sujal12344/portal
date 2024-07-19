@@ -9,5 +9,6 @@ export * from './turtles';
 export * from './statistics';
 export * from './auctions';
 export * from './richlist';
+export * from './farms';
 export * from './canine';
 export * from './feline';
