@@ -18,8 +18,9 @@ import iconRebirth from '$/assets/svg/turtles/turtle-rebirth.svg';
 
 import { IProps as StatisticsProps } from '../../../DuckPage/components/Statistics';
 import iconSend from '../../../DuckPage/smarties/TabMain/img/send.svg';
-// import iconTrade from '../../../DuckPage/smarties/TabMain/img/trade.svg';
+import iconTrade from '../../../DuckPage/smarties/TabMain/img/trade.svg';
 import st from './TabMain.module.scss';
+import onSale from '$/pages/DuckPage/smarties/OnSale';
 
 interface IGetActions {
     isOwnedByCurrentAddress: boolean;
@@ -68,9 +69,9 @@ export const getActions = ({
             ),
         },
 
-        /*  {
+        {
             id: 'trade',
-            hidden: !isOwnedByCurrentAddress || onSale,
+            hidden: !isOwnedByCurrentAddress,
             href: getUrl(ROUTES[animal], { nftId, tab: ETurtleTabs.TRADE }),
             icon: iconTrade,
             mod: st.btnTrade,
@@ -78,10 +79,10 @@ export const getActions = ({
                 <Trans
                     i18nKey="duckpage.main_tab.actions.trade"
                     components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
-                    values={{ price: getPrice(marketPrice, false) }}
+                    values={{ price: 0 }}
                 />
             ),
-        }, */
+        },
         {
             id: 'rebirth',
             hidden: true,
