@@ -377,6 +377,11 @@
             "rented": "Rented"
         }
     },
+    "hatch_animal":{
+        "hatching_cards":{
+            "cards_count": "You have {{quantity}} hatches left"
+        }
+    },
     "hatch_duck": {
         "p1": "Ducks are unique NFTs, collectible items serving as a source of passive or active income. Each duck has a set of genes determining their rarity, farming power and abilities within the Metaverse’s worlds.",
         "p2_pink": "Newly-hatched ducks are mainly used to get a rarer duck through breeding. ",

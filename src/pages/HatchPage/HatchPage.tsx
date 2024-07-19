@@ -57,6 +57,7 @@ const HatchPage = ({
                     hatchingAnimals={hatchingAnimals}
                     lastBlock={lastBlock}
                     updatePageData={updatePageData}
+                    t={t}
                 />
             </div>
 

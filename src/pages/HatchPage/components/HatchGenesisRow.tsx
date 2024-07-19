@@ -1,3 +1,5 @@
+import { TFunction } from 'react-i18next';
+
 import HatchedCardPlaceholder from '$/components/Cards/HatchedCardPlaceHolder';
 
 import st from '../HatchPage.module.scss';
@@ -16,6 +18,7 @@ type HatchGenesisRowProps = {
     HatchingElement: (props: HatchingElementProps) => JSX.Element;
     updatePageData: () => void;
     lastBlock: object | null;
+    t: TFunction<'translation', undefined>;
 };
 
 const HatchGenesisRow = ({
@@ -23,22 +26,31 @@ const HatchGenesisRow = ({
     HatchingElement,
     updatePageData,
     lastBlock,
+    t,
 }: HatchGenesisRowProps): JSX.Element => (
     // const animalName = pathname.split('-')[1];
 
     <>
+        {hatchingAnimals.length > 3 && (
+            <span className={st.hatchedCardsCount}>
+                {t('hatch_animal.hatching_cards.cards_count', { quantity: hatchingAnimals.length })}
+            </span>
+        )}
         {hatchingAnimals.length ? (
             <div className={`${st.block} ${st.hatchedDucksList}`}>
-                {hatchingAnimals.slice(0, 3).map((params) => (
-                    <HatchingElement
-                        key={params.txId}
-                        updatePageData={updatePageData}
-                        lastBlock={lastBlock}
-                        duck={params}
-                        turtle={params}
-                        animal={params}
-                    />
-                ))}
+                {hatchingAnimals
+                    .reverse()
+                    .slice(0, 3)
+                    .map((params) => (
+                        <HatchingElement
+                            key={params.txId}
+                            updatePageData={updatePageData}
+                            lastBlock={lastBlock}
+                            duck={params}
+                            turtle={params}
+                            animal={params}
+                        />
+                    ))}
             </div>
         ) : (
             <div className={st.block}>

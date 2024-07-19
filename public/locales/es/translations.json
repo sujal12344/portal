@@ -355,6 +355,11 @@
             "rented": "Rentado"
         }
     },
+    "hatch_animal": {
+        "hatching_cards": {
+            "cards_count": "Te quedan {{quantity}} eclosiones"
+        }
+    },
     "hatch_duck": {
         "p1": "Los patos son NFT únicos, artículos coleccionables que sirven como fuente de ingresos pasivos o activos. Cada pto tiene un conjunto de genes que determinan su rareza, poder de farming y habilidades dentro de los mundos del Metaverso.",
         "p2_pink": "Los patos recién nacidos se utilizan principalmente para obtener un pato más raro mediante la reproducción. ",
