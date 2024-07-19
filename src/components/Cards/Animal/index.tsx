@@ -105,7 +105,7 @@ const Animal: FC<IProps> = (props) => {
         canBreed,
         rarity: animalDetailsResponse.data?.rarity,
         rarityColor: getRarityColor(animalDetailsResponse.data?.rarity),
-        stakedBefore: onFarming,
+        stakedBefore: onFarming || farmingParams?.stakedBefore,
     };
 
     const claim = useMemo(() => {

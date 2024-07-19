@@ -94,6 +94,7 @@ export interface CanineProps {
     caninesWithSameGenesTemplate: number;
     excluded: boolean;
     productivity?: number;
+    basePower?: number;
 }
 
 export interface FelineProps {

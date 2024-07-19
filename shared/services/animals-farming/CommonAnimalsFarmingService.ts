@@ -64,7 +64,7 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
             return {
                 ...animal,
                 farmingParams: {
-                    farmingPower,
+                    farmingPower: animal?.basePower ?? farmingPower,
                     globalFarmingPower: global,
                     stakedBefore: !!animal.basePower,
                     toClaim,
@@ -129,7 +129,6 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
     }> => {
         let farmingPower: Array<FarmingGlobalsV2>;
         let fp: number;
-
         if (basePower) {
             farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([`total_staked`, 'global_lastCheck_interest']);
             fp = basePower;
@@ -144,7 +143,7 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
         //Optimialisation; query it 1 time outside the method, and then pass it to the method
         const global = farmingPower.find((entry) => entry.key === 'total_staked')?.value;
         const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;
-        if (fp) {
+        if (fp || basePower) {
             const data = (await this.fetchDataByKey<Owner>(`${animalId}_owner`))?.value || '';
             const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
                 `address_${data}_asset_${animalId}_lastCheckInterest`,

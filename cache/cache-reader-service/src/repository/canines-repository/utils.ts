@@ -54,7 +54,7 @@ export const projectCanine = (): PipelineStage => ({
         connections: 1,
         locks: 1,
         auction: 1,
-        basePower: 1,
+        basePower: '$props.basePower',
     },
 });
 

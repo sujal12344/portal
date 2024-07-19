@@ -25,7 +25,7 @@ export const getTagsParams = ({
         name,
         farmingPower: data.farmingParams?.farmingPower ?? 0,
         farmingColor: getFPColor(farmingPower),
-        stakedBefore: onFarming,
+        stakedBefore: onFarming || data.farmingParams?.stakedBefore,
         rarity,
         rarityColor: getRarityColor(rarity),
     };

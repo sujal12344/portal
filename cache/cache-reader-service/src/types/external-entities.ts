@@ -87,6 +87,7 @@ export interface AnimalProps {
     offspring?: string;
     grownFrom?: string;
     productivity?: number;
+    basePower?: number;
 }
 
 export interface DuckEntity extends NftEntity, DuckProps {
