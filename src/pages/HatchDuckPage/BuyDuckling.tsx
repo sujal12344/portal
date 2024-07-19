@@ -60,12 +60,14 @@ const BuyDuckling = (): JSX.Element => {
                     onClick={buyDuckling}
                     startIcon={<img src={ducklingIcon} alt="duckling" className={st.icon} />}
                 >
-                    {ducklingPrice === 0
-                        ? t('hatch_duckling.buy_free', { ducklingSpentCoupons })
-                        : t('hatch_duckling.buy', {
-                              price: formatCryptoCurrency(toEggs(ducklingPrice), 'EGG'),
-                              ducklingSpentCoupons,
-                          })}
+                    <span className={st.textButton} style={ducklingPrice !== 0 ? { fontSize: 15 } : {}}>
+                        {ducklingPrice === 0
+                            ? t('hatch_duckling.buy_free', { ducklingSpentCoupons })
+                            : t('hatch_duckling.buy', {
+                                  price: formatCryptoCurrency(toEggs(ducklingPrice), 'EGG'),
+                                  ducklingSpentCoupons: ducklingSpentCoupons.toFixed(4),
+                              })}
+                    </span>
                 </Button>
             ) : (
                 'Error: duckling price is not defined'
