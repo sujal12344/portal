@@ -781,16 +781,16 @@ class Portfolio extends React.Component<IProps, IState> {
             felines: 0,
         };
 
-        const eggProductionTotal = defaultAnimalsValue;
-        const eggProductionActive = defaultAnimalsValue;
+        const eggProductionTotal = { ...defaultAnimalsValue };
+        const eggProductionActive = { ...defaultAnimalsValue };
         const toClaim = defaultAnimalsValue;
         const legacyFarmingPower = 0;
         const globalLegacyFarmingPower = 0;
         let toClaimVegg = 0;
         let veggFarmingPower = 0;
         let globalVeggFarmingPower = 0;
-        const globalFarmingPower = defaultAnimalsValue;
-        const farmingPower = defaultAnimalsValue;
+        const globalFarmingPower = { ...defaultAnimalsValue };
+        const farmingPower = { ...defaultAnimalsValue };
 
         ducksOnVeggFarming.forEach((duck) => {
             if (duck.veggFarmingParams?.toClaim) {
@@ -806,11 +806,8 @@ class Portfolio extends React.Component<IProps, IState> {
 
         const animalsOnFarming = (animalArray: any[], animalType: 'ducks' | 'canines' | 'felines') => {
             animalArray.forEach((animal) => {
-                if (animal.farmingParams?.toClaim) {
-                    toClaim[animalType] +=
-                        animal.onFarming && animal.farmingParams.toClaim && animal.farmingParams.toClaim
-                            ? animal.farmingParams.toClaim
-                            : 0;
+                if (animal.farmingParams?.toClaim && animal.onFarming) {
+                    toClaim[animalType] += animal?.farmingParams?.toClaim ?? 0;
                 }
                 if (animal.farmingParams?.farmingPower !== undefined) {
                     farmingPower[animalType] += animal.farmingParams.farmingPower;
@@ -819,7 +816,10 @@ class Portfolio extends React.Component<IProps, IState> {
                     globalFarmingPower[animalType] = animal.farmingParams.globalFarmingPower;
                 }
                 if (animal.eggProduction != null) {
-                    eggProductionActive[animalType] += parseFloat(animal.eggProduction);
+                    eggProductionActive[animalType] += parseFloat(animal.farmingParams?.farmingPower ?? 0);
+                }
+                if (animal.onFarming) {
+                    eggProductionActive[animalType] += parseFloat(animal?.farmingParams?.farmingPower ?? 0);
                 }
             });
             eggProductionTotal[animalType] = 40 * 30.4;
@@ -834,15 +834,15 @@ class Portfolio extends React.Component<IProps, IState> {
                 toClaim[animalType] +=
                     animal.onFarming &&
                     animal.toClaim &&
-                    animal.toClaim > parseFloat((Math.floor(animal.toClaim) / 100).toFixed(2))
-                        ? parseFloat((Math.floor(animal.toClaim) / 100).toFixed(2))
+                    parseFloat((Math.floor(animal.farmingParams.toClaim) / 100).toFixed(2))
+                        ? parseFloat((Math.floor(animal.farmingParams.toClaim) / 100).toFixed(2))
                         : 0;
             });
         };
 
         calculateAnimalsToClaim(readyDucks, 'ducks');
-        calculateAnimalsToClaim(canines, 'ducks');
-        calculateAnimalsToClaim(felines, 'ducks');
+        calculateAnimalsToClaim(canines, 'canines');
+        calculateAnimalsToClaim(felines, 'felines');
 
         let turtleSpiceProduction = 0;
         const turtleFarmingPowerDetails = await turtlesService.turtleFarmingService.fetchFarmingGlobals();

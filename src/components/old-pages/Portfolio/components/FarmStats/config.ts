@@ -2,6 +2,7 @@ import DECIMALS from '$shared/domain/decimals';
 
 import eggIcon from '$/assets/svg/egg.svg';
 import veggIcon from '$/assets/svg/vegg.svg';
+import icoWaves from '$/assets/svg/waves.svg';
 import spiceIcon from '$/assets/svg/spice.svg';
 import turtleSpiceIcon from '$/assets/svg/turtles/turtle-spice.svg';
 import duckIcon from '$/assets/svg/duck.svg';
@@ -52,7 +53,11 @@ interface IGetItems {
         legacyFarmingPowers: string | integer;
         globalLegacyFarmingPowers: string | integer;
         globalFarmingPower: string | integer;
-        farmingPower: string | integer;
+        farmingPower: {
+            ducks: number;
+            canines: number;
+            felines: number;
+        };
     };
     activeTab: number;
     availableToClaim: number;
@@ -166,7 +171,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
         },
         {
             isVisible: canineTabs.includes(activeTab),
-            icon: eggWithInfoIcon,
+            icon: icoWaves,
             value: caninesToClaim === '...' ? '0' : toClaimsCanines,
             tooltipText: 'portfolio.tooltips.waves_to_claim_canines',
             title: 'portfolio.waves_to_claim',
@@ -176,9 +181,9 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
             value:
                 caninesWavesProductionActive === '...'
                     ? caninesWavesProductionActive
-                    : separateThousands(Number(caninesWavesProductionActive)),
+                    : separateThousands(Number(stats.farmingPower.canines)),
             tooltipText: 'portfolio.tooltips.farming_power',
-            icon: eggIcon,
+            icon: icoWaves,
             title: 'portfolio.farming_power',
             tooltipValues: { perMonthProduction: caninesWavesProduction },
         },
@@ -201,7 +206,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
             value:
                 felinesWavesProductionActive === '...'
                     ? felinesWavesProductionActive
-                    : separateThousands(Number(felinesWavesProductionActive)),
+                    : separateThousands(Number(stats.farmingPower.felines)),
             tooltipText: 'portfolio.tooltips.farming_power_felines',
             icon: eggIcon,
             title: 'portfolio.farming_power',
@@ -237,7 +242,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
             value:
                 ducksEggProductionActive === '...'
                     ? ducksEggProductionActive
-                    : separateThousands(Number(ducksEggProductionActive)),
+                    : separateThousands(Number(stats.farmingPower.ducks)),
             tooltipText: 'portfolio.tooltips.farming_power',
             icon: eggIcon,
             title: 'portfolio.farming_power',
