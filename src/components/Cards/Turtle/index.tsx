@@ -79,12 +79,13 @@ const Turtle: FC<IProps> = (props) => {
 
     const href = to || getUrl(ROUTES.TURTLE, { nftId: assetId, tab: ETurtleTabs.MAIN });
     const { name: title, image } = animalDetails || {};
-    const achievementsData = useTurtleDetails(assetId).data?.achievements;
-    const farmData = useTurtleDetails(assetId).data?.farmingPower;
+    const details = useTurtleDetails(assetId);
+    const achievementsData = details.data?.achievements;
+    const farmData = details.data?.farmingPower;
     const tagsParams = {
         assetId,
         bgColor,
-        turtleNumber: achievementsData?.n,
+        animalNumber: achievementsData?.n,
         generationName,
         generationNumber,
         name,

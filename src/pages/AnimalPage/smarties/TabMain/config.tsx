@@ -15,6 +15,7 @@ import { ETurtleTabs } from '$/types/turtle';
 // import { getPrice } from '$/utils/ducks';
 import iconFarming from '$/assets/svg/turtles/turtle-farming.svg';
 import iconRebirth from '$/assets/svg/turtles/turtle-rebirth.svg';
+// import onSale from '$/pages/DuckPage/smarties/OnSale';
 
 import { IProps as StatisticsProps } from '../../../DuckPage/components/Statistics';
 import iconSend from '../../../DuckPage/smarties/TabMain/img/send.svg';
