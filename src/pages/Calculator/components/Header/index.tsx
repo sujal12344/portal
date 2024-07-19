@@ -1,18 +1,22 @@
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { singularize } from '$shared/utils';
+
 import { breedingContext } from '../../context';
 import AnimalsType from '../../types';
 import styles from './styles.module.scss';
 
-const Header = () => {
+const Header = (): JSX.Element => {
     const { animal, setAnimal, setIsRotated, isRotated } = useContext(breedingContext);
     const { t } = useTranslation();
 
-    const description =
-        animal === AnimalsType.DUCKS
-            ? t('breeding_calculator.duck_description')
-            : t('breeding_calculator.turtle_description');
+    const buttonsTitle = [
+        t('breeding_calculator.ducks'),
+        t('breeding_calculator.turtles'),
+        t('breeding_calculator.canines'),
+        t('breeding_calculator.felines'),
+    ];
 
     const handleChangeCalculator = (animal: AnimalsType) => {
         setIsRotated(animal);
@@ -20,22 +24,18 @@ const Header = () => {
     };
     return (
         <section className={styles.headerContainer}>
-            <p>{description}</p>
+            <p>{t(`breeding_calculator.${singularize(animal)}_description`)}</p>
             <div className={styles.buttonsContainer}>
-                <button
-                    type="button"
-                    className={`${isRotated === AnimalsType.DUCKS ? styles.activeButton : ''}`}
-                    onClick={() => handleChangeCalculator(AnimalsType.DUCKS)}
-                >
-                    {t('breeding_calculator.ducks')}
-                </button>
-                <button
-                    type="button"
-                    className={`${isRotated === AnimalsType.TURTLES ? styles.activeButton : ''}`}
-                    onClick={() => handleChangeCalculator(AnimalsType.TURTLES)}
-                >
-                    {t('breeding_calculator.turtles')}
-                </button>
+                {Object.values(AnimalsType).map((AnimalType, ind) => (
+                    <button
+                        key={AnimalType}
+                        type="button"
+                        className={`${isRotated === AnimalType ? styles.activeButton : ''}`}
+                        onClick={() => handleChangeCalculator(AnimalType as AnimalsType)}
+                    >
+                        {buttonsTitle[ind]}
+                    </button>
+                ))}
             </div>
         </section>
     );

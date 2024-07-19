@@ -14,6 +14,8 @@ import { isAddress } from '$shared/domain/guards';
 import { isBredDuckling } from '$shared/domain/ducklings';
 import { getAddress } from '$shared/domain/constants';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
+import { AnimalCalls, AnimalType, IAnimalsDetails } from '$shared/types/animals';
+import { pluralize, singularize } from '$shared/utils';
 
 import peteService from '$/services/api/pete';
 import useAuth from '$/hooks/useAuth';
@@ -55,14 +57,19 @@ import {
     Turtle,
     AbstractArtefact,
     Artefact,
+    Animal,
 } from '$/components/Cards';
 import WelcomeView from '$/components/WelcomeView';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
 import useJuneFirstCharityModalOpener from '$/hooks/useJuneFirstCharityModalOpener';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import turtlesService from '$/services/api/turtles';
+import caninesService from '$/services/api/canines';
+import felinesService from '$/services/api/felines';
 import PeteCard from '$/components/Cards/PeteCard/PeteCard';
 import ShakeItGates from '$/components/Cards/ShakeItGates';
+import caninesFarmingService from '$/services/api/canines-farming/instance';
+import EmptyDocking from '$/components/Cards/EmptyDocking';
 
 import SelectDuckForArtefactModal from './components/Modals/DuckModal/SelectDuckForArtefactModal';
 import type { ICommonPageProps, ICommonPageState } from '../common.types';
@@ -81,14 +88,15 @@ import {
     getItemsOnPage,
     getItemsPerPage,
     ITEMS_PER_PAGE,
+    getCaninesForSelectedDocking,
 } from './config';
 import './Portfolio.scss';
 import SelectArtefactForArtefactModal from './components/Modals/ArtefactModal/SelectArtefactForArtefactModal';
 
 interface IStats {
-    eggProduction: string | number;
-    eggProductionActive: string | number;
-    toClaim: string | number;
+    ducksEggProduction: string | number;
+    ducksEggProductionActive: string | number;
+    ducksToClaim: string | number;
     toClaimVegg: string | number;
     referrals: string | number;
     earnedOnReferrals: string | number;
@@ -125,6 +133,7 @@ interface IState extends ICommonPageState {
 
     perchModal: boolean;
     beachModal: boolean;
+    dockingModal: boolean;
     arModal: boolean;
     mantleModal: boolean;
     artModal: boolean;
@@ -133,6 +142,7 @@ interface IState extends ICommonPageState {
     showSelectArtefactForArtifactModal: boolean;
     selectDuckForPerchColor: string | null;
     selectTurtleForBeachColor: string | null;
+    selectCanineForDockingColor: string | null;
     selectArtefactForItems: IArtefact | null;
     selectedMantleId: string | null;
     selectedArtefact: IArtefact | null;
@@ -140,6 +150,7 @@ interface IState extends ICommonPageState {
     disableSelectDuckForPerch: boolean;
     disableSelectTurtleForBeach: boolean;
     disableSelectDuckForMantle: boolean;
+    disableSelectCanineForDocking: boolean;
     disableSelectDuckForArGlasses: boolean;
     disableSelectDuckForArtefact: boolean;
     disableSelectArtefactForArtefact: boolean;
@@ -191,6 +202,16 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.Pete]: 0,
             [Tabs.ShakeIt]: 0,
             [Tabs.OnVeggFarming]: 0,
+            [Tabs.Canines]: 0,
+            [Tabs.CaninesOnFarming]: 0,
+            [Tabs.CaninesCanBreed]: 0,
+            [Tabs.CaninesIdle]: 0,
+            [Tabs.CaninesOnSale]: 0,
+            [Tabs.Felines]: 0,
+            [Tabs.FelinesOnFarming]: 0,
+            [Tabs.FelinesCanBreed]: 0,
+            [Tabs.FelinesIdle]: 0,
+            [Tabs.FelinesOnSale]: 0,
         },
         currentPage: {
             [Tabs.AllDucks]: 1,
@@ -215,6 +236,16 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.Pete]: 1,
             [Tabs.ShakeIt]: 1,
             [Tabs.OnVeggFarming]: 1,
+            [Tabs.Canines]: 1,
+            [Tabs.CaninesOnFarming]: 1,
+            [Tabs.CaninesCanBreed]: 1,
+            [Tabs.CaninesIdle]: 1,
+            [Tabs.CaninesOnSale]: 1,
+            [Tabs.Felines]: 1,
+            [Tabs.FelinesOnFarming]: 1,
+            [Tabs.FelinesCanBreed]: 1,
+            [Tabs.FelinesIdle]: 1,
+            [Tabs.FelinesOnSale]: 1,
         },
         items: {
             [Tabs.AllDucks]: [],
@@ -243,6 +274,16 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.Pete]: [],
             [Tabs.ShakeIt]: [],
             [Tabs.OnVeggFarming]: [],
+            [Tabs.Canines]: [],
+            [Tabs.CaninesOnFarming]: [],
+            [Tabs.CaninesCanBreed]: [],
+            [Tabs.CaninesIdle]: [],
+            [Tabs.CaninesOnSale]: [],
+            [Tabs.Felines]: [],
+            [Tabs.FelinesOnFarming]: [],
+            [Tabs.FelinesCanBreed]: [],
+            [Tabs.FelinesIdle]: [],
+            [Tabs.FelinesOnSale]: [],
         },
 
         activeTab: Tabs.AllDucks,
@@ -254,6 +295,7 @@ class Portfolio extends React.Component<IProps, IState> {
 
         perchModal: false,
         beachModal: false,
+        dockingModal: false,
         arModal: false,
         artModal: false,
         mantleModal: false,
@@ -262,20 +304,22 @@ class Portfolio extends React.Component<IProps, IState> {
         showSelectArtefactForArtifactModal: false,
         selectDuckForPerchColor: null,
         selectTurtleForBeachColor: null,
+        selectCanineForDockingColor: null,
         selectArtefactForItems: null,
         selectedMantleId: null,
         selectedArtefact: null,
         disableSelectDuckForPerch: false,
         disableSelectTurtleForBeach: false,
+        disableSelectCanineForDocking: false,
         disableSelectDuckForMantle: false,
         disableSelectDuckForArGlasses: false,
         disableSelectDuckForArtefact: false,
         disableSelectArtefactForArtefact: false,
 
         stats: {
-            eggProduction: '...',
-            eggProductionActive: '...',
-            toClaim: '...',
+            ducksEggProduction: '...',
+            ducksEggProductionActive: '...',
+            ducksToClaim: '...',
             toClaimVegg: '...',
             referrals: '...',
             earnedOnReferrals: '...',
@@ -387,12 +431,14 @@ class Portfolio extends React.Component<IProps, IState> {
         }
     }
 
-    async updateEmptyPerches(address) {
+    async updateEmptyPerches(address: string | null) {
+        if (!address) return;
         const emptyPerches = await farmingService.getEmptyPerches(address);
         const emptyLegacyPerches = await legacyFarmingService.getEmptyPerches(address);
         const emptyBeaches = await turtlesFarmingService.getEmptySands(address);
         const emptyVPerches = await veggFarmingService.getEmptyPerches(address);
-
+        const emptyDockings = await caninesFarmingService.getEmptyFarmingItem(address);
+        // const emptyPonds = await felinesFarmingService.getEmptyFarmingItem(address);
         const emptyPerchesArr: any[] = [];
 
         Object.keys(emptyPerches).forEach((color) => {
@@ -436,6 +482,17 @@ class Portfolio extends React.Component<IProps, IState> {
             }
         });
 
+        const emptyDockingsArr: any[] = [];
+
+        Object.keys(emptyDockings).forEach((color) => {
+            for (let k = 0; k < emptyDockings[color]; k++) {
+                emptyDockingsArr.push({
+                    color,
+                    isDocking: true,
+                });
+            }
+        });
+
         this.props.actions.updateBalances(this.props.auth.address);
         this.setState(({ items, pagesNumber }) => ({
             items: {
@@ -445,6 +502,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     ...emptyBeachesArr,
                     ...emptyVPerchesArr,
                     ...emptyPerchesArr,
+                    ...emptyDockingsArr,
                 ],
             },
             pagesNumber: {
@@ -669,29 +727,39 @@ class Portfolio extends React.Component<IProps, IState> {
         }
     };
 
-    async updateDucks(address) {
+    async updateDucks(address: string | null) {
         const { stats } = this.state;
 
         if (!isAddress(address)) {
             return;
         }
 
-        const [readyDucks, turtles] = await Promise.all([
+        const [readyDucks, turtles, canines, felines] = await Promise.all([
             ducksService.fetchUserPageDucksV2(address),
             turtlesService.fetchUserPageTurtles(address),
+            caninesService.fetchUserPageCanineV2(address),
+            felinesService.fetchUserPageFelinesV2(address),
         ]);
 
         const ducksOnLegacyFarming = readyDucks.filter((duck) => duck.onLegacyFarming);
         const ducksOnVeggFarming = readyDucks.filter((duck) => duck.onFarmingVegg);
         const ducksOnFarming = readyDucks.filter((duck) => duck.onFarming);
         const turtlesOnFarming = turtles.filter((turtle) => turtle.onFarming);
-        const TurtlesIdle = turtles.filter((turtle) => !turtle.onFarming && !turtle.onSale);
+        const caninesOnFarming = canines.filter((canine) => canine.onFarming);
+        const felinesOnFarming = felines.filter((feline) => feline.onFarming);
         const ducksOnSale = readyDucks.filter((duck) => duck.onSale);
         const turtlesOnSale = turtles.filter((turtle) => turtle.onSale);
-        const ducksInWars = readyDucks.filter((duck) => duck.inWars);
+        const caninesOnSale = canines.filter((canine) => canine.onSale);
+        const felinesOnSale = felines.filter((feline) => feline.onSale);
         const fertileDucks = readyDucks.filter((duck) => duck.canBreed);
         const fertileTurtles = turtles.filter((turtle) => turtle.canBreed);
+        const fertileCanines = canines.filter((canine) => canine.canBreed);
+        const fertileFelines = felines.filter((feline) => feline.canBreed);
+        const ducksInWars = readyDucks.filter((duck) => duck.inWars);
         const ducksInGames = readyDucks.filter((duck) => duck.inWars || duck.inHunt || duck.inRental);
+        const TurtlesIdle = turtles.filter((turtle) => !turtle.onFarming && !turtle.onSale);
+        const caninesIdle = canines.filter((canine) => !canine.onFarming && !canine.onSale);
+        const felinesIdle = felines.filter((feline) => !feline.onFarming && !feline.onSale);
         const ducksIdle = readyDucks.filter(
             (duck) =>
                 !duck.onLegacyFarming &&
@@ -703,20 +771,28 @@ class Portfolio extends React.Component<IProps, IState> {
                 !duck.stakedOnDuckHouse &&
                 !duck.inHunt,
         );
-        let eggProductionTotal = 0;
-        let spiceProduction = 0;
-        let eggProductionActive = 0;
-        let toClaim = 0;
+
+        /* Despite the canine and feline stakes, here it is as an egg for reasons of practicality.
+         One day when the portfolio is refactored, this must be changed. */
+
+        const defaultAnimalsValue = {
+            ducks: 0,
+            canines: 0,
+            felines: 0,
+        };
+
+        const eggProductionTotal = defaultAnimalsValue;
+        const eggProductionActive = defaultAnimalsValue;
+        const toClaim = defaultAnimalsValue;
         const legacyFarmingPower = 0;
         const globalLegacyFarmingPower = 0;
         let toClaimVegg = 0;
         let veggFarmingPower = 0;
         let globalVeggFarmingPower = 0;
-        let globalFarmingPower = 0;
-        let farmingPower = 0;
+        const globalFarmingPower = defaultAnimalsValue;
+        const farmingPower = defaultAnimalsValue;
 
         ducksOnVeggFarming.forEach((duck) => {
-            console.log(duck);
             if (duck.veggFarmingParams?.toClaim) {
                 toClaimVegg += duck.veggFarmingParams?.toClaim > 0 ? duck.veggFarmingParams.toClaim : 0;
             }
@@ -726,41 +802,54 @@ class Portfolio extends React.Component<IProps, IState> {
             if (duck.farmingParams?.globalFarmingPower !== undefined) {
                 globalVeggFarmingPower = duck.farmingParams.globalFarmingPower;
             }
-            console.log(toClaimVegg);
         });
 
-        ducksOnFarming.forEach((duck) => {
-            if (duck.farmingParams.toClaim) {
-                toClaim +=
-                    duck.onFarming && duck.farmingParams.toClaim && duck.farmingParams.toClaim
-                        ? duck.farmingParams.toClaim
+        const animalsOnFarming = (animalArray: any[], animalType: 'ducks' | 'canines' | 'felines') => {
+            animalArray.forEach((animal) => {
+                if (animal.farmingParams?.toClaim) {
+                    toClaim[animalType] +=
+                        animal.onFarming && animal.farmingParams.toClaim && animal.farmingParams.toClaim
+                            ? animal.farmingParams.toClaim
+                            : 0;
+                }
+                if (animal.farmingParams?.farmingPower !== undefined) {
+                    farmingPower[animalType] += animal.farmingParams.farmingPower;
+                }
+                if (animal.farmingParams?.globalFarmingPower !== undefined) {
+                    globalFarmingPower[animalType] = animal.farmingParams.globalFarmingPower;
+                }
+                if (animal.eggProduction != null) {
+                    eggProductionActive[animalType] += parseFloat(animal.eggProduction);
+                }
+            });
+            eggProductionTotal[animalType] = 40 * 30.4;
+        };
+
+        animalsOnFarming(ducksOnFarming, 'ducks');
+        animalsOnFarming(caninesOnFarming, 'canines');
+        animalsOnFarming(felinesOnFarming, 'felines');
+
+        const calculateAnimalsToClaim = (animalArray: any[], animalType: 'ducks' | 'canines' | 'felines') => {
+            animalArray.forEach((animal) => {
+                toClaim[animalType] +=
+                    animal.onFarming &&
+                    animal.toClaim &&
+                    animal.toClaim > parseFloat((Math.floor(animal.toClaim) / 100).toFixed(2))
+                        ? parseFloat((Math.floor(animal.toClaim) / 100).toFixed(2))
                         : 0;
-            }
-            if (duck.farmingParams?.farmingPower !== undefined) {
-                farmingPower += duck.farmingParams.farmingPower;
-            }
-            if (duck.farmingParams?.globalFarmingPower !== undefined) {
-                globalFarmingPower = duck.farmingParams.globalFarmingPower;
-            }
-            if (duck.eggProduction != null) {
-                eggProductionActive += parseFloat(duck.eggProduction);
-            }
-        });
-        eggProductionTotal = 40 * 30.4;
+            });
+        };
 
-        readyDucks.forEach((duck) => {
-            toClaim +=
-                duck.onFarming && duck.toClaim && duck.toClaim > parseFloat((Math.floor(duck.toClaim) / 100).toFixed(2))
-                    ? parseFloat((Math.floor(duck.toClaim) / 100).toFixed(2))
-                    : 0;
-        });
+        calculateAnimalsToClaim(readyDucks, 'ducks');
+        calculateAnimalsToClaim(canines, 'ducks');
+        calculateAnimalsToClaim(felines, 'ducks');
 
+        let turtleSpiceProduction = 0;
         const turtleFarmingPowerDetails = await turtlesService.turtleFarmingService.fetchFarmingGlobals();
         const globalTurtleFarmPower = turtleFarmingPowerDetails.globalFarmingPower;
         const userTurtleFarmingPower = await turtlesFarmingService.getAddressFarmPower(address);
-        spiceProduction = userTurtleFarmingPower;
-
-        const percentageUserFarm =
+        turtleSpiceProduction = userTurtleFarmingPower;
+        const turtlePercentageUserFarm =
             globalTurtleFarmPower === 0 ? 0 : ((userTurtleFarmingPower / globalTurtleFarmPower) * 100).toFixed(2);
 
         referralService
@@ -810,6 +899,15 @@ class Portfolio extends React.Component<IProps, IState> {
                     [Tabs.DucksIdle]: ducksIdle,
                     [Tabs.OnFarming]: ducksOnFarming,
                     [Tabs.OnVeggFarming]: ducksOnVeggFarming,
+                    [Tabs.Canines]: canines,
+                    [Tabs.CaninesIdle]: caninesIdle,
+                    [Tabs.CaninesCanBreed]: fertileCanines,
+                    [Tabs.CaninesOnFarming]: caninesOnFarming,
+                    [Tabs.CaninesOnSale]: caninesOnSale,
+                    [Tabs.Felines]: felines,
+                    [Tabs.FelinesIdle]: felinesIdle,
+                    [Tabs.FelinesCanBreed]: fertileFelines,
+                    [Tabs.FelinesOnSale]: felinesOnSale,
                 },
                 pagesNumber: {
                     ...pagesNumber,
@@ -822,7 +920,12 @@ class Portfolio extends React.Component<IProps, IState> {
                     [Tabs.InGames]: Math.ceil(ducksInGames.length / ITEMS_PER_PAGE),
                     [Tabs.CanBreed]: Math.ceil(fertileDucks.length / ITEMS_PER_PAGE),
                     [Tabs.Turtles]: Math.ceil(turtles.length / ITEMS_PER_PAGE),
+                    [Tabs.Canines]: Math.ceil(canines.length / ITEMS_PER_PAGE),
+                    [Tabs.Felines]: Math.ceil(felines.length / ITEMS_PER_PAGE),
                     [Tabs.TurtlesCanBreed]: Math.ceil(fertileTurtles.length / ITEMS_PER_PAGE),
+                    [Tabs.CaninesCanBreed]: Math.ceil(fertileCanines.length / ITEMS_PER_PAGE),
+                    [Tabs.CaninesOnFarming]: Math.ceil(caninesOnFarming.length / ITEMS_PER_PAGE),
+                    [Tabs.FelinesCanBreed]: Math.ceil(fertileFelines.length / ITEMS_PER_PAGE),
                     [Tabs.TurtlesOnSale]: Math.ceil(turtlesOnSale.length / ITEMS_PER_PAGE),
                     [Tabs.DucksIdle]: Math.ceil(ducksIdle.length / ITEMS_PER_PAGE),
                     [Tabs.OnFarming]: Math.ceil(ducksOnFarming.length / ITEMS_PER_PAGE),
@@ -830,14 +933,20 @@ class Portfolio extends React.Component<IProps, IState> {
                 },
                 stats: {
                     ...stats,
-                    eggProduction: eggProductionTotal.toFixed(2),
-                    eggProductionActive: eggProductionActive.toFixed(2),
-                    toClaim: toClaim.toFixed(2),
-                    spiceProduction: spiceProduction.toFixed(2),
-                    spiceProductionActive: userTurtleFarmingPower,
+                    ducksEggProduction: eggProductionTotal.ducks.toFixed(2),
+                    ducksEggProductionActive: eggProductionActive.ducks.toFixed(2),
+                    ducksToClaim: toClaim.ducks.toFixed(2),
+                    caninesWavesProduction: eggProductionTotal.canines.toFixed(2),
+                    caninesWavesProductionActive: eggProductionActive.canines.toFixed(2),
+                    caninesToClaim: toClaim.canines.toFixed(2),
+                    felinesWavesProduction: eggProductionTotal.felines.toFixed(2),
+                    felinesWavesProductionActive: eggProductionActive.felines.toFixed(2),
+                    felinesToClaim: toClaim.felines.toFixed(2),
+                    spiceProduction: turtleSpiceProduction.toFixed(2),
+                    spiceTurtleProductionActive: userTurtleFarmingPower,
                     globalTurtleFarmingPower: globalTurtleFarmPower,
-                    shareUserTurtleFarmPower: percentageUserFarm,
-                    toClaimVegg,
+                    shareUserTurtleFarmPower: turtlePercentageUserFarm,
+                    toClaimVeggs: toClaimVegg,
                     userVeggFarmingPower: veggFarmingPower,
                     globalFarmingPowerVegg: globalVeggFarmingPower,
                     toClaimLegacys: toClaim,
@@ -957,6 +1066,12 @@ class Portfolio extends React.Component<IProps, IState> {
         }));
     };
 
+    toggleDockingModal = () => {
+        this.setState(({ dockingModal }) => ({
+            dockingModal: !dockingModal,
+        }));
+    };
+
     toggleArGlassesModal = () => {
         this.setState(({ arModal }) => ({
             arModal: !arModal,
@@ -987,6 +1102,13 @@ class Portfolio extends React.Component<IProps, IState> {
         this.setState({
             beachModal: true,
             selectTurtleForBeachColor: color,
+        });
+    }
+
+    selectCanineForDockingClick(color) {
+        this.setState({
+            dockingModal: true,
+            selectCanineForDockingColor: color,
         });
     }
 
@@ -1022,9 +1144,17 @@ class Portfolio extends React.Component<IProps, IState> {
         return null;
     };
 
-    claimRewardFunction = async (duck: any, isVeggFarming: boolean, isFarming: boolean) => {
-        const isOnHouse = this.checkIfDuckIsOnHouseAndReturnDapp(duck);
-        // console.log('claimRewardFunction', duck, isVeggFarming, isFarming, isOnHouse);
+    claimRewardFunction = async (
+        animal: { [key: string]: any },
+        isVeggFarming: boolean,
+        isFarming: boolean,
+        animalType: AnimalType = AnimalType.DUCKS,
+    ) => {
+        let isOnHouse = null;
+        if (animalType === AnimalType.DUCKS) {
+            isOnHouse = this.checkIfDuckIsOnHouseAndReturnDapp(animal);
+        }
+
         try {
             const typeClaim = async (assetId, isVeggFarming: boolean, isFarming: boolean) => {
                 if (isOnHouse) {
@@ -1036,11 +1166,20 @@ class Portfolio extends React.Component<IProps, IState> {
                     );
                 }
                 if (isFarming) {
+                    if (animalType === AnimalType.CANINES || animalType === AnimalType.FELINES) {
+                        return authService.animalFarmingClaim(
+                            this.props.auth.type,
+                            assetId,
+                            this.props.extraFee,
+                            animalType,
+                        );
+                    }
+
                     return authService.farmingClaim(this.props.auth.type, assetId, this.props.extraFee);
                 }
                 return authService.farmingVeggClaim(this.props.auth.type, assetId, this.props.extraFee);
             };
-            let claimTx = await typeClaim(duck.assetId, isVeggFarming, isFarming);
+            let claimTx = await typeClaim(animal.assetId, isVeggFarming, isFarming);
 
             if (typeof claimTx === 'string') {
                 claimTx = JSON.parse(claimTx);
@@ -1051,7 +1190,8 @@ class Portfolio extends React.Component<IProps, IState> {
             this.props.actions.updateBalances(this.props.auth.address);
             showSuccessMessage(
                 this.props.t,
-                isVeggFarming ? 'portfolio.successfully_claimed_vegg' : 'portfolio.successfully_claimed_egg',
+                isVeggFarming ? 'portfolio.successfully_claimed_vegg' : 'portfolio.successfully_claimed_asset',
+                { asset: pluralize(AnimalCalls[animalType].farmingAsset) },
             );
             this.props.openCharityModal();
         } catch (e) {
@@ -1126,7 +1266,46 @@ class Portfolio extends React.Component<IProps, IState> {
                 disableSelectTurtleForBeach: false,
                 perchModal: false,
             });
-            const turtleName = turtlesService.getTurtleParametersFromGenotype(genotype).turtleDetails.name;
+            const turtleName = turtlesService.getAnimalParametersFromGenotype(genotype).animalDetails.name;
+            showSuccessMessage(this.props.t, 'portfolio.sent_to_farming', {
+                turtleName,
+            });
+        } catch (e) {
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
+            this.setState({
+                disableSelectTurtleForBeach: false,
+            });
+        }
+    };
+
+    selectCanineForDocking = async (genotype, assetId) => {
+        this.setState({
+            disableSelectTurtleForBeach: true,
+        });
+        try {
+            let stakeTx =
+                this.state.selectCanineForDockingColor &&
+                (await authService.stakeAnimalNFT(
+                    this.props.auth.type,
+                    assetId,
+                    this.props.extraFee,
+                    AnimalType.CANINES,
+                    this.state.selectCanineForDockingColor,
+                ));
+
+            if (typeof stakeTx === 'string') {
+                stakeTx = JSON.parse(stakeTx);
+            }
+
+            await apiService.waitForTx(stakeTx.id);
+
+            this.updateEmptyPerches(this.state.address);
+            this.updateDucks(this.state.address);
+            this.setState({
+                disableSelectTurtleForBeach: false,
+                perchModal: false,
+            });
+            const turtleName = turtlesService.getAnimalParametersFromGenotype(genotype).animalDetails.name;
             showSuccessMessage(this.props.t, 'portfolio.sent_to_farming', {
                 turtleName,
             });
@@ -1474,6 +1653,7 @@ class Portfolio extends React.Component<IProps, IState> {
             disableSelectDuckForMantle,
             disableSelectDuckForPerch,
             disableSelectTurtleForBeach,
+            disableSelectCanineForDocking,
             disableSelectDuckForArGlasses,
             hasFreePerch,
             items,
@@ -1484,6 +1664,7 @@ class Portfolio extends React.Component<IProps, IState> {
             pagesNumber,
             perchModal,
             beachModal,
+            dockingModal,
             selectedPerchColor,
             showBuyPerch,
             stats,
@@ -1532,6 +1713,16 @@ class Portfolio extends React.Component<IProps, IState> {
         const arrayEmptyBeaches: Array<{ color: string; count: number }> =
             this.reduceListItemsFarming(numberOfEmptyBeaches);
 
+        const numberOfEmptyDockings = items[Tabs.Artefacts].reduce((accumulator, item) => {
+            if (item.isDocking) {
+                accumulator.push({ color: item.color, isBeach: true });
+            }
+            return accumulator;
+        }, []);
+
+        const arrayEmptyDockings: Array<{ color: string; count: number }> =
+            this.reduceListItemsFarming(numberOfEmptyDockings);
+
         const LootBoxes = items[Tabs.LootBoxes].reduce((accumulator, item) => {
             if (item.isBox) {
                 accumulator.push(item);
@@ -1574,9 +1765,15 @@ class Portfolio extends React.Component<IProps, IState> {
             t,
         });
 
-        const { selectDuckForPerchColor, selectTurtleForBeachColor, selectArtefactForItems } = this.state;
+        const {
+            selectDuckForPerchColor,
+            selectTurtleForBeachColor,
+            selectArtefactForItems,
+            selectCanineForDockingColor,
+        } = this.state;
         const ducksForSelectedPerch = getDucksForSelectedPerch({ items, selectDuckForPerchColor });
         const turtlesForSelectedBeach = getTurtlesForSelectedBeach({ items, selectTurtleForBeachColor });
+        const caninesForSelectedDocking = getCaninesForSelectedDocking({ items, selectCanineForDockingColor });
         const artefactsForSelectedItem = getArtefactsForSelectedItem({ Artefacts, selectArtefactForItems });
         const ducksForSelectedVPerch = ducksForSelectedPerch.filter((duck) => duck?.rarity > 60);
         const validateDuckList = () => (this.state.isVPerch ? ducksForSelectedVPerch : ducksForSelectedPerch);
@@ -1749,6 +1946,21 @@ class Portfolio extends React.Component<IProps, IState> {
                                                 />
                                             ) : null,
                                         )}
+                                        {arrayEmptyDockings.map((docking, idx) =>
+                                            docking.count > 0 ? (
+                                                <EmptyDocking
+                                                    key={String(idx) + docking.color}
+                                                    onClick={
+                                                        isCurrentUserPortfolio
+                                                            ? () => this.selectCanineForDockingClick(docking.color)
+                                                            : undefined
+                                                    }
+                                                    color={docking.color}
+                                                    num={docking.count}
+                                                    animalType="canine"
+                                                />
+                                            ) : null,
+                                        )}
                                         {LootBoxes.map((item) => (
                                             <LootBox
                                                 key={item.boxId}
@@ -1873,6 +2085,51 @@ class Portfolio extends React.Component<IProps, IState> {
 
                                             <ModalFooter>
                                                 <Button color="yellow" size="lg" onClick={this.togglePerchModal}>
+                                                    <Trans i18nKey="common.close" />
+                                                </Button>
+                                            </ModalFooter>
+                                        </Modal>
+
+                                        <Modal isOpen={dockingModal} size="lg" toggle={this.toggleDockingModal}>
+                                            <ModalHeader toggle={this.toggleDockingModal}>
+                                                {t('portfolio.select_animal_for_farming', {
+                                                    animalType: singularize(t('animals.canines')),
+                                                })}
+                                            </ModalHeader>
+
+                                            <ModalBody>
+                                                <CardsContainer>
+                                                    {caninesForSelectedDocking.map((animal: IAnimalsDetails) => (
+                                                        <Animal
+                                                            animal={AnimalType.CANINES}
+                                                            withoutLink
+                                                            withoutGeneration
+                                                            key={animal.assetId}
+                                                            disabled={disableSelectCanineForDocking}
+                                                            buttonText="Select"
+                                                            params={animal}
+                                                            {...(!disableSelectCanineForDocking && {
+                                                                onClick: () =>
+                                                                    this.selectCanineForDocking(
+                                                                        animal.name,
+                                                                        animal.assetId,
+                                                                    ),
+                                                            })}
+                                                        />
+                                                    ))}
+                                                </CardsContainer>
+
+                                                {caninesForSelectedDocking.length === 0 && (
+                                                    <Alert color="warning text-center">
+                                                        {t('portfolio.no_animals_with_same_color', {
+                                                            animalType: t('animals.canines').toLowerCase(),
+                                                        })}
+                                                    </Alert>
+                                                )}
+                                            </ModalBody>
+
+                                            <ModalFooter>
+                                                <Button color="yellow" size="lg" onClick={this.toggleDockingModal}>
                                                     <Trans i18nKey="common.close" />
                                                 </Button>
                                             </ModalFooter>
@@ -2034,7 +2291,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                             params={duck}
                                             onClick={
                                                 isCurrentUserPortfolio
-                                                    ? () => this.claimRewardFunction(duck, false, true)
+                                                    ? () => this.claimRewardFunction(duck, false, false)
                                                     : undefined
                                             }
                                         />
@@ -2053,7 +2310,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                             params={turtle}
                                             {...(isCurrentUserPortfolio &&
                                                 turtle.onFarming && {
-                                                    onClick: () => this.claimRewardFunction(turtle, false, true),
+                                                    onClick: () => this.claimRewardFunction(turtle, false, false),
                                                 })}
                                         />
                                     ))}
@@ -2090,6 +2347,92 @@ class Portfolio extends React.Component<IProps, IState> {
                                     activeTab === Tabs.BredDucklings) &&
                                     itemsOnPage.map((baby: Duckling) => (
                                         <DucklingCard key={baby.assetId} duckling={baby} />
+                                    ))}
+
+                                {(activeTab === Tabs.Canines ||
+                                    activeTab === Tabs.CaninesCanBreed ||
+                                    activeTab === Tabs.CaninesIdle) &&
+                                    itemsOnPage.map((animal: IAnimalsDetails) => (
+                                        <Animal
+                                            animal={AnimalType.CANINES}
+                                            key={animal.assetId}
+                                            disabled={!(auth && auth.address && address === auth.address)}
+                                            params={animal}
+                                            {...(isCurrentUserPortfolio &&
+                                                animal.onFarming && {
+                                                    onClick: async () =>
+                                                        this.claimRewardFunction(
+                                                            animal,
+                                                            false,
+                                                            true,
+                                                            AnimalType.CANINES,
+                                                        ),
+                                                })}
+                                        />
+                                    ))}
+
+                                {activeTab === Tabs.CaninesOnFarming &&
+                                    itemsOnPage.map((animal: IAnimalsDetails) => (
+                                        <Animal
+                                            animal={AnimalType.CANINES}
+                                            key={animal.assetId}
+                                            disabled={!(auth && auth.address && address === auth.address)}
+                                            params={animal}
+                                            onClick={
+                                                isCurrentUserPortfolio
+                                                    ? () =>
+                                                          this.claimRewardFunction(
+                                                              animal,
+                                                              false,
+                                                              false,
+                                                              AnimalType.CANINES,
+                                                          )
+                                                    : undefined
+                                            }
+                                        />
+                                    ))}
+
+                                {(activeTab === Tabs.Felines ||
+                                    activeTab === Tabs.FelinesCanBreed ||
+                                    activeTab === Tabs.FelinesIdle) &&
+                                    itemsOnPage.map((animal: IAnimalsDetails) => (
+                                        <Animal
+                                            animal={AnimalType.FELINES}
+                                            key={animal.assetId}
+                                            disabled={!(auth && auth.address && address === auth.address)}
+                                            params={animal}
+                                            {...(isCurrentUserPortfolio &&
+                                                animal.onFarming && {
+                                                    onClick: () =>
+                                                        this.claimRewardFunction(
+                                                            animal,
+                                                            false,
+                                                            true,
+                                                            AnimalType.FELINES,
+                                                        ),
+                                                })}
+                                        />
+                                    ))}
+
+                                {activeTab === Tabs.FelinesOnFarming &&
+                                    itemsOnPage.map((animal: IAnimalsDetails) => (
+                                        <Animal
+                                            animal={AnimalType.FELINES}
+                                            key={animal.assetId}
+                                            disabled={!(auth && auth.address && address === auth.address)}
+                                            params={animal}
+                                            onClick={
+                                                isCurrentUserPortfolio
+                                                    ? () =>
+                                                          this.claimRewardFunction(
+                                                              animal,
+                                                              false,
+                                                              true,
+                                                              AnimalType.FELINES,
+                                                          )
+                                                    : undefined
+                                            }
+                                        />
                                     ))}
                             </CardsContainer>
 

@@ -19,6 +19,7 @@ import { isAddress } from '$shared/domain/guards';
 import { getAddress } from '$shared/domain/constants';
 import CommonAuctionService from '../auction';
 import CommonScanService from '$shared/services/scan';
+import { IAnimalsDetails, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
 const TURTLES_BREEDER_DAPP_ADDRESS = getAddress('TURTLES_BREEDER_DAPP');
@@ -35,9 +36,9 @@ abstract class CommonTurtlesService {
     abstract IMAGES_SERVICE_URL: string;
     abstract APP_URL: string;
 
-    isTurtle = <T extends { name: string }>({ name }: T) => name.indexOf('TRTL-') === 0;
+    isAnimal = <T extends { name: string }>({ name }: T) => name.indexOf('TRTL-') === 0;
 
-    getTurtleNameFromGene = (geneString: string) => {
+    getAnimalNameFromGene = (geneString: string) => {
         const gene = geneString.startsWith('TRTL-') ? split(geneString, '-')[1] : geneString;
         if (gene in Turtles) {
             return Turtles[gene].name;
@@ -100,7 +101,7 @@ abstract class CommonTurtlesService {
         });
     };
 
-    getTurtleImageByAssetId = (
+    getAnimalImageByAssetId = (
         assetId: turtleId | null | undefined,
         params: { filter?: 'grayscale'; cacheTs?: number } = {},
     ) => {
@@ -117,9 +118,9 @@ abstract class CommonTurtlesService {
         return `${this.APP_URL}/img/metaverse/${getUrlToPNGithTimeStamp('ducklization_img')}`;
     };
 
-    getOneTurtle = async (callerAddress: addressId, hatchTxId: txId): Promise<AssetDetails & WithRarityParams> => {
+    getOneAnimal = async (callerAddress: addressId, hatchTxId: txId): Promise<AssetDetails & WithRarityParams> => {
         const duckId = await attempt(
-            () => this.turtlesIncubatorService.fetchTurtleIdByHatchTx(callerAddress, hatchTxId),
+            () => this.turtlesIncubatorService.fetchAnimalIdByHatchTx(callerAddress, hatchTxId),
             {
                 interAttemptsSleepTime: 1000,
                 maxAttempts: 5,
@@ -132,39 +133,17 @@ abstract class CommonTurtlesService {
         }
 
         const duck = await this.assetsService.fetchAssetDetails(duckId.value);
-        const [duckWithRarity] = await this.productionService.addTurtleRarity([duck]);
+        const [duckWithRarity] = await this.productionService.addAnimalRarity([duck]);
 
         return duckWithRarity;
     };
 
-    //getTurtleGeneration = (name: string): string => name.split('-')[2][0];
-    /*
-    getTurtleFarmPower = (name: string) => {
-        const gene = name.startsWith('TRTL-') ? name.split('-')[1] : name;
-        const generation = this.getTurtleGeneration(name);
-        if(generation==='J'){
-            return 2700;
-        }
-        else
-        {
-            const geneArray: string[] = [];
-
-            for (let i = 0; i < gene.length; i++) {
-                if (!geneArray.includes(gene[i])) {
-                    geneArray.push(gene[i]);
-                }
-            }
-            const farmPower = Math.pow(1.5, geneArray.length) * 100;
-            return Math.floor(farmPower);
-        }      
-    };
-    */
-    getOneBreedingTurtle = async (
+    getOneBreedingAnimal = async (
         callerAddress: addressId,
         hatchTxId: txId,
     ): Promise<AssetDetails & WithRarityParams> => {
         const duckId = await attempt(
-            () => this.turtleBreedingService.fetchTurtleIdByHatchTx(callerAddress, hatchTxId),
+            () => this.turtleBreedingService.fetchAnimalsIdByHatchTx(callerAddress, hatchTxId),
             {
                 interAttemptsSleepTime: 1000,
                 maxAttempts: 5,
@@ -182,10 +161,10 @@ abstract class CommonTurtlesService {
         return duckWithRarity;
     };
 
-    getTurtleParametersFromGenotype = (
+    getAnimalParametersFromGenotype = (
         name: string,
         { assetId, cacheTs }: { assetId?: string; cacheTs?: number } = {},
-    ): ITurtleParamsFromGenotype => {
+    ): IAnimalsParamsFromGenotype => {
         const [, genoType, generationColor] = name.split('-');
         const generation = generationColor[0];
         const color = generationColor[1];
@@ -197,11 +176,11 @@ abstract class CommonTurtlesService {
             ? TURTLE_GENERATION_NAMES[generation]
             : { name: generation, number: 'N/A', color: 'bg-inverse' };
 
-        const turtleDetails = {
+        const animalDetails = {
             image: assetId
-                ? this.getTurtleImageByAssetId(assetId, { cacheTs })
+                ? this.getAnimalImageByAssetId(assetId, { cacheTs })
                 : this.getImageByGenotype(`${genoType}-${generationColor}`),
-            name: this.getTurtleNameFromGene(genoType),
+            name: this.getAnimalNameFromGene(genoType),
         };
         const fullColor = TURTLE_COLORS[color];
         const fullColorName = TurtleColorNames[color];
@@ -211,7 +190,7 @@ abstract class CommonTurtlesService {
             genoType,
             generation,
             color,
-            turtleDetails,
+            animalDetails,
             fullColor,
             generationName,
             bgColor,
@@ -220,17 +199,17 @@ abstract class CommonTurtlesService {
         };
     };
 
-    getUsersTurtlesOnSale = async (address: addressId) => {
+    getUsersAnimalsOnSale = async (address: addressId) => {
         const list = await this.auctionService
             .fetchLockedNftForUser(address)
             .then((list) => list.map((kv) => kv.value).filter(Boolean));
 
         const assetsDetails = await this.assetsService.fetchAssetsDetails(list);
 
-        return assetsDetails.filter(this.isTurtle).map((turtle) => ({ ...turtle, onSale: true, onFarming: false }));
+        return assetsDetails.filter(this.isAnimal).map((turtle) => ({ ...turtle, onSale: true, onFarming: false }));
     };
 
-    getTurtlesOnFarming = async (
+    getAnimalsOnFarming = async (
         address: addressId,
         { withRewards }: { withRewards: boolean } = { withRewards: false },
     ) => {
@@ -267,17 +246,17 @@ abstract class CommonTurtlesService {
 
         return [];
     };
-    getTurtleFp = (name) => {
+    getAnimalFp = (name) => {
         return this.helperService.getTurtleFarmPower(name);
     };
-    getTurtleGeneration = (name: string) => {
+    getAnimalGeneration = (name: string) => {
         const [, , [generation]] = split(name, '-');
 
         return generation;
     };
 
     isLastGeneration = (name: string) =>
-        this.getTurtleGeneration(name) === Object.keys(TURTLE_GENERATION_NAMES).sort().reverse()[0];
+        this.getAnimalGeneration(name) === Object.keys(TURTLE_GENERATION_NAMES).sort().reverse()[0];
     addAchievements = async <T extends { assetId: assetId }>(nfts: T[]): Promise<Array<T & WithAchievements>> => {
         const achievements = await this.scanService.fetchAchievementsForTurtles(nfts);
         return nfts.map((nft) => ({
@@ -290,22 +269,22 @@ abstract class CommonTurtlesService {
                   },
         }));
     };
-    getReadyTurtles = async (
+    getReadyAnimals = async (
         address,
         options: {
-            getFreeTurtles?: boolean;
+            getFreeAnimals?: boolean;
             getOnSale?: boolean;
             getCanBreedStatus?: boolean;
             getOnFarming?: boolean;
             getFarmingRewards?: boolean;
             getAchievements?: boolean;
         },
-    ): Promise<ITurtlesDetails[]> => {
+    ): Promise<IAnimalsDetails[]> => {
         if (!isAddress(address)) {
             return [];
         }
         const {
-            getFreeTurtles = true,
+            getFreeAnimals = true,
             getOnSale = true,
             getOnFarming = true,
             getCanBreedStatus = false,
@@ -313,9 +292,9 @@ abstract class CommonTurtlesService {
             getAchievements = true,
         } = options;
         const [freeTurtles, turtlesOnSale, turtlesOnFarming] = await Promise.all([
-            getFreeTurtles ? this.helperService.getNftsOnAddress(address) : [],
-            getOnSale ? this.getUsersTurtlesOnSale(address) : [],
-            getOnFarming ? this.getTurtlesOnFarming(address, { withRewards: getFarmingRewards }) : [],
+            getFreeAnimals ? this.helperService.getNftsOnAddress(address) : [],
+            getOnSale ? this.getUsersAnimalsOnSale(address) : [],
+            getOnFarming ? this.getAnimalsOnFarming(address, { withRewards: getFarmingRewards }) : [],
         ]);
         let allNfts: any[] = [...freeTurtles, ...turtlesOnSale, ...turtlesOnFarming];
         // NFT list deduplication
@@ -377,7 +356,7 @@ abstract class CommonTurtlesService {
     };
 
     // TODO: turtles
-    getOneTurtleDetails = async (nftId: string): Promise<ITurtlesDetails> => {
+    getOneAnimalDetails = async (nftId: string): Promise<ITurtlesDetails> => {
         let _result = await this.assetsService.fetchAssetDetails<ITurtlesDetails>(nftId);
         let duckOwner: string | null = null;
 

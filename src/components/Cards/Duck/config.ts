@@ -2,6 +2,7 @@ import { SyntheticEvent, ReactNode } from 'react';
 import { TFunction } from 'react-i18next';
 
 import { RentalDuckStatus } from '$shared/types/marketplaces';
+import { AnimalCalls, AnimalType } from '$shared/types/animals';
 
 import { checkTooLittleToClaim } from '$/utils/ducks';
 
@@ -64,7 +65,10 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
                 return t('portfolio.cards.on_farming');
             }
 
-            return t('portfolio.cards.claim', { claim: claim.toFixed(4) });
+            return t('portfolio.cards.claim', {
+                claim: claim.toFixed(4),
+                asset: AnimalCalls[AnimalType.DUCKS].farmingAsset,
+            });
         }
 
         case inHunt: {

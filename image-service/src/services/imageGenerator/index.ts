@@ -7,3 +7,6 @@ export { default as generateDuckFromGenotype } from './generateDuckFromGenotype'
 export { default as generateTurtleFromGenotype } from './generateTurtleFromGenotype';
 export { default as generateMutantFromGenotype } from './generateMutantFromGenotype';
 export { default as getMutarium } from './getMutarium';
+export { default as generateCanineFromGenotype } from './generateCaninesFromGenotype';
+export { default as generateFelineFromGenotype } from './generateFelinesFromGenotype';
+export { default as getDocking } from './getDocking';

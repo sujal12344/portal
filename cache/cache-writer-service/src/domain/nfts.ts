@@ -20,6 +20,12 @@ export const getNftType = (name: string, issuer: string) => {
     if (name.startsWith('TRTL')) {
         return 'TRTL';
     }
+    if (name.startsWith('CANI')) {
+        return 'CANI';
+    }
+    if (name.startsWith('FELI')) {
+        return 'FELI';
+    }
     if (issuer == configService.getValue('PETE_DAPP_ADDRESS')) {
         return 'PETE';
     }
@@ -33,6 +39,8 @@ export const hasNewAsset = ({ before, after }: AssetStateUpdate) =>
         after.name.startsWith('ART-') ||
         after.name.startsWith('ACCESS-') ||
         after.name.startsWith('BABY-') ||
+        after.name.startsWith('CANI-') ||
+        after.name.startsWith('FELI-') ||
         after.issuer === configService.getValue('PETE_DAPP_ADDRESS'));
 
 //TODO: turtles burn nft

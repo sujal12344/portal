@@ -1,6 +1,6 @@
 import type { AssetDetails } from '../../types';
 import type CommonHelperService from '../helper';
-import { chunkUpBy } from '../../utils';
+import { chunkUpBy, urlString } from '../../utils';
 
 abstract class CommonAssetsService {
     abstract helperService: CommonHelperService;
@@ -47,6 +47,19 @@ abstract class CommonAssetsService {
         );
 
         return [...result, ...responses.flat(1)];
+    };
+
+    fetchAssetDetailsV2 = async <D = AssetDetails>(nftId: string, animalPath: string): Promise<D> => {
+        if (this.assetsCache.has(nftId)) {
+            return this.assetsCache.get(nftId);
+        }
+        const { data } = await this.helperService.http.get(
+            urlString(`${this.helperService.API_URL}/v2/${animalPath}/${nftId}`),
+        );
+
+        this.assetsCache.set(nftId, data.entity);
+
+        return data.entity;
     };
 }
 

@@ -3,19 +3,22 @@ import { Link, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
+import { AnimalType } from '$shared/types/animals';
+
 import getUrl from '$/utils/getUrl';
 import ROUTES from '$/constants/routes';
-import { EDuckTabs } from '$/types/duck';
 import { ETurtleTabs } from '$/types/turtle';
+import { EDuckTabs } from '$/types/duck';
 
 import { useCheckLock } from '../../hooks';
 import st from './LockedIfBusy.module.scss';
 
 interface IProps {
     className?: string;
+    animalType?: AnimalType;
 }
 
-const LockedIfBusy: FC<IProps> = ({ className, children }) => {
+const LockedIfBusy: FC<IProps> = ({ className, children, animalType }) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
@@ -31,9 +34,9 @@ const LockedIfBusy: FC<IProps> = ({ className, children }) => {
 
                 <Link
                     to={
-                        isDuck
-                            ? getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })
-                            : getUrl(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN })
+                        animalType
+                            ? getUrl(ROUTES[animalType], { nftId, tab: ETurtleTabs.MAIN })
+                            : getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })
                     }
                     className={st.link}
                 >

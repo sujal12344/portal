@@ -83,14 +83,14 @@ const ApplyBreedingVaccineModalContent = ({
 
         breedingService
             .getActiveBreeding(activeBreedingTx)
-            .then(({ firstDuck, secondDuck }) => {
-                const [, firstDuckGene] = split(firstDuck.name, '-');
-                const [, secondDuckGene] = split(secondDuck.name, '-');
-                const firstDuckGenes = firstDuckGene.split('');
-                const secondDuckGenes = secondDuckGene.split('');
+            .then(({ firstAnimal, secondAnimal }) => {
+                const [, firstAnimalGene] = split(firstAnimal.name, '-');
+                const [, secondAnimalGene] = split(secondAnimal.name, '-');
+                const firstAnimalGenes = firstAnimalGene.split('');
+                const secondAnimalGenes = secondAnimalGene.split('');
 
-                setParentsGenes([firstDuckGenes, secondDuckGenes]);
-                shuffleResultGene(firstDuckGenes, secondDuckGenes);
+                setParentsGenes([firstAnimalGenes, secondAnimalGenes]);
+                shuffleResultGene(firstAnimalGenes, secondAnimalGenes);
             })
             .finally(() => {
                 setLoading(false);
@@ -117,7 +117,7 @@ const ApplyBreedingVaccineModalContent = ({
             );
             await waitForTransaction();
             setLoading(false);
-            const duckData = await breedingService.getBreededDuck(userAddress, activeBreedingTx);
+            const duckData = await breedingService.getBreededAnimal(userAddress, activeBreedingTx);
             const duckImage = await ducksService.getDuckImageByAssetId(duckData.assetId);
             duckData.image = duckImage;
 

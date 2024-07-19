@@ -23,7 +23,7 @@ interface IProps {
         | 'uniqueGenes';
 }
 
-const CheckboxesSection: FC<IProps> = ({ className, items, paramName, title: mainTitle }) => {
+const CheckboxesSection: FC<IProps> = ({ className, items = [], paramName, title: mainTitle }) => {
     const { t } = useTranslation();
     const allValues: string[] = useMemo(() => items.map(({ name }) => name), [items]);
     const [isCheckboxVisible, setCheckboxVisible] = useState(false);

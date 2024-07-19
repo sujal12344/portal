@@ -1,0 +1,17 @@
+@import 'src/styles/mixins';
+
+.mainTitle {
+    margin-bottom: 20px;
+}
+
+.tabs {
+    margin: 0 -20px 20px;
+}
+
+.tab {
+    color: transparentize($color-dark, 0.5);
+}
+
+.list {
+    margin-bottom: 30px;
+}

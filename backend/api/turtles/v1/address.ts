@@ -11,7 +11,7 @@ turtlesOnAddressRoutes.get('/address/:address', async (req, res) => {
     const { address } = req.params;
 
     const turtles = await turtlesService
-        .getReadyTurtles(address, {
+        .getReadyAnimals(address, {
             getOnSale: true,
             getCanBreedStatus: true,
             getFarmingRewards: true,

@@ -20,6 +20,10 @@ import {
     getTypesItems,
     TURTLE_STATUS_ITEMS,
     getSortItemsTurtles,
+    CANINE_TABS,
+    FELINES_TABS,
+    CANINE_STATUS_ITEMS,
+    FELINES_STATUS_ITEMS,
 } from './config';
 import st from './Filters.module.scss';
 
@@ -38,17 +42,28 @@ const getTab = (activeTab: number) => {
     const isDuck = DUCK_TABS.includes(activeTab);
     const isDuckling = DUCKLING_TABS.includes(activeTab);
     const isTurtle = TURTLE_TABS.includes(activeTab);
+    const isCanine = CANINE_TABS.includes(activeTab);
+    const isFeline = FELINES_TABS.includes(activeTab);
+
+    const patterValues = { isDuck, isDuckling, isTurtle, isCanine, isFeline };
 
     if (isDuck) {
-        return { isDuck, isDuckling, isTurtle, finalActiveTab: Tabs.AllDucks };
+        return { ...patterValues, finalActiveTab: Tabs.AllDucks };
     }
     if (isDuckling) {
-        return { isDuck, isDuckling, isTurtle, finalActiveTab: Tabs.BabyDucks };
+        return { ...patterValues, finalActiveTab: Tabs.BabyDucks };
     }
     if (isTurtle) {
-        return { isDuck, isDuckling, isTurtle, finalActiveTab: Tabs.Turtles };
+        return { ...patterValues, finalActiveTab: Tabs.Turtles };
     }
-    return { isDuck, isDuckling, isTurtle, finalActiveTab: activeTab };
+    if (isCanine) {
+        return { ...patterValues, finalActiveTab: Tabs.Canines };
+    }
+    if (isFeline) {
+        return { ...patterValues, finalActiveTab: Tabs.Felines };
+    }
+
+    return { ...patterValues, finalActiveTab: activeTab };
 };
 
 const Filters: FC<IProps> = (props) => {
@@ -59,7 +74,7 @@ const Filters: FC<IProps> = (props) => {
 
     const isCurrentUserPage = address === auth.address;
 
-    const { isDuck, isDuckling, isTurtle, finalActiveTab } = getTab(activeTab);
+    const { isDuck, isDuckling, isTurtle, isCanine, isFeline, finalActiveTab } = getTab(activeTab);
 
     const handleFilter = useEffectiveCallback(({ currentTarget: { name } }) => setActiveTab(Number(name)));
     const handleSort = useEffectiveCallback(({ currentTarget: { name } }) => setOrderBy(name));
@@ -106,6 +121,44 @@ const Filters: FC<IProps> = (props) => {
                         items={TURTLE_STATUS_ITEMS}
                         onClick={handleFilter}
                     />
+                    <Sorting
+                        isASC={isASC}
+                        rightSide
+                        current={orderBy || t('marketplace.order_by.hatch_date')}
+                        items={getSortItemsTurtles({ t })}
+                        onClick={handleSort}
+                    />
+                </div>
+            )}
+
+            {isCanine && (
+                <div className={st.sidebar}>
+                    <Dropdown
+                        rightSide
+                        current={String(activeTab)}
+                        items={CANINE_STATUS_ITEMS}
+                        onClick={handleFilter}
+                    />
+
+                    <Sorting
+                        isASC={isASC}
+                        rightSide
+                        current={orderBy || t('marketplace.order_by.hatch_date')}
+                        items={getSortItemsTurtles({ t })}
+                        onClick={handleSort}
+                    />
+                </div>
+            )}
+
+            {isFeline && (
+                <div className={st.sidebar}>
+                    <Dropdown
+                        rightSide
+                        current={String(activeTab)}
+                        items={FELINES_STATUS_ITEMS}
+                        onClick={handleFilter}
+                    />
+
                     <Sorting
                         isASC={isASC}
                         rightSide

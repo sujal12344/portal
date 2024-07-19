@@ -942,9 +942,6 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         player1 = this.calculateDamagePoison(player2, player1, round);
         player2 = this.calculateDamagePoison(player1, player2, round);
 
-        console.log('PLAYER 1', player1.model.hp);
-        console.log('PLAYER 2', player2.model.hp);
-
         if (canPlayer1Move && !canPlayer2Deflect) {
             [player1, player2, round] = this.performHeals(player1, player2, round);
             [player1, player2, round] = this.performAttacks(player1, player2, round);

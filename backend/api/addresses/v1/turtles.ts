@@ -34,8 +34,8 @@ TurtleDetailsRoutes.get('/:address/turtles', async (req, res) => {
         const withFarmingStats = withParam.includes('farmingStats');
         const withAchievements = withParam.includes('achievements');
 
-        const turtles = await turtlesService.getReadyTurtles(address, {
-            getFreeTurtles: free,
+        const turtles = await turtlesService.getReadyAnimals(address, {
+            getFreeAnimals: free,
             getOnSale: onSale,
             getCanBreedStatus: withBreedStatus,
             getFarmingRewards: withFarmingStats,
@@ -57,7 +57,7 @@ TurtleDetailsRoutes.get('/:address/turtles/farming', async (req, res) => {
         const withStakedOn = parseStringArray(req.query.withStakedOn);
         const inFarming = withStakedOn.includes('farming');
 
-        const turtles = await turtlesService.getReadyTurtles(address, {
+        const turtles = await turtlesService.getReadyAnimals(address, {
             getOnFarming: inFarming,
         });
 

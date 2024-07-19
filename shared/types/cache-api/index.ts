@@ -10,3 +10,5 @@ export * from './turtles';
 export * from './statistics';
 export * from './nfts';
 export * from './richlist';
+export * from './canine';
+export * from './feline';

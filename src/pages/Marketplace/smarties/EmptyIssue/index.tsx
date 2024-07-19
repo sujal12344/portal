@@ -1,4 +1,3 @@
-import { FC } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useSetRecoilState } from 'recoil';
@@ -10,7 +9,7 @@ import Button from '$/components/common/Button';
 import filtersAtom, { DEFAULT_FILTERS } from '../../state/filters';
 import st from './EmptyIssue.module.scss';
 
-const EmptyIssue: FC = () => {
+const EmptyIssue = ({ animalType }: { animalType: string }): JSX.Element => {
     const history = useHistory();
     const { pathname } = useLocation();
     const { t } = useTranslation();
@@ -25,7 +24,7 @@ const EmptyIssue: FC = () => {
     return (
         <div className={st.emptyIssue}>
             <Title className={st.text}>
-                {t('marketplace.empty_issue')}
+                {t('marketplace.empty_issue_animals', { animalType })}
                 <br />
                 {t('marketplace.reset_filters_text')}
             </Title>

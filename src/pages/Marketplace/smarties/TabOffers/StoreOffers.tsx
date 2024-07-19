@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useRecoilValue } from 'recoil';
 import cn from 'classnames';
+import { useLocation } from 'react-router';
 
 import type { ArtefactType, DirectMarketItemData } from '$shared/types';
 import { entries } from '$shared/utils';
@@ -23,6 +24,9 @@ const StoreOffers: React.FC = () => {
     const { t } = useTranslation();
     const { isLoading, isFetching, data: items = initialData } = useDirectMarketItems();
     const isUpdating = useRecoilValue(cosmeticItemsUpdatingAtom);
+    const location = useLocation();
+    const searchParams = new URLSearchParams(location.search);
+    const animalType = searchParams.get('itemType') as string;
 
     const itemsOnSale = useMemo(() => (items ? [...items.values()] : []), [items]);
     const filteredItems = useFilteredDirectItems(itemsOnSale);
@@ -33,7 +37,7 @@ const StoreOffers: React.FC = () => {
     }
 
     if (!filteredItems.length) {
-        return <EmptyIssue />;
+        return <EmptyIssue animalType={animalType} />;
     }
 
     return (

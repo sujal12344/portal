@@ -6,9 +6,12 @@ import { saveBreeding } from '../../services/breeding';
 
 const BREEDER_DAPP_ADDRESS = configService.getValue('BREEDER_DAPP_ADDRESS');
 const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
+const CANINES_BREEDER_DAPP_ADDRESS = configService.getValue('CANINES_BREEDER_DAPP_ADDRESS');
+const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAPP_ADDRESS');
 
 const START_DUCK_BREEDING_METHOD_NAME = 'startDuckBreeding';
 const START_TRTL_BREEDING_METHOD_NAME = 'startTRTLBreeding';
+const START_ANIMAL_BREEDING_METHOD_NAME = 'startBreeding';
 
 const processBreeding = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
@@ -44,6 +47,42 @@ const processBreeding = async (transactions: ParsedTransaction[]) => {
                 asset1Id: payments[1].assetId,
                 asset2Id: payments[2].assetId,
                 assetType: 'TRTL',
+                issueHeight,
+                timestamp,
+                transactionId,
+            });
+        }
+
+        const startCanineBreedTransaction = ifInvokedBy(CANINES_BREEDER_DAPP_ADDRESS)
+            .methods(START_ANIMAL_BREEDING_METHOD_NAME)
+            .get();
+
+        if (startCanineBreedTransaction) {
+            const { payments } = startCanineBreedTransaction;
+            const { id: transactionId, height: issueHeight, timestamp } = transaction;
+
+            await saveBreeding({
+                asset1Id: payments[1].assetId,
+                asset2Id: payments[2].assetId,
+                assetType: 'CANI',
+                issueHeight,
+                timestamp,
+                transactionId,
+            });
+        }
+
+        const startFelineBreedTransaction = ifInvokedBy(FELINES_BREEDER_DAPP_ADDRESS)
+            .methods(START_ANIMAL_BREEDING_METHOD_NAME)
+            .get();
+
+        if (startFelineBreedTransaction) {
+            const { payments } = startFelineBreedTransaction;
+            const { id: transactionId, height: issueHeight, timestamp } = transaction;
+
+            await saveBreeding({
+                asset1Id: payments[1].assetId,
+                asset2Id: payments[2].assetId,
+                assetType: 'FELI',
                 issueHeight,
                 timestamp,
                 transactionId,

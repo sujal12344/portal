@@ -1,4 +1,5 @@
-import { PossibleDuck, PossibleTurtle, WithRarityParams } from '$shared/types';
+import { WithRarityParams } from '$shared/types';
+import { PossibleAnimal } from '$shared/types/animals';
 import { WithFarmPowerParams } from '$shared/types/turtles';
 
 import useChanceToGetDuck from './duck/useChanceToGetDuck';
@@ -6,7 +7,7 @@ import useChanceToGetTurtle from './duck/useChanceToGetTurtle';
 
 /* eslint-disable react-hooks/rules-of-hooks */
 const useGetUniqueGenes = (firstGenotype: string, secondGenotype: string): Record<string, number> => {
-    let genotypes: Array<(PossibleDuck & WithRarityParams) | (PossibleTurtle & WithFarmPowerParams)>;
+    let genotypes: Array<PossibleAnimal & (WithRarityParams | WithFarmPowerParams)>;
     if (firstGenotype.includes('DUCK')) {
         const { data: possibleDucks = [] } = useChanceToGetDuck(firstGenotype, secondGenotype);
         genotypes = possibleDucks;
@@ -15,12 +16,10 @@ const useGetUniqueGenes = (firstGenotype: string, secondGenotype: string): Recor
         genotypes = possibleTurtle;
     }
 
-    const genotypeArr = genotypes.map((gene) => {
-        return {
-            genotype: gene.genotype.replace(/\d/g, '').replace(/–.*$/, ''),
-            probability: gene.probability,
-        };
-    });
+    const genotypeArr = genotypes.map((gene) => ({
+        genotype: gene.genotype.replace(/\d/g, '').replace(/–.*$/, ''),
+        probability: gene.probability,
+    }));
 
     const uniqueGenotypeProbabilities = genotypeArr.reduce((a, b) => {
         const acc = { ...a };

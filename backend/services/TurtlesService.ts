@@ -13,6 +13,12 @@ import cacheService from './CacheService';
 import scanService from './ScanService';
 
 class BackendTurtlesService extends CommonTurtlesService {
+    breedingService = turtleBreedingService;
+
+    farmingService = turtleFarmingService;
+
+    incubatorService = turtlesIncubatorService;
+
     scanService = scanService;
 
     helperService = helperService;

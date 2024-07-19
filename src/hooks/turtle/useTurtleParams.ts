@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import type { ITurtleParamsFromGenotype } from '$shared/types';
+import { IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 import turtlesService from '$/services/api/turtles';
 
@@ -12,13 +12,13 @@ interface IUseTurtleParams {
 const useTurtleParams = (
     details: IUseTurtleParams | undefined | null,
     options: { cacheTs?: number } = {},
-): ITurtleParamsFromGenotype | undefined => {
+): IAnimalsParamsFromGenotype | undefined => {
     const { assetId, name } = details ?? {};
     const { cacheTs } = options;
 
     return useMemo(() => {
         if (name) {
-            return turtlesService.getTurtleParametersFromGenotype(name, { assetId, cacheTs });
+            return turtlesService.getAnimalParametersFromGenotype(name, { assetId, cacheTs });
         }
     }, [assetId, name, cacheTs]);
 };

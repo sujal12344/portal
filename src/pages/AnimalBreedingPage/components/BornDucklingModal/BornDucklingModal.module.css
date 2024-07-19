@@ -1,0 +1,14 @@
+.overlay {
+    /* background: none; */
+}
+
+.title {
+    padding-bottom: 5px;
+}
+
+.overlay > :not(.title) > div {
+    width: 320px;
+    position: relative;
+    left: 50%;
+    translate: -50%;
+}

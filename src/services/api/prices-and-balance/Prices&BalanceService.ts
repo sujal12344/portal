@@ -1,5 +1,6 @@
 import CommonPricesBalanceService from '$shared/services/prices-and-balance';
 import { EGG_DECIMALS } from '$shared/constants';
+import { int } from '$shared/utils';
 
 import { reachGoalOnce } from '$/utils/reachGoal';
 import { API_URL, BACKEND_SWOPFI_URL, DUXPLORER_URL, ROUTING_SWOPFI_URL } from '$/constants';
@@ -32,6 +33,8 @@ class FrontendPricesBalanceService extends CommonPricesBalanceService {
     protected DUXPLORER_URL = DUXPLORER_URL;
 
     protected API_URL = API_URL;
+
+    MANTLE_PRICE: eggint = int(1e8);
 
     /**
      * Returns balancing eggs and waves

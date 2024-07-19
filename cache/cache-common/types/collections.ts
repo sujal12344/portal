@@ -62,7 +62,7 @@ export type AppConfig = {
 };
 
 export interface IBreeding {
-    assetType: 'DUCK' | 'TRTL';
+    assetType: 'DUCK' | 'TRTL' | 'CANI' | 'FELI';
     asset1Id: string;
     asset2Id: string;
     timestamp: Date;
@@ -71,7 +71,7 @@ export interface IBreeding {
 }
 
 export interface IHatches {
-    assetType: 'DUCK' | 'TRTL';
+    assetType: 'DUCK' | 'TRTL' | 'FELI' | 'CANI';
     assetId: string;
     timestamp: Date;
     issueHeight: number;

@@ -7,7 +7,7 @@ import incubatorService from '$/services/api/incubator';
 export const hatchingDucksQueryKey = (address: addressId): string[] => ['hatching-ducks', address];
 
 const useHatchingDucks = (address: addressId): UseQueryResult<HatchingDuckParams[]> =>
-    useQuery(hatchingDucksQueryKey(address), () => incubatorService.fetchHatchingDucksParams(address), {
+    useQuery(hatchingDucksQueryKey(address), () => incubatorService.fetchHatchingAnimalParams(address), {
         staleTime: Infinity,
     });
 

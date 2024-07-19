@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import StatsBar from '$/components/common/StatsBar';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
@@ -27,6 +28,7 @@ const FarmStats: FC<IFarmStats> = ({ loaded, className, items, stats, activeTab 
     const { availableToClaim } = useFarmingStats();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { authType } = useAuth();
+    const { t } = useTranslation();
 
     const onClaim = async () => {
         const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -55,7 +57,7 @@ const FarmStats: FC<IFarmStats> = ({ loaded, className, items, stats, activeTab 
                     ))}
                 {activeTab === Tabs.Turtles && (
                     <Button disabled={availableToClaim === 0} color="yellow" className={st.button} onClick={onClaim}>
-                        Claim Reward
+                        {t('portfolio.claim_reward')}
                     </Button>
                 )}
             </StatsBar>

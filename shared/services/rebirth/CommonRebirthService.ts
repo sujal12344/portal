@@ -77,7 +77,6 @@ abstract class CommonRebirthService extends AbstractDataFetcher {
 
                 params.initTx = txId;
                 params.assetId = assetId;
-                console.log(params);
                 return params;
             })
             .get();

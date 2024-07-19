@@ -5,6 +5,7 @@ import cn from 'classnames';
 
 import { isDevEnv } from '$shared/utils';
 import { getItemGroups } from '$shared/domain/items';
+import { Canines, Ducks, Felines, Turtles } from '$shared/constants';
 
 import icoSliders from '$/assets/sprite/sliders.svg';
 import icoClose from '$/assets/sprite/close.svg';
@@ -25,15 +26,7 @@ import AdvancedFilters from '../../components/AdvancedFilters';
 import CheckboxesSection from '../CheckboxesSection';
 import { useFilters } from '../../hooks';
 import { EItemTypes } from '../../types';
-import {
-    ACHIEVEMENTS_ITEMS,
-    BREEDING_ITEMS,
-    COLORS_ITEMS,
-    GENERATIONS_ITEMS,
-    GENES_ITEMS,
-    TURTLE_COLORS_ITEMS,
-    TURTLE_GENES_ITEMS,
-} from './config';
+import { ACHIEVEMENTS_ITEMS, BREEDING_ITEMS, COLORS_ITEMS, GENERATIONS_ITEMS, TURTLE_COLORS_ITEMS } from './config';
 import st from './Sidebar.module.scss';
 import FarmPower from '../FarmPower';
 
@@ -79,6 +72,33 @@ const Sidebar: FC<IProps> = ({ className }) => {
         return genes;
     }, []);
 
+    const getGenesList = useMemo(() => {
+        let hasGenesList;
+        switch (true) {
+            case currentParam === EItemTypes.DUCKS:
+                hasGenesList = Ducks;
+                break;
+            case currentParam === EItemTypes.TURTLES:
+                hasGenesList = Turtles;
+                break;
+            case currentParam === EItemTypes.CANINES:
+                hasGenesList = Canines;
+                break;
+            case currentParam === EItemTypes.FELINES:
+                hasGenesList = Felines;
+                break;
+            default:
+                hasGenesList = Ducks;
+        }
+        const genesList = Object.keys(hasGenesList)
+            .filter((key) => !hasGenesList[key].unique && hasGenesList[key].name)
+            .map((key) => ({
+                name: key.charAt(0),
+                title: `${hasGenesList[key].name} (${key.charAt(0)})`,
+            }));
+        return genesList;
+    }, [currentParam]);
+
     const handleClick = useEffectiveCallback(() => setOpen((oldOpen) => !oldOpen));
     return (
         <div className={cn(st.sidebar, { [st.opened]: isOpened }, className)}>
@@ -104,10 +124,9 @@ const Sidebar: FC<IProps> = ({ className }) => {
             )}
 
             <div className={st.typeButtons}>
-                <TypeButton type={EItemTypes.DUCKS} />
-                <TypeButton type={EItemTypes.TURTLES} />
-                <TypeButton type={EItemTypes.ITEMS} />
-                <TypeButton type={EItemTypes.STORE} />
+                {Object.entries(EItemTypes).map(({ 0: key, 1: value }) => (
+                    <TypeButton key={key} type={value} />
+                ))}
             </div>
 
             <div className={st.mobileDropdown}>
@@ -174,7 +193,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
                                 className={st.section}
                                 paramName="selectedGenes"
                                 title={t('marketplace.has_genes.title')}
-                                items={currentParam !== EItemTypes.TURTLES ? GENES_ITEMS : TURTLE_GENES_ITEMS}
+                                items={getGenesList}
                             />
 
                             {currentParam !== EItemTypes.TURTLES && (

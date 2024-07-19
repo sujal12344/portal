@@ -96,10 +96,10 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, gift
                 try {
                     const newTurtleId = result;
                     if (newTurtleId !== undefined) {
-                        const oneTurtleDetails = await turtlesService.getOneTurtleDetails(newTurtleId);
-                        const { turtleDetails } = turtlesService.getTurtleParametersFromGenotype(oneTurtleDetails.name);
+                        const oneTurtleDetails = await turtlesService.getOneAnimalDetails(newTurtleId);
+                        const { animalDetails } = turtlesService.getAnimalParametersFromGenotype(oneTurtleDetails.name);
                         const itemName = oneTurtleDetails.name;
-                        const itemImg = turtleDetails.image;
+                        const itemImg = animalDetails.image;
 
                         return { itemName, itemImg };
                     }

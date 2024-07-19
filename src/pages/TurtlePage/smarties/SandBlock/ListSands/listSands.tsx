@@ -8,7 +8,7 @@ import { TURTLE_COLORS } from '$shared/constants';
 
 import Title from '$/components/common/Title';
 import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
-import { SandContext, useSand } from '$/hooks/items/UseSand';
+import { SandContext, useSand, useSandPrice } from '$/hooks/items/UseSand';
 import { useTurtleDetails } from '$/hooks/turtle';
 
 import st from './listSands.module.scss';
@@ -28,6 +28,7 @@ const ListSands: FC = () => {
     const { data: sand } = useSand();
     const [availableSand, setAvailableSand] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState('');
+    const { data: sandPrice } = useSandPrice();
 
     if (!turtleDetails?.name) throw Error('missing turtle');
 
@@ -70,7 +71,9 @@ const ListSands: FC = () => {
                         ? t('turtlepage.farming_tab.beach.with_beach_title')
                         : t('turtlepage.farming_tab.beach.without_beach_title')}
                 </Title>
-                {!userHasSands && <p>{t('turtlepage.farming_tab.beach.without_beach_text')}</p>}
+                {!userHasSands && (
+                    <p>{t('turtlepage.farming_tab.beach.without_beach_text', { eggValue: sandPrice })}</p>
+                )}
             </ContentBlock>
         );
     }
@@ -87,7 +90,7 @@ const ListSands: FC = () => {
                     : t('turtlepage.farming_tab.beach.without_beach_title')}
             </Title>
 
-            {!userHasSands && <p>{t('turtlepage.farming_tab.beach.without_beach_text')}</p>}
+            {!userHasSands && <p>{t('turtlepage.farming_tab.beach.without_beach_text', { eggValue: sandPrice })}</p>}
         </ContentBlock>
     );
 };

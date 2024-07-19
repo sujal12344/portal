@@ -2,7 +2,7 @@ import 'dotenv-flow/config';
 import startCronJobs from './cron';
 import migrateDb from './migration';
 import startApp from './app';
-//import paymentService from './services/PaymentService';
+// import paymentService from './services/PaymentService';
 
 process.on('unhandledRejection', (reason: any, p) => {
     // eslint-disable-next-line no-console
@@ -15,7 +15,7 @@ if (!process.env.LOCAL_PROD) {
         .then(() =>
             Promise.all([
                 startCronJobs(),
-                //paymentService.init()
+                // paymentService.init()
             ]),
         )
         .then(startApp);

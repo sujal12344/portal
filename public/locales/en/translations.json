@@ -5,9 +5,13 @@
         "my_bids": "My bids",
         "hatch_duck": "Hatch a duck",
         "hatch_turtle": "Hatch a turtle",
-        "hatch_duckling": "Hatch a duckling",
-        "breeding": "Breeding",
+        "hatch_canine": "Hatch a canine",
+        "hatch_feline": "Hatch a feline",
         "turtles_breeding": "Turtles Breeding",
+        "canines_breeding": "Canine Breeding",
+        "felines_breeding": "Feline Breeding",
+        "hatch_duckling": "Hatch a duckling",
+        "breeding": "Duck Breeding",
         "collective_farms": "Collective Farms",
         "guide": "Guide",
         "balance": "Balance",
@@ -230,12 +234,13 @@
         "artefact_copied": "You have successfully copied {{artefactName}}!",
         "no_free_ducks": "There are no free ducks to send to the Duck Wars!",
         "invitation_link_copied": "Invitation link copied to clipboard",
-        "successfully_claimed_egg": "You have successfully claimed EGGs!",
+        "successfully_claimed_asset": "You have successfully claimed {{asset}}!",
         "successfully_claimed_vegg": "You have successfully claimed VEGGs!",
         "transaction_link": "Here is the transaction",
         "farming_power": "Farming power",
         "spice_to_claim": "Spice to claim",
         "egg_to_claim": "EGG to claim",
+        "waves_to_claim": "WAVES to claim",
         "vegg_to_claim": "VEGG to claim",
         "ducks_number": "Ducks",
         "turtles_number": "Turtles",
@@ -275,7 +280,10 @@
             "turtle_on_sale": "On sale",
             "ducks_idle": "Idle",
             "rebirths_turtles": "Rebirths Turtles",
-            "shake_it": "Shake It!!"
+            "canines": "Canines",
+            "felines": "Felines",
+            "shake_it": "Shake It!!",
+            "animal_on_sale": "On sale"
         },
         "no_empty_perches": "There are no empty perches...",
         "no_free_mantles": "There are no free mantles...",
@@ -295,23 +303,34 @@
         "select_duck_for_farming": "Select a Duck to Put in Farming",
         "select_artefact_to_use": "Select an Artefact to use",
         "select_turtle_for_farming": "Select a Turtle to Put in Farming",
+        "select_animal_for_farming": "Select a {{animalType}} to Put in Farming",
         "select_duck_for_wars": "Select a Duck to put mantle on",
         "select_duck_for_hunt": "Select a Duck to put Ar Glasses on",
         "no_duck_with_same_color": "There are no ducks in your farm with the same color as selected perch.",
         "no_turtles_with_same_color": "There are no turtles in your farm with the same color as selected beach.",
+        "no_animals_with_same_color": "There are no {{animalType}} in your farm with the same color as selected beach.",
         "no_proper_duck": "You have no proper duck for the item.",
         "no_proper_artefact": "You have no proper artefact for the item.",
+        "claim_reward": "Claim Reward",
         "tooltips": {
             "spice_farming_power": "The total farming power from all your turtles on a beach combined. The global turtle farm power is {{globalTurtleFarmPower}}. And your percentage is {{share}}% .",
+            "farming_power_canines": "The number of WAVES that can be farmed by your canines on perches (per month). Total possible WAVES to farm per month: {{perMonthProduction}}",
+            "farming_power_felines": "The number of WAVES that can be farmed by your felines on perches (per month). Total possible WAVES to farm per month: {{perMonthProduction}}",
             "farming_power": "The number of EGG that can be farmed by your ducks on perches (per month). Total possible EGG to farm per month: {{perMonthProduction}}",
             "farming_power_vegg": "The total farming power from all your ducks on a vperch combined. The global duck farm power is {{globalDuckFarmPowerVegg}}. And your percentage is {{share}}% .",
             "spice_to_claim": "Total number of SPICE that can be claimed now from your turtles",
+            "spice_to_claim_canines": "Total number of SPICE that can be claimed now from your canines",
+            "spice_to_claim_felines": "Total number of SPICE that can be claimed now from your felines",
             "egg_to_claim": "Total number of EGG that can be claimed now from your ducks",
+            "waves_to_claim_canines": "Total number of WAVES that can be claimed now from your canines",
+            "waves_to_claim_felines": "Total number of WAVES that can be claimed now from your felines",
             "vegg_to_claim": "Total number of VEGG that can be claimed now from your ducks",
             "number_of_referrals": "The number of referrals joined Waves Ducks using your link and hatched a duck or bought a perch",
             "referrals_rewards": "The number of EGG was earned from your referrals (5% reward for duck hatching and perch buys)",
             "ducks_count": "Total number of ducks at your farm",
             "turtles_count": "Total number of turtles at your farm",
+            "canines_count": "Total number of canines at your farm",
+            "felines_count": "Total number of felines at your farm",
             "farm_capitalization": "Approximate cost of all ducks at your farm. Market prices are counted as median price for the last 20 trades on the marketplace by rarity, genes, achievement and breed status"
         },
         "free": "FREE",
@@ -351,7 +370,7 @@
             "in_hunt": "In Duck Hunt",
             "on_farming": "On farming",
             "on_farming_vegg": "On farming VEGG",
-            "claim": "Claim {{claim}} EGG",
+            "claim": "Claim {{claim}} {{asset}}",
             "claim_vegg": "Claim {{claim}} VEGG",
             "stake": "Use",
             "in_rental": "In Rental",
@@ -383,8 +402,9 @@
         "p1": "Turtles are unique NFTs, collectible items serving as a source of passive or active income. Each turtle has a set of genes determining their farming power.",
         "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles#breeding-how-to-get-a-unique-turtle",
         "p2_white": "There are 4 first-generation turtles available in the incubator, all of which have 8 genes of one kind. The probability of each turtle hatching is 25%. The background color also plays a role and is selected randomly.",
+        "p3": "There are 4 first-generation turtles available in the incubator:",
         "links": {
-            "about_ducks": {
+            "about_turtles": {
                 "title": "About turtles",
                 "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles"
             }
@@ -392,6 +412,38 @@
         "buttons": {
             "hatch": "Hatch a turtle for ",
             "buy": "Buy a Turtle"
+        }
+    },
+    "hatch_canine": {
+        "p1": "Canines are unique NFTs, collectible items serving as a source of passive or active income. Each canine has a set of genes determining their farming power.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-canines#breeding-how-to-get-a-unique-canine",
+        "p2_white": "There are 4 first-generation canines available in the incubator, all of which have 8 genes of one kind. The probability of each canine hatching is 25%. The background color also plays a role and is selected randomly.",
+        "p3": "There are 4 first-generation canines available in the incubator:",
+        "links": {
+            "about_canines": {
+                "title": "About canines",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-canines"
+            }
+        },
+        "buttons": {
+            "hatch": "Hatch a canine for ",
+            "buy": "Buy a Canine"
+        }
+    },
+    "hatch_feline": {
+        "p1": "felines are unique NFTs, collectible items serving as a source of passive or active income. Each feline has a set of genes determining their farming power.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-felines#breeding-how-to-get-a-unique-feline",
+        "p2_white": "There are 4 first-generation felines available in the incubator, all of which have 8 genes of one kind. The probability of each felines hatching is 25%. The background color also plays a role and is selected randomly.",
+        "p3": "There are 4 first-generation felines available in the incubator:",
+        "links": {
+            "about_felines": {
+                "title": "About felines",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-felines"
+            }
+        },
+        "buttons": {
+            "hatch": "Hatch a felines for ",
+            "buy": "Buy a Feline"
         }
     },
     "hatch_duckling": {
@@ -464,6 +516,12 @@
         "genotype": "Genotype",
         "farm_power": "Farm Power"
     },
+    "animal": {
+        "loading_information": "Wait a bit, loading information...",
+        "possible_turtles": "Possible Turtles",
+        "genotype": "Genotype",
+        "farm_power": "Farm Power"
+    },
     "baby_duck": {
         "right_now": "Right now",
         "starving": "Starving",
@@ -496,6 +554,50 @@
             "claim_btn_in_progress": "Raising a turtle..."
         }
     },
+    "canine_incubator": {
+        "title": "Incubator",
+        "description": "Here you can create a new genesis canine",
+        "alert": "You are able to use your EGG tokens to create a genesis NFT-canine. You can now randomly get one of 4 canine (Brokie Duck, Vibing Duck, Ō Sensei or Cough Duck) on one of 4 different backgrounds. In the following weeks the next types of genesis canines will be unlocked.",
+        "hatching": {
+            "success_message": "Hooray, you have claimed your canine!",
+            "hatch_confirmation": "Hatch a canine",
+            "available_balance": "Available balance",
+            "start_hatch_btn": "Yes, hatch please!",
+            "confirmation_text": "You will have to send {{caninePrice}} EGG tokens to hatch a new canine. The hatching process takes 2 blocks (about 2 minutes). Would you like to start hatching?",
+            "hatching_started_title": "Hatching started!",
+            "hatching_started_text": "Hey, a new canine is on the way! Just two minutes and it gonna be ready for claiming.",
+            "hatching_canceled_title": "Cancelled",
+            "hatching_canceled_text": "We got you, you don't need a new canine yet :)",
+            "hatch_btn_text": "Hatch a Turtle for {{lastTurtlePriceFormatted}} EGG",
+            "loading": "Loading..."
+        },
+        "claim": {
+            "claim_btn_ready": "Claim the canine",
+            "claim_btn_in_progress": "Raising a canine..."
+        }
+    },
+    "feline_incubator": {
+        "title": "Incubator",
+        "description": "Here you can create a new genesis feline",
+        "alert": "You are able to use your EGG tokens to create a genesis NFT-feline. You can now randomly get one of 4 feline (Brokie Duck, Vibing Duck, Ō Sensei or Cough Duck) on one of 4 different backgrounds. In the following weeks the next types of genesis felines will be unlocked.",
+        "hatching": {
+            "success_message": "Hooray, you have claimed your feline!",
+            "hatch_confirmation": "Hatch a feline",
+            "available_balance": "Available balance",
+            "start_hatch_btn": "Yes, hatch please!",
+            "confirmation_text": "You will have to send {{felinePrice}} EGG tokens to hatch a new feline. The hatching process takes 2 blocks (about 2 minutes). Would you like to start hatching?",
+            "hatching_started_title": "Hatching started!",
+            "hatching_started_text": "Hey, a new feline is on the way! Just two minutes and it gonna be ready for claiming.",
+            "hatching_canceled_title": "Cancelled",
+            "hatching_canceled_text": "We got you, you don't need a new feline yet :)",
+            "hatch_btn_text": "Hatch a Turtle for {{lastTurtlePriceFormatted}} EGG",
+            "loading": "Loading..."
+        },
+        "claim": {
+            "claim_btn_ready": "Claim the feline",
+            "claim_btn_in_progress": "Raising a feline..."
+        }
+    },
     "incubator": {
         "title": "Incubator",
         "description": "Here you can create a new genesis duck",
@@ -519,60 +621,12 @@
             "claim_btn_in_progress": "Raising a duck..."
         }
     },
-    "turtles_breeding": {
-        "select_duck_modal": {
-            "title": "Select turtles for breeding",
-            "card_button": {
-                "title": "Select a turtle"
-            }
-        },
-        "born_duckling_modal": {
-            "title": "A duckling has born!"
-        },
-        "breed_button": {
-            "title": "Breed!"
-        },
-        "description": "Select 2 turtles to breed and get a new unique one. <br/>As a result of breeding, parent turtle will become sterile and won't be able to breed anymore.",
-        "no_ducks_start": "You need at least 2 turtles to breed them. Earn more EGG tokens and ",
-        "go_to_hatching": "hatch turtles.",
-        "select_parent_ducks": "Select parent turtles",
-        "select_parent_description": "As a result of breeding, you will get a new turtle and parent turtles will become sterile",
-        "duck_one_to_breed": "Turtle #1 to breed",
-        "duck_two_to_breed": "Turtle #2 to breed",
-        "start_confirmation_text": "Selected ducks will become sterile and can no longer be used for breeding.",
-        "start_hatch_btn": "Yes, breed please!",
-        "breeding_started_title": "Breeding started!",
-        "breeding_started_text": "Hey, a new duck is on the way! Just two minutes and it gonna be ready for claiming.",
-        "preview": "preview",
-        "breeding_in_progress": "Breeding in progress...",
-        "breed": "Breed",
-        "apply_lost_gene": "Apply Lost Turtle Gene",
-        "apply_breeding_vaccine": "Apply Breeding vaccine",
-        "lost_gene": {
-            "title": "Lost Turtle Gene",
-            "description": "Add a random gene of a genesis turtle that can no longer be hatched",
-            "apply": "Apply and claim the turtle"
-        },
-        "breeding_vaccine": {
-            "title": "Breeding Vaccine",
-            "description": "Allows you to manually select which parent's gene will be selected for a given trait when breeding",
-            "apply": "Apply and claim the turtle"
-        },
-        "empty": {
-            "title_no_ducks": "You have no turtles yet.<br />You need at least 2 turtles to breed them",
-            "title_not_enough_ducks": "You have not enough turtles.<br />You need at least 2 turtles to breed them",
-            "buy": "Buy a turtles",
-            "hatch": "Hatch a turtle",
-            "raise": "Raise a turtle",
-            "metaverse": "Explore the Metaverse",
-            "guide": "How to Breed"
-        }
-    },
     "breeding": {
-        "select_duck_modal": {
+        "breeding": "Breeding",
+        "select_animal_modal": {
             "title": "Select duck for breeding",
             "card_button": {
-                "title": "Select a duck"
+                "title": "Select a {{animalType}}"
             }
         },
         "born_duckling_modal": {
@@ -581,7 +635,8 @@
         "breed_button": {
             "title": "Breed!, saved {{breedingSpentCoupons}} EGG"
         },
-        "description": "Select 2 ducks to breed and get a new unique one. <br/>As a result of breeding, parent ducks will become sterile and won't be able to breed anymore.",
+        "description": "Select 2 {{animalType}} to breed and get a new unique one. <br/> As a result of breeding, parent {{animalType}} will become sterile and won't be able to breed anymore.",
+        "about_animal_description": "Want know more about {{animalType}}? Check:",
         "no_ducks_start": "You need at least 2 ducks to breed them. Earn more EGG tokens and ",
         "go_to_hatching": "hatch ducks.",
         "select_parent_ducks": "Select parent ducks",
@@ -592,6 +647,7 @@
         "start_hatch_btn": "Yes, breed please!",
         "breeding_started_title": "Breeding started!",
         "breeding_started_text": "Hey, a new duck is on the way! Just two minutes and it gonna be ready for claiming.",
+        "hatching_success_message": "Hooray, you have claimed your {{animalType}}!",
         "preview": "preview",
         "breeding_in_progress": "Breeding in progress...",
         "breed": "Breed",
@@ -624,8 +680,14 @@
         "ducks": "Ducks",
         "turtle": "Turtle",
         "turtles": "Turtles",
+        "canine": "Canine",
+        "canines": "Canines",
+        "feline": "Feline",
+        "felines": "Felines",
         "duck_description": "Select 2 ducks to check your probability of getting a new unique duck.",
-        "turtle_description": "Select 2 turtles to check your probability of getting a new unique turtle."
+        "turtle_description": "Select 2 turtles to check your probability of getting a new unique turtle.",
+        "canine_description": "Select 2 canines to check your probability of getting a new unique canine.",
+        "feline_description": "Select 2 felines to check your probability of getting a new unique feline."
     },
     "genotype_probabilty_table": {
         "genotype": "Genotype",
@@ -665,6 +727,15 @@
         "put_duck": "Put a duck in it to mutate",
         "select_duck": "Select a Duck",
         "select_duck_alt": "Empty mutarium with a color"
+    },
+    "docking": {
+        "docking": "Docking",
+        "put_canine": "Put a canine in it to farm WAVES",
+        "select_canine": "Select a Canine",
+        "select_canine_alt": "Empty docking with a color",
+        "put_feline": "Put a canine in it to farm PETE",
+        "select_feline": "Select a Canine",
+        "select_feline_alt": "Empty docking with a color"
     },
     "ar_glasses": {
         "ar_glasses": "Ar Glasses",
@@ -945,19 +1016,19 @@
                 "with_perch_select": "Select perch color :",
                 "with_perch_title": "You have an available perch.",
                 "without_perch_title": "You have no perch.",
-                "without_perch_text": "Cost of the perch is 1 EGG. The perch cannot be sold, but can be used on another duck."
+                "without_perch_text": "Cost of the perch is {{eggValue}} EGG. The perch cannot be sold, but can be used on another duck."
             },
             "vperch": {
                 "with_vperch_select": "Select vPerch color :",
                 "with_vperch_title": "You have an available vPerch.",
                 "without_vperch_title": "You have no vPerch.",
-                "without_vperch_text": "Cost of the vPerch is 2 EGG. The vPerch cannot be sold"
+                "without_vperch_text": "Cost of the vPerch is {{eggValue}} EGG. The vPerch cannot be sold"
             },
             "beach": {
                 "with_beach_select": "Select beach type :",
                 "with_beach_title": "You have an available beach.",
                 "without_beach_title": "You have no beach.",
-                "without_beach_text": "Cost of the beach is 1 EGG. The beach cannot be sold, but can be used on another turtle."
+                "without_beach_text": "Cost of the beach is {{eggValue}} EGG. The beach cannot be sold, but can be used on another turtle."
             }
         },
         "vegg_farming_tab": {
@@ -1179,6 +1250,68 @@
             "link": "Back to the main tab"
         },
         "full_guide_link": "Full Guide"
+    },
+    "canine_page": {
+        "full_guide_link": "Full Guide",
+        "main_tab": {
+            "on_farming": {
+                "claim_btn": "Claim {{value}} WAVES",
+                "removed_from_farming": "You have removed the cani from farming.",
+                "successfully_claimed_egg": "You have successfully claimed Waves!",
+                "successfully_claimed_vegg": "You have successfully claimed VEGGs!"
+            },
+            "actions": {
+                "farming": "Farming Waves"
+            }
+        },
+        "farming_tab": {
+            "title": "Send to farming: <span>{{value}} Farming Power</span>",
+            "button_free_text": "Send to farming",
+            "rules": {
+                "title": "Rules",
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "To generate rewards, <span>you need a docking of the same color as the background of the canine that costs 2 EGG</span>. The docking cannot be sold, but can be used with another canine.",
+                "text_2": "<span>Canine Farm Power is fixed</span>, depending on amount of unique genes.",
+                "text_3": "<span>50%</span> from all spent <span>WAVES</span> is used as staking reward for canines.",
+                "text_4": "The <span>share of the canine</span> depends on it's farming power.",
+                "text_5": "You can claim <span>WAVES</span> at any time."
+            },
+            "docking": {
+                "with_docking_title": "You have an available docking.",
+                "with_docking_select": "Select docking color: ",
+                "without_docking_title": "You have no docking.",
+                "without_docking_text": "Cost of the docking is {{eggValue}} EGG. The docking cannot be sold, but can be used on another canine."
+            },
+            "button_text": "Send to Farming",
+            "transaction_fee": "Transaction fee {{value}} EGG.",
+            "automatically_purchase": "Transaction fee {{value}} EGG."
+        },
+        "farming": {
+            "removed_from_farming": "You have removed the cani from farming."
+        }
+    },
+    "feline_page": {
+        "full_guide_link": "Full Guide",
+        "farming_tab": {
+            "title": "Send to farming: <span>{{value}} Farming Power</span>",
+            "rules": {
+                "title": "Rules",
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "To generate rewards, <span>you need a docking of the same color as the background of the feline that costs 2 EGG</span>. The docking cannot be sold, but can be used with another feline.",
+                "text_2": "<span>Feline Farm Power is fixed</span>, depending on amount of unique genes.",
+                "text_3": "<span>50%</span> from all spent <span>PETE</span> is used as staking reward for felines.",
+                "text_4": "The <span>share of the feline</span> depends on it's farming power.",
+                "text_5": "You can claim <span>PETE</span> at any time."
+            },
+            "docking": {
+                "with_docking_title": "You have an available docking.",
+                "with_docking_select": "Select docking color: ",
+                "without_docking_title": "You have no docking.",
+                "without_docking_text": "Cost of the docking is 2 EGG. The docking cannot be sold, but can be used on another cafelinenine."
+            },
+            "button_text": "Send to Farming",
+            "automatically_purchase": "Transaction fee {{value}} EGG."
+        }
     },
     "shakeIt": {
         "progress": "Shake it in progress",
@@ -1467,9 +1600,11 @@
         },
         "things": {
             "ducks": "Ducks",
+            "turtles": "Turtles",
+            "canines": "Canines",
+            "felines": "Felines",
             "items": "Items",
-            "store": "Store",
-            "turtles": "Turtles"
+            "store": "Store"
         },
         "budget": "Budget <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow> Waves",
         "farmPower": "Farm Power <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow>",
@@ -1512,6 +1647,7 @@
         "initial_price": "Initial Price",
         "price": "Price",
         "empty_issue": "No ducks were found matching selected parameters.",
+        "empty_issue_animals": "No {{animalType}} were found matching selected parameters.",
         "reset_filters_text": "Reset filters and try again",
         "reset_filters": "Reset filters",
         "card_content": {
@@ -1613,9 +1749,11 @@
         "nav": {
             "portfolio": "My farm",
             "turtle_farm": "My turtle farm",
-            "hatch_duck": "Hatch a Duck",
+            "hatch_duck": "Hatch an Animal",
             "hatch_turtle": "Hatch a Turtle",
             "turtles_breeding": "Turtles Breeding",
+            "canines_breeding": "Canine Breeding",
+            "felines_breeding": "Feline Breeding",
             "hatch_duckling": "Hatch a Duckling",
             "breeding": "Breeding",
             "marketplace": "Marketplace",
@@ -2573,8 +2711,8 @@
     },
     "item_crafting": {
         "subtitle": "Select a item to be crafted",
-        "how_crafting_text":"If you collect enough items you will be able to craft a new powerful item!",
-        "how_crafting_text_mobile":"Check the quantity needed by clicking on the desired item",
+        "how_crafting_text": "If you collect enough items you will be able to craft a new powerful item!",
+        "how_crafting_text_mobile": "Check the quantity needed by clicking on the desired item",
         "you_craft": "You craft",
         "you_craft_mobile": "Select an item to craft",
         "you_need": "You need",
@@ -2796,6 +2934,12 @@
     },
     "turtles": {
         "hatch_success": "You just successfully hatched a turtle!"
+    },
+    "canines": {
+        "hatch_success": "You just successfully hatched a canine!"
+    },
+    "felines": {
+        "hatch_success": "You just successfully hatched a feline!"
     },
     "ducklings": {
         "feed": "Feed {{ducklingName}}",
@@ -3790,5 +3934,12 @@
             "unblock": "Unblock",
             "pay": "Pay"
         }
+    },
+    "animals": {
+        "ducks": "Ducks",
+        "turtles": "Turtles",
+        "mutants": "Mutants",
+        "canines": "Canines",
+        "felines": "Felines"
     }
 }

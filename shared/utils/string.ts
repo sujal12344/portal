@@ -14,3 +14,21 @@ export const camelCase = <T extends string>(str: T): ToCamelCase<T> =>
             arr.length === 1 ? chunk.toLowerCase() : i === 0 ? chunk.toLowerCase() : capitalize(chunk.toLowerCase()),
         )
         .join('') as any;
+
+export const singularize = (str: string): string =>
+    str.endsWith('s') ? str.slice(0, -1) : str.endsWith("'s") ? str.slice(0, -2) : str;
+
+export const pluralize = (str: string, withquotes: boolean = false): string => {
+    const regex = /[!@#$%^&*(),.?":{}|<>]$/;
+    let newString = regex.test(str)
+        ? withquotes
+            ? `${str.slice(0, -1)}'s${str.slice(-1)}`
+            : `${str.slice(0, -1)}s${str.slice(-1)}`
+        : !str.endsWith('s') && withquotes
+        ? `${str}'s`
+        : !str.endsWith('s')
+        ? `${str}s`
+        : str;
+
+    return camelCase(newString);
+};

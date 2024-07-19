@@ -5,9 +5,12 @@ export { default as FEATURE, type FeatureKey, type FeatureID } from './features'
 export * from './items';
 export * from './ducks';
 export * from './turtles';
+export * from './canines';
+export * from './felines';
 export * from './requests';
 export * from './common';
 export * from './achievements';
 export * from './gameplays';
 export * from './socials';
 export * from './timestamps';
+export * from './animal';

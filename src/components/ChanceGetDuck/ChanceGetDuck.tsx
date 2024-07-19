@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Trans, useTranslation, withTranslation } from 'react-i18next';
+import Color from 'color';
 
-import type { PossibleDuck, WithRarityParams } from '$shared/types';
+import type { WithRarityParams } from '$shared/types';
+import { PossibleAnimal } from '$shared/types/animals';
 
-import breedingService from '$/services/api/breeding';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import ButtonGroup from '$/components/common/ButtonGroup';
 import { FarmPowerProbabilityDiagramData } from '$/types/browser/farmPowerProbabilityDiagramData';
@@ -15,7 +16,7 @@ import RarityProbabilityDiagram from './RarityProbabilityDiagram';
 import './ChanceGetDuck.scss';
 
 interface Props {
-    data: Array<PossibleDuck & WithRarityParams>;
+    data: Array<PossibleAnimal & WithRarityParams>;
 }
 
 const ChanceGetDuck = ({ data }: Props): JSX.Element => {
@@ -42,6 +43,38 @@ const ChanceGetDuck = ({ data }: Props): JSX.Element => {
             }),
         );
     });
+
+    const groupByRarity = (possiblePatternsWithRarity: Array<PossibleAnimal & WithRarityParams>) => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const groupedByRarity: Record<string, any> = {};
+        const color = Color('#41a4ff');
+
+        possiblePatternsWithRarity.forEach((pattern) => {
+            const rarity = Math.round(pattern.rarity);
+            const key = `_${rarity}`;
+            if (!groupedByRarity.hasOwnProperty(key)) {
+                groupedByRarity[key] = {
+                    probability: 0,
+                    rarity,
+                    genotype: pattern.genotype,
+                };
+            }
+            groupedByRarity[key].probability += pattern.probability;
+        });
+
+        return Object.values(groupedByRarity)
+            .sort((a, b) => {
+                const keyA = parseFloat(a.probability);
+                const keyB = parseFloat(b.probability);
+                if (keyA < keyB) return 1;
+                if (keyA > keyB) return -1;
+                return 0;
+            })
+            .map((val, index) => ({
+                ...val,
+                color: color.darken(0.23 * index).hex(),
+            }));
+    };
 
     // no data
     if (data.length === 0) {
@@ -117,7 +150,7 @@ const ChanceGetDuck = ({ data }: Props): JSX.Element => {
             },
         ],
     };
-    const dataGroupedByRarity = breedingService.groupByRarity(data);
+    const dataGroupedByRarity = groupByRarity(data);
     dataGroupedByRarity.forEach((element) => {
         rarityProbabilityDiagramData.series[0].data.push({
             y: parseFloat(element.probability.toFixed(2)),

@@ -95,7 +95,7 @@ class BackendDucksService extends CommonDucksService {
             const eggPrdInfo = await this.productionService.addEggProduction(data);
             const allInfo = await this.productionService.addVEggProduction(eggPrdInfo);
             return {
-                data: allInfo,
+                data: allInfo as veggEnrichedDuck[],
                 pagination,
             };
         }

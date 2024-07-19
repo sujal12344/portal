@@ -27,9 +27,11 @@ export enum EDealTypes {
 
 export enum EItemTypes {
     DUCKS = 'ducks',
+    TURTLES = 'turtles',
+    CANINES = 'canines',
+    FELINES = 'felines',
     ITEMS = 'items',
     STORE = 'store',
-    TURTLES = 'turtles',
 }
 
 export enum EMarketplaceSorting {

@@ -1,20 +1,23 @@
 import { useTranslation } from 'react-i18next';
 import { Dispatch, SetStateAction, useContext, useEffect, useState } from 'react';
 
-import { IDuckParamsFromGenotype, ITurtleParamsFromGenotype } from '$shared/types';
+import { IDuckParamsFromGenotype } from '$shared/types';
+import { IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 import ducksService from '$/services/api/ducks';
 import turtlesService from '$/services/api/turtles';
+import caninesService from '$/services/api/canines/instance';
+import felinesService from '$/services/api/felines/instance';
 
 import { breedingContext } from '../../context';
 import parentType from './ParentType';
 import styles from './styles.module.scss';
 import AnimalsType from '../../types';
 
-const Shelf = ({ shelf, setShelf }: { shelf: number; setShelf: Dispatch<SetStateAction<string[]>> }) => {
+const Shelf = ({ shelf, setShelf }: { shelf: number; setShelf: Dispatch<SetStateAction<string[]>> }): JSX.Element => {
     const { animal, isRotated } = useContext(breedingContext);
     const [inputGenesis, setInputGenesis] = useState('');
-    const [animalDetails, setAnimalDetails] = useState<IDuckParamsFromGenotype | ITurtleParamsFromGenotype>();
+    const [animalDetails, setAnimalDetails] = useState<IDuckParamsFromGenotype | IAnimalsParamsFromGenotype>();
     const { t } = useTranslation();
 
     const formatterGenesis = (value: string) => {
@@ -36,28 +39,52 @@ const Shelf = ({ shelf, setShelf }: { shelf: number; setShelf: Dispatch<SetState
                         return prevShelf;
                     });
                 }
-            } else {
-                const turtle = turtlesService.getTurtleParametersFromGenotype(
-                    `TURTLE-${inputGenesis}`,
-                ) as ITurtleParamsFromGenotype;
+            } else if (animal === AnimalsType.TURTLES) {
+                const turtle = turtlesService.getAnimalParametersFromGenotype(
+                    `TRTL-${inputGenesis}`,
+                ) as IAnimalsParamsFromGenotype;
                 setAnimalDetails(turtle);
                 if (turtle) {
                     setShelf((prev) => {
                         const prevShelf = [...prev];
-                        prevShelf[shelf - 1] = `TURTLE-${inputGenesis}`;
+                        prevShelf[shelf - 1] = `TRTL-${inputGenesis}`;
+                        return prevShelf;
+                    });
+                }
+            } else if (animal === AnimalsType.CANINES) {
+                const canine = caninesService.getAnimalParametersFromGenotype(
+                    `CANI-${inputGenesis}`,
+                ) as IAnimalsParamsFromGenotype;
+                setAnimalDetails(canine);
+                if (canine) {
+                    setShelf((prev) => {
+                        const prevShelf = [...prev];
+                        prevShelf[shelf - 1] = `FELI-${inputGenesis}`;
+                        return prevShelf;
+                    });
+                }
+            } else if (animal === AnimalsType.FELINES) {
+                const feline = felinesService.getAnimalParametersFromGenotype(
+                    `FELI-${inputGenesis}`,
+                ) as IAnimalsParamsFromGenotype;
+                setAnimalDetails(feline);
+                if (feline) {
+                    setShelf((prev) => {
+                        const prevShelf = [...prev];
+                        prevShelf[shelf - 1] = `CANI-${inputGenesis}`;
                         return prevShelf;
                     });
                 }
             }
         }
-        //eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [inputGenesis]);
 
     useEffect(() => {
         setAnimalDetails(undefined);
         setInputGenesis('');
         setShelf([]);
-        //eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [animal]);
 
     return (

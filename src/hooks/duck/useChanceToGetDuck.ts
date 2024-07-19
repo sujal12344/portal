@@ -1,6 +1,7 @@
 import { useQuery, type UseQueryResult } from 'react-query';
 
-import type { PossibleDuck, WithRarityParams } from '$shared/types';
+import type { WithRarityParams } from '$shared/types';
+import { PossibleAnimal } from '$shared/types/animals';
 
 import productionService from '$/services/api/production';
 import breedingService from '$/services/api/breeding';
@@ -15,14 +16,14 @@ export const chanceToGetDuckQueryKey = (firstDuckName: string, secondDuckName: s
 const useChanceToGetDuck = (
     firstDuckName: string,
     secondDuckName: string,
-): UseQueryResult<Array<PossibleDuck & WithRarityParams>> =>
+): UseQueryResult<Array<PossibleAnimal & WithRarityParams>> =>
     useQuery(
         chanceToGetDuckQueryKey(firstDuckName, secondDuckName),
         async () =>
             uniqBy(
                 ({ genotype }) => genotype,
                 await breedingService
-                    .getPossibleDucks(firstDuckName, secondDuckName)
+                    .getPossibleAnimals(firstDuckName, secondDuckName)
                     .then((ducks) => productionService.addRarityClean(ducks, { newDucks: true })),
             ),
         { staleTime: Infinity },

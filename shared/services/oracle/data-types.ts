@@ -29,11 +29,14 @@ export type ExtraFee = ContractIntegerData<'static_extraFee'>;
 export type DuplicatorFee = ContractIntegerData<'static_duplicatorFee'>;
 export type ExtraFeeRemove = ContractIntegerData<'static_extraFeeRemove'>;
 export type TurtleIncubationFee = ContractIntegerData<'static_turtleIncubationFee'>;
+export type CanineIncubationFee = ContractIntegerData<'static_canineIncubationFee'>;
+export type FelineIncubationFee = ContractIntegerData<'static_felineIncubationFee'>;
 export type TurtleSpiceRebirthPrice = ContractIntegerData<'static_turtleSpiceRebirthPrice'>;
 export type TurtleWavesRebirthPrice = ContractIntegerData<'static_turtleWavesRebirthPrice'>;
 export type TurtleEggRebirthPrice = ContractIntegerData<'static_turtleEggRebirthPrice'>;
 export type VeggPerchPrice = ContractIntegerData<'static_veggPerchFee'>;
 export type PerchPrice = ContractIntegerData<'static_perchFee'>;
+export type PerchPriceCanine = ContractIntegerData<'static_caninePerchFee'>;
 export type AllData =
     | AccBoosterAddress
     | AuctionsAddress
@@ -64,11 +67,14 @@ export type AllData =
     | DuplicatorFee
     | ExtraFeeRemove
     | TurtleIncubationFee
+    | CanineIncubationFee
+    | FelineIncubationFee
     | TurtleSpiceRebirthPrice
     | TurtleWavesRebirthPrice
     | TurtleEggRebirthPrice
     | VeggPerchPrice
-    | PerchPrice;
+    | PerchPrice
+    | PerchPriceCanine;
 
 type GetKey<T> = T extends `static_${infer K}` ? K : never;
 

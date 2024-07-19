@@ -96,7 +96,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
 
     //TODO: enrich this with claimable, stakerewards and other params
     fetchFarmingPower = async (
-        duckId: duckId,
+        animalId: animalId,
         name: string,
         basePower: number | undefined,
     ): Promise<{
@@ -118,30 +118,28 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
         } else {
             farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([
                 `total_staked`,
-                `${duckId}_basePower`,
+                `${animalId}_basePower`,
                 'global_lastCheck_interest',
             ]);
-            fp = farmingPower.find((entry) => entry.key === `${duckId}_basePower`)?.value || 0;
+            fp = farmingPower.find((entry) => entry.key === `${animalId}_basePower`)?.value || 0;
         }
         //Optimialisation; query it 1 time outside the method, and then pass it to the method
         const global = farmingPower.find((entry) => entry.key === 'total_staked')?.value;
         const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;
         if (fp) {
-            const data = (await this.fetchDataByKey<Owner>(`${duckId}_owner`))?.value || '';
+            const data = (await this.fetchDataByKey<Owner>(`${animalId}_owner`))?.value || '';
             const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
-                `address_${data}_asset_${duckId}_lastCheckInterest`,
-                `address_${data}_asset_${duckId}_farmingPower`,
-                `${data}_asset_${duckId}_claimed`,
+                `address_${data}_asset_${animalId}_lastCheckInterest`,
+                `address_${data}_asset_${animalId}_farmingPower`,
+                `${data}_asset_${animalId}_claimed`,
             ]);
             const assetInterest = assetInfo.find(
-                (entry) => entry.key === `address_${data}_asset_${duckId}_lastCheckInterest`,
+                (entry) => entry.key === `address_${data}_asset_${animalId}_lastCheckInterest`,
             )?.value;
             const fullFP = assetInfo.find(
-                (entry) => entry.key === `address_${data}_asset_${duckId}_farmingPower`,
+                (entry) => entry.key === `address_${data}_asset_${animalId}_farmingPower`,
             )?.value;
-            //TODO: We might put it in mongodb how much has been claimed for a certain user I guess.
-            //TODO; I guess this logic becomes easier if we know its locked in a duck house or not.
-            const claimed = assetInfo.find((entry) => entry.key === `${data}_asset_${duckId}_claimed`)?.value;
+            const claimed = assetInfo.find((entry) => entry.key === `${data}_asset_${animalId}_claimed`)?.value;
             const toClaim = this.calculateToClaim({
                 currentInterest: globalInterest || 0,
                 assetLastCheckInterest: assetInterest,

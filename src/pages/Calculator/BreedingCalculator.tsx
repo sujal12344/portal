@@ -9,7 +9,7 @@ import styles from './styles.module.scss';
 import Breedability from './components/Breedability';
 import UniqueGenesTable from './components/UniqueGenesTable';
 
-const BreedingCalculator = () => {
+const BreedingCalculator = (): JSX.Element => {
     const [genotypesInShelf, setGenotypesInShelf] = useState<string[]>([]);
 
     return (

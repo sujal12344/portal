@@ -15,6 +15,12 @@ import turtleFarmingService from '../turtles-farming';
 import scanService from '../scan';
 
 class FrontendTurtleService extends CommonTurtlesService {
+    breedingService = turtlesBreedingService;
+
+    farmingService = turtleFarmingService;
+
+    incubatorService = turtlesIncubatorService;
+
     scanService = scanService;
 
     helperService = helperService;
@@ -36,7 +42,7 @@ class FrontendTurtleService extends CommonTurtlesService {
     APP_URL = APP_URL;
 
     fetchOneTurtleDetails = async (nftId: string): Promise<ITurtlesDetails> => {
-        const [turtle] = await Promise.all([this.getOneTurtleDetails(nftId)]);
+        const [turtle] = await Promise.all([this.getOneAnimalDetails(nftId)]);
         return turtle;
     };
 

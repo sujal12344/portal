@@ -7,6 +7,8 @@ import keysService from '../services/keys-service';
 import { getUsersDucklings } from '../services/ducklings-services';
 import getQueryParams from '../utils/getQueryParams';
 import { getUsersTurtles } from '../services/turtles-services';
+import { getUsersCanines } from '../services/canines-services';
+import { getUsersFelines } from '../services/felines-services';
 
 const addressesRouter = express.Router();
 
@@ -138,6 +140,41 @@ addressesRouter.get('/addresses/data/:address/:key', async (req, res) => {
     } else {
         res.status(404).json({});
     }
+});
+
+addressesRouter.get('/addresses/:address/canines', (req, res) => {
+    const { address } = req.params;
+
+    return apiListResolver(() => {
+        const { on, unlocked, sort, size, page } = getQueryParams(req.query, {
+            on: { type: 'string[]' },
+            unlocked: { type: 'boolean' },
+            includeExtinct: { type: 'boolean' },
+            sort: { type: isSort },
+            size: { type: 'number' },
+            page: { type: 'number' },
+        });
+
+        return getUsersCanines(address, { on, unlocked }, sort, { page, size });
+    }, res);
+});
+
+addressesRouter.get('/addresses/:address/felines', (req, res) => {
+    const { address } = req.params;
+
+    return apiListResolver(() => {
+        const { on, unlocked, rentedByMe, sort, size, page } = getQueryParams(req.query, {
+            on: { type: 'string[]' },
+            unlocked: { type: 'boolean' },
+            rentedByMe: { type: 'boolean' },
+            includeExtinct: { type: 'boolean' },
+            sort: { type: isSort },
+            size: { type: 'number' },
+            page: { type: 'number' },
+        });
+
+        return getUsersFelines(address, { on, unlocked }, sort, { page, size });
+    }, res);
 });
 
 export default addressesRouter;

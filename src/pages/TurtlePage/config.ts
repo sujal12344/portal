@@ -1,4 +1,5 @@
-import { ITurtleParameters, ITurtlesDetails } from '$shared/types';
+import { ITurtlesDetails } from '$shared/types';
+import { IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 import { TTagsTurtleData } from '$/types/ui/tags';
 import { getFPColor } from '$/components/old-pages/Portfolio/misc';
@@ -10,7 +11,7 @@ export const getTagsParams = ({
     parameters,
 }: {
     data: ITurtlesDetails;
-    parameters: ITurtleParameters;
+    parameters: IAnimalsParamsFromGenotype;
 }): TTagsTurtleData => {
     const { assetId, achievements, canBreed, name, farmingPower } = data;
     const { bgColor, generationName, generationNumber } = parameters;

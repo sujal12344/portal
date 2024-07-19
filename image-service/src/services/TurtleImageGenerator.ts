@@ -12,8 +12,6 @@ const STYLES = folderContents('/styles');
 const ITEMS = folderContents('/items');
 
 const getItemPath = fileResolver((name: string) => `/items/${name}.svg`);
-const getTurtleFirstLayerPath = fileResolver((genotype: string) => `/turtles/parts/first-layer/${genotype}.svg`);
-const getTurtleBackgroundPath = fileResolver((genotype: string) => `/turtles/parts/background/${genotype}.svg`);
 const getStylesPath = fileResolver((name: string) => `/styles/${name}.css`);
 const getCompleteTurtlePath = fileResolver((genotype: string) => `/turtles/complete/${genotype}.svg`);
 

@@ -54,10 +54,10 @@ export const enrichOfferData = <T extends { name: string } & WithAuctionData>(
         };
     }
 
-    if (turtlesService.isTurtle(offer)) {
+    if (turtlesService.isAnimal(offer)) {
         enrichedOffer = {
             ...offer,
-            parameters: turtlesService.getTurtleParametersFromGenotype(offer.name),
+            parameters: turtlesService.getAnimalParametersFromGenotype(offer.name),
         };
     }
 

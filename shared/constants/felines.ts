@@ -1,0 +1,82 @@
+export const Felines = {
+    AAAAAAAA: { name: 'Caracol Knight' },
+    BBBBBBBB: { name: 'Lynx Squire' },
+    CCCCCCCC: { name: 'Cat Peasant' },
+    DDDDDDDD: { name: 'Tiger Baron' },
+    A: ['Ca', 'ra', 'col', ' ', 'Knight'],
+    B: ['Lynx', '', 'Squire'],
+    C: ['Cat', ' ', 'Pea', 'sant'],
+    D: ['Ti', 'ger', ' ', 'Ba', 'ron'],
+};
+
+export const FELINE_CURRENT_GENESIS = ['AAAAAAAA', 'BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD'];
+
+export const FELINE_COLORS = {
+    A: 'b9b9b9',
+    B: 'a2d07c',
+    // C: 'cc7373',
+    C: 'E6D4EF',
+    D: 'e4cd82',
+};
+
+export const FelineColorNames = {
+    B: 'Blue',
+    R: 'Red',
+    Y: 'Yellow',
+    G: 'Green',
+    J: 'Jackpot',
+    U: 'Purple',
+};
+
+export const FELINE_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
+
+export const FELINE_GENERATION_NAMES: Record<
+    (typeof FELINE_GENERATIONS)[number],
+    { name: string; number: number; color: string }
+> = {
+    H: {
+        name: 'Hero',
+        number: 2,
+        color: 'bg-pink',
+    },
+    I: {
+        name: 'Ideal',
+        number: 3,
+        color: 'bg-info',
+    },
+    J: {
+        name: 'Jackpot',
+        number: 0,
+        color: 'bg-green',
+    },
+    K: {
+        name: 'Knight',
+        number: 4,
+        color: 'bg-purple',
+    },
+    L: {
+        name: 'Lord',
+        number: 5,
+        color: 'bg-primary',
+    },
+    M: {
+        name: 'Magical',
+        number: 6,
+        color: 'bg-green',
+    },
+    N: {
+        name: 'Natural',
+        number: 7,
+        color: 'bg-pink',
+    },
+    O: {
+        name: 'Obstinate',
+        number: 8,
+        color: 'bg-purple',
+    },
+    G: {
+        name: 'Genesis',
+        number: 1,
+        color: 'bg-inverse',
+    },
+} as const;

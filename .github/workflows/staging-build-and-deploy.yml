@@ -5,7 +5,7 @@ on: [workflow_dispatch]
 env:
   GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
   KANIKO_CACHE_ARGS: "--cache=true --cache-copy-layers=true"
-  
+
 jobs:
   check-changes:
     name: Changes
@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Install git
         run: apt-get update && apt-get install -y git && git config --global --add safe.directory /__w/portal/portal
-        
+
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -204,7 +204,7 @@ jobs:
           GIT_USERNAME: ${{ github.repository_owner }}
           GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
           GH_REGISTRY: "ghcr.io"
-          IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-waves-scan:latest"  
+          IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-waves-scan:latest"
 
   build-cache-writer-kaniko:
     name: Build docker kaniko cache image
@@ -287,7 +287,7 @@ jobs:
             }
           }
           EOF
-          
+
           /kaniko/executor --dockerfile="./hunt/Dockerfile" \
             --context="${{ github.repositoryUrl }}#${{ github.ref }}#${{ github.sha }}"  \
             --context-sub-path="./hunt" \
@@ -298,7 +298,7 @@ jobs:
           GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
           GH_REGISTRY: "ghcr.io"
           IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-waves-hunt:latest"
-  
+
   build-images-kaniko:
     name: Build docker kaniko images image
     runs-on: waves
@@ -328,345 +328,353 @@ jobs:
           GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
           GH_REGISTRY: "ghcr.io"
           IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-ducks-image-service:latest"
-  
+
   deploy:
-      name: Deploy on staging
-      needs: [check-changes, build-web-kaniko, build-scan-kaniko, build-cache-writer-kaniko, build-cache-reader-kaniko, build-hunt-kaniko, build-images-kaniko]
-      if: |
-        ${{ success()  && (
-          needs.check-changes.outputs.web-has-changes == 'true' ||
-          needs.check-changes.outputs.scan-has-changes == 'true' ||
-          needs.check-changes.outputs.cache-writer-has-changes == 'true' ||
-          needs.check-changes.outputs.cache-reader-has-changes == 'true' ||
-          needs.check-changes.outputs.hunt-has-changes == 'true' ||
-          needs.check-changes.outputs.images-has-changes == 'true'
-        )}}
-      runs-on: waves
-      container:
-        image: tkhoa2711/debian-curl
-      steps:
-        - name: Stop web tag
-          #if: needs.check-changes.outputs.web-has-changes == 'true'
-          uses: appleboy/ssh-action@master
-          continue-on-error: true
-          with:
-            host: ${{ secrets.STAGING_HOST }}
-            username: ${{ secrets.STAGING_USERNAME }}
-            key: ${{ secrets.STAGING_SSH_KEY }}
-            passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
-            script_stop: true
-            command_timeout: 30m
-            timeout: 5m
-            port: 22
-            debug: true
-            script: |
-              docker stop staging-web
+    name: Deploy on staging
+    needs:
+      [
+        check-changes,
+        build-web-kaniko,
+        build-scan-kaniko,
+        build-cache-writer-kaniko,
+        build-cache-reader-kaniko,
+        build-hunt-kaniko,
+        build-images-kaniko,
+      ]
+    if: |
+      ${{ success()  && (
+        needs.check-changes.outputs.web-has-changes == 'true' ||
+        needs.check-changes.outputs.scan-has-changes == 'true' ||
+        needs.check-changes.outputs.cache-writer-has-changes == 'true' ||
+        needs.check-changes.outputs.cache-reader-has-changes == 'true' ||
+        needs.check-changes.outputs.hunt-has-changes == 'true' ||
+        needs.check-changes.outputs.images-has-changes == 'true'
+      )}}
+    runs-on: waves
+    container:
+      image: tkhoa2711/debian-curl
+    steps:
+      - name: Stop web tag
+        #if: needs.check-changes.outputs.web-has-changes == 'true'
+        uses: appleboy/ssh-action@master
+        continue-on-error: true
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          key: ${{ secrets.STAGING_SSH_KEY }}
+          passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+          script_stop: true
+          command_timeout: 30m
+          timeout: 5m
+          port: 22
+          debug: true
+          script: |
+            docker stop staging-web
 
-        - name: Stop scan tag
-          if: needs.check-changes.outputs.scan-has-changes == 'true'
-          uses: appleboy/ssh-action@master
-          continue-on-error: true
-          with:
-            host: ${{ secrets.STAGING_HOST }}
-            username: ${{ secrets.STAGING_USERNAME }}
-            key: ${{ secrets.STAGING_SSH_KEY }}
-            passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
-            script_stop: true
-            command_timeout: 30m
-            timeout: 5m
-            port: 22
-            debug: true
-            script: |
-              docker stop staging-scan
+      - name: Stop scan tag
+        if: needs.check-changes.outputs.scan-has-changes == 'true'
+        uses: appleboy/ssh-action@master
+        continue-on-error: true
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          key: ${{ secrets.STAGING_SSH_KEY }}
+          passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+          script_stop: true
+          command_timeout: 30m
+          timeout: 5m
+          port: 22
+          debug: true
+          script: |
+            docker stop staging-scan
 
-        - name: Stop cache-writer tag
-          if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
-          uses: appleboy/ssh-action@master
-          continue-on-error: true
-          with:
-            host: ${{ secrets.STAGING_HOST }}
-            username: ${{ secrets.STAGING_USERNAME }}
-            key: ${{ secrets.STAGING_SSH_KEY }}
-            passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
-            script_stop: true
-            command_timeout: 30m
-            timeout: 5m
-            port: 22
-            debug: true
-            script: |
-              docker stop staging-cache-writer
+      - name: Stop cache-writer tag
+        if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
+        uses: appleboy/ssh-action@master
+        continue-on-error: true
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          key: ${{ secrets.STAGING_SSH_KEY }}
+          passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+          script_stop: true
+          command_timeout: 30m
+          timeout: 5m
+          port: 22
+          debug: true
+          script: |
+            docker stop staging-cache-writer
 
-        - name: Stop cache-reader tag
-          if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
-          uses: appleboy/ssh-action@master
-          continue-on-error: true
-          with:
-            host: ${{ secrets.STAGING_HOST }}
-            username: ${{ secrets.STAGING_USERNAME }}
-            key: ${{ secrets.STAGING_SSH_KEY }}
-            passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
-            script_stop: true
-            command_timeout: 30m
-            timeout: 5m
-            port: 22
-            debug: true
-            script: |
-              docker stop staging-cache-reader
+      - name: Stop cache-reader tag
+        if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
+        uses: appleboy/ssh-action@master
+        continue-on-error: true
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          key: ${{ secrets.STAGING_SSH_KEY }}
+          passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+          script_stop: true
+          command_timeout: 30m
+          timeout: 5m
+          port: 22
+          debug: true
+          script: |
+            docker stop staging-cache-reader
 
-        - name: Stop hunt tag
-          #if: needs.check-changes.outputs.hunt-has-changes == 'true'
-          uses: appleboy/ssh-action@master
-          continue-on-error: true
-          with:
-            host: ${{ secrets.STAGING_HOST }}
-            username: ${{ secrets.STAGING_USERNAME }}
-            key: ${{ secrets.STAGING_SSH_KEY }}
-            passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
-            script_stop: true
-            command_timeout: 30m
-            timeout: 5m
-            port: 22
-            debug: true
-            script: |
-              docker stop staging-hunt
+      - name: Stop hunt tag
+        #if: needs.check-changes.outputs.hunt-has-changes == 'true'
+        uses: appleboy/ssh-action@master
+        continue-on-error: true
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          key: ${{ secrets.STAGING_SSH_KEY }}
+          passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+          script_stop: true
+          command_timeout: 30m
+          timeout: 5m
+          port: 22
+          debug: true
+          script: |
+            docker stop staging-hunt
 
-        - name: Stop images tag
-          if: needs.check-changes.outputs.images-has-changes == 'true'
-          uses: appleboy/ssh-action@master
-          continue-on-error: true
-          with:
-            host: ${{ secrets.STAGING_HOST }}
-            username: ${{ secrets.STAGING_USERNAME }}
-            key: ${{ secrets.STAGING_SSH_KEY }}
-            passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
-            script_stop: true
-            command_timeout: 30m
-            timeout: 5m
-            port: 22
-            debug: true
-            script: |
-              docker stop staging-waves-images
-              
-        - name: Deploy
-          uses: appleboy/ssh-action@master
-          with:
-            host: ${{ secrets.STAGING_HOST }}
-            username: ${{ secrets.STAGING_USERNAME }}
-            key: ${{ secrets.STAGING_SSH_KEY }}
-            passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
-            script_stop: true
-            command_timeout: 30m
-            timeout: 5m
-            port: 22
-            debug: true
-            script: |
-              REPO="ghcr.io/waves-ducks-core";
+      - name: Stop images tag
+        if: needs.check-changes.outputs.images-has-changes == 'true'
+        uses: appleboy/ssh-action@master
+        continue-on-error: true
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          key: ${{ secrets.STAGING_SSH_KEY }}
+          passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+          script_stop: true
+          command_timeout: 30m
+          timeout: 5m
+          port: 22
+          debug: true
+          script: |
+            docker stop staging-waves-images
 
-              cd /opt/staging/
+      - name: Deploy
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          key: ${{ secrets.STAGING_SSH_KEY }}
+          passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+          script_stop: true
+          command_timeout: 30m
+          timeout: 5m
+          port: 22
+          debug: true
+          script: |
+            REPO="ghcr.io/waves-ducks-core";
+
+            cd /opt/staging/
+
+            echo -e " Pulling new image of web ";
+            docker pull $REPO/staging-waves-ducks:latest;
+
+            echo -e " Pulling new image of scan ";
+            docker pull $REPO/staging-waves-scan:latest;
+
+            echo -e " Pulling new image of cache writer ";
+            docker pull $REPO/staging-waves-cache-writer:latest;
+
+            echo -e " Pulling new image of cache reader ";
+            docker pull $REPO/staging-waves-cache-reader:latest;
+
+            echo -e " Pulling new image of hunt ";
+            docker pull $REPO/staging-waves-hunt:latest;
+
+            echo -e " Pulling new image of images ";
+            docker pull $REPO/staging-ducks-image-service:latest;
+
+            echo -e "\n Trying to start new build ";
+            docker-compose --env-file .env up -d --remove-orphans;
+            sleep 2s;
+
+            echo -e "\n Checking if there is any restarting containers ";
+            if docker ps | grep 'Restarting'; then
+              echo -e "\n Build failed ";
               
-              echo -e " Pulling new image of web ";
-              docker pull $REPO/staging-waves-ducks:latest;
-              
-              echo -e " Pulling new image of scan ";
-              docker pull $REPO/staging-waves-scan:latest;
-              
-              echo -e " Pulling new image of cache writer ";
-              docker pull $REPO/staging-waves-cache-writer:latest;
-              
-              echo -e " Pulling new image of cache reader ";
-              docker pull $REPO/staging-waves-cache-reader:latest;
-              
-              echo -e " Pulling new image of hunt ";
-              docker pull $REPO/staging-waves-hunt:latest;
-              
-              echo -e " Pulling new image of images ";
-              docker pull $REPO/staging-ducks-image-service:latest;
-              
-              echo -e "\n Trying to start new build ";
+              echo -e " Reverting to previous build ";
+              docker tag $REPO/staging-waves-ducks:previous $REPO/staging-waves-ducks:latest;
+              docker tag $REPO/staging-waves-scan:previous $REPO/staging-waves-scan:latest;
+              docker tag $REPO/staging-waves-cache-writer:previous $REPO/staging-waves-cache-writer:latest;
+              docker tag $REPO/staging-waves-cache-reader:previous $REPO/staging-waves-cache-reader:latest;
+              docker tag $REPO/staging-waves-hunt:previous $REPO/staging-waves-hunt:latest;
+              docker tag $REPO/staging-ducks-image-service:previous $REPO/staging-ducks-image-service:latest;
+              docker-compose --env-file .env down;
               docker-compose --env-file .env up -d --remove-orphans;
-              sleep 2s;
+
+              echo -e " Deleting stale docker images ";
+              docker image prune --filter="dangling=true" --force;
               
-              echo -e "\n Checking if there is any restarting containers ";
-              if docker ps | grep 'Restarting'; then
-                echo -e "\n Build failed ";
-                
-                echo -e " Reverting to previous build ";
-                docker tag $REPO/staging-waves-ducks:previous $REPO/staging-waves-ducks:latest;
-                docker tag $REPO/staging-waves-scan:previous $REPO/staging-waves-scan:latest;
-                docker tag $REPO/staging-waves-cache-writer:previous $REPO/staging-waves-cache-writer:latest;
-                docker tag $REPO/staging-waves-cache-reader:previous $REPO/staging-waves-cache-reader:latest;
-                docker tag $REPO/staging-waves-hunt:previous $REPO/staging-waves-hunt:latest;
-                docker tag $REPO/staging-ducks-image-service:previous $REPO/staging-ducks-image-service:latest;
-                docker-compose --env-file .env down;
-                docker-compose --env-file .env up -d --remove-orphans;
-              
-                echo -e " Deleting stale docker images ";
-                docker image prune --filter="dangling=true" --force;
-                
-                exit 1;
-              fi;
-  
-              sleep 5s;
-              docker-compose --env-file .env restart hunt
-              
-              echo -e " Everything's OK ";
-              echo -e " Pushing current verstions to repository ";
-            
-              docker tag $REPO/staging-waves-ducks:latest $REPO/waves-ducks:v${{ github.run_number }};
-              docker tag $REPO/staging-waves-scan:latest $REPO/waves-scan:v${{ github.run_number }};
-              docker tag $REPO/staging-waves-cache-writer:latest $REPO/waves-cache-writer:v${{ github.run_number }};
-              docker tag $REPO/staging-waves-cache-reader:latest $REPO/waves-cache-reader:v${{ github.run_number }};
-              docker tag $REPO/staging-waves-hunt:latest $REPO/waves-hunt:v${{ github.run_number }};
-              docker tag $REPO/staging-ducks-image-service:latest $REPO/ducks-image-service:v${{ github.run_number }};
-  
-              docker push $REPO/waves-ducks:v${{ github.run_number }};
-              docker push $REPO/waves-scan:v${{ github.run_number }};
-              docker push $REPO/waves-cache-writer:v${{ github.run_number }};
-              docker push $REPO/waves-cache-reader:v${{ github.run_number }};
-              docker push $REPO/waves-hunt:v${{ github.run_number }};
-              docker push $REPO/ducks-image-service:v${{ github.run_number }};
-  
-        - name: Delete web tag
-          uses: dev-drprasad/delete-tag-and-release@v0.2.1
-          if: needs.check-changes.outputs.web-has-changes == 'true'
-          with:
-            tag_name: web/staging/current
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            delete_release: false
-            
-        - name: Bump version and push version tag
-          uses: mathieudutour/github-tag-action@v6.1
-          if: needs.check-changes.outputs.web-has-changes == 'true'
-          with:
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            custom_tag: web/staging/current
-            tag_prefix:
-              
-        - name: Bump version and push version tag
-          uses: mathieudutour/github-tag-action@v6.1
-          if: needs.check-changes.outputs.web-has-changes == 'true'
-          with:
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            custom_tag: web/staging/v${{ github.run_number }}
-            tag_prefix:
+              exit 1;
+            fi;
 
-        - name: Delete scan tag
-          uses: dev-drprasad/delete-tag-and-release@v0.2.1
-          if: needs.check-changes.outputs.scan-has-changes == 'true'
-          with:
-            tag_name: scan/staging/current
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            delete_release: false
+            sleep 5s;
+            docker-compose --env-file .env restart hunt
 
-        - name: Bump version and push version tag
-          uses: mathieudutour/github-tag-action@v6.1
-          if: needs.check-changes.outputs.scan-has-changes == 'true'
-          with:
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            custom_tag: scan/staging/current
-            tag_prefix:
-        
-        
-        - name: Bump version and push version tag
-          uses: mathieudutour/github-tag-action@v6.1
-          if: needs.check-changes.outputs.scan-has-changes == 'true'
-          with:
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            custom_tag: scan/staging/v${{ github.run_number }}
-            tag_prefix:
+            echo -e " Everything's OK ";
+            echo -e " Pushing current verstions to repository ";
 
-        - name: Delete cache-writer tag
-          uses: dev-drprasad/delete-tag-and-release@v0.2.1
-          if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
-          with:
-            tag_name: cache-writer/staging/current
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            delete_release: false
+            docker tag $REPO/staging-waves-ducks:latest $REPO/waves-ducks:v${{ github.run_number }};
+            docker tag $REPO/staging-waves-scan:latest $REPO/waves-scan:v${{ github.run_number }};
+            docker tag $REPO/staging-waves-cache-writer:latest $REPO/waves-cache-writer:v${{ github.run_number }};
+            docker tag $REPO/staging-waves-cache-reader:latest $REPO/waves-cache-reader:v${{ github.run_number }};
+            docker tag $REPO/staging-waves-hunt:latest $REPO/waves-hunt:v${{ github.run_number }};
+            docker tag $REPO/staging-ducks-image-service:latest $REPO/ducks-image-service:v${{ github.run_number }};
 
-        - name: Bump version and push version tag
-          uses: mathieudutour/github-tag-action@v6.1
-          if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
-          with:
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            custom_tag: cache-writer/staging/current
-            tag_prefix:
-              
-        - name: Bump version and push version tag
-          uses: mathieudutour/github-tag-action@v6.1
-          if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
-          with:
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            custom_tag: cache-writer/staging/v${{ github.run_number }}
-            tag_prefix:
+            docker push $REPO/waves-ducks:v${{ github.run_number }};
+            docker push $REPO/waves-scan:v${{ github.run_number }};
+            docker push $REPO/waves-cache-writer:v${{ github.run_number }};
+            docker push $REPO/waves-cache-reader:v${{ github.run_number }};
+            docker push $REPO/waves-hunt:v${{ github.run_number }};
+            docker push $REPO/ducks-image-service:v${{ github.run_number }};
 
-        - name: Delete cache-reader tag
-          uses: dev-drprasad/delete-tag-and-release@v0.2.1
-          if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
-          with:
-            tag_name: cache-reader/staging/current
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            delete_release: false
+      - name: Delete web tag
+        uses: dev-drprasad/delete-tag-and-release@v0.2.1
+        if: needs.check-changes.outputs.web-has-changes == 'true'
+        with:
+          tag_name: web/staging/current
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          delete_release: false
 
-        - name: Bump version and push version tag
-          uses: mathieudutour/github-tag-action@v6.1
-          if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
-          with:
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            custom_tag: cache-reader/staging/current
-            tag_prefix:
-              
-        - name: Bump version and push version tag
-          uses: mathieudutour/github-tag-action@v6.1
-          if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
-          with:
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            custom_tag: cache-reader/staging/v${{ github.run_number }}
-            tag_prefix:
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        if: needs.check-changes.outputs.web-has-changes == 'true'
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: web/staging/current
+          tag_prefix:
 
-        - name: Delete hunt tag
-          uses: dev-drprasad/delete-tag-and-release@v0.2.1
-          if: needs.check-changes.outputs.hunt-has-changes == 'true'
-          with:
-            tag_name: hunt/staging/current
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            delete_release: false
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        if: needs.check-changes.outputs.web-has-changes == 'true'
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: web/staging/v${{ github.run_number }}
+          tag_prefix:
 
-        - name: Bump version and push version tag
-          uses: mathieudutour/github-tag-action@v6.1
-          if: needs.check-changes.outputs.hunt-has-changes == 'true'
-          with:
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            custom_tag: hunt/staging/current
-            tag_prefix:
-              
-        - name: Bump version and push version tag
-          uses: mathieudutour/github-tag-action@v6.1
-          if: needs.check-changes.outputs.hunt-has-changes == 'true'
-          with:
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            custom_tag: hunt/staging/v${{ github.run_number }}
-            tag_prefix:
+      - name: Delete scan tag
+        uses: dev-drprasad/delete-tag-and-release@v0.2.1
+        if: needs.check-changes.outputs.scan-has-changes == 'true'
+        with:
+          tag_name: scan/staging/current
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          delete_release: false
 
-        - name: Delete images tag
-          uses: dev-drprasad/delete-tag-and-release@v0.2.1
-          if: needs.check-changes.outputs.images-has-changes == 'true'
-          with:
-            tag_name: images/staging/current
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            delete_release: false
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        if: needs.check-changes.outputs.scan-has-changes == 'true'
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: scan/staging/current
+          tag_prefix:
 
-        - name: Bump version and push version tag
-          uses: mathieudutour/github-tag-action@v6.1
-          if: needs.check-changes.outputs.images-has-changes == 'true'
-          with:
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            custom_tag: images/staging/current
-            tag_prefix:
-              
-        - name: Bump version and push version tag
-          uses: mathieudutour/github-tag-action@v6.1
-          if: needs.check-changes.outputs.images-has-changes == 'true'
-          with:
-            github_token: ${{ secrets.GITHUB_TOKEN }}
-            custom_tag: images/staging/v${{ github.run_number }}
-            tag_prefix:
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        if: needs.check-changes.outputs.scan-has-changes == 'true'
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: scan/staging/v${{ github.run_number }}
+          tag_prefix:
+
+      - name: Delete cache-writer tag
+        uses: dev-drprasad/delete-tag-and-release@v0.2.1
+        if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
+        with:
+          tag_name: cache-writer/staging/current
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          delete_release: false
+
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: cache-writer/staging/current
+          tag_prefix:
+
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: cache-writer/staging/v${{ github.run_number }}
+          tag_prefix:
+
+      - name: Delete cache-reader tag
+        uses: dev-drprasad/delete-tag-and-release@v0.2.1
+        if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
+        with:
+          tag_name: cache-reader/staging/current
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          delete_release: false
+
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: cache-reader/staging/current
+          tag_prefix:
+
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: cache-reader/staging/v${{ github.run_number }}
+          tag_prefix:
+
+      - name: Delete hunt tag
+        uses: dev-drprasad/delete-tag-and-release@v0.2.1
+        if: needs.check-changes.outputs.hunt-has-changes == 'true'
+        with:
+          tag_name: hunt/staging/current
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          delete_release: false
+
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        if: needs.check-changes.outputs.hunt-has-changes == 'true'
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: hunt/staging/current
+          tag_prefix:
+
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        if: needs.check-changes.outputs.hunt-has-changes == 'true'
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: hunt/staging/v${{ github.run_number }}
+          tag_prefix:
+
+      - name: Delete images tag
+        uses: dev-drprasad/delete-tag-and-release@v0.2.1
+        if: needs.check-changes.outputs.images-has-changes == 'true'
+        with:
+          tag_name: images/staging/current
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          delete_release: false
+
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        if: needs.check-changes.outputs.images-has-changes == 'true'
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: images/staging/current
+          tag_prefix:
+
+      - name: Bump version and push version tag
+        uses: mathieudutour/github-tag-action@v6.1
+        if: needs.check-changes.outputs.images-has-changes == 'true'
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: images/staging/v${{ github.run_number }}
+          tag_prefix:

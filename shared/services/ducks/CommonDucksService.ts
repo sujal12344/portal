@@ -569,7 +569,7 @@ abstract class CommonDucksService {
     };
 
     getOneDuck = async (callerAddress: addressId, hatchTxId: txId): Promise<AssetDetails & WithRarityParams> => {
-        const duckId = await attempt(() => this.incubatorService.fetchDuckIdByHatchTx(callerAddress, hatchTxId), {
+        const duckId = await attempt(() => this.incubatorService.fetchAnimalIdByHatchTx(callerAddress, hatchTxId), {
             interAttemptsSleepTime: 1000,
             maxAttempts: 5,
             isResultSatisfies: (res) => res != null,

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
 import Title from '$/components/common/Title';
-import { SandContext } from '$/hooks/items/UseSand';
+import { SandContext, useSandPrice } from '$/hooks/items/UseSand';
 
 import ContentBlock from '../../../DuckPage/components/ContentBlock';
 import st from './SandBlock.module.scss';
@@ -13,6 +13,7 @@ const SandBlock: FC = () => {
     const { t } = useTranslation();
 
     const { userHasSands, sandColor: backgroundColor, sandColorLetter } = useContext(SandContext);
+    const { data: sandPrice } = useSandPrice();
 
     return (
         <ContentBlock>
@@ -26,7 +27,9 @@ const SandBlock: FC = () => {
                     : t('turtlepage.farming_tab.beach.without_beach_title')}
             </Title>
 
-            {!userHasSands && <p>{t('turtlepage.farming_tab.beach.without_beach_text')}</p>}
+            {!userHasSands && (
+                <p>{t('turtlepage.farming_tab.beach.without_beach_text', { eggValue: Number(sandPrice) / 1e6 })}</p>
+            )}
         </ContentBlock>
     );
 };

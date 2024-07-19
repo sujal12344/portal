@@ -11,7 +11,7 @@ const useTurtlesForBreeding = (userAddress: addressId): UseQueryResult<ITurtlesD
     useQuery(
         turtlesForBreedingQueryKey(userAddress),
         async () => {
-            const ducks = await turtlesService.getReadyTurtles(userAddress, {
+            const ducks = await turtlesService.getReadyAnimals(userAddress, {
                 getOnSale: true,
                 getCanBreedStatus: true,
                 getFarmingRewards: true,

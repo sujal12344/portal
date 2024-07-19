@@ -149,3 +149,4 @@ export type {
     ITurtleParameters,
 } from './turtles';
 export * as CacheApi from './cache-api';
+export * as TypesAnimal from './animals';

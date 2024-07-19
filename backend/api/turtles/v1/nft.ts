@@ -7,7 +7,7 @@ const nftRoutes = express.Router();
 nftRoutes.get('/nft/:id', async (req, res) => {
     const turtleId = req.params.id;
 
-    const [turtleDetails] = await Promise.all([turtlesService.getOneTurtleDetails(turtleId).catch(() => null)]);
+    const [turtleDetails] = await Promise.all([turtlesService.getOneAnimalDetails(turtleId).catch(() => null)]);
 
     if (turtleDetails == null) {
         return res.sendStatus(404);

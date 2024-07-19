@@ -25,6 +25,16 @@ export const Tabs = {
     ShakeIt: 23,
     OnVeggFarming: 24,
     OnFarming: 25,
+    Canines: 26,
+    CaninesOnFarming: 27,
+    CaninesCanBreed: 28,
+    CaninesIdle: 29,
+    CaninesOnSale: 30,
+    Felines: 31,
+    FelinesOnFarming: 32,
+    FelinesCanBreed: 33,
+    FelinesIdle: 34,
+    FelinesOnSale: 35,
 };
 
 export const TabNames = {
@@ -51,6 +61,16 @@ export const TabNames = {
     'pete': Tabs.Pete,
     'shake-it': Tabs.ShakeIt,
     'on-farming': Tabs.OnFarming,
+    'canines': Tabs.Canines,
+    'canines-on-farming': Tabs.CaninesOnFarming,
+    'canines-can-breed': Tabs.CaninesCanBreed,
+    'canines-idle': Tabs.CaninesIdle,
+    'canines-on-sale': Tabs.CaninesOnSale,
+    'felines': Tabs.Felines,
+    'felines-on-farming': Tabs.FelinesOnFarming,
+    'felines-can-breed': Tabs.FelinesCanBreed,
+    'felines-idle': Tabs.FelinesIdle,
+    'felines-on-sale': Tabs.FelinesOnSale,
 };
 
 export const findTabNameByIndex = {
@@ -77,6 +97,16 @@ export const findTabNameByIndex = {
     [Tabs.ShakeIt]: 'shake-it',
     [Tabs.OnVeggFarming]: 'on-vegg-farming',
     [Tabs.OnFarming]: 'on-farming',
+    [Tabs.Canines]: 'canines',
+    [Tabs.CaninesOnFarming]: 'canines-on-farming',
+    [Tabs.CaninesCanBreed]: 'canines-can-breed',
+    [Tabs.CaninesIdle]: 'canines-idle',
+    [Tabs.CaninesOnSale]: 'canines-on-sale',
+    [Tabs.Felines]: 'felines',
+    [Tabs.FelinesOnFarming]: 'felines-on-farming',
+    [Tabs.FelinesCanBreed]: 'felines-can-breed',
+    [Tabs.FelinesIdle]: 'felines-idle',
+    [Tabs.FelinesOnSale]: 'felines-on-sale',
 };
 
 export const PerchColor = {

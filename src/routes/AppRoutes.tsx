@@ -1,5 +1,7 @@
 import React, { lazy, Suspense } from 'react';
-import { Route, Switch } from 'react-router-dom';
+import { Redirect, Route, Switch } from 'react-router-dom';
+
+import { AnimalType } from '$shared/types/animals';
 
 import ROUTES from '$/constants/routes';
 import Base from '$/components/layout/Base';
@@ -8,6 +10,7 @@ import { ONBOARDING } from '$/browser/localStorage';
 import useLocalStorage from '$/hooks/local-storage';
 import StatisticsStatsDetails from '$/pages/StatisticsStatsDetails';
 import StatsPlayerDetails from '$/pages/StatsPlayersDetails';
+import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 
 const Guide = lazy(() => import('../pages/GuidePage'));
 const Lottery = lazy(() => import('../pages/LotteryPage'));
@@ -17,9 +20,9 @@ const PlayAndEarnModal = lazy(() => import('../pages/PlayAndEarnPage'));
 const Portfolio = lazy(() => import('../components/old-pages/Portfolio/Portfolio'));
 const DuckPage = lazy(() => import('../pages/DuckPage'));
 const TurtlePage = lazy(() => import('../pages/TurtlePage'));
+const AnimalPage = lazy(() => import('../pages/AnimalPage'));
 const DucklingPage = lazy(() => import('../pages/DucklingPage'));
-const BreedingPage = lazy(() => import('../pages/BreedingPage'));
-const TurtlesBreedingPage = lazy(() => import('../pages/TurtlesBreedingPage'));
+const BreedingPage = lazy(() => import('../pages/AnimalBreedingPage'));
 const CollectiveFarms = lazy(() => import('../pages/CollectiveFarmsPage'));
 const Marketplace = lazy(() => import('$/pages/Marketplace'));
 const MarketplaceRental = lazy(() => import('$/pages/MarketplaceRental'));
@@ -27,6 +30,8 @@ const Pool = lazy(() => import('$/pages/Pool'));
 const MyBidsPage = lazy(() => import('$/pages/MyBidsPage'));
 const HatchDuck = lazy(() => import('../pages/HatchDuckPage'));
 const HatchTurtle = lazy(() => import('../pages/HatchTurtlePage'));
+const HatchCanine = lazy(() => import('../pages/HatchCaninePage'));
+const HatchFeline = lazy(() => import('../pages/HatchFelinePage'));
 const Settings = lazy(() => import('../pages/SettingsPage'));
 const Referrals = lazy(() => import('../pages/ReferralsPage'));
 const Rebirth = lazy(() => import('../pages/RebirthPage/Rebirth'));
@@ -59,8 +64,13 @@ const Statistics = lazy(() => import('../pages/Statistics'));
 const Calculator = lazy(() => import('../pages/Calculator/BreedingCalculator'));
 const ItemMergingPage = lazy(() => import('../pages/ItemMergingPage'));
 const MarketplaceStatistics = lazy(() => import('../pages/Statistics/components/MarketplaceStatistics'));
+
+// eslint-disable-next-line react/display-name
+export const WithProps = (Component, props) => (routeProps) => <Component {...routeProps} {...props} />;
+
 const AppRoutes = (): JSX.Element => {
     const [onboardingWasCompleted] = useLocalStorage(ONBOARDING, Boolean);
+    const { isEnabled } = useFeatureFlag('FELINES_ENABLED', { withLoading: true });
 
     if (!onboardingWasCompleted) {
         return (
@@ -87,7 +97,6 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.ITEM} component={ArtefactPage} />
                     <Route path={ROUTES.PETE} component={PetePage} />
                     <Route path={ROUTES.BREEDING} component={BreedingPage} />
-                    <Route path={ROUTES.TURTLES_BREEDING} component={TurtlesBreedingPage} />
                     <Route path={ROUTES.SWAP_EGG} component={SwapPage} />
                     <Route path={ROUTES.MARKETPLACE_OFFERS} component={Marketplace} />
                     <Route path={ROUTES.MARKETPLACE_BIDS} component={MyBidsPage} />
@@ -101,6 +110,8 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.COLLECTIVE_FARMS} component={CollectiveFarms} />
                     <Route path={ROUTES.DUCK} component={DuckPage} />
                     <Route path={ROUTES.TURTLE} component={TurtlePage} />
+                    <Route path={ROUTES.CANINE} component={WithProps(AnimalPage, { animal: AnimalType.CANINES })} />
+                    <Route path={ROUTES.FELINE} component={WithProps(AnimalPage, { animal: AnimalType.FELINES })} />
                     <Route path={ROUTES.ITEM_CRAFTING} component={ItemMergingPage} />
 
                     <Route path={ROUTES.GUIDE} component={Guide} />
@@ -108,6 +119,10 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.ONBOARDING} component={Onboarding} />
                     <Route path={ROUTES.HATCH_DUCK} component={HatchDuck} />
                     <Route path={ROUTES.HATCH_TURTLE} component={HatchTurtle} />
+                    <Route path={ROUTES.HATCH_CANINE} component={HatchCanine} />
+                    <Route path={ROUTES.HATCH_FELINE} component={HatchFeline}>
+                        {!isEnabled && <Redirect to="hatch-duck" />}
+                    </Route>
                     <Route path={ROUTES.SETTINGS} component={Settings} />
                     <Route path={ROUTES.REFERRALS} component={Referrals} />
                     <Route path={ROUTES.BALANCE} component={Balance} />

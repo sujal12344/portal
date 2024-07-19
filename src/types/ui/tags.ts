@@ -36,6 +36,22 @@ export type TTagsTurtleData = {
     withoutGeneration?: boolean;
 };
 
+export type TTagsAnimalData = {
+    assetId: string;
+    bgColor?: string;
+    canBreed?: boolean;
+    animalNumber?: number | null;
+    generationName?: string;
+    generationNumber?: string;
+    name: string;
+    farmingPower?: number;
+    farmingColor: string;
+    withoutGeneration?: boolean;
+    rarity?: number;
+    rarityColor?: string;
+    stakedBefore?: boolean;
+};
+
 export type TagTheme =
     | 'red'
     | 'light-green'

@@ -9,7 +9,7 @@ import { ProviderKeeperMobile } from './provider-keeper-mobile';
 
 import type { ArtefactType } from '$shared/types';
 import { getAddress, getAssetID } from '$shared/domain/constants';
-import { Worlds } from '$shared/enums';
+import { ANIMAL_PREFIXES, Worlds } from '$shared/enums';
 import { getEnv, int, isDevEnv, roundUp, stringifyFloat } from '$shared/utils';
 import { toEggs, toEggsInt } from '$shared/domain/amounts';
 
@@ -31,7 +31,7 @@ import AuthDataSignStore from './AuthDataSignStore';
 import DECIMALS from '$shared/domain/decimals';
 import turtlesService from '$/services/api/turtles';
 import typeHouse from './utils/utils';
-import { ASSET } from '$shared/constants';
+import { AnimalType } from '$shared/types/animals';
 
 const PETE_ASSET_ID = getAssetID('PETE');
 const WAVES_ASSET_ID = null;
@@ -44,12 +44,15 @@ const BABY_DUCKS_DAPP_ADDRESS = getAddress('BABY_DUCKS_DAPP');
 const BREEDING_BABY_DUCKS_DAPP_ADDRESS = getAddress('BREEDING_BABY_DUCKS_DAPP');
 const BREEDER_DAPP_ADDRESS = getAddress('BREEDER_DAPP');
 const TURTLES_BREEDER_DAPP_ADDRESS = getAddress('TURTLES_BREEDER_DAPP');
+const CANINES_BREEDER_DAPP_ADDRESS = getAddress('CANINES_BREEDER_DAPP');
+const FELINES_BREEDER_DAPP_ADDRESS = getAddress('FELINES_BREEDER_DAPP');
 const COMMUNITY_DUCK_DAPP_ADDRESS = getAddress('COMMUNITY_DUCK_DAPP');
 const COMMUNITY_DUCK_DAPP_ADDRESS_2023 = getAddress('COMMUNITY_DUCK_DAPP_2023');
 const FARMING_DAPP_ADDRESS = getAddress('FARMING_DAPP');
 const LEGACY_FARMING_DAPP_ADDRESS = getAddress('LEGACY_FARMING_DAPP');
 const VEGG_FARMING_DAPP_ADDRESS = getAddress('VEGG_FARMING_DAPP');
 const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
+const CANINES_FARMING_DAPP_ADDRESS = getAddress('CANINES_FARMING_DAPP');
 const GAME_DAPP_ADDRESS = getAddress('GAME_DAPP');
 const HUNT_ADDRESS = getAddress('HUNT_DAPP');
 const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
@@ -79,6 +82,8 @@ const USDT_ASSET_ID = getAssetID('USDT');
 const LOTTERY_ASSET_ID = isDevEnv() ? EGG_ASSET_ID : USDT_ASSET_ID;
 const AMM_DAPP_LAYER_2_ADDRESS = getAddress('AMM_DAPP_LAYER_2_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
+const CANINES_INCUBATOR_DAPP_ADDRESS = getAddress('CANINES_INCUBATOR_DAPP');
+const FELINES_INCUBATOR_DAPP_ADDRESS = getAddress('FELINES_INCUBATOR_DAPP');
 const PETE_DAPP_ADDRESS = getAddress('PETE_DAPP_ADDRESS');
 const LEASE_DAPP_ADDRESS = getAddress('LEASING_ADDRESS');
 
@@ -89,7 +94,46 @@ const payment = (
     }>,
 ) => payments.filter(({ amount }) => amount > 0);
 
+interface DappAnimal {
+    dapp: string;
+    asset: string | null;
+}
+
+interface DappAnimalMap {
+    [key: string]: DappAnimal;
+}
+
 class AuthenticationService {
+    dappAnimalMap: DappAnimalMap = {
+        [ANIMAL_PREFIXES.CANI]: {
+            dapp: CANINES_INCUBATOR_DAPP_ADDRESS,
+            asset: WAVES_ASSET_ID,
+        },
+        [ANIMAL_PREFIXES.FELI]: {
+            dapp: FELINES_INCUBATOR_DAPP_ADDRESS,
+            asset: PETE_ASSET_ID,
+        },
+    };
+    dappAnimalBreeder: DappAnimalMap = {
+        [ANIMAL_PREFIXES.CANI]: {
+            dapp: CANINES_BREEDER_DAPP_ADDRESS,
+            asset: WAVES_ASSET_ID,
+        },
+        [ANIMAL_PREFIXES.FELI]: {
+            dapp: FELINES_BREEDER_DAPP_ADDRESS,
+            asset: PETE_ASSET_ID,
+        },
+    };
+    dappAnimalFarming: DappAnimalMap = {
+        [AnimalType.CANINES]: {
+            dapp: CANINES_FARMING_DAPP_ADDRESS,
+            asset: WAVES_ASSET_ID,
+        },
+        [AnimalType.FELINES]: {
+            dapp: CANINES_FARMING_DAPP_ADDRESS,
+            asset: PETE_ASSET_ID,
+        },
+    };
     collectiveFarms = {};
 
     signer: Record<string, Signer> = {};
@@ -1087,6 +1131,76 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    breedCanines = async (authType, firstCanineId: duckId, secondCanineId: duckId, breedPrice: integer, extraFee) => {
+        const txOptions = {
+            dApp: CANINES_BREEDER_DAPP_ADDRESS,
+            call: {
+                function: 'startBreeding',
+                args: [
+                    {
+                        type: 'string',
+                        value: await getReferrerAddress(),
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+                {
+                    assetId: firstCanineId,
+                    amount: 1,
+                },
+                {
+                    assetId: secondCanineId,
+                    amount: 1,
+                },
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: breedPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    breedFelines = async (authType, firstFelineId: duckId, secondFelineId: duckId, breedPrice: integer, extraFee) => {
+        const txOptions = {
+            dApp: FELINES_BREEDER_DAPP_ADDRESS,
+            call: {
+                function: 'startBreeding',
+                args: [
+                    {
+                        type: 'string',
+                        value: await getReferrerAddress(),
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+                {
+                    assetId: firstFelineId,
+                    amount: 1,
+                },
+                {
+                    assetId: secondFelineId,
+                    amount: 1,
+                },
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: breedPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     finishBreeding = async (authType, breedingTxId) => {
         const txOptions = {
             dApp: BREEDER_DAPP_ADDRESS,
@@ -1136,9 +1250,40 @@ class AuthenticationService {
     buyTurtleBeach = async (authType, color, perchPrice: eggint, extraFee) => {
         const txOptions = {
             dApp: TURTLES_FARMING_DAPP_ADDRESS,
-            // fee: await this.getTotalFee(500000),
             call: {
                 function: 'buyBeach',
+                args: [
+                    {
+                        type: 'string',
+                        value: color,
+                    },
+                    {
+                        type: 'string',
+                        value: await getReferrerAddress(),
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: perchPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    buyAnimalPerch = async (authType, color, perchPrice, extraFee, animal: AnimalType) => {
+        const dappAnimalMap = this.dappAnimalFarming[animal];
+        const txOptions = {
+            dApp: dappAnimalMap.dapp,
+            call: {
+                function: 'buyPerch',
                 args: [
                     {
                         type: 'string',
@@ -1368,6 +1513,30 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    animalFarmingClaim = async (authType, assetId, extraFee, animal: AnimalType) => {
+        const dappAnimalMap = this.dappAnimalFarming[animal];
+        const txOptions = {
+            dApp: dappAnimalMap.dapp,
+            call: {
+                function: 'claimReward',
+                args: [
+                    {
+                        type: 'string',
+                        value: assetId,
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     farmingVeggClaim = async (authType, assetId, extraFee) => {
         const txOptions = {
             dApp: VEGG_FARMING_DAPP_ADDRESS,
@@ -1440,6 +1609,30 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    unstakeAnimalNFT = async (authType, assetId, extraFee, animal: AnimalType) => {
+        const dappAnimalMap = this.dappAnimalFarming[animal];
+        let dappArgs = [{ type: 'string', value: assetId }];
+        let dappAddress = dappAnimalMap.dapp;
+        let functionToCall = 'unstakeNFT';
+        let payments = [
+            {
+                assetId: WAVES_ASSET_ID,
+                amount: extraFee,
+            },
+        ];
+
+        const txOptions = {
+            dApp: dappAddress,
+            call: {
+                function: functionToCall,
+                args: dappArgs,
+            },
+            payment: payments,
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     unstakeLegacyNFT = async (authType, assetId, isJackpot = false, extraFee) => {
         let dappArgs = [{ type: 'string', value: assetId }];
         let dappAddress = LEGACY_FARMING_DAPP_ADDRESS;
@@ -1474,10 +1667,37 @@ class AuthenticationService {
     stakeTurtleNFT = async (authType, assetId, extraFee) => {
         const txOptions = {
             dApp: TURTLES_FARMING_DAPP_ADDRESS,
-            // fee: await this.getTotalFee(500000),
             call: {
                 function: 'stakeNFT',
                 args: [],
+            },
+            payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+                {
+                    assetId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    stakeAnimalNFT = async (authType, assetId, extraFee, animal: AnimalType, dockingColorLetter: string) => {
+        const dappAnimalMap = this.dappAnimalFarming[animal];
+        const txOptions = {
+            dApp: dappAnimalMap.dapp,
+            call: {
+                function: 'stakeNFT',
+                args: [
+                    {
+                        type: 'string',
+                        value: dockingColorLetter,
+                    },
+                ],
             },
             payment: payment([
                 {
@@ -2157,6 +2377,59 @@ class AuthenticationService {
                     amount: turtlePrice,
                 },
             ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    buyGenesisAnimal = async (authType, animalPrice, extraFee, animal: ANIMAL_PREFIXES) => {
+        const dappAnimalMap = this.dappAnimalMap[animal];
+        const txOptions = {
+            dApp: dappAnimalMap.dapp,
+            call: {
+                function: 'startHatching',
+                args: [
+                    {
+                        type: 'string',
+                        value: '',
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+                {
+                    assetId: dappAnimalMap.asset,
+                    amount: animalPrice > 0 ? animalPrice : 100,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    finishBreedAnimalsHatching = async (authType, breedingTxId, extraFee, animal: ANIMAL_PREFIXES, isBreed = false) => {
+        const dappAnimalMap = isBreed ? this.dappAnimalBreeder[animal] : this.dappAnimalMap[animal];
+
+        const txOptions = {
+            dApp: dappAnimalMap.dapp,
+            call: {
+                function: 'finishHatching',
+                args: [
+                    {
+                        type: 'string',
+                        value: breedingTxId,
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
         };
 
         return this.doSign(authType, txOptions);
@@ -3250,7 +3523,7 @@ class AuthenticationService {
         } else if (this.isTurtle(assetData.name)) {
             const marketData = (
                 await axios.get(
-                    `${SCAN_URL}/market/turtle/signature?rarities=${turtlesService.getTurtleFp(
+                    `${SCAN_URL}/market/turtle/signature?rarities=${turtlesService.getAnimalFp(
                         assetData.name,
                     )}&canbreed=${assetData.canBreed}`,
                 )

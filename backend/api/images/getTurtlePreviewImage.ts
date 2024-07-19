@@ -33,8 +33,8 @@ for (const filename of Object.keys(ACHIEVEMENT_TYPES)) {
 
 export const getTurtlePreviewImage = async (id: string, auctionId?: string): Promise<string | void | Buffer> => {
     await Promise.all(imagesPromises);
-    const turtle = await turtlesService.getOneTurtleDetails(id);
-    const { turtleDetails, fullColor, genoType, color } = turtlesService.getTurtleParametersFromGenotype(turtle.name);
+    const turtle = await turtlesService.getOneAnimalDetails(id);
+    const { animalDetails, fullColor, genoType, color } = turtlesService.getAnimalParametersFromGenotype(turtle.name);
     const marketParams = await scanService.fetchDuckMarketPrice(
         turtle.farmingPower,
         turtle.canBreed,
@@ -83,7 +83,7 @@ export const getTurtlePreviewImage = async (id: string, auctionId?: string): Pro
     log(genoType);
     const renderParams = {
         turtleUrl: `${IMAGES_SERVICE_URL}/api/images/TRTL-${genoType}-GG.svg`,
-        name: turtleDetails.name,
+        name: animalDetails.name,
         number: turtle.achievements.n,
         rarity: turtle.farmingPower.toFixed(0),
         ...priceParams,

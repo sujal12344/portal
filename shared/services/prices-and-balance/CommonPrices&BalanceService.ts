@@ -187,10 +187,6 @@ abstract class CommonPricesBalanceService {
     poolData: any = {};
     data = new Map<any, any>();
 
-    PERCH_PRICE: eggint = int(1e8);
-    BEACH_PRICE: eggint = int(2e8);
-    MANTLE_PRICE: eggint = int(1e8);
-
     getTokenDetail = (asset: keyof Assets) => TOKEN_BALANCE[asset];
 
     /**
@@ -568,16 +564,6 @@ abstract class CommonPricesBalanceService {
         return result;
     };
 
-    getBeachPriceForUser = async (userAddress: addressId): Promise<eggint> => {
-        const [discount, coupons] = await Promise.all([
-            this.getPerchDiscount(userAddress),
-            this.couponsService.fetchAvailableCoupons(userAddress),
-        ]);
-        const discountedPrice = roundUp(subtractPercent(this.BEACH_PRICE, 0));
-
-        return this.couponsService.calculateDiscountedPriceTurtles(discountedPrice, coupons);
-    };
-
     calculateDuckHatchPrice = (lastDuckPrice: eggint, availableCoupons: integer): integer => {
         return this.couponsService.calculateDiscountedPrice(int(lastDuckPrice + 2e6), availableCoupons);
     };
@@ -586,12 +572,22 @@ abstract class CommonPricesBalanceService {
         return this.couponsService.calculateSpentCoupons(int(lastDuckPrice + 2e6), availableCoupons);
     };
 
-    calculateTurtleHatchPrice = (lastTurtlePrice: eggint, availableCoupons: integer): integer => {
+    calculateTurtleHatchPrice = (lastTurtlePrice: eggint): integer => {
         return this.couponsService.calculateDiscountedPrice(int(lastTurtlePrice), int(0));
     };
-
+    calculateAnimalHatchPrice = (lastanimalPrice: eggint): integer => {
+        return this.couponsService.calculateDiscountedPrice(int(lastanimalPrice), int(0));
+    };
     calculatedTurtleHatchSpentCoupons = (lastTurtlePrice: eggint, availableCoupons: integer): integer => {
         return this.couponsService.calculateSpentCoupons(int(lastTurtlePrice + 2e6), availableCoupons);
+    };
+
+    calculatedCanineHatchSpentCoupons = (lastCaninePrice: eggint, availableCoupons: integer): integer => {
+        return this.couponsService.calculateSpentCoupons(int(lastCaninePrice + 2e6), availableCoupons);
+    }; //Need to be  changed if the values is different;
+
+    calculatedFelineHatchSpentCoupons = (lastFelinePrice: eggint, availableCoupons: integer): integer => {
+        return this.couponsService.calculateSpentCoupons(int(lastFelinePrice + 2e6), availableCoupons);
     };
 }
 

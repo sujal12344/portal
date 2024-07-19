@@ -6,9 +6,12 @@ import { saveHatches } from '../../services/hatches';
 
 const INCUBATOR_DAPP_ADDRESS = configService.getValue('INCUBATOR_DAPP_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS');
+const FELINES_INCUBATOR_DAPP_ADDRESS = configService.getValue('FELINES_INCUBATOR_DAPP_ADDRESS');
+const CANINES_INCUBATOR_DAPP_ADDRESS = configService.getValue('CANINES_INCUBATOR_DAPP_ADDRESS');
 
 const FINISH_DUCK_HATCHING_METHOD_NAME = 'finishDuckHatching';
 const FINISH_TRTL_HATCHING_METHOD_NAME = 'finishTRTLHatching';
+const FINISH_ANIMAL_HATCHING_METHOD_NAME = 'finishHatching';
 
 const processHatches = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
@@ -40,6 +43,37 @@ const processHatches = async (transactions: ParsedTransaction[]) => {
             await saveHatches({
                 assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
                 assetType: 'TRTL',
+                issueHeight,
+                timestamp,
+                transactionId,
+            });
+        }
+        const finishCaniHatchingTransaction = hasInvocationOf(CANINES_INCUBATOR_DAPP_ADDRESS).methods(
+            FINISH_ANIMAL_HATCHING_METHOD_NAME,
+        );
+
+        if (finishCaniHatchingTransaction) {
+            const { id: transactionId, height: issueHeight, timestamp, nftsTransfers, stateUpdates } = transaction;
+
+            await saveHatches({
+                assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
+                assetType: 'CANI',
+                issueHeight,
+                timestamp,
+                transactionId,
+            });
+        }
+
+        const finishFeliHatchingTransaction = hasInvocationOf(FELINES_INCUBATOR_DAPP_ADDRESS).methods(
+            FINISH_ANIMAL_HATCHING_METHOD_NAME,
+        );
+
+        if (finishFeliHatchingTransaction) {
+            const { id: transactionId, height: issueHeight, timestamp, nftsTransfers, stateUpdates } = transaction;
+
+            await saveHatches({
+                assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
+                assetType: 'FELI',
                 issueHeight,
                 timestamp,
                 transactionId,

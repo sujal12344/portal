@@ -9,21 +9,31 @@ import ducksRepository from '../repositories/ducks';
 import DappModel from '../../../cache-common/models/dapps';
 import { unique } from '../utils/lists';
 import turtlesRepository from '../repositories/turtles';
+import felinesRepository from '../repositories/feline';
+import caninesRepository from '../repositories/canine';
 
 class LocalCache {
     protected _knownAddresses: Record<addressId, addressId>;
 
     lastIssuedDuckNumber: number = 0;
     lastIssuedTurtleNumber: number = 0;
+    lastIssuedFelineNumber: number = 0;
+    lastIssuedCanineNumber: number = 0;
     collectiveFarmAddresses: addressId[] = [];
 
     protected indexedNfts = new IndexedSet<{ owner: addressId; name: NftName; assetId: nftId }>();
 
     collectiveFarmByShareAssetId = new Map<assetId, addressId>();
     dAppsToCache = [
+        configService.getValue('CANINES_INCUBATOR_DAPP_ADDRESS'),
+        configService.getValue('FELINES_INCUBATOR_DAPP_ADDRESS'),
+        configService.getValue('FELINES_BREEDER_DAPP_ADDRESS'),
         configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS'),
+        configService.getValue('CANINES_BREEDER_DAPP_ADDRESS'),
+        configService.getValue('FELINES_BREEDER_DAPP_ADDRESS'),
         configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS'),
         configService.getValue('TURTLES_FARMING_DAPP_ADDRESS'),
+        configService.getValue('CANINES_FARMING_DAPP_ADDRESS'),
         configService.getValue('ORACLE_ADDRESS'),
         configService.getValue('INCUBATOR_DAPP_ADDRESS'),
         configService.getValue('LOOT_BOXES_DAPP_ADDRESS'),
@@ -60,10 +70,15 @@ class LocalCache {
     ];
 
     issuingDApps = [
+        configService.getValue('CANINES_INCUBATOR_DAPP_ADDRESS'),
+        configService.getValue('FELINES_INCUBATOR_DAPP_ADDRESS'),
+        configService.getValue('FELINES_BREEDER_DAPP_ADDRESS'),
         configService.getValue('INCUBATOR_DAPP_ADDRESS'),
         configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS'),
         configService.getValue('BREEDER_DAPP_ADDRESS'),
         configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS'),
+        configService.getValue('CANINES_BREEDER_DAPP_ADDRESS'),
+        configService.getValue('FELINES_BREEDER_DAPP_ADDRESS'),
         configService.getValue('BABY_DUCKS_DAPP_ADDRESS'),
         configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS'),
         configService.getValue('REBIRTH_DAPP_ADDRESS'),
@@ -80,6 +95,7 @@ class LocalCache {
         configService.getValue('LEGACY_FARMING_DAPP_ADDRESS'),
         configService.getValue('VEGG_FARMING_DAPP_ADDRESS'),
         configService.getValue('TURTLES_FARMING_DAPP_ADDRESS'),
+        configService.getValue('CANINES_FARMING_DAPP_ADDRESS'),
         configService.getValue('GAME_DAPP_ADDRESS'),
         configService.getValue('NEW_HUNT_DAPP_ADDRESS'),
         configService.getValue('WEARABLES_DAPP_ADDRESS'),
@@ -95,13 +111,18 @@ class LocalCache {
     ];
 
     async init() {
-        const [lastIssuedDuckNumber, lastIssuedTurtleNumber] = await Promise.all([
-            ducksRepository.getLastIssuedNumber(),
-            turtlesRepository.getLastIssuedNumber(),
-        ]);
+        const [lastIssuedDuckNumber, lastIssuedTurtleNumber, lastIssuedCanineNumber, lastIssuedFelineNumber] =
+            await Promise.all([
+                ducksRepository.getLastIssuedNumber(),
+                turtlesRepository.getLastIssuedNumber(),
+                caninesRepository.getLastIssuedNumber(),
+                felinesRepository.getLastIssuedNumber(),
+            ]);
 
         this.lastIssuedDuckNumber = lastIssuedDuckNumber;
         this.lastIssuedTurtleNumber = lastIssuedTurtleNumber;
+        this.lastIssuedCanineNumber = lastIssuedCanineNumber;
+        this.lastIssuedFelineNumber = lastIssuedFelineNumber;
     }
 
     async setup({ currentNftHeight }: { currentNftHeight: number }): Promise<void> {
@@ -120,13 +141,18 @@ class LocalCache {
             ...dapps.filter(({ locker }) => locker).map(({ address }) => address),
         ]);
         this.collectiveFarmAddresses = collectiveFarmAddresses;
-        const [tokens, lastIssuedDuckNumber, lastIssuedTurtleNumber] = await Promise.all([
-            getShareTokensForCF(collectiveFarmAddresses),
-            ducksRepository.getLastIssuedNumber(),
-            turtlesRepository.getLastIssuedNumber(),
-        ]);
+        const [tokens, lastIssuedDuckNumber, lastIssuedTurtleNumber, lastIssuedCanineNumber, lastIssuedFelineNumber] =
+            await Promise.all([
+                getShareTokensForCF(collectiveFarmAddresses),
+                ducksRepository.getLastIssuedNumber(),
+                turtlesRepository.getLastIssuedNumber(),
+                caninesRepository.getLastIssuedNumber(),
+                felinesRepository.getLastIssuedNumber(),
+            ]);
         this.lastIssuedDuckNumber = lastIssuedDuckNumber;
         this.lastIssuedTurtleNumber = lastIssuedTurtleNumber;
+        this.lastIssuedCanineNumber = lastIssuedCanineNumber;
+        this.lastIssuedFelineNumber = lastIssuedFelineNumber;
 
         tokens.forEach((collectiveFarm, tokenId) => this.collectiveFarmByShareAssetId.set(tokenId, collectiveFarm));
         nftCache.forEach((nft) => this.indexedNfts.add(nft));

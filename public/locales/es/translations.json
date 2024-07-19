@@ -3,11 +3,15 @@
         "farm": "Granja",
         "marketplace": "Mercado",
         "my_bids": "Mis ofertas",
-        "hatch_duck": "Incubar un Duck",
+        "hatch_duck": "Incubar un pato",
         "hatch_turtle": "Incubar una Tortuga",
-        "hatch_duckling": "Incubar un duckling",
-        "breeding": "Criar",
-        "turtles_breeding": "Cria de Tortugas",
+        "hatch_canine": "Incubar un canino",
+        "hatch_feline": "Incubar un felino",
+        "turtles_breeding": "Cría de tortugas",
+        "canines_breeding": "Cría caninos",
+        "felines_breeding": "Cría felinos",
+        "hatch_duckling": "Incubar un patito",
+        "breeding": "Pato Criar",
         "collective_farms": "Granjas Colectivas",
         "guide": "Guía",
         "balance": "Balance",
@@ -48,36 +52,36 @@
     "tasks": {
         "title": "Tasks",
         "daily_tasks": {
-            "rebirth_1": "Haz que un duck renazca y recibe un reembolso instantáneo en {{reward}} $SPICE",
+            "rebirth_1": "Haz que un pato renazca y recibe un reembolso instantáneo en {{reward}} $SPICE",
             "rebirthturtle_1": "Haz que una tortuga renazca y recibe un reembolso instantáneo en {{reward}} $SPICE",
             "rope_5": "Ata el egg 5 veces y obtén {{reward}} tokens $SPICE",
             "rope_10": "Ata el egg 10 veces y obtén {{reward}} tokens $SPICE",
             "rope_15": "Ata el egg 15 veces y obtén {{reward}} tokens $SPICE",
             "rope_50": "Ata el egg 50 veces y obtén {{reward}} tokens $SPICE",
-            "feedduckling10_1": "Alimenta tu duckling Genesis con 10 tokens $SPICE en una sola vez y reciba un reembolso instantáneo en {{reward}} $SPICE",
+            "feedduckling10_1": "Alimenta tu patito Genesis con 10 tokens $SPICE en una sola vez y reciba un reembolso instantáneo en {{reward}} $SPICE",
             "levelup": "¡Sube de nivel tu árbol de habilidades y recibe {{reward}} $SPICE por cada nivel!",
-            "buy_5": "Compra un artículo/tortuga/duck por valor de 5 $WAVES y recibe {{reward}} $SPICE",
-            "buy_20": "Compra un artículo/tortuga/duck por valor de 20 $WAVES y recibe {{reward}} $SPICE",
-            "buy_50": "Compra artículo/tortuga/duck por valor de 50 $WAVES y recibe {{reward}} $SPICE",
-            "VEGG500000": "Gané 0.005 $vEGG en duck wars y consigue {{reward}} tokens $SPICE",
-            "VEGG10000000": "Gané 0.1 $vEGG en duck wars y consigue {{reward}} tokens $SPICE",
-            "recharge": "Recarga un duck en el hunt y consigue {{reward}} tokens $SPICE"
+            "buy_5": "Compra un artículo/tortuga/pato por valor de 5 $WAVES y recibe {{reward}} $SPICE",
+            "buy_20": "Compra un artículo/tortuga/pato por valor de 20 $WAVES y recibe {{reward}} $SPICE",
+            "buy_50": "Compra artículo/tortuga/pato por valor de 50 $WAVES y recibe {{reward}} $SPICE",
+            "VEGG500000": "Gané 0.005 $vEGG en Duck wars y consigue {{reward}} tokens $SPICE",
+            "VEGG10000000": "Gané 0.1 $vEGG en Duck wars y consigue {{reward}} tokens $SPICE",
+            "recharge": "Recarga un pato en el hunt y consigue {{reward}} tokens $SPICE"
         },
         "weekly_tasks": {
-            "rebirth_1": "Haz un renacimiento de un duck 7 días seguidos y obtén {{reward}} tokens $SPICE",
+            "rebirth_1": "Haz un renacimiento de un pato 7 días seguidos y obtén {{reward}} tokens $SPICE",
             "rebirthturtle_1": "Haz un renacimiento de una tortuga 7 días seguidos y obtén {{reward}} tokens $SPICE",
             "rope_5": "Ata el egg 5 veces en 7 días seguidos y obtén {{reward}} tokens $SPICE",
             "rope_10": "Ata el egg 10 veces en 7 días seguidos y obtén {{reward}} tokens $SPICE",
             "rope_15": "Ata el  egg 15 veces en 7 días seguidos y obtén {{reward}} tokens $SPICE",
             "rope_50": "Ata el egg 50 veces en 7 días seguidos y obtén {{reward}} tokens $SPICE",
-            "feedduckling10_1": "Alimenta tu duckling Genesis con 10 tokens $SPICE en una sola vez durante 7 días seguidos y consigue {{reward}} $SPICE",
+            "feedduckling10_1": "Alimenta tu patito Genesis con 10 tokens $SPICE en una sola vez durante 7 días seguidos y consigue {{reward}} $SPICE",
             "levelup": "Sube de nivel tu árbol de habilidades durante 7 días seguidos y recibe {{reward}} $SPICE!",
-            "buy_5": "Compra un artículo/tortuga/duck por valor de 5 $WAVES en 7 días seguidos y recibe {{reward}} $SPICE",
-            "buy_20": "Compra un artículo/tortuga/duck por valor de 20 $WAVES en 7 días seguidos y recibe {{reward}} $SPICE",
-            "buy_50": "Compra un artículo/tortuga/duck por valor de 50 $WAVES en 7 días seguidos y recibe  {{reward}} $SPICE",
-            "VEGG500000": "Gané 0.005 $vEGG en duck wars por 7 días seguidos y recibe {{reward}} $SPICE",
-            "VEGG10000000": "Gané 0.1 $vEGG en duck wars por 7 días seguidos y recibe {{reward}} $SPICE",
-            "recharge": "Recargue un duck en el hunt por 7 días seguidos y recibe {{}} $SPICE"
+            "buy_5": "Compra un artículo/tortuga/pato por valor de 5 $WAVES en 7 días seguidos y recibe {{reward}} $SPICE",
+            "buy_20": "Compra un artículo/tortuga/pato por valor de 20 $WAVES en 7 días seguidos y recibe {{reward}} $SPICE",
+            "buy_50": "Compra un artículo/tortuga/pato por valor de 50 $WAVES en 7 días seguidos y recibe  {{reward}} $SPICE",
+            "VEGG500000": "Gané 0.005 $vEGG en Duck wars por 7 días seguidos y recibe {{reward}} $SPICE",
+            "VEGG10000000": "Gané 0.1 $vEGG en Duck wars por 7 días seguidos y recibe {{reward}} $SPICE",
+            "recharge": "Recargue un pato en el hunt por 7 días seguidos y recibe {{}} $SPICE"
         }
     },
     "balance": {
@@ -153,7 +157,7 @@
     },
     "metaverse": {
         "title": "Juegue&Gané",
-        "message": "Si eres un desarrollador de juegos y quieres integrarte con Waves Duck Metaverse, escríbenos a hi@wavesducks.com",
+        "message": "Si eres un desarrollador de juegos y quieres integrarte con Waves pato Metaverse, escríbenos a hi@wavesducks.com",
         "cards": {
             "wars": {
                 "title": "Duck Wars",
@@ -204,7 +208,7 @@
     "portfolio": {
         "items": "Items",
         "error_during_hatch": "Se produjo un error durante la eclosión:",
-        "no_ducks_yet": "Este usuario no tiene ducks todavía...",
+        "no_ducks_yet": "Este usuario no tiene patos todavía...",
         "not_enough_egg": "No hay suficiente EGG para comprar una percha",
         "perch_bought": "¡Felicidades! ¡Has comprado una percha nueva!",
         "sent_to_farming": "Has enviado correctamente {{duckName}} al farming!",
@@ -213,30 +217,30 @@
         "duck_cloned": "Has clonado con éxito {{duckName}}!",
         "duck_dressed": "Te has vestido con éxito {{duckName}}!",
         "artefact_copied": "Has copiado correctamente {{artefactName}}!",
-        "no_free_ducks": "No hay ducks gratis para enviar al Duck Wars!",
+        "no_free_ducks": "No hay patos gratis para enviar al Duck Wars!",
         "invitation_link_copied": "Enlace de invitación copiado al portapapeles",
-        "successfully_claimed_egg": "Has reclamado con éxito EGGs!",
+        "successfully_claimed_asset": "Has reclamado con éxito {{asset}}!",
         "successfully_claimed_vegg": "Has reclamado con éxito VEGGs!",
         "transaction_link": "Aquí está la transacción",
         "farming_power": "Poder Farming",
         "spice_to_claim": "Spice para reclamar",
         "egg_to_claim": "EGG para reclamar",
         "vegg_to_claim": "VEGG para reclamar",
-        "ducks_number": "Ducks",
+        "ducks_number": "Patos",
         "turtles_number": "Tortugas",
         "ducks_price": "Capitalización",
         "buy_perch": {
             "title": "Comprar una Percha",
-            "preview_ducks": "Ducks con el mismo color de fondo",
-            "description": "Puedes poner un duck del mismo color en la percha para conseguir EGGS. Cuanto más raro sea el duck, más EGGS podrá poner.",
+            "preview_ducks": "Patos con el mismo color de fondo",
+            "description": "Puedes poner un pato del mismo color en la percha para conseguir EGGS. Cuanto más raro sea el pato, más EGGS podrá poner.",
             "select_color": "Seleccionar Color",
-            "color_warning": "Tenga en cuenta que los ducks SÓLO pueden sentarse en una percha del mismo color que su fondo.",
+            "color_warning": "Tenga en cuenta que los patos SÓLO pueden sentarse en una percha del mismo color que su fondo.",
             "price": "Precio",
             "your_balance": "Tu Balance",
             "buy_btn": "Comprar"
         },
         "tabs": {
-            "all": "Ducks",
+            "all": "Patos",
             "all_status": "Todos los Estados",
             "on_farming": "En Farming",
             "on_vegg_farming": "En Vegg Farming",
@@ -245,10 +249,10 @@
             "reborn": "Renacido",
             "artefacts": "Artículos",
             "rebirths": "Renacimientos",
-            "baby_ducks": "Ducklings",
-            "all_ducklings": "Todos los ducklings",
-            "genesis_ducklings": "Ducklings Genesis",
-            "non_genesis_ducklings": "No ducklings genesis",
+            "baby_ducks": "Patitos",
+            "all_ducklings": "Todos los patitos",
+            "genesis_ducklings": "Patitos Genesis",
+            "non_genesis_ducklings": "No patitos genesis",
             "free_mantles": "Mantos",
             "ducks_in_wars": "En Duck Wars",
             "empty_perches": "Perchas vacías",
@@ -259,7 +263,10 @@
             "turtle_on_sale": "En Venta",
             "ducks_idle": "Inactiva",
             "rebirths_turtles": "Tortugas Renacimientos",
-            "shake_it": "¡¡Sacudelo!!"
+            "canines": "Caninos",
+            "felines": "Felinos",
+            "shake_it": "¡¡Sacudelo!!",
+            "animal_on_sale": "En Venta"
         },
         "no_empty_perches": "No hay perchas vacías...",
         "no_free_mantles": "No hay mantos vacíos...",
@@ -274,56 +281,61 @@
         "buy_a_suit_btn": "Comprar por {{suitPrice}} $EGG",
         "buy_a_mantle_btn": "Comprar por {{mantlePrice}} $EGG",
         "buy_a_loot_box_btn": "Comprar por {{lootBoxPrice}} $EGG",
-        "buy_perch_desc": "Poner un duck a poner EGG",
-        "buy_mantle_desc": "Para enviar un duck a Duck Wars",
-        "buy_loot_box_desc": "Obtén uno de los elementos aleatorios y mejora tu ducks",
-        "select_duck_for_farming": "Selecciona un Duck para poner en Farming",
+        "buy_perch_desc": "Poner un pato a poner EGG",
+        "buy_mantle_desc": "Para enviar un pato a Duck Wars",
+        "buy_loot_box_desc": "Obtén uno de los elementos aleatorios y mejora tu patos",
+        "select_duck_for_farming": "Selecciona un pato para poner en Farming",
         "select_artefact_to_use": "Seleccione un artefacto para usar",
         "select_turtle_for_farming": "Selecciona una Tortuga para poner en Farming",
-        "select_duck_for_wars": "Seleccione un Duck para poner un manto",
-        "select_duck_for_hunt": "Seleccione un Duck para poner Gafas Ar",
-        "no_duck_with_same_color": "No hay ducks en su granja del mismo color que la percha seleccionada.",
+        "select_animal_for_farming": "Selecciona una {{animalType}} para poner en Farming",
+        "select_duck_for_wars": "Seleccione un pato para poner un manto",
+        "select_duck_for_hunt": "Seleccione un pato para poner Gafas Ar",
+        "no_duck_with_same_color": "No hay patos en su granja del mismo color que la percha seleccionada.",
         "no_turtles_with_same_color": "No hay tortugas en tu granja del mismo color que la playa seleccionada.",
-        "no_proper_duck": "No tienes el duck adecuado para el artículo.",
+        "no_animals_with_same_color": "No hay {{animalType}} en tu granja del mismo color que la playa seleccionada.",
+        "no_proper_duck": "No tienes el pato adecuado para el artículo.",
         "no_proper_artefact": "No tienes ningún artefacto adecuado para el artículo.",
+        "claim_reward": "Reclamar Recompensa",
         "tooltips": {
             "spice_farming_power": "El poder del farming total de todas tus tortugas en una playa combinado. El poder mundial de las granjas de tortugas es {{globalTurtleFarmPower}}. Y tu porcentaje es {{share}}% .",
-            "farming_power": "La cantidad de EGGS que tus ducks pueden cultivar en perchas (por mes). Total de EGGS posibles para cultivar por mes: {{perMonthProduction}}",
-            "farming_power_vegg": "El poder de farming total de todos tus ducks en una vpercha combinado. El poder mundial de las granjas de ducks es {{globalDuckFarmPowerVegg}}. Y tú porcentaje es {{share}}% .",
+            "farming_power": "La cantidad de EGGS que tus patos pueden cultivar en perchas (por mes). Total de EGGS posibles para cultivar por mes: {{perMonthProduction}}",
+            "farming_power_vegg": "El poder de farming total de todos tus patos en una vpercha combinado. El poder mundial de las granjas de patos es {{globalDuckFarmPowerVegg}}. Y tú porcentaje es {{share}}% .",
             "spice_to_claim": "Número total de SPICE que puedes reclamar ahora de tus tortugas",
-            "egg_to_claim": "Número total de EGG que puedes reclamar ahora de tus ducks",
-            "vegg_to_claim": "Número total de VEGG que puedes reclamar ahora de tus ducks",
-            "number_of_referrals": "La cantidad de referidos que se unieron a Waves Ducks usando su enlace y eclosionaron un duck o compraron una percha.",
-            "referrals_rewards": "La cantidad de EGG se obtuvo de tus referencias (recompensa del 5% por la eclosión de ducks y la compra de perchas)",
-            "ducks_count": "Número total de ducks en tu granja",
+            "egg_to_claim": "Número total de EGG que puedes reclamar ahora de tus patos",
+            "egg_to_claim_canines": "Número total de EGG que puedes reclamar ahora de tus caninos",
+            "egg_to_claim_felines": "Número total de EGG que puedes reclamar ahora de tus felinos",
+            "vegg_to_claim": "Número total de VEGG que puedes reclamar ahora de tus patos",
+            "number_of_referrals": "La cantidad de referidos que se unieron a Waves Ducks usando su enlace y eclosionaron un pato o compraron una percha.",
+            "referrals_rewards": "La cantidad de EGG se obtuvo de tus referencias (recompensa del 5% por la eclosión de patos y la compra de perchas)",
+            "ducks_count": "Número total de patos en tu granja",
             "turtles_count": "Número total de tortugas en tu granja",
-            "farm_capitalization": "Costo aproximado de todos los ducks en su granja. Los precios de mercado se cuentan como precio medio de las últimas 20 operaciones en el mercado por rareza, genes, logros y estado de raza."
+            "farm_capitalization": "Costo aproximado de todos los patos en su granja. Los precios de mercado se cuentan como precio medio de las últimas 20 operaciones en el mercado por rareza, genes, logros y estado de raza."
         },
         "free": "GRATIS",
         "fast": "RÁPIDO",
         "tip": "TIP",
-        "you_have_no_ducks": "Aún no tienes ducks",
-        "you_have_no_ducks_and_eggs": "Aún no tienes ducks ni tokens EGG",
+        "you_have_no_ducks": "Aún no tienes patos",
+        "you_have_no_ducks_and_eggs": "Aún no tienes patos ni tokens EGG",
         "common_ways_to_get_egg": "Estas son las formas más comunes de obtener tokens EGG:",
         "take_part_in_rounds": "Participa en rondas sociales para ganar EGG",
         "take_part_in_rounds_description": "Únase a nuestro grupo de Telegram para ver las rondas en curso, completar tareas allí y ganar tokens EGG haciéndolo. La forma más divertida de ganar y jugar.",
         "buy_egg_on_swop": "Comprar EGG con cripto en Swop.fi",
         "buy_egg_on_swop_description": "Comprar tokens EGG por el precio de mercado utilizando Swop.fi Creador de mercado automatizado. Puedes usar WAVES o XTN",
-        "hatch_duck": "La mejor manera de gastar tus tokens EGG es conseguir más ducks.",
-        "hatch_duck_description": "Más ducks -> Más opciones de cría-> Mejor Rareza -> Altas recompensas en Farming",
-        "breed_ducks": "Los ducks deberían reproducirse para conquistar el mundo más fácilmente",
-        "breed_ducks_description": "Tienes {{breedableDucksCount}} ducks que pueden reproducirse entre sí. ¡La cría te regala un duck nuevo! Críalos sabiamente para obtener genes únicos.",
-        "find_pair": "Encuentra un par para tu duck soltero",
-        "find_pair_description": "Tienes un duck que está listo para reproducirse. ¿Quizás sea hora de sacar otro del mercado y criarlos?",
-        "start_farming": "Algunos de tus ducks pueden generar tokens EGG gratis",
+        "hatch_duck": "La mejor manera de gastar tus tokens EGG es conseguir más patos.",
+        "hatch_duck_description": "Más patos -> Más opciones de cría-> Mejor Rareza -> Altas recompensas en Farming",
+        "breed_ducks": "Los patos deberían reproducirse para conquistar el mundo más fácilmente",
+        "breed_ducks_description": "Tienes {{breedableDucksCount}} pato que pueden reproducirse entre sí. ¡La cría te regala un pato nuevo! Críalos sabiamente para obtener genes únicos.",
+        "find_pair": "Encuentra un par para tu pato soltero",
+        "find_pair_description": "Tienes un pato que está listo para reproducirse. ¿Quizás sea hora de sacar otro del mercado y criarlos?",
+        "start_farming": "Algunos de tus patos pueden generar tokens EGG gratis",
         "buy_egg_from_exchange": "Comprar EGG con tarjeta bancaria",
         "buy_egg_from_description": "Cree una cuenta en Waves.Exchange, confirme su identidad con nuestros socios de verificación de confianza y pague con su tarjeta de débito o crédito.",
-        "start_farming_description": "Tienes ducks con una rareza bastante buena que no se farmean, cómprales una percha y ponlos en farming para generar tokens EGG gratis.",
+        "start_farming_description": "Tienes patos con una rareza bastante buena que no se farmean, cómprales una percha y ponlos en farming para generar tokens EGG gratis.",
         "empty": {
-            "title": "Aún no tienes ducks",
-            "buy": "Comprar un duck",
-            "hatch": "Incubar un duck",
-            "raise": "Criar un duckling",
+            "title": "Aún no tienes patos",
+            "buy": "Comprar un pato",
+            "hatch": "Incubar un pato",
+            "raise": "Criar un patito",
             "metaverse": "Explora el Metaverso",
             "guide": "Lea la guía"
         },
@@ -336,7 +348,7 @@
             "in_hunt": "En Duck Hunt",
             "on_farming": "En farming",
             "on_farming_vegg": "En farming VEGG",
-            "claim": "Claim {{claim}} EGG",
+            "claim": "Claim {{claim}} {{asset}}",
             "claim_vegg": "Claim {{claim}} VEGG",
             "stake": "Usar",
             "in_rental": "Alquiler",
@@ -344,46 +356,79 @@
         }
     },
     "hatch_duck": {
-        "p1": "Los ducks son NFT únicos, artículos coleccionables que sirven como fuente de ingresos pasivos o activos. Cada duck tiene un conjunto de genes que determinan su rareza, poder de farming y habilidades dentro de los mundos del Metaverso.",
-        "p2_pink": "Los ducks recién nacidos se utilizan principalmente para obtener un duck más raro mediante la reproducción. ",
-        "p2_white": "Hay 4 ducks de primera generación disponibles en la incubadora, todos los cuales tienen 8 genes de un tipo. La probabilidad de que cada duck nazca es del 25%. El color de fondo también influye y se selecciona al azar.",
+        "p1": "Los patos son NFT únicos, artículos coleccionables que sirven como fuente de ingresos pasivos o activos. Cada pto tiene un conjunto de genes que determinan su rareza, poder de farming y habilidades dentro de los mundos del Metaverso.",
+        "p2_pink": "Los patos recién nacidos se utilizan principalmente para obtener un pato más raro mediante la reproducción. ",
+        "p2_white": "Hay 4 pato de primera generación disponibles en la incubadora, todos los cuales tienen 8 genes de un tipo. La probabilidad de que cada pato nazca es del 25%. El color de fondo también influye y se selecciona al azar.",
         "p3": "En la incubadora hay 4 patos de primera generación disponibles:",
         "p4": "Tus 4 patitos de mayor nivel:",
         "links": {
             "about_ducks": {
-                "title": "Sobre ducks",
+                "title": "Sobre patos",
                 "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks"
             },
             "get_strong_duck": {
-                "title": "¿Cómo obtener un duck fuerte?",
+                "title": "¿Cómo obtener un pato fuerte?",
                 "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/how-to-get-strong-duck"
             }
         },
         "buttons": {
-            "hatch": "Incubar un duck para ",
-            "buy": "Comprar un Duck"
+            "hatch": "Incubar un pato para ",
+            "buy": "Comprar un Pato"
         }
     },
     "hatch_turtle": {
-        "p1": "Las tortugas son NFT únicos, artículos coleccionables que sirven como fuente de ingresos pasivos o activos. Cada tortuga tiene un conjunto de genes que determinan su poder de farming.",
+        "p1": "Las Tortugas son NFT únicos, objetos coleccionables que sirven como fuente de ingresos pasivos o activos. Cada tortuga tiene un conjunto de genes que determinan su poder de agricultura.",
         "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles#breeding-how-to-get-a-unique-turtle",
-        "p2_white": "Hay 4 tortugas de primera generación disponibles en la incubadora, todas las cuales tienen 8 genes de un tipo. La probabilidad de que cada tortuga nazca es del 25%. El color de fondo también influye y se selecciona al azar.",
+        "p2_white": "Hay 4 tortugas de primera generación disponibles en la incubadora, todas con 8 genes del mismo tipo. La probabilidad de eclosión de cada tortuga es del 25%. El color de fondo también juega un papel y se selecciona al azar.",
+        "p3": "Hay 4 tortugas de primera generación disponibles en la incubadora:",
         "links": {
-            "about_ducks": {
-                "title": "Sobre tortugas",
+            "about_turtles": {
+                "title": "Acerca de las tortugas",
                 "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles"
             }
         },
         "buttons": {
-            "hatch": "Incubar una tortuga para ",
-            "buy": "Comprar una tortuga"
+            "hatch": "Eclosionar una tortuga por ",
+            "buy": "Comprar una Tortuga"
+        }
+    },
+    "hatch_canine": {
+        "p1": "Los Caninos son NFT únicos, objetos coleccionables que sirven como fuente de ingresos pasivos o activos. Cada canino tiene un conjunto de genes que determinan su poder de agricultura.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-canines#breeding-how-to-get-a-unique-canine",
+        "p2_white": "Hay 4 caninos de primera generación disponibles en la incubadora, todos con 8 genes del mismo tipo. La probabilidad de eclosión de cada canino es del 25%. El color de fondo también juega un papel y se selecciona al azar.",
+        "p3": "Hay 4 caninos de primera generación disponibles en la incubadora:",
+        "links": {
+            "about_canines": {
+                "title": "Acerca de los caninos",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles"
+            }
+        },
+        "buttons": {
+            "hatch": "Eclosionar un canino por ",
+            "buy": "Comprar un Canino"
+        }
+    },
+    "hatch_feline": {
+        "p1": "Los Felinos son NFT únicos, objetos coleccionables que sirven como fuente de ingresos pasivos o activos. Cada felino tiene un conjunto de genes que determinan su poder de agricultura.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-felines#breeding-how-to-get-a-unique-feline",
+        "p2_white": "Hay 4 felinos de primera generación disponibles en la incubadora, todos con 8 genes del mismo tipo. La probabilidad de eclosión de cada felino es del 25%. El color de fondo también juega un papel y se selecciona al azar.",
+        "p3": "Hay 4 felinos de primera generación disponibles en la incubadora:",
+        "links": {
+            "about_felines": {
+                "title": "Acerca de los felinos",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles"
+            }
+        },
+        "buttons": {
+            "hatch": "Eclosionar un felino por ",
+            "buy": "Comprar un Felino"
         }
     },
     "hatch_duckling": {
         "steps": {
-            "0": "Un duckling se puede convertir en un valioso duck NFT, que requiere menos EGG que para incubar",
-            "1": "También necesitarás el duckling para participar en algunos juegos",
-            "2": "Un duckling se convierte en un duck NFT después de proporcionar cierta cantidad de alimento en SPICE",
+            "0": "Un patito se puede convertir en un valioso pato NFT, que requiere menos EGG que para incubar",
+            "1": "También necesitarás el patito para participar en algunos juegos",
+            "2": "Un patito se convierte en un pato NFT después de proporcionar cierta cantidad de alimento en SPICE",
             "3": "La cantidad de alimento disponible para comprar es limitada y equivale a tus juegos de Metaverso."
         },
         "full_guide": "Guía completa",
@@ -399,21 +444,21 @@
             "action": "Comprar"
         },
         "feed": {
-            "title": "Alimenta y consigue un duckling",
+            "title": "Alimenta y consigue un patito",
             "action": "Empezar a crecer"
         },
         "messages": {
-            "has_nothing": "Para alimentar al duckling necesita<br /><span>aumentar su límite de alimentación actual</span> <br /> obteniendo recompensa en cualquier juego<br /> del Metaverso <span className={st.red}>y obtener algo de EGG</span>",
-            "has_only_egg_balance": "Para alimentar al duckling necesitas<br /><span>aumenta tu límite de alimentación actual </span><br /> obteniendo recompensa en cualquier juego del Metaverso",
-            "has_only_feed_limit": "Para alimentar al duckling necesitas<br /><span>para obtener EGG</span>"
+            "has_nothing": "Para alimentar al patito necesita<br /><span>aumentar su límite de alimentación actual</span> <br /> obteniendo recompensa en cualquier juego<br /> del Metaverso <span className={st.red}>y obtener algo de EGG</span>",
+            "has_only_egg_balance": "Para alimentar al patito necesitas<br /><span>aumenta tu límite de alimentación actual </span><br /> obteniendo recompensa en cualquier juego del Metaverso",
+            "has_only_feed_limit": "Para alimentar al patito necesitas<br /><span>para obtener EGG</span>"
         }
     },
     "referrals": {
-        "title": "Obtenga el 5% de todos los tokens de $EGG gastados por sus referidos en la incubación de ducks o la compra de perchas",
+        "title": "Obtenga el 5% de todos los tokens de $EGG gastados por sus referidos en la incubación de patos o la compra de perchas",
         "copy_link": "Copiar mi link de referidos",
         "link_copied": "Su enlace de referidos fue copiado al portapapeles",
         "joined_referrals": "Referidos unidos",
-        "hatched_ducks": "Eclosion ducks",
+        "hatched_ducks": "Eclosion patos",
         "perches": "Perchas",
         "total_referrals_purchases": "Compras totales de referencias",
         "reward": "Tu recompensa"
@@ -423,7 +468,7 @@
         "capacity": "Capacidad: ",
         "huntPower": "Poder Hunt: ",
         "genotype": "Genotipo",
-        "no_ducks_yet": "Este usuario no tiene ducks todavía...",
+        "no_ducks_yet": "Este usuario no tiene patos todavía...",
         "title": "Ducks billetera",
         "Farming ": "Farming",
         "btn": {
@@ -440,13 +485,19 @@
         "genotype": "Genotipo",
         "farm_power": "Poder Farm"
     },
+    "animal": {
+        "loading_information": "Espera un poco, cargando información...",
+        "possible_turtles": "Posibles tortugas",
+        "genotype": "Genotipo",
+        "farm_power": "Poder Farm"
+    },
     "baby_duck": {
         "right_now": "Ahora mismo",
         "starving": "Hambriento",
         "turn_into_duck": "¡Puede convertirse en duck!",
         "current_level": "Nivel actual",
         "btn": {
-            "turn": "Convertirse en duck",
+            "turn": "Convertirse en pato",
             "feed": "Alimentar"
         }
     },
@@ -472,123 +523,121 @@
             "claim_btn_in_progress": "Criando una tortuga..."
         }
     },
+    "canine_incubator": {
+        "title": "Incubadora",
+        "description": "Aquí puedes crear una nueva canino génesis",
+        "alert": "Puede utilizar sus tokens EGG para crear una canino NFT génesis. Ahora puedes obtener aleatoriamente una de las 4 caninos (Brokie Duck, Vibing Duck, Ō Sensei o Cough Duck) en uno de los 4 fondos diferentes. En las próximas semanas se desbloquearán los siguientes tipos de caninos génesis.",
+        "hatching": {
+            "success_message": "¡Hurra, has reclamado tu canino!",
+            "hatch_confirmation": "Incubar una canino",
+            "available_balance": "Saldo disponible",
+            "start_hatch_btn": "¡Sí, incuba por favor!",
+            "confirmation_text": "Tendrás que enviar {{turtlePrice}} tokens EGG para incubar una nueva canino. El proceso de eclosión dura 2 bloques (aproximadamente 2 minutos). ¿Quieres empezar a incubar?",
+            "hatching_started_title": "¡Comenzó la eclosión!",
+            "hatching_started_text": "¡Oye, una nueva canino está en camino! Sólo dos minutos y estará listo para reclamar.",
+            "hatching_canceled_title": "Cancelado",
+            "hatching_canceled_text": "Te tenemos, todavía no necesitas una canino nueva :)",
+            "hatch_btn_text": "Incubar una canino para {{lastTurtlePriceFormatted}} EGG",
+            "loading": "Cargando..."
+        },
+        "claim": {
+            "claim_btn_ready": "Reclama la canino",
+            "claim_btn_in_progress": "Criando una canino..."
+        }
+    },
+    "feline_incubator": {
+        "title": "Incubadora",
+        "description": "Aquí puedes crear una nueva felino génesis",
+        "alert": "Puede utilizar sus tokens EGG para crear una felino NFT génesis. Ahora puedes obtener aleatoriamente una de las 4 felinos (Brokie Duck, Vibing Duck, Ō Sensei o Cough Duck) en uno de los 4 fondos diferentes. En las próximas semanas se desbloquearán los siguientes tipos de felinos génesis.",
+        "hatching": {
+            "success_message": "¡Hurra, has reclamado tu felino!",
+            "hatch_confirmation": "Incubar una felino",
+            "available_balance": "Saldo disponible",
+            "start_hatch_btn": "¡Sí, incuba por favor!",
+            "confirmation_text": "Tendrás que enviar {{turtlePrice}} tokens EGG para incubar una nueva felino. El proceso de eclosión dura 2 bloques (aproximadamente 2 minutos). ¿Quieres empezar a incubar?",
+            "hatching_started_title": "¡Comenzó la eclosión!",
+            "hatching_started_text": "¡Oye, una nueva felino está en camino! Sólo dos minutos y estará listo para reclamar.",
+            "hatching_canceled_title": "Cancelado",
+            "hatching_canceled_text": "Te tenemos, todavía no necesitas una felino nueva :)",
+            "hatch_btn_text": "Incubar una felino para {{lastTurtlePriceFormatted}} EGG",
+            "loading": "Cargando..."
+        },
+        "claim": {
+            "claim_btn_ready": "Reclama la felino",
+            "claim_btn_in_progress": "Criando una felino..."
+        }
+    },
     "incubator": {
         "title": "Incubadora",
-        "description": "Aquí puedes crear un nuevo duck génesis.",
-        "alert": "Puede utilizar sus tokens EGG para crear un duck NFT génesis. Ahora puedes obtener aleatoriamente uno de los 4 ducks (Brokie Duck, Vibing Duck, Ō Sensei o Cough Duck) en uno de los 4 fondos diferentes. En las próximas semanas se desbloquearán los siguientes tipos de ducks génesis.",
+        "description": "Aquí puedes crear un nuevo pato génesis.",
+        "alert": "Puede utilizar sus tokens EGG para crear un pato NFT génesis. Ahora puedes obtener aleatoriamente uno de los 4 patos (Brokie Duck, Vibing Duck, Ō Sensei o Cough Duck) en uno de los 4 fondos diferentes. En las próximas semanas se desbloquearán los siguientes tipos de patos génesis.",
         "hatching": {
             "success_message": "¡Hurra, has reclamado tu duck!",
-            "hatch_confirmation": "Incubar un duck",
+            "hatch_confirmation": "Incubar un pato",
             "available_balance": "Saldo disponible",
             "start_hatch_btn": "¡Sí, incuba por favor!",
             "confirmation_text": "Tendrás que enviar {{duckPrice}} tokens EGGS para incubar un nuevo duck. El proceso de eclosión dura 2 bloques (aproximadamente 2 minutos). ¿Quieres empezar a incubar?",
             "hatching_started_title": "¡Comenzó la eclosión!",
-            "hatching_started_text": "¡Oye, un nuevo duck está en camino! Sólo dos minutos y estará listo para reclamar.",
+            "hatching_started_text": "¡Oye, un nuevo pato está en camino! Sólo dos minutos y estará listo para reclamar.",
             "hatching_canceled_title": "Cancelado",
-            "hatching_canceled_text": "Te tenemos, todavía no necesitas un duck nuevo. :)",
-            "hatch_btn_text": "Incubar un duck para {{lastDuckPriceFormatted}} EGG",
+            "hatching_canceled_text": "Te tenemos, todavía no necesitas un pato nuevo. :)",
+            "hatch_btn_text": "Incubar un pato para {{lastDuckPriceFormatted}} EGG",
             "loading": "Cargando..."
         },
         "claim": {
-            "claim_btn_ready": "Reclama el duck",
+            "claim_btn_ready": "Reclama el pato",
             "claim_btn_in_progress": "Criando un duck..."
         }
     },
-    "turtles_breeding": {
-        "select_duck_modal": {
-            "title": "Seleccionar tortugas para reproducirse",
-            "card_button": {
-                "title": "Selecciona una tortuga"
-            }
-        },
-        "born_duckling_modal": {
-            "title": "¡Ha nacido un duckling!"
-        },
-        "breed_button": {
-            "title": "¡Criar!"
-        },
-        "description": "Selecciona 2 tortugas para criar y obtén una nueva y única. <br/>Como resultado de la reproducción, la tortuga madre se volverá estéril y ya no podrá reproducirse.",
-        "no_ducks_start": "Necesitas al menos 2 tortugas para criarlas. Gana más tokens EGG y ",
-        "go_to_hatching": "eclosionar tortugas.",
-        "select_parent_ducks": "Seleccionar tortugas madre",
-        "select_parent_description": "Como resultado de la reproducción, obtendrás una nueva tortuga y las tortugas madre se volverán estériles",
-        "duck_one_to_breed": "Tortuga #1 para reproducirse",
-        "duck_two_to_breed": "Tortuga #2 para reproducirse",
-        "start_confirmation_text": "Los ducks seleccionados quedarán estériles y ya no podrán utilizarse para la reproducción.",
-        "start_hatch_btn": "¡Sí, cría por favor!",
-        "breeding_started_title": "¡La cría comenzó!",
-        "breeding_started_text": "¡Oye, un nuevo duck está en camino! Sólo dos minutos y estará listo para reclamar.",
-        "preview": "avance",
-        "breeding_in_progress": "Crianza en progreso...",
-        "breed": "Criar",
-        "apply_lost_gene": "Aplicar el gen de la tortuga perdida",
-        "apply_breeding_vaccine": "Aplicar vacuna de cría",
-        "lost_gene": {
-            "title": "Gen de tortuga perdido",
-            "description": "Agregue un gen aleatorio de una tortuga génesis que ya no puede nacer",
-            "apply": "Aplicar y reclamar la tortuga"
-        },
-        "breeding_vaccine": {
-            "title": "Vacuna de cría",
-            "description": "Le permite seleccionar manualmente qué gen de los padres se seleccionará para un rasgo determinado al reproducirse",
-            "apply": "Aplicar y reclamar la tortuga."
-        },
-        "empty": {
-            "title_no_ducks": "Aún no tienes tortugas.<br />Necesitas al menos 2 tortugas para criarlos",
-            "title_not_enough_ducks": "Aún no tienes tortugas.<br />Necesitas al menos 2 tortugas para criarlos.",
-            "buy": "Comprar tortugas",
-            "hatch": "Incubar una tortuga",
-            "raise": "Criar una tortuga",
-            "metaverse": "Explora el Metaverso",
-            "guide": "Cómo criar"
-        }
-    },
     "breeding": {
-        "select_duck_modal": {
-            "title": "Selecciona un duck para criar",
+        "breeding": "Cría",
+        "select_animal_modal": {
+            "title": "Selecciona un pato para criar",
             "card_button": {
-                "title": "Seleccione un duck"
+                "title": "Seleccione un {{animalType}}"
             }
         },
         "born_duckling_modal": {
-            "title": "¡Ha nacido un duckling!"
+            "title": "¡Ha nacido un patito!"
         },
         "breed_button": {
             "title": "¡Criar!, ahorra {{breedingSpentCoupons}} EGG"
         },
-        "description": "Selecciona 2 ducks para criar y obtén uno nuevo y único. <br/>Como resultado de la reproducción, los ducks padres se volverán estériles y no podrán reproducirse más.",
-        "no_ducks_start": "Necesitas al menos 2 ducks para criarlos. Gana más tokens EGG y ",
+        "description": "Selecciona 2 {{animalType}} para criar y obtén uno nuevo y único. <br/>Como resultado de la reproducción, los {{animalType}} padres se volverán estériles y no podrán reproducirse más.",
+        "no_ducks_start": "Necesitas al menos 2 patos para criarlos. Gana más tokens EGG y ",
+        "about_animal_description": "¿Quieres saber más sobre los {{animalType}}? Consulta:",
         "go_to_hatching": "Ducks para incubar",
-        "select_parent_ducks": "Seleccionar ducks padres",
-        "select_parent_description": "Como resultado de la reproducción, obtendrás un nuevo duck y los ducks padres se volverán estériles.",
+        "select_parent_ducks": "Seleccionar patos padres",
+        "select_parent_description": "Como resultado de la reproducción, obtendrás un nuevo pato y los patos padres se volverán estériles.",
         "duck_one_to_breed": "Duck #1 para criar",
         "duck_two_to_breed": "Duck #2 para criar",
-        "start_confirmation_text": "Los ducks seleccionados quedarán estériles y ya no podrán utilizarse para la reproducción.",
+        "start_confirmation_text": "Los patos seleccionados quedarán estériles y ya no podrán utilizarse para la reproducción.",
         "start_hatch_btn": "¡Sí, cría por favor!",
         "breeding_started_title": "¡La cría comenzó!",
-        "breeding_started_text": "¡Oye, un nuevo duck está en camino! Sólo dos minutos y estará listo para reclamar.",
+        "breeding_started_text": "¡Oye, un nuevo pato está en camino! Sólo dos minutos y estará listo para reclamar.",
+        "hatching_success_message": "¡Hurra, has reclamado tu {{animalType}}!",
         "preview": "avance",
         "breeding_in_progress": "Crianza en progreso...",
         "breed": "Criar",
-        "apply_lost_gene": "Aplicar el gen del duck perdido",
+        "apply_lost_gene": "Aplicar el gen del pato perdido",
         "apply_breeding_vaccine": "Aplicar vacuna de cría",
         "lost_gene": {
-            "title": "Gen del duck perdido",
-            "description": "Agregue un gen aleatorio de un duck génesis que ya no puede nacer",
-            "apply": "Aplicar y reclamar el duck"
+            "title": "Gen del pato perdido",
+            "description": "Agregue un gen aleatorio de un pato génesis que ya no puede nacer",
+            "apply": "Aplicar y reclamar el pato"
         },
         "breeding_vaccine": {
             "title": "Vacuna de cría",
             "description": "Le permite seleccionar manualmente qué gen de los padres se seleccionará para un rasgo determinado al reproducirse.",
-            "apply": "Aplicar y reclamar el duck",
+            "apply": "Aplicar y reclamar el pato",
             "close": "Cerrar"
         },
         "empty": {
-            "title_no_ducks": "Aún no tienes ducks.<br />Necesitas al menos 2 ducks para criarlos.",
-            "title_not_enough_ducks": "No tienes suficientes ducks.<br />Necesitas al menos 2 ducks para criarlos.",
-            "buy": "Comprar un duck",
-            "hatch": "Incubar un duck",
-            "raise": "Criar un duckling",
+            "title_no_ducks": "Aún no tienes patos.<br />Necesitas al menos 2 patos para criarlos.",
+            "title_not_enough_ducks": "No tienes suficientes ducks.<br />Necesitas al menos 2 patos para criarlos.",
+            "buy": "Comprar un pato",
+            "hatch": "Incubar un pato",
+            "raise": "Criar un patito",
             "metaverse": "Explore el Metaverso",
             "guide": "Cómo criar",
             "calculator": "Calculadora de cria"
@@ -599,8 +648,14 @@
         "ducks": "Patos",
         "turtle": "Tortuga",
         "turtles": "Tortugas",
+        "canine": "Canino",
+        "canines": "Caninos",
+        "feline": "Felino",
+        "felines": "Felinos",
         "duck_description": "Selecciona 2 patos para verificar tu probabilidad de obtener un nuevo pato único.",
-        "turtle_description": "Selecciona 2 tortugas para verificar tu probabilidad de obtener una nueva tortuga única."
+        "turtle_description": "Selecciona 2 tortugas para verificar tu probabilidad de obtener una nueva tortuga única.",
+        "canine_description": "Selecciona 2 caninos para verificar tu probabilidad de obtener un nuevo canino única.",
+        "feline_description": "Selecciona 2 felinos para verificar tu probabilidad de obtener un nuevo felino única."
     },
     "genotype_probabilty_table": {
         "genotype": "Genotipo",
@@ -613,14 +668,14 @@
     },
     "perch": {
         "perch": "Percha",
-        "put_duck": "Pon un duck en él para cultivar EGG",
-        "select_duck": "Seleccionar un Duck",
+        "put_duck": "Pon un pato en él para cultivar EGG",
+        "select_duck": "Seleccionar un pato",
         "select_duck_alt": "Percha vacía con un color"
     },
     "vperch": {
         "vperch": "VPercha",
-        "put_duck": "Pon un duck en él para cultivar VEGG",
-        "select_duck": "Seleccionar un Duck",
+        "put_duck": "Pon un pato en él para cultivar VEGG",
+        "select_duck": "Seleccionar un pato",
         "select_duck_alt": "VPercha vacía con un color"
     },
     "beach": {
@@ -631,14 +686,23 @@
     },
     "mutarium": {
         "mutarium": "Mutarium",
-        "put_duck": "Pon un duck en él para mutar",
-        "select_duck": "Seleccionar un Duck",
+        "put_duck": "Pon un pato en él para mutar",
+        "select_duck": "Seleccionar un pato",
         "select_duck_alt": "Mutarium vacío con un color"
+    },
+    "docking": {
+        "docking": "Dockinga",
+        "put_canine": "Pon un canino para cultivar WAVES",
+        "select_canine": "Selecciona un Canino",
+        "select_canine_alt": "Atraque vacío con un color",
+        "put_feline": "Pon un canino para cultivar PETE",
+        "select_feline": "Selecciona un Canino",
+        "select_feline_alt": "Dockinga vacío con un color"
     },
     "ar_glasses": {
         "ar_glasses": "Gafas Ar",
-        "put_duck": "Ponlo en un duck para jugar Duck Hunt",
-        "select_duck": "Seleccionar un Duck",
+        "put_duck": "Ponlo en un pato para jugar Duck Hunt",
+        "select_duck": "Seleccionar un pato",
         "select_duck_alt": "Gafas Ar vacíos con un color."
     },
     "duckpage": {
@@ -653,13 +717,13 @@
         "confirm_auction_cancel": "¿Está seguro de que desea cancelar la subasta actual?  No podrá aceptar ninguna oferta.",
         "confirm_auction_cancel_btn": "¡Sí, cancelar la subasta!",
         "opensea": {
-            "started": "Duck enviado a Opensea con éxito",
+            "started": "Pato enviado a Opensea con éxito",
             "ending": "El proceso de desbloqueo puede ser un poco largo. Por favor sea paciente",
-            "ended": "Duck recuperado con éxito de Opensea"
+            "ended": "Pato recuperado con éxito de Opensea"
         },
         "auction": {
             "started": "¡La subasta ha comenzado con éxito!",
-            "currency_change_warning": "¡Tenga en cuenta que la moneda de trading por ducks se cambió a EGG!",
+            "currency_change_warning": "¡Tenga en cuenta que la moneda de trading por patos se cambió a EGG!",
             "canceled": "¡Una subasta se ha cancelado con éxito!",
             "bid_placed": "¡Su oferta fue realizada exitosamente!",
             "bought_instantly": "Ha comprado con éxito el NFT. ¡Felicidades!",
@@ -674,13 +738,13 @@
             "fee_warning": "{{ feeAmount }}% de un acuerdo será tomado como una tarifa por el contrato inteligente de acuerdo con el ",
             "bid_accepted": "¡Has aceptado la oferta con éxito!",
             "initial_price_description": "Este es el monto mínimo de una oferta",
-            "buyout_price_description": "El usuario que pague este precio puede obtener este duck al instante sin su aprobación",
+            "buyout_price_description": "El usuario que pague este precio puede obtener este pato al instante sin su aprobación",
             "comment_label": "Comentario (opcional)",
             "comment_description": "Cuéntale algo importante a tus compradores potenciales"
         },
         "no_bids": "Sin ofertas",
         "farming": {
-            "removed_from_farming": "Has quitado el duck del farming.",
+            "removed_from_farming": "Has quitado el pato del farming.",
             "successfully_claimed_egg": "¡Has reclamado EGGs con éxito!",
             "successfully_claimed_vegg": "¡Has reclamado VEGGs con éxito!"
         },
@@ -777,12 +841,12 @@
                     "rented_by": "Alquilado por",
                     "time_left": "Tiempo restante",
                     "reward_ratio": "Relación de recompensa",
-                    "duck_deposit": "Depósito Duck"
+                    "duck_deposit": "Depósito pato"
                 },
-                "no_renter": "De momento nadie ha alquilado este duck",
+                "no_renter": "De momento nadie ha alquilado este pato",
                 "duck_hunt_stats": "Estadísticas Duck Hunt",
-                "unstake_btn": "Recupera el duck",
-                "send_duck_back": "Enviar el duck de regreso"
+                "unstake_btn": "Recupera el pato",
+                "send_duck_back": "Enviar el pato de regreso"
             },
             "actions": {
                 "title": "Uso",
@@ -791,7 +855,7 @@
                 "duckWars": "Duck Wars <span>Earn $vEGG</span>",
                 "trade": "Trade <span>est {{price}}</span>",
                 "rent": "Enviar <span>to rental</span>",
-                "rent_subtitle": "Obtén recompensas alquilando un duck",
+                "rent_subtitle": "Obtén recompensas alquilando un pato",
                 "rebirth": "Renacimiento",
                 "send": "Enviar a otro usuario",
                 "hunt": "Duck Hunt <span>Gane $SPICE y NFT</span>"
@@ -805,12 +869,12 @@
         },
         "hunt_tab": {
             "title": "Enviar a Duck Hunt",
-            "btnAddCapacity": "Agregar capacidad para duck",
+            "btnAddCapacity": "Agregar capacidad para pato",
             "rules": {
                 "title": "AR Hunt Golden Eggs con recompensas de valor real",
-                "text_1": "Concepto. El duck vuela constantemente alrededor de la última ubicación conocida del dueño del duck y <span>pone Golden Eggs con las recompensas dentro.</span> Tu objetivo es cazarlos antes de que acabe el tiempo.",
-                "text_2": "Requisitos. <span>Necesitas un Duck</span> para empezar a jugar y un<span>juego de gafas AR</span>para enviar el duck al juego. Después de enviar el duck al juego, podrás desbloquearlo después de 7 días.",
-                "text_3": "Recompensas. Cada golden egg que encuentras podría darte un<span>NFT, token o artículo de inventario</span> ¡Puedes usarlo en Waves Duck Metaverse para potenciar las recompensas o venderlas en Marketplace!",
+                "text_1": "Concepto. El pato vuela constantemente alrededor de la última ubicación conocida del dueño del pato y <span>pone Golden Eggs con las recompensas dentro.</span> Tu objetivo es cazarlos antes de que acabe el tiempo.",
+                "text_2": "Requisitos. <span>Necesitas un Duck</span> para empezar a jugar y un<span>juego de gafas AR</span>para enviar el pato al juego. Después de enviar el pato al juego, podrás desbloquearlo después de 7 días.",
+                "text_3": "Recompensas. Cada golden egg que encuentras podría darte un<span>NFT, token o artículo de inventario</span> ¡Puedes usarlo en Waves pato Metaverse para potenciar las recompensas o venderlas en Marketplace!",
                 "text_4": "Parámetros. <span>Distancia máxima de desove</span>, <span>cantidad de eggs por día</span> y <span>capacidad total de egg</span> dependen de los genes y la rareza del duck. Los límites se pueden restablecer por una tarifa adicional hasta 5 veces.",
                 "links": {
                     "landing": {
@@ -824,7 +888,7 @@
                 }
             },
             "power": {
-                "title": "Poderes Duck",
+                "title": "Poderes pato",
                 "perDay": "Por día",
                 "total": "Total",
                 "radius": "Radio hasta",
@@ -846,13 +910,13 @@
                 "title": "Reglas",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles",
                 "text_1": "Duck Wars es un juego de batalla de cartas donde <span>los jugadores luchan entre sí usando los ducks</span> y obtienen recompensas por ganar.",
-                "text_2": "Los jugadores pueden usar sus propios ducks en las batallas o alquilarlos a otros jugadores. La participación del propietario es del 50%.",
-                "text_3": "Para enviar un duck a las batallas, <pink>necesitas ponerle un manto</pink> por valor de 0.1 EGG en el y <orange>seleccionar una granja colectiva</orange> por el cual luchará.",
-                "text_4": "Para ganar una batalla, tanto el jugador que lucha como el dueño del duck están <span>recompensados con $vEGG</span>. $vEGG es un egg virtual que se puede gastar como cupón, lo que le permite evitar el uso de EGG. Puedes, por ejemplo, comprar perchas con él.",
+                "text_2": "Los jugadores pueden usar sus propios patos en las batallas o alquilarlos a otros jugadores. La participación del propietario es del 50%.",
+                "text_3": "Para enviar un pato a las batallas, <pink>necesitas ponerle un manto</pink> por valor de 0.1 EGG en el y <orange>seleccionar una granja colectiva</orange> por el cual luchará.",
+                "text_4": "Para ganar una batalla, tanto el jugador que lucha como el dueño del pato están <span>recompensados con $vEGG</span>. $vEGG es un egg virtual que se puede gastar como cupón, lo que le permite evitar el uso de EGG. Puedes, por ejemplo, comprar perchas con él.",
                 "text_5": "El monto de la recompensa por una batalla depende del tamaño actual del grupo por ronda (<span>9 $vEGG tokens cada 24 horas</span>) y el nivel del manto.",
-                "text_6": "Cada nivel de fuerza del manto del duck aumenta la recompensa por ganar la batalla: en un 100% para el jeduck y el luchador.",
+                "text_6": "Cada nivel de fuerza del manto del pato aumenta la recompensa por ganar la batalla: en un 100% para el jeduck y el luchador.",
                 "text_7": "Los tokens de acciones obtenidos se envían automáticamente a los participantes una vez al día.",
-                "text_8": "La tasa de ganancia del duck y <span>las ganancias se definen por los genes, la rareza y los logros del duck y las habilidades del jugador</span>."
+                "text_8": "La tasa de ganancia del pato y <span>las ganancias se definen por los genes, la rareza y los logros del pato y las habilidades del jugador</span>."
             },
             "no_mantle_text": "No tienes mantos disponibles",
             "buy_mantle": {
@@ -899,10 +963,10 @@
             "rules": {
                 "title": "Reglas",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "Para generar recompensas, <span>necesitas una percha del mismo color que el fondo del duck que cuesta 1 EGG</span>. La percha no se puede vender, pero se puede utilizar con otro duck.",
-                "text_2": "<span>La rareza de los ducks puede disminuir</span>, debido a la aparición de un duck con los mismos genes, y su poder de farming disminuirá también.",
-                "text_3": "Hay un común <span>pool de 40 EGGs</span> por día, que se reparte entre todos los ducks involucrados en el farming.",
-                "text_4": "La <span>parte del duck</span> depende de su rareza y del número total de ducks en granja.",
+                "text_1": "Para generar recompensas, <span>necesitas una percha del mismo color que el fondo del pato que cuesta 1 EGG</span>. La percha no se puede vender, pero se puede utilizar con otro duck.",
+                "text_2": "<span>La rareza de los patos puede disminuir</span>, debido a la aparición de un pato con los mismos genes, y su poder de farming disminuirá también.",
+                "text_3": "Hay un común <span>pool de 40 EGGs</span> por día, que se reparte entre todos los patos involucrados en el farming.",
+                "text_4": "La <span>parte del duck</span> depende de su rareza y del número total de patos en granja.",
                 "text_5": "Puedes reclamar EGG en cualquier momento. La cantidad mínima es 0,01 EGG."
             },
             "automatically_purchase": "La percha se comprará automáticamente.",
@@ -911,33 +975,33 @@
                 "with_perch_select": "Selecciona el color de la percha :",
                 "with_perch_title": "Tienes una percha disponible.",
                 "without_perch_title": "No tienes percha.",
-                "without_perch_text": "El costo de la percha es 1 EGG. La percha no se puede vender, pero se puede utilizar en otro duck."
+                "without_perch_text": "El costo de la percha es {{eggValue}} EGG. La percha no se puede vender, pero se puede utilizar en otro duck."
             },
             "vperch": {
                 "with_vperch_select": "Seleccione el color de vPerch :",
                 "with_vperch_title": "Tienes una vPerch disponible.",
                 "without_vperch_title": "No tienes vPerch.",
-                "without_vperch_text": "El costo de la vPerch es 2 EGG. El vPerch no se puede vender"
+                "without_vperch_text": "El costo de la vPerch es {{eggValue}} EGG. El vPerch no se puede vender"
             },
             "beach": {
                 "with_beach_select": "Selecciona tipo de playa :",
                 "with_beach_title": "Tienes una playa disponible.",
                 "without_beach_title": "No tienes playa.",
-                "without_beach_text": "El costo de la playa es 1 EGG. La playa no se puede vender, pero se puede utilizar con otra tortuga."
+                "without_beach_text": "El costo de la playa es {{eggValue}} EGG. La playa no se puede vender, pero se puede utilizar con otra tortuga."
             }
         },
         "vegg_farming_tab": {
             "title": "Enviar a farming $VEGG",
-            "important": "El duck quedará encerrado para siempre en el contrato inteligente. ¡No será posible sacarlo del stake!",
+            "important": "El pato quedará encerrado para siempre en el contrato inteligente. ¡No será posible sacarlo del stake!",
             "automatically_purchase": "vPerch se comprará automáticamente.",
             "rules": {
                 "title": "Reglas",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs/how-to-produce-veggs",
-                "text_1": "Para generar recompensas, <span>necesitas una vPerch del mismo color que el fondo del duck que cuesta 2 EGGs</span>. La vPerch no se puede vender.",
-                "text_2": "<span>La rareza de los ducks puede disminuir</span>, debido a la aparición de un duck con los mismos genes, su poder de farming también disminuirá.",
-                "text_3": "El $VEGG proviene del $VEGG gastado en el ecosistema, que se comparte entre todos los ducks involucrados en la cría.",
-                "text_4": "La <span>parte del duck</span> depende de su rareza y del número total de ducks en granja.",
-                "text_5": "La capacidad de farming de ducks se deprecia aproximadamente <span>1.1% por día</span>."
+                "text_1": "Para generar recompensas, <span>necesitas una vPerch del mismo color que el fondo del pato que cuesta 2 EGGs</span>. La vPerch no se puede vender.",
+                "text_2": "<span>La rareza de los patos puede disminuir</span>, debido a la aparición de un pato con los mismos genes, su poder de farming también disminuirá.",
+                "text_3": "El $VEGG proviene del $VEGG gastado en el ecosistema, que se comparte entre todos los patos involucrados en la cría.",
+                "text_4": "La <span>parte del duck</span> depende de su rareza y del número total de patos en granja.",
+                "text_5": "La capacidad de farming de patos se deprecia aproximadamente <span>1.1% por día</span>."
             }
         },
         "rent_tab": {
@@ -946,12 +1010,12 @@
                 "title": "Alquiler",
                 "subtitle": "Al alquilar un duck, permites que otros jugadores jueguen con él y dividen sus ingresos entre ustedes dos.",
                 "text_1": "Tú eliges qué porcentaje de la recompensa será tuyo y cuál del jugador.",
-                "text_2": "Tú eliges el período durante el cual el duck estará encerrado en el contrato de arrendamiento.",
-                "text_3": "No puedes recoger el duck antes de que finalice el período de alquiler.",
-                "text_4": "El duck permanece en tu granja y se mostrará al jugador como alquilado.",
-                "text_5": "El duck debe tener la capacidad máxima de golden eggs llenos.",
-                "text_6": "Necesitas tener gafas gratis para enviar un duck a alquilar.",
-                "text_7": "Si envías el duck sin pagar, tendrás que pagar al reclamar el duck."
+                "text_2": "Tú eliges el período durante el cual el pato estará encerrado en el contrato de arrendamiento.",
+                "text_3": "No puedes recoger el pato antes de que finalice el período de alquiler.",
+                "text_4": "El pato permanece en tu granja y se mostrará al jugador como alquilado.",
+                "text_5": "El pato debe tener la capacidad máxima de golden eggs llenos.",
+                "text_6": "Necesitas tener gafas gratis para enviar un pato a alquilar.",
+                "text_7": "Si envías el pato sin pagar, tendrás que pagar al reclamar el duck."
             },
             "ratio": {
                 "title": "Proporción de recompensa",
@@ -974,13 +1038,13 @@
         },
         "rebirth_tab": {
             "title": "Renacimiento",
-            "text": "Quema el duck para tener la oportunidad de obtener una de las siguientes recompensas. El renacimiento no se puede revertir.",
+            "text": "Quema el pato para tener la oportunidad de obtener una de las siguientes recompensas. El renacimiento no se puede revertir.",
             "btn_text": "Quema por {{rebirthPrice}} EGG, guardaste {{rebirthSpentCoupuns}} EGG",
             "btn_free_text": "Quemar, guardar {{rebirthSpentCoupuns}} EGG",
             "chances": {
-                "phoenix": "Phoenix Duck Jackpot",
-                "génesis": "Duck Génesis",
-                "gene_artefact": "Artefacto genético del duck perdido",
+                "phoenix": "Phoenix pato Jackpot",
+                "génesis": "Pato Génesis",
+                "gene_artefact": "Artefacto genético del pato perdido",
                 "feed_10": "Artefacto de límite de alimentación +10",
                 "feed_50": "+50 Límite de alimentación Artefacto",
                 "feed_100": "Artefacto de límite de alimentación +100",
@@ -992,10 +1056,10 @@
                 "art_builtbody": "Cuerpo construido",
                 "glasses": "Gafas AR",
                 "suit": "Traje de corredor",
-                "duckling": "{{ level }} $SPICE duckling ",
-                "duckling_one": "20% duckling",
-                "duckling_two": "40% duckling",
-                "duckling_tres": "80% duckling",
+                "duckling": "{{ level }} $SPICE patito ",
+                "duckling_one": "20% patito",
+                "duckling_two": "40% patito",
+                "duckling_tres": "80% patito",
                 "perch": "Nido",
                 "art_fire_armour": "Armadura de conjunto de fuego",
                 "art_sledge": "Trineo",
@@ -1003,7 +1067,7 @@
                 "art_gngr_bread": "Pan de jengibre",
                 "art_snowball": "Bola de nieve",
                 "art_xmas_stble": "NAVIDAD Estable",
-                "xmas_duck_23": "Duck NAVIDAD 2023",
+                "xmas_duck_23": "Pato NAVIDAD 2023",
                 "art_mutarium_d": "Mutario D",
                 "art_mutarium_g": "Mutario G"
             }
@@ -1014,7 +1078,7 @@
                 "tab_label": "Mercado",
                 "instruction": {
                     "text_1": "Precio inicial: monto mínimo para realizar una oferta",
-                    "text_2": "Precio de compra: el usuario que pague este precio puede obtener este duck instantáneamente sin su aprobación",
+                    "text_2": "Precio de compra: el usuario que pague este precio puede obtener este pato instantáneamente sin su aprobación",
                     "text_3": "El contrato inteligente tomará el {{ feeAmount }}% de un acuerdo como una tarifa según EGGnomics."
                 },
                 "initial_price": "Precio inicial",
@@ -1023,14 +1087,14 @@
                 "btn_text": "Iniciar subasta"
             },
             "no_opensea": {
-                "text": "Solo se pueden colocar Jackpots, 100% Obstinate y ducks con sombrero navideño o copete en Opensea.io"
+                "text": "Solo se pueden colocar Jackpots, 100% Obstinate y patos con sombrero navideño o copete en Opensea.io"
             },
             "opensea": {
                 "tab_label": "Opensea.io",
                 "instruction": {
-                    "text_1": "El duck será bloqueado en la red Waves y desbloqueado en la Blockchain de Ethereum",
-                    "text_2": "Un duck con más del 50% de rareza será enviado a la granja",
-                    "text_3": "El duck aparecerá automáticamente en la colección “Waves Ducks” en OpenSea.io y en el perfil vinculado a la dirección a la que lo envíes",
+                    "text_1": "El pato será bloqueado en la red Waves y desbloqueado en la Blockchain de Ethereum",
+                    "text_2": "Un pato con más del 50% de rareza será enviado a la granja",
+                    "text_3": "El pato aparecerá automáticamente en la colección “Waves Ducks” en OpenSea.io y en el perfil vinculado a la dirección a la que lo envíes",
                     "text_4": "El precio se fija a través de la interfaz de Opensea.io"
                 },
                 "address": "Dirección",
@@ -1041,7 +1105,7 @@
         "full_guide_link": "Guía completa",
         "cancel_btn": "Cancelar",
         "locked": {
-            "text": "El Duck está bloqueado en otro contrato inteligente. ¡Para continuar, desbloquéalo primero!",
+            "text": "El pato está bloqueado en otro contrato inteligente. ¡Para continuar, desbloquéalo primero!",
             "link": "Volver a la pestaña principal"
         }
     },
@@ -1096,9 +1160,9 @@
             "btn_text": "Quemar para obtener {{rebirthPrice}} EGG, {{showWavesPrice}} Waves, {{showSpicePrice}} $SPICE, guardar {{rebirthSpentCoupuns}} EGG",
             "btn_free_text": "Grabar durante {{showWavesPrice}}Waves, {{showSpicePrice}} $SPICE, guardar {{rebirthSpentCoupuns}} EGG",
             "chances": {
-                "phoenix": "Duck Phoenix Jackpot",
-                "genesis": "Duck Génesis ÚNICO",
-                "gene_artefact": "Artefacto genético del duck perdido",
+                "phoenix": "Pato Phoenix Jackpot",
+                "genesis": "Pato Génesis ÚNICO",
+                "gene_artefact": "Artefacto genético del pato perdido",
                 "feed_10": "Artefacto de límite de alimentación +10",
                 "feed_50": "+50 Límite de alimentación Artefacto",
                 "feed_100": "Artefacto de límite de alimentación +100",
@@ -1110,10 +1174,10 @@
                 "art_builtbody": "Cuerpo construido",
                 "glasses": "Gafas AR",
                 "suit": "Traje de corredor",
-                "duckling": "{{ level }} $SPICE duckling",
-                "duckling_one": "20% duckling",
-                "duckling_two": "40% duckling",
-                "duckling_three": "80% duckling",
+                "duckling": "{{ level }} $SPICE patito",
+                "duckling_one": "20% patito",
+                "duckling_two": "40% patito",
+                "duckling_three": "80% patito",
                 "perch": "Nido",
                 "art_fire_armour": "Armadura de conjunto de fuego",
                 "art_fire_shield": "Escudo de la suite de fuego",
@@ -1134,6 +1198,68 @@
             "link": "Volver a la pestaña principal"
         }
     },
+    "canine_page": {
+        "full_guide_link": "Guía Completa",
+        "main_tab": {
+            "on_farming": {
+                "claim_btn": "Reclamar {{value}} WAVES",
+                "farming": "Farming Waves"
+            },
+            "actions": {
+                "farming": "Farming Waves"
+            }
+        },
+        "farming": {
+            "removed_from_farming": "Has quitado el canino del farming.",
+            "successfully_claimed_egg": "¡Has reclamado Waves con éxito!",
+            "successfully_claimed_vegg": "¡Has reclamado VEGGs con éxito!"
+        },
+        "farming_tab": {
+            "title": "Enviar a la granja: <span>{{value}} Poder de Cultivo</span>",
+            "button_free_text": "Enviar para farming",
+            "rules": {
+                "title": "Reglas",
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "Para generar recompensas, <span>necesitas una dockinga del mismo color que el fondo del canino que cuesta 2 EGG</span>. La dockinga no se puede vender, pero se puede usar con otro canino.",
+                "text_2": "<span>El Poder de Cultivo del Canino es fijo</span>, dependiendo de la cantidad de genes únicos.",
+                "text_3": "<span>50%</span> de todo el <span>WAVES</span> gastado se usa como recompensa de staking para los caninos.",
+                "text_4": "La <span>participación del canino</span> depende de su poder de cultivo.",
+                "text_5": "Puedes reclamar <span>WAVES</span> en cualquier momento."
+            },
+            "docking": {
+                "with_docking_title": "Tienes una dockinga disponible.",
+                "with_docking_select": "Selecciona el color de la dockinga: ",
+                "without_docking_title": "No tienes dockinga.",
+                "without_docking_text": "El costo de la dockinga es de {{eggValue}} EGG. La dockinga no se puede vender, pero se puede usar en otro canino."
+            },
+            "transaction_fee": "Tarifa de transacción {{value}} EGG.",
+            "button_text": "Enviar a la Granja",
+            "automatically_purchase": "Tarifa de transacción {{value}} EGG."
+        }
+    },
+    "feline_page": {
+        "full_guide_link": "Guía Completa",
+        "farming_tab": {
+            "title": "Enviar a la granja: <span>{{value}} Poder de Cultivo</span>",
+            "rules": {
+                "title": "Reglas",
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "Para generar recompensas, <span>necesitas una dockinga del mismo color que el fondo del felino que cuesta 2 EGG</span>. La dockinga no se puede vender, pero se puede usar con otro felino.",
+                "text_2": "<span>El Poder de Cultivo del Felino es fijo</span>, dependiendo de la cantidad de genes únicos.",
+                "text_3": "<span>50%</span> de todo el <span>PETE</span> gastado se usa como recompensa de staking para los felinos.",
+                "text_4": "La <span>participación del felino</span> depende de su poder de cultivo.",
+                "text_5": "Puedes reclamar <span>PETE</span> en cualquier momento."
+            },
+            "docking": {
+                "with_docking_title": "Tienes una dockinga disponible.",
+                "with_docking_select": "Selecciona el color de la dockinga: ",
+                "without_docking_title": "No tienes dockinga.",
+                "without_docking_text": "El costo de la dockinga es de 2 EGG. La dockinga no se puede vender, pero se puede usar en otro felino."
+            },
+            "button_text": "Enviar a la Granja",
+            "automatically_purchase": "Tarifa de transacción {{value}} EGG."
+        }
+    },
     "shakeIt": {
         "progress": "Agitado en progreso",
         "globe": "Globo de nieve",
@@ -1144,20 +1270,20 @@
     },
     "rebirth": {
         "progress": "Renacimiento en progreso",
-        "gates": "Puertas del renacimiento de un duck",
+        "gates": "Puertas del renacimiento de un pato",
         "started": "El renacimiento comenzó",
         "finished": "Renacimiento terminado",
-        "item_double_text": "Todo se duplica desde el renacimiento excepto Jackpots, Ar Glasses, el nivel de los ducklings es doble. El objeto se usa cuando termina el renacimiento.",
+        "item_double_text": "Todo se duplica desde el renacimiento excepto Jackpots, Ar Glasses, el nivel de los patitos es doble. El objeto se usa cuando termina el renacimiento.",
         "claim_the_result": "Haga clic en el botón de abajo para ver el resultado del renacimiento",
         "claim_btn_text": "Reclamar",
         "claim_double_btn_text": "Reclamar usando ART-GIFT-DOUBL",
         "congratulations": "¡Felicidades!",
         "sorry": "Lo sentimos...",
-        "sorry_text": "Tu duck se fue volando y solo te dejó su inmensa gratitud",
-        "congratulations_text": "Tu duck renació exitosamente y recibiste lo siguiente – ",
-        "duckling": "Duck bebé (nivel de crecimiento del 20%)",
-        "phoenix": "Duck Jackpot gratis {{duckName}} ",
-        "incubator": "Duck Génesis gratis {{duckName}}",
+        "sorry_text": "Tu pato se fue volando y solo te dejó su inmensa gratitud",
+        "congratulations_text": "Tu pato renació exitosamente y recibiste lo siguiente – ",
+        "duckling": "Pato bebé (nivel de crecimiento del 20%)",
+        "phoenix": "Pato Jackpot gratis {{duckName}} ",
+        "incubator": "Pato Génesis gratis {{duckName}}",
         "perch": "Nido {{color}} gratis",
         "go_to_my_farm": "Ir a mi granja",
         "close": "Cerrar",
@@ -1278,12 +1404,12 @@
         }
     },
     "marketplace_rental": {
-        "description": "Alquila un duck para empezar a jugar instantáneamente",
+        "description": "Alquila un pato para empezar a jugar instantáneamente",
         "reward_ratio": "Proporción de recompensa <yellow>{{from}}</yellow> a <yellow>{{to}}</yellow> %",
         "productivity": "Productividad <yellow>{{from}}</yellow> a <yellow>{{to}}</yellow> SPICE",
         "capacity": "Capacidad <yellow>{{de}}</yellow> a <yellow>{{to}}</yellow>",
         "lock_time_in_days": "Tiempo de bloqueo en días",
-        "your_rented_ducks": "Tus ducks alquilados",
+        "your_rented_ducks": "Tus patos alquilados",
         "botón_tarjeta": {
             "reward_you_get": "Recompensas que obtienes",
             "lock_time": "Tiempo de bloqueo",
@@ -1303,9 +1429,9 @@
             "lockDuration": "Tiempo de bloqueo",
             "productivity": "Productividad"
         },
-        "rent_duck_success": "Duck alquilado exitosamente",
-        "claim_duck_buck_success": "Duck reclamado exitosamente",
-        "send_duck_buck_success": "El duck se devolvió exitosamente",
+        "rent_duck_success": "Pato alquilado exitosamente",
+        "claim_duck_buck_success": "Pato reclamado exitosamente",
+        "send_duck_buck_success": "El pato se devolvió exitosamente",
         "modal": {
             "title": "Garantía de alquiler",
             "description1": "Para protegerte contra los tramposos, para alquilar un duck, debes dejar un depósito de {{fee}} EGG.",
@@ -1333,7 +1459,7 @@
             "initial_price_description": "El precio inicial establece una cantidad mínima de Waves para realizar una oferta",
             "buyout_price": "Precio de compra",
             "ducks_with_same_genes": "Ducks con los mismos genes",
-            "same_by_gene_and_color": "Los mismos ducks por gen (y color)",
+            "same_by_gene_and_color": "Los mismos patos por gen (y color)",
             "egg_production": "Producción de EGGs (por mes)",
             "highest_bid": "Oferta más alta",
             "your_bid": "Su oferta",
@@ -1358,7 +1484,7 @@
             "my_bids": "Mis ofertas",
             "all_offers": "Todas las ofertas"
         },
-        "no_ducks_by_filters": "No hay ducks con propiedades de filtro seleccionadas",
+        "no_ducks_by_filters": "No hay patos con propiedades de filtro seleccionadas",
         "tiene_genes": {
             "title": "Tiene genes",
             "elon": "A (Elon)",
@@ -1418,9 +1544,11 @@
         },
         "things": {
             "Ducks": "Ducks",
+            "turtles": "Tortugas",
+            "canines": "Caninos",
+            "felines": "Felinos",
             "items": "Artículos",
-            "store": "Tienda",
-            "turtles": "Tortugas"
+            "store": "Tienda"
         },
         "budget": "Presupuesto <Yellow>{{from}}</Yellow> a <Yellow>{{to}}</Yellow> Waves",
         "farmPower": "Poder de farming <yellow>{{from}}</yellow> a <yellow>{{to}}</yelllow>",
@@ -1433,16 +1561,16 @@
             },
             "farming": {
                 "title": "farming",
-                "content": "<blue>Estrategia de ingresos pasivos</blue> donde al colocar un duck en un nido en una granja recibes recompensas regulares. El tamaño de la recompensa depende de la <magenta>rareza, los genes y el número total</magenta > de ducks en la cría.<br /><guide>Guía</guide>"
+                "content": "<blue>Estrategia de ingresos pasivos</blue> donde al colocar un pato en un nido en una granja recibes recompensas regulares. El tamaño de la recompensa depende de la <magenta>rareza, los genes y el número total</magenta > de patos en la cría.<br /><guide>Guía</guide>"
             },
             "ducks wars ": {
                 "title": "ducks wars",
-                "content": "<blue>Juego de cartas táctico</blue>. La <magenta>rareza, generación, logros</magenta> y <magenta>genes</magenta> del Duck le dan al jugador diferentes cartas y amplificación de daño. Los ducks pueden ser automáticamente alquilado a otros jugadores.<br /><guide>Guía</guide>",
+                "content": "<blue>Juego de cartas táctico</blue>. La <magenta>rareza, generación, logros</magenta> y <magenta>genes</magenta> del pato le dan al jugador diferentes cartas y amplificación de daño. Los patos pueden ser automáticamente alquilado a otros jugadores.<br /><guide>Guía</guide>",
                 "maximize_reward": "Maximizar recompensa/mes"
             },
             "collection": {
                 "títle": "Colección",
-                "content": "<blue>Estrategia para crear una colección</blue> de ducks raros y únicos creados en colaboración con los jugadores y artistas más populares de WavesDucks."
+                "content": "<blue>Estrategia para crear una colección</blue> de patos raros y únicos creados en colaboración con los jugadores y artistas más populares de WavesDucks."
             },
             "Duck Hunt": {
                 "title": "Duck Hunt",
@@ -1458,7 +1586,8 @@
         "buyout_price": "Precio de compra",
         "initial_price": "Precio inicial",
         "price": "Precio",
-        "empty_issue": "No se encontraron ducks que coincidan con los parámetros seleccionados.",
+        "empty_issue": "No se encontraron patos que coincidan con los parámetros seleccionados.",
+        "empty_issue_animals": "No se encontraron {{animalType}} que coincidan con los parámetros seleccionados.",
         "reset_filters_text": "Restablecer filtros y volver a intentarlo",
         "reset_filters": "Restablecer filtros",
         "card_content": {
@@ -1478,7 +1607,7 @@
                 "duck_with_perch": "Duck + Nido",
                 "unused_perch": "Tienes un nido sin usar de este color, por lo que necesitarás menos inversiones",
                 "unused_suit": "Tienes una suite sin usar, por lo que necesitarás menos inversiones",
-                "glasses": "Gafas AR para enviar a Duck a un juego incluidas en el precio "
+                "glasses": "Gafas AR para enviar a pato a un juego incluidas en el precio "
             },
             "est_reward": "Recompensa estimada/mes",
             "earning_token": "Token de ganancia",
@@ -1533,7 +1662,7 @@
         "transaction_fee": "Tarifa de transacción",
         "generación_tooltip": "Número de generación: {{number}}",
         "mantle_tooltip": "Nivel del manto {{lvl}}",
-        "choose_duck": "Elige el duck",
+        "choose_duck": "Elige el pato",
         "choose_artefact": "Elige un Artefacto para copiar.",
         "rarity": {
             "common": "Común",
@@ -1544,21 +1673,23 @@
         "address_copied": "Dirección copiada al portapapeles"
     },
     "mantle": {
-        "select_duck": "Selecciona un duck",
+        "select_duck": "Selecciona un pato",
         "free_mantle": "Manto gratis para Duck Wars",
         "update": "Actualizar",
         "mantle": "Manto",
-        "text": "Pon un duck para enviarlo a Duck Wars"
+        "text": "Pon un pato para enviarlo a Duck Wars"
     },
     "sidebar": {
         "Welcome": "Bienvenido",
         "nav": {
             "portfolio": "Mi granja",
             "turtle_farm": "Mi granja de tortugas",
-            "hatch_duck": "Incubar un duck",
+            "hatch_duck": "Incubar un pato",
             "hatch_turtle": "Incubar una tortuga",
             "turtles_breeding": "Cría de tortugas",
-            "hatch_duckling": "Cría un Duckling",
+            "canines_breeding": "Cría caninos",
+            "felines_breeding": "Cría felinos",
+            "hatch_duckling": "Cría un Patito",
             "breeding": "Cría",
             "market": "Mercado",
             "my_bids": "Mis ofertas",
@@ -1576,36 +1707,36 @@
         "pioneer": "Pioneer",
         "lasttrain": "Último tren",
         "1000waves": "Club de chicos multimillonarios",
-        "total100": "Duck de aniversario",
+        "total100": "Pato de aniversario",
         "color100": "Aniversario coloreado",
         "multigen": "¡Choca esos cinco!",
         "destroyer": "Destructor de rarezas",
         "onestep": "A un paso del Jackpot",
         "guard": "Guardia de ADN",
-        "first": "EL PRIMER DUCK DE LA HISTORIA",
+        "first": "EL PRIMER pato DE LA HISTORIA",
         "genotype1": "Primus inter pares",
         "generation1": "Abridor de generación",
         "xmasrage": "Nacido en Navidad",
         "hween23": "Nacido en Halloween de 2023",
         "xmas23": "Nacido en la Navidad de 2023",
-        "grownup": "Criado desde un duckling ",
+        "grownup": "Criado desde un patito ",
         "valentine": "Nacido en San Valentín 2022",
-        "pioneer_description": "Uno de los primeros 50 ducks génesis de su tipo",
-        "lasttrain_description": "Uno de los últimos 10 ducks génesis de su tipo",
+        "pioneer_description": "Uno de los primeros 50 patos génesis de su tipo",
+        "lasttrain_description": "Uno de los últimos 10 patos génesis de su tipo",
         "1000waves_description": "Se vendió por más de 1000 WAVES o 100 EGG",
-        "total100_description": "Duck 100, 200, etc. en general",
-        "color100_description": "Duck 100, 200, etc. de su color",
-        "multigen_description": "Uno de los primeros 5 ducks con 3-4-5-6-7-8 genes",
-        "destroyer_description": "Apareció reduciendo la rareza del 100% de los ducks de alguien",
-        "onestep_description": "Un duck justo antes y después de Jackpot",
+        "total100_description": "Pato 100, 200, etc. en general",
+        "color100_description": "Pato 100, 200, etc. de su color",
+        "multigen_description": "Uno de los primeros 5 patos con 3-4-5-6-7-8 genes",
+        "destroyer_description": "Apareció reduciendo la rareza del 100% de los patos de alguien",
+        "onestep_description": "Un pato justo antes y después de Jackpot",
         "guard_description": "No le transmitió ningún gen a su hijo",
-        "first_description": "El primer duck de la historia",
-        "genotype1_description": "El primer duck de su genotipo",
-        "generación1_description": "El primer duck de toda su generación",
+        "first_description": "El primer pato de la historia",
+        "genotype1_description": "El primer pato de su genotipo",
+        "generación1_description": "El primer pato de toda su generación",
         "xmasrage_description": "Nacidos entre el 24/12 12:00 y el 25/12 23:59",
         "hween23_description": "Nacidos entre el 31/10 00:00 y el 01/11 23:59",
         "xmas23_description": "Nacidos entre el 24/12 12:00 y el 26/12 12:00 y nacidos entre el 06/01 12:00 y el 08/01 12:00",
-        "grownup_description": "Duck criado desde duckling ",
+        "grownup_description": "pato criado desde patito ",
         "valentine_description": "Nacidos entre el 14/02/22 00:01 y el 14/02/22 23:59"
     },
     "cosmetic": {
@@ -1632,10 +1763,10 @@
     },
     "guide": {
         "farming": "Cómo cultivar",
-        "duxplorer": "Explorador de ducks",
+        "duxplorer": "Explorador de patos",
         "breeding": "Cómo criar",
         "incubator": "Cómo utilizar la incubadora",
-        "marketplace": "Cómo comprar/vender un duck",
+        "marketplace": "Cómo comprar/vender un pato",
         "rebirth": "Guía de renacimiento",
         "farming_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
         "guide_link": "https://waves-ducks-1.gitbook.io/guides/",
@@ -1647,7 +1778,7 @@
         "income_text": "Cómo obtener ingresos",
         "income_link": "https://help.wavesducks.com/en/articles/5824814-collective-farms-how-to-get-rewards-incluso-si-no-tienes-un-duck-todavía ",
         "fight_text": "Cómo luchar",
-        "grow_text": "Cómo hacer crecer un bebé duck",
+        "grow_text": "Cómo hacer crecer un bebé pato",
         "grow_link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/incubator-how-to-hatch-a-duckling-and-grow-adult-nft-duck",
         "login_to_game": "https://waves-ducks-1.gitbook.io/guides/account-how-to-log-in-to-the-game",
         "details": "Detalles aquí",
@@ -1670,7 +1801,7 @@
         "farm_parameters": "Parámetros de la granja",
         "capitalization": "Capitalización",
         "egg_production_apy": "Producción de EGGs (APY)",
-        "number_of_ducks": "Número de ducks",
+        "number_of_ducks": "Número de patos",
         "egg_balance": "Balance de EGGs",
         "collected_egg": "EGG Recogido",
         "threshold": "/ Umbral",
@@ -1698,7 +1829,7 @@
         "your_prize_pool_share": "Tu premio compartido",
         "check_rules": "Reglas",
         "rules_title": "Verificar reglas",
-        "rules_text": "<ul>\n\t<li>En esta versión del juego, se prueba el sistema de combate y se recopilan estadísticas para futuras mejoras;</li>\n\t<li>Cada 30 minutos, se anuncia una nueva \"lap\" con su propio premio acumulado;</li>\n\t<li>Elige una granja colectiva por la que quieras luchar;</li>\n\t<li>Gana batallas para obtenga Share Tokens de la granja colectiva que elija. No hay penalización por perder;</li>\n\t<li>Recibirá automáticamente sus tokens cada 24 horas, después de las 13:00 UTC;</li>\n\t<li>Lleva la salud de tu oponente a 0 para poder ganar;</li>\n\t<li>En caso de empate, gana un jugador con un número de serie de Jeduck más antiguo;</li>\n\t<li>El duckling que ves en la pantalla no es un NFT, sino solo una ilustración para la batalla.\nEn cada batalla, un jugador elige un Jeduck que sirve como mentor. El conjunto de genes de Jeduck define el mazo de cartas de habilidad disponibles al reproductor.\n</li></ul>",
+        "rules_text": "<ul>\n\t<li>En esta versión del juego, se prueba el sistema de combate y se recopilan estadísticas para futuras mejoras;</li>\n\t<li>Cada 30 minutos, se anuncia una nueva \"lap\" con su propio premio acumulado;</li>\n\t<li>Elige una granja colectiva por la que quieras luchar;</li>\n\t<li>Gana batallas para obtenga Share Tokens de la granja colectiva que elija. No hay penalización por perder;</li>\n\t<li>Recibirá automáticamente sus tokens cada 24 horas, después de las 13:00 UTC;</li>\n\t<li>Lleva la salud de tu oponente a 0 para poder ganar;</li>\n\t<li>En caso de empate, gana un jugador con un número de serie de Jeduck más antiguo;</li>\n\t<li>El patito que ves en la pantalla no es un NFT, sino solo una ilustración para la batalla.\nEn cada batalla, un jugador elige un Jeduck que sirve como mentor. El conjunto de genes de Jeduck define el mazo de cartas de habilidad disponibles al reproductor.\n</li></ul>",
         "leaderboard": "Tabla de clasificación",
         "play": "Jugar",
         "play_in": "Jugar en {{in}}",
@@ -1800,7 +1931,7 @@
         "move_Rarity_Destroyer": "Destructor de rareza",
         "move_One_Step_From_Jackpot": "A un paso del Jackpot",
         "move_DNA_Guard": "Guardia de ADN",
-        "move_The_first_duck_ever": "El primer duck",
+        "move_The_first_duck_ever": "El primer pato",
         "move_The_first_duck_its_genotype": "Primer tipo",
         "move_The_first_duck_its_generación": "Primera generación",
         "move_Ultimate": "Último",
@@ -1863,7 +1994,7 @@
         "tokens_earned": "Tokens ganados",
         "farm": "Granja",
         "rarity": "Rareza",
-        "my_ducks": "Mis ducks",
+        "my_ducks": "Mis patos",
         "total_tokens_earned": "Total de tokens ganados",
         "total_matches": "Partidos jugados",
         "earned_this_match": "Ganaste este partido",
@@ -1871,23 +2002,23 @@
         "total_wins_lap": "Total de victorias en esta vuelta",
         "total_earned_lap": "Total ganado en esta vuelta",
         "tournament_tab_Farm": "Granja colectiva",
-        "tournament_tab_Ducks": "Mis ducks",
+        "tournament_tab_Ducks": "Mis patos",
         "ducks_tab_CurrentRound": "Ronda actual",
         "ducks_tab_Statistics": "Estadísticas",
         "ducks_tab_Overall": "Todas las rondas",
         "choose_duck_fighter": "Elige tu Jeduck",
-        "choose_duck_tab_All": "Todos los ducks",
+        "choose_duck_tab_All": "Todos los patos",
         "choose_duck_tab_Available": "Granja colectiva",
-        "choose_duck_tab_My": "Mis ducks",
-        "no_ducks": "No hay ducks",
+        "choose_duck_tab_My": "Mis patos",
+        "no_ducks": "No hay patos",
         "matches": "Coincidencias",
         "earned": "Ganado",
         "overall": "General",
-        "my_ducks_empty": "Puedes enviar tus ducks a Duck Wars desde tu granja",
-        "ducks_count": "Los ducks cuentan",
+        "my_ducks_empty": "Puedes enviar tus patos a Duck Wars desde tu granja",
+        "ducks_count": "Los patos cuentan",
         "auto_farm_select": "Unirse automáticamente a esta granja colectiva en la siguiente vuelta",
         "locked_in_fight": "Encerrado en pelea",
-        "choose_duck_fighter_text": "Verás una lista de ducks disponibles para que luches. Cada duck solo puede estar en una batalla a la vez. Presiona el botón Actualizar si todos los ducks están ocupados. Además, puedes elegir otra granja colectiva en la siguiente vuelta, con más Jeducks y menos jugadores.",
+        "choose_duck_fighter_text": "Verás una lista de patos disponibles para que luches. Cada pato solo puede estar en una batalla a la vez. Presiona el botón Actualizar si todos los patos están ocupados. Además, puedes elegir otra granja colectiva en la siguiente vuelta, con más Jeducks y menos jugadores.",
         "community": "Chat",
         "game_server_error_title": "Duck Wars no está disponible actualmente.",
         "game_server_error_text": "Vuelve a intentarlo más tarde."
@@ -1923,7 +2054,7 @@
             "faq_2_title": "¿Pero qué significa eso?",
             "faq_2_text": "Bueno, significa que un archivo digital (ya sea una canción, una obra de arte, una tarjeta coleccionable o cualquier otra cosa) se puede guardar en la cadena de bloques como un artículo coleccionable único. Los NFT no pueden ser falsificados, copiados ni eliminados",
             "faq_3_title": "¿Qué es Waves Duck?",
-            "faq_3_text": "Waves Ducks es un juego para ganar dinero que presenta NFT coleccionables. Los patos son tokens únicos (NFT) con imágenes digitales de celebridades y memes. Cada duck tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza , más valioso es el duck y más EGGS producirá",
+            "faq_3_text": "Waves Ducks es un juego para ganar dinero que presenta NFT coleccionables. Los patos son tokens únicos (NFT) con imágenes digitales de celebridades y memes. Cada pato tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza , más valioso es el pato y más EGGS producirá",
             "faq_4_title": "¿Qué son las cajas de botín?",
             "faq_4_text": "Las cajas de botín son artículos limitados que te ofrecen la oportunidad de obtener poderosos artefactos que esencialmente aumentan tus ganancias al mejorar la productividad de tus patos o al manipular sus genes para obtener una mayor rareza.",
             "faq_5_title": "¿Qué son los tokens $EGG?",
@@ -1956,83 +2087,83 @@
                 "mistletoe_title": "Muérdago",
                 "mistletoe_description": "Ofrece 10% de descuento en nidos de todos los colores",
                 "hat_title": "Sombrero",
-                "hat_description": "Agrega un nuevo gen único a tu duck y puede hacerlo 100% raro. Da una tarjeta especial en Duck Wars",
+                "hat_description": "Agrega un nuevo gen único a tu pato y puede hacerlo 100% raro. Da una tarjeta especial en Duck Wars",
                 "scarf_title": "Bufanda",
-                "scarf_description": "+69% al poder farming de un duck",
+                "scarf_description": "+69% al poder farming de un pato",
                 "sweater_title": "Suéter",
-                "sweater_description": "Pon un duck en la granja y podrá cultivar y participar en Duck Wars simultáneamente",
+                "sweater_description": "Pon un pato en la granja y podrá cultivar y participar en Duck Wars simultáneamente",
                 "sock_title": "Calcetín",
-                "sock_description": "Permite hacer una pausa en la alimentación de los ducklings durante una semana cada mes sin penalizaciones",
+                "sock_description": "Permite hacer una pausa en la alimentación de los patitos durante una semana cada mes sin penalizaciones",
                 "christmas-tree_title": "Árbol de Navidad",
-                "christmas-tree_description": "+3% a la productividad de todos los ducks de la granja (hasta 100), redondeado al número entero superior"
+                "christmas-tree_description": "+3% a la productividad de todos los patos de la granja (hasta 100), redondeado al número entero superior"
             }
         },
         "items": {
             "mirror_title": "Espejo dividido",
-            "mirror_description": "Crea una copia exacta de cualquier duck anterior a la generación génesis. Obtiene un nuevo número y logros actualizados",
-            "unique-duck_title": "Jackpot Duck personalizado",
-            "unique-duck_description": "Decide la apariencia de este duck y proporciona referencias a nuestros artistas. Este NFT tendrá una rareza del 100 % y se considera un jackpot duck",
-            "extinct-gene_title": "Gen del duck perdido",
-            "extinct-gene_description": "Al reproducirse, agrega un gen aleatorio de un duck génesis que ya no puede nacer",
+            "mirror_description": "Crea una copia exacta de cualquier pato anterior a la generación génesis. Obtiene un nuevo número y logros actualizados",
+            "unique-duck_title": "Jackpot pato personalizado",
+            "unique-duck_description": "Decide la apariencia de este pato y proporciona referencias a nuestros artistas. Este NFT tendrá una rareza del 100 % y se considera un jackpot pato",
+            "extinct-gene_title": "Gen del pato perdido",
+            "extinct-gene_description": "Al reproducirse, agrega un gen aleatorio de un pato génesis que ya no puede nacer",
             "vaccine_title": "Vacuna reproductiva",
             "vaccine_description": "Le permite seleccionar manualmente qué gen de los padres se seleccionará para un rasgo determinado al reproducirse",
-            "mega-duck-house_title": "Casa del Mega Duck",
+            "mega-duck-house_title": "Casa del Mega pato",
             "mega-duck-house_description": "Proporciona espacio para que se posen hasta 10 ducks, aumentando su productividad en un 15%",
-            "duck-house_title": "Casa de los Ducks",
-            "duck-house_description": "Selecciona hasta 4 ducks de tu granja para aumentar su productividad en un 30%",
+            "duck-house_title": "Casa de los patos",
+            "duck-house_description": "Selecciona hasta 4 patos de tu granja para aumentar su productividad en un 30%",
             "pond_title": "Lago",
-            "pond_description": "+2% a la productividad de todos los ducks de la granja (hasta 200), redondeado al número entero superior",
+            "pond_description": "+2% a la productividad de todos los patos de la granja (hasta 200), redondeado al número entero superior",
             "hat_title": "Sombrero Quacker",
-            "hat_description": "Artefacto cosmético. Dale a tu duck esa vibración única de 18 huevos de acero.",
+            "hat_description": "Artefacto cosmético. Dale a tu pato esa vibración única de 18 huevos de acero.",
             "pompadour_title": "Copete",
             "pompadour_description": "Otorga 100% de rareza a un duck. Este peinado puede hacer que cualquiera sea especial.",
             "cape_title": "Capa Mágica",
-            "cape_description": "Artefacto cosmético. No todos los ducks usan capas. El que la usa lo hace únicamente para lucir genial.",
-            "custom_title": "Jackpot Duck personalizado",
-            "custom_description": "Decide la apariencia de este duck y proporciona referencias a nuestros artistas. Este NFT tendrá una rareza del 100% y se considera un jackpot duck",
-            "lost_title": "Gen del duck perdido",
-            "lost_description": "Al reproducirse, agrega un gen aleatorio de un duck génesis que ya no puede nacer",
+            "cape_description": "Artefacto cosmético. No todos los patos usan capas. El que la usa lo hace únicamente para lucir genial.",
+            "custom_title": "Jackpot pato personalizado",
+            "custom_description": "Decide la apariencia de este pato y proporciona referencias a nuestros artistas. Este NFT tendrá una rareza del 100% y se considera un jackpot pato",
+            "lost_title": "Gen del pato perdido",
+            "lost_description": "Al reproducirse, agrega un gen aleatorio de un pato génesis que ya no puede nacer",
             "breeding_title": "Vacuna reproductiva",
             "breeding_description": "Le permite seleccionar manualmente qué gen de los padres se seleccionará para un rasgo determinado al reproducirse",
-            "mega_title": "Casa del Mega Duck ",
+            "mega_title": "Casa del Mega pato ",
             "mega_description": "Proporciona espacio para que se posen hasta 10 ducks, aumentando su productividad en un 15%",
-            "house_title": "Casa del Duck",
-            "house_description": "Selecciona hasta 4 ducks  de tu granja para aumentar su productividad en un 30%",
+            "house_title": "Casa del pato",
+            "house_description": "Selecciona hasta 4 patos  de tu granja para aumentar su productividad en un 30%",
             "lake_title": "Lago",
-            "lake_description": "+2% a la productividad de todos los ducks de la granja (hasta 200), redondeado al número entero superior",
+            "lake_description": "+2% a la productividad de todos los patos de la granja (hasta 200), redondeado al número entero superior",
             "on_head_title": "Espejo dividido",
-            "on_head_description": "Crea una copia exacta de cualquier duck  anterior a la generación génesis. Obtiene un nuevo número y logros actualizados.",
+            "on_head_description": "Crea una copia exacta de cualquier pato  anterior a la generación génesis. Obtiene un nuevo número y logros actualizados.",
             "cloak_title": "Espejo dividido",
-            "cloak_description": "Crea una copia exacta de cualquier duck anterior a la generación génesis. Obtiene un nuevo número y logros actualizados."
+            "cloak_description": "Crea una copia exacta de cualquier pato anterior a la generación génesis. Obtiene un nuevo número y logros actualizados."
         },
         "types": {
             "art_lake": {
                 "title": "Lago",
-                "description": "+2% de productividad de todos los ducks de la farm. Se puede activar o desactivar."
+                "description": "+2% de productividad de todos los patos de la farm. Se puede activar o desactivar."
             },
             "art_house": {
-                "title": "Casa de Ducks",
-                "description": "Este artefacto te permite aumentar la productividad de 4 ducks a elegir en un 30%."
+                "title": "Casa de patos",
+                "description": "Este artefacto te permite aumentar la productividad de 4 patos a elegir en un 30%."
             },
             "art_bighouse": {
-                "title": "Mega Casa de Ducks",
-                "description": "Este artefacto no sólo aumentará la productividad de 10 ducks en un 15% sino que también servirá como 10 nidos vacios."
+                "title": "Mega Casa de patos",
+                "description": "Este artefacto no sólo aumentará la productividad de 10 patos en un 15% sino que también servirá como 10 nidos vacios."
             },
             "art_fixgene": {
                 "title": "Vacuna de Reproducción",
                 "description": "Le permite seleccionar manualmente qué gen de los predecesores se seleccionará para un rasgo determinado al reproducirse. De uso unico."
             },
             "art_freegene": {
-                "title": "Gen del Duck Perdido",
-                "description": "Al reproducirse, añade un gen aleatorio de un duck génesis que ya no pueda nacer. De uso unico."
+                "title": "Gen del pato Perdido",
+                "description": "Al reproducirse, añade un gen aleatorio de un pato génesis que ya no pueda nacer. De uso unico."
             },
             "art_mirror": {
                 "title": "División de Espejo",
-                "description": "De uso unico.\n\nCrea una copia exacta de cualquier duck más antiguo a la generación Génesis. Obtiene un nuevo número, logros actualizados y elimina la rareza inicial. No se puede utilizar en ducks Génesis ni en Jackpots."
+                "description": "De uso unico.\n\nCrea una copia exacta de cualquier pato más antiguo a la generación Génesis. Obtiene un nuevo número, logros actualizados y elimina la rareza inicial. No se puede utilizar en patos Génesis ni en Jackpots."
             },
             "art_customduck": {
-                "title": "Jackpot Duck Personalizado",
-                "description": "Diseñaremos un duck según tu retrato u otras referencias proporcionadas. Tu duck personalizado tendrá un estado de jackpot y una rareza del 100%."
+                "title": "Jackpot pato Personalizado",
+                "description": "Diseñaremos un pato según tu retrato u otras referencias proporcionadas. Tu pato personalizado tendrá un estado de jackpot y una rareza del 100%."
             },
             "art_xmistl": {
                 "title": "Muérdago",
@@ -2040,19 +2171,19 @@
             },
             "art_xsock": {
                 "title": "Calcetín de Navidad",
-                "description": "El límite de alimento ganado para duckling aumenta en un 200%. Se puede activar o desactivar."
+                "description": "El límite de alimento ganado para patitos aumenta en un 200%. Se puede activar o desactivar."
             },
             "art_xtree": {
                 "title": "Arbol de Navidad",
-                "description": "+3% a la productividad de todos los ducks de la farm. Se puede activar o desactivar."
+                "description": "+3% a la productividad de todos los patos de la farm. Se puede activar o desactivar."
             },
             "art_pomp": {
                 "title": "Copete",
-                "description": "Uso unico.\n\nReemplaza un gen del pelo de un duck elegido y puede darle hasta un 100% de rareza. El duck obtiene un nuevo número y logros actualizados. Sólo se puede utilizar en ducks estériles. No se puede utilizar en ducks Génesis ni en Jackpots."
+                "description": "Uso unico.\n\nReemplaza un gen del pelo de un pato elegido y puede darle hasta un 100% de rareza. El pato obtiene un nuevo número y logros actualizados. Sólo se puede utilizar en patos estériles. No se puede utilizar en patos Génesis ni en Jackpots."
             },
             "art_xhat": {
                 "title": "Gorro de Navidad",
-                "description": "Uso unico.\n\nAgrega un nuevo gen único a tu duck y puede darle una rareza de hasta el 100%. Da una tarjeta especial en Duck Wars. El duck también obtiene un nuevo número y logros actualizados. Sólo se puede utilizar en ducks estériles. No se puede utilizar en ducks Génesis ni en Jackpots."
+                "description": "Uso unico.\n\nAgrega un nuevo gen único a tu pato y puede darle una rareza de hasta el 100%. Da una tarjeta especial en Duck Wars. El pato también obtiene un nuevo número y logros actualizados. Sólo se puede utilizar en patos estériles. No se puede utilizar en patos Génesis ni en Jackpots."
             },
             "art_cape": {
                 "title": "Capa Mágica",
@@ -2060,7 +2191,7 @@
             },
             "art_hat": {
                 "title": "Gorro de Quacker",
-                "description": "Puede ser usado por un duck. La vida del conductor es dura, pero al menos tienes un duck elegante."
+                "description": "Puede ser usado por un duck. La vida del conductor es dura, pero al menos tienes un pato elegante."
             },
             "art_feed10": {
                 "title": "Limite de Alimento +10",
@@ -2076,7 +2207,7 @@
             },
             "art_cure": {
                 "title": "Poción Sanadora",
-                "description": "Cura la enfermedad del duck"
+                "description": "Cura la enfermedad del pato"
             },
             "art_item_dupli": {
                 "title": "Duplicador de Item",
@@ -2084,15 +2215,15 @@
             },
             "art_tinsel": {
                 "title": "Adorno de Navidad",
-                "description": "Convence a tus ducks para que pongan huevos de oro al instante"
+                "description": "Convence a tus patos para que pongan huevos de oro al instante"
             },
             "art_xtinsel": {
                 "title": "Adorno de navidad extremo",
-                "description": "Convence a tus ducks para que pongan huevos de oro al instante"
+                "description": "Convence a tus patos para que pongan huevos de oro al instante"
             },
             "art_stinsel": {
                 "title": "Super adorno de navidad",
-                "description": "Convence a tus ducks para que pongan huevos de oro al instante"
+                "description": "Convence a tus patos para que pongan huevos de oro al instante"
             },
             "art_snowball": {
                 "title": "Bola de Nieve",
@@ -2104,7 +2235,7 @@
             },
             "art_gift_doubl": {
                 "title": "Regalo Doble",
-                "description": "Todo se duplica en el rebirth, excepto los jackpots, las gafas de RA y el nivel de los ducklings, que se duplica en el alimento de SPICE, pero no en el número de ducklings. Se utiliza Regalo Doble al reclamar la recompensa."
+                "description": "Todo se duplica en el rebirth, excepto los jackpots, las gafas de RA y el nivel de los patitos, que se duplica en el alimento de SPICE, pero no en el número de patitos. Se utiliza Regalo Doble al reclamar la recompensa."
             },
             "art_tophat": {
                 "title": "Sombrero de Copa",
@@ -2148,7 +2279,7 @@
             },
             "art_xscarf": {
                 "title": "Pañuelo de Navidad",
-                "description": "+69 % de poder de farming de un duck"
+                "description": "+69 % de poder de farming de un pato"
             },
             "art_icecream": {
                 "title": "Helado",
@@ -2200,7 +2331,7 @@
             },
             "art_xsweater": {
                 "title": "Jersey de Navidad",
-                "description": "Pon un duck en la farm y podrá farmear y participar en Duck Wars simultáneamente."
+                "description": "Pon un pato en la farm y podrá farmear y participar en Duck Wars simultáneamente."
             },
             "art_blueshirt": {
                 "title": "Camiseta Azul",
@@ -2272,7 +2403,7 @@
             },
             "art_plr_bear": {
                 "title": "Oso polar",
-                "description": "Otorga +1,5 de ataque en duck wars."
+                "description": "Otorga +1,5 de ataque en Duck wars."
             },
             "art_deer": {
                 "title": "Ciervo",
@@ -2280,7 +2411,7 @@
             },
             "art_gngr_bread": {
                 "title": "Galleta de Jengibre",
-                "description": "Atrae a tus ducks para que vuelen en un radio de 1 km a tu alrededor."
+                "description": "Atrae a tus patos para que vuelen en un radio de 1 km a tu alrededor."
             },
             "art_cracker": {
                 "title": "Cascanueces",
@@ -2320,23 +2451,23 @@
             },
             "art_fire_armour": {
                 "title": "Armadura de Traje de Bombero",
-                "description": "Combina esto con otras 4 partes para darle a tu duck un bono de caza único."
+                "description": "Combina esto con otras 4 partes para darle a tu pato un bono de caza único."
             },
             "art_fire_helmet": {
                 "title": "Casco de Traje de Bombero",
-                "description": "Combina esto con otras 4 partes para darle a tu duck un bono de caza único."
+                "description": "Combina esto con otras 4 partes para darle a tu pato un bono de caza único."
             },
             "art_fire_shield": {
                 "title": "Escudo de Traje de Bombero",
-                "description": "Combina esto con otras 4 partes para darle a tu duck un bono de caza único."
+                "description": "Combina esto con otras 4 partes para darle a tu pato un bono de caza único."
             },
             "art_fire_sword": {
                 "title": "Espada de Traje de Bombero",
-                "description": "Combina esto con otras 4 partes para darle a tu duck un bono de caza único."
+                "description": "Combina esto con otras 4 partes para darle a tu pato un bono de caza único."
             },
             "art_fire_tail": {
                 "title": "Cola de Traje de Bombero",
-                "description": "Combina esto con otras 4 partes para darle a tu duck un bono de caza único."
+                "description": "Combina esto con otras 4 partes para darle a tu pato un bono de caza único."
             }
         }
     },
@@ -2349,8 +2480,7 @@
         "you_need": "Necesitas",
         "craft_btn": "Crear ítem",
         "popover_header": "Necesitas tener:"
-    }
-    ,
+    },
     "vmodals": {
         "buy_eggs": {
             "log": {
@@ -2435,7 +2565,7 @@
         "place_bid": "hacer una oferta",
         "pokras": {
             "banner_title": "Pokras Lampas",
-            "banner_subtitle_1": "NUEVA OBRA MAESTRA EN DUCK METAVERSE",
+            "banner_subtitle_1": "NUEVA OBRA MAESTRA EN pato METAVERSE",
             "banner_subtitle_2": "DE UN ARTISTA CONTEMPORÁNEO ACLAMADO",
             "banner_description_1": "¡Los combos ultrarrápidos de Yan se convirtieron en un farming de EGG ultrarrápido!",
             "banner_description_2_1": "— Único en su clase",
@@ -2448,7 +2578,7 @@
             "invite_friends": "Invita a tus amigos",
             "place_bid_button": "Hacer una oferta",
             "buyout_button": "Compra por 10000 waves",
-            "steps_question": "¿Cómo comprar el exclusivo Duck Pokras Lampas?",
+            "steps_question": "¿Cómo comprar el exclusivo pato Pokras Lampas?",
             "steps_step_1": "paso 1",
             "steps_step_1_title": "Crea una cuenta de Waves Ducks",
             "steps_step_1_text": "Waves Ducks es un juego en la blockchain de Waves. Entonces, necesitas una billetera Waves para comenzar.",
@@ -2458,9 +2588,9 @@
             "steps_step_2_text": "Puede realizar una oferta en tokens BTC, ETH, USDT o WAVES.",
             "steps_step_3": "paso 3",
             "steps_step_3_title": "Reclamar el NFT",
-            "steps_step_3_text": " La oferta ganadora recibirá el Duck Pokras Lampas directamente en su billetera Waves.",
-            "quote_title": "¡Wave Ducks ha hecho un gran trabajo!",
-            "quote_text": "La creatividad de la economía actual a menudo reúne diferentes dominios, y los proyectos de juegos basados en blockchain se encuentran entre los más prometedores y emocionantes para explorar y colaborar.\n\nEstoy feliz de formar parte del ecosistema Waves Ducks y crear mi primer personaje en el juego, el duck LUCK & WISDOM, que esconde dos opuestos cifrados en los escritos. \n\nAdemás de llevar tokens $EGG a máxima velocidad a su propietario, este NFT único también será una representación notable de la caligrafía en la nueva era digital. \n\nEn cuanto al equilibrio entre suerte y sabiduría, cada uno debería decidir por sí mismo, tanto de palabra como de hecho.",
+            "steps_step_3_text": " La oferta ganadora recibirá el pato Pokras Lampas directamente en su billetera Waves.",
+            "quote_title": "¡Wave patos ha hecho un gran trabajo!",
+            "quote_text": "La creatividad de la economía actual a menudo reúne diferentes dominios, y los proyectos de juegos basados en blockchain se encuentran entre los más prometedores y emocionantes para explorar y colaborar.\n\nEstoy feliz de formar parte del ecosistema Waves Ducks y crear mi primer personaje en el juego, el pato LUCK & WISDOM, que esconde dos opuestos cifrados en los escritos. \n\nAdemás de llevar tokens $EGG a máxima velocidad a su propietario, este NFT único también será una representación notable de la caligrafía en la nueva era digital. \n\nEn cuanto al equilibrio entre suerte y sabiduría, cada uno debería decidir por sí mismo, tanto de palabra como de hecho.",
             "quote_author_name": "Pokras Lampas",
             "quote_author_occupation": "ARTISTA CONTEMPORÁNEO",
             "faq_1_title": "1. ¿Qué es un NFT?",
@@ -2468,7 +2598,7 @@
             "faq_2_title": "2. ¿Pero, qué significa eso?",
             "faq_2_text": "Bueno, significa que un archivo digital (ya sea una canción, una obra de arte, una tarjeta coleccionable o cualquier otra cosa) se puede guardar en la cadena de bloques como un artículo coleccionable único en su tipo. Los NFT no se pueden falsificar, copiar ni eliminar",
             "faq_3_title": "3. Qué es Waves Duck?",
-            "faq_3_text": "Waves Ducks es un play-to-earn que incluye NFT coleccionables. Los ducks son tokens únicos (NFTs) con imágenes digitales de celebridades y memes. Cada duck tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza, más valioso será el duck y más EGG producirá.",
+            "faq_3_text": "Waves Ducks es un play-to-earn que incluye NFT coleccionables. Los patos son tokens únicos (NFTs) con imágenes digitales de celebridades y memes. Cada pato tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza, más valioso será el pato y más EGG producirá.",
             "faq_4_title": "4. ¿Qué son los tokens $EGG?",
             "faq_4_text": "Los tokens $EGG son monedas del juego que se pueden convertir en cualquier otra criptomoneda o efectivo, detalles aquí",
             "faq_5_title": "5. ¿Qué es Waves?",
@@ -2480,7 +2610,7 @@
         "yan": {
             "banner_title": "Petr Yan",
             "banner_subtitle_1": "CAMPEÓN DE UFC",
-            "banner_subtitle_2": "ENTRA A LA ARENA DEL DUCK",
+            "banner_subtitle_2": "ENTRA A LA ARENA DEL pato",
             "banner_description_1": "¡Los combos ultrarrápidos de Yan se convirtieron en un farming de EGG ultrarrápido!",
             "banner_description_2_1": "— Único en su clase",
             "banner_description_2_2": "— Velocidad máxima de farming de $EGG",
@@ -2492,7 +2622,7 @@
             "invite_friends": "Invita a tus amigos",
             "place_bid_button": "Hacer una oferta",
             "buyout_button": "Compra por 10000 waves",
-            "steps_question": "¿Cómo comprar el exclusivo Duck Petr Yan?",
+            "steps_question": "¿Cómo comprar el exclusivo pato Petr Yan?",
             "steps_step_1": "paso 1",
             "steps_step_1_title": "Crea una cuenta de Waves Ducks",
             "steps_step_1_text": "Waves Ducks es un juego en la blockchain de Waves. Entonces, necesitas una billetera Waves para comenzar.",
@@ -2502,7 +2632,7 @@
             "steps_step_2_text": "Puede realizar una oferta en tokens BTC, ETH, USDT o WAVES.",
             "steps_step_3": "paso 3",
             "steps_step_3_title": "Reclamar el NFT",
-            "steps_step_3_text": " La oferta ganadora recibirá el Duck Petr Yan directamente en su billetera Waves.",
+            "steps_step_3_text": " La oferta ganadora recibirá el pato Petr Yan directamente en su billetera Waves.",
             "quote_title": "",
             "quote_text": "El MMA es el deporte con el crecimiento más rapido del mundo, lo que ha sido observado por varias personas importantes en el negocio de las criptomonedas, usándolo como herramienta de marketing.\n\nMi personaje será subastado el día que reclame el cinturón de UFC en Abu Dhabi, el 30 de octubre. Mi NFT para el juego debe caer en manos de un verdadero luchador y un líder natural que comparta mi principio ganador -SIN PIEDAD.\n\nTambién estoy emocionado de tener el equipo de Waves apoyándome en Abu Dhabi en UFC 267. ¡No decepcionaré a mis fans y recuperaré lo que es mío!",
             "quote_author_name": "Petr Yan",
@@ -2512,7 +2642,7 @@
             "faq_2_title": "2. ¿Pero, qué significa eso?",
             "faq_2_text": "Bueno, significa que un archivo digital (ya sea una canción, una obra de arte, una tarjeta coleccionable o cualquier otra cosa) se puede guardar en la cadena de bloques como un artículo coleccionable único en su tipo. Los NFT no se pueden falsificar, copiar ni eliminar.",
             "faq_3_title": "3. ¿Qué es Waves Duck?",
-            "faq_3_text": "Waves Ducks es un play-to-earn que incluye NFT coleccionables. Los ducks son tokens únicos (NFTs) con imágenes digitales de celebridades y memes. Cada duck tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza, más valioso será el duck y más EGG producirá.",
+            "faq_3_text": "Waves Ducks es un play-to-earn que incluye NFT coleccionables. Los patos son tokens únicos (NFTs) con imágenes digitales de celebridades y memes. Cada pato tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza, más valioso será el pato y más EGG producirá.",
             "faq_4_title": "4. ¿Qué son los tokens $EGG?",
             "faq_4_text": "Los tokens $EGG son monedas del juego que se pueden convertir en cualquier otra criptomoneda o efectivo, detalles aquí",
             "faq_5_title": "5. ¿Qué es Waves?",
@@ -2524,8 +2654,8 @@
         "maikel": {
             "banner_title": "Maikel Delacalle",
             "banner_subtitle_1": "Famoso artista español",
-            "banner_subtitle_2": "entra en el metaverso de waves ducks",
-            "banner_description_1": "Te presentamos los ducks NFT personalizados con rareza del 100%",
+            "banner_subtitle_2": "entra en el metaverso de waves Ducks",
+            "banner_description_1": "Te presentamos los patos NFT personalizados con rareza del 100%",
             "banner_description_2": "— Único en su clase<br/>— Velocidad máxima de farming de $EGG<br/>— No reproducible",
             "countdown": "La subasta termina en:",
             "duck_name": "Maikel Delacalle",
@@ -2535,14 +2665,14 @@
             "invite_friends": "Invita a tus amigos",
             "place_bid_button": "Hacer una oferta",
             "buyout_button": "Comprar por 50000 waves",
-            "steps_question": "¿Cómo comprar el exclusivo Duck Maikel?",
+            "steps_question": "¿Cómo comprar el exclusivo pato Maikel?",
             "game": "Waves Ducks es un juego en la blockchain de Waves. Entonces, necesitas una billetera Waves para comenzar. ",
             "create_account": "Crea una cuenta de Waves Ducks",
             "details": "Detalles aquí",
             "tokens": "Puede realizar una oferta en tokens BTC, ETH, USDT o WAVES. ",
             "bid": "Hacer una oferta",
             "claim_nft": "Reclamar el NFT",
-            "wallet": "La oferta ganadora recibirá el Duck {{name}} directamente en su billetera Waves ",
+            "wallet": "La oferta ganadora recibirá el pato {{name}} directamente en su billetera Waves ",
             "step_1": "paso 1",
             "step_2": "paso 2",
             "step_3": "paso 3",
@@ -2556,7 +2686,7 @@
             "faq_2_title": "2. ¿Pero, qué significa eso?",
             "faq_2_text": "Bueno, significa que un archivo digital (ya sea una canción, una obra de arte, una tarjeta coleccionable o cualquier otra cosa) se puede guardar en la cadena de bloques como un artículo coleccionable único en su tipo. Los NFT no se pueden falsificar, copiar ni eliminar.",
             "faq_3_title": "3. ¿Qué es Waves Duck?",
-            "faq_3_text": "Waves Ducks es un play-to-earn que incluye NFT coleccionables. Los ducks son tokens únicos (NFTs) con imágenes digitales de celebridades y memes. Cada duck tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza, más valioso será el duck y más EGG producirá.",
+            "faq_3_text": "Waves Ducks es un play-to-earn que incluye NFT coleccionables. Los patos son tokens únicos (NFTs) con imágenes digitales de celebridades y memes. Cada pato tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza, más valioso será el pato y más EGG producirá.",
             "faq_4_title": "4. ¿Qué son los tokens $EGG?",
             "faq_4_text": "Los tokens $EGG son monedas del juego que se pueden convertir en cualquier otra criptomoneda o efectivo, detalles aquí",
             "faq_5_title": "5. ¿Qué es Waves?",
@@ -2567,14 +2697,20 @@
     "turtles": {
         "hatch_success": "¡Acabas de incubar con éxito una turtle!"
     },
+    "canines": {
+        "hatch_success": "¡Acabas de incubar con éxito una canino!"
+    },
+    "felines": {
+        "hatch_success": "¡Acabas de incubar con éxito una felino!"
+    },
     "ducklings": {
         "feed": "Alimentar {{ducklingName}}",
-        "create_free": "Incubar un duckling",
-        "feed_success": "¡Acabas de alimentar exitosamente a tu duckling!",
-        "hatch_success": "¡Acabas de incubar con éxito un duckling!",
-        "turn_into_duck_started": "¡Comenzó el proceso de convertir un duckling en duck! Vea el progreso en incubadora.",
-        "create_free_description": "El duckling gratis recibirá un nombre cuando lo alimentes",
-        "turned_into_duck": "Felicidades duckling ha sido convertido en Duck."
+        "create_free": "Incubar un patitos",
+        "feed_success": "¡Acabas de alimentar exitosamente a tu patitos!",
+        "hatch_success": "¡Acabas de incubar con éxito un patitos!",
+        "turn_into_duck_started": "¡Comenzó el proceso de convertir un patitos en duck! Vea el progreso en incubadora.",
+        "create_free_description": "El patitos gratis recibirá un nombre cuando lo alimentes",
+        "turned_into_duck": "Felicidades patitos ha sido convertido en Duck."
     },
     "lootbox": {
         "purchased": "¡Has comprado con éxito una caja de recompensas!",
@@ -2594,8 +2730,8 @@
         "more": "Más",
         "closed_loot_box": "Caja de recompensas cerrada",
         "use": "Usar",
-        "select_a_duck": "Selecciona un Duck",
-        "add-duck-to-house": "Añadir duck a la casa",
+        "select_a_duck": "Selecciona un pato",
+        "add-duck-to-house": "Añadir pato a la casa",
         "go_to_breeding": "A la reproduccion",
         "cooldown": "Tiempo de espera (~{{ cooldown }} min)",
         "activate": "Activar",
@@ -2610,8 +2746,8 @@
         "buy": "Comprar por {{ instantBuyPrice }} {{ asset }}",
         "modal": {
             "select_duck_for_duckhouse": {
-                "title": "Selecciona duck para ponerlo en la casa de ducks.",
-                "empty": "No puedes poner ningun duck en la casa"
+                "title": "Selecciona pato para ponerlo en la casa de ducks.",
+                "empty": "No puedes poner ningun pato en la casa"
             },
             "select_duck_to_dress": {
                 "title": "Selecciona un pato",
@@ -2639,7 +2775,7 @@
         "intro": {
             "intro__title": "Waves Ducks",
             "intro__textBlock--first": "Sociedad de NFT secreta , que le otorga acceso a experiencias únicas",
-            "intro__textBlock--second": "Cada duck es un objeto coleccionable, una fuente de recompensas y un personaje poderoso en la extensa red de juegos online y offline.",
+            "intro__textBlock--second": "Cada pato es un objeto coleccionable, una fuente de recompensas y un personaje poderoso en la extensa red de juegos online y offline.",
             "btn": {
                 "start": "Unirse",
                 "watch": "Mirar un video"
@@ -2647,8 +2783,8 @@
             "button": "Entrar"
         },
         "duck_empire": {
-            "title": "Haz crecer tu imperio de ducks",
-            "text": "Conozca las complejidades de la economía de los ducks, adquiera, evolucione y monetice sus ducks utilizando diversas estrategias.",
+            "title": "Haz crecer tu imperio de patos",
+            "text": "Conozca las complejidades de la economía de los ducks, adquiera, evolucione y monetice sus patos utilizando diversas estrategias.",
             "items": {
                 "farming": {
                     "title": "Enviar al Farming",
@@ -2658,19 +2794,19 @@
                 "metaverse": {
                     "title": "Alquiler en el Metaverso",
                     "yellow": "hasta 10.8 CF/mes",
-                    "text": "Deja que otros jugadores usen tu duck en uno de los juegos del Metaverso y obtén tu parte después de que ganen."
+                    "text": "Deja que otros jugadores usen tu pato en uno de los juegos del Metaverso y obtén tu parte después de que ganen."
                 },
                 "breed": {
                     "title": "Criar&Intercambiar",
                     "yellow": "hasta 140 EGG",
-                    "text": "Domina la cría, consigue ducks fuertes y véndelos en el mercado."
+                    "text": "Domina la cría, consigue patos fuertes y véndelos en el mercado."
                 }
             },
             "button": "Prueba tu ingenio económico"
         },
         "play_and_earn": {
             "title": "Juega y gana",
-            "text": "Comienza gratis para recibir recompensas en múltiples modos play-to-earn, donde los ducks son los personajes principales.",
+            "text": "Comienza gratis para recibir recompensas en múltiples modos play-to-earn, donde los patos son los personajes principales.",
             "items": {
                 "wars": {
                     "title": "Duck Wars",
@@ -2679,14 +2815,14 @@
             }
         },
         "raise_duckling": {
-            "title": "Crecimiento de duckling",
-            "text": "Gasta lo que ganes jugando sabiamente: alimenta al duckling y haz que se convierta en un duck adulto en pleno derecho.",
+            "title": "Crecimiento de patitos",
+            "text": "Gasta lo que ganes jugando sabiamente: alimenta al patitos y haz que se convierta en un pato adulto en pleno derecho.",
             "items": {
                 "amount": {
-                    "text": "Cantidad necesaria para convertir un duckling en duck"
+                    "text": "Cantidad necesaria para convertir un patitos en pato"
                 },
                 "price": {
-                    "text": "Precio medio de un duck génesis en el mercado."
+                    "text": "Precio medio de un pato génesis en el mercado."
                 },
                 "speed": {
                     "title": "6 semanas",
@@ -2705,7 +2841,7 @@
             "title": "Economía de propiedades del jugador",
             "marketplace": "Mercado de WD",
             "open-sea": "Opensea.io",
-            "desc": "Los ducks y los items de Waves Ducks están representados por tokens no fungibles, conocidos como NFT. Es por eso que usted es realmente es dueño de sus activos digitales. Como jugador, puedes comprarlos y venderlos libremente en el mercado."
+            "desc": "Los patos y los items de Waves Ducks están representados por tokens no fungibles, conocidos como NFT. Es por eso que usted es realmente es dueño de sus activos digitales. Como jugador, puedes comprarlos y venderlos libremente en el mercado."
         },
         "in_game": {
             "title": "Números del juego",
@@ -2782,7 +2918,7 @@
         }
     },
     "duckling_page": {
-        "notification": "¡No olvides alimentar a tu duckling a diario!",
+        "notification": "¡No olvides alimentar a tu patitos a diario!",
         "laps_ago": "vueltas realizadas",
         "feed": "Alimentar",
         "infant": "Infante",
@@ -2790,40 +2926,40 @@
         "kid": "Niño",
         "teen": "Adolescente",
         "adult": "Adulto",
-        "probability_title": "Probabilidad de Duck Genesis",
+        "probability_title": "Probabilidad de Pato Genesis",
         "fight": "¡Ve a Luchar!",
         "buy_feed": "Alimentar",
         "pay_in": "Pagar",
         "amount": "Cantidad",
         "grow_up": "Crecer",
         "grow_up_to": "Crecer a",
-        "turn_into_duck": "Convertir duckling en duck",
-        "turn_into_duck_text": "El duckling se convertirá en uno de los ducks. El proceso tardará unos 2 minutos. La tarifa es de 0,005 WAVES.",
-        "turn_into_duck_with_freegene": "Convertir duckling en duck con un gen libre",
-        "turn_into_duck_with_fixgene": "Convertir duckling en duck con un gen extinto",
+        "turn_into_duck": "Convertir patitos en pato",
+        "turn_into_duck_text": "El patitos se convertirá en uno de los patos. El proceso tardará unos 2 minutos. La tarifa es de 0,005 WAVES.",
+        "turn_into_duck_with_freegene": "Convertir patitos en pato con un gen libre",
+        "turn_into_duck_with_fixgene": "Convertir patitos en pato con un gen extinto",
         "tags": {
             "genesis": "Genesis",
             "blacklisted": "En la lista negra"
         },
         "blocks": {
             "free_duckling": {
-                "title": "Duckling gratis",
-                "text": "Duckling gratis que se puede usar en duck wars y se convertirá en NFT después de la primera alimentación."
+                "title": "Patito gratis",
+                "text": "Patito gratis que se puede usar en Duck wars y se convertirá en NFT después de la primera alimentación."
             },
             "feeding_rules": {
                 "title": "Reglas de Alimentación",
                 "steps": {
-                    "0": "Necesitas alimentar a tu duckling para convertirlo en un duck génesis adulto.",
+                    "0": "Necesitas alimentar a tu patito para convertirlo en un pato génesis adulto.",
                     "1": "Puedes comprar alimento con EGGs con un límite determinado.",
                     "2": "El alimento disponible está limitado por la cantidad de EGGs o Share Tokens equivalente a lo ganado peleando en las últimas 48 horas.",
-                    "3": "Una vez que comiences a criar a tu duckling, deberás alimentarlo cada 48 horas. De lo contrario, perderá un 0,1% de crecimiento cada 24 horas."
+                    "3": "Una vez que comiences a criar a tu patito, deberás alimentarlo cada 48 horas. De lo contrario, perderá un 0,1% de crecimiento cada 24 horas."
                 },
                 "steps_bred": {
-                    "0": "Necesitas alimentar a tu duckling para que se convierta en un duck adulto.",
+                    "0": "Necesitas alimentar a tu patito para que se convierta en un pato adulto.",
                     "1": "Puedes alimentar con SPICEs sin límite."
                 },
                 "steps_spice": {
-                    "0": "Necesitas alimentar a tu duckling para convertirlo en un duck génesis adulto.",
+                    "0": "Necesitas alimentar a tu patito para convertirlo en un pato génesis adulto.",
                     "1": "Puedes alimentar con SPICEs hasta un cierto límite.",
                     "2": "La alimentación disponible está limitada por la cantidad de SPICE equivalente a lo que se gana jugando a Duck Hunt."
                 },
@@ -2843,12 +2979,12 @@
             "should_be_positive": "Cantidad de EGG no válida, debería ser positiva.",
             "max": "Cantidad no válida de EGG, para alimentar más de {{maxToFeed}} porfavor gane en la sección Play To Earn",
             "no_eggs": "No tienes suficiente EGG para alimentar, tu saldo actual es {{eggBalance}}",
-            "invalid_number": "Número no válido, no alimentes a tu duckling más del 100%, no es saludable"
+            "invalid_number": "Número no válido, no alimentes a tu patito más del 100%, no es saludable"
         },
         "feed_modal": {
             "never_feed": "Nunca fue alimentado y no creció.",
             "fed_last_time": "Ultima vez alimentado",
-            "text": "Un duckling que fue alimentado una vez debe ser alimentado cada 4 vueltas, de lo contrario perderá el 1% cada 4 vueltas.",
+            "text": "Un patito que fue alimentado una vez debe ser alimentado cada 4 vueltas, de lo contrario perderá el 1% cada 4 vueltas.",
             "remember": "Recuerda!",
             "your_earned_p1": "El número de lo que ha ganado es",
             "your_earned_p2": "",
@@ -2866,7 +3002,7 @@
         "tokens": "Puede realizar una oferta en tokens BTC, ETH, USDT o WAVES. ",
         "bid": "Hacer una oferta",
         "claim_nft": "Reclamar el NFT",
-        "wallet": "La oferta ganadora recibirá el Duck {{name}} directamente en su billetera waves ",
+        "wallet": "La oferta ganadora recibirá el pato {{name}} directamente en su billetera waves ",
         "step_1": "paso 1",
         "step_2": "paso 2",
         "step_3": "paso 3"
@@ -2874,19 +3010,19 @@
     "guide_page": {
         "accordion": {
             "ducks": {
-                "title": "1. Ducks",
-                "text": "Los ducks son NFT únicos y los personajes principales del metaverso de Waves Ducks. Son objetos coleccionables y una fuente de recompensas. Cada duck tiene un conjunto de genes que determinan su rareza, poder de ferming y habilidades dentro de los mundos del Metaverso.",
+                "title": "1. patos",
+                "text": "Los patos son NFT únicos y los personajes principales del metaverso de Waves Ducks. Son objetos coleccionables y una fuente de recompensas. Cada pato tiene un conjunto de genes que determinan su rareza, poder de ferming y habilidades dentro de los mundos del Metaverso.",
                 "buttons": {
-                    "hatch": "Incubar un duck",
-                    "buy": "Comprar un duck"
+                    "hatch": "Incubar un pato",
+                    "buy": "Comprar un pato"
                 },
                 "links": {
                     "about_ducks": {
-                        "title": "Todo sobre los ducks",
+                        "title": "Todo sobre los patos",
                         "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks"
                     },
                     "get_strong_duck": {
-                        "title": "Cómo obtener un duck fuerte",
+                        "title": "Cómo obtener un pato fuerte",
                         "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/how-to-get-strong-duck"
                     }
                 }
@@ -2914,24 +3050,24 @@
                         "link": "https://help.wavesducks.com/en/articles/5824780-farming-how-to-produce-eggs"
                     },
                     "sell_duck": {
-                        "title": "Mercado: Cómo vender un duck",
+                        "title": "Mercado: Cómo vender un pato",
                         "link": "https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves"
                     },
                     "open_sea": {
-                        "title": "OpenSea: Cómo transferir un duck",
+                        "title": "OpenSea: Cómo transferir un pato",
                         "link": "https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves/opensea-how-to-transfer-duck"
                     },
                     "duck_wars": {
-                        "title": "Duck Wars: Cómo enviar tu duck a las batallas",
+                        "title": "Duck Wars: Cómo enviar tu pato a las batallas",
                         "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
                     }
                 }
             },
             "ducklings": {
-                "title": "4. Ducklings",
-                "text": "Un duckling te permite crear un valioso duck NFT con menos EGG que mediante la compra directa. También necesitarás el duckling para participar en algunos juegos. Lo obtienes gratis, pero una vez iniciado, el duckling debe ser alimentado cada 48 horas. Puedes comprar alimento equivalente a los tokens que ganaste mientras jugabas.",
+                "title": "4. Patitos",
+                "text": "Un patitos te permite crear un valioso pato NFT con menos EGG que mediante la compra directa. También necesitarás el duckling para participar en algunos juegos. Lo obtienes gratis, pero una vez iniciado, el duckling debe ser alimentado cada 48 horas. Puedes comprar alimento equivalente a los tokens que ganaste mientras jugabas.",
                 "buttons": {
-                    "hatch": "Incubar un Duckling"
+                    "hatch": "Incubar un Patito"
                 },
                 "links": {
                     "grow_duck": {
@@ -2942,7 +3078,7 @@
             },
             "playAndEarn": {
                 "title": "5. Juega y gana",
-                "text": "Waves Ducks Metaverse es una red en expansión de mundos virtuales basada en una colección NFT única de imágenes originales de Duck. Adquiere, desarrolla y monetiza tus personajes de duck de diferentes maneras o comienza de forma totalmente gratuita para recibir recompensas reales en múltiples modos play-to-earn.",
+                "text": "Waves Ducks Metaverse es una red en expansión de mundos virtuales basada en una colección NFT única de imágenes originales de Duck. Adquiere, desarrolla y monetiza tus personajes de pato de diferentes maneras o comienza de forma totalmente gratuita para recibir recompensas reales en múltiples modos play-to-earn.",
                 "links": {
                     "duck_paper": {
                         "title": "Duck Paper 2.0",
@@ -2987,17 +3123,17 @@
                 "farming": {
                     "title": "Farming",
                     "value": "hasta {{price}} EGG/mes",
-                    "text": "Coloca el duck en un nido y consigue EGGs. El coste del nido es de 1 EGG. El poder de farming depende de la rareza."
+                    "text": "Coloca el pato en un nido y consigue EGGs. El coste del nido es de 1 EGG. El poder de farming depende de la rareza."
                 },
                 "metaverse": {
                     "title": "Metaverse",
                     "value": "hasta {{price}} CF/mes",
-                    "text": "Alquila o juega con tu duck como personaje principal en uno de los juegos del Metaverso y obtén recompensas."
+                    "text": "Alquila o juega con tu pato como personaje principal en uno de los juegos del Metaverso y obtén recompensas."
                 },
                 "trade": {
                     "title": "Comercia",
                     "value": "hasta 140 EGG",
-                    "text": "El precio y la demanda de un duck dependen de sus genes, rareza, capacidad de reproducción y logros desbloqueados."
+                    "text": "El precio y la demanda de un pato dependen de sus genes, rareza, capacidad de reproducción y logros desbloqueados."
                 }
             },
             "collective_farms": {
@@ -3013,12 +3149,12 @@
     "duck_wars": {
         "choose_farms": {
             "title": "Escoge Granja Colectiva",
-            "content": "Cada granja colectiva tiene sus propios ducks en las guerras y su propia estrategia financiera. Entonces, tu elección afecta qué ducks jugarás y qué tokens de granja obtendrás.",
+            "content": "Cada granja colectiva tiene sus propios patos en las guerras y su propia estrategia financiera. Entonces, tu elección afecta qué patos jugarás y qué tokens de granja obtendrás.",
             "tips": {
                 "tip_1": "La recompensa será en tokens de granja colectiva, estos tokens te darán $EGG. Así que comprueba su estrategia financiera.",
-                "tip_2": "Cada granja tiene su propio conjunto de ducks con los que jugarás. Comprueba si estos ducks son fuertes y sabes ganar con sus cartas.",
+                "tip_2": "Cada granja tiene su propio conjunto de patos con los que jugarás. Comprueba si estos patos son fuertes y sabes ganar con sus cartas.",
                 "tip_3": "Tu recompensa en una sola partida depende de los niveles del manto de los ducks. Así que presta atención al nivel medio del manto.",
-                "tip_4": "La cantidad de jugadores afecta el tiempo que tienes que esperar para tomar un duck en particular, por lo que si la cantidad de jugadores es mucho mayor que la cantidad de ducks, tendrás que esperar más tiempo.",
+                "tip_4": "La cantidad de jugadores afecta el tiempo que tienes que esperar para tomar un pato en particular, por lo que si la cantidad de jugadores es mucho mayor que la cantidad de ducks, tendrás que esperar más tiempo.",
                 "tip_5": "Recuerda que no puedes cambiar la granja colectiva en “X tiempo”"
             },
             "guide_link": "Guía completa"
@@ -3144,22 +3280,22 @@
             },
             "core_team_2": {
                 "title": "Y éste es nuestro equipo principal",
-                "text": "Este es nuestro Escuadrón. Son los tatarabuelos de todos los ducks del Metaverso. Todos los ducks del juego tienen al menos un gen de uno de ellos."
+                "text": "Este es nuestro Escuadrón. Son los tatarabuelos de todos los patos del Metaverso. Todos los patos del juego tienen al menos un gen de uno de ellos."
             },
             "duck": {
-                "title": "El Duck",
-                "text_1": "El duck es el centro del metaverso de Waves Ducks. Lo necesitarás para realizar casi todas las acciones de la plataforma. Cada duck tiene un nombre y un número de serie.",
-                "text_2": "Puede conseguir un duck en el Mercado de un miembro de nuestra comunidad, para criarlo y luego crecer a partir de un duckling, o conseguirlo en una incubadora."
+                "title": "El pato",
+                "text_1": "El pato es el centro del metaverso de Waves Ducks. Lo necesitarás para realizar casi todas las acciones de la dockinga. Cada pato tiene un nombre y un número de serie.",
+                "text_2": "Puede conseguir un pato en el Mercado de un miembro de nuestra comunidad, para criarlo y luego crecer a partir de un patito, o conseguirlo en una incubadora."
             },
             "genotype": {
                 "title": "El Genotipo",
-                "text_1": "Cada duck tiene su conjunto único de 8 genes. Cada gen es responsable de uno de los atributos: pelo, cejas, ojos, pico, cuerpo, ala izquierda, ala derecha y cola.",
-                "text_2": "Por ejemplo, que el gen “A” aparezca en primer lugar en un genotipo significa tener el peinado de un duck Elon (AAAAAAAA); si el gen “K” aparece en primer lugar, el peinado se heredará de un duck Drama Queen (KKKKKKKK)"
+                "text_1": "Cada pato tiene su conjunto único de 8 genes. Cada gen es responsable de uno de los atributos: pelo, cejas, ojos, pico, cuerpo, ala izquierda, ala derecha y cola.",
+                "text_2": "Por ejemplo, que el gen “A” aparezca en primer lugar en un genotipo significa tener el peinado de un pato Elon (AAAAAAAA); si el gen “K” aparece en primer lugar, el peinado se heredará de un pato Drama Queen (KKKKKKKK)"
             },
             "generation": {
                 "title": "Generación",
-                "text_1": "Los ducks de la incubadora pertenecen a la generación G, que significa Génesis. La cría (que trataremos en detalle un poco más adelante) produce un duckling que puede convertirse en duck de las siguientes generaciones:",
-                "text_2": "Un duck adulto pertenece a la generación siguiente a la del progenitor más joven:\nGénesis + Génesis = Héroe;\nHéroe + Héroe o Génesis = Ideal;\nIdeal + Ideal, o Héroe, o Génesis = Caballero, etc.",
+                "text_1": "Los patos de la incubadora pertenecen a la generación G, que significa Génesis. La cría (que trataremos en detalle un poco más adelante) produce un patito que puede convertirse en pato de las siguientes generaciones:",
+                "text_2": "Un pato adulto pertenece a la generación siguiente a la del progenitor más joven:\nGénesis + Génesis = Héroe;\nHéroe + Héroe o Génesis = Ideal;\nIdeal + Ideal, o Héroe, o Génesis = Caballero, etc.",
                 "generations": {
                     "genesis": "Genesis",
                     "hero": "Héroe",
@@ -3173,8 +3309,8 @@
             },
             "color": {
                 "title": "Color",
-                "text_1": "El color de fondo del duck se determina aleatoriamente:",
-                "text_2": "El fondo no afecta a nada excepto a los nidos, cuyo color tiene que coincidir para que el duck sea rentable. Pero hablaremos de ello más adelante.",
+                "text_1": "El color de fondo del pato se determina aleatoriamente:",
+                "text_2": "El fondo no afecta a nada excepto a los nidos, cuyo color tiene que coincidir para que el pato sea rentable. Pero hablaremos de ello más adelante.",
                 "colors": {
                     "red": "Rojo",
                     "yellow": "Amarillo",
@@ -3184,37 +3320,37 @@
             },
             "rarity": {
                 "title": "Rareza",
-                "text_1": "Un indicador de la singularidad del duck. Por ejemplo, un 4% de rareza significa que hay muchos ducks con el mismo conjunto de genes. Cuanto más raro sea el duck, mayor será su valor en todos los aspectos del juego.",
-                "text_2": "Sin embargo, no es un valor fijo. Cuando aparece un duck con los mismos genes, la rareza de tu duck disminuye. Por lo tanto, tu misión es conseguir un duck con el conjunto de genes más único de todos."
+                "text_1": "Un indicador de la singularidad del duck. Por ejemplo, un 4% de rareza significa que hay muchos patos con el mismo conjunto de genes. Cuanto más raro sea el duck, mayor será su valor en todos los aspectos del juego.",
+                "text_2": "Sin embargo, no es un valor fijo. Cuando aparece un pato con los mismos genes, la rareza de tu pato disminuye. Por lo tanto, tu misión es conseguir un pato con el conjunto de genes más único de todos."
             },
             "breedability": {
                 "title": "Criabilidad",
-                "text_1": "Cada duck puede reproducirse inicialmente. La reproducción es un proceso de fusión de los genes de dos ducks fértiles, en el que el duckling resultante puede criarse hasta convertirse en un valioso duck único. Tras la cría, un duck padre se vuelve “estéril”.",
-                "text_2": "Los ducks que pueden tener descendencia se valoran mucho más que los estériles."
+                "text_1": "Cada pato puede reproducirse inicialmente. La reproducción es un proceso de fusión de los genes de dos patos fértiles, en el que el patito resultante puede criarse hasta convertirse en un valioso pato único. Tras la cría, un pato padre se vuelve “estéril”.",
+                "text_2": "Los patos que pueden tener descendencia se valoran mucho más que los estériles."
             },
             "how_to_breed_1": {
                 "title": "¿Cómo criar un Duck?",
-                "text": "Supongamos que tiene dos ducks que “Se pueden criar” y necesita urgentemente uno nuevo. Entonces, ¿cómo se produce la cría?"
+                "text": "Supongamos que tiene dos patos que “Se pueden criar” y necesita urgentemente uno nuevo. Entonces, ¿cómo se produce la cría?"
             },
             "how_to_breed_2": {
-                "duckling": "Duckling"
+                "duckling": "Patito"
             },
             "how_to_breed_3": {
                 "text": "Verás, los padres se volvieron estériles y ya no pueden reproducirse."
             },
             "duckling": {
-                "title": "Duckling",
-                "text_1": "Un duckling puede convertirse en un Duck NFT si se le proporciona un alimento equivalente a 100 SPICE.",
-                "text_2": "Cuando el duckling alcance un nivel de crecimiento del 100%, podrás convertirlo en duck. Como resultado, obtendrás un duck de generación superior, que podrás utilizar para criar, farmear EGG, en juegos del Metaverso, y también intercambiar por EGG en el mercado."
+                "title": "Patito",
+                "text_1": "Un patito puede convertirse en un Pato NFT si se le proporciona un alimento equivalente a 100 SPICE.",
+                "text_2": "Cuando el patito alcance un nivel de crecimiento del 100%, podrás convertirlo en duck. Como resultado, obtendrás un pato de generación superior, que podrás utilizar para criar, farmear EGG, en juegos del Metaverso, y también intercambiar por EGG en el mercado."
             },
             "new_duck": {
-                "duckling": "Duckling",
-                "duck": "Duck de generación superior"
+                "duckling": "Patito",
+                "duck": "Pato de generación superior"
             },
             "how_to_use_duck_1": {
-                "title": "Ya has convertido a tu duckling en un duck, ¿y ahora qué?",
-                "text_1": "El Duck Criado pertenece a una generación superior a la de sus padres y recibe la combinación de genes de éstos. El Duck es único, con una rareza del 100% y capacidad de reproducción.",
-                "text_2": "Además, recibe un logro, “Adulto: Duck criado a partir de duckling”. Un logro es un hecho distintivo de la biografía del duck, que lo hace más preciado."
+                "title": "Ya has convertido a tu patito en un pato, ¿y ahora qué?",
+                "text_1": "El Pato Criado pertenece a una generación superior a la de sus padres y recibe la combinación de genes de éstos. El pato es único, con una rareza del 100% y capacidad de reproducción.",
+                "text_2": "Además, recibe un logro, “Adulto: Pato criado a partir de patito”. Un logro es un hecho distintivo de la biografía del duck, que lo hace más preciado."
             },
             "how_to_use_duck_2": {
                 "title": "Entonces, ¿cómo utilizar tu Pato?",
@@ -3244,8 +3380,8 @@
                         }
                     },
                     "content": {
-                        "pros": "Se trata de unos ingresos estables. Una vez el duck este en el nido, no tienes que hacer nada más que cobrar los ingresos.",
-                        "cons": "No es un proceso rápido. Para obtener un buen beneficio, necesitarás una granja entera llena de ducks raros, lo que requerirá una gran inversión."
+                        "pros": "Se trata de unos ingresos estables. Una vez el pato este en el nido, no tienes que hacer nada más que cobrar los ingresos.",
+                        "cons": "No es un proceso rápido. Para obtener un buen beneficio, necesitarás una granja entera llena de patos raros, lo que requerirá una gran inversión."
                     }
                 },
                 "play_and_earn": {
@@ -3269,7 +3405,7 @@
                     "item": {
                         "title": "3. Muévete y gana",
                         "text_1": "Waves Ducks Hunt es un juego de realidad aumentada sobre la búsqueda de tesoros. Necesitarás un dispositivo móvil con GPS para localizar y abrir los Golden EGGs, que aparecen como si estuvieran en tu ubicación en el mundo real.",
-                        "text_2": "El duck vuela alrededor de la última ubicación conocida del jugador y pone Golden EGGs con recompensas en su interior. El objetivo es cazarlos antes de que se agote el tiempo.",
+                        "text_2": "El pato vuela alrededor de la última ubicación conocida del jugador y pone Golden EGGs con recompensas en su interior. El objetivo es cazarlos antes de que se agote el tiempo.",
                         "buttons": {
                             "hunt": {
                                 "title": "Gana <span>$EGG y NFT</span>",
@@ -3287,15 +3423,15 @@
                         }
                     },
                     "content": {
-                        "pros": "Puede haber recompensas realmente valiosas dentro de los EGGs, y puedes empezar a recogerlas incluso sin un duck. Pero cuantos más ducks raros envíes al juego, más EGGs aparecerán a tu alrededor.",
-                        "cons": "Los EGGs de tus ducks son visibles para todos los demás jugadores y ellos también pueden intentar abrirlos. ¡Así que tienes que ser muy rápido!"
+                        "pros": "Puede haber recompensas realmente valiosas dentro de los EGGs, y puedes empezar a recogerlas incluso sin un duck. Pero cuantos más patos raros envíes al juego, más EGGs aparecerán a tu alrededor.",
+                        "cons": "Los EGGs de tus patos son visibles para todos los demás jugadores y ellos también pueden intentar abrirlos. ¡Así que tienes que ser muy rápido!"
                     }
                 },
                 "build_collection": {
                     "item": {
                         "title": "4. Crear una colección",
-                        "text_1": "Además de los ingresos pasivos, nada le impide utilizar el comercio de ducks como fuente de ingresos activos.",
-                        "text_2": "Negocia un precio y compra ducks valiosos baratos a otros jugadores y véndelos más caros. Incuba ducks más raros e intercámbialos para obtener el máximo beneficio. O puedes quemar ducks inútiles y obtener algo más valioso a cambio.",
+                        "text_1": "Además de los ingresos pasivos, nada le impide utilizar el comercio de patos como fuente de ingresos activos.",
+                        "text_2": "Negocia un precio y compra patos valiosos baratos a otros jugadores y véndelos más caros. Incuba patos más raros e intercámbialos para obtener el máximo beneficio. O puedes quemar patos inútiles y obtener algo más valioso a cambio.",
                         "buttons": {
                             "trade": {
                                 "title": "Gana <span>est {{value}} EGG</span>"
@@ -3306,7 +3442,7 @@
                         },
                         "links": {
                             "about": {
-                                "title": "Todo sobre los ducks",
+                                "title": "Todo sobre los patos",
                                 "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks"
                             }
                         }
@@ -3328,7 +3464,7 @@
             },
             "hatching": {
                 "title": "Incubación adicional",
-                "tooltip": "La incubación aumenta el número de EGGs que puedes incubar sin añadir nuevos ducks al juego",
+                "tooltip": "La incubación aumenta el número de EGGs que puedes incubar sin añadir nuevos patos al juego",
                 "bonus": "{{value}} eggs"
             },
             "stealing": {
@@ -3345,23 +3481,23 @@
             },
             "ART-GNGR_BREAD": {
                 "title": "Galletas de jengibre",
-                "tooltip": "Las Galletas de jengibre, hacen que todos tus ducks vuelen en un radio de 1 km a tu alrededor",
-                "bonus": "Hace que todos tus ducks vuelen en un radio de 1 km a tu alrededor"
+                "tooltip": "Las Galletas de jengibre, hacen que todos tus patos vuelen en un radio de 1 km a tu alrededor",
+                "bonus": "Hace que todos tus patos vuelen en un radio de 1 km a tu alrededor"
             },
             "ART-TINSEL": {
                 "title": "Espumillón",
-                "tooltip": "Los espumillones, hace que todos tus ducks pongan EGGs al instante.",
-                "bonus": "Hace que todos tus ducks pongan EGGs al instante."
+                "tooltip": "Los espumillones, hace que todos tus patos pongan EGGs al instante.",
+                "bonus": "Hace que todos tus patos pongan EGGs al instante."
             },
             "ART-STINSEL": {
                 "title": "Super Espumillón",
-                "tooltip": "Los super espumillones, hace que todos tus ducks pongan múltiples EGGs al instante.",
-                "bonus": "Hace que todos tus ducks pongan múltiples EGGs al instante."
+                "tooltip": "Los super espumillones, hace que todos tus patos pongan múltiples EGGs al instante.",
+                "bonus": "Hace que todos tus patos pongan múltiples EGGs al instante."
             },
             "ART-XTINSEL": {
                 "title": "Espumillón extremo",
-                "tooltip": "Los espumillones extremos, hace que todos tus ducks pongan muchos EGGs al instante.",
-                "bonus": "Hace que todos tus ducks pongan muchos EGGs al instante."
+                "tooltip": "Los espumillones extremos, hace que todos tus patos pongan muchos EGGs al instante.",
+                "bonus": "Hace que todos tus patos pongan muchos EGGs al instante."
             }
         },
         "dialog": {
@@ -3377,13 +3513,13 @@
             },
             "hatching": {
                 "title": "Incubación",
-                "description": "Aumenta el número de EGGs que puedes incubar sin ducks",
+                "description": "Aumenta el número de EGGs que puedes incubar sin patos",
                 "bonus": "+{{bonus}} eggs por día"
             }
         },
         "map": {
             "notifications": {
-                "duck_shown": "¡Tus Ducks son ahora visibles para todos los demás jugadores!"
+                "duck_shown": "¡Tus patos son ahora visibles para todos los demás jugadores!"
             }
         },
         "skillTree": {
@@ -3415,7 +3551,7 @@
         },
         "second_step": {
             "title": "Obtenga recompensas",
-            "description": "Cada Golden EGG que encuentres puede traerte varios ducks NFT como: duck estéril, o duck NFT, específico para tu región. También puedes conseguir tokens SPICE o un objeto de inventario que podrás usar en el metaverso de los ducks de Waves para sobrecargar las recompensas o vender en el Mercado.",
+            "description": "Cada Golden EGG que encuentres puede traerte varios patos NFT como: pato estéril, o pato NFT, específico para tu región. También puedes conseguir tokens SPICE o un objeto de inventario que podrás usar en el metaverso de los patos de Waves para sobrecargar las recompensas o vender en el Mercado.",
             "cards": {
                 "token": {
                     "title": "$SPICE",
@@ -3423,19 +3559,19 @@
                 },
                 "local_legend": {
                     "title": "Leyenda local",
-                    "subtitle": "Un duck sólo para regiones"
+                    "subtitle": "Un pato sólo para regiones"
                 },
                 "unique": {
-                    "title": "Zoe Duck",
+                    "title": "Zoe pato",
                     "subtitle": "colaboración con artistas"
                 },
                 "genesis": {
                     "title": "Duck NFT",
-                    "subtitle": "genesis ducks"
+                    "subtitle": "genesis patos"
                 },
                 "duckling": {
-                    "title": "Duckling NFT",
-                    "subtitle": "20% duckling"
+                    "title": "Patito NFT",
+                    "subtitle": "20% patito"
                 },
                 "earn": {
                     "title": "Un APY de hasta el 300%",
@@ -3446,7 +3582,7 @@
         "about_spice": {
             "caption": "¿Qué es el",
             "title": "token Spice",
-            "description": "<p>Presentamos un nuevo token de recompensa. Atrapa e incuba Golden EGGs y recibe valiosos $SPICE. Usa el token para alimentar a tus ducklings y convertirlos en poderosos ducks.</p><p>El token se lanzará con una emisión limitada de 1.000.000 $SPICE.</p>",
+            "description": "<p>Presentamos un nuevo token de recompensa. Atrapa e incuba Golden EGGs y recibe valiosos $SPICE. Usa el token para alimentar a tus patitos y convertirlos en poderosos ducks.</p><p>El token se lanzará con una emisión limitada de 1.000.000 $SPICE.</p>",
             "link": "Más información"
         },
         "third_step": {
@@ -3459,7 +3595,7 @@
         },
         "metaverse": {
             "title": "Repite y explora el metaverso",
-            "description": "Caza para entrar en el metaverso de Waves Ducks, un mundo online de juegos play2earn. Puedes usar tus recompensas en los juegos para luchar, competir o criar ducks NFT y construir tu propio imperio de ducks.",
+            "description": "Caza para entrar en el metaverso de Waves Ducks, un mundo online de juegos play2earn. Puedes usar tus recompensas en los juegos para luchar, competir o criar patos NFT y construir tu propio imperio de ducks.",
             "link": "Más información"
         },
         "socials": {
@@ -3492,7 +3628,7 @@
             }
         },
         "step_2": {
-            "title": "¿Eres un cazador de ducks al que le encantan Waves Ducks y quieres contárselo al mundo? ¡Queremos tu ayuda!",
+            "title": "¿Eres un cazador de patos al que le encantan Waves Ducks y quieres contárselo al mundo? ¡Queremos tu ayuda!",
             "text": "Puedes ganar hasta $40 en $EGG si tu vídeo aparece en la campaña de lanzamiento de nuestra nueva aplicación móvil.",
             "cards": {
                 "easy": {
@@ -3538,5 +3674,12 @@
             "unblock": "Desbloquear",
             "pay": "Pagar"
         }
+    },
+    "animals": {
+        "ducks": "Patos",
+        "turtles": "Tortugas",
+        "mutants": "Mutantes",
+        "canines": "Caninos",
+        "felines": "Felinos"
     }
 }

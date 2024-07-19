@@ -80,6 +80,38 @@ export interface TurtleProps {
     productivity?: number;
 }
 
+export interface CanineProps {
+    assetId: string;
+    genotype: string;
+    genesTemplate: string;
+    generation: string;
+    color: string;
+    issueNumber: number;
+    achievements: string[];
+    parents: string[];
+    offspring?: string;
+    caninesWithSameGenotype: number;
+    caninesWithSameGenesTemplate: number;
+    excluded: boolean;
+    productivity?: number;
+}
+
+export interface FelineProps {
+    assetId: string;
+    genotype: string;
+    genesTemplate: string;
+    generation: string;
+    color: string;
+    issueNumber: number;
+    achievements: string[];
+    parents: string[];
+    offspring?: string;
+    felinesWithSameGenotype: number;
+    felinesWithSameGenesTemplate: number;
+    excluded: boolean;
+    productivity?: number;
+}
+
 export interface DuckEntity extends NftEntity, DuckProps {
     auction: AuctionEntity;
     connections: ConnectionEntity[];
@@ -87,6 +119,18 @@ export interface DuckEntity extends NftEntity, DuckProps {
 }
 
 export interface TurtleEntity extends NftEntity, TurtleProps {
+    auction: AuctionEntity;
+    connections: ConnectionEntity[];
+    locks: NftLockEntity[];
+}
+
+export interface CanineEntity extends NftEntity, CanineProps {
+    auction: AuctionEntity;
+    connections: ConnectionEntity[];
+    locks: NftLockEntity[];
+}
+
+export interface FelineEntity extends NftEntity, FelineProps {
     auction: AuctionEntity;
     connections: ConnectionEntity[];
     locks: NftLockEntity[];

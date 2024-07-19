@@ -1,0 +1,29 @@
+@import 'src/styles/mixins';
+
+.title {
+    margin-bottom: 15px;
+}
+
+.achievements {
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.achievement {
+    height: 30px;
+}
+
+.video {
+    padding-top: 20px;
+}
+
+.tags {
+    justify-content: center;
+}
+
+.pokras {
+    @include f-center();
+    @include square(160);
+    @include radius(20);
+    background: no-repeat url('./img/pokras-background.svg') 50% / cover;
+}

@@ -1,7 +1,7 @@
 import { useQuery, type UseQueryResult } from 'react-query';
 
-import type { PossibleTurtle } from '$shared/types';
 import type { WithFarmPowerParams } from '$shared/types/turtles';
+import { PossibleAnimal } from '$shared/types/animals';
 
 import productionService from '$/services/api/production';
 import turtlesBreedingService from '$/services/api/turtles-breeding';
@@ -16,15 +16,15 @@ export const chanceToGetTurtleQueryKey = (firstTurtleName: string, secondTurtleN
 const useChanceToGetTurtle = (
     firstTurtleName: string,
     secondTurtleName: string,
-): UseQueryResult<Array<PossibleTurtle & WithFarmPowerParams>> =>
+): UseQueryResult<Array<PossibleAnimal & WithFarmPowerParams>> =>
     useQuery(
         chanceToGetTurtleQueryKey(firstTurtleName, secondTurtleName),
         async () =>
             uniqBy(
                 ({ genotype }) => genotype,
                 await turtlesBreedingService
-                    .getPossibleTurtles(firstTurtleName, secondTurtleName)
-                    .then((turtles) => productionService.addTurtleRarity(turtles)), // TODO: turtles
+                    .getPossibleAnimals(firstTurtleName, secondTurtleName)
+                    .then((turtles) => productionService.addAnimalRarity(turtles)), // TODO: turtles
             ),
         { staleTime: Infinity },
     );

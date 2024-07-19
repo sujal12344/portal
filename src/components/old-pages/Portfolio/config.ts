@@ -199,3 +199,18 @@ export const getTurtlesForSelectedBeach = ({ items, selectTurtleForBeachColor }:
 
         return !onSale && !onFarming && color === selectTurtleForBeachColor;
     });
+
+interface IGetCaninesForSelectedDocking {
+    items: any;
+    selectCanineForDockingColor: string | null;
+}
+
+export const getCaninesForSelectedDocking = ({
+    items,
+    selectCanineForDockingColor,
+}: IGetCaninesForSelectedDocking): any[] =>
+    items[Tabs.Canines].filter(({ onSale, onFarming, name }) => {
+        const color = name.split('-')[2][1];
+
+        return !onSale && !onFarming && color === selectCanineForDockingColor;
+    });

@@ -1,98 +1,60 @@
 import type { FC } from 'react';
 import { useTranslation } from 'react-i18next';
-import cn from 'classnames';
 
 import { HatchTurtleLinks } from '$shared/utils/links';
 
 import turtleIcon from '$/assets/svg/turtles/turtle-hatching.svg';
 import Button from '$/components/common/Button';
-import ExternalLink from '$/components/common/ExternalLink';
-import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
 
-import PreviewCard from './PreviewCard';
 import HatchingTurtle from './HatchingTurtle';
 import { usePageData } from './hooks';
 import { cardsData } from './config';
 import st from './HatchTurtlePage.module.scss';
+import HatchPage from '../HatchPage';
 
 const HatchTurtlePage: FC = () => {
     const { t } = useTranslation();
     const { hatchingTurtles = [], lastBlock = {}, updatePageData, buyTurtle } = usePageData();
 
+    const buyTurtleButton = (): JSX.Element => (
+        <Button
+            fluid
+            className={st.button}
+            color="pink"
+            type="icon-rounded"
+            onClick={buyTurtle}
+            startIcon={<img src={turtleIcon} alt="" className={st.icon} />}
+        >
+            {t('hatch_turtle.buttons.buy')}
+        </Button>
+    );
+
+    const introductionTexts = () => (
+        <>
+            <p className={st.text}>{t('hatch_turtle.p1')}</p>
+            <span className={st.pink}>{t('hatch_turtle.p2_pink')}</span>
+            <p className={st.text}>{t('hatch_turtle.p2_white')}</p>
+        </>
+    );
+
+    const links = [
+        {
+            title: 'hatch_turtle.links.about_turtles.title',
+            url: HatchTurtleLinks.AboutTurtles,
+        },
+    ];
+
     return (
-        <div className={st.layout}>
-            <div className={st.content}>
-                <div className={st.block}>
-                    <p className={st.text}>{t('hatch_turtle.p1')}</p>
-
-                    <p className={st.text}>
-                        <span className={st.pink}>{t('hatch_turtle.p2_pink')}</span>
-
-                        {t('hatch_turtle.p2_white')}
-                    </p>
-
-                    <div className={st.links}>
-                        <ExternalLink href={HatchTurtleLinks.AboutTurtles}>
-                            {t('hatch_turtle.links.about_ducks.title')}
-                        </ExternalLink>
-                    </div>
-                </div>
-
-                {Boolean(hatchingTurtles.length) && (
-                    <div className={cn(st.block, st.hatchedDucksList)}>
-                        {hatchingTurtles.map((params) => (
-                            <HatchingTurtle
-                                key={params.txId}
-                                updatePageData={updatePageData}
-                                lastBlock={lastBlock}
-                                turtle={params}
-                            />
-                        ))}
-                    </div>
-                )}
-
-                <div className={st.block}>
-                    {/* <Button
-                        fluid
-                        className={st.button}
-                        href={ROUTES.MARKETPLACE_OFFERS}
-                        color="pink"
-                        type="icon-rounded"
-                        startIcon={<img src={duckIcon} alt="" className={st.icon} />}
-                    >
-                        {t('hatch_turtle.buttons.buy')}
-                    </Button> */}
-
-                    <Button
-                        fluid
-                        className={st.button}
-                        color="pink"
-                        type="icon-rounded"
-                        onClick={buyTurtle}
-                        startIcon={<img src={turtleIcon} alt="" className={st.icon} />}
-                    >
-                        {t('hatch_turtle.buttons.buy')}
-                    </Button>
-                </div>
-            </div>
-
-            <div className={cn(st.cards)}>
-                <MobileScrollerContainer className={st.cardsMiddle}>
-                    <div className={st.cardsInner}>
-                        {cardsData.map(({ gene, name, background, img }) => (
-                            <PreviewCard
-                                className={st.card}
-                                key={gene}
-                                background={background}
-                                img={img}
-                                title={name}
-                                meta={gene}
-                            />
-                        ))}
-                    </div>
-                </MobileScrollerContainer>
-            </div>
-        </div>
+        <HatchPage
+            Texts={introductionTexts}
+            links={links}
+            Buttons={buyTurtleButton}
+            cardsData={cardsData}
+            hatchingAnimals={hatchingTurtles}
+            HatchingElement={HatchingTurtle}
+            lastBlock={lastBlock}
+            updatePageData={updatePageData}
+        />
     );
 };
 

@@ -126,7 +126,7 @@ const processBatch = async (batch) => {
 };
 const processUpdateNft = async () => {
     const nfts = await nftsRepository.getAllNftProps({
-        type: { $in: ['DUCK', 'TTsRTL'] },
+        type: { $in: ['DUCK', 'TRTL'] },
     });
     const ducks = await ducksRepository.getAllDuckProps({});
     const turtles = await turtlesRepository.getAllTurtlesProps({});

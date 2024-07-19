@@ -1,4 +1,4 @@
-import type { External, Internal, Paged, Pagination, Sort, UserTurtlesFilters } from '../types';
+import type { External, Internal, Paged, Pagination, Sort, UserAnimalsFilters } from '../types';
 import turtlesRepository from '../repository/turtles-repository';
 import { calculateRarity } from '../domain/ducks'; // TODO: turtles
 import { withFallbackPaging } from '../domain/api';
@@ -44,7 +44,7 @@ export const getOneTurtle = async (assetId: string) => {
 
 export const getUsersTurtles = async (
     address: string,
-    filters?: UserTurtlesFilters,
+    filters?: UserAnimalsFilters,
     sort?: Sort,
     pagination?: Pagination,
 ) => {

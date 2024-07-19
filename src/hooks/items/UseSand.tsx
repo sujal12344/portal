@@ -13,12 +13,14 @@ import { useTurtleDetails, useTurtleParams } from '../turtle';
 
 export const useSand = (): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
-    return useQuery(['sand', address], () => farmingTurtlesService.getEmptySands(address), { staleTime: Infinity });
+    return useQuery(['sand', address], () => farmingTurtlesService.getEmptySands(address), {
+        staleTime: Infinity,
+    });
 };
 
-export const useSandPrice = (): UseQueryResult<eggint> => {
+export const useSandPrice = (price = 2e8): UseQueryResult<eggint> => {
     const address = useSelector(authAddressSelector);
-    return useQuery(['sand-price', address], () => pricesAndBalanceService.getBeachPriceForUser(address), {
+    return useQuery(['sand-price', address], () => pricesAndBalanceService.getPerchPriceForUser(address, price), {
         staleTime: Infinity,
     });
 };
@@ -96,7 +98,7 @@ const SandProvider: FC<PerchProviderProps> = (props) => {
     );
 
     const changeNftId = useCallback(
-        (name: string) => {
+        async (name: string) => {
             setNftId(name);
             if (!turtleDetails?.name?.endsWith('-JU')) {
                 changeSandColorLetter(color);

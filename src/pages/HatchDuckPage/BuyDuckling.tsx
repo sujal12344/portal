@@ -15,6 +15,7 @@ import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import ducklingIcon from '$/assets/svg/duckling.svg';
 
 import st from './HatchDuckPage.module.scss';
 
@@ -51,7 +52,14 @@ const BuyDuckling = (): JSX.Element => {
     return (
         <div className={st.buttonsContainer}>
             {ducklingPrice != null ? (
-                <Button fluid color="yellow" onClick={buyDuckling} className={st.hatchButtons}>
+                <Button
+                    fluid
+                    className={st.button}
+                    color="yellow"
+                    type="icon-rounded"
+                    onClick={buyDuckling}
+                    startIcon={<img src={ducklingIcon} alt="duckling" className={st.icon} />}
+                >
                     {ducklingPrice === 0
                         ? t('hatch_duckling.buy_free', { ducklingSpentCoupons })
                         : t('hatch_duckling.buy', {
@@ -63,8 +71,8 @@ const BuyDuckling = (): JSX.Element => {
                 'Error: duckling price is not defined'
             )}
             <Button
-                className={st.hatchButtons}
-                color="yellow"
+                className={st.ducklingOverview}
+                color="darkGray"
                 onClick={() => history.push(`portfolio/${userAddress}/genesis-baby-duck`)}
             >
                 {t('hatch_duckling.duckling_overview')}

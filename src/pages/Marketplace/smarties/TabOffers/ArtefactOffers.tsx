@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from 'react';
-import { useHistory } from 'react-router-dom';
+import { useHistory, useLocation } from 'react-router-dom';
 
 import useAuth from '$/hooks/useAuth';
 import usePrice from '$/hooks/exchangers/usePrice';
@@ -23,6 +23,9 @@ import st from './TabOffers.module.scss';
 const ArtefactOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
     const history = useHistory();
+    const location = useLocation();
+    const searchParams = new URLSearchParams(location.search);
+    const animalType = searchParams.get('itemType') as string;
     const { currentParam: dealType } = useFilters('dealType');
 
     const eggPrice = usePrice('EGG/USDT');
@@ -76,7 +79,7 @@ const ArtefactOffers = (): JSX.Element => {
     }
 
     if (!artefacts.length) {
-        return <EmptyIssue />;
+        return <EmptyIssue animalType={animalType} />;
     }
 
     return (

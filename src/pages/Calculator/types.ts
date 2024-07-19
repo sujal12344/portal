@@ -1,6 +1,8 @@
 enum AnimalsType {
-    DUCKS,
-    TURTLES,
+    DUCKS = 'ducks',
+    TURTLES = 'turtles',
+    CANINES = 'canines',
+    FELINES = 'felines',
 }
 
 export default AnimalsType;

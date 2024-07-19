@@ -11,6 +11,12 @@ import incubatorTurtlesService from './TurtlesIncubatorService';
 import farmingService from './FarmingService';
 import veggFarmingService from './VeggFarmingService';
 
+import FelinesIncubatorService from './FelinesIncubatorService';
+import CaninesIncubatorService from './CaninesIncubatorService';
+
+import canineBreedingService from './CanineBreedingService';
+import felineBreedingService from './FelineBreedingService';
+
 class BackendProductionService extends CommonProductionService {
     protected helperService = helperService;
 
@@ -24,9 +30,18 @@ class BackendProductionService extends CommonProductionService {
 
     protected breedingTurtlesService = breedingTurtlesService;
 
+    protected incubatorFelinesService = FelinesIncubatorService;
+
+    protected incubatorCaninesService = CaninesIncubatorService;
+
+    protected breedingCaninesService = canineBreedingService;
+
+    protected breedingFelineService = felineBreedingService;
+
     protected farmingTurtlesService = farmingTurtlesService;
 
     protected incubatorTurtlesService = incubatorTurtlesService;
+
     protected veggFarmingService = veggFarmingService;
 }
 

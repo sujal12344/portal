@@ -7,6 +7,8 @@ import { log } from '$shared/services/log';
 import helperService from '../services/HelperService';
 import ducksService from '../services/DucksService';
 import turtlesService from '../services/TurtlesService';
+import caninesService from '../services/CaninesService';
+import felinesService from '../services/FelinesService';
 import artefactService from '../services/ArtefactService';
 import pricesBalanceService from '../services/Prices&BalanceService';
 import collectiveFarmService from '../services/CollectiveFarmService';
@@ -57,11 +59,19 @@ const updateMarketplaceJob = new CronJob('*/30 * * * *', async () => {
             getOnSale: true,
             getCanBreedStatus: true,
         });
-        let readyTurtles = await turtlesService.getReadyTurtles(AUCTION_DAPP_ADDRESS, {
+        let readyTurtles = await turtlesService.getReadyAnimals(AUCTION_DAPP_ADDRESS, {
             getOnSale: true,
             getCanBreedStatus: true,
         });
         readyTurtles = readyTurtles.map((turtle) => ({ ...turtle, onSale: true }));
+        const readyCanines = await caninesService.getReadyAnimals(AUCTION_DAPP_ADDRESS, {
+            getOnSale: true,
+            getCanBreedStatus: true,
+        });
+        const readyFelines = await felinesService.getReadyAnimals(AUCTION_DAPP_ADDRESS, {
+            getOnSale: true,
+            getCanBreedStatus: true,
+        });
         const artefacts = await artefactService.fetchArtefactDetailsForAddress(AUCTION_DAPP_ADDRESS).then((artefacts) =>
             artefacts.map((artefact) =>
                 artefactService.formatArtefactData({
@@ -86,7 +96,7 @@ const updateMarketplaceJob = new CronJob('*/30 * * * *', async () => {
         );
 
         const batches = [];
-        const allNfts = [...artefacts, ...readyDucks, ...readyTurtles, ...petes];
+        const allNfts = [...artefacts, ...readyDucks, ...readyTurtles, ...readyCanines, ...readyFelines, ...petes];
         let i;
         let j;
         const chunk = 30;
@@ -120,8 +130,10 @@ const updateMarketplaceJob = new CronJob('*/30 * * * *', async () => {
                 const ducks = res.filter((item) => !item.isArtefact && item.name.startsWith('DUCK-'));
                 const items = res.filter((item) => item.isArtefact);
                 const turtles = res.filter((item) => item.name.startsWith('TRTL-'));
+                const canines = res.filter((item) => item.name.startsWith('CANI-'));
+                const felines = res.filter((item) => item.name.startsWith('FELI-'));
                 const petes = res.filter((item) => item.issuer === PETE_DAPP_ADDRESS);
-                return MarketplaceModel.set({ ducks, items, turtles, petes } as any);
+                return MarketplaceModel.set({ ducks, items, turtles, petes, canines, felines } as any);
             })
             .catch((e) => {
                 log(

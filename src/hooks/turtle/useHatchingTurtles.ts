@@ -7,7 +7,7 @@ import turtlesIncubatorService from '$/services/api/turtles-incubator';
 export const hatchingTurtlesQueryKey = (address: addressId): string[] => ['hatching-turtles', address];
 
 const useHatchingTurtles = (address: addressId): UseQueryResult<HatchingTurtlesParams[]> =>
-    useQuery(hatchingTurtlesQueryKey(address), () => turtlesIncubatorService.fetchHatchingTurtlesParams(address), {
+    useQuery(hatchingTurtlesQueryKey(address), () => turtlesIncubatorService.fetchHatchingAnimalParams(address), {
         staleTime: Infinity,
     });
 

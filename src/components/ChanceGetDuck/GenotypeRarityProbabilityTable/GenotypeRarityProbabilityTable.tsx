@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { TFunction } from 'react-i18next';
 
-import type { PossibleDuck, WithRarityParams } from '$shared/types';
-
+import type { WithRarityParams } from '$shared/types';
 import './GenotypeRarityProbabilityTable.scss';
+import { PossibleAnimal } from '$shared/types/animals';
 
 interface Props {
-    data: Array<PossibleDuck & WithRarityParams>;
+    data: Array<PossibleAnimal & WithRarityParams>;
     t: TFunction;
 }
 

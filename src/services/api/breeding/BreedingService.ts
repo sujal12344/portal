@@ -18,37 +18,6 @@ class FrontendBreedingService extends CommonBreedingService {
 
     assetsService = assetsService;
 
-    groupByRarity = (possiblePatternsWithRarity: any[]): any[] => {
-        const groupedByRarity: Record<string, any> = {};
-        const color = Color('#41a4ff');
-
-        possiblePatternsWithRarity.forEach((pattern) => {
-            const rarity = Math.round(pattern.rarity);
-            const key = `_${rarity}`;
-            if (!groupedByRarity.hasOwnProperty(key)) {
-                groupedByRarity[key] = {
-                    probability: 0,
-                    rarity,
-                    genotype: pattern.genotype,
-                };
-            }
-            groupedByRarity[key].probability += pattern.probability;
-        });
-
-        return Object.values(groupedByRarity)
-            .sort((a: any, b: any) => {
-                const keyA = parseFloat(a.probability);
-                const keyB = parseFloat(b.probability);
-                if (keyA < keyB) return 1;
-                if (keyA > keyB) return -1;
-                return 0;
-            })
-            .map((val, index) => ({
-                ...val,
-                color: color.darken(0.23 * index).hex(),
-            }));
-    };
-
     groupByFarmPower = (possiblePatternsWithFarmPower: any[]): any[] => {
         const color = Color('#41a4ff');
         const groupedByFarmPower: Record<string, any> = {};

@@ -22,13 +22,23 @@ interface PageData {
     loading: boolean;
     updatePageData: () => void;
     buyTurtle: () => void;
+    refetchHatching: () => void;
+    refetchBreeding: () => void;
 }
 
 // eslint-disable-next-line import/prefer-default-export
 export const usePageData = (): PageData => {
     const { userAddress: address } = useAuth();
-    const { data: hatchingTurtles = [], isLoading: isHatchingTurtlesLoading } = useHatchingTurtles(address);
-    const { data: breedingTurtles = [], isLoading: isBreedingTurtlesLoading } = useBreedingTurtles(address);
+    const {
+        data: hatchingTurtles = [],
+        isLoading: isHatchingTurtlesLoading,
+        refetch: refetchHatching,
+    } = useHatchingTurtles(address);
+    const {
+        data: breedingTurtles = [],
+        isLoading: isBreedingTurtlesLoading,
+        refetch: refetchBreeding,
+    } = useBreedingTurtles(address);
     const { data: lastBlock, isLoading: isLastBlockLoading } = useLastBlock({
         enabled: hatchingTurtles.length + breedingTurtles.length > 0,
     });
@@ -64,6 +74,7 @@ export const usePageData = (): PageData => {
             await waitForTransaction();
             updatePageData();
             showSuccessMessage(t, 'turtles.hatch_success');
+            refetchHatching();
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
@@ -75,5 +86,7 @@ export const usePageData = (): PageData => {
         loading: isHatchingTurtlesLoading || isLastBlockLoading || isBreedingTurtlesLoading,
         updatePageData,
         buyTurtle,
+        refetchHatching,
+        refetchBreeding,
     };
 };

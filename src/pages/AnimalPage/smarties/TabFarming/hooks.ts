@@ -1,0 +1,94 @@
+import { useHistory, useParams } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { useQueryClient } from 'react-query';
+import { useTranslation } from 'react-i18next';
+import { useContext } from 'react';
+
+import { AnimalType } from '$shared/types/animals';
+
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { authService } from '$/services/authentication';
+import transactionService from '$/services/api/transaction';
+import { showSuccessMessage } from '$/services/utils';
+import { authTypeSelector } from '$/store/selectors';
+import getUrl from '$/utils/getUrl';
+import showError from '$/utils/showError';
+import { ROUTES } from '$/constants';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { ETurtleTabs } from '$/types/turtle';
+import { DockingContext, useDockingPrice } from '$/hooks/items/UseDocking';
+import { useAnimalDetails } from '$/hooks/animals';
+
+import { useImageCacheReset } from '../../hooks';
+
+const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; handleBuyAndSend: () => void } => {
+    const history = useHistory();
+    const queryClient = useQueryClient();
+    const { nftId } = useParams<{ nftId: string }>();
+    const { t } = useTranslation();
+    const imageCacheReset = useImageCacheReset();
+
+    const { data, data: { assetId, name } = {} } = useAnimalDetails(nftId, animalType);
+    const { data: price } = useOracleStaticValue('caninePerchFee');
+    const { data: dockingPrice } = useDockingPrice(Number(price));
+    const { dockingColorLetter } = useContext(DockingContext);
+
+    const authType = useSelector(authTypeSelector);
+
+    const { data: extraFee } = useOracleStaticValue('extraFee');
+
+    const handleSend = useEffectiveCallback(async () => {
+        if (!data) {
+            return;
+        }
+
+        try {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.stakeAnimalNFT,
+                authType,
+                assetId,
+                extraFee,
+                animalType,
+                dockingColorLetter,
+            );
+
+            await waitForTransaction();
+            imageCacheReset();
+            await queryClient.invalidateQueries([`${animalType.toLowerCase()}-details`, nftId]);
+
+            history.push(getUrl(ROUTES[animalType], { nftId, tab: ETurtleTabs.MAIN }));
+
+            showSuccessMessage(t, 'portfolio.sent_to_farming', { turtleName: name });
+        } catch (err) {
+            showError(err, t);
+        }
+    });
+
+    const handleBuyAndSend = useEffectiveCallback(async () => {
+        if (dockingPrice == null) {
+            return;
+        }
+
+        try {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.buyAnimalPerch,
+                authType,
+                dockingColorLetter,
+                dockingPrice,
+                extraFee,
+                animalType,
+            );
+
+            await waitForTransaction();
+            await handleSend();
+
+            showSuccessMessage(t, 'portfolio.perch_bought');
+        } catch (err) {
+            showError(err, t);
+        }
+    });
+
+    return { handleSend, handleBuyAndSend };
+};
+
+export default useFarmingHandlers;

@@ -2,11 +2,14 @@ import { FC } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
+import { AnimalType } from '$shared/types/animals';
+
 import { useDuckDetails } from '$/hooks/duck';
 import { useEggBalance, useWavesBalance } from '$/hooks/balances';
 import Input from '$/components/common/Input';
 import Button from '$/components/common/Button';
 import useTurtleDetails from '$/hooks/turtle/useTurtleDetails';
+import { useAnimalDetails } from '$/hooks/animals';
 
 import Header from '../../components/Header';
 import Statistics from '../../components/Statistics';
@@ -16,7 +19,11 @@ import { useMakeABidHandlers, useMakeBid } from './hooks';
 import getStatisticsItems from './config';
 import st from './TabMakeABid.module.scss';
 
-const TabMakeABid: FC = () => {
+interface PropsTabMakeABid {
+    animal?: AnimalType;
+}
+
+const TabMakeABid: FC<PropsTabMakeABid> = ({ animal }) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
@@ -27,8 +34,13 @@ const TabMakeABid: FC = () => {
 
     const { data: duckDetails } = useDuckDetails(isDuck ? nftId : '');
     const { data: turtleDetails } = useTurtleDetails(isDuck ? '' : nftId);
+    const { data: animalDetails } = useAnimalDetails(nftId, animal || AnimalType.CANINES);
 
-    const data = isDuck ? duckDetails : turtleDetails;
+    let data = isDuck ? duckDetails : turtleDetails;
+
+    if (animalDetails && animal) {
+        data = animalDetails;
+    }
 
     const { data: eggBalance } = useEggBalance();
     const { data: wavesBalance } = useWavesBalance();

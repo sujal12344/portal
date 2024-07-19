@@ -81,7 +81,7 @@ const TurnIntoDuckFreeGene = ({ item }: Props): JSX.Element | null => {
             await invalidateQueryCache();
             OpenSwalWrapper(SwalType.ClaimLoader);
             updatePageData();
-            const duckData = await breedingService.getBreededDuck(userAddress, txId);
+            const duckData = await breedingService.getBreededAnimal(userAddress, txId);
             const duckImage = await ducksService.getDuckImageByAssetId(duckData.assetId);
 
             if (duckData) {

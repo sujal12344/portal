@@ -17,6 +17,7 @@ import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import TurtlePreview from '../TurtlePreview';
 import st from './HatchingTurtle.module.scss';
+import { usePageData } from '../hooks';
 
 interface State {
     turtleClaimedSwalOptions: null;
@@ -35,6 +36,7 @@ const HatchingTurtle: FC<Props> = ({ turtle, updatePageData, lastBlock }) => {
     const authType = useSelector(authTypeSelector);
     const intervalPointer = useRef<number>();
     const { data: extraFee } = useOracleStaticValue('extraFee');
+    const { refetchHatching } = usePageData();
     const [state, setState] = useState<State>({
         turtleClaimedSwalOptions: null,
         progressElement: null,
@@ -54,8 +56,8 @@ const HatchingTurtle: FC<Props> = ({ turtle, updatePageData, lastBlock }) => {
             OpenSwalWrapper(SwalType.ClaimLoader);
             await waitForTransaction();
 
-            const turtleData = await turtlesService.getOneTurtle(address, txId);
-            const turtleImage = await turtlesService.getTurtleImageByAssetId(turtleData.assetId);
+            const turtleData = await turtlesService.getOneAnimal(address, txId);
+            const turtleImage = await turtlesService.getAnimalImageByAssetId(turtleData.assetId);
             updatePageData();
 
             if (turtleData) {
@@ -65,6 +67,7 @@ const HatchingTurtle: FC<Props> = ({ turtle, updatePageData, lastBlock }) => {
                         <TurtlePreview name={turtleData.name} assetId={turtleData.assetId} turtleImg={turtleImage} />
                     ),
                 });
+                refetchHatching();
             }
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));

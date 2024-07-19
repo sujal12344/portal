@@ -1,0 +1,193 @@
+@import 'src/styles/mixins';
+@import 'src/styles/colors';
+
+.mainContainer {
+    display: grid;
+    grid-template-columns: 0.3fr 1fr;
+}
+
+.leftTabContainer {
+    display: flex;
+    flex-direction: column;
+    width: 460px;
+    border-right: 1px solid $border-color;
+    gap: 20px;
+    min-height: 90dvh;
+    color: #e8e8e8;
+
+    & > * {
+        padding: 0 40px;
+        padding-bottom: 20px;
+
+        &:not(:last-child) {
+            border-bottom: 1px solid $border-color;
+        }
+    }
+
+    .pageDescriptionContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        .guideLinks {
+            display: flex;
+            justify-content: space-around;
+        }
+    }
+
+    .breedingLinksContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        .breedingLinks {
+            background: red;
+            border-radius: 50px;
+            padding: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: black;
+            transition: 0.3s all ease-out;
+
+            &:hover {
+                filter: brightness(0.7);
+                transition: 0.3s all ease-in;
+            }
+
+            &:nth-child(1) {
+                background: var(--color-yellow);
+            }
+
+            &:nth-child(2) {
+                background: var(--dark-green);
+            }
+
+            &:nth-child(3) {
+                background: var(--color-orange);
+            }
+
+            &:nth-child(4) {
+                background: var(--color-gray);
+            }
+        }
+    }
+
+    .hatchingcardsContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+.middleContainer {
+    display: grid;
+    grid-template-columns: 400px 400px;
+    grid-template-rows: 460px 120px;
+    place-items: center;
+    margin-top: 60px;
+    justify-content: space-evenly;
+
+    .card {
+        background: #242c3d;
+        width: 340px;
+        height: 420px;
+        padding-top: 40px;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        animation: rotatecard 1s ease-in;
+        backface-visibility: hidden;
+        position: relative;
+        z-index: 1;
+
+        h4 {
+            width: 100%;
+            text-align: center;
+        }
+
+        img {
+            position: sticky;
+            width: 250px;
+            height: 250px;
+            margin: 0;
+            z-index: -1;
+        }
+
+        span {
+            height: 24px;
+            border-radius: 20px;
+            font-size: 14px;
+            padding: 1px 24px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 340px;
+            color: white;
+            height: 60px;
+            top: 100%;
+        }
+    }
+    .scaledCard {
+        img {
+            scale: 1.4;
+        }
+    }
+
+    .reducedCard {
+        //Just while the correct images not arrived.
+        img {
+            scale: 0.9;
+            border-radius: 100%;
+            border: 4px solid black;
+            filter: invert(1);
+            padding: 40px;
+        }
+    }
+
+    .animalCard {
+        width: 340px;
+        height: 420px;
+    }
+
+    .breedBtn {
+        grid-column: 1 / 3;
+        width: 400px;
+    }
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.tag {
+    margin: 5px 0 0 5px;
+}
+
+.achievements {
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.achievement {
+    height: 30px;
+}
+
+.hatchedAnimal {
+    margin: 0;
+    width: auto;
+    color: $color-white;
+}
+
+.hatchingContent[class] {
+    height: 200px;
+    margin-bottom: 0;
+}
+
+.hatchedAnimalImg[class] {
+    height: 180px;
+}

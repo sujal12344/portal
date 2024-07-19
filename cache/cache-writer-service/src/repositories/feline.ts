@@ -1,0 +1,160 @@
+import { NftsModel } from '../../../cache-common/models';
+import FelineConnectionModel, { FelineConnection } from '../../../cache-common/models/feline-connections';
+import FelinePropsModel, { FelineProps } from '../../../cache-common/models/feline-props';
+
+const felinesRepository = {
+    getLastIssuedNumber: async (assetId?: string) => {
+        if (assetId) {
+            const feline = await FelinePropsModel.findOne({
+                assetId,
+            })
+                .lean()
+                .exec();
+            return feline?.issueNumber ?? 0;
+        }
+        const feline = await FelinePropsModel.findOne().lean().sort({ issueNumber: -1 }).exec();
+        return feline?.issueNumber ?? 0;
+    },
+
+    getOneAnimal: async (assetId?: string) => {
+        if (assetId) {
+            return await FelinePropsModel.findOne({
+                assetId,
+            })
+                .lean()
+                .exec();
+        }
+        return null;
+    },
+
+    addAchievements: async (assetId, achievements: string[]): Promise<void> => {
+        await FelinePropsModel.updateOne({ assetId }, { $addToSet: { achievements } }).exec();
+    },
+
+    upsertFelineConnection: async (connection: {
+        felineId: string;
+        assetId: string;
+        type: string;
+        connectedAt: Date;
+    }): Promise<void> => {
+        await FelineConnectionModel.updateOne(
+            { felineId: connection.felineId, assetId: connection.assetId },
+            { $set: connection },
+            { upsert: true },
+        ).exec();
+    },
+
+    upsertProps: async ({
+        assetId,
+        generation,
+        color,
+        genesTemplate,
+        genotype,
+        offspring = null,
+        excluded = false,
+        issueNumber,
+        achievements = [],
+        parents = [],
+    }: { assetId: string } & Partial<FelineProps>): Promise<void> => {
+        await FelinePropsModel.updateOne(
+            { assetId },
+            {
+                $set: {
+                    genotype,
+                    generation,
+                    color,
+                    genesTemplate,
+                    offspring,
+                    excluded,
+                    issueNumber,
+                    achievements,
+                    parents,
+                },
+            },
+            { upsert: true },
+        ).exec();
+    },
+
+    processAnimalProps: async ({
+        assetId,
+        color,
+        genotype,
+        generation,
+        genesTemplate,
+        issueNumber,
+    }: { assetId: string } & Partial<FelineProps>): Promise<void> => {
+        await FelinePropsModel.updateOne(
+            { assetId },
+            {
+                $set: {
+                    assetId,
+                    color,
+                    genotype,
+                    generation,
+                    genesTemplate,
+                    issueNumber,
+                },
+            },
+            { upsert: true },
+        ).exec();
+    },
+
+    setParentingRelations: async (assetId: string, offspring: string): Promise<void> => {
+        await FelinePropsModel.updateOne({ assetId }, { $set: { offspring } }, { upsert: true }).exec();
+        await FelinePropsModel.updateOne({ assetId: offspring }, { $addToSet: { parents: assetId } }).exec();
+    },
+
+    removeOne: async (assetId: string): Promise<void> => {
+        await FelinePropsModel.updateOne({ assetId }, { $set: { excluded: true } }).exec();
+    },
+
+    removeConnection: async (connection: Partial<FelineConnection>) => {
+        return FelineConnectionModel.deleteMany(connection).exec();
+    },
+
+    updateProductivity: async (data: Array<{ genotype: string; productivity: number }> = []) => {
+        if (data.length === 0) {
+            return;
+        }
+
+        const updateParams = data.map(({ genotype, productivity }) => ({
+            updateMany: {
+                filter: { genotype },
+                update: { $set: { productivity } },
+            },
+        }));
+
+        await FelinePropsModel.bulkWrite(updateParams);
+    },
+
+    batchRemove: async (assetIds: string[]): Promise<void> => {
+        await FelinePropsModel.deleteMany({ assetId: { $in: assetIds } }).exec();
+    },
+
+    getAllFelinesProps: async (filter): Promise<FelineProps[]> => {
+        return FelinePropsModel.find(filter).exec();
+    },
+
+    addCleaningCheck: async (assetIds: string[]): Promise<void> => {
+        await FelinePropsModel.updateMany(
+            { assetId: { $in: assetIds } },
+            { $set: { cleaningCheckDate: new Date() } },
+        ).exec();
+    },
+
+    updateIssueNumber: async (
+        felines: Array<{ assetId: string; issueNumber: number }>,
+        threeDaysAgo: Date,
+    ): Promise<boolean> => {
+        const bulkOperations = felines.map((update) => ({
+            updateOne: {
+                filter: { assetId: update.assetId, cleaningCheckDate: { $lt: threeDaysAgo } },
+                update: { $set: { issueNumber: update.issueNumber } },
+            },
+        }));
+        const updates = await FelinePropsModel.bulkWrite(bulkOperations);
+        return updates.isOk();
+    },
+};
+
+export default felinesRepository;

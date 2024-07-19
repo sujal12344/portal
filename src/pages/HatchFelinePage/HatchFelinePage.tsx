@@ -1,0 +1,52 @@
+import { useTranslation } from 'react-i18next';
+
+import Button from '$/components/common/Button';
+
+import st from '../HatchPage/HatchPage.module.scss';
+import { cardsData } from './config';
+import HatchPage from '../HatchPage';
+import usePageData from './hooks/usePageData';
+import HatchingFeline from './HatchingFeline';
+
+const HatchFelinePage = (): JSX.Element => {
+    const { t } = useTranslation();
+    const { hatchingFelines = [], lastBlock = {}, updatePageData, buyFeline } = usePageData();
+
+    const buyFelinesButton = (): JSX.Element => (
+        <Button
+            fluid
+            className={st.button}
+            color="pink"
+            type="icon-rounded"
+            onClick={buyFeline}
+            startIcon={<img src="/img/svgIcons/question-mark.svg" alt="" className={st.icon} />}
+        >
+            {t('hatch_feline.buttons.buy')}
+        </Button>
+    );
+
+    const introductionTexts = () => (
+        <>
+            <p className={st.text}>{t('hatch_feline.p1')}</p>
+            <span className={st.pink}>{t('hatch_feline.p2_pink')}</span>
+            <p className={st.text}>{t('hatch_feline.p2_white')}</p>
+        </>
+    );
+
+    const links = [];
+
+    return (
+        <HatchPage
+            Texts={introductionTexts}
+            links={links}
+            Buttons={buyFelinesButton}
+            cardsData={cardsData}
+            hatchingAnimals={hatchingFelines}
+            HatchingElement={HatchingFeline}
+            lastBlock={lastBlock}
+            updatePageData={updatePageData}
+        />
+    );
+};
+
+export default HatchFelinePage;

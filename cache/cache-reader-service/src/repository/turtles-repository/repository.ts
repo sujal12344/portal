@@ -6,7 +6,7 @@ import {
     TurtlePropsModel,
 } from '../../../../cache-common/models';
 
-import type { Internal, Pagination, Sort, UserTurtlesFilters } from '../../types';
+import type { Internal, Pagination, Sort, UserAnimalsFilters } from '../../types';
 import { join, joinSingle, order, paginate, rebase, when } from '../../utils/aggregate-helpers';
 import { totalSizeOf } from '../../domain/api';
 import { exists } from '../../utils/guards';
@@ -52,7 +52,7 @@ const turtlesRepository = {
                 console.error('errerr', err);
             }) as any;
     },
-    getUsersTurtlesTotalSize: async (addressId: string, filters?: UserTurtlesFilters): Promise<number> => {
+    getUsersTurtlesTotalSize: async (addressId: string, filters?: UserAnimalsFilters): Promise<number> => {
         if (!addressId || !addressId.startsWith('3P')) {
             return 0;
         }
@@ -69,7 +69,7 @@ const turtlesRepository = {
 
     getUsersTurtles: async (
         addressId: string,
-        filters?: UserTurtlesFilters,
+        filters?: UserAnimalsFilters,
         sort?: Sort,
         pagination?: Pagination,
     ): Promise<Internal.TurtleEntity[]> => {

@@ -1,0 +1,163 @@
+import CanineConnectionModel, { CanineConnection } from '../../../cache-common/models/canine-connections';
+import CaninePropsModel, { CanineProps } from '../../../cache-common/models/canine-props';
+
+const caninesRepository = {
+    getLastIssuedNumber: async (assetId?: string) => {
+        if (assetId) {
+            const canine = await CaninePropsModel.findOne({
+                assetId,
+            })
+                .lean()
+                .exec();
+            return canine?.issueNumber ?? 0;
+        }
+        const canine = await CaninePropsModel.findOne().lean().sort({ issueNumber: -1 }).exec();
+        return canine?.issueNumber ?? 0;
+    },
+
+    getOneAnimal: async (assetId?: string) => {
+        if (assetId) {
+            return await CaninePropsModel.findOne({
+                assetId,
+            })
+                .lean()
+                .exec();
+        }
+        return null;
+    },
+
+    addAchievements: async (assetId, achievements: string[]): Promise<void> => {
+        await CaninePropsModel.updateOne({ assetId }, { $addToSet: { achievements } }).exec();
+    },
+
+    upsertCanineConnection: async (connection: {
+        canineId: string;
+        assetId: string;
+        type: string;
+        connectedAt: Date;
+    }): Promise<void> => {
+        await CanineConnectionModel.updateOne(
+            { canineId: connection.canineId, assetId: connection.assetId },
+            { $set: connection },
+            { upsert: true },
+        ).exec();
+    },
+
+    upsertProps: async ({
+        assetId,
+        generation,
+        color,
+        genesTemplate,
+        genotype,
+        offspring = null,
+        excluded = false,
+        issueNumber,
+        achievements = [],
+        parents = [],
+    }: { assetId: string } & Partial<CanineProps>): Promise<void> => {
+        await CaninePropsModel.updateOne(
+            { assetId },
+            {
+                $set: {
+                    genotype,
+                    generation,
+                    color,
+                    genesTemplate,
+                    offspring,
+                    excluded,
+                    issueNumber,
+                    achievements,
+                    parents,
+                },
+            },
+            { upsert: true },
+        ).exec();
+    },
+
+    processAnimalProps: async ({
+        assetId,
+        color,
+        genotype,
+        generation,
+        genesTemplate,
+        issueNumber,
+    }: { assetId: string } & Partial<CanineProps>): Promise<void> => {
+        await CaninePropsModel.updateOne(
+            { assetId },
+            {
+                $set: {
+                    assetId,
+                    color,
+                    genotype,
+                    generation,
+                    genesTemplate,
+                    issueNumber,
+                },
+            },
+            { upsert: true },
+        ).exec();
+    },
+
+    setParentingRelations: async (assetId: string, offspring: string): Promise<void> => {
+        await CaninePropsModel.updateOne({ assetId }, { $set: { offspring } }, { upsert: true }).exec();
+        await CaninePropsModel.updateOne({ assetId: offspring }, { $addToSet: { parents: assetId } }).exec();
+    },
+
+    removeOne: async (assetId: string): Promise<void> => {
+        await CaninePropsModel.updateOne({ assetId }, { $set: { excluded: true } }).exec();
+    },
+
+    removeConnection: async (connection: Partial<CanineConnection>) => {
+        return CanineConnectionModel.deleteMany(connection).exec();
+    },
+
+    updateProductivity: async (data: Array<{ genotype: string; productivity: number }> = []) => {
+        if (data.length === 0) {
+            return;
+        }
+
+        const updateParams = data.map(({ genotype, productivity }) => ({
+            updateMany: {
+                filter: { genotype },
+                update: { $set: { productivity } },
+            },
+        }));
+
+        await CaninePropsModel.bulkWrite(updateParams);
+    },
+
+    batchRemove: async (assetIds: string[]): Promise<void> => {
+        await CaninePropsModel.deleteMany({ assetId: { $in: assetIds } }).exec();
+    },
+
+    getAllCaninesProps: async (filter): Promise<CanineProps[]> => {
+        return CaninePropsModel.find(filter).exec();
+    },
+
+    addCleaningCheck: async (assetIds: string[]): Promise<void> => {
+        await CaninePropsModel.updateMany(
+            { assetId: { $in: assetIds } },
+            { $set: { cleaningCheckDate: new Date() } },
+        ).exec();
+    },
+
+    updateIssueNumber: async (
+        canines: Array<{ assetId: string; issueNumber: number }>,
+        threeDaysAgo: Date,
+    ): Promise<boolean> => {
+        const bulkOperations = canines.map((update) => ({
+            updateOne: {
+                filter: { assetId: update.assetId, cleaningCheckDate: { $lt: threeDaysAgo } },
+                update: { $set: { issueNumber: update.issueNumber } },
+            },
+        }));
+        const updates = await CaninePropsModel.bulkWrite(bulkOperations);
+        return updates.isOk();
+    },
+
+    addBasePower: async (assetId: string, basePower: number): Promise<void> => {
+        await CaninePropsModel.updateOne({ assetId }, { $set: { basePower } }).exec();
+    },
+};
+
+export default caninesRepository;

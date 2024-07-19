@@ -7,12 +7,13 @@ import { UseQueryResult } from 'react-query';
 import { isJackpot } from '$shared/domain/ducks';
 import { DUCK_COLORS } from '$shared/constants';
 
-import { TUserPerches } from '$/hooks/items/UsePerches';
+import { TUserPerches, usePerchPrice } from '$/hooks/items/UsePerches';
 import imgPerch from '$/assets/svg/perch.svg';
 import Title from '$/components/common/Title';
 import { useDuckDetails } from '$/hooks/duck';
 import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 import { getVPerchUrl } from '$/utils/cards';
+import { useVPerchPrice } from '$/hooks/items/useVPerches';
 
 import st from './listPerches.module.scss';
 import SelectedButton from '../SelectButton/SelectButton';
@@ -29,6 +30,8 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
     const { t } = useTranslation();
     const { userHasPerches, perchColor: backgroundColor, changePerchColorLetter } = useContext(perchContext);
     const { data: perches } = perchesList();
+    const { data: perchPrice } = usePerchPrice();
+    const { data: vPerchPrice } = useVPerchPrice();
 
     const [availablePerch, setAvailablePerch] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState('');
@@ -40,12 +43,16 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
         ? t('duckpage.farming_tab.vperch.with_vperch_select')
         : t('duckpage.farming_tab.perch.with_perch_select');
 
-    const userHasPerchText = isVeggFarming
+    const userHasPerchTitle = isVeggFarming
         ? t('duckpage.farming_tab.vperch.with_vperch_title')
         : t('duckpage.farming_tab.perch.with_perch_title');
-    const userHasNotPerchText = isVeggFarming
+    const userHasNotPerchTitle = isVeggFarming
         ? t('duckpage.farming_tab.vperch.without_vperch_title')
         : t('duckpage.farming_tab.perch.without_perch_title');
+    const userHasNoPerchText = isVeggFarming
+        ? t('duckpage.farming_tab.vperch.without_vperch_text', { eggValue: Number(vPerchPrice) / 1e8 })
+        : t('duckpage.farming_tab.perch.without_perch_text', { eggValue: Number(perchPrice?.perchPriceForUser) / 1e8 });
+
     useEffect(() => {
         if (perches) {
             const listP = Object.keys(perches).filter((key) => perches[key] > 0);
@@ -81,7 +88,7 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
                 </Title>
                 <div className={st.listPerches}>{mappedPerchItems()}</div>
                 <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasPerches })}>
-                    {userHasPerches ? userHasPerchText : userHasNotPerchText}
+                    {userHasPerches ? userHasPerchTitle : userHasNotPerchTitle}
                 </Title>
             </ContentBlock>
         );
@@ -94,8 +101,9 @@ const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFa
             </div>
 
             <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasPerches })}>
-                {userHasPerches ? userHasPerchText : userHasNotPerchText}
+                {userHasPerches ? userHasPerchTitle : userHasNotPerchTitle}
             </Title>
+            {!userHasPerches && <p>{userHasNoPerchText}</p>}
         </ContentBlock>
     );
 };

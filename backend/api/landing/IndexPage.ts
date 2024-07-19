@@ -139,16 +139,16 @@ const sendIndex = async (req, res) => {
                         }
                     }, 7000);
 
-                    const turtle = await turtlesService.getOneTurtleDetails(parameter);
-                    const { generationName, turtleDetails } = turtlesService.getTurtleParametersFromGenotype(
+                    const turtle = await turtlesService.getOneAnimalDetails(parameter);
+                    const { generationName, animalDetails } = turtlesService.getAnimalParametersFromGenotype(
                         turtle.name,
                     );
 
                     _pageParams = {
-                        title: `${turtleDetails.name} (${generationName} with ${turtle.farmingPower.toFixed(
+                        title: `${animalDetails.name} (${generationName} with ${turtle.farmingPower.toFixed(
                             0,
                         )} farm power – Waves Ducks`,
-                        description: `${turtleDetails.name} turtle with farm power ${turtle.farmingPower.toFixed(
+                        description: `${animalDetails.name} turtle with farm power ${turtle.farmingPower.toFixed(
                             0,
                         )} – Waves Ducks`,
                         cacheId: defaultPageParams.cacheId,
@@ -193,7 +193,7 @@ IndexRoutes.get('/d/:name', (req, res, next) => {
     };
     const { name } = req.params;
     if (DUCKS_WITH_UNIQUE_LINKS.hasOwnProperty(name)) {
-        res.redirect(`/duck/${DUCKS_WITH_UNIQUE_LINKS[name]}`);
+        res.redirect(`/ducks/${DUCKS_WITH_UNIQUE_LINKS[name]}`);
     } else {
         next();
     }

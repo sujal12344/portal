@@ -1,0 +1,91 @@
+@import 'src/styles/mixins';
+
+.title {
+    margin-bottom: 20px;
+}
+
+.buttonsContainer {
+    font-size: 0;
+    margin-bottom: 40px;
+}
+
+.btn {
+    .btnSubtitle {
+        color: #ffffff;
+        opacity: 0.3;
+    }
+
+    &:not(.btnSend):hover {
+        color: $color-dark;
+    }
+
+    & + & {
+        margin-top: 18px;
+    }
+}
+
+.btnContent {
+    white-space: normal;
+    display: block;
+    flex: 1;
+    min-width: 0;
+    padding-right: 30px;
+}
+
+.btnAdditionalInfo {
+    transition: color 0.2s linear;
+
+    .btn:hover & {
+        color: $color-dark;
+    }
+}
+
+.btnSelection {
+    .btnDuckWars & {
+        background-color: $color-dark-pink;
+    }
+
+    .btnTrade & {
+        background-color: $color-genotype;
+    }
+
+    .btnRent & {
+        background-color: #86bdef;
+    }
+
+    .btnRebirth & {
+        background-color: #ffbdbd;
+    }
+
+    .btnSend & {
+        background-color: #427fe7;
+    }
+
+    .btnHunt & {
+        background-color: #ff6746;
+    }
+}
+
+.btnRentIcon {
+    border-radius: unset;
+}
+
+.statisticsRow {
+    font-size: $s-font-size;
+
+    @include media_768 {
+        display: block;
+    }
+}
+
+.bidsHistory {
+    margin-top: 40px;
+}
+
+.link {
+    color: inherit;
+
+    &:hover {
+        color: inherit;
+    }
+}

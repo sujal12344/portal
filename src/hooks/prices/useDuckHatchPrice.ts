@@ -12,7 +12,7 @@ const useDuckHatchPrice = (): eggint => {
     const { data: coupons } = useCoupons();
     const { data: lastDuckHatchPrice } = useQuery(
         duckHatchPriceQueryKey(),
-        () => incubatorService.fetchLastDuckHatchPrice(),
+        () => incubatorService.fetchLastAnimalHatchPrice(),
         { staleTime: Infinity },
     );
 
@@ -27,7 +27,7 @@ export const useDuckHatchSpentCoupons = (): eggint => {
     const { data: coupons } = useCoupons();
     const { data: lastDuckHatchPrice } = useQuery(
         duckHatchPriceQueryKey(),
-        () => incubatorService.fetchLastDuckHatchPrice(),
+        () => incubatorService.fetchLastAnimalHatchPrice(),
         { staleTime: Infinity },
     );
 

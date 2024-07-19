@@ -4,7 +4,7 @@ import { Schema } from 'mongoose';
 import { cacheMongoose } from '../index';
 
 export type ItemType = 'MANTLE' | 'ARTEFACT' | 'ACCESS' | 'PETE';
-export type NftType = ItemType | 'DUCK' | 'DUCKLING' | 'TRTL';
+export type NftType = ItemType | 'DUCK' | 'DUCKLING' | 'TRTL' | 'CANI' | 'FELI';
 
 export interface Nft {
     assetId: string;

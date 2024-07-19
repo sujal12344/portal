@@ -126,6 +126,12 @@ ImageRoutes.get('/mutariums/:filename', (req, res) => {
     res.redirect(urlString(`${IMAGES_SERVICE_URL}/api/mutariums/${filename}`, { ...req.query } as any));
 });
 
+ImageRoutes.get('/dockings/:filename', (req, res) => {
+    const { filename } = req.params;
+
+    res.redirect(urlString(`${IMAGES_SERVICE_URL}/api/dockings/${filename}`, { ...req.query } as any));
+});
+
 ImageRoutes.get('/images/:filename', async (req, res) => {
     const { filename } = req.params;
 

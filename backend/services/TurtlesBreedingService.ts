@@ -1,3 +1,4 @@
+import { ANIMAL_PREFIXES } from '$shared/enums';
 import CommonTurtlesBreedingService from '$shared/services/turtles-breeding';
 
 import { DUXPLORER_URL } from '../constants';
@@ -7,6 +8,8 @@ import helperService from './HelperService';
 import transactionService from './TransactionService';
 
 class BackendTurtlesBreedingService extends CommonTurtlesBreedingService {
+    ANIMAL_PREFIXES = ANIMAL_PREFIXES.TURTLE;
+
     DUXPLORER_URL = DUXPLORER_URL;
 
     helperService = helperService;

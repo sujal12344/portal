@@ -52,16 +52,15 @@ const SelectDuckForArtefactModal = ({
     const artefactType = Object.entries(WEARABLE_ITEM_GROUP).find((item) => item[0] === artefact?.type);
     const ducklist: DucklistProp[] = availableDucks.filter((duck: DucklistProp) =>
         Object(duck).hasOwnProperty('connections')
-            ? duck.connections?.every((con) => {
-                  return (
+            ? duck.connections?.every(
+                  (con) =>
                       !artefactType ||
                       (artefactType[1] !== con.type &&
                           !(
                               forbiddenCombinationHeadTypes.includes(con.type) &&
                               forbiddenCombinationHeadTypes.includes(artefactType[1])
-                          ))
-                  );
-              }) && !duck.name.endsWith('-JU')
+                          )),
+              ) && !duck.name.endsWith('-JU')
             : false,
     );
 

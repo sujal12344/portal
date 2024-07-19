@@ -14,6 +14,8 @@ import { getDruckParam, getDuckColor, onFarming, onVeggFarming } from '../domain
 import { onFarmingTurtles, getTurtleColor } from '../domain/turtles';
 import { render } from '../utils';
 import { MUTANT_COLORS } from '$shared/constants/mutants';
+import { getCanineColor, onFarmingCanines } from '../domain/canines';
+import { getFelineColor } from '../domain/felines';
 
 const WORLD = {
     [getAddress('HUNT_DAPP')]: Worlds.Hunt,
@@ -110,9 +112,98 @@ const generateTurtleImage = async (turtleName: string, params: ParsedQs): Promis
     });
 };
 
+const generateCaninesImage = async (canineName: string, params: ParsedQs): Promise<string> => {
+    const grayscale = params.grayscale?.toString().toLowerCase() === 'true';
+    const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
+
+    let dockingColor = null;
+    const genotype = canineName.split('.')[0].toUpperCase();
+
+    if (genotype.length !== 8) {
+        throw new Error('Filename is not 8 genes');
+    }
+
+    if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
+        if (params.color && DUCK_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            dockingColor = (params.color as any).toUpperCase();
+        } else {
+            throw new Error('Bad color type for perch');
+        }
+    }
+
+    if (params.onVPerch && (params.onVPerch as any).toLowerCase() === 'true') {
+        dockingColor = 'P';
+    }
+
+    for (let k = 0; k < genotype.length; k++) {
+        if (possibleGenes.indexOf(genotype[k]) === -1) {
+            throw new Error('Not existing duck genome');
+        }
+    }
+
+    let world = Worlds.None;
+
+    if (params.jedi === 'true') {
+        world = Worlds.Wars;
+    } else if (params.world === 'hunt') {
+        world = Worlds.Hunt;
+    }
+
+    return generator.generateCanineFromGenotype(genotype, {
+        dockingColor,
+        world,
+        items,
+        grayscale,
+    });
+};
+
+const generateFelinesImage = async (felineName: string, params: ParsedQs): Promise<string> => {
+    const grayscale = params.grayscale?.toString().toLowerCase() === 'true';
+    const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
+
+    let dockingColor = null;
+    const genotype = felineName.split('.')[0].toUpperCase();
+
+    if (genotype.length !== 8) {
+        throw new Error('Filename is not 8 genes');
+    }
+
+    if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
+        if (params.color && DUCK_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            dockingColor = (params.color as any).toUpperCase();
+        } else {
+            throw new Error('Bad color type for perch');
+        }
+    }
+
+    if (params.onVPerch && (params.onVPerch as any).toLowerCase() === 'true') {
+        dockingColor = 'P';
+    }
+
+    for (let k = 0; k < genotype.length; k++) {
+        if (possibleGenes.indexOf(genotype[k]) === -1) {
+            throw new Error('Not existing duck genome');
+        }
+    }
+
+    let world = Worlds.None;
+
+    if (params.jedi === 'true') {
+        world = Worlds.Wars;
+    } else if (params.world === 'hunt') {
+        world = Worlds.Hunt;
+    }
+
+    return generator.generateFelineFromGenotype(genotype, {
+        dockingColor,
+        world,
+        items,
+        grayscale,
+    });
+};
+
 const generateMutantImage = async (mutantName: string, params: ParsedQs): Promise<string> => {
     const grayscale = params.grayscale?.toString().toLowerCase() === 'true';
-    // const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
 
     let mutariumColor = null;
     const genotype = mutantName.split('.')[0];
@@ -120,7 +211,6 @@ const generateMutantImage = async (mutantName: string, params: ParsedQs): Promis
     if (genotype.length !== 16) {
         throw new Error('Filename is not 16 genes');
     }
-    console.log(params.color);
     if (params.onMutarium && (params.onMutarium as any).toLowerCase() === 'true') {
         if (params.color && MUTANT_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
             mutariumColor = (params.color as any).toUpperCase();
@@ -178,6 +268,14 @@ const getSvg = async (name: string, queryParams: ParsedQs): Promise<string> => {
         return generator.generateDuckling(name, {
             stage: parseInt(queryParams.stage?.toString() ?? '1', 10),
         });
+    }
+    if (name.startsWith('CANI')) {
+        const [, genotype] = name.split('-');
+        return generateCaninesImage(genotype, queryParams);
+    }
+    if (name.startsWith('FELI')) {
+        const [, genotype] = name.split('-');
+        return generateFelinesImage(genotype, queryParams);
     }
 
     throw new Error('Not supported NFT type');
@@ -237,6 +335,58 @@ imageRoutes.get('/turtles/:assetId.:type', async (req, res) => {
     }
 });
 
+imageRoutes.get('/canines/:assetId.:type', async (req, res) => {
+    const { assetId, type } = req.params;
+
+    try {
+        const canines = await cacheService.fetchCanines(assetId);
+        const { name, connections, locks, exists } = canines;
+        const grayscale = exists === false || req.query.filter === 'grayscale';
+        const genotype = name.split('-')[1];
+        const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
+        const isVeggFarming = onVeggFarming(canines) ? 'P' : null;
+        const dockingColor = onFarmingCanines(canines) ? getCanineColor(canines) : isVeggFarming;
+        const world = getWorld(locks);
+
+        const svgBody = generator.generateCanineFromGenotype(genotype, {
+            dockingColor,
+            world,
+            items,
+            grayscale,
+        });
+
+        await render(svgBody, type, res);
+    } catch (e) {
+        return res.status(404).send(e.message);
+    }
+});
+
+imageRoutes.get('/felines/:assetId.:type', async (req, res) => {
+    const { assetId, type } = req.params;
+
+    try {
+        const felines = await cacheService.fetchFelines(assetId);
+        const { name, connections, locks, exists } = felines;
+        const grayscale = exists === false || req.query.filter === 'grayscale';
+        const genotype = name.split('-')[1];
+        const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
+        const isVeggFarming = onVeggFarming(felines) ? 'P' : null;
+        const dockingColor = onFarming(felines) ? getFelineColor(felines) : isVeggFarming;
+        const world = getWorld(locks);
+
+        const svgBody = generator.generateFelineFromGenotype(genotype, {
+            dockingColor,
+            world,
+            items,
+            grayscale,
+        });
+
+        await render(svgBody, type, res);
+    } catch (e) {
+        return res.status(404).send(e.message);
+    }
+});
+
 imageRoutes.get('/ducklings/:assetId.:type', async (req, res) => {
     const { assetId, type } = req.params;
 
@@ -284,6 +434,13 @@ imageRoutes.get('/mutariums/:color.:type', async (req, res) => {
     const { color, type } = req.params;
 
     const svgBody = generator.getMutarium(color);
+    await render(svgBody, type, res);
+});
+
+imageRoutes.get('/dockings/:color.:type', async (req, res) => {
+    const { color, type } = req.params;
+
+    const svgBody = generator.getDocking(color);
     await render(svgBody, type, res);
 });
 

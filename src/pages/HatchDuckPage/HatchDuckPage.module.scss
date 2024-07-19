@@ -72,6 +72,7 @@ h5.text {
     flex-direction: column;
     gap: 10px;
 }
+
 .cards {
     position: relative;
     padding: 20px 0;
@@ -140,4 +141,15 @@ h5.text {
     display: flex;
     flex-direction: column;
     gap: 20px;
+}
+
+.ducklingOverview {
+    width: 100%;
+    max-width: 400px;
+
+    &:hover {
+        background: var(--color-yellow);
+        color: black !important;
+        transition: color 0.4s;
+    }
 }

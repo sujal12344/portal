@@ -113,6 +113,8 @@ export interface ICachedMarketplaceTurtle {
     lockedAt: Date;
 }
 
+export type ICachedMarketplaceAnimal = ICachedMarketplaceTurtle;
+
 export interface ICachedMarketplaceItem {
     assetId: string;
     issueHeight: integer;
@@ -140,7 +142,9 @@ export interface ICachedMarketplaceItem {
 export interface ICachedMarketplace {
     _id: string;
     ducks: ICachedMarketplaceDuck[];
-    turtles: ICachedMarketplaceTurtle[];
+    turtles: ICachedMarketplaceAnimal[];
+    canines: ICachedMarketplaceAnimal[];
+    felines: ICachedMarketplaceAnimal[];
     updatedAt: string;
     __v: number;
     items: ICachedMarketplaceItem[];

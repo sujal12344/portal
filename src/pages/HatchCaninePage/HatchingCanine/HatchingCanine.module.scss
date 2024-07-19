@@ -1,0 +1,16 @@
+@import '/src/styles/mixins';
+
+.hatchedAnimal {
+    margin: 0;
+    width: auto;
+    color: $color-white;
+}
+
+.hatchingContent[class] {
+    height: 200px;
+    margin-bottom: 0;
+}
+
+.hatchedAnimalImg[class] {
+    height: 180px;
+}

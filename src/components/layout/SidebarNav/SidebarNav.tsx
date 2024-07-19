@@ -20,8 +20,8 @@ import icoGuide from './img/guide.svg';
 import icoBuyEgg from './img/buy-egg.svg';
 import icoFarmTurtle from './img/turtle-farm.svg';
 import icoStore from './img/store.png';
-import icoHatchTurtle from './img/turtle-hatching.svg';
-import icoTurtleBreeding from './img/turtle-breeding.svg';
+/* import icoHatchTurtle from './img/turtle-hatching.svg';
+import icoTurtleBreeding from './img/turtle-breeding.svg'; */
 import st from './SidebarNav.module.scss';
 
 interface IProps {
@@ -33,7 +33,6 @@ const SidebarNav: FC<IProps> = ({ className }) => {
     const { isTablet } = useWindowSize();
     const isRentEnabled = useFeatureFlag('RENT_ENABLED');
     const isPoolEnabled = useFeatureFlag('POOL_ENABLED');
-    const isTurtleEnabled = useFeatureFlag('TURTLE_ENABLED');
     const isStatisticsEnabled = useFeatureFlag('STATISTICS_ENABLED');
 
     return (
@@ -72,24 +71,52 @@ const SidebarNav: FC<IProps> = ({ className }) => {
                     internal
                 />
             )}
-            <SidebarNavItem path={ROUTES.HATCH_DUCK} textKey="sidebar.nav.hatch_duck" icon={icoIncubator} />
-            {isAuth && <SidebarNavItem path={ROUTES.BREEDING} textKey="sidebar.nav.breeding" icon={icoBreeding} />}
-            {isPoolEnabled && <SidebarNavItem path={ROUTES.POOL} textKey="sidebar.nav.pool" icon={icoPool} isBeta />}
+            <SidebarNavItem path={ROUTES.HATCH_DUCK} textKey="sidebar.nav.hatch_duck" icon={icoIncubator} isNew />
+            {isAuth && (
+                <SidebarNavItem path={ROUTES.BREEDING} textKey="sidebar.nav.breeding" icon={icoBreeding} isNew />
+            )}
+            {isPoolEnabled && <SidebarNavItem path={ROUTES.POOL} textKey="sidebar.nav.pool" icon={icoPool} />}
             {isStatisticsEnabled && (
                 <SidebarNavItem path={ROUTES.STATISTICS} textKey="sidebar.nav.statistics" icon={icoPool} isBeta />
             )}
 
-            {isTurtleEnabled && (
+            {/*             {isTurtleEnabled && (
                 <SidebarNavItem path={ROUTES.HATCH_TURTLE} textKey="sidebar.nav.hatch_turtle" icon={icoHatchTurtle} />
-            )}
-            {isTurtleEnabled && isAuth && (
+            )} */}
+            {/*             {isTurtleEnabled && isAuth && (
                 <SidebarNavItem
                     imageClassName={st.turtlesBreedingImage}
                     path={ROUTES.TURTLES_BREEDING}
                     textKey="sidebar.nav.turtles_breeding"
                     icon={icoTurtleBreeding}
                 />
+            )} */}
+
+            {/*             {isCanineEnabled && (
+                <SidebarNavItem path={ROUTES.HATCH_CANINE} textKey="sidebar.nav.hatch_canine" icon={icoIncubator} />
+            )} */}
+            {/*             {isCanineEnabled && isAuth && (
+                <SidebarNavItem
+                    imageClassName={st.caninesBreedingImage}
+                    path={ROUTES.CANINES_BREEDING}
+                    textKey="sidebar.nav.canines_breeding"
+                    icon={icoBreeding}
+                />
+            )} */}
+            {/* 
+            {isFelineEnabled && (
+                <SidebarNavItem path={ROUTES.HATCH_FELINE} textKey="sidebar.nav.hatch_feline" icon={icoIncubator} />
             )}
+
+            {isFelineEnabled && isAuth && (
+                <SidebarNavItem
+                    imageClassName={st.felinesBreedingImage}
+                    path={ROUTES.FELINES_BREEDING}
+                    textKey="sidebar.nav.felines_breeding"
+                    icon={icoBreeding}
+                />
+            )} */}
+
             <SidebarNavItem
                 path={ROUTES.COLLECTIVE_FARMS}
                 textKey="header.collective_farms"

@@ -1,6 +1,6 @@
 import type { Expression, PipelineStage } from 'mongoose';
 
-import type { UserTurtlesFilters } from '../../types';
+import type { UserAnimalsFilters } from '../../types';
 import { joinSingle, joinSingleWith, joinWith, rebase } from '../../utils/aggregate-helpers';
 
 export const projectConnection = (): [PipelineStage.Project] => [
@@ -57,7 +57,7 @@ export const projectTurtle = (): PipelineStage => ({
     },
 });
 
-export const userTurtlesFilters = (filters: UserTurtlesFilters): Expression | Record<string, Expression> => {
+export const userTurtlesFilters = (filters: UserAnimalsFilters): Expression | Record<string, Expression> => {
     const byLocks = { $or: [{}] };
     const byExistence = filters.includeExtinct
         ? {}

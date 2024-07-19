@@ -55,7 +55,7 @@ class RebirthTurtlePage extends Component {
         }
         const { nftId } = this.props.match.params;
 
-        const nftDetails = await turtlesService.getOneTurtleDetails(nftId);
+        const nftDetails = await turtlesService.getOneAnimalDetails(nftId);
         const rebirth = await rebirthTurtleService.getRebirthTurtleByAssetOnAddress(this.props.auth.address, nftId);
 
         if (!rebirth || rebirth.status === 'finish') {
@@ -259,7 +259,7 @@ class RebirthTurtlePage extends Component {
             return <Preloader isFullSize subText="duckpage.loading_data" textClass="mt-4" svgClass="mt-5" />;
         }
 
-        const { turtleDetails, color } = turtlesService.getTurtleParametersFromGenotype(this.state.turtle.name);
+        const { animalDetails, color } = turtlesService.getAnimalParametersFromGenotype(this.state.turtle.name);
         return (
             <div className="duck-page night-theme">
                 {this.state.redirectToPortfolio && <Redirect to="/portfolio" />}
@@ -279,7 +279,7 @@ class RebirthTurtlePage extends Component {
                                         hidden={this.state.hideTurtle || this.state.canBeClaimed}
                                         className="duck-page__image duck-reborn"
                                         style={{ backgroundColor: `#${TURTLE_COLORS[color]}` }}
-                                        src={turtleDetails.image}
+                                        src={animalDetails.image}
                                         alt={`${this.state.turtle.name} turtle`}
                                         width="460px"
                                     />

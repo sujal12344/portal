@@ -10,7 +10,7 @@
         "lint": "eslint . --ext \"*.{js,jsx,tsx,ts}\" --color",
         "lint:fix": "eslint . --ext \"*.{js,jsx,tsx,ts}\" --fix --color",
         "start": "react-app-rewired start",
-        "build": "DISABLE_ESLINT_PLUGIN=true react-app-rewired --max_old_space_size=16000 build",
+        "build": " react-app-rewired --max_old_space_size=16000 build",
         "build:staging": "DISABLE_ESLINT_PLUGIN=true ENV_TYPE=test react-app-rewired --max_old_space_size=16000 build",
         "test": "react-app-rewired test",
         "eject": "react-app-rewired eject",

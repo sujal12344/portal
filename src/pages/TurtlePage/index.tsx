@@ -34,7 +34,7 @@ const TurtlePage: FC<Props> = ({ withoutHeader }) => {
     const { nftId } = useRouteParams(ROUTES.TURTLE);
     const { isLoading, data, data: { achievements } = {} } = useTurtleDetails(nftId);
     const parameters = useTurtleParams(data, { cacheTs });
-    const { color = '', turtleDetails, turtleDetails: { name: title = '' } = {}, genoType } = parameters || {};
+    const { color = '', animalDetails, animalDetails: { name: title = '' } = {}, genoType } = parameters || {};
 
     const contextValue = useMemo(() => ({ resetImageCache: () => setCacheTs(Date.now()) }), [setCacheTs]);
 
@@ -75,7 +75,7 @@ const TurtlePage: FC<Props> = ({ withoutHeader }) => {
 
                         <img
                             className={st.turtleImage}
-                            src={turtleDetails?.image}
+                            src={animalDetails?.image}
                             alt={`Turtle with genotype ${genoType}`}
                         />
 

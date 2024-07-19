@@ -7,7 +7,7 @@ import turtlesBreedingService from '$/services/api/turtles-breeding';
 export const breedingTurtlesQueryKey = (address: addressId): string[] => ['breeding-turtles', address];
 
 const useBreedingTurtles = (address: addressId): UseQueryResult<HatchingTurtlesParams[]> =>
-    useQuery(breedingTurtlesQueryKey(address), () => turtlesBreedingService.fetchBreedingTurtlesParams(address), {
+    useQuery(breedingTurtlesQueryKey(address), () => turtlesBreedingService.fetchBreedingAnimalsParams(address), {
         staleTime: Infinity,
     });
 

@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { useHistory } from 'react-router-dom';
+import { useHistory, useLocation } from 'react-router-dom';
 
 import useAuth from '$/hooks/useAuth';
 import usePrice from '$/hooks/exchangers/usePrice';
@@ -22,6 +22,9 @@ import useFilteredGenes from '../../hooks/useFilteredGenes';
 const DuckOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
     const history = useHistory();
+    const location = useLocation();
+    const searchParams = new URLSearchParams(location.search);
+    const animalType = searchParams.get('itemType') as string;
 
     const { currentParam: dealType } = useFilters('dealType');
     const { currentParam: strategy } = useFilters('strategy');
@@ -71,7 +74,7 @@ const DuckOffers = (): JSX.Element => {
     }
 
     if (!offers.length) {
-        return <EmptyIssue />;
+        return <EmptyIssue animalType={animalType} />;
     }
 
     return (

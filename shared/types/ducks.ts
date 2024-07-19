@@ -187,7 +187,8 @@ export interface PossibleDuck {
 }
 
 export interface WithRarityParams {
-    ducksWithSameGenes: number;
+    ducksWithSameGenes?: number;
+    animalsWithSameGenes?: number;
     rarity: number;
     farmingParams?: IFarmingParamsV3;
     globalFarmingPower?: number;

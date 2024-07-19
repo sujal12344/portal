@@ -22,6 +22,22 @@ export const TURTLE_TABS = [
     Tabs.TurtlesOnSale,
 ];
 
+export const CANINE_TABS = [
+    Tabs.Canines,
+    Tabs.CaninesOnFarming,
+    Tabs.CaninesCanBreed,
+    Tabs.CaninesIdle,
+    Tabs.CaninesOnSale,
+];
+
+export const FELINES_TABS = [
+    Tabs.Felines,
+    Tabs.FelinesOnFarming,
+    Tabs.FelinesCanBreed,
+    Tabs.FelinesIdle,
+    Tabs.FelinesOnSale,
+];
+
 interface IGetTypesItems {
     isCurrentUserPage: boolean;
     items: { [key: number]: Array<Record<string, unknown>> };
@@ -77,6 +93,18 @@ export const getTypesItems = ({ isCurrentUserPage, items, t }: IGetTypesItems): 
         tabs.push({
             slug: Tabs.RebirthsTurtles,
             title: t('portfolio.tabs.rebirths_turtles'),
+        });
+    }
+    if (items[Tabs.Canines].length) {
+        tabs.push({
+            slug: Tabs.Canines,
+            title: t('portfolio.tabs.canines'),
+        });
+    }
+    if (items[Tabs.Felines].length) {
+        tabs.push({
+            slug: Tabs.Felines,
+            title: t('portfolio.tabs.felines'),
         });
     }
     if (
@@ -171,6 +199,52 @@ export const DUCKLING_STATUS_ITEMS = [
     },
 ];
 
+export const CANINE_STATUS_ITEMS = [
+    {
+        name: String(Tabs.Canines),
+        title: 'portfolio.tabs.all_status',
+    },
+    {
+        name: String(Tabs.CaninesOnFarming),
+        title: 'portfolio.tabs.on_farming',
+    },
+    {
+        name: String(Tabs.CaninesIdle),
+        title: 'portfolio.tabs.idle',
+    },
+    {
+        name: String(Tabs.CaninesCanBreed),
+        title: 'portfolio.tabs.can_breed',
+    },
+    {
+        name: String(Tabs.CaninesOnSale),
+        title: 'portfolio.tabs.animal_on_sale',
+    },
+];
+
+export const FELINES_STATUS_ITEMS = [
+    {
+        name: String(Tabs.Felines),
+        title: 'portfolio.tabs.all_status',
+    },
+    {
+        name: String(Tabs.FelinesOnFarming),
+        title: 'portfolio.tabs.on_farming',
+    },
+    {
+        name: String(Tabs.FelinesIdle),
+        title: 'portfolio.tabs.idle',
+    },
+    {
+        name: String(Tabs.FelinesCanBreed),
+        title: 'portfolio.tabs.can_breed',
+    },
+    {
+        name: String(Tabs.FelinesOnSale),
+        title: 'portfolio.tabs.animal_on_sale',
+    },
+];
+
 export const getSortItems = ({ t }: { t: TFunction }): Array<{ name: string; title: string }> => {
     const { color, eggProduction, generation, genes, hatchDate, name, rarity } = getOrderByTypes(t);
 
@@ -233,6 +307,37 @@ export const getSortItemsTurtles = ({ t }: { t: TFunction }): Array<{ name: stri
         {
             name: farmPower,
             title: t(farmPower),
+        },
+    ];
+};
+
+export const getSortItemsAnimal = ({ t }: { t: TFunction }): Array<{ name: string; title: string }> => {
+    const { color, generation, genes, hatchDate, name, rarity } = getOrderByTypes(t);
+
+    return [
+        {
+            name,
+            title: t(name),
+        },
+        {
+            name: genes,
+            title: t(genes),
+        },
+        {
+            name: generation,
+            title: t(generation),
+        },
+        {
+            name: color,
+            title: t(color),
+        },
+        {
+            name: hatchDate,
+            title: t(hatchDate),
+        },
+        {
+            name: rarity,
+            title: t(rarity),
         },
     ];
 };

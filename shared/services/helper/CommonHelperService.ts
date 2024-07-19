@@ -183,14 +183,22 @@ abstract class CommonHelperService {
         if (generation === 'J') {
             return 2700;
         } else {
-            const geneArray: string[] = [];
+            const uniqueGenes: number = new Set(gene).size;
+            const farmPower = Math.pow(1.5, uniqueGenes) * 100;
+            return Math.floor(farmPower);
+        }
+    };
 
-            for (let i = 0; i < gene.length; i++) {
-                if (!geneArray.includes(gene[i])) {
-                    geneArray.push(gene[i]);
-                }
-            }
-            const farmPower = Math.pow(1.5, geneArray.length) * 100;
+    getAnimalFarmPower = async (name: string) => {
+        const gene = name.startsWith('CANI-') || name.startsWith('FELI-') ? name.split('-')[1] : name;
+        const generation = name.split('-')[2][0];
+        if (generation === 'J') {
+            return 2700;
+        } else {
+            const uniqueGenes: number = new Set(gene).size;
+            const height = await this.getBlockchainHeight();
+            const multplier = ((height - 3750000) * 100) / (60 * 24 * 30 * 3);
+            const farmPower = (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
             return Math.floor(farmPower);
         }
     };
@@ -279,7 +287,6 @@ abstract class CommonHelperService {
                 }
                 allNfts = allNfts.concat(nfts);
             } while (nfts.length === 1000);
-
             return allNfts;
         });
     };
