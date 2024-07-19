@@ -20,7 +20,6 @@ import { IProps as StatisticsProps } from '../../../DuckPage/components/Statisti
 import iconSend from '../../../DuckPage/smarties/TabMain/img/send.svg';
 import iconTrade from '../../../DuckPage/smarties/TabMain/img/trade.svg';
 import st from './TabMain.module.scss';
-import onSale from '$/pages/DuckPage/smarties/OnSale';
 
 interface IGetActions {
     isOwnedByCurrentAddress: boolean;

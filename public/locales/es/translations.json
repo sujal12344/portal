@@ -1476,7 +1476,8 @@
             "rock": "Roca",
             "grass": "Pasto",
             "sand": "Arena",
-            "dirt": "Suciedad"
+            "dirt": "Suciedad",
+            "purple": "Púrpura"
         },
         "tab_names": {
             "Ducks": "Ducks",

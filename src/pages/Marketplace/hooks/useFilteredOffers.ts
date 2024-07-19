@@ -24,7 +24,6 @@ const useFilteredOffers = (
     const isAuction = dealType === EDealTypes.AUCTION;
 
     const toEggs = usePrice('WAVES/EGG');
-
     const filteredByStrategy = useMemo(
         () =>
             items?.filter(({ strategy }) => {

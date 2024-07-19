@@ -1532,7 +1532,8 @@
             "rock": "Rock",
             "grass": "Grass",
             "sand": "Sand",
-            "dirt": "Dirt"
+            "dirt": "Dirt",
+            "purple": "Purple"
         },
         "tab_names": {
             "ducks": "Ducks",

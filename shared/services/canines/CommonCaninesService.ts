@@ -26,6 +26,8 @@ abstract class CommonCaninesService extends CommonAnimalsService {
 
     FARMING_DAPP_ADDRESS = CANINES_FARMING_DAPP_ADDRESS;
 
+    isAnimal = <T extends { name: string }>({ name }: T) => name.indexOf('CANI-') === 0;
+
     addFarmingProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
         canines: Canine[],
     ): Promise<Array<EnrichedCanine>> => {

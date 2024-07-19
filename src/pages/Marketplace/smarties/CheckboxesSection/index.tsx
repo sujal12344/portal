@@ -61,6 +61,11 @@ const CheckboxesSection: FC<IProps> = ({ className, items = [], paramName, title
         }
     }, [isAllSelected, allValues, handleChangeParam]);
 
+    useEffect(() => {
+        handleChangeParam(allValues);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [allValues, items]);
+
     return (
         <div className={className}>
             <div className={st.header}>

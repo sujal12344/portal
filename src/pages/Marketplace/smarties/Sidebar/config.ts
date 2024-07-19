@@ -24,6 +24,25 @@ export const COLORS_ITEMS = [
     },
 ];
 
+export const ANIMAL_COLORS_ITEMS = [
+    {
+        name: 'A',
+        title: 'marketplace.background_colors.red',
+    },
+    {
+        name: 'B',
+        title: 'marketplace.background_colors.purple',
+    },
+    {
+        name: 'C',
+        title: 'marketplace.background_colors.green',
+    },
+    {
+        name: 'D',
+        title: 'marketplace.background_colors.blue',
+    },
+];
+
 export const TURTLE_COLORS_ITEMS = [
     {
         name: 'R',
@@ -42,6 +61,7 @@ export const TURTLE_COLORS_ITEMS = [
         title: 'marketplace.background_colors.dirt',
     },
 ];
+
 export const GENERATIONS_ITEMS = Object.entries(DUCK_GENERATION_NAMES)
     .sort()
     .map(([name, { name: title }]) => ({ name, title }));

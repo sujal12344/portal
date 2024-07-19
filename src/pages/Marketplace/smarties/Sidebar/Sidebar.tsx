@@ -26,7 +26,14 @@ import AdvancedFilters from '../../components/AdvancedFilters';
 import CheckboxesSection from '../CheckboxesSection';
 import { useFilters } from '../../hooks';
 import { EItemTypes } from '../../types';
-import { ACHIEVEMENTS_ITEMS, BREEDING_ITEMS, COLORS_ITEMS, GENERATIONS_ITEMS, TURTLE_COLORS_ITEMS } from './config';
+import {
+    ACHIEVEMENTS_ITEMS,
+    ANIMAL_COLORS_ITEMS,
+    BREEDING_ITEMS,
+    COLORS_ITEMS,
+    GENERATIONS_ITEMS,
+    TURTLE_COLORS_ITEMS,
+} from './config';
 import st from './Sidebar.module.scss';
 import FarmPower from '../FarmPower';
 
@@ -39,6 +46,21 @@ const Sidebar: FC<IProps> = ({ className }) => {
 
     const { currentParam } = useFilters('itemType');
     const [isOpened, setOpen] = useState(false);
+
+    const COLORS_ITEMS_BACKGROUND = () => {
+        switch (true) {
+            case currentParam === EItemTypes.DUCKS:
+                return COLORS_ITEMS;
+            case currentParam === EItemTypes.TURTLES:
+                return TURTLE_COLORS_ITEMS;
+            case currentParam === EItemTypes.CANINES:
+                return ANIMAL_COLORS_ITEMS;
+            case currentParam === EItemTypes.FELINES:
+                return ANIMAL_COLORS_ITEMS;
+            default:
+                return COLORS_ITEMS;
+        }
+    };
 
     const { data: { items } = {}, data: { petes } = {} } = useMarketplaceOffers();
 
@@ -172,7 +194,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
                                 className={st.section}
                                 paramName="colors"
                                 title={t('marketplace.color')}
-                                items={currentParam !== EItemTypes.TURTLES ? COLORS_ITEMS : TURTLE_COLORS_ITEMS}
+                                items={COLORS_ITEMS_BACKGROUND()}
                             />
 
                             <CheckboxesSection

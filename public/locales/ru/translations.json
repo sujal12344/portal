@@ -630,7 +630,8 @@
             "blue": "Blue",
             "red": "Red",
             "green": "Green",
-            "jackpot": "Jackpot"
+            "jackpot": "Jackpot",
+            "purple": "Purple"
         },
         "tab_names": {
             "ducks": "Утки",

@@ -36,7 +36,7 @@ export const DEFAULT_FILTERS = {
     budgetTo: MAX_BUDGET_TO,
     farmingPowerFrom: 0,
     farmingPowerTo: MAX_FARM_POWER_TO,
-    colors: ['G', 'Y', 'R', 'B', 'U'],
+    colors: ['G', 'Y', 'R', 'B', 'U', 'A', 'B', 'C', 'D'],
     dealType: EDealTypes.INSTANT,
     generations: GENERATIONS,
     hasAchievements: ['yes', 'no'],

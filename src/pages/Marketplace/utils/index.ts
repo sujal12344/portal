@@ -1,4 +1,6 @@
+import caninesService from '$/services/api/canines';
 import ducksService from '$/services/api/ducks';
+import felinesService from '$/services/api/felines';
 import turtlesService from '$/services/api/turtles';
 
 import { EDealTypes, EMarketplaceSorting, IWithDuckParams, WithUsdAuctionData } from '../types';
@@ -58,6 +60,20 @@ export const enrichOfferData = <T extends { name: string } & WithAuctionData>(
         enrichedOffer = {
             ...offer,
             parameters: turtlesService.getAnimalParametersFromGenotype(offer.name),
+        };
+    }
+
+    if (caninesService.isAnimal(offer)) {
+        enrichedOffer = {
+            ...offer,
+            parameters: caninesService.getAnimalParametersFromGenotype(offer.name),
+        };
+    }
+
+    if (felinesService.isAnimal(offer)) {
+        enrichedOffer = {
+            ...offer,
+            parameters: felinesService.getAnimalParametersFromGenotype(offer.name),
         };
     }
 
