@@ -44,6 +44,8 @@ import referralRouter from './api/referral';
 import richlistRoutes from './api/richlist';
 import caninesRouter from './api/canines';
 import felinesRouter from './api/felines';
+import Canines from './api/canines';
+import Felines from './api/felines';
 
 const startApp = async (): Promise<void> => {
     const app = express();
@@ -60,6 +62,8 @@ const startApp = async (): Promise<void> => {
     app.use('/api/blockchain', BlockchainRoutes);
     app.use('/api/v1/duck-names', (req, res) => res.json(Ducks));
     app.use('/api/v1/turtle-names', (req, res) => res.json(Turtles));
+    app.use('/api/v1/canine-names', (req, res) => res.json(Canines));
+    app.use('/api/v1/feline-names', (req, res) => res.json(Felines));
 
     app.use('/api', openseaRouter);
 
