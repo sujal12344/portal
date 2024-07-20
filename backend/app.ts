@@ -2,7 +2,7 @@ import express from 'express';
 import * as path from 'path';
 import cors from 'cors';
 
-import { Ducks, Turtles } from '$shared/constants';
+import { Ducks, Turtles, Canines, Felines } from '$shared/constants';
 
 import connectGameMongoose from './models/game-mongo';
 import banRequests from './middlewares/ban-requests';
@@ -44,8 +44,6 @@ import referralRouter from './api/referral';
 import richlistRoutes from './api/richlist';
 import caninesRouter from './api/canines';
 import felinesRouter from './api/felines';
-import Canines from './api/canines';
-import Felines from './api/felines';
 
 const startApp = async (): Promise<void> => {
     const app = express();
