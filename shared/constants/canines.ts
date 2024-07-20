@@ -3,10 +3,10 @@ export const Canines = {
     BBBBBBBB: { name: 'Shepherd Prototype' },
     CCCCCCCC: { name: 'Shiba Machina' },
     DDDDDDDD: { name: 'Chihuahua Cyclotron' },
-    A: ['Bull', 'dog', ' ', 'En', 'cryp', 'tor'],
-    B: ['Shep', 'herd', ' ', 'Pro', 'to', 'type'],
-    C: ['Shi', 'ba', ' ', 'Ma', 'chi', 'na'],
-    D: ['Chi', 'hua', 'hua', ' ', 'Cy', 'clo', 'tron'],
+    A: ['Bu', 'll', 'dog', ' ', 'En', 'cr', 'yp', 'tor'],
+    B: ['Sh', 'ep', 'he', 'rd', ' ', 'Pro', 'to', 'type'],
+    C: ['S', 'hi', 'ba', ' ', 'Ma', 'c', 'hi', 'na'],
+    D: ['Chi', 'hua', 'hua', ' ', 'Cy', 'clo', 'tr', 'on'],
 };
 
 export const CANINE_CURRENT_GENESIS = ['AAAAAAAA', 'BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD'];

@@ -3,10 +3,10 @@ export const Felines = {
     BBBBBBBB: { name: 'Lynx Squire' },
     CCCCCCCC: { name: 'Cat Peasant' },
     DDDDDDDD: { name: 'Tiger Baron' },
-    A: ['Ca', 'ra', 'col', ' ', 'Knight'],
-    B: ['Lynx', '', 'Squire'],
-    C: ['Cat', ' ', 'Pea', 'sant'],
-    D: ['Ti', 'ger', ' ', 'Ba', 'ron'],
+    A: ['Ca', 'ra', 'c', 'ol', ' ', 'Kn', 'ig', 'ht'],
+    B: ['L', 'y', 'nx', '', 'Sq', 'ui', 'r', 'e'],
+    C: ['C', 'a', 't', ' ', 'Pea', 'sa', 'nt'],
+    D: ['T', 'i', 'g', 'er', ' ', 'Ba', 'r', 'on'],
 };
 
 export const FELINE_CURRENT_GENESIS = ['AAAAAAAA', 'BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD'];
