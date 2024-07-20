@@ -95,7 +95,7 @@ export interface IAnimalsDetails {
     title: string;
     onSale: boolean;
     isArtefact: boolean;
-    auctionId?: string;
+    auction?: AnimalDetailsAuction;
     onFarming?: boolean;
     canBreed?: boolean;
     eggSell?: boolean;
@@ -154,4 +154,28 @@ export interface PossibleAnimal {
     issuer: addressId;
     genotype: string;
     probability: number;
+}
+
+export interface AnimalDetailsAuction {
+    assetId: string;
+    auctionId: string;
+    bids: any[];
+    currency: string;
+    description: string;
+    instantPrice: number;
+    startPrice: number;
+    startedAt: number;
+    status: string;
+}
+
+export interface AnimalDetailsLock {
+    dApp: string;
+    assetId: string;
+    lockedTill: string | null;
+}
+
+export interface AnimalDetailsFarmingParams {
+    farmingPower: number;
+    globalFarmingPower: number;
+    stakedBefore: boolean;
 }

@@ -39,6 +39,7 @@ class FrontendCaninesService extends CommonCaninesService {
 
     DAPPS_CONTRACTS = {
         farming: getAddress('CANINES_FARMING_DAPP'),
+        auction: getAddress('AUCTION_DAPP'),
     };
 
     fetchUserPageAnimal = async (address: addressId): Promise<IAnimalsDetails[]> => {
@@ -86,6 +87,9 @@ class FrontendCaninesService extends CommonCaninesService {
                     : canine.locks?.some(
                           (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
                       ),
+                onSale: canine.locks?.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                ),
             };
 
             allCaninesFromUser.push(canineDetails);

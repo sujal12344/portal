@@ -273,6 +273,7 @@ abstract class CommonAnimalsService {
             getOnFarming ? this.getAnimalsOnFarming(address, { withRewards: getFarmingRewards }) : [],
         ]);
         let allNfts: any[] = [...freeAnimals, ...animalsOnSale, ...animalsOnFarming];
+        console.log(getOnSale);
         {
             const set = new Set();
             allNfts = allNfts.filter((nft) => {
@@ -314,6 +315,9 @@ abstract class CommonAnimalsService {
     getOneAnimalDetails = async (nftId: string): Promise<IAnimalsDetails> => {
         let _result = await this.assetsService.fetchAssetDetailsV2<IAnimalsDetails>(nftId, this.ANIMAL_PATH);
         _result.description = '';
+
+        const auctionBalance = await this.auctionService.fetchAssetBalance(nftId);
+        _result.onSale = auctionBalance > 0;
 
         if (_result.onSale) {
             const auctionDetails = await this.auctionService.fetchLastAuctionDetails(nftId);

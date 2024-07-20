@@ -10,7 +10,7 @@ import { ROUTES } from '$/constants';
 import { EDuckTabs } from '$/types/duck';
 import Input from '$/components/common/Input';
 import Button from '$/components/common/Button';
-import { ETurtleTabs } from '$/types/turtle';
+import { EAnimalTabs } from '$/types/animal';
 
 import useInitAuction from './hooks';
 import st from './Marketplace.module.scss';
@@ -22,7 +22,7 @@ const Marketplace: FC = () => {
     const { t } = useTranslation();
     const { pathname } = useLocation();
 
-    const isDuck = pathname.includes('duck');
+    const animalType = pathname.split('/')[1];
 
     const { data: { assetId = '' } = {} } = useDuckDetails(nftId);
 
@@ -45,15 +45,15 @@ const Marketplace: FC = () => {
         onTradeSendSuccess: async () => {
             await queryClient.invalidateQueries(['duck-details', nftId]);
             history.push(
-                isDuck
+                animalType === 'duck'
                     ? generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })
-                    : generatePath(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN }),
+                    : generatePath(ROUTES[animalType.toUpperCase()], { nftId, tab: EAnimalTabs.MAIN }),
             );
         },
         onTradeSendEnd: () => setDisabled(false),
         setInitialPriceInvalidState: setInitialPriceInvalid,
         setInstantPriceInvalidState: setBuyoutPriceInvalid,
-        isTurtle: !isDuck,
+        isTurtle: !(animalType === 'duck'),
     });
 
     const handleFieldChange = useEffectiveCallback(({ currentTarget: { name, value } }) => {

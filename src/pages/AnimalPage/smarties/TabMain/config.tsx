@@ -11,11 +11,11 @@ import ROUTES from '$/constants/routes';
 import { Props as ButtonProps } from '$/components/common/Button';
 import Text from '$/components/common/Text';
 import ExternalLink from '$/components/common/ExternalLink';
-import { ETurtleTabs } from '$/types/turtle';
 // import { getPrice } from '$/utils/ducks';
 import iconFarming from '$/assets/svg/turtles/turtle-farming.svg';
 import iconRebirth from '$/assets/svg/turtles/turtle-rebirth.svg';
-// import onSale from '$/pages/DuckPage/smarties/OnSale';
+import { EAnimalTabs } from '$/types/animal';
+
 
 import { IProps as StatisticsProps } from '../../../DuckPage/components/Statistics';
 import iconSend from '../../../DuckPage/smarties/TabMain/img/send.svg';
@@ -58,7 +58,7 @@ export const getActions = ({
             id: 'farming',
             color: 'yellow',
             hidden: onFarming,
-            href: getUrl(ROUTES[animal], { nftId, tab: ETurtleTabs.FARMING }),
+            href: getUrl(ROUTES[animal], { nftId, tab: EAnimalTabs.FARMING }),
             icon: iconFarming,
             title: (
                 <Trans
@@ -72,7 +72,7 @@ export const getActions = ({
         {
             id: 'trade',
             hidden: !isOwnedByCurrentAddress,
-            href: getUrl(ROUTES[animal], { nftId, tab: ETurtleTabs.TRADE }),
+            href: getUrl(ROUTES[animal], { nftId, tab: EAnimalTabs.TRADE }),
             icon: iconTrade,
             mod: st.btnTrade,
             title: (
@@ -86,7 +86,7 @@ export const getActions = ({
         {
             id: 'rebirth',
             hidden: true,
-            href: getUrl(ROUTES[animal], { nftId, tab: ETurtleTabs.REBIRTH }),
+            href: getUrl(ROUTES[animal], { nftId, tab: EAnimalTabs.REBIRTH }),
             icon: iconRebirth,
             mod: st.btnRebirth,
             title: t('duckpage.main_tab.actions.rebirth'),
@@ -94,7 +94,7 @@ export const getActions = ({
         {
             id: 'send',
             hidden: !isOwnedByCurrentAddress,
-            href: getUrl(ROUTES[animal], { nftId, tab: ETurtleTabs.SEND }),
+            href: getUrl(ROUTES[animal], { nftId, tab: EAnimalTabs.SEND }),
             icon: iconSend,
             mod: st.btnSend,
             title: t('duckpage.main_tab.actions.send'),

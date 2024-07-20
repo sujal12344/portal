@@ -927,6 +927,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     [Tabs.CaninesOnFarming]: Math.ceil(caninesOnFarming.length / ITEMS_PER_PAGE),
                     [Tabs.FelinesCanBreed]: Math.ceil(fertileFelines.length / ITEMS_PER_PAGE),
                     [Tabs.TurtlesOnSale]: Math.ceil(turtlesOnSale.length / ITEMS_PER_PAGE),
+                    [Tabs.CaninesOnSale]: Math.ceil(caninesOnSale.length / ITEMS_PER_PAGE),
                     [Tabs.DucksIdle]: Math.ceil(ducksIdle.length / ITEMS_PER_PAGE),
                     [Tabs.OnFarming]: Math.ceil(ducksOnFarming.length / ITEMS_PER_PAGE),
                     [Tabs.OnVeggFarming]: Math.ceil(ducksOnVeggFarming.length / ITEMS_PER_PAGE),
@@ -2348,7 +2349,10 @@ class Portfolio extends React.Component<IProps, IState> {
                                     itemsOnPage.map((baby: Duckling) => (
                                         <DucklingCard key={baby.assetId} duckling={baby} />
                                     ))}
-
+                                {activeTab === Tabs.CaninesOnSale &&
+                                    itemsOnPage.map((animal: IAnimalsDetails) => (
+                                        <Animal animal={AnimalType.CANINES} key={animal.assetId} params={animal} />
+                                    ))}
                                 {(activeTab === Tabs.Canines ||
                                     activeTab === Tabs.CaninesCanBreed ||
                                     activeTab === Tabs.CaninesIdle) &&
@@ -2391,7 +2395,10 @@ class Portfolio extends React.Component<IProps, IState> {
                                             }
                                         />
                                     ))}
-
+                                {activeTab === Tabs.FelinesOnSale &&
+                                    itemsOnPage.map((animal: IAnimalsDetails) => (
+                                        <Animal animal={AnimalType.CANINES} key={animal.assetId} params={animal} />
+                                    ))}
                                 {(activeTab === Tabs.Felines ||
                                     activeTab === Tabs.FelinesCanBreed ||
                                     activeTab === Tabs.FelinesIdle) &&
