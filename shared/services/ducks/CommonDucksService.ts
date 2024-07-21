@@ -158,7 +158,7 @@ abstract class CommonDucksService {
 
     addAchievements = async <T extends { assetId: assetId }>(nfts: T[]): Promise<Array<T & WithAchievements>> => {
         const achievements = await this.scanService.fetchAchievementsForDucks(nfts);
-
+        console.log(achievements);
         return nfts.map((nft) => ({
             ...nft,
             achievements: achievements?.[nft.assetId]?.a
@@ -551,10 +551,10 @@ abstract class CommonDucksService {
         const { data } = await this.helperService.http.get<any>(urlString(`${this.API_URL}/v2/ducks/${nftId}`), {});
         const duck = data.entity;
         const achievements = (await this.addAchievements([duck]))[0];
-        console.log(achievements);
         const duckDetails: IDuckDetailsLocked = {
             ...duck,
-
+            achievements: achievements.achievements.a,
+            issueNumber: achievements.achievements.n,
             onFarming: duck.locks.some(
                 (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
             ),
@@ -580,7 +580,8 @@ abstract class CommonDucksService {
         //TODO; add basic farmingParams
 
         if (details) {
-            const eggPrdInfo = await this.productionService.addEggProductionOne(duck);
+            console.log('DETAILSSS', duckDetails);
+            const eggPrdInfo = await this.productionService.addEggProductionOne(duckDetails);
             return await this.productionService.addVEggProductionOne(eggPrdInfo);
         }
         return duckDetails;

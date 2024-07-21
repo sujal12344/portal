@@ -71,7 +71,6 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
         );
     }
     const availableVeggFarming = data?.rarity ?? 0 > 69;
-    console.log('KAKa');
     return (
         <ImageCacheContext.Provider value={contextValue}>
             <PerchProvider>
