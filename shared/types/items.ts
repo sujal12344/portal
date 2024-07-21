@@ -20,7 +20,6 @@ export interface IArtefact extends ArtefactDetails {
     type: ArtefactType;
     onSale: boolean;
     isStaked?: boolean;
-    isLegacyStaked?: boolean;
     cooldown?: minute;
     isArtefact: true;
     eggSell?: boolean;

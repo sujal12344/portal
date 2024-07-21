@@ -7,7 +7,6 @@ const useMarketPrice = (): number => {
     const { nftId } = useParams<{ nftId: string }>();
 
     const { data: { achievements = { a: [] }, rarity = 0, canBreed = false, name = '' } = {} } = useDuckDetails(nftId);
-
     const { data = { marketPrice: 0 } } = useDuckMarketPrice({
         canBreed,
         genes: getGenes(name),

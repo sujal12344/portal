@@ -3,12 +3,13 @@ import { Alert, Modal, ModalBody, ModalHeader } from 'reactstrap';
 import { Trans, useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router';
 
-import { IDuckDetails, IDuckDetailsV2 } from '$shared/types/ducks';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
 import { IArtefact } from '$shared/types';
 import { WEARABLE_ITEM_GROUP } from '$shared/constants';
 
 import useAuth from '$/hooks/useAuth';
-import { CardsContainer, Duck } from '$/components/Cards';
+import DuckV2 from '$/components/Cards/DuckV2';
+import { CardsContainer } from '$/components/Cards';
 import { authService } from '$/services/authentication';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
@@ -25,7 +26,7 @@ import { DUCK_LIST_MODAL_TYPE } from '../../constants';
 import useGetAvailableDucks from '../../hooks/useGetAvailableDucks';
 import st from '../artefacts.module.css';
 
-const DuckCard = ({ duck, artefact }: { duck; artefact: IArtefact }): JSX.Element => {
+const DuckCard = ({ duck, artefact }: { duck: IDuckDetailsV2; artefact: IArtefact }): JSX.Element => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { userAddress, authType } = useAuth();
     const { nftId: duckId } = useRouteParams(ROUTES.DUCK);
@@ -34,7 +35,7 @@ const DuckCard = ({ duck, artefact }: { duck; artefact: IArtefact }): JSX.Elemen
     const history = useHistory();
     const { t } = useTranslation();
 
-    const selectItem = useEffectiveCallback(async (duck: IDuckDetails) => {
+    const selectItem = useEffectiveCallback(async (duck: IDuckDetailsV2) => {
         try {
             if (!artefact) return;
             if (currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_DRESS) {
@@ -67,7 +68,7 @@ const DuckCard = ({ duck, artefact }: { duck; artefact: IArtefact }): JSX.Elemen
     });
 
     return (
-        <Duck
+        <DuckV2
             buttonText="Select"
             params={duck}
             onClick={selectItem}

@@ -60,10 +60,6 @@ abstract class CommonDuckHouseService extends AbstractDataFetcher {
         const itemOwner = await this.stakedItemOwner(itemHouseStaked || '');
         return itemOwner;
     };
-    isStakedLegacyDapp = async (artefactId: assetId) => {
-        const owner = await this.helperService.getNftOwner(artefactId);
-        return owner === LEGACY_MEGA_DUCK_HOUSE_DAPP || owner === LEGACY_DUCK_HOUSE_DAPP;
-    };
 
     fetchUserAllDucksFromXmasStable = async (address) => {
         let ducksInStables: AssetDetails[] = [];

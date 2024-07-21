@@ -18,11 +18,7 @@ interface Props {
 
 const AddDuckToHouseButton = ({ artefact }: Props): JSX.Element => {
     const setModalVisibility = useSetRecoilState(duckListModalTypeAtom);
-    const { data: stakedDucks = [] } = useDuckHouseDucks(
-        artefact.assetId,
-        artefact.type,
-        artefact.isLegacyStaked || false,
-    );
+    const { data: stakedDucks = [] } = useDuckHouseDucks(artefact.assetId, artefact.type);
     const handler = useEffectiveCallback(() => setModalVisibility(DUCK_LIST_MODAL_TYPE.SELECT_DUCK_FOR_DUCKHOUSE));
     const maxAmount = maxAmountHouse(artefact);
 

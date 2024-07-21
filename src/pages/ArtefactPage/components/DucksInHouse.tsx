@@ -15,8 +15,8 @@ interface Props {
 }
 
 const DucksInHouse = ({ item }: Props): JSX.Element | null => {
-    const { assetId, type, isLegacyStaked } = item;
-    const { data: ducks, isLoading, isFetching } = useDuckHouseDucks(assetId, type, isLegacyStaked || false);
+    const { assetId, type } = item;
+    const { data: ducks, isLoading, isFetching } = useDuckHouseDucks(assetId, type);
 
     if (!artefactService.isContainable(type)) {
         return null;

@@ -9,11 +9,11 @@ import type CommonTurtlesFarmingService from '../turtles-farming';
 import { isFakeDuck, isJackpot } from '../../domain/ducks';
 import { getKeyPart } from '../../domain/contract-data';
 import { withCache } from '../../utils';
-import CommonLegacyFarmingService from '../legacyFarming';
 import CommonFarmingService from '../farming/CommonFarmingService';
 
 import { Canine, Duck, EnrichedDuck, Feline, veggEnrichedCanine, veggEnrichedDuck } from '$shared/types/cache-api';
 import CommonVeggFarmingService from '$shared/services/vegg-farming';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
 import CommonAnimalsBreedingService from '../animals-breeding/CommonAnimalsBreedingService';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import CommonCaninesIncubatorService from '$shared/services/canines-incubator/CommonCainnesIncubatorService';
@@ -39,7 +39,6 @@ const calculateRarity = <T extends { issuer: addressId; name: string }>(amountOf
 
 abstract class CommonProductionService {
     protected abstract helperService: CommonHelperService;
-    protected abstract legacyFarmingService: CommonLegacyFarmingService;
     protected abstract farmingService: CommonFarmingService;
     protected abstract veggFarmingService: CommonVeggFarmingService;
     protected abstract farmingTurtlesService: CommonTurtlesFarmingService;
@@ -193,6 +192,45 @@ abstract class CommonProductionService {
         return Promise.all(ducksWithEggProduction);
     };
 
+    addVEggProductionOne = async <T extends { oldRarity: number; assetId: string; name: string }>(
+        duck: IDuckDetailsV2,
+    ): Promise<IDuckDetailsV2> => {
+        if (duck.veggBasePower) {
+            const { global, toClaim, globalInterest, assetInterest, claimed } =
+                await this.veggFarmingService.fetchFarmingPower(
+                    duck.assetId,
+                    duck.name,
+                    duck.owner,
+                    duck.veggBasePower,
+                );
+            return {
+                ...duck,
+                veggFarmingParams: {
+                    farmingPower: (duck.veggBasePower / 100) * duck.oldRarity,
+                    globalFarmingPower: global,
+                    stakedBefore: true,
+                    toClaim,
+                    globalInterest,
+                    assetInterest,
+                    claimed,
+                },
+            };
+        } else {
+            return {
+                ...duck,
+                veggFarmingParams: {
+                    farmingPower: 0,
+                    globalFarmingPower: 0,
+                    stakedBefore: false,
+                    toClaim: 0,
+                    globalInterest: 0,
+                    assetInterest: 0,
+                    claimed: 0,
+                },
+            };
+        }
+    };
+
     addEggProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
         ducks: Duck[] | Canine[],
     ): Promise<Array<EnrichedDuck>> => {
@@ -245,6 +283,29 @@ abstract class CommonProductionService {
         });
 
         return await Promise.all(mappedPromises);
+    };
+
+    addEggProductionOne = async <T extends { oldRarity: number; assetId: string; name: string }>(
+        duck: IDuckDetailsV2,
+    ): Promise<IDuckDetailsV2> => {
+        const { fp, global, toClaim, globalInterest, assetInterest, claimed } =
+            await this.farmingService.fetchFarmingPower(duck.assetId, duck.name, duck.veggBasePower);
+
+        const farmingPower = Math.floor((fp / 100) * Math.floor(duck.oldRarity));
+        const eggProduction = this.calcEggProduction(farmingPower, global);
+
+        return {
+            ...duck,
+            eggProduction,
+            farmingParams: {
+                farmingPower,
+                lastCheckFarmedAmount: globalInterest,
+                globalFarmingPower: global,
+                stakedBefore: !!duck.basePower,
+                toClaim,
+                claimed,
+            },
+        };
     };
 
     addRarityForAnimals = async <T extends { issuer: addressId; name: string; assetId: string }>(

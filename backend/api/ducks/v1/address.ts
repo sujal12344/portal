@@ -19,7 +19,6 @@ ducksOnAddressRoutes.get('/address/:address', async (req, res) => {
     const withAllRentedDucks = withParam.includes('rentedDuck');
     const withVeggFarming = withParam.includes('veggFarming');
     const withFarming = withParam.includes('farming');
-    const withLegacyFarming = withParam.includes('legacyFarming');
     const withOnXmasStble = withParam.includes('onXmasStable');
     const ducks = await ducksService
         .getReadyDucks(address, {
@@ -29,7 +28,6 @@ ducksOnAddressRoutes.get('/address/:address', async (req, res) => {
             getAchievements: address !== HUNT_DAPP_ADDRESS,
             getInWarsDucks: true,
             getOnFarming: withFarming,
-            getOnLegacyFarming: withLegacyFarming,
             getOnVeggFarming: withVeggFarming,
             getOnXmasStble: withOnXmasStble,
             getAllRentedDucks: withAllRentedDucks,

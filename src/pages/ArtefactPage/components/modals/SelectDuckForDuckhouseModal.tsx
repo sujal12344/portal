@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import React from 'react';
 
 import { isJackpot } from '$shared/domain/ducks';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
 
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
@@ -11,15 +12,15 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { duckHouseQueryCacheKey } from '$/hooks/items/useDuckHouseDucks';
 import useDucksForDuckhouse, { ducksForDuckhouseQueryKey } from '$/hooks/duck/useDucksForDuckhouse';
-import { Duck } from '$/components/Cards';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { usePerches } from '$/hooks/items';
+import DuckV2 from '$/components/Cards/DuckV2';
 
 import usePageData from '../../hooks/usePageData';
 import { DUCK_LIST_MODAL_TYPE } from '../../constants';
 import DuckListModalTemplate from './DuckListModalTemplate';
 
-const DuckCard = ({ duck }: { duck }) => {
+const DuckCard = ({ duck }: { duck: IDuckDetailsV2 }) => {
     const { artefact } = usePageData();
     const artefactId = artefact?.assetId ?? '';
     const type = artefact?.type ?? 'ART-HOUSE';
@@ -56,7 +57,7 @@ const DuckCard = ({ duck }: { duck }) => {
     });
 
     return (
-        <Duck
+        <DuckV2
             buttonText="Select"
             params={duck}
             onClick={selectDuck}

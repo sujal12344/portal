@@ -49,10 +49,9 @@ interface IGetItems {
         userVeggFarmingPower: string;
         globalFarmingPowerVegg: string | integer;
         toClaimVegg: integer | string;
+        globalFarmingPower: integer | string;
         toClaimLegacys: integer | string;
-        legacyFarmingPowers: string | integer;
         globalLegacyFarmingPowers: string | integer;
-        globalFarmingPower: string | integer;
         farmingPower: {
             ducks: number;
             canines: number;
@@ -91,9 +90,6 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
         toClaimVeggs,
         userVeggFarmingPower,
         globalFarmingPowerVegg,
-        // toClaimLegacys,
-        legacyFarmingPowers,
-        globalLegacyFarmingPowers,
     } = stats;
 
     const turtleTabs = [
@@ -130,11 +126,8 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
     const toClaimsCanines = (Number(caninesToClaim) / 1e8).toFixed(2);
     const toClaimsFelines = (Number(felinesToClaim) / 1e8).toFixed(2);
     const toClaimVeggCalc = (Number(toClaimVegg) / 1e8).toFixed(2);
-    // const toClaimLegacy = Number(toClaimLegacys).toFixed(2);
     const shareVeggFarmingPower = (Number(userVeggFarmingPower) / Number(globalFarmingPowerVegg)) * 100;
-    const shareLegacyFarmingPower = (Number(legacyFarmingPowers) / Number(globalLegacyFarmingPowers)) * 100;
     const duckVeggFarmingTab = [Tabs.OnVeggFarming];
-    const duckLegacyFarming = [Tabs.OnLegacyFarming];
 
     return [
         {
@@ -231,14 +224,14 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
             title: 'portfolio.ducks_price',
         },
         {
-            isVisible: showDefault && !duckVeggFarmingTab.includes(activeTab) && !duckLegacyFarming.includes(activeTab),
+            isVisible: showDefault && !duckVeggFarmingTab.includes(activeTab),
             icon: eggWithInfoIcon,
             value: ducksToClaim === '...' ? '0' : toClaimsDucks,
             tooltipText: 'portfolio.tooltips.egg_to_claim',
             title: 'portfolio.egg_to_claim',
         },
         {
-            isVisible: showDefault && !duckVeggFarmingTab.includes(activeTab) && !duckLegacyFarming.includes(activeTab),
+            isVisible: showDefault && !duckVeggFarmingTab.includes(activeTab),
             value:
                 ducksEggProductionActive === '...'
                     ? ducksEggProductionActive
@@ -268,24 +261,6 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
                 globalDuckFarmPowerVegg: globalFarmingPowerVegg,
                 share: shareVeggFarmingPower.toFixed(2),
             },
-        },
-        {
-            isVisible: duckLegacyFarming.includes(activeTab),
-            value: 'DISABLED',
-            tooltipText: 'portfolio.tooltips.farming_power',
-            icon: eggIcon,
-            title: 'portfolio.farming_power',
-            tooltipValues: {
-                globalDuckFarmPowerVegg: globalLegacyFarmingPowers,
-                share: shareLegacyFarmingPower.toFixed(2),
-            },
-        },
-        {
-            isVisible: duckLegacyFarming.includes(activeTab),
-            icon: eggWithInfoIcon,
-            value: 'DISABLED',
-            tooltipText: 'portfolio.tooltips.egg_to_claim',
-            title: 'portfolio.egg_to_claim',
         },
     ];
 };

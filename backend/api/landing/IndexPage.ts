@@ -68,7 +68,7 @@ const sendIndex = async (req, res) => {
                         }
                     }, 7000);
 
-                    const duck = await ducksService.getOneDuckDetails(parameter);
+                    const duck = await ducksService.getOneDuckDetailsV2(parameter);
                     const { generationName, fullColorName, duckDetails } = ducksService.getDuckParametersFromGenotype(
                         duck.name,
                     );

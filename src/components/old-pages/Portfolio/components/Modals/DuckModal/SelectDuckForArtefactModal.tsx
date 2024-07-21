@@ -2,27 +2,23 @@ import React, { useCallback, useMemo } from 'react';
 import { Alert, Modal, ModalBody, ModalHeader } from 'reactstrap';
 import { Trans } from 'react-i18next';
 
-import type { IArtefact, IDuckDetails } from '$shared/types';
+import type { IArtefact } from '$shared/types';
 import { isBreedable, isGenesis, isJackpot } from '$shared/domain/ducks';
 import { WEARABLE_ITEM_GROUP } from '$shared/constants';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
 
 import { exclude, or } from '$/utils/functional';
 import { CardsContainer } from '$/components/Cards';
+import DuckCardV2 from '$/components/old-pages/Portfolio/components/Modals/DuckModal/DuckCardV2';
 
-import DuckCard from './DuckCard';
 import classes from './styles.module.css';
 
-type DucklistProp = IDuckDetails & {
-    connections?: Array<{
-        type: string;
-    }>;
-};
 interface Props {
     isOpen: boolean;
     artefact: IArtefact;
-    ducks: IDuckDetails[];
+    ducks: IDuckDetailsV2[];
     disableForm: boolean;
-    onSelect: (artefact: IArtefact, duck: IDuckDetails) => Promise<void>;
+    onSelect: (artefact: IArtefact, duck: IDuckDetailsV2) => Promise<void>;
     onClose: () => void;
 }
 
@@ -35,7 +31,7 @@ const SelectDuckForArtefactModal = ({
     onClose,
 }: Props): JSX.Element => {
     const { type } = artefact;
-    const select = useCallback((duck: IDuckDetails) => onSelect(artefact, duck), [onSelect, artefact]);
+    const select = useCallback((duck: IDuckDetailsV2) => onSelect(artefact, duck), [onSelect, artefact]);
     const forbiddenCombinationHeadTypes = ['HEAD', 'HELMET', 'MASK'];
 
     const availableDucks = useMemo(() => {
@@ -50,7 +46,7 @@ const SelectDuckForArtefactModal = ({
     }, [ducks, type]);
 
     const artefactType = Object.entries(WEARABLE_ITEM_GROUP).find((item) => item[0] === artefact?.type);
-    const ducklist: DucklistProp[] = availableDucks.filter((duck: DucklistProp) =>
+    const ducklist: IDuckDetailsV2[] = availableDucks.filter((duck: IDuckDetailsV2) =>
         Object(duck).hasOwnProperty('connections')
             ? duck.connections?.every(
                   (con) =>
@@ -80,8 +76,8 @@ const SelectDuckForArtefactModal = ({
                     <Trans i18nKey="common.choose_duck" />
                 </span>
                 <CardsContainer>
-                    {ducklist.map((duck: IDuckDetails) => (
-                        <DuckCard key={duck.assetId} duck={duck} disableForm={disableForm} onSelect={select} />
+                    {ducklist.map((duck: IDuckDetailsV2) => (
+                        <DuckCardV2 key={duck.assetId} duck={duck} disableForm={disableForm} onSelect={select} />
                     ))}
                 </CardsContainer>
 

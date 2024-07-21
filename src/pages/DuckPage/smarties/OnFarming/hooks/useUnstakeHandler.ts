@@ -26,7 +26,6 @@ const useInvokeUnstake = (duckId: duckId) => {
         if (!duck) {
             return;
         }
-        console.log('duck', duck);
         if (duck.duckHouseType) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.unstakeDuckFromHouse,

@@ -6,13 +6,7 @@ import auctionService from './AuctionService';
 import accountBoosterService from './AccountBoosterService';
 import assetsService from './AssetsService';
 import wearablesService from './WearablesService';
-import {
-    duckHouseService,
-    megaDuckHouseService,
-    legacyDuckHouseService,
-    legacyMegaDuckHouseService,
-    xmasStbleService,
-} from './DuckHouseService';
+import { duckHouseService, megaDuckHouseService, xmasStbleService } from './DuckHouseService';
 
 class BackendArtefactService extends CommonArtefactService {
     APP_URL = APP_URL;
@@ -27,15 +21,11 @@ class BackendArtefactService extends CommonArtefactService {
 
     duckHouseService = duckHouseService;
 
-    megaDuckHouseService = legacyMegaDuckHouseService;
-
-    legacyDuckHouseService = legacyDuckHouseService;
-
-    legacyMegaDuckHouseService = megaDuckHouseService;
-
     xmasStbleService = xmasStbleService;
 
     wearablesService = wearablesService;
+
+    megaDuckHouseService = megaDuckHouseService;
 }
 
 const artefactService = new BackendArtefactService();

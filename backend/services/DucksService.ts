@@ -5,17 +5,10 @@ import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '../constants';
 import helperService from './HelperService';
 import breedingService from './BreedingService';
 import farmingService from './FarmingService';
-import legacyFarmingService from './LegacyFarmingService';
 import artefactService from './ArtefactService';
 import assetsService from './AssetsService';
 import auctionService from './AuctionService';
-import {
-    megaDuckHouseService,
-    duckHouseService,
-    legacyDuckHouseService,
-    legacyMegaDuckHouseService,
-    xmasStbleService,
-} from './DuckHouseService';
+import { megaDuckHouseService, duckHouseService, xmasStbleService } from './DuckHouseService';
 import productionService from './ProductionService';
 import stakedDuckService from './StakedDuckService';
 import veggFarmingService from './VeggFarmingService';
@@ -34,8 +27,6 @@ class BackendDucksService extends CommonDucksService {
 
     farmingService = farmingService;
 
-    legacyFarmingService = legacyFarmingService;
-
     veggFarmingService = veggFarmingService;
 
     artefactService = artefactService;
@@ -47,10 +38,6 @@ class BackendDucksService extends CommonDucksService {
     duckHouseService = duckHouseService;
 
     megaDuckHouseService = megaDuckHouseService;
-
-    legacyDuckHouseService = legacyDuckHouseService;
-
-    legacyMegaDuckHouseService = legacyMegaDuckHouseService;
 
     xmasStbleService = xmasStbleService;
 

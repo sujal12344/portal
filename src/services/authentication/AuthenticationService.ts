@@ -49,7 +49,6 @@ const FELINES_BREEDER_DAPP_ADDRESS = getAddress('FELINES_BREEDER_DAPP');
 const COMMUNITY_DUCK_DAPP_ADDRESS = getAddress('COMMUNITY_DUCK_DAPP');
 const COMMUNITY_DUCK_DAPP_ADDRESS_2023 = getAddress('COMMUNITY_DUCK_DAPP_2023');
 const FARMING_DAPP_ADDRESS = getAddress('FARMING_DAPP');
-const LEGACY_FARMING_DAPP_ADDRESS = getAddress('LEGACY_FARMING_DAPP');
 const VEGG_FARMING_DAPP_ADDRESS = getAddress('VEGG_FARMING_DAPP');
 const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
 const CANINES_FARMING_DAPP_ADDRESS = getAddress('CANINES_FARMING_DAPP');
@@ -62,8 +61,6 @@ const ACCOUNT_BOOSTER_DAPP_ADDRESS = getAddress('ACCOUNT_BOOSTER_DAPP');
 const MUTANT_STAKING_DAPP_ADDRESS = getAddress('MUTANT_STAKING_DAPP_ADDRESS');
 const DUCK_HOUSE_DAPP_ADDRESS = getAddress('DUCK_HOUSE_DAPP');
 const MEGA_DUCK_HOUSE_DAPP_ADDRESS = getAddress('MEGA_DUCK_HOUSE_DAPP');
-const LEGACY_DUCK_HOUSE_DAPP_ADDRESS = getAddress('LEGACY_DUCK_HOUSE_DAPP');
-const LEGACY_MEGA_DUCK_HOUSE_DAPP_ADDRESS = getAddress('LEGACY_MEGA_DUCK_HOUSE_DAPP');
 const XMAS_STBLE_DAPP_ADDRESS = getAddress('XMAS_STBLE_DAPP');
 const MARKETPLACE_PROXY_ADDRESS = getAddress('MARKETPLACE_PROXY');
 const REBIRTH_DAPP_ADDRESS = getAddress('REBIRTH_DAPP');
@@ -1633,37 +1630,6 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    unstakeLegacyNFT = async (authType, assetId, isJackpot = false, extraFee) => {
-        let dappArgs = [{ type: 'string', value: assetId }];
-        let dappAddress = LEGACY_FARMING_DAPP_ADDRESS;
-        let functionToCall = isJackpot ? 'unstakeJackpot' : 'unstakeNFT';
-        let payments = [
-            {
-                assetId: WAVES_ASSET_ID,
-                amount: extraFee,
-            },
-        ];
-
-        if (await this.getIsCollectiveFarm()) {
-            dappAddress = this.getAccountAddress();
-            dappArgs = [{ type: 'string', value: functionToCall }, ...dappArgs];
-            functionToCall = 'callUnstakeProxy';
-            payments = [];
-        }
-
-        const txOptions = {
-            dApp: dappAddress,
-            // fee: await this.getTotalFee(500000),
-            call: {
-                function: functionToCall,
-                args: dappArgs,
-            },
-            payment: payments,
-        };
-
-        return this.doSign(authType, txOptions);
-    };
-
     stakeTurtleNFT = async (authType, assetId, extraFee) => {
         const txOptions = {
             dApp: TURTLES_FARMING_DAPP_ADDRESS,
@@ -2802,31 +2768,6 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    unstakeLegacyDuckHouse = async (authType, type: ArtefactType, artefactId: assetId, extraFee) => {
-        const txOptions = {
-            dApp: artefactService.isMegaDuckHouse(type)
-                ? LEGACY_MEGA_DUCK_HOUSE_DAPP_ADDRESS
-                : LEGACY_DUCK_HOUSE_DAPP_ADDRESS,
-            call: {
-                function: 'unstakeDuckHouse',
-                args: [
-                    {
-                        type: 'string',
-                        value: artefactId,
-                    },
-                ],
-            },
-            payment: [
-                {
-                    assetId: WAVES_ASSET_ID,
-                    amount: extraFee,
-                },
-            ],
-        };
-
-        return this.doSign(authType, txOptions);
-    };
-
     stakeDuckIntoHouse = async (
         authType,
         type: ArtefactType,
@@ -2889,31 +2830,6 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    unstakeLegacyDuckFromHouse = async (authType, type: ArtefactType, duckId: duckId, extraFee) => {
-        let payments = [
-            {
-                assetId: WAVES_ASSET_ID,
-                amount: extraFee,
-            },
-        ];
-        const txOptions = {
-            dApp: artefactService.isMegaDuckHouse(type)
-                ? LEGACY_MEGA_DUCK_HOUSE_DAPP_ADDRESS
-                : LEGACY_DUCK_HOUSE_DAPP_ADDRESS,
-            call: {
-                function: 'unstakeDuck',
-                args: [
-                    {
-                        type: 'string',
-                        value: duckId,
-                    },
-                ],
-            },
-            payment: payments,
-        };
-
-        return this.doSign(authType, txOptions);
-    };
     claimRewardDuckIntoHouseAddresss = async (authType, address: String, duckId: duckId, extraFee) => {
         const txOptions = {
             dApp: address,

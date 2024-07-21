@@ -116,7 +116,7 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, gift
                     const newDuckId = result;
                     if (newDuckId !== undefined) {
                         try {
-                            const oneDuckDetails = await ducksService.getOneDuckDetails(newDuckId);
+                            const oneDuckDetails = await ducksService.getOneDuckDetailsV2(newDuckId);
                             const { duckDetails } = ducksService.getDuckParametersFromGenotype(oneDuckDetails.name);
                             const itemName = oneDuckDetails.name;
                             const itemImg = duckDetails.image;

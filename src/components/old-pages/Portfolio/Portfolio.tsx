@@ -8,7 +8,7 @@ import { connect } from 'react-redux';
 import { Redirect, useParams } from 'react-router-dom';
 import { Trans, withTranslation } from 'react-i18next';
 
-import type { IArtefact, IDuckDetails, Duckling, ITurtlesDetails } from '$shared/types';
+import type { Duckling, IArtefact, IDuckDetails, ITurtlesDetails } from '$shared/types';
 import { WEARABLE_ITEM_GROUP } from '$shared/constants';
 import { isAddress } from '$shared/domain/guards';
 import { isBredDuckling } from '$shared/domain/ducklings';
@@ -19,7 +19,7 @@ import { pluralize, singularize } from '$shared/utils';
 
 import peteService from '$/services/api/pete';
 import useAuth from '$/hooks/useAuth';
-import { not, indexBy, prop } from '$/utils/functional';
+import { indexBy, not, prop } from '$/utils/functional';
 import { apiService } from '$/services/apiService';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import * as actions from '$/store/actions/actions';
@@ -28,7 +28,6 @@ import ContentWrapper from '$/components/layout/ContentWrapper';
 import { authService } from '$/services/authentication';
 import Preloader from '$/components/common/Preloader';
 import artefactService from '$/services/api/artefact';
-import legacyFarmingService from '$/services/api/legacyFarming';
 import turtlesFarmingService from '$/services/api/turtles-farming';
 import transactionService from '$/services/api/transaction';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
@@ -48,8 +47,8 @@ import {
     CardsContainer,
     Duck,
     DucklingCard,
-    EmptyPerch,
     EmptyBeach,
+    EmptyPerch,
     FreeMantle,
     LootBox,
     RebirthGates,
@@ -68,6 +67,7 @@ import caninesService from '$/services/api/canines';
 import felinesService from '$/services/api/felines';
 import PeteCard from '$/components/Cards/PeteCard/PeteCard';
 import ShakeItGates from '$/components/Cards/ShakeItGates';
+import DuckV2 from '$/components/Cards/DuckV2';
 import caninesFarmingService from '$/services/api/canines-farming/instance';
 import EmptyDocking from '$/components/Cards/EmptyDocking';
 
@@ -184,7 +184,6 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.OnSale]: 0,
             [Tabs.Artefacts]: 0,
             [Tabs.OnFarming]: 0,
-            [Tabs.OnLegacyFarming]: 0,
             [Tabs.Rebirths]: 0,
             [Tabs.BabyDucks]: 0,
             [Tabs.GenesisDuckling]: 0,
@@ -218,7 +217,6 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.OnSale]: 1,
             [Tabs.Artefacts]: 1,
             [Tabs.OnFarming]: 1,
-            [Tabs.OnLegacyFarming]: 1,
             [Tabs.Rebirths]: 1,
             [Tabs.BabyDucks]: 1,
             [Tabs.GenesisDuckling]: 1,
@@ -252,7 +250,6 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.OnSale]: [],
             [Tabs.Artefacts]: [],
             [Tabs.OnFarming]: [],
-            [Tabs.OnLegacyFarming]: [],
             [Tabs.Rebirths]: [],
             [Tabs.BabyDucks]: [],
             [Tabs.GenesisDuckling]: [],
@@ -434,7 +431,6 @@ class Portfolio extends React.Component<IProps, IState> {
     async updateEmptyPerches(address: string | null) {
         if (!address) return;
         const emptyPerches = await farmingService.getEmptyPerches(address);
-        const emptyLegacyPerches = await legacyFarmingService.getEmptyPerches(address);
         const emptyBeaches = await turtlesFarmingService.getEmptySands(address);
         const emptyVPerches = await veggFarmingService.getEmptyPerches(address);
         const emptyDockings = await caninesFarmingService.getEmptyFarmingItem(address);
@@ -446,17 +442,6 @@ class Portfolio extends React.Component<IProps, IState> {
                 emptyPerchesArr.push({
                     color,
                     isPerch: true,
-                });
-            }
-        });
-
-        const emptyLegacyPerchesArr: any[] = [];
-
-        Object.keys(emptyLegacyPerches).forEach((color) => {
-            for (let k = 0; k < emptyLegacyPerches[color]; k++) {
-                emptyLegacyPerchesArr.push({
-                    color,
-                    isLegacyPerch: true,
                 });
             }
         });
@@ -497,13 +482,8 @@ class Portfolio extends React.Component<IProps, IState> {
         this.setState(({ items, pagesNumber }) => ({
             items: {
                 ...items,
-                [Tabs.Artefacts]: [
-                    ...emptyLegacyPerchesArr,
-                    ...emptyBeachesArr,
-                    ...emptyVPerchesArr,
-                    ...emptyPerchesArr,
-                    ...emptyDockingsArr,
-                ],
+                [Tabs.Artefacts]: [...emptyBeachesArr, ...emptyVPerchesArr, ...emptyPerchesArr],
+                [Tabs.Artefacts]: [...emptyBeachesArr, ...emptyVPerchesArr, ...emptyPerchesArr, ...emptyDockingsArr],
             },
             pagesNumber: {
                 ...pagesNumber,
@@ -674,10 +654,8 @@ class Portfolio extends React.Component<IProps, IState> {
         }));
     }
 
-    async updateAvailableDucks(address: addressId) {
-        const availableDucks = await ducksService.fetchFreeDucks(address);
-
-        return availableDucks;
+    async updateAvailableDucks(address: addressId): Promise<IDuckDetailsV2[]> {
+        return ducksService.fetchFreeDucks(address);
     }
 
     injectHuntParams = async () => {
@@ -741,7 +719,6 @@ class Portfolio extends React.Component<IProps, IState> {
             felinesService.fetchUserPageFelinesV2(address),
         ]);
 
-        const ducksOnLegacyFarming = readyDucks.filter((duck) => duck.onLegacyFarming);
         const ducksOnVeggFarming = readyDucks.filter((duck) => duck.onFarmingVegg);
         const ducksOnFarming = readyDucks.filter((duck) => duck.onFarming);
         const turtlesOnFarming = turtles.filter((turtle) => turtle.onFarming);
@@ -762,7 +739,6 @@ class Portfolio extends React.Component<IProps, IState> {
         const felinesIdle = felines.filter((feline) => !feline.onFarming && !feline.onSale);
         const ducksIdle = readyDucks.filter(
             (duck) =>
-                !duck.onLegacyFarming &&
                 !duck.onSale &&
                 !duck.inRental &&
                 !duck.inWars &&
@@ -784,8 +760,6 @@ class Portfolio extends React.Component<IProps, IState> {
         const eggProductionTotal = { ...defaultAnimalsValue };
         const eggProductionActive = { ...defaultAnimalsValue };
         const toClaim = defaultAnimalsValue;
-        const legacyFarmingPower = 0;
-        const globalLegacyFarmingPower = 0;
         let toClaimVegg = 0;
         let veggFarmingPower = 0;
         let globalVeggFarmingPower = 0;
@@ -887,7 +861,6 @@ class Portfolio extends React.Component<IProps, IState> {
                     ...items,
                     [Tabs.AllDucks]: readyDucks,
                     [Tabs.OnSale]: ducksOnSale,
-                    [Tabs.OnLegacyFarming]: ducksOnLegacyFarming,
                     [Tabs.TurtlesOnFarming]: turtlesOnFarming,
                     [Tabs.TurtlesIdle]: TurtlesIdle,
                     [Tabs.InWars]: ducksInWars,
@@ -913,7 +886,6 @@ class Portfolio extends React.Component<IProps, IState> {
                     ...pagesNumber,
                     [Tabs.AllDucks]: Math.ceil(readyDucks.length / ITEMS_PER_PAGE),
                     [Tabs.OnSale]: Math.ceil(ducksOnSale.length / ITEMS_PER_PAGE),
-                    [Tabs.OnLegacyFarming]: Math.ceil(ducksOnLegacyFarming.length / ITEMS_PER_PAGE),
                     [Tabs.TurtlesOnFarming]: Math.ceil(turtlesOnFarming.length / ITEMS_PER_PAGE),
                     [Tabs.TurtlesIdle]: Math.ceil(TurtlesIdle.length / ITEMS_PER_PAGE),
                     [Tabs.InWars]: Math.ceil(ducksInWars.length / ITEMS_PER_PAGE),
@@ -950,9 +922,6 @@ class Portfolio extends React.Component<IProps, IState> {
                     toClaimVeggs: toClaimVegg,
                     userVeggFarmingPower: veggFarmingPower,
                     globalFarmingPowerVegg: globalVeggFarmingPower,
-                    toClaimLegacys: toClaim,
-                    legacyFarmingPowers: legacyFarmingPower,
-                    globalLegacyFarmingPowers: globalLegacyFarmingPower,
                     globalFarmingPower,
                     farmingPower,
                 },
@@ -1425,7 +1394,7 @@ class Portfolio extends React.Component<IProps, IState> {
             authServiceMethod: (authType: string, duckId: string, artefactId: string, extraFee) => any,
             messageKey: string,
         ) =>
-        async (artefact: IArtefact, duck: IDuckDetails) => {
+        async (artefact: IArtefact, duck: IDuckDetailsV2) => {
             const { auth } = this.props;
 
             const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -1466,7 +1435,7 @@ class Portfolio extends React.Component<IProps, IState> {
         'portfolio.duck_dressed',
     );
 
-    selectDuckForArtifact = async (artefact: IArtefact, duck: IDuckDetails) => {
+    selectDuckForArtifact = async (artefact: IArtefact, duck: IDuckDetailsV2) => {
         this.setState({
             disableSelectDuckForArtefact: true,
         });
@@ -1683,17 +1652,8 @@ class Portfolio extends React.Component<IProps, IState> {
             }
             return accumulator;
         }, []);
-        const numberOfEmptyLegacyPerches = items[Tabs.Artefacts].reduce((accumulator, item) => {
-            if (item.isLegacyPerch) {
-                accumulator.push({ color: item.color, isLegacyPerch: true });
-            }
-            return accumulator;
-        }, []);
         const arrayEmptyPerches: Array<{ color: string; count: number }> =
             this.reduceListItemsFarming(numberOfEmptyPerches);
-
-        const arrayEmptyLegacyPerches: Array<{ color: string; count: number }> =
-            this.reduceListItemsFarming(numberOfEmptyLegacyPerches);
 
         const numberOfEmptyVPerches = items[Tabs.Artefacts].reduce((accumulator, item) => {
             if (item.isVPerch) {
@@ -1835,17 +1795,14 @@ class Portfolio extends React.Component<IProps, IState> {
                                     activeTab === Tabs.CanBreed) &&
                                     itemsOnPage.map((duck: IDuckDetails) => {
                                         const onClickProps =
-                                            isCurrentUserPortfolio && (duck.onLegacyFarming || duck.onFarming)
+                                            isCurrentUserPortfolio && duck.onFarming
                                                 ? {
                                                       onClick: async () => {
-                                                          if (
-                                                              duck.onLegacyFarming === true ||
-                                                              duck.onFarming === true
-                                                          ) {
+                                                          if (duck.onFarming === true) {
                                                               await this.claimRewardFunction(
                                                                   duck,
                                                                   false,
-                                                                  duck.onFarming || duck.onLegacyFarming,
+                                                                  duck.onFarming,
                                                               );
                                                           }
                                                       },
@@ -1900,21 +1857,6 @@ class Portfolio extends React.Component<IProps, IState> {
                                                     }
                                                     color={perch.color}
                                                     num={perch.count}
-                                                />
-                                            ) : null,
-                                        )}
-                                        {arrayEmptyLegacyPerches.map((perch, idx) =>
-                                            perch.count > 0 ? (
-                                                <EmptyPerch
-                                                    key={String(idx) + perch.color}
-                                                    onClick={
-                                                        isCurrentUserPortfolio
-                                                            ? () => this.selectDuckForPerchClick(perch.color, false)
-                                                            : undefined
-                                                    }
-                                                    color={perch.color}
-                                                    num={perch.count}
-                                                    isLegacy
                                                 />
                                             ) : null,
                                         )}
@@ -2149,7 +2091,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                             ) : (
                                                 <SelectDuckForArtefactModal
                                                     artefact={this.state.selectedArtefact}
-                                                    ducks={this.state.availableDucks as any}
+                                                    ducks={this.state.availableDucks}
                                                     isOpen={this.state.showSelectDuckForArtifactModal}
                                                     disableForm={this.state.disableSelectDuckForArtefact}
                                                     onSelect={this.selectDuckForArtifact}
@@ -2169,8 +2111,8 @@ class Portfolio extends React.Component<IProps, IState> {
                                                 </Alert>
 
                                                 <CardsContainer>
-                                                    {this.state.availableDucks.map((duck: any) => (
-                                                        <Duck
+                                                    {this.state.availableDucks.map((duck: IDuckDetailsV2) => (
+                                                        <DuckV2
                                                             withoutLink
                                                             withoutGeneration
                                                             key={duck.assetId}
@@ -2212,8 +2154,8 @@ class Portfolio extends React.Component<IProps, IState> {
 
                                         <ModalBody>
                                             <CardsContainer>
-                                                {this.state.availableDucks.map((duck: any) => (
-                                                    <Duck
+                                                {this.state.availableDucks.map((duck: IDuckDetailsV2) => (
+                                                    <DuckV2
                                                         withoutGeneration
                                                         withoutLink
                                                         key={duck.assetId}
@@ -2243,11 +2185,13 @@ class Portfolio extends React.Component<IProps, IState> {
                                 )}
 
                                 {activeTab === Tabs.OnSale &&
-                                    itemsOnPage.map((duck: IDuckDetails) => <Duck key={duck.assetId} params={duck} />)}
+                                    itemsOnPage.map((duck: IDuckDetailsV2) => (
+                                        <DuckV2 key={duck.assetId} params={duck} />
+                                    ))}
 
                                 {activeTab === Tabs.OnFarming &&
-                                    itemsOnPage.map((duck: IDuckDetails) => (
-                                        <Duck
+                                    itemsOnPage.map((duck: IDuckDetailsV2) => (
+                                        <DuckV2
                                             key={duck.assetId}
                                             disabled={!(auth && auth.address && address === auth.address)}
                                             params={duck}
@@ -2258,22 +2202,10 @@ class Portfolio extends React.Component<IProps, IState> {
                                             }
                                         />
                                     ))}
-                                {activeTab === Tabs.OnLegacyFarming &&
-                                    itemsOnPage.map((duck: IDuckDetails) => (
-                                        <Duck
-                                            key={duck.assetId}
-                                            disabled={!(auth && auth.address && address === auth.address)}
-                                            params={duck}
-                                            onClick={
-                                                isCurrentUserPortfolio
-                                                    ? () => this.claimRewardFunction(duck, false, false)
-                                                    : undefined
-                                            }
-                                        />
-                                    ))}
+
                                 {activeTab === Tabs.OnVeggFarming &&
-                                    itemsOnPage.map((duck: IDuckDetails) => (
-                                        <Duck
+                                    itemsOnPage.map((duck: IDuckDetailsV2) => (
+                                        <DuckV2
                                             key={duck.assetId}
                                             disabled={!(auth && auth.address && address === auth.address)}
                                             params={duck}
@@ -2285,8 +2217,8 @@ class Portfolio extends React.Component<IProps, IState> {
                                         />
                                     ))}
                                 {activeTab === Tabs.DucksIdle &&
-                                    itemsOnPage.map((duck: IDuckDetails) => (
-                                        <Duck
+                                    itemsOnPage.map((duck: IDuckDetailsV2) => (
+                                        <DuckV2
                                             key={duck.assetId}
                                             disabled={!(auth && auth.address && address === auth.address)}
                                             params={duck}

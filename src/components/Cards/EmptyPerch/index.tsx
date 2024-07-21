@@ -15,12 +15,10 @@ interface IProps {
     onClick?: () => void;
     num?: number;
     isVPerch?: boolean;
-    isLegacy?: boolean;
 }
 
-const EmptyPerch: FC<IProps> = ({ hideFooter, color, onClick, num, isVPerch, isLegacy }) => {
+const EmptyPerch: FC<IProps> = ({ hideFooter, color, onClick, num, isVPerch }) => {
     const { t } = useTranslation();
-    const disableBtnLegacyPerch = !!isLegacy;
     return isVPerch ? (
         <Card
             background={`#${DUCK_COLORS[color]}`}
@@ -39,11 +37,11 @@ const EmptyPerch: FC<IProps> = ({ hideFooter, color, onClick, num, isVPerch, isL
         <Card
             background={`#${DUCK_COLORS[color]}`}
             cover={<img src={getPerchUrl(color)} alt={t('perch.select_duck_alt')} />}
-            footer={{ hidden: disableBtnLegacyPerch, text: t('perch.select_duck') }}
+            footer={{ text: t('perch.select_duck') }}
             onClick={onClick}
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
-                {isLegacy ? t('legacy_perch.legacy_perch') : t('perch.perch')}
+                {t('perch.perch')}
                 {num !== undefined && num > 1 && <p className={st.number}>{num}x</p>}
             </Title>
 

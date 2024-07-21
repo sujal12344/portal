@@ -3,7 +3,6 @@ import express from 'express';
 import { logError } from '$shared/services/log';
 import { httpClientErrorHandler } from '$shared/domain/exceptions';
 
-import farmingService from '../../../services/LegacyFarmingService';
 import veggFarmingService from '../../../services/VeggFarmingService';
 import warsService from '../../../services/WarsService';
 
@@ -21,7 +20,6 @@ const perchesOwened = (service) => async (req, res) => {
     }
 };
 
-itemsRoutes.get('/:address/perches', perchesOwened(farmingService));
 itemsRoutes.get('/:address/vperches', perchesOwened(veggFarmingService));
 
 /*

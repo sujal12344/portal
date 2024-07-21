@@ -1,0 +1,8 @@
+@import 'src/styles/mixins';
+
+.pokras {
+    @include f-center();
+    @include square(160);
+    @include radius(20);
+    background: no-repeat url('../../../../components/Cards/Duck/img/pokras-background.svg') 50% / cover;
+}

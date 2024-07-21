@@ -1,5 +1,8 @@
 import { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
-import { IDuckDetails, IDuckParameters, IDuckType } from '$shared/types';
+import { IDuckParameters, IDuckType, type WithHuntParams } from '$shared/types';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
+import { WithRentalParams } from '$shared/types/hunt';
+import { getAddress } from '$shared/domain/constants';
 
 import { TFarmsWithStats } from '$/hooks/farms';
 import { TTagsData } from '$/types/ui/tags';
@@ -13,14 +16,37 @@ export const getCurrentFarmData = (
     farmContract: IDuckType['farmContract'] | undefined,
 ): CollectiveFarmBalance => farms.filter(({ contract }) => contract === farmContract)[0];
 
-export const getTagsParams = ({ data, parameters }: { data: IDuckDetails; parameters: IDuckParameters }): TTagsData => {
-    const { assetId, achievements, canBreed, name, rarity, hunt, huntPower } = data;
+export const getTagsParams = ({
+    data,
+    parameters,
+}: {
+    data: IDuckDetailsV2 & WithHuntParams & WithRentalParams;
+    parameters: IDuckParameters;
+}): TTagsData => {
+    const { assetId, canBreed, name, rarity, hunt, huntPower, locks } = data;
     const { bgColor, generationName, generationNumber } = parameters;
+
+    let house = '';
+    const megaHouse = getAddress('MEGA_DUCK_HOUSE_DAPP');
+    const duckHouse = getAddress('DUCK_HOUSE_DAPP');
+    const xmasStable = getAddress('XMAS_STBLE_DAPP');
+    // TODO. we should handle this more gracefully on other places, maybe extract it, and subclass it where we need this info
+    if (locks) {
+        for (const lock of locks)
+            if (lock.dApp === megaHouse) {
+                house = 'MEGA DUCK HOUSE';
+            } else if (lock.dApp === duckHouse) {
+                house = 'DUCK HOUSE';
+            } else if (lock.dApp === xmasStable) {
+                house = 'XMAS STABLE';
+            }
+    }
+
     return {
         assetId,
         bgColor,
         canBreed,
-        duckNumber: achievements?.n,
+        duckNumber: data.issueNumber,
         generationName,
         generationNumber,
         name,
@@ -31,6 +57,6 @@ export const getTagsParams = ({ data, parameters }: { data: IDuckDetails; parame
         huntPower,
         farmingPower: data.farmingParams?.farmingPower || 0,
         stakedBefore: data.farmingParams?.stakedBefore !== false,
-        houseType: '',
+        houseType: house,
     };
 };

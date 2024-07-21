@@ -2,17 +2,15 @@ import type { IDuckDetails } from '../types';
 import { DucklingAdjectives, DucklingsDescription } from '../constants';
 import { capitalize } from '../utils';
 import { getAddress } from './constants';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
 
 const BREEDER_DAPP_ADDRESS = getAddress('BREEDER_DAPP');
 const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
 
-export const isGenesis = (duck: { name: string } & Partial<IDuckDetails>): boolean => duck.name[14] === 'G';
-export const isObstinate = (duck: { name: string } & Partial<IDuckDetails>): boolean => duck.name[14] === 'O';
-export const isJackpot = (duck: { name: string } & Partial<IDuckDetails>): boolean => duck.name[14] === 'J';
-export const hasXmasHat = (duck: { name: string } & Partial<IDuckDetails>): boolean => duck.name[5] === 'T';
-export const hasPompadour = (duck: { name: string } & Partial<IDuckDetails>): boolean => duck.name[5] === 'S';
-export const isSterile = (duck: Partial<IDuckDetails>): boolean => !duck.canBreed;
-export const isBreedable = (duck: Partial<IDuckDetails>): boolean => !!duck.canBreed;
+export const isGenesis = (duck: { name: string } & Partial<IDuckDetailsV2>): boolean => duck.name[14] === 'G';
+export const isJackpot = (duck: { name: string } & Partial<IDuckDetails | IDuckDetailsV2>): boolean =>
+    duck.name[14] === 'J';
+export const isBreedable = (duck: Partial<IDuckDetailsV2>): boolean => !!duck.canBreed;
 export const isFakeDuck = ({ issuer }: { issuer: string }) =>
     issuer !== INCUBATOR_DAPP_ADDRESS && issuer !== BREEDER_DAPP_ADDRESS;
 

@@ -260,7 +260,6 @@
             "all_status": "All states",
             "on_farming": "On Farming",
             "on_vegg_farming": "On Vegg Farming",
-            "on_legacy_farming": "On Legacy Farming",
             "idle": "Idle",
             "on_sale": "On Sale",
             "reborn": "Reborn",
@@ -709,12 +708,6 @@
         "select_duck": "Select a Duck",
         "select_duck_alt": "Empty perch with a color"
     },
-    "legacy_perch": {
-        "legacy_perch": "Legacy Perch",
-        "put_duck": "Put a duck in it to farm EGG",
-        "select_duck": "Select a Duck",
-        "select_duck_alt": "Empty perch with a color"
-    },
     "vperch": {
         "vperch": "VPerch",
         "put_duck": "Put a duck in it to farm VEGG",
@@ -895,7 +888,6 @@
             "actions": {
                 "title": "Use",
                 "farming": "Farming Power <span>{{value}}</span> est: ~{{est}} EGG/mo",
-                "legacy_farming": "Legacy Farming <span>{{value}} EGG/mo</span>",
                 "vegg_farming": "Farming $VEGG",
                 "duckWars": "Duck Wars <span>Earn $vEGG</span>",
                 "trade": "Trade <span>est {{price}}</span>",
@@ -1002,7 +994,6 @@
             "button_text": "Send for {{value}} WAVES"
         },
         "farming_tab": {
-            "legacy_title": "Send to farming <span>{{value}} EGG/mo</span>",
             "title": "Send to farming <span>{{value}} EGG/mo</span>",
             "button_free_text": "Send to farming",
             "button_text": "Send to farming for {{value}} EGG, saved {{spentValue}} EGG",

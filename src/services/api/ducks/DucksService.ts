@@ -7,22 +7,15 @@ import { WithRentalParams } from '$shared/types/hunt';
 import { IDuckDetailsV2, IPets } from '$shared/types/ducks';
 import { getAddress } from '$shared/domain/constants';
 
-import { API_URL, APP_URL, HUNT_SERVICE_HOST, IMAGES_SERVICE_URL } from '$/constants';
+import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
 
 import helperService from '../helper';
 import auctionsService from '../auctions';
 import breedingService from '../breeding';
 import artefactService from '../artefact';
-import legacyFarmingService from '../legacyFarming';
 import assetsService from '../assets';
 import productionService from '../production';
-import {
-    duckHouseService,
-    legacyDuckHouseService,
-    legacyMegaDuckHouseService,
-    megaDuckHouseService,
-    xmasStbleService,
-} from '../duck-houses';
+import { duckHouseService, megaDuckHouseService, xmasStbleService } from '../duck-houses';
 import stakedDuckService from '../staked-duck';
 import duckHuntService from '../duck-hunt';
 import rentalDucksService from '../rental-ducks';
@@ -34,8 +27,6 @@ import farmingService from '../farming';
 
 class FrontendDucksService extends CommonDucksService {
     helperService = helperService;
-
-    legacyFarmingService = legacyFarmingService;
 
     veggFarmingService = veggFarmingService;
 
@@ -52,10 +43,6 @@ class FrontendDucksService extends CommonDucksService {
     duckHouseService = duckHouseService;
 
     megaDuckHouseService = megaDuckHouseService;
-
-    legacyDuckHouseService = legacyDuckHouseService;
-
-    legacyMegaDuckHouseService = legacyMegaDuckHouseService;
 
     xmasStbleService = xmasStbleService;
 
@@ -79,13 +66,10 @@ class FrontendDucksService extends CommonDucksService {
 
     IMAGES_SERVICE_URL = IMAGES_SERVICE_URL;
 
-    HUNT_SERVICE_HOST = HUNT_SERVICE_HOST;
-
     DAPPS_CONTRACTS = {
         auction: getAddress('AUCTION_DAPP'),
         wars: getAddress('GAME_DAPP'),
         hunt: getAddress('HUNT_DAPP'),
-        legacyFarming: getAddress('LEGACY_FARMING_DAPP'),
         veggFarming: getAddress('VEGG_FARMING_DAPP'),
         farming: getAddress('FARMING_DAPP'),
         rental: getAddress('RENT_DAPP_ADDRESS'),
@@ -100,6 +84,7 @@ class FrontendDucksService extends CommonDucksService {
         };
     };
 
+    /** @deprecated */
     fetchOneDuckDetailsWithoutExtra = async (nftId: string): Promise<IDuckDetails> => {
         const [duck] = await Promise.all([this.getOneDuckDetails(nftId)]);
 
@@ -108,9 +93,33 @@ class FrontendDucksService extends CommonDucksService {
         };
     };
 
+    fetchOneDuckDetailsWithoutExtraV2 = async (nftId: string): Promise<IDuckDetailsV2> => {
+        const [duck] = await Promise.all([this.getOneDuckDetailsV2(nftId)]);
+
+        return {
+            ...duck,
+        };
+    };
+
+    //** @deprecated */
     fetchOneDuckDetails = async (nftId: string): Promise<IDuckDetails & WithHuntParams & WithRentalParams> => {
         const [duck, data, rental] = await Promise.all([
             this.getOneDuckDetails(nftId),
+            this.duckHuntService.fetchStatsOnDuck(nftId),
+            this.rentalDucksService.fetchOneRentalDuck(nftId),
+        ]);
+
+        return {
+            ...duck,
+            hunt: data.hunt,
+            huntPower: data.huntPower,
+            rental,
+        };
+    };
+
+    fetchOneDuckDetailsV2 = async (nftId: string): Promise<IDuckDetailsV2 & WithHuntParams & WithRentalParams> => {
+        const [duck, data, rental] = await Promise.all([
+            this.getOneDuckDetailsV2(nftId, true),
             this.duckHuntService.fetchStatsOnDuck(nftId),
             this.rentalDucksService.fetchOneRentalDuck(nftId),
         ]);
@@ -195,9 +204,6 @@ class FrontendDucksService extends CommonDucksService {
 
                 onFarming: duck.locks.some(
                     (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
-                ),
-                onLegacyFarming: duck.locks.some(
-                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.legacyFarming,
                 ),
                 onFarmingVegg: duck.locks.some(
                     (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.veggFarming,

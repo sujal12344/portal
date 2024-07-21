@@ -15,12 +15,7 @@ import { userWavesBalanceQueryKey } from '../balances/useBalance';
 import useAuth from '../useAuth';
 import useOracleStaticValue from '../oracle/useOracleStaticValue';
 
-const useStakeableDuckHouseHandler = ({
-    assetId,
-    type,
-    isStaked,
-    isLegacyStaked,
-}: IArtefact): (() => Promise<void>) => {
+const useStakeableDuckHouseHandler = ({ assetId, type, isStaked }: IArtefact): (() => Promise<void>) => {
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
     const invalidateQueryCache = useInvalidateQueryCache(
@@ -51,7 +46,7 @@ const useStakeableDuckHouseHandler = ({
     const deactivate = useEffectiveCallback(async () => {
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
-                isLegacyStaked ? authService.unstakeLegacyDuckHouse : authService.unstakeDuckHouse,
+                authService.unstakeDuckHouse,
                 authType,
                 type,
                 assetId,

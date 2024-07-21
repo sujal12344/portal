@@ -149,6 +149,8 @@ const getTags = (params: IGetTags): TGetTags[] => {
             content: houseType,
             id: `house_type_${assetId}`,
             theme: 'green',
+            // TODO; add a dynamic tooltip showing the boost
+            // tooltipText: t('duck.house_type'),
         },
     ];
 };

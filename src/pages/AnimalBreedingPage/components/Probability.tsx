@@ -1,13 +1,13 @@
 import React from 'react';
 
-import type { IDuckDetails } from '$shared/types';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
 
 import useChanceToGetDuck from '$/hooks/duck/useChanceToGetDuck';
 import ChanceGetDuck from '$/components/ChanceGetDuck';
 
 interface Props {
-    firstDuck: IDuckDetails;
-    secondDuck: IDuckDetails;
+    firstDuck: IDuckDetailsV2;
+    secondDuck: IDuckDetailsV2;
 }
 
 const Probability = ({ firstDuck, secondDuck }: Props): JSX.Element | null => {

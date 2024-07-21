@@ -20,7 +20,6 @@ export type TTagsData = {
 
 export type TUpperTagsData = {
     assetId: string;
-    onLegacyFarming?: boolean;
 };
 
 export type TTagsTurtleData = {

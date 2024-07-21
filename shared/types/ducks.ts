@@ -41,7 +41,6 @@ export interface IDuckDetails extends IAsset {
     inWars?: boolean;
     isOnOpensea?: boolean;
     lockedInGame?: boolean;
-    onLegacyFarming?: boolean;
     onFarmingVegg?: boolean;
     onXmasStable?: boolean;
     onSale?: boolean;
@@ -90,7 +89,6 @@ export interface IDucksDetails {
     issueHeight: number;
     issueTimestamp: number;
     issuer: string;
-    onLegacyFarming?: boolean;
     onFarmingVegg?: boolean;
     onXmasStable?: boolean;
     issuerPublicKey: string;
@@ -154,6 +152,18 @@ export interface IDuckDetailsV2 {
         claimed: number;
     };
     eggProduction?: string;
+    basePower?: number;
+    veggBasePower?: number;
+}
+export interface IDuckDetailsLocked extends IDuckDetailsV2 {
+    onFarming?: boolean;
+    onFarmingVegg?: boolean;
+    onSale?: boolean;
+    // TODO: check if rental is correct
+    inRental?: boolean;
+    inWars?: boolean;
+    // TODO: hunt does not appear to be correct in locks?
+    inHunt?: boolean;
 }
 export interface HatchingDuckParams {
     txId: txId;

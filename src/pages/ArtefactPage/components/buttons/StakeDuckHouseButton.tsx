@@ -14,11 +14,7 @@ interface Props {
 
 const StakeDuckHouseButton = ({ artefact }: Props): JSX.Element => {
     const { isStaked } = artefact;
-    const { data: stakedDucks = [] } = useDuckHouseDucks(
-        artefact.assetId,
-        artefact.type,
-        artefact.isLegacyStaked || false,
-    );
+    const { data: stakedDucks = [] } = useDuckHouseDucks(artefact.assetId, artefact.type);
     const handler = useStakeableDuckHouseHandler(artefact);
 
     return (

@@ -9,7 +9,6 @@ import type {
 } from '../../types';
 import type CommonHelperService from '../helper';
 import type CommonArtefactService from '../artefact';
-import type CommonLegacyFarmingService from '../legacyFarming';
 import type CommonBreedingService from '../breeding';
 import type CommonIncubatorService from '../incubator';
 import type CommonProductionService from '../production';
@@ -37,6 +36,7 @@ import { PrizeEnum, Worlds } from '../../enums';
 import { RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
 import CommonVeggFarmingService from '../vegg-farming/CommonVeggFarmingService';
 import CommonFarmingService from '../farming';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 
 const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
 const BREEDER_DAPP_ADDRESS = getAddress('BREEDER_DAPP');
@@ -51,7 +51,6 @@ abstract class CommonDucksService {
     abstract assetsService: CommonAssetsService;
     abstract artefactService: CommonArtefactService;
     abstract farmingService: CommonFarmingService;
-    abstract legacyFarmingService: CommonLegacyFarmingService;
     abstract veggFarmingService: CommonVeggFarmingService;
     abstract breedingService: CommonBreedingService;
     abstract incubatorService: CommonIncubatorService;
@@ -63,14 +62,22 @@ abstract class CommonDucksService {
     abstract duckHouseService: CommonDuckHouseService;
     abstract megaDuckHouseService: CommonDuckHouseService;
     abstract xmasStbleService: CommonDuckHouseService;
-    abstract legacyDuckHouseService: CommonDuckHouseService;
-    abstract legacyMegaDuckHouseService: CommonDuckHouseService;
     abstract scanService: CommonScanService;
     abstract rentalDucksService: CommonRentalDucksService;
 
     abstract APP_URL: string;
     abstract API_URL: string;
     abstract IMAGES_SERVICE_URL: string;
+
+    DAPPS_CONTRACTS = {
+        auction: getAddress('AUCTION_DAPP'),
+        wars: getAddress('GAME_DAPP'),
+        hunt: getAddress('HUNT_DAPP'),
+        veggFarming: getAddress('VEGG_FARMING_DAPP'),
+        farming: getAddress('FARMING_DAPP'),
+        rental: getAddress('RENT_DAPP_ADDRESS'),
+        xmasStble: getAddress('XMAS_STBLE_DAPP'),
+    };
 
     isDuck = <T extends { name: string }>({ name }: T) => name.indexOf('DUCK-') === 0;
 
@@ -261,43 +268,6 @@ abstract class CommonDucksService {
         return ducksInGamesDetails.map((duck) => ({ ...duck, lockedInGame: true, world }));
     };
 
-    getDucksOnLegacyFarming = async (
-        address: addressId,
-        { withRewards }: { withRewards: boolean } = { withRewards: false },
-    ) => {
-        const legacyFarmingEntriesByDuckId = await this.legacyFarmingService.fetchDucksParamsOnAddress(address);
-        const ducksOnLegacyFarmingDetails = await this.assetsService.fetchAssetsDetails(
-            Object.keys(legacyFarmingEntriesByDuckId),
-        );
-
-        if (withRewards) {
-            const blockchainHeight = await this.helperService.getBlockchainHeight();
-            const totalValues = await this.legacyFarmingService.fetchFarmingGlobals();
-
-            return ducksOnLegacyFarmingDetails.map((duck) => {
-                const { farmingParams, toClaim } = this.legacyFarmingService.calculateDuckFarmingDetails(
-                    legacyFarmingEntriesByDuckId[duck.assetId],
-                    address,
-                    duck.assetId,
-                    totalValues,
-                    blockchainHeight,
-                );
-
-                return {
-                    ...duck,
-                    onSale: false,
-                    onLegacyFarming: true,
-                    onFarmingVegg: false,
-                    farmingParams,
-                    toClaim,
-                    perchColor: isJackpot(duck) ? legacyFarmingEntriesByDuckId[duck.assetId].perchColor : null,
-                };
-            });
-        }
-
-        return ducksOnLegacyFarmingDetails.map((duck) => ({ ...duck, onSale: false, onLegacyFarming: true }));
-    };
-
     getDucksOnFarmingVegg = async (
         address: addressId,
         { withRewards }: { withRewards: boolean } = { withRewards: false },
@@ -318,7 +288,6 @@ abstract class CommonDucksService {
                     ...duck,
                     onSale: false,
                     onFarming: false,
-                    onLegacyFarming: false,
                     onFarmingVegg: true,
                     farmingParams,
                     toClaim,
@@ -350,7 +319,6 @@ abstract class CommonDucksService {
                     onSale: false,
                     onFarming: true,
                     onFarmingVegg: false,
-                    onLegacyFarming: false,
                     farmingParams,
                     toClaim,
                     perchColor: isJackpot(duck) ? farmingEntriesByDuckId[duck.assetId].perchColor : null,
@@ -398,7 +366,6 @@ abstract class CommonDucksService {
             getOnSale?: boolean;
             getCanBreedStatus?: boolean;
             getOnFarming?: boolean;
-            getOnLegacyFarming?: boolean;
             getOnVeggFarming?: boolean;
             getFarmingRewards?: boolean;
             getAchievements?: boolean;
@@ -417,7 +384,6 @@ abstract class CommonDucksService {
             getFreeDucks = true,
             getOnSale = true,
             getOnFarming = false,
-            getOnLegacyFarming = true,
             getOnVeggFarming = false,
             getCanBreedStatus = false,
             getFarmingRewards = false,
@@ -436,7 +402,6 @@ abstract class CommonDucksService {
             ducksOnWars,
             ducksOnHunt,
             ducksOnFarming,
-            ducksOnLegacyFarming,
             ducksOnVeggFarming,
             ducksOnRental,
             ducksOnXmasStble,
@@ -448,7 +413,6 @@ abstract class CommonDucksService {
             getInWarsDucks ? this.getUsersDucksOnWars(address) : [],
             getOnHunt ? this.getUsersDucksOnGame(address, Worlds.Hunt, this.duckHuntService) : [],
             getOnFarming ? this.getDucksOnFarming(address, { withRewards: getFarmingRewards }) : [],
-            getOnLegacyFarming ? this.getDucksOnLegacyFarming(address, { withRewards: getFarmingRewards }) : [],
             getOnVeggFarming ? this.getDucksOnFarmingVegg(address, { withRewards: getFarmingRewards }) : [],
             getOnRental ? this.getUsersDucksOnRental(address) : [], // Ducks locked in rentalplace
             getOnXmasStble ? this.getUsersDucksOnXmasStable(address) : [],
@@ -461,7 +425,6 @@ abstract class CommonDucksService {
             ...ducksOnWars,
             ...ducksOnHunt,
             ...ducksOnFarming,
-            ...ducksOnLegacyFarming,
             ...ducksOnVeggFarming,
             ...rentedDucks,
             ...ducksOnXmasStble,
@@ -584,6 +547,44 @@ abstract class CommonDucksService {
         return duckWithRarity;
     };
 
+    getOneDuckDetailsV2 = async (nftId: string, details?: boolean): Promise<IDuckDetailsLocked> => {
+        const { data } = await this.helperService.http.get<any>(urlString(`${this.API_URL}/v2/ducks/${nftId}`), {});
+        const duck = data.entity;
+        const achievements = (await this.addAchievements([duck]))[0];
+        console.log(achievements);
+        const duckDetails: IDuckDetailsLocked = {
+            ...duck,
+
+            onFarming: duck.locks.some(
+                (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+            ),
+            onFarmingVegg: duck.locks.some(
+                (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.veggFarming,
+            ),
+            onSale: duck.locks.some(
+                (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+            ),
+            // TODO: check if rental is correct
+            inRental: duck.locks.some(
+                (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.rental,
+            ),
+            inWars: duck.locks.some(
+                (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.wars,
+            ),
+            // TODO: hunt does not appear to be correct in locks?
+            inHunt: duck.locks.some(
+                (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.hunt,
+            ),
+        };
+
+        //TODO; add basic farmingParams
+
+        if (details) {
+            const eggPrdInfo = await this.productionService.addEggProductionOne(duck);
+            return await this.productionService.addVEggProductionOne(eggPrdInfo);
+        }
+        return duckDetails;
+    };
     /** @deprecated */
     getOneDuckDetails = async (nftId: string): Promise<IDuckDetails> => {
         let _result = await this.assetsService.fetchAssetDetails<IDuckDetails>(nftId);
@@ -598,12 +599,9 @@ abstract class CommonDucksService {
             sDucks,
             duckOnAuctionBalance,
             farmingOwner,
-            legacyFarmingOwner,
             veggFarmingOwner,
             duckHouseOwner,
             megaDuckHouseOwner,
-            legacyDuckHouse,
-            legacyMegaduckHouse,
             xmasStbleOwner,
             duckOnXmasStable,
             rentalDuck,
@@ -613,12 +611,9 @@ abstract class CommonDucksService {
             this.stakedDuckService.fetchDuckOwner(nftId),
             this.auctionService.fetchAssetBalance(nftId),
             this.farmingService.fetchDuckOwnerForFarming(nftId),
-            this.legacyFarmingService.fetchDuckOwner(nftId),
             this.veggFarmingService.fetchDuckOwnerForVegg(nftId),
             this.duckHouseService.getUserDuckOwner(nftId),
             this.megaDuckHouseService.getUserDuckOwner(nftId),
-            this.legacyDuckHouseService.fetchDucksHouse(nftId),
-            this.legacyMegaDuckHouseService.fetchDucksHouse(nftId),
             this.xmasStbleService.getUserDuckOwner(nftId),
             this.xmasStbleService.fetchStakedDucks(nftId),
             this.rentalDucksService.fetchOneRentalDuck(nftId),
@@ -627,10 +622,10 @@ abstract class CommonDucksService {
         _result.inWars = !!warsDAppResponse;
         _result.onSale = duckOnAuctionBalance > 0;
         _result.artefacts = {};
-        if (duckHouseOwner || legacyDuckHouse) {
+        if (duckHouseOwner) {
             _result.duckHouseType = 'ART-HOUSE';
             duckOwner = duckHouseOwner;
-        } else if (megaDuckHouseOwner || legacyMegaduckHouse) {
+        } else if (megaDuckHouseOwner) {
             _result.duckHouseType = 'ART-BIGHOUSE';
             duckOwner = megaDuckHouseOwner;
         } else if (xmasStbleOwner) {
@@ -651,18 +646,6 @@ abstract class CommonDucksService {
             _result.world = Worlds.Hunt;
             duckOwner = duckHuntDAppResponse.owner;
             _result.gameUnlockTime = duckHuntDAppResponse.unlockTime;
-        } else if (legacyFarmingOwner) {
-            const { owner, toClaim, perchColor, farmingParams } = await this.legacyFarmingService.fetchFarmingDetails(
-                nftId,
-                legacyFarmingOwner.value,
-            );
-
-            duckOwner = duckOwner ? duckOwner : owner;
-            _result.onLegacyFarming = true;
-            _result.onFarming = false;
-            _result.perchColor = isJackpot(_result) ? perchColor : undefined;
-            _result.farmingParams = farmingParams;
-            _result.toClaim = toClaim;
         } else if (veggFarmingOwner) {
             const { owner, toClaim, perchColor, farmingParams } = await this.veggFarmingService.fetchFarmingVeggDetails(
                 nftId,
@@ -682,7 +665,6 @@ abstract class CommonDucksService {
             duckOwner = duckOwner ? duckOwner : owner;
             _result.onFarmingVegg = false;
             _result.onFarming = true;
-            _result.onLegacyFarming = false;
             _result.perchColor = isJackpot(_result) ? perchColor : undefined;
             _result.farmingParams = farmingParams;
             _result.toClaim = toClaim;

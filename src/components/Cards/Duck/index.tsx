@@ -21,7 +21,6 @@ import DuckSoundPlayer from '$/components/duck/DuckSoundPlayer';
 import DuckTags from '$/components/duck/DuckTags';
 import Achievements from '$/components/duck/Achievements';
 import { Props as ButtonProps } from '$/components/common/Button';
-import DuckUpperTags from '$/components/duck/DuckUpperTags';
 import { getToClaim } from '$/utils/ducks';
 import useDuckHuntDetails from '$/hooks/duck/useHuntDetails';
 import useDuckDetailsWithoutExtra from '$/hooks/duck/useDuckDetailsWithoutExtra';
@@ -51,7 +50,7 @@ export interface IProps {
     footer?: TDuckCardFooter;
     footerEl?: ReactNode;
 }
-
+/** @deprecated */
 const Duck: FC<IProps> = (props) => {
     const {
         isAuth,
@@ -75,7 +74,6 @@ const Duck: FC<IProps> = (props) => {
             inWars,
             name,
             onFarming,
-            onLegacyFarming,
             onFarmingVegg,
             onSale,
             rarity,
@@ -112,6 +110,7 @@ const Duck: FC<IProps> = (props) => {
     let achievementsData = achievements;
     let huntData;
     let fp = farmingParams?.farmingPower;
+    console.log('OLD DUCK FRAME QUERIED');
     if (withoutExtra && (!achievements || !fp)) {
         const duckDetailsData = useDuckDetailsWithoutExtra(assetId);
         achievementsData = duckDetailsData.data?.achievements;
@@ -122,7 +121,10 @@ const Duck: FC<IProps> = (props) => {
         huntData = duckDetailsData.data?.hunt;
         fp = duckDetailsData.data?.farmingParams?.farmingPower;
     } else if (!withoutExtra) {
-        huntData = useDuckHuntDetails(assetId);
+        console.log('Query hunt data');
+        //TODO: TYPES NEEDS FIXING
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        huntData = (useDuckHuntDetails(assetId).data as any)?.hunt;
     } else {
         console.log(`Duck without extra`);
     }
@@ -161,10 +163,6 @@ const Duck: FC<IProps> = (props) => {
         stakedBefore: farmingParams?.stakedBefore === true,
         houseType: house,
     };
-    const upperTagsParams = {
-        assetId,
-        onLegacyFarming,
-    };
     const claim = useMemo(() => {
         if (onFarming) {
             return Number((getToClaim(farmingParams?.toClaim || toClaim) / 1e6).toFixed(4));
@@ -194,7 +192,6 @@ const Duck: FC<IProps> = (props) => {
             withoutLink,
             toClaim,
             veggClaim: veggFarmingParams?.toClaim || 0,
-            onLegacyFarming,
             onClick,
             onFarmingVegg,
             onFarming,
@@ -202,7 +199,6 @@ const Duck: FC<IProps> = (props) => {
         text: getButtonText({
             onSale,
             onFarming,
-            onLegacyFarming,
             onFarmingVegg,
             inWars,
             claim,
@@ -237,7 +233,6 @@ const Duck: FC<IProps> = (props) => {
             {...(!withoutLink && { to: href })}
             {...(onClick && {
                 onClick: getOnClick({
-                    onLegacyFarming,
                     claim,
                     veggClaim,
                     onClick: clickHandler,
@@ -246,7 +241,6 @@ const Duck: FC<IProps> = (props) => {
                 }),
             })}
         >
-            <DuckUpperTags data={upperTagsParams} className={st.tags} />
             <Title as="h3" size="h2" className={st.title}>
                 {title}
             </Title>
