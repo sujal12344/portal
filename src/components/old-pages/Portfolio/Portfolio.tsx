@@ -790,12 +790,10 @@ class Portfolio extends React.Component<IProps, IState> {
                     globalFarmingPower[animalType] = animal.farmingParams.globalFarmingPower;
                 }
                 if (animal.eggProduction != null) {
-                    eggProductionActive[animalType] += parseFloat(animal.farmingParams?.farmingPower ?? 0);
-                }
-                if (animal.onFarming) {
-                    eggProductionActive[animalType] += parseFloat(animal?.farmingParams?.farmingPower ?? 0);
+                    eggProductionActive[animalType] += parseFloat(animal.eggProduction ?? 0);
                 }
             });
+
             eggProductionTotal[animalType] = 40 * 30.4;
         };
 
@@ -826,6 +824,14 @@ class Portfolio extends React.Component<IProps, IState> {
         const turtlePercentageUserFarm =
             globalTurtleFarmPower === 0 ? 0 : ((userTurtleFarmingPower / globalTurtleFarmPower) * 100).toFixed(2);
 
+        const caninePercentageUserFarm =
+            globalFarmingPower.canines === 0
+                ? 0
+                : ((farmingPower.canines / globalFarmingPower.canines) * 100).toFixed(2);
+        const felinePercentageUserFarm =
+            globalFarmingPower.felines === 0
+                ? 0
+                : ((farmingPower.felines / globalFarmingPower.felines) * 100).toFixed(2);
         referralService
             .getReferrerReward(address)
             .then((res) => {
@@ -919,6 +925,8 @@ class Portfolio extends React.Component<IProps, IState> {
                     spiceTurtleProductionActive: userTurtleFarmingPower,
                     globalTurtleFarmingPower: globalTurtleFarmPower,
                     shareUserTurtleFarmPower: turtlePercentageUserFarm,
+                    shareUserCanineFarmPower: caninePercentageUserFarm,
+                    shareUserFelineFarmPower: felinePercentageUserFarm,
                     toClaimVeggs: toClaimVegg,
                     userVeggFarmingPower: veggFarmingPower,
                     globalFarmingPowerVegg: globalVeggFarmingPower,

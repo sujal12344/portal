@@ -110,7 +110,7 @@ const Duck: FC<IProps> = (props) => {
     let achievementsData = achievements;
     let huntData;
     let fp = farmingParams?.farmingPower;
-    console.log('OLD DUCK FRAME QUERIED');
+    // console.log('OLD DUCK FRAME QUERIED');
     if (withoutExtra && (!achievements || !fp)) {
         const duckDetailsData = useDuckDetailsWithoutExtra(assetId);
         achievementsData = duckDetailsData.data?.achievements;
@@ -121,12 +121,12 @@ const Duck: FC<IProps> = (props) => {
         huntData = duckDetailsData.data?.hunt;
         fp = duckDetailsData.data?.farmingParams?.farmingPower;
     } else if (!withoutExtra) {
-        console.log('Query hunt data');
-        //TODO: TYPES NEEDS FIXING
+        // console.log('Query hunt data');
+        // TODO: TYPES NEEDS FIXING
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         huntData = (useDuckHuntDetails(assetId).data as any)?.hunt;
     } else {
-        console.log(`Duck without extra`);
+        // console.log(`Duck without extra`);
     }
     let house = '';
     const megaHouse = getAddress('MEGA_DUCK_HOUSE_DAPP');

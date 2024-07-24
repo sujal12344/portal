@@ -45,11 +45,17 @@ interface IGetItems {
         spiceTurtleProductionActive: string;
         globalTurtleFarmingPower: string;
         shareUserTurtleFarmPower: string;
+        shareUserCanineFarmPower: string;
+        shareUserFelineFarmPower: string;
         toClaimVeggs: integer | string;
         userVeggFarmingPower: string;
         globalFarmingPowerVegg: string | integer;
         toClaimVegg: integer | string;
-        globalFarmingPower: integer | string;
+        globalFarmingPower: {
+            ducks: number | string;
+            canines: number | string;
+            felines: number | string;
+        };
         toClaimLegacys: integer | string;
         globalLegacyFarmingPowers: string | integer;
         farmingPower: {
@@ -78,18 +84,21 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
         ducksEggProductionActive,
         ducksEggProduction,
         ducksToClaim,
-        caninesWavesProduction,
+        // caninesWavesProduction,
         caninesWavesProductionActive,
         caninesToClaim,
-        felinesWavesProduction,
+        // felinesWavesProduction,
         felinesWavesProductionActive,
         felinesToClaim,
         spiceTurtleProductionActive,
         globalTurtleFarmingPower,
         shareUserTurtleFarmPower,
+        shareUserCanineFarmPower,
+        shareUserFelineFarmPower,
         toClaimVeggs,
         userVeggFarmingPower,
         globalFarmingPowerVegg,
+        globalFarmingPower,
     } = stats;
 
     const turtleTabs = [
@@ -120,7 +129,6 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
         canineTabs.includes(activeTab) ||
         felineTabs.includes(activeTab)
     );
-
     const toClaimVegg = (Number(toClaimVeggs) / 1e8).toFixed(2);
     const toClaimsDucks = (Number(ducksToClaim) / 1e8).toFixed(2);
     const toClaimsCanines = (Number(caninesToClaim) / 1e8).toFixed(2);
@@ -175,10 +183,10 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
                 caninesWavesProductionActive === '...'
                     ? caninesWavesProductionActive
                     : separateThousands(Number(stats.farmingPower.canines)),
-            tooltipText: 'portfolio.tooltips.farming_power',
+            tooltipText: 'portfolio.tooltips.waves_farming_power',
+            tooltipValues: { share: shareUserCanineFarmPower, globalCanineFarmPower: globalFarmingPower.canines },
             icon: icoWaves,
             title: 'portfolio.farming_power',
-            tooltipValues: { perMonthProduction: caninesWavesProduction },
         },
         {
             isVisible: felineTabs.includes(activeTab),
@@ -192,7 +200,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
             icon: eggWithInfoIcon,
             value: felinesToClaim === '...' ? '0' : toClaimsFelines,
             tooltipText: 'portfolio.tooltips.waves_to_claim_felines',
-            title: 'portfolio.waves_to_claim',
+            title: 'portfolio.pete_to_claim',
         },
         {
             isVisible: felineTabs.includes(activeTab),
@@ -200,10 +208,10 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
                 felinesWavesProductionActive === '...'
                     ? felinesWavesProductionActive
                     : separateThousands(Number(stats.farmingPower.felines)),
-            tooltipText: 'portfolio.tooltips.farming_power_felines',
+            tooltipText: 'portfolio.tooltips.pete_farming_power',
+            tooltipValues: { share: shareUserFelineFarmPower, globalTurtleFarmPower: globalFarmingPower.felines },
             icon: eggIcon,
             title: 'portfolio.farming_power',
-            tooltipValues: { perMonthProduction: felinesWavesProduction },
         },
         {
             isVisible: !(
@@ -235,7 +243,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
             value:
                 ducksEggProductionActive === '...'
                     ? ducksEggProductionActive
-                    : separateThousands(Number(stats.farmingPower.ducks)),
+                    : separateThousands(Number(ducksEggProductionActive)),
             tooltipText: 'portfolio.tooltips.farming_power',
             icon: eggIcon,
             title: 'portfolio.farming_power',
