@@ -250,7 +250,7 @@
         },
         "buttons": {
             "hatch": "Вылупить черепаху за ",
-            "buy": "Купить черепаху"
+            "buy": "Купить Черепаху за {{eggValue}} EGG"
         }
     },
     "hatch_canine": {
@@ -266,7 +266,7 @@
         },
         "buttons": {
             "hatch": "Вылупить собаку за ",
-            "buy": "Купить собаку"
+            "buy": "Купить Собаку за {{wavesValue}} WAVES"
         }
     },
     "hatch_feline": {
@@ -282,7 +282,7 @@
         },
         "buttons": {
             "hatch": "Вылупить кошку за ",
-            "buy": "Купить кошку"
+            "buy": "Купить Кошку за {{peteValue}} PETE"
         }
     },
     "hatch_duckling": {

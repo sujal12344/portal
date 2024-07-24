@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
+import useFelineHatchPrice from '$/hooks/prices/useFelineHatchPrice';
 
 import st from '../HatchPage/HatchPage.module.scss';
 import { cardsData } from './config';
@@ -11,6 +12,7 @@ import HatchingFeline from './HatchingFeline';
 const HatchFelinePage = (): JSX.Element => {
     const { t } = useTranslation();
     const { hatchingFelines = [], lastBlock = {}, updatePageData, buyFeline } = usePageData();
+    const felineHatchPrice = useFelineHatchPrice();
 
     const buyFelinesButton = (): JSX.Element => (
         <Button
@@ -21,7 +23,7 @@ const HatchFelinePage = (): JSX.Element => {
             onClick={buyFeline}
             startIcon={<img src="/img/svgIcons/question-mark.svg" alt="" className={st.icon} />}
         >
-            {t('hatch_feline.buttons.buy')}
+            {t('hatch_feline.buttons.buy', { peteValue: (felineHatchPrice * 1500000 + 1500000) / 1e8 })}
         </Button>
     );
 

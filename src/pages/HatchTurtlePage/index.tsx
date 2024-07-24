@@ -5,6 +5,7 @@ import { HatchTurtleLinks } from '$shared/utils/links';
 
 import turtleIcon from '$/assets/svg/turtles/turtle-hatching.svg';
 import Button from '$/components/common/Button';
+import useTurtleHatchPrice from '$/hooks/prices/useTurtleHatchPrice';
 
 import HatchingTurtle from './HatchingTurtle';
 import { usePageData } from './hooks';
@@ -15,6 +16,7 @@ import HatchPage from '../HatchPage';
 const HatchTurtlePage: FC = () => {
     const { t } = useTranslation();
     const { hatchingTurtles = [], lastBlock = {}, updatePageData, buyTurtle } = usePageData();
+    const turtleHatchPrice = useTurtleHatchPrice();
 
     const buyTurtleButton = (): JSX.Element => (
         <Button
@@ -25,7 +27,7 @@ const HatchTurtlePage: FC = () => {
             onClick={buyTurtle}
             startIcon={<img src={turtleIcon} alt="" className={st.icon} />}
         >
-            {t('hatch_turtle.buttons.buy')}
+            {t('hatch_turtle.buttons.buy', { eggValue: (turtleHatchPrice * 1500000 + 1500000) / 1e8 })}
         </Button>
     );
 

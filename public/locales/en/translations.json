@@ -418,7 +418,7 @@
         },
         "buttons": {
             "hatch": "Hatch a turtle for ",
-            "buy": "Buy a Turtle"
+            "buy": "Buy a Turtle for {{eggValue}} EGG"
         }
     },
     "hatch_canine": {
@@ -434,7 +434,7 @@
         },
         "buttons": {
             "hatch": "Hatch a canine for ",
-            "buy": "Buy a Canine"
+            "buy": "Buy a Canine for {{wavesValue}} WAVES"
         }
     },
     "hatch_feline": {
@@ -450,7 +450,7 @@
         },
         "buttons": {
             "hatch": "Hatch a felines for ",
-            "buy": "Buy a Feline"
+            "buy": "Buy a Feline for {{peteValue}} PETE"
         }
     },
     "hatch_duckling": {

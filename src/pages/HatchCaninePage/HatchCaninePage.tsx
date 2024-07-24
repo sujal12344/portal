@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
+import useCanineHatchPrice from '$/hooks/prices/useCanineHatchPrice';
 
 import st from '../HatchPage/HatchPage.module.scss';
 import HatchPage from '../HatchPage';
@@ -11,6 +12,7 @@ import { cardsData } from './config';
 const HatchCaninePage = (): JSX.Element => {
     const { t } = useTranslation();
     const { hatchingCanines = [], lastBlock = {}, updatePageData, buyCanine } = usePageData();
+    const canineHatchPrice = useCanineHatchPrice();
 
     const buyCanineButton = (): JSX.Element => (
         <Button
@@ -21,7 +23,7 @@ const HatchCaninePage = (): JSX.Element => {
             onClick={buyCanine}
             startIcon={<img src="/img/svgIcons/question-mark.svg" alt="" className={st.icon} />}
         >
-            {t('hatch_canine.buttons.buy')}
+            {t('hatch_canine.buttons.buy', { wavesValue: (canineHatchPrice * 1500000 + 1500000) / 1e8 })}
         </Button>
     );
 

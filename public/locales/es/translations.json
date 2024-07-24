@@ -398,7 +398,7 @@
         },
         "buttons": {
             "hatch": "Eclosionar una tortuga por ",
-            "buy": "Comprar una Tortuga"
+            "buy": "Comprar una Tortuga por {{eggValue}} EGG"
         }
     },
     "hatch_canine": {
@@ -414,7 +414,7 @@
         },
         "buttons": {
             "hatch": "Eclosionar un canino por ",
-            "buy": "Comprar un Canino"
+            "buy": "Comprar un Canino por {{wavesValue}} WAVES"
         }
     },
     "hatch_feline": {
@@ -430,7 +430,7 @@
         },
         "buttons": {
             "hatch": "Eclosionar un felino por ",
-            "buy": "Comprar un Felino"
+            "buy": "Comprar un Felino por {{PeteValue}} PETE"
         }
     },
     "hatch_duckling": {
