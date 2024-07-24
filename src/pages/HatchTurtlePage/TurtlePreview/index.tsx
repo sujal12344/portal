@@ -1,6 +1,6 @@
 import { FC } from 'react';
 
-import { DUCK_COLORS } from '$shared/constants';
+import { TURTLE_COLORS } from '$shared/constants';
 
 import Title from '$/components/common/Title';
 
@@ -18,7 +18,7 @@ const TurtlePreview: FC<Props> = ({ name, assetId, turtleImg }) => (
             className={st.turtleImage}
             src={turtleImg}
             alt={`${assetId}`}
-            style={{ backgroundColor: `#${DUCK_COLORS[name[name.length - 1]]}` }}
+            style={{ backgroundColor: `#${TURTLE_COLORS[name[name.length - 1]]}` }}
         />
 
         <Title size="h2" className={st.title}>
