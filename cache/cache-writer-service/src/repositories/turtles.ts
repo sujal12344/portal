@@ -21,6 +21,17 @@ const turtlesRepository = {
         return turtle?.issueNumber ?? 0;
     },
 
+    getOneAnimal: async (assetId?: string) => {
+        if (assetId) {
+            return await TurtlePropsModel.findOne({
+                assetId,
+            })
+                .lean()
+                .exec();
+        }
+        return null;
+    },
+
     getUntilHeight: async (height: number): Promise<LocalCacheTurtle[]> => {
         return NftsModel.aggregate([
             { $match: { type: 'TRTL', issueHeight: { $lt: height } } },

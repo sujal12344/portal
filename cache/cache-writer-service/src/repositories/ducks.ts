@@ -17,6 +17,17 @@ const ducksRepository = {
         return duck?.issueNumber ?? 0;
     },
 
+    getOneAnimal: async (assetId?: string) => {
+        if (assetId) {
+            return await DuckPropsModel.findOne({
+                assetId,
+            })
+                .lean()
+                .exec();
+        }
+        return null;
+    },
+
     getUntilHeight: async (height: number): Promise<LocalCacheDuck[]> => {
         return NftsModel.aggregate([
             { $match: { type: 'DUCK', issueHeight: { $lt: height } } },

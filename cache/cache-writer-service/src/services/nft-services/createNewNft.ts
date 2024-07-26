@@ -67,7 +67,14 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         const color = getDuckColor(name);
         const generation = getDuckGeneration(name);
         const genotype = `${genesTemplate}-${generation}`;
-        const issueNumber = (await ducksRepository.getLastIssuedNumber(assetId)) + 1;
+        const animalResponse = await ducksRepository.getOneAnimal(assetId);
+        let issueNumber: number;
+
+        if (!animalResponse) {
+            issueNumber = localCache.lastIssuedDuckNumber + 1;
+        } else {
+            issueNumber = animalResponse.issueNumber;
+        }
         const finishDuckHatching = ifInvokedBy(INCUBATOR_DAPP_ADDRESS, BREEDER_DAPP_ADDRESS)
             .methods(
                 'finishDuckHatching',
@@ -122,7 +129,13 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         const color = getDuckColor(name);
         const generation = getDuckGeneration(name);
         const genotype = `${genesTemplate}-${generation}`;
-        const issueNumber = (await turtlesRepository.getLastIssuedNumber(assetId)) + 1;
+        const animalResponse = await turtlesRepository.getOneAnimal(assetId);
+        let issueNumber: number;
+        if (!animalResponse) {
+            issueNumber = localCache.lastIssuedTurtleNumber + 1;
+        } else {
+            issueNumber = animalResponse.issueNumber;
+        }
 
         const finishDuckHatching = ifInvokedBy(TURTLES_INCUBATOR_DAPP_ADDRESS, TURTLES_BREEDER_DAPP_ADDRESS)
             .methods('finishTRTLHatching', 'finishRebirth')
@@ -163,7 +176,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         const genotype = `${genesTemplate}-${generation}`;
         const { breederDappAddress, incubatorDappAddress, repository, animal } = adaptAnimalRepository(name);
         const animalResponse = await repository.getOneAnimal(assetId);
-        let issueNumber;
+        let issueNumber: number;
 
         if (!animalResponse) {
             if (animal === 'CANI') {
