@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import swal from '@sweetalert/with-react';
 
 import { toEggs } from '$shared/domain/amounts';
+import { AnimalType } from '$shared/types/animals';
 
 import useAuth from '$/hooks/useAuth';
 import { useDuckDetails } from '$/hooks/duck';
@@ -76,6 +77,7 @@ const TabRebirth: FC = () => {
                 assetId,
                 rebirthPriceInt,
                 extraFee,
+                AnimalType.DUCKS,
             );
 
             await waitForTransaction();

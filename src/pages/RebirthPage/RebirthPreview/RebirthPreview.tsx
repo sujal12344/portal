@@ -8,10 +8,15 @@ import arGlasses from '$/assets/svg/optic-glasses.svg';
 import staticsService from '$/services/statics';
 import ducksService from '$/services/api/ducks';
 import { showErrorMessage } from '$/services/utils';
+import turtlesService from '$/services/api/turtles';
+import { getBeachUrl, getDockingUrl, getPerchUrl } from '$/utils/cards';
 
 import st from './RebirthPreview.module.scss';
 
+type RebirthPaths = 'rebirth-duck' | 'rebirth-turtle' | 'rebirth-canine' | 'rebirth-feline' | 'rebirth-mutant';
+
 interface IRebirthPreview {
+    rebirthType: RebirthPaths;
     prize: string;
     rebirthDetails: RebirthProps;
     giftDouble?: boolean;
@@ -34,9 +39,12 @@ const itemNames = {
     'ART-KATANA': 'Katana',
     'ART-MUTARIUM-D': 'Mutarium D',
     'ART-MUTARIUM-G': 'Mutarium G',
+    'ART-FREEGENE': 'Free Gene',
+    'ART-FIXGENE': 'Fix Gene',
+    'ART-POTION': 'Potion',
 };
 
-const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, giftDouble }) => {
+const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirthDetails, giftDouble }) => {
     const [name, setName] = useState('');
     const [img, setImg] = useState('');
     const [name1, setName1] = useState('');
@@ -111,9 +119,56 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, gift
             }
         };
 
-        const prizeIncubatorRebirth = async (prize, result) => {
+        const prizeGenesisTurtle = async (prize, result) => {
+            if ((rebirthType === 'rebirth-turtle' && prize === 'incubator') || prize === 'trtl_incubator') {
+                try {
+                    const newTurtleId = result;
+                    if (newTurtleId !== undefined) {
+                        const oneTurtleDetails = await turtlesService.getOneAnimalDetails(newTurtleId);
+                        const { animalDetails } = turtlesService.getAnimalParametersFromGenotype(oneTurtleDetails.name);
+                        const itemName = oneTurtleDetails.name;
+                        const itemImg = animalDetails.image;
+
+                        return { itemName, itemImg };
+                    }
+                } catch (error) {
+                    showErrorMessage(error);
+                }
+            }
+            return null;
+        };
+
+        const prizeStakeItem = (prize) => {
+            if (prize) {
+                const itemNameArr = prize.split('_');
+                const perchName = itemNameArr[0].toUpperCase();
+                try {
+                    if (perchName === 'BEACH') {
+                        itemName = itemNameArr?.join(' ')?.toUpperCase() ?? prize.toUpperCase();
+                        itemImg = getBeachUrl(itemNameArr[itemNameArr.length - 1]);
+                        return { itemName, itemImg };
+                    }
+                    if (itemNameArr[0].toUpperCase() === 'PERCH') {
+                        itemName = itemNameArr?.join(' ')?.toUpperCase() ?? prize.toUpperCase();
+                        itemImg = getPerchUrl(itemNameArr[itemNameArr.length - 1]);
+                        return { itemName, itemImg };
+                    }
+                    if (perchName === 'DOCKING') {
+                        itemName = itemNameArr?.join(' ')?.toUpperCase() ?? prize.toUpperCase();
+                        itemImg = getDockingUrl(itemNameArr[itemNameArr.length - 1]);
+                        return { itemName, itemImg };
+                    }
+                    return null;
+                } catch (error) {
+                    return null;
+                }
+            }
+            return null;
+        };
+
+        const prizeGenesisDuck = async (prize, result) => {
             try {
-                if (prize === 'incubator') {
+                if (rebirthType !== 'rebirth-turtle' && prize === 'incubator') {
                     const newDuckId = result;
                     if (newDuckId !== undefined) {
                         try {
@@ -151,12 +206,28 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, gift
             }
         };
 
+        const prizeJackpot = (win) => {
+            try {
+                if (win === 'jackpot') {
+                    itemName = `Turtle XMAS JACKPOT`;
+                    itemImg = ducksService.getDuckImage('TRTL-WWWWXMAS-JU');
+                    return { itemName, itemImg };
+                }
+                return null;
+            } catch (error) {
+                return null;
+            }
+        };
+
         const getPrize = async (prize, resultWin, giftDouble) => {
             const functionsList = [
-                async (prize) => prizeIncubatorRebirth(prize, resultWin),
+                async (prize) => prizeGenesisDuck(prize, resultWin),
+                (prize) => prizeGenesisTurtle(prize, resultWin),
                 (prize) => prizeDucklingRebirth(prize, giftDouble),
                 (prize) => prizeARRebirth(prize),
                 (prize) => prizeJackpotRebirth(prize),
+                (prize) => prizeStakeItem(prize),
+                (prize) => prizeJackpot(prize),
                 (prize) => prizeRebirth(prize, staticsService.get, null, 'REBIRTH_OUTCOMES'),
                 (prize) => prizeRebirth(prize, staticsService.get, '_', 'REBIRTH_OUTCOMES'),
                 (prize) => prizeRebirth(prize, artefactService.getItemImage, '!', null),
@@ -191,7 +262,7 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ prize, rebirthDetails, gift
             }
         };
         getResult();
-    }, [giftDouble, prize, rebirthDetails, rebirthDetails.result]);
+    }, [rebirthType, giftDouble, prize, rebirthDetails, rebirthDetails.result]);
 
     return (
         <div className={st.contentContainer}>

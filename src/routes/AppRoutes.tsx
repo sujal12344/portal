@@ -36,7 +36,6 @@ const Settings = lazy(() => import('../pages/SettingsPage'));
 const Referrals = lazy(() => import('../pages/ReferralsPage'));
 const Rebirth = lazy(() => import('../pages/RebirthPage/Rebirth'));
 const ShakeIt = lazy(() => import('../pages/ShakeItPage/ShakeItPage'));
-const RebirthTurtle = lazy(() => import('../pages/RebirthTurtlePage/RebirthTurtle'));
 const ArtefactPage = lazy(() => import('../pages/ArtefactPage'));
 const PetePage = lazy(() => import('../pages/PetePage'));
 const Balance = lazy(() => import('../pages/BalancePage'));
@@ -92,7 +91,9 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.FARM} component={Portfolio} />
                     <Route path={ROUTES.DUCKLING} component={DucklingPage} />
                     <Route path={ROUTES.REBIRTH} component={Rebirth} />
-                    <Route path={ROUTES.REBIRTH_TURTLE} component={RebirthTurtle} />
+                    <Route path={ROUTES.REBIRTH_TURTLE} component={Rebirth} />
+                    <Route path={ROUTES.REBIRTH_CANINE} component={Rebirth} />
+                    <Route path={ROUTES.REBIRTH_FELINE} component={Rebirth} />
                     <Route path={ROUTES.SHAKEIT} component={ShakeIt} />
                     <Route path={ROUTES.ITEM} component={ArtefactPage} />
                     <Route path={ROUTES.PETE} component={PetePage} />

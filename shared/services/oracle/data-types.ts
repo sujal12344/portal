@@ -34,6 +34,7 @@ export type FelineIncubationFee = ContractIntegerData<'static_felineIncubationFe
 export type TurtleSpiceRebirthPrice = ContractIntegerData<'static_turtleSpiceRebirthPrice'>;
 export type TurtleWavesRebirthPrice = ContractIntegerData<'static_turtleWavesRebirthPrice'>;
 export type TurtleEggRebirthPrice = ContractIntegerData<'static_turtleEggRebirthPrice'>;
+export type CanineWavesRebirthPrice = ContractIntegerData<'static_canineWavesRebirthPrice'>;
 export type VeggPerchPrice = ContractIntegerData<'static_veggPerchFee'>;
 export type PerchPrice = ContractIntegerData<'static_perchFee'>;
 export type PerchPriceCanine = ContractIntegerData<'static_caninePerchFee'>;
@@ -72,6 +73,7 @@ export type AllData =
     | TurtleSpiceRebirthPrice
     | TurtleWavesRebirthPrice
     | TurtleEggRebirthPrice
+    | CanineWavesRebirthPrice
     | VeggPerchPrice
     | PerchPrice
     | PerchPriceCanine;

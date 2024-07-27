@@ -5,13 +5,12 @@ import AbstractDataFetcher from '../AbstractDataFetcher';
 import { maybe, split } from '../../utils';
 import type { RebirthProps } from '../../types';
 import type { AssetId, CurrentPrice, RebirthTxParams } from './data-types';
-
-const REBIRTH_DAPP_ADDRESS = getAddress('REBIRTH_DAPP');
-
 abstract class CommonRebirthService extends AbstractDataFetcher {
-    protected DAPP_ADDRESS = REBIRTH_DAPP_ADDRESS;
+    protected abstract DAPP_ADDRESS: string;
 
     private rebirthPrice: eggint | undefined;
+
+    abstract priceKey: string;
 
     getRebirthPrice = async (): Promise<eggint> => {
         if (this.rebirthPrice) {
@@ -20,7 +19,7 @@ abstract class CommonRebirthService extends AbstractDataFetcher {
 
         const defaultPrice = toEggsInt(0.5);
         try {
-            const response = await this.fetchDataByKey<CurrentPrice>('currentPrice');
+            const response = await this.fetchDataByKey<CurrentPrice>(this.priceKey);
 
             if (response && response.value > 0) {
                 this.rebirthPrice = response.value;

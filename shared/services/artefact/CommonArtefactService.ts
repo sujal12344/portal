@@ -32,6 +32,7 @@ import {
     WEARABLE_ITEMS,
     MUTARIUM_ITEMS,
 } from './constants';
+import { ItemMap, ItemName } from '$shared/types/stakingItems';
 
 const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
 
@@ -347,6 +348,9 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
 
     getItemImage = (name: string): string =>
         `${this.helperService.API_URL}/v1/images/${getUrlToSVGWithTimeStamp(name)}`;
+
+    getStakingItemImage = <T extends keyof ItemMap>(item: T, name: ItemName<T>): string =>
+        `${this.helperService.API_URL}/v1/${item}/${getUrlToSVGWithTimeStamp(name)}`;
 
     getItemTitle = (name: string): string => `artefacts.types.${name.replace('-', '_').toLowerCase()}.title`;
 

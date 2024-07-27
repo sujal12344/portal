@@ -37,6 +37,14 @@ export const FELINES_TABS = [
     Tabs.FelinesOnSale,
 ];
 
+export const REBIRTH_TABS = [
+    Tabs.Rebirths,
+    Tabs.RebirthsDucks,
+    Tabs.RebirthsTurtles,
+    Tabs.RebirthsCanines,
+    Tabs.RebirthsFelines,
+];
+
 interface IGetTypesItems {
     isCurrentUserPage: boolean;
     items: { [key: number]: Array<Record<string, unknown>> };
@@ -75,25 +83,6 @@ export const getTypesItems = ({ isCurrentUserPage, items, t }: IGetTypesItems): 
             title: t('portfolio.tabs.turtles'),
         });
     }
-
-    if (items[Tabs.Rebirths].length) {
-        tabs.push({
-            slug: Tabs.Rebirths,
-            title: t('portfolio.tabs.rebirths'),
-        });
-    }
-    if (items[Tabs.ShakeIt].length) {
-        tabs.push({
-            slug: Tabs.ShakeIt,
-            title: t('portfolio.tabs.shake_it'),
-        });
-    }
-    if (items[Tabs.RebirthsTurtles].length) {
-        tabs.push({
-            slug: Tabs.RebirthsTurtles,
-            title: t('portfolio.tabs.rebirths_turtles'),
-        });
-    }
     if (items[Tabs.Canines].length) {
         tabs.push({
             slug: Tabs.Canines,
@@ -104,6 +93,18 @@ export const getTypesItems = ({ isCurrentUserPage, items, t }: IGetTypesItems): 
         tabs.push({
             slug: Tabs.Felines,
             title: t('portfolio.tabs.felines'),
+        });
+    }
+    if (REBIRTH_TABS.some((tab) => items[tab].length > 0)) {
+        tabs.push({
+            slug: Tabs.Rebirths,
+            title: t('portfolio.tabs.rebirths'),
+        });
+    }
+    if (items[Tabs.ShakeIt].length) {
+        tabs.push({
+            slug: Tabs.ShakeIt,
+            title: t('portfolio.tabs.shake_it'),
         });
     }
     if (
@@ -237,6 +238,29 @@ export const FELINES_STATUS_ITEMS = [
     {
         name: String(Tabs.FelinesOnSale),
         title: 'portfolio.tabs.animal_on_sale',
+    },
+];
+
+export const REBIRTHS_ANIMAL_GATES = [
+    {
+        name: String(Tabs.Rebirths),
+        title: 'common.all',
+    },
+    {
+        name: String(Tabs.RebirthsDucks),
+        title: 'animals.ducks',
+    },
+    {
+        name: String(Tabs.RebirthsTurtles),
+        title: 'animals.turtles',
+    },
+    {
+        name: String(Tabs.RebirthsCanines),
+        title: 'animals.canines',
+    },
+    {
+        name: String(Tabs.RebirthsFelines),
+        title: 'animals.felines',
     },
 ];
 

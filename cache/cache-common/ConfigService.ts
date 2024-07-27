@@ -16,6 +16,7 @@ interface IConfig {
     REFERRAL_DAPP_ADDRESS: string;
     REBIRTH_DAPP_ADDRESS: string;
     TURTLE_REBIRTH_DAPP_ADDRESS: string;
+    CANINE_REBIRTH_DAPP_ADDRESS: string;
     BABY_DUCKS_DAPP_ADDRESS: string;
     RENT_DAPP_ADDRESS: string;
     PETE_DAPP_ADDRESS: string;

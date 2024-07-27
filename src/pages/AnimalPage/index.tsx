@@ -27,6 +27,7 @@ import st from './AnimalPage.module.scss';
 import TabTrade from './smarties/TabTrade';
 // import TabRebirth from './smarties/TabRebirth';
 import TabMakeABid from '../DuckPage/smarties/TabMakeABid';
+import TabRebirth from './smarties/TabRebirth';
 
 interface Props {
     withoutHeader: boolean;
@@ -115,10 +116,10 @@ const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
                                 path={ROUTES[`${animal}_TRADE_TAB`]}
                                 render={(routeProps) => <TabTrade animal={animal} {...routeProps} />}
                             />
-                            {/* <Route
+                            <Route
                                 path={ROUTES[`${animal}_REBIRTH_TAB`]}
-                                render={(routeProps) => <TabRebirth animal={animal} {...routeProps} />} />
-                            /> */}
+                                render={(routeProps) => <TabRebirth animal={animal} {...routeProps} />}
+                            />
                             <Redirect from={ROUTES[`${animal}_NO_TAB`]} to={ROUTES[`${animal}_MAIN_TAB`]} />
                         </Switch>
                     </div>

@@ -1,23 +1,22 @@
-import { FC, useMemo } from 'react';
+import { FC } from 'react';
 import { generatePath } from 'react-router';
 import { useHistory, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import swal from '@sweetalert/with-react';
 
-import { toEggs } from '$shared/domain/amounts';
 import { AnimalType } from '$shared/types/animals';
 
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { ROUTES } from '$/constants';
-import { useTurtleDetails } from '$/hooks/turtle';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import Button from '$/components/common/Button';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import useTurtleRebirthPrice, { useTurtleRebirthSpentCoupons } from '$/hooks/prices/useTurtleRebirth';
+import useTurtleRebirthPrice from '$/hooks/prices/useTurtleRebirth';
 import { showErrorMessage } from '$/services/utils';
+import { useAnimalDetails } from '$/hooks/animals';
 
 import Header from '../../components/Header';
 import LockedIfBusy from '../../components/LockedIfBusy';
@@ -36,15 +35,11 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
     const { authType } = useAuth();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
     const rebirthPriceInt = useTurtleRebirthPrice();
-    const rebirthSpentCoupunsInt = useTurtleRebirthSpentCoupons();
-    const rebirthPrice = useMemo(() => toEggs(rebirthPriceInt), [rebirthPriceInt]);
-    const rebirthSpentCoupuns = useMemo(() => toEggs(rebirthSpentCoupunsInt), [rebirthSpentCoupunsInt]);
-    const { data: { assetId } = {} } = useTurtleDetails(nftId);
-    const { data: spicePrice } = useOracleStaticValue('turtleSpiceRebirthPrice');
-    const { data: wavesPrice } = useOracleStaticValue('turtleWavesRebirthPrice');
-    const showWavesPrice = (wavesPrice || 0) / 100000000;
-    const showSpicePrice = (spicePrice || 0) / 100000000;
-    const showEggPrice = rebirthPriceInt / 1000000;
+    const { data: { assetId } = {} } = useAnimalDetails(nftId, animal);
+    const { data: wavesPrice } = useOracleStaticValue('canineWavesRebirthPrice');
+    const showWavesPrice = (wavesPrice || 0) / 1e8;
+    const animalTranslation = animal.toLocaleLowerCase();
+
     const handleReborn = useEffectiveCallback(async () => {
         if (!assetId) {
             return;
@@ -55,20 +50,9 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
             icon: 'info',
             buttons: {
                 confirm: {
-                    text:
-                        rebirthPrice === 0
-                            ? t('turtlepage.rebirth_tab.btn_free_text', {
-                                  showEggPrice,
-                                  showWavesPrice,
-                                  showSpicePrice,
-                                  rebirthSpentCoupuns,
-                              })
-                            : t('turtlepage.rebirth_tab.btn_text', {
-                                  showEggPrice,
-                                  showWavesPrice,
-                                  showSpicePrice,
-                                  rebirthSpentCoupuns,
-                              }),
+                    text: t(`${animalTranslation}_page.rebirth_tab.btn_text`, {
+                        showWavesPrice,
+                    }),
                     value: true,
                     visible: true,
                     className: 'bg-success',
@@ -90,17 +74,17 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
 
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.initTurtleRebirth,
+                authService.initRebirth,
                 authType,
                 assetId,
-                wavesPrice,
-                spicePrice,
                 rebirthPriceInt,
+                wavesPrice,
+                animal,
             );
 
             await waitForTransaction();
             swal.close();
-            history.replace(generatePath(ROUTES.REBIRTH_TURTLE, { nftId: assetId }));
+            history.replace(generatePath(ROUTES[`REBIRTH_${animal}`], { nftId: assetId }));
         } catch (e) {
             swal.close();
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
@@ -111,26 +95,16 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
         <>
             <Header title={t('turtlepage.rebirth_tab.title')} className={st.title} />
 
-            <p className={st.text}>{t('turtlepage.rebirth_tab.text')}</p>
+            <p className={st.text}>{t('canine_page.rebirth_tab.text')}</p>
 
-            <RebirthOutcomes />
+            <RebirthOutcomes animal={animal} />
             <div className={st.burnBtn}>
                 {isOwnedByCurrentAddress && (
                     <LockedIfBusy>
                         <Button fluid size="medium" onClick={handleReborn}>
-                            {rebirthPrice === 0
-                                ? t('turtlepage.rebirth_tab.btn_free_text', {
-                                      rebirthPrice,
-                                      showWavesPrice,
-                                      showSpicePrice,
-                                      rebirthSpentCoupuns,
-                                  })
-                                : t('turtlepage.rebirth_tab.btn_text', {
-                                      rebirthPrice,
-                                      showWavesPrice,
-                                      showSpicePrice,
-                                      rebirthSpentCoupuns,
-                                  })}
+                            {t(`${animalTranslation}_page.rebirth_tab.btn_text`, {
+                                showWavesPrice,
+                            })}
                         </Button>
                     </LockedIfBusy>
                 )}

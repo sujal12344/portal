@@ -1218,11 +1218,6 @@
                 "farming": "Farming Waves"
             }
         },
-        "farming": {
-            "removed_from_farming": "Has quitado el canino del farming.",
-            "successfully_claimed_egg": "¡Has reclamado Waves con éxito!",
-            "successfully_claimed_vegg": "¡Has reclamado VEGGs con éxito!"
-        },
         "farming_tab": {
             "title": "Enviar a la granja: <span>{{value}} Poder de Cultivo</span>",
             "button_free_text": "Enviar para farming",
@@ -1234,6 +1229,34 @@
                 "text_3": "<span>50%</span> de todo el <span>WAVES</span> gastado se usa como recompensa de staking para los caninos.",
                 "text_4": "La <span>participación del canino</span> depende de su poder de cultivo.",
                 "text_5": "Puedes reclamar <span>WAVES</span> en cualquier momento."
+            },
+            "rebirth_tab": {
+                "text": "Quema el Canino para tener la oportunidad de obtener una de las siguientes recompensas. El renacimiento no se puede revertir.",
+                "chances": {
+                    "docking_a": "Dockinga A",
+                    "docking_b": "Dockinga B",
+                    "docking_c": "Dockinga C",
+                    "docking_d": "Dockinga D",
+                    "genesis_duck": "(ÚNICO) Pato Génesis",
+                    "genesis_turtle": "(ÚNICO) Tortuga Génesis",
+                    "duckling": "{{ level }} $SPICE Patito",
+                    "feed_5": "Artefacto de límite de alimentación +5",
+                    "feed_10": "Artefacto de límite de alimentación +10",
+                    "feed_15": "Artefacto de límite de alimentación +15",
+                    "feed_20": "Artefacto de límite de alimentación +20",
+                    "feed_25": "Artefacto de límite de alimentación +25",
+                    "feed_50": "Artefacto de límite de alimentación +50",
+                    "feed_100": "Artefacto de límite de alimentación +100",
+                    "art_mutarium_d": "Mutarium D",
+                    "art_mutarium_g": "Mutarium G",
+                    "art_free_gene": "Artefacto de gen libre",
+                    "art_fix_gene": "Artefacto de gen fijo",
+                    "art_potion": "Poción"
+                },
+                "btn_text": "Quemar para obtener {{showWavesPrice}} Waves"
+            },
+            "farming": {
+                "removed_from_farming": "Has quitado el canino del farming."
             },
             "docking": {
                 "with_docking_title": "Tienes una dockinga disponible.",
@@ -1278,10 +1301,10 @@
         "claim_the_result": "¡Haz clic en el botón de abajo para ver el resultado del agitado!"
     },
     "rebirth": {
-        "progress": "Renacimiento en progreso",
+        "progress": "renacimiento del {{animalType}} en progreso",
         "gates": "Puertas del renacimiento de un pato",
-        "started": "El renacimiento comenzó",
-        "finished": "Renacimiento terminado",
+        "started": "Tu renacimiento {{animalType}} comenzó",
+        "finished": "Tu renacimiento {{animalType}} terminó",
         "item_double_text": "Todo se duplica desde el renacimiento excepto Jackpots, Ar Glasses, el nivel de los patitos es doble. El objeto se usa cuando termina el renacimiento.",
         "claim_the_result": "Haga clic en el botón de abajo para ver el resultado del renacimiento",
         "claim_btn_text": "Reclamar",
@@ -1664,6 +1687,7 @@
         "send": "Enviar",
         "loading": "Cargando",
         "show": "Mostrar",
+        "all": "Todo",
         "are_you_sure": "¿Estás seguro?",
         "smth_went_wrong": "Algo salió mal...",
         "error_occurred": "Ocurrió un error: {{message}}",
@@ -2163,11 +2187,11 @@
                 "description": "Este artefacto no sólo aumentará la productividad de 10 patos en un 15% sino que también servirá como 10 nidos vacios."
             },
             "art_fixgene": {
-                "title": "Vacuna de Reproducción",
+                "title": "Gen Fijo",
                 "description": "Le permite seleccionar manualmente qué gen de los predecesores se seleccionará para un rasgo determinado al reproducirse. De uso unico."
             },
             "art_freegene": {
-                "title": "Gen del pato Perdido",
+                "title": "Gen Libre",
                 "description": "Al reproducirse, añade un gen aleatorio de un pato génesis que ya no pueda nacer. De uso unico."
             },
             "art_mirror": {

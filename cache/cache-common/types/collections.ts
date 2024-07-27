@@ -79,7 +79,7 @@ export interface IHatches {
 }
 
 export interface IRebirths {
-    assetType: 'DUCK' | 'TRTL';
+    assetType: 'DUCK' | 'TRTL' | 'FELI' | 'CANI';
     assetId: string;
     timestamp: Date;
     issueHeight: number;

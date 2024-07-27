@@ -1,6 +1,7 @@
 import React, { FC, SyntheticEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { isArray } from 'highcharts';
 
 import icoArrowDown from '$/assets/sprite/arrow-down.svg';
 import { useToggleOpen } from '$/hooks/useToggleOpen';
@@ -19,6 +20,7 @@ export interface IProps {
         name: string;
         title: string;
     }>;
+    hidden?: boolean | boolean[];
     currentClassName?: string;
     arrowClassName?: string;
     optionClassName?: string;
@@ -34,6 +36,7 @@ const Dropdown: FC<IProps> = ({
     className,
     current,
     items,
+    hidden,
     currentClassName,
     arrowClassName,
     optionClassName,
@@ -62,19 +65,24 @@ const Dropdown: FC<IProps> = ({
             </button>
 
             <div className={cn(st.options, { [st.rightSide]: rightSide }, optionsClassName)}>
-                {items.map(({ title: option, name }) => (
-                    <button
-                        type="button"
-                        key={name}
-                        disabled={!withoutDisabled && current === name}
-                        className={cn(st.option, optionClassName)}
-                        name={name}
-                        value={t(option)}
-                        onClick={handleOptionClick}
-                    >
-                        {t(option)}
-                    </button>
-                ))}
+                {items.map(({ title: option, name }, index) => {
+                    if (hidden && isArray(hidden) && hidden[index]) {
+                        return null;
+                    }
+                    return (
+                        <button
+                            type="button"
+                            key={name}
+                            disabled={!withoutDisabled && current === name}
+                            className={cn(st.option, optionClassName)}
+                            name={name}
+                            value={t(option)}
+                            onClick={handleOptionClick}
+                        >
+                            {t(option)}
+                        </button>
+                    );
+                })}
             </div>
         </div>
     );

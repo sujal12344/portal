@@ -65,6 +65,8 @@ const XMAS_STBLE_DAPP_ADDRESS = getAddress('XMAS_STBLE_DAPP');
 const MARKETPLACE_PROXY_ADDRESS = getAddress('MARKETPLACE_PROXY');
 const REBIRTH_DAPP_ADDRESS = getAddress('REBIRTH_DAPP');
 const TURTLE_REBIRTH_DAPP_ADDRESS = getAddress('TURTLE_REBIRTH_DAPP');
+const CANINE_REBIRTH_DAPP_ADDRESS = getAddress('CANINE_REBIRTH_DAPP');
+const FELINE_REBIRTH_DAPP_ADDRESS = getAddress('FELINE_REBIRTH_DAPP');
 const SPENCER_PROXY_DAPP_ADDRESS = getAddress('SPENCER_PROXY_DAPP');
 const SWAP_DAPP_ADDRESS = getAddress('SWAP_DAPP');
 const SWOP_PROMO_ADDRESS = getAddress('SWOP_PROMO');
@@ -129,6 +131,24 @@ class AuthenticationService {
         [AnimalType.FELINES]: {
             dapp: CANINES_FARMING_DAPP_ADDRESS,
             asset: PETE_ASSET_ID,
+        },
+    };
+    dappAnimalRebirth: DappAnimalMap = {
+        [AnimalType.DUCKS]: {
+            dapp: REBIRTH_DAPP_ADDRESS,
+            asset: null,
+        },
+        [AnimalType.TURTLES]: {
+            dapp: TURTLE_REBIRTH_DAPP_ADDRESS,
+            asset: null,
+        },
+        [AnimalType.CANINES]: {
+            dapp: CANINE_REBIRTH_DAPP_ADDRESS,
+            asset: null,
+        },
+        [AnimalType.FELINES]: {
+            dapp: FELINE_REBIRTH_DAPP_ADDRESS,
+            asset: null,
         },
     };
     collectiveFarms = {};
@@ -1783,18 +1803,21 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    initRebirth = async (authType, assetId, rebirthPrice: integer, feeAmount) => {
+    initRebirth = async (authType, assetId, rebirthPrice: integer, feeAmount, animalType: AnimalType) => {
         const txOptions = {
-            dApp: REBIRTH_DAPP_ADDRESS,
+            dApp: this.dappAnimalRebirth[animalType].dapp,
             // fee: await this.getTotalFee(500000),
             call: {
                 function: 'initRebirth',
-                args: [
-                    {
-                        type: 'string',
-                        value: await getReferrerAddress(),
-                    },
-                ],
+                args:
+                    animalType === AnimalType.DUCKS
+                        ? [
+                              {
+                                  type: 'string',
+                                  value: await getReferrerAddress(),
+                              },
+                          ]
+                        : [],
             },
             payment: payment([
                 {
@@ -1815,9 +1838,9 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    finishRebirth = async (authType, initTxId, feeAmount) => {
+    finishRebirth = async (authType, initTxId, feeAmount, animalType: AnimalType) => {
         const txOptions = {
-            dApp: REBIRTH_DAPP_ADDRESS,
+            dApp: this.dappAnimalRebirth[animalType].dapp,
             // fee: await this.getTotalFee(500000),
             call: {
                 function: 'finishRebirth',
@@ -1839,9 +1862,9 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    finishRebirthDouble = async (authType, initTxId, artefactId, feeAmount) => {
+    finishRebirthDouble = async (authType, initTxId, artefactId, feeAmount, animalType: AnimalType) => {
         const txOptions = {
-            dApp: REBIRTH_DAPP_ADDRESS,
+            dApp: this.dappAnimalRebirth[animalType].dapp,
             // fee: await this.getTotalFee(500000),
             call: {
                 function: 'finishRebirthDouble',

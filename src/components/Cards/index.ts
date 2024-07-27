@@ -19,7 +19,6 @@ export { default as LootBox } from './LootBox';
 export { default as MetaverseCard } from './MetaverseCard';
 export { default as NewsCard } from './NewsCard';
 export { default as RebirthGates } from './RebirthGates';
-export { default as RebirthTurtlesGates } from './RebirthTurtlesGates';
 export { default as Suit } from './Suit';
 export { default as ArGlasses } from './ArGlasses';
 

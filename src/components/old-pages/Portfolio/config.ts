@@ -14,9 +14,12 @@ export const getItemsPerPage = ({ activeTab }: { activeTab: number }): number =>
             return 1000;
         }
 
-        case Tabs.Rebirths: {
-            return 4;
-        }
+        case Tabs.Rebirths:
+        case Tabs.RebirthsDucks:
+        case Tabs.RebirthsTurtles:
+        case Tabs.RebirthsCanines:
+        case Tabs.RebirthsFelines:
+            return 5;
 
         default: {
             return ITEMS_PER_PAGE;

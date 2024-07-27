@@ -16,7 +16,6 @@ import iconFarming from '$/assets/svg/turtles/turtle-farming.svg';
 import iconRebirth from '$/assets/svg/turtles/turtle-rebirth.svg';
 import { EAnimalTabs } from '$/types/animal';
 
-
 import { IProps as StatisticsProps } from '../../../DuckPage/components/Statistics';
 import iconSend from '../../../DuckPage/smarties/TabMain/img/send.svg';
 import iconTrade from '../../../DuckPage/smarties/TabMain/img/trade.svg';
@@ -85,7 +84,7 @@ export const getActions = ({
         },
         {
             id: 'rebirth',
-            hidden: true,
+            hidden: !isOwnedByCurrentAddress,
             href: getUrl(ROUTES[animal], { nftId, tab: EAnimalTabs.REBIRTH }),
             icon: iconRebirth,
             mod: st.btnRebirth,

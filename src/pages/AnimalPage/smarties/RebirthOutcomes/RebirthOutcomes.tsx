@@ -1,10 +1,11 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AnimalType } from '$shared/types/animals';
+
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import artefactService from '$/services/api/artefact';
 import staticsService from '$/services/statics';
-import perchImg from '$/assets/svg/perch.svg';
 
 import RebirthOutcome from '../../components/RebirthOutcome';
 import RebirthOutcomeWrapper from '../../components/RebirthOutcomeWrapper';
@@ -29,6 +30,10 @@ const THANKSGIVING_OUTCOME: OutcomeChances = {
     DUCKLING_10: '7%',
     DUCKLING_20: '2%',
 };
+const dockingA = artefactService.getStakingItemImage('dockings', 'A');
+const dockingB = artefactService.getStakingItemImage('dockings', 'B');
+const dockingC = artefactService.getStakingItemImage('dockings', 'C');
+const dockingD = artefactService.getStakingItemImage('dockings', 'D');
 const feedLimit5Img = artefactService.getItemImage('ART-FEED5');
 const feedLimit10Img = artefactService.getItemImage('ART-FEED10');
 const feedLimit15Img = artefactService.getItemImage('ART-FEED15');
@@ -36,21 +41,17 @@ const feedLimit20Img = artefactService.getItemImage('ART-FEED20');
 const feedLimit25Img = artefactService.getItemImage('ART-FEED25');
 const feedLimit50Img = artefactService.getItemImage('ART-FEED50');
 const feedLimit100Img = artefactService.getItemImage('ART-FEED100');
-const mutariumDImg = artefactService.getItemImage('ART-MUTARIUM-D');
-const mutariumGImg = artefactService.getItemImage('ART-MUTARIUM-G');
+const mutariumDImg = artefactService.getStakingItemImage('mutariums', 'D');
+const mutariumGImg = artefactService.getStakingItemImage('mutariums', 'G');
+const freeGene = artefactService.getItemImage('ART-FREEGENE');
+const fixGene = artefactService.getItemImage('ART-FIXGENE');
+const potion = artefactService.getItemImage('ART-POTION');
 const imgGenesis = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS');
-const fireTailImg = staticsService.get('REBIRTH_OUTCOMES', 'ART_FIRE_TAIL');
-const fireShieldImg = staticsService.get('REBIRTH_OUTCOMES', 'ART_FIRE_SHIELD');
-const imgGeneArtefact = staticsService.get('REBIRTH_OUTCOMES', 'GENE_ARTEFACT');
-const beachSImg = staticsService.get('REBIRTH_OUTCOMES', 'BEACH_S');
-const beachDImg = staticsService.get('REBIRTH_OUTCOMES', 'BEACH_D');
-const beachRImg = staticsService.get('REBIRTH_OUTCOMES', 'BEACH_R');
-const beachGImg = staticsService.get('REBIRTH_OUTCOMES', 'BEACH_G');
-const genesisTurtleImg = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS_TURTLE');
+const imgGenesisTurtle = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS_TURTLE');
 
-const RebirthOutcomes = (): JSX.Element => {
+const RebirthOutcomes = ({ animal }: { animal: AnimalType }): JSX.Element => {
     const { t } = useTranslation();
-    // comment
+    const translationType = animal.toLowerCase();
     const isThanksgivingEventEnabled = useFeatureFlag('THANKSGIVING_EVENT_ENABLED');
 
     const NEW_OUTCOMES: OutcomeChances = isThanksgivingEventEnabled ? THANKSGIVING_OUTCOME : {};
@@ -59,64 +60,71 @@ const RebirthOutcomes = (): JSX.Element => {
         <div className={classes.items}>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
-                    title={t('turtlepage.rebirth_tab.chances.art_fire_shield')}
-                    img={fireShieldImg}
-                    chance="4%"
+                    title={t(`${translationType}_page.rebirth_tab.chances.docking_a`)}
+                    img={dockingA}
+                    chance="10%"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
-                    title={t('turtlepage.rebirth_tab.chances.art_fire_tail')}
-                    img={fireTailImg}
-                    chance="4%"
+                    title={t(`${translationType}_page.rebirth_tab.chances.docking_b`)}
+                    img={dockingB}
+                    chance="10%"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
-                    title={t('turtlepage.rebirth_tab.chances.gene_artefact')}
-                    img={imgGeneArtefact}
+                    title={t(`${translationType}_page.rebirth_tab.chances.docking_c`)}
+                    img={dockingC}
+                    chance="10%"
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t(`${translationType}_page.rebirth_tab.chances.docking_d`)}
+                    img={dockingD}
+                    chance="10%"
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t(`${translationType}_page.rebirth_tab.chances.genesis_duck`)}
+                    img={imgGenesis}
+                    chance="5%"
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t(`${translationType}_page.rebirth_tab.chances.genesis_turtle`)}
+                    img={imgGenesisTurtle}
+                    chance="5%"
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t(`${translationType}_page.rebirth_tab.chances.art_free_gene`)}
+                    img={freeGene}
                     chance="2%"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
-                    title={t('turtlepage.rebirth_tab.chances.beach_d')}
-                    img={beachDImg}
-                    chance="5% each (Total: 20%)"
+                    title={t(`${translationType}_page.rebirth_tab.chances.art_fix_gene`)}
+                    img={fixGene}
+                    chance="2%"
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('turtlepage.rebirth_tab.chances.beach_r')}
-                    img={beachRImg}
-                    chance="5% each (Total: 20%)"
-                />
+                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_5')} img={feedLimit5Img} chance="10%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('turtlepage.rebirth_tab.chances.beach_g')}
-                    img={beachGImg}
-                    chance="5% each (Total: 20%)"
-                />
+                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_10')} img={feedLimit10Img} chance="7%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('turtlepage.rebirth_tab.chances.beach_s')}
-                    img={beachSImg}
-                    chance="5% each (Total: 20%)"
-                />
+                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_15')} img={feedLimit15Img} chance="3%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_5')} img={feedLimit5Img} chance="2%" />
-            </RebirthOutcomeWrapper>
-            <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_10')} img={feedLimit10Img} chance="20%" />
-            </RebirthOutcomeWrapper>
-            <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_15')} img={feedLimit15Img} chance="2%" />
-            </RebirthOutcomeWrapper>
-            <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_20')} img={feedLimit20Img} chance="2%" />
+                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_20')} img={feedLimit20Img} chance="3%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_25')} img={feedLimit25Img} chance="2%" />
@@ -125,40 +133,43 @@ const RebirthOutcomes = (): JSX.Element => {
                 <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_50')} img={feedLimit50Img} chance="2%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_100')} img={feedLimit100Img} chance="8%" />
+                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.feed_100')} img={feedLimit100Img} chance="2%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
-                    title={t('turtlepage.rebirth_tab.chances.perch')}
-                    img={perchImg}
-                    chance="2% each (Total: 8%)"
-                />
-            </RebirthOutcomeWrapper>
-            <RebirthOutcomeWrapper>
-                <RebirthOutcome title={t('turtlepage.rebirth_tab.chances.genesis')} img={imgGenesis} chance="6%" />
-            </RebirthOutcomeWrapper>
-            <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('turtlepage.rebirth_tab.chances.turtle_genesis')}
-                    img={genesisTurtleImg}
-                    chance="6%"
+                    title={t(`${translationType}_page.rebirth_tab.chances.duckling`, { level: 20 })}
+                    img="ducks/ducklings/duckling-2.svg"
+                    chance="4%"
                     newChance={NEW_OUTCOMES.GENESIS}
                 />
             </RebirthOutcomeWrapper>
-
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t(`${translationType}_page.rebirth_tab.chances.duckling`, { level: 40 })}
+                    img="ducks/ducklings/duckling-3.svg"
+                    chance="5%"
+                    newChance={NEW_OUTCOMES.GENESIS}
+                />
+            </RebirthOutcomeWrapper>
+            <RebirthOutcomeWrapper>
+                <RebirthOutcome
+                    title={t(`${translationType}_page.rebirth_tab.chances.art_potion`)}
+                    img={potion}
+                    chance="2%"
+                />
+            </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
                     title={t('turtlepage.rebirth_tab.chances.art_mutarium_d')}
                     img={mutariumDImg}
-                    chance="4%"
+                    chance="3%"
                 />
             </RebirthOutcomeWrapper>
-
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
                     title={t('turtlepage.rebirth_tab.chances.art_mutarium_g')}
                     img={mutariumGImg}
-                    chance="8%"
+                    chance="3%"
                 />
             </RebirthOutcomeWrapper>
         </div>

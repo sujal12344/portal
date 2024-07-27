@@ -24,6 +24,8 @@ import {
     FELINES_TABS,
     CANINE_STATUS_ITEMS,
     FELINES_STATUS_ITEMS,
+    REBIRTH_TABS,
+    REBIRTHS_ANIMAL_GATES,
 } from './config';
 import st from './Filters.module.scss';
 
@@ -44,8 +46,9 @@ const getTab = (activeTab: number) => {
     const isTurtle = TURTLE_TABS.includes(activeTab);
     const isCanine = CANINE_TABS.includes(activeTab);
     const isFeline = FELINES_TABS.includes(activeTab);
+    const isRebirth = REBIRTH_TABS.includes(activeTab);
 
-    const patterValues = { isDuck, isDuckling, isTurtle, isCanine, isFeline };
+    const patterValues = { isDuck, isDuckling, isTurtle, isCanine, isFeline, isRebirth };
 
     if (isDuck) {
         return { ...patterValues, finalActiveTab: Tabs.AllDucks };
@@ -62,6 +65,9 @@ const getTab = (activeTab: number) => {
     if (isFeline) {
         return { ...patterValues, finalActiveTab: Tabs.Felines };
     }
+    if (isRebirth) {
+        return { ...patterValues, finalActiveTab: Tabs.Rebirths };
+    }
 
     return { ...patterValues, finalActiveTab: activeTab };
 };
@@ -74,10 +80,12 @@ const Filters: FC<IProps> = (props) => {
 
     const isCurrentUserPage = address === auth.address;
 
-    const { isDuck, isDuckling, isTurtle, isCanine, isFeline, finalActiveTab } = getTab(activeTab);
+    const { isDuck, isDuckling, isTurtle, isCanine, isFeline, isRebirth, finalActiveTab } = getTab(activeTab);
 
     const handleFilter = useEffectiveCallback(({ currentTarget: { name } }) => setActiveTab(Number(name)));
     const handleSort = useEffectiveCallback(({ currentTarget: { name } }) => setOrderBy(name));
+
+    const rebirthLength = REBIRTH_TABS.map((tab) => items[tab].length === 0);
 
     return (
         <div className={classNames(st.filters, className)}>
@@ -165,6 +173,18 @@ const Filters: FC<IProps> = (props) => {
                         current={orderBy || t('marketplace.order_by.hatch_date')}
                         items={getSortItemsTurtles({ t })}
                         onClick={handleSort}
+                    />
+                </div>
+            )}
+
+            {isRebirth && (
+                <div className={st.sidebar}>
+                    <Dropdown
+                        rightSide
+                        current={String(activeTab)}
+                        items={REBIRTHS_ANIMAL_GATES}
+                        onClick={handleFilter}
+                        hidden={rebirthLength}
                     />
                 </div>
             )}

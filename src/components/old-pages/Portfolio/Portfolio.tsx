@@ -52,7 +52,6 @@ import {
     FreeMantle,
     LootBox,
     RebirthGates,
-    RebirthTurtlesGates,
     Turtle,
     AbstractArtefact,
     Artefact,
@@ -70,6 +69,7 @@ import ShakeItGates from '$/components/Cards/ShakeItGates';
 import DuckV2 from '$/components/Cards/DuckV2';
 import caninesFarmingService from '$/services/api/canines-farming/instance';
 import EmptyDocking from '$/components/Cards/EmptyDocking';
+import rebirthCanineService from '$/services/api/rebirth-canine';
 
 import SelectDuckForArtefactModal from './components/Modals/DuckModal/SelectDuckForArtefactModal';
 import type { ICommonPageProps, ICommonPageState } from '../common.types';
@@ -184,7 +184,6 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.OnSale]: 0,
             [Tabs.Artefacts]: 0,
             [Tabs.OnFarming]: 0,
-            [Tabs.Rebirths]: 0,
             [Tabs.BabyDucks]: 0,
             [Tabs.GenesisDuckling]: 0,
             [Tabs.BredDucklings]: 0,
@@ -197,7 +196,11 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.TurtlesIdle]: 0,
             [Tabs.TurtlesOnSale]: 0,
             [Tabs.DucksIdle]: 0,
+            [Tabs.Rebirths]: 0,
+            [Tabs.RebirthsDucks]: 0,
             [Tabs.RebirthsTurtles]: 0,
+            [Tabs.RebirthsCanines]: 0,
+            [Tabs.RebirthsFelines]: 0,
             [Tabs.Pete]: 0,
             [Tabs.ShakeIt]: 0,
             [Tabs.OnVeggFarming]: 0,
@@ -217,7 +220,6 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.OnSale]: 1,
             [Tabs.Artefacts]: 1,
             [Tabs.OnFarming]: 1,
-            [Tabs.Rebirths]: 1,
             [Tabs.BabyDucks]: 1,
             [Tabs.GenesisDuckling]: 1,
             [Tabs.BredDucklings]: 1,
@@ -230,7 +232,11 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.TurtlesIdle]: 1,
             [Tabs.TurtlesOnSale]: 1,
             [Tabs.DucksIdle]: 1,
+            [Tabs.Rebirths]: 1,
+            [Tabs.RebirthsDucks]: 1,
             [Tabs.RebirthsTurtles]: 1,
+            [Tabs.RebirthsCanines]: 1,
+            [Tabs.RebirthsFelines]: 1,
             [Tabs.Pete]: 1,
             [Tabs.ShakeIt]: 1,
             [Tabs.OnVeggFarming]: 1,
@@ -250,7 +256,6 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.OnSale]: [],
             [Tabs.Artefacts]: [],
             [Tabs.OnFarming]: [],
-            [Tabs.Rebirths]: [],
             [Tabs.BabyDucks]: [],
             [Tabs.GenesisDuckling]: [],
             [Tabs.BredDucklings]: [],
@@ -267,7 +272,11 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.TurtlesOnSale]: [],
             [Tabs.ArGlasses]: [],
             [Tabs.DucksIdle]: [],
+            [Tabs.Rebirths]: [],
+            [Tabs.RebirthsDucks]: [],
             [Tabs.RebirthsTurtles]: [],
+            [Tabs.RebirthsCanines]: [],
+            [Tabs.RebirthsFelines]: [],
             [Tabs.Pete]: [],
             [Tabs.ShakeIt]: [],
             [Tabs.OnVeggFarming]: [],
@@ -359,8 +368,10 @@ class Portfolio extends React.Component<IProps, IState> {
                 this.updateFreeMantles(address);
                 this.updateAvailableArGlasses(address);
                 this.updatePete(address);
-                this.updateRebirths(address);
+                this.updateAllRebirths(address);
+                this.updateRebirthsDucks(address);
                 this.updateRebirthsTurtles(address);
+                this.updateRebirthsCanines(address);
                 this.updateBabyDucks(address);
                 this.updateShakeIt(address);
 
@@ -596,8 +607,28 @@ class Portfolio extends React.Component<IProps, IState> {
         }));
     };
 
-    async updateRebirths(address) {
-        const rebirths = await rebirthService.getRebirths(address);
+    async updateAllRebirths(address) {
+        const rebirthsDucks = await rebirthService.getRebirths(address);
+        const rebirthsTurtles = await rebirthTurtleService.getRebirths(address);
+        const rebirthsCanines = await rebirthCanineService.getRebirths(address);
+
+        const rebirthsDucksWithType = rebirthsDucks.map((rebirth) => ({
+            ...rebirth,
+            animalType: AnimalType.DUCKS,
+        }));
+
+        const rebirthsTurtlesWithType = rebirthsTurtles.map((rebirth) => ({
+            ...rebirth,
+            animalType: AnimalType.TURTLES,
+        }));
+
+        const rebirthsCaninesWithType = rebirthsCanines.map((rebirth) => ({
+            ...rebirth,
+            animalType: AnimalType.CANINES,
+        }));
+
+        const rebirths = [...rebirthsDucksWithType, ...rebirthsTurtlesWithType, ...rebirthsCaninesWithType];
+
         const filteredRebirths = rebirths.filter(
             (rebirth) => rebirth.status === 'open' && rebirth.assetId !== undefined,
         );
@@ -609,13 +640,31 @@ class Portfolio extends React.Component<IProps, IState> {
             },
             pagesNumber: {
                 ...pagesNumber,
-                [Tabs.Rebirths]: Math.ceil(filteredRebirths.length / 4),
+                [Tabs.Rebirths]: Math.ceil(filteredRebirths.length / 5),
+            },
+        }));
+    }
+
+    async updateRebirthsDucks(address) {
+        const rebirths = await rebirthService.getRebirths(address);
+        const filteredRebirths = rebirths.filter(
+            (rebirth) => rebirth.status === 'open' && rebirth.assetId !== undefined,
+        );
+
+        this.setState(({ items, pagesNumber }) => ({
+            items: {
+                ...items,
+                [Tabs.RebirthsDucks]: filteredRebirths,
+            },
+            pagesNumber: {
+                ...pagesNumber,
+                [Tabs.RebirthsDucks]: Math.ceil(filteredRebirths.length / 5),
             },
         }));
     }
 
     async updateRebirthsTurtles(address) {
-        const rebirths = await rebirthTurtleService.getRebirthsTurtle(address);
+        const rebirths = await rebirthTurtleService.getRebirths(address);
         const filteredRebirths = rebirths.filter(
             (rebirth) => rebirth.status === 'open' && rebirth.assetId !== undefined,
         );
@@ -627,7 +676,25 @@ class Portfolio extends React.Component<IProps, IState> {
             },
             pagesNumber: {
                 ...pagesNumber,
-                [Tabs.RebirthsTurtles]: Math.ceil(filteredRebirths.length / 4),
+                [Tabs.RebirthsTurtles]: Math.ceil(filteredRebirths.length / 5),
+            },
+        }));
+    }
+
+    async updateRebirthsCanines(address) {
+        const rebirths = await rebirthCanineService.getRebirths(address);
+        const filteredRebirths = rebirths.filter(
+            (rebirth) => rebirth.status === 'open' && rebirth.assetId !== undefined,
+        );
+
+        this.setState(({ items, pagesNumber }) => ({
+            items: {
+                ...items,
+                [Tabs.RebirthsCanines]: filteredRebirths,
+            },
+            pagesNumber: {
+                ...pagesNumber,
+                [Tabs.RebirthsCanines]: Math.ceil(filteredRebirths.length / 5),
             },
         }));
     }
@@ -2271,13 +2338,44 @@ class Portfolio extends React.Component<IProps, IState> {
                                     ))}
 
                                 {activeTab === Tabs.Rebirths &&
-                                    itemsOnPage.map((rebirth: { assetId: string }) => (
-                                        <RebirthGates key={rebirth.assetId} assetId={rebirth.assetId} />
+                                    itemsOnPage.map((rebirth: { assetId: string; animalType: AnimalType }) => (
+                                        <RebirthGates
+                                            key={rebirth.assetId}
+                                            assetId={rebirth.assetId}
+                                            animalType={rebirth.animalType}
+                                        />
                                     ))}
-
+                                {activeTab === Tabs.RebirthsDucks &&
+                                    itemsOnPage.map((rebirth: { assetId: string }) => (
+                                        <RebirthGates
+                                            key={rebirth.assetId}
+                                            assetId={rebirth.assetId}
+                                            animalType={AnimalType.DUCKS}
+                                        />
+                                    ))}
                                 {activeTab === Tabs.RebirthsTurtles &&
                                     itemsOnPage.map((rebirth: { assetId: string }) => (
-                                        <RebirthTurtlesGates key={rebirth.assetId} assetId={rebirth.assetId} />
+                                        <RebirthGates
+                                            key={rebirth.assetId}
+                                            assetId={rebirth.assetId}
+                                            animalType={AnimalType.TURTLES}
+                                        />
+                                    ))}
+                                {activeTab === Tabs.RebirthsCanines &&
+                                    itemsOnPage.map((rebirth: { assetId: string }) => (
+                                        <RebirthGates
+                                            key={rebirth.assetId}
+                                            assetId={rebirth.assetId}
+                                            animalType={AnimalType.CANINES}
+                                        />
+                                    ))}
+                                {activeTab === Tabs.RebirthsFelines &&
+                                    itemsOnPage.map((rebirth: { assetId: string }) => (
+                                        <RebirthGates
+                                            key={rebirth.assetId}
+                                            assetId={rebirth.assetId}
+                                            animalType={AnimalType.FELINES}
+                                        />
                                     ))}
                                 {activeTab === Tabs.ShakeIt &&
                                     itemsOnPage.map((shakeIt: { assetId: string }) => (

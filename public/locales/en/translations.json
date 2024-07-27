@@ -379,8 +379,8 @@
             "rented": "Rented"
         }
     },
-    "hatch_animal":{
-        "hatching_cards":{
+    "hatch_animal": {
+        "hatching_cards": {
             "cards_count": "You have {{quantity}} hatches left"
         }
     },
@@ -1087,7 +1087,7 @@
             "chances": {
                 "phoenix": "Phoenix Jackpot duck",
                 "genesis": "Genesis duck",
-                "gene_artefact": "Lost Duck Gene Artefact",
+                "gene_artefact": "Free Gene Artefact",
                 "feed_5": "+5 Feed limit Artefact",
                 "feed_10": "+10 Feed limit Artefact",
                 "feed_15": "+15 Feed limit Artefact",
@@ -1285,6 +1285,31 @@
             "transaction_fee": "Transaction fee {{value}} EGG.",
             "automatically_purchase": "Transaction fee {{value}} EGG."
         },
+        "rebirth_tab": {
+            "text": "Burn the Canine for a chance to get one of the following rewards. The rebirth cannot be reversed.",
+            "chances": {
+                "docking_a": "Docking A",
+                "docking_b": "Docking B",
+                "docking_c": "Docking C",
+                "docking_d": "Docking D",
+                "genesis_duck": "(UNIQUE) Genesis Duck",
+                "genesis_turtle": "(UNIQUE) Genesis Turtle",
+                "duckling": "{{ level }} $SPICE Duckling",
+                "feed_5": "+5 Feed limit Artefact",
+                "feed_10": "+10 Feed limit Artefact",
+                "feed_15": "+15 Feed limit Artefact",
+                "feed_20": "+20 Feed limit Artefact",
+                "feed_25": "+25 Feed limit Artefact",
+                "feed_50": "+50 Feed limit Artefact",
+                "feed_100": "+100 Feed limit Artefact",
+                "art_mutarium_d": "Mutarium D",
+                "art_mutarium_g": "Mutarium G",
+                "art_free_gene": "Free Gene Artefact",
+                "art_fix_gene": "Fix Gene Artefact",
+                "art_potion": "Potion"
+            },
+            "btn_text": "Burn for {{showWavesPrice}} Waves"
+        },
         "farming": {
             "removed_from_farming": "You have removed the cani from farming."
         }
@@ -1325,10 +1350,10 @@
         "unstake_nft": "Unstake NFT"
     },
     "rebirth": {
-        "progress": "Rebirth in progress",
+        "progress": "{{animalType}} rebirth in progress",
         "gates": "Rebirth gates for a duck",
-        "started": "Rebirth started",
-        "finished": "Rebirth finished",
+        "started": "Your {{animalType}} rebirth has begun",
+        "finished": "Your {{animalType}} rebirth is over",
         "item_double_text": "Everything is doubled from rebirth besides Jackpots, Ar Glasses, level from ducklings is double. The item is used when finish rebirth.",
         "claim_the_result": "Click on the button below to see rebirth result",
         "claim_btn_text": "Claim",
@@ -1719,6 +1744,7 @@
         "send": "Send",
         "loading": "Loading",
         "show": "Show",
+        "all": "All",
         "are_you_sure": "Are you sure?",
         "smth_went_wrong": "Something went wrong...",
         "error_occurred": "An error occurred: {{message}}",
