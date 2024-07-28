@@ -46,7 +46,6 @@ class DucksStorage {
         });
 
         const ducksOnHunt = [...ducksOnContract, ...duckOnXmasStableNormalizedToOldApi];
-        console.log('STABLE DUCKS', ducksOnXmasStable);
         if (ducksOnHunt.length === 0) {
             log('[DUCKS STORAGE][SYNC] FOUND NO DUCKS ON CONTRACT');
         } else {

@@ -73,7 +73,6 @@ class WearableContractDataStorage {
             (acc, connection) => {
                 const pet = PET_BONUS_MAP[connection.item.name];
                 if (pet) {
-                    console.log('[PET DUCKID]', duckId, pet);
                     return {
                         pet: connection.item.name,
                         duckId: duckId,

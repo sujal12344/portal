@@ -325,7 +325,6 @@ export class HuntService {
         }
         for (const egg of eggsWithoutVirtualLocations) {
             let virtualLocationsCount = egg.virtualLocations.length;
-            console.log('[START ADDING EGGS VLOCATIONS]', egg.eggId);
             let knownUserLocations = [];
             for (let locationIndex = virtualLocationsCount; locationIndex < 6; locationIndex++) {
                 let userLocationToAdd = lastActiveUsers.getNext({ avoidAddress: egg.createdByUserAddress });
