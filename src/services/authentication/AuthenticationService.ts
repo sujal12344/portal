@@ -1804,6 +1804,22 @@ class AuthenticationService {
     };
 
     initRebirth = async (authType, assetId, rebirthPrice: integer, feeAmount, animalType: AnimalType) => {
+        const payments = [
+            {
+                assetId,
+                amount: 1,
+            },
+            {
+                assetId: WAVES_ASSET_ID,
+                amount: feeAmount,
+            },
+        ];
+        if (rebirthPrice > 0) {
+            payments.push({
+                assetId: EGG_ASSET_ID,
+                amount: rebirthPrice,
+            });
+        }
         const txOptions = {
             dApp: this.dappAnimalRebirth[animalType].dapp,
             // fee: await this.getTotalFee(500000),
@@ -1819,20 +1835,7 @@ class AuthenticationService {
                           ]
                         : [],
             },
-            payment: payment([
-                {
-                    assetId,
-                    amount: 1,
-                },
-                {
-                    assetId: WAVES_ASSET_ID,
-                    amount: feeAmount,
-                },
-                {
-                    assetId: EGG_ASSET_ID,
-                    amount: rebirthPrice,
-                },
-            ]),
+            payment: payment(payments),
         };
 
         return this.doSign(authType, txOptions);

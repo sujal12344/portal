@@ -37,8 +37,10 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
     const rebirthPriceInt = useTurtleRebirthPrice();
     const { data: { assetId } = {} } = useAnimalDetails(nftId, animal);
     const { data: wavesPrice } = useOracleStaticValue('canineWavesRebirthPrice');
+    const { data: wavesPriceTurtle } = useOracleStaticValue('turtleWavesRebirthPrice');
     const showWavesPrice = (wavesPrice || 0) / 1e8;
     const animalTranslation = animal.toLocaleLowerCase();
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const handleReborn = useEffectiveCallback(async () => {
         if (!assetId) {
@@ -71,14 +73,16 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
             swal.close();
             return;
         }
+        const priceCalc =
+            animal == AnimalType.CANINES ? wavesPrice : animal == AnimalType.TURTLES ? wavesPriceTurtle : extraFee;
 
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.initRebirth,
                 authType,
                 assetId,
-                rebirthPriceInt,
-                wavesPrice,
+                animal == AnimalType.TURTLES ? rebirthPriceInt : (0 as integer),
+                priceCalc,
                 animal,
             );
 
