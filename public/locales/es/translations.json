@@ -442,7 +442,7 @@
         },
         "full_guide": "Guía completa",
         "buy_free": "Compra gratis, ahorra {{ducklingSpentCoupons}} EGG",
-        "buy": "Comprar para {{price}}, ahorra {{ducklingSpentCoupons}} EGG",
+        "buy": "Comprar para {{price}} EGG, ahorra {{ducklingSpentCoupons}} EGG",
         "duckling_overview": "Resumen de Patitos",
         "feed_limit": {
             "title": "Límite de alimentación actual",
@@ -610,7 +610,8 @@
             "title": "¡Ha nacido un patito!"
         },
         "breed_button": {
-            "title": "¡Criar!, ahorra {{breedingSpentCoupons}} EGG"
+            "mixed_payments": "¡Criar! por {{breedingDiscountedValue}} {{assetType}} y {{breedingSpentCoupons}} {{secondAssetType}}",
+            "single_payment": "¡Criar! por {{breedingSpentCoupons}}"
         },
         "description": "Selecciona 2 {{animalType}} para criar y obtén uno nuevo y único. <br/>Como resultado de la reproducción, los {{animalType}} padres se volverán estériles y no podrán reproducirse más.",
         "no_ducks_start": "Necesitas al menos 2 patos para criarlos. Gana más tokens EGG y ",

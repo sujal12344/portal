@@ -273,7 +273,7 @@ abstract class CommonAnimalsService {
             getOnFarming ? this.getAnimalsOnFarming(address, { withRewards: getFarmingRewards }) : [],
         ]);
         let allNfts: any[] = [...freeAnimals, ...animalsOnSale, ...animalsOnFarming];
-        console.log(getOnSale);
+
         {
             const set = new Set();
             allNfts = allNfts.filter((nft) => {

@@ -3,15 +3,15 @@ import { int } from '$shared/utils';
 import couponsService from '$/services/api/coupons';
 import useCoupons from '$/hooks/balances/useCoupons';
 
-interface PriceDetails {
+export interface PriceDetails {
     originalPrice: integer;
     discountedPrice: integer;
     spentCoupons: integer;
 }
 
-function useDiscountedPrice(price: integer): PriceDetails;
-function useDiscountedPrice(price: integer | undefined | null): Partial<PriceDetails>;
-function useDiscountedPrice(price: integer | undefined | null): Partial<PriceDetails> {
+function useDiscountedPrice(price: integer, calculateHalf?: boolean): PriceDetails;
+function useDiscountedPrice(price: integer | undefined | null, calculateHalf?: boolean): Partial<PriceDetails>;
+function useDiscountedPrice(price: integer | undefined | null, calculateHalf?: boolean): Partial<PriceDetails> {
     const { data: coupons } = useCoupons();
 
     if (price == null) {
@@ -22,9 +22,18 @@ function useDiscountedPrice(price: integer | undefined | null): Partial<PriceDet
         return { discountedPrice: price, spentCoupons: int(0) };
     }
 
+    if (calculateHalf) {
+        return {
+            discountedPrice: couponsService.calculateDiscountedPriceTurtles(price, coupons),
+            spentCoupons: (couponsService.calculateSpentCoupons(price, coupons) / 2) as integer,
+            originalPrice: price,
+        };
+    }
+
     return {
         discountedPrice: couponsService.calculateDiscountedPrice(price, coupons),
         spentCoupons: couponsService.calculateSpentCoupons(price, coupons),
+        originalPrice: price,
     };
 }
 

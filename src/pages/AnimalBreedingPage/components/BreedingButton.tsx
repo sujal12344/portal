@@ -12,14 +12,12 @@ import babyDuckService from '$/services/api/baby-duck';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import useBreedingPrice, { useBreedingPriceSpentCoupons } from '$/hooks/prices/useBreedingPrice';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { userEGGBalanceQueryKey } from '$/hooks/balances';
 import { couponsQueryKey } from '$/hooks/balances/useCoupons';
 import { ducksForBreedingQueryKey } from '$/hooks/duck/useDucksForBreeding';
-import useTurtleIncubationPrice from '$/hooks/prices/useTurtleIncubationPrice';
-import useCanineIncubationPrice from '$/hooks/prices/useCanineIncubationPrice';
-import useFelineBreedingPrice from '$/hooks/prices/useFelineIncubationPrice';
+import useAllBreedingDiscountedPrices from '$/hooks/prices/useAllBreedingDiscountedPrices';
+import { formatCryptoCurrency } from '$/services/currencies';
 
 import st from '../AnimalBreedingPage.module.scss';
 import { breedingContext } from '../context';
@@ -29,20 +27,15 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
     const { t } = useTranslation();
     const [isLoading, setIsLoading] = useState(false);
     const { authType, userAddress } = useAuth();
-    const ducksBreedingPrice = useBreedingPrice();
-    const turtleIncubationPrice = useTurtleIncubationPrice();
-    const canineIncubationPrice = useCanineIncubationPrice();
-    const felineIncubationPrice = useFelineBreedingPrice();
     const { fetchData: fetchAnimalsCanBreed } = useFetchAnimalsToBreeding(path, userAddress);
-    const breedingSpentCouponsVal = useBreedingPriceSpentCoupons();
-
-    const breedingSpentCoupons = toEggs(breedingSpentCouponsVal as integer);
+    const { duck, turtle, canine, feline } = useAllBreedingDiscountedPrices();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const invalidateQueryCache = useInvalidateQueryCache(
         ducksForBreedingQueryKey(userAddress),
         userEGGBalanceQueryKey(userAddress),
         couponsQueryKey(userAddress),
     );
+
     const {
         selectedFirstAnimal,
         selectedSecondAnimal,
@@ -70,7 +63,7 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
                             authType,
                             selectedFirstAnimal.assetId,
                             selectedSecondAnimal.assetId,
-                            ducksBreedingPrice as integer,
+                            duck.discountedPrice as integer,
                             extraFee,
                         );
                         transaction = await waitForTransaction();
@@ -83,7 +76,7 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
                             authType,
                             selectedFirstAnimal.assetId,
                             selectedSecondAnimal.assetId,
-                            turtleIncubationPrice as integer,
+                            turtle.discountedPrice as integer,
                             extraFee,
                         );
                         transaction = await waitForTransaction();
@@ -96,7 +89,7 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
                             authType,
                             selectedFirstAnimal.assetId,
                             selectedSecondAnimal.assetId,
-                            canineIncubationPrice as integer,
+                            canine.discountedPrice as integer,
                             extraFee,
                         );
                         transaction = await waitForTransaction();
@@ -110,7 +103,7 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
                             authType,
                             selectedFirstAnimal.assetId,
                             selectedSecondAnimal.assetId,
-                            felineIncubationPrice as integer,
+                            feline.discountedPrice as integer,
                             extraFee,
                         );
                         transaction = await waitForTransaction();
@@ -135,6 +128,48 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
         setIsLoading(false);
     });
 
+    let spentCoupons: integer | undefined;
+    let discountedPrice: integer | undefined;
+    switch (true) {
+        case path === 'ducks':
+            discountedPrice = toEggs(duck.discountedPrice as integer) as integer;
+            spentCoupons = toEggs(duck.spentCoupons as integer) as integer;
+            break;
+        case path === 'turtles':
+            discountedPrice = toEggs(turtle.discountedPrice as integer) as integer;
+            spentCoupons = toEggs(Number(turtle.spentCoupons) as integer) as integer;
+            break;
+        case path === 'canines':
+            discountedPrice = canine.discountedPrice;
+            spentCoupons = canine.spentCoupons;
+            break;
+        case path === 'felines':
+            discountedPrice = feline.discountedPrice;
+            spentCoupons = feline.spentCoupons;
+            break;
+    }
+
+    const discountedPriceFormatted =
+        discountedPrice && String(discountedPrice).length > 5 ? Number(discountedPrice).toFixed(4) : discountedPrice;
+
+    const spentCouponsFormatted =
+        spentCoupons && String(spentCoupons).length > 5 ? Number(spentCoupons).toFixed(4) : spentCoupons;
+
+    const assetType = spentCoupons === 0 ? 'EGG' : 'vEGG';
+    const singlePaymentType = spentCoupons === 0 && discountedPrice ? discountedPrice : (spentCoupons as integer);
+
+    const buttonText =
+        discountedPrice === 0 || (typeof spentCoupons !== 'undefined' && spentCoupons === 0)
+            ? t('breeding.breed_button.single_payment', {
+                  breedingSpentCoupons: formatCryptoCurrency(singlePaymentType, assetType),
+              })
+            : t('breeding.breed_button.mixed_payments', {
+                  breedingDiscountedValue: discountedPriceFormatted,
+                  breedingSpentCoupons: spentCouponsFormatted,
+                  assetType,
+                  secondAssetType: spentCoupons === 0 ? 'vEGG' : 'EGG',
+              });
+
     return (
         <Button
             color={disabled ? 'secondary' : 'default'}
@@ -144,11 +179,7 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
             onClick={breed}
             className={st.breedBtn}
         >
-            {isLoading || Number.isNaN(breedingSpentCoupons) ? (
-                <Spinner />
-            ) : (
-                t('breeding.breed_button.title', { breedingSpentCoupons })
-            )}
+            {isLoading || Number.isNaN(discountedPrice) ? <Spinner /> : buttonText}
         </Button>
     );
 };

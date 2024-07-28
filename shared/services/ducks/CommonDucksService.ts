@@ -158,7 +158,7 @@ abstract class CommonDucksService {
 
     addAchievements = async <T extends { assetId: assetId }>(nfts: T[]): Promise<Array<T & WithAchievements>> => {
         const achievements = await this.scanService.fetchAchievementsForDucks(nfts);
-        console.log(achievements);
+        // console.log(achievements);
         return nfts.map((nft) => ({
             ...nft,
             achievements: achievements?.[nft.assetId]?.a

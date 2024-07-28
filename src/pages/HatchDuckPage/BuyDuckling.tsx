@@ -7,7 +7,6 @@ import { toEggs } from '$shared/domain/amounts';
 
 import { ROUTES } from '$/constants';
 import Button from '$/components/common/Button';
-import { formatCryptoCurrency } from '$/services/currencies';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
@@ -64,7 +63,7 @@ const BuyDuckling = (): JSX.Element => {
                         {ducklingPrice === 0
                             ? t('hatch_duckling.buy_free', { ducklingSpentCoupons })
                             : t('hatch_duckling.buy', {
-                                  price: formatCryptoCurrency(toEggs(ducklingPrice), 'EGG'),
+                                  price: toEggs(ducklingPrice),
                                   ducklingSpentCoupons: ducklingSpentCoupons.toFixed(4),
                               })}
                     </span>
