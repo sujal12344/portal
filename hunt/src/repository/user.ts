@@ -8,6 +8,10 @@ const userRepository = {
         return UserModel.find({}).lean().exec();
     },
 
+    async updateQuantityOfEggs(address: string, quantityOfEggs: number): Promise<void> {
+        await UserModel.updateMany({ address }, { $set: { quantityOfEggs } });
+    },
+
     async findUser(address: string): Promise<IUser> {
         return UserModel.findOne({ address }).lean().exec();
     },

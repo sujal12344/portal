@@ -16,6 +16,7 @@ import useLockedDucks from '$/hooks/hunt/useLockedDucks';
 import useLogout from '$/hooks/useLogout';
 import useAuth from '$/hooks/useAuth';
 import shortenString from '$/utils/shortenString';
+import AddQuantityOfEggs from '$/components/duck-hunt/AddQuantityOfEggs/AddQuantityOfEggs';
 
 import getLinks from './config';
 import SkillsBlock from './smarties/SkillsBlock';
@@ -52,7 +53,10 @@ const DuckHuntProfile: VFC = () => {
             onClose={handleClose}
         >
             <ProfileBlock>
-                <EggBalance />
+                <div>
+                    <EggBalance />
+                    <AddQuantityOfEggs />
+                </div>
             </ProfileBlock>
 
             <ProfileBlock>

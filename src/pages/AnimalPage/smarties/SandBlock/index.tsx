@@ -5,6 +5,7 @@ import cn from 'classnames';
 import Title from '$/components/common/Title';
 import { DockingContext, useDockingPrice } from '$/hooks/items/UseDocking';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 
 import ContentBlock from '../../../DuckPage/components/ContentBlock';
 import st from './DockingBlock.module.scss';
@@ -15,6 +16,7 @@ const DockingBlock: FC = () => {
 
     const { userHasDockings, dockingColor: backgroundColor, dockingColorLetter } = useContext(DockingContext);
     const { data: price } = useOracleStaticValue('caninePerchFee');
+    const discountedPrice = useDiscountedPrice(price);
     const { data: dockingPrice } = useDockingPrice(Number(price));
 
     return (
@@ -33,6 +35,7 @@ const DockingBlock: FC = () => {
                 <p>
                     {t('canine_page.farming_tab.docking.without_docking_text', {
                         eggValue: Number(dockingPrice) / 1e8,
+                        vEggsValue: Number(discountedPrice?.spentCoupons ?? 0) / 1e8,
                     })}
                 </p>
             )}

@@ -17,6 +17,10 @@ const userLocationsRepository = {
         ).exec();
     },
 
+    async findUser(address: string): Promise<TUserLocation> {
+        return await userLocationModel.findOne({ address }).lean().exec();
+    },
+
     async getBySpeed(speed: number): Promise<TUserLocation[]> {
         const points = await userLocationModel
             .find({

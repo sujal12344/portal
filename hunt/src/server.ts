@@ -970,4 +970,18 @@ server.get('/api/v1/address/:address/boosters', async (context, res, resolve) =>
     }
 });
 
+server.post('/api/v1/users/:address/eggs', jsonBodyParser<{ quantity: number }>(), async (context, res, resolve) => {
+    try {
+        const { address } = context.params;
+        const { quantity } = context.body;
+
+        const result = await userService.updateQuantityOfEggs(address, quantity);
+
+        resolve(jsonResponse('200 OK', { status: 'Success' }));
+    } catch (e) {
+        log('[ERROR][GET EGG REWARD]', e);
+        resolve(errorResponse(e));
+    }
+});
+
 export default startServer;

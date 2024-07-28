@@ -93,6 +93,7 @@ export type TUserLocation = {
     meta?: TUserLocationMeta;
     distanceFromLast: number;
     speed: number;
+    quantityOfEggs?: number | null;
     createdAt: Date;
 };
 
@@ -291,6 +292,7 @@ export interface IUser {
         gesture: string;
     };
     socials: ISocialNetwork[];
+    quantityOfEggs?: number;
 }
 
 export type SkillId = string;
