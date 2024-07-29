@@ -12,7 +12,6 @@ import Button from '$/components/common/Button';
 import { DockingContext, useDockingPrice } from '$/hooks/items/UseDocking';
 import ExternalLink from '$/components/common/ExternalLink';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 
 import Header from '../../../DuckPage/components/Header';
 import BulletList from '../../../DuckPage/components/BulletList';
@@ -39,13 +38,9 @@ const TabFarming: FC<TabFarmingProps> = ({ animal }: TabFarmingProps) => {
         changeNftId(nftId);
     }, [changeNftId, nftId]);
     const { data: price } = useOracleStaticValue('caninePerchFee');
-    const { data: dockingPrice } = useDockingPrice(Number(price));
+    const { data: perchPrice } = useDockingPrice(Number(price));
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
-    const discountedPrice = useDiscountedPrice(price);
     const { handleSend, handleBuyAndSend } = useFarmingHandlers(animal);
-    const dockingPriceFormatting = Number(dockingPrice) / 1e8;
-    const duckingPriceWithCuppon = Number(discountedPrice.spentCoupons) / 1e8;
-
     return (
         <>
             <Header
@@ -64,10 +59,7 @@ const TabFarming: FC<TabFarmingProps> = ({ animal }: TabFarmingProps) => {
                     {t(`${animalName}_page.farming_tab.rules.title`)}
                 </Title>
 
-                <BulletList
-                    items={GUIDE_TEXT(animalName, dockingPriceFormatting, duckingPriceWithCuppon)}
-                    className={st.list}
-                />
+                <BulletList items={GUIDE_TEXT(animalName)} className={st.list} />
 
                 <ExternalLink className={st.link} href={TurtleLinks.FarmingFullGuide}>
                     {t(`${animalName}_page.full_guide_link`)}
@@ -78,17 +70,17 @@ const TabFarming: FC<TabFarmingProps> = ({ animal }: TabFarmingProps) => {
                 <LockedIfBusy>
                     <ListDockings animalType={animal} />
 
-                    {dockingPrice != null && (
+                    {perchPrice != null && (
                         <Button
                             fluid
                             size="big"
                             className={st.btn}
                             onClick={userHasDockings ? handleSend : handleBuyAndSend}
                         >
-                            {userHasDockings || dockingPrice === 0
+                            {userHasDockings || perchPrice === 0
                                 ? t(`${animalName}_page.farming_tab.button_free_text`)
                                 : t(`${animalName}_page.farming_tab.button_text`, {
-                                      value: toEggs(dockingPrice).toFixed(),
+                                      value: toEggs(perchPrice).toFixed(),
                                   })}
                         </Button>
                     )}

@@ -7,23 +7,11 @@ import ducksStorage from '../local-storages/ducks';
 import { filterLast24h } from '../utils';
 
 class GoldenEggsServices {
-    async getUserEggsFromExistingDucks(
-        userAddress: string,
-        filters: FilterQuery<IGoldenEgg> = {},
-    ): Promise<IGoldenEgg[]> {
+    getUserEggsFromExistingDucks(userAddress: string, filters: FilterQuery<IGoldenEgg> = {}): Promise<IGoldenEgg[]> {
         const ducksInHunt = ducksStorage.getAll();
-        const userLocation = await userLocationsRepository.getUserLastLocation(userAddress);
-        const coordinate = userLocation.location.coordinates;
-        const limit = userLocation.quantityOfEggs || 250;
 
-        return goldenEggRepository.getUserEggs(coordinate, limit, {
-            $and: [
-                filters,
-                { createdByDuckId: { $in: ducksInHunt.map(({ assetId }) => assetId) } },
-                {
-                    createdByUserAddress: userAddress,
-                },
-            ],
+        return goldenEggRepository.getUserEggs(userAddress, {
+            $and: [filters, { createdByDuckId: { $in: ducksInHunt.map(({ assetId }) => assetId) } }],
         });
     }
 

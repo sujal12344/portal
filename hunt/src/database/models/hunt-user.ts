@@ -28,7 +28,6 @@ const userSchema = new Schema<IUser>(
             gesture: { type: Schema.Types.String },
         },
         socials: { type: [socialNetworkSchema], default: [] },
-        quantityOfEggs: { type: Number, default: 250, required: false },
     },
     { timestamps: true },
 );

@@ -103,27 +103,18 @@ const goldenEggRepository = {
             .exec();
     },
 
-    async getUserEggs(coordinates: { 0: number; 1: number }, limit: number, filters: object): Promise<IGoldenEgg[]> {
-        const pipeline = [
-            {
-                $geoNear: {
-                    near: { type: 'Point', coordinates: [coordinates['0'], coordinates['1']] },
-                    distanceField: 'distance',
-                    spherical: true,
-                    query: filters,
-                },
-            },
-            {
-                $limit: limit,
-            },
-        ];
-
-        try {
-            const eggs = await goldenEggModel.aggregate(pipeline as any[]).exec();
-            return eggs;
-        } catch (error) {
-            throw error;
-        }
+    async getUserEggs(address: string, filters: Object): Promise<IGoldenEgg[]> {
+        return (
+            goldenEggModel
+                .find({
+                    $and: [filters, { createdByUserAddress: address }],
+                })
+                .sort({ createdAt: -1 })
+                //TODO: DO THIS PROPERLY!!!!!!!!!!!!!!
+                .limit(750)
+                .lean()
+                .exec()
+        );
     },
 
     async getOtherPlayerEggs(

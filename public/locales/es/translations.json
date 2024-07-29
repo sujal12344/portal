@@ -1225,7 +1225,7 @@
             "rules": {
                 "title": "Reglas",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "Para generar recompensas, <span>necesitas una dockinga del mismo color que el fondo del canino que cuesta {{dockingValue}} EGG y {{vEggsValue}} vEGG</span>. La dockinga no se puede vender, pero se puede usar con otro canino.",
+                "text_1": "Para generar recompensas, <span>necesitas una dockinga del mismo color que el fondo del canino que cuesta 2 EGG</span>. La dockinga no se puede vender, pero se puede usar con otro canino.",
                 "text_2": "<span>El Poder de Cultivo del Canino es fijo</span>, dependiendo de la cantidad de genes únicos.",
                 "text_3": "<span>50%</span> de todo el <span>WAVES</span> gastado se usa como recompensa de staking para los caninos.",
                 "text_4": "La <span>participación del canino</span> depende de su poder de cultivo.",
@@ -1263,7 +1263,7 @@
                 "with_docking_title": "Tienes una dockinga disponible.",
                 "with_docking_select": "Selecciona el color de la dockinga: ",
                 "without_docking_title": "No tienes dockinga.",
-                "without_docking_text": "El costo de la dockinga es de {{eggValue}} EGG y {{vEggsValue}} vEGG. La dockinga no se puede vender, pero se puede usar en otro canino."
+                "without_docking_text": "El costo de la dockinga es de {{eggValue}} EGG. La dockinga no se puede vender, pero se puede usar en otro canino."
             },
             "transaction_fee": "Tarifa de transacción {{value}} EGG.",
             "button_text": "Enviar a la Granja",
@@ -1277,7 +1277,7 @@
             "rules": {
                 "title": "Reglas",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "Para generar recompensas, <span>necesitas una dockinga del mismo color que el fondo del felino que cuesta {{dockingValue}} EGG y {{vEggsValue}} vEGG</span>. La dockinga no se puede vender, pero se puede usar con otro felino.",
+                "text_1": "Para generar recompensas, <span>necesitas una dockinga del mismo color que el fondo del felino que cuesta 2 EGG</span>. La dockinga no se puede vender, pero se puede usar con otro felino.",
                 "text_2": "<span>El Poder de Cultivo del Felino es fijo</span>, dependiendo de la cantidad de genes únicos.",
                 "text_3": "<span>50%</span> de todo el <span>PETE</span> gastado se usa como recompensa de staking para los felinos.",
                 "text_4": "La <span>participación del felino</span> depende de su poder de cultivo.",
@@ -1287,7 +1287,7 @@
                 "with_docking_title": "Tienes una dockinga disponible.",
                 "with_docking_select": "Selecciona el color de la dockinga: ",
                 "without_docking_title": "No tienes dockinga.",
-                "without_docking_text": "El costo de la dockinga es de {{eggValue}} EGG y {{vEggsValue}} vEGG. La dockinga no se puede vender, pero se puede usar en otro felino."
+                "without_docking_text": "El costo de la dockinga es de 2 EGG. La dockinga no se puede vender, pero se puede usar en otro felino."
             },
             "button_text": "Enviar a la Granja",
             "automatically_purchase": "Tarifa de transacción {{value}} EGG."

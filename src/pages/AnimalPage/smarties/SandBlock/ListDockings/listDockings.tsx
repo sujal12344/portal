@@ -13,7 +13,6 @@ import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 import { DockingContext, useDocking, useDockingPrice } from '$/hooks/items/UseDocking';
 import { useAnimalDetails } from '$/hooks/animals';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 
 import st from './listDockings.module.scss';
 import SelectedButton from '../SelectButton/SelectButton';
@@ -38,7 +37,6 @@ const ListDockings: FC<ListDockingsProps> = ({ animalType }: ListDockingsProps) 
     const [selectedValue, setSelectedValue] = useState('');
     const { data: price } = useOracleStaticValue('caninePerchFee');
     const { data: dockingPrice } = useDockingPrice(Number(price));
-    const discountedPrice = useDiscountedPrice(price);
     if (!animalDetails?.name) throw Error(`missing ${animalType}`);
 
     useEffect(() => {
@@ -84,7 +82,6 @@ const ListDockings: FC<ListDockingsProps> = ({ animalType }: ListDockingsProps) 
                     <p>
                         {t('canine_page.farming_tab.docking.without_docking_text', {
                             eggValue: Number(dockingPrice) / 1e8,
-                            vEggsValue: Number(discountedPrice?.spentCoupons ?? 0) / 1e8,
                         })}
                     </p>
                 )}
@@ -108,7 +105,6 @@ const ListDockings: FC<ListDockingsProps> = ({ animalType }: ListDockingsProps) 
                 <p>
                     {t('canine_page.farming_tab.docking.without_docking_text', {
                         eggValue: Number(dockingPrice) / 1e8,
-                        vEggsValue: Number(discountedPrice?.spentCoupons ?? 0) / 1e8,
                     })}
                 </p>
             )}

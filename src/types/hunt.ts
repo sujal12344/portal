@@ -95,7 +95,6 @@ export interface UserInfo {
     paidLevel: number;
     experience: number;
     socials: SocialNetwork[];
-    quantityOfEggs?: number;
 }
 
 export interface LivenessCheck {

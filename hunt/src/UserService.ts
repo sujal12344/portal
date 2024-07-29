@@ -21,7 +21,6 @@ import gameParamsServices from './services/game-params';
 import { HuntDuckDetails } from './types';
 import ducksStorage from './local-storages/ducks';
 import wearableContractDataStorage from './contracts-storages/wearable';
-import userLocationsRepository from './repository/user-locations';
 
 const HUNT_DAPP_ADDRESS = configService.getValue('HUNT_DAPP');
 
@@ -52,7 +51,6 @@ export class UserService {
             paidLevel: user?.level ?? 0,
             experience,
             socials: user?.socials ?? [],
-            quantityOfEggs: user?.quantityOfEggs ?? 0,
         };
     }
 
@@ -220,10 +218,6 @@ export class UserService {
         }
 
         return huntDucks;
-    }
-
-    async updateQuantityOfEggs(address: string, quantityOfEggs: number) {
-        return await userRepository.updateQuantityOfEggs(address, quantityOfEggs);
     }
 
     private getSkillSummary(address: string, type: SkillType): number {

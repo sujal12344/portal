@@ -7,7 +7,7 @@ import { headersJson } from '$shared/constants';
 import { urlString } from '$shared/utils';
 
 import type { ActivatedSkill, ActivatedSkills, SkillId, UserInfo } from '$/types/hunt';
-import { API_URL, NODE_URL, HUNT_SERVICE_URL } from '$/constants';
+import { API_URL, NODE_URL } from '$/constants';
 
 import helperService from '../helper';
 
@@ -15,8 +15,6 @@ const SKILL_TREE_ADDRESS = getAddress('SKILL_TREE_DAPP');
 
 export class UserService {
     readonly USER_PATH = `${API_URL}/hunt/v1/users`;
-
-    readonly USER_HUNT_PATH = `${HUNT_SERVICE_URL}/api/v1/users`;
 
     getDefaultUserInfo(address: string): UserInfo {
         return {
@@ -26,23 +24,6 @@ export class UserService {
             experience: 0,
             socials: [],
         };
-    }
-
-    async updateQuantityOfEggs(address: string, quantity: number): Promise<void> {
-        try {
-            console.log('AQI');
-            const response = await axios.post(
-                'http://localhost:9001/api/v1/users/3P44yqcpfhPF2iC1nptm2ZJCTaN7VYhz9og/eggs',
-                {
-                    quantity,
-                },
-                headersJson,
-            );
-            // const response = await axios.post('http://localhost:9001/api/v1/users/3P44yqcpfhPF2iC1nptm2ZJCTaN7VYhz9og/eggs', { eggs: quantity });
-            console.log(response);
-        } catch (error) {
-            console.log('ERROR', error);
-        }
     }
 
     async getUserInfo(address: string): Promise<UserInfo> {

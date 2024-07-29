@@ -4,11 +4,10 @@ import Text from '$/components/common/Text';
 
 import st from './TabFarming.module.scss';
 
-const GUIDE_TEXT = (animal: string, dockingPrice: number, duckingPriceWithCuppon: number): JSX.Element[] => [
+const GUIDE_TEXT = (animal: string): JSX.Element[] => [
     <Trans
         key="1"
         i18nKey={`${animal}_page.farming_tab.rules.text_1`}
-        values={{ dockingValue: dockingPrice, vEggsValue: duckingPriceWithCuppon }}
         components={{ span: <Text color="lightBlue" /> }}
     />,
     <Trans
