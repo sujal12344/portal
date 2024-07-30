@@ -7,14 +7,13 @@ import { saveRebirths } from '../../services/rebirths';
 const REBIRTH_DAPP_ADDRESS = configService.getValue('REBIRTH_DAPP_ADDRESS');
 const TURTLE_REBIRTH_DAPP_ADDRESS = configService.getValue('TURTLE_REBIRTH_DAPP_ADDRESS');
 const CANINE_REBIRTH_DAPP_ADDRESS = configService.getValue('CANINE_REBIRTH_DAPP_ADDRESS');
-const DUCK_REBIRTH_METHOD_NAME = 'initRebirth';
-const TURTLE_REBIRTH_METHOD_NAME = 'initRebirth';
+const ANIMAL_REBIRTH_METHOD_NAME = 'initRebirth';
 
 const processRebirths = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
         const ifInvokedBy = getInvocation(transaction.invokeMethod);
 
-        const duckRebirthTransaction = ifInvokedBy(REBIRTH_DAPP_ADDRESS).methods(DUCK_REBIRTH_METHOD_NAME).get();
+        const duckRebirthTransaction = ifInvokedBy(REBIRTH_DAPP_ADDRESS).methods(ANIMAL_REBIRTH_METHOD_NAME).get();
 
         if (duckRebirthTransaction) {
             const { payments } = duckRebirthTransaction;
@@ -30,7 +29,7 @@ const processRebirths = async (transactions: ParsedTransaction[]) => {
         }
 
         const turtleRebirthTransaction = ifInvokedBy(TURTLE_REBIRTH_DAPP_ADDRESS)
-            .methods(TURTLE_REBIRTH_METHOD_NAME)
+            .methods(ANIMAL_REBIRTH_METHOD_NAME)
             .get();
 
         if (turtleRebirthTransaction) {
@@ -47,7 +46,7 @@ const processRebirths = async (transactions: ParsedTransaction[]) => {
         }
 
         const caniRebirthTransaction = ifInvokedBy(CANINE_REBIRTH_DAPP_ADDRESS)
-            .methods(CANINE_REBIRTH_DAPP_ADDRESS)
+            .methods(ANIMAL_REBIRTH_METHOD_NAME)
             .get();
 
         if (caniRebirthTransaction) {
