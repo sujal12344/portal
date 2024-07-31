@@ -74,14 +74,14 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
             return;
         }
         const priceCalc =
-            animal == AnimalType.CANINES ? wavesPrice : animal == AnimalType.TURTLES ? wavesPriceTurtle : extraFee;
+            animal === AnimalType.CANINES ? wavesPrice : animal === AnimalType.TURTLES ? wavesPriceTurtle : extraFee;
 
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.initRebirth,
                 authType,
                 assetId,
-                animal == AnimalType.TURTLES ? rebirthPriceInt : (0 as integer),
+                animal === AnimalType.TURTLES ? rebirthPriceInt : (0 as integer),
                 priceCalc,
                 animal,
             );

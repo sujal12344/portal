@@ -1270,7 +1270,7 @@
             "rules": {
                 "title": "Rules",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "To generate rewards, <span>you need a docking of the same color as the background of the canine that costs 2 EGG</span>. The docking cannot be sold, but can be used with another canine.",
+                "text_1": "To generate rewards, <span>you need a docking of the same color as the background of the canine that costs {{dockingValue}} EGG and {{vEggsValue}} vEGG</span>. The docking cannot be sold, but can be used with another canine.",
                 "text_2": "<span>Canine Farm Power is fixed</span>, depending on amount of unique genes.",
                 "text_3": "<span>50%</span> from all spent <span>WAVES</span> is used as staking reward for canines.",
                 "text_4": "The <span>share of the canine</span> depends on it's farming power.",
@@ -1280,7 +1280,7 @@
                 "with_docking_title": "You have an available docking.",
                 "with_docking_select": "Select docking color: ",
                 "without_docking_title": "You have no docking.",
-                "without_docking_text": "Cost of the docking is {{eggValue}} EGG. The docking cannot be sold, but can be used on another canine."
+                "without_docking_text": "Cost of the docking is {{eggValue}} EGG and {{vEggsValue}} vEGG. The docking cannot be sold, but can be used on another canine."
             },
             "button_text": "Send to Farming",
             "transaction_fee": "Transaction fee {{value}} EGG.",
@@ -1322,7 +1322,7 @@
             "rules": {
                 "title": "Rules",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "To generate rewards, <span>you need a docking of the same color as the background of the feline that costs 2 EGG</span>. The docking cannot be sold, but can be used with another feline.",
+                "text_1": "To generate rewards, <span>you need a docking of the same color as the background of the feline that costs {{dockingValue}} EGG and {{vEggsValue}} vEGG</span>. The docking cannot be sold, but can be used with another feline.",
                 "text_2": "<span>Feline Farm Power is fixed</span>, depending on amount of unique genes.",
                 "text_3": "<span>50%</span> from all spent <span>PETE</span> is used as staking reward for felines.",
                 "text_4": "The <span>share of the feline</span> depends on it's farming power.",
@@ -1332,7 +1332,7 @@
                 "with_docking_title": "You have an available docking.",
                 "with_docking_select": "Select docking color: ",
                 "without_docking_title": "You have no docking.",
-                "without_docking_text": "Cost of the docking is 2 EGG. The docking cannot be sold, but can be used on another cafelinenine."
+                "without_docking_text": "Cost of the docking is {eggValue}} EGG and {{vEggsValue}} vEGG. The docking cannot be sold, but can be used on another cafelinenine."
             },
             "button_text": "Send to Farming",
             "automatically_purchase": "Transaction fee {{value}} EGG."
