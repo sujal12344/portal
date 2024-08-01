@@ -13,6 +13,7 @@ export const Ducks = {
     MMMMMMMM: { name: 'Cough Duck' },
     NNNNNNNN: { name: 'Vibing Duck' },
     OOOOOOOO: { name: 'Brokie Duck' },
+    PPPPPPPP: { name: 'Gym Duck' },
     ZZZZZZZZ: { name: 'Duxplorer Geek' },
     WWWWWWWW: { name: 'Sasha', unique: true },
     WWWWWWWP: { name: 'Phoenix', unique: true },
@@ -125,6 +126,7 @@ export const Ducks = {
     M: ['c', 'o', 'u', 'gh', ' ', 'd', 'u', 'ck'],
     N: ['v', 'i', 'b', 'ing', ' ', 'd', 'u', 'ck'],
     O: ['br', 'o', 'k', 'ie', ' ', 'd', 'u', 'ck'],
+    P: ['g', 'y', 'm', ' ', 'd', 'u', 'ck', ''],
     S: ['Cool '],
     T: ['Xmax '],
     W: ['S', 'a', 's', 'h', 'a', 'g', 'o', 'd'],
@@ -139,7 +141,7 @@ export const DUCK_COLORS = {
     U: 'E6D4EF',
 };
 
-export const CURRENT_GENESIS = ['LLLLLLLL', 'MMMMMMMM', 'NNNNNNNN', 'OOOOOOOO'];
+export const CURRENT_GENESIS = ['MMMMMMMM', 'NNNNNNNN', 'OOOOOOOO', 'PPPPPPPP'];
 
 export const genesisDucks = {
     A: {
