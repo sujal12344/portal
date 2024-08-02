@@ -24,7 +24,6 @@ const TabMain: FC = () => {
 
     const { data, data: { onFarming, onSale } = {} } = useTurtleDetails(nftId);
     const parameters = useTurtleParams(data);
-
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
     const marketPrice = useMarketPrice();
 
@@ -45,33 +44,45 @@ const TabMain: FC = () => {
                     {t('duckpage.main_tab.actions.title')}
                 </Title>
 
-                {getActions({ isOwnedByCurrentAddress, data, marketPrice, nftId, t }).map((item) => {
-                    const { hidden, id, color, icon, mod, iconClassName, title: actionTitle, subtitle, href } = item;
+                {!onFarming &&
+                    !onSale &&
+                    getActions({ isOwnedByCurrentAddress, data, marketPrice, nftId, t }).map((item) => {
+                        const {
+                            hidden,
+                            id,
+                            color,
+                            icon,
+                            mod,
+                            iconClassName,
+                            title: actionTitle,
+                            subtitle,
+                            href,
+                        } = item;
 
-                    if (hidden) {
-                        return null;
-                    }
+                        if (hidden) {
+                            return null;
+                        }
 
-                    return (
-                        <Button
-                            fluid
-                            key={id}
-                            className={cn(st.btn, mod)}
-                            color={color}
-                            href={href}
-                            size="biggest"
-                            startIcon={<img src={icon} alt="" className={st.icon} />}
-                            type="icon-rounded"
-                            selectionClassName={st.btnSelection}
-                            iconClassName={iconClassName}
-                        >
-                            <div>
-                                <Text className={st.btnContent}>{actionTitle}</Text>
-                                {subtitle && <Text className={st.btnSubtitle}>{subtitle}</Text>}
-                            </div>
-                        </Button>
-                    );
-                })}
+                        return (
+                            <Button
+                                fluid
+                                key={id}
+                                className={cn(st.btn, mod)}
+                                color={color}
+                                href={href}
+                                size="biggest"
+                                startIcon={<img src={icon} alt="" className={st.icon} />}
+                                type="icon-rounded"
+                                selectionClassName={st.btnSelection}
+                                iconClassName={iconClassName}
+                            >
+                                <div>
+                                    <Text className={st.btnContent}>{actionTitle}</Text>
+                                    {subtitle && <Text className={st.btnSubtitle}>{subtitle}</Text>}
+                                </div>
+                            </Button>
+                        );
+                    })}
             </div>
 
             <Statistics rowClassName={st.statisticsRow} items={getStatistics({ data, t, i18n })} />

@@ -37,13 +37,12 @@ const OnSale: FC = () => {
         animalType === 'duck' ? nftId : '',
     );
     const { data: turtleData, data: { description: turtleDescription, owner: turtleOwner } = {} } = useTurtleDetails(
-        animalType === 'turtle' ? '' : nftId,
+        animalType === 'turtle' ? nftId : '',
     );
     const { data: animalData, data: { description: animalDescription, owner: animalOwner } = {} } = useAnimalDetails(
         animalType === 'duck' || animalType === 'turtle' ? '' : nftId,
         animalType.toUpperCase() as AnimalType,
     );
-
     let data;
     let description;
     let tab;

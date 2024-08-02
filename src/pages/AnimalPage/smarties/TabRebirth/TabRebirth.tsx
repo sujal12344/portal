@@ -73,8 +73,17 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
             swal.close();
             return;
         }
-        const priceCalc =
-            animal === AnimalType.CANINES ? wavesPrice : animal === AnimalType.TURTLES ? wavesPriceTurtle : extraFee;
+        let priceCalc;
+        switch (true) {
+            case animal === AnimalType.CANINES:
+                priceCalc = wavesPrice;
+                break;
+            case animal === AnimalType.TURTLES:
+                priceCalc = wavesPriceTurtle;
+                break;
+            default:
+                priceCalc = extraFee;
+        }
 
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
