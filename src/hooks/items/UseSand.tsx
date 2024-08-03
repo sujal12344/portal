@@ -20,9 +20,13 @@ export const useSand = (): UseQueryResult<Record<string, number>> => {
 
 export const useSandPrice = (price = 2e8): UseQueryResult<eggint> => {
     const address = useSelector(authAddressSelector);
-    return useQuery(['sand-price', address], () => pricesAndBalanceService.getPerchPriceForUser(address, price), {
-        staleTime: Infinity,
-    });
+    return useQuery(
+        ['sand-price', address],
+        () => pricesAndBalanceService.getPerchPriceForUser(address, price, false),
+        {
+            staleTime: Infinity,
+        },
+    );
 };
 
 export type TUserSands = {

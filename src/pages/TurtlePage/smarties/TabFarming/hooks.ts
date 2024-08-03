@@ -29,7 +29,6 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
     const { data, data: { assetId, name } = {} } = useTurtleDetails(nftId);
     const { data: sandPrice } = useSandPrice();
     const { sandColorLetter } = useContext(SandContext);
-
     const authType = useSelector(authTypeSelector);
 
     const { data: extraFee } = useOracleStaticValue('extraFee');

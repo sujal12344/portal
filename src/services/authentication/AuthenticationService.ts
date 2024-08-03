@@ -1286,7 +1286,7 @@ class AuthenticationService {
                     amount: extraFee,
                 },
                 {
-                    assetId: WAVES_ASSET_ID,
+                    assetId: EGG_ASSET_ID,
                     amount: perchPrice,
                 },
             ]),

@@ -548,17 +548,18 @@ abstract class CommonPricesBalanceService {
         return res.flat();
     };
 
-    getPerchDiscount = async (userAddress: addressId): Promise<number> => {
+    getPerchDiscount = async (userAddress: addressId, isAvailable = true): Promise<number> => {
         const isMistletoeStaked = await this.accountBoosterService.isUserStakedItem(userAddress, 'ART-XMISTL');
 
-        return isMistletoeStaked ? 10 : 0;
+        return isMistletoeStaked && isAvailable ? 10 : 0;
     };
 
-    getPerchPriceForUser = async (userAddress: addressId, pricePerch): Promise<eggint> => {
+    getPerchPriceForUser = async (userAddress: addressId, pricePerch, isAvailable?: boolean): Promise<eggint> => {
         const [discount, coupons] = await Promise.all([
-            this.getPerchDiscount(userAddress),
+            this.getPerchDiscount(userAddress, isAvailable),
             this.couponsService.fetchAvailableCoupons(userAddress),
         ]);
+        console.log(discount, coupons);
         const discountedPrice = roundUp(subtractPercent(pricePerch, discount));
         const result = this.couponsService.calculateDiscountedPrice(discountedPrice, coupons);
         return result;
