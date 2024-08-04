@@ -318,7 +318,7 @@
             "pete_farming_power": "The total farming power from all your feline on a ... combined. The global feline farm power is {{globalFelineFarmPower}}. And your share is {{share}}% .",
             "farming_power_canines": "The number of WAVES that can be farmed by your canines on perches (per month). Total possible WAVES to farm per month: {{perMonthProduction}}",
             "farming_power_felines": "The number of WAVES that can be farmed by your felines on perches (per month). Total possible WAVES to farm per month: {{perMonthProduction}}",
-            "farming_power": "The number of EGG that can be farmed by your ducks on perches (per month). Total possible EGG to farm per month: {{perMonthProduction}}",
+            "farming_power": "The number of EGG that can be farmed by your ducks on perches (per month). Total possible EGG to farm per month: {{perMonthProduction}}. And your share is {{share}}% ",
             "farming_power_vegg": "The total farming power from all your ducks on a vperch combined. The global duck farm power is {{globalDuckFarmPowerVegg}}. And your share is {{share}}% .",
             "spice_to_claim": "Total number of SPICE that can be claimed now from your turtles",
             "spice_to_claim_canines": "Total number of SPICE that can be claimed now from your canines",

@@ -884,10 +884,15 @@ class Portfolio extends React.Component<IProps, IState> {
         calculateAnimalsToClaim(felines, 'felines');
 
         let turtleSpiceProduction = 0;
+
         const turtleFarmingPowerDetails = await turtlesService.turtleFarmingService.fetchFarmingGlobals();
         const globalTurtleFarmPower = turtleFarmingPowerDetails.globalFarmingPower;
         const userTurtleFarmingPower = await turtlesFarmingService.getAddressFarmPower(address);
         turtleSpiceProduction = userTurtleFarmingPower;
+
+        const ducksPercentageUserFarm =
+            globalFarmingPower.ducks === 0 ? 0 : ((farmingPower.ducks / globalFarmingPower.ducks) * 100).toFixed(2);
+
         const turtlePercentageUserFarm =
             globalTurtleFarmPower === 0 ? 0 : ((userTurtleFarmingPower / globalTurtleFarmPower) * 100).toFixed(2);
 
@@ -895,10 +900,12 @@ class Portfolio extends React.Component<IProps, IState> {
             globalFarmingPower.canines === 0
                 ? 0
                 : ((farmingPower.canines / globalFarmingPower.canines) * 100).toFixed(2);
+
         const felinePercentageUserFarm =
             globalFarmingPower.felines === 0
                 ? 0
                 : ((farmingPower.felines / globalFarmingPower.felines) * 100).toFixed(2);
+
         referralService
             .getReferrerReward(address)
             .then((res) => {
@@ -991,6 +998,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     spiceProduction: turtleSpiceProduction.toFixed(2),
                     spiceTurtleProductionActive: userTurtleFarmingPower,
                     globalTurtleFarmingPower: globalTurtleFarmPower,
+                    shareUserDuckFarmPower: ducksPercentageUserFarm,
                     shareUserTurtleFarmPower: turtlePercentageUserFarm,
                     shareUserCanineFarmPower: caninePercentageUserFarm,
                     shareUserFelineFarmPower: felinePercentageUserFarm,

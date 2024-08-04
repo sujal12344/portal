@@ -44,6 +44,7 @@ interface IGetItems {
         spiceProduction: string;
         spiceTurtleProductionActive: string;
         globalTurtleFarmingPower: string;
+        shareUserDuckFarmPower: string;
         shareUserTurtleFarmPower: string;
         shareUserCanineFarmPower: string;
         shareUserFelineFarmPower: string;
@@ -92,6 +93,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
         felinesToClaim,
         spiceTurtleProductionActive,
         globalTurtleFarmingPower,
+        shareUserDuckFarmPower,
         shareUserTurtleFarmPower,
         shareUserCanineFarmPower,
         shareUserFelineFarmPower,
@@ -247,7 +249,7 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
             tooltipText: 'portfolio.tooltips.farming_power',
             icon: eggIcon,
             title: 'portfolio.farming_power',
-            tooltipValues: { perMonthProduction: ducksEggProduction },
+            tooltipValues: { perMonthProduction: ducksEggProduction, share: shareUserDuckFarmPower },
         },
         {
             isVisible: duckVeggFarmingTab.includes(activeTab),
