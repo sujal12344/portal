@@ -9,7 +9,7 @@ import getWavesExplorerLink from '$/utils/links';
 import { IProps as StatisticsProps } from '../../../DuckPage/components/Statistics';
 
 export const getStatistics = ({ data, t }: { data: ITurtlesDetails; t: TFunction }): StatisticsProps['items'] => {
-    const { farmingParams: { farmingPower = 0 } = {} } = data;
+    const { farmingPower = 0 } = data;
 
     return [
         {
