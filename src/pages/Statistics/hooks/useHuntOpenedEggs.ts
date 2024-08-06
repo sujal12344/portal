@@ -10,8 +10,12 @@ import { DATE } from '$/constants';
 export const huntOpenedEggsKey = ['hunt-opened-eggs'];
 
 const useHuntOpenedEggs = (): UseQueryResult<AdminHuntCaughtEggsStatsForCalendar[]> => {
-    const from = dayjs(Date.now()).subtract(1, 'year').startOf('year').format(DATE);
-    const to = dayjs(Date.now()).format(DATE);
+    const currentTo = new Date();
+    const currentFrom = new Date();
+    currentFrom.setFullYear(currentTo.getFullYear() - 1);
+
+    const from = dayjs(currentFrom.getTime()).format(DATE);
+    const to = dayjs(currentTo.getTime()).format(DATE);
 
     return useQuery(huntOpenedEggsKey, () => duckHuntService.fetchOpenedEggsCalendar({ from, to }), {
         staleTime: ONE_HOUR,

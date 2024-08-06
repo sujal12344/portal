@@ -125,12 +125,14 @@ const Pool: FC = () => {
                     Farms
                 </Button>
             </div>
-            {isNftStatisticOpen ? <Statistics /> : <div />}
-            {isMarketplaceStatisticOpen ? <MarketplaceStatistics /> : <div />}
-            {isBurnedEggsStatisticOpen ? <BurnedEggsStatistics /> : <div />}
-            {isHuntStatisticOpen ? <HuntStatistics /> : <div />}
-            {isDuckWarsOpen ? <DuckWarsStatistics /> : <div />}
-            {isFarmOpen ? <FarmStatistics /> : <div />}
+            <div>
+                {isNftStatisticOpen ? <Statistics /> : <div />}
+                {isMarketplaceStatisticOpen ? <MarketplaceStatistics /> : <div />}
+                {isBurnedEggsStatisticOpen ? <BurnedEggsStatistics /> : <div />}
+                {isHuntStatisticOpen ? <HuntStatistics /> : <div />}
+                {isDuckWarsOpen ? <DuckWarsStatistics /> : <div />}
+                {isFarmOpen ? <FarmStatistics /> : <div />}
+            </div>
         </div>
     );
 };
