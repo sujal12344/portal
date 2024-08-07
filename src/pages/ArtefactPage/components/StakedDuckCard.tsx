@@ -58,7 +58,6 @@ const StakedDuckCard = ({ duckHouse, duck }: Props): JSX.Element => {
             isAuth={isCurrentUsersItem}
             disabled={isDisabled}
             withoutAuth
-            withoutExtra
         />
     );
 };

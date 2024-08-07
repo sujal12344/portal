@@ -1452,6 +1452,9 @@
         "go_to_breeding": "К скрещиваниям",
         "cooldown": "Перезарядка (~{{ cooldown }}мин.)",
         "activate": "Активировать",
+        "add-duck-to-ART-XMAS_STBLE": "Добавить утку в Рождественский стойло",
+        "add-duck-to-ART-HOUSE": "Добавить утку в дом",
+        "add-duck-to-ART-BIGHOUSE": "Добавить утку в большой дом",        
         "deactivate": "Деактивировать",
         "fee_warning": "{{ feeAmount }}% от сделки будет брать смарт-контракт в качестве комиссии",
         "modal": {

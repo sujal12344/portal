@@ -121,7 +121,6 @@ const Duck: FC<IProps> = (props) => {
         huntData = duckDetailsData.data?.hunt;
         fp = duckDetailsData.data?.farmingParams?.farmingPower;
     } else if (!withoutExtra) {
-        // console.log('Query hunt data');
         // TODO: TYPES NEEDS FIXING
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         huntData = (useDuckHuntDetails(assetId).data as any)?.hunt;
