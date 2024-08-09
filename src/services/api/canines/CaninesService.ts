@@ -76,7 +76,6 @@ class FrontendCaninesService extends CommonCaninesService {
         );
 
         const { data: result } = data;
-
         result.data.forEach((canine: IAnimalsDetails) => {
             const canineDetails = {
                 ...canine,

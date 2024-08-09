@@ -313,6 +313,7 @@ abstract class CommonAnimalsService {
     };
 
     getOneAnimalDetails = async (nftId: string): Promise<IAnimalsDetails> => {
+        //TODO shouldnt rarity always be defined
         let _result = await this.assetsService.fetchAssetDetailsV2<IAnimalsDetails>(nftId, this.ANIMAL_PATH);
         _result.description = '';
 
@@ -340,13 +341,16 @@ abstract class CommonAnimalsService {
             } catch (error) {}
         } else {
             _result.onFarming = false;
+            _result.rarity = _result.oldRarity;
             const fp = await this.farmingService.fetchFarmingPower(nftId, _result.name, undefined);
-            const result = (fp.fp * (_result?.rarity ?? 1)) / 100;
+            const result = (fp.fp / 100) * (_result.rarity ?? 0);
+            console.log(_result, fp, result);
             _result.farmingParams = {
-                farmingPower: !fp.stakedBefore && _result.farmingPower ? result : fp.fp,
+                farmingPower: result,
                 globalFarmingPower: fp.global,
                 stakedBefore: fp.stakedBefore,
             };
+            console.log(_result);
         }
 
         return _result;

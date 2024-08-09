@@ -64,7 +64,7 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
             return {
                 ...animal,
                 farmingParams: {
-                    farmingPower: animal?.basePower ?? farmingPower,
+                    farmingPower: farmingPower,
                     globalFarmingPower: global,
                     stakedBefore: !!animal.basePower,
                     toClaim,

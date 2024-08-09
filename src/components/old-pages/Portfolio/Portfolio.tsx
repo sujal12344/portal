@@ -785,7 +785,6 @@ class Portfolio extends React.Component<IProps, IState> {
             caninesService.fetchUserPageCanineV2(address),
             felinesService.fetchUserPageFelinesV2(address),
         ]);
-
         const ducksOnVeggFarming = readyDucks.filter((duck) => duck.onFarmingVegg);
         const ducksOnFarming = readyDucks.filter((duck) => duck.onFarming);
         const turtlesOnFarming = turtles.filter((turtle) => turtle.onFarming);
@@ -802,7 +801,7 @@ class Portfolio extends React.Component<IProps, IState> {
         const ducksInWars = readyDucks.filter((duck) => duck.inWars);
         const ducksInGames = readyDucks.filter((duck) => duck.inWars || duck.inHunt || duck.inRental);
         const TurtlesIdle = turtles.filter((turtle) => !turtle.onFarming && !turtle.onSale);
-        const caninesIdle = canines.filter((canine) => !canine.onFarming && !canine.onSale);
+        const caninesIdle = canines.filter((canine) => canine.locks.length === 0);
         const felinesIdle = felines.filter((feline) => !feline.onFarming && !feline.onSale);
         const ducksIdle = readyDucks.filter(
             (duck) =>

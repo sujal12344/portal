@@ -53,7 +53,7 @@ class BackendFelinesService extends CommonFelinesService {
         if (!rentedByMe) {
             const eggPrdInfo = await this.farmingService.addFarmingProduction(data);
             return {
-                data: eggPrdInfo as Feline[],
+                data: eggPrdInfo as EnrichedFeline[],
                 pagination,
             };
         }

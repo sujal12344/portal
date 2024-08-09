@@ -11,7 +11,6 @@ import UniqueGenesTable from './components/UniqueGenesTable';
 
 const BreedingCalculator = (): JSX.Element => {
     const [genotypesInShelf, setGenotypesInShelf] = useState<string[]>([]);
-
     return (
         <BreedingProvider>
             <ContentWrapper>

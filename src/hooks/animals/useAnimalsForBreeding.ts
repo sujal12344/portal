@@ -37,7 +37,7 @@ export const useCaninesForBreeding = (userAddress: addressId): UseQueryResult<IA
     useQuery(
         caninesForBreedingQueryKey(userAddress),
         async () => {
-            const canines = await turtlesService.getReadyAnimals(userAddress, {
+            const canines = await caninesService.getReadyAnimals(userAddress, {
                 getOnSale: true,
                 getCanBreedStatus: true,
                 getFarmingRewards: true,
@@ -60,7 +60,7 @@ export const useFelinesForBreeding = (userAddress: addressId): UseQueryResult<IA
     useQuery(
         felinesForBreedingQueryKey(userAddress),
         async () => {
-            const felines = await turtlesService.getReadyAnimals(userAddress, {
+            const felines = await felinesService.getReadyAnimals(userAddress, {
                 getOnSale: true,
                 getCanBreedStatus: true,
                 getFarmingRewards: true,

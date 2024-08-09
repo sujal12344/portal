@@ -3,17 +3,16 @@ import { ReactNode } from 'react';
 
 import { DUCK_GENERATION_NAMES, TURTLE_GENERATION_NAMES } from '$shared/constants';
 import { IDuckParamsFromGenotype } from '$shared/types';
-import { IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 import { CANINE_GENERATION_NAMES } from '$shared/constants/canines';
 import { FELINE_GENERATION_NAMES } from '$shared/constants/felines';
 
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
-import AnimalsType from '$/pages/Calculator/types';
 
 import 'src/styles/app/common/utils.scss';
 
-const parentType: Record<AnimalsType, (t: TFunction<'translation', undefined>, shelf: number, animal) => ReactNode> = {
-    [AnimalsType.DUCKS]: (t, shelf, duck: IDuckParamsFromGenotype) => (
+const parentType: Record<AnimalType, (t: TFunction<'translation', undefined>, shelf: number, animal) => ReactNode> = {
+    [AnimalType.DUCKS]: (t, shelf, duck: IDuckParamsFromGenotype) => (
         <>
             <h4>{duck ? duck.duckDetails?.name : `${t('breeding_calculator.duck')} ${shelf}`} </h4>
             <img
@@ -27,7 +26,7 @@ const parentType: Record<AnimalsType, (t: TFunction<'translation', undefined>, s
             )}
         </>
     ),
-    [AnimalsType.TURTLES]: (t, shelf, turtle: IAnimalsParamsFromGenotype) => (
+    [AnimalType.TURTLES]: (t, shelf, turtle: IAnimalsParamsFromGenotype) => (
         <>
             <h4>{turtle ? turtle.animalDetails?.name : `${t('breeding_calculator.turtle')} ${shelf}`}</h4>
             <img
@@ -42,7 +41,7 @@ const parentType: Record<AnimalsType, (t: TFunction<'translation', undefined>, s
             )}
         </>
     ),
-    [AnimalsType.CANINES]: (t, shelf, canine: IAnimalsParamsFromGenotype) => (
+    [AnimalType.CANINES]: (t, shelf, canine: IAnimalsParamsFromGenotype) => (
         <>
             <h4>{canine ? canine.animalDetails?.name : `${t('breeding_calculator.canine')} ${shelf}`}</h4>
             <img
@@ -67,7 +66,7 @@ const parentType: Record<AnimalsType, (t: TFunction<'translation', undefined>, s
             )}
         </>
     ),
-    [AnimalsType.FELINES]: (t, shelf, feline: IAnimalsParamsFromGenotype) => (
+    [AnimalType.FELINES]: (t, shelf, feline: IAnimalsParamsFromGenotype) => (
         <>
             <h4>{feline ? feline.animalDetails?.name : `${t('breeding_calculator.feline')} ${shelf}`}</h4>
             <img

@@ -6,6 +6,8 @@ const FELINES_INCUBATOR_DAPP = getAddress('FELINES_INCUBATOR_DAPP');
 const FELINES_FARMING_DAPP = getAddress('FELINES_FARMING_DAPP');
 const BREEDER_DAPP_ADDRESS = getAddress('BREEDER_DAPP');
 const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
+const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
+const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
 
 const arrayDapp = [
     CANINES_BREEDER_DAPP,
@@ -14,6 +16,8 @@ const arrayDapp = [
     FELINES_INCUBATOR_DAPP,
     BREEDER_DAPP_ADDRESS,
     INCUBATOR_DAPP_ADDRESS,
+    TURTLES_INCUBATOR_DAPP_ADDRESS,
+    TURTLES_FARMING_DAPP_ADDRESS,
 ];
 
 export const isFakeAnimal = ({ issuer }: { issuer: string }) => arrayDapp.every((item) => item !== issuer);

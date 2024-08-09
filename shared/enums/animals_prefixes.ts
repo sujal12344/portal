@@ -3,4 +3,5 @@ export enum ANIMAL_PREFIXES {
     DUCK = 'DUCK',
     CANI = 'CANI',
     FELI = 'FELI',
+    MTNT = 'MTNT',
 }

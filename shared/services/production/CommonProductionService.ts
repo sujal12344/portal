@@ -106,6 +106,9 @@ abstract class CommonProductionService {
         if (animalType === ANIMAL_PREFIXES.CANI) {
             return this.getGenotypeAnimalAmounts(this.breedingCaninesService, this.incubatorCaninesService);
         }
+        if (animalType === ANIMAL_PREFIXES.FELI) {
+            return this.getGenotypeAnimalAmounts(this.breedingFelineService, this.incubatorFelinesService);
+        }
 
         return this.getGenotypeAnimalAmounts(this.breedingService, this.incubatorService);
     }, 30_000);
@@ -241,7 +244,7 @@ abstract class CommonProductionService {
 
             const farmingPower = Math.floor((fp / 100) * Math.floor(duck.oldRarity));
             const eggProduction = this.calcEggProduction(farmingPower, global);
-
+            console.log(duck.assetId);
             return {
                 ...duck,
                 eggProduction,
@@ -419,12 +422,14 @@ abstract class CommonProductionService {
         return await Promise.all(result);
     };
 
-    addRarityCleanAnimals = async <T extends { issuer: addressId; name: string; assetId: string }>(
+    addRarityCleanAnimals = async <T extends { issuer: addressId; name: string }>(
         nfts: T[],
         { newDucks }: { newDucks: boolean } = { newDucks: false },
         type: ANIMAL_PREFIXES,
     ): Promise<Array<T & { rarity: number }>> => {
         const [{ byGenotypeAndGeneration }] = await Promise.all([this.getGenotypeAnimal(type)]);
+        console.log('NFTS:', nfts);
+        console.log('genotypeGEnerations:', byGenotypeAndGeneration);
         const result = nfts.map(async (nft) => {
             const genotypeTemplate = this.helperService.getGenotypePattern(nft.name);
             const ducksWithSameGenes = byGenotypeAndGeneration[genotypeTemplate];

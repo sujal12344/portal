@@ -85,6 +85,7 @@ const felinesRepository = {
             rebase('$nft', { ownership: { owner: '$owner' } }),
             ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
             ...joinSingle({ from: 'feline-props', on: '$assetId=feline-props.assetId', to: 'props' }),
+            ...countFelinesWithSameProp({ to: 'felinesWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...when(exists(filters), { $match: userFelinesFilters(filters) }),
             ...joinFelineConnections({ assetIdField: '$assetId' }),
             projectFeline(),

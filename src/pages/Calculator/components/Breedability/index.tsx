@@ -1,14 +1,13 @@
 import ChanceGetDuck from '$/components/ChanceGetDuck';
-import useChanceToGetDuck from '$/hooks/duck/useChanceToGetDuck';
+import useChanceToGetAnimal from '$/hooks/animals/useChanceToGetAnimal';
 
 import styles from './styles.module.scss';
 
 const Breedability = ({ genotypes }: { genotypes: string[] }) => {
-    const { data: possibleDucks = [] } = useChanceToGetDuck(genotypes[0], genotypes[1]);
-
+    const { data: possibleAnimals = [] } = useChanceToGetAnimal(genotypes[0], genotypes[1]);
     return (
         <div className={styles.breedabilityContaianer}>
-            <ChanceGetDuck data={possibleDucks} />
+            <ChanceGetDuck data={possibleAnimals} />
         </div>
     );
 };

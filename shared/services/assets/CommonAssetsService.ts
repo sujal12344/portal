@@ -49,6 +49,7 @@ abstract class CommonAssetsService {
         return [...result, ...responses.flat(1)];
     };
 
+    //WRONG INTERFACE
     fetchAssetDetailsV2 = async <D = AssetDetails>(nftId: string, animalPath: string): Promise<D> => {
         if (this.assetsCache.has(nftId)) {
             return this.assetsCache.get(nftId);

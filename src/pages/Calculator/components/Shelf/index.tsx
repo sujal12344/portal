@@ -2,17 +2,13 @@ import { useTranslation } from 'react-i18next';
 import { Dispatch, SetStateAction, useContext, useEffect, useState } from 'react';
 
 import { IDuckParamsFromGenotype } from '$shared/types';
-import { IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import { AnimalCalls, AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
-import ducksService from '$/services/api/ducks';
-import turtlesService from '$/services/api/turtles';
-import caninesService from '$/services/api/canines/instance';
-import felinesService from '$/services/api/felines/instance';
+import useAnimalServiceByType from '$/pages/AnimalPage/hooks/useAnimalServiceByType';
 
 import { breedingContext } from '../../context';
 import parentType from './ParentType';
 import styles from './styles.module.scss';
-import AnimalsType from '../../types';
 
 const Shelf = ({ shelf, setShelf }: { shelf: number; setShelf: Dispatch<SetStateAction<string[]>> }): JSX.Element => {
     const { animal, isRotated } = useContext(breedingContext);
@@ -25,53 +21,31 @@ const Shelf = ({ shelf, setShelf }: { shelf: number; setShelf: Dispatch<SetState
         setInputGenesis(genesis);
     };
 
+    const { animal: animalService } = useAnimalServiceByType(animal);
+
     useEffect(() => {
         if (inputGenesis.length === 11) {
-            if (animal === AnimalsType.DUCKS) {
-                const duck = ducksService.getDuckParametersFromGenotype(
-                    `DUCK-${inputGenesis}`,
+            if (animal === AnimalType.DUCKS) {
+                const duck = animalService.getDuckParametersFromGenotype(
+                    `${AnimalCalls[animal].acronym}-${inputGenesis}`,
                 ) as IDuckParamsFromGenotype;
                 setAnimalDetails(duck);
                 if (duck) {
                     setShelf((prev) => {
                         const prevShelf = [...prev];
-                        prevShelf[shelf - 1] = `DUCK-${inputGenesis}`;
+                        prevShelf[shelf - 1] = `${AnimalCalls[animal].acronym}-${inputGenesis}`;
                         return prevShelf;
                     });
                 }
-            } else if (animal === AnimalsType.TURTLES) {
-                const turtle = turtlesService.getAnimalParametersFromGenotype(
-                    `TRTL-${inputGenesis}`,
+            } else {
+                const animalDetails = animalService.getAnimalParametersFromGenotype(
+                    `${AnimalCalls[animal].acronym}-${inputGenesis}`,
                 ) as IAnimalsParamsFromGenotype;
-                setAnimalDetails(turtle);
-                if (turtle) {
+                setAnimalDetails(animalDetails);
+                if (animalDetails) {
                     setShelf((prev) => {
                         const prevShelf = [...prev];
-                        prevShelf[shelf - 1] = `TRTL-${inputGenesis}`;
-                        return prevShelf;
-                    });
-                }
-            } else if (animal === AnimalsType.CANINES) {
-                const canine = caninesService.getAnimalParametersFromGenotype(
-                    `CANI-${inputGenesis}`,
-                ) as IAnimalsParamsFromGenotype;
-                setAnimalDetails(canine);
-                if (canine) {
-                    setShelf((prev) => {
-                        const prevShelf = [...prev];
-                        prevShelf[shelf - 1] = `FELI-${inputGenesis}`;
-                        return prevShelf;
-                    });
-                }
-            } else if (animal === AnimalsType.FELINES) {
-                const feline = felinesService.getAnimalParametersFromGenotype(
-                    `FELI-${inputGenesis}`,
-                ) as IAnimalsParamsFromGenotype;
-                setAnimalDetails(feline);
-                if (feline) {
-                    setShelf((prev) => {
-                        const prevShelf = [...prev];
-                        prevShelf[shelf - 1] = `CANI-${inputGenesis}`;
+                        prevShelf[shelf - 1] = `${AnimalCalls[animal].acronym}-${inputGenesis}`;
                         return prevShelf;
                     });
                 }

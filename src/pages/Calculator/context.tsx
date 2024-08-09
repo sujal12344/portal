@@ -1,32 +1,23 @@
 import { createContext, Dispatch, SetStateAction, useMemo, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 
-import AnimalsType from './types';
+import { AnimalType } from '$shared/types/animals';
 
 /**
  * TODO: CHANGE TYPES
  */
 
 interface BreedingContext {
-    /* eslint-disable @typescript-eslint/no-explicit-any */
-    animal: any;
-    setAnimal: Dispatch<SetStateAction<any>>;
-    isRotated: any;
-    setIsRotated: Dispatch<SetStateAction<any>>;
+    animal: AnimalType;
+    setAnimal: Dispatch<SetStateAction<AnimalType>>;
+    isRotated: AnimalType;
+    setIsRotated: Dispatch<SetStateAction<AnimalType>>;
 }
 
 export const breedingContext = createContext({} as BreedingContext);
 
 export const BreedingProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const location = useLocation();
-    let currentAnimal: AnimalsType.DUCKS | AnimalsType.TURTLES = AnimalsType.DUCKS;
-    if (location.state) {
-        const { isDuck = true } = location.state as { isDuck?: boolean };
-        currentAnimal = isDuck ? AnimalsType.DUCKS : AnimalsType.TURTLES;
-    }
-
-    const [animal, setAnimal] = useState<AnimalsType.DUCKS | AnimalsType.TURTLES>(currentAnimal);
-    const [isRotated, setIsRotated] = useState<AnimalsType.DUCKS | AnimalsType.TURTLES>(currentAnimal);
+    const [animal, setAnimal] = useState<AnimalType>(AnimalType.DUCKS);
+    const [isRotated, setIsRotated] = useState<AnimalType>(AnimalType.DUCKS);
 
     const value = useMemo(
         () => ({

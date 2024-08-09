@@ -147,7 +147,7 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
             return nfts;
         }
     };
-
+    // TODO: In breeding calculator, if the generation be Obstinate, it returns the undefined.
     getPossibleAnimalsChildrenNames = (animalOneName: string, animalTwoName: string): string[] => {
         const _genes: string[] = [];
         const [animalType, animalOneGenes, generationColorOne] = animalOneName.split('-');
@@ -156,12 +156,13 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
         const generationTwo = generationColorTwo.split('')[0];
         const generations = Object.keys(this.GENERATION_NAMES).sort();
         const currentGenerationIndex = generations.indexOf([generationOne, generationTwo].sort()[1]);
-        let newGeneration =
-            generations.length > currentGenerationIndex
-                ? generations[currentGenerationIndex + 1]
-                : generations[currentGenerationIndex];
+        let newGeneration;
+        if (generations.length > currentGenerationIndex) {
+            newGeneration = generations[currentGenerationIndex + 1];
+        } else {
+            generations[currentGenerationIndex];
+        }
         newGeneration = newGeneration === 'J' ? generations[currentGenerationIndex + 2] : newGeneration;
-
         const differentGenesOne = animalOneGenes
             .split('')
             .filter((gene, ind) => gene !== animalTwoGenes.split('')[ind]);
@@ -183,7 +184,6 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
             const gene = [...sameGenes, ...differentGenesOne].join('');
             _genes.push(`${animalType}-${gene}-${newGeneration}B`);
         }
-
         return _genes;
     };
 
@@ -195,8 +195,8 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
      */
     getPossibleAnimals = async (firstAnimalName: string, secondAnimalName: string): Promise<PossibleAnimal[]> => {
         const { getGenotypePattern } = this.helperService;
-        const possibleanimalNames = this.getPossibleAnimalsChildrenNames(firstAnimalName, secondAnimalName);
-        const possibleAnimals = possibleanimalNames.map((name) => ({
+        const possibleAnimalNames = this.getPossibleAnimalsChildrenNames(firstAnimalName, secondAnimalName);
+        const possibleAnimals = possibleAnimalNames.map((name) => ({
             name,
             issuer: this.INCUBATOR_DAPP_ADDRESS,
             genotype: getGenotypePattern(name),
@@ -211,7 +211,7 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
         });
         return possibleAnimals.map((animal) => ({
             ...animal,
-            probability: (genoTypeList[animal.genotype] / possibleanimalNames.length) * 100,
+            probability: (genoTypeList[animal.genotype] / possibleAnimalNames.length) * 100,
         }));
     };
 
