@@ -17,16 +17,12 @@ export const useSand = (): UseQueryResult<Record<string, number>> => {
         staleTime: Infinity,
     });
 };
-
+//TODO: PRICE NEEDS TO BE READED FROM ORACLE
 export const useSandPrice = (price = 2e8): UseQueryResult<eggint> => {
     const address = useSelector(authAddressSelector);
-    return useQuery(
-        ['sand-price', address],
-        () => pricesAndBalanceService.getPerchPriceForUser(address, price, false),
-        {
-            staleTime: Infinity,
-        },
-    );
+    return useQuery(['sand-price', address], () => pricesAndBalanceService.getBeachPriceForUser(address, price), {
+        staleTime: Infinity,
+    });
 };
 
 export type TUserSands = {

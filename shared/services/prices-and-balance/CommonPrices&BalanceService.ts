@@ -565,6 +565,13 @@ abstract class CommonPricesBalanceService {
         return result;
     };
 
+    getBeachPriceForUser = async (userAddress: addressId, pricePerch): Promise<eggint> => {
+        const [coupons] = await Promise.all([this.couponsService.fetchAvailableCoupons(userAddress)]);
+        const discountedPrice = roundUp(subtractPercent(pricePerch, 0));
+        const result = this.couponsService.calculateDiscountedPriceTurtles(discountedPrice, coupons);
+        return result;
+    };
+
     calculateDuckHatchPrice = (lastDuckPrice: eggint, availableCoupons: integer): integer => {
         return this.couponsService.calculateDiscountedPrice(int(lastDuckPrice + 2e6), availableCoupons);
     };
