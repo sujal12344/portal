@@ -11,10 +11,12 @@ import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useAuth from '$/hooks/useAuth';
+import useFetchAccountBoosters from '$/hooks/users/useFetchAccountBoosters';
 
 import st from './FarmStats.module.scss';
-import getItems from './config';
+import { getBoosters, getItems } from './config';
 import FarmStatsItem from '../FarmStatsItem';
+import BoosterItem from '../BoosterItem';
 
 interface IFarmStats {
     loaded: boolean;
@@ -22,13 +24,15 @@ interface IFarmStats {
     items: { [index: number]: any[] };
     stats: any;
     activeTab: number;
+    address: addressId | null;
 }
 
-const FarmStats: FC<IFarmStats> = ({ loaded, className, items, stats, activeTab }) => {
+const FarmStats: FC<IFarmStats> = ({ loaded, className, items, stats, activeTab, address }) => {
     const { availableToClaim } = useFarmingStats();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { authType } = useAuth();
     const { t } = useTranslation();
+    const accountBoosters = useFetchAccountBoosters(address);
 
     const onClaim = async () => {
         const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -60,6 +64,19 @@ const FarmStats: FC<IFarmStats> = ({ loaded, className, items, stats, activeTab 
                         {t('portfolio.claim_reward')}
                     </Button>
                 )}
+            </StatsBar>
+            <StatsBar className={st.boosterBar}>
+                {getBoosters({ items, activeTab, accountBoosters, loaded })
+                    .filter(({ isVisible }) => isVisible)
+                    .map(({ icon, tooltipText, title, tooltipValues }) => (
+                        <BoosterItem
+                            key={title}
+                            tooltipText={tooltipText}
+                            title={title}
+                            icon={icon}
+                            {...(tooltipValues && { tooltipValues })}
+                        />
+                    ))}
             </StatsBar>
         </MobileScrollerContainer>
     );

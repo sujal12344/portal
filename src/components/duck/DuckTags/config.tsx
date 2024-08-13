@@ -145,12 +145,14 @@ const getTags = (params: IGetTags): TGetTags[] => {
             theme: 'red',
         },
         {
-            isRender: houseType !== '',
-            content: houseType,
+            isRender: !!houseType,
+            content: t(`portfolio.tooltips.duck.art_${houseType?.title.replaceAll(' ', '_').toLowerCase()}.title`),
             id: `house_type_${assetId}`,
             theme: 'green',
-            // TODO; add a dynamic tooltip showing the boost
-            // tooltipText: t('duck.house_type'),
+            tooltipText: t(
+                `portfolio.tooltips.duck.art_${houseType?.title.replaceAll(' ', '_').toLowerCase()}.description`,
+                { value: houseType?.value ?? '' },
+            ),
         },
     ];
 };

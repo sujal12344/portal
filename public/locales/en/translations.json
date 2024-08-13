@@ -333,7 +333,39 @@
             "turtles_count": "Total number of turtles at your farm",
             "canines_count": "Total number of canines at your farm",
             "felines_count": "Total number of felines at your farm",
-            "farm_capitalization": "Approximate cost of all ducks at your farm. Market prices are counted as median price for the last 20 trades on the marketplace by rarity, genes, achievement and breed status"
+            "farm_capitalization": "Approximate cost of all ducks at your farm. Market prices are counted as median price for the last 20 trades on the marketplace by rarity, genes, achievement and breed status",
+            "boosters": {
+                "art_xsock": {
+                    "title": "X-mas Sock",
+                    "description": "Your duckling feed limit is increased by 200%"
+                },
+                "art_xmistl": {
+                    "title": "Mistletoe",
+                    "description": "You have 10% discount on perches of all colors"
+                },
+                "art_lake": {
+                    "title": "Lake",
+                    "description": "All ducks in farm have +2% of productivity"
+                },
+                "art_xtree":{
+                    "title": "X-mas Tree",
+                    "description": "All ducks in farm have +3 of productivity"
+                }
+            },
+            "duck":{
+                "art_duck_house":{
+                   "title":"Duck House",
+                   "description": "This duck is locked in a house! Their production is boosted by 30%"
+                },
+                "art_mega_duck_house":{
+                    "title":"Duck House",
+                    "description": "This duck is locked in a mega house! Their production is boosted by 30%"
+                 }, 
+                "art_xmas_stable":{
+                    "title":"Xmas Stable",
+                    "description": "This duck is locked in a stable! He is farming and playing wars at the same time and their production is boosted by 5%"
+                 } 
+            }
         },
         "free": "FREE",
         "fast": "FAST",

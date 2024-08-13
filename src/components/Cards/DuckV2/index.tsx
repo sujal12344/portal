@@ -125,7 +125,7 @@ const Duckv2: FC<IProps> = (props) => {
     } else {
         console.log(`Duck without extra`);
     }
-    let house = '';
+    let house: { title: string; value: number } | null = null;
     const megaHouse = getAddress('MEGA_DUCK_HOUSE_DAPP');
     const duckHouse = getAddress('DUCK_HOUSE_DAPP');
     const xmasStable = getAddress('XMAS_STBLE_DAPP');
@@ -133,11 +133,11 @@ const Duckv2: FC<IProps> = (props) => {
     if (locks) {
         for (const lock of locks)
             if (lock.dApp === megaHouse) {
-                house = 'MEGA DUCK HOUSE';
+                house = { title: 'MEGA DUCK HOUSE', value: 15 };
             } else if (lock.dApp === duckHouse) {
-                house = 'DUCK HOUSE';
+                house = { title: 'DUCK HOUSE', value: 30 };
             } else if (lock.dApp === xmasStable) {
-                house = 'XMAS STABLE';
+                house = { title: 'XMAS STABLE', value: 5 };
             }
     }
 

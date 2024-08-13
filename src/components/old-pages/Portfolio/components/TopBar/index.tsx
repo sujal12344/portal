@@ -16,7 +16,14 @@ interface ITopBar {
 const TopBar: FC<ITopBar> = ({ address, stats, loaded, items, activeTab }) => (
     <div className={st.container}>
         <UserData className={st.userData} address={address} />
-        <FarmStats className={st.farmStats} stats={stats} loaded={loaded} items={items} activeTab={activeTab} />
+        <FarmStats
+            className={st.farmStats}
+            stats={stats}
+            loaded={loaded}
+            items={items}
+            activeTab={activeTab}
+            address={address}
+        />
     </div>
 );
 

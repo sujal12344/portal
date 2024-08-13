@@ -15,7 +15,7 @@ export type TTagsData = {
     huntPower: number;
     farmingPower: number;
     stakedBefore: boolean;
-    houseType: string;
+    houseType: { title: string; value: number } | null;
 };
 
 export type TUpperTagsData = {

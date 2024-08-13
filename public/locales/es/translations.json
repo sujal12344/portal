@@ -313,7 +313,39 @@
             "referrals_rewards": "La cantidad de EGG se obtuvo de tus referencias (recompensa del 5% por la eclosión de patos y la compra de perchas)",
             "ducks_count": "Número total de patos en tu granja",
             "turtles_count": "Número total de tortugas en tu granja",
-            "farm_capitalization": "Costo aproximado de todos los patos en su granja. Los precios de mercado se cuentan como precio medio de las últimas 20 operaciones en el mercado por rareza, genes, logros y estado de raza."
+            "farm_capitalization": "Costo aproximado de todos los patos en su granja. Los precios de mercado se cuentan como precio medio de las últimas 20 operaciones en el mercado por rareza, genes, logros y estado de raza.",
+            "boosters": {
+                "art_xsock": {
+                    "title": "Calcetín de Navidad",
+                    "description": "Tu límite de alimentación de patitos se incrementa en un 200%"
+                },
+                "art_xmistl": {
+                    "title": "Muérdago",
+                    "description": "Tienes un 10% de descuento en perchas de todos los colores"
+                },
+                "art_lake": {
+                    "title": "Lago",
+                    "description": "Todas las patos en la granja tienen un +2% de productividad"
+                },
+                "art_xtree": {
+                    "title": "Arbol de Navidad",
+                    "description": "Todas las patos en la granja tienen un +3% de productividad"
+                }
+            },
+            "duck": {
+                "art_duck_house": {
+                    "title": "Casa de patos",
+                    "description": "¡Este pato está encerrado en una casa! Su producción aumenta un 30 %"
+                },
+                "art_mega_duck_house": {
+                    "title": "Casa de patos",
+                    "description": "¡Este pato está encerrado en una megacasa! Su producción aumenta un 30 %"
+                },
+                "art_xmas_stable": {
+                    "title": "Establo de Navidad",
+                    "description": "¡Este pato está encerrado en un establo! Está cultivando y jugando a las guerras al mismo tiempo y su producción aumenta un 5 %"
+                }
+            }
         },
         "free": "GRATIS",
         "fast": "RÁPIDO",

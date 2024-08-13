@@ -1,4 +1,5 @@
 import DECIMALS from '$shared/domain/decimals';
+import { AccountBoosterType } from '$shared/types/artefacts';
 
 import eggIcon from '$/assets/svg/egg.svg';
 import veggIcon from '$/assets/svg/vegg.svg';
@@ -12,6 +13,7 @@ import eggWithInfoIcon from '$/assets/svg/egg-with-info.svg';
 import capitalizationIcon from '$/assets/svg/farm-capitalization.svg';
 import { Tabs } from '$/components/old-pages/Portfolio/misc';
 import { separateThousands } from '$/utils/formatNumber';
+import artefactService from '$/services/api/artefact';
 
 const getDuckPrice = ({ loaded, ducksPrice, items }) => {
     if (ducksPrice !== '...') {
@@ -79,7 +81,29 @@ type TGetItem = {
     tooltipValues?: string | number | Record<string, any>;
 };
 
-const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetItems): TGetItem[] => {
+type TGetBoosters = {
+    accountBoosters: AccountBoosterType[];
+    activeTab: number;
+    loaded: boolean;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    items: { [index: number]: any[] };
+};
+
+type TGetBooster = {
+    isVisible: boolean;
+    icon: string;
+    tooltipText: string;
+    title: string;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    tooltipValues?: string | number | Record<string, any>;
+};
+
+const turtleTabs = [Tabs.Turtles, Tabs.TurtlesIdle, Tabs.TurtlesOnFarming, Tabs.TurtlesCanBreed, Tabs.TurtlesOnSale];
+const canineTabs = [Tabs.Canines, Tabs.CaninesIdle, Tabs.CaninesOnFarming, Tabs.CaninesCanBreed, Tabs.CaninesOnSale];
+
+const felineTabs = [Tabs.Felines, Tabs.FelinesIdle, Tabs.FelinesOnFarming, Tabs.FelinesCanBreed, Tabs.FelinesOnSale];
+
+export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetItems): TGetItem[] => {
     const {
         ducksPrice,
         ducksEggProductionActive,
@@ -103,34 +127,12 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
         globalFarmingPower,
     } = stats;
 
-    const turtleTabs = [
-        Tabs.Turtles,
-        Tabs.TurtlesIdle,
-        Tabs.TurtlesOnFarming,
-        Tabs.TurtlesCanBreed,
-        Tabs.TurtlesOnSale,
-    ];
-    const canineTabs = [
-        Tabs.Canines,
-        Tabs.CaninesIdle,
-        Tabs.CaninesOnFarming,
-        Tabs.CaninesCanBreed,
-        Tabs.CaninesOnSale,
-    ];
-
-    const felineTabs = [
-        Tabs.Felines,
-        Tabs.FelinesIdle,
-        Tabs.FelinesOnFarming,
-        Tabs.FelinesCanBreed,
-        Tabs.FelinesOnSale,
-    ];
-
     const showDefault = !(
         turtleTabs.includes(activeTab) ||
         canineTabs.includes(activeTab) ||
         felineTabs.includes(activeTab)
     );
+
     const toClaimVegg = (Number(toClaimVeggs) / 1e8).toFixed(2);
     const toClaimsDucks = (Number(ducksToClaim) / 1e8).toFixed(2);
     const toClaimsCanines = (Number(caninesToClaim) / 1e8).toFixed(2);
@@ -275,4 +277,25 @@ const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetIte
     ];
 };
 
-export default getItems;
+export const getBoosters = ({ activeTab, accountBoosters }: TGetBoosters): TGetBooster[] => {
+    const showDefault = !(
+        turtleTabs.includes(activeTab) ||
+        canineTabs.includes(activeTab) ||
+        felineTabs.includes(activeTab)
+    );
+
+    const isCanineBooster = accountBoosters.filter((booster) => booster === 'ART-XMISTL') as AccountBoosterType[];
+    const boosters = accountBoosters
+        ? accountBoosters.map((booster) => ({
+              isVisible:
+                  (!!booster && canineTabs.includes(activeTab) && isCanineBooster.includes(booster)) ||
+                  (!!booster && showDefault),
+              tooltipText: `portfolio.tooltips.boosters.${booster.toLowerCase().replace('-', '_')}.description`,
+              icon: artefactService.getItemImage(booster),
+              title: `artefacts.types.${booster.toLowerCase().replace('-', '_')}.title`,
+              tooltipValues: '',
+          }))
+        : [];
+
+    return [...boosters];
+};

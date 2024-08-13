@@ -22,3 +22,5 @@ export interface ArtefactCooldown {
     currentHeight: blocksHeight;
     estimatedCooldownTime: minute;
 }
+
+export type AccountBoosterType = 'ART-LAKE' | 'ART-XSCARF' | 'ART-XMISTL' | 'ART-XTREE';
