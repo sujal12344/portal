@@ -19,17 +19,16 @@ function useDiscountedPrice(price: integer | undefined | null, calculateHalf?: b
     }
 
     if (!coupons) {
-        return { discountedPrice: price, spentCoupons: int(0) };
+        return { discountedPrice: price, spentCoupons: int(0), originalPrice: price };
     }
 
     if (calculateHalf) {
         return {
             discountedPrice: couponsService.calculateDiscountedPriceTurtles(price, coupons),
-            spentCoupons: (couponsService.calculateSpentCoupons(price, coupons) / 2) as integer,
+            spentCoupons: couponsService.calculateSpentCoupons(price, coupons) as integer,
             originalPrice: price,
         };
     }
-
     return {
         discountedPrice: couponsService.calculateDiscountedPrice(price, coupons),
         spentCoupons: couponsService.calculateSpentCoupons(price, coupons),

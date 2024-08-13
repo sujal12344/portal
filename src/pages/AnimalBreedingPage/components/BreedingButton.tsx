@@ -17,7 +17,7 @@ import { userEGGBalanceQueryKey } from '$/hooks/balances';
 import { couponsQueryKey } from '$/hooks/balances/useCoupons';
 import { ducksForBreedingQueryKey } from '$/hooks/duck/useDucksForBreeding';
 import useAllBreedingDiscountedPrices from '$/hooks/prices/useAllBreedingDiscountedPrices';
-import { formatCryptoCurrency } from '$/services/currencies';
+import { fixFloatRoundUp } from '$/utils/formatNumber';
 
 import st from '../AnimalBreedingPage.module.scss';
 import { breedingContext } from '../context';
@@ -130,42 +130,43 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
 
     let spentCoupons: integer | undefined;
     let discountedPrice: integer | undefined;
+    let originalPrice: integer | undefined;
     switch (true) {
         case path === 'ducks':
             discountedPrice = toEggs(duck.discountedPrice as integer) as integer;
             spentCoupons = toEggs(duck.spentCoupons as integer) as integer;
+            originalPrice = toEggs(duck.originalPrice as integer) as integer;
             break;
         case path === 'turtles':
             discountedPrice = toEggs(turtle.discountedPrice as integer) as integer;
-            spentCoupons = toEggs(Number(turtle.spentCoupons) as integer) as integer;
+            spentCoupons = toEggs(turtle.spentCoupons as integer) as integer;
+            originalPrice = toEggs(turtle.originalPrice as integer) as integer;
             break;
         case path === 'canines':
-            discountedPrice = canine.discountedPrice;
-            spentCoupons = canine.spentCoupons;
+            discountedPrice = toEggs(canine.discountedPrice as integer) as integer;
+            spentCoupons = toEggs(canine.spentCoupons as integer) as integer;
+            originalPrice = toEggs(canine.originalPrice as integer) as integer;
             break;
         case path === 'felines':
-            discountedPrice = feline.discountedPrice;
-            spentCoupons = feline.spentCoupons;
+            discountedPrice = toEggs(feline.discountedPrice as integer) as integer;
+            spentCoupons = toEggs(feline.spentCoupons as integer) as integer;
+            originalPrice = toEggs(feline.originalPrice as integer) as integer;
             break;
     }
 
-    const discountedPriceFormatted =
-        discountedPrice && String(discountedPrice).length > 5 ? Number(discountedPrice).toFixed(4) : discountedPrice;
+    const assetType = discountedPrice === originalPrice ? 'EGG' : 'vEGG';
 
-    const spentCouponsFormatted =
-        spentCoupons && String(spentCoupons).length > 5 ? Number(spentCoupons).toFixed(4) : spentCoupons;
-
-    const assetType = spentCoupons === 0 ? 'EGG' : 'vEGG';
-    const singlePaymentType = spentCoupons === 0 && discountedPrice ? discountedPrice : (spentCoupons as integer);
+    const singlePaymentType = !spentCoupons && discountedPrice ? discountedPrice : (spentCoupons as integer);
 
     const buttonText =
         discountedPrice === 0 || (typeof spentCoupons !== 'undefined' && spentCoupons === 0)
             ? t('breeding.breed_button.single_payment', {
-                  breedingSpentCoupons: formatCryptoCurrency(singlePaymentType, assetType),
+                  breedingSpentCoupons: fixFloatRoundUp(singlePaymentType, { maxDecimals: 4 }),
+                  assetType,
               })
             : t('breeding.breed_button.mixed_payments', {
-                  breedingDiscountedValue: discountedPriceFormatted,
-                  breedingSpentCoupons: spentCouponsFormatted,
+                  breedingDiscountedValue: fixFloatRoundUp(discountedPrice as integer, { maxDecimals: 4 }),
+                  breedingSpentCoupons: fixFloatRoundUp(spentCoupons as integer, { maxDecimals: 4 }),
                   assetType,
                   secondAssetType: spentCoupons === 0 ? 'vEGG' : 'EGG',
               });

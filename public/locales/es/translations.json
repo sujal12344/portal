@@ -645,7 +645,7 @@
         },
         "breed_button": {
             "mixed_payments": "¡Criar! por {{breedingDiscountedValue}} {{assetType}} y {{breedingSpentCoupons}} {{secondAssetType}}",
-            "single_payment": "¡Criar! por {{breedingSpentCoupons}}"
+            "single_payment": "¡Criar! por {{breedingSpentCoupons}} {{assetType}}"
         },
         "description": "Selecciona 2 {{animalType}} para criar y obtén uno nuevo y único. <br/>Como resultado de la reproducción, los {{animalType}} padres se volverán estériles y no podrán reproducirse más.",
         "no_ducks_start": "Necesitas al menos 2 patos para criarlos. Gana más tokens EGG y ",

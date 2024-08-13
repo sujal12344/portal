@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { Redirect, useLocation, useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { Button } from 'reactstrap';
@@ -43,12 +43,13 @@ type RebirthPaths = 'rebirth-duck' | 'rebirth-turtle' | 'rebirth-canine' | 'rebi
 
 const RebirthPage = (): JSX.Element => {
     const [loaded, setLoaded] = useState(false);
-    const [animal, setAnimal] = useState<IDuckDetailsV2 | ITurtlesDetails | IAnimalsDetails | null>(null);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const [animal, setAnimal] = useState<any>(null);
     const [hideDuck, setHideDuck] = useState(false);
     const [redirectToDuck, setRedirectToDuck] = useState(false);
     const [secondsRemaining, setSecondsRemaining] = useState(180);
     const [canBeClaimed, setCanBeClaimed] = useState(false);
-    const [rebirth, setRebirth] = useState<RebirthProps | null>(null);
+    const [rebirth, setRebirth] = useState<RebirthProps | undefined>();
     const [artefact, setArtefact] = useState<IArtefact | null>(null);
     const [claimedResult, setClaimedResult] = useState(false);
     const [hasItemDouble, setHasItemDouble] = useState(false);
@@ -199,7 +200,37 @@ const RebirthPage = (): JSX.Element => {
         }
     };
 
-    const fetchInitialData = useCallback(async () => {
+    const fetchAnimalInitialData = async () => {
+        let animalData;
+        let rebirthData: RebirthProps | undefined;
+
+        switch (true) {
+            case basePath === 'rebirth-duck':
+                setAnimalType(AnimalType.DUCKS);
+                animalData = (await ducksService.getOneDuckDetailsV2(nftId)) as IDuckDetailsV2;
+                rebirthData = await rebirthService.getRebirthByAssetOnAddress(userAddress, nftId);
+                break;
+            case basePath === 'rebirth-turtle':
+                setAnimalType(AnimalType.TURTLES);
+                animalData = (await turtlesService.getOneAnimalDetails(nftId)) as ITurtlesDetails;
+                rebirthData = await rebirthTurtleService.getRebirthByAssetOnAddress(userAddress, nftId);
+                break;
+            case basePath === 'rebirth-canine':
+                setAnimalType(AnimalType.CANINES);
+                animalData = (await caninesService.getOneAnimalDetails(nftId)) as IAnimalsDetails;
+                rebirthData = await rebirthCanineService.getRebirthByAssetOnAddress(userAddress, nftId);
+                break;
+            case basePath === 'rebirth-feline':
+                setAnimalType(AnimalType.FELINES);
+                animalData = (await felinesService.getOneAnimalDetails(nftId)) as IAnimalsDetails;
+                rebirthData = await rebirthFelineService.getRebirthByAssetOnAddress(userAddress, nftId);
+                break;
+        }
+        setAnimal(animalData);
+        setRebirth(rebirthData);
+    };
+
+    const fetchInitialData = async () => {
         if (!authType || !userAddress) {
             setRedirectToDuck(true);
             setLoaded(true);
@@ -207,40 +238,14 @@ const RebirthPage = (): JSX.Element => {
         }
 
         try {
-            let animalData;
-            let rebirthData: RebirthProps | undefined;
-            switch (true) {
-                case basePath === 'rebirth-duck':
-                    setAnimalType(AnimalType.DUCKS);
-                    animalData = (await ducksService.getOneDuckDetailsV2(nftId)) as IDuckDetailsV2;
-                    rebirthData = await rebirthService.getRebirthByAssetOnAddress(userAddress, nftId);
-                    break;
-                case basePath === 'rebirth-turtle':
-                    setAnimalType(AnimalType.TURTLES);
-                    animalData = (await turtlesService.getOneAnimalDetails(nftId)) as ITurtlesDetails;
-                    rebirthData = await rebirthTurtleService.getRebirthByAssetOnAddress(userAddress, nftId);
-                    break;
-                case basePath === 'rebirth-canine':
-                    setAnimalType(AnimalType.CANINES);
-                    animalData = (await caninesService.getOneAnimalDetails(nftId)) as IAnimalsDetails;
-                    rebirthData = await rebirthCanineService.getRebirthByAssetOnAddress(userAddress, nftId);
-                    break;
-                case basePath === 'rebirth-feline':
-                    setAnimalType(AnimalType.FELINES);
-                    animalData = (await felinesService.getOneAnimalDetails(nftId)) as IAnimalsDetails;
-                    rebirthData = await rebirthFelineService.getRebirthByAssetOnAddress(userAddress, nftId);
-                    break;
-            }
-            if (!rebirthData || rebirthData.status === 'finish') {
+            if (!rebirth || rebirth.status === 'finish') {
                 setRedirectToDuck(true);
                 setLoaded(true);
                 return;
             }
 
             const lastBlockData = await helperService.getBlockchainLastBlockHeader();
-            const canBeClaimedStatus = rebirthData.finishBlock
-                ? lastBlockData.height >= rebirthData.finishBlock
-                : false;
+            const canBeClaimedStatus = rebirth.finishBlock ? lastBlockData.height >= rebirth.finishBlock : false;
             const items = await artefactService.fetchAllArtefactsForUser(userAddress);
             const artDouble = items.filter((item) => item.type === 'ART-GIFT_DOUBL' && !item.onSale);
             if (artDouble.length > 0) {
@@ -248,45 +253,50 @@ const RebirthPage = (): JSX.Element => {
                 setArtefact(artDouble[0]);
             }
 
-            setAnimal(animalData);
             setLoaded(true);
             setLastBlock(lastBlockData);
             setCanBeClaimed(canBeClaimedStatus);
-            setRebirth(rebirthData);
-
-            if (!canBeClaimedStatus) {
-                const intervalPointer2 = setInterval(async () => {
-                    const currentLastBlock = await helperService.getBlockchainLastBlockHeader();
-                    setLastBlock(currentLastBlock);
-                    setCanBeClaimed(
-                        rebirthData?.finishBlock ? currentLastBlock.height >= rebirthData.finishBlock : false,
-                    );
-                }, 5000);
-
-                const intervalPointer = setInterval(() => {
-                    let secondsRemainingValue = getSecondsRemaining(rebirthData?.finishBlock);
-                    secondsRemainingValue = secondsRemainingValue < 0 ? 0 : secondsRemainingValue;
-                    setSecondsRemaining(secondsRemainingValue);
-                }, 1000);
-
-                return () => {
-                    clearInterval(intervalPointer);
-                    clearInterval(intervalPointer2);
-                };
-            }
 
             setTimeout(() => setHideDuck(true), 2900);
         } catch (error) {
             console.error(error);
         }
-
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [nftId, userAddress]);
+    };
 
     useEffect(() => {
-        fetchInitialData();
+        fetchAnimalInitialData();
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
+    useEffect(() => {
+        if (!animal || !rebirth) return;
+        fetchInitialData();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [animal, rebirth]);
+
+    useEffect(() => {
+        if (canBeClaimed) return;
+
+        const checkClaimTime = setInterval(async () => {
+            if (!rebirth || !rebirth.finishBlock) {
+                const currentLastBlock = await helperService.getBlockchainLastBlockHeader();
+                setLastBlock(currentLastBlock);
+                setCanBeClaimed(rebirth?.finishBlock ? currentLastBlock.height >= rebirth.finishBlock : false);
+            }
+        }, 5000);
+
+        const claimTimeInterval = setInterval(async () => {
+            let secondsRemainingValue = getSecondsRemaining(rebirth?.finishBlock);
+            secondsRemainingValue = secondsRemainingValue < 0 ? 0 : secondsRemainingValue;
+            setSecondsRemaining(secondsRemainingValue);
+        }, 1000);
+
+        return () => {
+            clearInterval(checkClaimTime);
+            clearInterval(claimTimeInterval);
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [canBeClaimed, lastBlock]);
 
     if (redirectToDuck) {
         return <Redirect to={getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })} />;

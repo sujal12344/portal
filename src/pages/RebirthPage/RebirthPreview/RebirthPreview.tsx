@@ -29,6 +29,7 @@ const itemNames = {
     'ART-FEED10': '+10 Feed Limit',
     'ART-FEED15': '+15 Feed Limit',
     'ART-FEED20': '+20 Feed Limit',
+    'ART-FEED25': '+25 Feed Limit',
     'ART-FEED50': '+50 Feed Limit',
     'ART-FEED100': '+100 Feed Limit',
     'ART-CROWN': 'Crown',

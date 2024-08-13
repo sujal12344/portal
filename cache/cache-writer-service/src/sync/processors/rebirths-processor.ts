@@ -9,6 +9,7 @@ const TURTLE_REBIRTH_DAPP_ADDRESS = configService.getValue('TURTLE_REBIRTH_DAPP_
 const CANINE_REBIRTH_DAPP_ADDRESS = configService.getValue('CANINE_REBIRTH_DAPP_ADDRESS');
 const ANIMAL_REBIRTH_METHOD_NAME = 'initRebirth';
 
+
 const processRebirths = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
         const ifInvokedBy = getInvocation(transaction.invokeMethod);

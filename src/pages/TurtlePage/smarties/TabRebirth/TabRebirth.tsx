@@ -17,6 +17,7 @@ import Button from '$/components/common/Button';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useTurtleRebirthPrice, { useTurtleRebirthSpentCoupons } from '$/hooks/prices/useTurtleRebirth';
 import { showErrorMessage } from '$/services/utils';
+import { fixFloat } from '$/utils/formatNumber';
 
 import Header from '../../components/Header';
 import LockedIfBusy from '../../components/LockedIfBusy';
@@ -115,16 +116,16 @@ const TabRebirth: FC = () => {
                         <Button fluid size="medium" onClick={handleReborn}>
                             {rebirthPrice === 0
                                 ? t('turtlepage.rebirth_tab.btn_free_text', {
-                                      rebirthPrice,
+                                      rebirthPrice: fixFloat(rebirthPrice, { maxDecimals: 4 }),
                                       showWavesPrice,
                                       showSpicePrice,
-                                      rebirthSpentCoupuns,
+                                      rebirthSpentCoupuns: fixFloat(rebirthSpentCoupuns, { maxDecimals: 4 }),
                                   })
                                 : t('turtlepage.rebirth_tab.btn_text', {
-                                      rebirthPrice,
+                                      rebirthPrice: fixFloat(rebirthPrice, { maxDecimals: 4 }),
                                       showWavesPrice,
                                       showSpicePrice,
-                                      rebirthSpentCoupuns,
+                                      rebirthSpentCoupuns: fixFloat(rebirthSpentCoupuns, { maxDecimals: 4 }),
                                   })}
                         </Button>
                     </LockedIfBusy>

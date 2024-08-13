@@ -20,7 +20,10 @@ export const omitZeros = (n: number, maxDecimals = 8): number => {
 
 export const separateThousands = (number = 0): string => number?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\xa0');
 
-export const fixFloat = (number: number, { maxDecimals = 0 }: { maxDecimals?: number } = {}): number =>
+export const fixFloat = (number: number | integer, { maxDecimals = 0 }: { maxDecimals?: number } = {}): number =>
     Math.round(number * 10 ** maxDecimals) / 10 ** maxDecimals;
+
+export const fixFloatRoundUp = (number: number | integer, { maxDecimals = 0 }: { maxDecimals?: number } = {}): number =>
+    Math.ceil(number * 10 ** maxDecimals) / 10 ** maxDecimals;
 
 export const formatPercent = (n: number): number => Math.min(Math.round(n * 100), 100);

@@ -493,7 +493,7 @@
         },
         "full_guide": "Duckling Guide",
         "buy_free": "Get duckling for {{ducklingSpentCoupons}} $vEGG",
-        "buy": "Buy duckling for {{price}} EGG, saved {{ducklingSpentCoupons}} EGG",
+        "buy": "Buy duckling for {{price}} EGG, and {{ducklingSpentCoupons}} vEGG",
         "duckling_overview": "Duckling overview",
         "feed_limit": {
             "title": "Current Feed Limit",
@@ -675,7 +675,7 @@
         },
         "breed_button": {
             "mixed_payments": "Breed! for {{breedingDiscountedValue}} {{assetType}} and {{breedingSpentCoupons}} {{secondAssetType}}",
-            "single_payment": "Breed!, for {{breedingSpentCoupons}}"
+            "single_payment": "Breed!, for {{breedingSpentCoupons}} {{assetType}}"
         },
         "description": "Select 2 {{animalType}} to breed and get a new unique one. <br/> As a result of breeding, parent {{animalType}} will become sterile and won't be able to breed anymore.",
         "about_animal_description": "Want know more about {{animalType}}? Check:",

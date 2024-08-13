@@ -15,6 +15,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 import ducklingIcon from '$/assets/svg/duckling.svg';
+import { fixFloatRoundUp } from '$/utils/formatNumber';
 
 import st from './HatchDuckPage.module.scss';
 
@@ -63,8 +64,8 @@ const BuyDuckling = (): JSX.Element => {
                         {ducklingPrice === 0
                             ? t('hatch_duckling.buy_free', { ducklingSpentCoupons })
                             : t('hatch_duckling.buy', {
-                                  price: toEggs(ducklingPrice),
-                                  ducklingSpentCoupons: ducklingSpentCoupons.toFixed(4),
+                                  price: fixFloatRoundUp(toEggs(ducklingPrice), { maxDecimals: 4 }),
+                                  ducklingSpentCoupons: fixFloatRoundUp(ducklingSpentCoupons, { maxDecimals: 4 }),
                               })}
                     </span>
                 </Button>
