@@ -42,7 +42,6 @@ const BredDucklingPage = (): JSX.Element => {
 
     const freeGeneItem = items === undefined ? ({} as IArtefact) : items.find((item) => item.type === 'ART-FREEGENE');
     const fixGeneItem = items === undefined ? ({} as IArtefact) : items.find((item) => item.type === 'ART-FIXGENE');
-
     if (isLoading) {
         return <Preloader />;
     }
@@ -79,7 +78,7 @@ const BredDucklingPage = (): JSX.Element => {
                             <TurnIntoDuckFreeGene item={freeGeneItem} />
                         )}
                         {fixGeneItem && isOwner && growth >= feedNeeded && !blacklisted && (
-                            <TurnIntoDuckFixGene item={fixGeneItem} />
+                            <TurnIntoDuckFixGene fixGeneItem={fixGeneItem} />
                         )}
                     </div>
                 </div>

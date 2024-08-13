@@ -46,6 +46,11 @@
     z-index: 9999 !important;
 }
 
+.successModalAnimalPreview {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
 /* .buttonConfirm {
     width: 40%;
 } */

@@ -7,26 +7,25 @@ import useFelinePageData from '$/pages/HatchFelinePage/hooks/usePageData';
 import { usePageData as useTurtlePageData } from '$/pages/HatchTurtlePage/hooks';
 
 import HatchingBreedingAnimal from './HatchingBreedingAnimal';
-import { breedingContext } from '../context';
+import { breedingContext, claimContext } from '../context';
 
 const TurtleHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: boolean }): JSX.Element => {
+    const { setUpdatePageData } = useContext(claimContext);
     const {
         breedingTurtles = [],
         lastBlock: turtleLastBlock,
         updatePageData: turtlesUpdatePageData,
         refetchBreeding,
     } = useTurtlePageData();
-
     const newBreedingTurtles = breedingTurtles.map(({ turtleId, ...rest }) => ({
         ...rest,
         animalId: turtleId,
     }));
-
     useEffect(() => {
+        setUpdatePageData(turtlesUpdatePageData);
         (async () => {
             refetchBreeding();
-        })();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        })(); // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [onRefetch]);
 
     return (
@@ -49,6 +48,7 @@ const TurtleHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: bool
     );
 };
 const CanineHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: boolean }): JSX.Element => {
+    const { setUpdatePageData } = useContext(claimContext);
     const {
         breedingCanines = [],
         lastBlock: canineLastBlock,
@@ -57,6 +57,7 @@ const CanineHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: bool
     } = useCaninePageData();
 
     useEffect(() => {
+        setUpdatePageData(caninesUpdatePageData);
         (async () => {
             refetchBreeding();
         })();
@@ -83,6 +84,7 @@ const CanineHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: bool
     );
 };
 const FelineHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: boolean }): JSX.Element => {
+    const { setUpdatePageData } = useContext(claimContext);
     const {
         breedingFelines = [],
         lastBlock: felineLastBlock,
@@ -91,6 +93,7 @@ const FelineHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: bool
     } = useFelinePageData();
 
     useEffect(() => {
+        setUpdatePageData(felinesUpdatePageData);
         (async () => {
             refetchBreeding();
         })();

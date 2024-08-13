@@ -17,9 +17,9 @@ import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import felinesService from '$/services/api/felines/instance';
 import HatchedAnimalCard from '$/components/Cards/HatchedAnimalCard';
 import HatchingAnimalCard from '$/components/Cards/HatchingAnimalCard';
+import AnimalPreview from '$/pages/HatchAnimalPage/AnimalPreview';
 
 import st from './HatchingFeline.module.scss';
-import AnimalPreview from '../../HatchAnimalPage/AnimalPreview';
 import usePageData from '../hooks/usePageData';
 
 interface State {
@@ -136,8 +136,9 @@ const HatchingFeline: FC<Props> = ({ animal, updatePageData, lastBlock }) => {
             onClick={claimTheAnimal}
             animalClaimedSwalOptions={state.animalClaimedSwalOptions}
             animalType="feline"
+            animal={animal}
+            updatePageData={updatePageData}
         />
     );
 };
-
 export default HatchingFeline;

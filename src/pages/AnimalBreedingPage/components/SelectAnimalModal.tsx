@@ -1,7 +1,6 @@
 import { Modal, ModalBody, ModalHeader, Spinner } from 'reactstrap';
 import { useContext, useEffect } from 'react';
-
-import { capitalize } from '$shared/utils';
+import { useTranslation } from 'react-i18next';
 
 import { CardsContainer } from '$/components/Cards';
 import useAuth from '$/hooks/useAuth';
@@ -11,7 +10,7 @@ import useFetchAnimalsToBreeding from '../utils/useFetchAnimalsToBreeding';
 import { breedingContext } from '../context';
 
 const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
-    const animalType = capitalize(path);
+    const { t } = useTranslation();
     const { userAddress } = useAuth();
     const {
         setOpenAnimalModal,
@@ -57,7 +56,7 @@ const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
     return (
         <Modal isOpen={openAnimalModal} size="xl" toggle={onCloseModal}>
             <ModalHeader>
-                <h3>{animalType}</h3>
+                <h3>{t(`animals.${path}`)}</h3>
             </ModalHeader>
             <ModalBody>
                 <CardsContainer>
@@ -67,7 +66,7 @@ const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
                         ))
                     ) : (
                         <h3>
-                            <Spinner /> Loading...
+                            <Spinner /> {t('common.loading')}...
                         </h3>
                     )}
                 </CardsContainer>

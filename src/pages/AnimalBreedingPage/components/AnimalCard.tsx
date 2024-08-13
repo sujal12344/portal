@@ -1,6 +1,7 @@
-import { CANINE_COLORS, DUCK_COLORS, FELINE_COLORS, TURTLE_COLORS } from '$shared/constants';
+import { ANIMAL_COLORS } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
-import { AnimalType } from '$shared/types/animals';
+import { AnimalColorsProps } from '$shared/types/animals';
+import { singularize } from '$shared/utils';
 
 import { Card } from '$/components/Cards/Card';
 import useAnimalParams from '$/hooks/animals/useAnimalParams';
@@ -20,32 +21,11 @@ type AnimalCardProps = {
 };
 
 const AnimalCard = ({ animal, path, selectAnimal, text }: AnimalCardProps): JSX.Element => {
-    let animalColors: { [key: string]: string };
-    let animalType: AnimalType;
     const { data } = useFetchOneAnimalDetails(path, animal.assetId);
     const house = useDucksHouseTags(animal);
-
-    switch (true) {
-        case path === 'ducks':
-            animalColors = DUCK_COLORS;
-            animalType = AnimalType.DUCKS;
-            break;
-        case path === 'turtles':
-            animalColors = TURTLE_COLORS;
-            animalType = AnimalType.TURTLES;
-            break;
-        case path === 'canines':
-            animalColors = CANINE_COLORS;
-            animalType = AnimalType.CANINES;
-            break;
-        case path === 'felines':
-            animalColors = FELINE_COLORS;
-            animalType = AnimalType.FELINES;
-            break;
-        default:
-            animalType = AnimalType.DUCKS;
-            animalColors = DUCK_COLORS;
-    }
+    const animalProps = ANIMAL_COLORS.find(
+        ({ animalType: type }) => singularize(path).toUpperCase() === type,
+    ) as AnimalColorsProps;
 
     const {
         bgColor,
@@ -53,7 +33,7 @@ const AnimalCard = ({ animal, path, selectAnimal, text }: AnimalCardProps): JSX.
         animalDetails,
         generationName,
         generationNumber,
-    } = useAnimalParams({ assetId: animal.assetId, name: animal.name }, animalType) || {};
+    } = useAnimalParams({ assetId: animal.assetId, name: animal.name }, animalProps.animalType) || {};
     const tagsParams = {
         assetId: animal.assetId,
         bgColor,
@@ -71,7 +51,7 @@ const AnimalCard = ({ animal, path, selectAnimal, text }: AnimalCardProps): JSX.
 
     const bg = isBirthdayEvent()
         ? `center / cover url("/${path}/birthday-bg/${color}.svg")`
-        : `#${animalColors[color]}`;
+        : `#${animalProps.colors[color]}`;
 
     const buttonText = { text: text ?? 'Select' };
 

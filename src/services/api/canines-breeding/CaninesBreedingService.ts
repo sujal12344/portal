@@ -3,6 +3,7 @@ import CommonAnimalsBreedingService from '$shared/services/animals-breeding/Comm
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { getAddress } from '$shared/domain/constants';
 import { CANINE_GENERATION_NAMES } from '$shared/constants/canines';
+import { AnimalBreedingDataMatch } from '$shared/types/animals';
 
 import { DUXPLORER_URL } from '$/constants';
 
@@ -29,6 +30,8 @@ class FrontendCaninesBreedingService extends CommonAnimalsBreedingService {
     transactionService = transactionService;
 
     assetsService = assetsService;
+
+    protected ANIMAL_BREEDING_DATA_MATCH = AnimalBreedingDataMatch.CANINE;
 }
 
 export default FrontendCaninesBreedingService;

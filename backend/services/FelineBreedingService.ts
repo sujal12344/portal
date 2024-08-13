@@ -1,6 +1,7 @@
 import { getAddress } from '$shared/domain/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import CommonAnimalsBreedingService from '$shared/services/animals-breeding/CommonAnimalsBreedingService';
+import { AnimalBreedingDataMatch } from '$shared/types/animals';
 
 import { DUXPLORER_URL } from '../constants';
 
@@ -25,6 +26,8 @@ class BackendFelineBreedingService extends CommonAnimalsBreedingService {
     INCUBATOR_DAPP_ADDRESS = FELINES_INCUBATOR_DAPP;
 
     ANIMAL_PREFIXES: ANIMAL_PREFIXES.FELI;
+
+    protected ANIMAL_BREEDING_DATA_MATCH = AnimalBreedingDataMatch.FELINE;
 }
 
 const felineBreedingService = new BackendFelineBreedingService();

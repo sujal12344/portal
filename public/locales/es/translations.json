@@ -627,7 +627,9 @@
         },
         "claim": {
             "claim_btn_ready": "Reclama el pato",
-            "claim_btn_in_progress": "Criando un duck..."
+            "claim_btn_in_progress": "Criando un duck...",
+            "claim_with_free_gene": "Reclamar con GeneGratis",
+            "claim_with_fix_gene": "Reclamar con GenFijo"
         }
     },
     "breeding": {
@@ -661,10 +663,10 @@
         "preview": "avance",
         "breeding_in_progress": "Crianza en progreso...",
         "breed": "Criar",
-        "apply_lost_gene": "Aplicar el gen del pato perdido",
-        "apply_breeding_vaccine": "Aplicar vacuna de cría",
+        "apply_free_gene": "Aplicar el Gen gratis",
+        "apply_fix_gene": "Aplicar vacuna de cría",
         "lost_gene": {
-            "title": "Gen del pato perdido",
+            "title": "Gen gratis",
             "description": "Agregue un gen aleatorio de un pato génesis que ya no puede nacer",
             "apply": "Aplicar y reclamar el pato"
         },
@@ -1086,7 +1088,7 @@
             "chances": {
                 "phoenix": "Phoenix pato Jackpot",
                 "génesis": "Pato Génesis",
-                "gene_artefact": "Artefacto genético del pato perdido",
+                "gene_artefact": "Artefacto gen gratis",
                 "feed_10": "Artefacto de límite de alimentación +10",
                 "feed_50": "+50 Límite de alimentación Artefacto",
                 "feed_100": "Artefacto de límite de alimentación +100",
@@ -1204,7 +1206,7 @@
             "chances": {
                 "phoenix": "Pato Phoenix Jackpot",
                 "genesis": "Pato Génesis ÚNICO",
-                "gene_artefact": "Artefacto genético del pato perdido",
+                "gene_artefact": "Artefacto de gen gratis",
                 "feed_10": "Artefacto de límite de alimentación +10",
                 "feed_50": "+50 Límite de alimentación Artefacto",
                 "feed_100": "Artefacto de límite de alimentación +100",
@@ -1721,6 +1723,7 @@
         "loading": "Cargando",
         "show": "Mostrar",
         "all": "Todo",
+        "confirm": "Confirmar",
         "are_you_sure": "¿Estás seguro?",
         "smth_went_wrong": "Algo salió mal...",
         "error_occurred": "Ocurrió un error: {{message}}",
@@ -2173,9 +2176,9 @@
             "mirror_description": "Crea una copia exacta de cualquier pato anterior a la generación génesis. Obtiene un nuevo número y logros actualizados",
             "unique-duck_title": "Jackpot pato personalizado",
             "unique-duck_description": "Decide la apariencia de este pato y proporciona referencias a nuestros artistas. Este NFT tendrá una rareza del 100 % y se considera un jackpot pato",
-            "extinct-gene_title": "Gen del pato perdido",
+            "extinct-gene_title": "Gen gratis",
             "extinct-gene_description": "Al reproducirse, agrega un gen aleatorio de un pato génesis que ya no puede nacer",
-            "vaccine_title": "Vacuna reproductiva",
+            "fix_gene_title": "Gen Gratis",
             "vaccine_description": "Le permite seleccionar manualmente qué gen de los padres se seleccionará para un rasgo determinado al reproducirse",
             "mega-duck-house_title": "Casa del Mega pato",
             "mega-duck-house_description": "Proporciona espacio para que se posen hasta 10 ducks, aumentando su productividad en un 15%",
@@ -2191,9 +2194,9 @@
             "cape_description": "Artefacto cosmético. No todos los patos usan capas. El que la usa lo hace únicamente para lucir genial.",
             "custom_title": "Jackpot pato personalizado",
             "custom_description": "Decide la apariencia de este pato y proporciona referencias a nuestros artistas. Este NFT tendrá una rareza del 100% y se considera un jackpot pato",
-            "lost_title": "Gen del pato perdido",
+            "lost_title": "Gen gratis",
             "lost_description": "Al reproducirse, agrega un gen aleatorio de un pato génesis que ya no puede nacer",
-            "breeding_title": "Vacuna reproductiva",
+            "breeding_title": "Gen Gratis",
             "breeding_description": "Le permite seleccionar manualmente qué gen de los padres se seleccionará para un rasgo determinado al reproducirse",
             "mega_title": "Casa del Mega pato ",
             "mega_description": "Proporciona espacio para que se posen hasta 10 ducks, aumentando su productividad en un 15%",
@@ -2224,7 +2227,7 @@
                 "description": "Le permite seleccionar manualmente qué gen de los predecesores se seleccionará para un rasgo determinado al reproducirse. De uso unico."
             },
             "art_freegene": {
-                "title": "Gen Libre",
+                "title": "Gen gratis",
                 "description": "Al reproducirse, añade un gen aleatorio de un pato génesis que ya no pueda nacer. De uso unico."
             },
             "art_mirror": {

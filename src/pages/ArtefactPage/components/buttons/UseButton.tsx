@@ -28,7 +28,7 @@ const UseButton = (): JSX.Element | null => {
         case artefactService.isStakeable(item.type):
             return <StakeButton artefact={item} />;
 
-        case artefactService.isBreeding(item.type):
+        case artefactService.isBreeding(item.type) && !(item.type === 'ART-FIXGENE' || item.type === 'ART-FREEGENE'):
             return (
                 <Link
                     to={generatePath(ROUTES.DUCKLINGS, {

@@ -4,6 +4,13 @@ import { Nft } from './assets';
 
 export type ContractAnimalType = 'duck' | 'turtle' | 'cani' | 'felines';
 
+export enum AnimalBreedingDataMatch {
+    DUCK = 'duckling',
+    TURTLE = 'turtle',
+    CANINE = 'canine',
+    FELINE = 'feline',
+}
+
 type AnimalTypeAcronyms = 'DUCK' | 'TLTR' | 'CANI' | 'FELI';
 
 export interface HatchingAnimalsParams {
@@ -178,4 +185,11 @@ export interface AnimalDetailsFarmingParams {
     farmingPower: number;
     globalFarmingPower: number;
     stakedBefore: boolean;
+}
+
+export interface AnimalColorsProps {
+    animalType: AnimalType;
+    colors: {
+        [key: string]: string;
+    };
 }

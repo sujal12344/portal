@@ -51,7 +51,6 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
         progressElement: null,
         secondsRemaining: 0,
     });
-
     const claimTheAnimal = useEffectiveCallback(async () => {
         const { address, txId } = animal;
         let authentication = authService.finishBreedAnimalsHatching;
@@ -170,6 +169,8 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
             onClick={claimTheAnimal}
             animalClaimedSwalOptions={state.turtleClaimedSwalOptions}
             animalType={singularize(animalType)}
+            animal={animal}
+            updatePageData={updatePageData}
         />
     );
 };

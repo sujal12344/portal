@@ -2,9 +2,9 @@ import React, { FC, ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
-import { ANIMAL_COLORS, TURTLE_COLORS } from '$shared/constants';
+import { ANIMAL_COLORS } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
-import { AnimalType, IAnimalsDetails } from '$shared/types/animals';
+import { AnimalColorsProps, AnimalType, IAnimalsDetails } from '$shared/types/animals';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { useAnimalDetails, useAnimalParams } from '$/hooks/animals';
@@ -86,7 +86,7 @@ const Animal: FC<IProps> = (props) => {
         const duckDetailsData = useAnimalDetails(assetId, animal);
         fp = duckDetailsData.data?.farmingParams?.farmingPower;
     }
-
+    const animalProps = ANIMAL_COLORS.find(({ animalType }) => animalType === animal) as AnimalColorsProps;
     const href = to || getUrl(ROUTES[animal], { nftId: assetId, tab: EAnimalTabs.MAIN });
     const { name: title, image } = animalDetails || {};
     const animalDetailsResponse = useAnimalDetails(assetId, animal);
@@ -124,11 +124,8 @@ const Animal: FC<IProps> = (props) => {
         case isBirthdayEvent():
             bg = `center / cover url("/animals/birthday-bg/${color}.svg")`;
             break;
-        case Object.keys(TURTLE_COLORS).some((key) => key === color) && animal === AnimalType.TURTLES:
-            bg = `#${TURTLE_COLORS[color]}`;
-            break;
         default:
-            bg = `#${ANIMAL_COLORS[color]}`;
+            bg = `#${animalProps.colors[color]}`;
             break;
     }
 

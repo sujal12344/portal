@@ -4,6 +4,7 @@ import { getAddress } from '../../domain/constants';
 import CommonAnimalsBreedingService from '../animals-breeding/CommonAnimalsBreedingService';
 import { TURTLE_GENERATION_NAMES } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
+import { AnimalBreedingDataMatch } from '$shared/types/animals';
 
 const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
 const TURTLES_BREEDER_DAPP_ADDRESS = getAddress('TURTLES_BREEDER_DAPP');
@@ -21,6 +22,8 @@ abstract class CommonTurtlesBreedingService extends CommonAnimalsBreedingService
     protected abstract assetsService: CommonAssetsService;
 
     protected abstract transactionService: CommonTransactionService;
+
+    protected ANIMAL_BREEDING_DATA_MATCH = AnimalBreedingDataMatch.TURTLE;
 }
 
 export default CommonTurtlesBreedingService;

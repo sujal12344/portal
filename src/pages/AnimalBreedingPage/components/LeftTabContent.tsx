@@ -1,14 +1,22 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
+import { useContext } from 'react';
+import { Modal, ModalBody } from 'reactstrap';
 
 import { AnimalType } from '$shared/types/animals';
 import { BreedingLinks } from '$shared/utils/links';
+import { singularize } from '$shared/utils';
+import { IArtefact } from '$shared/types';
 
 import ExternalLink from '$/components/common/ExternalLink';
 import { ROUTES } from '$/constants';
+import ApplyFixGeneModalContent from '$/pages/DucklingPage/BredDucklingPage/smarties/TurnIntoDuckFixGene/hooks/ApplyFixGeneModalContent';
+import useAuth from '$/hooks/useAuth';
+import useArtefactUser from '$/hooks/items/useArtefactUser';
 
 import st from '../AnimalBreedingPage.module.scss';
 import AnimalHatchingCard from './AnimalHatchingCard';
+import { claimContext } from '../context';
 
 type LeftTabContentProps = {
     url: string;
@@ -17,9 +25,13 @@ type LeftTabContentProps = {
 
 const LeftTabContent = ({ url, felineIsEnabled }: LeftTabContentProps): JSX.Element => {
     const location = useLocation();
+    const { userAddress } = useAuth();
     const path = location.pathname.split('/')[2];
     const { t } = useTranslation();
-
+    const { openFixGeneModal, setOpenFixGeneModal } = useContext(claimContext);
+    const { data: items } = useArtefactUser(userAddress);
+    const fixGeneItem = items === undefined ? ({} as IArtefact) : items.find((item) => item.type === 'ART-FIXGENE');
+    const { animal } = useContext(claimContext);
     const filterAnimalToggle = (animal: AnimalType) => {
         if (!felineIsEnabled && animal === AnimalType.FELINES) {
             return false;
@@ -28,46 +40,59 @@ const LeftTabContent = ({ url, felineIsEnabled }: LeftTabContentProps): JSX.Elem
     };
 
     return (
-        <div className={st.leftTabContainer}>
-            <div className={st.pageDescriptionContainer}>
-                <p>
-                    <Trans
-                        i18nKey="breeding.description"
-                        values={{ animalType: t(`breeding_calculator.${path}`).toLowerCase() }}
-                    />
-                </p>
-                <p>
-                    <Trans
-                        i18nKey="breeding.about_animal_description"
-                        values={{ animalType: t(`breeding_calculator.${path}`).toLowerCase() }}
-                    />
-                </p>
-                <div className={st.guideLinks}>
-                    <ExternalLink href={BreedingLinks.HowToBreed}>
-                        <Trans i18nKey="breeding.empty.guide" />
-                    </ExternalLink>
-                    <ExternalLink href={ROUTES.BREEDING_CALCULATOR}>
-                        <Trans i18nKey="breeding.empty.calculator" />
-                    </ExternalLink>
+        <>
+            <div className={st.leftTabContainer}>
+                <div className={st.pageDescriptionContainer}>
+                    <p>
+                        <Trans
+                            i18nKey="breeding.description"
+                            values={{ animalType: t(`breeding_calculator.${path}`).toLowerCase() }}
+                        />
+                    </p>
+                    <p>
+                        <Trans
+                            i18nKey="breeding.about_animal_description"
+                            values={{ animalType: t(`breeding_calculator.${path}`).toLowerCase() }}
+                        />
+                    </p>
+                    <div className={st.guideLinks}>
+                        <ExternalLink href={BreedingLinks.HowToBreed}>
+                            <Trans i18nKey="breeding.empty.guide" />
+                        </ExternalLink>
+                        <ExternalLink href={ROUTES.BREEDING_CALCULATOR}>
+                            <Trans i18nKey="breeding.empty.calculator" />
+                        </ExternalLink>
+                    </div>
+                </div>
+                <div className={st.breedingLinksContainer}>
+                    {Object.values(AnimalType)
+                        .filter(filterAnimalToggle)
+                        .map((animal) => {
+                            const animalName = `${animal}s`.toLowerCase();
+
+                            return (
+                                <Link key={animal} className={st.breedingLinks} to={`${url}/${animalName}`}>
+                                    {`${t('breeding.breeding')} ${t(`animals.${animalName}`).toLowerCase()}`}
+                                </Link>
+                            );
+                        })}
+                </div>
+                <div className={st.hatchingcardsContainer}>
+                    <AnimalHatchingCard path={path} />
                 </div>
             </div>
-            <div className={st.breedingLinksContainer}>
-                {Object.values(AnimalType)
-                    .filter(filterAnimalToggle)
-                    .map((animal) => {
-                        const animalName = `${animal}s`.toLowerCase();
-
-                        return (
-                            <Link key={animal} className={st.breedingLinks} to={`${url}/${animalName}`}>
-                                {`${t('breeding.breeding')} ${t(`animals.${animalName}`).toLowerCase()}`}
-                            </Link>
-                        );
-                    })}
-            </div>
-            <div className={st.hatchingcardsContainer}>
-                <AnimalHatchingCard path={path} />
-            </div>
-        </div>
+            {openFixGeneModal && (
+                <Modal isOpen={openFixGeneModal} toggle={() => setOpenFixGeneModal(false)} className={st.fixGeneModal}>
+                    <ModalBody>
+                        <ApplyFixGeneModalContent
+                            activeBreedingTx={animal?.txId}
+                            animalType={singularize(path).toUpperCase() as AnimalType}
+                            fixGeneItem={fixGeneItem}
+                        />
+                    </ModalBody>
+                </Modal>
+            )}
+        </>
     );
 };
 

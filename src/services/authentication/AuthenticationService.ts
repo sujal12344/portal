@@ -114,6 +114,14 @@ class AuthenticationService {
         },
     };
     dappAnimalBreeder: DappAnimalMap = {
+        [ANIMAL_PREFIXES.DUCK]: {
+            dapp: BREEDER_DAPP_ADDRESS,
+            asset: null,
+        },
+        [ANIMAL_PREFIXES.TURTLE]: {
+            dapp: TURTLES_BREEDER_DAPP_ADDRESS,
+            asset: null,
+        },
         [ANIMAL_PREFIXES.CANI]: {
             dapp: CANINES_BREEDER_DAPP_ADDRESS,
             asset: WAVES_ASSET_ID,
@@ -2481,17 +2489,45 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    applyBreedingVaccineArtefact = async (
+    applyFixGeneArtefact = async (
         authType,
         breedingTxId: txId,
-        ducklingId: assetId,
         artefactId: assetId,
         fromParent: integer,
         fixedGenePosition: integer,
         extraFee,
+        animalType: ANIMAL_PREFIXES,
+        ducklingId?: assetId,
     ) => {
+        const duckPayments = [
+            {
+                assetId: artefactId,
+                amount: 1,
+            },
+            {
+                assetId: ducklingId as string,
+                amount: 1,
+            },
+            {
+                assetId: WAVES_ASSET_ID,
+                amount: extraFee,
+            },
+        ];
+        const animalPayments = [
+            {
+                assetId: artefactId,
+                amount: 1,
+            },
+            {
+                assetId: WAVES_ASSET_ID,
+                amount: extraFee,
+            },
+        ];
+
+        const payments = animalType === ANIMAL_PREFIXES.DUCK ? duckPayments : animalPayments;
+
         const txOptions = {
-            dApp: LOOT_BOXES_DAPP_ADDRESS,
+            dApp: this.dappAnimalBreeder[animalType].dapp,
             call: {
                 function: 'fixedGene',
                 args: [
@@ -2509,34 +2545,49 @@ class AuthenticationService {
                     },
                 ],
             },
-            payment: payment([
-                {
-                    assetId: artefactId,
-                    amount: 1,
-                },
-                {
-                    assetId: ducklingId,
-                    amount: 1,
-                },
-                {
-                    assetId: WAVES_ASSET_ID,
-                    amount: extraFee,
-                },
-            ]),
+            payment: payment(payments),
         };
 
         return this.doSign(authType, txOptions);
     };
 
-    applyLostGeneArtefact = async (
+    applyFreeGeneArtefact = async (
         authType,
         breedingTxId: txId,
         artefactId: assetId,
-        ducklingId: assetId,
         extraFee,
+        animalType: ANIMAL_PREFIXES,
+        ducklingId?: assetId,
     ) => {
+        const duckPayments = [
+            {
+                assetId: artefactId,
+                amount: 1,
+            },
+            {
+                assetId: ducklingId as string,
+                amount: 1,
+            },
+            {
+                assetId: WAVES_ASSET_ID,
+                amount: extraFee,
+            },
+        ];
+        const animalPayments = [
+            {
+                assetId: artefactId,
+                amount: 1,
+            },
+            {
+                assetId: WAVES_ASSET_ID,
+                amount: extraFee,
+            },
+        ];
+
+        const payments = animalType === ANIMAL_PREFIXES.DUCK ? duckPayments : animalPayments;
+
         const txOptions = {
-            dApp: LOOT_BOXES_DAPP_ADDRESS,
+            dApp: this.dappAnimalBreeder[animalType].dapp,
             call: {
                 function: 'freeGene',
                 args: [
@@ -2546,20 +2597,7 @@ class AuthenticationService {
                     },
                 ],
             },
-            payment: payment([
-                {
-                    assetId: artefactId,
-                    amount: 1,
-                },
-                {
-                    assetId: ducklingId,
-                    amount: 1,
-                },
-                {
-                    assetId: WAVES_ASSET_ID,
-                    amount: extraFee,
-                },
-            ]),
+            payment: payment(payments),
         };
 
         return this.doSign(authType, txOptions);

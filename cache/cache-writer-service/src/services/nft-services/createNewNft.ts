@@ -34,8 +34,6 @@ const BREEDER_DAPP_ADDRESS = configService.getValue('BREEDER_DAPP_ADDRESS');
 const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
 const BREEDING_BABY_DUCKS_DAPP_ADDRESS = configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS');
 
-//const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
-
 const achievementsProcessor = DucksAchievementsProcessor.getInstance();
 const ducklingsProcessor = DucklingsProcessor.getInstance();
 
@@ -136,11 +134,9 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         } else {
             issueNumber = animalResponse.issueNumber;
         }
-
         const finishDuckHatching = ifInvokedBy(TURTLES_INCUBATOR_DAPP_ADDRESS, TURTLES_BREEDER_DAPP_ADDRESS)
-            .methods('finishTRTLHatching', 'finishRebirth')
+            .methods('finishTRTLHatching', 'finishRebirth, fixedGene, freeGene')
             .get();
-
         const startHatchingTxId = finishDuckHatching?.args[0]?.toString();
 
         const parents = startHatchingTxId ? await getTurtlesParents(transaction, startHatchingTxId) : [];
@@ -192,7 +188,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         }
 
         const finishAnimalHatching = ifInvokedBy(incubatorDappAddress, breederDappAddress)
-            .methods('finishHatching', 'finishRebirth')
+            .methods('finishHatching', 'finishRebirth', 'fixedGene', 'freeGene')
             .get();
 
         const startHatchingTxId = finishAnimalHatching?.args[0]?.toString();

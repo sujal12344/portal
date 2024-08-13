@@ -134,6 +134,8 @@ const HatchingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock }) => {
             onClick={claimTheAnimal}
             animalClaimedSwalOptions={state.animalClaimedSwalOptions}
             animalType="canine"
+            animal={animal}
+            updatePageData={updatePageData}
         />
     );
 };

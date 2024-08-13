@@ -11,7 +11,7 @@ import type { BreedingAnimal, Children, GenotypeAmount } from '../animals-breedi
 import { isAddress } from '$shared/domain/guards';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { AnimalId } from '../animals-incubator/data-types';
-import { HatchingAnimalsParams, PossibleAnimal } from '$shared/types/animals';
+import { AnimalBreedingDataMatch, HatchingAnimalsParams, PossibleAnimal } from '$shared/types/animals';
 
 const getNftChildrenKey = (nftId) => `asset_${nftId}_children`;
 
@@ -19,6 +19,7 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
     protected abstract DAPP_ADDRESS: addressId;
     protected abstract INCUBATOR_DAPP_ADDRESS: string;
     protected abstract ANIMAL_PREFIXES: ANIMAL_PREFIXES;
+    protected abstract ANIMAL_BREEDING_DATA_MATCH: AnimalBreedingDataMatch;
     protected GENERATION_NAMES: Record<string, { name: string; number: string | number; color: string }> = {};
     protected abstract DUXPLORER_URL: string;
     protected abstract assetsService: CommonAssetsService;
@@ -28,7 +29,9 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
     private hasChildrenCache = new Map<assetId, boolean>();
 
     fetchActiveBreedingList = async (address: addressId): Promise<BiMap<txId, ducklingId>> => {
-        const entries = await this.fetchDataMatch<BreedingAnimal<ANIMAL_PREFIXES>>(`${address}_.*?_duckling`);
+        const entries = await this.fetchDataMatch<BreedingAnimal<ANIMAL_PREFIXES>>(
+            `${address}_.*?_${this.ANIMAL_BREEDING_DATA_MATCH}`,
+        );
 
         return entries.reduce(
             (bimap, { key, value }) => bimap.set(getKeyPart(key, 1), value),

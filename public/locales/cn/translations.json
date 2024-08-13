@@ -855,9 +855,9 @@
             "mirror_description": "Create an exact copy of any duck older than the genesis generation. It gets a new number and refreshed achievements",
             "unique-duck_title": "Custom Jackpot Duck",
             "unique-duck_description": "Decide on the appearance of this duck and provide reference to our artists. This NFT will have a rarity of 100% and is considered a jackpot duck",
-            "extinct-gene_title": "Lost Duck Gene",
+            "extinct-gene_title": "Free Gene",
             "extinct-gene_description": "When breeding, add a random gene of a genesis duck that can no longer be hatched",
-            "vaccine_title": "Breeding Vaccine",
+            "fix_gene_title": "Fix Gene",
             "vaccine_description": "Allows you to manually select which parent's gene will be selected for a given trait when breeding",
             "mega-duck-house_title": "Mega Duck House",
             "mega-duck-house_description": "Provides room for up to 10 ducks to be perched, increasing their productivity by 15%",
@@ -873,9 +873,9 @@
             "cape_description": "Cosmetic artifact. Not all ducks wear capes. The one wearing it does so purely for the cool looks.",
             "custom_title": "Custom Jackpot Duck",
             "custom_description": "Decide on the appearance of this duck and provide reference to our artists. This NFT will have a rarity of 100% and is considered a jackpot duck",
-            "lost_title": "Lost Duck Gene",
+            "lost_title": "Free Gene",
             "lost_description": "When breeding, add a random gene of a genesis duck that can no longer be hatched",
-            "breeding_title": "Breeding Vaccine",
+            "breeding_title": "Fix Gene",
             "breeding_description": "Allows you to manually select which parent's gene will be selected for a given trait when breeding",
             "mega_title": "Mega Duck House",
             "mega_description": "Provides room for up to 10 ducks to be perched, increasing their productivity by 15%",
@@ -902,11 +902,11 @@
                 "description": "This artefact not only will boost the productivity of 10 ducks by 15% but will also serve as 10 free perches."
             },
             "art_fixgene": {
-                "title": "Breeding Vaccine",
+                "title": "Fix Gene",
                 "description": "Allows you to manually select which parent's gene will be selected for a given trait when breeding. Single-use."
             },
             "art_freegene": {
-                "title": "Lost Duck Gene",
+                "title": "Free Gene",
                 "description": "When breeding, add a random gene of a genesis duck that can no longer be hatched. Single-use."
             },
             "art_mirror": {

@@ -1,3 +1,8 @@
+import { CANINE_COLORS } from './canines';
+import { DUCK_COLORS } from './ducks';
+import { FELINE_COLORS } from './felines';
+import { TURTLE_COLORS } from './turtles';
+
 export const ANIMAL_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
 
 export const ANIMAL_GENERATION_NAMES: Record<
@@ -51,9 +56,22 @@ export const ANIMAL_GENERATION_NAMES: Record<
     },
 } as const;
 
-export const ANIMAL_COLORS = {
-    A: 'd76660',
-    B: 'a955eb',
-    C: '319851',
-    D: '52c5ff',
-};
+// animalType should have the same value that AnimalType enum from types/animals.
+export const ANIMAL_COLORS = [
+    {
+        colors: DUCK_COLORS,
+        animalType: 'DUCK',
+    },
+    {
+        colors: TURTLE_COLORS,
+        animalType: 'TURTLE',
+    },
+    {
+        colors: CANINE_COLORS,
+        animalType: 'CANINE',
+    },
+    {
+        colors: FELINE_COLORS,
+        animalType: 'FELINE',
+    },
+];

@@ -1,5 +1,6 @@
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import CommonTurtlesBreedingService from '$shared/services/turtles-breeding';
+import { AnimalBreedingDataMatch } from '$shared/types/animals';
 
 import { DUXPLORER_URL } from '../constants';
 
@@ -17,6 +18,8 @@ class BackendTurtlesBreedingService extends CommonTurtlesBreedingService {
     transactionService = transactionService;
 
     assetsService = assetsService;
+
+    protected ANIMAL_BREEDING_DATA_MATCH = AnimalBreedingDataMatch.TURTLE;
 }
 
 const turtlesBreedingService = new BackendTurtlesBreedingService();

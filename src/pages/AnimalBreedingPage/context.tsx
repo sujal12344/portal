@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { createContext, Dispatch, FC, SetStateAction, useMemo, useState } from 'react';
+import { createContext, Dispatch, FC, ReactNode, SetStateAction, useMemo, useState } from 'react';
 
 import { Duckling } from '$shared/types';
 
@@ -46,4 +46,35 @@ export const BreedingProvider: FC<{ children: React.ReactNode }> = ({ children }
         [openAnimalModal, selectedFirstAnimal, selectedSecondAnimal, selectedShelf, bornDuckling, refetchBreedingCards],
     );
     return <breedingContext.Provider value={value}> {children} </breedingContext.Provider>;
+};
+
+interface ClaimContext {
+    openFixGeneModal: boolean;
+    setOpenFixGeneModal: Dispatch<SetStateAction<boolean>>;
+    animal: any;
+    setAnimal: Dispatch<SetStateAction<any>>;
+    updatePageData: any;
+    setUpdatePageData: Dispatch<SetStateAction<any>>;
+}
+
+export const claimContext = createContext({} as ClaimContext);
+
+export const ClaimProvider: FC<{ children: ReactNode }> = ({ children }) => {
+    const [openFixGeneModal, setOpenFixGeneModal] = useState(false);
+    const [animal, setAnimal] = useState(null);
+    const [updatePageData, setUpdatePageData] = useState();
+
+    const value = useMemo(
+        () => ({
+            openFixGeneModal,
+            setOpenFixGeneModal,
+            animal,
+            setAnimal,
+            updatePageData,
+            setUpdatePageData,
+        }),
+        [openFixGeneModal, animal, updatePageData],
+    );
+
+    return <claimContext.Provider value={value}> {children} </claimContext.Provider>;
 };

@@ -198,3 +198,9 @@
 .hatchedAnimalImg[class] {
     height: 180px;
 }
+
+.fixGeneModal {
+    > div {
+        border-radius: 20px;
+    }
+}

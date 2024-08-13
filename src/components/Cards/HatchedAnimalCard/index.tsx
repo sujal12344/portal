@@ -1,13 +1,29 @@
-import React, { FC } from 'react';
-import { Trans } from 'react-i18next';
+import { FC, useContext } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { generatePath, useLocation } from 'react-router';
+
+import { IArtefact } from '$shared/types';
+import { AnimalColorsProps, AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
+import { singularize } from '$shared/utils';
+import { ANIMAL_COLORS } from '$shared/constants';
 
 import Swal from '$/components/Swal';
 import icoTooltip from '$/assets/sprite/tooltip.svg';
 import Icon from '$/components/common/Icon';
+import useAuth from '$/hooks/useAuth';
+import useArtefactUser from '$/hooks/items/useArtefactUser';
+import useFreeGene from '$/hooks/useFreeGene';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { showSuccessMessage } from '$/services/utils';
+import { SwalType } from '$/components/common/SwalWrapper/interface';
+import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import { claimContext } from '$/pages/AnimalBreedingPage/context';
+import { ROUTES } from '$/constants';
+import AnimalPreview from '$/pages/HatchAnimalPage/AnimalPreview';
 
-import { Card } from '../Card';
 import st from './HatchedAnimalCard.module.scss';
+import { Card } from '../Card';
 
 interface IProps {
     animalClaimedSwalOptions;
@@ -15,24 +31,125 @@ interface IProps {
     imgClassName?: string;
     onClick: () => void;
     animalType: string;
+    animal: HatchingAnimalsParams;
+    updatePageData: () => void;
 }
 
-const HatchedAnimalCard: FC<IProps> = ({ animalClaimedSwalOptions, onClick, className, imgClassName, animalType }) => (
-    <>
-        <Card
-            isAuth
-            className={cn(st.card, className)}
-            cover={<Icon className={cn(st.img, imgClassName)} item={icoTooltip} />}
-            footer={{
-                text: <Trans i18nKey={`${animalType}_incubator.claim.claim_btn_ready`} />,
-                className: st.footer,
-                buttonClassName: st.btn,
-            }}
-            onClick={onClick}
-        />
+const HatchedAnimalCard: FC<IProps> = ({
+    animalClaimedSwalOptions,
+    onClick,
+    className,
+    imgClassName,
+    animalType,
+    animal,
+    updatePageData,
+}) => {
+    const { userAddress } = useAuth();
+    const { setAnimal } = useContext(claimContext);
+    const { t } = useTranslation();
+    const { data: items } = useArtefactUser(userAddress);
+    const { setOpenFixGeneModal } = useContext(claimContext);
+    const freeGeneItem = items === undefined ? ({} as IArtefact) : items.find((item) => item.type === 'ART-FREEGENE');
+    const fixGeneItem = items === undefined ? ({} as IArtefact) : items.find((item) => item.type === 'ART-FIXGENE');
+    const animalTypeUpper = animalType.toUpperCase() as AnimalType;
+    const { isLoading: isLoadingFreeGene, turnAnimalIntoAnimalFreeGene } = useFreeGene(
+        freeGeneItem,
+        animal.txId,
+        animalTypeUpper,
+    );
+    const path = useLocation().pathname;
+    const isBreedingPage = path.includes('breeding');
+    const animalProps = ANIMAL_COLORS.find(({ animalType }) => animalType === animalTypeUpper) as AnimalColorsProps;
+    const claimAnimalWithFreeGene = useEffectiveCallback(async () => {
+        if (!animal.txId) {
+            return;
+        }
+        const result = await turnAnimalIntoAnimalFreeGene();
+        if (!result) return;
+        const { animalData, animalImage } = result;
 
-        {animalClaimedSwalOptions && <Swal options={animalClaimedSwalOptions} />}
-    </>
-);
+        if (animalData && animalProps) {
+            OpenSwalWrapper(SwalType.Simple, {
+                title: t('breeding.hatching_success_message', { animalType: singularize(t(`animals.${animalType}s`)) }),
+                content: (
+                    <AnimalPreview
+                        name={animalData.name}
+                        assetId={animalData.assetId}
+                        animalImg={animalImage}
+                        color={animalProps.colors}
+                    />
+                ),
+                buttons: {
+                    cancel: {
+                        text: 'Close',
+                        value: 'close',
+                        visible: true,
+                        className: '',
+                        closeModal: true,
+                    },
+                },
+                className: 'swal-modal-footer-blue-center',
+            }).then((value) => {
+                switch (value) {
+                    case 'close': {
+                        const pathToRedirect = generatePath(ROUTES[`${animalType.toUpperCase()}_NO_TAB`], {
+                            nftId: animalData.assetId,
+                        });
+                        window.location.replace(pathToRedirect);
+                        break;
+                    }
 
+                    default:
+                        OpenSwalWrapper(SwalType.ClaimLoader);
+                }
+            });
+
+            showSuccessMessage(t, 'breeding.hatching_success_message', {
+                animalType: singularize(t(`animals.${animalType}s`)),
+            });
+        }
+
+        updatePageData();
+    });
+
+    const claimWithFixGene = () => {
+        setOpenFixGeneModal(true);
+        setAnimal(animal);
+    };
+
+    return (
+        <>
+            <Card
+                isAuth
+                className={cn(st.card, className)}
+                cover={<Icon className={cn(st.img, imgClassName)} item={icoTooltip} />}
+                footer={{
+                    text: <Trans i18nKey={`${animalType}_incubator.claim.claim_btn_ready`} />,
+                    className: st.footer,
+                    buttonClassName: st.btn,
+                    disabled: isLoadingFreeGene,
+                    secondButton:
+                        freeGeneItem && isBreedingPage
+                            ? {
+                                  text: <Trans i18nKey="incubator.claim.claim_with_free_gene" />,
+                                  onClick: claimAnimalWithFreeGene,
+                                  disabled: isLoadingFreeGene,
+                              }
+                            : undefined,
+                    bottomButton:
+                        fixGeneItem && isBreedingPage
+                            ? {
+                                  text: <Trans i18nKey="incubator.claim.claim_with_fix_gene" />,
+                                  onClick: claimWithFixGene,
+                                  disabled: isLoadingFreeGene,
+                              }
+                            : undefined,
+                }}
+                onClick={onClick}
+            />
+
+            {animalClaimedSwalOptions && <Swal options={animalClaimedSwalOptions} />}
+        </>
+    );
+};
 export default HatchedAnimalCard;
