@@ -19,6 +19,7 @@ import genesisDucklingService from '$/services/api/genesis-duckling';
 import Button from '$/components/common/Button';
 import Spinner from '$/components/common/Spinner';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useActiveBreedingList from '$/hooks/baby-ducks/useActiveBreedingList';
 
 import classes from './TurnIntoDuck.module.css';
 
@@ -28,6 +29,9 @@ const TurnIntoDuck = (): JSX.Element => {
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
     const { data: duckling } = useBabyDuckDetails(nftId);
+    const { data: activeBreedingList } = useActiveBreedingList();
+    const { assetId: ducklingId = '', blacklisted } = duckling ?? {};
+    const txId = activeBreedingList?.getByValue(ducklingId);
     const { timer, cooldownIsLoading, timerIsFinished } = useTurningIntoAnimalTimer(nftId);
     const invalidateQueryCache = useInvalidateQueryCache(
         babyDucksQueryKey(),
@@ -37,7 +41,6 @@ const TurnIntoDuck = (): JSX.Element => {
     );
     const history = useHistory();
     const { data: extraFee } = useOracleStaticValue('extraFee');
-    const { assetId: ducklingId = '', blacklisted } = duckling ?? {};
 
     const turnIntoDuck = useEffectiveCallback(async () => {
         if (blacklisted) {
@@ -46,8 +49,9 @@ const TurnIntoDuck = (): JSX.Element => {
         setIsLoading(true);
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.turnIntoDuck,
+                authService.finishDucklingBreeding,
                 authType,
+                txId as string,
                 ducklingId,
                 extraFee,
             );
