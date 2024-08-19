@@ -344,13 +344,12 @@ abstract class CommonAnimalsService {
             _result.rarity = _result.oldRarity;
             const fp = await this.farmingService.fetchFarmingPower(nftId, _result.name, undefined);
             const result = (fp.fp / 100) * (_result.rarity ?? 0);
-            console.log(_result, fp, result);
+
             _result.farmingParams = {
                 farmingPower: result,
                 globalFarmingPower: fp.global,
                 stakedBefore: fp.stakedBefore,
             };
-            console.log(_result);
         }
 
         return _result;

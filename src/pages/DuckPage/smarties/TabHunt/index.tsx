@@ -12,7 +12,6 @@ import { useGlasses } from '$/hooks/items/useGlasses';
 import useDappStatic from '$/hooks/dapp/useDappStatic';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import duckHuntService from '$/services/api/duck-hunt';
-import useDuckDetails from '$/hooks/duck/useDuckDetails';
 import DuckEggCapacityModal from '$/components/modals/DuckEggCapacityModal/DuckEggCapacityModal';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
@@ -21,7 +20,7 @@ import BulletList from '../../components/BulletList';
 import ContentBlock from '../../components/ContentBlock';
 import LockedIfBusy from '../../components/LockedIfBusy';
 import { useOwnedByCurrentAddress } from '../../hooks';
-import { TRANSACTION_FEE } from '../../config';
+import { DuckTabsProps, TRANSACTION_FEE } from '../../config';
 import GlassesBlock from '../GlassesBlock';
 import DuckPowerBlock from '../DuckPowerBlock';
 import useHuntHandlers from './hooks';
@@ -29,7 +28,7 @@ import RULES from './config';
 import st from './TabHunt.module.scss';
 import StatisticItem from '../../components/StatisticItem/StatisticItem';
 
-const TabHunt: FC = () => {
+const TabHunt: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const { t } = useTranslation();
 
     const { data: glassesPrice } = useDappStatic(duckHuntService, 'accessItemPrice');
@@ -37,7 +36,6 @@ const TabHunt: FC = () => {
     const { data: glassesCount } = useGlasses();
     const { handleSend, handleBuyAndSend } = useHuntHandlers();
     const { nftId } = useParams<{ nftId: duckId }>();
-    const { data } = useDuckDetails(nftId);
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
     const userHasGlasses = Boolean(glassesCount);
     const glassesPriceTitle = glassesPrice ? glassesPrice / DECIMAL.SPICE : 0;

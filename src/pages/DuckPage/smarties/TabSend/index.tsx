@@ -4,7 +4,6 @@ import { Redirect, useHistory, useLocation, useParams } from 'react-router-dom';
 import { useQueryClient } from 'react-query';
 import { useTranslation } from 'react-i18next';
 
-import { useDuckDetails } from '$/hooks/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
@@ -23,8 +22,9 @@ import Header from '../../components/Header';
 import LockedIfBusy from '../../components/LockedIfBusy';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import st from './TabSend.module.scss';
+import { DuckTabsProps } from '../../config';
 
-const TabSend: FC = () => {
+const TabSend: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const history = useHistory();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
@@ -32,7 +32,7 @@ const TabSend: FC = () => {
 
     const [recipient, setRecipient] = useState('');
 
-    const { data: { assetId } = {} } = useDuckDetails(nftId);
+    const { assetId } = data;
 
     const { pathname } = useLocation();
     const isDuck = pathname.includes('duck');

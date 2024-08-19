@@ -164,6 +164,9 @@ export interface IDuckDetailsLocked extends IDuckDetailsV2 {
     inWars?: boolean;
     // TODO: hunt does not appear to be correct in locks?
     inHunt?: boolean;
+
+    // TODO: check if it works
+    isOnOpensea?: boolean;
 }
 export interface HatchingDuckParams {
     txId: txId;

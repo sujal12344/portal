@@ -11,7 +11,7 @@ export enum AnimalBreedingDataMatch {
     FELINE = 'feline',
 }
 
-type AnimalTypeAcronyms = 'DUCK' | 'TLTR' | 'CANI' | 'FELI';
+type AnimalTypeAcronyms = 'DUCK' | 'TRTL' | 'CANI' | 'FELI';
 
 export interface HatchingAnimalsParams {
     txId: txId;
@@ -55,7 +55,7 @@ export const AnimalCalls: Record<AnimalType, AnimalTypeProps> = {
         farmingAsset: 'EGG',
     },
     [AnimalType.TURTLES]: {
-        acronym: 'TLTR',
+        acronym: 'TRTL',
         dapp: getAddress('TURTLES_INCUBATOR_DAPP'),
         sc_call: 'turtle',
         farmingAsset: 'SPICE',

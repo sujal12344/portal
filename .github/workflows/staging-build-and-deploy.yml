@@ -465,7 +465,7 @@ jobs:
           passphrase: ${{ secrets.STAGING_SSH_PASSPHRASE }}
           script_stop: true
           command_timeout: 30m
-          timeout: 5m
+          timeout: 15m
           port: 22
           debug: true
           script: |

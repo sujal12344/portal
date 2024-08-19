@@ -547,6 +547,26 @@ abstract class CommonDucksService {
         return duckWithRarity;
     };
 
+    getOneBreedingAnimal = async (
+        callerAddress: addressId,
+        hatchTxId: txId,
+    ): Promise<AssetDetails & WithRarityParams> => {
+        const duckId = await attempt(() => this.breedingService.fetchAnimalsIdByHatchTx(callerAddress, hatchTxId), {
+            interAttemptsSleepTime: 1000,
+            maxAttempts: 5,
+            isResultSatisfies: (res) => res != null,
+        });
+
+        if (!duckId) {
+            throw new Error(`Can't find duck id with for ${callerAddress} with transaction ${hatchTxId}`);
+        }
+
+        const duck = await this.assetsService.fetchAssetDetails(duckId.value);
+        const [duckWithRarity] = await this.productionService.addRarity([duck]);
+
+        return duckWithRarity;
+    };
+
     getOneDuckDetailsV2 = async (nftId: string, details?: boolean): Promise<IDuckDetailsLocked> => {
         const { data } = await this.helperService.http.get<any>(urlString(`${this.API_URL}/v2/ducks/${nftId}`), {});
         const duck = data.entity;

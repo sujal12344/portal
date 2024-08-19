@@ -212,10 +212,12 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
                 genoTypeList[animal.genotype] = 1;
             }
         });
-        return possibleAnimals.map((animal) => ({
+        const possibilities = possibleAnimals.map((animal) => ({
             ...animal,
             probability: (genoTypeList[animal.genotype] / possibleAnimalNames.length) * 100,
         }));
+        console.log(possibilities);
+        return possibilities;
     };
 
     getGenotypeAmounts = withCache(

@@ -4,10 +4,10 @@ import i18n from 'i18next';
 import dayjs from 'dayjs';
 import { generatePath } from 'react-router-dom';
 
-import { IDuckDetails } from '$shared/types';
+import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 
 import getUrl from '$/utils/getUrl';
-import { checkDuckHunt, getPrice } from '$/utils/ducks';
+import { getPrice } from '$/utils/ducks';
 import ROUTES from '$/constants/routes';
 import { EDuckTabs } from '$/types/duck';
 import { Props as ButtonProps } from '$/components/common/Button';
@@ -27,7 +27,7 @@ import st from './TabMain.module.scss';
 
 interface IGetActions {
     isOwnedByCurrentAddress: boolean;
-    data: IDuckDetails;
+    data: IDuckDetailsV2 & IDuckDetailsLocked;
     marketPrice: number;
     nftId: string;
     t: TFunction;
@@ -60,7 +60,7 @@ export const getActions = ({
         onFarming = false,
         onSale = false,
         farmingParams,
-        world,
+        inHunt = false,
         onFarmingVegg = false,
         eggProduction,
     } = data;
@@ -69,7 +69,7 @@ export const getActions = ({
     return [
         {
             id: 'duck-hunt',
-            hidden: checkDuckHunt(world),
+            hidden: inHunt,
             href: getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.HUNT }),
             icon: icoHunt,
             mod: st.btnHunt,
@@ -175,14 +175,14 @@ export const getActions = ({
 };
 
 type IGetStatistics = {
-    data: IDuckDetails;
+    data: IDuckDetailsV2 & IDuckDetailsLocked;
     t: TFunction;
     i18n: i18n;
 };
 
 export const getStatistics = ({ data, t, i18n: { language } }: IGetStatistics): StatisticsProps['items'] => {
-    const { issueTimestamp, owner = '', name } = data;
-    const createdDate = new Date(issueTimestamp);
+    const { owner = '', name, createdAt } = data;
+    const createdDate = new Date(createdAt);
 
     return [
         {

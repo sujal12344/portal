@@ -15,10 +15,10 @@ import useClaimHandler from './hooks/useClaimHandlers';
 import st from './OnFarming.module.scss';
 import { getStatistics } from './config';
 import useUnstakeHandler from './hooks/useUnstakeHandler';
-import { IDuckDetails } from '../../../../../shared/types/ducks';
+import { IDuckDetailsLocked, IDuckDetailsV2 } from '../../../../../shared/types/ducks';
 
 export interface IProps {
-    data?: IDuckDetails & WithHuntParams & WithRentalParams;
+    data?: IDuckDetailsV2 & WithHuntParams & WithRentalParams & IDuckDetailsLocked;
     toClaim?: number;
 }
 const OnFarming: FC<IProps> = ({ data, toClaim }) => {

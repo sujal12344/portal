@@ -3,8 +3,7 @@ import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
 import { ROUTES } from '$/constants';
-import { useDuckDetails, useDuckParams } from '$/hooks/duck';
-import { checkDuckHunt } from '$/utils/ducks';
+import { useDuckParams } from '$/hooks/duck';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
@@ -25,13 +24,13 @@ import st from './TabMain.module.scss';
 import InRental from '../InRental';
 import OnFarmingVegg from '../OnFarmingVegg';
 import OnFarming from '../OnFarming';
+import { DuckTabsProps } from '../../config';
 
-const TabMain: FC = () => {
+const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const { nftId } = useRouteParams(ROUTES.DUCK);
     const { t, i18n } = useTranslation();
 
-    const { data, data: { inWars, isOnOpensea, onFarming, onSale, world, rental, onFarmingVegg, toClaim } = {} } =
-        useDuckDetails(nftId);
+    const { rental, onFarming, onSale, onFarmingVegg, inWars, farmingParams, isOnOpensea, inHunt } = data;
     const parameters = useDuckParams(data);
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
@@ -49,7 +48,7 @@ const TabMain: FC = () => {
 
             {rental && <InRental />}
 
-            {onFarming && <OnFarming data={data} toClaim={toClaim} />}
+            {onFarming && <OnFarming data={data} toClaim={farmingParams?.toClaim} />}
 
             {onFarmingVegg && <OnFarmingVegg />}
 
@@ -59,8 +58,8 @@ const TabMain: FC = () => {
 
             {inWars && <InWars />}
 
-            {!rental && checkDuckHunt(world) && <InDuckHunt />}
-            {!rental && !onFarming && !onFarmingVegg && !onSale && !isOnOpensea && !inWars && !checkDuckHunt(world) && (
+            {!rental && inHunt && <InDuckHunt />}
+            {!rental && !onFarming && !onFarmingVegg && !onSale && !isOnOpensea && !inWars && !inHunt && (
                 <div className={st.buttonsContainer}>
                     <Title as="h2" size="h3" className={st.title}>
                         {t('duckpage.main_tab.actions.title')}

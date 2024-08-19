@@ -1,6 +1,6 @@
 import { TFunction } from 'react-i18next';
 
-import { IDuckDetails } from '$shared/types';
+import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 
 import { ITransactions } from '$/types';
 import getWavesExplorerLink from '$/utils/links';
@@ -9,8 +9,14 @@ import { TSwalOptions } from '$/types/swal';
 
 import { IProps as StatisticsProps } from '../../components/Statistics';
 
-export const getStatistics = ({ data, t }: { data: IDuckDetails; t: TFunction }): StatisticsProps['items'] => {
-    const { toClaim, farmingParams } = data || {};
+export const getStatistics = ({
+    data,
+    t,
+}: {
+    data: IDuckDetailsV2 & IDuckDetailsLocked;
+    t: TFunction;
+}): StatisticsProps['items'] => {
+    const { farmingParams } = data || {};
     return [
         {
             title: t('duckpage.main_tab.on_farming.statistics.farming_power'),
@@ -24,7 +30,7 @@ export const getStatistics = ({ data, t }: { data: IDuckDetails; t: TFunction })
         },
         {
             title: t('duckpage.main_tab.on_farming.statistics.to_be_claimed'),
-            value: `${(getToClaim(toClaim) / 1e6).toFixed(4)} EGG`,
+            value: `${(getToClaim(farmingParams?.toClaim) / 1e6).toFixed(4)} EGG`,
         },
         {
             title: t('duckpage.main_tab.on_farming.statistics.estimated_earning'),

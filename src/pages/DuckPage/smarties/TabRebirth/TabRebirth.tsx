@@ -1,6 +1,6 @@
 import { FC, useMemo } from 'react';
 import { generatePath } from 'react-router';
-import { useHistory, useParams } from 'react-router-dom';
+import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import swal from '@sweetalert/with-react';
@@ -9,7 +9,6 @@ import { toEggs } from '$shared/domain/amounts';
 import { AnimalType } from '$shared/types/animals';
 
 import useAuth from '$/hooks/useAuth';
-import { useDuckDetails } from '$/hooks/duck';
 import useRebirthPrice, { useRebirthSpentCoupons } from '$/hooks/prices/useRebirthPrice';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { ROUTES } from '$/constants';
@@ -24,10 +23,10 @@ import LockedIfBusy from '../../components/LockedIfBusy';
 import RebirthOutcomes from '../RebirthOutcomes';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import st from './TabRebirth.module.scss';
+import { DuckTabsProps } from '../../config';
 
-const TabRebirth: FC = () => {
+const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const history = useHistory();
-    const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const { authType } = useAuth();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
@@ -35,7 +34,7 @@ const TabRebirth: FC = () => {
     const rebirthSpentCoupunsInt = useRebirthSpentCoupons();
     const rebirthPrice = useMemo(() => toEggs(rebirthPriceInt), [rebirthPriceInt]);
     const rebirthSpentCoupuns = useMemo(() => toEggs(rebirthSpentCoupunsInt), [rebirthSpentCoupunsInt]);
-    const { data: { assetId } = {} } = useDuckDetails(nftId);
+    const { assetId } = data;
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const handleReborn = useEffectiveCallback(async () => {

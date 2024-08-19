@@ -10,7 +10,6 @@ import Text from '$/components/common/Text';
 import Button from '$/components/common/Button';
 import { useVPerches, VPerchContext } from '$/hooks/items/useVPerches';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import { useDuckDetails } from '$/hooks/duck';
 import { ROUTES } from '$/constants';
 import getUrl from '$/utils/getUrl';
 
@@ -23,14 +22,13 @@ import { useOwnedByCurrentAddress } from '../../hooks';
 import useVeggFarmingHandlers from './hooks';
 import LockedIfBusy from '../../components/LockedIfBusy';
 import ListPerches from '../PerchBlock/ListPerches/listPerches';
-import { TRANSACTION_FEE } from '../../config';
+import { DuckTabsProps, TRANSACTION_FEE } from '../../config';
 
-const TabVeggFarming: FC = () => {
+const TabVeggFarming: FC<DuckTabsProps> = ({ data: duckDetails }: DuckTabsProps) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const { userHasPerches, changeNftId, perchColorLetter } = useContext(VPerchContext);
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
-    const { data: duckDetails } = useDuckDetails(nftId);
     const { data: vPerchPrice } = useOracleStaticValue('veggPerchFee');
     const { handleSend, handleBuyAndSend } = useVeggFarmingHandlers();
     useEffect(() => {

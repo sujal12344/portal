@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router-dom';
 
 import { ROUTES } from '$/constants';
 import useAuth from '$/hooks/useAuth';
@@ -39,7 +38,6 @@ const TurnIntoDuck = (): JSX.Element => {
         ducksForBreedingQueryKey(userAddress),
         dappStaticQueryKey(genesisDucklingService, 'globalIssuedTimestamp'),
     );
-    const history = useHistory();
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const turnIntoDuck = useEffectiveCallback(async () => {
@@ -58,11 +56,11 @@ const TurnIntoDuck = (): JSX.Element => {
             await waitForTransaction();
             await invalidateQueryCache();
             showSuccessMessage(t, 'ducklings.turn_into_duck_started');
-            return history.push(ROUTES.HATCH_DUCK);
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
+        } finally {
+            setIsLoading(false);
         }
-        setIsLoading(false);
     });
 
     const buttonContent = useMemo(() => {

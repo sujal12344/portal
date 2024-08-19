@@ -54,7 +54,7 @@ abstract class CommonTurtlesService {
     };
 
     /**
-     * @description Returns a link to a duck image by genotype
+     * @description Returns a link to a turtle image by genotype
      *
      * @param {string} genotype
      * @param {object} options
@@ -115,11 +115,11 @@ abstract class CommonTurtlesService {
             );
         }
 
-        return `${this.APP_URL}/img/metaverse/${getUrlToPNGithTimeStamp('ducklization_img')}`;
+        return `${this.APP_URL}/img/metaverse/${getUrlToPNGithTimeStamp('turtlelization_img')}`;
     };
 
     getOneAnimal = async (callerAddress: addressId, hatchTxId: txId): Promise<AssetDetails & WithRarityParams> => {
-        const duckId = await attempt(
+        const turtleId = await attempt(
             () => this.turtlesIncubatorService.fetchAnimalIdByHatchTx(callerAddress, hatchTxId),
             {
                 interAttemptsSleepTime: 1000,
@@ -128,21 +128,21 @@ abstract class CommonTurtlesService {
             },
         );
 
-        if (!duckId) {
-            throw new Error(`Can't find duck id with for ${callerAddress} with transaction ${hatchTxId}`);
+        if (!turtleId) {
+            throw new Error(`Can't find turtle id with for ${callerAddress} with transaction ${hatchTxId}`);
         }
 
-        const duck = await this.assetsService.fetchAssetDetails(duckId.value);
-        const [duckWithRarity] = await this.productionService.addAnimalRarity([duck]);
+        const turtle = await this.assetsService.fetchAssetDetails(turtleId.value);
+        const [turtleWithRarity] = await this.productionService.addAnimalRarity([turtle]);
 
-        return duckWithRarity;
+        return turtleWithRarity;
     };
 
     getOneBreedingAnimal = async (
         callerAddress: addressId,
         hatchTxId: txId,
     ): Promise<AssetDetails & WithRarityParams> => {
-        const duckId = await attempt(
+        const turtleId = await attempt(
             () => this.turtleBreedingService.fetchAnimalsIdByHatchTx(callerAddress, hatchTxId),
             {
                 interAttemptsSleepTime: 1000,
@@ -151,14 +151,14 @@ abstract class CommonTurtlesService {
             },
         );
 
-        if (!duckId) {
-            throw new Error(`Can't find duck id with for ${callerAddress} with transaction ${hatchTxId}`);
+        if (!turtleId) {
+            throw new Error(`Can't find turtle id with for ${callerAddress} with transaction ${hatchTxId}`);
         }
 
-        const duck = await this.assetsService.fetchAssetDetails(duckId.value);
-        const [duckWithRarity] = await this.productionService.addRarity([duck]);
+        const turtle = await this.assetsService.fetchAssetDetails(turtleId.value);
+        const [turtleWithRarity] = await this.productionService.addRarity([turtle]);
 
-        return duckWithRarity;
+        return turtleWithRarity;
     };
 
     getAnimalParametersFromGenotype = (
@@ -242,7 +242,7 @@ abstract class CommonTurtlesService {
             });
         }
 
-        return turtlesOnFarmingDetails.map((duck) => ({ ...duck, onSale: false, onFarming: true }));
+        return turtlesOnFarmingDetails.map((turtle) => ({ ...turtle, onSale: false, onFarming: true }));
 
         return [];
     };
@@ -358,30 +358,30 @@ abstract class CommonTurtlesService {
     // TODO: turtles
     getOneAnimalDetails = async (nftId: string): Promise<ITurtlesDetails> => {
         let _result = await this.assetsService.fetchAssetDetails<ITurtlesDetails>(nftId);
-        let duckOwner: string | null = null;
+        let turtleOwner: string | null = null;
 
         _result = (await this.turtleBreedingService.addCanBreed([_result]))[0];
         _result = (await this.addAchievements([_result]))[0];
         _result.description = '';
         const [
-            // sDucks,
-            duckOnAuctionBalance,
+            // sTurtles,
+            turtleOnAuctionBalance,
             farmingOwner,
         ] = await Promise.all([
-            // this.stakedDuckService.fetchDuckOwner(nftId),
+            // this.stakedTurtleService.fetchTurtleOwner(nftId),
             this.auctionService.fetchAssetBalance(nftId),
             this.turtleFarmingService.fetchTurtleOwner(nftId),
         ]);
 
-        // _result.isOnOpensea = !!sDucks;
-        _result.onSale = duckOnAuctionBalance > 0;
+        // _result.isOnOpensea = !!sTurtles;
+        _result.onSale = turtleOnAuctionBalance > 0;
         _result.farmingPower = this.helperService.getTurtleFarmPower(_result.name);
         if (farmingOwner) {
             const { owner, toClaim, perchColor, farmingParams } = await this.turtleFarmingService.fetchFarmingDetails(
                 nftId,
                 farmingOwner.value,
             );
-            duckOwner = owner;
+            turtleOwner = owner;
             _result.owner = owner;
             _result.onFarming = true;
             _result.perchColor = undefined;
@@ -400,7 +400,7 @@ abstract class CommonTurtlesService {
                 ...auctionDetails,
             };
         } else {
-            _result.owner = duckOwner || (await this.helperService.getNftOwner(nftId));
+            _result.owner = turtleOwner || (await this.helperService.getNftOwner(nftId));
         }
 
         const [fullData] = await this.productionService.addRarity([_result]);

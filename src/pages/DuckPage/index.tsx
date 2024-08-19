@@ -4,6 +4,8 @@ import cn from 'classnames';
 
 import { DUCK_COLORS } from '$shared/constants';
 import { isJackpot } from '$shared/domain/ducks';
+import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
+import { WithHuntParams, WithRentalParams } from '$shared/types/hunt';
 
 import { PerchProvider } from '$/hooks/items/UsePerches';
 import { ROUTES } from '$/constants';
@@ -44,6 +46,7 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
     const { isLoading, data } = useDuckDetailsV2(nftId);
     const parameters = useDuckParams(data, { cacheTs });
     const { color = '', duckDetails, duckDetails: { name: title = '' } = {}, genoType } = parameters || {};
+    const newData = data as IDuckDetailsV2 & WithHuntParams & WithRentalParams & IDuckDetailsLocked;
 
     const contextValue = useMemo(() => ({ resetImageCache: () => setCacheTs(Date.now()) }), [setCacheTs]);
     if (!isAssetId(nftId)) {
@@ -123,18 +126,21 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
 
                         <div className={st.content}>
                             <Switch>
-                                <Route path={ROUTES.DUCK_MAIN_TAB} component={TabMain} />
-                                <Route path={ROUTES.DUCK_HUNT_TAB} component={TabHunt} />
-                                <Route path={ROUTES.DUCK_WARS_TAB} component={TabWars} />
-                                <Route path={ROUTES.DUCK_SEND_TAB} component={TabSend} />
-                                <Route path={ROUTES.DUCK_FARMING_TAB} component={TabFarming} />
-                                {availableVeggFarming && (
-                                    <Route path={ROUTES.DUCK_VEGG_FARMING_TAB} component={TabVeggFarming} />
+                                <Route path={ROUTES.DUCK_MAIN_TAB} render={() => <TabMain data={newData} />} />
+                                <Route path={ROUTES.DUCK_HUNT_TAB} render={() => <TabHunt data={newData} />} />
+                                <Route path={ROUTES.DUCK_WARS_TAB} render={() => <TabWars />} />
+                                <Route path={ROUTES.DUCK_SEND_TAB} render={() => <TabSend data={newData} />} />
+                                <Route path={ROUTES.DUCK_FARMING_TAB} render={() => <TabFarming />} />
+                                {!!availableVeggFarming && (
+                                    <Route
+                                        path={ROUTES.DUCK_VEGG_FARMING_TAB}
+                                        render={() => <TabVeggFarming data={newData} />}
+                                    />
                                 )}
-                                <Route path={ROUTES.DUCK_TRADE_TAB} component={TabTrade} />
-                                <Route path={ROUTES.DUCK_REBIRTH_TAB} component={TabRebirth} />
-                                <Route path={ROUTES.DUCK_MAKE_A_BID_TAB} component={TabMakeABid} />
-                                <Route path={ROUTES.DUCK_RENT_TAB} component={TabDuckRent} />
+                                <Route path={ROUTES.DUCK_TRADE_TAB} render={() => <TabTrade />} />
+                                <Route path={ROUTES.DUCK_REBIRTH_TAB} render={() => <TabRebirth data={newData} />} />
+                                <Route path={ROUTES.DUCK_MAKE_A_BID_TAB} render={() => <TabMakeABid />} />
+                                <Route path={ROUTES.DUCK_RENT_TAB} render={() => <TabDuckRent />} />
                                 <Redirect from={ROUTES.DUCK_NO_TAB} to={ROUTES.DUCK_MAIN_TAB} />
                             </Switch>
                         </div>

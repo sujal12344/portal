@@ -72,7 +72,7 @@ const InDuckHunt: FC<IProps> = () => {
 
                 <StatisticItem
                     title="duckpage.main_tab.in_duck_hunt.statistics.hunt_power"
-                    value={huntPower.toFixed(0)}
+                    value={Number(huntPower).toFixed(0)}
                 />
                 <StatisticItem title="duckpage.main_tab.in_duck_hunt.statistics.eggs_per_day" value={dailyLimit} />
                 <StatisticItem title="duckpage.main_tab.in_duck_hunt.statistics.eggs_capacity" value={eggsCapacity} />
