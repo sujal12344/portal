@@ -1456,6 +1456,10 @@
                 "win_rate": "Win Rate",
                 "wins": "Wins",
                 "loses": "Loses"
+            },
+            "actionsButton": {
+                "details": "Details",
+                "players": "Players"
             }
         },
         "farm-stats": {

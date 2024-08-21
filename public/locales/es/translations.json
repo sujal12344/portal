@@ -1411,6 +1411,10 @@
                 "address": "Dirección",
                 "wins": "Victorias",
                 "month-date": "Mes"
+            },
+            "actionsButton": {
+                "details": "Detalles",
+                "players": "Jugadores"
             }
         },
         "farm-stats": {

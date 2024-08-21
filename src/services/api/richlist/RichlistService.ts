@@ -1,8 +1,7 @@
 import { getEnv, urlString } from '$shared/utils';
-import { Richlist } from '$shared/types/cache-api';
+import { EggsRichlist, Richlist } from '$shared/types/cache-api';
 import CommonStatisticsService from '$shared/services/statistics';
 import { ASSET } from '$shared/constants';
-import { AssetDetails } from '$shared/types';
 
 import { API_URL, NODE_URL } from '$/constants/urls';
 
@@ -11,34 +10,32 @@ import helperService from '../helper';
 class RichlistService extends CommonStatisticsService {
     helperService = helperService;
 
+    fetchEggsRichlist = async (): Promise<EggsRichlist> => {
+        const assets = await this.getAssets();
+        const { data } = await this.helperService.http.get<EggsRichlist>(urlString(`${API_URL}/v1/richlist/eggs`), {
+            params: assets,
+        });
+        return data;
+    };
+
     fetchExcludedRichlist = async (): Promise<Richlist[]> => {
         const { data } = await this.helperService.http.get<Richlist[]>(urlString(`${API_URL}/v1/richlist/excluded`));
         return data || [];
     };
 
-    fetchEggAssets = async (): Promise<number> => {
-        const excludedsRichLists = await this.fetchExcludedRichlist();
-        const results = await this.getAssets();
-        const filteredResults: string[] = Object.keys(results).filter(
-            (key) => !excludedsRichLists.some((exc) => exc.address === key),
-        );
-        let totalEggsValues = 0;
-        filteredResults.forEach((key) => {
-            totalEggsValues += results[key];
-        });
-        return Number((totalEggsValues / 1e8).toFixed(2));
+    fetchTotalCirculatingEggs = async (): Promise<number> => {
+        const { circulating } = await this.fetchEggsRichlist();
+        return Number((circulating / 1e8).toFixed(2));
     };
 
     fetchMaxEggsSupply = async (): Promise<number> => {
-        const { data } = await this.helperService.http.get(
-            `${NODE_URL}/assets/details/${ASSET[getEnv().toUpperCase()].EGG}`,
-        );
-        return Number(((data as AssetDetails).quantity / 1e8).toFixed(2));
+        const { totalSupply } = await this.fetchEggsRichlist();
+        return Number((totalSupply / 1e8).toFixed(2));
     };
 
-    private async getAssets(): Promise<object> {
+    private async getAssets(): Promise<Record<string, number>> {
         const url = `${NODE_URL}/assets/${ASSET[getEnv().toUpperCase()].EGG}/distribution`;
-        const { data: results } = await helperService.http.get<object>(url);
+        const { data: results } = await helperService.http.get<Record<string, number>>(url);
         return results;
     }
 }

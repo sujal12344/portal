@@ -7,7 +7,7 @@ import richlistService from '$/services/api/richlist';
 const assetQuantityKey = ['asset-quantity-key'];
 
 const useAssetsRichlist = (): UseQueryResult<number> =>
-    useQuery(assetQuantityKey, () => richlistService.fetchEggAssets(), {
+    useQuery(assetQuantityKey, () => richlistService.fetchTotalCirculatingEggs(), {
         staleTime: ONE_HOUR,
     });
 

@@ -7,3 +7,9 @@ export interface AssetRichlist {
     address: string;
     quantity: number;
 }
+
+export interface EggsRichlist {
+    circulating: number;
+    totalSupply: number;
+    maxSupply: number;
+}
