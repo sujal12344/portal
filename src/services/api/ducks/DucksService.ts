@@ -147,7 +147,7 @@ class FrontendDucksService extends CommonDucksService {
         return result.data.filter((duck: IDuckDetailsV2) => duck.canBreed && !this.isLastGeneration(duck.name));
     };
 
-    fetchFreeDucks = async (address: addressId): Promise<IDuckDetailsV2[]> => {
+    fetchFreeDucks = async (address: addressId, details = false): Promise<IDuckDetailsV2[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -155,7 +155,7 @@ class FrontendDucksService extends CommonDucksService {
         const { data } = await this.helperService.http.get<any>(urlString(`${API_URL}/v2/addresses/${address}/ducks`), {
             params: {
                 size: 200_000,
-                details: false,
+                details,
             },
         });
         const { data: result } = data;
