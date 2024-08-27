@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
 import { RebirthProps } from '$shared/types';
+import { AnimalType } from '$shared/types/animals';
 
 import Title from '$/components/common/Title';
 import artefactService from '$/services/api/artefact';
@@ -9,7 +10,7 @@ import staticsService from '$/services/statics';
 import ducksService from '$/services/api/ducks';
 import { showErrorMessage } from '$/services/utils';
 import turtlesService from '$/services/api/turtles';
-import { getBeachUrl, getDockingUrl, getPerchUrl } from '$/utils/cards';
+import { getBeachUrl, getDockingUrl, getPerchUrl, getStakingItemUrl } from '$/utils/cards';
 
 import st from './RebirthPreview.module.scss';
 
@@ -32,6 +33,7 @@ const itemNames = {
     'ART-FEED25': '+25 Feed Limit',
     'ART-FEED50': '+50 Feed Limit',
     'ART-FEED100': '+100 Feed Limit',
+    'ART-FEED500': '+500 Feed Limit',
     'ART-CROWN': 'Crown',
     'ART-BUILTBODY': 'Built Body',
     'ART-SCEPTER': 'Scepter',
@@ -149,7 +151,7 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
                         itemImg = getBeachUrl(itemNameArr[itemNameArr.length - 1]);
                         return { itemName, itemImg };
                     }
-                    if (itemNameArr[0].toUpperCase() === 'PERCH') {
+                    if (perchName === 'PERCH') {
                         itemName = itemNameArr?.join(' ')?.toUpperCase() ?? prize.toUpperCase();
                         itemImg = getPerchUrl(itemNameArr[itemNameArr.length - 1]);
                         return { itemName, itemImg };
@@ -157,6 +159,11 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
                     if (perchName === 'DOCKING') {
                         itemName = itemNameArr?.join(' ')?.toUpperCase() ?? prize.toUpperCase();
                         itemImg = getDockingUrl(itemNameArr[itemNameArr.length - 1]);
+                        return { itemName, itemImg };
+                    }
+                    if (perchName === 'BATTLEGROUND') {
+                        itemName = itemNameArr?.join(' ')?.toUpperCase() ?? prize.toUpperCase();
+                        itemImg = getStakingItemUrl(itemNameArr[itemNameArr.length - 1], AnimalType.FELINES);
                         return { itemName, itemImg };
                     }
                     return null;

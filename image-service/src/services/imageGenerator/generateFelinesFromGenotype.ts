@@ -3,7 +3,8 @@ import { log } from '$shared/services/log';
 import { Worlds } from '$shared/enums';
 
 import FelinesImageGenerator from '../FelinesImageGenerator';
-import DockingAnimalImageGenerator from '../DockingAnimalImageGenerator';
+import DockingAnimalImageGenerator from '../StakeItemImageGenerator';
+import { AnimalPaths } from '../../types/animals';
 
 const wrapper = ({
     contents = '',
@@ -34,23 +35,27 @@ ${contents}
 const generateFelineFromGenotype = (
     felineGenotype: string,
     options: {
-        dockingColor?: string;
+        battlegroundColor?: string;
         world?: Worlds;
         items?: DuckConnections;
         grayscale?: boolean;
     } = {},
 ): string => {
-    const { dockingColor, grayscale } = options;
+    const { battlegroundColor, grayscale } = options;
 
     try {
-        const perchProperties = new DockingAnimalImageGenerator({
+        const battlegroundsProperties = new DockingAnimalImageGenerator({
             animalGenotype: felineGenotype,
-            dockingColor,
-            animal: 'felines',
+            stakingItemColor: battlegroundColor,
+            animalPath: AnimalPaths.FELINE,
+        }).getProperties();
+
+        const felineImageGenerator = new FelinesImageGenerator(felineGenotype, {
+            ...options,
+            stakingItemProperties: battlegroundsProperties,
         });
-        const felineImageGenerator = new FelinesImageGenerator(felineGenotype, { ...options, perchProperties });
         const styles = felineImageGenerator.getComputedStyles();
-        const contents = felineImageGenerator.getComputedFeline();
+        const contents = felineImageGenerator.getComputedAnimal();
 
         return wrapper({ styles, contents, grayscale });
     } catch (e) {

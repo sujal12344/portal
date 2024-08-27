@@ -2,8 +2,9 @@ import type { DuckConnections } from '$shared/types';
 import { log } from '$shared/services/log';
 import { Worlds } from '$shared/enums';
 
-import MutariumImageGenerator from '../MutariumImageGenerator';
+import MutariumImageGenerator from '../StakeItemImageGenerator';
 import MutantImageGenerator from '../MutantImageGenerator';
+import { AnimalPaths } from '../../types/animals';
 
 const wrapper = ({
     contents = '',
@@ -42,7 +43,11 @@ const generateMutantFromGenotype = (
 ): string => {
     const { mutariumColor, grayscale } = options;
     try {
-        const mutariumProperties = new MutariumImageGenerator({ mutantGenotype, mutariumColor });
+        const mutariumProperties = new MutariumImageGenerator({
+            animalGenotype: mutantGenotype,
+            stakingItemColor: mutariumColor,
+            animalPath: AnimalPaths.MUTANTS,
+        }).getProperties();
         const mutantImageGenerator = new MutantImageGenerator(mutantGenotype, { ...options, mutariumProperties });
         const styles = mutantImageGenerator.getComputedStyles();
         const contents = mutantImageGenerator.getComputedMutant();

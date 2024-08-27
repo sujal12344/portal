@@ -27,7 +27,7 @@ const EmptyBeach: FC<IProps> = ({ hideFooter, color, onClick, num }) => {
             onClick={onClick}
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
-                {t('beach.beach')}
+                {t('beach.name')}
                 {num !== undefined && num > 1 && <p className={st.number}>{num}x</p>}
             </Title>
 

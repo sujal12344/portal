@@ -9,7 +9,7 @@ import assetsService from './AssetsService';
 import helperService from './HelperService';
 import caninesFarmingService from './CaninesFarmingService';
 import { Pagination, Sort } from '$shared/types';
-import { Canine, EnrichedCanine, veggEnrichedCanine } from '$shared/types/cache-api';
+import { Canine, EnrichedCanine } from '$shared/types/cache-api';
 import cacheService from './CacheService';
 
 class BackendCaninesService extends CommonCaninesService {
@@ -42,7 +42,7 @@ class BackendCaninesService extends CommonCaninesService {
             details?: boolean;
         },
         sort?: Sort,
-    ): Promise<{ data: EnrichedCanine[] | Canine[] | veggEnrichedCanine[]; pagination: Pagination }> => {
+    ): Promise<{ data: EnrichedCanine[] | Canine[]; pagination: Pagination }> => {
         const { unlocked, on, rentedByMe, size, page } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersCanines(
             address,
@@ -53,7 +53,7 @@ class BackendCaninesService extends CommonCaninesService {
         if (!rentedByMe) {
             const eggPrdInfo = await this.farmingService.addFarmingProduction(data);
             return {
-                data: eggPrdInfo as veggEnrichedCanine[],
+                data: eggPrdInfo as EnrichedCanine[],
                 pagination,
             };
         }

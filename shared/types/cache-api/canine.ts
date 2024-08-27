@@ -19,7 +19,6 @@ export interface Canine extends CommonNft {
     locks: Lock[];
     huntPower?: number;
     basePower?: number;
-    veggBasePower?: number;
 }
 
 export interface EnrichedCanine extends Canine {
@@ -34,18 +33,6 @@ export interface EnrichedCanine extends Canine {
         claimed: number;
     };
 }
-export interface veggEnrichedCanine extends Canine {
-    veggFarmingParams: {
-        farmingPower: number;
-        globalFarmingPower: number;
-        stakedBefore: boolean;
-        toClaim: number;
-        globalInterest: number;
-        assetInterest: number;
-        claimed: number;
-    };
-}
-
 export interface CaninesFilters extends Pagination {
     canBreed?: boolean;
 }

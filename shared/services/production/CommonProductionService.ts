@@ -11,7 +11,15 @@ import { getKeyPart } from '../../domain/contract-data';
 import { withCache } from '../../utils';
 import CommonFarmingService from '../farming/CommonFarmingService';
 
-import { Canine, Duck, EnrichedDuck, Feline, veggEnrichedCanine, veggEnrichedDuck } from '$shared/types/cache-api';
+import {
+    Canine,
+    Duck,
+    EnrichedCanine,
+    EnrichedDuck,
+    EnrichedFeline,
+    Feline,
+    veggEnrichedDuck,
+} from '$shared/types/cache-api';
 import CommonVeggFarmingService from '$shared/services/vegg-farming';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 import CommonAnimalsBreedingService from '../animals-breeding/CommonAnimalsBreedingService';
@@ -153,7 +161,7 @@ abstract class CommonProductionService {
         return this.calcEggProduction(farmingPower, globalStaked);
     };
 
-    addVEggProduction = async (ducks: Array<EnrichedDuck>): Promise<Array<veggEnrichedDuck | veggEnrichedCanine>> => {
+    addVEggProduction = async (ducks: Array<EnrichedDuck>): Promise<Array<veggEnrichedDuck>> => {
         const ducksWithEggProduction = ducks.map(async (duck) => {
             //console.log('ADD VEGG DUCK', duck);
             if (duck.veggBasePower) {
@@ -235,12 +243,12 @@ abstract class CommonProductionService {
     };
 
     addEggProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
-        ducks: Duck[] | Canine[],
-    ): Promise<Array<EnrichedDuck>> => {
+        ducks: Duck[] | Canine[] | Feline[],
+    ): Promise<Array<EnrichedDuck | EnrichedCanine | EnrichedFeline>> => {
         //console.log('EGG PRODUCTION ADD', ducks);
         const ducksWithEggProduction = ducks.map(async (duck) => {
             const { fp, global, toClaim, globalInterest, assetInterest, claimed } =
-                await this.farmingService.fetchFarmingPower(duck.assetId, duck.name, duck.veggBasePower);
+                await this.farmingService.fetchFarmingPower(duck.assetId, duck.name, duck.basePower);
 
             const farmingPower = Math.floor((fp / 100) * Math.floor(duck.oldRarity));
             const eggProduction = this.calcEggProduction(farmingPower, global);

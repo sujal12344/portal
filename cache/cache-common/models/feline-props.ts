@@ -13,6 +13,8 @@ export interface FelineProps {
     excluded?: boolean;
     productivity?: number;
     cleaningCheckDate?: Date;
+    basePower?: number;
+    farmingPower?: number;
 }
 
 const { Types } = Schema;
@@ -30,6 +32,7 @@ const felinePropSchema = new Schema<FelineProps>({
     excluded: { type: Types.Boolean, default: false },
     productivity: { type: Types.Number },
     cleaningCheckDate: { type: Types.Date, required: false },
+    basePower: { type: Types.Number },
 });
 
 const FelinePropsModel = model<FelineProps>('FelineProps', felinePropSchema, 'feline-props');

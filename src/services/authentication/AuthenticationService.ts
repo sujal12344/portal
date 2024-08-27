@@ -52,6 +52,7 @@ const FARMING_DAPP_ADDRESS = getAddress('FARMING_DAPP');
 const VEGG_FARMING_DAPP_ADDRESS = getAddress('VEGG_FARMING_DAPP');
 const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
 const CANINES_FARMING_DAPP_ADDRESS = getAddress('CANINES_FARMING_DAPP');
+const FELINES_FARMING_DAPP_ADDRESS = getAddress('FELINES_FARMING_DAPP');
 const GAME_DAPP_ADDRESS = getAddress('GAME_DAPP');
 const HUNT_ADDRESS = getAddress('HUNT_DAPP');
 const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
@@ -96,6 +97,7 @@ const payment = (
 interface DappAnimal {
     dapp: string;
     asset: string | null;
+    secondAsset?: string | null;
 }
 
 interface DappAnimalMap {
@@ -137,7 +139,7 @@ class AuthenticationService {
             asset: WAVES_ASSET_ID,
         },
         [AnimalType.FELINES]: {
-            dapp: CANINES_FARMING_DAPP_ADDRESS,
+            dapp: FELINES_FARMING_DAPP_ADDRESS,
             asset: PETE_ASSET_ID,
         },
     };
@@ -148,15 +150,16 @@ class AuthenticationService {
         },
         [AnimalType.TURTLES]: {
             dapp: TURTLE_REBIRTH_DAPP_ADDRESS,
-            asset: null,
+            asset: EGG_ASSET_ID,
+            secondAsset: SPICE_ASSET_ID,
         },
         [AnimalType.CANINES]: {
             dapp: CANINE_REBIRTH_DAPP_ADDRESS,
-            asset: null,
+            asset: WAVES_ASSET_ID,
         },
         [AnimalType.FELINES]: {
             dapp: FELINE_REBIRTH_DAPP_ADDRESS,
-            asset: null,
+            asset: PETE_ASSET_ID,
         },
     };
     collectiveFarms = {};
@@ -1680,7 +1683,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    stakeAnimalNFT = async (authType, assetId, extraFee, animal: AnimalType, dockingColorLetter: string) => {
+    stakeAnimalNFT = async (authType, assetId, extraFee, animal: AnimalType, stakingItemColorLetter: string) => {
         const dappAnimalMap = this.dappAnimalFarming[animal];
         const txOptions = {
             dApp: dappAnimalMap.dapp,
@@ -1689,7 +1692,7 @@ class AuthenticationService {
                 args: [
                     {
                         type: 'string',
-                        value: dockingColorLetter,
+                        value: stakingItemColorLetter,
                     },
                 ],
             },
@@ -1811,26 +1814,42 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    initRebirth = async (authType, assetId, rebirthPrice: integer, feeAmount, animalType: AnimalType) => {
+    initRebirth = async (
+        authType,
+        assetId,
+        rebirthPrice: integer | undefined,
+        secondRebirthPrice: integer | undefined,
+        extraFee: integer,
+        animalType: AnimalType,
+    ) => {
         const payments = [
             {
                 assetId,
                 amount: 1,
             },
-            {
-                assetId: WAVES_ASSET_ID,
-                amount: feeAmount,
-            },
         ];
-        if (rebirthPrice > 0) {
+
+        if (rebirthPrice) {
             payments.push({
-                assetId: EGG_ASSET_ID,
+                assetId: this.dappAnimalRebirth[animalType].asset,
                 amount: rebirthPrice,
             });
         }
+        if (secondRebirthPrice && this.dappAnimalRebirth[animalType].secondAsset) {
+            payments.push({
+                assetId: this.dappAnimalRebirth[animalType].secondAsset,
+                amount: secondRebirthPrice,
+            });
+        }
+        if (extraFee && animalType !== AnimalType.CANINES) {
+            payments.push({
+                assetId: WAVES_ASSET_ID,
+                amount: extraFee,
+            });
+        }
+
         const txOptions = {
             dApp: this.dappAnimalRebirth[animalType].dapp,
-            // fee: await this.getTotalFee(500000),
             call: {
                 function: 'initRebirth',
                 args:

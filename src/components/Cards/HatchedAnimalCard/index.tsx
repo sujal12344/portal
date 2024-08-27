@@ -6,7 +6,7 @@ import { generatePath, useLocation } from 'react-router';
 import { IArtefact } from '$shared/types';
 import { AnimalColorsProps, AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
-import { ANIMAL_COLORS } from '$shared/constants';
+import { ANIMAL_PROPERTIES } from '$shared/constants';
 
 import Swal from '$/components/Swal';
 import icoTooltip from '$/assets/sprite/tooltip.svg';
@@ -59,7 +59,7 @@ const HatchedAnimalCard: FC<IProps> = ({
     );
     const path = useLocation().pathname;
     const isBreedingPage = path.includes('breeding');
-    const animalProps = ANIMAL_COLORS.find(({ animalType }) => animalType === animalTypeUpper) as AnimalColorsProps;
+    const animalProps = ANIMAL_PROPERTIES.find(({ animalType }) => animalType === animalTypeUpper) as AnimalColorsProps;
     const claimAnimalWithFreeGene = useEffectiveCallback(async () => {
         if (!animal.txId) {
             return;

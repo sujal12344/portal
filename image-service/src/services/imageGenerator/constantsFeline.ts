@@ -1,14 +1,14 @@
-import beachDImage from '../../assets/beaches/D/image.svg';
-import beachDStyles from '../../assets/beaches/D/styles.css';
+import battlegroundAImage from '../../assets/felines/battlegrounds/A/image.svg';
+import battlegroundAStyles from '../../assets/felines/battlegrounds/A/styles.css';
 
-import beachGImage from '../../assets/beaches/G/image.svg';
-import beachGStyles from '../../assets/beaches/G/styles.css';
+import battlegroundBImage from '../../assets/felines/battlegrounds/B/image.svg';
+import battlegroundBStyles from '../../assets/felines/battlegrounds/B/styles.css';
 
-import beachRImage from '../../assets/beaches/R/image.svg';
-import beachRStyles from '../../assets/beaches/R/styles.css';
+import battlegroundCImage from '../../assets/felines/battlegrounds/C/image.svg';
+import battlegroundCStyles from '../../assets/felines/battlegrounds/C/styles.css';
 
-import beachSImage from '../../assets/beaches/S/image.svg';
-import beachSStyles from '../../assets/beaches/S/styles.css';
+import battlegroundDImage from '../../assets/felines/battlegrounds/D/image.svg';
+import battlegroundDStyles from '../../assets/felines/battlegrounds/D/styles.css';
 
 import felineOnHeadA from '../../assets/felines/parts/on-head/A.svg';
 import felineOnHeadB from '../../assets/felines/parts/on-head/B.svg';
@@ -60,27 +60,27 @@ import felineTailB from '../../assets/felines/parts/tail/B.svg';
 import felineTailC from '../../assets/felines/parts/tail/C.svg';
 import felineTailD from '../../assets/felines/parts/tail/D.svg';
 
-import felineStylesA from '../../assets/styles/TRTL-A.css';
-import felineStylesB from '../../assets/styles/TRTL-B.css';
-import felineStylesC from '../../assets/styles/TRTL-C.css';
-import felineStylesD from '../../assets/styles/TRTL-D.css';
+import felineStylesA from '../../assets/styles/FELI-A.css';
+import felineStylesB from '../../assets/styles/FELI-B.css';
+import felineStylesC from '../../assets/styles/FELI-C.css';
+import felineStylesD from '../../assets/styles/FELI-D.css';
 
-export const BEACHES = {
+export const BATTLEGROUNDS = {
+    A: {
+        styles: battlegroundAStyles,
+        image: battlegroundAImage,
+    },
+    B: {
+        styles: battlegroundBStyles,
+        image: battlegroundBImage,
+    },
+    C: {
+        styles: battlegroundCStyles,
+        image: battlegroundCImage,
+    },
     D: {
-        styles: beachDStyles,
-        image: beachDImage,
-    },
-    G: {
-        styles: beachGStyles,
-        image: beachGImage,
-    },
-    R: {
-        styles: beachRStyles,
-        image: beachRImage,
-    },
-    S: {
-        styles: beachSStyles,
-        image: beachSImage,
+        styles: battlegroundDStyles,
+        image: battlegroundDImage,
     },
 };
 

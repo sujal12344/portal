@@ -7,7 +7,7 @@ import { singularize, split } from '$shared/utils';
 import { IArtefact } from '$shared/types';
 import { AnimalColorsProps, AnimalType } from '$shared/types/animals';
 import { ANIMAL_PREFIXES } from '$shared/enums';
-import { ANIMAL_COLORS } from '$shared/constants';
+import { ANIMAL_PROPERTIES } from '$shared/constants';
 
 import breedingService from '$/services/api/breeding';
 import Text from '$/components/common/Text';
@@ -67,7 +67,7 @@ const ApplyFixGeneModalContent = ({
     const arrayEmpty = Array.from({ length: 8 }, () => ({ parent: 0, genes: '-' })) as Genes[];
     const animalTypeTranslation = animalType.toLowerCase();
 
-    const animalProps = ANIMAL_COLORS.find(({ animalType: type }) => type === animalType) as AnimalColorsProps;
+    const animalProps = ANIMAL_PROPERTIES.find(({ animalType: type }) => type === animalType) as AnimalColorsProps;
 
     let animalPrefix;
     let animalService;

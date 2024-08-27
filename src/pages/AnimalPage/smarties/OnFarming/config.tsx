@@ -1,6 +1,7 @@
 import { TFunction } from 'react-i18next';
 
 import { ITurtlesDetails } from '$shared/types';
+import { AnimalType } from '$shared/types/animals';
 
 import { ITransactions } from '$/types';
 import { TSwalOptions } from '$/types/swal';
@@ -22,28 +23,32 @@ export const getStatistics = ({ data, t }: { data: ITurtlesDetails; t: TFunction
 interface IGetSuccessClaimMessage {
     transaction: ITransactions;
     t: TFunction;
+    animalType: AnimalType;
 }
 
-export const getSuccessClaimMessage = ({ transaction, t }: IGetSuccessClaimMessage): TSwalOptions => ({
-    title: `Hooray!`,
-    content: (
-        <div>
-            {t('turtlepage.farming.successfully_claimed_spice')}
-            <br />
-            <a href={getWavesExplorerLink(transaction.id)} target="_blank" rel="noreferrer">
-                {t('portfolio.transaction_link')}
-            </a>
-        </div>
-    ),
-    type: 'success',
-    icon: 'success',
-    buttons: {
-        confirm: {
-            text: t('common.close'),
-            value: true,
-            visible: true,
-            className: 'bg-success',
-            closeModal: true,
+export const getSuccessClaimMessage = ({ transaction, t, animalType }: IGetSuccessClaimMessage): TSwalOptions => {
+    const animalName = animalType.toLowerCase();
+    return {
+        title: `Hooray!`,
+        content: (
+            <div>
+                {t(`${animalName}_page.main_tab.on_farming.successfully_claimed_asset`)}
+                <br />
+                <a href={getWavesExplorerLink(transaction.id)} target="_blank" rel="noreferrer">
+                    {t('portfolio.transaction_link')}
+                </a>
+            </div>
+        ),
+        type: 'success',
+        icon: 'success',
+        buttons: {
+            confirm: {
+                text: t('common.close'),
+                value: true,
+                visible: true,
+                className: 'bg-success',
+                closeModal: true,
+            },
         },
-    },
-});
+    };
+};

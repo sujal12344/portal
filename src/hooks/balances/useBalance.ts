@@ -17,6 +17,7 @@ export const userWavesBalanceQueryKey = createUserBalanceQueryKey('WAVES');
 export const userEGGBalanceQueryKey = createUserBalanceQueryKey('EGG');
 export const userOldEGGBalanceQueryKey = createUserBalanceQueryKey('OLD_EGG');
 export const userSPICEBalanceQueryKey = createUserBalanceQueryKey('SPICE');
+export const userPETEBalanceQueryKey = createUserBalanceQueryKey('PETE');
 export const userSTREETBalanceQueryKey = createUserBalanceQueryKey('STREET');
 export const userFOMOBalanceQueryKey = createUserBalanceQueryKey('FOMO');
 export const userKOLKHOZBalanceQueryKey = createUserBalanceQueryKey('KOLKHOZ');
@@ -54,6 +55,8 @@ export const useEggBalance = createUserBalance(userEGGBalanceQueryKey, pricesBal
 export const useOldEggBalance = createUserBalance(userOldEGGBalanceQueryKey, pricesBalanceService.getOldEggsBalance);
 
 export const useSpiceBalance = createUserBalance(userSPICEBalanceQueryKey, pricesBalanceService.getSpicesBalance);
+
+export const usePeteBalance = createUserBalance(userPETEBalanceQueryKey, pricesBalanceService.getPeteBalance);
 
 export const useWavesPrice = (): UseQueryResult<number> =>
     useQuery(wavesPriceQueryKey(), pricesBalanceService.getWavesPrice, { staleTime: ONE_MINUTE });

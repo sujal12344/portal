@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import express from 'express';
 
 import { urlString } from '$shared/utils';
@@ -130,6 +131,12 @@ ImageRoutes.get('/dockings/:filename', (req, res) => {
     const { filename } = req.params;
 
     res.redirect(urlString(`${IMAGES_SERVICE_URL}/api/dockings/${filename}`, { ...req.query } as any));
+});
+
+ImageRoutes.get('/battlegrounds/:filename', (req, res) => {
+    const { filename } = req.params;
+
+    res.redirect(urlString(`${IMAGES_SERVICE_URL}/api/battlegrounds/${filename}`, { ...req.query } as any));
 });
 
 ImageRoutes.get('/images/:filename', async (req, res) => {

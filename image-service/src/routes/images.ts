@@ -2,7 +2,7 @@ import type { ParsedQs } from 'qs';
 import express from 'express';
 
 import type { CacheApi, DuckConnections } from '$shared/types';
-import { DUCK_COLORS, possibleGenes, TURTLE_COLORS } from '$shared/constants';
+import { CANINE_COLORS, DUCK_COLORS, FELINE_COLORS, possibleGenes, TURTLE_COLORS } from '$shared/constants';
 import { getAddress } from '$shared/domain/constants';
 import { Worlds } from '$shared/enums';
 import { limit } from '$shared/utils';
@@ -15,7 +15,7 @@ import { onFarmingTurtles, getTurtleColor } from '../domain/turtles';
 import { render } from '../utils';
 import { MUTANT_COLORS } from '$shared/constants/mutants';
 import { getCanineColor, onFarmingCanines } from '../domain/canines';
-import { getFelineColor } from '../domain/felines';
+import { getFelineColor, onFarmingFelines } from '../domain/felines';
 
 const WORLD = {
     [getAddress('HUNT_DAPP')]: Worlds.Hunt,
@@ -124,15 +124,11 @@ const generateCaninesImage = async (canineName: string, params: ParsedQs): Promi
     }
 
     if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
-        if (params.color && DUCK_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+        if (params.color && CANINE_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
             dockingColor = (params.color as any).toUpperCase();
         } else {
             throw new Error('Bad color type for perch');
         }
-    }
-
-    if (params.onVPerch && (params.onVPerch as any).toLowerCase() === 'true') {
-        dockingColor = 'P';
     }
 
     for (let k = 0; k < genotype.length; k++) {
@@ -161,7 +157,7 @@ const generateFelinesImage = async (felineName: string, params: ParsedQs): Promi
     const grayscale = params.grayscale?.toString().toLowerCase() === 'true';
     const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
 
-    let dockingColor = null;
+    let battlegroundColor = null;
     const genotype = felineName.split('.')[0].toUpperCase();
 
     if (genotype.length !== 8) {
@@ -169,15 +165,11 @@ const generateFelinesImage = async (felineName: string, params: ParsedQs): Promi
     }
 
     if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
-        if (params.color && DUCK_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
-            dockingColor = (params.color as any).toUpperCase();
+        if (params.color && FELINE_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            battlegroundColor = (params.color as any).toUpperCase();
         } else {
             throw new Error('Bad color type for perch');
         }
-    }
-
-    if (params.onVPerch && (params.onVPerch as any).toLowerCase() === 'true') {
-        dockingColor = 'P';
     }
 
     for (let k = 0; k < genotype.length; k++) {
@@ -195,7 +187,7 @@ const generateFelinesImage = async (felineName: string, params: ParsedQs): Promi
     }
 
     return generator.generateFelineFromGenotype(genotype, {
-        dockingColor,
+        battlegroundColor,
         world,
         items,
         grayscale,
@@ -344,8 +336,7 @@ imageRoutes.get('/canines/:assetId.:type', async (req, res) => {
         const grayscale = exists === false || req.query.filter === 'grayscale';
         const genotype = name.split('-')[1];
         const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
-        const isVeggFarming = onVeggFarming(canines) ? 'P' : null;
-        const dockingColor = onFarmingCanines(canines) ? getCanineColor(canines) : isVeggFarming;
+        const dockingColor = onFarmingCanines(canines) && getCanineColor(canines);
         const world = getWorld(locks);
 
         const svgBody = generator.generateCanineFromGenotype(genotype, {
@@ -370,12 +361,10 @@ imageRoutes.get('/felines/:assetId.:type', async (req, res) => {
         const grayscale = exists === false || req.query.filter === 'grayscale';
         const genotype = name.split('-')[1];
         const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
-        const isVeggFarming = onVeggFarming(felines) ? 'P' : null;
-        const dockingColor = onFarming(felines) ? getFelineColor(felines) : isVeggFarming;
+        const battlegroundColor = onFarmingFelines(felines) && getFelineColor(felines);
         const world = getWorld(locks);
-
         const svgBody = generator.generateFelineFromGenotype(genotype, {
-            dockingColor,
+            battlegroundColor,
             world,
             items,
             grayscale,
@@ -441,6 +430,13 @@ imageRoutes.get('/dockings/:color.:type', async (req, res) => {
     const { color, type } = req.params;
 
     const svgBody = generator.getDocking(color);
+    await render(svgBody, type, res);
+});
+
+imageRoutes.get('/battlegrounds/:color.:type', async (req, res) => {
+    const { color, type } = req.params;
+
+    const svgBody = generator.getBattleground(color);
     await render(svgBody, type, res);
 });
 

@@ -12,16 +12,16 @@ import auctionService from '../auctions';
 import felineBreedingService from '../feline-breeding';
 import felinesFarmingService from '../felines-farming/instance';
 import helperService from '../helper';
-import incubatorService from '../incubator';
 import productionService from '../production';
 import scanService from '../scan';
+import felinesIncubatorService from '../felines-incubator';
 
 class FrontendFelinesService extends CommonFelinesService {
     breedingService = felineBreedingService;
 
     farmingService = felinesFarmingService;
 
-    incubatorService = incubatorService;
+    incubatorService = felinesIncubatorService;
 
     helperService = helperService;
 
@@ -39,6 +39,7 @@ class FrontendFelinesService extends CommonFelinesService {
 
     DAPPS_CONTRACTS = {
         farming: getAddress('FELINES_FARMING_DAPP'),
+        auction: getAddress('AUCTION_DAPP'),
     };
 
     fetchUserPageAnimal = async (address: addressId): Promise<IAnimalsDetails[]> => {
@@ -86,6 +87,9 @@ class FrontendFelinesService extends CommonFelinesService {
                     : feline.locks?.some(
                           (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
                       ),
+                onSale: feline.locks?.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                ),
             };
 
             allFelineFromUser.push(felineDetails);

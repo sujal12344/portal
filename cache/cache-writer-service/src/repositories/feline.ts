@@ -155,6 +155,10 @@ const felinesRepository = {
         const updates = await FelinePropsModel.bulkWrite(bulkOperations);
         return updates.isOk();
     },
+
+    addBasePower: async (assetId: string, basePower: number): Promise<void> => {
+        await FelinePropsModel.updateOne({ assetId }, { $set: { basePower } }).exec();
+    },
 };
 
 export default felinesRepository;

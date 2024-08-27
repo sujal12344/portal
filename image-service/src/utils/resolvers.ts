@@ -19,5 +19,11 @@ export const fileResolver =
     (...args) =>
         path.resolve(__dirname, `${ASSETS_FOLDER_PATH}${pathGetter(...args)}`);
 
-export const folderContents = (folderPath: string): string[] =>
-    fs.readdirSync(path.resolve(__dirname, `${ASSETS_FOLDER_PATH}${folderPath}`));
+export const folderContents = (folderPath: string): string[] => {
+    const absolutePath = path.resolve(__dirname, `${ASSETS_FOLDER_PATH}${folderPath}`);
+
+    if (fs.existsSync(absolutePath) && fs.statSync(absolutePath).isDirectory()) {
+        return fs.readdirSync(absolutePath);
+    }
+    return [];
+};

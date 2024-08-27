@@ -294,26 +294,28 @@
         "select_duck_for_hunt": "Seleccione un pato para poner Gafas Ar",
         "no_duck_with_same_color": "No hay patos en su granja del mismo color que la percha seleccionada.",
         "no_turtles_with_same_color": "No hay tortugas en tu granja del mismo color que la playa seleccionada.",
-        "no_animals_with_same_color": "No hay {{animalType}} en tu granja del mismo color que la playa seleccionada.",
+        "no_animals_with_same_color": "No hay {{animalType}} en tu granja del mismo color que la {{stakingItem}} seleccionada.",
         "no_proper_duck": "No tienes el pato adecuado para el artículo.",
         "no_proper_artefact": "No tienes ningún artefacto adecuado para el artículo.",
         "claim_reward": "Reclamar Recompensa",
         "tooltips": {
-            "spice_farming_power": "El poder del farming total de todas tus tortugas en una playa combinado. El poder mundial de las granjas de tortugas es {{globalTurtleFarmPower}}. Y tu parte es {{share}}% .",
-            "waves_farming_power": "El poder del farming total de todos tus caninos en un dockinga combinado. El poder mundial de las granjas de caninos es {{globalTurtleFarmPower}}. Y tu parte es {{share}}% .",
-            "pete_farming_power": "El poder del farming total de todos tus felinos en una ... combinado. El poder mundial de las granjas de felinos es {{globalTurtleFarmPower}}. Y tu parte es {{share}}% .",
-            "farming_power": "La cantidad de EGGS que tus patos pueden cultivar en perchas (por mes). Total de EGGS posibles para cultivar por mes: {{perMonthProduction}}. Y tu parte es {{share}}%",
-            "farming_power_vegg": "El poder de farming total de todos tus patos en una vpercha combinado. El poder mundial de las granjas de patos es {{globalDuckFarmPowerVegg}}. Y tú porcentaje es {{share}}% .",
-            "spice_to_claim": "Número total de SPICE que puedes reclamar ahora de tus tortugas",
-            "egg_to_claim": "Número total de EGG que puedes reclamar ahora de tus patos",
-            "egg_to_claim_canines": "Número total de EGG que puedes reclamar ahora de tus caninos",
-            "egg_to_claim_felines": "Número total de EGG que puedes reclamar ahora de tus felinos",
-            "vegg_to_claim": "Número total de VEGG que puedes reclamar ahora de tus patos",
-            "number_of_referrals": "La cantidad de referidos que se unieron a Waves Ducks usando su enlace y eclosionaron un pato o compraron una percha.",
-            "referrals_rewards": "La cantidad de EGG se obtuvo de tus referencias (recompensa del 5% por la eclosión de patos y la compra de perchas)",
+            "spice_farming_power": "El poder agrícola total de todas tus tortugas en una playa combinadas. El poder agrícola global de tortugas es {{globalTurtleFarmPower}}. Y tu participación es {{share}}%.",
+            "waves_farming_power": "El poder agrícola total de todos tus caninos en un muelle combinados. El poder agrícola global de caninos es {{globalCanineFarmPower}}. Y tu participación es {{share}}%.",
+            "pete_farming_power": "El poder agrícola total de todos tus felinos en un campo de batalla combinados. El poder agrícola global de felinos es {{globalFelineFarmPower}}. Y tu participación es {{share}}%.",
+            "farming_power": "El número de EGG que pueden ser cultivados por tus patos en perchas (por mes). Total posible de EGG a cultivar por mes: {{perMonthProduction}}. Y tu participación es {{share}}%.",
+            "farming_power_vegg": "El poder agrícola total de todos tus patos en una vpercha combinados. El poder agrícola global de patos es {{globalDuckFarmPowerVegg}}. Y tu participación es {{share}}%.",
+            "spice_to_claim": "Número total de SPICE que pueden ser reclamados ahora de tus tortugas",
+            "egg_to_claim": "Número total de EGG que pueden ser reclamados ahora de tus patos",
+            "waves_to_claim_canines": "Número total de WAVES que pueden ser reclamados ahora de tus caninos",
+            "pete_to_claim_felines": "Número total de PETE que pueden ser reclamados ahora de tus felinos",
+            "vegg_to_claim": "Número total de VEGG que pueden ser reclamados ahora de tus patos",
+            "number_of_referrals": "El número de referencias que se unieron a Waves Ducks usando tu enlace y eclosionaron un pato o compraron una percha",
+            "referrals_rewards": "El número de EGG obtenidos de tus referencias (recompensa del 5% por eclosionar patos y comprar perchas)",
             "ducks_count": "Número total de patos en tu granja",
             "turtles_count": "Número total de tortugas en tu granja",
-            "farm_capitalization": "Costo aproximado de todos los patos en su granja. Los precios de mercado se cuentan como precio medio de las últimas 20 operaciones en el mercado por rareza, genes, logros y estado de raza.",
+            "canines_count": "Número total de caninos en tu granja",
+            "felines_count": "Número total de felinos en tu granja",
+            "farm_capitalization": "Costo aproximado de todos los patos en tu granja. Los precios de mercado se calculan como el precio medio de las últimas 20 transacciones en el mercado por rareza, genes, logro y estado de cría",
             "boosters": {
                 "art_xsock": {
                     "title": "Calcetín de Navidad",
@@ -711,37 +713,40 @@
         "unique_genes": "Genes Únicos"
     },
     "perch": {
-        "perch": "Percha",
+        "name": "Percha",
         "put_duck": "Pon un pato en él para cultivar EGG",
         "select_duck": "Seleccionar un pato",
         "select_duck_alt": "Percha vacía con un color"
     },
     "vperch": {
-        "vperch": "VPercha",
+        "name": "VPercha",
         "put_duck": "Pon un pato en él para cultivar VEGG",
         "select_duck": "Seleccionar un pato",
         "select_duck_alt": "VPercha vacía con un color"
     },
     "beach": {
-        "beach": "Playa",
+        "name": "Playa",
         "put_turtle": "Ponle una tortuga para cultivar SPICE",
         "select_turtle": "Seleccionar una Tortuga",
         "select_turtle_alt": "Playa vacía con un color"
     },
     "mutarium": {
-        "mutarium": "Mutarium",
+        "name": "Mutarium",
         "put_duck": "Pon un pato en él para mutar",
         "select_duck": "Seleccionar un pato",
         "select_duck_alt": "Mutarium vacío con un color"
     },
     "docking": {
-        "docking": "Dockinga",
+        "name": "Dockinga",
         "put_canine": "Pon un canino para cultivar WAVES",
         "select_canine": "Selecciona un Canino",
-        "select_canine_alt": "Atraque vacío con un color",
-        "put_feline": "Pon un canino para cultivar PETE",
-        "select_feline": "Selecciona un Canino",
-        "select_feline_alt": "Dockinga vacío con un color"
+        "select_canine_alt": "Atraque vacío con un color"
+    },
+    "battleground": {
+        "name": "Campo de Batalla",
+        "put_feline": "Pon un felino para cultivar PETE",
+        "select_feline": "Selecciona un Felino",
+        "select_feline_alt": "Campo de batalla vacío con un color"
     },
     "ar_glasses": {
         "ar_glasses": "Gafas Ar",
@@ -1246,8 +1251,9 @@
         "full_guide_link": "Guía Completa",
         "main_tab": {
             "on_farming": {
-                "claim_btn": "Reclamar {{value}} WAVES",
-                "farming": "Farming Waves"
+                "claim_btn": "Reclamar {{value}} Waves",
+                "removed_from_farming": "Has quitado al cani de la granja.",
+                "successfully_claimed_asset": "¡Has reclamado Waves con éxito!"
             },
             "actions": {
                 "farming": "Farming Waves"
@@ -1288,7 +1294,7 @@
                     "art_fix_gene": "Artefacto de gen fijo",
                     "art_potion": "Poción"
                 },
-                "btn_text": "Quemar para obtener {{showWavesPrice}} Waves"
+                "btn_text": "Quemar por {{showWavesPrice}} Waves"
             },
             "farming": {
                 "removed_from_farming": "Has quitado el canino del farming."
@@ -1306,6 +1312,17 @@
     },
     "feline_page": {
         "full_guide_link": "Guía Completa",
+        "button_free_text": "Enviar para farming",
+        "main_tab": {
+            "on_farming": {
+                "claim_btn": "Reclamar {{value}} PETE",
+                "removed_from_farming": "Has quitado al feline de la granja.",
+                "successfully_claimed_asset": "¡Has reclamado Waves con éxito!"
+            },
+            "actions": {
+                "farming": "Farming PETE"
+            }
+        },
         "farming_tab": {
             "title": "Enviar a la granja: <span>{{value}} Poder de Cultivo</span>",
             "rules": {
@@ -1317,14 +1334,39 @@
                 "text_4": "La <span>participación del felino</span> depende de su poder de cultivo.",
                 "text_5": "Puedes reclamar <span>PETE</span> en cualquier momento."
             },
-            "docking": {
-                "with_docking_title": "Tienes una dockinga disponible.",
-                "with_docking_select": "Selecciona el color de la dockinga: ",
-                "without_docking_title": "No tienes dockinga.",
-                "without_docking_text": "El costo de la dockinga es de {{eggValue}} EGG y {{vEggsValue}} vEGG. La dockinga no se puede vender, pero se puede usar en otro felino."
+            "battleground": {
+                "with_battleground_title": "Tienes un campo de batalla disponible.",
+                "with_battleground_select": "Selecciona el color del campo de batalla: ",
+                "without_battleground_title": "No tienes campo de batalla.",
+                "without_battleground_text": "El costo de la campo de batalla es de {{eggValue}} EGG y {{vEggsValue}} vEGG. El campo de batalla no se puede vender, pero se puede usar en otro felino."
             },
             "button_text": "Enviar a la Granja",
             "automatically_purchase": "Tarifa de transacción {{value}} EGG."
+        },
+        "rebirth_tab": {
+            "text": "Quema el Canino para tener la oportunidad de obtener una de las siguientes recompensas. El renacimiento no se puede revertir.",
+            "chances": {
+                "battleground_a": "Campo de Batalla A",
+                "battleground_b": "Campo de Batalla B",
+                "battleground_c": "Campo de Batalla C",
+                "battleground_d": "Campo de Batalla D",
+                "genesis_duck": "Pato Génesis",
+                "genesis_turtle": "Tortuga Génesis",
+                "duckling": "{{ level }} $SPICE Patito",
+                "feed_5": "Artefacto de límite de alimentación +5",
+                "feed_10": "Artefacto de límite de alimentación +10",
+                "feed_15": "Artefacto de límite de alimentación +15",
+                "feed_20": "Artefacto de límite de alimentación +20",
+                "feed_25": "Artefacto de límite de alimentación +25",
+                "feed_50": "Artefacto de límite de alimentación +50",
+                "feed_100": "Artefacto de límite de alimentación +100",
+                "feed_500": "Artefacto de límite de alimentación +500",
+                "art_mutarium_d": "Mutarium D",
+                "art_mutarium_g": "Mutarium G",
+                "art_free_gene": "Artefacto de gen libre",
+                "art_fix_gene": "Artefacto de gen fijo"
+            },
+            "btn_text": "Quemar {{showWavesPrice}} Waves"
         }
     },
     "shakeIt": {

@@ -1,6 +1,6 @@
 import CommonFelinesService from '$shared/services/felines/CommonFelinesService';
 import { Pagination, Sort } from '$shared/types';
-import { EnrichedFeline, Feline, veggEnrichedFeline } from '$shared/types/cache-api';
+import { EnrichedFeline, Feline } from '$shared/types/cache-api';
 import { APP_URL, IMAGES_SERVICE_URL } from '../constants';
 import assetsService from './AssetsService';
 import auctionService from './AuctionService';
@@ -42,7 +42,7 @@ class BackendFelinesService extends CommonFelinesService {
             details?: boolean;
         },
         sort?: Sort,
-    ): Promise<{ data: EnrichedFeline[] | Feline[] | veggEnrichedFeline[]; pagination: Pagination }> => {
+    ): Promise<{ data: EnrichedFeline[] | Feline[]; pagination: Pagination }> => {
         const { unlocked, on, rentedByMe, size, page } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersFelines(
             address,

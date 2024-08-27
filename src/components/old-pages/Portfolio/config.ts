@@ -217,3 +217,18 @@ export const getCaninesForSelectedDocking = ({
 
         return !onSale && !onFarming && color === selectCanineForDockingColor;
     });
+
+interface IGetFelinesForSelectedBattleground {
+    items: any;
+    selectFelineForBattlegroundColor: string | null;
+}
+
+export const getFelinesForSelectedBattleground = ({
+    items,
+    selectFelineForBattlegroundColor,
+}: IGetFelinesForSelectedBattleground): any[] =>
+    items[Tabs.Felines].filter(({ onSale, onFarming, name }) => {
+        const color = name.split('-')[2][1];
+
+        return !onSale && !onFarming && color === selectFelineForBattlegroundColor;
+    });

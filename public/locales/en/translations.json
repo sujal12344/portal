@@ -308,24 +308,20 @@
         "select_duck_for_hunt": "Select a Duck to put Ar Glasses on",
         "no_duck_with_same_color": "There are no ducks in your farm with the same color as selected perch.",
         "no_turtles_with_same_color": "There are no turtles in your farm with the same color as selected beach.",
-        "no_animals_with_same_color": "There are no {{animalType}} in your farm with the same color as selected beach.",
+        "no_animals_with_same_color": "There are no {{animalType}} in your farm with the same color as selected {{stakingItem}}.",
         "no_proper_duck": "You have no proper duck for the item.",
         "no_proper_artefact": "You have no proper artefact for the item.",
         "claim_reward": "Claim Reward",
         "tooltips": {
             "spice_farming_power": "The total farming power from all your turtles on a beach combined. The global turtle farm power is {{globalTurtleFarmPower}}. And your share is {{share}}% .",
             "waves_farming_power": "The total farming power from all your canines on a docking combined. The global canine farm power is {{globalCanineFarmPower}}. And your share is {{share}}% .",
-            "pete_farming_power": "The total farming power from all your feline on a ... combined. The global feline farm power is {{globalFelineFarmPower}}. And your share is {{share}}% .",
-            "farming_power_canines": "The number of WAVES that can be farmed by your canines on perches (per month). Total possible WAVES to farm per month: {{perMonthProduction}}",
-            "farming_power_felines": "The number of WAVES that can be farmed by your felines on perches (per month). Total possible WAVES to farm per month: {{perMonthProduction}}",
+            "pete_farming_power": "The total farming power from all your feline on a battleground combined. The global feline farm power is {{globalFelineFarmPower}}. And your share is {{share}}% .",
             "farming_power": "The number of EGG that can be farmed by your ducks on perches (per month). Total possible EGG to farm per month: {{perMonthProduction}}. And your share is {{share}}% ",
             "farming_power_vegg": "The total farming power from all your ducks on a vperch combined. The global duck farm power is {{globalDuckFarmPowerVegg}}. And your share is {{share}}% .",
             "spice_to_claim": "Total number of SPICE that can be claimed now from your turtles",
-            "spice_to_claim_canines": "Total number of SPICE that can be claimed now from your canines",
-            "spice_to_claim_felines": "Total number of SPICE that can be claimed now from your felines",
             "egg_to_claim": "Total number of EGG that can be claimed now from your ducks",
             "waves_to_claim_canines": "Total number of WAVES that can be claimed now from your canines",
-            "waves_to_claim_felines": "Total number of WAVES that can be claimed now from your felines",
+            "pete_to_claim_felines": "Total number of PETE that can be claimed now from your felines",
             "vegg_to_claim": "Total number of VEGG that can be claimed now from your ducks",
             "number_of_referrals": "The number of referrals joined Waves Ducks using your link and hatched a duck or bought a perch",
             "referrals_rewards": "The number of EGG was earned from your referrals (5% reward for duck hatching and perch buys)",
@@ -347,24 +343,24 @@
                     "title": "Lake",
                     "description": "All ducks in farm have +2% of productivity"
                 },
-                "art_xtree":{
+                "art_xtree": {
                     "title": "X-mas Tree",
                     "description": "All ducks in farm have +3 of productivity"
                 }
             },
-            "duck":{
-                "art_duck_house":{
-                   "title":"Duck House",
-                   "description": "This duck is locked in a house! Their production is boosted by 30%"
+            "duck": {
+                "art_duck_house": {
+                    "title": "Duck House",
+                    "description": "This duck is locked in a house! Their production is boosted by 30%"
                 },
-                "art_mega_duck_house":{
-                    "title":"Duck House",
+                "art_mega_duck_house": {
+                    "title": "Duck House",
                     "description": "This duck is locked in a mega house! Their production is boosted by 30%"
-                 }, 
-                "art_xmas_stable":{
-                    "title":"Xmas Stable",
+                },
+                "art_xmas_stable": {
+                    "title": "Xmas Stable",
                     "description": "This duck is locked in a stable! He is farming and playing wars at the same time and their production is boosted by 5%"
-                 } 
+                }
             }
         },
         "free": "FREE",
@@ -741,19 +737,19 @@
         "unique_genes": "Unique Genes"
     },
     "perch": {
-        "perch": "Perch",
+        "name": "Perch",
         "put_duck": "Put a duck in it to farm EGG",
         "select_duck": "Select a Duck",
         "select_duck_alt": "Empty perch with a color"
     },
     "vperch": {
-        "vperch": "VPerch",
+        "name": "VPerch",
         "put_duck": "Put a duck in it to farm VEGG",
         "select_duck": "Select a Duck",
         "select_duck_alt": "Empty vperch with a color"
     },
     "beach": {
-        "beach": "Beach",
+        "name": "Beach",
         "put_turtle": "Put a turtle in it to farm SPICE",
         "select_turtle": "Select a Turtle",
         "select_turtle_alt": "Empty beach with a color"
@@ -765,13 +761,16 @@
         "select_duck_alt": "Empty mutarium with a color"
     },
     "docking": {
-        "docking": "Docking",
+        "name": "Docking",
         "put_canine": "Put a canine in it to farm WAVES",
         "select_canine": "Select a Canine",
-        "select_canine_alt": "Empty docking with a color",
-        "put_feline": "Put a canine in it to farm PETE",
-        "select_feline": "Select a Canine",
-        "select_feline_alt": "Empty docking with a color"
+        "select_canine_alt": "Empty docking with a color"
+    },
+    "battleground": {
+        "name": "Battleground",
+        "put_feline": "Put a feline in it to farm PETE",
+        "select_feline": "Select a Feline",
+        "select_feline_alt": "Empty battleground with a color"
     },
     "ar_glasses": {
         "ar_glasses": "Ar Glasses",
@@ -1291,8 +1290,7 @@
             "on_farming": {
                 "claim_btn": "Claim {{value}} WAVES",
                 "removed_from_farming": "You have removed the cani from farming.",
-                "successfully_claimed_egg": "You have successfully claimed Waves!",
-                "successfully_claimed_vegg": "You have successfully claimed VEGGs!"
+                "successfully_claimed_asset": "You have successfully claimed Waves!"
             },
             "actions": {
                 "farming": "Farming Waves"
@@ -1351,25 +1349,62 @@
     },
     "feline_page": {
         "full_guide_link": "Full Guide",
+        "main_tab": {
+            "on_farming": {
+                "claim_btn": "Claim {{value}} PETE",
+                "removed_from_farming": "You have removed the feli from farming.",
+                "successfully_claimed_asset": "You have successfully claimed PETE!"
+            },
+            "actions": {
+                "farming": "Farming PETE"
+            }
+        },
         "farming_tab": {
             "title": "Send to farming: <span>{{value}} Farming Power</span>",
+            "button_free_text": "Send to farming",
+            
             "rules": {
                 "title": "Rules",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                "text_1": "To generate rewards, <span>you need a docking of the same color as the background of the feline that costs {{dockingValue}} EGG and {{vEggsValue}} vEGG</span>. The docking cannot be sold, but can be used with another feline.",
+                "text_1": "To generate rewards, <span>you need a battleground of the same color as the background of the feline that costs {{dockingValue}} EGG and {{vEggsValue}} vEGG</span>. The battleground cannot be sold, but can be used with another feline.",
                 "text_2": "<span>Feline Farm Power is fixed</span>, depending on amount of unique genes.",
                 "text_3": "<span>50%</span> from all spent <span>PETE</span> is used as staking reward for felines.",
                 "text_4": "The <span>share of the feline</span> depends on it's farming power.",
                 "text_5": "You can claim <span>PETE</span> at any time."
             },
-            "docking": {
-                "with_docking_title": "You have an available docking.",
-                "with_docking_select": "Select docking color: ",
-                "without_docking_title": "You have no docking.",
-                "without_docking_text": "Cost of the docking is {eggValue}} EGG and {{vEggsValue}} vEGG. The docking cannot be sold, but can be used on another cafelinenine."
+            "battleground": {
+                "with_battleground_title": "You have an available battleground.",
+                "with_battleground_select": "Select battleground color: ",
+                "without_battleground_title": "You have no battleground.",
+                "without_battleground_text": "Cost of the battleground is {{eggValue}} EGG and {{vEggsValue}} vEGG. The battleground cannot be sold, but can be used on another feline."
             },
             "button_text": "Send to Farming",
             "automatically_purchase": "Transaction fee {{value}} EGG."
+        },
+        "rebirth_tab": {
+            "text": "Burn the Feline for a chance to get one of the following rewards. The rebirth cannot be reversed.",
+            "chances": {
+                "battleground_a": "Battleground A",
+                "battleground_b": "Battleground B",
+                "battleground_c": "Battleground C",
+                "battleground_d": "Battleground D",
+                "genesis_duck": "Genesis Duck",
+                "genesis_turtle": "Genesis Turtle",
+                "duckling": "{{ level }} $SPICE Duckling",
+                "feed_5": "+5 Feed limit Artefact",
+                "feed_10": "+10 Feed limit Artefact",
+                "feed_15": "+15 Feed limit Artefact",
+                "feed_20": "+20 Feed limit Artefact",
+                "feed_25": "+25 Feed limit Artefact",
+                "feed_50": "+50 Feed limit Artefact",
+                "feed_100": "+100 Feed limit Artefact",
+                "feed_500": "+500 Feed limit Artefact",
+                "art_mutarium_d": "Mutarium D",
+                "art_mutarium_g": "Mutarium G",
+                "art_free_gene": "Free Gene Artefact",
+                "art_fix_gene": "Fix Gene Artefact"
+            },
+            "btn_text": "Burn for {{showWavesPrice}} Waves"
         }
     },
     "shakeIt": {

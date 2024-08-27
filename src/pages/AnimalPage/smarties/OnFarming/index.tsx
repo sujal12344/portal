@@ -24,6 +24,7 @@ interface PropsOnFarming {
     refetch: () => void;
 }
 const OnFarming: FC<PropsOnFarming> = ({ animal, toClaim, refetch }) => {
+    const animalName = animal.toLowerCase();
     const { nftId } = useRouteParams(ROUTES.TURTLE);
     const { t } = useTranslation();
 
@@ -57,7 +58,7 @@ const OnFarming: FC<PropsOnFarming> = ({ animal, toClaim, refetch }) => {
                         size="big"
                         onClick={handleClaim}
                     >
-                        {t('canine_page.main_tab.on_farming.claim_btn', {
+                        {t(`${animalName}_page.main_tab.on_farming.claim_btn`, {
                             value: (getToClaim(toClaim) / 1e6).toFixed(4),
                         })}
                     </Button>

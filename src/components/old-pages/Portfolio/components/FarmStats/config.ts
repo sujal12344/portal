@@ -14,6 +14,7 @@ import capitalizationIcon from '$/assets/svg/farm-capitalization.svg';
 import { Tabs } from '$/components/old-pages/Portfolio/misc';
 import { separateThousands } from '$/utils/formatNumber';
 import artefactService from '$/services/api/artefact';
+import peteService from '$/services/api/pete';
 
 const getDuckPrice = ({ loaded, ducksPrice, items }) => {
     if (ducksPrice !== '...') {
@@ -40,8 +41,8 @@ interface IGetItems {
         caninesWavesProduction: string;
         caninesWavesProductionActive: string;
         caninesToClaim: string;
-        felinesWavesProduction: string;
-        felinesWavesProductionActive: string;
+        felinesPeteProduction: string;
+        felinesPeteProductionActive: string;
         felinesToClaim: string;
         spiceProduction: string;
         spiceTurtleProductionActive: string;
@@ -112,8 +113,8 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
         // caninesWavesProduction,
         caninesWavesProductionActive,
         caninesToClaim,
-        // felinesWavesProduction,
-        felinesWavesProductionActive,
+        // felinesPeteProduction,
+        felinesPeteProductionActive,
         felinesToClaim,
         spiceTurtleProductionActive,
         globalTurtleFarmingPower,
@@ -201,7 +202,7 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
         },
         {
             isVisible: felineTabs.includes(activeTab),
-            icon: eggWithInfoIcon,
+            icon: peteService.getPeteImage(),
             value: felinesToClaim === '...' ? '0' : toClaimsFelines,
             tooltipText: 'portfolio.tooltips.waves_to_claim_felines',
             title: 'portfolio.pete_to_claim',
@@ -209,12 +210,12 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
         {
             isVisible: felineTabs.includes(activeTab),
             value:
-                felinesWavesProductionActive === '...'
-                    ? felinesWavesProductionActive
+                felinesPeteProductionActive === '...'
+                    ? felinesPeteProductionActive
                     : separateThousands(Number(stats.farmingPower.felines)),
             tooltipText: 'portfolio.tooltips.pete_farming_power',
             tooltipValues: { share: shareUserFelineFarmPower, globalTurtleFarmPower: globalFarmingPower.felines },
-            icon: eggIcon,
+            icon: peteService.getPeteImage(),
             title: 'portfolio.farming_power',
         },
         {
@@ -284,12 +285,12 @@ export const getBoosters = ({ activeTab, accountBoosters }: TGetBoosters): TGetB
         felineTabs.includes(activeTab)
     );
 
-    const isCanineBooster = accountBoosters.filter((booster) => booster === 'ART-XMISTL') as AccountBoosterType[];
+    const isMistletoed = canineTabs.includes(activeTab) || felineTabs.includes(activeTab);
+
+    const isActiveBooster = accountBoosters.filter((booster) => booster === 'ART-XMISTL') as AccountBoosterType[];
     const boosters = accountBoosters
         ? accountBoosters.map((booster) => ({
-              isVisible:
-                  (!!booster && canineTabs.includes(activeTab) && isCanineBooster.includes(booster)) ||
-                  (!!booster && showDefault),
+              isVisible: (!!booster && isMistletoed && isActiveBooster.includes(booster)) || (!!booster && showDefault),
               tooltipText: `portfolio.tooltips.boosters.${booster.toLowerCase().replace('-', '_')}.description`,
               icon: artefactService.getItemImage(booster),
               title: `artefacts.types.${booster.toLowerCase().replace('-', '_')}.title`,

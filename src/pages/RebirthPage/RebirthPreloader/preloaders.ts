@@ -3,6 +3,9 @@ import artefactService from '$/services/api/artefact';
 const dockingA = artefactService.getStakingItemImage('dockings', 'A');
 const dockingB = artefactService.getStakingItemImage('dockings', 'B');
 const dockingD = artefactService.getStakingItemImage('dockings', 'D');
+const battlegroundA = artefactService.getStakingItemImage('battlegrounds', 'A');
+const battlegroundB = artefactService.getStakingItemImage('battlegrounds', 'B');
+const battlegroundC = artefactService.getStakingItemImage('battlegrounds', 'C');
 const beachD = artefactService.getStakingItemImage('beaches', 'D');
 const beachG = artefactService.getStakingItemImage('beaches', 'G');
 const beachR = artefactService.getStakingItemImage('beaches', 'R');
@@ -12,6 +15,7 @@ const perchY = artefactService.getStakingItemImage('perches', 'Y');
 const feedLimit5Img = artefactService.getItemImage('ART-FEED5');
 const feedLimit10Img = artefactService.getItemImage('ART-FEED10');
 const feedLimit15Img = artefactService.getItemImage('ART-FEED15');
+const feedLimit500Img = artefactService.getItemImage('ART-FEED500');
 const potion = artefactService.getItemImage('ART-POTION');
 const fireTail = artefactService.getItemImage('ART-FIRE_TAIL');
 const fireSword = artefactService.getItemImage('ART-FIRE_SWORD');
@@ -43,8 +47,20 @@ export const turtlesPreloaders = [
 
 export const caninesPreloaders = [dockingA, dockingB, mutariumD, dockingD, potion, freeGene, fixGene, feedLimit15Img];
 
+export const felinesPreloaders = [
+    battlegroundA,
+    battlegroundB,
+    mutariumD,
+    battlegroundC,
+    feedLimit500Img,
+    freeGene,
+    fixGene,
+    feedLimit15Img,
+];
+
 export const preloaders = {
     'rebirth-duck': ducksPreloaders,
     'rebirth-turtle': turtlesPreloaders,
     'rebirth-canine': caninesPreloaders,
+    'rebirth-feline': felinesPreloaders,
 };

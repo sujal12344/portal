@@ -12,11 +12,11 @@ export const Felines = {
 export const FELINE_CURRENT_GENESIS = ['AAAAAAAA', 'BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD'];
 
 export const FELINE_COLORS = {
-    A: 'b9b9b9',
-    B: 'a2d07c',
+    A: '0071F7',
+    B: '2FEBC4',
     // C: 'cc7373',
-    C: 'E6D4EF',
-    D: 'e4cd82',
+    C: 'F5F05C',
+    D: 'AAED64',
 };
 
 export const FelineColorNames = {

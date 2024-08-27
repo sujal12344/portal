@@ -1,14 +1,14 @@
-import beachDImage from '../../assets/beaches/D/image.svg';
-import beachDStyles from '../../assets/beaches/D/styles.css';
+import beachDImage from '../../assets/turtles/beaches/D/image.svg';
+import beachDStyles from '../../assets/turtles/beaches/D/styles.css';
 
-import beachGImage from '../../assets/beaches/G/image.svg';
-import beachGStyles from '../../assets/beaches/G/styles.css';
+import beachGImage from '../../assets/turtles/beaches/G/image.svg';
+import beachGStyles from '../../assets/turtles/beaches/G/styles.css';
 
-import beachRImage from '../../assets/beaches/R/image.svg';
-import beachRStyles from '../../assets/beaches/R/styles.css';
+import beachRImage from '../../assets/turtles/beaches/R/image.svg';
+import beachRStyles from '../../assets/turtles/beaches/R/styles.css';
 
-import beachSImage from '../../assets/beaches/S/image.svg';
-import beachSStyles from '../../assets/beaches/S/styles.css';
+import beachSImage from '../../assets/turtles/beaches/S/image.svg';
+import beachSStyles from '../../assets/turtles/beaches/S/styles.css';
 
 import turtleOnHeadA from '../../assets/turtles/parts/on-head/A.svg';
 import turtleOnHeadB from '../../assets/turtles/parts/on-head/B.svg';

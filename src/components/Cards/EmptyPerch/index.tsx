@@ -27,7 +27,7 @@ const EmptyPerch: FC<IProps> = ({ hideFooter, color, onClick, num, isVPerch }) =
             onClick={onClick}
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
-                {t('vperch.vperch')}
+                {t('vperch.name')}
                 {num !== undefined && num > 1 && <p className={st.number}>{num}x</p>}
             </Title>
 
@@ -41,7 +41,7 @@ const EmptyPerch: FC<IProps> = ({ hideFooter, color, onClick, num, isVPerch }) =
             onClick={onClick}
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
-                {t('perch.perch')}
+                {t('perch.name')}
                 {num !== undefined && num > 1 && <p className={st.number}>{num}x</p>}
             </Title>
 

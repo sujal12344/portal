@@ -14,7 +14,6 @@ import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import Button from '$/components/common/Button';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import useTurtleRebirthPrice from '$/hooks/prices/useTurtleRebirth';
 import { showErrorMessage } from '$/services/utils';
 import { useAnimalDetails } from '$/hooks/animals';
 
@@ -33,14 +32,24 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const { authType } = useAuth();
+    const animalName = animal.toLowerCase();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
-    const rebirthPriceInt = useTurtleRebirthPrice();
     const { data: { assetId } = {} } = useAnimalDetails(nftId, animal);
-    const { data: wavesPrice } = useOracleStaticValue('canineWavesRebirthPrice');
-    const { data: wavesPriceTurtle } = useOracleStaticValue('turtleWavesRebirthPrice');
-    const showWavesPrice = (wavesPrice || 0) / 1e8;
-    const animalTranslation = animal.toLocaleLowerCase();
+
     const { data: extraFee } = useOracleStaticValue('extraFee');
+    const firstRebirthAssetPrice = animal === AnimalType.FELINES ? 'Pete' : 'Waves';
+    const secondRebirthAssetPrice = animal === AnimalType.TURTLES ? 'Spice' : 'undefined';
+    const { data: firstRebirthPrice } = useOracleStaticValue(
+        `${animalName}${firstRebirthAssetPrice}RebirthPrice` as
+            | 'canineWavesRebirthPrice'
+            | 'turtleWavesRebirthPrice'
+            | 'felinePeteRebirthPrice',
+    );
+    const { data: secondRebirthPrice } = useOracleStaticValue(
+        `${animalName}${secondRebirthAssetPrice}RebirthPrice` as 'turtleSpiceRebirthPrice',
+    );
+
+    const showWavesPrice = (firstRebirthPrice || 0) / 1e8;
 
     const handleReborn = useEffectiveCallback(async () => {
         if (!assetId) {
@@ -52,7 +61,7 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
             icon: 'info',
             buttons: {
                 confirm: {
-                    text: t(`${animalTranslation}_page.rebirth_tab.btn_text`, {
+                    text: t(`${animalName}_page.rebirth_tab.btn_text`, {
                         showWavesPrice,
                     }),
                     value: true,
@@ -73,25 +82,15 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
             swal.close();
             return;
         }
-        let priceCalc;
-        switch (true) {
-            case animal === AnimalType.CANINES:
-                priceCalc = wavesPrice;
-                break;
-            case animal === AnimalType.TURTLES:
-                priceCalc = wavesPriceTurtle;
-                break;
-            default:
-                priceCalc = extraFee;
-        }
 
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.initRebirth,
                 authType,
                 assetId,
-                animal === AnimalType.TURTLES ? rebirthPriceInt : (0 as integer),
-                priceCalc,
+                firstRebirthPrice,
+                secondRebirthPrice ?? (0 as integer),
+                extraFee as integer,
                 animal,
             );
 
@@ -108,14 +107,14 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
         <>
             <Header title={t('turtlepage.rebirth_tab.title')} className={st.title} />
 
-            <p className={st.text}>{t('canine_page.rebirth_tab.text')}</p>
+            <p className={st.text}>{t(`${animalName}_page.rebirth_tab.text`)}</p>
 
             <RebirthOutcomes animal={animal} />
             <div className={st.burnBtn}>
                 {isOwnedByCurrentAddress && (
                     <LockedIfBusy>
                         <Button fluid size="medium" onClick={handleReborn}>
-                            {t(`${animalTranslation}_page.rebirth_tab.btn_text`, {
+                            {t(`${animalName}_page.rebirth_tab.btn_text`, {
                                 showWavesPrice,
                             })}
                         </Button>
@@ -127,3 +126,9 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
 };
 
 export default TabRebirth;
+
+// first price:      secondPrice:       extraFee:       finalConstant;
+// ducks: null;       null;             waves
+// turtles: Waves;    SPICE;            waves
+// canines: Waves;    null              null
+// felines: PETE      null              waves

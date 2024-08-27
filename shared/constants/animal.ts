@@ -57,21 +57,25 @@ export const ANIMAL_GENERATION_NAMES: Record<
 } as const;
 
 // animalType should have the same value that AnimalType enum from types/animals.
-export const ANIMAL_COLORS = [
+export const ANIMAL_PROPERTIES = [
     {
         colors: DUCK_COLORS,
+        stakingItem: 'perches',
         animalType: 'DUCK',
     },
     {
         colors: TURTLE_COLORS,
+        stakingItem: 'beaches',
         animalType: 'TURTLE',
     },
     {
         colors: CANINE_COLORS,
+        stakingItem: 'dockings',
         animalType: 'CANINE',
     },
     {
         colors: FELINE_COLORS,
+        stakingItem: 'battlegrounds',
         animalType: 'FELINE',
     },
 ];

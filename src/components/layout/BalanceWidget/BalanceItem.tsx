@@ -10,12 +10,13 @@ interface Props {
     title: number | string;
     icon: TSVG;
     color: 'default' | 'pink';
+    className?: string;
 }
 
-const BalanceItem = ({ title, icon, color }: Props): JSX.Element => (
+const BalanceItem = ({ title, icon, color, className }: Props): JSX.Element => (
     <span className={st.item}>
         {title}
-        {icon && <Icon size="small" item={icon} className={cn(st.ico, st[`icon-${color}`])} />}
+        {icon && <Icon size="small" item={icon} className={cn(st.ico, st[`icon-${color}`], className)} />}
     </span>
 );
 

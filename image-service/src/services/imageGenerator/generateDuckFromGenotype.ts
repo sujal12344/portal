@@ -2,9 +2,10 @@ import type { DuckConnections } from '$shared/types';
 import { log } from '$shared/services/log';
 import { Worlds } from '$shared/enums';
 
-import PerchImageGenerator from '../PerchImageGenerator';
+import PerchImageGenerator from '../StakeItemImageGenerator';
 import DuckImageGenerator from '../DuckImageGenerator';
 import VPerchImageGenerator from '../vPerchImageGenerator';
+import { AnimalPaths } from '../../types/animals';
 
 const wrapper = ({
     contents = '',
@@ -51,12 +52,15 @@ const generateDuckFromGenotype = (
             perchProperties =
                 perchColor === 'P'
                     ? new VPerchImageGenerator({ duckGenotype: genotype, perchColor })
-                    : new PerchImageGenerator({ duckGenotype: genotype, perchColor });
+                    : new PerchImageGenerator({
+                          animalGenotype: genotype,
+                          stakingItemColor: perchColor,
+                          animalPath: AnimalPaths.DUCK,
+                      }).getProperties();
         }
         const duckImageGenerator = new DuckImageGenerator(genotype, { ...options, perchProperties });
         const styles = duckImageGenerator.getComputedStyles();
-        const contents = duckImageGenerator.getComputedDuck();
-
+        const contents = duckImageGenerator.getComputedAnimal();
         return wrapper({ styles, contents, grayscale });
     } catch (e) {
         log('[ERROR][DUCK_IMAGE_GENERATION]', e);

@@ -19,23 +19,11 @@ export interface Feline extends CommonNft {
     locks: Lock[];
     huntPower?: number;
     basePower?: number;
-    veggBasePower?: number;
 }
 
 export interface EnrichedFeline extends Feline {
     eggProduction: string;
     farmingParams: {
-        farmingPower: number;
-        globalFarmingPower: number;
-        stakedBefore: boolean;
-        toClaim: number;
-        globalInterest: number;
-        assetInterest: number;
-        claimed: number;
-    };
-}
-export interface veggEnrichedFeline extends Feline {
-    veggFarmingParams: {
         farmingPower: number;
         globalFarmingPower: number;
         stakedBefore: boolean;

@@ -19,6 +19,13 @@ export type Dockings = {
     D: 'D';
 };
 
+export type Battlegrounds = {
+    A: 'A';
+    B: 'B';
+    C: 'C';
+    D: 'D';
+};
+
 export type Mutariums = {
     A: 'A';
     B: 'B';
@@ -31,6 +38,7 @@ export type ItemMap = {
     perches: Perches;
     beaches: Beaches;
     dockings: Dockings;
+    battlegrounds: Battlegrounds;
     mutariums: Mutariums;
 };
 

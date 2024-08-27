@@ -7,8 +7,8 @@ import { saveRebirths } from '../../services/rebirths';
 const REBIRTH_DAPP_ADDRESS = configService.getValue('REBIRTH_DAPP_ADDRESS');
 const TURTLE_REBIRTH_DAPP_ADDRESS = configService.getValue('TURTLE_REBIRTH_DAPP_ADDRESS');
 const CANINE_REBIRTH_DAPP_ADDRESS = configService.getValue('CANINE_REBIRTH_DAPP_ADDRESS');
+const FELINE_REBIRTH_DAPP_ADDRESS = configService.getValue('FELINE_REBIRTH_DAPP_ADDRESS');
 const ANIMAL_REBIRTH_METHOD_NAME = 'initRebirth';
-
 
 const processRebirths = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
@@ -57,6 +57,23 @@ const processRebirths = async (transactions: ParsedTransaction[]) => {
             await saveRebirths({
                 assetId: payments[0].assetId,
                 assetType: 'CANI',
+                issueHeight,
+                timestamp,
+                transactionId,
+            });
+        }
+
+        const feliRebirthTransaction = ifInvokedBy(FELINE_REBIRTH_DAPP_ADDRESS)
+            .methods(ANIMAL_REBIRTH_METHOD_NAME)
+            .get();
+
+        if (feliRebirthTransaction) {
+            const { payments } = feliRebirthTransaction;
+            const { id: transactionId, height: issueHeight, timestamp } = transaction;
+
+            await saveRebirths({
+                assetId: payments[0].assetId,
+                assetType: 'FELI',
                 issueHeight,
                 timestamp,
                 transactionId,

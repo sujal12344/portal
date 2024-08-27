@@ -1,7 +1,11 @@
-import DockingImageGenerator from '../DockingImageGenerator';
+import { AnimalPaths } from '../../types/animals';
+import DockingImageGenerator from '../StakeItemImageGenerator';
 
 const getDocking = (color: string): string => {
-    const dockingProperties = new DockingImageGenerator({ dockingColor: color, animal: 'canines' });
+    const dockingProperties = new DockingImageGenerator({
+        stakingItemColor: color,
+        animalPath: AnimalPaths.CANINE,
+    }).getProperties();
 
     return `<?xml version="1.0" encoding="utf-8"?>
   <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"

@@ -45,7 +45,7 @@ const useOnFarmingHandlers = (refetch?: () => void): (() => void) => {
 
             await waitForTransaction();
             await invalidateCache();
-            await swal(getSuccessClaimMessage({ transaction, t }));
+            await swal(getSuccessClaimMessage({ transaction, t, animalType }));
             if (refetch) refetch();
 
             openCharityModal();

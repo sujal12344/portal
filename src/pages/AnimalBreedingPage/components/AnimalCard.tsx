@@ -1,4 +1,4 @@
-import { ANIMAL_COLORS } from '$shared/constants';
+import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
 import { AnimalColorsProps } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
@@ -23,7 +23,7 @@ type AnimalCardProps = {
 const AnimalCard = ({ animal, path, selectAnimal, text }: AnimalCardProps): JSX.Element => {
     const { data } = useFetchOneAnimalDetails(path, animal.assetId);
     const house = useDucksHouseTags(animal);
-    const animalProps = ANIMAL_COLORS.find(
+    const animalProps = ANIMAL_PROPERTIES.find(
         ({ animalType: type }) => singularize(path).toUpperCase() === type,
     ) as AnimalColorsProps;
 

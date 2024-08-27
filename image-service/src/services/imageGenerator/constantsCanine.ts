@@ -1,14 +1,14 @@
-import beachDImage from '../../assets/beaches/D/image.svg';
-import beachDStyles from '../../assets/beaches/D/styles.css';
+import dockingAImage from '../../assets/canines/dockings/A/image.svg';
+import dockingAStyles from '../../assets/canines/dockings/A/styles.css';
 
-import beachGImage from '../../assets/beaches/G/image.svg';
-import beachGStyles from '../../assets/beaches/G/styles.css';
+import dockingBImage from '../../assets/canines/dockings/B/image.svg';
+import dockingBStyles from '../../assets/canines/dockings/B/styles.css';
 
-import beachRImage from '../../assets/beaches/R/image.svg';
-import beachRStyles from '../../assets/beaches/R/styles.css';
+import dockingCImage from '../../assets/canines/dockings/C/image.svg';
+import dockingCStyles from '../../assets/canines/dockings/C/styles.css';
 
-import beachSImage from '../../assets/beaches/S/image.svg';
-import beachSStyles from '../../assets/beaches/S/styles.css';
+import dockingDImage from '../../assets/canines/dockings/D/image.svg';
+import dockingDStyles from '../../assets/canines/dockings/D/styles.css';
 
 import canineOnHeadA from '../../assets/canines/parts/on-head/A.svg';
 import canineOnHeadB from '../../assets/canines/parts/on-head/B.svg';
@@ -60,27 +60,27 @@ import canineTailB from '../../assets/canines/parts/tail/B.svg';
 import canineTailC from '../../assets/canines/parts/tail/C.svg';
 import canineTailD from '../../assets/canines/parts/tail/D.svg';
 
-import canineStylesA from '../../assets/styles/TRTL-A.css';
-import canineStylesB from '../../assets/styles/TRTL-B.css';
-import canineStylesC from '../../assets/styles/TRTL-C.css';
-import canineStylesD from '../../assets/styles/TRTL-D.css';
+import canineStylesA from '../../assets/styles/CANI-A.css';
+import canineStylesB from '../../assets/styles/CANI-B.css';
+import canineStylesC from '../../assets/styles/CANI-C.css';
+import canineStylesD from '../../assets/styles/CANI-D.css';
 
-export const BEACHES = {
+export const DOCKINGS = {
+    A: {
+        styles: dockingAStyles,
+        image: dockingAImage,
+    },
+    B: {
+        styles: dockingBStyles,
+        image: dockingBImage,
+    },
+    C: {
+        styles: dockingCStyles,
+        image: dockingCImage,
+    },
     D: {
-        styles: beachDStyles,
-        image: beachDImage,
-    },
-    G: {
-        styles: beachGStyles,
-        image: beachGImage,
-    },
-    R: {
-        styles: beachRStyles,
-        image: beachRImage,
-    },
-    S: {
-        styles: beachSStyles,
-        image: beachSImage,
+        styles: dockingDStyles,
+        image: dockingDImage,
     },
 };
 

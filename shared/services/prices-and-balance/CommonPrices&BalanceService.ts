@@ -385,6 +385,8 @@ abstract class CommonPricesBalanceService {
 
     getOldEggsBalance = this.getAssetBalanceNumber(OLD_EGG_ASSET_ID);
 
+    getPeteBalance = this.getAssetBalanceNumber(PETE_ASSET_ID);
+
     getXTNBalance = this.getAssetBalanceNumber(XTN_ASSET_ID);
 
     getUSDTBalance = this.getAssetBalanceNumber(USDT_ASSET_ID);

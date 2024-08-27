@@ -16,7 +16,7 @@ import showError from '$/utils/showError';
 import { ROUTES } from '$/constants';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { ETurtleTabs } from '$/types/turtle';
-import { DockingContext, useDockingPrice } from '$/hooks/items/UseDocking';
+import { StakingItemContext, useStakingItemPrice } from '$/hooks/items/UseStakingItem';
 import { useAnimalDetails } from '$/hooks/animals';
 
 import { useImageCacheReset } from '../../hooks';
@@ -27,11 +27,11 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const imageCacheReset = useImageCacheReset();
-
+    const animalName = animalType.toLowerCase();
     const { data, data: { assetId, name } = {} } = useAnimalDetails(nftId, animalType);
-    const { data: price } = useOracleStaticValue('caninePerchFee');
-    const { data: dockingPrice } = useDockingPrice(Number(price));
-    const { dockingColorLetter } = useContext(DockingContext);
+    const { data: price } = useOracleStaticValue(`${animalName}PerchFee` as 'caninePerchFee' | 'felinePerchFee');
+    const { data: stakingItemPrice } = useStakingItemPrice(Number(price));
+    const { stakingItemColorLetter } = useContext(StakingItemContext);
 
     const authType = useSelector(authTypeSelector);
 
@@ -49,7 +49,7 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
                 assetId,
                 extraFee,
                 animalType,
-                dockingColorLetter,
+                stakingItemColorLetter,
             );
 
             await waitForTransaction();
@@ -65,7 +65,7 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
     });
 
     const handleBuyAndSend = useEffectiveCallback(async () => {
-        if (dockingPrice == null) {
+        if (stakingItemPrice == null) {
             return;
         }
 
@@ -73,8 +73,8 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.buyAnimalPerch,
                 authType,
-                dockingColorLetter,
-                dockingPrice,
+                stakingItemColorLetter,
+                stakingItemPrice,
                 extraFee,
                 animalType,
             );

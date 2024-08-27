@@ -15,8 +15,8 @@ export const camelCase = <T extends string>(str: T): ToCamelCase<T> =>
         )
         .join('') as any;
 
-export const singularize = (str: string): string =>
-    str.endsWith('s') ? str.slice(0, -1) : str.endsWith("'s") ? str.slice(0, -2) : str;
+export const singularize = (str: string, withE?: boolean): string =>
+    withE && str.endsWith('es') ? str.slice(0, -2) : str.endsWith("'s") || str.endsWith('s') ? str.slice(0, -1) : str;
 
 export const pluralize = (str: string, withquotes: boolean = false): string => {
     const regex = /[!@#$%^&*(),.?":{}|<>]$/;

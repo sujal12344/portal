@@ -5,6 +5,7 @@ import dayjs from 'dayjs';
 import { generatePath } from 'react-router-dom';
 
 import { AnimalType, IAnimalsDetails } from '$shared/types/animals';
+import { singularize } from '$shared/utils';
 
 import getUrl from '$/utils/getUrl';
 import ROUTES from '$/constants/routes';
@@ -52,6 +53,7 @@ export const getActions = ({
     animal,
 }: IGetActions): TGetActions => {
     const { onFarming = false, eggProduction /* onSale = false */ } = data;
+    const animalName = singularize(animal).toLowerCase();
     return [
         {
             id: 'farming',
@@ -61,7 +63,7 @@ export const getActions = ({
             icon: iconFarming,
             title: (
                 <Trans
-                    i18nKey="canine_page.main_tab.actions.farming"
+                    i18nKey={`${animalName}_page.main_tab.actions.farming`}
                     components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
                     values={{ value: eggProduction }}
                 />

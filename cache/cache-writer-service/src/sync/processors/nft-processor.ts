@@ -10,6 +10,7 @@ const REBIRTH_DAPP_ADDRESS = configService.getValue('REBIRTH_DAPP_ADDRESS');
 const TURTLE_REBIRTH_DAPP_ADDRESS = configService.getValue('TURTLE_REBIRTH_DAPP_ADDRESS');
 const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 const CANINE_REBIRTH_DAPP_ADDRESS = configService.getValue('CANINE_REBIRTH_DAPP_ADDRESS');
+const FELINE_REBIRTH_DAPP_ADDRESS = configService.getValue('FELINE_REBIRTH_DAPP_ADDRESS');
 
 const processNfts = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
@@ -36,6 +37,11 @@ const processNfts = async (transactions: ParsedTransaction[]) => {
         }
         if (hasInvocationOf(CANINE_REBIRTH_DAPP_ADDRESS).methods('initRebirth')) {
             for (const assetId of transaction.nftsTransfers.toAddress(CANINE_REBIRTH_DAPP_ADDRESS)) {
+                await removeNft(assetId);
+            }
+        }
+        if (hasInvocationOf(FELINE_REBIRTH_DAPP_ADDRESS).methods('initRebirth')) {
+            for (const assetId of transaction.nftsTransfers.toAddress(FELINE_REBIRTH_DAPP_ADDRESS)) {
                 await removeNft(assetId);
             }
         }

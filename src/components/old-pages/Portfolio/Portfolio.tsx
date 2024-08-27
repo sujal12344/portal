@@ -68,8 +68,10 @@ import PeteCard from '$/components/Cards/PeteCard/PeteCard';
 import ShakeItGates from '$/components/Cards/ShakeItGates';
 import DuckV2 from '$/components/Cards/DuckV2';
 import caninesFarmingService from '$/services/api/canines-farming/instance';
-import EmptyDocking from '$/components/Cards/EmptyDocking';
+import EmptyStakingItem from '$/components/Cards/EmptyStakingItem';
 import rebirthCanineService from '$/services/api/rebirth-canine';
+import felinesFarmingService from '$/services/api/felines-farming/instance';
+import rebirthFelineService from '$/services/api/rebirth-feline';
 
 import SelectDuckForArtefactModal from './components/Modals/DuckModal/SelectDuckForArtefactModal';
 import type { ICommonPageProps, ICommonPageState } from '../common.types';
@@ -85,10 +87,11 @@ import {
     getDucksForSelectedPerch,
     getTurtlesForSelectedBeach,
     getArtefactsForSelectedItem,
+    getCaninesForSelectedDocking,
+    getFelinesForSelectedBattleground,
     getItemsOnPage,
     getItemsPerPage,
     ITEMS_PER_PAGE,
-    getCaninesForSelectedDocking,
 } from './config';
 import './Portfolio.scss';
 import SelectArtefactForArtefactModal from './components/Modals/ArtefactModal/SelectArtefactForArtefactModal';
@@ -134,6 +137,7 @@ interface IState extends ICommonPageState {
     perchModal: boolean;
     beachModal: boolean;
     dockingModal: boolean;
+    battlegroundModal: boolean;
     arModal: boolean;
     mantleModal: boolean;
     artModal: boolean;
@@ -143,6 +147,7 @@ interface IState extends ICommonPageState {
     selectDuckForPerchColor: string | null;
     selectTurtleForBeachColor: string | null;
     selectCanineForDockingColor: string | null;
+    selectFelineForBattlegroundColor: string | null;
     selectArtefactForItems: IArtefact | null;
     selectedMantleId: string | null;
     selectedArtefact: IArtefact | null;
@@ -151,6 +156,7 @@ interface IState extends ICommonPageState {
     disableSelectTurtleForBeach: boolean;
     disableSelectDuckForMantle: boolean;
     disableSelectCanineForDocking: boolean;
+    disableSelectFelineForBattleground: boolean;
     disableSelectDuckForArGlasses: boolean;
     disableSelectDuckForArtefact: boolean;
     disableSelectArtefactForArtefact: boolean;
@@ -302,6 +308,7 @@ class Portfolio extends React.Component<IProps, IState> {
         perchModal: false,
         beachModal: false,
         dockingModal: false,
+        battlegroundModal: false,
         arModal: false,
         artModal: false,
         mantleModal: false,
@@ -311,12 +318,14 @@ class Portfolio extends React.Component<IProps, IState> {
         selectDuckForPerchColor: null,
         selectTurtleForBeachColor: null,
         selectCanineForDockingColor: null,
+        selectFelineForBattlegroundColor: null,
         selectArtefactForItems: null,
         selectedMantleId: null,
         selectedArtefact: null,
         disableSelectDuckForPerch: false,
         disableSelectTurtleForBeach: false,
         disableSelectCanineForDocking: false,
+        disableSelectFelineForBattleground: false,
         disableSelectDuckForMantle: false,
         disableSelectDuckForArGlasses: false,
         disableSelectDuckForArtefact: false,
@@ -372,6 +381,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 this.updateRebirthsDucks(address);
                 this.updateRebirthsTurtles(address);
                 this.updateRebirthsCanines(address);
+                this.updateRebirthsFelines(address);
                 this.updateBabyDucks(address);
                 this.updateShakeIt(address);
 
@@ -445,7 +455,7 @@ class Portfolio extends React.Component<IProps, IState> {
         const emptyBeaches = await turtlesFarmingService.getEmptySands(address);
         const emptyVPerches = await veggFarmingService.getEmptyPerches(address);
         const emptyDockings = await caninesFarmingService.getEmptyFarmingItem(address);
-        // const emptyPonds = await felinesFarmingService.getEmptyFarmingItem(address);
+        const emptyBattlegrounds = await felinesFarmingService.getEmptyFarmingItem(address);
         const emptyPerchesArr: any[] = [];
 
         Object.keys(emptyPerches).forEach((color) => {
@@ -489,12 +499,29 @@ class Portfolio extends React.Component<IProps, IState> {
             }
         });
 
+        const emptyBattlegroundsArr: any[] = [];
+
+        Object.keys(emptyBattlegrounds).forEach((color) => {
+            for (let k = 0; k < emptyBattlegrounds[color]; k++) {
+                emptyBattlegroundsArr.push({
+                    color,
+                    isBattleground: true,
+                });
+            }
+        });
+
         this.props.actions.updateBalances(this.props.auth.address);
         this.setState(({ items, pagesNumber }) => ({
             items: {
                 ...items,
-                [Tabs.Artefacts]: [...emptyBeachesArr, ...emptyVPerchesArr, ...emptyPerchesArr],
-                [Tabs.Artefacts]: [...emptyBeachesArr, ...emptyVPerchesArr, ...emptyPerchesArr, ...emptyDockingsArr],
+                // [Tabs.Artefacts]: [...emptyBeachesArr, ...emptyVPerchesArr, ...emptyPerchesArr], I don't know why it was duplied.
+                [Tabs.Artefacts]: [
+                    ...emptyBeachesArr,
+                    ...emptyVPerchesArr,
+                    ...emptyPerchesArr,
+                    ...emptyDockingsArr,
+                    ...emptyBattlegroundsArr,
+                ],
             },
             pagesNumber: {
                 ...pagesNumber,
@@ -611,6 +638,7 @@ class Portfolio extends React.Component<IProps, IState> {
         const rebirthsDucks = await rebirthService.getRebirths(address);
         const rebirthsTurtles = await rebirthTurtleService.getRebirths(address);
         const rebirthsCanines = await rebirthCanineService.getRebirths(address);
+        const rebirthsFelines = await rebirthFelineService.getRebirths(address);
 
         const rebirthsDucksWithType = rebirthsDucks.map((rebirth) => ({
             ...rebirth,
@@ -627,7 +655,17 @@ class Portfolio extends React.Component<IProps, IState> {
             animalType: AnimalType.CANINES,
         }));
 
-        const rebirths = [...rebirthsDucksWithType, ...rebirthsTurtlesWithType, ...rebirthsCaninesWithType];
+        const rebirthsFelinesWithType = rebirthsFelines.map((rebirth) => ({
+            ...rebirth,
+            animalType: AnimalType.FELINES,
+        }));
+
+        const rebirths = [
+            ...rebirthsDucksWithType,
+            ...rebirthsTurtlesWithType,
+            ...rebirthsCaninesWithType,
+            ...rebirthsFelinesWithType,
+        ];
 
         const filteredRebirths = rebirths.filter(
             (rebirth) => rebirth.status === 'open' && rebirth.assetId !== undefined,
@@ -695,6 +733,24 @@ class Portfolio extends React.Component<IProps, IState> {
             pagesNumber: {
                 ...pagesNumber,
                 [Tabs.RebirthsCanines]: Math.ceil(filteredRebirths.length / 5),
+            },
+        }));
+    }
+
+    async updateRebirthsFelines(address) {
+        const rebirths = await rebirthFelineService.getRebirths(address);
+        const filteredRebirths = rebirths.filter(
+            (rebirth) => rebirth.status === 'open' && rebirth.assetId !== undefined,
+        );
+
+        this.setState(({ items, pagesNumber }) => ({
+            items: {
+                ...items,
+                [Tabs.RebirthsFelines]: filteredRebirths,
+            },
+            pagesNumber: {
+                ...pagesNumber,
+                [Tabs.RebirthsFelines]: Math.ceil(filteredRebirths.length / 5),
             },
         }));
     }
@@ -991,8 +1047,8 @@ class Portfolio extends React.Component<IProps, IState> {
                     caninesWavesProduction: eggProductionTotal.canines.toFixed(2),
                     caninesWavesProductionActive: eggProductionActive.canines.toFixed(2),
                     caninesToClaim: toClaim.canines.toFixed(2),
-                    felinesWavesProduction: eggProductionTotal.felines.toFixed(2),
-                    felinesWavesProductionActive: eggProductionActive.felines.toFixed(2),
+                    felinesPeteProduction: eggProductionTotal.felines.toFixed(2),
+                    felinesPeteProductionActive: eggProductionActive.felines.toFixed(2),
                     felinesToClaim: toClaim.felines.toFixed(2),
                     spiceProduction: turtleSpiceProduction.toFixed(2),
                     spiceTurtleProductionActive: userTurtleFarmingPower,
@@ -1124,6 +1180,12 @@ class Portfolio extends React.Component<IProps, IState> {
         }));
     };
 
+    toggleBattlegroundModal = () => {
+        this.setState(({ battlegroundModal }) => ({
+            battlegroundModal: !battlegroundModal,
+        }));
+    };
+
     toggleArGlassesModal = () => {
         this.setState(({ arModal }) => ({
             arModal: !arModal,
@@ -1161,6 +1223,13 @@ class Portfolio extends React.Component<IProps, IState> {
         this.setState({
             dockingModal: true,
             selectCanineForDockingColor: color,
+        });
+    }
+
+    selectFelineForBattlegroundClick(color) {
+        this.setState({
+            battlegroundModal: true,
+            selectFelineForBattlegroundColor: color,
         });
     }
 
@@ -1354,7 +1423,7 @@ class Portfolio extends React.Component<IProps, IState> {
             this.updateEmptyPerches(this.state.address);
             this.updateDucks(this.state.address);
             this.setState({
-                disableSelectTurtleForBeach: false,
+                disableSelectCanineForDocking: false,
                 perchModal: false,
             });
             const turtleName = turtlesService.getAnimalParametersFromGenotype(genotype).animalDetails.name;
@@ -1364,7 +1433,46 @@ class Portfolio extends React.Component<IProps, IState> {
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
             this.setState({
-                disableSelectTurtleForBeach: false,
+                disableSelectCanineForDocking: false,
+            });
+        }
+    };
+
+    selectFelineForBattleground = async (genotype, assetId) => {
+        this.setState({
+            disableSelectFelineForBattleground: true,
+        });
+        try {
+            let stakeTx =
+                this.state.selectFelineForBattlegroundColor &&
+                (await authService.stakeAnimalNFT(
+                    this.props.auth.type,
+                    assetId,
+                    this.props.extraFee,
+                    AnimalType.FELINES,
+                    this.state.selectFelineForBattlegroundColor,
+                ));
+
+            if (typeof stakeTx === 'string') {
+                stakeTx = JSON.parse(stakeTx);
+            }
+
+            await apiService.waitForTx(stakeTx.id);
+
+            this.updateEmptyPerches(this.state.address);
+            this.updateDucks(this.state.address);
+            this.setState({
+                disableSelectFelineForBattleground: false,
+                perchModal: false,
+            });
+            const turtleName = turtlesService.getAnimalParametersFromGenotype(genotype).animalDetails.name;
+            showSuccessMessage(this.props.t, 'portfolio.sent_to_farming', {
+                turtleName,
+            });
+        } catch (e) {
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
+            this.setState({
+                disableSelectFelineForBattleground: false,
             });
         }
     };
@@ -1706,6 +1814,7 @@ class Portfolio extends React.Component<IProps, IState> {
             disableSelectDuckForPerch,
             disableSelectTurtleForBeach,
             disableSelectCanineForDocking,
+            disableSelectFelineForBattleground,
             disableSelectDuckForArGlasses,
             hasFreePerch,
             items,
@@ -1717,6 +1826,7 @@ class Portfolio extends React.Component<IProps, IState> {
             perchModal,
             beachModal,
             dockingModal,
+            battlegroundModal,
             selectedPerchColor,
             showBuyPerch,
             stats,
@@ -1758,13 +1868,23 @@ class Portfolio extends React.Component<IProps, IState> {
 
         const numberOfEmptyDockings = items[Tabs.Artefacts].reduce((accumulator, item) => {
             if (item.isDocking) {
-                accumulator.push({ color: item.color, isBeach: true });
+                accumulator.push({ color: item.color, isDocking: true });
             }
             return accumulator;
         }, []);
 
         const arrayEmptyDockings: Array<{ color: string; count: number }> =
             this.reduceListItemsFarming(numberOfEmptyDockings);
+
+        const numberOfEmptyBattlegrounds = items[Tabs.Artefacts].reduce((accumulator, item) => {
+            if (item.isBattleground) {
+                accumulator.push({ color: item.color, isBattleground: true });
+            }
+            return accumulator;
+        }, []);
+
+        const arrayEmptyBattlegrounds: Array<{ color: string; count: number }> =
+            this.reduceListItemsFarming(numberOfEmptyBattlegrounds);
 
         const LootBoxes = items[Tabs.LootBoxes].reduce((accumulator, item) => {
             if (item.isBox) {
@@ -1813,10 +1933,15 @@ class Portfolio extends React.Component<IProps, IState> {
             selectTurtleForBeachColor,
             selectArtefactForItems,
             selectCanineForDockingColor,
+            selectFelineForBattlegroundColor,
         } = this.state;
         const ducksForSelectedPerch = getDucksForSelectedPerch({ items, selectDuckForPerchColor });
         const turtlesForSelectedBeach = getTurtlesForSelectedBeach({ items, selectTurtleForBeachColor });
         const caninesForSelectedDocking = getCaninesForSelectedDocking({ items, selectCanineForDockingColor });
+        const felinesForSelectedBattleground = getFelinesForSelectedBattleground({
+            items,
+            selectFelineForBattlegroundColor,
+        });
         const artefactsForSelectedItem = getArtefactsForSelectedItem({ Artefacts, selectArtefactForItems });
         const ducksForSelectedVPerch = ducksForSelectedPerch.filter((duck) => duck?.rarity > 60);
         const validateDuckList = () => (this.state.isVPerch ? ducksForSelectedVPerch : ducksForSelectedPerch);
@@ -1973,7 +2098,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                         )}
                                         {arrayEmptyDockings.map((docking, idx) =>
                                             docking.count > 0 ? (
-                                                <EmptyDocking
+                                                <EmptyStakingItem
                                                     key={String(idx) + docking.color}
                                                     onClick={
                                                         isCurrentUserPortfolio
@@ -1982,7 +2107,25 @@ class Portfolio extends React.Component<IProps, IState> {
                                                     }
                                                     color={docking.color}
                                                     num={docking.count}
-                                                    animalType="canine"
+                                                    animalType={AnimalType.CANINES}
+                                                />
+                                            ) : null,
+                                        )}
+                                        {arrayEmptyBattlegrounds.map((battleground, idx) =>
+                                            battleground.count > 0 ? (
+                                                <EmptyStakingItem
+                                                    key={String(idx) + battleground.color}
+                                                    onClick={
+                                                        isCurrentUserPortfolio
+                                                            ? () =>
+                                                                  this.selectFelineForBattlegroundClick(
+                                                                      battleground.color,
+                                                                  )
+                                                            : undefined
+                                                    }
+                                                    color={battleground.color}
+                                                    num={battleground.count}
+                                                    animalType={AnimalType.FELINES}
                                                 />
                                             ) : null,
                                         )}
@@ -2148,6 +2291,55 @@ class Portfolio extends React.Component<IProps, IState> {
                                                     <Alert color="warning text-center">
                                                         {t('portfolio.no_animals_with_same_color', {
                                                             animalType: t('animals.canines').toLowerCase(),
+                                                        })}
+                                                    </Alert>
+                                                )}
+                                            </ModalBody>
+
+                                            <ModalFooter>
+                                                <Button color="yellow" size="lg" onClick={this.toggleDockingModal}>
+                                                    <Trans i18nKey="common.close" />
+                                                </Button>
+                                            </ModalFooter>
+                                        </Modal>
+                                        <Modal
+                                            isOpen={battlegroundModal}
+                                            size="lg"
+                                            toggle={this.toggleBattlegroundModal}
+                                        >
+                                            <ModalHeader toggle={this.toggleBattlegroundModal}>
+                                                {t('portfolio.select_animal_for_farming', {
+                                                    animalType: singularize(t('animals.felines')),
+                                                })}
+                                            </ModalHeader>
+
+                                            <ModalBody>
+                                                <CardsContainer>
+                                                    {felinesForSelectedBattleground.map((animal: IAnimalsDetails) => (
+                                                        <Animal
+                                                            animal={AnimalType.FELINES}
+                                                            withoutLink
+                                                            withoutGeneration
+                                                            key={animal.assetId}
+                                                            disabled={disableSelectFelineForBattleground}
+                                                            buttonText="Select"
+                                                            params={animal}
+                                                            {...(!disableSelectFelineForBattleground && {
+                                                                onClick: () =>
+                                                                    this.selectFelineForBattleground(
+                                                                        animal.name,
+                                                                        animal.assetId,
+                                                                    ),
+                                                            })}
+                                                        />
+                                                    ))}
+                                                </CardsContainer>
+
+                                                {felinesForSelectedBattleground.length === 0 && (
+                                                    <Alert color="warning text-center">
+                                                        {t('portfolio.no_animals_with_same_color', {
+                                                            animalType: t('animals.felines').toLowerCase(),
+                                                            stakingItem: t('battleground.name').toLowerCase(),
                                                         })}
                                                     </Alert>
                                                 )}

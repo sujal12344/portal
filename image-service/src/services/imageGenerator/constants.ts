@@ -1,21 +1,21 @@
 import { manyToOne } from '$shared/utils';
 import { Worlds } from '$shared/enums';
 
-import perchBStyles from '../../assets/perches/B/styles.css';
-import perchBFront from '../../assets/perches/B/front.svg';
-import perchBBack from '../../assets/perches/B/back.svg';
+import perchBStyles from '../../assets/ducks/perches/B/styles.css';
+import perchBFront from '../../assets/ducks/perches/B/front.svg';
+import perchBBack from '../../assets/ducks/perches/B/back.svg';
 
-import perchGStyles from '../../assets/perches/G/styles.css';
-import perchGFront from '../../assets/perches/G/front.svg';
-import perchGBack from '../../assets/perches/G/back.svg';
+import perchGStyles from '../../assets/ducks/perches/G/styles.css';
+import perchGFront from '../../assets/ducks/perches/G/front.svg';
+import perchGBack from '../../assets/ducks/perches/G/back.svg';
 
-import perchRStyles from '../../assets/perches/R/styles.css';
-import perchRFront from '../../assets/perches/R/front.svg';
-import perchRBack from '../../assets/perches/R/back.svg';
+import perchRStyles from '../../assets/ducks/perches/R/styles.css';
+import perchRFront from '../../assets/ducks/perches/R/front.svg';
+import perchRBack from '../../assets/ducks/perches/R/back.svg';
 
-import perchYStyles from '../../assets/perches/Y/styles.css';
-import perchYFront from '../../assets/perches/Y/front.svg';
-import perchYBack from '../../assets/perches/Y/back.svg';
+import perchYStyles from '../../assets/ducks/perches/Y/styles.css';
+import perchYFront from '../../assets/ducks/perches/Y/front.svg';
+import perchYBack from '../../assets/ducks/perches/Y/back.svg';
 
 import duckOnHeadA from '../../assets/ducks/parts/on-head/A.svg';
 import duckOnHeadB from '../../assets/ducks/parts/on-head/B.svg';

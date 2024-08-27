@@ -3,7 +3,8 @@ import { log } from '$shared/services/log';
 import { Worlds } from '$shared/enums';
 
 import CaninesImageGenerator from '../CaninesImageGenerator';
-import DockingAnimalImageGenerator from '../DockingAnimalImageGenerator';
+import DockingAnimalImageGenerator from '../StakeItemImageGenerator';
+import { AnimalPaths } from '../../types/animals';
 
 const wrapper = ({
     contents = '',
@@ -43,14 +44,17 @@ const generateCanineFromGenotype = (
     const { dockingColor, grayscale } = options;
 
     try {
-        const perchProperties = new DockingAnimalImageGenerator({
+        const dockingProperties = new DockingAnimalImageGenerator({
             animalGenotype: canineGenotype,
-            dockingColor,
-            animal: 'canines',
+            stakingItemColor: dockingColor,
+            animalPath: AnimalPaths.CANINE,
+        }).getProperties();
+        const canineImageGenerator = new CaninesImageGenerator(canineGenotype, {
+            ...options,
+            stakingItemProperties: dockingProperties,
         });
-        const canineImageGenerator = new CaninesImageGenerator(canineGenotype, { ...options, perchProperties });
         const styles = canineImageGenerator.getComputedStyles();
-        const contents = canineImageGenerator.getComputedCanine();
+        const contents = canineImageGenerator.getComputedAnimal();
 
         return wrapper({ styles, contents, grayscale });
     } catch (e) {

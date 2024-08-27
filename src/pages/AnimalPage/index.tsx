@@ -3,9 +3,9 @@ import { FC, useMemo, useState } from 'react';
 import { Redirect, Route, Switch } from 'react-router-dom';
 import cn from 'classnames';
 
-import { AnimalType } from '$shared/types/animals';
-import { CANINE_COLORS } from '$shared/constants/canines';
+import { AnimalColorsProps, AnimalType, IAnimalsDetails } from '$shared/types/animals';
 import { capitalize } from '$shared/utils';
+import { ANIMAL_PROPERTIES } from '$shared/constants';
 
 import { ROUTES } from '$/constants';
 import { useAnimalDetails, useAnimalParams } from '$/hooks/animals';
@@ -15,7 +15,7 @@ import Preloader from '$/components/common/Preloader';
 import AnimalTags from '$/components/animal/AnimalTags';
 import BackLink from '$/components/common/BackLink';
 import { isAssetId } from '$/utils/assets';
-import { DockingProvider } from '$/hooks/items/UseDocking';
+import { StakingItemProvider } from '$/hooks/items/UseStakingItem';
 import AchievementsAnimal from '$/components/animal/Achievements';
 
 import ImageCacheContext from './contexts/ImageCacheContext';
@@ -32,6 +32,7 @@ import TabRebirth from './smarties/TabRebirth';
 interface Props {
     withoutHeader: boolean;
     animal: AnimalType;
+    data?: IAnimalsDetails | undefined;
 }
 
 const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
@@ -41,6 +42,8 @@ const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
     const parameters = useAnimalParams(data, animal, { cacheTs });
     const { color = '', animalDetails, animalDetails: { name: title = '' } = {}, genoType } = parameters || {};
     const contextValue = useMemo(() => ({ resetImageCache: () => setCacheTs(Date.now()) }), [setCacheTs]);
+
+    const backgroundColors = ANIMAL_PROPERTIES.find(({ animalType }) => animalType === animal) as AnimalColorsProps;
 
     if (!isAssetId(nftId)) {
         return (
@@ -60,10 +63,10 @@ const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
 
     return (
         <ImageCacheContext.Provider value={contextValue}>
-            <DockingProvider>
+            <StakingItemProvider>
                 <div
                     className={cn(st.animalPage, { [st.loading]: isLoading, [st.withoutHeader]: withoutHeader })}
-                    style={{ backgroundColor: `#${CANINE_COLORS[color]}` }}
+                    style={{ backgroundColor: `#${backgroundColors.colors[color]}` }}
                 >
                     <div className={st.imageContainer}>
                         <BackLink className={st.backLink} />
@@ -110,7 +113,7 @@ const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
                             />
                             <Route
                                 path={ROUTES[`${animal}_FARMING_TAB`]}
-                                render={(routeProps) => <TabFarming animal={animal} {...routeProps} />}
+                                render={(routeProps) => <TabFarming animal={animal} data={data} {...routeProps} />}
                             />
                             <Route
                                 path={ROUTES[`${animal}_TRADE_TAB`]}
@@ -124,7 +127,7 @@ const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
                         </Switch>
                     </div>
                 </div>
-            </DockingProvider>
+            </StakingItemProvider>
         </ImageCacheContext.Provider>
     );
 };

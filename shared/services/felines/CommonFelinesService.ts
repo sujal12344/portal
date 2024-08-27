@@ -32,7 +32,7 @@ abstract class CommonFelinesService extends CommonAnimalsService {
     ): Promise<Array<EnrichedFeline>> => {
         const felinesWithEggProduction = felines.map(async (feline) => {
             const { fp, global, toClaim, globalInterest, assetInterest, claimed } =
-                await this.farmingService.fetchFarmingPower(feline.assetId, feline.name, feline.veggBasePower);
+                await this.farmingService.fetchFarmingPower(feline.assetId, feline.name, feline.basePower);
 
             const farmingPower = Math.floor((fp / 100) * Math.floor(feline.oldRarity));
             const eggProduction = this.calcFarmingProduction(farmingPower, global);

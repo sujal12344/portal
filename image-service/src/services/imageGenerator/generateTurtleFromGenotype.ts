@@ -2,8 +2,9 @@ import type { DuckConnections } from '$shared/types';
 import { log } from '$shared/services/log';
 import { Worlds } from '$shared/enums';
 
-import BeachImageGenerator from '../BeachImageGenerator';
+import BeachImageGenerator from '../StakeItemImageGenerator';
 import TurtleImageGenerator from '../TurtleImageGenerator';
+import { AnimalPaths } from '../../types/animals';
 
 const wrapper = ({
     contents = '',
@@ -42,11 +43,17 @@ const generateTurtleFromGenotype = (
 ): string => {
     const { beachColor, grayscale } = options;
     try {
-        const beachProperties = new BeachImageGenerator({ turtleGenotype, beachColor });
-        const turtleImageGenerator = new TurtleImageGenerator(turtleGenotype, { ...options, beachProperties });
+        const beachProperties = new BeachImageGenerator({
+            animalGenotype: turtleGenotype,
+            stakingItemColor: beachColor,
+            animalPath: AnimalPaths.TURTLE,
+        }).getProperties();
+        const turtleImageGenerator = new TurtleImageGenerator(turtleGenotype, {
+            ...options,
+            stakingItemProperties: beachProperties,
+        });
         const styles = turtleImageGenerator.getComputedStyles();
-        const contents = turtleImageGenerator.getComputedTurtle();
-
+        const contents = turtleImageGenerator.getComputedAnimal();
         return wrapper({ styles, contents, grayscale });
     } catch (e) {
         log('[ERROR][TURTLE_IMAGE_GENERATION]', e);

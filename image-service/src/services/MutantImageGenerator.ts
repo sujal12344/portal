@@ -1,7 +1,7 @@
 import type { DuckConnections } from '$shared/types';
 import { Worlds } from '$shared/enums';
 
-import type { MutariumProperties } from '../types';
+import type { MutariumProperties, StakingItemProperties } from '../types';
 import { COMMON_TURTLE_STYLE, TURTLE_PARAMETER } from './imageGenerator/constantsTurtle';
 import { COMMON_DUCK_STYLE, DUCK_PARAMETER, WORLD } from './imageGenerator/constants';
 import { fileResolver, folderContents, readFile } from '../utils';
@@ -45,7 +45,7 @@ class MutantImageGenerator {
         genotype: string,
         options: {
             mutariumColor?: string;
-            mutariumProperties?: MutariumProperties;
+            mutariumProperties?: StakingItemProperties;
             world?: Worlds;
             druck?: string;
             items?: DuckConnections;
@@ -60,7 +60,9 @@ class MutantImageGenerator {
         this.geneParts = genotype.split('').map((gene) => (gene !== 'I' ? gene : `I_${druck}`));
         this.isPerched = !isInWorld && !!options.mutariumColor;
         this.mutariumColor = options.mutariumColor ?? null;
-        this.mutariumProperties = !isInWorld ? options.mutariumProperties : { styles: '', image: '' };
+        this.mutariumProperties = !isInWorld
+            ? (options.mutariumProperties as MutariumProperties)
+            : { styles: '', image: '' };
         this.world = options.world ?? Worlds.None;
         this.druck = druck;
         this.items = options.items ?? {};

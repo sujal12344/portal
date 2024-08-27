@@ -4,12 +4,12 @@ import { Trans, useTranslation } from 'react-i18next';
 
 import { toEggs } from '$shared/domain/amounts';
 import { TurtleLinks } from '$shared/utils/links';
-import { AnimalType } from '$shared/types/animals';
+import { AnimalType, IAnimalsDetails } from '$shared/types/animals';
 
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
-import { DockingContext, useDockingPrice } from '$/hooks/items/UseDocking';
+import { StakingItemContext, useStakingItemPrice } from '$/hooks/items/UseStakingItem';
 import ExternalLink from '$/components/common/ExternalLink';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
@@ -23,28 +23,28 @@ import { TRANSACTION_FEE } from '../../config';
 import useFarmingHandlers from './hooks';
 import GUIDE_TEXT from './config';
 import st from './TabFarming.module.scss';
-import ListDockings from '../SandBlock/ListDockings/listDockings';
+import ListStakingItems from '../StakingItem/ListStakingItem/listStakingItem';
 
 type TabFarmingProps = {
     animal: AnimalType;
+    data: IAnimalsDetails | undefined;
 };
 
-const TabFarming: FC<TabFarmingProps> = ({ animal }: TabFarmingProps) => {
+const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const animalName = animal.toLowerCase();
-    const { userHasDockings, changeNftId, farmPower } = useContext(DockingContext);
-
+    const { userHasStakingItems, changeNftId } = useContext(StakingItemContext);
     useEffect(() => {
         changeNftId(nftId);
     }, [changeNftId, nftId]);
-    const { data: price } = useOracleStaticValue('caninePerchFee');
-    const { data: dockingPrice } = useDockingPrice(Number(price));
+    const { data: price } = useOracleStaticValue(`${animalName}PerchFee` as 'caninePerchFee' | 'felinePerchFee');
+    const { data: stakingItemPrice } = useStakingItemPrice(Number(price));
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
     const discountedPrice = useDiscountedPrice(price);
     const { handleSend, handleBuyAndSend } = useFarmingHandlers(animal);
-    const dockingPriceFormatting = Number(dockingPrice) / 1e8;
-    const duckingPriceWithCuppon = Number(discountedPrice.spentCoupons) / 1e8;
+    const stakingItemPriceFormatting = Number(stakingItemPrice) / 1e8;
+    const priceWithCuppon = Number(discountedPrice.spentCoupons) / 1e8;
 
     return (
         <>
@@ -53,7 +53,11 @@ const TabFarming: FC<TabFarmingProps> = ({ animal }: TabFarmingProps) => {
                     <Trans
                         i18nKey={`${animalName}_page.farming_tab.title`}
                         components={{ span: <Text className={st.transparentBlack} /> }}
-                        values={{ value: farmPower }}
+                        values={{
+                            value:
+                                Math.round(Number(data?.farmingParams?.farmingPower)) ??
+                                Math.round(Number(data?.farmingPower)),
+                        }}
                     />
                 }
                 titleClassName={st.title}
@@ -65,7 +69,7 @@ const TabFarming: FC<TabFarmingProps> = ({ animal }: TabFarmingProps) => {
                 </Title>
 
                 <BulletList
-                    items={GUIDE_TEXT(animalName, dockingPriceFormatting, duckingPriceWithCuppon)}
+                    items={GUIDE_TEXT(animalName, stakingItemPriceFormatting, priceWithCuppon)}
                     className={st.list}
                 />
 
@@ -76,25 +80,25 @@ const TabFarming: FC<TabFarmingProps> = ({ animal }: TabFarmingProps) => {
 
             {isOwnedByCurrentAddress && (
                 <LockedIfBusy>
-                    <ListDockings animalType={animal} />
+                    <ListStakingItems animalType={animal} />
 
-                    {dockingPrice != null && (
+                    {stakingItemPrice != null && (
                         <Button
                             fluid
                             size="big"
                             className={st.btn}
-                            onClick={userHasDockings ? handleSend : handleBuyAndSend}
+                            onClick={userHasStakingItems ? handleSend : handleBuyAndSend}
                         >
-                            {userHasDockings || dockingPrice === 0
+                            {userHasStakingItems || stakingItemPrice === 0
                                 ? t(`${animalName}_page.farming_tab.button_free_text`)
                                 : t(`${animalName}_page.farming_tab.button_text`, {
-                                      value: toEggs(dockingPrice).toFixed(),
+                                      value: toEggs(stakingItemPrice).toFixed(),
                                   })}
                         </Button>
                     )}
 
                     <Text transparent as="p" align="center" size="small" className={st.warningText}>
-                        {!userHasDockings && t(`${animalName}_page.farming_tab.automatically_purchase`)}
+                        {!userHasStakingItems && t(`${animalName}_page.farming_tab.automatically_purchase`)}
 
                         <Text block>
                             {t(`${animalName}_page.farming_tab.transaction_fee`, { value: TRANSACTION_FEE })}

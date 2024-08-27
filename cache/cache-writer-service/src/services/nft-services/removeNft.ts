@@ -4,6 +4,7 @@ import itemsRepository from '../../repositories/items';
 import localCache from '../local-cache';
 import boosterRepository from '../../repositories/boosters';
 import caninesRepository from '../../repositories/canine';
+import felinesRepository from '../../repositories/feline';
 
 const removeNft = async (assetId: string): Promise<void> => {
     console.log('attempting to remove ' + assetId);
@@ -12,6 +13,7 @@ const removeNft = async (assetId: string): Promise<void> => {
     await itemsRepository.removeOne(assetId);
     await boosterRepository.removeOne(assetId);
     await caninesRepository.removeOne(assetId);
+    await felinesRepository.removeOne(assetId);
 
     localCache.removeNft(assetId);
 };

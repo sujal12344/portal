@@ -2,7 +2,7 @@ import React, { FC, ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
-import { ANIMAL_COLORS } from '$shared/constants';
+import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
 import { AnimalColorsProps, AnimalType, IAnimalsDetails } from '$shared/types/animals';
 
@@ -86,7 +86,7 @@ const Animal: FC<IProps> = (props) => {
         const duckDetailsData = useAnimalDetails(assetId, animal);
         fp = duckDetailsData.data?.farmingParams?.farmingPower;
     }
-    const animalProps = ANIMAL_COLORS.find(({ animalType }) => animalType === animal) as AnimalColorsProps;
+    const animalProps = ANIMAL_PROPERTIES.find(({ animalType }) => animalType === animal) as AnimalColorsProps;
     const href = to || getUrl(ROUTES[animal], { nftId: assetId, tab: EAnimalTabs.MAIN });
     const { name: title, image } = animalDetails || {};
     const animalDetailsResponse = useAnimalDetails(assetId, animal);
