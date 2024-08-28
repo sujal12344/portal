@@ -45,6 +45,16 @@ const statisticsRepository = {
     } | null> {
         return this.getTotalValuesInternal(from, to, 'TRTL');
     },
+    async getTotalValuesCANI(
+        from: Date,
+        to: Date,
+    ): Promise<{
+        breedingCount: number;
+        hatchesCount: number;
+        rebirthsCount: number;
+    } | null> {
+        return this.getTotalValuesInternal(from, to, 'CANI');
+    },
 
     async getTimeSeriesInternal(from: Date, to: Date, type: string): Promise<any> {
         const agg: PipelineStage[] = [
@@ -100,11 +110,15 @@ const statisticsRepository = {
             breedings,
         };
     },
+
     async getTimeSeries(from: Date, to: Date): Promise<any> {
         return this.getTimeSeriesInternal(from, to, 'DUCK');
     },
     async getTimeSeriesTRTL(from: Date, to: Date): Promise<any> {
         return this.getTimeSeriesInternal(from, to, 'TRTL');
+    },
+    async getTimeSeriesCANI(from: Date, to: Date): Promise<any> {
+        return this.getTimeSeriesInternal(from, to, 'CANI');
     },
 };
 

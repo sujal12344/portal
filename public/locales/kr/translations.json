@@ -840,6 +840,58 @@
         },
         "advanced_filters": "고급 필터"
     },
+    "statistics": {
+        "total_item": {
+            "rebirths": "부활",
+            "hatches": "부화",
+            "breeding": "번식",
+            "circulating_eggs": "유통 중인 알",
+            "total_circulating_eggs": "총 유통 중인 알",
+            "max_eggs_supply": "최대 알 공급량",
+            "hunt_opened_eggs": "열린 알"
+        },
+        "marketplace": {
+            "all_time": "전체 기간",
+            "last_month": "지난 달",
+            "items": "아이템 - 생성됨",
+            "petes": "팻 - 생성됨",
+            "ducks": "오리 - 생성됨",
+            "turtles": "거북이 - 생성됨",
+            "canines": "개과 동물 - 생성됨",
+            "total": "총합",
+            "total_open": "총 - 열림",
+            "total_finished": "총 - 완료됨"
+        },
+        "wars": {
+            "start_date": "시작일",
+            "end_date": "종료일",
+            "actions": "행동",
+            "lap_id": "라운드 ID",
+            "wins": "승리",
+            "details": {
+                "farm": "농장",
+                "ducks_count": "오리 수",
+                "earned": "획득",
+                "players": "플레이어",
+                "position": "위치",
+                "name": "이름",
+                "no_data_available": "데이터 없음"
+            },
+            "players": {
+                "title": "플레이어 세부 사항",
+                "position": "위치",
+                "address": "주소",
+                "farm": "농장",
+                "calculated_reward": "계산된 보상",
+                "win_rate": "승률",
+                "wins": "승리",
+                "loses": "패배"
+            }
+        },
+        "farm-stats": {
+            "title": "스마트 계약에 잠긴 NFT"
+        }
+    },
     "settings": {
         "address": "지갑 주소",
         "language": "언어",

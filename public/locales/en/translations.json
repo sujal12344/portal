@@ -1445,12 +1445,9 @@
     },
     "statistics": {
         "total_item": {
-            "rebirths": "Rebirths (Duck)",
-            "hatches": "Hatches (Duck)",
-            "breeding": "Breeding (Duck)",
-            "rebirths_trtl": "Rebirths (Trtl)",
-            "hatches_trtl": "Hatches (Trtl)",
-            "breeding_trtl": "Breeding (Trtl)",
+            "rebirths": "Rebirths",
+            "hatches": "Hatches",
+            "breeding": "Breeding",
             "circulating_eggs": "Circulating eggs",
             "total_circulating_eggs": "Total circulating eggs",
             "max_eggs_supply": "max eggs supply",
@@ -1463,6 +1460,7 @@
             "petes": "Petes - Created",
             "ducks": "Ducks - Created",
             "turtles": "Turtles - Created",
+            "canines": "Canines - Created",
             "total": "Total",
             "total_open": "Total - Open",
             "total_finished": "Total - Finished"

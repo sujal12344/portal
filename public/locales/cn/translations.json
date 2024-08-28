@@ -438,6 +438,58 @@
         "trading_chat": "Traders chat in Telegram",
         "trading_chat_link": "https://t.me/ducks_market?ref=wavesducks.com"
     },
+    "statistics": {
+        "total_item": {
+            "rebirths": "重生",
+            "hatches": "孵化",
+            "breeding": "繁殖",
+            "circulating_eggs": "流通中的蛋",
+            "total_circulating_eggs": "总流通的蛋",
+            "max_eggs_supply": "最大蛋供应量",
+            "hunt_opened_eggs": "已打开的蛋"
+        },
+        "marketplace": {
+            "all_time": "所有时间",
+            "last_month": "上个月",
+            "items": "物品 - 创建",
+            "petes": "宠物 - 创建",
+            "ducks": "鸭子 - 创建",
+            "turtles": "乌龟 - 创建",
+            "canines": "犬类 - 创建",
+            "total": "总计",
+            "total_open": "总数 - 打开",
+            "total_finished": "总数 - 完成"
+        },
+        "wars": {
+            "start_date": "开始日期",
+            "end_date": "结束日期",
+            "actions": "操作",
+            "lap_id": "回合ID",
+            "wins": "胜利",
+            "details": {
+                "farm": "农场",
+                "ducks_count": "鸭子数量",
+                "earned": "获得",
+                "players": "玩家",
+                "position": "位置",
+                "name": "名字",
+                "no_data_available": "无可用数据"
+            },
+            "players": {
+                "title": "玩家详情",
+                "position": "位置",
+                "address": "地址",
+                "farm": "农场",
+                "calculated_reward": "计算奖励",
+                "win_rate": "胜率",
+                "wins": "胜利",
+                "loses": "失败"
+            }
+        },
+        "farm-stats": {
+            "title": "锁定在智能合约中的NFT"
+        }
+    },
     "settings": {
         "address": "Wallet Address",
         "language": "Language",

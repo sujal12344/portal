@@ -1403,55 +1403,50 @@
     },
     "statistics": {
         "total_item": {
-            "rebirth": "Renacimientos",
+            "rebirths": "Renacimientos",
             "hatches": "Incubaciones",
-            "breeding": "Cría",
-            "rebirths": "Renacimientos (Pato)",
-            "rebirths_trtl": "Renacimientos (Trtl)",
-            "hatches_trtl": "Escotillas (Trtl)",
-            "breeding_trtl": "Reproducción (Trtl)",
-            "circulating_eggs": "Huevos circulantes",
-            "total_circulating_eggs": "Total de Huevos circulantes",
+            "breeding": "Crianza",
+            "circulating_eggs": "Huevos en circulación",
+            "total_circulating_eggs": "Total de huevos en circulación",
             "max_eggs_supply": "Suministro máximo de huevos",
             "hunt_opened_eggs": "Huevos abiertos"
         },
         "marketplace": {
-            "all_time": "En Todo",
-            "last_month": "El Mes Pasado",
-            "items": "Elementos - Criados",
-            "petes": "Petes - Criados",
-            "ducks": "Patas - Criados",
-            "turtles": "Tortugas - Criados",
+            "all_time": "Todo el tiempo",
+            "last_month": "El mes pasado",
+            "items": "Ítems - Creados",
+            "petes": "Petes - Creados",
+            "ducks": "Patos - Creados",
+            "turtles": "Tortugas - Creadas",
+            "canines": "Caninos - Creados",
             "total": "Total",
-            "total_open": "Total - Abierta",
-            "total_finished": "Total - Finalizada"
+            "total_open": "Total - Abierto",
+            "total_finished": "Total - Terminado"
         },
         "wars": {
             "start_date": "Fecha de inicio",
-            "end_date": "Fecha final",
-            "actions": "Comportamiento",
-            "lap_id": "Lap id",
+            "end_date": "Fecha de finalización",
+            "actions": "Acciones",
+            "lap_id": "ID de vuelta",
+            "wins": "Victorias",
             "details": {
-                "farm": "Farm",
+                "farm": "Granja",
                 "ducks_count": "Cantidad de patos",
+                "earned": "Ganado",
+                "players": "Jugadores",
                 "position": "Posición",
                 "name": "Nombre",
-                "no_data_available": "Datos no disponibles"
+                "no_data_available": "No hay datos disponibles"
             },
             "players": {
                 "title": "Detalles del jugador",
                 "position": "Posición",
                 "address": "Dirección",
-                "farm": "Farm",
+                "farm": "Granja",
                 "calculated_reward": "Recompensa calculada",
-                "win_rate": "Ratio de victorias",
+                "win_rate": "Tasa de victorias",
                 "wins": "Victorias",
-                "loses": "Pierde"
-            },
-            "monthly": {
-                "position": "Posición",
-                "address": "Dirección",
-                "wins": "Victorias",
+                "loses": "Derrotas",
                 "month-date": "Mes"
             },
             "actionsButton": {
@@ -1460,7 +1455,7 @@
             }
         },
         "farm-stats": {
-            "title": "NFT bloqueados en contratos inteligentes"
+            "title": "NFTs bloqueados en contratos inteligentes"
         }
     },
     "pool": {

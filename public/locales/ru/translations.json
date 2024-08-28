@@ -855,6 +855,58 @@
         "trading_chat": "Чат продаж в Telegram",
         "trading_chat_link": "https://t.me/ducks_market?ref=wavesducks.com"
     },
+    "statistics": {
+        "total_item": {
+            "rebirths": "Возрождения",
+            "hatches": "Выводы",
+            "breeding": "Разведение",
+            "circulating_eggs": "Циркулирующие яйца",
+            "total_circulating_eggs": "Общее количество циркулирующих яиц",
+            "max_eggs_supply": "Максимальное количество яиц",
+            "hunt_opened_eggs": "Открытые яйца"
+        },
+        "marketplace": {
+            "all_time": "Все время",
+            "last_month": "Прошлый месяц",
+            "items": "Предметы - Создано",
+            "petes": "Петы - Создано",
+            "ducks": "Утки - Создано",
+            "turtles": "Черепахи - Создано",
+            "canines": "Собаки - Создано",
+            "total": "Всего",
+            "total_open": "Всего - Открыто",
+            "total_finished": "Всего - Завершено"
+        },
+        "wars": {
+            "start_date": "Дата начала",
+            "end_date": "Дата окончания",
+            "actions": "Действия",
+            "lap_id": "Идентификатор круга",
+            "wins": "Победы",
+            "details": {
+                "farm": "Ферма",
+                "ducks_count": "Количество уток",
+                "earned": "Заработано",
+                "players": "Игроки",
+                "position": "Позиция",
+                "name": "Имя",
+                "no_data_available": "Данные недоступны"
+            },
+            "players": {
+                "title": "Детали игрока",
+                "position": "Позиция",
+                "address": "Адрес",
+                "farm": "Ферма",
+                "calculated_reward": "Рассчитанная награда",
+                "win_rate": "Процент побед",
+                "wins": "Победы",
+                "loses": "Поражения"
+            }
+        },
+        "farm-stats": {
+            "title": "NFT, заблокированные в смарт-контрактах"
+        }
+    },
     "settings": {
         "address": "Адрес кошелька",
         "language": "Язык",

@@ -32,3 +32,10 @@ export interface AuctionEntity {
     status: string;
     type: string;
 }
+
+export interface NftStatistic {
+    type: string;
+    totalValues: StatisticsTotalValuesResult;
+    totalValuesLastMonth: StatisticsTotalValuesResult;
+    timeSeries: StatisticsTimeSeriesResult;
+}

@@ -12,10 +12,11 @@ export interface IVolumeChartMarketplace {
     petes: Array<[number, number]>;
     ducks: Array<[number, number]>;
     turtles: Array<[number, number]>;
+    canines: Array<[number, number]>;
 }
 const YEAR_DAYS = 366;
 
-const Chart: React.FC<IVolumeChartMarketplace> = ({ items, petes, ducks, turtles }) => {
+const Chart: React.FC<IVolumeChartMarketplace> = ({ items, petes, ducks, turtles, canines }) => {
     function getYearlyDates() {
         const dates: string[] = [new Date(Date.now()).toISOString().split('T')[0]];
         for (let i = 0; i <= YEAR_DAYS; i++) {
@@ -34,6 +35,7 @@ const Chart: React.FC<IVolumeChartMarketplace> = ({ items, petes, ducks, turtles
     const petesInv = invertDaysPassed(petes);
     const ducksInv = invertDaysPassed(ducks);
     const turtlesInv = invertDaysPassed(turtles);
+    const caninesInv = invertDaysPassed(canines);
 
     const yearDates = getYearlyDates();
     const sorted = yearDates
@@ -97,6 +99,11 @@ const Chart: React.FC<IVolumeChartMarketplace> = ({ items, petes, ducks, turtles
             {
                 name: 'Turtles',
                 data: turtlesInv,
+                color: 'var(--color-green)',
+            },
+            {
+                name: 'Canines',
+                data: caninesInv,
                 color: 'var(--color-green)',
             },
         ],

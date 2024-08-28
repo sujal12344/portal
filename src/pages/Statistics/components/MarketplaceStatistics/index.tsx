@@ -2,6 +2,7 @@ import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AuctionEntity } from '$shared/types/auctions';
+import { ANIMAL_PREFIXES } from '$shared/enums';
 
 import helperService from '$/services/api/helper';
 import useAuctions from '$/hooks/marketplace/useAuctions';
@@ -52,8 +53,9 @@ const Statistics: FC = () => {
 
     const timeSeriesItems = getTimeSeriesArr(yearAuctions, 'ARTEFACT');
     const timeSeriesPetes = getTimeSeriesArr(yearAuctions, 'PETE');
-    const timeSeriesDucks = getTimeSeriesArr(yearAuctions, 'DUCK');
-    const timeSeriesTurtles = getTimeSeriesArr(yearAuctions, 'TRTL');
+    const timeSeriesDucks = getTimeSeriesArr(yearAuctions, ANIMAL_PREFIXES.DUCK);
+    const timeSeriesTurtles = getTimeSeriesArr(yearAuctions, ANIMAL_PREFIXES.TURTLE);
+    const timeSeriesCanines = getTimeSeriesArr(yearAuctions, ANIMAL_PREFIXES.CANI);
 
     const sincronyzeArray = (arr) => {
         const sincArr = [...arr];
@@ -62,6 +64,7 @@ const Statistics: FC = () => {
             .concat(getPassedDays(timeSeriesPetes))
             .concat(getPassedDays(timeSeriesDucks))
             .concat(getPassedDays(timeSeriesTurtles))
+            .concat(getPassedDays(timeSeriesCanines))
             .sort((a, b) => b[0] - a[0]);
         for (let i = 0; i < passedDays.length; i++) {
             if (!sincArr.some((obj) => obj[0] === passedDays[i])) {
@@ -75,6 +78,7 @@ const Statistics: FC = () => {
     const sincPetes = sincronyzeArray(timeSeriesPetes);
     const sincDucks = sincronyzeArray(timeSeriesDucks);
     const sincTurtles = sincronyzeArray(timeSeriesTurtles);
+    const sincCanines = sincronyzeArray(timeSeriesCanines);
 
     return (
         <div className={st.container}>
@@ -90,11 +94,15 @@ const Statistics: FC = () => {
                 />
                 <TotalItem
                     title={t('statistics.marketplace.ducks')}
-                    value={String(getAmountAuctionsByType(allAuctions, 'DUCK'))}
+                    value={String(getAmountAuctionsByType(allAuctions, ANIMAL_PREFIXES.DUCK))}
                 />
                 <TotalItem
                     title={t('statistics.marketplace.turtles')}
-                    value={String(getAmountAuctionsByType(allAuctions, 'TRTL'))}
+                    value={String(getAmountAuctionsByType(allAuctions, ANIMAL_PREFIXES.TURTLE))}
+                />
+                <TotalItem
+                    title={t('statistics.marketplace.canines')}
+                    value={String(getAmountAuctionsByType(allAuctions, ANIMAL_PREFIXES.CANI))}
                 />
                 <TotalItem
                     title={t('statistics.marketplace.total_open')}
@@ -118,11 +126,15 @@ const Statistics: FC = () => {
                 />
                 <TotalItem
                     title={t('statistics.marketplace.ducks')}
-                    value={String(getAmountAuctionsByType(monthAuctions, 'DUCK'))}
+                    value={String(getAmountAuctionsByType(monthAuctions, ANIMAL_PREFIXES.DUCK))}
                 />
                 <TotalItem
                     title={t('statistics.marketplace.turtles')}
-                    value={String(getAmountAuctionsByType(monthAuctions, 'TRTL'))}
+                    value={String(getAmountAuctionsByType(monthAuctions, ANIMAL_PREFIXES.TURTLE))}
+                />
+                <TotalItem
+                    title={t('statistics.marketplace.canines')}
+                    value={String(getAmountAuctionsByType(monthAuctions, ANIMAL_PREFIXES.CANI))}
                 />
                 <TotalItem
                     title={t('statistics.marketplace.total_open')}
@@ -135,7 +147,13 @@ const Statistics: FC = () => {
                 <TotalItem title={t('statistics.marketplace.total')} value={String(monthAuctions.length)} />
             </div>
             <div className={st.main}>
-                <Chart items={sincItems} petes={sincPetes} ducks={sincDucks} turtles={sincTurtles} />
+                <Chart
+                    items={sincItems}
+                    petes={sincPetes}
+                    ducks={sincDucks}
+                    turtles={sincTurtles}
+                    canines={sincCanines}
+                />
             </div>
         </div>
     );

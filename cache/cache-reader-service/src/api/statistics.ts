@@ -6,6 +6,18 @@ import getQueryParams from '../utils/getQueryParams';
 
 const statisticsRouter = express.Router();
 
+statisticsRouter.get('/statistics/nfts', async (req, res) => {
+    return apiEntityResolver(async () => {
+        const { from, to } = getQueryParams(req.query, {
+            from: { type: 'number' },
+            to: { type: 'number' },
+        });
+        const data = await statisticsService.getNftStatistics(new Date(from), new Date(to));
+
+        return { entity: data };
+    }, res);
+});
+
 statisticsRouter.get('/statistics/total-values', async (req, res) => {
     return apiEntityResolver(async () => {
         const { from, to } = getQueryParams(req.query, {
@@ -31,28 +43,4 @@ statisticsRouter.get('/statistics/time-series', async (req, res) => {
     }, res);
 });
 
-statisticsRouter.get('/statistics/trtl/total-values', async (req, res) => {
-    return apiEntityResolver(async () => {
-        const { from, to } = getQueryParams(req.query, {
-            from: { type: 'number' },
-            to: { type: 'number' },
-        });
-        const data = await statisticsService.getTotalValuesTRTL(new Date(from), new Date(to));
-
-        return { entity: data };
-    }, res);
-});
-
-statisticsRouter.get('/statistics/trtl/time-series', async (req, res) => {
-    return apiEntityResolver(async () => {
-        const { from, to } = getQueryParams(req.query, {
-            from: { type: 'number' },
-            to: { type: 'number' },
-        });
-
-        const data = await statisticsService.getTimeSeriesTRTL(new Date(from), new Date(to));
-
-        return { entity: data };
-    }, res);
-});
 export default statisticsRouter;
