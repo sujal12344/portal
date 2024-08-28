@@ -154,7 +154,7 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
             break;
     }
 
-    const assetType = discountedPrice === originalPrice ? 'EGG' : 'vEGG';
+    const assetType = discountedPrice === originalPrice ? 'vEGG' : 'EGG';
 
     const singlePaymentType = !spentCoupons && discountedPrice ? discountedPrice : (spentCoupons as integer);
 
@@ -168,7 +168,7 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
                   breedingDiscountedValue: fixFloatRoundUp(discountedPrice as integer, { maxDecimals: 4 }),
                   breedingSpentCoupons: fixFloatRoundUp(spentCoupons as integer, { maxDecimals: 4 }),
                   assetType,
-                  secondAssetType: spentCoupons === 0 ? 'vEGG' : 'EGG',
+                  secondAssetType: spentCoupons === 0 ? 'EGG' : 'vEGG',
               });
 
     return (
