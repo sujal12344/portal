@@ -146,7 +146,7 @@ class AuthenticationService {
     dappAnimalRebirth: DappAnimalMap = {
         [AnimalType.DUCKS]: {
             dapp: REBIRTH_DAPP_ADDRESS,
-            asset: null,
+            asset: EGG_ASSET_ID,
         },
         [AnimalType.TURTLES]: {
             dapp: TURTLE_REBIRTH_DAPP_ADDRESS,
