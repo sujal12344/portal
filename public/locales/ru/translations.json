@@ -756,7 +756,7 @@
                 "art_free_gene": "Артефакт Свободный ген",
                 "art_fix_gene": "Артефакт Исправить ген"
             },
-            "btn_text": "Сжечь за {{showWavesPrice}} Waves"
+            "btn_text": "Сжечь за {{showWavesPrice}} PETE"
         }
     },
     "rebirth": {

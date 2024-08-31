@@ -1366,7 +1366,7 @@
                 "art_free_gene": "Artefacto de gen libre",
                 "art_fix_gene": "Artefacto de gen fijo"
             },
-            "btn_text": "Quemar {{showWavesPrice}} Waves"
+            "btn_text": "Quemar {{showWavesPrice}} PETE"
         }
     },
     "shakeIt": {
