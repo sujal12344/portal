@@ -1829,6 +1829,12 @@ class AuthenticationService {
             },
         ];
 
+        if (extraFee && animalType !== AnimalType.CANINES && animalType !== AnimalType.FELINES) {
+            payments.push({
+                assetId: WAVES_ASSET_ID,
+                amount: extraFee,
+            });
+        }
         if (rebirthPrice) {
             payments.push({
                 assetId: this.dappAnimalRebirth[animalType].asset,
@@ -1841,7 +1847,7 @@ class AuthenticationService {
                 amount: secondRebirthPrice,
             });
         }
-        if (extraFee && animalType !== AnimalType.CANINES) {
+        if (extraFee && animalType === AnimalType.FELINES) {
             payments.push({
                 assetId: WAVES_ASSET_ID,
                 amount: extraFee,
