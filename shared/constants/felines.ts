@@ -5,7 +5,7 @@ export const Felines = {
     DDDDDDDD: { name: 'Tiger Baron' },
     A: ['Ca', 'ra', 'c', 'ol', ' ', 'Kn', 'ig', 'ht'],
     B: ['L', 'y', 'nx', '', 'Sq', 'ui', 'r', 'e'],
-    C: ['C', 'a', 't', ' ', 'Pea', 'sa', 'nt'],
+    C: ['C', 'a', 't', ' ', 'Pe', 'a', 'sa', 'nt'],
     D: ['T', 'i', 'g', 'er', ' ', 'Ba', 'r', 'on'],
 };
 
