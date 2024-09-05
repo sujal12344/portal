@@ -55,8 +55,8 @@ const DuckWarsStatistics: FC = () => {
                 {data.status === 'loading' ? (
                     <Spinner color="dark">Loading...</Spinner>
                 ) : (
-                    <Table bordered hover variant="dark">
-                        <thead>
+                    <Table bordered responsive hover variant="dark">
+                        <thead className="sticky-header">
                             <tr>
                                 <th className={st.tdCenter}>{t('statistics.wars.start_date')}</th>
                                 <th className={st.tdCenter}>{t('statistics.wars.end_date')}</th>
@@ -67,9 +67,9 @@ const DuckWarsStatistics: FC = () => {
                         <tbody>
                             {getRows().map((row, i) => (
                                 <tr key={`${row.getId()}-${i + 1}-${new Date().getDate()}`}>
-                                    <td>{formatDateToUTC(new Date(row.startDate))}</td>
-                                    <td>{formatDateToUTC(new Date(row.endDate))}</td>
-                                    <td>{row.getId()}</td>
+                                    <td className={st.tdOverflowDate}>{formatDateToUTC(new Date(row.startDate))}</td>
+                                    <td className={st.tdOverflowDate}>{formatDateToUTC(new Date(row.endDate))}</td>
+                                    <td className={st.tdOverflow}>{row.getId()}</td>
                                     <td className={st.tdCenter}>
                                         <DropdownButton lapid={row.getId()} />
                                     </td>

@@ -32,6 +32,30 @@
     bottom: 10px;
 }
 
-.statsTable {
-    font-size: 12pt;
+@media screen and (max-width: 768px) {
+    .statsTable {
+        font-size: 12pt;
+        max-width: 90%;
+        text-wrap: wrap;
+        overflow-y: auto;
+    }
+
+    .tdOverflow,
+    .tdOverflowDate {
+        overflow-x: auto;
+    }
+
+    .tdOverflow {
+        max-width: 90px;
+    }
+
+    .tdOverflowDate {
+        max-width: 80px;
+    }
+
+    .sticky-header th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
 }

@@ -41,6 +41,33 @@
     width: 250px;
 }
 
+.customNav {
+    margin-top: 10px;
+}
+
+.customNavItemSelected {
+    border: 1px solid #dee2e6;
+    border-radius: 2px 2px 0 0;
+    background-color: #dee2e6;
+    color: rgb(25, 25, 25);
+}
+
+.customNavItem,
+.customNavItemLast,
+.customNavItemSelected {
+    width: 100%;
+    padding: 10px 5px;
+    cursor: pointer;
+}
+
+.customNavItem {
+    border-right: 1px solid #dee2e648;
+}
+
+.contentInfo {
+    margin-top: 20px;
+}
+
 @media (max-width: 768px) {
     .totals,
     .totalsCent {

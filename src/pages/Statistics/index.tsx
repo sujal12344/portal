@@ -1,8 +1,8 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
+import { Nav, NavItem } from 'reactstrap';
 
-import Button from '$/components/common/Button';
 import useAssetsRichlist from '$/hooks/richlist/useAssetQuantity';
 import useMaxEggsSupply from '$/hooks/richlist/useMaxEggsSupply';
 
@@ -69,63 +69,63 @@ const Pool: FC = () => {
                 </div>
             </div>
 
-            <div className={st.headerButton}>
-                <Button
-                    className={st.button}
+            <Nav tabs className={st.customNav} justified>
+                <NavItem
+                    className={isNftStatisticOpen ? st.customNavItemSelected : st.customNavItem}
                     fluid
                     color="default"
                     onClick={() => openOneCloseOthers('NFT')}
                     disabled={false}
                 >
                     Nft
-                </Button>
-                <Button
-                    className={st.button}
+                </NavItem>
+                <NavItem
+                    className={isMarketplaceStatisticOpen ? st.customNavItemSelected : st.customNavItem}
                     fluid
                     color="default"
                     onClick={() => openOneCloseOthers('MARKETPLACE')}
                     disabled={false}
                 >
                     Marketplace
-                </Button>
-                <Button
-                    className={st.button}
+                </NavItem>
+                <NavItem
+                    className={isBurnedEggsStatisticOpen ? st.customNavItemSelected : st.customNavItem}
                     fluid
                     color="default"
                     onClick={() => openOneCloseOthers('BURNED')}
                     disabled={false}
                 >
                     Burned
-                </Button>
-                <Button
-                    className={st.button}
+                </NavItem>
+                <NavItem
+                    className={isHuntStatisticOpen ? st.customNavItemSelected : st.customNavItem}
                     fluid
                     color="default"
                     onClick={() => openOneCloseOthers('HUNT')}
                     disabled={false}
                 >
                     Hunt
-                </Button>
-                <Button
-                    className={st.button}
+                </NavItem>
+                <NavItem
+                    className={isDuckWarsOpen ? st.customNavItemSelected : st.customNavItem}
                     fluid
                     color="default"
                     onClick={() => openOneCloseOthers('DUCK_WARS')}
                     disabled={false}
                 >
                     Wars
-                </Button>
-                <Button
-                    className={st.button}
+                </NavItem>
+                <NavItem
+                    className={isFarmOpen ? st.customNavItemSelected : st.customNavItemLast}
                     fluid
                     color="default"
                     onClick={() => openOneCloseOthers('FARM')}
                     disabled={false}
                 >
                     Farms
-                </Button>
-            </div>
-            <div>
+                </NavItem>
+            </Nav>
+            <div className={st.contentInfo}>
                 {isNftStatisticOpen ? <Statistics /> : <div />}
                 {isMarketplaceStatisticOpen ? <MarketplaceStatistics /> : <div />}
                 {isBurnedEggsStatisticOpen ? <BurnedEggsStatistics /> : <div />}
@@ -133,6 +133,7 @@ const Pool: FC = () => {
                 {isDuckWarsOpen ? <DuckWarsStatistics /> : <div />}
                 {isFarmOpen ? <FarmStatistics /> : <div />}
             </div>
+
         </div>
     );
 };
