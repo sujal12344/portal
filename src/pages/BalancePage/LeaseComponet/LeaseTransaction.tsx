@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { NumericFormat } from 'react-number-format';
+// import { NumericFormat } from 'react-number-format';
 import { useTranslation } from 'react-i18next';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -19,7 +19,7 @@ interface LeaseTransactionProps {
     cover?: string;
 }
 
-const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps) => {
+const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps): JSX.Element => {
     const authType = useSelector(authTypeSelector);
     const [isLease, setIsLease] = useState(true);
     const [amountLease, setAmountLease] = useState<string>('');
@@ -34,7 +34,7 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps) => {
 
     const lease = useEffectiveCallback(async () => {
         try {
-            await transactionService.invokeAuthService(authService.leaseWaves, authType, amountLease);
+            await transactionService.invokeAuthService(authService.leaseWaves, authType, Number(amountLease));
 
             showSuccessMessage(t, 'balance.leasing.success_leasing');
             setAmountLease('');
@@ -56,6 +56,12 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps) => {
             showErrorMessage(t, error.message, err);
         }
     });
+
+    const handleAmountLeaseChange = (e) => {
+        const value = e.target.value;
+        const formattedValue = value.replace(/[^0-9.]/g, '');
+        setAmountLease(formattedValue);
+    };
 
     const handleLease = () => {
         setIsLease(true);
@@ -102,12 +108,11 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps) => {
                                     <button onClick={maxValue} type="button">
                                         MAX
                                     </button>
-                                    <NumericFormat
+                                    <input
+                                        type="text"
                                         value={amountLease}
-                                        onChange={({ currentTarget: { value } }) => setAmountLease(value)}
-                                        decimalScale={8}
+                                        onChange={handleAmountLeaseChange}
                                         placeholder="0.00"
-                                        decimalSeparator="."
                                     />
                                 </div>
                                 <button type="button" onClick={lease}>

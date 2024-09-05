@@ -3463,24 +3463,26 @@ class AuthenticationService {
         await this.init(authType);
         const txOptions = {
             recipient: LEASE_DAPP_ADDRESS,
-            amount: 1,
+            amount: amount * 1e8,
         };
 
-        if (authType === KEEPER_LOGIN) {
-            return window.WavesKeeper.signAndPublishTransaction({
-                type: 8,
-                data: {
-                    amount: {
-                        tokens: amount,
-                    },
-                    recipient: txOptions.recipient,
-                    fee: {
-                        tokens: await this.getTotalFee('0.001'),
-                        assetId: 'WAVES',
-                    },
+        const authedTxOptions = {
+            type: 8,
+            data: {
+                amount: {
+                    tokens: amount,
                 },
-            });
+                recipient: txOptions.recipient,
+                fee: {
+                    tokens: await this.getTotalFee('0.001'),
+                    assetId: 'WAVES',
+                },
+            },
+        };
+        if (authType === KEEPER_LOGIN) {
+            return window.WavesKeeper.signAndPublishTransaction(authedTxOptions);
         }
+
         return this.signer[authType].lease(txOptions).broadcast();
     };
 
