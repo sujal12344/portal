@@ -281,20 +281,59 @@
         }
     },
     "breeding": {
-        "description": "选择两只鸭子来哺育新的独特鸭。<br/>作为哺育结果，父母鸭将变成不能哺育新鸭的绝育鸭",
-        "no_ducks_start": "你至少需要两只鸭子来进行哺育。赚取更多EGG代币！ ",
-        "go_to_hatching": "孵化更多鸭子",
+        "breeding": "繁殖",
+        "select_animal_modal": {
+            "title": "选择鸭子进行繁殖",
+            "card_button": {
+                "title": "选择一个{{animalType}}"
+            }
+        },
+        "born_duckling_modal": {
+            "title": "一只小鸭子出生了！"
+        },
+        "breed_button": {
+            "mixed_payments": "繁殖！花费{{breedingDiscountedValue}} {{assetType}}和{{breedingSpentCoupons}} {{secondAssetType}}",
+            "single_payment": "繁殖！花费{{breedingSpentCoupons}} {{assetType}}"
+        },
+        "description": "选择2只{{animalType}}进行繁殖并获得一个独特的新{{animalType}}。<br/> 繁殖后，父母{{animalType}}将会变得不育，无法再繁殖。",
+        "about_animal_description": "想了解更多关于{{animalType}}的信息吗？查看：",
+        "no_ducks_start": "你需要至少2只鸭子才能繁殖它们。赚取更多EGG代币并",
+        "go_to_hatching": "孵化鸭子。",
         "select_parent_ducks": "选择父母鸭",
-        "select_parent_description": "作为孵化结果，你可以获得一只新鸭子，父母鸭将绝育。",
-        "duck_one_to_breed": "选择#1鸭子进行哺育",
-        "duck_two_to_breed": "选择#2鸭子进行哺育",
-        "start_confirmation_text": "被选择用于哺育的鸭子将变成绝育鸭，并且不能再次被用于哺育。",
-        "start_hatch_btn": "好的，开始哺育！",
-        "breeding_started_title": "哺育已开始！",
-        "breeding_started_text": "嘿，新鸭子正在哺育中！等待两分钟你就可以领取它了！",
+        "select_parent_description": "繁殖后，你将得到一只新鸭，而父母鸭将变得不育。",
+        "duck_one_to_breed": "鸭子#1进行繁殖",
+        "duck_two_to_breed": "鸭子#2进行繁殖",
+        "start_confirmation_text": "选择的鸭子将会变得不育，无法再用于繁殖。",
+        "start_hatch_btn": "是的，请繁殖！",
+        "breeding_started_title": "繁殖开始了！",
+        "breeding_started_text": "嘿，一只新鸭子正在路上！只需两分钟，它就会准备好领取。",
+        "hatching_success_message": "太棒了，你已经领取了你的{{animalType}}！",
         "preview": "预览",
-        "breeding_in_progress": "哺育进行中...",
-        "breed": "已哺育"
+        "breeding_in_progress": "繁殖进行中...",
+        "breed": "繁殖",
+        "apply_free_gene": "应用自由基因",
+        "apply_fix_gene": "应用固定基因",
+        "lost_gene": {
+            "title": "自由基因",
+            "description": "添加一个随机的原始鸭子基因，该基因无法再孵化",
+            "apply": "应用并领取鸭子"
+        },
+        "breeding_vaccine": {
+            "title": "固定基因",
+            "description": "允许你手动选择繁殖时将被选择的父母基因",
+            "apply": "应用并领取鸭子",
+            "close": "关闭"
+        },
+        "empty": {
+            "title_no_ducks": "你还没有鸭子。<br />你需要至少2只鸭子才能繁殖它们",
+            "title_not_enough_ducks": "你没有足够的鸭子。<br />你需要至少2只鸭子才能繁殖它们",
+            "buy": "购买一只鸭子",
+            "hatch": "孵化一只鸭子",
+            "raise": "抚养小鸭子",
+            "metaverse": "探索元宇宙",
+            "guide": "如何繁殖",
+            "calculator": "繁殖计算器"
+        }
     },
     "perch": {
         "perch": "Perch",

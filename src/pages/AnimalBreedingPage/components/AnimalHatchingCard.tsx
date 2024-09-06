@@ -5,10 +5,34 @@ import { ILastBlockHeader } from '$shared/types';
 import useCaninePageData from '$/pages/HatchCaninePage/hooks/usePageData';
 import useFelinePageData from '$/pages/HatchFelinePage/hooks/usePageData';
 import { usePageData as useTurtlePageData } from '$/pages/HatchTurtlePage/hooks';
+import HatchedCardPlaceholder from '$/components/Cards/HatchedCardPlaceHolder';
 
 import HatchingBreedingAnimal from './HatchingBreedingAnimal';
 import { breedingContext, claimContext } from '../context';
 
+const TagBreeding = ({ lastBlock, breeding, updatePageData, refetchBreeding, path }): JSX.Element => {
+    const hasValueToShow = () => lastBlock && breeding && breeding.length > 0;
+    return (
+        <>
+            {hasValueToShow() ? (
+                breeding
+                    .slice(0, 3)
+                    .map((params) => (
+                        <HatchingBreedingAnimal
+                            key={params.txId}
+                            animal={params}
+                            updatePageData={updatePageData}
+                            lastBlock={lastBlock as ILastBlockHeader}
+                            animalType={path}
+                            refetch={refetchBreeding}
+                        />
+                    ))
+            ) : (
+                <HatchedCardPlaceholder animalType={path} />
+            )}
+        </>
+    );
+};
 const TurtleHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: boolean }): JSX.Element => {
     const { setUpdatePageData } = useContext(claimContext);
     const {
@@ -29,22 +53,13 @@ const TurtleHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: bool
     }, [onRefetch]);
 
     return (
-        <>
-            {turtleLastBlock &&
-                newBreedingTurtles &&
-                newBreedingTurtles
-                    .slice(0, 3)
-                    .map((params) => (
-                        <HatchingBreedingAnimal
-                            key={params.txId}
-                            animal={params}
-                            updatePageData={turtlesUpdatePageData}
-                            lastBlock={turtleLastBlock as ILastBlockHeader}
-                            animalType={path}
-                            refetch={refetchBreeding}
-                        />
-                    ))}
-        </>
+        <TagBreeding
+            breeding={newBreedingTurtles}
+            lastBlock={turtleLastBlock}
+            updatePageData={turtlesUpdatePageData}
+            path={path}
+            refetchBreeding={refetchBreeding}
+        />
     );
 };
 const CanineHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: boolean }): JSX.Element => {
@@ -65,22 +80,13 @@ const CanineHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: bool
     }, [onRefetch]);
 
     return (
-        <>
-            {canineLastBlock &&
-                breedingCanines &&
-                breedingCanines
-                    .slice(0, 3)
-                    .map((params) => (
-                        <HatchingBreedingAnimal
-                            key={params.txId}
-                            animal={params}
-                            updatePageData={caninesUpdatePageData}
-                            lastBlock={canineLastBlock}
-                            animalType={path}
-                            refetch={refetchBreeding}
-                        />
-                    ))}
-        </>
+        <TagBreeding
+            breeding={breedingCanines}
+            lastBlock={canineLastBlock}
+            updatePageData={caninesUpdatePageData}
+            path={path}
+            refetchBreeding={refetchBreeding}
+        />
     );
 };
 const FelineHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: boolean }): JSX.Element => {
@@ -101,37 +107,26 @@ const FelineHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: bool
     }, [onRefetch]);
 
     return (
-        <>
-            {felineLastBlock &&
-                breedingFelines &&
-                breedingFelines
-                    .slice(0, 3)
-                    .map((params) => (
-                        <HatchingBreedingAnimal
-                            key={params.txId}
-                            animal={params}
-                            updatePageData={felinesUpdatePageData}
-                            lastBlock={felineLastBlock}
-                            animalType={path}
-                            refetch={refetchBreeding}
-                        />
-                    ))}
-        </>
+        <TagBreeding
+            breeding={breedingFelines}
+            lastBlock={felineLastBlock}
+            updatePageData={felinesUpdatePageData}
+            path={path}
+            refetchBreeding={refetchBreeding}
+        />
     );
 };
 
 const AnimalHatchingCard = ({ path }: { path: string }): JSX.Element | null => {
     const { refetchBreedingCards } = useContext(breedingContext);
-    switch (true) {
-        case path === 'turtles':
-            return <TurtleHatchingCard path={path} onRefetch={refetchBreedingCards} />;
-        case path === 'canines':
-            return <CanineHatchingCard path={path} onRefetch={refetchBreedingCards} />;
-        case path === 'felines':
-            return <FelineHatchingCard path={path} onRefetch={refetchBreedingCards} />;
-        default:
-            return null;
-    }
+    const cardByType = {
+        turtles: <TurtleHatchingCard path={path} onRefetch={refetchBreedingCards} />,
+        canines: <CanineHatchingCard path={path} onRefetch={refetchBreedingCards} />,
+        felines: <FelineHatchingCard path={path} onRefetch={refetchBreedingCards} />,
+        ducks: null,
+        mutant: null,
+    };
+    return cardByType[path];
 };
 
 export default AnimalHatchingCard;
