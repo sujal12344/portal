@@ -8,14 +8,15 @@ import { connect } from 'react-redux';
 import { Redirect, useParams } from 'react-router-dom';
 import { Trans, withTranslation } from 'react-i18next';
 
-import type { Duckling, IArtefact, IDuckDetails, ITurtlesDetails } from '$shared/types';
+import type { Duckling, IArtefact } from '$shared/types';
 import { WEARABLE_ITEM_GROUP } from '$shared/constants';
 import { isAddress } from '$shared/domain/guards';
 import { isBredDuckling } from '$shared/domain/ducklings';
 import { getAddress } from '$shared/domain/constants';
-import { IDuckDetailsV2 } from '$shared/types/ducks';
-import { AnimalCalls, AnimalType, IAnimalsDetails } from '$shared/types/animals';
+import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
+import { AnimalCalls, AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
 import { pluralize, singularize } from '$shared/utils';
+import { ITurtleDetailsLocked } from '$shared/types/turtles';
 
 import peteService from '$/services/api/pete';
 import useAuth from '$/hooks/useAuth';
@@ -45,7 +46,6 @@ import referralService from '$/services/api/referral';
 import {
     ArGlasses,
     CardsContainer,
-    Duck,
     DucklingCard,
     EmptyBeach,
     EmptyPerch,
@@ -907,6 +907,8 @@ class Portfolio extends React.Component<IProps, IState> {
                 }
                 if (animal.farmingParams?.farmingPower !== undefined) {
                     farmingPower[animalType] += animal.farmingParams.farmingPower;
+                } else if (animal?.farmingPower !== undefined) {
+                    farmingPower[animalType] += animal.farmingPower;
                 }
                 if (animal.farmingParams?.globalFarmingPower !== undefined) {
                     globalFarmingPower[animalType] = animal.farmingParams.globalFarmingPower;
@@ -2000,7 +2002,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                     activeTab === Tabs.InWars ||
                                     activeTab === Tabs.InGames ||
                                     activeTab === Tabs.CanBreed) &&
-                                    itemsOnPage.map((duck: IDuckDetails) => {
+                                    itemsOnPage.map((duck: IDuckDetailsLocked) => {
                                         const onClickProps =
                                             isCurrentUserPortfolio && duck.onFarming
                                                 ? {
@@ -2025,7 +2027,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                                           }
                                                       },
                                                   };
-                                        return <Duck key={duck.assetId} params={duck} {...onClickProps} />;
+                                        return <DuckV2 key={duck.assetId} params={duck} {...onClickProps} />;
                                     })}
 
                                 {activeTab === Tabs.Artefacts && (
@@ -2162,8 +2164,8 @@ class Portfolio extends React.Component<IProps, IState> {
 
                                             <ModalBody>
                                                 <CardsContainer>
-                                                    {validateDuckList().map((duck: IDuckDetails) => (
-                                                        <Duck
+                                                    {validateDuckList().map((duck: IDuckDetailsLocked) => (
+                                                        <DuckV2
                                                             withoutLink
                                                             withoutGeneration
                                                             key={duck.assetId}
@@ -2225,7 +2227,7 @@ class Portfolio extends React.Component<IProps, IState> {
 
                                             <ModalBody>
                                                 <CardsContainer>
-                                                    {turtlesForSelectedBeach.map((turtle: ITurtlesDetails) => (
+                                                    {turtlesForSelectedBeach.map((turtle: ITurtleDetailsLocked) => (
                                                         <Turtle
                                                             withoutLink
                                                             withoutGeneration
@@ -2267,7 +2269,7 @@ class Portfolio extends React.Component<IProps, IState> {
 
                                             <ModalBody>
                                                 <CardsContainer>
-                                                    {caninesForSelectedDocking.map((animal: IAnimalsDetails) => (
+                                                    {caninesForSelectedDocking.map((animal: IAnimalDetailsLocked) => (
                                                         <Animal
                                                             animal={AnimalType.CANINES}
                                                             withoutLink
@@ -2315,24 +2317,26 @@ class Portfolio extends React.Component<IProps, IState> {
 
                                             <ModalBody>
                                                 <CardsContainer>
-                                                    {felinesForSelectedBattleground.map((animal: IAnimalsDetails) => (
-                                                        <Animal
-                                                            animal={AnimalType.FELINES}
-                                                            withoutLink
-                                                            withoutGeneration
-                                                            key={animal.assetId}
-                                                            disabled={disableSelectFelineForBattleground}
-                                                            buttonText="Select"
-                                                            params={animal}
-                                                            {...(!disableSelectFelineForBattleground && {
-                                                                onClick: () =>
-                                                                    this.selectFelineForBattleground(
-                                                                        animal.name,
-                                                                        animal.assetId,
-                                                                    ),
-                                                            })}
-                                                        />
-                                                    ))}
+                                                    {felinesForSelectedBattleground.map(
+                                                        (animal: IAnimalDetailsLocked) => (
+                                                            <Animal
+                                                                animal={AnimalType.FELINES}
+                                                                withoutLink
+                                                                withoutGeneration
+                                                                key={animal.assetId}
+                                                                disabled={disableSelectFelineForBattleground}
+                                                                buttonText="Select"
+                                                                params={animal}
+                                                                {...(!disableSelectFelineForBattleground && {
+                                                                    onClick: () =>
+                                                                        this.selectFelineForBattleground(
+                                                                            animal.name,
+                                                                            animal.assetId,
+                                                                        ),
+                                                                })}
+                                                            />
+                                                        ),
+                                                    )}
                                                 </CardsContainer>
 
                                                 {felinesForSelectedBattleground.length === 0 && (
@@ -2504,13 +2508,13 @@ class Portfolio extends React.Component<IProps, IState> {
                                         />
                                     ))}
                                 {activeTab === Tabs.TurtlesOnSale &&
-                                    itemsOnPage.map((turtle: ITurtlesDetails) => (
+                                    itemsOnPage.map((turtle: ITurtleDetailsLocked) => (
                                         <Turtle key={turtle.assetId} params={turtle} />
                                     ))}
                                 {(activeTab === Tabs.Turtles ||
                                     activeTab === Tabs.TurtlesCanBreed ||
                                     activeTab === Tabs.TurtlesIdle) &&
-                                    itemsOnPage.map((turtle: ITurtlesDetails) => (
+                                    itemsOnPage.map((turtle: ITurtleDetailsLocked) => (
                                         <Turtle
                                             key={turtle.assetId}
                                             disabled={!(auth && auth.address && address === auth.address)}
@@ -2523,7 +2527,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                     ))}
 
                                 {activeTab === Tabs.TurtlesOnFarming &&
-                                    itemsOnPage.map((turtle: ITurtlesDetails) => (
+                                    itemsOnPage.map((turtle: ITurtleDetailsLocked) => (
                                         <Turtle
                                             key={turtle.assetId}
                                             disabled={!(auth && auth.address && address === auth.address)}
@@ -2587,13 +2591,13 @@ class Portfolio extends React.Component<IProps, IState> {
                                         <DucklingCard key={baby.assetId} duckling={baby} />
                                     ))}
                                 {activeTab === Tabs.CaninesOnSale &&
-                                    itemsOnPage.map((animal: IAnimalsDetails) => (
+                                    itemsOnPage.map((animal: IAnimalDetailsLocked) => (
                                         <Animal animal={AnimalType.CANINES} key={animal.assetId} params={animal} />
                                     ))}
                                 {(activeTab === Tabs.Canines ||
                                     activeTab === Tabs.CaninesCanBreed ||
                                     activeTab === Tabs.CaninesIdle) &&
-                                    itemsOnPage.map((animal: IAnimalsDetails) => (
+                                    itemsOnPage.map((animal: IAnimalDetailsLocked) => (
                                         <Animal
                                             animal={AnimalType.CANINES}
                                             key={animal.assetId}
@@ -2613,7 +2617,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                     ))}
 
                                 {activeTab === Tabs.CaninesOnFarming &&
-                                    itemsOnPage.map((animal: IAnimalsDetails) => (
+                                    itemsOnPage.map((animal: IAnimalDetailsLocked) => (
                                         <Animal
                                             animal={AnimalType.CANINES}
                                             key={animal.assetId}
@@ -2633,13 +2637,13 @@ class Portfolio extends React.Component<IProps, IState> {
                                         />
                                     ))}
                                 {activeTab === Tabs.FelinesOnSale &&
-                                    itemsOnPage.map((animal: IAnimalsDetails) => (
+                                    itemsOnPage.map((animal: IAnimalDetailsLocked) => (
                                         <Animal animal={AnimalType.CANINES} key={animal.assetId} params={animal} />
                                     ))}
                                 {(activeTab === Tabs.Felines ||
                                     activeTab === Tabs.FelinesCanBreed ||
                                     activeTab === Tabs.FelinesIdle) &&
-                                    itemsOnPage.map((animal: IAnimalsDetails) => (
+                                    itemsOnPage.map((animal: IAnimalDetailsLocked) => (
                                         <Animal
                                             animal={AnimalType.FELINES}
                                             key={animal.assetId}
@@ -2659,7 +2663,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                     ))}
 
                                 {activeTab === Tabs.FelinesOnFarming &&
-                                    itemsOnPage.map((animal: IAnimalsDetails) => (
+                                    itemsOnPage.map((animal: IAnimalDetailsLocked) => (
                                         <Animal
                                             animal={AnimalType.FELINES}
                                             key={animal.assetId}

@@ -11,14 +11,14 @@ import transactionService from '$/services/api/transaction';
 import { showSuccessMessage } from '$/services/utils';
 import showError from '$/utils/showError';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import { useTurtleDetails } from '$/hooks/turtle';
-import { turtleDetailsQueryKey } from '$/hooks/turtle/useTurtleDetails';
+import { useTurtleDetailsV2 } from '$/hooks/turtle';
+import { turtleDetailsQueryKey } from '$/hooks/turtle/useTurtleDetailsV2';
 
 import { useImageCacheReset } from '../../../hooks';
 
 const useInvokeUnstake = (turtleId: turtleId) => {
     const { authType } = useAuth();
-    const { data: turtle } = useTurtleDetails(turtleId);
+    const { data: turtle } = useTurtleDetailsV2(turtleId);
     const invalidateQueryCache = useInvalidateQueryCache(turtleDetailsQueryKey(turtleId));
     const { data: extraFee } = useOracleStaticValue('extraFee');
 

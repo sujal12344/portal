@@ -60,6 +60,10 @@ export const isDuck = ({ name }: { name: string }) => name.startsWith('DUCK-') &
 
 export const isTurtle = ({ name }: { name: string }) => name.startsWith('TRTL-');
 
+export const isCanine = ({ name }: { name: string }) => name.startsWith('CANI-');
+
+export const isFeline = ({ name }: { name: string }) => name.startsWith('FELI-');
+
 export const isAnimal = ({ name }: { name: string }) => ['FELI', 'CANI'].some((type) => name.startsWith(`${type}-`));
 
 export const isDuckling = ({ name }: { name: string }) => name.startsWith('BABY-');

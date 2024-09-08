@@ -3,8 +3,6 @@ import type { CommonNft, Connection, Lock } from './common';
 import type { Auction } from './auctions';
 
 export interface Turtle extends CommonNft {
-    oldRarity: number;
-    rarity: number;
     canBreed: boolean;
     offspring?: turtleId;
     name: `TRTL-${string}-${string}`;
@@ -16,6 +14,18 @@ export interface Turtle extends CommonNft {
     auction: Auction;
     connections: Connection[];
     locks: Lock[];
+    basePower?: number;
+}
+
+export interface EnrichedTurtle extends Turtle {
+    farmingParams: {
+        globalFarmingPower: number;
+        stakedBefore: boolean;
+        toClaim: number;
+        globalInterest: number;
+        assetInterest: number;
+        claimed: number;
+    };
 }
 
 export interface TurtlesFilters extends Pagination {
@@ -25,4 +35,5 @@ export interface TurtlesFilters extends Pagination {
 export interface UserTurtlesFilters extends Pagination {
     on?: addressId | addressId[];
     unlocked?: boolean;
+    rentedByMe?: boolean;
 }

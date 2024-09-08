@@ -65,7 +65,7 @@ const getTags = (params: IGetTags): TGetTags[] => {
             content: (
                 <>
                     {t('turtle.farm_power')}
-                    <strong> {farmingPower?.toFixed(0)}</strong>
+                    <strong> {farmingPower}</strong>
                 </>
             ),
             id: `rarity_${assetId}`,

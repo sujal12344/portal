@@ -15,8 +15,8 @@ import showError from '$/utils/showError';
 import { authTypeSelector } from '$/store/selectors';
 import { ROUTES } from '$/constants';
 import { EDuckTabs } from '$/types/duck';
-import { useTurtleDetails } from '$/hooks/turtle';
 import { ETurtleTabs } from '$/types/turtle';
+import useTurtleDetails from '$/hooks/turtle/useTurtleDetails';
 
 import { useBids } from '../../../hooks';
 import { getCanceledOptions, getCancelOptions } from '../config';

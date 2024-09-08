@@ -3,11 +3,14 @@ import { useLocation, useParams } from 'react-router-dom';
 
 import { IAuctionBidForAsset } from '$shared/types';
 import { WAVES_DECIMALS } from '$shared/constants';
+import { AnimalType } from '$shared/types/animals';
 
 import useBidsForAsset from '$/hooks/auctions/useBidsForAsset';
-import { useDuckDetails } from '$/hooks/duck';
 import { getSellAssetName } from '$/utils/ducks';
-import { useTurtleDetails } from '$/hooks/turtle';
+import { useTurtleDetailsV2 } from '$/hooks/turtle';
+import useFetchAnimalOnRental from '$/hooks/animals/useFetchAnimalOnRental';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
+import { useAnimalDetails } from '$/hooks/animals';
 
 type TBid = {
     amount: number;
@@ -41,15 +44,19 @@ type TUseBids = {
 const useBids = (): TUseBids => {
     const { nftId } = useParams<{ nftId: string }>();
     const { pathname } = useLocation();
+    const animalName = pathname.split('/')[1].toUpperCase() as AnimalType;
 
-    const isDuck = pathname.includes('duck');
-
-    const { data: { auctionId: duckAuctionId, eggSell: duckEggSell } = {} } = useDuckDetails(isDuck ? nftId : '');
-    const { data: { auctionId: turtleAuctionId, eggSell: turtleEggSell } = {} } = useTurtleDetails(isDuck ? '' : nftId);
+    const { data: duckData } = useDuckDetailsV2(animalName === AnimalType.DUCKS ? nftId : '');
+    const { data: turtleData } = useTurtleDetailsV2(animalName === AnimalType.TURTLES ? nftId : '');
+    const { data: animalData } = useAnimalDetails(
+        animalName === AnimalType.CANINES || animalName === AnimalType.FELINES ? nftId : '',
+        animalName,
+    );
+    const onSale = duckData?.onSale || turtleData?.onSale || animalData?.onSale;
+    const { data: rentalData } = useFetchAnimalOnRental(onSale ? nftId : '');
     const { data: newBids = [] } = useBidsForAsset(nftId);
-
-    const auctionId = isDuck ? duckAuctionId : turtleAuctionId;
-    const eggSell = isDuck ? duckEggSell : turtleEggSell;
+    const auctionId = rentalData?.auctionId;
+    const eggSell = rentalData?.eggSell;
 
     const bids = useMemo(
         () => newBids.filter(({ auctionId: bidAuctionId, status }) => bidAuctionId === auctionId && status === 'open'),

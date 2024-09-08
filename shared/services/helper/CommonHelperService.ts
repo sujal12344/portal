@@ -177,18 +177,6 @@ abstract class CommonHelperService {
         }, {});
     };
 
-    getTurtleFarmPower = (name: string) => {
-        const gene = name.startsWith('TRTL-') ? name.split('-')[1] : name;
-        const generation = name.split('-')[2][0];
-        if (generation === 'J') {
-            return 2700;
-        } else {
-            const uniqueGenes: number = new Set(gene).size;
-            const farmPower = Math.pow(1.5, uniqueGenes) * 100;
-            return Math.floor(farmPower);
-        }
-    };
-
     getAnimalFarmPower = async (name: string) => {
         const gene = name.startsWith('CANI-') || name.startsWith('FELI-') ? name.split('-')[1] : name;
         const generation = name.split('-')[2][0];

@@ -1,0 +1,35 @@
+import { useQuery, UseQueryResult } from 'react-query';
+
+import { ONE_SECOND } from '$shared/constants';
+import { AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
+
+import caninesService from '$/services/api/canines';
+import felinesService from '$/services/api/felines';
+import { isAssetId } from '$/utils/assets';
+import turtlesService from '$/services/api/turtles';
+
+export const animalDetailsQueryKey = (nftId: animalId): string[] => ['animal-details', nftId];
+
+const changeServiceTypeAnimal = (animal: AnimalType) => {
+    switch (animal) {
+        case AnimalType.CANINES:
+            return caninesService;
+        case AnimalType.FELINES:
+            return felinesService;
+        case AnimalType.TURTLES:
+            return turtlesService;
+        default:
+            return felinesService;
+    }
+};
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const useAnimalDetails = (nftId: string, animalType: AnimalType): UseQueryResult<IAnimalDetailsLocked> => {
+    const animalService = changeServiceTypeAnimal(animalType);
+    return useQuery(animalDetailsQueryKey(nftId), () => animalService.fetchOneAnimalDetailsV2(nftId), {
+        enabled: isAssetId(nftId),
+        staleTime: 2 * ONE_SECOND,
+    });
+};
+
+export default useAnimalDetails;

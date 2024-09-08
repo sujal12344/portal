@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import CommonCaninesService from '$shared/services/canines';
 import { isAddress } from '$shared/domain/guards';
-import { IAnimalsDetails } from '$shared/types/animals';
+import { IAnimalDetails, IAnimalDetailsV2 } from '$shared/types/animals';
 import { urlString } from '$shared/utils';
 import { getAddress } from '$shared/domain/constants';
 
@@ -37,17 +37,20 @@ class FrontendCaninesService extends CommonCaninesService {
 
     APP_URL = APP_URL;
 
+    API_URL = API_URL;
+
     DAPPS_CONTRACTS = {
         farming: getAddress('CANINES_FARMING_DAPP'),
         auction: getAddress('AUCTION_DAPP'),
+        rental: getAddress('RENT_DAPP_ADDRESS'),
     };
 
-    fetchUserPageAnimal = async (address: addressId): Promise<IAnimalsDetails[]> => {
+    fetchUserPageAnimal = async (address: addressId): Promise<IAnimalDetails[]> => {
         if (!isAddress(address)) {
             return [];
         }
 
-        const { data } = await this.helperService.http.get<IAnimalsDetails[]>(
+        const { data } = await this.helperService.http.get<IAnimalDetails[]>(
             urlString(`${API_URL}/v1/address/${address}/canines`, {
                 withStakedOn: ['none', 'farming', 'auction'],
                 with: ['breedStatus', 'farmingStats', 'achievements'],
@@ -57,8 +60,13 @@ class FrontendCaninesService extends CommonCaninesService {
         return data;
     };
 
-    fetchOneAnimalDetails = async (nftId: string): Promise<IAnimalsDetails> => {
+    fetchOneAnimalDetails = async (nftId: string): Promise<IAnimalDetails> => {
         const [canines] = await Promise.all([this.getOneAnimalDetails(nftId)]);
+        return canines;
+    };
+
+    fetchOneAnimalDetailsV2 = async (nftId: string): Promise<IAnimalDetailsV2> => {
+        const [canines] = await Promise.all([this.getOneAnimalDetailsV2(nftId, true)]);
         return canines;
     };
 
@@ -76,7 +84,7 @@ class FrontendCaninesService extends CommonCaninesService {
         );
 
         const { data: result } = data;
-        result.data.forEach((canine: IAnimalsDetails) => {
+        result.data.forEach((canine: IAnimalDetailsV2) => {
             const canineDetails = {
                 ...canine,
                 issueNumber: canine.issueNumber,

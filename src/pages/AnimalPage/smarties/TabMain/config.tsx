@@ -4,7 +4,7 @@ import i18n from 'i18next';
 import dayjs from 'dayjs';
 import { generatePath } from 'react-router-dom';
 
-import { AnimalType, IAnimalsDetails } from '$shared/types/animals';
+import { AnimalType, IAnimalDetailsLocked, IAnimalDetailsV2 } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
 import getUrl from '$/utils/getUrl';
@@ -24,7 +24,7 @@ import st from './TabMain.module.scss';
 
 interface IGetActions {
     isOwnedByCurrentAddress: boolean;
-    data: IAnimalsDetails;
+    data: IAnimalDetailsV2 & IAnimalDetailsLocked;
     // marketPrice: number;
     nftId: string;
     t: TFunction;
@@ -104,7 +104,7 @@ export const getActions = ({
 };
 
 type IGetStatistics = {
-    data: IAnimalsDetails;
+    data: IAnimalDetailsV2;
     t: TFunction;
     i18n: i18n;
 };

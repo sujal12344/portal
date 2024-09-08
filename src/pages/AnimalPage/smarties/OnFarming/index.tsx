@@ -7,8 +7,8 @@ import { ROUTES } from '$/constants';
 import { useRouteParams } from '$/hooks/react-router';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
-import { useAnimalDetails } from '$/hooks/animals';
 import { checkTooLittleToClaim, getToClaim } from '$/utils/ducks';
+import useAnimalDetailsV2 from '$/hooks/animals/useAnimalDetailsV2';
 
 import Statistics from '../../../DuckPage/components/Statistics';
 import ContentBlock from '../../../DuckPage/components/ContentBlock';
@@ -28,7 +28,7 @@ const OnFarming: FC<PropsOnFarming> = ({ animal, toClaim, refetch }) => {
     const { nftId } = useRouteParams(ROUTES.TURTLE);
     const { t } = useTranslation();
 
-    const { data } = useAnimalDetails(nftId, animal);
+    const { data } = useAnimalDetailsV2(nftId, animal);
 
     const handleClaim = useClaimHandlers(refetch);
     const handleUnstake = useUnstakeHandler(animal);

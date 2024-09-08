@@ -31,10 +31,12 @@ abstract class CommonFelinesService extends CommonAnimalsService {
         felines: Feline[],
     ): Promise<Array<EnrichedFeline>> => {
         const felinesWithEggProduction = felines.map(async (feline) => {
-            const { fp, global, toClaim, globalInterest, assetInterest, claimed } =
+            const { estimatedBasePower, global, toClaim, globalInterest, assetInterest, claimed } =
                 await this.farmingService.fetchFarmingPower(feline.assetId, feline.name, feline.basePower);
 
-            const farmingPower = Math.floor((fp / 100) * Math.floor(feline.oldRarity));
+            const farmingPower = Math.floor(
+                ((feline.basePower ?? (estimatedBasePower as number)) / 100) * Math.floor(feline.oldRarity),
+            );
             const eggProduction = this.calcFarmingProduction(farmingPower, global);
 
             return {

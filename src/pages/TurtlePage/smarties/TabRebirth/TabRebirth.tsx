@@ -10,7 +10,7 @@ import { toEggs } from '$shared/domain/amounts';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { ROUTES } from '$/constants';
-import { useTurtleDetails } from '$/hooks/turtle';
+import { useTurtleDetailsV2 } from '$/hooks/turtle';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import Button from '$/components/common/Button';
@@ -35,7 +35,7 @@ const TabRebirth: FC = () => {
     const rebirthSpentCoupunsInt = useTurtleRebirthSpentCoupons();
     const rebirthPrice = useMemo(() => toEggs(rebirthPriceInt), [rebirthPriceInt]);
     const rebirthSpentCoupuns = useMemo(() => toEggs(rebirthSpentCoupunsInt), [rebirthSpentCoupunsInt]);
-    const { data: { assetId } = {} } = useTurtleDetails(nftId);
+    const { data: { assetId } = {} } = useTurtleDetailsV2(nftId);
     const { data: spicePrice } = useOracleStaticValue('turtleSpiceRebirthPrice');
     const { data: wavesPrice } = useOracleStaticValue('turtleWavesRebirthPrice');
     const showWavesPrice = (wavesPrice || 0) / 100000000;

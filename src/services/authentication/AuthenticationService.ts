@@ -3530,9 +3530,7 @@ class AuthenticationService {
         } else if (this.isTurtle(assetData.name)) {
             const marketData = (
                 await axios.get(
-                    `${SCAN_URL}/market/turtle/signature?rarities=${turtlesService.getAnimalFp(
-                        assetData.name,
-                    )}&canbreed=${assetData.canBreed}`,
+                    `${SCAN_URL}/market/turtle/signature?rarities=${assetData.basePower}&canbreed=${assetData.canBreed}`,
                 )
             ).data;
             signData = { ...marketData.signData, achievement: false, genes: '' };

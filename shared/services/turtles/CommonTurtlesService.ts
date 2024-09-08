@@ -19,7 +19,8 @@ import { isAddress } from '$shared/domain/guards';
 import { getAddress } from '$shared/domain/constants';
 import CommonAuctionService from '../auction';
 import CommonScanService from '$shared/services/scan';
-import { IAnimalsDetails, IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import { IAnimalDetails, IAnimalDetailsLocked, IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import { ITurtleDetailsLocked, ITurtleDetailsV2 } from '$shared/types/turtles';
 
 const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
 const TURTLES_BREEDER_DAPP_ADDRESS = getAddress('TURTLES_BREEDER_DAPP');
@@ -35,6 +36,8 @@ abstract class CommonTurtlesService {
     abstract scanService: CommonScanService;
     abstract IMAGES_SERVICE_URL: string;
     abstract APP_URL: string;
+    abstract API_URL: string;
+    abstract DAPPS_CONTRACTS: { farming: string; auction: string; rental: string };
 
     isAnimal = <T extends { name: string }>({ name }: T) => name.indexOf('TRTL-') === 0;
 
@@ -184,7 +187,6 @@ abstract class CommonTurtlesService {
         };
         const fullColor = TURTLE_COLORS[color];
         const fullColorName = TurtleColorNames[color];
-        //const farmPower = this.helperService.getTurtleFarmPower(name);
 
         return {
             genoType,
@@ -246,9 +248,7 @@ abstract class CommonTurtlesService {
 
         return [];
     };
-    getAnimalFp = (name) => {
-        return this.helperService.getTurtleFarmPower(name);
-    };
+
     getAnimalGeneration = (name: string) => {
         const [, , [generation]] = split(name, '-');
 
@@ -279,7 +279,7 @@ abstract class CommonTurtlesService {
             getFarmingRewards?: boolean;
             getAchievements?: boolean;
         },
-    ): Promise<IAnimalsDetails[]> => {
+    ): Promise<IAnimalDetails[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -331,7 +331,7 @@ abstract class CommonTurtlesService {
                     onSale: nft.onSale ? nft.onSale : false,
                     isArtefact: false,
                     minSponsoredAssetFee: 0,
-                    farmingPower: this.helperService.getTurtleFarmPower(nft.name),
+                    farmingPower: nft.basePower,
                 };
             });
         }
@@ -350,7 +350,7 @@ abstract class CommonTurtlesService {
                     a: [],
                     n: null,
                 },
-                farmingPower: this.helperService.getTurtleFarmPower(nft.name),
+                farmingPower: nft.basePower,
             };
         });
     };
@@ -375,7 +375,6 @@ abstract class CommonTurtlesService {
 
         // _result.isOnOpensea = !!sTurtles;
         _result.onSale = turtleOnAuctionBalance > 0;
-        _result.farmingPower = this.helperService.getTurtleFarmPower(_result.name);
         if (farmingOwner) {
             const { owner, toClaim, perchColor, farmingParams } = await this.turtleFarmingService.fetchFarmingDetails(
                 nftId,
@@ -406,6 +405,32 @@ abstract class CommonTurtlesService {
         const [fullData] = await this.productionService.addRarity([_result]);
 
         return fullData;
+    };
+
+    getOneAnimalDetailsV2 = async (nftId: string, details?: boolean): Promise<ITurtleDetailsLocked> => {
+        const { data } = await this.helperService.http.get<any>(urlString(`${this.API_URL}/v2/turtles/${nftId}`), {});
+        const animal = data.entity;
+        // const achievements = (await this.addAchievements([animal]))[0]; TODO: Check if this line is needed
+        //rarity in api is actually huntpower, and olrarity is actually rarity
+        const animalDetails: ITurtleDetailsLocked = {
+            ...animal,
+            // achievements: achievements.achievements.a,
+            // issueNumber: achievements.achievements.n,
+            onFarming: animal.locks.some(
+                (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+            ),
+            onSale: animal.locks.some(
+                (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+            ),
+            inRental: animal.locks.some(
+                (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.rental,
+            ),
+        };
+
+        // if (details) {
+        //     return await this.farmingService.addFarmingProductionOne(animalDetails);
+        // }
+        return animalDetails;
     };
 }
 

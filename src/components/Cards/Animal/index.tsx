@@ -4,10 +4,10 @@ import cn from 'classnames';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
-import { AnimalColorsProps, AnimalType, IAnimalsDetails } from '$shared/types/animals';
+import { AnimalColorsProps, AnimalType, IAnimalDetailsLocked, IAnimalDetailsV2 } from '$shared/types/animals';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { useAnimalDetails, useAnimalParams } from '$/hooks/animals';
+import { useAnimalParams } from '$/hooks/animals';
 import getUrl from '$/utils/getUrl';
 import ROUTES from '$/constants/routes';
 import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
@@ -16,6 +16,7 @@ import Title from '$/components/common/Title';
 import AnimalTags from '$/components/animal/AnimalTags';
 import { Props as ButtonProps } from '$/components/common/Button';
 import { getToClaim } from '$/utils/ducks';
+import useAnimalDetailsV2 from '$/hooks/animals/useAnimalDetailsV2';
 
 import { Card, CardTemplate } from '../Card';
 import { getButtonDisabled, getButtonText, getOnClick } from './config';
@@ -31,8 +32,8 @@ export interface IProps {
     buttonText?: ReactNode;
     buttonSize?: ButtonProps['size'];
     overlay?: ReactNode;
-    params: IAnimalsDetails;
-    onClick?: (params: IAnimalsDetails) => Promise<void>;
+    params: IAnimalDetailsLocked;
+    onClick?: (params: IAnimalDetailsV2) => Promise<void>;
     className?: string;
     to?: string;
     secondSection?: ReactNode;
@@ -61,7 +62,7 @@ const Animal: FC<IProps> = (props) => {
         imageClassName,
         overlay,
         params,
-        params: { assetId, canBreed, name, onFarming, onSale, toClaim, farmingParams, achievements, issueNumber },
+        params: { assetId, canBreed, name, onFarming, onSale, farmingParams, issueNumber },
         secondSection,
         secondSectionClassName,
         to,
@@ -80,18 +81,13 @@ const Animal: FC<IProps> = (props) => {
         generationNumber,
     } = useAnimalParams(params, animal, { cacheTs }) || {};
 
-    let fp = farmingParams?.farmingPower;
-    if (!achievements || !fp) {
-        // eslint-disable-next-line react-hooks/rules-of-hooks
-        const duckDetailsData = useAnimalDetails(assetId, animal);
-        fp = duckDetailsData.data?.farmingParams?.farmingPower;
-    }
     const animalProps = ANIMAL_PROPERTIES.find(({ animalType }) => animalType === animal) as AnimalColorsProps;
     const href = to || getUrl(ROUTES[animal], { nftId: assetId, tab: EAnimalTabs.MAIN });
     const { name: title, image } = animalDetails || {};
-    const animalDetailsResponse = useAnimalDetails(assetId, animal);
-    const animalNumber = issueNumber ?? animalDetailsResponse.data?.issueNumber;
-    const farmData = animalDetailsResponse.data?.farmingParams?.farmingPower;
+    const { data } = useAnimalDetailsV2(assetId, animal);
+    const animalNumber = issueNumber ?? data?.issueNumber;
+
+    const farmData = data?.farmingParams?.estimatedFarmingPower;
     const tagsParams = {
         assetId,
         bgColor,
@@ -99,21 +95,21 @@ const Animal: FC<IProps> = (props) => {
         generationName,
         generationNumber,
         name,
-        farmingPower: fp || 0,
+        farmingPower: data?.farmingPower || farmData || 0,
         farmingColor: getFPColor(farmData),
         withoutGeneration,
         canBreed,
-        rarity: animalDetailsResponse.data?.rarity,
-        rarityColor: getRarityColor(animalDetailsResponse.data?.rarity),
-        stakedBefore: onFarming || farmingParams?.stakedBefore,
+        rarity: data?.oldRarity,
+        rarityColor: getRarityColor(data?.oldRarity),
+        stakedBefore: onFarming || farmingParams?.stakedBefore || !!data?.farmingPower,
     };
 
     const claim = useMemo(() => {
         if (onFarming) {
-            return Number((getToClaim(farmingParams?.toClaim || toClaim) / 1e6).toFixed(4));
+            return Number((getToClaim(farmingParams?.toClaim) / 1e6).toFixed(4));
         }
-        return Number(((toClaim ?? 0) / 100).toFixed(4));
-    }, [farmingParams?.toClaim, onFarming, toClaim]);
+        return Number(((farmingParams?.toClaim ?? 0) / 100).toFixed(4));
+    }, [farmingParams?.toClaim, onFarming]);
     const clickHandler = useEffectiveCallback(async () => {
         await onClick?.(params);
         setCacheTs(Date.now());
@@ -131,7 +127,7 @@ const Animal: FC<IProps> = (props) => {
 
     const defaultFooter = {
         buttonSize,
-        disabled: getButtonDisabled({ disabled, withoutLink, toClaim, onFarming, onClick }),
+        disabled: getButtonDisabled({ disabled, withoutLink, toClaim: farmingParams?.toClaim, onFarming, onClick }),
         text: getButtonText({
             animalType: animal,
             onSale,

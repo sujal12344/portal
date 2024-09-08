@@ -17,12 +17,10 @@ export interface Feline extends CommonNft {
     auction: Auction;
     connections: Connection[];
     locks: Lock[];
-    huntPower?: number;
     basePower?: number;
 }
 
 export interface EnrichedFeline extends Feline {
-    eggProduction: string;
     farmingParams: {
         farmingPower: number;
         globalFarmingPower: number;

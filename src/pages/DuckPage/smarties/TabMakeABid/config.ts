@@ -1,13 +1,15 @@
 import { TFunction } from 'react-i18next';
 
-import { IDuckDetails } from '$shared/types';
+// import { IDuckDetails, ITurtlesDetails } from '$shared/types';
+// import { IAnimalDetails } from '$shared/types/animals';
 
 import { getPrice } from '$/utils/ducks';
 
 import { IProps as StatisticsProps } from '../../components/Statistics';
 
 interface IGetStatisticsItems {
-    data: IDuckDetails | undefined;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    data: any;
     eggBalance: eggint | undefined;
     highestBidValue: string;
     wavesBalance: wavesint | undefined;

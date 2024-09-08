@@ -13,6 +13,7 @@ export interface TurtleProps {
     excluded?: boolean;
     productivity?: number;
     cleaningCheckDate?: Date;
+    basePower?: number;
 }
 
 const { Types } = Schema;
@@ -30,6 +31,7 @@ const turtlePropSchema = new Schema<TurtleProps>({
     excluded: { type: Types.Boolean, default: false },
     productivity: { type: Types.Number },
     cleaningCheckDate: { type: Types.Date, required: false },
+    basePower: { type: Types.Number, required: false },
 });
 
 const TurtlePropsModel = model<TurtleProps>('TurtleProps', turtlePropSchema, 'turtle-props');

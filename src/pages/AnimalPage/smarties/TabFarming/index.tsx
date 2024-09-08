@@ -4,7 +4,7 @@ import { Trans, useTranslation } from 'react-i18next';
 
 import { toEggs } from '$shared/domain/amounts';
 import { TurtleLinks } from '$shared/utils/links';
-import { AnimalType, IAnimalsDetails } from '$shared/types/animals';
+import { AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
 
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
@@ -27,7 +27,7 @@ import ListStakingItems from '../StakingItem/ListStakingItem/listStakingItem';
 
 type TabFarmingProps = {
     animal: AnimalType;
-    data: IAnimalsDetails | undefined;
+    data: IAnimalDetailsV2 | undefined;
 };
 
 const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
@@ -54,9 +54,7 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
                         i18nKey={`${animalName}_page.farming_tab.title`}
                         components={{ span: <Text className={st.transparentBlack} /> }}
                         values={{
-                            value:
-                                Math.round(Number(data?.farmingParams?.farmingPower)) ??
-                                Math.round(Number(data?.farmingPower)),
+                            value: data?.farmingPower ?? data?.farmingParams?.estimatedFarmingPower,
                         }}
                     />
                 }

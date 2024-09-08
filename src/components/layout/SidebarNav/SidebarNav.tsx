@@ -18,7 +18,6 @@ import icoBreeding from './img/breeding.svg';
 import icoCollectiveFarms from './img/collective-farms.svg';
 import icoGuide from './img/guide.svg';
 import icoBuyEgg from './img/buy-egg.svg';
-import icoFarmTurtle from './img/turtle-farm.svg';
 import icoStore from './img/store.png';
 /* import icoHatchTurtle from './img/turtle-hatching.svg';
 import icoTurtleBreeding from './img/turtle-breeding.svg'; */
@@ -42,14 +41,6 @@ const SidebarNav: FC<IProps> = ({ className }) => {
                     path={generatePath(ROUTES.FARM, { address: userAddress, tab: 'all' })}
                     textKey="sidebar.nav.portfolio"
                     icon={icoPortfolio}
-                    internal
-                />
-            )}
-            {isAuth && (
-                <SidebarNavItem
-                    path={generatePath(ROUTES.FARM, { address: userAddress, tab: 'turtles' })}
-                    textKey="sidebar.nav.turtle_farm"
-                    icon={icoFarmTurtle}
                     internal
                 />
             )}

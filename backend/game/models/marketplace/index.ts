@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Model, Schema } from 'mongoose';
 import { cacheMongoose } from '../../../models/mongo';
 

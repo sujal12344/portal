@@ -34,6 +34,8 @@ const processNftClear = async (): Promise<void> => {
             nft: allNfts.nfts.length,
             duckling: allNfts.ducklings.length,
             turtle: allNfts.turtles.length,
+            canine: allNfts.canines.length,
+            feline: allNfts.felines.length,
         });
 
         const { ducklings, ducks, nfts, turtles } = allNfts;

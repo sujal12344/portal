@@ -32,10 +32,12 @@ abstract class CommonCaninesService extends CommonAnimalsService {
         canines: Canine[],
     ): Promise<Array<EnrichedCanine>> => {
         const caninesWithEggProduction = canines.map(async (canine) => {
-            const { fp, global, toClaim, globalInterest, assetInterest, claimed } =
+            const { estimatedBasePower, global, toClaim, globalInterest, assetInterest, claimed } =
                 await this.farmingService.fetchFarmingPower(canine.assetId, canine.name, canine.basePower);
 
-            const farmingPower = Math.floor((fp / 100) * Math.floor(canine.oldRarity));
+            const farmingPower = Math.floor(
+                ((canine.basePower ?? (estimatedBasePower as number)) / 100) * Math.floor(canine.oldRarity),
+            );
             const eggProduction = this.calcFarmingProduction(farmingPower, global);
 
             return {

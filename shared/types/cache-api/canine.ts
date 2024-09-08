@@ -17,12 +17,10 @@ export interface Canine extends CommonNft {
     auction: Auction;
     connections: Connection[];
     locks: Lock[];
-    huntPower?: number;
     basePower?: number;
 }
 
 export interface EnrichedCanine extends Canine {
-    eggProduction: string;
     farmingParams: {
         farmingPower: number;
         globalFarmingPower: number;

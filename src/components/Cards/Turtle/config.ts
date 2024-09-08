@@ -1,8 +1,8 @@
 import { SyntheticEvent, ReactNode } from 'react';
 import { TFunction } from 'react-i18next';
 
-import { ITurtlesDetails } from '$shared/types';
 import { AnimalCalls, AnimalType } from '$shared/types/animals';
+import { ITurtleDetailsV2 } from '$shared/types/turtles';
 
 import { checkTooLittleToClaim } from '$/utils/ducks';
 
@@ -48,7 +48,7 @@ interface IGetButtonDisabled {
     onFarming?: boolean;
     withoutLink?: boolean;
     toClaim?: number;
-    onClick?: (...args: ITurtlesDetails[]) => void;
+    onClick?: (...args: ITurtleDetailsV2[]) => void;
 }
 
 export const getButtonDisabled = (data: IGetButtonDisabled): boolean => {

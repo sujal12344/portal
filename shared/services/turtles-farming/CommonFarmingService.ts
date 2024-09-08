@@ -230,21 +230,6 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
         return data.balances;
     };
 
-    getTurtlesFarmPower = async (data: { name: string; genotype: string; probability: number }[]) => {
-        const possiblesTurtlesFarmPower: { name: string; genotype: string; farmPower: number; probability: number }[] =
-            [];
-        for (const turtle of data) {
-            const farmPower = this.helperService.getTurtleFarmPower(turtle.name);
-            possiblesTurtlesFarmPower.push({
-                name: turtle.name,
-                genotype: turtle.genotype,
-                farmPower: farmPower,
-                probability: turtle.probability,
-            });
-        }
-        return possiblesTurtlesFarmPower;
-    };
-
     getAddressFarmPower = async (userAddress: string): Promise<number> => {
         const { data } = await this.helperService.fetchData(
             urlString(`addresses/data/${this.DAPP_ADDRESS}`, { matches: `total_staked_${userAddress}` }),

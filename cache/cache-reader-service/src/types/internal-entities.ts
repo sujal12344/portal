@@ -78,6 +78,7 @@ export interface TurtleProps {
     turtlesWithSameGenesTemplate: number;
     excluded: boolean;
     productivity?: number;
+    basePower?: number;
 }
 
 export interface CanineProps {
@@ -111,6 +112,8 @@ export interface FelineProps {
     felinesWithSameGenesTemplate: number;
     excluded: boolean;
     productivity?: number;
+    basePower?: number;
+    farmingPower?: number;
 }
 
 export interface DuckEntity extends NftEntity, DuckProps {

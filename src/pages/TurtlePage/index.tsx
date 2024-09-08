@@ -5,7 +5,7 @@ import cn from 'classnames';
 import { TURTLE_COLORS } from '$shared/constants';
 
 import { ROUTES } from '$/constants';
-import { useTurtleDetails, useTurtleParams } from '$/hooks/turtle';
+import { useTurtleParams } from '$/hooks/turtle';
 import { useRouteParams } from '$/hooks/react-router';
 import Title from '$/components/common/Title';
 import Preloader from '$/components/common/Preloader';
@@ -14,6 +14,7 @@ import BackLink from '$/components/common/BackLink';
 import { isAssetId } from '$/utils/assets';
 import { SandProvider } from '$/hooks/items/UseSand';
 import Achievements from '$/components/duck/Achievements';
+import useTurtleDetailsV2 from '$/hooks/turtle/useTurtleDetailsV2';
 
 import ImageCacheContext from './contexts/ImageCacheContext';
 import TabMain from './smarties/TabMain';
@@ -32,10 +33,9 @@ interface Props {
 const TurtlePage: FC<Props> = ({ withoutHeader }) => {
     const [cacheTs, setCacheTs] = useState(0);
     const { nftId } = useRouteParams(ROUTES.TURTLE);
-    const { isLoading, data, data: { achievements } = {} } = useTurtleDetails(nftId);
+    const { isLoading, data, data: { achievements } = {} } = useTurtleDetailsV2(nftId);
     const parameters = useTurtleParams(data, { cacheTs });
     const { color = '', animalDetails, animalDetails: { name: title = '' } = {}, genoType } = parameters || {};
-
     const contextValue = useMemo(() => ({ resetImageCache: () => setCacheTs(Date.now()) }), [setCacheTs]);
 
     if (!isAssetId(nftId)) {
@@ -92,7 +92,7 @@ const TurtlePage: FC<Props> = ({ withoutHeader }) => {
                             />
                             <Achievements
                                 className={st.achievements}
-                                items={achievements?.a}
+                                items={achievements}
                                 itemClassName={st.achievement}
                             />
                         </div>

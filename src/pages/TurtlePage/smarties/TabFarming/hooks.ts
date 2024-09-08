@@ -14,7 +14,7 @@ import showError from '$/utils/showError';
 import { ROUTES } from '$/constants';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { ETurtleTabs } from '$/types/turtle';
-import { useTurtleDetails } from '$/hooks/turtle';
+import { useTurtleDetailsV2 } from '$/hooks/turtle';
 import { SandContext, useSandPrice } from '$/hooks/items/UseSand';
 
 import { useImageCacheReset } from '../../hooks';
@@ -26,7 +26,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
     const { t } = useTranslation();
     const imageCacheReset = useImageCacheReset();
 
-    const { data, data: { assetId, name } = {} } = useTurtleDetails(nftId);
+    const { data, data: { assetId, name } = {} } = useTurtleDetailsV2(nftId);
     const { data: sandPrice } = useSandPrice();
     const { sandColorLetter } = useContext(SandContext);
     const authType = useSelector(authTypeSelector);

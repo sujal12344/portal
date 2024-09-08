@@ -1,7 +1,8 @@
+import { getAddress } from '$shared/domain/constants';
 import CommonFelinesService from '$shared/services/felines/CommonFelinesService';
 import { Pagination, Sort } from '$shared/types';
 import { EnrichedFeline, Feline } from '$shared/types/cache-api';
-import { APP_URL, IMAGES_SERVICE_URL } from '../constants';
+import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '../constants';
 import assetsService from './AssetsService';
 import auctionService from './AuctionService';
 import cacheService from './CacheService';
@@ -32,6 +33,14 @@ class BackendFelinesService extends CommonFelinesService {
     IMAGES_SERVICE_URL = IMAGES_SERVICE_URL;
 
     APP_URL = APP_URL;
+
+    API_URL = API_URL;
+
+    DAPPS_CONTRACTS = {
+        farming: getAddress('FELINES_FARMING_DAPP'),
+        auction: getAddress('AUCTION_DAPP'),
+        rental: getAddress('RENT_DAPP_ADDRESS'),
+    };
 
     fetchFelinesOnAddress = async (
         address: addressId,

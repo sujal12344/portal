@@ -6,8 +6,6 @@ import NotFoundException from '../exceptions/NotFoundException';
 
 const convertTurtleProps = (turtleProps: Internal.TurtleProps): External.TurtleProps => ({
     assetId: turtleProps.assetId,
-    oldRarity: turtleProps.generation === 'J' ? 100 : calculateRarity(turtleProps.turtlesWithSameGenotype),
-    rarity: turtleProps.generation === 'J' ? 100 : calculateRarity(turtleProps.turtlesWithSameGenesTemplate),
     canBreed: !turtleProps.offspring,
     offspring: turtleProps.offspring,
     parents: turtleProps.parents,
@@ -15,6 +13,7 @@ const convertTurtleProps = (turtleProps: Internal.TurtleProps): External.TurtleP
     achievements: turtleProps.achievements,
     genotype: turtleProps.genotype,
     productivity: turtleProps.productivity,
+    basePower: turtleProps.basePower,
 });
 
 const convertTurtle = (turtle: Internal.TurtleEntity): External.TurtleEntity => ({

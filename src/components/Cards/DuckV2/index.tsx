@@ -111,14 +111,14 @@ const Duckv2: FC<IProps> = (props) => {
     let huntData;
     let fp = farmingParams?.farmingPower;
     if (withoutExtra && (!achievements || !fp)) {
-        const duckDetailsData = useDuckDetailsWithoutExtraV2(assetId);
-        achievementsData = duckDetailsData.data?.achievements || [];
-        fp = duckDetailsData.data?.farmingParams?.farmingPower;
+        const { data: duckDetailsData } = useDuckDetailsWithoutExtraV2(assetId);
+        achievementsData = duckDetailsData?.achievements || [];
+        fp = duckDetailsData?.farmingParams?.farmingPower;
     } else if (!achievements || !fp) {
-        const duckDetailsData = useDuckDetailsV2(assetId);
-        achievementsData = duckDetailsData.data?.achievements || [];
-        huntData = duckDetailsData.data?.hunt;
-        fp = duckDetailsData.data?.farmingParams?.farmingPower;
+        const { data: duckDetailsData } = useDuckDetailsV2(assetId);
+        achievementsData = duckDetailsData?.achievements || [];
+        huntData = duckDetailsData?.hunt;
+        fp = duckDetailsData?.farmingParams?.farmingPower;
     } else if (!withoutExtra) {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         huntData = (useDuckHuntDetails(assetId).data as any)?.hunt;

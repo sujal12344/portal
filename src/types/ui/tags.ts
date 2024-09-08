@@ -26,7 +26,7 @@ export type TTagsTurtleData = {
     assetId: string;
     bgColor?: string;
     canBreed?: boolean;
-    turtleNumber?: number | null;
+    animalNumber?: number;
     generationName?: string;
     generationNumber?: string;
     name: string;
@@ -43,6 +43,7 @@ export type TTagsAnimalData = {
     generationName?: string;
     generationNumber?: string;
     name: string;
+    basePower?: number;
     farmingPower?: number;
     farmingColor: string;
     withoutGeneration?: boolean;

@@ -129,7 +129,6 @@ class FrontendAuctionService extends CommonAuctionService {
             const { data } = await this.helperService.http.get<ICachedMarketplace>(
                 `${this.helperService.API_URL}/v1/cache/marketplace`,
             );
-
             const dataWithStrategy = {
                 ...data,
                 ducks: data.ducks.map((item) => ({ ...item, strategy: getStrategyMocks() })),
@@ -138,7 +137,6 @@ class FrontendAuctionService extends CommonAuctionService {
                 canines: data.canines.map((item) => ({ ...item, strategy: getStrategyMocks() })),
                 felines: data.felines.map((item) => ({ ...item, strategy: getStrategyMocks() })),
             };
-
             this.marketplaceCache.data = dataWithStrategy;
             return dataWithStrategy;
         } catch (error) {

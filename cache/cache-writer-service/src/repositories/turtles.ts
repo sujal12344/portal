@@ -90,6 +90,7 @@ const turtlesRepository = {
         issueNumber,
         achievements = [],
         parents = [],
+        basePower,
     }: { assetId: string } & Partial<TurtleProps>): Promise<void> => {
         await TurtlePropsModel.updateOne(
             { assetId },
@@ -104,6 +105,7 @@ const turtlesRepository = {
                     issueNumber,
                     achievements,
                     parents,
+                    basePower,
                 },
             },
             { upsert: true },
@@ -189,6 +191,15 @@ const turtlesRepository = {
         }));
         const updates = await TurtlePropsModel.bulkWrite(bulkOperations);
         return updates.isOk();
+    },
+
+    getTurtlesWithoutBasePower: async (): Promise<TurtleProps[]> => {
+        const turtles = await TurtlePropsModel.find({ basePower: { $exists: false } }).exec();
+        return turtles;
+    },
+
+    addBasePower: async (assetId: string, basePower: number): Promise<void> => {
+        await TurtlePropsModel.updateOne({ assetId }, { $set: { basePower } }).exec();
     },
 };
 

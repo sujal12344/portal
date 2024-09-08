@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { AnimalType, IAnimalsDetails } from '$shared/types/animals';
+import { AnimalType, IAnimalDetails } from '$shared/types/animals';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 
 import caninesService from '$/services/api/canines/instance';
@@ -9,7 +9,7 @@ import felinesService from '$/services/api/felines/instance';
 import turtlesService from '$/services/api/turtles';
 
 type useFetchAnimalsToBreedingProps = {
-    animalsToBreeding: Array<IDuckDetailsV2 | IAnimalsDetails> | null;
+    animalsToBreeding: Array<IDuckDetailsV2 | IAnimalDetails> | null;
     loading: boolean;
     error: unknown;
     fetchData: () => Promise<void>;
@@ -20,7 +20,7 @@ const useFetchAnimalsToBreeding = (
     address: string,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): useFetchAnimalsToBreedingProps => {
-    const [animalsToBreeding, setAnimalsToBreeding] = useState<Array<IDuckDetailsV2 | IAnimalsDetails> | null>(null);
+    const [animalsToBreeding, setAnimalsToBreeding] = useState<Array<IDuckDetailsV2 | IAnimalDetails> | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const [error, setError] = useState<any>(null);
@@ -30,7 +30,7 @@ const useFetchAnimalsToBreeding = (
         setError(null);
 
         try {
-            let animals: Array<IDuckDetailsV2 | IAnimalsDetails> | null = null;
+            let animals: Array<IDuckDetailsV2 | IAnimalDetails> | null = null;
 
             if (animalType.toUpperCase() === AnimalType.DUCKS || animalType.toUpperCase().includes(AnimalType.DUCKS)) {
                 animals = (await ducksService.fetchFreeDucksBreeding(address)) as IDuckDetailsV2[];

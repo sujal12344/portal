@@ -27,6 +27,7 @@ import { sendMessage } from '../telegram';
 import { adaptAnimalRepository } from '../../utils/adaptAnimalRepository';
 import getAnimalsParents from './getAnimalsParents';
 import setAnimalParentingRelations from './setAnimalParentingRelations';
+import calculateTurtleBasePower from '../../utils/calculateTurtleBasePower';
 
 const INCUBATOR_DAPP_ADDRESS = configService.getValue('INCUBATOR_DAPP_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS');
@@ -141,6 +142,8 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
 
         const parents = startHatchingTxId ? await getTurtlesParents(transaction, startHatchingTxId) : [];
 
+        const basePower = calculateTurtleBasePower(genotype);
+
         await turtlesRepository.upsertTurtleProps({
             assetId,
             color,
@@ -148,6 +151,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             generation,
             genesTemplate,
             issueNumber,
+            basePower,
         });
         await setTurtlesParentingRelations(parents, assetId);
 

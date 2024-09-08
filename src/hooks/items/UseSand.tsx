@@ -7,9 +7,8 @@ import { TURTLE_COLORS } from '$shared/constants';
 import { authAddressSelector } from '$/store/selectors';
 import farmingTurtlesService from '$/services/api/turtles-farming';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
-import helperService from '$/services/api/helper/instance';
 
-import { useTurtleDetails, useTurtleParams } from '../turtle';
+import { useTurtleDetailsV2, useTurtleParams } from '../turtle';
 
 export const useSand = (): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
@@ -17,7 +16,7 @@ export const useSand = (): UseQueryResult<Record<string, number>> => {
         staleTime: Infinity,
     });
 };
-//TODO: PRICE NEEDS TO BE READED FROM ORACLE
+// TODO: PRICE NEEDS TO BE READED FROM ORACLE
 export const useSandPrice = (price = 2e8): UseQueryResult<eggint> => {
     const address = useSelector(authAddressSelector);
     return useQuery(['sand-price', address], () => pricesAndBalanceService.getBeachPriceForUser(address, price), {
@@ -59,7 +58,7 @@ const defaultState = {
 const SandContext = React.createContext<TUserSands>(defaultState);
 const SandProvider: FC<PerchProviderProps> = (props) => {
     const [nftId, setNftId] = useState(defaultState.nftId);
-    const { data: turtleDetails } = useTurtleDetails(nftId);
+    const { data: turtleDetails } = useTurtleDetailsV2(nftId);
     const { color = '' } = useTurtleParams(turtleDetails) || {};
     const { data: perches } = useSand();
     const [userHasSands, setUserHasSands] = useState(defaultState.userHasSands);
@@ -105,11 +104,11 @@ const SandProvider: FC<PerchProviderProps> = (props) => {
                 changeSandColor(color);
             }
             if (turtleDetails?.name !== undefined) {
-                const farmPower = helperService.getTurtleFarmPower(turtleDetails?.name);
+                const farmPower = turtleDetails.basePower;
                 changeFarmPower(farmPower);
             }
         },
-        [changeFarmPower, changeSandColor, changeSandColorLetter, color, turtleDetails?.name],
+        [changeFarmPower, changeSandColor, changeSandColorLetter, color, turtleDetails],
     );
 
     useEffect(() => {

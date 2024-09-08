@@ -1,7 +1,8 @@
 import React, { useMemo } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
-import { ICachedMarketplaceDuck, ITurtlesDetails } from '$shared/types';
+import { ICachedMarketplaceDuck } from '$shared/types';
+import { ITurtleDetailsV2 } from '$shared/types/turtles';
 
 import useAuth from '$/hooks/useAuth';
 import usePrice from '$/hooks/exchangers/usePrice';
@@ -99,7 +100,7 @@ const TurtleOffers = (): JSX.Element => {
                         <Turtle
                             isAuth
                             key={assetId}
-                            params={item as unknown as ITurtlesDetails}
+                            params={item as unknown as ITurtleDetailsV2}
                             footer={footer}
                             overlay={<UnusedItemTooltip {...itemStrategy} />}
                         >

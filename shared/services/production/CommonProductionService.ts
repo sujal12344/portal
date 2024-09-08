@@ -243,16 +243,14 @@ abstract class CommonProductionService {
     };
 
     addEggProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
-        ducks: Duck[] | Canine[] | Feline[],
-    ): Promise<Array<EnrichedDuck | EnrichedCanine | EnrichedFeline>> => {
-        //console.log('EGG PRODUCTION ADD', ducks);
+        ducks: Duck[],
+    ): Promise<Array<EnrichedDuck>> => {
         const ducksWithEggProduction = ducks.map(async (duck) => {
             const { fp, global, toClaim, globalInterest, assetInterest, claimed } =
                 await this.farmingService.fetchFarmingPower(duck.assetId, duck.name, duck.basePower);
 
             const farmingPower = Math.floor((fp / 100) * Math.floor(duck.oldRarity));
             const eggProduction = this.calcEggProduction(farmingPower, global);
-            console.log(duck.assetId);
             return {
                 ...duck,
                 eggProduction,

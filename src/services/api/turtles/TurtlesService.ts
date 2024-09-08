@@ -1,7 +1,11 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import CommonTurtlesService from '$shared/services/turtles';
 import { ITurtlesDetails } from '$shared/types';
 import { urlString } from '$shared/utils';
 import { isAddress } from '$shared/domain/guards';
+import { getAddress } from '$shared/domain/constants';
+import { IAnimalDetailsV2 } from '$shared/types/animals';
+import { ITurtleDetailsV2 } from '$shared/types/turtles';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
 
@@ -41,6 +45,14 @@ class FrontendTurtleService extends CommonTurtlesService {
 
     APP_URL = APP_URL;
 
+    API_URL = API_URL;
+
+    DAPPS_CONTRACTS = {
+        farming: getAddress('TURTLES_FARMING_DAPP'),
+        auction: getAddress('AUCTION_DAPP'),
+        rental: getAddress('RENT_DAPP_ADDRESS'),
+    };
+
     fetchOneTurtleDetails = async (nftId: string): Promise<ITurtlesDetails> => {
         const [turtle] = await Promise.all([this.getOneAnimalDetails(nftId)]);
         return turtle;
@@ -59,6 +71,46 @@ class FrontendTurtleService extends CommonTurtlesService {
         );
 
         return data;
+    };
+
+    fetchOneAnimalDetailsV2 = async (nftId: string): Promise<ITurtleDetailsV2> => {
+        const [turtles] = await Promise.all([this.getOneAnimalDetailsV2(nftId, true)]);
+        return turtles;
+    };
+
+    fetchUserPageTurtleV2 = async (address: addressId): Promise<any> => {
+        const allTurtlesFromUser: Array<{ [key: string]: any }> = [];
+        if (!isAddress(address)) {
+            return [];
+        }
+
+        const { data } = await this.helperService.http.get(
+            urlString(`${API_URL}/v2/addresses/${address}/turtles/locked`),
+            {
+                params: { size: 200_000 },
+            },
+        );
+
+        const { data: result } = data;
+        result.data.forEach((turtle: IAnimalDetailsV2) => {
+            const turtleDetails = {
+                ...turtle,
+                issueNumber: turtle.issueNumber,
+
+                onFarming: !turtle?.locks
+                    ? false
+                    : turtle.locks?.some(
+                          (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+                      ),
+                onSale: turtle.locks?.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                ),
+            };
+
+            allTurtlesFromUser.push(turtleDetails);
+        });
+
+        return allTurtlesFromUser;
     };
 }
 

@@ -3,12 +3,12 @@ import { FC, useMemo, useState } from 'react';
 import { Redirect, Route, Switch } from 'react-router-dom';
 import cn from 'classnames';
 
-import { AnimalColorsProps, AnimalType, IAnimalsDetails } from '$shared/types/animals';
+import { AnimalColorsProps, AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
 import { capitalize } from '$shared/utils';
 import { ANIMAL_PROPERTIES } from '$shared/constants';
 
 import { ROUTES } from '$/constants';
-import { useAnimalDetails, useAnimalParams } from '$/hooks/animals';
+import { useAnimalParams } from '$/hooks/animals';
 import { useRouteParams } from '$/hooks/react-router';
 import Title from '$/components/common/Title';
 import Preloader from '$/components/common/Preloader';
@@ -17,6 +17,7 @@ import BackLink from '$/components/common/BackLink';
 import { isAssetId } from '$/utils/assets';
 import { StakingItemProvider } from '$/hooks/items/UseStakingItem';
 import AchievementsAnimal from '$/components/animal/Achievements';
+import useAnimalDetailsV2 from '$/hooks/animals/useAnimalDetailsV2';
 
 import ImageCacheContext from './contexts/ImageCacheContext';
 import TabMain from './smarties/TabMain';
@@ -32,17 +33,16 @@ import TabRebirth from './smarties/TabRebirth';
 interface Props {
     withoutHeader: boolean;
     animal: AnimalType;
-    data?: IAnimalsDetails | undefined;
+    data?: IAnimalDetailsV2 | undefined;
 }
 
 const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
     const [cacheTs, setCacheTs] = useState(0);
     const { nftId } = useRouteParams(ROUTES[animal]);
-    const { isLoading, data, data: { achievements } = {} } = useAnimalDetails(nftId, animal);
+    const { isLoading, data, data: { achievements } = {} } = useAnimalDetailsV2(nftId, animal);
     const parameters = useAnimalParams(data, animal, { cacheTs });
     const { color = '', animalDetails, animalDetails: { name: title = '' } = {}, genoType } = parameters || {};
     const contextValue = useMemo(() => ({ resetImageCache: () => setCacheTs(Date.now()) }), [setCacheTs]);
-
     const backgroundColors = ANIMAL_PROPERTIES.find(({ animalType }) => animalType === animal) as AnimalColorsProps;
 
     if (!isAssetId(nftId)) {
@@ -90,7 +90,7 @@ const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
                             />
                             <AchievementsAnimal
                                 className={st.achievements}
-                                items={achievements?.a}
+                                items={achievements}
                                 itemClassName={st.achievement}
                                 animal={animal}
                             />

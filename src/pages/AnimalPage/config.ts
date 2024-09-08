@@ -1,4 +1,4 @@
-import { IAnimalsDetails, IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import { IAnimalDetailsV2, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 import { TTagsAnimalData } from '$/types/ui/tags';
 import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
@@ -9,10 +9,10 @@ export const getTagsParams = ({
     data,
     parameters,
 }: {
-    data: IAnimalsDetails;
+    data: IAnimalDetailsV2;
     parameters: IAnimalsParamsFromGenotype;
 }): TTagsAnimalData => {
-    const { assetId, issueNumber, canBreed, name, farmingPower, onFarming, rarity } = data;
+    const { assetId, issueNumber, canBreed, name, farmingPower, oldRarity } = data;
     const { bgColor, generationName, generationNumber } = parameters;
 
     return {
@@ -23,10 +23,10 @@ export const getTagsParams = ({
         generationName,
         generationNumber,
         name,
-        farmingPower: data.farmingParams?.farmingPower ?? 0,
+        farmingPower: farmingPower || data.farmingParams?.estimatedFarmingPower || 0,
         farmingColor: getFPColor(farmingPower),
-        stakedBefore: onFarming || data.farmingParams?.stakedBefore,
-        rarity,
-        rarityColor: getRarityColor(rarity),
+        stakedBefore: !!farmingPower || data.farmingParams?.stakedBefore,
+        rarity: oldRarity,
+        rarityColor: getRarityColor(oldRarity),
     };
 };

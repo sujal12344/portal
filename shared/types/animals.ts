@@ -85,7 +85,8 @@ export interface AnimalConnection {
     item: Nft;
 }
 
-export interface IAnimalsDetails {
+/** @deprecated */
+export interface IAnimalDetails {
     assetId: string;
     issueHeight: number;
     issueTimestamp: number;
@@ -112,6 +113,7 @@ export interface IAnimalsDetails {
     eggSell?: boolean;
     isOnOpensea?: boolean;
     eggProduction?: string;
+    basePower?: number;
     farmingParams?: {
         withdrawnAmount?: number;
         farmingPower?: number;
@@ -143,6 +145,48 @@ export interface IAnimalsDetails {
             dApp: string;
         },
     ];
+}
+
+export interface IAnimalDetailsV2 {
+    assetId: string;
+    oldRarity: number;
+    canBreed: boolean;
+    offspring: string | null;
+    parents: string[];
+    issueNumber: number;
+    achievements: string[];
+    grownFrom: string | null;
+    genotype: string;
+    issueHeight: number;
+    createdAt: string;
+    issuer: string;
+    name: string;
+    originTransactionId: string;
+    type: string;
+    owner: string;
+    exists: boolean;
+    connections: any[];
+    locks: any[];
+    farmingParams?: {
+        withdrawnAmount?: number;
+        estimatedFarmingPower?: number;
+        lastCheckFarmedAmount?: number;
+        globalFarmingPower?: number;
+        stakedBefore?: boolean;
+        toClaim?: number;
+        claimed?: number;
+    };
+    eggProduction?: string;
+    basePower?: number;
+    veggBasePower?: number; // Maybe ducks never will use this interface so we can remove it.
+    farmingPower?: number;
+}
+
+export interface IAnimalDetailsLocked extends IAnimalDetailsV2 {
+    onFarming?: boolean;
+    onSale?: boolean;
+    // TODO: check if rental is correct
+    inRental?: boolean;
 }
 
 export interface IAnimalsParamsFromGenotype {

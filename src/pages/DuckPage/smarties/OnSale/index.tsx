@@ -4,17 +4,18 @@ import { useTranslation } from 'react-i18next';
 
 import { AnimalType } from '$shared/types/animals';
 
-import { useDuckDetails } from '$/hooks/duck';
 import getUrl from '$/utils/getUrl';
 import ROUTES from '$/constants/routes';
 import { EDuckTabs } from '$/types/duck';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
-import { useTurtleDetails } from '$/hooks/turtle';
 import { ETurtleTabs } from '$/types/turtle';
 import { useAnimalDetails } from '$/hooks/animals';
 import useAuth from '$/hooks/useAuth';
 import { EAnimalTabs } from '$/types/animal';
+import { useTurtleDetailsV2 } from '$/hooks/turtle';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
+import useFetchAnimalOnRental from '$/hooks/animals/useFetchAnimalOnRental';
 
 import Bids from '../Bids';
 import Statistics from '../../components/Statistics';
@@ -30,56 +31,43 @@ const OnSale: FC = () => {
     const { t } = useTranslation();
 
     const { pathname } = useLocation();
+    const animalType = pathname.split('/')[1].toUpperCase() as AnimalType;
 
-    const animalType = pathname.split('/')[1];
+    const { data: duckData } = useDuckDetailsV2(animalType === AnimalType.DUCKS ? nftId : '');
+    const { data: turtleData } = useTurtleDetailsV2(animalType === AnimalType.TURTLES ? nftId : '');
+    const { data: animalData } = useAnimalDetails(
+        animalType === AnimalType.CANINES || animalType === AnimalType.FELINES ? nftId : '',
+        animalType,
+    );
+    const onSale = duckData?.onSale || turtleData?.onSale || animalData?.onSale;
+    const { data: rentalData } = useFetchAnimalOnRental(onSale ? nftId : '');
 
-    const { data: duckData, data: { description: duckDescription, owner: duckOwner } = {} } = useDuckDetails(
-        animalType === 'duck' ? nftId : '',
-    );
-    const { data: turtleData, data: { description: turtleDescription, owner: turtleOwner } = {} } = useTurtleDetails(
-        animalType === 'turtle' ? nftId : '',
-    );
-    const { data: animalData, data: { description: animalDescription, owner: animalOwner } = {} } = useAnimalDetails(
-        animalType === 'duck' || animalType === 'turtle' ? '' : nftId,
-        animalType.toUpperCase() as AnimalType,
-    );
     let data;
     let description;
     let tab;
 
-    switch (true) {
-        case animalType === 'duck':
+    switch (animalType) {
+        case AnimalType.DUCKS:
             data = duckData;
-            description = duckDescription;
+            description = '';
             tab = EDuckTabs.MAKE_A_BID;
             break;
-        case animalType === 'turtle':
+        case AnimalType.TURTLES:
             data = turtleData;
-            description = turtleDescription;
+            description = '';
             tab = ETurtleTabs.MAKE_A_BID;
             break;
-        case animalType === 'canine' || animalType === 'feline':
+        case AnimalType.CANINES:
+        case AnimalType.FELINES:
             data = animalData;
-            description = animalDescription;
+            description = '';
             tab = EAnimalTabs.MAKE_A_BID;
             break;
     }
-
     const { isBids, bidsCount, highestBidValue } = useBids();
     const { handleRemove, handleAcceptHighestBid, handleInstantBuy } = useOnSaleHandlers();
-
-    let isOwnedByCurrentAddress = false;
-    switch (true) {
-        case duckOwner && userAddress === duckOwner:
-            isOwnedByCurrentAddress = true;
-            break;
-        case turtleOwner && userAddress === turtleOwner:
-            isOwnedByCurrentAddress = true;
-            break;
-        case animalOwner && userAddress === animalOwner:
-            isOwnedByCurrentAddress = true;
-            break;
-    }
+    const owner = duckData?.owner || turtleData?.owner || animalData?.owner;
+    const isOwnedByCurrentAddress = userAddress === owner;
 
     if (!data) {
         return null;
@@ -92,7 +80,9 @@ const OnSale: FC = () => {
             </Title>
 
             <ContentBlock>
-                <Statistics items={getStatistics({ isOwnedByCurrentAddress, bidsCount, highestBidValue, data, t })} />
+                <Statistics
+                    items={getStatistics({ isOwnedByCurrentAddress, bidsCount, highestBidValue, data: rentalData, t })}
+                />
 
                 {description && <p className={st.description}>{description}</p>}
             </ContentBlock>
@@ -126,7 +116,7 @@ const OnSale: FC = () => {
                         className={st.btn}
                         size="big"
                         href={
-                            animalType === 'duck'
+                            animalType === AnimalType.DUCKS
                                 ? getUrl(ROUTES.DUCK, { nftId, tab })
                                 : getUrl(ROUTES[animalType.toUpperCase()], { nftId, tab })
                         }

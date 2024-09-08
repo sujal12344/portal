@@ -4,7 +4,7 @@ import i18n from 'i18next';
 import dayjs from 'dayjs';
 import { generatePath } from 'react-router-dom';
 
-import { ITurtlesDetails } from '$shared/types';
+import { ITurtleDetailsLocked, ITurtleDetailsV2 } from '$shared/types/turtles';
 
 import getUrl from '$/utils/getUrl';
 import ROUTES from '$/constants/routes';
@@ -23,7 +23,7 @@ import st from './TabMain.module.scss';
 
 interface IGetActions {
     isOwnedByCurrentAddress: boolean;
-    data: ITurtlesDetails;
+    data: ITurtleDetailsLocked;
     marketPrice: number;
     nftId: string;
     t: TFunction;
@@ -94,14 +94,14 @@ export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPric
 };
 
 type IGetStatistics = {
-    data: ITurtlesDetails;
+    data: ITurtleDetailsV2;
     t: TFunction;
     i18n: i18n;
 };
 
 export const getStatistics = ({ data, t, i18n: { language } }: IGetStatistics): StatisticsProps['items'] => {
-    const { issueTimestamp, owner = '', name } = data;
-    const createdDate = new Date(issueTimestamp);
+    const { createdAt, owner = '', name } = data;
+    const createdDate = new Date(createdAt);
 
     return [
         {

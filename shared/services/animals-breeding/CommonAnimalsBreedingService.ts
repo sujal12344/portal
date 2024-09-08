@@ -216,7 +216,7 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
             ...animal,
             probability: (genoTypeList[animal.genotype] / possibleAnimalNames.length) * 100,
         }));
-        console.log(possibilities);
+
         return possibilities;
     };
 

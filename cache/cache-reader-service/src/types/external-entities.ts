@@ -63,8 +63,6 @@ export interface DuckProps {
 
 export interface TurtleProps {
     assetId: string;
-    oldRarity: number;
-    rarity: number;
     canBreed: boolean;
     issueNumber: number;
     achievements: string[];
@@ -73,6 +71,7 @@ export interface TurtleProps {
     offspring?: string;
     grownFrom?: string;
     productivity?: number;
+    basePower?: number;
 }
 
 export interface AnimalProps {

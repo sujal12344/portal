@@ -32,6 +32,7 @@ export interface ITurtlesDetails {
     eggSell?: boolean;
     isOnOpensea?: boolean;
     eggProduction?: string;
+    basePower?: number;
     farmingParams?: {
         withdrawnAmount?: number;
         farmingPower?: number;
@@ -49,6 +50,44 @@ export interface ITurtlesDetails {
         a: string[];
         n: null | number;
     };
+}
+
+export interface ITurtleDetailsV2 {
+    assetId: string;
+    canBreed: boolean;
+    offspring: string | null;
+    parents: string[];
+    issueNumber: number;
+    achievements: string[];
+    grownFrom: string | null;
+    genotype: string;
+    issueHeight: number;
+    createdAt: string;
+    issuer: string;
+    name: string;
+    originTransactionId: string;
+    type: string;
+    owner: string;
+    exists: boolean;
+    connections: any[];
+    locks: any[];
+    farmingParams?: {
+        withdrawnAmount?: number;
+        lastCheckFarmedAmount?: number; // could have some props that turtles don't use here
+        globalFarmingPower?: number;
+        stakedBefore?: boolean;
+        toClaim?: number;
+        claimed?: number;
+    };
+    eggProduction?: string;
+    basePower?: number;
+}
+
+export interface ITurtleDetailsLocked extends ITurtleDetailsV2 {
+    onFarming?: boolean;
+    onSale?: boolean;
+    // TODO: check if rental is correct
+    inRental?: boolean;
 }
 
 export interface ITurtleParameters {

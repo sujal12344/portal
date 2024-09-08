@@ -4,7 +4,7 @@ import { urlString } from '$shared/utils';
 import { isAddress } from '$shared/domain/guards';
 import CommonDucksService from '$shared/services/ducks';
 import { WithRentalParams } from '$shared/types/hunt';
-import { IDuckDetailsV2, IPets } from '$shared/types/ducks';
+import { IDuckDetailsLocked, IDuckDetailsV2, IPets } from '$shared/types/ducks';
 import { getAddress } from '$shared/domain/constants';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
@@ -117,7 +117,7 @@ class FrontendDucksService extends CommonDucksService {
         };
     };
 
-    fetchOneDuckDetailsV2 = async (nftId: string): Promise<IDuckDetailsV2 & WithHuntParams & WithRentalParams> => {
+    fetchOneDuckDetailsV2 = async (nftId: string): Promise<IDuckDetailsLocked & WithHuntParams & WithRentalParams> => {
         const [duck, data, rental] = await Promise.all([
             this.getOneDuckDetailsV2(nftId, true),
             this.duckHuntService.fetchStatsOnDuck(nftId),
@@ -200,7 +200,7 @@ class FrontendDucksService extends CommonDucksService {
         AddAchievementsPromises.forEach((duck) => {
             const duckDetails = {
                 ...duck,
-                achievements: resultDuckWithAch[duck.assetId],
+                achievements: resultDuckWithAch[duck.assetId].a,
 
                 onFarming: duck.locks.some(
                     (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,

@@ -47,7 +47,6 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
     const parameters = useDuckParams(data, { cacheTs });
     const { color = '', duckDetails, duckDetails: { name: title = '' } = {}, genoType } = parameters || {};
     const newData = data as IDuckDetailsV2 & WithHuntParams & WithRentalParams & IDuckDetailsLocked;
-
     const contextValue = useMemo(() => ({ resetImageCache: () => setCacheTs(Date.now()) }), [setCacheTs]);
     if (!isAssetId(nftId)) {
         return (

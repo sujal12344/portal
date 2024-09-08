@@ -1,7 +1,7 @@
 import type { Pagination, Sort } from '$shared/types';
 import CommonTurtlesService from '$shared/services/turtles';
 
-import { APP_URL, IMAGES_SERVICE_URL } from '../constants';
+import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '../constants';
 import helperService from './HelperService';
 import assetsService from './AssetsService';
 import productionService from './ProductionService';
@@ -11,6 +11,7 @@ import auctionService from './AuctionService';
 import turtleBreedingService from './TurtlesBreedingService';
 import cacheService from './CacheService';
 import scanService from './ScanService';
+import { getAddress } from '$shared/domain/constants';
 
 class BackendTurtlesService extends CommonTurtlesService {
     breedingService = turtleBreedingService;
@@ -38,6 +39,14 @@ class BackendTurtlesService extends CommonTurtlesService {
     turtleBreedingService = turtleBreedingService;
 
     turtleFarmingService = turtleFarmingService;
+
+    API_URL = API_URL;
+
+    DAPPS_CONTRACTS = {
+        farming: getAddress('TURTLES_FARMING_DAPP'),
+        auction: getAddress('AUCTION_DAPP'),
+        rental: getAddress('RENT_DAPP_ADDRESS'),
+    };
 
     fetchTurtlesOnAddress = (
         address: addressId,

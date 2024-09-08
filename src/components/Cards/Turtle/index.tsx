@@ -1,12 +1,12 @@
-import React, { FC, ReactNode, useState } from 'react';
+import { FC, ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
-import { ITurtlesDetails } from '$shared/types';
 import { TURTLE_COLORS } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
+import { ITurtleDetailsLocked, ITurtleDetailsV2 } from '$shared/types/turtles';
 
-import { useTurtleDetails, useTurtleParams } from '$/hooks/turtle';
+import { useTurtleDetailsV2, useTurtleParams } from '$/hooks/turtle';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import getUrl from '$/utils/getUrl';
 import ROUTES from '$/constants/routes';
@@ -31,8 +31,8 @@ export interface IProps {
     buttonText?: ReactNode;
     buttonSize?: ButtonProps['size'];
     overlay?: ReactNode;
-    params: ITurtlesDetails;
-    onClick?: (params: ITurtlesDetails) => Promise<void>;
+    params: ITurtleDetailsLocked;
+    onClick?: (params: ITurtleDetailsV2) => Promise<void>;
     className?: string;
     to?: string;
     secondSection?: ReactNode;
@@ -59,7 +59,7 @@ const Turtle: FC<IProps> = (props) => {
         imageClassName,
         overlay,
         params,
-        params: { assetId, canBreed, name, onFarming, onSale, toClaim },
+        params: { assetId, canBreed, name, onFarming, onSale, farmingParams },
         secondSection,
         secondSectionClassName,
         to,
@@ -79,18 +79,17 @@ const Turtle: FC<IProps> = (props) => {
 
     const href = to || getUrl(ROUTES.TURTLE, { nftId: assetId, tab: ETurtleTabs.MAIN });
     const { name: title, image } = animalDetails || {};
-    const details = useTurtleDetails(assetId);
-    const achievementsData = details.data?.achievements;
-    const farmData = details.data?.farmingPower;
+    const { data: turtle } = useTurtleDetailsV2(assetId);
+    const achievementsData = turtle?.achievements;
     const tagsParams = {
         assetId,
         bgColor,
-        animalNumber: achievementsData?.n,
+        animalNumber: turtle?.issueNumber,
         generationName,
         generationNumber,
         name,
-        farmingPower: farmData !== undefined ? farmData : 0,
-        farmingColor: getFPColor(farmData),
+        farmingPower: turtle?.basePower,
+        farmingColor: getFPColor(turtle?.basePower),
         withoutGeneration,
         canBreed,
     };
@@ -106,7 +105,7 @@ const Turtle: FC<IProps> = (props) => {
 
     const defaultFooter = {
         buttonSize,
-        disabled: getButtonDisabled({ disabled, withoutLink, toClaim, onFarming, onClick }),
+        disabled: getButtonDisabled({ disabled, withoutLink, toClaim: farmingParams?.toClaim, onFarming, onClick }),
         text: getButtonText({
             onSale,
             onFarming,
@@ -141,7 +140,7 @@ const Turtle: FC<IProps> = (props) => {
                 {title}
             </Title>
             <TurtleTags data={tagsParams} className={st.tags} />
-            <Achievements className={st.achievements} items={achievementsData?.a} itemClassName={st.achievement} />
+            <Achievements className={st.achievements} items={achievementsData} itemClassName={st.achievement} />
             {children}
         </Component>
     );

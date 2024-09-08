@@ -11,7 +11,8 @@ import Button from '$/components/common/Button';
 import { useRouteParams } from '$/hooks/react-router';
 import Statistics from '$/pages/DuckPage/components/Statistics';
 import OnSale from '$/pages/DuckPage/smarties/OnSale';
-import { useAnimalDetails, useAnimalParams } from '$/hooks/animals';
+import { useAnimalParams } from '$/hooks/animals';
+import useAnimalDetailsV2 from '$/hooks/animals/useAnimalDetailsV2';
 
 import Header from '../../../DuckPage/components/Header';
 import OnFarming from '../OnFarming';
@@ -26,8 +27,7 @@ interface PropsTabMain {
 const TabMain: FC<PropsTabMain> = ({ animal }) => {
     const { nftId } = useRouteParams(ROUTES[animal]);
     const { t, i18n } = useTranslation();
-
-    const { data, data: { onFarming, onSale, toClaim } = {}, refetch } = useAnimalDetails(nftId, animal);
+    const { data, data: { onFarming, onSale } = {}, refetch } = useAnimalDetailsV2(nftId, animal);
     const parameters = useAnimalParams(data, animal);
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
 
@@ -46,7 +46,7 @@ const TabMain: FC<PropsTabMain> = ({ animal }) => {
         <>
             <Header />
 
-            {onFarming && <OnFarming animal={animal} toClaim={toClaim} refetch={refetch} />}
+            {onFarming && <OnFarming animal={animal} toClaim={data.farmingParams?.toClaim} refetch={refetch} />}
 
             {onSale && <OnSale />}
 

@@ -8,6 +8,7 @@ import apiRouter from './router';
 import healthRouter from './health';
 import nftsRouter from './nfts';
 import parentsRouter from './parents';
+import basePowerRouter from './turtles-basePower';
 
 const port = process.env.PORT || configService.getValue('WRITER_PORT') || 8006;
 
@@ -19,6 +20,7 @@ app.use('/api', apiRouter);
 app.use(healthRouter);
 app.use('/nfts', nftsRouter);
 app.use('/parents', parentsRouter);
+app.use('/basepower', basePowerRouter);
 
 app.get('*', (req, res) => {
     console.log(`Proxying request to ${req.url}`);

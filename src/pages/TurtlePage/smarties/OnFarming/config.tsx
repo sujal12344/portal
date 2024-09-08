@@ -1,6 +1,6 @@
 import { TFunction } from 'react-i18next';
 
-import { ITurtlesDetails } from '$shared/types';
+import { ITurtleDetailsV2 } from '$shared/types/turtles';
 
 import { ITransactions } from '$/types';
 import { TSwalOptions } from '$/types/swal';
@@ -8,13 +8,13 @@ import getWavesExplorerLink from '$/utils/links';
 
 import { IProps as StatisticsProps } from '../../../DuckPage/components/Statistics';
 
-export const getStatistics = ({ data, t }: { data: ITurtlesDetails; t: TFunction }): StatisticsProps['items'] => {
-    const { farmingPower = 0 } = data;
+export const getStatistics = ({ data, t }: { data: ITurtleDetailsV2; t: TFunction }): StatisticsProps['items'] => {
+    const { basePower } = data;
 
     return [
         {
             title: t('duckpage.main_tab.on_farming.statistics.farming_power'),
-            value: `${farmingPower}`,
+            value: `${basePower}`,
         },
     ];
 };

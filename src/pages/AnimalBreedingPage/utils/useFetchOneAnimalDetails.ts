@@ -1,6 +1,6 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import { AnimalType, IAnimalsDetails } from '$shared/types/animals';
+import { AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
 
 import caninesService from '$/services/api/canines/instance';
 import ducksService from '$/services/api/ducks';
@@ -9,7 +9,7 @@ import turtlesService from '$/services/api/turtles';
 
 const animalDetailsQueryKey = (nftId: addressId): string[] => ['animals-details', nftId];
 
-const useFetchOneAnimalDetails = (animalType: string, nftId: string): UseQueryResult<IAnimalsDetails> => {
+const useFetchOneAnimalDetails = (animalType: string, nftId: string): UseQueryResult<IAnimalDetailsV2> => {
     let animalDetails;
 
     if (animalType.toUpperCase() === AnimalType.DUCKS || animalType.toUpperCase().includes(AnimalType.DUCKS)) {
@@ -23,12 +23,12 @@ const useFetchOneAnimalDetails = (animalType: string, nftId: string): UseQueryRe
         animalType.toUpperCase() === AnimalType.CANINES ||
         animalType.toUpperCase().includes(AnimalType.CANINES)
     ) {
-        animalDetails = caninesService.getOneAnimalDetails(nftId);
+        animalDetails = caninesService.getOneAnimalDetailsV2(nftId);
     } else if (
         animalType.toUpperCase() === AnimalType.FELINES ||
         animalType.toUpperCase().includes(AnimalType.FELINES)
     ) {
-        animalDetails = felinesService.getOneAnimalDetails(nftId);
+        animalDetails = felinesService.getOneAnimalDetailsV2(nftId);
     }
 
     // if (animalDetails) animalDetails.filter((detail) => detail.canBreed && !ducksService.isLastGeneration(detail.name))

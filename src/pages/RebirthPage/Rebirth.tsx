@@ -8,7 +8,7 @@ import swal from '@sweetalert/with-react';
 import { DUCK_COLORS } from '$shared/constants';
 import { IArtefact, ILastBlockHeader, ITurtlesDetails, RebirthProps } from '$shared/types';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
-import { AnimalType, IAnimalsDetails } from '$shared/types/animals';
+import { AnimalType, IAnimalDetails } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
 import oracleService from '$/services/api/oracle';
@@ -217,12 +217,12 @@ const RebirthPage = (): JSX.Element => {
                 break;
             case basePath === 'rebirth-canine':
                 setAnimalType(AnimalType.CANINES);
-                animalData = (await caninesService.getOneAnimalDetails(nftId)) as IAnimalsDetails;
+                animalData = (await caninesService.getOneAnimalDetails(nftId)) as IAnimalDetails;
                 rebirthData = await rebirthCanineService.getRebirthByAssetOnAddress(userAddress, nftId);
                 break;
             case basePath === 'rebirth-feline':
                 setAnimalType(AnimalType.FELINES);
-                animalData = (await felinesService.getOneAnimalDetails(nftId)) as IAnimalsDetails;
+                animalData = (await felinesService.getOneAnimalDetails(nftId)) as IAnimalDetails;
                 rebirthData = await rebirthFelineService.getRebirthByAssetOnAddress(userAddress, nftId);
                 break;
         }

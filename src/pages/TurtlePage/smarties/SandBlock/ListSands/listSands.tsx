@@ -9,7 +9,7 @@ import { TURTLE_COLORS } from '$shared/constants';
 import Title from '$/components/common/Title';
 import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 import { SandContext, useSand, useSandPrice } from '$/hooks/items/UseSand';
-import { useTurtleDetails } from '$/hooks/turtle';
+import { useTurtleDetailsV2 } from '$/hooks/turtle';
 
 import st from './listSands.module.scss';
 import SelectedButton from '../SelectButton/SelectButton';
@@ -17,7 +17,7 @@ import ShowSand from '../ShowSand';
 
 const ListSands: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { data: turtleDetails } = useTurtleDetails(nftId);
+    const { data: turtleDetails } = useTurtleDetailsV2(nftId);
     const { t } = useTranslation();
     const {
         userHasSands,

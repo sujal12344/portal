@@ -43,7 +43,7 @@ const AnimalCard = ({ animal, path, selectAnimal, text }: AnimalCardProps): JSX.
         name: animal.name,
         rarity: animal.rarity,
         rarityColor: getRarityColor(animal.rarity),
-        farmingPower: data?.farmingPower || data?.farmingParams?.farmingPower || 0,
+        farmingPower: data?.farmingPower || data?.farmingParams?.estimatedFarmingPower || 0,
         farmingColor: getFPColor(data?.farmingPower),
         canBreed: data?.canBreed,
         houseType: house ?? null,

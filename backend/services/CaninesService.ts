@@ -1,5 +1,5 @@
 import CommonCaninesService from '$shared/services/canines';
-import { APP_URL, IMAGES_SERVICE_URL } from '../constants';
+import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '../constants';
 import auctionService from './AuctionService';
 import canineBreedingService from './CanineBreedingService';
 import CaninesIncubatorService from './CaninesIncubatorService';
@@ -11,6 +11,7 @@ import caninesFarmingService from './CaninesFarmingService';
 import { Pagination, Sort } from '$shared/types';
 import { Canine, EnrichedCanine } from '$shared/types/cache-api';
 import cacheService from './CacheService';
+import { getAddress } from '$shared/domain/constants';
 
 class BackendCaninesService extends CommonCaninesService {
     breedingService = canineBreedingService;
@@ -32,6 +33,14 @@ class BackendCaninesService extends CommonCaninesService {
     IMAGES_SERVICE_URL = IMAGES_SERVICE_URL;
 
     APP_URL = APP_URL;
+
+    API_URL = API_URL;
+
+    DAPPS_CONTRACTS = {
+        farming: getAddress('CANINES_FARMING_DAPP'),
+        auction: getAddress('AUCTION_DAPP'),
+        rental: getAddress('RENT_DAPP_ADDRESS'),
+    };
 
     fetchCaninesOnAddress = async (
         address: addressId,

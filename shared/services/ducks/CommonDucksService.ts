@@ -602,7 +602,6 @@ abstract class CommonDucksService {
         //TODO; add basic farmingParams
 
         if (details) {
-            console.log('DETAILSSS', duckDetails);
             const eggPrdInfo = await this.productionService.addEggProductionOne(duckDetails);
             return await this.productionService.addVEggProductionOne(eggPrdInfo);
         }

@@ -54,6 +54,7 @@ export const projectFeline = (): PipelineStage => ({
         connections: 1,
         locks: 1,
         auction: 1,
+        basePower: '$props.basePower',
     },
 });
 

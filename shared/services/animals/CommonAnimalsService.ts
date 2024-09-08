@@ -1,7 +1,12 @@
 import { isAddress } from '$shared/domain/guards';
 import { Worlds } from '$shared/enums';
 import { AssetDetails, WithAchievements, WithRarityParams } from '$shared/types';
-import { IAnimalsDetails, IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import {
+    IAnimalDetailsLocked,
+    IAnimalDetailsV2,
+    IAnimalDetails,
+    IAnimalsParamsFromGenotype,
+} from '$shared/types/animals';
 import {
     attempt,
     capitalize,
@@ -29,6 +34,7 @@ abstract class CommonAnimalsService {
     abstract scanService: CommonScanService;
     abstract IMAGES_SERVICE_URL: string;
     abstract APP_URL: string;
+    abstract API_URL: string;
     abstract ANIMAL_ACRONYM: string;
     abstract ANIMAL_PATH: string;
     abstract ANIMAL_CONSTANT: { [key: string]: { name: string; unique?: boolean } | string[] };
@@ -38,6 +44,7 @@ abstract class CommonAnimalsService {
     abstract INCUBATOR_DAPP_ADDRESS: string;
     abstract BREEDER_DAPP_ADDRESS: string;
     abstract FARMING_DAPP_ADDRESS: string;
+    abstract DAPPS_CONTRACTS: { farming: string; auction: string; rental: string };
 
     calcFarmingProduction = (farmingPower: number, globalFarmingPower: number): string => {
         return (((40 * 30.4) / globalFarmingPower) * farmingPower).toFixed(4);
@@ -256,7 +263,7 @@ abstract class CommonAnimalsService {
             getFarmingRewards?: boolean;
             getAchievements?: boolean;
         },
-    ): Promise<IAnimalsDetails[]> => {
+    ): Promise<IAnimalDetails[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -312,9 +319,13 @@ abstract class CommonAnimalsService {
         });
     };
 
-    getOneAnimalDetails = async (nftId: string): Promise<IAnimalsDetails> => {
-        //TODO shouldnt rarity always be defined
-        let _result = await this.assetsService.fetchAssetDetailsV2<IAnimalsDetails>(nftId, this.ANIMAL_PATH);
+    /**
+     *
+     *  @deprecated
+     */
+
+    getOneAnimalDetails = async (nftId: string): Promise<IAnimalDetails> => {
+        let _result = await this.assetsService.fetchAssetDetailsV2<IAnimalDetails>(nftId, this.ANIMAL_PATH);
         _result.description = '';
 
         const auctionBalance = await this.auctionService.fetchAssetBalance(nftId);
@@ -334,7 +345,6 @@ abstract class CommonAnimalsService {
         if (farmingOwner) {
             try {
                 const { toClaim, farmingParams } = await this.farmingService.fetchFarmingDetails(nftId, _result.owner);
-
                 _result.onFarming = true;
                 _result.toClaim = toClaim;
                 _result.farmingParams = farmingParams;
@@ -343,7 +353,9 @@ abstract class CommonAnimalsService {
             _result.onFarming = false;
             _result.rarity = _result.oldRarity;
             const fp = await this.farmingService.fetchFarmingPower(nftId, _result.name, undefined);
-            const result = (fp.fp / 100) * (_result.rarity ?? 0);
+            const result =
+                (Math.floor(_result.basePower || (fp.estimatedBasePower as number)) / 100) *
+                Math.floor(_result.rarity ?? 0);
             _result.farmingParams = {
                 farmingPower: result,
                 globalFarmingPower: fp.global,
@@ -352,6 +364,37 @@ abstract class CommonAnimalsService {
         }
 
         return _result;
+    };
+
+    getOneAnimalDetailsV2 = async (nftId: string, details?: boolean): Promise<IAnimalDetailsLocked> => {
+        const { data } = await this.helperService.http.get<any>(
+            urlString(`${this.API_URL}/v2/${this.ANIMAL_PATH}/${nftId}`),
+            {},
+        );
+
+        const animal = data.entity;
+        // const achievements = (await this.addAchievements([animal]))[0]; TODO: Check if this line is needed
+        //rarity in api is actually huntpower, and olrarity is actually rarity
+        const animalDetails: IAnimalDetailsLocked = {
+            ...animal,
+            rarity: animal.oldRarity,
+            // achievements: achievements.achievements.a,
+            // issueNumber: achievements.achievements.n,
+            onFarming: animal.locks.some(
+                (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+            ),
+            onSale: animal.locks.some(
+                (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+            ),
+            inRental: animal.locks.some(
+                (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.rental,
+            ),
+        };
+
+        if (details) {
+            return await this.farmingService.addFarmingProductionOne(animalDetails);
+        }
+        return animalDetails;
     };
 }
 

@@ -2,7 +2,7 @@ import { useQuery, type UseQueryResult } from 'react-query';
 
 import type { ITurtlesDetails } from '$shared/types';
 import { ONE_MINUTE } from '$shared/constants';
-import { IAnimalsDetails } from '$shared/types/animals';
+import { IAnimalDetails } from '$shared/types/animals';
 
 import turtlesService from '$/services/api/turtles';
 import caninesService from '$/services/api/canines/instance';
@@ -33,7 +33,7 @@ export const useTurtlesForBreeding = (userAddress: addressId): UseQueryResult<IT
     );
 export const caninesForBreedingQueryKey = (userAddress: addressId): string[] => ['canines-for-breeding', userAddress];
 
-export const useCaninesForBreeding = (userAddress: addressId): UseQueryResult<IAnimalsDetails[]> =>
+export const useCaninesForBreeding = (userAddress: addressId): UseQueryResult<IAnimalDetails[]> =>
     useQuery(
         caninesForBreedingQueryKey(userAddress),
         async () => {
@@ -56,7 +56,7 @@ export const useCaninesForBreeding = (userAddress: addressId): UseQueryResult<IA
     );
 export const felinesForBreedingQueryKey = (userAddress: addressId): string[] => ['felines-for-breeding', userAddress];
 
-export const useFelinesForBreeding = (userAddress: addressId): UseQueryResult<IAnimalsDetails[]> =>
+export const useFelinesForBreeding = (userAddress: addressId): UseQueryResult<IAnimalDetails[]> =>
     useQuery(
         felinesForBreedingQueryKey(userAddress),
         async () => {

@@ -1,7 +1,7 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
 import { ONE_SECOND } from '$shared/constants';
-import { AnimalType, IAnimalsDetails } from '$shared/types/animals';
+import { AnimalType, IAnimalDetails } from '$shared/types/animals';
 
 import caninesService from '$/services/api/canines';
 import felinesService from '$/services/api/felines';
@@ -20,7 +20,7 @@ const changeServiceTypeAnimal = (animal: AnimalType) => {
     }
 };
 
-const useAnimalDetails = (nftId: string, animalType: AnimalType): UseQueryResult<IAnimalsDetails> => {
+const useAnimalDetails = (nftId: string, animalType: AnimalType): UseQueryResult<IAnimalDetails> => {
     const animalService = changeServiceTypeAnimal(animalType);
     return useQuery(animalDetailsQueryKey(nftId), () => animalService.fetchOneAnimalDetails(nftId), {
         enabled: isAssetId(nftId),

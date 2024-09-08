@@ -5,7 +5,7 @@ import { ROUTES } from '$/constants';
 import { useRouteParams } from '$/hooks/react-router';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
-import { useTurtleDetails } from '$/hooks/turtle';
+import { useTurtleDetailsV2 } from '$/hooks/turtle';
 
 import Statistics from '../../../DuckPage/components/Statistics';
 import ContentBlock from '../../../DuckPage/components/ContentBlock';
@@ -18,7 +18,7 @@ const OnFarming: FC = () => {
     const { nftId } = useRouteParams(ROUTES.TURTLE);
     const { t } = useTranslation();
 
-    const { data } = useTurtleDetails(nftId);
+    const { data } = useTurtleDetailsV2(nftId);
     const handleUnstake = useUnstakeHandler();
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
