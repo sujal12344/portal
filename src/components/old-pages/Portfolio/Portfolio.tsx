@@ -114,6 +114,7 @@ interface IProps extends ICommonPageProps {
     openCharityModal: () => void;
     extraFee: any;
     duplicatorFee: any;
+    potionFee: any;
 }
 
 interface IState extends ICommonPageState {
@@ -1610,6 +1611,33 @@ class Portfolio extends React.Component<IProps, IState> {
             });
         };
 
+    commonSelectDuckForPotion =
+        (authServiceMethod: (authType, animalId: duckId, type, artefactId, potionFee) => any, messageKey: string) =>
+        async (artefact: IArtefact, duck: IDuckDetailsV2) => {
+            const { auth } = this.props;
+
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authServiceMethod,
+                auth.type,
+                duck.assetId,
+                '',
+                artefact.assetId,
+                this.props.potionFee,
+            );
+            await waitForTransaction();
+
+            this.updateDucks(this.state.address);
+            this.updateLootBoxes(this.state.address);
+
+            this.setState({
+                showSelectDuckForArtifactModal: false,
+            });
+
+            showSuccessMessage(this.props.t, messageKey, {
+                duckName: duck.name,
+            });
+        };
+
     selectDuckForMirrorArtefact = this.commonSelectDuckForArtefact(authService.copyDuck, 'portfolio.duck_cloned');
 
     selectArtefactForDupliArtefact = this.commonSelectArtefactForArtefact(
@@ -1627,6 +1655,8 @@ class Portfolio extends React.Component<IProps, IState> {
         'portfolio.duck_dressed',
     );
 
+    selectDuckForPotion = this.commonSelectDuckForPotion(authService.usePotion, 'portfolio.duck_potion');
+
     selectDuckForArtifact = async (artefact: IArtefact, duck: IDuckDetailsV2) => {
         this.setState({
             disableSelectDuckForArtefact: true,
@@ -1637,6 +1667,8 @@ class Portfolio extends React.Component<IProps, IState> {
                 await this.selectDuckForMirrorArtefact(artefact, duck);
             } else if (artefact.type === 'ART-XHAT' || artefact.type === 'ART-POMP') {
                 await this.selectDuckForMutationArtefact(artefact, duck);
+            } else if (artefact.type === 'ART-POTION') {
+                await this.selectDuckForPotion(artefact, duck);
             } else if (Object.keys(WEARABLE_ITEM_GROUP).includes(artefact.type)) {
                 await this.selectDuckForWearableArtefact(artefact, duck);
             }
@@ -2720,6 +2752,7 @@ const PortfolioWrapper = (props) => {
     const { userAddress } = useAuth();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { data: duplicatorFee } = useOracleStaticValue('duplicatorFee');
+    const { data: potionFee } = useOracleStaticValue('potionFee');
     const { address = userAddress } = useParams<{ address?: addressId }>();
     if (!isAddress(address)) {
         return <Redirect to={ROUTES.WELCOME} />;
@@ -2731,6 +2764,7 @@ const PortfolioWrapper = (props) => {
             extraFee={extraFee}
             openCharityModal={openCharityModal}
             duplicatorFee={duplicatorFee}
+            potionFee={potionFee}
         />
     );
 };

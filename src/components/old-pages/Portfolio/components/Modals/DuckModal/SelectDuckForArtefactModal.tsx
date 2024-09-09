@@ -5,7 +5,7 @@ import { Trans } from 'react-i18next';
 import type { IArtefact } from '$shared/types';
 import { isBreedable, isGenesis, isJackpot } from '$shared/domain/ducks';
 import { WEARABLE_ITEM_GROUP } from '$shared/constants';
-import { IDuckDetailsV2 } from '$shared/types/ducks';
+import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 
 import { exclude, or } from '$/utils/functional';
 import { CardsContainer } from '$/components/Cards';
@@ -46,19 +46,24 @@ const SelectDuckForArtefactModal = ({
     }, [ducks, type]);
 
     const artefactType = Object.entries(WEARABLE_ITEM_GROUP).find((item) => item[0] === artefact?.type);
-    const ducklist: IDuckDetailsV2[] = availableDucks.filter((duck: IDuckDetailsV2) =>
-        Object(duck).hasOwnProperty('connections')
-            ? duck.connections?.every(
-                  (con) =>
-                      !artefactType ||
-                      (artefactType[1] !== con.type &&
-                          !(
-                              forbiddenCombinationHeadTypes.includes(con.type) &&
-                              forbiddenCombinationHeadTypes.includes(artefactType[1])
-                          )),
-              ) && !duck.name.endsWith('-JU')
-            : false,
-    );
+    let ducklist: IDuckDetailsLocked[] = [];
+    if (artefact?.type === 'ART-POTION') {
+        ducklist = availableDucks.filter((duck) => duck.farmingParams?.stakedBefore || duck.basePower);
+    } else {
+        ducklist = availableDucks.filter((duck: IDuckDetailsV2) =>
+            Object(duck).hasOwnProperty('connections')
+                ? duck.connections?.every(
+                      (con) =>
+                          !artefactType ||
+                          (artefactType[1] !== con.type &&
+                              !(
+                                  forbiddenCombinationHeadTypes.includes(con.type) &&
+                                  forbiddenCombinationHeadTypes.includes(artefactType[1])
+                              )),
+                  ) && !duck.name.endsWith('-JU')
+                : false,
+        );
+    }
 
     const lowerCaseType = artefact.type?.replace('-', '_').toLowerCase();
 

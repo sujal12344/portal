@@ -38,6 +38,7 @@ abstract class CommonOracleService extends AbstractDataFetcher<AllData> {
         felineIncubationFee: 'static_felineIncubationFee',
         felineBreedingFee: 'static_peteAssetId',
         extraFee: 'static_extraFee',
+        potionFee: 'static_potionFee',
         veggPerchFee: 'static_veggPerchFee',
         perchFee: 'static_perchFee',
         caninePerchFee: 'static_caninePerchFee',

@@ -133,7 +133,6 @@ const Pool: FC = () => {
                 {isDuckWarsOpen ? <DuckWarsStatistics /> : <div />}
                 {isFarmOpen ? <FarmStatistics /> : <div />}
             </div>
-
         </div>
     );
 };

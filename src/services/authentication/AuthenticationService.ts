@@ -2812,6 +2812,38 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    usePotion = async (authType, animalId: duckId, type, artefactId, potionFee) => {
+        //typing as duckId because for now only works for ducks.
+        const txOptions = {
+            dApp: FARMING_DAPP_ADDRESS,
+            call: {
+                function: 'redeemItem',
+                args: [
+                    {
+                        type: 'string',
+                        value: type,
+                    },
+                    {
+                        type: 'string',
+                        value: animalId,
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: potionFee,
+                },
+                {
+                    assetId: artefactId,
+                    amount: 1,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     stakeDuckHouse = async (authType, type: ArtefactType, artefactId: assetId, extraFee) => {
         const txOptions = {
             dApp: typeHouse(type),

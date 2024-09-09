@@ -33,6 +33,7 @@ export enum ARTEFACT_TYPE {
     'GIFT-DOUBLE' = 'ART-GIFT_DOUBL',
     'MUTARIUM-D' = 'ART-MUTARIUM-D',
     'MUTARIUM-G' = 'ART-MUTARIUM-G',
+    'POTION' = 'ART-POTION',
 }
 
 export enum ITEM_GROUP_TYPE {

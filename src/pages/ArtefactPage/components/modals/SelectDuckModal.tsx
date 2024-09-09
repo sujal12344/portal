@@ -3,7 +3,7 @@ import { Alert, Modal, ModalBody, ModalHeader } from 'reactstrap';
 import { Trans, useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router';
 
-import { IDuckDetailsV2 } from '$shared/types/ducks';
+import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 import { IArtefact } from '$shared/types';
 import { WEARABLE_ITEM_GROUP } from '$shared/constants';
 
@@ -28,6 +28,7 @@ import st from '../artefacts.module.css';
 
 const DuckCard = ({ duck, artefact }: { duck: IDuckDetailsV2; artefact: IArtefact }): JSX.Element => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
+    const { data: potionFee } = useOracleStaticValue('potionFee');
     const { userAddress, authType } = useAuth();
     const { nftId: duckId } = useRouteParams(ROUTES.DUCK);
     const invalidateQueryCache = useInvalidateQueryCache(duckConnectionsQueryKey(duckId));
@@ -36,6 +37,7 @@ const DuckCard = ({ duck, artefact }: { duck: IDuckDetailsV2; artefact: IArtefac
     const { t } = useTranslation();
 
     const selectItem = useEffectiveCallback(async (duck: IDuckDetailsV2) => {
+        let successMessage = '';
         try {
             if (!artefact) return;
             if (currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_DRESS) {
@@ -47,6 +49,7 @@ const DuckCard = ({ duck, artefact }: { duck: IDuckDetailsV2; artefact: IArtefac
                     extraFee,
                 );
                 await waitForTransaction();
+                successMessage = 'Worn successfully';
             } else if (currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY) {
                 const { waitForTransaction } = await transactionService.invokeAuthService(
                     authService.copyDuck,
@@ -56,10 +59,24 @@ const DuckCard = ({ duck, artefact }: { duck: IDuckDetailsV2; artefact: IArtefac
                     extraFee,
                 );
                 await waitForTransaction();
+            } else if (
+                currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_POTION &&
+                artefact.name === 'ART-POTION'
+            ) {
+                const { waitForTransaction } = await transactionService.invokeAuthService(
+                    authService.usePotion,
+                    authType,
+                    duck.assetId,
+                    '',
+                    artefact.assetId,
+                    potionFee,
+                );
+                await waitForTransaction();
+                successMessage = 'Farm Power has been reset';
             }
 
             await invalidateQueryCache();
-            showSuccessMessage(t, 'Worn successfully!');
+            showSuccessMessage(t, successMessage);
             setCurrentModelType(DUCK_LIST_MODAL_TYPE.NONE);
             history.push(`/portfolio/${userAddress}/items`);
         } catch (e) {
@@ -88,27 +105,32 @@ const SelectDuckModal = (): JSX.Element => {
     const forbiddenCombinationHeadTypes = ['HEAD', 'HELMET', 'MASK'];
     const lowerCaseType = artefact?.type?.replace('-', '_').toLowerCase();
 
-    const isOpen =
-        currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_DRESS ||
-        currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY;
+    const isOpen = Object.values(DUCK_LIST_MODAL_TYPE).some((modal) => modal === currentModelType);
     const onCloseModal = () => setCurrentModelType(DUCK_LIST_MODAL_TYPE.NONE);
-    const artefactType = Object.entries(WEARABLE_ITEM_GROUP).find((item) => item[0] === artefact?.type);
-
-    const ducklist: IDuckDetailsV2[] = availableDucks.filter((duck: IDuckDetailsV2) =>
-        duck.connections?.every(
-            (con) =>
-                artefactType &&
-                artefactType[1] !== con.type &&
-                !(
-                    forbiddenCombinationHeadTypes.includes(con.type) &&
-                    forbiddenCombinationHeadTypes.includes(artefactType[1])
-                ),
-        ) &&
-        !duck.name.endsWith('-JU') &&
+    let ducklist: Array<IDuckDetailsV2 & IDuckDetailsLocked> | [] = [];
+    if (
+        currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_DRESS ||
         currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY
-            ? !duck.genotype.split('-')[1].startsWith('G')
-            : null,
-    );
+    ) {
+        const artefactType = Object.entries(WEARABLE_ITEM_GROUP).find((item) => item[0] === artefact?.type);
+        ducklist = availableDucks.filter((duck: IDuckDetailsV2) =>
+            duck.connections?.every(
+                (con) =>
+                    artefactType &&
+                    artefactType[1] !== con.type &&
+                    !(
+                        forbiddenCombinationHeadTypes.includes(con.type) &&
+                        forbiddenCombinationHeadTypes.includes(artefactType[1])
+                    ),
+            ) &&
+            !duck.name.endsWith('-JU') &&
+            currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY
+                ? !duck.genotype.split('-')[1].startsWith('G')
+                : null,
+        );
+    } else if (currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_POTION) {
+        ducklist = availableDucks.filter((duck) => duck.farmingParams?.stakedBefore);
+    }
 
     return (
         <Modal isOpen={isOpen} size="xl" toggle={onCloseModal}>

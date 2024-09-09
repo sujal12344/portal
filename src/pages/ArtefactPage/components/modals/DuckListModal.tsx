@@ -15,7 +15,8 @@ const DuckListModal = (): JSX.Element | null => {
 
     if (
         currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_DRESS ||
-        currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY
+        currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY ||
+        currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_POTION
     ) {
         return <SelectDuckModal />;
     }

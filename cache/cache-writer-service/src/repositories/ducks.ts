@@ -223,6 +223,10 @@ const ducksRepository = {
         await DuckPropsModel.updateOne({ assetId }, { $set: { basePower } }).exec();
     },
 
+    resetBasePower: async (assetId: string): Promise<void> => {
+        await DuckPropsModel.updateOne({ assetId }, { $unset: { basePower: null } }).exec();
+    },
+
     addVeggBasePower: async (assetId: string, veggBasePower: number): Promise<void> => {
         await DuckPropsModel.updateOne({ assetId }, { $set: { veggBasePower } }).exec();
     },

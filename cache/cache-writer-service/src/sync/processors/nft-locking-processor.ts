@@ -206,6 +206,7 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                     await lockNft({ intoDApp: VEGG_FARMING_DAPP_ADDRESS, assetId });
                 }
             }
+
             const animalInvoked = Object.entries(animalFarmingDappMap).find(([dapp, repository]) =>
                 hasInvocationOf(dapp).methods('stakeNFT'),
             );

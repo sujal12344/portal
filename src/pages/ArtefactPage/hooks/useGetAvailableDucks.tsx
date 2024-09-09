@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
 
-import { IDuckDetailsV2 } from '$shared/types/ducks';
+import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 
 import useAuth from '$/hooks/useAuth';
 import ducksService from '$/services/api/ducks';
 
-const useGetAvailableDucks = (): IDuckDetailsV2[] => {
+const useGetAvailableDucks = (): Array<IDuckDetailsV2 & IDuckDetailsLocked> => {
     const { userAddress } = useAuth();
-    const [availableDucks, setAvailableDucks] = useState([] as IDuckDetailsV2[]);
+    const [availableDucks, setAvailableDucks] = useState([] as Array<IDuckDetailsV2 & IDuckDetailsLocked>);
 
     const fetchDucks = async () => {
         try {
-            const allDucks = await ducksService.fetchFreeDucks(userAddress);
+            const allDucks = await ducksService.fetchFreeDucks(userAddress, true);
             setAvailableDucks(allDucks);
         } catch (err) {
             // eslint-disable-next-line no-console

@@ -231,6 +231,7 @@
         "sent_to_wars": "You have successfully sent {{duckName}} to Duck Wars!",
         "duck_cloned": "You have successfully cloned {{duckName}}!",
         "duck_dressed": "You have successfully dressed {{duckName}}!",
+        "duck_potion": "Farm Power has been reset!",
         "artefact_copied": "You have successfully copied {{artefactName}}!",
         "no_free_ducks": "There are no free ducks to send to the Duck Wars!",
         "invitation_link_copied": "Invitation link copied to clipboard",
@@ -2808,6 +2809,10 @@
             "art_mutarium-d": {
                 "title": "Mutarium D",
                 "description": "This nft can be redeemed into a mutarium"
+            },
+            "art_potion": {
+                "title": "Potion",
+                "description": "Use this on an idle duck to reset their Farm Power"
             }
         }
     },

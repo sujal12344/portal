@@ -282,21 +282,17 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
             owner = itemOwner;
             cooldown = estimatedCooldownTime;
             isStaked = Boolean(itemOwner);
-        }
-        if (this.isDuckHouse(assetDetails.name)) {
+        } else if (this.isDuckHouse(assetDetails.name)) {
             const itemOwner = await this.duckHouseService.stakedItemOwner(nftId);
 
             owner = itemOwner;
             isStaked = Boolean(itemOwner);
-        }
-        if (this.isMegaDuckHouse(assetDetails.name)) {
+        } else if (this.isMegaDuckHouse(assetDetails.name)) {
             const itemOwner = await this.megaDuckHouseService.stakedItemOwner(nftId);
 
             owner = itemOwner;
             isStaked = Boolean(itemOwner);
-        }
-
-        if (this.isXmasStble(assetDetails.name)) {
+        } else if (this.isXmasStble(assetDetails.name)) {
             const itemOwner = await this.xmasStbleService.stakedItemOwner(nftId);
             owner = itemOwner;
             isStaked = Boolean(itemOwner);

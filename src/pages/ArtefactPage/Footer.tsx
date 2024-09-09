@@ -40,7 +40,7 @@ const Footer = (): JSX.Element | null => {
     const isMirror = artefactService.isSplitMirror(item.name);
     const isScarf = artefactService.isXmasScarf(item.name);
     const isRecipe = recipe.some((recipe) => recipe.name === item.name);
-
+    const isUsableOnDuck = artefactService.isUsableOnDuck(item.name);
     const { onSale } = item;
     const craftButton = isRecipe ? <CraftButton itemName={item.name} /> : null;
 
@@ -104,6 +104,19 @@ const Footer = (): JSX.Element | null => {
                     <SelectDuckButton
                         transKey="artefact.modal.select_duck_to_dress.title"
                         modelType={DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_DRESS}
+                    />
+                    <OpenAuctionPanelButton />
+                    {craftButton}
+                </div>
+            );
+        }
+
+        if (isUsableOnDuck) {
+            return (
+                <div className="price-card">
+                    <SelectDuckButton
+                        transKey="artefact.modal.select_duck_to_dress.title"
+                        modelType={DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_POTION}
                     />
                     <OpenAuctionPanelButton />
                     {craftButton}

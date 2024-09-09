@@ -216,6 +216,7 @@
         "sent_to_wars": "Has enviado correctamente {{duckName}} a Duck Wars!",
         "duck_cloned": "Has clonado con éxito {{duckName}}!",
         "duck_dressed": "Te has vestido con éxito {{duckName}}!",
+        "duck_potion": "El poder ¡El poder de la granja ha sido restablecido!",
         "artefact_copied": "Has copiado correctamente {{artefactName}}!",
         "no_free_ducks": "No hay patos gratis para enviar al Duck Wars!",
         "invitation_link_copied": "Enlace de invitación copiado al portapapeles",
@@ -2582,6 +2583,18 @@
             "art_fire_tail": {
                 "title": "Cola de Traje de Bombero",
                 "description": "Combina esto con otras 4 partes para darle a tu pato un bono de caza único."
+            },
+            "art_mutarium-g": {
+                "title": "Mutarium G",
+                "description": "Este NFT se puede canjear por un mutarium"
+            },
+            "art_mutarium-d": {
+                "title": "Mutarium D",
+                "description": "Este NFT se puede canjear por un mutarium"
+            },
+            "art_potion": {
+                "title": "Poción",
+                "description": "Úsala en un pato ocioso para reiniciar su Poder de Granja"
             }
         }
     },

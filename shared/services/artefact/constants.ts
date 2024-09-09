@@ -2,7 +2,7 @@ import type { ArtefactType } from '../../types';
 
 export const STAKEABLE_ITEMS: ArtefactType[] = ['ART-LAKE', 'ART-XTREE', 'ART-XSOCK', 'ART-XMISTL'];
 export const WEARABLE_ITEMS: ArtefactType[] = ['ART-HAT', 'ART-XSWEATER', 'ART-XSCARF', 'ART-CAPE', 'ART-TUXEDO'];
-export const USABLE_ON_DUCK_ITEMS: ArtefactType[] = ['ART-MIRROR', 'ART-POMP', 'ART-XHAT', 'ART-CURE'];
+export const USABLE_ON_DUCK_ITEMS: ArtefactType[] = ['ART-MIRROR', 'ART-POMP', 'ART-XHAT', 'ART-CURE', 'ART-POTION'];
 export const USABLE_ON_ACCOUNT_ITEMS: ArtefactType[] = [
     'ART-FEED5',
     'ART-FEED10',
