@@ -8,12 +8,13 @@ import { urlString } from '$shared/utils';
 
 import RewardsSparkLine from './RewardsSparkLine';
 
-interface ICollectiveFarmType {
+export interface ICollectiveFarmType {
     title: string;
     description: string;
     imageUrl: string;
     address: string;
     shareTokenId: string;
+    shareAssetId: string;
     threshold: number;
     socials: Array<{ slug: string; link: string }>;
     fee: number;
@@ -33,7 +34,7 @@ interface IProps {
         ducks?: any;
         payments?: any[];
     };
-    investEgg: (contract: string) => void;
+    investEgg: (contract: string, farm: ICollectiveFarmType, isInvest: boolean) => void;
 }
 
 const CollectiveFarmCard: FC<IProps> = (props) => {
@@ -171,16 +172,15 @@ const CollectiveFarmCard: FC<IProps> = (props) => {
                 </div>
                 <div className="card-footer">
                     <div className="card-actions__button-container">
-                        {!props.farm.locked_investments && (
-                            <Button className="card__button" onClick={() => props.investEgg(props.farm.contract)}>
-                                <Trans i18nKey="collective_farms.invest" /> EGG
-                            </Button>
-                        )}
-                        {props.farm.locked_investments && (
-                            <p>
-                                <Trans i18nKey="collective_farms.locked_invest" />
-                            </p>
-                        )}
+                        <Button
+                            className="card__button"
+                            onClick={() =>
+                                props.investEgg(props.farm.contract, props.farm, !props.farm.locked_investments)
+                            }
+                        >
+                            <Trans i18nKey="collective_farms.invest" />
+                            &nbsp;EGG
+                        </Button>
                     </div>
                 </div>
             </div>

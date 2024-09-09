@@ -23,9 +23,10 @@ import * as actions from '$/store/actions/actions';
 
 import type { ICollectiveFarmsPageProps, ICollectiveFarmsPageState } from './types';
 import ContentWrapper from '../../components/layout/ContentWrapper';
-import CollectiveFarmCard from './components/CollectiveFarmCard';
-
 import './CollectiveFarmsPage.scss';
+import CollectiveFarmAux from './CollectiveFarmsAux';
+import BuyWithCryptoProvider from '../Pool/provider';
+// import CollectiveFarmCard from './components/CollectiveFarmCard';
 
 const SwalWithReact = withReactContent(Swal);
 
@@ -42,15 +43,16 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
         await this.updatePageData();
     }
 
-    setAmountToInvest = (amount) => {
+    setAmountToInvest = (amount: string): { valid: boolean; value: number; error: string } => {
         const amountFloat = parseFloat(amount.replace(',', '.'));
         if (Number.isNaN(amountFloat)) {
-            return { valid: false, error: `Amount should be a valid number, min. 0.01` };
+            return { valid: false, value: 0, error: `Amount should be a valid number, min. 0.01` };
         }
         const amountInt = Math.trunc(amountFloat * 1e8);
         if (amountInt < 1e6) {
             return {
                 valid: false,
+                value: 0,
                 error: `Minimum amount to invest in collective farms is 0.01 $EGG`,
             };
         }
@@ -58,7 +60,7 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
         this.setState({
             amountToInvest: amountInt,
         });
-        return { valid: true, value: amountInt };
+        return { valid: true, value: amountInt, error: '' };
     };
 
     investEggInCollectiveFarm = (address: string) => {
@@ -128,7 +130,6 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
                                     popup: 'pl-2 pr-2 pt-2 pb-4',
                                 },
                             });
-                            this.updatePageData();
                         })
                         .catch((e) => {
                             showErrorMessage(this.props.t, e.message.toString(), e);
@@ -140,6 +141,22 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
                 returnUrlPath: `/login?returnUrl=${encodeURIComponent(`/collective-farms?invest=`)}${address}`,
             });
         }
+    };
+
+    updateCallback = (loaded: boolean, collectiveFarms) => {
+        this.setState(
+            {
+                loaded,
+                collectiveFarms,
+            },
+            () => {
+                const qs = new URLSearchParams(window.location.search.slice(1));
+                const investTo = qs.get('invest');
+                if (investTo) {
+                    this.investEggInCollectiveFarm(investTo);
+                }
+            },
+        );
     };
 
     updatePageData = async () => {
@@ -212,6 +229,7 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const updatedCollectiveFarms: any = [];
             for (const farm of collectiveFarms) {
+                // eslint-disable-next-line no-await-in-loop
                 const ducks = await ducksService.fetchUserDuckOnFarming(farm.contract);
                 const eggProduction = ducks.reduce((acc, duck) => acc + parseFloat(duck.eggProduction ?? '0'), 0);
                 farm.ducks = {
@@ -289,17 +307,17 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
                             <div className="card mb-4 skeleton-block" />
                         </CardColumns>
                     )}
-                    {this.state.loaded && (
-                        <CardColumns className="three-cards xl-four-cards collective-farms__cards">
-                            {this.state.collectiveFarms.map((farm) => (
-                                <CollectiveFarmCard
-                                    key={farm.contract}
-                                    farm={farm}
-                                    investEgg={this.investEggInCollectiveFarm}
-                                />
-                            ))}
-                        </CardColumns>
-                    )}
+                    <BuyWithCryptoProvider>
+                        <CollectiveFarmAux
+                            loaded={this.state.loaded}
+                            collectiveFarms={this.state.collectiveFarms}
+                            auth={this.props.auth}
+                            errorInAmount={this.state.errorInAmount}
+                            setReturnUrlPath={this.setState}
+                            setAmountToInvest={this.setAmountToInvest}
+                            setUpdatePageData={this.updateCallback}
+                        />
+                    </BuyWithCryptoProvider>
                 </div>
             </ContentWrapper>
         );

@@ -1966,6 +1966,7 @@
         "telegram_btn": "Telegram",
         "no_eggs_tip": "Do You Still Have No $EGG?",
         "invest": "Invest",
+        "trade": "Trade",
         "locked_invest": "Locked for investment",
         "investor_details": "Investor details",
         "yours_total": "Yours / Total",
@@ -1990,6 +1991,7 @@
         "invested_title": "Congratulations!",
         "invested_text": "You just successfully invested in {{farmName}} and received {{amount}} share tokens!",
         "invest_in": "Invest in {{farmName}}",
+        "trade_in": "Trade in {{farmName}}",
         "tokens": "Collective farm share tokens"
     },
     "fight": {

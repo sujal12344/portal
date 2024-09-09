@@ -16,6 +16,13 @@ export type Option = {
     exchangeValue?: string;
 };
 
+export type OptionWithAssetId = {
+    assetId: string;
+    type: keyof Assets;
+    balance: number;
+    cover: string;
+};
+
 interface Props {
     activeCryptoType: string;
     onChange: (e: MouseEvent<HTMLButtonElement>) => void;

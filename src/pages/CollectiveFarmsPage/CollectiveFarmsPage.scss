@@ -130,3 +130,14 @@
         color: $color-yellow;
     }
 }
+
+.trade-option {
+    display: flex;
+    flex-direction: column;
+    height: 100px;
+    width: 100px;
+    border-radius: 14px;
+    background-color: #292f3c;
+    align-items: center;
+    justify-content: center;
+}
