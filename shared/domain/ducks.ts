@@ -4,15 +4,15 @@ import { capitalize } from '../utils';
 import { getAddress } from './constants';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 
-const BREEDER_DAPP_ADDRESS = getAddress('BREEDER_DAPP');
-const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
+const DUCK_BREEDER_DAPP_ADDRESS = getAddress('DUCK_BREEDER_DAPP');
+const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
 
 export const isGenesis = (duck: { name: string } & Partial<IDuckDetailsV2>): boolean => duck.name[14] === 'G';
 export const isJackpot = (duck: { name: string } & Partial<IDuckDetails | IDuckDetailsV2>): boolean =>
     duck.name[14] === 'J';
 export const isBreedable = (duck: Partial<IDuckDetailsV2>): boolean => !!duck.canBreed;
 export const isFakeDuck = ({ issuer }: { issuer: string }) =>
-    issuer !== INCUBATOR_DAPP_ADDRESS && issuer !== BREEDER_DAPP_ADDRESS;
+    issuer !== DUCK_INCUBATOR_DAPP_ADDRESS && issuer !== DUCK_BREEDER_DAPP_ADDRESS;
 
 const getDucklingNameParts = (ducklingId: string) => {
     const indexes = [16, 10, 1, 9, 9, 7];

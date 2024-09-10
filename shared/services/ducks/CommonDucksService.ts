@@ -38,8 +38,8 @@ import CommonVeggFarmingService from '../vegg-farming/CommonVeggFarmingService';
 import CommonFarmingService from '../farming';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
 
-const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
-const BREEDER_DAPP_ADDRESS = getAddress('BREEDER_DAPP');
+const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
+const DUCK_BREEDER_DAPP_ADDRESS = getAddress('DUCK_BREEDER_DAPP');
 const COMMUNITY_DUCK_DAPP_ADDRESS = getAddress('COMMUNITY_DUCK_DAPP');
 const COMMUNITY_DUCK_DAPP_ADDRESS_2023 = getAddress('COMMUNITY_DUCK_DAPP_2023');
 const LOTTERY_DAPP_ADDRESS = getAddress('LOTTERY_DAPP_ADDRESS');
@@ -74,7 +74,7 @@ abstract class CommonDucksService {
         wars: getAddress('GAME_DAPP'),
         hunt: getAddress('HUNT_DAPP'),
         veggFarming: getAddress('VEGG_FARMING_DAPP'),
-        farming: getAddress('FARMING_DAPP'),
+        farming: getAddress('DUCK_FARMING_DAPP'),
         rental: getAddress('RENT_DAPP_ADDRESS'),
         xmasStble: getAddress('XMAS_STBLE_DAPP'),
     };
@@ -435,7 +435,7 @@ abstract class CommonDucksService {
         {
             const set = new Set();
             allNfts = allNfts.filter((nft) => {
-                if (nft.issuer !== INCUBATOR_DAPP_ADDRESS && nft.issuer !== BREEDER_DAPP_ADDRESS) {
+                if (nft.issuer !== DUCK_INCUBATOR_DAPP_ADDRESS && nft.issuer !== DUCK_BREEDER_DAPP_ADDRESS) {
                     return false;
                 }
                 if (set.has(nft.assetId)) {

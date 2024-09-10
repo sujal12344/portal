@@ -1,10 +1,10 @@
 import { getAddress } from '../../domain/constants';
 import CommonAnimalsIncubatorService from '../animals-incubator/CommonAnimalsIncubatorService';
 
-const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
+const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
 
 abstract class CommonIncubatorService extends CommonAnimalsIncubatorService {
-    protected DAPP_ADDRESS = INCUBATOR_DAPP_ADDRESS;
+    protected DAPP_ADDRESS = DUCK_INCUBATOR_DAPP_ADDRESS;
     ANIMAL_KEY = 'duck';
 }
 

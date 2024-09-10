@@ -4,7 +4,7 @@ import type { ParsedTransaction } from '../../types';
 import { checkScriptInvocation } from '../../domain/updates';
 import ducksRepository from '../../repositories/ducks';
 
-const FARMING_DAPP_ADDRESS = configService.getValue('FARMING_DAPP_ADDRESS');
+const FARMING_DAPP_ADDRESS = configService.getValue('DUCK_FARMING_DAPP_ADDRESS');
 
 const processNftsUpdate = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {

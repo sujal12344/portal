@@ -6,13 +6,13 @@ import { ANIMAL_PREFIXES } from '$shared/enums';
 import { AnimalBreedingDataMatch } from '$shared/types/animals';
 import { DUCK_GENERATION_NAMES } from '$shared/constants';
 
-const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
-const BREEDER_DAPP_ADDRESS = getAddress('BREEDER_DAPP');
+const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
+const DUCK_BREEDER_DAPP_ADDRESS = getAddress('DUCK_BREEDER_DAPP');
 
 abstract class CommonBreedingService extends CommonAnimalsBreedingService {
-    protected DAPP_ADDRESS = BREEDER_DAPP_ADDRESS;
+    protected DAPP_ADDRESS = DUCK_BREEDER_DAPP_ADDRESS;
 
-    protected INCUBATOR_DAPP_ADDRESS = INCUBATOR_DAPP_ADDRESS;
+    protected INCUBATOR_DAPP_ADDRESS = DUCK_INCUBATOR_DAPP_ADDRESS;
 
     protected GENERATION_NAMES = DUCK_GENERATION_NAMES;
 

@@ -42,20 +42,20 @@ const OLD_EGG_ASSET_ID = getAssetID('OLD_EGG');
 const AUCTION_DAPP_ADDRESS = getAddress('AUCTION_DAPP');
 const BABY_DUCKS_DAPP_ADDRESS = getAddress('BABY_DUCKS_DAPP');
 const BREEDING_BABY_DUCKS_DAPP_ADDRESS = getAddress('BREEDING_BABY_DUCKS_DAPP');
-const BREEDER_DAPP_ADDRESS = getAddress('BREEDER_DAPP');
+const DUCK_BREEDER_DAPP_ADDRESS = getAddress('DUCK_BREEDER_DAPP');
 const TURTLES_BREEDER_DAPP_ADDRESS = getAddress('TURTLES_BREEDER_DAPP');
 const CANINES_BREEDER_DAPP_ADDRESS = getAddress('CANINES_BREEDER_DAPP');
 const FELINES_BREEDER_DAPP_ADDRESS = getAddress('FELINES_BREEDER_DAPP');
 const COMMUNITY_DUCK_DAPP_ADDRESS = getAddress('COMMUNITY_DUCK_DAPP');
 const COMMUNITY_DUCK_DAPP_ADDRESS_2023 = getAddress('COMMUNITY_DUCK_DAPP_2023');
-const FARMING_DAPP_ADDRESS = getAddress('FARMING_DAPP');
+const DUCK_FARMING_DAPP_ADDRESS = getAddress('DUCK_FARMING_DAPP');
 const VEGG_FARMING_DAPP_ADDRESS = getAddress('VEGG_FARMING_DAPP');
 const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
 const CANINES_FARMING_DAPP_ADDRESS = getAddress('CANINES_FARMING_DAPP');
 const FELINES_FARMING_DAPP_ADDRESS = getAddress('FELINES_FARMING_DAPP');
 const GAME_DAPP_ADDRESS = getAddress('GAME_DAPP');
 const HUNT_ADDRESS = getAddress('HUNT_DAPP');
-const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
+const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
 const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
 const WEARABLES_DAPP_ADDRESS = getAddress('WEARABLES_DAPP');
 const ACCOUNT_BOOSTER_DAPP_ADDRESS = getAddress('ACCOUNT_BOOSTER_DAPP');
@@ -64,7 +64,7 @@ const DUCK_HOUSE_DAPP_ADDRESS = getAddress('DUCK_HOUSE_DAPP');
 const MEGA_DUCK_HOUSE_DAPP_ADDRESS = getAddress('MEGA_DUCK_HOUSE_DAPP');
 const XMAS_STBLE_DAPP_ADDRESS = getAddress('XMAS_STBLE_DAPP');
 const MARKETPLACE_PROXY_ADDRESS = getAddress('MARKETPLACE_PROXY');
-const REBIRTH_DAPP_ADDRESS = getAddress('REBIRTH_DAPP');
+const DUCK_REBIRTH_DAPP_ADDRESS = getAddress('DUCK_REBIRTH_DAPP');
 const TURTLE_REBIRTH_DAPP_ADDRESS = getAddress('TURTLE_REBIRTH_DAPP');
 const CANINE_REBIRTH_DAPP_ADDRESS = getAddress('CANINE_REBIRTH_DAPP');
 const FELINE_REBIRTH_DAPP_ADDRESS = getAddress('FELINE_REBIRTH_DAPP');
@@ -117,7 +117,7 @@ class AuthenticationService {
     };
     dappAnimalBreeder: DappAnimalMap = {
         [ANIMAL_PREFIXES.DUCK]: {
-            dapp: BREEDER_DAPP_ADDRESS,
+            dapp: DUCK_BREEDER_DAPP_ADDRESS,
             asset: null,
         },
         [ANIMAL_PREFIXES.TURTLE]: {
@@ -145,7 +145,7 @@ class AuthenticationService {
     };
     dappAnimalRebirth: DappAnimalMap = {
         [AnimalType.DUCKS]: {
-            dapp: REBIRTH_DAPP_ADDRESS,
+            dapp: DUCK_REBIRTH_DAPP_ADDRESS,
             asset: EGG_ASSET_ID,
         },
         [AnimalType.TURTLES]: {
@@ -305,7 +305,7 @@ class AuthenticationService {
 
     startHatching = async (authType, lastPrice) => {
         const txOptions = {
-            dApp: INCUBATOR_DAPP_ADDRESS,
+            dApp: DUCK_INCUBATOR_DAPP_ADDRESS,
             // fee: await this.getTotalFee(500000),
             call: {
                 function: 'startDuckHatching',
@@ -392,7 +392,7 @@ class AuthenticationService {
 
     finishHatching = async (authType, hatchingTxId, extraFee) => {
         const txOptions = {
-            dApp: INCUBATOR_DAPP_ADDRESS,
+            dApp: DUCK_INCUBATOR_DAPP_ADDRESS,
             // fee: await this.getTotalFee(500000),
             call: {
                 function: 'finishDuckHatching',
@@ -1057,7 +1057,7 @@ class AuthenticationService {
 
     startDuckBreeding = async (authType, duck1NftId, duck2NftId) => {
         const txOptions = {
-            dApp: BREEDER_DAPP_ADDRESS,
+            dApp: DUCK_BREEDER_DAPP_ADDRESS,
             // fee: await this.getTotalFee(500000),
             call: {
                 function: 'startDuckBreeding',
@@ -1126,7 +1126,7 @@ class AuthenticationService {
 
     breedDucks = async (authType, firstDuckId: duckId, secondDuckId: duckId, breedPrice: integer, extraFee) => {
         const txOptions = {
-            dApp: BREEDER_DAPP_ADDRESS,
+            dApp: DUCK_BREEDER_DAPP_ADDRESS,
             call: {
                 function: 'startDuckBreeding',
                 args: [
@@ -1231,7 +1231,7 @@ class AuthenticationService {
 
     finishBreeding = async (authType, breedingTxId) => {
         const txOptions = {
-            dApp: BREEDER_DAPP_ADDRESS,
+            dApp: DUCK_BREEDER_DAPP_ADDRESS,
             // fee: await this.getTotalFee(500000),
             call: {
                 function: 'finishDuckHatching',
@@ -1250,7 +1250,7 @@ class AuthenticationService {
 
     finishDucklingBreeding = async (authType, breedingTxId: txId, ducklingId: ducklingId, extraFee) => {
         const txOptions = {
-            dApp: BREEDER_DAPP_ADDRESS,
+            dApp: DUCK_BREEDER_DAPP_ADDRESS,
             call: {
                 function: 'finishDuckHatching',
                 args: [
@@ -1371,7 +1371,7 @@ class AuthenticationService {
 
     buyPerch = async (authType, color, perchPrice: eggint, extraFee) => {
         const txOptions = {
-            dApp: FARMING_DAPP_ADDRESS,
+            dApp: DUCK_FARMING_DAPP_ADDRESS,
             call: {
                 function: 'buyPerch',
                 args: [
@@ -1436,7 +1436,7 @@ class AuthenticationService {
         extraFee,
     ) => {
         const txOptions = {
-            dApp: FARMING_DAPP_ADDRESS,
+            dApp: DUCK_FARMING_DAPP_ADDRESS,
             call: {
                 function: 'stakeNFT',
                 args: [
@@ -1471,7 +1471,7 @@ class AuthenticationService {
 
     unstakeNFT = async (authType, assetId, extraFee) => {
         let dappArgs = [{ type: 'string', value: assetId }];
-        let dappAddress = FARMING_DAPP_ADDRESS;
+        let dappAddress = DUCK_FARMING_DAPP_ADDRESS;
         let functionToCall = 'unstakeNFT';
         let payments = [
             {
@@ -1591,7 +1591,7 @@ class AuthenticationService {
 
     farmingClaim = async (authType, assetId, extraFee) => {
         const txOptions = {
-            dApp: FARMING_DAPP_ADDRESS,
+            dApp: DUCK_FARMING_DAPP_ADDRESS,
 
             call: {
                 function: 'claimReward',
@@ -2815,7 +2815,7 @@ class AuthenticationService {
     usePotion = async (authType, animalId: duckId, type, artefactId, potionFee) => {
         //typing as duckId because for now only works for ducks.
         const txOptions = {
-            dApp: FARMING_DAPP_ADDRESS,
+            dApp: DUCK_FARMING_DAPP_ADDRESS,
             call: {
                 function: 'redeemItem',
                 args: [

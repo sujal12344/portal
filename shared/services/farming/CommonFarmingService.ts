@@ -18,10 +18,10 @@ import { FarmStats } from '$shared/types/cache-api';
 import { getEnv } from '$shared/utils';
 import { ADDRESS } from '$shared/constants';
 
-const FARMING_DAPP_ADDRESS = getAddress('FARMING_DAPP');
+const DUCK_FARMING_DAPP_ADDRESS = getAddress('DUCK_FARMING_DAPP');
 
 abstract class CommonFarmingService extends AbstractDataFetcher {
-    protected DAPP_ADDRESS = FARMING_DAPP_ADDRESS;
+    protected DAPP_ADDRESS = DUCK_FARMING_DAPP_ADDRESS;
     private farmingGlobalsCache = new Cache<IFarmingGlobalsV2>({ ttl: 5_000 });
 
     private addEntry = (

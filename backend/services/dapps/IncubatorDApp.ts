@@ -4,7 +4,7 @@ import { SEED } from '../../constants';
 import AbstractDApp from './AbstractDApp';
 
 class IncubatorDApp extends AbstractDApp {
-    protected DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
+    protected DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
 
     protected SEED = SEED.INCUBATOR;
 

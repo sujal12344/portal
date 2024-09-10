@@ -12,7 +12,7 @@ import cacheService from './CacheService';
 import collectiveFarmService from './CollectiveFarmService';
 import helperService from './HelperService';
 
-const FARMING_DAPP_ADDRESS = getAddress('FARMING_DAPP');
+const DUCK_FARMING_DAPP_ADDRESS = getAddress('DUCK_FARMING_DAPP');
 const GAME_DAPP_ADDRESS = getAddress('GAME_DAPP');
 const HUNT_DAPP_ADDRESS = getAddress('HUNT_DAPP');
 
@@ -31,9 +31,12 @@ class VotingPowerService {
     async updateVotingPowers(seed: string) {
         const scAddress = address(seed);
         const [ducks, collectiveFarms, { data: previousVotes }] = await Promise.all([
-            cacheService.fetchLockedOnAddressesDucks([FARMING_DAPP_ADDRESS, GAME_DAPP_ADDRESS, HUNT_DAPP_ADDRESS], {
-                size: 100_000,
-            }),
+            cacheService.fetchLockedOnAddressesDucks(
+                [DUCK_FARMING_DAPP_ADDRESS, GAME_DAPP_ADDRESS, HUNT_DAPP_ADDRESS],
+                {
+                    size: 100_000,
+                },
+            ),
             collectiveFarmService.getCollectiveFarms(),
             helperService.fetchData<Array<ContractIntegerData<`user_${addressId}_vote-power`>>>(
                 urlString(`addresses/data/${scAddress}`, { matches: 'user_.*?_vote-power' }),

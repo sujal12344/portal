@@ -4,7 +4,7 @@ import type { ParsedTransaction } from '../../types';
 import { getInvocation } from '../../domain/updates';
 import { saveBreeding } from '../../services/breeding';
 
-const BREEDER_DAPP_ADDRESS = configService.getValue('BREEDER_DAPP_ADDRESS');
+const DUCK_BREEDER_DAPP_ADDRESS = configService.getValue('DUCK_BREEDER_DAPP_ADDRESS');
 const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
 const CANINES_BREEDER_DAPP_ADDRESS = configService.getValue('CANINES_BREEDER_DAPP_ADDRESS');
 const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAPP_ADDRESS');
@@ -17,7 +17,7 @@ const processBreeding = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
         const ifInvokedBy = getInvocation(transaction.invokeMethod);
 
-        const startDuckBreedTransaction = ifInvokedBy(BREEDER_DAPP_ADDRESS)
+        const startDuckBreedTransaction = ifInvokedBy(DUCK_BREEDER_DAPP_ADDRESS)
             .methods(START_DUCK_BREEDING_METHOD_NAME)
             .get();
 

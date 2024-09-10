@@ -54,7 +54,7 @@ export interface AnimalProps {
 export const AnimalCalls: Record<AnimalType, AnimalTypeProps> = {
     [AnimalType.DUCKS]: {
         acronym: 'DUCK',
-        dapp: getAddress('INCUBATOR_DAPP'),
+        dapp: getAddress('DUCK_INCUBATOR_DAPP'),
         sc_call: 'duck',
         farmingAsset: 'EGG',
     },

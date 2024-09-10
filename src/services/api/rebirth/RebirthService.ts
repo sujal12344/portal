@@ -3,11 +3,11 @@ import CommonRebirthService from '$shared/services/rebirth';
 
 import helperService from '../helper';
 
-const REBIRTH_DAPP_ADDRESS = getAddress('REBIRTH_DAPP');
+const DUCK_REBIRTH_DAPP_ADDRESS = getAddress('DUCK_REBIRTH_DAPP');
 class FrontendRebirthService extends CommonRebirthService {
     helperService = helperService;
 
-    protected DAPP_ADDRESS = REBIRTH_DAPP_ADDRESS;
+    protected DAPP_ADDRESS = DUCK_REBIRTH_DAPP_ADDRESS;
 
     priceKey = 'currentPrice';
 }

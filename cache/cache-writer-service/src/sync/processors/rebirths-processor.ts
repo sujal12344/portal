@@ -4,7 +4,7 @@ import type { ParsedTransaction } from '../../types';
 import { getInvocation } from '../../domain/updates';
 import { saveRebirths } from '../../services/rebirths';
 
-const REBIRTH_DAPP_ADDRESS = configService.getValue('REBIRTH_DAPP_ADDRESS');
+const DUCK_REBIRTH_DAPP_ADDRESS = configService.getValue('DUCK_REBIRTH_DAPP_ADDRESS');
 const TURTLE_REBIRTH_DAPP_ADDRESS = configService.getValue('TURTLE_REBIRTH_DAPP_ADDRESS');
 const CANINE_REBIRTH_DAPP_ADDRESS = configService.getValue('CANINE_REBIRTH_DAPP_ADDRESS');
 const FELINE_REBIRTH_DAPP_ADDRESS = configService.getValue('FELINE_REBIRTH_DAPP_ADDRESS');
@@ -14,7 +14,7 @@ const processRebirths = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
         const ifInvokedBy = getInvocation(transaction.invokeMethod);
 
-        const duckRebirthTransaction = ifInvokedBy(REBIRTH_DAPP_ADDRESS).methods(ANIMAL_REBIRTH_METHOD_NAME).get();
+        const duckRebirthTransaction = ifInvokedBy(DUCK_REBIRTH_DAPP_ADDRESS).methods(ANIMAL_REBIRTH_METHOD_NAME).get();
 
         if (duckRebirthTransaction) {
             const { payments } = duckRebirthTransaction;

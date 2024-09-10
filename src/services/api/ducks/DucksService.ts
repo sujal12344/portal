@@ -71,7 +71,7 @@ class FrontendDucksService extends CommonDucksService {
         wars: getAddress('GAME_DAPP'),
         hunt: getAddress('HUNT_DAPP'),
         veggFarming: getAddress('VEGG_FARMING_DAPP'),
-        farming: getAddress('FARMING_DAPP'),
+        farming: getAddress('DUCK_FARMING_DAPP'),
         rental: getAddress('RENT_DAPP_ADDRESS'),
         xmasStble: getAddress('XMAS_STBLE_DAPP'),
     };

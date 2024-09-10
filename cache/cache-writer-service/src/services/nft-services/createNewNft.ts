@@ -29,9 +29,9 @@ import getAnimalsParents from './getAnimalsParents';
 import setAnimalParentingRelations from './setAnimalParentingRelations';
 import calculateTurtleBasePower from '../../utils/calculateTurtleBasePower';
 
-const INCUBATOR_DAPP_ADDRESS = configService.getValue('INCUBATOR_DAPP_ADDRESS');
+const DUCK_INCUBATOR_DAPP_ADDRESS = configService.getValue('DUCK_INCUBATOR_DAPP_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS');
-const BREEDER_DAPP_ADDRESS = configService.getValue('BREEDER_DAPP_ADDRESS');
+const DUCK_BREEDER_DAPP_ADDRESS = configService.getValue('DUCK_BREEDER_DAPP_ADDRESS');
 const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
 const BREEDING_BABY_DUCKS_DAPP_ADDRESS = configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS');
 
@@ -74,7 +74,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         } else {
             issueNumber = animalResponse.issueNumber;
         }
-        const finishDuckHatching = ifInvokedBy(INCUBATOR_DAPP_ADDRESS, BREEDER_DAPP_ADDRESS)
+        const finishDuckHatching = ifInvokedBy(DUCK_INCUBATOR_DAPP_ADDRESS, DUCK_BREEDER_DAPP_ADDRESS)
             .methods(
                 'finishDuckHatching',
                 'finishDuckHatchingAdmin',

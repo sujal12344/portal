@@ -10,7 +10,7 @@ import itemsRepository from '../../repositories/items';
 
 const GAME_DAPP_ADDRESS = configService.getValue('GAME_DAPP_ADDRESS');
 const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
-const FARMING_DAPP_ADDRESS = configService.getValue('FARMING_DAPP_ADDRESS');
+const DUCK_FARMING_DAPP_ADDRESS = configService.getValue('DUCK_FARMING_DAPP_ADDRESS');
 const LEGACY_FARMING_DAPP_ADDRESS = configService.getValue('LEGACY_FARMING_DAPP_ADDRESS');
 const VEGG_LEGACY_FARMING_DAPP_ADDRESS = configService.getValue('VEGG_FARMING_DAPP_ADDRESS');
 
@@ -73,7 +73,7 @@ const processTransactionData = async (transactions: ParsedTransaction[]) => {
             ducklingsProcessor.processDucklingProps(transaction),
             processMantlesData(transaction),
             processDirectMarketData(transaction),
-            processPerchesData(transaction, FARMING_DAPP_ADDRESS),
+            processPerchesData(transaction, DUCK_FARMING_DAPP_ADDRESS),
             processPerchesData(transaction, LEGACY_FARMING_DAPP_ADDRESS),
             processPerchesData(transaction, VEGG_LEGACY_FARMING_DAPP_ADDRESS),
         ]);

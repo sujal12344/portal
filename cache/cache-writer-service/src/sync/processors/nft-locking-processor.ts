@@ -20,7 +20,7 @@ const RENT_DAPP_ADDRESS = configService.getValue('RENT_DAPP_ADDRESS');
 const PETE_DAPP_ADDRESS = configService.getValue('PETE_DAPP_ADDRESS');
 const GAME_DAPP_ADDRESS = configService.getValue('GAME_DAPP_ADDRESS');
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
-const FARMING_DAPP_ADDRESS = configService.getValue('FARMING_DAPP_ADDRESS');
+const DUCK_FARMING_DAPP_ADDRESS = configService.getValue('DUCK_FARMING_DAPP_ADDRESS');
 const LEGACY_FARMING_DAPP_ADDRESS = configService.getValue('LEGACY_FARMING_DAPP_ADDRESS');
 const VEGG_FARMING_DAPP_ADDRESS = configService.getValue('VEGG_FARMING_DAPP_ADDRESS');
 const TURTLES_FARMING_DAPP_ADDRESS = configService.getValue('TURTLES_FARMING_DAPP_ADDRESS');
@@ -106,17 +106,17 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
 
         const lockXmasStableDuck = async (dapp: string) => {
             if (hasInvocationOf(dapp).methods('stakeDuck')) {
-                for (const assetId of nftsTransfers.toAddress(FARMING_DAPP_ADDRESS)) {
+                for (const assetId of nftsTransfers.toAddress(DUCK_FARMING_DAPP_ADDRESS)) {
                     await lockNft({ intoDApp: NEW_HUNT_DAPP_ADDRESS, assetId: assetId });
-                    await lockNft({ intoDApp: FARMING_DAPP_ADDRESS, assetId: assetId });
+                    await lockNft({ intoDApp: DUCK_FARMING_DAPP_ADDRESS, assetId: assetId });
                     await lockNft({ intoDApp: XMAS_STBLE_DAPP_ADDRESS, assetId: assetId });
                 }
             }
         };
         const lockHousesDuck = async (dapp: string) => {
             if (hasInvocationOf(dapp).methods('stakeDuck')) {
-                for (const assetId of nftsTransfers.toAddress(FARMING_DAPP_ADDRESS)) {
-                    await lockNft({ intoDApp: FARMING_DAPP_ADDRESS, assetId: assetId });
+                for (const assetId of nftsTransfers.toAddress(DUCK_FARMING_DAPP_ADDRESS)) {
+                    await lockNft({ intoDApp: DUCK_FARMING_DAPP_ADDRESS, assetId: assetId });
                     await lockNft({ intoDApp: dapp, assetId: assetId });
                 }
             }
@@ -124,10 +124,10 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
 
         const unlockHouses = async (dapp: string) => {
             if (hasInvocationOf(dapp).methods('unstakeDuck')) {
-                for (const assetId of nftsTransfers.fromAddress(FARMING_DAPP_ADDRESS)) {
+                for (const assetId of nftsTransfers.fromAddress(DUCK_FARMING_DAPP_ADDRESS)) {
                     await unlockNft({
                         assetId: assetId,
-                        dApps: [dapp, FARMING_DAPP_ADDRESS, NEW_HUNT_DAPP_ADDRESS],
+                        dApps: [dapp, DUCK_FARMING_DAPP_ADDRESS, NEW_HUNT_DAPP_ADDRESS],
                     });
                 }
             }
@@ -182,7 +182,7 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
             await peteNftUnstake(PETE_DAPP_ADDRESS);
 
             const animalFarmingDappMap = {
-                [FARMING_DAPP_ADDRESS]: ducksRepository,
+                [DUCK_FARMING_DAPP_ADDRESS]: ducksRepository,
                 [TURTLES_FARMING_DAPP_ADDRESS]: turtlesRepository,
                 [CANINES_FARMING_DAPP_ADDRESS]: caninesRepository,
                 [FELINES_FARMING_DAPP_ADDRESS]: felinesRepository,
@@ -194,7 +194,6 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                     : nftsTransfers.toAddress(SDUCK_DAPP_ADDRESS);
                 await lockNft({ intoDApp: OPENSEA_GATEWAY_DAPP_ADDRESS, assetId });
             }
-
             if (hasInvocationOf(VEGG_FARMING_DAPP_ADDRESS).methods('stakeNFT')) {
                 for (const assetId of nftsTransfers.toAddress(VEGG_FARMING_DAPP_ADDRESS)) {
                     const basePower = transaction.stateUpdates.dataEntries.find(
@@ -263,7 +262,7 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                     'unstakeJackpotWithoutClaimEgg',
                     'unstakeNFTWithoutClaim',
                 ) ||
-                hasInvocationOf(FARMING_DAPP_ADDRESS).methods('unstakeNFT') ||
+                hasInvocationOf(DUCK_FARMING_DAPP_ADDRESS).methods('unstakeNFT') ||
                 hasInvocationOf(TURTLES_FARMING_DAPP_ADDRESS).methods('unstakeNFT') ||
                 hasInvocationOf(CANINES_FARMING_DAPP_ADDRESS).methods('unstakeNFT') ||
                 hasInvocationOf(FELINES_FARMING_DAPP_ADDRESS).methods('unstakeNFT') ||

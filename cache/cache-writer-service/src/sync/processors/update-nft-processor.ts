@@ -27,7 +27,7 @@ type AssetResponse = {
 };
 
 const NODE_URL = configService.getValue('NODE_URL');
-const BREEDER_DAPP_ADDRESS = configService.getValue('BREEDER_DAPP_ADDRESS');
+const DUCK_BREEDER_DAPP_ADDRESS = configService.getValue('DUCK_BREEDER_DAPP_ADDRESS');
 const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
 const CANINES_BREEDER_DAPP_ADDRESS = configService.getValue('CANINES_BREEDER_DAPP_ADDRESS');
 const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAPP_ADDRESS');
@@ -160,7 +160,7 @@ const processUpdateNft = async () => {
     const canines = await caninesRepository.getAllCaninesProps({});
     const felines = await felinesRepository.getAllFelinesProps({});
 
-    const urlDucks = `${NODE_URL}/addresses/data/${BREEDER_DAPP_ADDRESS}?matches=.%2A(_children).%2A`;
+    const urlDucks = `${NODE_URL}/addresses/data/${DUCK_BREEDER_DAPP_ADDRESS}?matches=.%2A(_children).%2A`;
     const urlTurtle = `${NODE_URL}/addresses/data/${TURTLES_BREEDER_DAPP_ADDRESS}?matches=.%2A(_children).%2A`;
     const urlCanine = `${NODE_URL}/addresses/data/${CANINES_BREEDER_DAPP_ADDRESS}?matches=.%2A(_children).%2A`;
     const urlFeline = `${NODE_URL}/addresses/data/${FELINES_BREEDER_DAPP_ADDRESS}?matches=.%2A(_children).%2A`;

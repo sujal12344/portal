@@ -6,7 +6,7 @@ import { hasAssetBurn, hasNewAsset } from '../../domain/nfts';
 import { burnNft, createNewNft, removeNft } from '../../services/nft-services';
 import localCache from '../../services/local-cache';
 
-const REBIRTH_DAPP_ADDRESS = configService.getValue('REBIRTH_DAPP_ADDRESS');
+const DUCK_REBIRTH_DAPP_ADDRESS = configService.getValue('DUCK_REBIRTH_DAPP_ADDRESS');
 const TURTLE_REBIRTH_DAPP_ADDRESS = configService.getValue('TURTLE_REBIRTH_DAPP_ADDRESS');
 const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 const CANINE_REBIRTH_DAPP_ADDRESS = configService.getValue('CANINE_REBIRTH_DAPP_ADDRESS');
@@ -25,8 +25,8 @@ const processNfts = async (transactions: ParsedTransaction[]) => {
             }
         }
 
-        if (hasInvocationOf(REBIRTH_DAPP_ADDRESS).methods('initRebirth')) {
-            for (const assetId of transaction.nftsTransfers.toAddress(REBIRTH_DAPP_ADDRESS)) {
+        if (hasInvocationOf(DUCK_REBIRTH_DAPP_ADDRESS).methods('initRebirth')) {
+            for (const assetId of transaction.nftsTransfers.toAddress(DUCK_REBIRTH_DAPP_ADDRESS)) {
                 await removeNft(assetId);
             }
         }

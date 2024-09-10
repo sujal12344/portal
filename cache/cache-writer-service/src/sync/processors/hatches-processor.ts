@@ -4,7 +4,7 @@ import type { ParsedTransaction } from '../../types';
 import { checkScriptInvocation } from '../../domain/updates';
 import { saveHatches } from '../../services/hatches';
 
-const INCUBATOR_DAPP_ADDRESS = configService.getValue('INCUBATOR_DAPP_ADDRESS');
+const DUCK_INCUBATOR_DAPP_ADDRESS = configService.getValue('DUCK_INCUBATOR_DAPP_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS');
 const FELINES_INCUBATOR_DAPP_ADDRESS = configService.getValue('FELINES_INCUBATOR_DAPP_ADDRESS');
 const CANINES_INCUBATOR_DAPP_ADDRESS = configService.getValue('CANINES_INCUBATOR_DAPP_ADDRESS');
@@ -17,7 +17,7 @@ const processHatches = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
         const hasInvocationOf = checkScriptInvocation(transaction.invokeMethod);
 
-        const finishDuckHatchingTransaction = hasInvocationOf(INCUBATOR_DAPP_ADDRESS).methods(
+        const finishDuckHatchingTransaction = hasInvocationOf(DUCK_INCUBATOR_DAPP_ADDRESS).methods(
             FINISH_DUCK_HATCHING_METHOD_NAME,
         );
 

@@ -15,7 +15,7 @@ const STAKING_CONTRACTS = {
     wars: getAddress('GAME_DAPP'),
     hunt: getAddress('HUNT_DAPP'),
     veggFarming: getAddress('VEGG_FARMING_DAPP'),
-    farming: getAddress('FARMING_DAPP'),
+    farming: getAddress('DUCK_FARMING_DAPP'),
     duckHouse: getAddress('DUCK_HOUSE_DAPP'),
     megaDuckHouse: getAddress('MEGA_DUCK_HOUSE_DAPP'),
     xmasStble: getAddress('XMAS_STBLE_DAPP'),

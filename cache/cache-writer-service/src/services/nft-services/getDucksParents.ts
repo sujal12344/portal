@@ -6,7 +6,7 @@ import localCache from '../local-cache';
 import dataStateRepository from '../../repositories/data-state';
 import ducklingsRepository from '../../repositories/ducklings';
 
-const BREEDER_DAPP_ADDRESS = configService.getValue('BREEDER_DAPP_ADDRESS');
+const DUCK_BREEDER_DAPP_ADDRESS = configService.getValue('DUCK_BREEDER_DAPP_ADDRESS');
 
 const getDucksParents = async (
     transaction: ParsedTransaction,
@@ -27,7 +27,7 @@ const getDucksParents = async (
 
     if (parents.length === 0) {
         const keys = await dataStateRepository.getByKeys(
-            BREEDER_DAPP_ADDRESS,
+            DUCK_BREEDER_DAPP_ADDRESS,
             `inittx_${startHatchingTxId}_parent1`,
             `inittx_${startHatchingTxId}_parent2`,
         );

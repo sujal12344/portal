@@ -15,27 +15,27 @@ const OLD_EGG_ASSET_ID = getAssetID('OLD_EGG');
 
 const AUCTION_DAPP_ADDRESS = getAddress('AUCTION_DAPP');
 const BABY_DUCKS_DAPP_ADDRESS = getAddress('BABY_DUCKS_DAPP');
-const FARMING_DAPP_ADDRESS = getAddress('FARMING_DAPP');
+const DUCK_FARMING_DAPP_ADDRESS = getAddress('DUCK_FARMING_DAPP');
 const GAME_DAPP_ADDRESS = getAddress('GAME_DAPP');
-const INCUBATOR_DAPP_ADDRESS = getAddress('INCUBATOR_DAPP');
+const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
 const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
-const REBIRTH_DAPP_ADDRESS = getAddress('REBIRTH_DAPP');
+const DUCK_REBIRTH_DAPP_ADDRESS = getAddress('DUCK_REBIRTH_DAPP');
 const SWOP_DAPP_ADDRESS = getAddress('SWOP_DAPP');
 
 class UserPageService {
     getMethodsForHistory = (): { [key: string]: { [key2: string]: string } } => ({
-        [INCUBATOR_DAPP_ADDRESS]: {
+        [DUCK_INCUBATOR_DAPP_ADDRESS]: {
             startDuckHatching: 'Duck hatching started',
         },
         [AUCTION_DAPP_ADDRESS]: {
             instantBuy: 'Duck buy', // может быть за EGG и Waves
         },
-        [FARMING_DAPP_ADDRESS]: {
+        [DUCK_FARMING_DAPP_ADDRESS]: {
             claimReward: 'Farming reward claimed', // приход
             unstakeNFT: 'Farming reward claimed', // приход
             buyPerch: 'Perch bought',
         },
-        [REBIRTH_DAPP_ADDRESS]: {
+        [DUCK_REBIRTH_DAPP_ADDRESS]: {
             initRebirth: 'Rebirth started',
         },
         [BABY_DUCKS_DAPP_ADDRESS]: {

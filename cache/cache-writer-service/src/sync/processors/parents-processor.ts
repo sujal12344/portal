@@ -3,7 +3,7 @@ import { configService } from '../../../../cache-common/ConfigService';
 import ducksRepository from '../../repositories/ducks';
 import { DuckProps } from '../../../../cache-common/models';
 
-const BREEDER_DAPP_ADDRESS = configService.getValue('BREEDER_DAPP_ADDRESS');
+const DUCK_BREEDER_DAPP_ADDRESS = configService.getValue('DUCK_BREEDER_DAPP_ADDRESS');
 const NODE_URL = configService.getValue('NODE_URL');
 
 function extractValue(key: string): string {
@@ -12,7 +12,7 @@ function extractValue(key: string): string {
 
 async function fetchData(endpoint: string) {
     try {
-        const url = `${NODE_URL}/addresses/data/${BREEDER_DAPP_ADDRESS}?matches=.%2A(${endpoint}).%2A`;
+        const url = `${NODE_URL}/addresses/data/${DUCK_BREEDER_DAPP_ADDRESS}?matches=.%2A(${endpoint}).%2A`;
         const response = await axios.get(url);
         return response.data;
     } catch (error) {

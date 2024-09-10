@@ -51,7 +51,7 @@ const collectFarmingRewardProxy = async (farmAddress, duckIds) => {
 
 const getDucksWithFarmingReward = async (farmAddress): Promise<EnrichedDuck[]> => {
     const { data: ducks } = await ducksService.fetchDucksOnAddress(farmAddress, {
-        on: [getAddress('FARMING_DAPP')],
+        on: [getAddress('DUCK_FARMING_DAPP')],
         details: true,
         size: 200_000,
     });
