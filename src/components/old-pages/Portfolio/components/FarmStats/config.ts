@@ -230,7 +230,7 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
             title: 'portfolio.ducks_number',
         },
         {
-            isVisible: showDefault,
+            isVisible: !showDefault,
             icon: capitalizationIcon,
             value: getDuckPrice({ loaded, ducksPrice, items }),
             tooltipText: 'portfolio.tooltips.farm_capitalization',
