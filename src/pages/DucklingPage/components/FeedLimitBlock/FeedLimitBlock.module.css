@@ -14,3 +14,13 @@
 a {
     color: var(--color-yellow);
 }
+
+.selectFeedLimit {
+    margin: 0 20px;
+    border-radius: 20px;
+    border: none;
+    height: 40px;
+    background: #054ad5;
+    color: white;
+    font-weight: 500;
+}

@@ -1773,6 +1773,7 @@
         "for": "Para",
         "or": "o",
         "no": "NO",
+        "available": "Disponible",
         "discount": "{{ percent }}% de descuento",
         "transaction_fee": "Tarifa de transacción",
         "generación_tooltip": "Número de generación: {{number}}",
@@ -3104,7 +3105,9 @@
                 "title": "Límite de Alimentación",
                 "action": "Incrementar",
                 "duck_hunt": "Recoge en Hunt",
-                "store": "Compra en la Tienda"
+                "store": "Compra en la Tienda",
+                "select_feed": "Seleccionar límite de alimentación",
+                "use_feed": "Usar alimentación"
             }
         },
         "errors": {

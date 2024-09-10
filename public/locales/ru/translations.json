@@ -948,6 +948,7 @@
         "for": "Для",
         "or": "или",
         "no": "НЕТ",
+        "available": "доступный",
         "discount": "скидка {{ percent }}%",
         "transaction_fee": "Комиссия",
         "generation_tooltip": "Номер поколения: {{number}}",
@@ -2267,7 +2268,9 @@
             },
             "feed_limit": {
                 "title": "Feed Limit",
-                "action": "Increase"
+                "action": "Increase",
+                "select_feed": "Выберите ограничение ленты",
+                "use_feed": "Использовать ленту"
             }
         },
         "errors": {

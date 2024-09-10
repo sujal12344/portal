@@ -1826,6 +1826,7 @@
         "for": "For",
         "or": "or",
         "no": "NO",
+        "available": "Available",
         "discount": "{{ percent }}% off",
         "transaction_fee": "Transaction Fee",
         "generation_tooltip": "Generation Number: {{number}}",
@@ -3328,7 +3329,9 @@
                 "title": "Feed Limit",
                 "action": "Increase",
                 "duck_hunt": "Collect in Hunt",
-                "store": "Buy in Store"
+                "store": "Buy in Store",
+                "select_feed": "Select Feed Limit",
+                "use_feed": "Use feed"
             }
         },
         "errors": {
