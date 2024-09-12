@@ -2609,7 +2609,8 @@
         "you_craft_mobile": "Selecciona un ítem para crear",
         "you_need": "Necesitas",
         "craft_btn": "Crear ítem",
-        "popover_header": "Necesitas tener:"
+        "popover_header": "Necesitas tener:",
+        "modal_success_text": "Has recibido un {{ item }} y 1 exp!"
     },
     "vmodals": {
         "buy_eggs": {

@@ -30,7 +30,9 @@ const ItemCraftPage = (): JSX.Element => {
             const prizeName = artefactService.getItemTitle(prize);
             const itemImage = artefactService.getItemImage(name);
             const itemName = artefactService.getItemTitle(name);
-            const quantityOwned = items?.filter(({ name: itemName }) => name === itemName).length || 0;
+            const quantityOwned =
+                items?.filter(({ name: itemName, isStaked, onSale }) => name === itemName && !isStaked && !onSale)
+                    .length || 0;
 
             itemsToBeCrafted.push({
                 prize: {
@@ -105,6 +107,7 @@ const ItemCraftPage = (): JSX.Element => {
                             <TransactionButton
                                 item={recipes[ind]}
                                 artefacts={items}
+                                prize={prize.name}
                                 assetId={assetId}
                                 assetValue={assetValue}
                                 refetch={refetch}
@@ -116,7 +119,9 @@ const ItemCraftPage = (): JSX.Element => {
                                 <img src={item.url} alt={item.name} className={`${st.image} ${st.itemImage}`} />
                                 <span
                                     style={
-                                        item.quantityOwned <= 10 ? { background: '#cc7373' } : { background: 'white' }
+                                        item.quantityOwned < item.amountNeeded
+                                            ? { background: '#cc7373' }
+                                            : { background: 'white' }
                                     }
                                     className={st.amount}
                                 >
@@ -131,6 +136,7 @@ const ItemCraftPage = (): JSX.Element => {
                             target={item.itemUsed}
                             t={t}
                             item={item}
+                            prize={prize.name}
                             buttonData={recipes[ind]}
                             artefacts={items}
                             assetId={assetId}

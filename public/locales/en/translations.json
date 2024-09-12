@@ -2827,7 +2827,8 @@
         "you_craft_mobile": "Select an item to craft",
         "you_need": "You need",
         "craft_btn": "Craft Item",
-        "popover_header": "You need to have:"
+        "popover_header": "You need to have:",
+        "modal_success_text": "You got an {{ item }} and 1 exp!"
     },
     "vmodals": {
         "buy_eggs": {

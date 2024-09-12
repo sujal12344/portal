@@ -1850,7 +1850,8 @@
         "you_craft_mobile": "Выберите предмет для создания",
         "you_need": "Вам нужно",
         "craft_btn": "Создать предмет",
-        "popover_header": "Вам нужно иметь:"
+        "popover_header": "Вам нужно иметь:",
+        "modal_success_text": "Вы получили {{ item }} и 1 exp"
     },
     "vmodals": {
         "buy_eggs": {

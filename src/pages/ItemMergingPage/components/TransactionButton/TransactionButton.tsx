@@ -6,7 +6,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import useAuth from '$/hooks/useAuth';
-import { showErrorMessage } from '$/services/utils';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { maxToFeedWithSignatureQueryKey } from '$/hooks/baby-ducks/useMaxToFeedWithSignature';
 
@@ -16,6 +16,7 @@ import { RecipeDataProps } from '../../assets/types';
 type TransactionButtonProps = {
     item: RecipeDataProps;
     artefacts: IArtefact[] | undefined;
+    prize: string;
     assetId: string;
     assetValue: number;
     refetch;
@@ -25,6 +26,7 @@ type TransactionButtonProps = {
 const TransactionButton = ({
     item,
     artefacts,
+    prize,
     assetId,
     assetValue,
     refetch,
@@ -54,6 +56,7 @@ const TransactionButton = ({
             await waitForTransaction();
             await invalidateQueryCache();
             await refetch();
+            showSuccessMessage(t, 'item_crafting.modal_success_text', { item: t(prize) });
         } catch (error) {
             transactionService.handleException(error, ({ message }) => showErrorMessage(t, message, error));
         }

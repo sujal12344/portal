@@ -12,6 +12,7 @@ interface Props {
     toggle: () => void;
     target: string;
     item: MergeableItemProps;
+    prize: string;
     buttonData: RecipeDataProps;
     artefacts: IArtefact[] | undefined;
     assetId: string;
@@ -26,6 +27,7 @@ const MobilePopOver = ({
     artefacts,
     target,
     item,
+    prize,
     buttonData,
     t,
     assetId,
@@ -50,6 +52,7 @@ const MobilePopOver = ({
             {item.quantityOwned > item.amountNeeded && (
                 <TransactionButton
                     item={buttonData}
+                    prize={prize}
                     artefacts={artefacts}
                     assetId={assetId}
                     assetValue={assetValue}
