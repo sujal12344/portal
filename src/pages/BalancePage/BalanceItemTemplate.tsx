@@ -22,7 +22,7 @@ const BalanceItemTemplate = (props: Props): JSX.Element => {
     const { cover, title, balance, price, tags, mainControls, isLoading, children } = props;
 
     return (
-        <div className={cn(classes.item, { [classes.loading]: isLoading })}>
+        <div className={cn(classes.item, { [classes.loading]: isLoading }, 'balance-page-item-event')}>
             <p className={classes.title}>
                 {cover && <img src={cover} className={classes.ico} alt="cover" />}
                 {title}

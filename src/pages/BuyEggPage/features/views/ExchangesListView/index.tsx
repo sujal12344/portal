@@ -12,7 +12,7 @@ interface Props {
 const ExchangesListView = ({ className }: Props): JSX.Element => (
     <div className={cn(st.list, className)}>
         {data.map(({ title, link, imgSrc }) => (
-            <ExternalLink key={title} className={st.item} href={link}>
+            <ExternalLink key={title} className={`${st.item}  buy-egg-page-list-event`} href={link}>
                 <img className={st.img} src={imgSrc} alt={title} />
 
                 {title}

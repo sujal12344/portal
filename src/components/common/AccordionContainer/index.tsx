@@ -30,11 +30,11 @@ const Accordion = ({ activeId, summaries, details, summariesClassName }: Props):
     );
 
     return (
-        <div className={st.layout}>
-            <div className={cn(st.summaries, summariesClassName)}>{itemsList}</div>
+        <div className={`${st.layout} guide-page-layout-event`}>
+            <div className={cn(st.summaries, summariesClassName, 'guide-page-summaries-event')}>{itemsList}</div>
 
             {isHorizontal && (
-                <div className={st.content}>
+                <div className={cn(st.content, 'guide-page-content-event')}>
                     <div className={st.contentInner}>{details[activeId]}</div>
                 </div>
             )}

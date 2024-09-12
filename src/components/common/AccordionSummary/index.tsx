@@ -44,6 +44,7 @@ const AccordionSummary: FC<Props> = ({
                 {
                     [st.isOpen]: isOpen,
                     [openClassName]: isOpen,
+                    'accordion-summary-is-open-event': isOpen,
                 },
                 className,
             )}

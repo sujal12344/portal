@@ -7,8 +7,6 @@ $default-padding: 20px;
     color: $color-white;
     display: flex;
     border-top: 1px solid $border-color;
-    border-bottom: 1px solid $border-color;
-    padding: $default-padding 0;
 
     @include media_768() {
         flex-direction: column;
@@ -50,10 +48,6 @@ $default-padding: 20px;
     @include media_768() {
         border-right: 0;
         max-width: none;
-    }
-
-    & .block {
-        border-bottom: 1px solid $border-color;
     }
 }
 
@@ -120,6 +114,12 @@ h5.text {
     color: #e18dd4;
 }
 
+.buttonLayout {
+    border-top: 1px solid $border-color;
+    border-bottom: 1px solid $border-color;
+    padding: $default-padding 0;
+}
+
 .links {
     display: flex;
     gap: 20px;
@@ -175,6 +175,7 @@ h5.text {
 
             &:hover:not(.active) {
                 background: #282f3b;
+                color: #ffffff9d;
                 transition: 0.2s ease-out;
             }
         }

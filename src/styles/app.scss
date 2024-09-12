@@ -20,6 +20,7 @@
 @import 'reset';
 @import 'app/layout/layout';
 @import 'app/layout/user-block';
+
 // Common
 @import 'app/common/bootstrap-reset';
 @import 'app/common/bootstrap-custom';
@@ -136,7 +137,7 @@ body {
 }
 
 .content-heading {
-    background-color: #19202e !important;
+    background-color: transparent !important;
     color: #fff !important;
 }
 
@@ -146,7 +147,7 @@ body {
 }
 
 .content-wrapper {
-    background-color: #19202e;
+    background-color: transparent !important;
 }
 
 .card.mb-4 .card-img-top {

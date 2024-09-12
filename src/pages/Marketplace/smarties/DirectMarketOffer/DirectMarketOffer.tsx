@@ -68,7 +68,7 @@ const DirectMarketOffer = ({ itemType }: Props): JSX.Element => {
     return (
         <Card
             isAuth
-            className={st.artefact}
+            className={`${st.artefact} marketplace-store-items-event`}
             coverClassName={st.cover}
             cover={<img src={artefactService.getItemImage(itemType)} alt={title} />}
             footer={footer}

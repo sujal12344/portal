@@ -1,0 +1,244 @@
+@import '/src/styles/mixins';
+
+// For futures event styles just copy and paste the classes and just change the styles.
+
+$darkerBgColor: #1f192e;
+$darkBarBgColor: #241d36;
+$lightBgColor: #2f2747;
+
+html,
+body {
+    background-color: $darkerBgColor !important;
+    background-image: url('./bg-images/halloween-pumpkin-bg-image.png');
+    background-repeat: repeat;
+    background-size: cover;
+    animation: rain-pumpkins-event 3600s infinite;
+
+    &:has(.header-actions-pause-event-animation-active) {
+        animation: none;
+    }
+}
+
+.header-actions-pause-event-animation {
+    background-color: $lightBgColor !important;
+    border-radius: 20px;
+    margin-left: 10px;
+    padding: 6px 8px;
+    min-width: 160px;
+    color: white;
+}
+
+.header-actions-pause-event-animation-active {
+    background-color: $lightBgColor;
+    filter: brightness(1.4);
+}
+
+.landing-page-event {
+    background-color: $darkerBgColor !important;
+
+    .landing-page-in-numbers-event:not(:hover) {
+        background-color: $darkerBgColor !important;
+    }
+}
+
+.portfolio-pagination-event {
+    background-color: $lightBgColor !important;
+    border-color: $lightBgColor !important;
+}
+
+.component-button-event {
+    &:not(.card-component-event .component-button-event) {
+        background-color: $lightBgColor !important;
+    }
+}
+
+.header-actions-item-event {
+    background-color: $lightBgColor !important;
+}
+
+.sidebar-event {
+    background-color: $lightBgColor !important;
+
+    .sidebar-link-event {
+        &:hover {
+            background-color: $darkBarBgColor !important;
+        }
+    }
+
+    .sidebar-link-event-active {
+        background: $darkBarBgColor !important;
+    }
+}
+
+.preloader-event {
+    background-color: $darkerBgColor !important;
+
+    .logo-svg-bg-event {
+        fill: $lightBgColor;
+        animation: preloader-svg-duck-load-event 1s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+    }
+
+    .logo-svg-color-event {
+        fill: $lightBgColor !important;
+    }
+}
+
+.modal-content {
+    background-color: $darkerBgColor !important;
+}
+
+.marketplace-sidebar-event,
+.rental-sidebar-event {
+    background-color: $darkBarBgColor !important;
+}
+
+.marketplace-filter-button-event:not(.marketplace-filter-button-event-active) {
+    background-color: $lightBgColor !important;
+}
+
+.marketplace-filter-tabs-auction-event,
+.marketplace-filter-tabs-event {
+    background: $lightBgColor !important;
+}
+
+.marketplace-store-items-event {
+    background-color: $lightBgColor !important;
+}
+
+.hatch-page-content-event {
+    background-color: $darkBarBgColor !important;
+}
+
+.hatch-page-animal-links-event:not(.hatch-page-animal-links-event-active) {
+    background-color: $lightBgColor !important;
+
+    &:hover {
+        filter: brightness(0.9);
+    }
+}
+
+.breeding-page-left-tab-container-event {
+    background-color: $darkBarBgColor !important;
+}
+
+.pool-item-event:not(:has(.highcharts-background)) {
+    background-color: $lightBgColor !important;
+}
+
+.pool-item-event .highcharts-background {
+    fill: $lightBgColor !important;
+}
+
+.cfpage-item-event {
+    background: rgba($lightBgColor, 0.5) !important;
+    border: 1px solid #ffffff24;
+}
+
+.cfpage-button-event {
+    background-color: $lightBgColor !important;
+    &:hover {
+        filter: brightness(1.4) !important;
+    }
+}
+
+.guide-page-layout-event,
+.guide-page-summary-event {
+    background-color: transparent !important;
+}
+
+.guide-page-summary-event {
+    &:hover {
+        background: $lightBgColor !important;
+    }
+
+    &.accordion-summary-is-open-event {
+        background: $darkBarBgColor !important;
+    }
+}
+
+.guide-page-content-event {
+    background-color: rgba($darkerBgColor, 0.9) !important;
+}
+
+.guide-page-summaries-event {
+    background-color: rgba($darkBarBgColor, 0.9) !important;
+    position: relative;
+
+    &:after {
+        content: '';
+        position: absolute;
+        left: 100%;
+        background: $light-gray;
+        width: 1px;
+        height: 100%;
+    }
+}
+
+.accordion-summary-egg-title-event {
+    background: $darkBarBgColor !important;
+
+    &:hover {
+        background: $lightBgColor !important;
+    }
+}
+
+.buy-egg-page-list-event {
+    background: $lightBgColor !important;
+}
+
+.referrals-page-table-event {
+    background: $darkBarBgColor !important;
+
+    .referrals-page-table-row-event {
+        background: $lightBgColor !important;
+    }
+}
+
+.balance-page-item-event {
+    &:hover {
+        background: $lightBgColor !important;
+    }
+
+    .balance-page-lease-container-event {
+        background: $darkerBgColor !important;
+
+        .balance-page-lease-button-container-event,
+        .balance-page-lease-item-container {
+            background: $darkBarBgColor !important;
+
+            .balance-page-lease-button-event {
+                background: $lightBgColor !important;
+                filter: brightness(1.4);
+            }
+        }
+
+        .balance-page-lease-input-container {
+            background: $darkBarBgColor !important;
+            border-color: $darkerBgColor !important;
+        }
+    }
+}
+
+@keyframes preloader-svg-duck-load-event {
+    0% {
+        fill: $lightBgColor;
+    }
+
+    50% {
+        fill: $darkBarBgColor;
+    }
+
+    99% {
+        fill: $lightBgColor;
+    }
+}
+
+@keyframes rain-pumpkins-event {
+    from {
+        background-position: 0 0px;
+    }
+
+    to {
+        background-position: 100000px 200000px;
+    }
+}

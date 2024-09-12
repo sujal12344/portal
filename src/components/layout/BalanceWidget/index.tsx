@@ -33,7 +33,7 @@ const BalanceWidget: FC<IProps> = ({ active, className }) => {
     const peteTitle = useMemo(() => stringifyFloat(toPete(peteBalance), 4), [peteBalance]);
 
     return (
-        <div className={cn(st.widget, { [st.active]: active }, className)}>
+        <div className={cn(st.widget, { [st.active]: active }, className, 'header-actions-item-event')}>
             <BalanceItem title={eggsTitle} icon={icoEgg} color="default" />
             {vEggsBalance !== 0 && <BalanceItem title={vEggTitle} icon={icoEgg} color="pink" />}
             <BalanceItem title={wavesTitle} icon={icoWaves} color="default" />

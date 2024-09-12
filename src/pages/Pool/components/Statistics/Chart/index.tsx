@@ -49,7 +49,7 @@ const Chart: React.FC<IVolumeChart> = ({ volumeData }) => {
     };
     gray(Highcharts);
     return (
-        <div className={st.container}>
+        <div className={`${st.container} pool-item-event`}>
             <HighchartsReact
                 highcharts={Highcharts}
                 options={options}

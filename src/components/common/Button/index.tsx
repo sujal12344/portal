@@ -88,6 +88,7 @@ const Button = forwardRef<any, Props>((props, ref) => {
             [st.withoutRadius]: withoutRadius,
         },
         className,
+        'component-button-event',
     );
 
     if (external && !disabled) {

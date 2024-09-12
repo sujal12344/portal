@@ -17,7 +17,7 @@ const UserReferenceRankingTable: FC<IUserReferenceRankingTable> = ({ ranking }) 
         <div className={st.container}>
             <h4 className={st.text}>{t('referrals.ranking_title')}</h4>
             <section className={st.sectionTable}>
-                <table>
+                <table className="referrals-page-table-event">
                     <thead>
                         <tr>
                             <th>N</th>
@@ -28,7 +28,7 @@ const UserReferenceRankingTable: FC<IUserReferenceRankingTable> = ({ ranking }) 
                     <tbody>
                         {ranking?.length
                             ? ranking?.map(({ _id, countEarnings, countTotal }, length) => (
-                                  <tr key={_id}>
+                                  <tr key={_id} className="referrals-page-table-row-event">
                                       <td>{length + 1}</td>
                                       <td>
                                           <Link to={`/portfolio/${_id}/all`}>{_id}</Link>

@@ -49,7 +49,7 @@ const HatchPage = ({
 
     return (
         <div className={st.layout}>
-            <div className={st.content}>
+            <div className={`${st.content} hatch-page-content-event`}>
                 <IntroductionText Texts={Texts} links={links} Buttons={Buttons} />
                 <AnimalToHatch pathname={pathname} />
                 <HatchGenesisRow

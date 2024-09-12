@@ -4,6 +4,7 @@
 .mainContainer {
     display: grid;
     grid-template-columns: 0.3fr 1fr;
+    border-top: 1px solid $border-color;
 }
 
 .leftTabContainer {
@@ -11,13 +12,11 @@
     flex-direction: column;
     width: 460px;
     border-right: 1px solid $border-color;
-    gap: 20px;
-    min-height: 90dvh;
+    min-height: 91.6dvh;
     color: #e8e8e8;
 
     & > * {
-        padding: 0 40px;
-        padding-bottom: 20px;
+        padding: 20px 40px;
 
         &:not(:last-child) {
             border-bottom: 1px solid $border-color;

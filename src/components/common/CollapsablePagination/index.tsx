@@ -58,7 +58,7 @@ const CollapsablePagination: FC<IProps> = ({
         <PaginationItem key={num}>
             <PaginationLink
                 onClick={(e) => clickOnPage(num, e)}
-                className={cn({ active: currentPage === num })}
+                className={cn({ active: currentPage === num }, { 'portfolio-pagination-event': currentPage !== num })}
                 href="#"
             >
                 {num}
@@ -70,7 +70,12 @@ const CollapsablePagination: FC<IProps> = ({
         <Pagination size="md" className={className} style={{ justifyContent: 'center' }}>
             {currentPage !== 1 && (
                 <PaginationItem disabled={currentPage <= 0}>
-                    <PaginationLink previous href="#" onClick={clickOnPrevPage} />
+                    <PaginationLink
+                        previous
+                        href="#"
+                        onClick={clickOnPrevPage}
+                        className="portfolio-pagination-event"
+                    />
                 </PaginationItem>
             )}
 
@@ -97,7 +102,7 @@ const CollapsablePagination: FC<IProps> = ({
 
             {pagesNumber > 0 && currentPage !== pagesNumber && (
                 <PaginationItem>
-                    <PaginationLink next href="#" onClick={clickOnNextPage} />
+                    <PaginationLink next href="#" onClick={clickOnNextPage} className="portfolio-pagination-event" />
                 </PaginationItem>
             )}
         </Pagination>

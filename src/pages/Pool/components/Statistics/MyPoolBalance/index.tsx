@@ -52,7 +52,7 @@ const MyPoolBalance: FC<Props> = ({
     });
 
     return (
-        <div className={cn(st.container, { [st.disabled]: disabled })}>
+        <div className={cn(st.container, 'pool-item-event', { [st.disabled]: disabled })}>
             <div className={st.title}>{t('pool.main.my_pool_balance.title')}</div>
 
             <div className={st.list}>
@@ -77,7 +77,7 @@ const MyPoolBalance: FC<Props> = ({
 
                 <div className={st.infoItem}>
                     <div className={st.infoLabel}>{t('pool.main.my_pool_balance.share_of_pool')}</div>
-                    <div className={st.infoValue}>{`${(share * 100).toFixed(2)}%` ?? '-'}</div>
+                    <div className={st.infoValue}>{`${(share * 100).toFixed(2)}%` || '-'}</div>
                 </div>
             </div>
 

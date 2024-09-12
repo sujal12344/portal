@@ -37,7 +37,7 @@ const BuyEggAccordionSummary: FC<Props> = ({
                         id={id}
                         onClick={onClick}
                         href={href}
-                        className={cn(titleClassName, st.title, st.external)}
+                        className={cn(titleClassName, st.title, st.external, 'accordion-summary-egg-title-event')}
                         target="_blank"
                         rel="noreferrer"
                     >
@@ -52,7 +52,7 @@ const BuyEggAccordionSummary: FC<Props> = ({
                         id={id}
                         onClick={onClick}
                         to={href}
-                        className={cn(titleClassName, st.title)}
+                        className={cn(titleClassName, st.title, 'accordion-summary-egg-title-event')}
                         activeClassName={st.isOpen}
                     >
                         {title}
@@ -61,7 +61,7 @@ const BuyEggAccordionSummary: FC<Props> = ({
             }
 
             if (isAlwaysOpen) {
-                return <p className={cn(titleClassName, st.title)}>{title}</p>;
+                return <p className={cn(titleClassName, st.title, 'accordion-summary-egg-title-event')}>{title}</p>;
             }
         },
         [href, isAlwaysOpen, isExternal, title, turnOffRouting],
@@ -70,7 +70,12 @@ const BuyEggAccordionSummary: FC<Props> = ({
     return (
         <AccordionSummary
             id={id}
-            className={cn(st.summary, { [st.hidden]: isHidden, [st.alwaysOpen]: isAlwaysOpen })}
+            className={cn(st.summary, {
+                [st.hidden]: isHidden,
+                [st.alwaysOpen]: isAlwaysOpen,
+                'accordion-summary-event-hidden': isHidden,
+                'accordion-summary-event': isAlwaysOpen,
+            })}
             openClassName={cn(st.isOpen, openClassName)}
             titleClassName={cn(st.title, { [st.external]: isExternal })}
             isOpen={isAlwaysOpen || activeId === id}

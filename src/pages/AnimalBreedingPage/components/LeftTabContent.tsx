@@ -41,7 +41,7 @@ const LeftTabContent = ({ url, felineIsEnabled }: LeftTabContentProps): JSX.Elem
 
     return (
         <>
-            <div className={st.leftTabContainer}>
+            <div className={`${st.leftTabContainer} breeding-page-left-tab-container-event`}>
                 <div className={st.pageDescriptionContainer}>
                     <p>
                         <Trans

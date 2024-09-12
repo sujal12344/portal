@@ -25,7 +25,7 @@ const LPReward: FC<{ disabled?: boolean; availableToClaim: number; alreadyClaime
     });
 
     return (
-        <div className={cn(st.container, { [st.disabled]: disabled })}>
+        <div className={cn(st.container, 'pool-item-event', { [st.disabled]: disabled })}>
             <div className={st.title}>{t('pool.main.lp_reward.title')}</div>
 
             <div className={st.info}>

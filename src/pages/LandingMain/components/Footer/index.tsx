@@ -5,7 +5,7 @@ const Footer = (): JSX.Element => {
     const { t } = useTranslation();
 
     return (
-        <div className="landing-page__footer footer">
+        <div className="landing-page__footer footer landing-page-event">
             <div className="ui-container footer__container">
                 <div className="footer__powered">{t('landing_main.socials.powered')}</div>
                 <div className="footer__policy">

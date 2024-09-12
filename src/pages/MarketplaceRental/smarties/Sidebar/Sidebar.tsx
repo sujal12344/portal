@@ -34,7 +34,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
     const handleClick = useEffectiveCallback(() => setOpen((oldOpen) => !oldOpen));
 
     return (
-        <div className={cn(st.sidebar, { [st.opened]: isOpened }, className)}>
+        <div className={cn(st.sidebar, { [st.opened]: isOpened }, 'rental-sidebar-event', className)}>
             <div className={st.textContainer}>
                 <ExternalLink href={MarketplaceLinks.Rental_HowRentDuck}>
                     {t('marketplace_rental.how_rent_duck')}

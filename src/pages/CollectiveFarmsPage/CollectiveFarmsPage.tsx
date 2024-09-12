@@ -269,7 +269,7 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
                                 <Trans i18nKey="collective_farms.description" />
                             </small>
                         </div>
-                        <div className="col-12 col-md-4 col-sm-6 pt-4 pb-4 mt-4 no-eggs-tip text-center">
+                        <div className="col-12 col-md-4 col-sm-6 pt-4 pb-4 mt-4 no-eggs-tip text-center cfpage-item-event">
                             <Trans i18nKey="collective_farms.no_eggs_tip" />
                             <div className="card-footer">
                                 <a href={ROUTES.POOL} type="button" className="card__button mb-2 btn btn-secondary">
@@ -280,7 +280,7 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
                                     <a
                                         href={COMMUNITY_LINK}
                                         target="_blank"
-                                        className="card__button card__button-gray mr-2 link-unstyled text-white btn-rounds"
+                                        className="card__button card__button-gray mr-2 link-unstyled text-white btn-rounds cfpage-button-event"
                                         rel="noreferrer"
                                     >
                                         <Trans i18nKey="collective_farms.rounds" />
@@ -289,7 +289,7 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
                                     <a
                                         href="https://swop.fi/exchange/3PEeJQRJT4v4XvSUBPmxhdWKz439nae7KtQ?from=WAVES&to=C1iWsKGqLwjHUndiQ7iXpdmPum9PeCDFfyXBdJJosDRS"
                                         type="button"
-                                        className="card__button card__button-gray mr-0 link-unstyled text-white btn-swop"
+                                        className="card__button card__button-gray mr-0 link-unstyled text-white btn-swop cfpage-button-event"
                                         target="_blank"
                                         rel="noreferrer"
                                     >

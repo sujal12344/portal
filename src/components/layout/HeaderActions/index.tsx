@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +14,7 @@ import Icon from '$/components/common/Icon';
 import Input from '$/components/common/Input';
 import Notifier from '$/components/layout/Notifier';
 import BalanceWidget from '$/components/layout/BalanceWidget';
+import { useEventBackgroundHasAnimations } from '$/hooks/features/useEventStyles';
 
 import useSearch from './hooks';
 import st from './HeaderActions.module.scss';
@@ -31,6 +32,23 @@ const HeaderActions: FC<IProps> = ({ className, widgetClassName }) => {
     const { isShowSearch, search, searchRef, handleToggleSearch, handleChangeSearch, handleSearchSubmit } = useSearch();
 
     const isAuthenticated = Boolean(address);
+
+    const eventIsEnabled = useEventBackgroundHasAnimations();
+
+    const [animationIsDisabled, setAnimationIsDisabled] = useState(
+        Boolean(localStorage.getItem('animationIsDisabled')),
+    );
+
+    const onHandleEventAnimation = () => {
+        const IsDisabled = Boolean(localStorage.getItem('animationIsDisabled'));
+        if (IsDisabled) {
+            localStorage.removeItem('animationIsDisabled');
+            setAnimationIsDisabled(true);
+        } else {
+            localStorage.setItem('animationIsDisabled', 'true');
+            setAnimationIsDisabled(Boolean(false));
+        }
+    };
 
     return (
         <div className={cn(st.actions, { [st.isShowSearch]: isShowSearch }, className)} ref={searchRef}>
@@ -59,10 +77,25 @@ const HeaderActions: FC<IProps> = ({ className, widgetClassName }) => {
                 />
             </form>
 
-            <button type="button" className={cn(st.action, st.searchBtn)} onClick={handleToggleSearch}>
+            <button
+                type="button"
+                className={cn(st.action, st.searchBtn, 'header-actions-item-event')}
+                onClick={handleToggleSearch}
+            >
                 <Icon size="middle" item={icoSearch} className={cn(st.ico, st.icoSearch)} />
                 <Icon item={icoClose} className={cn(st.ico, st.icoClose)} />
             </button>
+            {eventIsEnabled && (
+                <button
+                    type="button"
+                    onClick={onHandleEventAnimation}
+                    className={cn('header-actions-pause-event-animation', {
+                        'header-actions-pause-event-animation-active': animationIsDisabled,
+                    })}
+                >
+                    {animationIsDisabled ? 'Enable Animation' : 'Pause Animation'}
+                </button>
+            )}
         </div>
     );
 };

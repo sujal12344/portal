@@ -62,7 +62,7 @@ export const CardTemplate: FC<IDuckCard> = (props) => {
     };
 
     return (
-        <div className={cn(st.card, className)} style={style}>
+        <div className={cn(st.card, className, 'card-component-event')} style={style}>
             {renderContent()}
 
             {secondSection && <div className={cn(st.secondSection, secondSectionClassName)}>{secondSection}</div>}

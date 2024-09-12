@@ -28,7 +28,7 @@ const LandingMain = (): JSX.Element => {
     }, []);
 
     return (
-        <div className={`landing-page ${`landing-page--${i18n.language}`}`}>
+        <div className={`landing-page ${`landing-page--${i18n.language} landing-page-event`}`}>
             <ProgressBar />
 
             <Header />

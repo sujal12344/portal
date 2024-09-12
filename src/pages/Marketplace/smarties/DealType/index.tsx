@@ -27,7 +27,11 @@ const DealType: FC<IProps> = ({ className }) => {
                 {t('marketplace.deal_type.title')}
             </Title>
 
-            <div className={cn(st.tabs, { [st.auction]: isAuction })}>
+            <div
+                className={cn(st.tabs, { [st.auction]: isAuction }, 'marketplace-filter-tabs-event', {
+                    'marketplace-filter-tabs-auction-event': isAuction,
+                })}
+            >
                 <button
                     type="button"
                     className={cn(st.btn, { [st.active]: !isAuction })}

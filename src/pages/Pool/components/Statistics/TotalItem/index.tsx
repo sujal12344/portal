@@ -10,7 +10,7 @@ type Props = {
 };
 
 const Total: FC<Props> = ({ title, value, className }) => (
-    <div className={cn(st.container, className)}>
+    <div className={cn(st.container, 'pool-item-event', className)}>
         <div className={st.title}>{title}</div>
         <div className={st.value}>{value}</div>
     </div>

@@ -33,19 +33,27 @@ const SidebarNavItem = (props: Props): JSX.Element => {
 
     if (external) {
         link = (
-            <a href={path} className={st.link} rel="noopener noreferrer" target="_blank">
+            <a href={path} className={`${st.link} sidebar-link-event`} rel="noopener noreferrer" target="_blank">
                 {img}
             </a>
         );
     } else if (internal) {
         link = (
-            <a href={path} className={st.link} rel="noopener noreferrer">
+            <a href={path} className={`${st.link} sidebar-link-event`} rel="noopener noreferrer">
                 {img}
             </a>
         );
     } else {
         link = (
-            <Link to={path} className={cn(st.link, { [st.active]: pathname.includes(path) })}>
+            <Link
+                to={path}
+                className={cn(
+                    st.link,
+                    'sidebar-link-event',
+                    { [st.active]: pathname.includes(path) },
+                    { 'sidebar-link-event-active': pathname.includes(path) },
+                )}
+            >
                 <div className={st.newContainer}>
                     {isNew && <span className={st.new}>NEW</span>}
                     {isBeta && <span className={st.new}>BETA</span>}

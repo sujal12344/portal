@@ -16,7 +16,7 @@ const TITLES = {
     [ROUTES.CANINES_BREEDING]: 'header.canines_breeding',
     [ROUTES.FELINES_BREEDING]: 'header.felines_breeding',
     [ROUTES.COLLECTIVE_FARMS]: 'header.collective_farms',
-    [ROUTES.GUIDE]: 'header.guide',
+    [ROUTES.GUIDE.slice(0, -1)]: 'header.guide',
     [ROUTES.RAFFLE]: 'header.raffle',
     [ROUTES.BALANCE]: 'header.balance',
     [ROUTES.REFERRALS]: 'header.referrals',

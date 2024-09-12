@@ -78,22 +78,22 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps): JSX.Elemen
     }, []);
 
     return (
-        <section className={styles.sectionMain}>
+        <section className={`${styles.sectionMain} balance-page-lease-container-event`}>
             <div className={styles.containerLease}>
                 <h4>{t('balance.leasing.title')}</h4>
-                <div className={styles.containerButtonsLease}>
+                <div className={`${styles.containerButtonsLease}  balance-page-lease-button-container-event`}>
                     <button
                         type="button"
                         id={isLease ? styles.selectButtonLease : ''}
                         onClick={handleLease}
-                        className={styles.buttonLease}
+                        className={`${styles.buttonLease} ${isLease ? 'balance-page-lease-button-event' : ''}`}
                     >
                         {t('balance.leasing.button_lease')}
                     </button>
                     <button
                         type="button"
                         id={!isLease ? styles.selectButtonLease : ''}
-                        className={styles.buttonCancelLease}
+                        className={`${styles.buttonCancelLease} ${!isLease ? 'balance-page-lease-button-event' : ''}`}
                         onClick={handleCancelLease}
                     >
                         {t('balance.leasing.button_my_leases')}
@@ -104,7 +104,7 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps): JSX.Elemen
                     {isLease ? (
                         <div className={styles.containerInputLease}>
                             <div className={styles.containerInput}>
-                                <div className={styles.inputNumber}>
+                                <div className={`${styles.inputNumber} balance-page-lease-input-container`}>
                                     <button onClick={maxValue} type="button">
                                         MAX
                                     </button>
@@ -126,7 +126,7 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps): JSX.Elemen
                     ) : (
                         <div className={styles.containerMyLease}>
                             {leases.map((lease) => (
-                                <div key={lease.id} className={styles.leaseItem}>
+                                <div key={lease.id} className={`${styles.leaseItem} balance-page-lease-item-container`}>
                                     <div className={styles.leaseValue}>
                                         <div className={styles.img}>
                                             {cover && <img src={cover} className={styles.ico} alt="cover" />}

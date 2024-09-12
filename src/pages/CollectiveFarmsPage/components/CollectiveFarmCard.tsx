@@ -43,7 +43,7 @@ const CollectiveFarmCard: FC<IProps> = (props) => {
 
     return (
         <div className="card-cover">
-            <div className="card mb-4 collective-farms__card mt-4">
+            <div className="card mb-4 collective-farms__card mt-4 cfpage-item-event">
                 <div className="card-body card-body duck-card-body">
                     <Link className="link-unstyled text-white" to={collectiveFarmLink}>
                         <h3

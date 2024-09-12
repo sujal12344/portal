@@ -23,7 +23,9 @@ const TypeButton: FC<IProps> = ({ disabled, type }) => {
         <button
             disabled={disabled}
             type="button"
-            className={cn(st.btn, { [st.active]: currentParam === type })}
+            className={cn(st.btn, { [st.active]: currentParam === type }, 'marketplace-filter-button-event', {
+                'marketplace-filter-button-event-active': currentParam === type,
+            })}
             onClick={handleClick}
         >
             {t(`marketplace.things.${type}`)}

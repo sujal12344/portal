@@ -17,7 +17,11 @@ const StrategyItem: FC<IProps> = ({ children, type }) => {
     const handleClick = useCallback((slug) => () => handleChangeParam(slug), [handleChangeParam]);
 
     return (
-        <div className={cn(st.item, { [st.active]: currentParam === type })}>
+        <div
+            className={cn(st.item, { [st.active]: currentParam === type }, 'marketplace-filter-button-event', {
+                'marketplace-filter-button-event-active': currentParam === type,
+            })}
+        >
             <button type="button" className={st.btn} onClick={handleClick(type)}>
                 {t(`marketplace.strategies.${type}.title`)}
             </button>

@@ -18,7 +18,7 @@ const Preloader: FC<IProps> = ({ isFullSize, topText, subText, svgClass, textCla
     const { t } = useTranslation();
 
     return (
-        <div className={cn(st.preloader, { [st.fullPage]: isFullSize }, className)}>
+        <div className={cn(st.preloader, 'preloader-event', { [st.fullPage]: isFullSize }, className)}>
             {topText && <p className={cn('top-text', textClass)}>{t(topText)}</p>}
 
             <div className={svgClass}>

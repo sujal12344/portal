@@ -17,7 +17,7 @@ const UserReferenceTable: FC<IUserReferenceTable> = ({ references }) => {
         <div className={st.container}>
             <h4 className={st.text}>{t('referrals.hunt_title')}</h4>
             <section className={st.sectionTable}>
-                <table>
+                <table className="referrals-page-table-event">
                     <thead>
                         <tr>
                             <th>N</th>
@@ -29,7 +29,7 @@ const UserReferenceTable: FC<IUserReferenceTable> = ({ references }) => {
                     <tbody>
                         {references?.length
                             ? references?.map(({ _id, address, earnings, lastEarnings }, length) => (
-                                  <tr key={_id}>
+                                  <tr key={_id} className="referrals-page-table-row-event">
                                       <td>{length + 1}</td>
                                       <td>
                                           <Link to={`/portfolio/${address}/all`}>{address}</Link>

@@ -13,13 +13,15 @@ import NewsModal from '$/components/modals/NewsModal';
 import CharityFirstJuneModal from '$/components/modals/CharityFirstJuneModal';
 import history from '$/services/history';
 import UnderConstructionPage from '$/pages/UnderConstructionPage';
-import '$/styles/global.css';
 
+import '$/styles/global.css';
+import useEventStyles from './hooks/features/useEventStyles';
 import Routes from './Routes';
 import './Vendor';
 
 const App = (): JSX.Element => {
     useDynamicVh();
+    useEventStyles();
 
     const isUnderConstruction = useAppConfig('DEV', 'DISABLE_UI');
 

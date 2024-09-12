@@ -44,7 +44,7 @@ const Guide: FC<WithTranslation> = () => {
     const history = useHistory();
 
     const handleClick = useEffectiveCallback(({ currentTarget: { id } }: SyntheticEvent<HTMLButtonElement>) => {
-        history.replace(getUrl(ROUTES.GUIDE, { tab: id }));
+        history.replace(`${getUrl(ROUTES.GUIDE, { tab: id })}pageTitle=Guide ${id}`);
     });
 
     const summaries = useMemo(() => getItems({ activeId: tab, handleClick }), [tab, handleClick]);

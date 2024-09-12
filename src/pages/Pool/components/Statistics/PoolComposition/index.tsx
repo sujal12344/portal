@@ -10,7 +10,7 @@ const PoolComposition: FC<{ balances: Balance[] }> = ({ balances }) => {
     const { t } = useTranslation();
 
     return (
-        <div className={st.container}>
+        <div className={`${st.container} pool-item-event`}>
             <div className={st.title}>{t('pool.main.pool_composition.title')}</div>
 
             <table className={st.table}>

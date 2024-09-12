@@ -25,7 +25,7 @@ const IntroductionText = ({ Texts, links, Buttons }: IntroductionTextProps): JSX
                     ))}
                 </div>
             </div>
-            <div className={st.layout}>
+            <div className={st.buttonLayout}>
                 <Buttons />
             </div>
         </>

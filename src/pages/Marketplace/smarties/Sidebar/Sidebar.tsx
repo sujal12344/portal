@@ -123,7 +123,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
 
     const handleClick = useEffectiveCallback(() => setOpen((oldOpen) => !oldOpen));
     return (
-        <div className={cn(st.sidebar, { [st.opened]: isOpened }, className)}>
+        <div className={cn(st.sidebar, { [st.opened]: isOpened }, 'marketplace-sidebar-event', className)}>
             <div className={st.textContainer}>
                 <p>{t('marketplace.description')}</p>
 

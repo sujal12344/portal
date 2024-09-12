@@ -15,7 +15,7 @@ const GuideAccordionSummary: FC<Props> = ({ children, activeId, id, ...props }) 
     <AccordionSummary
         id={id}
         isOpen={id === activeId}
-        className={st.summary}
+        className={`${st.summary} guide-page-summary-event`}
         openClassName={st.isOpen}
         titleClassName={st.title}
         {...props}

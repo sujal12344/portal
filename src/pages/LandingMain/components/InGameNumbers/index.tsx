@@ -8,14 +8,14 @@ const InGameNumbers = (): JSX.Element => {
     const cards = useInGameCards();
 
     return (
-        <div className="landing-page__inGame inGame">
-            <div className="ui-container inGame__container">
-                <div className="inGame__cell inGame__cell--title">
+        <div className="landing-page__inGame inGame landing-page-event">
+            <div className="ui-container inGame__container ">
+                <div className="inGame__cell inGame__cell--title landing-page-event">
                     <div className="inGame__title">{t('landing_main.in_game.title')}</div>
                 </div>
                 {cards.map((card, i) => (
                     <div className="inGame__cell inGame__cell--card" key={card.title}>
-                        <div className="inGame__card">
+                        <div className="inGame__card landing-page-in-numbers-event">
                             <div className="inGame__card-iw">
                                 <div className="inGame__card-title">
                                     {card.title}

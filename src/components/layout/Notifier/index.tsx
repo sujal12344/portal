@@ -67,7 +67,12 @@ const Notifier: FC<Props> = ({ className }) => {
 
     return (
         <div className={cn(st.wrapper, className)} ref={parentRef}>
-            <button type="button" className={cn(st.bell, { [st.active]: isOpen })} onClick={handleToggle} ref={ref}>
+            <button
+                type="button"
+                className={cn(st.bell, { [st.active]: isOpen }, 'header-actions-item-event')}
+                onClick={handleToggle}
+                ref={ref}
+            >
                 <Icon size="middle" item={icoBell} />
 
                 {Boolean(unreadCount) && <span className={st.unreadCount}>{unreadCount}</span>}

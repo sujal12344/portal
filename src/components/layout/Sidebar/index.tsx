@@ -13,12 +13,12 @@ const Sidebar: FC = () => {
     const { isTablet } = useWindowSize();
 
     const sidebar = (
-        <aside className={st.sidebar}>
-            {isTablet && <HeaderActions className={st.actions} widgetClassName={st.balanceWidget} />}
+        <aside className={`${st.sidebar} sidebar-event`}>
+            {isTablet && <HeaderActions className={`${st.actions} sidebar-event`} widgetClassName={st.balanceWidget} />}
 
             <div className={st.navContainer}>
-                <SidebarNav className={st.sidebarContent} />
-                <SidebarTechLinks className={st.techLinks} />
+                <SidebarNav className={`${st.sidebarContent} sidebar-event`} />
+                <SidebarTechLinks className={`${st.techLinks} sidebar-event`} />
             </div>
         </aside>
     );
@@ -27,7 +27,9 @@ const Sidebar: FC = () => {
         return (
             <>
                 <MetaVerseBtn />
-                <MobileScrollerContainer contentClassName={st.scrollerContainer}>{sidebar}</MobileScrollerContainer>
+                <MobileScrollerContainer contentClassName={`${st.scrollerContainer} sidebar-event`}>
+                    {sidebar}
+                </MobileScrollerContainer>
             </>
         );
     }
