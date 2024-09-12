@@ -127,6 +127,23 @@ const felinesRepository = {
         await FelinePropsModel.bulkWrite(updateParams);
     },
 
+    updateOffspring: async (parent1: string, parent2: string, offspring: string, parents: string[]): Promise<void> => {
+        await FelinePropsModel.updateMany({ assetId: { $in: [parent1, parent2] } }, { $set: { offspring } }).exec();
+        await FelinePropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
+    },
+
+    getNoParents: async (): Promise<FelineProps[]> => {
+        const felines = await FelinePropsModel.find({
+            $or: [
+                { offspring: null },
+                { offspring: { $exists: false } },
+                { parents: { $size: 0 } },
+                { parents: { $exists: false } },
+            ],
+        }).exec();
+        return felines;
+    },
+
     batchRemove: async (assetIds: string[]): Promise<void> => {
         await FelinePropsModel.deleteMany({ assetId: { $in: assetIds } }).exec();
     },

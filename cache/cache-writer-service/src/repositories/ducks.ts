@@ -200,7 +200,12 @@ const ducksRepository = {
 
     getNoParents: async (): Promise<DuckProps[]> => {
         const ducks = await DuckPropsModel.find({
-            $or: [{ offspring: null }, { offspring: { $exists: false } }],
+            $or: [
+                { offspring: null },
+                { offspring: { $exists: false } },
+                { parents: { $size: 0 } },
+                { parents: { $exists: false } },
+            ],
         }).exec();
         return ducks;
     },

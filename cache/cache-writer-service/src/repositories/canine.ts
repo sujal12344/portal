@@ -126,6 +126,23 @@ const caninesRepository = {
         await CaninePropsModel.bulkWrite(updateParams);
     },
 
+    updateOffspring: async (parent1: string, parent2: string, offspring: string, parents: string[]): Promise<void> => {
+        await CaninePropsModel.updateMany({ assetId: { $in: [parent1, parent2] } }, { $set: { offspring } }).exec();
+        await CaninePropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
+    },
+
+    getNoParents: async (): Promise<CanineProps[]> => {
+        const canines = await CaninePropsModel.find({
+            $or: [
+                { offspring: null },
+                { offspring: { $exists: false } },
+                { parents: { $size: 0 } },
+                { parents: { $exists: false } },
+            ],
+        }).exec();
+        return canines;
+    },
+
     batchRemove: async (assetIds: string[]): Promise<void> => {
         await CaninePropsModel.deleteMany({ assetId: { $in: assetIds } }).exec();
     },

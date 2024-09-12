@@ -164,6 +164,23 @@ const turtlesRepository = {
         await TurtlePropsModel.bulkWrite(updateParams);
     },
 
+    updateOffspring: async (parent1: string, parent2: string, offspring: string, parents: string[]): Promise<void> => {
+        await TurtlePropsModel.updateMany({ assetId: { $in: [parent1, parent2] } }, { $set: { offspring } }).exec();
+        await TurtlePropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
+    },
+
+    getNoParents: async (): Promise<TurtleProps[]> => {
+        const turtles = await TurtlePropsModel.find({
+            $or: [
+                { offspring: null },
+                { offspring: { $exists: false } },
+                { parents: { $size: 0 } },
+                { parents: { $exists: false } },
+            ],
+        }).exec();
+        return turtles;
+    },
+
     batchRemove: async (assetIds: string[]): Promise<void> => {
         await TurtlePropsModel.deleteMany({ assetId: { $in: assetIds } }).exec();
     },

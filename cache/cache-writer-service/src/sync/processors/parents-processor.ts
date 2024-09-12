@@ -1,17 +1,24 @@
 import axios from 'axios';
 import { configService } from '../../../../cache-common/ConfigService';
 import ducksRepository from '../../repositories/ducks';
-import { DuckProps } from '../../../../cache-common/models';
+import { CanineProps, DuckProps, FelineProps } from '../../../../cache-common/models';
+import caninesRepository from '../../repositories/canine';
+import felinesRepository from '../../repositories/feline';
+import turtlesRepository from '../../repositories/turtles';
 
 const DUCK_BREEDER_DAPP_ADDRESS = configService.getValue('DUCK_BREEDER_DAPP_ADDRESS');
+const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
+const CANINES_BREEDER_DAPP_ADDRESS = configService.getValue('CANINES_BREEDER_DAPP_ADDRESS');
+const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAPP_ADDRESS');
+
 const NODE_URL = configService.getValue('NODE_URL');
 
 function extractValue(key: string): string {
     return key.split('_')[1];
 }
 
-async function fetchData(endpoint: string) {
-    try {
+async function fetchData(endpoint: string, breederDapp: string) {
+
         const url = `${NODE_URL}/addresses/data/${DUCK_BREEDER_DAPP_ADDRESS}?matches=.%2A(${endpoint}).%2A`;
         const response = await axios.get(url);
         return response.data;
@@ -21,8 +28,8 @@ async function fetchData(endpoint: string) {
     }
 }
 
-export const fetchParentData = () => fetchData('parent%7C_di');
-export const fetchDucklingData = () => fetchData('parent%7C_duckling');
+export const fetchParentData = (breederDapp: string) => fetchData('parent%7C_di', breederDapp);
+export const fetchDucklingData = () => fetchData('parent%7C_duckling', BREEDER_DAPP_ADDRESS);
 
 const processDuckling = async (duck: DuckProps, ducklingData: Array<{ key: string; value: string }>) => {
     const findParentIndex = ducklingData.findIndex(
@@ -50,10 +57,15 @@ const processDuckling = async (duck: DuckProps, ducklingData: Array<{ key: strin
     }
 };
 
-export async function processDuck(duck: DuckProps, parentData) {
+export async function proccessAnimal(
+    animal: DuckProps | CanineProps | FelineProps,
+    parentData,
+    repository,
+    isDuck = false,
+) {
     const suffix = '_di';
 
-    const child = parentData.find((item) => item?.value === duck.assetId && item.key.endsWith(suffix));
+    const child = parentData.find((item) => item?.value === animal.assetId && item.key.endsWith(suffix));
 
     if (child) {
         const tx = extractValue(child.key);
@@ -65,7 +77,10 @@ export async function processDuck(duck: DuckProps, parentData) {
         }
 
         const parents = [parent1.value, parent2.value];
-        ducksRepository.updateOffspring(parent1.value, parent2.value, child.value, parents, false);
+
+        isDuck
+            ? repository.updateOffspring(parent1.value, parent2.value, child.value, parents, false)
+            : repository.updateOffspring(parent1.value, parent2.value, child.value, parents);
     }
 }
 
@@ -74,20 +89,96 @@ async function parentsToDuckProcessor() {
     try {
         const [ducks, parentData, ducklingData] = await Promise.all([
             ducksRepository.getNoParents(),
-            fetchParentData(),
+            fetchParentData(BREEDER_DAPP_ADDRESS),
             fetchDucklingData(),
         ]);
 
         await Promise.all(
             ducks.map((duck) => {
-                return { ...processDuckling(duck, ducklingData), ...processDuck(duck, parentData) };
+                return {
+                    ...processDuckling(duck, ducklingData),
+                    ...proccessAnimal(duck, parentData, ducksRepository, true),
+                };
             }),
         ).then(() => {
-            console.log('=== All offspring updated ===');
+            console.log('=== All Ducks offspring updated ===');
         });
     } catch (error) {
-        console.log('ERROR offspring updated', error);
+        console.log('ERROR Ducks offspring updated', error);
     }
 }
 
-export default parentsToDuckProcessor;
+async function parentsToTurtleProcessor() {
+    console.log('=== Parents To Turtle Processor ===');
+    try {
+        const [turtles, parentData] = await Promise.all([
+            turtlesRepository.getNoParents(),
+            fetchParentData(TURTLES_BREEDER_DAPP_ADDRESS),
+        ]);
+
+        await Promise.all(
+            turtles.map((turtle) => {
+                return { ...proccessAnimal(turtle, parentData, turtlesRepository) };
+            }),
+        ).then(() => {
+            console.log('=== All Turtles offspring updated ===');
+        });
+    } catch (error) {
+        console.log('ERROR Turtles offspring updated', error);
+    }
+}
+
+async function parentsToCanineProcessor() {
+    console.log('=== Parents To Canines Processor ===');
+    try {
+        const [canines, parentData] = await Promise.all([
+            caninesRepository.getNoParents(),
+            fetchParentData(CANINES_BREEDER_DAPP_ADDRESS),
+        ]);
+        await Promise.all(
+            canines.map((canine) => {
+                return proccessAnimal(canine, parentData, caninesRepository);
+            }),
+        ).then(() => {
+            console.log('=== All Canines offspring updated ===');
+        });
+    } catch (error) {
+        console.log('ERROR Canines offspring updated', error);
+    }
+}
+async function parentsToFelineProcessor() {
+    console.log('=== Parents To Felines Processor ===');
+    try {
+        const [felines, parentData] = await Promise.all([
+            felinesRepository.getNoParents(),
+            fetchParentData(FELINES_BREEDER_DAPP_ADDRESS),
+        ]);
+
+        await Promise.all(
+            felines.map((feline) => {
+                return proccessAnimal(feline, parentData, felinesRepository);
+            }),
+        ).then(() => {
+            console.log('=== All Felines offspring updated ===');
+        });
+    } catch (error) {
+        console.log('ERROR Felines offspring updated', error);
+    }
+}
+
+async function parentsProcessor() {
+    console.log('=== Parents Processor ===');
+    try {
+        await Promise.all([
+            parentsToDuckProcessor(),
+            parentsToTurtleProcessor(),
+            parentsToCanineProcessor(),
+            parentsToFelineProcessor(),
+        ]);
+        console.log('=== All species offspring updated ===');
+    } catch (error) {
+        console.log('ERROR updating all species offspring', error);
+    }
+}
+
+export default parentsProcessor;

@@ -3,7 +3,7 @@ import { sendMessage } from '../services/telegram';
 import basePowerTurtleProcessor from './processors/base-power-processor';
 import processNftClear from './processors/clear-nft-processor';
 import issueNumberProcessor from './processors/issue-number-processor';
-import parentsToDuckProcessor from './processors/parents-processor';
+import parentsProcessor from './processors/parents-processor';
 import processUpdateNft from './processors/update-nft-processor';
 
 export default async function continuosProcesses() {
@@ -11,7 +11,7 @@ export default async function continuosProcesses() {
         processNftClear,
         processUpdateNft,
         issueNumberProcessor,
-        parentsToDuckProcessor,
+        parentsProcessor,
         basePowerTurtleProcessor,
     ];
 
