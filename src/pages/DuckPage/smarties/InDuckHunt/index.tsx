@@ -9,9 +9,12 @@ import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
 import useWindowSize from '$/hooks/useWindowSize';
 import Text from '$/components/common/Text';
-import { useDuckDetails } from '$/hooks/duck';
 import DuckEggCapacityModal from '$/components/modals/DuckEggCapacityModal';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useDuckHuntDetails from '$/hooks/duck/useHuntDetails';
+import useFetchDuckUnlockTime from '$/hooks/duck/useFetchDuckUnlockTime';
+import useAuth from '$/hooks/useAuth';
+import { formatTimer } from '$/utils/formatTimer';
 
 import StatisticItem from '../../components/StatisticItem';
 import ContentBlock from '../../components/ContentBlock';
@@ -26,8 +29,9 @@ interface IProps {
 const InDuckHunt: FC<IProps> = () => {
     const { t } = useTranslation();
     const { nftId } = useParams<{ nftId: duckId }>();
+    const { userAddress } = useAuth();
     const { isDesktop } = useWindowSize();
-    const { data } = useDuckDetails(nftId);
+    const { data } = useDuckHuntDetails(nftId);
     const {
         hunt: {
             dailyLimit = 0,
@@ -40,13 +44,12 @@ const InDuckHunt: FC<IProps> = () => {
         } = {},
         huntPower,
     } = data ?? {};
-
+    const unlockTime = useFetchDuckUnlockTime(nftId, userAddress);
     const { canBeRequestedForUnstake, canBeUnstaked, unlockTimer, showUnstakeButton, showRequestUnstakeButton } =
-        useUnlockData({ canBeUnstakenAt });
+        useUnlockData({ canBeUnstakenAt: unlockTime || canBeUnstakenAt });
     const { handleUnlock, handleRequestUnlock, loading } = useDuckHuntHandlers();
     const [isOpen, setIsOpen] = useState(false);
     const openModal = useEffectiveCallback(() => setIsOpen(true));
-
     const eggsCapacity = `${Math.max(totalCapacity - laidEggs, 0)}/${totalCapacity}`;
     return (
         <div className={st.container}>
@@ -85,13 +88,19 @@ const InDuckHunt: FC<IProps> = () => {
                 {showUnstakeButton ? (
                     <StatisticItem
                         title="duckpage.main_tab.in_duck_hunt.statistics.can_be_unlocked"
-                        value={canBeUnstaked ? t('duckpage.main_tab.in_duck_hunt.statistics.now') : unlockTimer}
+                        value={
+                            canBeUnstaked
+                                ? t('duckpage.main_tab.in_duck_hunt.statistics.now')
+                                : formatTimer(unlockTimer)
+                        }
                     />
                 ) : (
                     <StatisticItem
                         title="duckpage.main_tab.in_duck_hunt.statistics.can_be_requested_to_unlock"
                         value={
-                            canBeRequestedForUnstake ? t('duckpage.main_tab.in_duck_hunt.statistics.now') : unlockTimer
+                            canBeRequestedForUnstake
+                                ? t('duckpage.main_tab.in_duck_hunt.statistics.now')
+                                : formatTimer(unlockTimer)
                         }
                     />
                 )}

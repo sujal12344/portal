@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import dayjs from 'dayjs';
 
-import { useDuckDetails } from '$/hooks/duck';
 import { useInterval } from '$/hooks/timers';
+import useDuckHuntDetails from '$/hooks/duck/useHuntDetails';
 
 const HOUR = 3600000;
 
@@ -36,8 +36,9 @@ const useUnlockData = (
     showRequestUnstakeButton: boolean;
 } => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { data: { gameUnlockTime = 0 } = {} } = useDuckDetails(nftId);
-    const endTime = canBeUnstakenAt || gameUnlockTime;
+    const { data } = useDuckHuntDetails(nftId);
+
+    const endTime = canBeUnstakenAt || data?.hunt.canBeUnstakenAt || 0;
     const [timeLeft, setTimeLeft] = useState<number>(() => endTime - Date.now());
     const isFinished = timeLeft <= 1000;
 
