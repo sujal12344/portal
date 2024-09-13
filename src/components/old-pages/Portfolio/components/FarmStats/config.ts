@@ -175,7 +175,6 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
     const toClaimsDucks = (Number(ducksToClaim) / 1e8).toFixed(2);
     const toClaimsCanines = (Number(caninesToClaim) / 1e8).toFixed(2);
     const toClaimsFelines = (Number(felinesToClaim) / 1e8).toFixed(2);
-    const toClaimVeggCalc = (Number(toClaimVegg) / 1e8).toFixed(2);
     const shareVeggFarmingPower = (Number(userVeggFarmingPower) / Number(globalFarmingPowerVegg)) * 100;
     const duckVeggFarmingTab = [Tabs.OnVeggFarming];
     return [
@@ -299,7 +298,7 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
         {
             isVisible: duckVeggFarmingTab.includes(activeTab),
             icon: veggWithInfoIcon,
-            value: toClaimVegg === '...' ? null : toClaimVeggCalc,
+            value: toClaimVegg === '...' ? null : toClaimVegg,
             tooltipText: 'portfolio.tooltips.vegg_to_claim',
             title: 'portfolio.vegg_to_claim',
         },
