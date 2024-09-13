@@ -18,7 +18,7 @@ function extractValue(key: string): string {
 }
 
 async function fetchData(endpoint: string, breederDapp: string) {
-
+    try {
         const url = `${NODE_URL}/addresses/data/${DUCK_BREEDER_DAPP_ADDRESS}?matches=.%2A(${endpoint}).%2A`;
         const response = await axios.get(url);
         return response.data;
@@ -29,7 +29,7 @@ async function fetchData(endpoint: string, breederDapp: string) {
 }
 
 export const fetchParentData = (breederDapp: string) => fetchData('parent%7C_di', breederDapp);
-export const fetchDucklingData = () => fetchData('parent%7C_duckling', BREEDER_DAPP_ADDRESS);
+export const fetchDucklingData = () => fetchData('parent%7C_duckling', DUCK_BREEDER_DAPP_ADDRESS);
 
 const processDuckling = async (duck: DuckProps, ducklingData: Array<{ key: string; value: string }>) => {
     const findParentIndex = ducklingData.findIndex(
@@ -37,23 +37,25 @@ const processDuckling = async (duck: DuckProps, ducklingData: Array<{ key: strin
     );
     const findParent = ducklingData[findParentIndex];
     if (findParent) {
-        const isParent = findParent.key.endsWith('_parent1') ? 1 : -1;
-        const otherParent = ducklingData[findParentIndex + isParent];
+        try {
+            const isParent = findParent.key.endsWith('_parent1') ? 1 : -1;
+            const otherParent = ducklingData[findParentIndex + isParent];
 
-        if (!findParent || !otherParent) {
-            console.error('Error: Parent data not found', duck.assetId);
-            return;
+            if (!findParent || !otherParent) {
+                throw new Error(`Error: Parent data not found, ${duck.assetId}`);
+            }
+
+            const tx = extractValue(findParent.key);
+            const duckling = ducklingData.find((item) => item.key.endsWith(`${tx}_duckling`));
+            if (!duckling) {
+                throw new Error(`Error: Duckling data not found, ${duck.assetId}`);
+            }
+
+            const parents = [findParent.value, otherParent.value];
+            ducksRepository.updateOffspring(findParent.value, otherParent.value, duckling.value, parents, true);
+        } catch (err) {
+            console.error(err.message);
         }
-
-        const tx = extractValue(findParent.key);
-        const duckling = ducklingData.find((item) => item.key.endsWith(`${tx}_duckling`));
-        if (!duckling) {
-            console.error('Error: Duckling data not found', duck.assetId);
-            return;
-        }
-
-        const parents = [findParent.value, otherParent.value];
-        ducksRepository.updateOffspring(findParent.value, otherParent.value, duckling.value, parents, true);
     }
 };
 
@@ -68,19 +70,22 @@ export async function proccessAnimal(
     const child = parentData.find((item) => item?.value === animal.assetId && item.key.endsWith(suffix));
 
     if (child) {
-        const tx = extractValue(child.key);
-        const parent1 = parentData.find((item) => item.key.endsWith(`${tx}_parent1`));
-        const parent2 = parentData.find((item) => item.key.endsWith(`${tx}_parent2`));
-        if (!parent1 || !parent2) {
-            console.error('Error: Parent data not found for transaction', tx);
-            return;
+        try {
+            const tx = extractValue(child.key);
+            const parent1 = parentData.find((item) => item.key.endsWith(`${tx}_parent1`));
+            const parent2 = parentData.find((item) => item.key.endsWith(`${tx}_parent2`));
+            if (!parent1 || !parent2) {
+                throw new Error(`Error: Parent data not found for transaction ${JSON.stringify(tx)}`);
+            }
+
+            const parents = [parent1.value, parent2.value];
+
+            isDuck
+                ? repository.updateOffspring(parent1.value, parent2.value, child.value, parents, false)
+                : repository.updateOffspring(parent1.value, parent2.value, child.value, parents);
+        } catch (err) {
+            console.error(err.message);
         }
-
-        const parents = [parent1.value, parent2.value];
-
-        isDuck
-            ? repository.updateOffspring(parent1.value, parent2.value, child.value, parents, false)
-            : repository.updateOffspring(parent1.value, parent2.value, child.value, parents);
     }
 }
 
@@ -89,7 +94,7 @@ async function parentsToDuckProcessor() {
     try {
         const [ducks, parentData, ducklingData] = await Promise.all([
             ducksRepository.getNoParents(),
-            fetchParentData(BREEDER_DAPP_ADDRESS),
+            fetchParentData(DUCK_BREEDER_DAPP_ADDRESS),
             fetchDucklingData(),
         ]);
 
@@ -104,7 +109,7 @@ async function parentsToDuckProcessor() {
             console.log('=== All Ducks offspring updated ===');
         });
     } catch (error) {
-        console.log('ERROR Ducks offspring updated', error);
+        console.error('ERROR Ducks offspring updated', error);
     }
 }
 
@@ -124,7 +129,7 @@ async function parentsToTurtleProcessor() {
             console.log('=== All Turtles offspring updated ===');
         });
     } catch (error) {
-        console.log('ERROR Turtles offspring updated', error);
+        console.error('ERROR Turtles offspring updated', error);
     }
 }
 
@@ -143,7 +148,7 @@ async function parentsToCanineProcessor() {
             console.log('=== All Canines offspring updated ===');
         });
     } catch (error) {
-        console.log('ERROR Canines offspring updated', error);
+        console.error('ERROR Canines offspring updated', error);
     }
 }
 async function parentsToFelineProcessor() {
@@ -162,7 +167,7 @@ async function parentsToFelineProcessor() {
             console.log('=== All Felines offspring updated ===');
         });
     } catch (error) {
-        console.log('ERROR Felines offspring updated', error);
+        console.error('ERROR Felines offspring updated', error);
     }
 }
 
@@ -177,7 +182,7 @@ async function parentsProcessor() {
         ]);
         console.log('=== All species offspring updated ===');
     } catch (error) {
-        console.log('ERROR updating all species offspring', error);
+        console.error('ERROR updating all species offspring', error);
     }
 }
 
