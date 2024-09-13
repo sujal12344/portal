@@ -11,6 +11,7 @@ import { getKeyPart } from '../../domain/contract-data';
 import { withCache } from '../../utils';
 import CommonFarmingService from '../farming/CommonFarmingService';
 
+import CommonMutantsBreedingService from '../mutants-breeding/CommonMutantsBreedingService';
 import {
     Canine,
     Duck,
@@ -21,6 +22,7 @@ import {
     veggEnrichedDuck,
 } from '$shared/types/cache-api';
 import CommonVeggFarmingService from '$shared/services/vegg-farming';
+
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 import CommonAnimalsBreedingService from '../animals-breeding/CommonAnimalsBreedingService';
 import { ANIMAL_PREFIXES } from '$shared/enums';
@@ -54,6 +56,7 @@ abstract class CommonProductionService {
     protected abstract breedingTurtlesService: CommonTurtlesBreedingService;
     protected abstract incubatorService: CommonIncubatorService;
     protected abstract incubatorTurtlesService: CommonTurtlesIncubatorService;
+    protected abstract breedingMutantsService: CommonMutantsBreedingService;
     protected abstract breedingCaninesService: CommonAnimalsBreedingService;
     protected abstract breedingFelineService: CommonAnimalsBreedingService;
     protected abstract incubatorFelinesService: CommonFelinesIncubatorService;
@@ -93,6 +96,28 @@ abstract class CommonProductionService {
 
         [...breedingGenotypeAmount, ...incubatorGenotypeAmount].forEach(({ key, value }) => {
             const fullGenome = getKeyPart(key, 1);
+            const genotypeAndGeneration = this.helperService.getGenotypePattern(fullGenome);
+
+            if (!byGenotypeAndGeneration[genotypeAndGeneration]) {
+                byGenotypeAndGeneration[genotypeAndGeneration] = 0;
+            }
+
+            byGenotypeAndGeneration[genotypeAndGeneration] += value;
+        });
+
+        return {
+            byGenotypeAndGeneration,
+        };
+    }, 30_000);
+
+    getMutantsGenotypeAmounts = withCache(async (): Promise<GenotypeAmounts> => {
+        const [breedingGenotypeAmount] = await Promise.all([this.breedingMutantsService.getGenotypeAmounts()]);
+
+        const byGenotypeAndGeneration: Record<string, number> = {};
+
+        [...breedingGenotypeAmount].forEach(({ key, value }) => {
+            const fullGenome = getKeyPart(key, 1);
+            const genotypeAndMutarium = this.helperService.getGenotypeMutant(fullGenome);
             const genotypeAndGeneration = this.helperService.getGenotypePattern(fullGenome);
 
             if (!byGenotypeAndGeneration[genotypeAndGeneration]) {
@@ -246,24 +271,46 @@ abstract class CommonProductionService {
         ducks: Duck[],
     ): Promise<Array<EnrichedDuck>> => {
         const ducksWithEggProduction = ducks.map(async (duck) => {
-            const { fp, global, toClaim, globalInterest, assetInterest, claimed } =
+            const { estimatedBasePower, global, toClaim, globalInterest, assetInterest, claimed } =
                 await this.farmingService.fetchFarmingPower(duck.assetId, duck.name, duck.basePower);
 
-            const farmingPower = Math.floor((fp / 100) * Math.floor(duck.oldRarity));
-            const eggProduction = this.calcEggProduction(farmingPower, global);
-            return {
-                ...duck,
-                eggProduction,
-                farmingParams: {
+            if (!duck.basePower) {
+                const estimatedFarmingPower = Math.floor(
+                    Math.floor(((duck.basePower ?? (estimatedBasePower as number)) / 100) * Math.floor(duck.oldRarity)),
+                );
+                const eggProduction = this.calcEggProduction(estimatedFarmingPower, global);
+                return {
+                    ...duck,
+                    eggProduction,
+                    farmingParams: {
+                        estimatedFarmingPower,
+                        lastCheckFarmedAmount: globalInterest,
+                        globalFarmingPower: global,
+                        stakedBefore: !!duck.basePower,
+                        toClaim,
+                        claimed,
+                        globalInterest, // Include globalInterest
+                        assetInterest,
+                    },
+                };
+            } else {
+                const farmingPower = Math.floor((Math.floor(duck.basePower) * Math.floor(duck.oldRarity)) / 100);
+                const eggProduction = this.calcEggProduction(farmingPower, global);
+                return {
+                    ...duck,
+                    eggProduction,
                     farmingPower,
-                    globalFarmingPower: global,
-                    stakedBefore: !!duck.basePower,
-                    toClaim,
-                    globalInterest,
-                    assetInterest,
-                    claimed,
-                },
-            };
+                    farmingParams: {
+                        lastCheckFarmedAmount: globalInterest,
+                        globalFarmingPower: global,
+                        stakedBefore: !!duck.basePower,
+                        toClaim,
+                        claimed,
+                        globalInterest, // Include globalInterest
+                        assetInterest,
+                    },
+                };
+            }
         });
         return Promise.all(ducksWithEggProduction);
     };
@@ -297,68 +344,42 @@ abstract class CommonProductionService {
     addEggProductionOne = async <T extends { oldRarity: number; assetId: string; name: string }>(
         duck: IDuckDetailsV2,
     ): Promise<IDuckDetailsV2> => {
-        const { fp, global, toClaim, globalInterest, assetInterest, claimed } =
+        const { estimatedBasePower, global, toClaim, globalInterest, assetInterest, claimed } =
             await this.farmingService.fetchFarmingPower(duck.assetId, duck.name, duck.veggBasePower);
 
-        const farmingPower = Math.floor((fp / 100) * Math.floor(duck.oldRarity));
-        const eggProduction = this.calcEggProduction(farmingPower, global);
-
-        return {
-            ...duck,
-            eggProduction,
-            farmingParams: {
-                farmingPower,
-                lastCheckFarmedAmount: globalInterest,
-                globalFarmingPower: global,
-                stakedBefore: !!duck.basePower,
-                toClaim,
-                claimed,
-            },
-        };
-    };
-
-    addRarityForAnimals = async <T extends { issuer: addressId; name: string; assetId: string }>(
-        nfts: T[],
-        { newDucks }: { newDucks: boolean } = { newDucks: false },
-        type: ANIMAL_PREFIXES,
-    ): Promise<Array<T & WithRarityParams>> => {
-        const [{ byGenotypeAndGeneration }] = await Promise.all([
-            this.getGenotypeAnimal(type),
-            this.farmingService.fetchFarmingGlobals(),
-        ]);
-
-        const result = nfts.map(async (nft) => {
-            const genotypeTemplate = this.helperService.getGenotypePattern(nft.name);
-            const ducksWithSameGenes = byGenotypeAndGeneration[genotypeTemplate];
-            const rarity = calculateRarity(newDucks ? ducksWithSameGenes + 1 : ducksWithSameGenes, nft);
-            const {
-                fp,
-                global,
-                stakedBefore: stakedBefore,
-                toClaim,
-                globalInterest,
-                assetInterest,
-                claimed,
-            } = await this.farmingService.fetchFarmingPower(nft.assetId, nft.name, undefined);
-            const editedFp = Math.floor((fp / 100) * Math.floor(rarity));
-            const eggProduction = this.calcEggProduction(editedFp, global);
+        if (!duck.basePower) {
+            const estimatedFarmingPower = Math.floor(
+                Math.floor(((duck.basePower ?? (estimatedBasePower as number)) / 100) * Math.floor(duck.oldRarity)),
+            );
+            const eggProduction = this.calcEggProduction(estimatedFarmingPower, global);
             return {
-                ...nft,
-                ducksWithSameGenes,
-                rarity,
+                ...duck,
+                eggProduction,
                 farmingParams: {
-                    farmingPower: editedFp,
+                    estimatedFarmingPower,
+                    lastCheckFarmedAmount: globalInterest,
                     globalFarmingPower: global,
-                    stakedBefore: stakedBefore,
+                    stakedBefore: !!duck.basePower,
                     toClaim,
-                    globalInterest,
-                    assetInterest,
                     claimed,
                 },
-                eggProduction,
             };
-        });
-        return await Promise.all(result);
+        } else {
+            const farmingPower = Math.floor((Math.floor(duck.basePower) * Math.floor(duck.oldRarity)) / 100);
+            const eggProduction = this.calcEggProduction(farmingPower, global);
+            return {
+                ...duck,
+                eggProduction,
+                farmingPower,
+                farmingParams: {
+                    lastCheckFarmedAmount: globalInterest,
+                    globalFarmingPower: global,
+                    stakedBefore: Boolean(duck.basePower),
+                    toClaim,
+                    claimed,
+                },
+            };
+        }
     };
 
     addRarity = async <T extends { issuer: addressId; name: string; assetId: string }>(
@@ -378,7 +399,7 @@ abstract class CommonProductionService {
 
             const rarity = calculateRarity(newDucks ? ducksWithSameGenes + 1 : ducksWithSameGenes, nft);
             const {
-                fp,
+                estimatedBasePower,
                 global,
                 stakedBefore: stakedBefore,
                 toClaim,
@@ -386,7 +407,7 @@ abstract class CommonProductionService {
                 assetInterest,
                 claimed,
             } = await this.farmingService.fetchFarmingPower(nft.assetId, nft.name, undefined);
-            const editedFp = Math.floor((fp / 100) * Math.floor(rarity));
+            const editedFp = Math.floor(((estimatedBasePower as number) / 100) * Math.floor(rarity));
             const eggProduction = this.calcEggProduction(editedFp, global);
             return {
                 ...nft,
@@ -416,6 +437,24 @@ abstract class CommonProductionService {
             const genotypeTemplate = this.helperService.getGenotypePattern(nft.name);
             const ducksWithSameGenes = byGenotypeAndGeneration[genotypeTemplate];
             const rarity = calculateRarity(newDucks ? ducksWithSameGenes + 1 : ducksWithSameGenes, nft);
+            return {
+                ...nft,
+                ducksWithSameGenes,
+                rarity,
+            };
+        });
+        return await Promise.all(result);
+    };
+
+    addMutantsRarity = async <T extends { issuer: addressId; name: string; assetId: string }>(
+        nfts: T[],
+        { newMutants }: { newMutants: boolean } = { newMutants: false },
+    ): Promise<Array<T & { rarity: number }>> => {
+        const [{ byGenotypeAndGeneration }] = await Promise.all([this.getGenotypeAmounts()]);
+        const result = nfts.map(async (nft) => {
+            const genotypeTemplate = this.helperService.getGenotypePattern(nft.name);
+            const ducksWithSameGenes = byGenotypeAndGeneration[genotypeTemplate];
+            const rarity = calculateRarity(newMutants ? ducksWithSameGenes + 1 : ducksWithSameGenes, nft);
             return {
                 ...nft,
                 ducksWithSameGenes,

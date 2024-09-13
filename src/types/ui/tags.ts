@@ -52,6 +52,21 @@ export type TTagsAnimalData = {
     stakedBefore?: boolean;
 };
 
+export type TTagsMutantData = {
+    assetId: string;
+    bgColor?: string;
+    mutantNumber?: number | null;
+    generationName?: string;
+    generationNumber?: string;
+    name: string;
+    farmingPower?: number;
+    farmingColor: string;
+    withoutGeneration?: boolean;
+    description: string;
+    rarity?: number;
+    rarityColor: string;
+};
+
 export type TagTheme =
     | 'red'
     | 'light-green'

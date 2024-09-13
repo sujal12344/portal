@@ -1,4 +1,4 @@
-import { DuckPropsModel, NftsModel, TurtlePropsModel } from '../../../../cache-common/models';
+import { DuckPropsModel, NftsModel, TurtlePropsModel, MutantPropsModel } from '../../../../cache-common/models';
 import CaninePropsModel from '../../../../cache-common/models/canine-props';
 import FelinePropsModel from '../../../../cache-common/models/feline-props';
 
@@ -36,6 +36,7 @@ const issueNumberProcessor = async () => {
     try {
         await issueNumberAnimalProcessor('DUCK', DuckPropsModel);
         await issueNumberAnimalProcessor('TRTL', TurtlePropsModel);
+        await issueNumberAnimalProcessor('MTNT', MutantPropsModel);
         await issueNumberAnimalProcessor('CANI', CaninePropsModel);
         await issueNumberAnimalProcessor('FELI', FelinePropsModel);
     } catch (error) {

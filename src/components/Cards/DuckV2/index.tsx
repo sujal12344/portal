@@ -84,8 +84,10 @@ const Duckv2: FC<IProps> = (props) => {
             // status,
             inHunt,
             farmingParams,
+            farmingPower,
             achievements,
             veggFarmingParams,
+            basePower,
         },
         secondSection,
         secondSectionClassName,
@@ -109,20 +111,21 @@ const Duckv2: FC<IProps> = (props) => {
     const { name: title, image } = duckDetails || {};
     let achievementsData = achievements;
     let huntData;
-    let fp = farmingParams?.farmingPower;
+    let fp = farmingPower || farmingParams?.estimatedFarmingPower;
     if (withoutExtra && (!achievements || !fp)) {
         const { data: duckDetailsData } = useDuckDetailsWithoutExtraV2(assetId);
         achievementsData = duckDetailsData?.achievements || [];
-        fp = duckDetailsData?.farmingParams?.farmingPower;
+        fp = farmingPower || duckDetailsData?.farmingParams?.estimatedFarmingPower;
     } else if (!achievements || !fp) {
         const { data: duckDetailsData } = useDuckDetailsV2(assetId);
         achievementsData = duckDetailsData?.achievements || [];
         huntData = duckDetailsData?.hunt;
-        fp = duckDetailsData?.farmingParams?.farmingPower;
+        fp = farmingPower || duckDetailsData?.farmingParams?.estimatedFarmingPower;
     } else if (!withoutExtra) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        huntData = (useDuckHuntDetails(assetId).data as any)?.hunt;
+        const { data } = useDuckHuntDetails(assetId);
+        huntData = data?.hunt;
     } else {
+        // eslint-disable-next-line no-console
         console.log(`Duck without extra`);
     }
     let house: { title: string; value: number } | null = null;
@@ -156,7 +159,7 @@ const Duckv2: FC<IProps> = (props) => {
         huntCapacityLeft: huntData ? huntData.totalCapacity - huntData.laidEggs : -1,
         huntPower: rarity || -1234,
         farmingPower: fp || 0,
-        stakedBefore: farmingParams?.stakedBefore === true,
+        stakedBefore: Boolean(basePower),
         houseType: house,
     };
     const claim = useMemo(() => {

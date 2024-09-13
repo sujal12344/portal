@@ -41,6 +41,7 @@ export type TDuckCardFooter = {
     component?: ReactElement;
     text?: ReactNode;
     to?: string;
+    isMutant?: boolean;
     onClick?: (event: SyntheticEvent) => void;
 };
 

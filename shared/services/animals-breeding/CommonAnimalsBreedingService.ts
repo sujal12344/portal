@@ -194,7 +194,7 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
      * Given two different duck genotypes, calculates the different possible breeds
      * and probabilities of the resulting ducks.
      *
-     * TODO: CHANGE TYPE PROMISES TURTLE TO ANIMALS
+     *
      */
     getPossibleAnimals = async (firstAnimalName: string, secondAnimalName: string): Promise<PossibleAnimal[]> => {
         const { getGenotypePattern } = this.helperService;

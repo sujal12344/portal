@@ -8,6 +8,7 @@ import { IMAGES_SERVICE_URL } from '../../constants';
 import { getTurtlePreviewImage } from './getTurtlePreviewImage';
 import { log } from 'console';
 import { getItemPreviewImage } from './getItemPreviewImage';
+import { getMutantPreviewImage } from './getMutantPreviewImage';
 
 const previewsCache = {};
 const getCacheKey = (id, cacheId) => `${id}-${cacheId}`;
@@ -19,7 +20,14 @@ ImageRoutes.get('/preview/:type/:id', async (req, res) => {
     const cacheId = req.query.cacheId ? req.query.cacheId : null;
     const auctionId = req.query.auctionId ? (req.query.auctionId as string) : null;
 
-    if (type !== 'duck' && type !== 'portfolio' && type !== 'reward' && type !== 'turtle' && type !== 'item') {
+    if (
+        type !== 'duck' &&
+        type !== 'portfolio' &&
+        type !== 'reward' &&
+        type !== 'turtle' &&
+        type !== 'item' &&
+        type !== 'mutant'
+    ) {
         res.sendStatus(404);
         return;
     }
@@ -45,6 +53,8 @@ ImageRoutes.get('/preview/:type/:id', async (req, res) => {
             imageBuffer = await getTurtlePreviewImage(id, auctionId);
         } else if (type == 'item') {
             imageBuffer = await getItemPreviewImage(id, auctionId);
+        } else if (type == 'mutant') {
+            imageBuffer = await getMutantPreviewImage(id, auctionId);
         }
 
         res.set('Content-Type', 'image/png');
@@ -57,7 +67,14 @@ ImageRoutes.get('/preview/:type/:id', async (req, res) => {
 
 ImageRoutes.get('/preview/preload/:type/:id', async (req, res) => {
     const type = req.params.type;
-    if (type !== 'duck' && type !== 'portfolio' && type !== 'reward' && type !== 'turtle' && type !== 'item') {
+    if (
+        type !== 'duck' &&
+        type !== 'portfolio' &&
+        type !== 'reward' &&
+        type !== 'turtle' &&
+        type !== 'item' &&
+        type !== 'mutant'
+    ) {
         log(`preload error`);
         res.sendStatus(404);
         return;
@@ -77,6 +94,8 @@ ImageRoutes.get('/preview/preload/:type/:id', async (req, res) => {
             previewsCache[getCacheKey(id, cacheId)] = await getTurtlePreviewImage(id, auctionId);
         } else if (type == 'item') {
             previewsCache[getCacheKey(id, cacheId)] = await getItemPreviewImage(id, auctionId);
+        } else if (type == 'mutant') {
+            previewsCache[getCacheKey(id, cacheId)] = await getMutantPreviewImage(id, auctionId);
         }
         res.json({
             id,
@@ -101,6 +120,13 @@ ImageRoutes.get('/turtles/:filename', async (req, res) => {
     const [name, ext] = filename.split('.');
 
     res.redirect(urlString(`${IMAGES_SERVICE_URL}/api/images/TRTL-${name}-GG.${ext}`, { ...req.query } as any));
+});
+
+ImageRoutes.get('/mutants/:filename', async (req, res) => {
+    const { filename } = req.params;
+    const [name, ext] = filename.split('.');
+
+    res.redirect(urlString(`${IMAGES_SERVICE_URL}/api/images/MTNT-${name}-GG.${ext}`, { ...req.query } as any));
 });
 
 ImageRoutes.get('/perches/:filename', (req, res) => {

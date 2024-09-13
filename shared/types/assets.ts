@@ -1,4 +1,5 @@
 import type { Worlds } from '../enums';
+import { AuctionDetails } from './auctions';
 
 export type NftName =
     | `DUCK-${string}-${string}`
@@ -17,6 +18,7 @@ export interface Nft {
 }
 
 export type AssetDetails = {
+    owner: string;
     assetId: assetId;
     decimals: number;
     description: string;

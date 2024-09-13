@@ -21,6 +21,7 @@ import PlayerModel from '../game/models/player';
 import GameModel from '../game/models/game';
 import InGameNumbers from './in-game-numbers';
 import peteService from '../services/PeteService';
+import mutantsService from '../services/MutantsService';
 
 let marketplaceUpdateInProgress = false;
 let marketplaceUpdateStartedTs = 0;
@@ -49,7 +50,7 @@ const updateCollectiveFarmRewardsJob = new CronJob('30 2 * * *', () => {
         });
 });
 
-const updateMarketplaceJob = new CronJob('*/30 * * * *', async () => {
+const updateMarketplaceJob = new CronJob('*/2 * * * *', async () => {
     try {
         if (marketplaceUpdateInProgress && Date.now() - marketplaceUpdateStartedTs < 120000) return;
         marketplaceUpdateStartedTs = Date.now();
@@ -63,6 +64,7 @@ const updateMarketplaceJob = new CronJob('*/30 * * * *', async () => {
             getOnSale: true,
             getCanBreedStatus: true,
         });
+        const readyMutants = await mutantsService.getReadyMutants(AUCTION_DAPP_ADDRESS);
         readyTurtles = readyTurtles.map((turtle) => ({ ...turtle, onSale: true }));
         const readyCanines = await caninesService.getReadyAnimals(AUCTION_DAPP_ADDRESS, {
             getOnSale: true,
@@ -96,7 +98,15 @@ const updateMarketplaceJob = new CronJob('*/30 * * * *', async () => {
         );
 
         const batches = [];
-        const allNfts = [...artefacts, ...readyDucks, ...readyTurtles, ...readyCanines, ...readyFelines, ...petes];
+        const allNfts = [
+            ...artefacts,
+            ...readyDucks,
+            ...readyTurtles,
+            ...readyCanines,
+            ...readyFelines,
+            ...petes,
+            ...readyMutants,
+        ];
         let i;
         let j;
         const chunk = 30;
@@ -126,14 +136,16 @@ const updateMarketplaceJob = new CronJob('*/30 * * * *', async () => {
                     }`,
                 );
                 marketplaceUpdateInProgress = false;
-
                 const ducks = res.filter((item) => !item.isArtefact && item.name.startsWith('DUCK-'));
                 const items = res.filter((item) => item.isArtefact);
                 const turtles = res.filter((item) => item.name.startsWith('TRTL-'));
                 const canines = res.filter((item) => item.name.startsWith('CANI-'));
                 const felines = res.filter((item) => item.name.startsWith('FELI-'));
                 const petes = res.filter((item) => item.issuer === PETE_DAPP_ADDRESS);
-                return MarketplaceModel.set({ ducks, items, turtles, petes, canines, felines } as any);
+                const mutants = res.filter(
+                    (item) => item.assetDetails && item.assetDetails.description.startsWith('MTNT'),
+                );
+                return MarketplaceModel.set({ ducks, items, turtles, petes, canines, felines, mutants } as any);
             })
             .catch((e) => {
                 log(

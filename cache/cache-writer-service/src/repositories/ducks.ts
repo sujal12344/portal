@@ -224,6 +224,10 @@ const ducksRepository = {
         await DuckPropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
     },
 
+    updateMutantOffspring: async (offspring: string, parent: string): Promise<void> => {
+        await DuckPropsModel.updateOne({ assetId: parent }, { $set: { offspring: offspring } }).exec();
+    },
+
     addBasePower: async (assetId: string, basePower: number): Promise<void> => {
         await DuckPropsModel.updateOne({ assetId }, { $set: { basePower } }).exec();
     },

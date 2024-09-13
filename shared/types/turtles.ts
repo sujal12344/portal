@@ -52,37 +52,6 @@ export interface ITurtlesDetails {
     };
 }
 
-export interface ITurtleDetailsV2 {
-    assetId: string;
-    canBreed: boolean;
-    offspring: string | null;
-    parents: string[];
-    issueNumber: number;
-    achievements: string[];
-    grownFrom: string | null;
-    genotype: string;
-    issueHeight: number;
-    createdAt: string;
-    issuer: string;
-    name: string;
-    originTransactionId: string;
-    type: string;
-    owner: string;
-    exists: boolean;
-    connections: any[];
-    locks: any[];
-    farmingParams?: {
-        withdrawnAmount?: number;
-        lastCheckFarmedAmount?: number; // could have some props that turtles don't use here
-        globalFarmingPower?: number;
-        stakedBefore?: boolean;
-        toClaim?: number;
-        claimed?: number;
-    };
-    eggProduction?: string;
-    basePower?: number;
-}
-
 export interface ITurtleDetailsLocked extends ITurtleDetailsV2 {
     onFarming?: boolean;
     onSale?: boolean;
@@ -132,4 +101,69 @@ export interface WithFarmPowerParams {
     rarity: number;
     globalFarmingPower: integer;
     farmingPower: number;
+}
+export interface ITurtleDetailsV2 {
+    assetId: string;
+    oldRarity: number;
+    rarity: number;
+    canBreed: boolean;
+    offspring: string | null;
+    parents: string[];
+    issueNumber: number;
+    achievements?: {
+        a: string[];
+        n: null | number;
+    };
+    grownFrom: string | null;
+    genotype: string;
+    issueHeight: number;
+    createdAt: string;
+    issuer: string;
+    name: string;
+    originTransactionId: string;
+    type: string;
+    owner: string;
+    exists: boolean;
+    connections: any[];
+    locks: any[];
+    farmingParams?: {
+        withdrawnAmount?: number;
+        farmingPower?: number;
+        lastCheckFarmedAmount?: number;
+        globalFarmingPower?: number;
+        stakedBefore?: boolean;
+        toClaim?: number;
+        claimed?: number;
+    };
+    eggProduction?: string;
+    basePower?: number;
+
+    issueTimestamp: number;
+    issuerPublicKey: string;
+    description: string;
+    decimals: number;
+    reissuable: boolean;
+    quantity: number;
+    scripted: boolean;
+    minSponsoredAssetFee: any;
+    id: string;
+    title: string;
+    isArtefact: boolean;
+    auctionId?: string;
+    eggSell?: boolean;
+    isOnOpensea?: boolean;
+    gameUnlockTime?: number;
+    instantPrice?: number;
+    perchColor?: string;
+    farmingPower: number;
+    stakedOnDuckHouse?: assetId;
+    startPrice?: number;
+    toClaim?: number;
+    inRental?: boolean;
+    status?: string;
+}
+
+export interface ITurtleDetailsLocked extends ITurtleDetailsV2 {
+    onFarming?: boolean;
+    onSale?: boolean;
 }

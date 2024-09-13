@@ -32,6 +32,8 @@ class BackendTurtlesService extends CommonTurtlesService {
 
     APP_URL = APP_URL;
 
+    API_URL = API_URL;
+
     IMAGES_SERVICE_URL = IMAGES_SERVICE_URL;
 
     auctionService = auctionService;
@@ -39,8 +41,6 @@ class BackendTurtlesService extends CommonTurtlesService {
     turtleBreedingService = turtleBreedingService;
 
     turtleFarmingService = turtleFarmingService;
-
-    API_URL = API_URL;
 
     DAPPS_CONTRACTS = {
         farming: getAddress('TURTLES_FARMING_DAPP'),

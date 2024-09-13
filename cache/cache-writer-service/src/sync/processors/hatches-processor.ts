@@ -6,6 +6,9 @@ import { saveHatches } from '../../services/hatches';
 
 const DUCK_INCUBATOR_DAPP_ADDRESS = configService.getValue('DUCK_INCUBATOR_DAPP_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS');
+const MUTANT_BREEDING_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS');
+
+const FINISH_MTNT_HATCHING_METHOD_NAME = 'finishMutantHatching';
 const FELINES_INCUBATOR_DAPP_ADDRESS = configService.getValue('FELINES_INCUBATOR_DAPP_ADDRESS');
 const CANINES_INCUBATOR_DAPP_ADDRESS = configService.getValue('CANINES_INCUBATOR_DAPP_ADDRESS');
 
@@ -48,6 +51,34 @@ const processHatches = async (transactions: ParsedTransaction[]) => {
                 transactionId,
             });
         }
+        const finishMtntHatchingTransaction = hasInvocationOf(MUTANT_BREEDING_DAPP_ADDRESS).methods(
+            FINISH_MTNT_HATCHING_METHOD_NAME,
+        );
+        if (finishMtntHatchingTransaction) {
+            const { id: transactionId, height: issueHeight, timestamp, nftsTransfers, stateUpdates } = transaction;
+
+            await saveHatches({
+                assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
+                assetType: 'MTNT',
+                issueHeight,
+                timestamp,
+                transactionId,
+            });
+        }
+        const finishFeliHatchingTransaction = hasInvocationOf(FELINES_INCUBATOR_DAPP_ADDRESS).methods(
+            FINISH_ANIMAL_HATCHING_METHOD_NAME,
+        );
+        if (finishFeliHatchingTransaction) {
+            const { id: transactionId, height: issueHeight, timestamp, nftsTransfers, stateUpdates } = transaction;
+
+            await saveHatches({
+                assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
+                assetType: 'FELI',
+                issueHeight,
+                timestamp,
+                transactionId,
+            });
+        }
         const finishCaniHatchingTransaction = hasInvocationOf(CANINES_INCUBATOR_DAPP_ADDRESS).methods(
             FINISH_ANIMAL_HATCHING_METHOD_NAME,
         );
@@ -58,22 +89,6 @@ const processHatches = async (transactions: ParsedTransaction[]) => {
             await saveHatches({
                 assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
                 assetType: 'CANI',
-                issueHeight,
-                timestamp,
-                transactionId,
-            });
-        }
-
-        const finishFeliHatchingTransaction = hasInvocationOf(FELINES_INCUBATOR_DAPP_ADDRESS).methods(
-            FINISH_ANIMAL_HATCHING_METHOD_NAME,
-        );
-
-        if (finishFeliHatchingTransaction) {
-            const { id: transactionId, height: issueHeight, timestamp, nftsTransfers, stateUpdates } = transaction;
-
-            await saveHatches({
-                assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
-                assetType: 'FELI',
                 issueHeight,
                 timestamp,
                 transactionId,

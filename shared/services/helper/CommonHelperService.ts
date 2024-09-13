@@ -308,6 +308,65 @@ abstract class CommonHelperService {
         const utcTime = startTimer + daysPassed * 86400 * 1000;
         return utcTime;
     };
+
+    getGenotypeMutant = (name: string): [string[], string[], string] => {
+        const genotype = name.split('-')[1];
+        const duckGenes: string[] = [];
+        const turtleGenes: string[] = [];
+        for (let i = 0; i < 15; i++) {
+            if (i % 2 === 0) {
+                if (genotype[i] === 'D') {
+                    duckGenes.push(genotype[i + 1]);
+                }
+                if (genotype[i] === 'T') {
+                    turtleGenes.push(genotype[i + 1]);
+                }
+            }
+        }
+
+        return [turtleGenes, duckGenes, name.split('-')[2].split('')[1]];
+    };
+
+    genotypePatternMutant = (animalGenes) => {
+        const genotypePatternMutant = `T:${this.joinChar(this.getCountChar(animalGenes[0]))}_D:${this.joinChar(
+            this.getCountChar(animalGenes[1]),
+        )}`;
+        return genotypePatternMutant;
+    };
+
+    rarityPatternMutant = (animalGenes) => {
+        const allGenes = [...animalGenes[0], ...animalGenes[1]];
+        const joinedGenes = this.joinChar(this.getCountChar(allGenes));
+        const addColor = `${joinedGenes}-${animalGenes[2]}`;
+        return addColor;
+    };
+
+    getCountChar(genes: string[]): { [char: string]: number } {
+        const count: { [char: string]: number } = {};
+        for (const gene of genes) {
+            for (const char of gene) {
+                if (count[char]) {
+                    count[char]++;
+                } else {
+                    count[char] = 1;
+                }
+            }
+        }
+
+        const charRepeated: { [char: string]: number } = {};
+        for (const char in count) {
+            charRepeated[char] = count[char];
+        }
+        return charRepeated;
+    }
+
+    joinChar = (objGenes) => {
+        let result = '';
+        for (const char in objGenes) {
+            result += `${objGenes[char]}${char}`;
+        }
+        return result;
+    };
 }
 
 export default CommonHelperService;

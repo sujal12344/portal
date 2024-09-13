@@ -7,6 +7,7 @@ import breedingTurtlesService from '../turtles-breeding';
 import farmingTurtlesService from '../turtles-farming';
 import incubatorTurtlesService from '../turtles-incubator';
 import farmingService from '../farming';
+import mutantsBreedingService from '../mutants-breeding';
 import veggFarmingService from '../vegg-farming';
 import canineBreedingService from '../canines-breeding';
 import felineBreedingService from '../feline-breeding';
@@ -27,6 +28,8 @@ class FrontendProductionService extends CommonProductionService {
     farmingTurtlesService = farmingTurtlesService;
 
     incubatorTurtlesService = incubatorTurtlesService;
+
+    breedingMutantsService = mutantsBreedingService;
 
     // CANINE
     breedingCaninesService = canineBreedingService;

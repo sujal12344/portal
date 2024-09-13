@@ -6,9 +6,10 @@ import {
     getDuckColor,
     getDuckGeneration,
     getGenesTemplate,
-    isAnimal,
     isDuck,
     isDuckling,
+    isMutant,
+    isAnimal,
     isTurtle,
 } from '../../domain/ducks';
 import { getInvocation } from '../../domain/updates';
@@ -21,9 +22,15 @@ import setDucksParentingRelations from './setDucksParentingRelations';
 import setDucklingsParentingRelations from './setDucklingsParentingRelations';
 import getDucksParents from './getDucksParents';
 import turtlesRepository from '../../repositories/turtles';
+
 import setTurtlesParentingRelations from './setTurtlesParentingRelations';
 import getTurtlesParents from './getTurtlesParents';
 import { sendMessage } from '../telegram';
+import { getGenesMutantTemplate } from '../../domain/mutants';
+import getMutantsParents from './getMutantsParents';
+import mutantsRepository from '../../repositories/mutants';
+import setMutantsParentingRelations from './setMutantsParentingRelations';
+import { updateParentsAnimals } from './setOffsprigRelations';
 import { adaptAnimalRepository } from '../../utils/adaptAnimalRepository';
 import getAnimalsParents from './getAnimalsParents';
 import setAnimalParentingRelations from './setAnimalParentingRelations';
@@ -34,13 +41,14 @@ const TURTLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('TURTLES_INCUBATOR
 const DUCK_BREEDER_DAPP_ADDRESS = configService.getValue('DUCK_BREEDER_DAPP_ADDRESS');
 const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
 const BREEDING_BABY_DUCKS_DAPP_ADDRESS = configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS');
+const MUTANT_BREEDING_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS');
 
 const achievementsProcessor = DucksAchievementsProcessor.getInstance();
 const ducklingsProcessor = DucklingsProcessor.getInstance();
 
 const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: AssetStateUpdate) => {
     const { id: originTransactionId, height: issueHeight, timestamp: createdAt } = transaction;
-    const { name, assetId, issuer } = getChangedAsset(assetStateUpdate);
+    const { name, assetId, issuer, description } = getChangedAsset(assetStateUpdate);
     const type = getNftType(name, issuer);
     const owner =
         type === 'ACCESS'
@@ -167,6 +175,29 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             parents.map((assetId) => ({ assetId, name: localCache.getNftNameByAssetId(assetId) })),
             assetId,
         );
+    }
+    if (isMutant({ name })) {
+        const genesTemplate = getGenesMutantTemplate(description);
+        const color = getDuckColor(description);
+        const generation = getDuckGeneration(description);
+        const genotype = `${genesTemplate}-${generation}`;
+        const issueNumber = (await mutantsRepository.getLastIssuedNumber()) + 1;
+        const finishMutantHatching = ifInvokedBy(MUTANT_BREEDING_DAPP_ADDRESS).methods('finishMutantHatching').get();
+        const startHatchingTxId = finishMutantHatching?.args[0]?.toString();
+        const parents = startHatchingTxId ? await getMutantsParents(transaction, startHatchingTxId) : [];
+
+        await mutantsRepository.upsertMutantProps({
+            assetId,
+            color,
+            genotype,
+            generation,
+            genesTemplate,
+            issueNumber,
+            description,
+        });
+        await setMutantsParentingRelations(parents, assetId);
+        await updateParentsAnimals(assetId, parents);
+        localCache.lastIssuedMutantNumber = issueNumber;
     }
 
     if (isAnimal({ name })) {

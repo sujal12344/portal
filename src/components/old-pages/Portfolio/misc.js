@@ -3,25 +3,25 @@ export const Tabs = {
     OnLegacyFarming: 1,
     OnSale: 2,
     Artefacts: 3,
-    BabyDucks: 4,
-    Mantles: 5,
-    InWars: 6,
-    LootBoxes: 7,
-    Suits: 8,
-    InGames: 9,
-    CanBreed: 10,
-    GenesisDuckling: 11,
-    BredDucklings: 12,
-    Turtles: 13,
-    TurtlesOnFarming: 14,
-    TurtlesCanBreed: 15,
-    TurtlesIdle: 16,
-    TurtlesOnSale: 17,
-    ArGlasses: 18,
-    DucksIdle: 19,
-    Rebirths: 20,
-    RebirthsDucks: 21,
-    RebirthsTurtles: 22,
+    Rebirths: 4,
+    BabyDucks: 5,
+    Mantles: 6,
+    InWars: 7,
+    LootBoxes: 8,
+    Suits: 9,
+    InGames: 10,
+    CanBreed: 11,
+    GenesisDuckling: 12,
+    BredDucklings: 13,
+    Turtles: 14,
+    TurtlesOnFarming: 15,
+    TurtlesCanBreed: 16,
+    TurtlesIdle: 17,
+    TurtlesOnSale: 18,
+    ArGlasses: 19,
+    DucksIdle: 20,
+    RebirthsTurtles: 21,
+    RebirthsDucks: 22,
     RebirthsCanines: 23,
     RebirthsFelines: 24,
     Pete: 25,
@@ -38,6 +38,9 @@ export const Tabs = {
     FelinesCanBreed: 36,
     FelinesIdle: 37,
     FelinesOnSale: 38,
+    Mutants: 39,
+    MutantsOnFarming: 40,
+    MutantsOnSale: 41,
 };
 
 export const TabNames = {
@@ -67,6 +70,9 @@ export const TabNames = {
     'pete': Tabs.Pete,
     'shake-it': Tabs.ShakeIt,
     'on-farming': Tabs.OnFarming,
+    'mutants': Tabs.Mutants,
+    'mutants-on-farming': Tabs.MutantsOnFarming,
+    'mutants-on-sale': Tabs.MutantsOnSale,
     'canines': Tabs.Canines,
     'canines-on-farming': Tabs.CaninesOnFarming,
     'canines-can-breed': Tabs.CaninesCanBreed,
@@ -106,6 +112,9 @@ export const findTabNameByIndex = {
     [Tabs.ShakeIt]: 'shake-it',
     [Tabs.OnVeggFarming]: 'on-vegg-farming',
     [Tabs.OnFarming]: 'on-farming',
+    [Tabs.Mutants]: 'mutants',
+    [Tabs.MutantsOnFarming]: 'mutants-on-farming',
+    [Tabs.MutantsOnSale]: 'mutants-on-sale',
     [Tabs.Canines]: 'canines',
     [Tabs.CaninesOnFarming]: 'canines-on-farming',
     [Tabs.CaninesCanBreed]: 'canines-can-breed',
@@ -174,3 +183,45 @@ export const getOrderByTypes = (t) => ({
     hatchDate: t('marketplace.order_by.hatch_date'),
     farmPower: t('marketplace.order_by.farm_power'),
 });
+
+export const allMutantFarmData = (mutants) => {
+    const data = {
+        SPICE: 0,
+        FEED: 0,
+        VEGG: 0,
+        EGG: 0,
+    };
+    const globalFarmingData = {
+        SPICE: 0,
+        FEED: 0,
+        VEGG: 0,
+        EGG: 0,
+    };
+    const userFarmingData = {
+        SPICE: 0,
+        FEED: 0,
+        VEGG: 0,
+        EGG: 0,
+    };
+    mutants.forEach((mutant) => {
+        if (mutant.farmingData) {
+            Object.values(mutant.farmingData).forEach((farm) => {
+                if (farm.typeReward && data.hasOwnProperty(farm.typeReward)) {
+                    data[farm.typeReward] += farm.toClaim;
+                }
+                if (farm.typeReward && userFarmingData.hasOwnProperty(farm.typeReward)) {
+                    userFarmingData[farm.typeReward] += farm.farmingParams.farmingPower;
+                }
+                if (farm.typeReward && globalFarmingData.hasOwnProperty(farm.typeReward)) {
+                    globalFarmingData[farm.typeReward] = farm.farmingParams.globalFarmingPower;
+                }
+            });
+        }
+    });
+
+    return {
+        totalToClaim: data,
+        userFarminPower: userFarmingData,
+        totalGlobalFarmingData: globalFarmingData,
+    };
+};

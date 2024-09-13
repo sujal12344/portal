@@ -2,6 +2,7 @@ import { Dispatch, SetStateAction, useCallback, useContext, useEffect } from 're
 import { useTranslation } from 'react-i18next';
 
 import { singularize } from '$shared/utils';
+import { AnimalType } from '$shared/types/animals';
 
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
 import { CardTemplate } from '$/components/Cards/Card';
@@ -32,15 +33,7 @@ const AnimalBreedingCard = ({
         setSelectedShelf(shelf);
     }, [setOpenAnimalModal, setSelectedShelf, shelf]);
 
-    const buttonText = `Select a ${singularize(path)}`;
-
-    const footerParam = {
-        text: t('breeding.select_animal_modal.card_button.title', {
-            animalType: singularize(t(`animals.${path}`)).toLowerCase(),
-        }),
-        onClick: onSelectAnimal,
-    };
-
+    let buttonText = t('breeding.select_animal_modal.card_button.title', { animalType: singularize(path) });
     let cardTemplateImage = '#';
     const questionMark = '/img/svgIcons/question-mark.svg';
     switch (true) {
@@ -56,7 +49,24 @@ const AnimalBreedingCard = ({
         case path === 'felines':
             cardTemplateImage = questionMark;
             break;
+        case path === 'mutants':
+            cardTemplateImage = shelf === 1 ? '/ducks/hatched.svg' : turtleShadow;
+            buttonText =
+                shelf === 1
+                    ? t('breeding.select_animal_modal.card_button.title', {
+                          animalType: singularize(AnimalType.DUCKS).toLowerCase(),
+                      })
+                    : t('breeding.select_animal_modal.card_button.title', {
+                          animalType: singularize(AnimalType.TURTLES).toLowerCase(),
+                      });
+            break;
+        default:
     }
+
+    const footerParam = {
+        text: buttonText,
+        onClick: onSelectAnimal,
+    };
 
     useEffect(() => {
         setSelectedAnimal(null);
@@ -66,15 +76,23 @@ const AnimalBreedingCard = ({
     return (
         <>
             {selectedAnimal ? (
-                <AnimalCard animal={selectedAnimal} path={path} selectAnimal={onSelectAnimal} text={buttonText} />
+                <AnimalCard
+                    animal={selectedAnimal}
+                    path={path}
+                    selectAnimal={onSelectAnimal}
+                    text={buttonText}
+                    shelf={shelf}
+                />
             ) : (
                 <CardTemplate
                     isAuth
                     background="#444955"
                     cover={<img src={cardTemplateImage} alt={`${singularize(path)}`} />}
                     footer={footerParam}
-                    className={`${path === 'ducks' ? null : st.scaledCard} ${st.card} ${
-                        path === 'felines' || path === 'canines' ? st.reducedCard : null
+                    className={`${path === 'ducks' || (path === 'mutants' && shelf === 1) ? null : st.scaledCard} ${
+                        st.card
+                    } ${
+                        path === 'felines' || path === 'canines' ? st.reducedCard : null // Someday redo it
                     }`}
                 />
             )}

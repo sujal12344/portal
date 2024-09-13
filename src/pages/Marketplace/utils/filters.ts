@@ -1,9 +1,8 @@
-import iterate from 'iterare';
-
 import { WAVES_DECIMALS } from '$shared/constants';
 import {
     AssetDetails,
     ICachedMarketplaceDuck,
+    IMutantDetails,
     WithAchievements,
     WithAuctionDetails,
     WithFertility,
@@ -23,7 +22,8 @@ type TFilteredBidOffers = AssetDetails &
     WithAchievements &
     WithAuctionDetails &
     WithUsdAuctionData &
-    IWithDuckParams;
+    IWithDuckParams &
+    IMutantDetails;
 
 const getDefaultFilters = <T extends TFilteredOffers | TFilteredBidOffers>(
     filters: Filters,
@@ -47,13 +47,13 @@ const getDefaultFilters = <T extends TFilteredOffers | TFilteredBidOffers>(
     if (!items) {
         return [];
     }
-    return iterate(items)
-        .filter(({ parameters }) => !parameters || generations.includes(parameters.generation))
-        .filter(({ parameters }) => !parameters || colors.includes(parameters.color))
+
+    return items
+        .filter(({ parameters }) => parameters?.generation && generations.includes(parameters.generation))
+        .filter(({ parameters }) => parameters?.color && colors.includes(parameters.color))
         .filter(({ auction: { eggSell, instantPrice } }) => {
             const priceInWaves = eggSell ? instantPrice / toEggs : instantPrice;
             const price = priceInWaves / WAVES_DECIMALS;
-
             if (budgetTo === MAX_BUDGET_TO) {
                 return price >= budgetFrom;
             }
@@ -83,9 +83,15 @@ const getDefaultFilters = <T extends TFilteredOffers | TFilteredBidOffers>(
             return isCanBreed === canBreed;
         })
         .filter(({ rarity }) => rarity === -1 || (rarity >= rarityFrom && rarity <= rarityTo) || rarity === undefined)
-        .filter(({ name }) => {
-            const [, genes] = name.split('-');
+        .filter((parameters) => {
+            if (parameters.genotype?.length || 0 > 15) {
+                const genesMutant = parameters.genotype?.split('-')[1];
+                const withDelimiter = genesMutant?.replace(/(.{2})/g, '$1 ');
+                const splitStringResult = withDelimiter?.split(' ').filter(Boolean);
+                return selectedGenes.some((selectedGene) => splitStringResult?.includes(selectedGene));
+            }
 
+            const [, genes] = parameters.name.split('-');
             if (genes.includes('WW')) {
                 return true;
             }
@@ -94,8 +100,7 @@ const getDefaultFilters = <T extends TFilteredOffers | TFilteredBidOffers>(
         })
         .filter(({ farmingPower }) =>
             farmingPower ? farmingPower >= farmingPowerFrom && farmingPower <= farmingPowerTo : true,
-        )
-        .toArray();
+        );
 };
 
 export default getDefaultFilters;

@@ -31,6 +31,8 @@ import AuthDataSignStore from './AuthDataSignStore';
 import DECIMALS from '$shared/domain/decimals';
 import turtlesService from '$/services/api/turtles';
 import typeHouse from './utils/utils';
+import { ASSET } from '$shared/constants';
+import mutantsFarmingService from '../api/mutants-farming';
 import { AnimalType } from '$shared/types/animals';
 
 const PETE_ASSET_ID = getAssetID('PETE');
@@ -85,6 +87,7 @@ const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
 const CANINES_INCUBATOR_DAPP_ADDRESS = getAddress('CANINES_INCUBATOR_DAPP');
 const FELINES_INCUBATOR_DAPP_ADDRESS = getAddress('FELINES_INCUBATOR_DAPP');
 const PETE_DAPP_ADDRESS = getAddress('PETE_DAPP_ADDRESS');
+const MUTANT_BREEDER_DAPP_ADDRESS = getAddress('MUTANTS_BREEDER_DAPP');
 const LEASE_DAPP_ADDRESS = getAddress('LEASING_ADDRESS');
 
 const payment = (
@@ -372,6 +375,70 @@ class AuthenticationService {
             // fee: await this.getTotalFee(500000),
             call: {
                 function: 'finishTRTLHatching',
+                args: [
+                    {
+                        type: 'string',
+                        value: hatchingTxId,
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    startMutantHatching = async (authType, duckId, turtleId, spicePrice, eggPrice, extraFee) => {
+        const txOptions = {
+            dApp: MUTANT_BREEDER_DAPP_ADDRESS,
+
+            call: {
+                function: 'startMutantHatching',
+                args: [
+                    {
+                        type: 'string',
+                        value: await getReferrerAddress(),
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId: duckId,
+                    amount: 1,
+                },
+                {
+                    assetId: turtleId,
+                    amount: 1,
+                },
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+                {
+                    assetId: SPICE_ASSET_ID,
+                    amount: spicePrice,
+                },
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: eggPrice,
+                },
+            ],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    finishMutantHatching = async (authType, hatchingTxId, extraFee) => {
+        const txOptions = {
+            dApp: MUTANT_BREEDER_DAPP_ADDRESS,
+
+            call: {
+                function: 'finishMutantHatching',
                 args: [
                     {
                         type: 'string',
@@ -754,6 +821,7 @@ class AuthenticationService {
         instantPrice: number,
         eggSell: boolean,
         isTurtle?: boolean,
+        isMutant?: boolean,
     ) => {
         let dappArgs = [{ type: 'string', value: auctionId }];
         let dappAddress = AUCTION_DAPP_ADDRESS;
@@ -761,7 +829,7 @@ class AuthenticationService {
 
         if (await this.getIsCollectiveFarm()) {
             //TODO
-            const marketSignData = await this.getMarketSignData(nftId, isTurtle);
+            const marketSignData = await this.getMarketSignData(nftId, isTurtle, isMutant);
 
             dappAddress = MARKETPLACE_PROXY_ADDRESS;
             dappArgs = [
@@ -1400,6 +1468,37 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    buyMutuarium = async (authType, color, mutariumPrice: number, extraFee) => {
+        const txOptions = {
+            dApp: MUTANT_STAKING_DAPP_ADDRESS,
+            call: {
+                function: 'buyMutuarium',
+                args: [
+                    {
+                        type: 'string',
+                        value: color,
+                    },
+                    {
+                        type: 'string',
+                        value: await getReferrerAddress(),
+                    },
+                ],
+            },
+            payment: payment([
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+                {
+                    assetId: EGG_ASSET_ID,
+                    amount: mutariumPrice,
+                },
+            ]),
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     stakeNftVFarming = async (authType, nftId: string, color, extraFee) => {
         const txOptions = {
             dApp: VEGG_FARMING_DAPP_ADDRESS,
@@ -1589,6 +1688,30 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    farmingMutantClaim = async (authType, assetId, extraFee) => {
+        const txOptions = {
+            dApp: MUTANT_STAKING_DAPP_ADDRESS,
+
+            call: {
+                function: 'claimReward',
+                args: [
+                    {
+                        type: 'string',
+                        value: assetId,
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
     farmingClaim = async (authType, assetId, extraFee) => {
         const txOptions = {
             dApp: DUCK_FARMING_DAPP_ADDRESS,
@@ -1627,6 +1750,29 @@ class AuthenticationService {
         const txOptions = {
             dApp: dappAddress,
             // fee: await this.getTotalFee(500000),
+            call: {
+                function: functionToCall,
+                args: dappArgs,
+            },
+            payment: payments,
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    unstakeMutantNFT = async (authType, assetId, extraFee) => {
+        let dappArgs = [{ type: 'string', value: assetId }];
+        let dappAddress = MUTANT_STAKING_DAPP_ADDRESS;
+        let functionToCall = 'unstakeNFT';
+        let payments = [
+            {
+                assetId: WAVES_ASSET_ID,
+                amount: extraFee,
+            },
+        ];
+
+        const txOptions = {
+            dApp: dappAddress,
             call: {
                 function: functionToCall,
                 args: dappArgs,
@@ -1683,18 +1829,12 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    stakeAnimalNFT = async (authType, assetId, extraFee, animal: AnimalType, stakingItemColorLetter: string) => {
-        const dappAnimalMap = this.dappAnimalFarming[animal];
+    stakeMutantNFT = async (authType, assetId, extraFee) => {
         const txOptions = {
-            dApp: dappAnimalMap.dapp,
+            dApp: MUTANT_STAKING_DAPP_ADDRESS,
             call: {
                 function: 'stakeNFT',
-                args: [
-                    {
-                        type: 'string',
-                        value: stakingItemColorLetter,
-                    },
-                ],
+                args: [],
             },
             payment: payment([
                 {
@@ -1709,6 +1849,39 @@ class AuthenticationService {
         };
 
         return this.doSign(authType, txOptions);
+    };
+
+    stakeAnimalNFT = async (authType, assetId, extraFee, animal, dockingColorLetter) => {
+        const dappAnimalMap = this.dappAnimalFarming[animal];
+
+        if (!dappAnimalMap) {
+            throw new Error(`Invalid animal type: ${animal}`);
+        }
+
+        const txOptions = {
+            dApp: dappAnimalMap.dapp,
+            call: {
+                function: 'stakeNFT',
+                args: [
+                    {
+                        type: 'string',
+                        value: dockingColorLetter,
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+                {
+                    assetId: assetId,
+                    amount: 1,
+                },
+            ],
+        };
+
+        return await this.doSign(authType, txOptions);
     };
 
     stakeFarmTokens = async (authType: string, stakingContract: string, shareAssetId: string, amount: number) => {
@@ -3539,11 +3712,14 @@ class AuthenticationService {
         return this.signer[authType].cancelLease(txOptions).broadcast();
     };
 
-    private getMarketSignData = async (assetId: string, isTurtle?: boolean) => {
+    private getMarketSignData = async (assetId: string, isTurtle?: boolean, isMutant?: boolean) => {
         let assetData;
 
         if (isTurtle) {
             assetData = (await axios.get(`${API_URL}/v1/turtles/nft/${assetId}`)).data.turtleDetails;
+        }
+        if (isMutant) {
+            assetData = (await axios.get(`${API_URL}/v2/mutants/nft/${assetId}`)).data.assetDetails;
         } else {
             assetData = (await axios.get(`${API_URL}/v1/ducks/nft/${assetId}`)).data;
         }
@@ -3563,6 +3739,16 @@ class AuthenticationService {
             const marketData = (
                 await axios.get(
                     `${SCAN_URL}/market/turtle/signature?rarities=${assetData.basePower}&canbreed=${assetData.canBreed}`,
+                )
+            ).data;
+            signData = { ...marketData.signData, achievement: false, genes: '' };
+            signData.signature = marketData.signature;
+        } else if (this.isMutant(assetData.assetDetails.description)) {
+            const marketData = (
+                await axios.get(
+                    `${SCAN_URL}/market/mutant/signature?rarities=${mutantsFarmingService.addMutantsFarmPower(
+                        assetData.assetDetails.description,
+                    )}&canbreed=${assetData.canBreed}`,
                 )
             ).data;
             signData = { ...marketData.signData, achievement: false, genes: '' };
@@ -3589,6 +3775,10 @@ class AuthenticationService {
 
     private isTurtle(name: string) {
         return /(TRTL-)([A-z]{8})-([A-z]{2})/.test(name);
+    }
+
+    private isMutant(name: string) {
+        return /(MTNT-)([A-z]{16})-([A-z]{2})/.test(name);
     }
 }
 

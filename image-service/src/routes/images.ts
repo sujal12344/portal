@@ -14,6 +14,7 @@ import { getDruckParam, getDuckColor, onFarming, onVeggFarming } from '../domain
 import { onFarmingTurtles, getTurtleColor } from '../domain/turtles';
 import { render } from '../utils';
 import { MUTANT_COLORS } from '$shared/constants/mutants';
+import { getMutantColor, onFarmingMutants } from '../domain/mutants';
 import { getCanineColor, onFarmingCanines } from '../domain/canines';
 import { getFelineColor, onFarmingFelines } from '../domain/felines';
 
@@ -200,9 +201,6 @@ const generateMutantImage = async (mutantName: string, params: ParsedQs): Promis
     let mutariumColor = null;
     const genotype = mutantName.split('.')[0];
 
-    if (genotype.length !== 16) {
-        throw new Error('Filename is not 16 genes');
-    }
     if (params.onMutarium && (params.onMutarium as any).toLowerCase() === 'true') {
         if (params.color && MUTANT_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
             mutariumColor = (params.color as any).toUpperCase();
@@ -227,7 +225,7 @@ const generateMutantImage = async (mutantName: string, params: ParsedQs): Promis
     return generator.generateMutantFromGenotype(genotype, {
         mutariumColor,
         world,
-        // items,
+        //items,
         grayscale,
     });
 };
@@ -327,23 +325,24 @@ imageRoutes.get('/turtles/:assetId.:type', async (req, res) => {
     }
 });
 
-imageRoutes.get('/canines/:assetId.:type', async (req, res) => {
+imageRoutes.get('/mutants/:assetId.:type', async (req, res) => {
     const { assetId, type } = req.params;
 
     try {
-        const canines = await cacheService.fetchCanines(assetId);
-        const { name, connections, locks, exists } = canines;
-        const grayscale = exists === false || req.query.filter === 'grayscale';
-        const genotype = name.split('-')[1];
+        const mutant = await cacheService.fetchMutant(assetId);
+
+        const { connections, locks, description } = mutant;
+        //const grayscale = exists === false || req.query.filter === 'grayscale';
+        const genotype = description.split('-')[1];
         const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
-        const dockingColor = onFarmingCanines(canines) && getCanineColor(canines);
+        const mutariumColor = onFarmingMutants(mutant) ? getMutantColor(mutant) : null;
         const world = getWorld(locks);
 
-        const svgBody = generator.generateCanineFromGenotype(genotype, {
-            dockingColor,
+        const svgBody = generator.generateMutantFromGenotype(genotype, {
+            mutariumColor,
             world,
             items,
-            grayscale,
+            grayscale: false,
         });
 
         await render(svgBody, type, res);
@@ -365,6 +364,32 @@ imageRoutes.get('/felines/:assetId.:type', async (req, res) => {
         const world = getWorld(locks);
         const svgBody = generator.generateFelineFromGenotype(genotype, {
             battlegroundColor,
+            world,
+            items,
+            grayscale,
+        });
+
+        await render(svgBody, type, res);
+    } catch (e) {
+        return res.status(404).send(e.message);
+    }
+});
+
+imageRoutes.get('/canines/:assetId.:type', async (req, res) => {
+    const { assetId, type } = req.params;
+
+    try {
+        const canines = await cacheService.fetchCanines(assetId);
+        const { name, connections, locks, exists } = canines;
+        const grayscale = exists === false || req.query.filter === 'grayscale';
+        const genotype = name.split('-')[1];
+        const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
+        const isVeggFarming = onVeggFarming(canines) ? 'P' : null;
+        const dockingColor = onFarmingCanines(canines) ? getCanineColor(canines) : isVeggFarming;
+        const world = getWorld(locks);
+
+        const svgBody = generator.generateCanineFromGenotype(genotype, {
+            dockingColor,
             world,
             items,
             grayscale,

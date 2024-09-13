@@ -158,7 +158,6 @@ abstract class CommonDucksService {
 
     addAchievements = async <T extends { assetId: assetId }>(nfts: T[]): Promise<Array<T & WithAchievements>> => {
         const achievements = await this.scanService.fetchAchievementsForDucks(nfts);
-        // console.log(achievements);
         return nfts.map((nft) => ({
             ...nft,
             achievements: achievements?.[nft.assetId]?.a
@@ -710,7 +709,7 @@ abstract class CommonDucksService {
         const [fullData] = await this.productionService.addRarity([_result]);
         if (!_result.onFarming) {
             const fp = await this.farmingService.fetchFarmingPower(nftId, _result.name, undefined);
-            const result = (fp.fp / 100) * fullData.rarity;
+            const result = ((fp.estimatedBasePower as number) / 100) * fullData.rarity;
             fullData.farmingParams = {
                 ..._result.farmingParams,
                 farmingPower: result,

@@ -4,6 +4,7 @@ import { useHistory, useLocation } from 'react-router-dom';
 import { ICachedMarketplaceDuck } from '$shared/types';
 import { AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
+import { ITurtleDetailsLocked } from '$shared/types/turtles';
 
 import useAuth from '$/hooks/useAuth';
 import usePrice from '$/hooks/exchangers/usePrice';
@@ -100,7 +101,7 @@ const AnimalOffers = (): JSX.Element => {
                             <Turtle
                                 isAuth
                                 key={assetId}
-                                params={item as unknown as IAnimalDetailsV2}
+                                params={item as unknown as ITurtleDetailsLocked}
                                 footer={footer}
                                 overlay={<UnusedItemTooltip {...itemStrategy} />}
                             >

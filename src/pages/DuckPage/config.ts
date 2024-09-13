@@ -59,7 +59,7 @@ export const getTagsParams = ({
         huntCapacityTotal: hunt ? hunt.totalCapacity : 0,
         huntCapacityLeft: hunt ? Math.max(hunt.totalCapacity - hunt.laidEggs, 0) : 0,
         huntPower,
-        farmingPower: data.farmingParams?.farmingPower || 0,
+        farmingPower: data.farmingPower || data.farmingParams?.estimatedFarmingPower || 0,
         stakedBefore: data.farmingParams?.stakedBefore !== false,
         houseType: house,
     };

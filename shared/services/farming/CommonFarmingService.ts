@@ -14,6 +14,7 @@ import {
 import { capitalize, int, split } from '$shared/utils';
 import { getKeyPart } from '$shared/domain/contract-data';
 import AbstractDataFetcher from '../AbstractDataFetcher';
+import { calculateFarmPowerDucks } from '$shared/utils/calculateFarmPower';
 import { FarmStats } from '$shared/types/cache-api';
 import { getEnv } from '$shared/utils';
 import { ADDRESS } from '$shared/constants';
@@ -106,7 +107,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
         production: number;
         stakedBefore: boolean;
         exactFp: number;
-        fp: number;
+        estimatedBasePower?: number;
         global: number;
         toClaim: number;
         globalInterest: number;
@@ -114,23 +115,12 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
         claimed: number;
     }> => {
         let farmingPower: Array<FarmingGlobalsV2>;
-        let fp: number;
-        if (basePower) {
-            farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([`total_staked`, 'global_lastCheck_interest']);
-            fp = basePower;
-        } else {
-            farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([
-                `total_staked`,
-                `${animalId}_basePower`,
-                'global_lastCheck_interest',
-            ]);
-            fp = farmingPower.find((entry) => entry.key === `${animalId}_basePower`)?.value || 0;
-        }
+        farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([`total_staked`, 'global_lastCheck_interest']);
         //Optimialisation; query it 1 time outside the method, and then pass it to the method
         const global = farmingPower.find((entry) => entry.key === 'total_staked')?.value;
         const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;
-        if (fp) {
-            const data = (await this.fetchDataByKey<Owner>(`${animalId}_owner`))?.value || '';
+        const data = await this.fetchDuckOwnerForFarming(animalId);
+        if (basePower && data) {
             const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
                 `address_${data}_asset_${animalId}_lastCheckInterest`,
                 `address_${data}_asset_${animalId}_farmingPower`,
@@ -144,12 +134,11 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
             )?.value;
             const claimed = assetInfo.find((entry) => entry.key === `${data}_asset_${animalId}_claimed`)?.value;
             const toClaim = this.calculateToClaim({
-                currentInterest: globalInterest || 0,
+                currentInterest: globalInterest ?? int(0),
                 assetLastCheckInterest: assetInterest,
-                farmingPower: fullFP,
+                farmingPower: fullFP ?? int(0),
             });
             return {
-                fp,
                 stakedBefore: true,
                 global: global || 0,
                 production: 0,
@@ -163,10 +152,9 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
             const height = await this.helperService.getBlockchainHeight();
             const multplier = ((height - 3750000) * 100) / (60 * 24 * 30 * 3);
             const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
-            //WE DO IT *97/100 because of rounding and users otherwise cry with wrong rounding
             const output = (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
             return {
-                fp: output,
+                estimatedBasePower: output,
                 stakedBefore: false,
                 global: global || 0,
                 production: 0,

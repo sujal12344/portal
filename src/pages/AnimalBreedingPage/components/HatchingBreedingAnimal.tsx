@@ -6,7 +6,7 @@ import type { AssetDetails, ILastBlockHeader, WithRarityParams } from '$shared/t
 import { AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 import { ANIMAL_PREFIXES } from '$shared/enums';
-import { CANINE_COLORS, FELINE_COLORS, TURTLE_COLORS } from '$shared/constants';
+import { CANINE_COLORS, FELINE_COLORS, MUTANT_COLORS, TURTLE_COLORS } from '$shared/constants';
 
 import { authService } from '$/services/authentication';
 import turtlesService from '$/services/api/turtles';
@@ -23,6 +23,7 @@ import felinesService from '$/services/api/felines';
 import HatchingAnimalCard from '$/components/Cards/HatchingAnimalCard';
 import HatchedAnimalCard from '$/components/Cards/HatchedAnimalCard';
 import AnimalPreview from '$/pages/HatchAnimalPage/AnimalPreview';
+import mutantsService from '$/services/api/mutants';
 
 import st from '../AnimalBreedingPage.module.scss';
 
@@ -76,6 +77,12 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
                 handleAnimalType = ANIMAL_PREFIXES.FELI;
                 color = FELINE_COLORS;
                 break;
+            case animalType.includes(AnimalType.MUTANTS.toLowerCase()):
+                authentication = authService.finishMutantHatching;
+                animalService = mutantsService;
+                handleAnimalType = ANIMAL_PREFIXES.MTNT;
+                color = MUTANT_COLORS;
+                break;
             default:
                 animalService = null;
         }
@@ -108,6 +115,7 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
                             assetId={animalData.assetId}
                             animalImg={animalImage}
                             color={color}
+                            description={animalData.description}
                         />
                     ),
                 });

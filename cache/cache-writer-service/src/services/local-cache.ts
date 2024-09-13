@@ -9,6 +9,7 @@ import ducksRepository from '../repositories/ducks';
 import DappModel from '../../../cache-common/models/dapps';
 import { unique } from '../utils/lists';
 import turtlesRepository from '../repositories/turtles';
+import mutantsRepository from '../repositories/mutants';
 import felinesRepository from '../repositories/feline';
 import caninesRepository from '../repositories/canine';
 
@@ -17,6 +18,7 @@ class LocalCache {
 
     lastIssuedDuckNumber: number = 0;
     lastIssuedTurtleNumber: number = 0;
+    lastIssuedMutantNumber: number = 0;
     lastIssuedFelineNumber: number = 0;
     lastIssuedCanineNumber: number = 0;
     collectiveFarmAddresses: addressId[] = [];
@@ -70,6 +72,8 @@ class LocalCache {
         configService.getValue('RENT_DAPP_ADDRESS'),
         configService.getValue('HUNT_MULTIPLIERS_DAPP_ADDRESS'),
         configService.getValue('PETE_DAPP_ADDRESS'),
+        configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS'),
+        configService.getValue('MUTANT_STAKING_DAPP_ADDRESS'),
     ];
 
     issuingDApps = [
@@ -92,6 +96,7 @@ class LocalCache {
         configService.getValue('GAME_DAPP_ADDRESS'),
         configService.getValue('NEW_HUNT_DAPP_ADDRESS'),
         configService.getValue('PETE_DAPP_ADDRESS'),
+        configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS'),
     ];
 
     stakingDApps = [
@@ -114,16 +119,24 @@ class LocalCache {
         configService.getValue('SDUCK_DAPP_ADDRESS'),
         configService.getValue('OPENSEA_GATEWAY_DAPP_ADDRESS'),
         configService.getValue('RENT_DAPP_ADDRESS'),
+        configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS'),
+        configService.getValue('MUTANT_STAKING_DAPP_ADDRESS'),
     ];
 
     async init() {
-        const [lastIssuedDuckNumber, lastIssuedTurtleNumber, lastIssuedCanineNumber, lastIssuedFelineNumber] =
-            await Promise.all([
-                ducksRepository.getLastIssuedNumber(),
-                turtlesRepository.getLastIssuedNumber(),
-                caninesRepository.getLastIssuedNumber(),
-                felinesRepository.getLastIssuedNumber(),
-            ]);
+        const [
+            lastIssuedDuckNumber,
+            lastIssuedTurtleNumber,
+            lastIssuedCanineNumber,
+            lastIssuedFelineNumber,
+            lastIssuedMutantNumber,
+        ] = await Promise.all([
+            ducksRepository.getLastIssuedNumber(),
+            turtlesRepository.getLastIssuedNumber(),
+            caninesRepository.getLastIssuedNumber(),
+            felinesRepository.getLastIssuedNumber(),
+            mutantsRepository.getLastIssuedNumber(),
+        ]);
 
         this.lastIssuedDuckNumber = lastIssuedDuckNumber;
         this.lastIssuedTurtleNumber = lastIssuedTurtleNumber;
@@ -147,14 +160,22 @@ class LocalCache {
             ...dapps.filter(({ locker }) => locker).map(({ address }) => address),
         ]);
         this.collectiveFarmAddresses = collectiveFarmAddresses;
-        const [tokens, lastIssuedDuckNumber, lastIssuedTurtleNumber, lastIssuedCanineNumber, lastIssuedFelineNumber] =
-            await Promise.all([
-                getShareTokensForCF(collectiveFarmAddresses),
-                ducksRepository.getLastIssuedNumber(),
-                turtlesRepository.getLastIssuedNumber(),
-                caninesRepository.getLastIssuedNumber(),
-                felinesRepository.getLastIssuedNumber(),
-            ]);
+
+        const [
+            tokens,
+            lastIssuedDuckNumber,
+            lastIssuedTurtleNumber,
+            lastIssuedCanineNumber,
+            lastIssuedFelineNumber,
+            lastIssuedMutantNumber,
+        ] = await Promise.all([
+            getShareTokensForCF(collectiveFarmAddresses),
+            ducksRepository.getLastIssuedNumber(),
+            turtlesRepository.getLastIssuedNumber(),
+            caninesRepository.getLastIssuedNumber(),
+            felinesRepository.getLastIssuedNumber(),
+            mutantsRepository.getLastIssuedNumber(),
+        ]);
         this.lastIssuedDuckNumber = lastIssuedDuckNumber;
         this.lastIssuedTurtleNumber = lastIssuedTurtleNumber;
         this.lastIssuedCanineNumber = lastIssuedCanineNumber;

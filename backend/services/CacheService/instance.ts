@@ -12,3 +12,4 @@ export * from './richlist';
 export * from './farms';
 export * from './canine';
 export * from './feline';
+export * from './mutants';

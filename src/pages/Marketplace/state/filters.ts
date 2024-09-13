@@ -1,6 +1,6 @@
 import { atom } from 'recoil';
 
-import { GENERATIONS, genesisDucks } from '$shared/constants';
+import { GENERATIONS } from '$shared/constants';
 import { ARTEFACT_TYPE } from '$shared/enums';
 import { getItemGroups } from '$shared/domain/items';
 
@@ -43,7 +43,7 @@ export const DEFAULT_FILTERS = {
     itemType: EItemTypes.DUCKS,
     rarityFrom: 0,
     rarityTo: 100,
-    selectedGenes: getDefaultValues(genesisDucks),
+    selectedGenes: getDefaultValues({}),
     strategy: EStrategies.JUST_TO_HAVE,
     cataloguePlacement: getItemGroups(),
     uniqueGenes: ['0', '1', '2', '3', '4', '5', '6', '7', '8'],

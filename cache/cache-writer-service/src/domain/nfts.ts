@@ -29,6 +29,9 @@ export const getNftType = (name: string, issuer: string) => {
     if (issuer == configService.getValue('PETE_DAPP_ADDRESS')) {
         return 'PETE';
     }
+    if (name.startsWith('MTNT')) {
+        return 'MTNT';
+    }
 };
 
 export const hasNewAsset = ({ before, after }: AssetStateUpdate) =>
@@ -41,17 +44,19 @@ export const hasNewAsset = ({ before, after }: AssetStateUpdate) =>
         after.name.startsWith('BABY-') ||
         after.name.startsWith('CANI-') ||
         after.name.startsWith('FELI-') ||
+        after.name.startsWith('MTNT') ||
         after.issuer === configService.getValue('PETE_DAPP_ADDRESS'));
 
-//TODO: turtles burn nft
 export const hasAssetBurn = ({ before, after }: AssetStateUpdate) =>
-    before?.volume == 1 &&
-    after?.volume == 0 &&
-    after.nft === true &&
-    (after.name.startsWith('DUCK-') ||
-        after.name.startsWith('ART-') ||
-        after.name.startsWith('ACCESS-') ||
-        after.name.startsWith('BABY-'));
+    (before?.volume == 1 &&
+        after?.volume == 0 &&
+        after.nft === true &&
+        (after.name.startsWith('DUCK-') ||
+            after.name.startsWith('ART-') ||
+            after.name.startsWith('ACCESS-') ||
+            after.name.startsWith('BABY-'))) ||
+    after.name.startsWith('MTNT') ||
+    after.name.startsWith('TRTL-');
 
 export const getChangedAsset = (assetStateUpdate: AssetStateUpdate): AssetDetails => assetStateUpdate.after;
 

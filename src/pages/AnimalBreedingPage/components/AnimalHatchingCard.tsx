@@ -1,17 +1,20 @@
 import { useContext, useEffect } from 'react';
 
 import { ILastBlockHeader } from '$shared/types';
+// import { HatchingAnimalsParams } from '$shared/types/animals';
 
 import useCaninePageData from '$/pages/HatchCaninePage/hooks/usePageData';
 import useFelinePageData from '$/pages/HatchFelinePage/hooks/usePageData';
 import { usePageData as useTurtlePageData } from '$/pages/HatchTurtlePage/hooks';
 import HatchedCardPlaceholder from '$/components/Cards/HatchedCardPlaceHolder';
 
+import { usePageData as useMutantPageData } from '../smarties/useMutantPageData';
 import HatchingBreedingAnimal from './HatchingBreedingAnimal';
 import { breedingContext, claimContext } from '../context';
 
 const TagBreeding = ({ lastBlock, breeding, updatePageData, refetchBreeding, path }): JSX.Element => {
     const hasValueToShow = () => lastBlock && breeding && breeding.length > 0;
+
     return (
         <>
             {hasValueToShow() ? (
@@ -117,14 +120,41 @@ const FelineHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: bool
     );
 };
 
+const MutantHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: boolean }): JSX.Element => {
+    const {
+        breedingMutants = [],
+        lastBlock: mutantLastBlock,
+        updatePageData: mutantsUpdatePageData,
+        refetchBreeding,
+    } = useMutantPageData();
+
+    useEffect(() => {
+        (async () => {
+            refetchBreeding();
+        })();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [onRefetch]);
+
+    return (
+        <TagBreeding
+            breeding={breedingMutants}
+            lastBlock={mutantLastBlock}
+            updatePageData={mutantsUpdatePageData}
+            path={path}
+            refetchBreeding={refetchBreeding}
+        />
+    );
+};
+
 const AnimalHatchingCard = ({ path }: { path: string }): JSX.Element | null => {
     const { refetchBreedingCards } = useContext(breedingContext);
+
     const cardByType = {
         turtles: <TurtleHatchingCard path={path} onRefetch={refetchBreedingCards} />,
         canines: <CanineHatchingCard path={path} onRefetch={refetchBreedingCards} />,
         felines: <FelineHatchingCard path={path} onRefetch={refetchBreedingCards} />,
         ducks: null,
-        mutant: null,
+        mutants: <MutantHatchingCard path={path} onRefetch={refetchBreedingCards} />,
     };
     return cardByType[path];
 };

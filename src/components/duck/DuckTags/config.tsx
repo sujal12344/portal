@@ -1,17 +1,9 @@
 import React, { ReactNode } from 'react';
 import { TFunction } from 'react-i18next';
 
-import { DUCK_GENERATION_NAMES } from '$shared/constants';
-
 import { getRarityName } from '$/components/old-pages/Portfolio/misc';
 import { IProps as TagProps } from '$/components/common/Tag';
 import { TTagsData } from '$/types/ui/tags';
-
-const isBreedLater = (generationName) => {
-    const sortedDuck = Object.keys(DUCK_GENERATION_NAMES).sort();
-    const { name } = DUCK_GENERATION_NAMES[sortedDuck[sortedDuck.length - 1]];
-    return generationName === name;
-};
 
 interface IGetTags extends TTagsData {
     t: TFunction;
@@ -125,12 +117,6 @@ const getTags = (params: IGetTags): TGetTags[] => {
             ),
             id: `fp_${assetId}`,
             theme: 'genotype',
-        },
-        {
-            isRender: isBreedLater(generationName),
-            content: t('common.breed_later'),
-            id: `breed_later_${assetId}`,
-            theme: 'green',
         },
         {
             isRender: canBreed,

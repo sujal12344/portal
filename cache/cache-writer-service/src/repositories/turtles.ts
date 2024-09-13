@@ -149,6 +149,10 @@ const turtlesRepository = {
         return TurtleConnectionModel.deleteMany(connection).exec();
     },
 
+    updateMutantOffspring: async (offspring: string, parent: string): Promise<void> => {
+        await TurtlePropsModel.updateOne({ assetId: parent }, { $set: { offspring: offspring } }).exec();
+    },
+
     updateProductivity: async (data: Array<{ genotype: string; productivity: number }> = []) => {
         if (data.length === 0) {
             return;

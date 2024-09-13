@@ -9,6 +9,7 @@ import farmingTurtlesService from './TurtlesFarmingService';
 import incubatorTurtlesService from './TurtlesIncubatorService';
 import farmingService from './FarmingService';
 import veggFarmingService from './VeggFarmingService';
+import mutantsBreedingService from './MutantsBreedingService';
 
 import FelinesIncubatorService from './FelinesIncubatorService';
 import CaninesIncubatorService from './CaninesIncubatorService';
@@ -40,6 +41,8 @@ class BackendProductionService extends CommonProductionService {
     protected incubatorTurtlesService = incubatorTurtlesService;
 
     protected veggFarmingService = veggFarmingService;
+
+    protected breedingMutantsService = mutantsBreedingService;
 }
 
 const productionService = new BackendProductionService();

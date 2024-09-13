@@ -1,0 +1,11 @@
+@import 'src/styles/colors';
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    margin: -5px 0 0 -5px;
+}
+
+.tag {
+    margin: 5px 0 0 5px;
+}

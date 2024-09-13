@@ -1,0 +1,28 @@
+.statistics {
+    line-height: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.statistics + .statistics {
+    margin-top: 20px;
+}
+
+.title {
+    opacity: 0.43;
+}
+
+.value {
+    margin-left: auto;
+}
+
+@media (max-width: 768px) {
+    .statistics {
+        font-size: var(--s-font-size);
+    }
+
+    .title,
+    .value {
+        display: block;
+    }
+}

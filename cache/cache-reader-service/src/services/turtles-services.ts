@@ -6,7 +6,7 @@ import NotFoundException from '../exceptions/NotFoundException';
 
 const convertTurtleProps = (turtleProps: Internal.TurtleProps): External.TurtleProps => ({
     assetId: turtleProps.assetId,
-    canBreed: !turtleProps.offspring,
+    canBreed: !turtleProps.offspring && turtleProps.generation !== 'J',
     offspring: turtleProps.offspring,
     parents: turtleProps.parents,
     issueNumber: turtleProps.issueNumber,
@@ -26,7 +26,7 @@ const convertTurtle = (turtle: Internal.TurtleEntity): External.TurtleEntity => 
     originTransactionId: turtle.originTransactionId,
     type: turtle.type,
     owner: turtle.owner,
-    exists: turtle.owner !== '' && turtle.excluded !== true,
+    exists: !turtle.excluded,
     auction: turtle.auction,
     connections: turtle.connections,
     locks: turtle.locks,

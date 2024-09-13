@@ -16,6 +16,7 @@ interface IMarketplace {
     turtles: any[];
     items: any[];
     petes: any[];
+    mutants: any[];
     canines: any[];
     felines: any[];
     updatedAt: number;
@@ -38,6 +39,7 @@ const MarketplaceSchema = new Schema<IMarketplaceDocument>(
         felines: { type: Schema.Types.Array } as any,
         items: { type: Schema.Types.Array } as any,
         petes: { type: Schema.Types.Array } as any,
+        mutants: { type: Schema.Types.Array } as any,
         updatedAt: { type: Schema.Types.Date } as any,
     },
     { strict: false },
@@ -48,6 +50,7 @@ MarketplaceSchema.statics.set = async (data: {
     turtles: any[];
     items: any[];
     petes: any[];
+    mutants: any[];
     canines: any[];
     felines: any[];
 }) => {
@@ -57,6 +60,7 @@ MarketplaceSchema.statics.set = async (data: {
         document.items = data.items;
         document.turtles = data.turtles;
         document.petes = data.petes;
+        document.mutants = data.mutants;
         document.canines = data.canines;
         document.felines = data.felines;
         document.updatedAt = Date.now();

@@ -38,6 +38,29 @@
     }
 }
 
+.mutantColorText {
+    border-top: 1px solid transparentize($color-black, 0.8);
+    border-radius: 0;
+    background-color: transparent;
+    color: white;
+    height: auto;
+    min-height: 60px;
+
+    &:not(:disabled):hover {
+        opacity: 1;
+        background-color: $color-blue;
+
+        &.asLink {
+            background-color: transparent;
+            color: white;
+        }
+    }
+
+    & + & {
+        border-left: 1px solid transparentize($color-black, 0.8);
+    }
+}
+
 .bottomButton {
     width: 100%;
 }

@@ -7,6 +7,7 @@ export * from './pagination';
 export * from './transactions';
 export * from './rental-ducks';
 export * from './turtles';
+export * from './mutants';
 export * from './statistics';
 export * from './nfts';
 export * from './richlist';

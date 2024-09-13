@@ -1,18 +1,16 @@
 import React, { ReactNode } from 'react';
 import { TFunction } from 'react-i18next';
 
-import { ANIMAL_GENERATION_NAMES } from '$shared/constants';
-
 import { IProps as TagProps } from '$/components/common/Tag';
 import { TTagsAnimalData } from '$/types/ui/tags';
 import { getRarityName } from '$/components/old-pages/Portfolio/misc';
-
+/*
 const isBreedLater = (generationName) => {
     const sortedAnimal = Object.keys(ANIMAL_GENERATION_NAMES).sort();
     const { name } = ANIMAL_GENERATION_NAMES[sortedAnimal[sortedAnimal.length - 1]];
     return generationName === name;
 };
-
+*/
 interface IGetTags extends TTagsAnimalData {
     t: TFunction;
 }
@@ -102,12 +100,6 @@ const getTags = (params: IGetTags): TGetTags[] => {
             id: `rarity_${assetId}`,
             mod: rarityColor,
             tooltipText: getRarityName(rarity, t),
-        },
-        {
-            isRender: isBreedLater(generationName),
-            content: t('common.breed_later'),
-            id: `breed_later_${assetId}`,
-            theme: 'green',
         },
         {
             isRender: canBreed,

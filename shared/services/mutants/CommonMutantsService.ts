@@ -1,0 +1,422 @@
+import { Ducks, Turtles } from '$shared/constants';
+import { MUTANT_COLORS, MUTANT_GENERATION_NAMES, MutantColorNames } from '$shared/constants/mutants';
+import { getAddress } from '$shared/domain/constants';
+import { isAddress } from '$shared/domain/guards';
+import { Worlds } from '$shared/enums';
+import { AssetDetails, WithAchievements, WithRarityParams } from '$shared/types';
+import { IMutantDetails, IMutantParamsFromGenotype } from '$shared/types/mutants';
+import {
+    attempt,
+    capitalize,
+    getUrlToPNGithTimeStamp,
+    getUrlToSVGWithTimeStamp,
+    split,
+    urlString,
+} from '$shared/utils';
+import CommonAssetsService from '../assets';
+import CommonAuctionService from '../auction';
+import CommonHelperService from '../helper';
+import CommonMutantsBreedingService from '../mutants-breeding/CommonMutantsBreedingService';
+import CommonFarmingService from '../mutants-farming/CommonFarmingService';
+import { ExtendedNftDetails, NftDetails } from './data-types';
+import { organizeItemProps } from './utils/organizeProps';
+import CommonScanService from '../scan/CommonScanService';
+import CommonAnimalsService from '../animals/CommonAnimalsService';
+
+const MUTANTS_BREEDER_DAPP_ADDRESS = getAddress('MUTANTS_BREEDER_DAPP');
+
+abstract class CommonMutantsService {
+    animalService: CommonAnimalsService | undefined;
+    abstract helperService: CommonHelperService;
+    abstract assetsService: CommonAssetsService;
+    abstract auctionService: CommonAuctionService;
+    abstract mutantsBreedingService: CommonMutantsBreedingService;
+    abstract mutantsFarmingService: CommonFarmingService;
+    abstract IMAGES_SERVICE_URL: string;
+    abstract scanService: CommonScanService;
+    abstract APP_URL: string;
+    abstract API_URL: string;
+
+    isMutant = <T extends { description: string }>({ description }: T) => description.indexOf('MTNT-') === 0;
+
+    getMutantName = async (mutantId: string) => {
+        const mutant = await this.assetsService.fetchAssetDetails(mutantId);
+        return this.getMutantNameFromGene(mutant.description);
+    };
+
+    getMutantNameFromGene = (geneString: string) => {
+        const gene = geneString.startsWith('MTNT-') ? split(geneString, '-')[1] : geneString;
+        let genePairs: string[] = [];
+        for (let i = 0; i < gene.length; i += 2) {
+            genePairs.push(gene.slice(i, i + 2));
+        }
+        const name = genePairs
+            .map((gene, index) => {
+                const classGene = gene.split('')[0] === 'D' ? 'D' : 'T';
+                const gen = gene.split('')[1];
+                const mutantName = classGene === 'D' ? Ducks[gen]?.[index] : Turtles[gen]?.[index];
+                return mutantName;
+            })
+            .join('')
+            .toLowerCase();
+        return capitalize(name);
+    };
+
+    getImageByGenotype = (
+        genotype: string,
+        options?: {
+            onMutarium?: boolean;
+            color?: string | null;
+            assetId?: assetId;
+            world?: Worlds;
+            direction?: number;
+            grayscale?: boolean;
+        },
+    ): string => {
+        const {
+            onMutarium = false,
+            color = null,
+            assetId,
+            world = Worlds.None,
+            direction = 0,
+            grayscale = false,
+        } = options ?? {};
+        const hasDruckGenes = genotype.includes('I');
+        const mutantName = `MTNT-${genotype}`;
+        return urlString(`${this.IMAGES_SERVICE_URL}/api/images/${getUrlToSVGWithTimeStamp(mutantName)}`, {
+            onMutarium,
+            color,
+            druck: hasDruckGenes ? (this.helperService.assetIdAsFloat(assetId ?? '_') > 0.5 ? '1' : '2') : null,
+            world,
+            assetId,
+            direction,
+            grayscale,
+        });
+    };
+
+    getMutantsOnFarming = async (addressId) => {
+        try {
+            const farmingEntriesByMutantId = await this.mutantsFarmingService.fetchMutantByAddress(addressId);
+            const keys = farmingEntriesByMutantId.map((entry) => entry.assetId);
+            if (keys.length === 0) {
+                return [];
+            }
+
+            const mutantsOnFarmingDetails = await this.assetsService.fetchAssetsDetails(keys);
+
+            const combinedData = farmingEntriesByMutantId
+                .filter((farmingEntry) => {
+                    return mutantsOnFarmingDetails.some((detail) => detail.assetId === farmingEntry.assetId);
+                })
+                .map((farmingEntry) => {
+                    const assetDetails = mutantsOnFarmingDetails.find(
+                        (detail) => detail.assetId === farmingEntry.assetId,
+                    );
+                    return {
+                        farmingData: farmingEntry,
+                        ...assetDetails,
+                        status: {
+                            onMutarium: true,
+                            onSale: false,
+                            onXmasStable: false,
+                            stakedOnDuckHouse: false,
+                        },
+                    };
+                });
+            return combinedData;
+        } catch (error) {
+            console.error('Error in getMutantsOnFarming:', error);
+            throw error;
+        }
+    };
+
+    addAchievements = async <T extends { assetDetails: AssetDetails } & MutantWithAssetDetails>(
+        nfts: T[],
+    ): Promise<Array<T & WithAchievements>> => {
+        const achievements = await this.scanService.fetchAchievementsForMutants(nfts);
+        return nfts.map((nft) => ({
+            ...nft,
+            achievements: achievements?.[nft.assetDetails.assetId]?.a
+                ? achievements[nft.assetDetails.assetId]
+                : {
+                      a: [],
+                      n: null,
+                  },
+        }));
+    };
+
+    getMutantsBackend = async () => {
+        const url = this.API_URL + '/v2/mutants/nft-mutants';
+
+        const mutants = [];
+        try {
+            const { data: res } = await this.helperService.http.get(url);
+            return res.data;
+        } catch {
+            console.error('Error getting all mutants');
+        }
+        return mutants;
+    };
+
+    addIssueNumber = (mutants, mutantsBackend) => {
+        return mutants.map((mutant) => {
+            const backendMutant = mutantsBackend.find((mtnt) => mtnt.assetId === mutant.assetDetails.assetId);
+
+            let mtnt = {};
+            if (backendMutant) {
+                mtnt = {
+                    ...mutant,
+                    issueNumber: backendMutant.issueNumber,
+                };
+            }
+            return mtnt;
+        });
+    };
+
+    getReadyMutants = async (
+        address,
+        options = {
+            getFreeMutants: true,
+            getOnMutarium: true,
+            getOnSale: true,
+            getCanBreedStatus: false,
+            getMutantsBackend: true,
+        },
+    ): Promise<IMutantDetails[]> => {
+        if (!isAddress(address)) {
+            return [];
+        }
+
+        const { getFreeMutants, getOnSale, getOnMutarium, getCanBreedStatus, getMutantsBackend } = options;
+
+        const [freeMutants, mutantsOnSale, mutantsOnFarming, mutantsBackend] = await Promise.all([
+            getFreeMutants ? this.helperService.getNftsOnAddress(address) : [],
+            getOnSale ? this.getUsersMutantsOnSale(address) : [],
+            getOnMutarium ? this.getMutantsOnFarming(address) : [],
+            getMutantsBackend ? this.getMutantsBackend() : [],
+        ]);
+
+        const mutantsIdle = freeMutants.map((mutant) => {
+            return {
+                ...mutant,
+                status: {
+                    onMutarium: false,
+                    onSale: false,
+                    onXmasStable: false,
+                    stakedOnDuckHouse: false,
+                },
+            };
+        });
+
+        let allNfts = [...mutantsIdle, ...mutantsOnSale, ...mutantsOnFarming];
+        // Deduplicate NFT list
+
+        const set = new Set();
+        allNfts = allNfts.filter((nft) => {
+            if (nft.issuer !== MUTANTS_BREEDER_DAPP_ADDRESS) {
+                return false;
+            }
+            if (set.has(nft.assetId)) {
+                return false;
+            }
+            set.add(nft.assetId);
+
+            return true;
+        });
+        allNfts.forEach((nft) => {
+            if (nft) {
+                set.add(nft.assetId);
+            }
+        });
+
+        const updatedPropsAllNft = allNfts.map((nft) => ({
+            ...organizeItemProps(nft),
+        }));
+        const mutantsWithAchieviments = await this.addAchievements(updatedPropsAllNft);
+        const mutantsWithIssueNumber = this.addIssueNumber(mutantsWithAchieviments, mutantsBackend);
+        const updatedPropsAllNftV2 = mutantsWithIssueNumber.map((nft) => ({
+            name: this.getMutantNameFromGene(nft.assetDetails.description.split('-')[1]),
+            genotype: nft.assetDetails.description,
+            assetId: nft.assetDetails.assetId,
+            ...nft,
+            generation: nft.assetDetails.description.split('-')[2][1],
+            color: nft.assetDetails.description.split('-')[2][1],
+        }));
+
+        allNfts = await this.mutantsBreedingService.addCanBreed(updatedPropsAllNftV2);
+
+        const withRarity = await this.mutantsBreedingService.addRarityMutants(allNfts);
+        const withFarmPower = await Promise.all(
+            withRarity.map(async (nft) => {
+                return {
+                    ...nft,
+                    farmingPower: await this.mutantsFarmingService.addMutantsFarmPower(nft.assetDetails.description),
+                };
+            }),
+        );
+
+        return withFarmPower;
+    };
+
+    getUsersMutantsOnSale = async (address: addressId) => {
+        const list = await this.auctionService
+            .fetchLockedNftForUser(address)
+            .then((list) => list.map((kv) => kv.value).filter(Boolean));
+
+        const assetsDetails = await this.assetsService.fetchAssetsDetails(list);
+
+        return assetsDetails.filter(this.isMutant).map((mutant) => ({
+            ...mutant,
+            status: {
+                onMutarium: false,
+                onSale: true,
+                onXmasStable: false,
+                stakedOnDuckHouse: false,
+            },
+        }));
+    };
+
+    getOneMutantDetails = async (assetId: string) => {
+        try {
+            let [_result, mutantOnAuctionBalance, farmingOwner] = await Promise.all([
+                this.assetsService.fetchAssetDetails<AssetDetails>(assetId),
+                this.auctionService.fetchAssetBalance(assetId),
+                this.mutantsFarmingService.fetchMutantOwnerForFarming(assetId),
+            ]);
+            let mutantOwner: string | undefined = undefined;
+
+            let mutant: IMutantDetails = {
+                assetId: assetId,
+                assetDetails: _result,
+                name: this.getMutantNameFromGene(_result.description.split('-')[1]),
+                status: {
+                    onMutarium: false,
+                    onSale: false,
+                    onXmasStable: false,
+                    stakedOnDuckHouse: false,
+                },
+            };
+
+            const rarityResponse = await this.mutantsBreedingService.addRarityMutants([mutant]);
+
+            const canBreedResponse = await this.mutantsBreedingService.addCanBreed([mutant]);
+
+            mutant = canBreedResponse[0];
+            mutant.status.onSale = mutantOnAuctionBalance > 0;
+
+            if (mutant.status.onSale) {
+                const auctionDetails = await this.auctionService.fetchLastAuctionDetails(assetId);
+
+                mutant.auction = auctionDetails;
+                mutant.assetDetails.owner = auctionDetails.owner;
+            }
+
+            if (mutant.assetDetails.description) {
+                const farmingPower = await this.mutantsFarmingService.addMutantsFarmPower(
+                    mutant.assetDetails.description,
+                );
+
+                mutant.farmingPower = farmingPower;
+            }
+
+            if (farmingOwner) {
+                const farmingInfo = await this.mutantsFarmingService.fetchFarmingDetails(assetId, farmingOwner.value);
+
+                mutant.status.onMutarium = true;
+                mutant.farmingData = farmingInfo;
+                const resultGenotype = _result.description.split('-')[2];
+                mutant.mutariumColor = resultGenotype.split('')[1];
+                mutant.assetDetails.owner = farmingOwner.value;
+            }
+
+            if (!mutant.assetDetails.owner) {
+                mutantOwner = await this.helperService.getNftOwner(assetId);
+
+                mutant.assetDetails.owner = mutantOwner;
+            }
+            return mutant;
+        } catch (error) {
+            console.error('Error fetching mutant details:', error);
+            return undefined;
+        }
+    };
+
+    getOneBreedingAnimal = async (
+        callerAddress: addressId,
+        hatchTxId: txId,
+    ): Promise<AssetDetails & WithRarityParams> => {
+        const mutantId = await attempt(
+            () => this.mutantsBreedingService.fetchMutantIdByHatchTx(callerAddress, hatchTxId),
+            {
+                interAttemptsSleepTime: 1000,
+                maxAttempts: 5,
+                isResultSatisfies: (res) => res != null,
+            },
+        );
+
+        if (!mutantId) {
+            throw new Error(`Can't find mutant id with for ${callerAddress} with transaction ${hatchTxId}`);
+        }
+
+        const mutant = await this.assetsService.fetchAssetDetails(mutantId.value);
+        const [mutantWithRarity] = await this.mutantsBreedingService.addRarityMutants([mutant]);
+
+        return mutantWithRarity;
+    };
+
+    getAnimalImageByAssetId = (
+        assetId: string | null | undefined,
+        params: { filter?: 'grayscale'; cacheTs?: number } = {},
+    ) => {
+        if (assetId) {
+            return urlString(
+                `${this.IMAGES_SERVICE_URL}/api${params.cacheTs ? '/uncached' : ''}/mutants/${getUrlToSVGWithTimeStamp(
+                    assetId,
+                )}`,
+                { filter: params.filter },
+                params.cacheTs ? `t=${params.cacheTs}` : '',
+            );
+        }
+
+        return `${this.APP_URL}/img/metaverse/${getUrlToPNGithTimeStamp('ducklization_img')}`;
+    };
+
+    getMutantParametersFromGenotype = (
+        name: string,
+        { assetId, cacheTs }: { assetId?: string; cacheTs?: number } = {},
+    ): IMutantParamsFromGenotype => {
+        const [, genoType, generationColor] = name.split('-');
+        const generation = generationColor[0];
+        const color = generationColor[1];
+        const {
+            name: generationName,
+            number: generationNumber,
+            color: bgColor,
+        } = MUTANT_GENERATION_NAMES.hasOwnProperty(generation)
+            ? MUTANT_GENERATION_NAMES[generation]
+            : { name: generation, number: 'N/A', color: 'bg-inverse' };
+
+        const mutantInfo = {
+            image: assetId
+                ? this.getAnimalImageByAssetId(assetId, { cacheTs })
+                : this.getImageByGenotype(`${genoType}-${generationColor}`),
+            name: this.getMutantNameFromGene(genoType),
+        };
+        const fullColor = MUTANT_COLORS[color];
+        const fullColorName = MutantColorNames[color];
+
+        return {
+            genoType,
+            generation,
+            color,
+            mutantInfo,
+            fullColor,
+            generationName,
+            bgColor,
+            fullColorName,
+            generationNumber: generationNumber ? generationNumber.toString() : '',
+        };
+    };
+}
+
+export default CommonMutantsService;

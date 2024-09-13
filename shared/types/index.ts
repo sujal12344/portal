@@ -62,6 +62,7 @@ export type {
     ICachedMarketplaceItem,
     ICachedMarketplaceAuction,
     ICachedMarketplaceDuck,
+    ICachedMarketplaceMutant,
     ICachedMarketplaceBid,
     IDuckStrategy,
     ICachedRentalMarketplace,
@@ -144,9 +145,13 @@ export type { UserSettings } from './users';
 export type {
     HatchingTurtlesParams,
     ITurtlesDetails,
+    ITurtleDetailsV2,
     ITurtleParamsFromGenotype,
     PossibleTurtle,
     ITurtleParameters,
 } from './turtles';
+
 export * as CacheApi from './cache-api';
+
+export type { IMutantDetails, IMutantParamsFromGenotype, PossibleMutant, BreedingMutantParams } from './mutants';
 export * as TypesAnimal from './animals';

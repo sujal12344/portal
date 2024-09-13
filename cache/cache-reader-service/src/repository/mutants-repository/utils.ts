@@ -1,0 +1,147 @@
+import type { Expression, PipelineStage } from 'mongoose';
+
+import { joinSingle, joinSingleWith, joinWith, rebase } from '../../utils/aggregate-helpers';
+import { UserMutantsFilters } from '../../types/mutants-api';
+
+export const projectConnection = (): [PipelineStage.Project] => [
+    { $project: { _id: 0, assetId: 1, mutantId: 1, type: 1, item: 1, connectedAt: 1 } },
+];
+
+export const joinMutantConnections = ({
+    assetIdField,
+    to = 'connections',
+}: {
+    to?: string;
+    assetIdField: `$${string}`;
+}): PipelineStage[] => [
+    ...joinWith({
+        from: 'mutant-connections',
+        to,
+        using: { assetId: assetIdField },
+        where: [
+            {
+                $match: {
+                    $expr: { $eq: ['$mutantId', '$$assetId'] },
+                },
+            },
+            ...joinSingle({ from: 'nfts', to: 'item', on: `$assetId=nfts.assetId` }),
+            ...projectConnection(),
+        ],
+    }),
+];
+
+export const projectMutant = (): PipelineStage => ({
+    $project: {
+        _id: 0,
+        assetId: 1,
+        issueHeight: 1,
+        createdAt: 1,
+        issuer: 1,
+        type: 1,
+        name: 1,
+        originTransactionId: 1,
+        owner: '$ownership.owner',
+        genotype: '$props.genotype',
+        generation: '$props.generation',
+        color: '$props.color',
+        offspring: '$props.offspring',
+        parents: '$props.parents',
+        issueNumber: '$props.issueNumber',
+        achievements: '$props.achievements',
+        excluded: '$props.excluded',
+        mutantsWithSameGenotype: 1,
+        mutantsWithSameGenesTemplate: 1,
+        connections: 1,
+        locks: 1,
+        auction: 1,
+        description: '$props.description',
+    },
+});
+
+export const userMutantsFilters = (filters: UserMutantsFilters): Expression | Record<string, Expression> => {
+    const byLocks = { $or: [] };
+    const byExistence = filters.includeExtinct
+        ? {}
+        : { $and: [{ 'props.excluded': { $ne: true as any } }, { owner: { $ne: '' } }] };
+
+    if (filters.unlocked) {
+        byLocks.$or.push({ locks: { $size: 0 } });
+    }
+
+    if (filters.on) {
+        const on = Array.isArray(filters.on) ? filters.on : [filters.on];
+
+        byLocks.$or.push(...on.map((dApp) => ({ locks: { $elemMatch: { dApp } } })));
+    }
+    if (byLocks.$or.length === 0) {
+        byLocks.$or.push({});
+    }
+
+    return {
+        $and: [byLocks, byExistence],
+    };
+};
+
+export const countMutantsWithSameProp = ({
+    to,
+    propField,
+    path,
+}: {
+    to: string;
+    propField: string;
+    path?: string;
+}): PipelineStage[] => [
+    ...joinWith({
+        from: 'mutant-props',
+        using: {
+            prop: `$${path ? `${path}.${propField}` : propField}`,
+        },
+        where: [
+            {
+                $match: {
+                    $expr: {
+                        $and: [{ $eq: [`$${propField}`, '$$prop'] }, { $ne: ['$excluded', true as any] }],
+                    },
+                },
+            },
+        ],
+        to,
+    }),
+    { $set: { [to]: { $size: `$${to}` } } },
+];
+
+export const rebaseNftWithLocks = (): PipelineStage => {
+    return rebase('$nft', {
+        locks: [
+            {
+                assetId: '$assetId',
+                dApp: '$dApp',
+                lockedTill: '$lockedTill',
+                unlockedTill: '$unlockedTill',
+            },
+        ],
+    });
+};
+
+export const joinActiveAuction = ({
+    assetIdField,
+    to = 'auction',
+}: {
+    to?: string;
+    assetIdField: `$${string}`;
+}): PipelineStage[] => [
+    ...joinSingleWith({
+        from: 'auctions',
+        to,
+        using: { assetId: assetIdField },
+        where: [
+            {
+                $match: {
+                    $expr: {
+                        $and: [{ $eq: ['$assetId', '$$assetId'] }, { $eq: ['$status', 'open'] }],
+                    },
+                },
+            },
+        ],
+    }),
+];

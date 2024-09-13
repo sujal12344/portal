@@ -21,7 +21,7 @@ export const getStatistics = ({
         {
             title: t('duckpage.main_tab.on_farming.statistics.farming_power'),
             value: `${
-                farmingParams?.farmingPower !== undefined ? farmingParams?.farmingPower.toFixed(2) : 0
+                farmingParams?.estimatedFarmingPower !== undefined ? farmingParams?.estimatedFarmingPower.toFixed(2) : 0
             } Farming Power`,
         },
         {
@@ -35,8 +35,10 @@ export const getStatistics = ({
         {
             title: t('duckpage.main_tab.on_farming.statistics.estimated_earning'),
             value: `~${
-                farmingParams?.globalFarmingPower && farmingParams?.farmingPower
-                    ? (((40 * 30.4) / farmingParams.globalFarmingPower) * farmingParams.farmingPower).toFixed(4)
+                farmingParams?.globalFarmingPower && farmingParams?.estimatedFarmingPower
+                    ? (((40 * 30.4) / farmingParams.globalFarmingPower) * farmingParams.estimatedFarmingPower).toFixed(
+                          4,
+                      )
                     : 0
             } EGG`,
         },

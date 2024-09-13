@@ -5,7 +5,6 @@ import cn from 'classnames';
 
 import { isDevEnv } from '$shared/utils';
 import { getItemGroups } from '$shared/domain/items';
-import { Canines, Ducks, Felines, Turtles } from '$shared/constants';
 
 import icoSliders from '$/assets/sprite/sliders.svg';
 import icoClose from '$/assets/sprite/close.svg';
@@ -30,9 +29,15 @@ import {
     ACHIEVEMENTS_ITEMS,
     ANIMAL_COLORS_ITEMS,
     BREEDING_ITEMS,
+    CANINE_GENES_ITEMS,
     COLORS_ITEMS,
+    FELINE_GENES_ITEMS,
     GENERATIONS_ITEMS,
+    GENES_ITEMS,
+    MUTANT_COLORS_ITEMS,
+    MUTANT_GENES_ITEMS,
     TURTLE_COLORS_ITEMS,
+    TURTLE_GENES_ITEMS,
 } from './config';
 import st from './Sidebar.module.scss';
 import FarmPower from '../FarmPower';
@@ -57,6 +62,8 @@ const Sidebar: FC<IProps> = ({ className }) => {
                 return ANIMAL_COLORS_ITEMS;
             case currentParam === EItemTypes.FELINES:
                 return ANIMAL_COLORS_ITEMS;
+            case currentParam === EItemTypes.MUTANTS:
+                return MUTANT_COLORS_ITEMS;
             default:
                 return COLORS_ITEMS;
         }
@@ -94,32 +101,16 @@ const Sidebar: FC<IProps> = ({ className }) => {
         return genes;
     }, []);
 
-    const getGenesList = useMemo(() => {
-        let hasGenesList;
-        switch (true) {
-            case currentParam === EItemTypes.DUCKS:
-                hasGenesList = Ducks;
-                break;
-            case currentParam === EItemTypes.TURTLES:
-                hasGenesList = Turtles;
-                break;
-            case currentParam === EItemTypes.CANINES:
-                hasGenesList = Canines;
-                break;
-            case currentParam === EItemTypes.FELINES:
-                hasGenesList = Felines;
-                break;
-            default:
-                hasGenesList = Ducks;
-        }
-        const genesList = Object.keys(hasGenesList)
-            .filter((key) => !hasGenesList[key].unique && hasGenesList[key].name)
-            .map((key) => ({
-                name: key.charAt(0),
-                title: `${hasGenesList[key].name} (${key.charAt(0)})`,
-            }));
-        return genesList;
-    }, [currentParam]);
+    const selectGeneTypeAnimal = (elementType: EItemTypes): Array<{ name: string; title: string }> => {
+        const conditions = [
+            { condition: (e) => e === EItemTypes.TURTLES, handle: TURTLE_GENES_ITEMS },
+            { condition: (e) => e === EItemTypes.MUTANTS, handle: MUTANT_GENES_ITEMS },
+            { condition: (e) => e === EItemTypes.CANINES, handle: CANINE_GENES_ITEMS },
+            { condition: (e) => e === EItemTypes.FELINES, handle: FELINE_GENES_ITEMS },
+        ];
+        const result = conditions.find((element) => element.condition(elementType));
+        return result ? result.handle : GENES_ITEMS;
+    };
 
     const handleClick = useEffectiveCallback(() => setOpen((oldOpen) => !oldOpen));
     return (
@@ -187,9 +178,12 @@ const Sidebar: FC<IProps> = ({ className }) => {
                 {!isItems && (
                     <>
                         <AdvancedFilters className={st.section}>
-                            {currentParam !== EItemTypes.TURTLES && <Rarity className={st.section} />}
+                            {currentParam !== EItemTypes.TURTLES && currentParam !== EItemTypes.MUTANTS && (
+                                <Rarity className={st.section} />
+                            )}
 
-                            {currentParam === EItemTypes.TURTLES && <FarmPower className={st.section} />}
+                            {currentParam === EItemTypes.TURTLES ||
+                                (currentParam === EItemTypes.MUTANTS && <FarmPower className={st.section} />)}
                             <CheckboxesSection
                                 className={st.section}
                                 paramName="colors"
@@ -215,10 +209,10 @@ const Sidebar: FC<IProps> = ({ className }) => {
                                 className={st.section}
                                 paramName="selectedGenes"
                                 title={t('marketplace.has_genes.title')}
-                                items={getGenesList}
+                                items={selectGeneTypeAnimal(currentParam)}
                             />
 
-                            {currentParam !== EItemTypes.TURTLES && (
+                            {currentParam !== EItemTypes.TURTLES && currentParam !== EItemTypes.MUTANTS && (
                                 <CheckboxesSection
                                     className={st.section}
                                     paramName="hasAchievements"

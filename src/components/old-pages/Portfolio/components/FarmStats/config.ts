@@ -10,9 +10,11 @@ import duckIcon from '$/assets/svg/duck.svg';
 import turtleIcon from '$/assets/svg/turtles/turtle-icon.svg';
 import veggWithInfoIcon from '$/assets/svg/vegg-with-info.svg';
 import eggWithInfoIcon from '$/assets/svg/egg-with-info.svg';
+import feedIcon from '$/assets/svg/FEED.svg';
 import capitalizationIcon from '$/assets/svg/farm-capitalization.svg';
 import { Tabs } from '$/components/old-pages/Portfolio/misc';
 import { separateThousands } from '$/utils/formatNumber';
+import mutantIcon from '$/assets/svg/mutantBreedingIcon.svg';
 import artefactService from '$/services/api/artefact';
 import peteService from '$/services/api/pete';
 
@@ -29,6 +31,18 @@ const getDuckPrice = ({ loaded, ducksPrice, items }) => {
     return loaded && items[Tabs.AllDucks].length === 0 ? '...' : ducksPrice;
 };
 
+interface typeReward {
+    SPICE: number;
+    EGG: number;
+    FEED: number;
+    VEGG: number;
+}
+interface mutantsFarmingData {
+    totalGlobalFarmingData: typeReward;
+    totalToClaim: typeReward;
+    userFarminPower: typeReward;
+}
+
 interface IGetItems {
     loaded: boolean;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -39,7 +53,7 @@ interface IGetItems {
         ducksEggProductionActive: string;
         ducksToClaim: string;
         caninesWavesProduction: string;
-        caninesWavesProductionActive: string;
+        caninesWavesProductionActivenumbe: string;
         caninesToClaim: string;
         felinesPeteProduction: string;
         felinesPeteProductionActive: string;
@@ -61,6 +75,7 @@ interface IGetItems {
             felines: number | string;
         };
         toClaimLegacys: integer | string;
+        allMutantsDataFarming: mutantsFarmingData;
         globalLegacyFarmingPowers: string | integer;
         farmingPower: {
             ducks: number;
@@ -110,10 +125,7 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
         ducksEggProductionActive,
         ducksEggProduction,
         ducksToClaim,
-        // caninesWavesProduction,
-        caninesWavesProductionActive,
         caninesToClaim,
-        // felinesPeteProduction,
         felinesPeteProductionActive,
         felinesToClaim,
         spiceTurtleProductionActive,
@@ -125,13 +137,38 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
         toClaimVeggs,
         userVeggFarmingPower,
         globalFarmingPowerVegg,
+        allMutantsDataFarming,
         globalFarmingPower,
     } = stats;
+
+    const turtleTabs = [
+        Tabs.Turtles,
+        Tabs.TurtlesIdle,
+        Tabs.TurtlesOnFarming,
+        Tabs.TurtlesCanBreed,
+        Tabs.TurtlesOnSale,
+    ];
+    const mutantTabs = [Tabs.Mutants];
+    const canineTabs = [
+        Tabs.Canines,
+        Tabs.CaninesIdle,
+        Tabs.CaninesOnFarming,
+        Tabs.CaninesCanBreed,
+        Tabs.CaninesOnSale,
+    ];
+    const felineTabs = [
+        Tabs.Felines,
+        Tabs.FelinesIdle,
+        Tabs.FelinesOnFarming,
+        Tabs.FelinesCanBreed,
+        Tabs.FelinesOnSale,
+    ];
 
     const showDefault = !(
         turtleTabs.includes(activeTab) ||
         canineTabs.includes(activeTab) ||
-        felineTabs.includes(activeTab)
+        felineTabs.includes(activeTab) ||
+        mutantTabs.includes(activeTab)
     );
 
     const toClaimVegg = (Number(toClaimVeggs) / 1e8).toFixed(2);
@@ -141,7 +178,6 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
     const toClaimVeggCalc = (Number(toClaimVegg) / 1e8).toFixed(2);
     const shareVeggFarmingPower = (Number(userVeggFarmingPower) / Number(globalFarmingPowerVegg)) * 100;
     const duckVeggFarmingTab = [Tabs.OnVeggFarming];
-
     return [
         {
             isVisible: turtleTabs.includes(activeTab),
@@ -169,7 +205,8 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
             title: 'portfolio.spice_to_claim',
         },
         {
-            isVisible: canineTabs.includes(activeTab),
+            isVisible:
+                !turtleTabs.includes(activeTab) && !mutantTabs.includes(activeTab) && canineTabs.includes(activeTab),
             icon: duckIcon,
             value: loaded ? `${items[Tabs.Canines].length}` : '...',
             tooltipText: 'portfolio.tooltips.canines_count',
@@ -185,11 +222,15 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
         {
             isVisible: canineTabs.includes(activeTab),
             value:
-                caninesWavesProductionActive === '...'
-                    ? caninesWavesProductionActive
-                    : separateThousands(Number(stats.farmingPower.canines)),
+                stats.farmingPower && stats.farmingPower.canines
+                    ? separateThousands(Number(stats.farmingPower.canines))
+                    : '0',
             tooltipText: 'portfolio.tooltips.waves_farming_power',
-            tooltipValues: { share: shareUserCanineFarmPower, globalCanineFarmPower: globalFarmingPower.canines },
+            tooltipValues: {
+                share: shareUserCanineFarmPower,
+                globalCanineFarmPower:
+                    globalFarmingPower && globalFarmingPower.canines ? globalFarmingPower.canines : 0,
+            },
             icon: icoWaves,
             title: 'portfolio.farming_power',
         },
@@ -222,7 +263,8 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
             isVisible: !(
                 turtleTabs.includes(activeTab) ||
                 canineTabs.includes(activeTab) ||
-                felineTabs.includes(activeTab)
+                felineTabs.includes(activeTab) ||
+                mutantTabs.includes(activeTab)
             ),
             icon: duckIcon,
             value: loaded ? `${items[Tabs.AllDucks].length}` : '...',
@@ -237,7 +279,7 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
             title: 'portfolio.ducks_price',
         },
         {
-            isVisible: showDefault && !duckVeggFarmingTab.includes(activeTab),
+            isVisible: showDefault && !duckVeggFarmingTab.includes(activeTab) && !mutantTabs.includes(activeTab),
             icon: eggWithInfoIcon,
             value: ducksToClaim === '...' ? '0' : toClaimsDucks,
             tooltipText: 'portfolio.tooltips.egg_to_claim',
@@ -274,6 +316,53 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
                 globalDuckFarmPowerVegg: globalFarmingPowerVegg,
                 share: shareVeggFarmingPower.toFixed(2),
             },
+        },
+        {
+            isVisible: mutantTabs.includes(activeTab),
+            icon: mutantIcon,
+            value: loaded ? `${items[Tabs.Mutants].length}` : '...',
+            tooltipText: 'portfolio.tooltips.mutants_count',
+            title: 'portfolio.mutants_number',
+        },
+        {
+            isVisible: mutantTabs.includes(activeTab),
+            icon: eggWithInfoIcon,
+            value:
+                allMutantsDataFarming.totalToClaim.EGG === 0
+                    ? 0
+                    : ((allMutantsDataFarming.totalToClaim.EGG / 1e8).toFixed(2) as unknown as number),
+            tooltipText: 'portfolio.tooltips.egg_to_claim_mutant',
+            title: 'portfolio.egg_to_claim',
+        },
+        {
+            isVisible: mutantTabs.includes(activeTab),
+            icon: veggWithInfoIcon,
+            value:
+                allMutantsDataFarming.totalToClaim.VEGG === 0
+                    ? 0
+                    : ((allMutantsDataFarming.totalToClaim.VEGG / 1e8).toFixed(2) as unknown as number),
+            tooltipText: 'portfolio.tooltips.vegg_to_claim_mutant',
+            title: 'portfolio.vegg_to_claim',
+        },
+        {
+            isVisible: mutantTabs.includes(activeTab),
+            icon: spiceIcon,
+            value:
+                allMutantsDataFarming.totalToClaim.SPICE === 0
+                    ? 0
+                    : ((allMutantsDataFarming.totalToClaim.SPICE / 1e8).toFixed(2) as unknown as number),
+            tooltipText: 'portfolio.tooltips.spice_to_claim_mutant',
+            title: 'portfolio.spice_to_claim',
+        },
+        {
+            isVisible: mutantTabs.includes(activeTab),
+            icon: feedIcon,
+            value:
+                allMutantsDataFarming.totalToClaim.FEED <= 0
+                    ? 0
+                    : Number(allMutantsDataFarming.totalToClaim.FEED.toFixed(2)),
+            tooltipText: 'portfolio.tooltips.feed_to_claim_mutant',
+            title: 'portfolio.feed_to_claim',
         },
     ];
 };

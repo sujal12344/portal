@@ -21,6 +21,7 @@ interface IDuckCard {
     to?: string;
     footer?: TDuckCardFooter;
     footerEl?: ReactNode;
+    isMutant?: boolean;
     onClick?: (event: SyntheticEvent) => void;
 }
 
@@ -38,6 +39,7 @@ export const CardTemplate: FC<IDuckCard> = (props) => {
         secondSectionClassName,
         to,
         onClick,
+        isMutant,
     } = props;
 
     const style = background ? { background } : undefined;
@@ -74,6 +76,7 @@ export const CardTemplate: FC<IDuckCard> = (props) => {
                     onClick={onClick}
                     {...footer}
                     className={cn(st.footer, footer?.className)}
+                    isMutant={isMutant}
                 />
             )}
         </div>

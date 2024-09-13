@@ -20,6 +20,9 @@ import {
     getTypesItems,
     TURTLE_STATUS_ITEMS,
     getSortItemsTurtles,
+    MUTANT_TABS,
+    MUTANT_STATUS_ITEMS,
+    getSortItemsMutants,
     CANINE_TABS,
     FELINES_TABS,
     CANINE_STATUS_ITEMS,
@@ -46,9 +49,9 @@ const getTab = (activeTab: number) => {
     const isTurtle = TURTLE_TABS.includes(activeTab);
     const isCanine = CANINE_TABS.includes(activeTab);
     const isFeline = FELINES_TABS.includes(activeTab);
+    const isMutant = MUTANT_TABS.includes(activeTab);
     const isRebirth = REBIRTH_TABS.includes(activeTab);
-
-    const patterValues = { isDuck, isDuckling, isTurtle, isCanine, isFeline, isRebirth };
+    const patterValues = { isDuck, isDuckling, isTurtle, isCanine, isFeline, isMutant, isRebirth };
 
     if (isDuck) {
         return { ...patterValues, finalActiveTab: Tabs.AllDucks };
@@ -65,6 +68,9 @@ const getTab = (activeTab: number) => {
     if (isFeline) {
         return { ...patterValues, finalActiveTab: Tabs.Felines };
     }
+    if (isMutant) {
+        return { ...patterValues, finalActiveTab: Tabs.Mutants };
+    }
     if (isRebirth) {
         return { ...patterValues, finalActiveTab: Tabs.Rebirths };
     }
@@ -80,7 +86,7 @@ const Filters: FC<IProps> = (props) => {
 
     const isCurrentUserPage = address === auth.address;
 
-    const { isDuck, isDuckling, isTurtle, isCanine, isFeline, isRebirth, finalActiveTab } = getTab(activeTab);
+    const { isDuck, isDuckling, isTurtle, isCanine, isFeline, isMutant, isRebirth, finalActiveTab } = getTab(activeTab);
 
     const handleFilter = useEffectiveCallback(({ currentTarget: { name } }) => setActiveTab(Number(name)));
     const handleSort = useEffectiveCallback(({ currentTarget: { name } }) => setOrderBy(name));
@@ -138,7 +144,23 @@ const Filters: FC<IProps> = (props) => {
                     />
                 </div>
             )}
-
+            {isMutant && (
+                <div className={st.sidebar}>
+                    <Dropdown
+                        rightSide
+                        current={String(activeTab)}
+                        items={MUTANT_STATUS_ITEMS}
+                        onClick={handleFilter}
+                    />
+                    <Sorting
+                        isASC={isASC}
+                        rightSide
+                        current={orderBy || t('marketplace.order_by.hatch_date')}
+                        items={getSortItemsMutants({ t })}
+                        onClick={handleSort}
+                    />
+                </div>
+            )}
             {isCanine && (
                 <div className={st.sidebar}>
                     <Dropdown
@@ -147,7 +169,6 @@ const Filters: FC<IProps> = (props) => {
                         items={CANINE_STATUS_ITEMS}
                         onClick={handleFilter}
                     />
-
                     <Sorting
                         isASC={isASC}
                         rightSide

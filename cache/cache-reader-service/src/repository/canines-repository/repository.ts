@@ -86,6 +86,7 @@ const caninesRepository = {
             ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
             ...joinSingle({ from: 'canine-props', on: '$assetId=canine-props.assetId', to: 'props' }),
             ...countCaninesWithSameProp({ to: 'caninesWithSameGenotype', path: 'props', propField: 'genotype' }),
+            ...countCaninesWithSameProp({ to: 'caninesWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...when(exists(filters), { $match: userCaninesFilters(filters) }),
             ...joinCanineConnections({ assetIdField: '$assetId' }),
             projectCanine(),

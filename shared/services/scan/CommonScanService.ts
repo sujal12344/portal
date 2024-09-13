@@ -1,6 +1,8 @@
-import type { DuckAchievements, IMarketPrice, TurtleAchievements } from '../../types';
+import type { AssetDetails, DuckAchievements, IMarketPrice, TurtleAchievements } from '../../types';
 import type CommonHelperService from '../helper';
 import { chunkUpBy, urlString } from '../../utils';
+import { mutantId } from '../mutants-farming/data-types';
+import { MutantAchievements } from '$shared/types/scan';
 
 abstract class CommonScanService {
     protected abstract SCAN_URL: string;
@@ -14,6 +16,10 @@ abstract class CommonScanService {
     abstract fetchAchievementsForTurtles: <T extends { assetId: string }>(
         turtles: T[],
     ) => Promise<Record<turtleId, TurtleAchievements>>;
+
+    abstract fetchAchievementsForMutants: <T extends { assetDetails: AssetDetails } & MutantWithAssetDetails>(
+        mutant: T[],
+    ) => Promise<Record<mutantId, MutantAchievements>>;
 
     fetchDuckMarketPrice = async (
         rarity: number,

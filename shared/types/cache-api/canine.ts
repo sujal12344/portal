@@ -21,8 +21,9 @@ export interface Canine extends CommonNft {
 }
 
 export interface EnrichedCanine extends Canine {
+    farmingPower?: number;
     farmingParams: {
-        farmingPower: number;
+        estimatedFarmingPower?: number;
         globalFarmingPower: number;
         stakedBefore: boolean;
         toClaim: number;

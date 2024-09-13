@@ -51,6 +51,9 @@ class CacheService {
 
     fetchDuckling = async (ducklingId: ducklingId): Promise<CacheApi.Duckling> =>
         this.get<CacheApi.Duckling>(`/v1/ducklings/${ducklingId}`);
+
+    fetchMutant = async (mutantId: string): Promise<CacheApi.Mutant> =>
+        this.get<CacheApi.Mutant>(`/v1/mutants/${mutantId}`);
 }
 
 const cacheService = new CacheService();

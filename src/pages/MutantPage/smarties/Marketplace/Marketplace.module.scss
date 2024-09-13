@@ -1,0 +1,7 @@
+@import 'src/styles/mixins';
+
+.field {
+    & + & {
+        margin-top: 10px;
+    }
+}

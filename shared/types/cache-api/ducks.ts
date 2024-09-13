@@ -25,8 +25,9 @@ export interface Duck extends CommonNft {
 
 export interface EnrichedDuck extends Duck {
     eggProduction: string;
+    farmingPower?: number;
     farmingParams: {
-        farmingPower: number;
+        estimatedFarmingPower?: number;
         globalFarmingPower: number;
         stakedBefore: boolean;
         toClaim: number;

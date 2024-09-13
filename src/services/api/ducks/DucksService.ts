@@ -132,7 +132,7 @@ class FrontendDucksService extends CommonDucksService {
         };
     };
 
-    fetchFreeDucksBreeding = async (address: addressId): Promise<IDuckDetailsV2[]> => {
+    fetchFreeDucksBreeding = async (address: addressId, forMutants = false): Promise<IDuckDetailsV2[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -143,8 +143,12 @@ class FrontendDucksService extends CommonDucksService {
                 details: false,
             },
         });
+
         const { data: result } = data;
-        return result.data.filter((duck: IDuckDetailsV2) => duck.canBreed && !this.isLastGeneration(duck.name));
+        return result.data.filter(
+            (duck: IDuckDetailsV2) =>
+                duck.canBreed && (forMutants ? this.isLastGeneration(duck.name) : !this.isLastGeneration(duck.name)),
+        );
     };
 
     fetchFreeDucks = async (address: addressId, details = false): Promise<IDuckDetailsV2[]> => {
@@ -193,7 +197,6 @@ class FrontendDucksService extends CommonDucksService {
             },
         );
         const { data: result } = data;
-
         const AddAchievementsPromises = result.data.map((duck) => duck);
         const resultDuckWithAch = await scanService.fetchAchievementsForDucks(AddAchievementsPromises);
         // TODO: check if rental is correct

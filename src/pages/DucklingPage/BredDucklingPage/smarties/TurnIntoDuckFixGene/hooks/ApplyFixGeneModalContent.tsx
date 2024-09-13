@@ -30,6 +30,8 @@ import useAuth from '$/hooks/useAuth';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import felineBreedingService from '$/services/api/feline-breeding';
 import AnimalPreview from '$/pages/HatchAnimalPage/AnimalPreview';
+import mutantsService from '$/services/api/mutants';
+import mutantsBreedingService from '$/services/api/mutants-breeding';
 
 import classes from './Modal.module.css';
 import Gene from './Gene';
@@ -92,6 +94,11 @@ const ApplyFixGeneModalContent = ({
             animalPrefix = ANIMAL_PREFIXES.FELI;
             animalService = felinesService;
             animalBreedingService = felineBreedingService;
+            break;
+        case animalType === AnimalType.MUTANTS:
+            animalPrefix = ANIMAL_PREFIXES.MTNT;
+            animalService = mutantsService;
+            animalBreedingService = mutantsBreedingService;
             break;
     }
 

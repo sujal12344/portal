@@ -1,6 +1,7 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import { AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
+import { AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
+import { singularize } from '$shared/utils';
 
 import caninesService from '$/services/api/canines/instance';
 import ducksService from '$/services/api/ducks';
@@ -9,29 +10,32 @@ import turtlesService from '$/services/api/turtles';
 
 const animalDetailsQueryKey = (nftId: addressId): string[] => ['animals-details', nftId];
 
-const useFetchOneAnimalDetails = (animalType: string, nftId: string): UseQueryResult<IAnimalDetailsV2> => {
+const useFetchOneAnimalDetails = (
+    animalType: string,
+    nftId: string,
+    shelf?: number,
+): UseQueryResult<IAnimalDetailsLocked> => {
+    const animalName = singularize(animalType).toLocaleUpperCase();
     let animalDetails;
-
-    if (animalType.toUpperCase() === AnimalType.DUCKS || animalType.toUpperCase().includes(AnimalType.DUCKS)) {
-        animalDetails = ducksService.getOneDuckDetails(nftId);
-    } else if (
-        animalType.toUpperCase() === AnimalType.TURTLES ||
-        animalType.toUpperCase().includes(AnimalType.TURTLES)
-    ) {
-        animalDetails = turtlesService.getOneAnimalDetails(nftId);
-    } else if (
-        animalType.toUpperCase() === AnimalType.CANINES ||
-        animalType.toUpperCase().includes(AnimalType.CANINES)
-    ) {
-        animalDetails = caninesService.getOneAnimalDetailsV2(nftId);
-    } else if (
-        animalType.toUpperCase() === AnimalType.FELINES ||
-        animalType.toUpperCase().includes(AnimalType.FELINES)
-    ) {
-        animalDetails = felinesService.getOneAnimalDetailsV2(nftId);
+    switch (animalName) {
+        case AnimalType.DUCKS:
+            animalDetails = ducksService.fetchOneDuckDetailsV2(nftId);
+            break;
+        case AnimalType.TURTLES:
+            animalDetails = turtlesService.getOneAnimalDetailsV2(nftId, true);
+            break;
+        case AnimalType.CANINES:
+            animalDetails = caninesService.getOneAnimalDetailsV2(nftId, true);
+            break;
+        case AnimalType.FELINES:
+            animalDetails = felinesService.getOneAnimalDetailsV2(nftId, true);
+            break;
+        case AnimalType.MUTANTS: {
+            if (shelf === 1) animalDetails = ducksService.fetchOneDuckDetailsV2(nftId);
+            else if (shelf === 2) animalDetails = turtlesService.getOneAnimalDetailsV2(nftId, true);
+            break;
+        }
     }
-
-    // if (animalDetails) animalDetails.filter((detail) => detail.canBreed && !ducksService.isLastGeneration(detail.name))
 
     return useQuery(animalDetailsQueryKey(nftId), () => animalDetails, {
         cacheTime: 0,

@@ -2,16 +2,20 @@ import { Modal, ModalBody, ModalHeader, Spinner } from 'reactstrap';
 import { useContext, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AnimalType } from '$shared/types/animals';
+import { singularize } from '$shared/utils';
+
 import { CardsContainer } from '$/components/Cards';
 import useAuth from '$/hooks/useAuth';
 
-import AnimalCard from './AnimalCard';
 import useFetchAnimalsToBreeding from '../utils/useFetchAnimalsToBreeding';
 import { breedingContext } from '../context';
+import AnimalModalBody from './AnimalModalBody';
 
 const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
     const { t } = useTranslation();
     const { userAddress } = useAuth();
+    const animalName = singularize(path).toUpperCase() as AnimalType;
     const {
         setOpenAnimalModal,
         setBornDuckling,
@@ -26,7 +30,7 @@ const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
         animalsToBreeding,
         loading,
         fetchData: fetchAnimalsCanBreed,
-    } = useFetchAnimalsToBreeding(path, userAddress);
+    } = useFetchAnimalsToBreeding(animalName, userAddress, selectedShelf);
     const selectableAnimal = animalsToBreeding?.filter(({ assetId }) =>
         selectedShelf === 1 ? selectedSecondAnimal?.assetId !== assetId : selectedFirstAnimal?.assetId !== assetId,
     );
@@ -49,6 +53,24 @@ const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
     };
 
     useEffect(() => {
+        fetchAnimalsCanBreed();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [selectedShelf]);
+
+    let headerTitle;
+    switch (path) {
+        case 'mutants':
+            headerTitle =
+                selectedShelf === 1
+                    ? t(`animals.${AnimalType.DUCKS.toLowerCase()}s`)
+                    : t(`animals.${AnimalType.TURTLES.toLowerCase()}s`);
+            break;
+        default:
+            headerTitle = t(`animals.${path}`);
+            break;
+    }
+
+    useEffect(() => {
         refetchAnimals();
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [path]);
@@ -56,14 +78,17 @@ const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
     return (
         <Modal isOpen={openAnimalModal} size="xl" toggle={onCloseModal}>
             <ModalHeader>
-                <h3>{t(`animals.${path}`)}</h3>
+                <h3>{headerTitle}</h3>
             </ModalHeader>
             <ModalBody>
                 <CardsContainer>
                     {!loading ? (
-                        selectableAnimal?.map((animal) => (
-                            <AnimalCard key={animal.assetId} animal={animal} path={path} selectAnimal={selectAnimal} />
-                        ))
+                        <AnimalModalBody
+                            selectableAnimal={selectableAnimal}
+                            path={path}
+                            selectAnimal={selectAnimal}
+                            selectedShelf={selectedShelf}
+                        />
                     ) : (
                         <h3>
                             <Spinner /> {t('common.loading')}...

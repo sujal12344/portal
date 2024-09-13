@@ -20,6 +20,9 @@ import turtlesBreedingService from '$/services/api/turtles-breeding';
 import turtlesFarmingService from '$/services/api/turtles-farming';
 import turtlesIncubatorService from '$/services/api/turtles-incubator';
 import caninesService from '$/services/api/canines';
+import mutantsBreedingService from '$/services/api/mutants-breeding';
+import mutantsFarmingService from '$/services/api/mutants-farming';
+import mutantsService from '$/services/api/mutants';
 
 // interface ServicesProps {
 //     animal: FrontendDucksService | FrontendTurtleService | FrontendCaninesService | FrontendFelinesService,
@@ -63,6 +66,12 @@ const useAnimalServiceByType = (animal: AnimalType): any => {
                 animalBreeding: felineBreedingService,
                 animalFarming: felinesFarmingService,
                 animalRebirth: rebirthFelineService,
+            };
+        case AnimalType.MUTANTS:
+            return {
+                animal: mutantsService,
+                animalBreeding: mutantsBreedingService,
+                animalFarming: mutantsFarmingService,
             };
     }
 };

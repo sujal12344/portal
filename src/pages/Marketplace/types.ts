@@ -1,7 +1,8 @@
+import { IMutantDetails } from '$shared/types';
 import { IDuckParamsFromGenotype } from '$shared/types/ducks';
 
 export interface IWithDuckParams {
-    parameters?: IDuckParamsFromGenotype;
+    parameters?: IDuckParamsFromGenotype | IMutantDetails;
 }
 
 export interface WithUsdAuctionData {
@@ -30,6 +31,7 @@ export enum EItemTypes {
     TURTLES = 'turtles',
     CANINES = 'canines',
     FELINES = 'felines',
+    MUTANTS = 'mutants',
     ITEMS = 'items',
     STORE = 'store',
 }

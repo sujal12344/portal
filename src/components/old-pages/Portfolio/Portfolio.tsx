@@ -8,7 +8,7 @@ import { connect } from 'react-redux';
 import { Redirect, useParams } from 'react-router-dom';
 import { Trans, withTranslation } from 'react-i18next';
 
-import type { Duckling, IArtefact } from '$shared/types';
+import type { IArtefact, Duckling, IMutantDetails } from '$shared/types';
 import { WEARABLE_ITEM_GROUP } from '$shared/constants';
 import { isAddress } from '$shared/domain/guards';
 import { isBredDuckling } from '$shared/domain/ducklings';
@@ -22,6 +22,7 @@ import peteService from '$/services/api/pete';
 import useAuth from '$/hooks/useAuth';
 import { indexBy, not, prop } from '$/utils/functional';
 import { apiService } from '$/services/apiService';
+import mutantsService from '$/services/api/mutants';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import * as actions from '$/store/actions/actions';
 import ROUTES from '$/constants/routes';
@@ -42,6 +43,7 @@ import shakeItService from '$/services/api/shakeIt';
 import duckHuntService from '$/services/api/duck-hunt';
 import veggFarmingService from '$/services/api/vegg-farming';
 import farmingService from '$/services/api/farming';
+import mutantsFarmingService from '$/services/api/mutants-farming';
 import referralService from '$/services/api/referral';
 import {
     ArGlasses,
@@ -52,10 +54,10 @@ import {
     FreeMantle,
     LootBox,
     RebirthGates,
-    Turtle,
     AbstractArtefact,
     Artefact,
     Animal,
+    Turtle,
 } from '$/components/Cards';
 import WelcomeView from '$/components/WelcomeView';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
@@ -65,7 +67,9 @@ import turtlesService from '$/services/api/turtles';
 import caninesService from '$/services/api/canines';
 import felinesService from '$/services/api/felines';
 import PeteCard from '$/components/Cards/PeteCard/PeteCard';
+import Mutant from '$/components/Cards/Mutant';
 import ShakeItGates from '$/components/Cards/ShakeItGates';
+import EmptyMutarium from '$/components/Cards/EmptyMutarium';
 import DuckV2 from '$/components/Cards/DuckV2';
 import caninesFarmingService from '$/services/api/canines-farming/instance';
 import EmptyStakingItem from '$/components/Cards/EmptyStakingItem';
@@ -77,7 +81,7 @@ import SelectDuckForArtefactModal from './components/Modals/DuckModal/SelectDuck
 import type { ICommonPageProps, ICommonPageState } from '../common.types';
 import ArtefactOpenModal from './components/ArtefactOpenModal';
 import CollapsablePagination from '../../common/CollapsablePagination';
-import { findTabNameByIndex, getOrderByTypes, TabNames, Tabs } from './misc';
+import { allMutantFarmData, findTabNameByIndex, getOrderByTypes, TabNames, Tabs } from './misc';
 import ClaimMantleModal from './components/ClaimMantleModal';
 import { BuyPerchPage } from './components/BuyPerchPage';
 import Filters from './components/Filters';
@@ -92,6 +96,7 @@ import {
     getItemsOnPage,
     getItemsPerPage,
     ITEMS_PER_PAGE,
+    getMutantsForSelectedMutarium,
 } from './config';
 import './Portfolio.scss';
 import SelectArtefactForArtefactModal from './components/Modals/ArtefactModal/SelectArtefactForArtefactModal';
@@ -137,6 +142,7 @@ interface IState extends ICommonPageState {
 
     perchModal: boolean;
     beachModal: boolean;
+    mutariumModal: boolean;
     dockingModal: boolean;
     battlegroundModal: boolean;
     arModal: boolean;
@@ -147,6 +153,7 @@ interface IState extends ICommonPageState {
     showSelectArtefactForArtifactModal: boolean;
     selectDuckForPerchColor: string | null;
     selectTurtleForBeachColor: string | null;
+    selectMutantForMutariumColor: string | null;
     selectCanineForDockingColor: string | null;
     selectFelineForBattlegroundColor: string | null;
     selectArtefactForItems: IArtefact | null;
@@ -155,6 +162,7 @@ interface IState extends ICommonPageState {
 
     disableSelectDuckForPerch: boolean;
     disableSelectTurtleForBeach: boolean;
+    disableSelectMutantForMutarium: boolean;
     disableSelectDuckForMantle: boolean;
     disableSelectCanineForDocking: boolean;
     disableSelectFelineForBattleground: boolean;
@@ -211,6 +219,9 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.Pete]: 0,
             [Tabs.ShakeIt]: 0,
             [Tabs.OnVeggFarming]: 0,
+            [Tabs.Mutants]: 0,
+            [Tabs.MutantsOnFarming]: 0,
+            [Tabs.MutantsOnSale]: 0,
             [Tabs.Canines]: 0,
             [Tabs.CaninesOnFarming]: 0,
             [Tabs.CaninesCanBreed]: 0,
@@ -247,6 +258,9 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.Pete]: 1,
             [Tabs.ShakeIt]: 1,
             [Tabs.OnVeggFarming]: 1,
+            [Tabs.Mutants]: 1,
+            [Tabs.MutantsOnFarming]: 1,
+            [Tabs.MutantsOnSale]: 1,
             [Tabs.Canines]: 1,
             [Tabs.CaninesOnFarming]: 1,
             [Tabs.CaninesCanBreed]: 1,
@@ -287,6 +301,9 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.Pete]: [],
             [Tabs.ShakeIt]: [],
             [Tabs.OnVeggFarming]: [],
+            [Tabs.Mutants]: [],
+            [Tabs.MutantsOnFarming]: [],
+            [Tabs.MutantsOnSale]: [],
             [Tabs.Canines]: [],
             [Tabs.CaninesOnFarming]: [],
             [Tabs.CaninesCanBreed]: [],
@@ -308,6 +325,7 @@ class Portfolio extends React.Component<IProps, IState> {
 
         perchModal: false,
         beachModal: false,
+        mutariumModal: false,
         dockingModal: false,
         battlegroundModal: false,
         arModal: false,
@@ -318,6 +336,7 @@ class Portfolio extends React.Component<IProps, IState> {
         showSelectArtefactForArtifactModal: false,
         selectDuckForPerchColor: null,
         selectTurtleForBeachColor: null,
+        selectMutantForMutariumColor: null,
         selectCanineForDockingColor: null,
         selectFelineForBattlegroundColor: null,
         selectArtefactForItems: null,
@@ -325,6 +344,7 @@ class Portfolio extends React.Component<IProps, IState> {
         selectedArtefact: null,
         disableSelectDuckForPerch: false,
         disableSelectTurtleForBeach: false,
+        disableSelectMutantForMutarium: false,
         disableSelectCanineForDocking: false,
         disableSelectFelineForBattleground: false,
         disableSelectDuckForMantle: false,
@@ -455,6 +475,8 @@ class Portfolio extends React.Component<IProps, IState> {
         const emptyPerches = await farmingService.getEmptyPerches(address);
         const emptyBeaches = await turtlesFarmingService.getEmptySands(address);
         const emptyVPerches = await veggFarmingService.getEmptyPerches(address);
+        const emptyMutarium = await mutantsFarmingService.getEmptyMutariums(address);
+
         const emptyDockings = await caninesFarmingService.getEmptyFarmingItem(address);
         const emptyBattlegrounds = await felinesFarmingService.getEmptyFarmingItem(address);
         const emptyPerchesArr: any[] = [];
@@ -485,6 +507,17 @@ class Portfolio extends React.Component<IProps, IState> {
                 emptyBeachesArr.push({
                     color,
                     isBeach: true,
+                });
+            }
+        });
+
+        const emptyMutariumArr: any[] = [];
+
+        Object.keys(emptyMutarium).forEach((color) => {
+            for (let k = 0; k < emptyMutarium[color]; k++) {
+                emptyMutariumArr.push({
+                    color,
+                    isMutarium: true,
                 });
             }
         });
@@ -520,6 +553,8 @@ class Portfolio extends React.Component<IProps, IState> {
                     ...emptyBeachesArr,
                     ...emptyVPerchesArr,
                     ...emptyPerchesArr,
+                    ...emptyMutariumArr,
+                    ...emptyDockingsArr,
                     ...emptyDockingsArr,
                     ...emptyBattlegroundsArr,
                 ],
@@ -836,11 +871,12 @@ class Portfolio extends React.Component<IProps, IState> {
             return;
         }
 
-        const [readyDucks, turtles, canines, felines] = await Promise.all([
+        const [readyDucks, turtles, canines, felines, mutants] = await Promise.all([
             ducksService.fetchUserPageDucksV2(address),
             turtlesService.fetchUserPageTurtles(address),
             caninesService.fetchUserPageCanineV2(address),
             felinesService.fetchUserPageFelinesV2(address),
+            mutantsService.fetchUserPageMutants(address),
         ]);
         const ducksOnVeggFarming = readyDucks.filter((duck) => duck.onFarmingVegg);
         const ducksOnFarming = readyDucks.filter((duck) => duck.onFarming);
@@ -857,6 +893,8 @@ class Portfolio extends React.Component<IProps, IState> {
         const fertileFelines = felines.filter((feline) => feline.canBreed);
         const ducksInWars = readyDucks.filter((duck) => duck.inWars);
         const ducksInGames = readyDucks.filter((duck) => duck.inWars || duck.inHunt || duck.inRental);
+        const mutantsOnFarming = mutants.filter((mutant) => mutant.status.onMutarium);
+        const mutantsOnSale = mutants.filter((mutant) => mutant.status.onSale);
         const TurtlesIdle = turtles.filter((turtle) => !turtle.onFarming && !turtle.onSale);
         const caninesIdle = canines.filter((canine) => canine.locks.length === 0);
         const felinesIdle = felines.filter((feline) => !feline.onFarming && !feline.onSale);
@@ -873,7 +911,6 @@ class Portfolio extends React.Component<IProps, IState> {
 
         /* Despite the canine and feline stakes, here it is as an egg for reasons of practicality.
          One day when the portfolio is refactored, this must be changed. */
-
         const defaultAnimalsValue = {
             ducks: 0,
             canines: 0,
@@ -937,6 +974,7 @@ class Portfolio extends React.Component<IProps, IState> {
             });
         };
 
+        const allMutantsDataFarming = allMutantFarmData(mutantsOnFarming);
         calculateAnimalsToClaim(readyDucks, 'ducks');
         calculateAnimalsToClaim(canines, 'canines');
         calculateAnimalsToClaim(felines, 'felines');
@@ -1010,6 +1048,9 @@ class Portfolio extends React.Component<IProps, IState> {
                     [Tabs.DucksIdle]: ducksIdle,
                     [Tabs.OnFarming]: ducksOnFarming,
                     [Tabs.OnVeggFarming]: ducksOnVeggFarming,
+                    [Tabs.Mutants]: mutants,
+                    [Tabs.MutantsOnFarming]: mutantsOnFarming,
+                    [Tabs.MutantsOnSale]: mutantsOnSale,
                     [Tabs.Canines]: canines,
                     [Tabs.CaninesIdle]: caninesIdle,
                     [Tabs.CaninesCanBreed]: fertileCanines,
@@ -1041,6 +1082,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     [Tabs.DucksIdle]: Math.ceil(ducksIdle.length / ITEMS_PER_PAGE),
                     [Tabs.OnFarming]: Math.ceil(ducksOnFarming.length / ITEMS_PER_PAGE),
                     [Tabs.OnVeggFarming]: Math.ceil(ducksOnVeggFarming.length / ITEMS_PER_PAGE),
+                    [Tabs.Mutants]: Math.ceil(mutants.length / ITEMS_PER_PAGE),
                 },
                 stats: {
                     ...stats,
@@ -1065,6 +1107,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     globalFarmingPowerVegg: globalVeggFarmingPower,
                     globalFarmingPower,
                     farmingPower,
+                    allMutantsDataFarming,
                 },
             }),
             () => {
@@ -1177,6 +1220,12 @@ class Portfolio extends React.Component<IProps, IState> {
         }));
     };
 
+    toggleMutariumModal = () => {
+        this.setState(({ mutariumModal }) => ({
+            mutariumModal: !mutariumModal,
+        }));
+    };
+
     toggleDockingModal = () => {
         this.setState(({ dockingModal }) => ({
             dockingModal: !dockingModal,
@@ -1226,6 +1275,13 @@ class Portfolio extends React.Component<IProps, IState> {
         this.setState({
             dockingModal: true,
             selectCanineForDockingColor: color,
+        });
+    }
+
+    selectMutantForMutariumClick(color) {
+        this.setState({
+            mutariumModal: true,
+            selectMutantForMutariumColor: color,
         });
     }
 
@@ -1317,6 +1373,26 @@ class Portfolio extends React.Component<IProps, IState> {
                 isVeggFarming ? 'portfolio.successfully_claimed_vegg' : 'portfolio.successfully_claimed_asset',
                 { asset: pluralize(AnimalCalls[animalType].farmingAsset) },
             );
+            this.props.openCharityModal();
+        } catch (e) {
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
+        }
+    };
+
+    claimMutantRewardFunction = async (mutantId: string) => {
+        try {
+            const typeClaim = await authService.farmingMutantClaim(this.props.auth.type, mutantId, this.props.extraFee);
+
+            let claimTx = await typeClaim(mutantId);
+
+            if (typeof claimTx === 'string') {
+                claimTx = JSON.parse(claimTx);
+            }
+
+            await apiService.waitForTx(claimTx.id);
+            this.updateDucks(this.state.address);
+            this.props.actions.updateBalances(this.props.auth.address);
+            showSuccessMessage(this.props.t, 'portfolio.successfully_claimed_reward');
             this.props.openCharityModal();
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
@@ -1476,6 +1552,37 @@ class Portfolio extends React.Component<IProps, IState> {
             transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
             this.setState({
                 disableSelectFelineForBattleground: false,
+            });
+        }
+    };
+
+    selectMutantForMutarium = async (genotype, assetId) => {
+        this.setState({
+            disableSelectMutantForMutarium: true,
+        });
+        try {
+            let stakeTx = await authService.stakeMutantNFT(this.props.auth.type, assetId, this.props.extraFee);
+
+            if (typeof stakeTx === 'string') {
+                stakeTx = JSON.parse(stakeTx);
+            }
+
+            await apiService.waitForTx(stakeTx.id);
+
+            this.updateEmptyPerches(this.state.address);
+            this.updateDucks(this.state.address);
+            this.setState({
+                disableSelectMutantForMutarium: false,
+                mutariumModal: false,
+            });
+            const mutantName = mutantsService.getMutantParametersFromGenotype(genotype).mutantInfo.name;
+            showSuccessMessage(this.props.t, 'portfolio.sent_to_farming', {
+                mutantName,
+            });
+        } catch (e) {
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
+            this.setState({
+                disableSelectMutantForMutarium: false,
             });
         }
     };
@@ -1847,6 +1954,7 @@ class Portfolio extends React.Component<IProps, IState> {
             disableSelectDuckForMantle,
             disableSelectDuckForPerch,
             disableSelectTurtleForBeach,
+            disableSelectMutantForMutarium,
             disableSelectCanineForDocking,
             disableSelectFelineForBattleground,
             disableSelectDuckForArGlasses,
@@ -1859,6 +1967,7 @@ class Portfolio extends React.Component<IProps, IState> {
             pagesNumber,
             perchModal,
             beachModal,
+            mutariumModal,
             dockingModal,
             battlegroundModal,
             selectedPerchColor,
@@ -1870,7 +1979,6 @@ class Portfolio extends React.Component<IProps, IState> {
         const mantles = items[Tabs.Mantles];
         const allPete = items[Tabs.Pete];
         const arrayMantles = this.reduceListItemsWar(mantles);
-
         const numberOfArGlasses = items[Tabs.ArGlasses].length;
         const numberOfEmptyPerches = items[Tabs.Artefacts].reduce((accumulator, item) => {
             if (item.isPerch) {
@@ -1907,6 +2015,15 @@ class Portfolio extends React.Component<IProps, IState> {
             return accumulator;
         }, []);
 
+        const numberOfEmptyMutariums = items[Tabs.Artefacts].reduce((accumulator, item) => {
+            if (item.isMutarium) {
+                accumulator.push({ color: item.color, isMutarium: true });
+            }
+            return accumulator;
+        }, []);
+
+        const arrayEmptyMutariums: Array<{ color: string; count: number }> =
+            this.reduceListItemsFarming(numberOfEmptyMutariums);
         const arrayEmptyDockings: Array<{ color: string; count: number }> =
             this.reduceListItemsFarming(numberOfEmptyDockings);
 
@@ -1966,6 +2083,7 @@ class Portfolio extends React.Component<IProps, IState> {
             selectDuckForPerchColor,
             selectTurtleForBeachColor,
             selectArtefactForItems,
+            selectMutantForMutariumColor,
             selectCanineForDockingColor,
             selectFelineForBattlegroundColor,
         } = this.state;
@@ -1977,6 +2095,7 @@ class Portfolio extends React.Component<IProps, IState> {
             selectFelineForBattlegroundColor,
         });
         const artefactsForSelectedItem = getArtefactsForSelectedItem({ Artefacts, selectArtefactForItems });
+        const mutantsForSelectedMutarium = getMutantsForSelectedMutarium({ items, selectMutantForMutariumColor });
         const ducksForSelectedVPerch = ducksForSelectedPerch.filter((duck) => duck?.rarity > 60);
         const validateDuckList = () => (this.state.isVPerch ? ducksForSelectedVPerch : ducksForSelectedPerch);
         return (
@@ -2130,6 +2249,21 @@ class Portfolio extends React.Component<IProps, IState> {
                                                 />
                                             ) : null,
                                         )}
+                                        {arrayEmptyMutariums.map((mutarium, idx) =>
+                                            mutarium.count > 0 ? (
+                                                <EmptyMutarium
+                                                    key={String(idx) + mutarium.color}
+                                                    onClick={
+                                                        isCurrentUserPortfolio
+                                                            ? () => this.selectMutantForMutariumClick(mutarium.color)
+                                                            : undefined
+                                                    }
+                                                    color={mutarium.color}
+                                                    num={mutarium.count}
+                                                />
+                                            ) : null,
+                                        )}
+
                                         {arrayEmptyDockings.map((docking, idx) =>
                                             docking.count > 0 ? (
                                                 <EmptyStakingItem
@@ -2292,6 +2426,45 @@ class Portfolio extends React.Component<IProps, IState> {
                                             </ModalFooter>
                                         </Modal>
 
+                                        <Modal isOpen={mutariumModal} size="lg" toggle={this.toggleMutariumModal}>
+                                            <ModalHeader toggle={this.toggleMutariumModal}>
+                                                <Trans i18nKey="portfolio.select_mutant_for_farming" />
+                                            </ModalHeader>
+
+                                            <ModalBody>
+                                                <CardsContainer>
+                                                    {mutantsForSelectedMutarium.map((mutant: IMutantDetails) => (
+                                                        <Mutant
+                                                            withoutLink
+                                                            withoutGeneration
+                                                            key={mutant.assetDetails.assetId}
+                                                            disabled={disableSelectMutantForMutarium}
+                                                            buttonText="Select"
+                                                            params={mutant}
+                                                            {...(!disableSelectMutantForMutarium && {
+                                                                onClick: () =>
+                                                                    this.selectMutantForMutarium(
+                                                                        mutant.assetDetails.description,
+                                                                        mutant.assetDetails.assetId,
+                                                                    ),
+                                                            })}
+                                                        />
+                                                    ))}
+                                                </CardsContainer>
+                                                {mutantsForSelectedMutarium.length === 0 && (
+                                                    <Alert color="warning text-center">
+                                                        <Trans i18nKey="portfolio.no_mutants_with_same_color" />
+                                                    </Alert>
+                                                )}
+                                            </ModalBody>
+
+                                            <ModalFooter>
+                                                <Button color="yellow" size="lg" onClick={this.toggleMutariumModal}>
+                                                    <Trans i18nKey="common.close" />
+                                                </Button>
+                                            </ModalFooter>
+                                        </Modal>
+
                                         <Modal isOpen={dockingModal} size="lg" toggle={this.toggleDockingModal}>
                                             <ModalHeader toggle={this.toggleDockingModal}>
                                                 {t('portfolio.select_animal_for_farming', {
@@ -2320,7 +2493,6 @@ class Portfolio extends React.Component<IProps, IState> {
                                                         />
                                                     ))}
                                                 </CardsContainer>
-
                                                 {caninesForSelectedDocking.length === 0 && (
                                                     <Alert color="warning text-center">
                                                         {t('portfolio.no_animals_with_same_color', {
@@ -2571,7 +2743,42 @@ class Portfolio extends React.Component<IProps, IState> {
                                             }
                                         />
                                     ))}
-
+                                {activeTab === Tabs.Mutants &&
+                                    itemsOnPage.map((mutant: IMutantDetails) => (
+                                        <Mutant
+                                            key={mutant?.assetDetails?.assetId}
+                                            disabled={!(auth && auth.address && address === auth.address)}
+                                            params={mutant}
+                                            onClick={
+                                                isCurrentUserPortfolio && mutant.status.onMutarium
+                                                    ? () =>
+                                                          this.claimMutantRewardFunction(mutant?.assetDetails?.assetId)
+                                                    : undefined
+                                            }
+                                        />
+                                    ))}
+                                {activeTab === Tabs.MutantsOnFarming &&
+                                    itemsOnPage.map((mutant: IMutantDetails) => (
+                                        <Mutant
+                                            key={mutant?.assetDetails?.assetId}
+                                            disabled={!(auth && auth.address && address === auth.address)}
+                                            params={mutant}
+                                            onClick={
+                                                isCurrentUserPortfolio && mutant.status.onMutarium
+                                                    ? () =>
+                                                          this.claimMutantRewardFunction(mutant?.assetDetails?.assetId)
+                                                    : undefined
+                                            }
+                                        />
+                                    ))}
+                                {activeTab === Tabs.MutantsOnSale &&
+                                    itemsOnPage.map((mutant: IMutantDetails) => (
+                                        <Mutant
+                                            key={mutant?.assetDetails?.assetId}
+                                            disabled={!(auth && auth.address && address === auth.address)}
+                                            params={mutant}
+                                        />
+                                    ))}
                                 {activeTab === Tabs.Rebirths &&
                                     itemsOnPage.map((rebirth: { assetId: string; animalType: AnimalType }) => (
                                         <RebirthGates

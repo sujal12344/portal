@@ -59,7 +59,7 @@ export const projectCanine = (): PipelineStage => ({
 });
 
 export const userCaninesFilters = (filters: UserAnimalsFilters): Expression | Record<string, Expression> => {
-    const byLocks = { $or: [{}] };
+    const byLocks = { $or: [] };
     const byExistence = filters.includeExtinct
         ? {}
         : { $and: [{ 'props.excluded': { $ne: true as any } }, { owner: { $ne: '' } }] };
@@ -73,7 +73,9 @@ export const userCaninesFilters = (filters: UserAnimalsFilters): Expression | Re
 
         byLocks.$or.push(...on.map((dApp) => ({ locks: { $elemMatch: { dApp } } })));
     }
-
+    if (byLocks.$or.length === 0) {
+        byLocks.$or.push({});
+    }
     return {
         $and: [byLocks, byExistence],
     };

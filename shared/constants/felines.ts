@@ -11,6 +11,21 @@ export const Felines = {
 
 export const FELINE_CURRENT_GENESIS = ['AAAAAAAA', 'BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD'];
 
+export const genesisFelines = {
+    A: {
+        languageTag: 'marketplace.has_genes.caracol',
+    },
+    B: {
+        languageTag: 'marketplace.has_genes.lynx',
+    },
+    C: {
+        languageTag: 'marketplace.has_genes.cat',
+    },
+    D: {
+        languageTag: 'marketplace.has_genes.tiger',
+    },
+};
+
 export const FELINE_COLORS = {
     A: '0071F7',
     B: '2FEBC4',

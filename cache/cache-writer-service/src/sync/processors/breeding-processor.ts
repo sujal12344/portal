@@ -6,6 +6,8 @@ import { saveBreeding } from '../../services/breeding';
 
 const DUCK_BREEDER_DAPP_ADDRESS = configService.getValue('DUCK_BREEDER_DAPP_ADDRESS');
 const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
+const MUTANT_BREEDING_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS');
+const START_MTNT_HATCHING_METHOD_NAME = 'startMutantHatching';
 const CANINES_BREEDER_DAPP_ADDRESS = configService.getValue('CANINES_BREEDER_DAPP_ADDRESS');
 const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAPP_ADDRESS');
 
@@ -53,18 +55,17 @@ const processBreeding = async (transactions: ParsedTransaction[]) => {
             });
         }
 
-        const startCanineBreedTransaction = ifInvokedBy(CANINES_BREEDER_DAPP_ADDRESS)
-            .methods(START_ANIMAL_BREEDING_METHOD_NAME)
+        const startMtntHatchTransaction = ifInvokedBy(MUTANT_BREEDING_DAPP_ADDRESS)
+            .methods(START_MTNT_HATCHING_METHOD_NAME)
             .get();
-
-        if (startCanineBreedTransaction) {
-            const { payments } = startCanineBreedTransaction;
+        if (startMtntHatchTransaction) {
+            const { payments } = startMtntHatchTransaction;
             const { id: transactionId, height: issueHeight, timestamp } = transaction;
 
             await saveBreeding({
                 asset1Id: payments[1].assetId,
                 asset2Id: payments[2].assetId,
-                assetType: 'CANI',
+                assetType: 'MTNT',
                 issueHeight,
                 timestamp,
                 transactionId,
@@ -83,6 +84,23 @@ const processBreeding = async (transactions: ParsedTransaction[]) => {
                 asset1Id: payments[1].assetId,
                 asset2Id: payments[2].assetId,
                 assetType: 'FELI',
+                issueHeight,
+                timestamp,
+                transactionId,
+            });
+        }
+
+        const startCanineBreedTransaction = ifInvokedBy(CANINES_BREEDER_DAPP_ADDRESS)
+            .methods(START_ANIMAL_BREEDING_METHOD_NAME)
+            .get();
+
+        if (startCanineBreedTransaction) {
+            const { payments } = startCanineBreedTransaction;
+            const { id: transactionId, height: issueHeight, timestamp } = transaction;
+
+            await saveBreeding({
+                asset1Id: payments[1].assetId,
+                asset2Id: payments[2].assetId,
                 issueHeight,
                 timestamp,
                 transactionId,

@@ -5,7 +5,7 @@ import { urlString } from '$shared/utils';
 import { isAddress } from '$shared/domain/guards';
 import { getAddress } from '$shared/domain/constants';
 import { IAnimalDetailsV2 } from '$shared/types/animals';
-import { ITurtleDetailsV2 } from '$shared/types/turtles';
+import { ITurtleDetailsV2, ITurtleDetailsLocked } from '$shared/types/turtles';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
 
@@ -55,6 +55,11 @@ class FrontendTurtleService extends CommonTurtlesService {
 
     fetchOneTurtleDetails = async (nftId: string): Promise<ITurtlesDetails> => {
         const [turtle] = await Promise.all([this.getOneAnimalDetails(nftId)]);
+        return turtle;
+    };
+
+    fetchOneTurtleDetailsV2 = async (nftId: string): Promise<ITurtleDetailsLocked> => {
+        const [turtle] = await Promise.all([this.getOneTurtleDetailsV2(nftId)]);
         return turtle;
     };
 
@@ -111,6 +116,28 @@ class FrontendTurtleService extends CommonTurtlesService {
         });
 
         return allTurtlesFromUser;
+    };
+
+    fetchFreeTurtlesBreeding = async (address: addressId, forMutants = false): Promise<ITurtleDetailsV2[]> => {
+        if (!isAddress(address)) {
+            return [];
+        }
+
+        const { data } = await this.helperService.http.get<any>(
+            urlString(`${API_URL}/v2/addresses/${address}/turtles`),
+            {
+                params: {
+                    size: 200_000,
+                    details: false,
+                },
+            },
+        );
+        const { data: result } = data;
+        return result.data.filter(
+            (turtle: ITurtleDetailsV2) =>
+                turtle.canBreed &&
+                (forMutants ? this.isLastGeneration(turtle.name) : !this.isLastGeneration(turtle.name)),
+        );
     };
 }
 

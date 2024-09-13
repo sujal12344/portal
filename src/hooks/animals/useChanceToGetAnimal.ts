@@ -10,6 +10,7 @@ import caninesBreedingService from '$/services/api/canines-breeding/instance';
 import felineBreedingService from '$/services/api/feline-breeding';
 import turtlesBreedingService from '$/services/api/turtles-breeding';
 import productionService from '$/services/api/production';
+import mutantsBreedingService from '$/services/api/mutants-breeding';
 
 export const chanceToGetAnimalQueryKey = (firstAnimalName: string, secondAnimalName: string): string[] => [
     'chances-to-get-animal-from',
@@ -28,7 +29,7 @@ const getService = (prefix: ANIMAL_PREFIXES) => {
         case ANIMAL_PREFIXES.FELI:
             return felineBreedingService;
         case ANIMAL_PREFIXES.MTNT:
-            return breedingService; // TODO: SWITCH WHEN RELEASE TO: mutantsBreedingService
+            return mutantsBreedingService;
     }
 };
 
@@ -43,13 +44,14 @@ const useChanceToGetAnimal = (
     const animalBreedingService = getService(type);
     return useQuery(
         chanceToGetAnimalQueryKey(firstAnimalName, secondAnimalName),
-        async () =>
-            uniqBy(
-                ({ genotype }) => genotype,
-                await animalBreedingService
-                    .getPossibleAnimals(firstAnimalName, secondAnimalName)
-                    .then((ducks) => productionService.addRarityCleanAnimals(ducks, { newDucks: true }, type)),
-            ),
+        async () => {
+            const possibleAnimals = await animalBreedingService.getPossibleAnimals(firstAnimalName, secondAnimalName);
+            uniqBy(({ genotype }) => genotype, possibleAnimals);
+            if (type === ANIMAL_PREFIXES.MTNT) {
+                return mutantsBreedingService.addRarityMutants(possibleAnimals);
+            }
+            return productionService.addRarityCleanAnimals(possibleAnimals, { newDucks: true }, type);
+        },
         { staleTime: Infinity },
     );
 };

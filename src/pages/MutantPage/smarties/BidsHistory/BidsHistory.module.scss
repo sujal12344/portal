@@ -1,0 +1,31 @@
+@import 'src/styles/mixins';
+
+.title {
+    margin-bottom: 16px;
+}
+
+.row {
+    font-size: $s-font-size;
+    display: flex;
+    align-items: center;
+    color: white;
+
+    & + & {
+        margin-top: 16px;
+    }
+}
+
+.link {
+    @include hover-color(transparentize($color-dark-gray, 0.57), $color-dark-gray);
+    flex: 1;
+    color: #fff6;
+
+    &:hover {
+        text-decoration: none;
+        color: white;
+    }
+}
+
+.cancelBtn {
+    margin-left: 8px;
+}

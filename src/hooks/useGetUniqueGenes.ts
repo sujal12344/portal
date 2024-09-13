@@ -1,13 +1,22 @@
-import { WithRarityParams } from '$shared/types';
+import { PossibleDuck, PossibleTurtle, WithRarityParams } from '$shared/types';
+import { PossibleMutant } from '$shared/types/mutants';
 import { PossibleAnimal } from '$shared/types/animals';
 import { WithFarmPowerParams } from '$shared/types/turtles';
 
 import useChanceToGetDuck from './duck/useChanceToGetDuck';
+import useChanceToGetMutant from './mutant/useChanceToGetMutant';
 import useChanceToGetTurtle from './duck/useChanceToGetTurtle';
 
 /* eslint-disable react-hooks/rules-of-hooks */
 const useGetUniqueGenes = (firstGenotype: string, secondGenotype: string): Record<string, number> => {
-    let genotypes: Array<PossibleAnimal & (WithRarityParams | WithFarmPowerParams)>;
+    let genotypes: Array<
+        (PossibleDuck & WithRarityParams) | (PossibleTurtle & WithFarmPowerParams) | PossibleMutant | PossibleAnimal
+    >;
+
+    if (firstGenotype.includes('DUCK') && secondGenotype.includes('TURTLE')) {
+        const { data: possibleMutants = [] } = useChanceToGetMutant(firstGenotype, secondGenotype);
+        genotypes = possibleMutants;
+    }
     if (firstGenotype.includes('DUCK')) {
         const { data: possibleDucks = [] } = useChanceToGetDuck(firstGenotype, secondGenotype);
         genotypes = possibleDucks;
@@ -27,7 +36,6 @@ const useGetUniqueGenes = (firstGenotype: string, secondGenotype: string): Recor
         acc[b.genotype.length] = parseFloat(acc[b.genotype.length].toFixed(2));
         return acc;
     }, {});
-
     return uniqueGenotypeProbabilities;
 };
 export default useGetUniqueGenes;

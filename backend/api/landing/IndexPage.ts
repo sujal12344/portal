@@ -6,6 +6,7 @@ import { escapeHtml } from '../common';
 import ducksService from '../../services/DucksService';
 import turtlesService from '../../services/TurtlesService';
 import artefactService from '../../services/ArtefactService';
+import mutantsService from '../../services/MutantsService';
 
 const indexPath = path.resolve(__dirname, '../build/index.html');
 const indexFileContent = fs.readFileSync(indexPath, { encoding: 'utf8' });
@@ -171,6 +172,26 @@ const sendIndex = async (req, res) => {
                         description: `${item.description}`,
                         cacheId: defaultPageParams.cacheId,
                         preview_image: `${getDomain()}/api/v1/preview/item/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`,
+                    };
+                    break;
+                }
+                case 'mutant': {
+                    const cacheIdString = defaultPageParams.cacheId ? `&cacheId=${defaultPageParams.cacheId}` : '';
+                    const auctionIdString = req.query.auctionId ? `&auctionId=${req.query.auctionId}` : '';
+                    setTimeout(() => {
+                        if (!sentResponse) {
+                            defaultPageParams.preview_image = `${getDomain()}/api/v1/preview/mutant/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`;
+                            sendFile(defaultPageParams);
+                        }
+                    }, 7000);
+                    const mutant = await mutantsService.getOneMutantDetails(parameter);
+                    _pageParams = {
+                        title: `${mutant.assetDetails.description}`,
+                        description: `${mutant.name} mutant with farm power ${mutant.farmingPower.toFixed(
+                            0,
+                        )} – Waves Ducks`,
+                        cacheId: defaultPageParams.cacheId,
+                        preview_image: `${getDomain()}/api/v1/preview/mutant/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`,
                     };
                     break;
                 }

@@ -1,4 +1,4 @@
-import { DUCK_GENERATION_NAMES, genesisDucks, genesisTurtles } from '$shared/constants';
+import { DUCK_GENERATION_NAMES, genesisCanines, genesisDucks, genesisFelines, genesisTurtles } from '$shared/constants';
 import { ARTEFACT_TYPE } from '$shared/enums';
 
 export const COLORS_ITEMS = [
@@ -62,6 +62,28 @@ export const TURTLE_COLORS_ITEMS = [
     },
 ];
 
+export const MUTANT_COLORS_ITEMS = [
+    {
+        name: 'A',
+        title: 'marketplace.background_colors.radioactive',
+    },
+    {
+        name: 'B',
+        title: 'marketplace.background_colors.break_yard',
+    },
+    {
+        name: 'C',
+        title: 'marketplace.background_colors.cyber',
+    },
+    {
+        name: 'D',
+        title: 'marketplace.background_colors.damask',
+    },
+    {
+        name: 'G',
+        title: 'marketplace.background_colors.galact',
+    },
+];
 export const GENERATIONS_ITEMS = Object.entries(DUCK_GENERATION_NAMES)
     .sort()
     .map(([name, { name: title }]) => ({ name, title }));
@@ -79,6 +101,19 @@ export const BREEDING_ITEMS = [
 
 export const GENES_ITEMS = Object.entries(genesisDucks).map(([name, { languageTag: title }]) => ({ name, title }));
 export const TURTLE_GENES_ITEMS = Object.entries(genesisTurtles).map(([name, { languageTag: title }]) => ({
+    name,
+    title,
+}));
+export const MUTANT_GENES_ITEMS = [
+    ...GENES_ITEMS.map((item) => ({ name: `D${item.name}`, title: item.title })),
+    ...TURTLE_GENES_ITEMS.map((item) => ({ name: `T${item.name}`, title: item.title })),
+];
+export const FELINE_GENES_ITEMS = Object.entries(genesisFelines).map(([name, { languageTag: title }]) => ({
+    name,
+    title,
+}));
+
+export const CANINE_GENES_ITEMS = Object.entries(genesisCanines).map(([name, { languageTag: title }]) => ({
     name,
     title,
 }));

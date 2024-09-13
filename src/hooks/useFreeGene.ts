@@ -20,6 +20,8 @@ import turtlesBreedingService from '$/services/api/turtles-breeding';
 import felineBreedingService from '$/services/api/feline-breeding';
 import ducksService from '$/services/api/ducks';
 import breedingService from '$/services/api/breeding';
+import mutantsService from '$/services/api/mutants';
+import mutantsBreedingService from '$/services/api/mutants-breeding';
 
 import useInvalidateQueryCache from './useInvalidateQueryCache';
 import { ducksForBreedingQueryKey } from './duck/useDucksForBreeding';
@@ -84,6 +86,11 @@ const useFreeGene = (
                 animalPrefix = ANIMAL_PREFIXES.FELI;
                 animalBreedingService = felineBreedingService;
                 animalService = felinesService;
+                break;
+            case animalType === AnimalType.MUTANTS:
+                animalPrefix = ANIMAL_PREFIXES.FELI;
+                animalBreedingService = mutantsBreedingService;
+                animalService = mutantsService;
                 break;
         }
 

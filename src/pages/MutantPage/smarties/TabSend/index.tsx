@@ -1,0 +1,94 @@
+import React, { FC, useCallback, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { Redirect, useHistory, useParams } from 'react-router-dom';
+import { useQueryClient } from 'react-query';
+import { useTranslation } from 'react-i18next';
+
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { authService } from '$/services/authentication';
+import transactionService from '$/services/api/transaction';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import { authTypeSelector } from '$/store/selectors';
+import getUrl from '$/utils/getUrl';
+import showError from '$/utils/showError';
+import { ROUTES } from '$/constants';
+import Text from '$/components/common/Text';
+import Input from '$/components/common/Input';
+import Button from '$/components/common/Button';
+import useMutantDetails from '$/hooks/mutant/useMutantDetails';
+import { EMutantTabs } from '$/types/mutant';
+
+import LockedIfBusy from '../../components/LockedIfBusy';
+import { useOwnedByCurrentAddress } from '../../hooks';
+import st from './TabSend.module.scss';
+import Header from '../../components/Header';
+
+const TabSend: FC = () => {
+    const history = useHistory();
+    const queryClient = useQueryClient();
+    const { nftId } = useParams<{ nftId: string }>();
+    const { t } = useTranslation();
+
+    const [recipient, setRecipient] = useState('');
+
+    const { data } = useMutantDetails(nftId);
+
+    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const authType = useSelector(authTypeSelector);
+
+    const handleChangeRecipient = useCallback(({ currentTarget: { value } }) => setRecipient(value), []);
+
+    const handleSend = useEffectiveCallback(async () => {
+        if (recipient?.startsWith('3P')) {
+            try {
+                const { waitForTransaction } = await transactionService.invokeAuthService(
+                    authService.transferNft,
+                    authType,
+                    recipient,
+                    data?.assetDetails.assetId,
+                );
+
+                await waitForTransaction();
+                await queryClient.invalidateQueries(['mutant-details', nftId]);
+
+                history.push(getUrl(ROUTES.MUTANT, { nftId, tab: EMutantTabs.MAIN }));
+
+                showSuccessMessage(t, 'duckpage.token_sent');
+            } catch (err) {
+                showError(err, t);
+            }
+        } else {
+            showErrorMessage(t, 'Invalid address');
+        }
+    });
+
+    if (!isOwnedByCurrentAddress) {
+        return <Redirect to={getUrl(ROUTES.MUTANT, { nftId, tab: EMutantTabs.MAIN })} />;
+    }
+
+    return (
+        <>
+            <Header title={t('duckpage.send_tab.title')} titleClassName={st.title} />
+
+            <LockedIfBusy className={st.lockedContainer}>
+                <Text as="p" className={st.warning}>
+                    {t('duckpage.send_tab.warning')}
+                </Text>
+
+                <Input
+                    containerClassName={st.input}
+                    name="address"
+                    value={recipient}
+                    label={t('duckpage.send_tab.field_placeholder')}
+                    onChange={handleChangeRecipient}
+                />
+
+                <Button fluid size="big" onClick={handleSend}>
+                    {t('duckpage.send_tab.button_text', { value: 0.001 })}
+                </Button>
+            </LockedIfBusy>
+        </>
+    );
+};
+
+export default TabSend;

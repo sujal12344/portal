@@ -1,16 +1,8 @@
 import React, { ReactNode } from 'react';
 import { TFunction } from 'react-i18next';
 
-import { TURTLE_GENERATION_NAMES } from '$shared/constants';
-
 import { IProps as TagProps } from '$/components/common/Tag';
 import { TTagsAnimalData } from '$/types/ui/tags';
-
-const isBreedLater = (generationName) => {
-    const sortedTurtle = Object.keys(TURTLE_GENERATION_NAMES).sort();
-    const { name } = TURTLE_GENERATION_NAMES[sortedTurtle[sortedTurtle.length - 1]];
-    return generationName === name;
-};
 
 interface IGetTags extends TTagsAnimalData {
     t: TFunction;
@@ -73,13 +65,7 @@ const getTags = (params: IGetTags): TGetTags[] => {
             tooltipText: t('turtle.farm_power'),
         },
         {
-            isRender: isBreedLater(generationName),
-            content: t('common.breed_later'),
-            id: `breed_later_${assetId}`,
-            theme: 'green',
-        },
-        {
-            isRender: canBreed,
+            isRender: canBreed || false,
             content: t('common.can_breed'),
             id: `can_breed_${assetId}`,
             theme: 'green',

@@ -34,12 +34,13 @@ const processNftClear = async (): Promise<void> => {
             nft: allNfts.nfts.length,
             duckling: allNfts.ducklings.length,
             turtle: allNfts.turtles.length,
+            muntant: allNfts.mutants.length,
             canine: allNfts.canines.length,
             feline: allNfts.felines.length,
         });
 
-        const { ducklings, ducks, nfts, turtles } = allNfts;
-        const allAssetIds = [...ducklings, ...ducks, ...nfts, ...turtles].map((nft) => nft.assetId);
+        const { ducklings, ducks, nfts, turtles, mutants } = allNfts;
+        const allAssetIds = [...ducklings, ...ducks, ...nfts, ...turtles, ...mutants].map((nft) => nft.assetId);
         const uniqueAssetIds = Array.from(new Set(allAssetIds));
 
         const processBatch = async (batch) => {

@@ -140,7 +140,7 @@ const Turtle: FC<IProps> = (props) => {
                 {title}
             </Title>
             <TurtleTags data={tagsParams} className={st.tags} />
-            <Achievements className={st.achievements} items={achievementsData} itemClassName={st.achievement} />
+            <Achievements className={st.achievements} items={achievementsData?.a} itemClassName={st.achievement} />
             {children}
         </Component>
     );

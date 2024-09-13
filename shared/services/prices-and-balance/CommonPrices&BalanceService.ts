@@ -187,6 +187,11 @@ abstract class CommonPricesBalanceService {
     poolData: any = {};
     data = new Map<any, any>();
 
+    PERCH_PRICE: eggint = int(1e8);
+    BEACH_PRICE: eggint = int(2e8);
+    MUTARIUM_PRICE: eggint = int(4e8);
+    MANTLE_PRICE: eggint = int(1e8);
+
     getTokenDetail = (asset: keyof Assets) => TOKEN_BALANCE[asset];
 
     /**
@@ -571,6 +576,16 @@ abstract class CommonPricesBalanceService {
         const [coupons] = await Promise.all([this.couponsService.fetchAvailableCoupons(userAddress)]);
         const discountedPrice = roundUp(subtractPercent(pricePerch, 0));
         const result = this.couponsService.calculateDiscountedPriceTurtles(discountedPrice, coupons);
+        return result;
+    };
+
+    getMutariumPriceForUser = async (userAddress: addressId, mutariumPrice): Promise<eggint> => {
+        const [discount, coupons] = await Promise.all([
+            this.getPerchDiscount(userAddress),
+            this.couponsService.fetchAvailableCoupons(userAddress),
+        ]);
+        const discountedPrice = roundUp(subtractPercent(mutariumPrice, discount));
+        const result = this.couponsService.calculateDiscountedPrice(discountedPrice, coupons);
         return result;
     };
 

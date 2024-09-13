@@ -253,6 +253,26 @@ abstract class CommonAnimalsService {
     isLastGeneration = (name: string) =>
         this.getAnimalGeneration(name) === Object.keys(this.ANIMAL_GENERATION_NAMES).sort().reverse()[0];
 
+    fetchFreeAnimalsBreeding = async (address: addressId, forMutants = false): Promise<IAnimalDetailsV2[]> => {
+        if (!isAddress(address)) {
+            return [];
+        }
+
+        const { data } = await this.helperService.http.get<any>(
+            urlString(`${this.API_URL}/v2/addresses/${address}/${this.ANIMAL_PATH}`),
+            {
+                params: {
+                    size: 200_000,
+                    details: false,
+                },
+            },
+        );
+        const { data: result } = data;
+        return result.data.filter(
+            (animal: IAnimalDetailsV2) => animal.canBreed && (forMutants || !this.isLastGeneration(animal.name)),
+        );
+    };
+
     getReadyAnimals = async (
         address: addressId,
         options: {

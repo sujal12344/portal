@@ -1,0 +1,16 @@
+@import 'src/styles/mixins';
+
+.contentBlock {
+    @include radius();
+    background-color: $color-dark-gray;
+    color: $color-white;
+    padding: 20px;
+
+    & + & {
+        margin-top: 10px;
+    }
+
+    &.noPadding {
+        padding: 0;
+    }
+}

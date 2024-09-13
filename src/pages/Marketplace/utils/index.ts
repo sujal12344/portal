@@ -1,5 +1,8 @@
+import { AssetDetails } from '$shared/types';
+
 import caninesService from '$/services/api/canines';
 import ducksService from '$/services/api/ducks';
+import mutantsService from '$/services/api/mutants';
 import felinesService from '$/services/api/felines';
 import turtlesService from '$/services/api/turtles';
 
@@ -42,7 +45,7 @@ export const enrichAssetData = <T extends WithAuctionData>(
     };
 };
 
-export const enrichOfferData = <T extends { name: string } & WithAuctionData>(
+export const enrichOfferData = <T extends { name: string; assetDetails?: AssetDetails } & WithAuctionData>(
     wavesPrice: number | undefined,
     eggPrice: number | undefined,
     offer: T,
@@ -74,6 +77,13 @@ export const enrichOfferData = <T extends { name: string } & WithAuctionData>(
         enrichedOffer = {
             ...offer,
             parameters: felinesService.getAnimalParametersFromGenotype(offer.name),
+        };
+    }
+
+    if (offer.assetDetails && mutantsService.isMutant(offer.assetDetails)) {
+        enrichedOffer = {
+            ...offer,
+            parameters: mutantsService.getMutantParametersFromGenotype(offer.assetDetails.description),
         };
     }
 

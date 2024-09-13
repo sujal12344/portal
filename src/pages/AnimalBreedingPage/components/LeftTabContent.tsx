@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, Redirect, useLocation } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { useContext } from 'react';
 import { Modal, ModalBody } from 'reactstrap';
@@ -20,35 +20,42 @@ import { claimContext } from '../context';
 
 type LeftTabContentProps = {
     url: string;
-    felineIsEnabled: boolean;
+    isMutantEnabled: boolean;
 };
 
-const LeftTabContent = ({ url, felineIsEnabled }: LeftTabContentProps): JSX.Element => {
+const LeftTabContent = ({ url, isMutantEnabled }: LeftTabContentProps): JSX.Element => {
     const location = useLocation();
     const { userAddress } = useAuth();
-    const path = location.pathname.split('/')[2];
+    const path = location.pathname.split('/')[2] || '';
     const { t } = useTranslation();
     const { openFixGeneModal, setOpenFixGeneModal } = useContext(claimContext);
     const { data: items } = useArtefactUser(userAddress);
     const fixGeneItem = items === undefined ? ({} as IArtefact) : items.find((item) => item.type === 'ART-FIXGENE');
     const { animal } = useContext(claimContext);
-    const filterAnimalToggle = (animal: AnimalType) => {
-        if (!felineIsEnabled && animal === AnimalType.FELINES) {
-            return false;
-        }
-        return true;
-    };
+
+    const commonAnimalsDescription = (
+        <p>
+            <Trans
+                i18nKey="breeding.description"
+                values={{ animalType: t(`breeding_calculator.${path}`).toLowerCase() }}
+            />
+        </p>
+    );
+    const mutantsDescription = (
+        <p>
+            <Trans i18nKey="breeding.description_mutant" />
+        </p>
+    );
+
+    if (!isMutantEnabled && url.includes('mutants')) {
+        return <Redirect to={ROUTES.DUCK_BREEDING} />;
+    }
 
     return (
         <>
             <div className={`${st.leftTabContainer} breeding-page-left-tab-container-event`}>
                 <div className={st.pageDescriptionContainer}>
-                    <p>
-                        <Trans
-                            i18nKey="breeding.description"
-                            values={{ animalType: t(`breeding_calculator.${path}`).toLowerCase() }}
-                        />
-                    </p>
+                    {path.toUpperCase().includes(AnimalType.MUTANTS) ? mutantsDescription : commonAnimalsDescription}
                     <p>
                         <Trans
                             i18nKey="breeding.about_animal_description"
@@ -65,17 +72,17 @@ const LeftTabContent = ({ url, felineIsEnabled }: LeftTabContentProps): JSX.Elem
                     </div>
                 </div>
                 <div className={st.breedingLinksContainer}>
-                    {Object.values(AnimalType)
-                        .filter(filterAnimalToggle)
-                        .map((animal) => {
-                            const animalName = `${animal}s`.toLowerCase();
+                    {Object.values(AnimalType).map((animal) => {
+                        const animalName = `${animal}s`.toLowerCase();
 
-                            return (
-                                <Link key={animal} className={st.breedingLinks} to={`${url}/${animalName}`}>
-                                    {`${t('breeding.breeding')} ${t(`animals.${animalName}`).toLowerCase()}`}
-                                </Link>
-                            );
-                        })}
+                        if (!isMutantEnabled && animal === AnimalType.MUTANTS) return null;
+
+                        return (
+                            <Link key={animal} className={st.breedingLinks} to={`${url}/${animalName}`}>
+                                {`${t('breeding.breeding')} ${t(`animals.${animalName}`).toLowerCase()}`}
+                            </Link>
+                        );
+                    })}
                 </div>
                 <div className={st.hatchingcardsContainer}>
                     <AnimalHatchingCard path={path} />

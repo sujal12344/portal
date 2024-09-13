@@ -35,6 +35,7 @@ const LEGACY_MEGA_DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('LEGACY_MEGA_
 const XMAS_STBLE_DAPP_ADDRESS = configService.getValue('XMAS_STBLE_DAPP_ADDRESS');
 const ACCOUNT_BOOSTER_DAPP_ADDRESS = configService.getValue('ACCOUNT_BOOSTER_DAPP_ADDRESS');
 const WEARABLES_DAPP_ADDRESS = configService.getValue('WEARABLES_DAPP_ADDRESS');
+const MUTANT_STAKING_DAPP_ADDRESS = configService.getValue('MUTANT_STAKING_DAPP_ADDRESS');
 
 const processNftsLocks = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
@@ -103,7 +104,13 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                 }
             }
         };
-
+        const mutantNftUnstake = async (dapp: string) => {
+            if (hasInvocationOf(dapp).methods('unstakeNFT')) {
+                for (const assetId of nftsTransfers.toAddress(dapp)) {
+                    await unlockNft({ assetId: assetId, dApps: [dapp] });
+                }
+            }
+        };
         const lockXmasStableDuck = async (dapp: string) => {
             if (hasInvocationOf(dapp).methods('stakeDuck')) {
                 for (const assetId of nftsTransfers.toAddress(DUCK_FARMING_DAPP_ADDRESS)) {
@@ -180,6 +187,7 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
             await unlockHouses(MEGA_DUCK_HOUSE_DAPP_ADDRESS);
             await peteNftStake(PETE_DAPP_ADDRESS);
             await peteNftUnstake(PETE_DAPP_ADDRESS);
+            await mutantNftUnstake(MUTANT_STAKING_DAPP_ADDRESS);
 
             const animalFarmingDappMap = {
                 [DUCK_FARMING_DAPP_ADDRESS]: ducksRepository,
@@ -233,6 +241,11 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                 }
             }
 
+            if (hasInvocationOf(MUTANT_STAKING_DAPP_ADDRESS).methods('stakeNFT')) {
+                for (const assetId of nftsTransfers.toAddress(MUTANT_STAKING_DAPP_ADDRESS)) {
+                    await lockNft({ intoDApp: MUTANT_STAKING_DAPP_ADDRESS, assetId });
+                }
+            }
             if (hasInvocationOf(ACCOUNT_BOOSTER_DAPP_ADDRESS).methods('stakeItem')) {
                 for (const assetId of nftsTransfers.toAddress(ACCOUNT_BOOSTER_DAPP_ADDRESS)) {
                     await lockNft({ intoDApp: ACCOUNT_BOOSTER_DAPP_ADDRESS, assetId });
@@ -264,6 +277,8 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                 ) ||
                 hasInvocationOf(DUCK_FARMING_DAPP_ADDRESS).methods('unstakeNFT') ||
                 hasInvocationOf(TURTLES_FARMING_DAPP_ADDRESS).methods('unstakeNFT') ||
+                hasInvocationOf(PETE_DAPP_ADDRESS).methods('unstakeNFTPete') ||
+                hasInvocationOf(MUTANT_STAKING_DAPP_ADDRESS).methods('unstakeNFT') ||
                 hasInvocationOf(CANINES_FARMING_DAPP_ADDRESS).methods('unstakeNFT') ||
                 hasInvocationOf(FELINES_FARMING_DAPP_ADDRESS).methods('unstakeNFT') ||
                 hasInvocationOf(PETE_DAPP_ADDRESS).methods('unstakeNFTPete')

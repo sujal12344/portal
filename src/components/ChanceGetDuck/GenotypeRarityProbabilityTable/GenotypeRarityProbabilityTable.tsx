@@ -5,6 +5,8 @@ import type { WithRarityParams } from '$shared/types';
 import './GenotypeRarityProbabilityTable.scss';
 import { PossibleAnimal } from '$shared/types/animals';
 
+import Pagination from './Pagination';
+
 interface Props {
     data: Array<PossibleAnimal & WithRarityParams>;
     t: TFunction;
@@ -40,14 +42,6 @@ const GenotypeRarityProbabilityTable = ({ data, t }: Props): JSX.Element => {
                 return null;
             });
 
-    const navigationLiList = () => {
-        const result: number[] = [];
-        for (let i = 0; i < numberOfPages; i++) {
-            result.push(i + 1);
-        }
-        return result;
-    };
-
     return (
         <>
             <table className="table rarity-probability-table">
@@ -62,16 +56,7 @@ const GenotypeRarityProbabilityTable = ({ data, t }: Props): JSX.Element => {
                 <tbody>{generateTr()}</tbody>
             </table>
             <ul className="rarity-probability-table__navigation mt-2">
-                {navigationLiList().map((num) => (
-                    <li
-                        key={num}
-                        onClick={() => setCurrentPage(num - 1)}
-                        onKeyUp={() => setCurrentPage(num - 1)}
-                        className={currentPage + 1 === num ? 'current' : ''}
-                    >
-                        {num}
-                    </li>
-                ))}
+                <Pagination totalPages={numberOfPages} currentPage={currentPage} setCurrentPage={setCurrentPage} />
             </ul>
         </>
     );

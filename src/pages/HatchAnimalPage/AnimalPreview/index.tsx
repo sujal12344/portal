@@ -14,21 +14,24 @@ interface Props {
     assetId: string;
     animalImg?: string;
     color: AnimalColors;
+    description?: string;
 }
 
-const AnimalPreview: FC<Props> = ({ name, assetId, animalImg, color }) => (
-    <div className={st.imageContainer}>
-        <img
-            className={st.animalImage}
-            src={animalImg ?? Tooltip}
-            alt={`${assetId}`}
-            style={{ backgroundColor: `#${color[name[name.length - 1]]}` }}
-        />
+const AnimalPreview: FC<Props> = ({ name, assetId, animalImg, color, description }) => {
+    const bgColor = description ? `#${color[description[description.length - 1]]}` : `#${color[name[name.length - 1]]}`;
+    return (
+        <div className={st.imageContainer}>
+            <img
+                className={st.animalImage}
+                src={animalImg ?? Tooltip}
+                alt={`${assetId}`}
+                style={{ backgroundColor: bgColor }}
+            />
 
-        <Title size="h2" className={st.title}>
-            {name}
-        </Title>
-    </div>
-);
-
+            <Title size="h2" className={st.title}>
+                {name.startsWith('MTNT') ? description : name}
+            </Title>
+        </div>
+    );
+};
 export default AnimalPreview;

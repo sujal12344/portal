@@ -37,7 +37,12 @@ abstract class CommonTurtlesService {
     abstract IMAGES_SERVICE_URL: string;
     abstract APP_URL: string;
     abstract API_URL: string;
-    abstract DAPPS_CONTRACTS: { farming: string; auction: string; rental: string };
+
+    DAPPS_CONTRACTS = {
+        auction: getAddress('AUCTION_DAPP'),
+        farming: getAddress('TURTLES_FARMING_DAPP'),
+        rental: getAddress('RENT_DAPP_ADDRESS'),
+    };
 
     isAnimal = <T extends { name: string }>({ name }: T) => name.indexOf('TRTL-') === 0;
 
@@ -403,8 +408,32 @@ abstract class CommonTurtlesService {
         }
 
         const [fullData] = await this.productionService.addRarity([_result]);
-
         return fullData;
+    };
+
+    getOneTurtleDetailsV2 = async (nftId: string): Promise<ITurtleDetailsLocked> => {
+        const { data } = await this.helperService.http.get<any>(urlString(`${this.API_URL}/v2/turtles/${nftId}`), {});
+        const turtle = data.entity;
+        const achievements = (await this.addAchievements([turtle]))[0];
+        let turtleDetails: ITurtleDetailsLocked = {
+            ...turtle,
+            achievements: achievements.achievements.a,
+            issueNumber: achievements.achievements.n,
+            onFarming: turtle.locks.some(
+                (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+            ),
+            onSale: turtle.locks.some(
+                (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+            ),
+        };
+
+        let responseFarming = await this.turtleFarmingService.fetchFarmingDetails(turtle.assetId, turtle.owner);
+
+        turtleDetails = {
+            ...turtleDetails,
+            ...responseFarming,
+        };
+        return turtleDetails;
     };
 
     getOneAnimalDetailsV2 = async (nftId: string, details?: boolean): Promise<ITurtleDetailsLocked> => {

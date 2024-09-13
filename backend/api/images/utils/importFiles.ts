@@ -17,6 +17,9 @@ const filesContent = {
             encoding: 'utf8',
         },
     ),
+    mutantPreviewFile: fs.readFileSync(path.resolve(__dirname, './preview-templates/mutant.html'), {
+        encoding: 'utf8',
+    }),
     itemArtefact: fs.readFileSync(path.resolve(__dirname, './preview-templates/artefact_item.html'), {
         encoding: 'utf8',
     }),

@@ -1,13 +1,15 @@
 export type ItemType = 'MANTLE' | 'ARTEFACT' | 'ACCESS' | 'PETE' | 'MUTARIUM';
 
-export type NftType = ItemType | 'DUCK' | 'DUCKLING' | 'TRTL' | 'CANI' | 'FELI';
+export type NftType = ItemType | 'DUCK' | 'DUCKLING' | 'TRTL' | 'CANI' | 'FELI' | 'MTNT';
 
 export type DuckName = `DUCK-${string}-${string}`;
 export type TurtleName = `TRTL-${string}-${string}`;
 export type CanineName = `CANI-${string}-${string}`;
 export type FelineName = `FELI-${string}-${string}`;
+export type MutantName = `MTNT-${string}-${string}`;
 
 export type NftName =
+    | MutantName
     | DuckName
     | TurtleName
     | CanineName

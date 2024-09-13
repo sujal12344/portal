@@ -7,11 +7,12 @@
         "hatch_turtle": "Hatch a turtle",
         "hatch_canine": "Hatch a canine",
         "hatch_feline": "Hatch a feline",
-        "turtles_breeding": "Turtles Breeding",
-        "canines_breeding": "Canine Breeding",
-        "felines_breeding": "Feline Breeding",
         "hatch_duckling": "Hatch a duckling",
-        "breeding": "Duck Breeding",
+        "breeding": "Ducks Breeding",
+        "turtles_breeding": "Turtles Breeding",
+        "canines_breeding": "Canines Breeding",
+        "felines_breeding": "Felines Breeding",
+        "mutants_breeding": "Mutants Breeding",
         "collective_farms": "Collective Farms",
         "guide": "Guide",
         "balance": "Balance",
@@ -226,6 +227,7 @@
         "no_ducks_yet": "This user has no ducks yet...",
         "not_enough_egg": "Not enough EGG to buy a perch",
         "perch_bought": "Congratulations! You have bought a new perch!",
+        "mutarium_bought": "Congratulations! You have bought a new mutarium!",
         "sent_to_farming": "You have successfully sent {{duckName}} to farming!",
         "sent_to_duck_hunt": "You have successfully sent {{duckName}} to Duck Hunt!",
         "sent_to_wars": "You have successfully sent {{duckName}} to Duck Wars!",
@@ -237,6 +239,7 @@
         "invitation_link_copied": "Invitation link copied to clipboard",
         "successfully_claimed_asset": "You have successfully claimed {{asset}}!",
         "successfully_claimed_vegg": "You have successfully claimed VEGGs!",
+        "successfully_claimed_reward": "You have successfully claimed your rewards!",
         "transaction_link": "Here is the transaction",
         "farming_power": "Farming power",
         "spice_to_claim": "Spice to claim",
@@ -244,8 +247,10 @@
         "waves_to_claim": "WAVES to claim",
         "pete_to_claim": "PETE to claim",
         "vegg_to_claim": "VEGG to claim",
+        "feed_to_claim": "FEED to claim",
         "ducks_number": "Ducks",
         "turtles_number": "Turtles",
+        "mutants_number": "Mutants",
         "ducks_price": "Capitalization",
         "buy_perch": {
             "title": "Buy a Perch",
@@ -281,6 +286,9 @@
             "turtle_on_sale": "On sale",
             "ducks_idle": "Idle",
             "rebirths_turtles": "Rebirths Turtles",
+            "mutant":"Mutants",
+            "mutant_on_farming":"On Farming",
+            "mutant_on_sale":"On Sale",
             "canines": "Canines",
             "felines": "Felines",
             "shake_it": "Shake It!!",
@@ -304,11 +312,13 @@
         "select_duck_for_farming": "Select a Duck to Put in Farming",
         "select_artefact_to_use": "Select an Artefact to use",
         "select_turtle_for_farming": "Select a Turtle to Put in Farming",
+        "select_mutant_for_farming": "Select a Mutant to Put in Farming",
         "select_animal_for_farming": "Select a {{animalType}} to Put in Farming",
         "select_duck_for_wars": "Select a Duck to put mantle on",
         "select_duck_for_hunt": "Select a Duck to put Ar Glasses on",
         "no_duck_with_same_color": "There are no ducks in your farm with the same color as selected perch.",
         "no_turtles_with_same_color": "There are no turtles in your farm with the same color as selected beach.",
+        "no_mutants_with_same_color": "There are no mutants in your farm with the same color as selected mutarium.",
         "no_animals_with_same_color": "There are no {{animalType}} in your farm with the same color as selected {{stakingItem}}.",
         "no_proper_duck": "You have no proper duck for the item.",
         "no_proper_artefact": "You have no proper artefact for the item.",
@@ -324,10 +334,15 @@
             "waves_to_claim_canines": "Total number of WAVES that can be claimed now from your canines",
             "pete_to_claim_felines": "Total number of PETE that can be claimed now from your felines",
             "vegg_to_claim": "Total number of VEGG that can be claimed now from your ducks",
+            "spice_to_claim_mutant": "Total number of SPICE that can be claimed now from your mutants",
+            "egg_to_claim_mutant": "Total number of EGG that can be claimed now from your mutants",
+            "vegg_to_claim_mutant": "Total number of VEGG that can be claimed now from your mutants",
+            "feed_to_claim_mutant": "Total number of FEED that can be claimed now from your mutants",
             "number_of_referrals": "The number of referrals joined Waves Ducks using your link and hatched a duck or bought a perch",
             "referrals_rewards": "The number of EGG was earned from your referrals (5% reward for duck hatching and perch buys)",
             "ducks_count": "Total number of ducks at your farm",
             "turtles_count": "Total number of turtles at your farm",
+            "mutants_count": "Total number of mutants at your farm",
             "canines_count": "Total number of canines at your farm",
             "felines_count": "Total number of felines at your farm",
             "farm_capitalization": "Approximate cost of all ducks at your farm. Market prices are counted as median price for the last 20 trades on the marketplace by rarity, genes, achievement and breed status",
@@ -568,6 +583,25 @@
             "feed": "Feed"
         }
     },
+    "mutant_incubator":{
+        "hatching": {
+            "success_message": "Hooray, you have claimed your Mutant!",
+            "hatch_confirmation": "Hatch a mutant",
+            "available_balance": "Available balance",
+            "start_hatch_btn": "Yes, hatch please!",
+            "confirmation_text": "You will have to send {{mutantEggPrice}} EGG and {{mutantSpicePrice}} Spice tokens to hatch a new mutant. The hatching process takes 2 blocks (about 2 minutes). Would you like to start hatching?",
+            "hatching_started_title": "Hatching started!",
+            "hatching_started_text": "Hey, a new mutant is on the way! Just two minutes and it gonna be ready for claiming.",
+            "hatching_canceled_title": "Cancelled",
+            "hatching_canceled_text": "We got you, you don't need a new mutant yet :)",
+            "hatch_btn_text": "Hatch a Mutant for {{lastMutantEggPriceFormatted}} EGG and {{lastMutantSpicePriceFormatted}} SPICE",
+            "loading": "Loading..."
+        },
+        "claim": {
+            "claim_btn_ready": "Claim the Mutant",
+            "claim_btn_in_progress": "Raising a mutant..."
+        }
+    },
     "turtle_incubator": {
         "title": "Incubator",
         "description": "Here you can create a new genesis turtle",
@@ -659,8 +693,83 @@
             "claim_with_fix_gene": "Claim with FixGene"
         }
     },
+    "mutants_breeding":{
+        "empty":{
+            "title_not_enough_animal":"You have not enough obstinate turtles or ducks.<br />You need at least 1 each to breed them",
+            "title_no_animal":"You have no obstinate ducks or turtles.<br />You need at least 1 each to breed them",
+            "buy": "Buy a Obstinate Duck or Turtle",
+            "hatch": "Hatch a duck",
+            "raise": "Raise a duckling",
+            "metaverse": "Explore the Metaverse",
+            "guide": "How to Breed",
+            "calculator": "Breeding calculator"
+        },
+        "select_duck_modal": {
+            "title": "Select duck for breeding",
+            "card_button": {
+                "title": "Select a duck"
+            }
+        },
+        "select_turtle_modal": {
+            "title": "Select turtle for breeding",
+            "card_button": {
+                "title": "Select a turtle"
+            }
+        },
+        "description":"Select 1 duck and 1 turtle obstinate to breed and get a Mutant. <br/>As a result of breeding, parent will become sterile and won't be able to breed anymore. If the mutant takes 8 genes from only one parent, it will die.<br/>Also, while breeding, each parent has a 10% chance of dying."
+    },
+    "turtles_breeding": {
+        "select_duck_modal": {
+            "title": "Select turtle for breeding",
+            "card_button": {
+                "title": "Select a turtle"
+            }
+        },
+        "born_duckling_modal": {
+            "title": "A duckling has born!"
+        },
+        "breed_button": {
+            "title": "Breed!"
+        },
+        "description": "Select 2 turtles to breed and get a new unique one. <br/>As a result of breeding, parent turtle will become sterile and won't be able to breed anymore.",
+        "no_ducks_start": "You need at least 2 turtles to breed them. Earn more EGG tokens and ",
+        "go_to_hatching": "hatch turtles.",
+        "select_parent_ducks": "Select parent turtles",
+        "select_parent_description": "As a result of breeding, you will get a new turtle and parent turtles will become sterile",
+        "duck_one_to_breed": "Turtle #1 to breed",
+        "duck_two_to_breed": "Turtle #2 to breed",
+        "start_confirmation_text": "Selected ducks will become sterile and can no longer be used for breeding.",
+        "start_hatch_btn": "Yes, breed please!",
+        "breeding_started_title": "Breeding started!",
+        "breeding_started_text": "Hey, a new duck is on the way! Just two minutes and it gonna be ready for claiming.",
+        "preview": "preview",
+        "breeding_in_progress": "Breeding in progress...",
+        "breed": "Breed",
+        "apply_lost_gene": "Apply Lost Turtle Gene",
+        "apply_breeding_vaccine": "Apply Breeding vaccine",
+        "lost_gene": {
+            "title": "Lost Turtle Gene",
+            "description": "Add a random gene of a genesis turtle that can no longer be hatched",
+            "apply": "Apply and claim the turtle"
+        },
+        "breeding_vaccine": {
+            "title": "Breeding Vaccine",
+            "description": "Allows you to manually select which parent's gene will be selected for a given trait when breeding",
+            "apply": "Apply and claim the turtle"
+        },
+        "empty": {
+            "title_no_ducks": "You have no turtles yet.<br />You need at least 2 turtles to breed them",
+            "title_not_enough_ducks": "You have not enough turtles.<br />You need at least 2 turtles to breed them",
+            "buy": "Buy a turtles",
+            "hatch": "Hatch a turtle",
+            "raise": "Raise a turtle",
+            "metaverse": "Explore the Metaverse",
+            "guide": "How to Breed"
+        }
+    },
     "breeding": {
         "breeding": "Breeding",
+        "modal_empty_animal":"You don't have an animal to breed",
         "select_animal_modal": {
             "title": "Select duck for breeding",
             "card_button": {
@@ -675,6 +784,7 @@
             "single_payment": "Breed!, for {{breedingSpentCoupons}} {{assetType}}"
         },
         "description": "Select 2 {{animalType}} to breed and get a new unique one. <br/> As a result of breeding, parent {{animalType}} will become sterile and won't be able to breed anymore.",
+        "description_mutant":"Select 1 duck and 1 turtle obstinate to breed and get a Mutant. <br/>As a result of breeding, parent will become sterile and won't be able to breed anymore. If the mutant takes 8 genes from only one parent, it will die.<br/>Also, while breeding, each parent has a 10% chance of dying.",
         "about_animal_description": "Want know more about {{animalType}}? Check:",
         "no_ducks_start": "You need at least 2 ducks to breed them. Earn more EGG tokens and ",
         "go_to_hatching": "hatch ducks.",
@@ -719,12 +829,16 @@
         "ducks": "Ducks",
         "turtle": "Turtle",
         "turtles": "Turtles",
+        "mutant": "Mutant",
+        "mutants": "Mutants",
+        
         "canine": "Canine",
         "canines": "Canines",
         "feline": "Feline",
         "felines": "Felines",
         "duck_description": "Select 2 ducks to check your probability of getting a new unique duck.",
         "turtle_description": "Select 2 turtles to check your probability of getting a new unique turtle.",
+        "mutant_description": "Select 1 turtle, select 1 duck to check your probability of getting a new unique mutant.",
         "canine_description": "Select 2 canines to check your probability of getting a new unique canine.",
         "feline_description": "Select 2 felines to check your probability of getting a new unique feline."
     },
@@ -757,9 +871,9 @@
     },
     "mutarium": {
         "mutarium": "Mutarium",
-        "put_duck": "Put a duck in it to mutate",
-        "select_duck": "Select a Duck",
-        "select_duck_alt": "Empty mutarium with a color"
+        "put_mutant": "Put a muntant in it to farm tokens",
+        "select_mutant": "Select a Mutant",
+        "select_mutant_alt": "Empty mutarium with a color"
     },
     "docking": {
         "name": "Docking",
@@ -778,6 +892,49 @@
         "put_duck": "Put it on a duck to play Duck Hunt",
         "select_duck": "Select a Duck",
         "select_duck_alt": "Empty Ar Glasses with a color"
+    },
+    "mutantpage":{
+        "full_guide_link":"Full Guide",
+        "farming": {
+            "removed_from_farming": "You have removed the mutant from farming.",
+            "successfully_claimed_egg": "You have successfully claimed EGGs!",
+            "successfully_claimed_vegg": "You have successfully claimed vEGGs!",
+            "successfully_claimed_spice": "You have successfully claimed SPICEs!",
+            "successfully_claimed_feed": "You have successfully claimed FEEDs!"
+        },
+        "farming_tab": {
+            "legacy_title": "Send to farming <span>{{value}} EGG/mo</span>",
+            "title": "Send to farming and get <span>rewards</span>",
+            "button_free_text": "Send to farming",
+            "button_text": "Send to farming for {{value}} EGG, saved {{spentValue}} EGG",
+            "rules": {
+                "title": "Rules",
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/mutants#mutants-farming",
+                "text_1": "To generate rewards, <span>you need a mutarium of the same color as the background of the mutant that costs 4 EGG</span>. The mutarium cannot be sold, but can be used with another mutant.",
+                "text_2": "The mutant's FarmPower formula is the same as in Ducks Farms V2.",
+                "text_3": "Mutants farm <span>$EGG/$SPICE</span> from the non-burning AMM pool based on their FarmPower.",
+                "text_4": "<span>10% of the $SPICE </span> fed to Genesis ducklings goes to mutants.",
+                "text_5": "<span>15% of vEGG</span> spent by all users goes to farming mutants.",
+                "text_6": "<span>50% of the boosted Feed limit</span> item by any user is allocated to mutants."
+            },
+            "automatically_purchase": "Mutarium will be purchased automatically.",
+            "transaction_fee": "Transaction fee {{value}} EGG.",
+            "mutarium": {
+                "with_mutarium_select": "Select mutarium color :",
+                "with_mutarium_title": "You have an available mutarium.",
+                "without_mutarium_title": "You have no mutarium.",
+                "without_mutarium_text": "Cost of the mutarium is 4 EGG. The mutarium cannot be sold, but can be used on another mutant."
+            }
+            
+        },
+        "main_tab":{
+            "actions":{
+                "farming":"Farm Rewards"
+            },
+            "on_farming":{
+                "claim_btn": "Claim Rewards"
+            }
+        }
     },
     "duckpage": {
         "send_btn": "Send {{duckName}}",
@@ -1633,6 +1790,11 @@
             "grass": "Grass",
             "sand": "Sand",
             "dirt": "Dirt",
+            "radioactive":"A",
+            "break_yard":"B",
+            "cyber":"C",
+            "damask":"D",
+            "galact":"G",
             "purple": "Purple"
         },
         "tab_names": {
@@ -1664,7 +1826,17 @@
             "flame": "Flameheart Guardian",
             "wind": "Windwhisper Warden",
             "wood": "Arbor Shell Defender",
-            "gold": "Aurelian Tortoisescale"
+            "gold": "Aurelian Tortoisescale",
+            "ice": "Glaciradiantus",
+            "radiation":"Plutortoise",
+            "caracol":"A (Caracol Knight)",
+            "lynx":"B (Lynx Squire)",
+            "cat":"C (Cat Peasant)",
+            "tiger":"D (Tiger Baron)",
+            "bulldog":"A (Bulldog Encryptor)",
+            "shepherd":"B (Shepherd Prototype)",
+            "shiba":"C (Shepherd Prototype)",
+            "chihuahua":"D (Chihuahua Cyclotron)"
         },
         "has_achievements": {
             "title": "Has Achievements",
@@ -1701,11 +1873,13 @@
         },
         "things": {
             "ducks": "Ducks",
-            "turtles": "Turtles",
+            
             "canines": "Canines",
             "felines": "Felines",
             "items": "Items",
-            "store": "Store"
+            "store": "Store",
+            "turtles": "Turtles",
+            "mutants":"Mutants"
         },
         "budget": "Budget <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow> Waves",
         "farmPower": "Farm Power <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow>",
@@ -1856,6 +2030,7 @@
             "hatch_duck": "Hatch an Animal",
             "hatch_turtle": "Hatch a Turtle",
             "turtles_breeding": "Turtles Breeding",
+            "mutants_breeding": "Mutants Breeding",
             "canines_breeding": "Canine Breeding",
             "felines_breeding": "Feline Breeding",
             "hatch_duckling": "Hatch a Duckling",

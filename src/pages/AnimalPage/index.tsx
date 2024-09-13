@@ -40,7 +40,7 @@ const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
     const [cacheTs, setCacheTs] = useState(0);
     const { nftId } = useRouteParams(ROUTES[animal]);
     const { isLoading, data, data: { achievements } = {} } = useAnimalDetailsV2(nftId, animal);
-    const parameters = useAnimalParams(data, animal, { cacheTs });
+    const parameters = useAnimalParams(data, animal, cacheTs);
     const { color = '', animalDetails, animalDetails: { name: title = '' } = {}, genoType } = parameters || {};
     const contextValue = useMemo(() => ({ resetImageCache: () => setCacheTs(Date.now()) }), [setCacheTs]);
     const backgroundColors = ANIMAL_PROPERTIES.find(({ animalType }) => animalType === animal) as AnimalColorsProps;

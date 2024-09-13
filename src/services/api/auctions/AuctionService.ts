@@ -133,6 +133,7 @@ class FrontendAuctionService extends CommonAuctionService {
                 ...data,
                 ducks: data.ducks.map((item) => ({ ...item, strategy: getStrategyMocks() })),
                 turtles: data.turtles.map((item) => ({ ...item, strategy: getStrategyMocks() })),
+                mutants: data.mutants.map((item) => ({ ...item, strategy: getStrategyMocks() })),
                 petes: data.petes.map((item) => ({ ...item, strategy: getStrategyMocks() })),
                 canines: data.canines.map((item) => ({ ...item, strategy: getStrategyMocks() })),
                 felines: data.felines.map((item) => ({ ...item, strategy: getStrategyMocks() })),

@@ -86,12 +86,54 @@ export interface IFarmingDetails {
     perchColor?: string;
 }
 
+export type IFarmingEntriesMutants = {
+    lastCheckInterest: integer;
+    claimed: integer;
+};
+
 export type IFarmingEntriesV2 = {
     farmingPower: integer;
     lastCheckInterest: integer;
     claimed: integer;
     perchColor?: string;
 };
+export interface IFarmingGlobalsMutants {
+    SPICE: {
+        total_staked: integer;
+        global_lastCheck_interest: integer;
+    };
+    EGG: {
+        total_staked: integer;
+        global_lastCheck_interest: integer;
+    };
+    VEGG: {
+        total_staked: integer;
+        global_lastCheck_interest: integer;
+    };
+    FEED: {
+        total_staked: integer;
+        global_lastCheck_interest: integer;
+    };
+}
+
+export interface IClaimedData {
+    claimed: number;
+    lastCheckInterest: number;
+}
+
+export interface IFarmParamsMutant {
+    assetId: string;
+    typeReward: string;
+    claimedData?: IClaimedData;
+    farmingParams: IFarmingParamsV2;
+    toClaim: number;
+    owner: string;
+}
+
+export interface IFarmingGlobalsMutant {
+    total_staked: integer;
+    global_lastCheck_interest: integer;
+}
 
 export interface IFarmingGlobalsV2 {
     globalStaked: integer;

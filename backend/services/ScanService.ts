@@ -1,4 +1,4 @@
-import type { DuckAchievements } from '$shared/types';
+import type { AssetDetails, DuckAchievements } from '$shared/types';
 import { ONE_HOUR } from '$shared/constants';
 import { chunkUpBy, divide, urlString } from '$shared/utils';
 import CacheMap from '$shared/structures/CacheMap';
@@ -7,12 +7,14 @@ import CommonScanService from '$shared/services/scan';
 import { SCAN_URL } from '../constants';
 import helperService from './HelperService';
 import { log, logError } from '$shared/services/log';
-import { TurtleAchievements } from '$shared/types/scan';
+import { MutantAchievements, TurtleAchievements } from '$shared/types/scan';
 
 class BackendScanService extends CommonScanService {
     protected duckAchievementsCacheMap = new CacheMap<duckId, DuckAchievements>({ ttl: ONE_HOUR });
 
     protected trtlAchievementsCacheMap = new CacheMap<turtleId, TurtleAchievements>({ ttl: ONE_HOUR });
+
+    protected mtntAchievementsCacheMap = new CacheMap<string, MutantAchievements>({ ttl: ONE_HOUR });
 
     SCAN_URL = SCAN_URL;
 
@@ -24,6 +26,17 @@ class BackendScanService extends CommonScanService {
         );
         Object.entries(data).forEach(([turtleId, achievements]) => {
             this.trtlAchievementsCacheMap.set(turtleId, achievements);
+        });
+
+        return data;
+    };
+
+    fetchAllMtntAchievements = async (): Promise<Record<string, MutantAchievements>> => {
+        const { data } = await this.helperService.http.get<Record<string, MutantAchievements>>(
+            urlString(`${this.SCAN_URL}/mtnt/achievements`),
+        );
+        Object.entries(data).forEach(([string, achievements]) => {
+            this.mtntAchievementsCacheMap.set(string, achievements);
         });
 
         return data;
@@ -69,6 +82,42 @@ class BackendScanService extends CommonScanService {
             }
             Object.entries(response).forEach(([duckId, achievements]) => {
                 this.trtlAchievementsCacheMap.set(duckId, achievements);
+            });
+            return response;
+        }
+
+        return this.trtlAchievementsCacheMap.getRecords(idsInCache);
+    };
+
+    fetchAchievementsForMutants = async <T extends { assetDetails: AssetDetails } & MutantWithAssetDetails>(
+        mutants: T[],
+    ): Promise<Record<string, MutantAchievements>> => {
+        if (this.mtntAchievementsCacheMap.size === 0) {
+            return this.fetchAllMtntAchievements();
+        }
+        const ids = mutants.map((mutant) => mutant.assetDetails.assetId);
+        const [idsInCache, idsNotInCache] = divide(ids, (assetId) => this.mtntAchievementsCacheMap.has(assetId));
+
+        if (idsNotInCache.length > 0) {
+            const response = { ...this.mtntAchievementsCacheMap.getRecords(idsInCache) };
+            const chunks = chunkUpBy(50, idsNotInCache);
+
+            for (const chunk of chunks) {
+                const chunkResult = await this.helperService.http
+                    .get<Record<string, MutantAchievements>>(
+                        urlString(`${this.SCAN_URL}/mtnt/achievements`, { ids: chunk.join(',') }),
+                    )
+                    .then(
+                        ({ data }) => data ?? {},
+                        (e) => {
+                            logError(e, '[ERROR][MUTANT ACHIEVEMENTS]');
+                            return {};
+                        },
+                    );
+                Object.assign(response, chunkResult);
+            }
+            Object.entries(response).forEach(([string, achievements]) => {
+                this.mtntAchievementsCacheMap.set(string, achievements);
             });
             return response;
         }

@@ -20,6 +20,7 @@ export const TURTLE_TABS = [
     Tabs.TurtlesIdle,
     Tabs.TurtlesOnSale,
 ];
+export const MUTANT_TABS = [Tabs.Mutants, Tabs.MutantsOnFarming, Tabs.MutantsOnSale];
 
 export const CANINE_TABS = [
     Tabs.Canines,
@@ -81,6 +82,18 @@ export const getTypesItems = ({ isCurrentUserPage, items, t }: IGetTypesItems): 
         tabs.push({
             slug: Tabs.Turtles,
             title: t('portfolio.tabs.turtles'),
+        });
+    }
+    if (items[Tabs.ShakeIt].length) {
+        tabs.push({
+            slug: Tabs.ShakeIt,
+            title: t('portfolio.tabs.shake_it'),
+        });
+    }
+    if (items[Tabs.Mutants].length) {
+        tabs.push({
+            slug: Tabs.Mutants,
+            title: t('portfolio.tabs.mutant'),
         });
     }
     if (items[Tabs.Canines].length) {
@@ -192,6 +205,20 @@ export const DUCKLING_STATUS_ITEMS = [
     {
         name: String(Tabs.BredDucklings),
         title: 'portfolio.tabs.non_genesis_ducklings',
+    },
+];
+export const MUTANT_STATUS_ITEMS = [
+    {
+        name: String(Tabs.Mutants),
+        title: 'portfolio.tabs.mutant',
+    },
+    {
+        name: String(Tabs.MutantsOnFarming),
+        title: 'portfolio.tabs.mutant_on_farming',
+    },
+    {
+        name: String(Tabs.MutantsOnSale),
+        title: 'portfolio.tabs.mutant_on_sale',
     },
 ];
 
@@ -330,9 +357,8 @@ export const getSortItemsTurtles = ({ t }: { t: TFunction }): Array<{ name: stri
     ];
 };
 
-export const getSortItemsAnimal = ({ t }: { t: TFunction }): Array<{ name: string; title: string }> => {
-    const { color, generation, genes, hatchDate, name, rarity } = getOrderByTypes(t);
-
+export const getSortItemsMutants = ({ t }: { t: TFunction }): Array<{ name: string; title: string }> => {
+    const { color, generation, genes, hatchDate, name, farmPower } = getOrderByTypes(t);
     return [
         {
             name,
@@ -355,8 +381,35 @@ export const getSortItemsAnimal = ({ t }: { t: TFunction }): Array<{ name: strin
             title: t(hatchDate),
         },
         {
-            name: rarity,
-            title: t(rarity),
+            name: farmPower,
+            title: t(farmPower),
         },
+    ];
+};
+
+export const getSortItemsAnimal = ({ t }: { t: TFunction }): Array<{ name: string; title: string }> => {
+    const { color, generation, genes, hatchDate, name, rarity } = getOrderByTypes(t);
+    return [
+        {
+            name,
+            title: t(name),
+        },
+        {
+            name: genes,
+            title: t(genes),
+        },
+        {
+            name: generation,
+            title: t(generation),
+        },
+        {
+            name: color,
+            title: t(color),
+        },
+        {
+            name: hatchDate,
+            title: t(hatchDate),
+        },
+        { name: rarity, title: t(rarity) },
     ];
 };

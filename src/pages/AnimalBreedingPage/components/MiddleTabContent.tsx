@@ -1,7 +1,7 @@
 import { useLocation } from 'react-router';
 import { useContext } from 'react';
 
-import UniqueGenesTable from '$/pages/Calculator/components/UniqueGenesTable';
+import UniqueGenesTable from '$/pages/CalculatorPage/components/UniqueGenesTable';
 
 import AnimalBreedingCard from './AnimalBreedingCard';
 import st from '../AnimalBreedingPage.module.scss';
@@ -36,7 +36,7 @@ const MiddleTabContent = (): JSX.Element => {
                     <>
                         <BreedingButton path={path} />
                         <div className={st.breedingInfoContainer}>
-                            <Probability firstDuck={selectedFirstAnimal} secondDuck={selectedSecondAnimal} />
+                            <Probability firstAnimal={selectedFirstAnimal} secondAnimal={selectedSecondAnimal} />
                             <UniqueGenesTable genotypes={[selectedFirstAnimal.name, selectedSecondAnimal.name]} />
                         </div>
                     </>

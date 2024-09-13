@@ -53,6 +53,7 @@ export type Addresses = {
     AMM_DAPP_LAYER_2_ADDRESS: string;
     PETE_DAPP_ADDRESS: string;
     CF_AMM_DAPP: string;
+    MUTANTS_BREEDER_DAPP: string;
     MUTANT_STAKING_DAPP_ADDRESS: string;
     LEASING_ADDRESS: string;
     CANINES_BREEDER_DAPP: string;
@@ -124,6 +125,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         AMM_DAPP_LAYER_2_ADDRESS: '3PApVHkhfXbtavRDKEmUnQ6erZ3FqvTmvTs',
         PETE_DAPP_ADDRESS: '3PBf2jd3ZEPX7NHQvVarscTjLQ8bk43uAfn',
         CF_AMM_DAPP: '3PPWSpENBfmvH7Hkz7vqMrwywTZYEtLEBaH',
+        MUTANTS_BREEDER_DAPP: '3PKygHiLgLC16j5bNP1T3UUudmH98Pp2v8o',
         LEASING_ADDRESS: '3PA1KvFfq9VuJjg45p2ytGgaNjrgnLSgf4r',
     },
     PRODUCTION: {
@@ -186,6 +188,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         AMM_DAPP_LAYER_2_ADDRESS: '3PJwsxCtCXTxex5dPSFjYGp95mxF1BDJDnq',
         PETE_DAPP_ADDRESS: '3PBf2jd3ZEPX7NHQvVarscTjLQ8bk43uAfn',
         CF_AMM_DAPP: '3P2A54fWwUktfGVDpNdGaDPdgGbfA3LR1aV',
+        MUTANTS_BREEDER_DAPP: '3PKygHiLgLC16j5bNP1T3UUudmH98Pp2v8o',
         LEASING_ADDRESS: '3PA1KvFfq9VuJjg45p2ytGgaNjrgnLSgf4r',
     },
     TEST: {
@@ -248,6 +251,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         AMM_DAPP_LAYER_2_ADDRESS: '3PApVHkhfXbtavRDKEmUnQ6erZ3FqvTmvTs',
         PETE_DAPP_ADDRESS: '3PBf2jd3ZEPX7NHQvVarscTjLQ8bk43uAfn',
         CF_AMM_DAPP: '3PPWSpENBfmvH7Hkz7vqMrwywTZYEtLEBaH',
+        MUTANTS_BREEDER_DAPP: '3PKygHiLgLC16j5bNP1T3UUudmH98Pp2v8o',
         LEASING_ADDRESS: '3PA1KvFfq9VuJjg45p2ytGgaNjrgnLSgf4r',
     },
 };

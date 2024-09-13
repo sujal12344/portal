@@ -42,6 +42,7 @@ import BullQueues from './game/bullmq/BullQueues';
 import healthRouter from './api/health/health';
 import referralRouter from './api/referral';
 import richlistRoutes from './api/richlist';
+import mutantsRouter from './api/mutants';
 import caninesRouter from './api/canines';
 import felinesRouter from './api/felines';
 
@@ -71,6 +72,7 @@ const startApp = async (): Promise<void> => {
     app.use('/api', addressesRouter);
     app.use('/api', ducksRouter);
     app.use('/api', turtlesRouter);
+    app.use('/api', mutantsRouter);
     app.use('/api', caninesRouter);
     app.use('/api', felinesRouter);
     app.use('/api', itemsRouter);

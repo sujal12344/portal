@@ -92,7 +92,7 @@ const TurtlePage: FC<Props> = ({ withoutHeader }) => {
                             />
                             <Achievements
                                 className={st.achievements}
-                                items={achievements}
+                                items={achievements?.a}
                                 itemClassName={st.achievement}
                             />
                         </div>

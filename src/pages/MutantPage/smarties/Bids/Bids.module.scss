@@ -1,0 +1,23 @@
+@import 'src/styles/mixins';
+
+.title {
+    margin-bottom: 20px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+
+    & + & {
+        margin-top: 12px;
+    }
+}
+
+.author {
+    flex: 1;
+    opacity: 0.43;
+}
+
+.cancelBtn {
+    margin-left: 12px;
+}

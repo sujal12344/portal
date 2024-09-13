@@ -135,7 +135,7 @@ export interface IDuckDetailsV2 {
     locks: any[];
     farmingParams?: {
         withdrawnAmount?: number;
-        farmingPower?: number;
+        estimatedFarmingPower?: number;
         lastCheckFarmedAmount?: number;
         globalFarmingPower?: number;
         stakedBefore?: boolean;
@@ -151,6 +151,7 @@ export interface IDuckDetailsV2 {
         assetInterest: number;
         claimed: number;
     };
+    farmingPower?: number;
     eggProduction?: string;
     basePower?: number;
     veggBasePower?: number;
@@ -168,6 +169,7 @@ export interface IDuckDetailsLocked extends IDuckDetailsV2 {
     // TODO: check if it works
     isOnOpensea?: boolean;
 }
+
 export interface HatchingDuckParams {
     txId: txId;
     address: addressId;

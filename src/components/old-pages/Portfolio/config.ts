@@ -186,6 +186,12 @@ interface IGetTurtlesForSelectedBeach {
     items: any;
     selectTurtleForBeachColor: string | null;
 }
+
+interface IGetMutantsForSelectedMutarium {
+    items: any;
+    selectMutantForMutariumColor: string | null;
+}
+
 interface IGetArtefactsForSelectedItem {
     Artefacts: any;
     selectArtefactForItems: IArtefact | null;
@@ -201,6 +207,16 @@ export const getTurtlesForSelectedBeach = ({ items, selectTurtleForBeachColor }:
         const color = name.split('-')[2][1];
 
         return !onSale && !onFarming && color === selectTurtleForBeachColor;
+    });
+
+export const getMutantsForSelectedMutarium = ({
+    items,
+    selectMutantForMutariumColor,
+}: IGetMutantsForSelectedMutarium): any[] =>
+    items[Tabs.Mutants].filter((item) => {
+        const color = item.assetDetails.description.split('-')[2][1];
+
+        return !item.status.onSale && !item.status.onMutarium && color === selectMutantForMutariumColor;
     });
 
 interface IGetCaninesForSelectedDocking {

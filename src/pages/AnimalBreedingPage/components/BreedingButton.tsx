@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Spinner } from 'reactstrap';
 
 import { toEggs } from '$shared/domain/amounts';
+import { singularize } from '$shared/utils';
+import { AnimalType } from '$shared/types/animals';
 
 import Button from '$/components/common/Button';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
@@ -18,6 +20,7 @@ import { couponsQueryKey } from '$/hooks/balances/useCoupons';
 import { ducksForBreedingQueryKey } from '$/hooks/duck/useDucksForBreeding';
 import useAllBreedingDiscountedPrices from '$/hooks/prices/useAllBreedingDiscountedPrices';
 import { fixFloatRoundUp } from '$/utils/formatNumber';
+import useBreedingPriceMutants from '$/hooks/mutant/useBreedingPriceMutants';
 
 import st from '../AnimalBreedingPage.module.scss';
 import { breedingContext } from '../context';
@@ -25,10 +28,14 @@ import useFetchAnimalsToBreeding from '../utils/useFetchAnimalsToBreeding';
 
 const BreedingButton = ({ path }: { path: string }): JSX.Element => {
     const { t } = useTranslation();
+    const { selectedShelf } = useContext(breedingContext);
+    const animalName = singularize(path).toUpperCase() as AnimalType;
     const [isLoading, setIsLoading] = useState(false);
     const { authType, userAddress } = useAuth();
-    const { fetchData: fetchAnimalsCanBreed } = useFetchAnimalsToBreeding(path, userAddress);
-    const { duck, turtle, canine, feline } = useAllBreedingDiscountedPrices();
+    const { fetchData: fetchAnimalsCanBreed } = useFetchAnimalsToBreeding(animalName, userAddress, selectedShelf);
+    const { data: mutantIncubationPrice } = useBreedingPriceMutants();
+    const discountedPriceObject = useAllBreedingDiscountedPrices();
+    const animalPrices = discountedPriceObject[singularize(path)];
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const invalidateQueryCache = useInvalidateQueryCache(
         ducksForBreedingQueryKey(userAddress),
@@ -55,55 +62,69 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
         try {
             setIsLoading(true);
             let transaction;
-            switch (true) {
-                case path === 'ducks':
+            switch (path) {
+                case 'mutants':
                     {
                         const { waitForTransaction } = await transactionService.invokeAuthService(
-                            authService.breedDucks,
+                            authService.startMutantHatching,
                             authType,
                             selectedFirstAnimal.assetId,
                             selectedSecondAnimal.assetId,
-                            duck.discountedPrice as integer,
+                            mutantIncubationPrice?.spicePrice,
+                            mutantIncubationPrice?.eggPrice,
                             extraFee,
                         );
                         transaction = await waitForTransaction();
                     }
                     break;
-                case path === 'turtles':
+                case 'turtles':
                     {
                         const { waitForTransaction } = await transactionService.invokeAuthService(
                             authService.breedTurtles,
                             authType,
                             selectedFirstAnimal.assetId,
                             selectedSecondAnimal.assetId,
-                            turtle.discountedPrice as integer,
+                            animalPrices.discountedPrice as integer,
                             extraFee,
                         );
                         transaction = await waitForTransaction();
                     }
                     break;
-                case path === 'canines':
-                    {
-                        const { waitForTransaction } = await transactionService.invokeAuthService(
-                            authService.breedCanines,
-                            authType,
-                            selectedFirstAnimal.assetId,
-                            selectedSecondAnimal.assetId,
-                            canine.discountedPrice as integer,
-                            extraFee,
-                        );
-                        transaction = await waitForTransaction();
-                    }
-
-                    break;
-                case path === 'felines':
+                case 'felines':
                     {
                         const { waitForTransaction } = await transactionService.invokeAuthService(
                             authService.breedFelines,
                             authType,
                             selectedFirstAnimal.assetId,
                             selectedSecondAnimal.assetId,
-                            feline.discountedPrice as integer,
+                            animalPrices.discountedPrice as integer,
+                            extraFee,
+                        );
+                        transaction = await waitForTransaction();
+                    }
+                    break;
+                case 'canines':
+                    {
+                        const { waitForTransaction } = await transactionService.invokeAuthService(
+                            authService.breedCanines,
+                            authType,
+                            selectedFirstAnimal.assetId,
+                            selectedSecondAnimal.assetId,
+                            animalPrices.discountedPrice as integer,
+                            extraFee,
+                        );
+                        transaction = await waitForTransaction();
+                    }
+                    break;
+
+                default:
+                    {
+                        const { waitForTransaction } = await transactionService.invokeAuthService(
+                            authService.breedDucks,
+                            authType,
+                            selectedFirstAnimal.assetId,
+                            selectedSecondAnimal.assetId,
+                            animalPrices.discountedPrice as integer,
                             extraFee,
                         );
                         transaction = await waitForTransaction();
@@ -131,34 +152,22 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
     let spentCoupons: integer | undefined;
     let discountedPrice: integer | undefined;
     let originalPrice: integer | undefined;
-    switch (true) {
-        case path === 'ducks':
-            discountedPrice = toEggs(duck.discountedPrice as integer) as integer;
-            spentCoupons = toEggs(duck.spentCoupons as integer) as integer;
-            originalPrice = toEggs(duck.originalPrice as integer) as integer;
-            break;
-        case path === 'turtles':
-            discountedPrice = toEggs(turtle.discountedPrice as integer) as integer;
-            spentCoupons = toEggs(turtle.spentCoupons as integer) as integer;
-            originalPrice = toEggs(turtle.originalPrice as integer) as integer;
-            break;
-        case path === 'canines':
-            discountedPrice = toEggs(canine.discountedPrice as integer) as integer;
-            spentCoupons = toEggs(canine.spentCoupons as integer) as integer;
-            originalPrice = toEggs(canine.originalPrice as integer) as integer;
-            break;
-        case path === 'felines':
-            discountedPrice = toEggs(feline.discountedPrice as integer) as integer;
-            spentCoupons = toEggs(feline.spentCoupons as integer) as integer;
-            originalPrice = toEggs(feline.originalPrice as integer) as integer;
-            break;
+    let mutantEggPrice: integer | undefined;
+    let mutantSpicePrice: integer | undefined;
+    if (animalName !== AnimalType.MUTANTS) {
+        discountedPrice = toEggs(animalPrices.discountedPrice as integer) as integer;
+        spentCoupons = toEggs(animalPrices.spentCoupons as integer) as integer;
+        originalPrice = toEggs(animalPrices.originalPrice as integer) as integer;
+    } else {
+        mutantEggPrice = toEggs(mutantIncubationPrice?.eggPrice as integer) as integer;
+        mutantSpicePrice = toEggs(mutantIncubationPrice?.spicePrice as integer) as integer;
     }
 
     const assetType = discountedPrice === originalPrice ? 'vEGG' : 'EGG';
 
     const singlePaymentType = !spentCoupons && discountedPrice ? discountedPrice : (spentCoupons as integer);
 
-    const buttonText =
+    const buttonTextCommon =
         discountedPrice === 0 || (typeof spentCoupons !== 'undefined' && spentCoupons === 0)
             ? t('breeding.breed_button.single_payment', {
                   breedingSpentCoupons: fixFloatRoundUp(singlePaymentType, { maxDecimals: 4 }),
@@ -170,6 +179,15 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
                   assetType,
                   secondAssetType: spentCoupons === 0 ? 'EGG' : 'vEGG',
               });
+
+    const buttonTextMutants = t('breeding.breed_button.mixed_payments', {
+        breedingDiscountedValue: fixFloatRoundUp(mutantEggPrice as integer, { maxDecimals: 4 }),
+        breedingSpentCoupons: fixFloatRoundUp(mutantSpicePrice as integer, { maxDecimals: 4 }),
+        assetType: 'EGG',
+        secondAssetType: 'SPICE',
+    });
+
+    const buttonText = path === 'mutants' ? buttonTextMutants : buttonTextCommon;
 
     return (
         <Button

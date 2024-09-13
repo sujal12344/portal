@@ -79,7 +79,7 @@ const Animal: FC<IProps> = (props) => {
         animalDetails,
         generationName,
         generationNumber,
-    } = useAnimalParams(params, animal, { cacheTs }) || {};
+    } = useAnimalParams(params, animal, undefined, { cacheTs }) || {};
 
     const animalProps = ANIMAL_PROPERTIES.find(({ animalType }) => animalType === animal) as AnimalColorsProps;
     const href = to || getUrl(ROUTES[animal], { nftId: assetId, tab: EAnimalTabs.MAIN });

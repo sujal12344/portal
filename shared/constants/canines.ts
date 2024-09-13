@@ -9,6 +9,21 @@ export const Canines = {
     D: ['Chi', 'hua', 'hua', ' ', 'Cy', 'clo', 'tr', 'on'],
 };
 
+export const genesisCanines = {
+    A: {
+        languageTag: 'marketplace.has_genes.bulldog',
+    },
+    B: {
+        languageTag: 'marketplace.has_genes.shepherd',
+    },
+    C: {
+        languageTag: 'marketplace.has_genes.shiba',
+    },
+    D: {
+        languageTag: 'marketplace.has_genes.chihuahua',
+    },
+};
+
 export const CANINE_CURRENT_GENESIS = ['AAAAAAAA', 'BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD'];
 
 export const CANINE_COLORS = {

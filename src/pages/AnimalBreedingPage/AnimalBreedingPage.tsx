@@ -1,5 +1,6 @@
-import { Redirect, Route, Switch, useRouteMatch } from 'react-router';
+import { Redirect, useHistory, useRouteMatch } from 'react-router';
 
+import { ROUTES } from '$/constants';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 
 import LeftTabContent from './components/LeftTabContent';
@@ -9,25 +10,21 @@ import { BreedingProvider, ClaimProvider } from './context';
 
 const AnimalBreedingPage = (): JSX.Element => {
     const { url } = useRouteMatch();
-    const { isEnabled: felineIsEnabled } = useFeatureFlag('FELINES_ENABLED', { withLoading: true });
+    const { location } = useHistory();
+    const mutantIsEnabled = useFeatureFlag('MUTANT_ENABLED');
+
+    if (location.pathname === ROUTES.BREEDING) {
+        return <Redirect to={ROUTES.DUCK_BREEDING} />;
+    }
 
     return (
         <div className={st.mainContainer}>
             <BreedingProvider>
                 <ClaimProvider>
-                    <LeftTabContent url={url} felineIsEnabled={felineIsEnabled} />
+                    <LeftTabContent url={url} isMutantEnabled={mutantIsEnabled} />
                 </ClaimProvider>
                 <MiddleTabContent />
             </BreedingProvider>
-
-            <Switch>
-                <Route exact path="/breeding">
-                    <Redirect to={`${url}/ducks`} />
-                </Route>
-                <Route exact path="/breeding/felines">
-                    {!felineIsEnabled && <Redirect to={`${url}/ducks`} />}
-                </Route>
-            </Switch>
         </div>
     );
 };

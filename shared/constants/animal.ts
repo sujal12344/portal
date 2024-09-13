@@ -1,6 +1,7 @@
 import { CANINE_COLORS } from './canines';
 import { DUCK_COLORS } from './ducks';
 import { FELINE_COLORS } from './felines';
+import { MUTANT_COLORS } from './mutants';
 import { TURTLE_COLORS } from './turtles';
 
 export const ANIMAL_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
@@ -77,5 +78,10 @@ export const ANIMAL_PROPERTIES = [
         colors: FELINE_COLORS,
         stakingItem: 'battlegrounds',
         animalType: 'FELINE',
+    },
+    {
+        colors: MUTANT_COLORS,
+        stakingItem: 'mutarium',
+        animalType: 'MUTANT',
     },
 ];

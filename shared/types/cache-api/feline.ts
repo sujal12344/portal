@@ -21,8 +21,9 @@ export interface Feline extends CommonNft {
 }
 
 export interface EnrichedFeline extends Feline {
+    farmingPower?: number;
     farmingParams: {
-        farmingPower: number;
+        estimatedFarmingPower?: number;
         globalFarmingPower: number;
         stakedBefore: boolean;
         toClaim: number;

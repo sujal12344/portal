@@ -7,11 +7,12 @@
         "hatch_turtle": "Incubar una Tortuga",
         "hatch_canine": "Incubar un canino",
         "hatch_feline": "Incubar un felino",
-        "turtles_breeding": "Cría de tortugas",
-        "canines_breeding": "Cría caninos",
-        "felines_breeding": "Cría felinos",
-        "hatch_duckling": "Incubar un patito",
-        "breeding": "Pato Criar",
+        "hatch_duckling": "Incubar un Patito",
+        "breeding": "Cria de Patos",
+        "turtles_breeding": "Cría de Tortugas",
+        "canines_breeding": "Cría Caninos",
+        "felines_breeding": "Cría Felinos",
+        "mutants_breeding": "Cria Mutantes",
         "collective_farms": "Granjas Colectivas",
         "guide": "Guía",
         "balance": "Balance",
@@ -637,6 +638,7 @@
     },
     "breeding": {
         "breeding": "Cría",
+        "modal_empty_animal":"No tienes un animal para criar",
         "select_animal_modal": {
             "title": "Selecciona un pato para criar",
             "card_button": {

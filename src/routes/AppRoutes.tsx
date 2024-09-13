@@ -60,9 +60,10 @@ const AdminHuntNotPaidUsersPage = lazy(() => import('../pages/AdminHuntNotPaidUs
 const AdminHuntEggsCalendarPage = lazy(() => import('../pages/AdminHuntEggsCalendarPage'));
 const AdminHuntPlayerPage = lazy(() => import('../pages/AdminHuntPlayerPage'));
 const Statistics = lazy(() => import('../pages/Statistics'));
-const Calculator = lazy(() => import('../pages/Calculator/BreedingCalculator'));
+const Calculator = lazy(() => import('../pages/CalculatorPage/BreedingCalculator'));
 const ItemMergingPage = lazy(() => import('../pages/ItemMergingPage'));
 const MarketplaceStatistics = lazy(() => import('../pages/Statistics/components/MarketplaceStatistics'));
+const MutantPage = lazy(() => import('../pages/MutantPage'));
 
 // eslint-disable-next-line react/display-name
 export const WithProps = (Component, props) => (routeProps) => <Component {...routeProps} {...props} />;
@@ -111,10 +112,10 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.COLLECTIVE_FARMS} component={CollectiveFarms} />
                     <Route path={ROUTES.DUCK} component={DuckPage} />
                     <Route path={ROUTES.TURTLE} component={TurtlePage} />
+                    <Route path={ROUTES.MUTANT} component={MutantPage} />
                     <Route path={ROUTES.CANINE} component={WithProps(AnimalPage, { animal: AnimalType.CANINES })} />
                     <Route path={ROUTES.FELINE} component={WithProps(AnimalPage, { animal: AnimalType.FELINES })} />
                     <Route path={ROUTES.ITEM_CRAFTING} component={ItemMergingPage} />
-
                     <Route path={ROUTES.GUIDE} component={Guide} />
                     <Route path={ROUTES.RAFFLE} component={Lottery} />
                     <Route path={ROUTES.ONBOARDING} component={Onboarding} />
@@ -132,7 +133,6 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.WELCOME} component={WelcomePage} />
                     <Route path={ROUTES.BUY_EGG_EXCHANGES} component={BuyEgg} />
                     <Route path={ROUTES.BUY_EGG} component={BuyEgg} />
-
                     <Route path={ROUTES.ADMIN_DUCKLING} component={AdminBabyDuckCleanPage} />
                     <Route path={ROUTES.ADMIN_WARS} component={AdminWarsBanPage} />
                     <Route path={ROUTES.ADMIN_WARS_MATCHES} component={AdminWarsMatchesPage} />

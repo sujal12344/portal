@@ -62,6 +62,7 @@
         "ROLLBAR_KEY": "309031f2def64127a384953dc2c62f27",
         "RENT_DAPP_ADDRESS": "3P8FgFUEvZCD1c6FkZM3zT5eYezocydyxDD",
         "HUNT_URL": "http://localhost:9001",
+        "MUTANT_BREEDING_DAPP_ADDRESS":"3PKygHiLgLC16j5bNP1T3UUudmH98Pp2v8o",
         "MUTANT_STAKING_DAPP_ADDRESS": "3PH1jsDiwuCB18go9PN6hpgiLRGQCf1A22h"
     },
     "local-production": {
@@ -126,6 +127,7 @@
         "ROLLBAR_KEY": "309031f2def64127a384953dc2c62f27",
         "RENT_DAPP_ADDRESS": "3P355gZeQTTSwE5Cynz9FQekvWJRhASBHFC",
         "HUNT_URL": "http://localhost:9001",
+        "MUTANT_BREEDING_DAPP_ADDRESS":"",
         "MUTANT_STAKING_DAPP_ADDRESS": "3PH1jsDiwuCB18go9PN6hpgiLRGQCf1A22h"
     },
     "production": {
@@ -190,6 +192,7 @@
         "ROLLBAR_KEY": "309031f2def64127a384953dc2c62f27",
         "RENT_DAPP_ADDRESS": "3P355gZeQTTSwE5Cynz9FQekvWJRhASBHFC",
         "HUNT_URL": "http://hunt:9001",
+        "MUTANT_BREEDING_DAPP_ADDRESS":"",
         "MUTANT_STAKING_DAPP_ADDRESS": "3PH1jsDiwuCB18go9PN6hpgiLRGQCf1A22h"
     }
 }

@@ -11,6 +11,7 @@ from scan2.marketdata.eggpriceparser import EggPriceParser
 from scan2.marketdata.marketdataparser import MarketDataParser
 from scan2.parser.duckachievementparser import DuckAchievementParser
 from scan2.parser.turtleachievementparser import TurtleAchievementParser
+from scan2.parser.mutantachievementparser import MutantAchievementParser
 from scan2.tools.ext import cache
 from scan2.tools.typeenum import NftType
 
@@ -29,8 +30,8 @@ class FlaskAppWrapper(object):
 															 ["S", "T"],
 															 ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L"],
 															 ["R", "G", "B", "Y"], self.root)
-		self.turtle_achievement_parser = TurtleAchievementParser(NftType.TURTLE, 'trtl', ["A", "B", "C", "D"], [], [],
-																 ["R", "G", "S", "D"], self.root)
+		self.turtle_achievement_parser = TurtleAchievementParser(NftType.TURTLE, 'trtl', ["A", "B", "C", "D"], [], [], ["R", "G", "S", "D"], self.root)	
+		self.mutant_achievement_parser = MutantAchievementParser(NftType.MUTANT, 'mutant', ["A", "B", "C", "D"], [], [],["A", "B", "C", "D","G"], self.root)
 		self.marketdata_parser = MarketDataParser()
 		self.egg_price_parser = EggPriceParser()
 
@@ -46,7 +47,10 @@ class FlaskAppWrapper(object):
 		
 		ACHIEVEMENT_NS.add_resource(achievementApi, '/trtl/achievements', endpoint='/trtl/achievements',
 									resource_class_kwargs={'parser': self.turtle_achievement_parser})
-		
+
+		ACHIEVEMENT_NS.add_resource(achievementApi, '/mtnt/achievements', endpoint='/mtnt/achievements',
+									resource_class_kwargs={'parser': self.turtle_achievement_parser})
+
 		MARKET_NS.add_resource(genericMarketApi, '/market','/market-prices', endpoint='market',
 							   resource_class_kwargs={'parser': self.marketdata_parser})
 		

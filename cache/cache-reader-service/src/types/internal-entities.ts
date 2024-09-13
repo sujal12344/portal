@@ -81,11 +81,30 @@ export interface TurtleProps {
     basePower?: number;
 }
 
+export interface MutantProps {
+    assetId: string;
+    genotype: string;
+    genesTemplate: string;
+    generation: string;
+    description: string;
+    color: string;
+    issueNumber: number;
+    achievements: string[];
+    parents: string[];
+    offspring?: string;
+    mutantsWithSameGenotype: number;
+    mutantsWithSameGenesTemplate: number;
+    excluded: boolean;
+    productivity?: number;
+    basePower?: number;
+}
+
 export interface CanineProps {
     assetId: string;
     genotype: string;
     genesTemplate: string;
     generation: string;
+    description: string;
     color: string;
     issueNumber: number;
     achievements: string[];
@@ -123,6 +142,12 @@ export interface DuckEntity extends NftEntity, DuckProps {
 }
 
 export interface TurtleEntity extends NftEntity, TurtleProps {
+    auction: AuctionEntity;
+    connections: ConnectionEntity[];
+    locks: NftLockEntity[];
+}
+
+export interface MutantEntity extends NftEntity, MutantProps {
     auction: AuctionEntity;
     connections: ConnectionEntity[];
     locks: NftLockEntity[];

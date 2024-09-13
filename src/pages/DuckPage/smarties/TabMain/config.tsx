@@ -90,7 +90,7 @@ export const getActions = ({
                 <Trans
                     i18nKey="duckpage.main_tab.actions.farming"
                     components={{ span: <Text color="yellow" className={st.btnAdditionalInfo} /> }}
-                    values={{ value: farmingParams?.farmingPower?.toFixed(0), est: eggProduction }}
+                    values={{ value: farmingParams?.estimatedFarmingPower?.toFixed(0), est: eggProduction }}
                 />
             ),
         },
@@ -184,15 +184,7 @@ export const getStatistics = ({ data, t, i18n: { language } }: IGetStatistics): 
     const { owner = '', name, createdAt } = data;
     const createdDate = new Date(createdAt);
 
-    return [
-        {
-            title: t('duckpage.main_tab.stats.owner'),
-            value: (
-                <ExternalLink className={st.link} href={generatePath(ROUTES.FARM, { address: owner })}>
-                    {owner}
-                </ExternalLink>
-            ),
-        },
+    const statistics: Array<{ title: string; value: ReactNode }> = [
         {
             title: t('duckpage.main_tab.stats.hatchDate'),
             value: dayjs(createdDate).locale(language).format('lll'),
@@ -202,4 +194,17 @@ export const getStatistics = ({ data, t, i18n: { language } }: IGetStatistics): 
             value: name,
         },
     ];
+
+    if (owner !== undefined) {
+        statistics.unshift({
+            title: t('duckpage.main_tab.stats.owner'),
+            value: (
+                <ExternalLink className={st.link} href={generatePath(ROUTES.FARM, { address: owner })}>
+                    {owner}
+                </ExternalLink>
+            ),
+        });
+    }
+
+    return statistics;
 };

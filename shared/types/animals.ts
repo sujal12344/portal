@@ -2,7 +2,7 @@ import { ADDRESS } from '$shared/constants';
 import { getAddress } from '$shared/domain/constants';
 import { Nft } from './assets';
 
-export type ContractAnimalType = 'duck' | 'turtle' | 'cani' | 'felines';
+export type ContractAnimalType = 'duck' | 'turtle' | 'mutant' | 'cani' | 'felines';
 
 export enum AnimalBreedingDataMatch {
     DUCK = 'duckling',
@@ -11,7 +11,7 @@ export enum AnimalBreedingDataMatch {
     FELINE = 'feline',
 }
 
-type AnimalTypeAcronyms = 'DUCK' | 'TRTL' | 'CANI' | 'FELI';
+type AnimalTypeAcronyms = 'DUCK' | 'TRTL' | 'CANI' | 'FELI' | 'MTNT';
 
 export interface HatchingAnimalsParams {
     txId: txId;
@@ -24,6 +24,7 @@ export interface HatchingAnimalsParams {
 export enum AnimalType {
     DUCKS = 'DUCK',
     TURTLES = 'TURTLE',
+    MUTANTS = 'MUTANT',
     CANINES = 'CANINE',
     FELINES = 'FELINE',
 }
@@ -63,6 +64,12 @@ export const AnimalCalls: Record<AnimalType, AnimalTypeProps> = {
         dapp: getAddress('TURTLES_INCUBATOR_DAPP'),
         sc_call: 'turtle',
         farmingAsset: 'SPICE',
+    },
+    [AnimalType.MUTANTS]: {
+        acronym: 'MTNT',
+        dapp: getAddress('MUTANTS_BREEDER_DAPP'),
+        sc_call: 'mutant',
+        farmingAsset: 'EGG',
     },
     [AnimalType.CANINES]: {
         acronym: 'CANI',
