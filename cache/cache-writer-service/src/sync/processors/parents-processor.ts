@@ -19,7 +19,7 @@ function extractValue(key: string): string {
 
 async function fetchData(endpoint: string, breederDapp: string) {
     try {
-        const url = `${NODE_URL}/addresses/data/${DUCK_BREEDER_DAPP_ADDRESS}?matches=.%2A(${endpoint}).%2A`;
+        const url = `${NODE_URL}/addresses/data/${breederDapp}?matches=.%2A(${endpoint}).%2A`;
         const response = await axios.get(url);
         return response.data;
     } catch (error) {
