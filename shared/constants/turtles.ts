@@ -47,11 +47,11 @@ export const genesisTurtles = {
 };
 
 export const TURTLE_CURRENT_GENESIS = [
-    'DDDDDDDD',
+    //'DDDDDDDD',
     'EEEEEEEE',
     'FFFFFFFF',
     'GGGGGGGG',
-    // 'HHHHHHHH'
+    'HHHHHHHH',
 ];
 
 export const TURTLE_COLORS = {
