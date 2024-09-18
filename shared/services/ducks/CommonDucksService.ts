@@ -721,7 +721,7 @@ abstract class CommonDucksService {
         return fullData;
     };
 
-    getDuckImageByAssetId = (
+    getAnimalImageByAssetId = (
         assetId: duckId | null | undefined,
         params: { filter?: 'grayscale'; cacheTs?: number } = {},
     ) => {
@@ -832,7 +832,7 @@ abstract class CommonDucksService {
 
         const duckDetails = {
             image: assetId
-                ? this.getDuckImageByAssetId(assetId, { cacheTs })
+                ? this.getAnimalImageByAssetId(assetId, { cacheTs })
                 : this.getImageByGenotype(`${genoType}-${generationColor}`),
             name: this.getDuckNameFromGene(genoType),
         };

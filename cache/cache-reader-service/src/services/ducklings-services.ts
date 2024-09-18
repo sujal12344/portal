@@ -10,20 +10,20 @@ import keysService from './keys-service';
 
 const BABY_DUCKS_DAPP_ADDRESS = configService.getValue('BABY_DUCKS_DAPP_ADDRESS');
 
-export const getDuckling = async (assetId: string): Promise<External.DucklingEntity> => {
+export const getDuckling = async (assetIdsOrTxsIds: string): Promise<External.DucklingEntity> => {
     const [[duckling], adultDucklings] = await Promise.all([
-        ducklingsRepository.getDucklings([assetId], { includeGrown: true }),
+        ducklingsRepository.getDucklings([assetIdsOrTxsIds], { includeGrown: true }),
         keysService.getByKey<ContractIntegerData>(BABY_DUCKS_DAPP_ADDRESS, 'adult_ducklings'),
     ]);
     const { value: adultDucklingsCount = 0 } = adultDucklings ?? {};
 
     if (!duckling) {
-        throw new NotFoundException(`Cannot find duckling with id ${assetId}`);
+        throw new NotFoundException(`Cannot find duckling with id ${assetIdsOrTxsIds}`);
     }
 
     const [grownIntoDuckProps] =
         duckling.grownByTx != null
-            ? await ducksRepository.getDucksProps({ grownFrom: [assetId], includeExtinct: true })
+            ? await ducksRepository.getDucksProps({ grownFrom: [assetIdsOrTxsIds], includeExtinct: true })
             : [];
 
     return convertProps({ adultDucklingsCount, grownIntoDuckProps })(duckling);

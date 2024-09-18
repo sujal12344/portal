@@ -286,9 +286,9 @@
             "turtle_on_sale": "On sale",
             "ducks_idle": "Idle",
             "rebirths_turtles": "Rebirths Turtles",
-            "mutant":"Mutants",
-            "mutant_on_farming":"On Farming",
-            "mutant_on_sale":"On Sale",
+            "mutant": "Mutants",
+            "mutant_on_farming": "On Farming",
+            "mutant_on_sale": "On Sale",
             "canines": "Canines",
             "felines": "Felines",
             "shake_it": "Shake It!!",
@@ -583,7 +583,13 @@
             "feed": "Feed"
         }
     },
-    "mutant_incubator":{
+    "duck_incubator": {
+        "claim": {
+            "claim_btn_ready": "Claim the duck",
+            "claim_btn_in_progress": "Raising a duck..."
+        }
+    },
+    "mutant_incubator": {
         "hatching": {
             "success_message": "Hooray, you have claimed your Mutant!",
             "hatch_confirmation": "Hatch a mutant",
@@ -693,10 +699,10 @@
             "claim_with_fix_gene": "Claim with FixGene"
         }
     },
-    "mutants_breeding":{
-        "empty":{
-            "title_not_enough_animal":"You have not enough obstinate turtles or ducks.<br />You need at least 1 each to breed them",
-            "title_no_animal":"You have no obstinate ducks or turtles.<br />You need at least 1 each to breed them",
+    "mutants_breeding": {
+        "empty": {
+            "title_not_enough_animal": "You have not enough obstinate turtles or ducks.<br />You need at least 1 each to breed them",
+            "title_no_animal": "You have no obstinate ducks or turtles.<br />You need at least 1 each to breed them",
             "buy": "Buy a Obstinate Duck or Turtle",
             "hatch": "Hatch a duck",
             "raise": "Raise a duckling",
@@ -716,7 +722,7 @@
                 "title": "Select a turtle"
             }
         },
-        "description":"Select 1 duck and 1 turtle obstinate to breed and get a Mutant. <br/>As a result of breeding, parent will become sterile and won't be able to breed anymore. If the mutant takes 8 genes from only one parent, it will die.<br/>Also, while breeding, each parent has a 10% chance of dying."
+        "description": "Select 1 duck and 1 turtle obstinate to breed and get a Mutant. <br/>As a result of breeding, parent will become sterile and won't be able to breed anymore. If the mutant takes 8 genes from only one parent, it will die.<br/>Also, while breeding, each parent has a 10% chance of dying."
     },
     "turtles_breeding": {
         "select_duck_modal": {
@@ -769,7 +775,7 @@
     },
     "breeding": {
         "breeding": "Breeding",
-        "modal_empty_animal":"You don't have an animal to breed",
+        "modal_empty_animal": "You don't have an animal to breed",
         "select_animal_modal": {
             "title": "Select duck for breeding",
             "card_button": {
@@ -780,11 +786,12 @@
             "title": "A duckling has born!"
         },
         "breed_button": {
-            "mixed_payments": "Breed! for {{breedingDiscountedValue}} {{assetType}} and {{breedingSpentCoupons}} {{secondAssetType}}",
-            "single_payment": "Breed!, for {{breedingSpentCoupons}} {{assetType}}"
+            "single_payment": "Breed!, for {{payment}} {{assetType}}",
+            "two_payments": "Breed! for {{firstPayment}} {{assetType}} and {{secondPayment}} {{secondAssetType}}",
+            "three_payments": "Breed! for {{firstPayment}} {{assetType}} and {{secondPayment}} {{secondAssetType}} and {{thirdPayment}} {{thirdAssetType}}"
         },
         "description": "Select 2 {{animalType}} to breed and get a new unique one. <br/> As a result of breeding, parent {{animalType}} will become sterile and won't be able to breed anymore.",
-        "description_mutant":"Select 1 duck and 1 turtle obstinate to breed and get a Mutant. <br/>As a result of breeding, parent will become sterile and won't be able to breed anymore. If the mutant takes 8 genes from only one parent, it will die.<br/>Also, while breeding, each parent has a 10% chance of dying.",
+        "description_mutant": "Select 1 duck and 1 turtle obstinate to breed and get a Mutant. <br/>As a result of breeding, parent will become sterile and won't be able to breed anymore. If the mutant takes 8 genes from only one parent, it will die.<br/>Also, while breeding, each parent has a 10% chance of dying.",
         "about_animal_description": "Want know more about {{animalType}}? Check:",
         "no_ducks_start": "You need at least 2 ducks to breed them. Earn more EGG tokens and ",
         "go_to_hatching": "hatch ducks.",
@@ -831,7 +838,6 @@
         "turtles": "Turtles",
         "mutant": "Mutant",
         "mutants": "Mutants",
-        
         "canine": "Canine",
         "canines": "Canines",
         "feline": "Feline",
@@ -893,8 +899,8 @@
         "select_duck": "Select a Duck",
         "select_duck_alt": "Empty Ar Glasses with a color"
     },
-    "mutantpage":{
-        "full_guide_link":"Full Guide",
+    "mutantpage": {
+        "full_guide_link": "Full Guide",
         "farming": {
             "removed_from_farming": "You have removed the mutant from farming.",
             "successfully_claimed_egg": "You have successfully claimed EGGs!",
@@ -925,13 +931,12 @@
                 "without_mutarium_title": "You have no mutarium.",
                 "without_mutarium_text": "Cost of the mutarium is 4 EGG. The mutarium cannot be sold, but can be used on another mutant."
             }
-            
         },
-        "main_tab":{
-            "actions":{
-                "farming":"Farm Rewards"
+        "main_tab": {
+            "actions": {
+                "farming": "Farm Rewards"
             },
-            "on_farming":{
+            "on_farming": {
                 "claim_btn": "Claim Rewards"
             }
         }
@@ -1520,7 +1525,6 @@
         "farming_tab": {
             "title": "Send to farming: <span>{{value}} Farming Power</span>",
             "button_free_text": "Send to farming",
-            
             "rules": {
                 "title": "Rules",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
@@ -1790,11 +1794,11 @@
             "grass": "Grass",
             "sand": "Sand",
             "dirt": "Dirt",
-            "radioactive":"A",
-            "break_yard":"B",
-            "cyber":"C",
-            "damask":"D",
-            "galact":"G",
+            "radioactive": "A",
+            "break_yard": "B",
+            "cyber": "C",
+            "damask": "D",
+            "galact": "G",
             "purple": "Purple"
         },
         "tab_names": {
@@ -1828,15 +1832,15 @@
             "wood": "Arbor Shell Defender",
             "gold": "Aurelian Tortoisescale",
             "ice": "Glaciradiantus",
-            "radiation":"Plutortoise",
-            "caracol":"A (Caracol Knight)",
-            "lynx":"B (Lynx Squire)",
-            "cat":"C (Cat Peasant)",
-            "tiger":"D (Tiger Baron)",
-            "bulldog":"A (Bulldog Encryptor)",
-            "shepherd":"B (Shepherd Prototype)",
-            "shiba":"C (Shepherd Prototype)",
-            "chihuahua":"D (Chihuahua Cyclotron)"
+            "radiation": "Plutortoise",
+            "caracol": "A (Caracol Knight)",
+            "lynx": "B (Lynx Squire)",
+            "cat": "C (Cat Peasant)",
+            "tiger": "D (Tiger Baron)",
+            "bulldog": "A (Bulldog Encryptor)",
+            "shepherd": "B (Shepherd Prototype)",
+            "shiba": "C (Shepherd Prototype)",
+            "chihuahua": "D (Chihuahua Cyclotron)"
         },
         "has_achievements": {
             "title": "Has Achievements",
@@ -1873,13 +1877,12 @@
         },
         "things": {
             "ducks": "Ducks",
-            
             "canines": "Canines",
             "felines": "Felines",
             "items": "Items",
             "store": "Store",
             "turtles": "Turtles",
-            "mutants":"Mutants"
+            "mutants": "Mutants"
         },
         "budget": "Budget <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow> Waves",
         "farmPower": "Farm Power <yellow>{{from}}</yellow> to <yellow>{{to}}</yellow>",

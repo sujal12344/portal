@@ -546,6 +546,12 @@
             "feed": "Alimentar"
         }
     },
+    "duck_incubator": {
+        "claim": {
+            "claim_btn_ready": "Reclama el pato",
+            "claim_btn_in_progress": "Criando un pato..."
+        }
+    },
     "turtle_incubator": {
         "title": "Incubadora",
         "description": "Aquí puedes crear una nueva tortuga génesis",
@@ -649,8 +655,9 @@
             "title": "¡Ha nacido un patito!"
         },
         "breed_button": {
-            "mixed_payments": "¡Criar! por {{breedingDiscountedValue}} {{assetType}} y {{breedingSpentCoupons}} {{secondAssetType}}",
-            "single_payment": "¡Criar! por {{breedingSpentCoupons}} {{assetType}}"
+            "single_payment": "¡Criar! por {{payment}} {{assetType}}",
+            "two_payments": "¡Criar! por {{firstPayment}} {{assetType}} y {{secondPayment}} {{secondAssetType}}",
+            "three_payments": "¡Reproducción! por {{firstPayment}} {{assetType}} y {{secondPayment}} {{secondAssetType}} y {{thirdPayment}} {{thirdAssetType}}"
         },
         "description": "Selecciona 2 {{animalType}} para criar y obtén uno nuevo y único. <br/>Como resultado de la reproducción, los {{animalType}} padres se volverán estériles y no podrán reproducirse más.",
         "no_ducks_start": "Necesitas al menos 2 patos para criarlos. Gana más tokens EGG y ",

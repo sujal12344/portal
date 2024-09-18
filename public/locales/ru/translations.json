@@ -389,6 +389,78 @@
             "feed": "Покормить"
         }
     },
+    "duck_incubator": {
+        "claim": {
+            "claim_btn_ready": "Забрать утку",
+            "claim_btn_in_progress": "Выращивание утки..."
+        }
+    },
+    "turtle_incubator": {
+        "title": "Инкубатор",
+        "description": "Здесь вы можете создать нового генезис-черепаху",
+        "alert": "Вы можете использовать свои EGG токены для создания генезис NFT-черепахи. Теперь вы можете случайным образом получить одну из 4 черепах (Brokie Duck, Vibing Duck, Ō Sensei или Cough Duck) на одном из 4 разных фонов. В течение следующих недель будут разблокированы следующие типы генезис-черепах.",
+        "hatching": {
+            "success_message": "Ура, вы получили свою черепаху!",
+            "hatch_confirmation": "Вывести черепаху",
+            "available_balance": "Доступный баланс",
+            "start_hatch_btn": "Да, выведите, пожалуйста!",
+            "confirmation_text": "Вам нужно будет отправить {{turtlePrice}} EGG токенов, чтобы вывести новую черепаху. Процесс выведения занимает 2 блока (примерно 2 минуты). Хотите начать выводить?",
+            "hatching_started_title": "Выведение начато!",
+            "hatching_started_text": "Эй, новая черепаха уже в пути! Всего две минуты, и она будет готова к получению.",
+            "hatching_canceled_title": "Отменено",
+            "hatching_canceled_text": "Мы поняли вас, новая черепаха вам пока не нужна :)",
+            "hatch_btn_text": "Вывести черепаху за {{lastTurtlePriceFormatted}} EGG",
+            "loading": "Загрузка..."
+        },
+        "claim": {
+            "claim_btn_ready": "Забрать черепаху",
+            "claim_btn_in_progress": "Выращивание черепахи..."
+        }
+    },
+    "canine_incubator": {
+        "title": "Инкубатор",
+        "description": "Здесь вы можете создать нового генезис-собаку",
+        "alert": "Вы можете использовать свои EGG токены для создания генезис NFT-собаки. Теперь вы можете случайным образом получить одну из 4 собак (Brokie Duck, Vibing Duck, Ō Sensei или Cough Duck) на одном из 4 разных фонов. В течение следующих недель будут разблокированы следующие типы генезис-собак.",
+        "hatching": {
+            "success_message": "Ура, вы получили свою собаку!",
+            "hatch_confirmation": "Вывести собаку",
+            "available_balance": "Доступный баланс",
+            "start_hatch_btn": "Да, выведите, пожалуйста!",
+            "confirmation_text": "Вам нужно будет отправить {{caninePrice}} EGG токенов, чтобы вывести новую собаку. Процесс выведения занимает 2 блока (примерно 2 минуты). Хотите начать выводить?",
+            "hatching_started_title": "Выведение начато!",
+            "hatching_started_text": "Эй, новая собака уже в пути! Всего две минуты, и она будет готова к получению.",
+            "hatching_canceled_title": "Отменено",
+            "hatching_canceled_text": "Мы поняли вас, новая собака вам пока не нужна :)",
+            "hatch_btn_text": "Вывести черепаху за {{lastTurtlePriceFormatted}} EGG",
+            "loading": "Загрузка..."
+        },
+        "claim": {
+            "claim_btn_ready": "Забрать собаку",
+            "claim_btn_in_progress": "Выращивание собаки..."
+        }
+    },
+    "feline_incubator": {
+        "title": "Инкубатор",
+        "description": "Здесь вы можете создать нового генезис-кота",
+        "alert": "Вы можете использовать свои EGG токены для создания генезис NFT-кота. Теперь вы можете случайным образом получить одного из 4 котов (Brokie Duck, Vibing Duck, Ō Sensei или Cough Duck) на одном из 4 разных фонов. В течение следующих недель будут разблокированы следующие типы генезис-котов.",
+        "hatching": {
+            "success_message": "Ура, вы получили своего кота!",
+            "hatch_confirmation": "Вывести кота",
+            "available_balance": "Доступный баланс",
+            "start_hatch_btn": "Да, выведите, пожалуйста!",
+            "confirmation_text": "Вам нужно будет отправить {{felinePrice}} EGG токенов, чтобы вывести нового кота. Процесс выведения занимает 2 блока (примерно 2 минуты). Хотите начать выводить?",
+            "hatching_started_title": "Выведение начато!",
+            "hatching_started_text": "Эй, новый кот уже в пути! Всего две минуты, и он будет готов к получению.",
+            "hatching_canceled_title": "Отменено",
+            "hatching_canceled_text": "Мы поняли вас, новый кот вам пока не нужен :)",
+            "hatch_btn_text": "Вывести черепаху за {{lastTurtlePriceFormatted}} EGG",
+            "loading": "Загрузка..."
+        },
+        "claim": {
+            "claim_btn_ready": "Забрать кота",
+            "claim_btn_in_progress": "Выращивание кота..."
+        }
+    },
     "incubator": {
         "title": "Инкубатор",
         "description": "Здесь вы можете получить новую базовую утку из EGG",
@@ -422,12 +494,13 @@
                 "title": "Выберите {{animalType}}"
             }
         },
+        "breed_button": {
+            "single_payment": "Размножить! за {{payment}}",
+            "two_payments": "Размножить! за {{firstPayment}} {{assetType}} и {{secondPayment}} {{secondAssetType}}",
+            "three_payments": "Порода! за {{firstPayment}} {{assetType}} и {{secondPayment}} {{secondAssetType}} и {{thirdPayment}} {{thirdAssetType}}"
+        },
         "born_duckling_modal": {
             "title": "Утёнок родился!"
-        },
-        "breed_button": {
-            "mixed_payments": "Развести за {{breedingDiscountedValue}} {{assetType}} и {{breedingSpentCoupons}} {{secondAssetType}}",
-            "single_payment": "Развести за {{breedingSpentCoupons}} {{assetType}}"
         },
         "description": "Выберите 2 {{animalType}}, чтобы развести и получить уникальную новую. <br/> В результате разведения родительские {{animalType}} станут стерильными и больше не смогут разводиться.",
         "about_animal_description": "Хотите узнать больше о {{animalType}}? Посмотрите:",

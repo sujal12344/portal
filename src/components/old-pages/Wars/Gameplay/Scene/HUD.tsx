@@ -43,7 +43,7 @@ function setOpponentJedi(opponent: GameplayPlayer): string | null {
 
     if (opponent) {
         if (opponent.signed) {
-            opponentJedi = ducksService.getDuckImageByAssetId(opponent.duck.assetId);
+            opponentJedi = ducksService.getAnimalImageByAssetId(opponent.duck.assetId);
         } else {
             opponentJedi = null;
         }
@@ -59,7 +59,7 @@ const HUD: FC<HUDProps> = ({ wars, gameplayState, turnState, updateTurnState, cu
     const round = gameplayStateWorking ? gameplayState.rounds[gameplayState.currentRound] : null;
     const playerId = getPlayerId(wars.playerId, gameplayState, gameplayStateWorking);
     const player: GameplayPlayer = !gameplayStateWorking ? null : gameplayState.players[playerId];
-    const playerJedi = !player ? null : ducksService.getDuckImageByAssetId(player.duck.assetId);
+    const playerJedi = !player ? null : ducksService.getAnimalImageByAssetId(player.duck.assetId);
     const opponent: GameplayPlayer = !gameplayStateWorking ? null : gameplayState.players[wars.opponentId];
     const opponentJedi = setOpponentJedi(opponent);
     const roundTimer = useRoundTimer(round);

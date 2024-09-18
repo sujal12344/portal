@@ -7,7 +7,7 @@ import getQueryParams from '../utils/getQueryParams';
 const ducklingsRouter = express.Router();
 
 ducklingsRouter.get('/ducklings/:ducklingId', async (req, res) => {
-    const { ducklingId } = req.params;
+    const { ducklingId } = req.params; // Current accepts TxId too.
 
     return apiEntityResolver(async () => {
         const duckling = await getDuckling(ducklingId);

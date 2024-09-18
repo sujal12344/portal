@@ -70,6 +70,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
     await nftsRepository.setOwner(assetId, owner);
 
     if (isDuck({ name })) {
+        const { breederDappAddress, incubatorDappAddress, repository, animal } = adaptAnimalRepository(name);
         const genesTemplate = getGenesTemplate(name);
         const color = getDuckColor(name);
         const generation = getDuckGeneration(name);
@@ -94,11 +95,22 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         const startHatchingTxId = finishDuckHatching?.args[0]?.toString();
         const grownFrom = finishDuckHatching
             ? ducklingsProcessor.getAssetByGrowTx(startHatchingTxId) ??
-              finishDuckHatching.payments.find(({ assetId }) =>
-                  localCache.getNftNameByAssetId(assetId).startsWith('BABY-'),
-              )?.assetId
+              finishDuckHatching.payments.find(({ assetId }) => {
+                  const name = localCache.getNftNameByAssetId(assetId);
+                  if (name) {
+                      return name.startsWith('BABY-');
+                  }
+                  return;
+              })?.assetId ??
+              ''
             : null;
-        const parents = startHatchingTxId ? await getDucksParents(transaction, startHatchingTxId, grownFrom) : [];
+
+        const parents =
+            startHatchingTxId && grownFrom
+                ? await getDucksParents(transaction, startHatchingTxId, grownFrom)
+                : startHatchingTxId
+                ? await getAnimalsParents(transaction, startHatchingTxId, breederDappAddress, animal)
+                : [];
 
         await ducksRepository.upsertDuckProps({
             assetId,

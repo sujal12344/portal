@@ -6,7 +6,7 @@ import type { AssetDetails, ILastBlockHeader, WithRarityParams } from '$shared/t
 import { AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 import { ANIMAL_PREFIXES } from '$shared/enums';
-import { CANINE_COLORS, FELINE_COLORS, MUTANT_COLORS, TURTLE_COLORS } from '$shared/constants';
+import { CANINE_COLORS, FELINE_COLORS, MUTANT_COLORS, TURTLE_COLORS, DUCK_COLORS } from '$shared/constants';
 
 import { authService } from '$/services/authentication';
 import turtlesService from '$/services/api/turtles';
@@ -23,6 +23,7 @@ import felinesService from '$/services/api/felines';
 import HatchingAnimalCard from '$/components/Cards/HatchingAnimalCard';
 import HatchedAnimalCard from '$/components/Cards/HatchedAnimalCard';
 import AnimalPreview from '$/pages/HatchAnimalPage/AnimalPreview';
+import ducksService from '$/services/api/ducks';
 import mutantsService from '$/services/api/mutants';
 
 import st from '../AnimalBreedingPage.module.scss';
@@ -44,6 +45,7 @@ interface Props {
 
 const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, animalType, refetch }) => {
     const { t } = useTranslation();
+    const animalName = singularize(animalType).toUpperCase();
     const authType = useSelector(authTypeSelector);
     const intervalPointer = useRef<number>();
     const { data: extraFee } = useOracleStaticValue('extraFee');
@@ -52,6 +54,7 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
         progressElement: null,
         secondsRemaining: 0,
     });
+
     const claimTheAnimal = useEffectiveCallback(async () => {
         const { address, txId } = animal;
         let authentication = authService.finishBreedAnimalsHatching;
@@ -60,24 +63,30 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
         let animalData: AssetDetails & WithRarityParams;
         let animalImage = '';
         let color;
-        switch (true) {
-            case animalType.includes(AnimalType.TURTLES.toLowerCase()):
+        switch (animalName) {
+            case AnimalType.DUCKS:
+                authentication = authService.finishDuckBreeding;
+                animalService = ducksService;
+                handleAnimalType = ANIMAL_PREFIXES.DUCK;
+                color = DUCK_COLORS;
+                break;
+            case AnimalType.TURTLES:
                 authentication = authService.finishBreedTurtleHatching;
                 animalService = turtlesService;
                 handleAnimalType = ANIMAL_PREFIXES.TURTLE;
                 color = TURTLE_COLORS;
                 break;
-            case animalType.includes(AnimalType.CANINES.toLowerCase()):
+            case AnimalType.CANINES:
                 animalService = caninesService;
                 handleAnimalType = ANIMAL_PREFIXES.CANI;
                 color = CANINE_COLORS;
                 break;
-            case animalType.includes(AnimalType.FELINES.toLowerCase()):
+            case AnimalType.FELINES:
                 animalService = felinesService;
                 handleAnimalType = ANIMAL_PREFIXES.FELI;
                 color = FELINE_COLORS;
                 break;
-            case animalType.includes(AnimalType.MUTANTS.toLowerCase()):
+            case AnimalType.MUTANTS:
                 authentication = authService.finishMutantHatching;
                 animalService = mutantsService;
                 handleAnimalType = ANIMAL_PREFIXES.MTNT;
@@ -86,7 +95,6 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
             default:
                 animalService = null;
         }
-
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authentication,
@@ -101,6 +109,7 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
 
             animalData = await animalService.getOneBreedingAnimal(address, txId);
             animalImage = animalService.getAnimalImageByAssetId(animalData.assetId);
+
             updatePageData();
             showSuccessMessage(t, 'Bred successfully!');
 

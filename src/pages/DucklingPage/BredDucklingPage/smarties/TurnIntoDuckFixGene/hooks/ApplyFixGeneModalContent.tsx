@@ -145,8 +145,7 @@ const ApplyFixGeneModalContent = ({
     const applyFixGene = useEffectiveCallback(async () => {
         const parent = fromParent === 0 ? 1 : 2;
 
-        if (!activeBreedingTx || (animalType === AnimalType.DUCKS && !animalHatchedId)) return;
-
+        if (!activeBreedingTx) return;
         if (!parent || !fixedGenePosition || !fixGeneItem) {
             throw new Error('You need to pick a gene or item error');
         }
@@ -170,7 +169,7 @@ const ApplyFixGeneModalContent = ({
 
             const animalImage =
                 animalType === AnimalType.DUCKS
-                    ? await animalService.getDuckImageByAssetId(animalData.assetId)
+                    ? await animalService.getAnimalImageByAssetId(animalData.assetId)
                     : await animalService.getAnimalImageByAssetId(animalData.assetId);
             animalData.image = animalImage;
             if (animalData) {

@@ -5,6 +5,7 @@ import { HatchingAnimalsParams } from '$shared/types/animals';
 import canineBreedingService from '$/services/api/canines-breeding';
 import turtlesBreedingService from '$/services/api/turtles-breeding';
 import felineBreedingService from '$/services/api/feline-breeding';
+import breedingService from '$/services/api/breeding';
 
 export const breedingCaninesQueryKey = (address: addressId): string[] => ['breeding-canines', address];
 
@@ -23,6 +24,13 @@ export const useBreedingFelines = (address: addressId): UseQueryResult<HatchingA
 export const breedingTurtlesQueryKey = (address: addressId): string[] => ['breeding-turtles', address];
 
 export const useBreedingTurtles = (address: addressId): UseQueryResult<HatchingAnimalsParams[]> =>
-    useQuery(breedingTurtlesQueryKey(address), () => turtlesBreedingService.fetchActiveBreedingList(address), {
+    useQuery(breedingTurtlesQueryKey(address), () => turtlesBreedingService.fetchBreedingAnimalsParams(address), {
+        staleTime: Infinity,
+    });
+
+export const breedingDucksQueryKey = (address: addressId): string[] => ['breeding-ducks', address];
+
+export const useBreedingDucks = (address: addressId): UseQueryResult<HatchingAnimalsParams[]> =>
+    useQuery(breedingDucksQueryKey(address), () => breedingService.fetchBreedingAnimalsParams(address), {
         staleTime: Infinity,
     });

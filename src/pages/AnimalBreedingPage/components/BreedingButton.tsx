@@ -25,6 +25,8 @@ import useBreedingPriceMutants from '$/hooks/mutant/useBreedingPriceMutants';
 import st from '../AnimalBreedingPage.module.scss';
 import { breedingContext } from '../context';
 import useFetchAnimalsToBreeding from '../utils/useFetchAnimalsToBreeding';
+import getDucklingSpiceNeededByGeneration from '../utils/getDucklingSpiceNeededByGeneration';
+import selectButtonText from '../utils/selectButtonText';
 
 const BreedingButton = ({ path }: { path: string }): JSX.Element => {
     const { t } = useTranslation();
@@ -53,6 +55,8 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
         refetchBreedingCards,
     } = useContext(breedingContext);
 
+    const duckSpiceNeeded = getDucklingSpiceNeededByGeneration(selectedFirstAnimal.name, selectedSecondAnimal.name);
+
     const disabled = isLoading || !selectedFirstAnimal || !selectedSecondAnimal;
 
     const breed = useEffectiveCallback(async () => {
@@ -63,15 +67,15 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
             setIsLoading(true);
             let transaction;
             switch (path) {
-                case 'mutants':
+                case 'ducks':
                     {
                         const { waitForTransaction } = await transactionService.invokeAuthService(
                             authService.startMutantHatching,
                             authType,
                             selectedFirstAnimal.assetId,
                             selectedSecondAnimal.assetId,
-                            mutantIncubationPrice?.spicePrice,
-                            mutantIncubationPrice?.eggPrice,
+                            animalPrices.discountedPrice as integer,
+                            duckSpiceNeeded,
                             extraFee,
                         );
                         transaction = await waitForTransaction();
@@ -85,6 +89,20 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
                             selectedFirstAnimal.assetId,
                             selectedSecondAnimal.assetId,
                             animalPrices.discountedPrice as integer,
+                            extraFee,
+                        );
+                        transaction = await waitForTransaction();
+                    }
+                    break;
+                case 'mutants':
+                    {
+                        const { waitForTransaction } = await transactionService.invokeAuthService(
+                            authService.startMutantHatching,
+                            authType,
+                            selectedFirstAnimal.assetId,
+                            selectedSecondAnimal.assetId,
+                            mutantIncubationPrice?.spicePrice,
+                            mutantIncubationPrice?.eggPrice,
                             extraFee,
                         );
                         transaction = await waitForTransaction();
@@ -116,21 +134,8 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
                         transaction = await waitForTransaction();
                     }
                     break;
-
-                default:
-                    {
-                        const { waitForTransaction } = await transactionService.invokeAuthService(
-                            authService.breedDucks,
-                            authType,
-                            selectedFirstAnimal.assetId,
-                            selectedSecondAnimal.assetId,
-                            animalPrices.discountedPrice as integer,
-                            extraFee,
-                        );
-                        transaction = await waitForTransaction();
-                    }
-                    break;
             }
+
             const { fetchDetails } = await transaction;
             showSuccessMessage(t, 'Bred successfully!');
             await invalidateQueryCache();
@@ -163,26 +168,18 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
         mutantSpicePrice = toEggs(mutantIncubationPrice?.spicePrice as integer) as integer;
     }
 
-    const assetType = discountedPrice === originalPrice ? 'vEGG' : 'EGG';
-
-    const singlePaymentType = !spentCoupons && discountedPrice ? discountedPrice : (spentCoupons as integer);
-
-    const buttonTextCommon =
-        discountedPrice === 0 || (typeof spentCoupons !== 'undefined' && spentCoupons === 0)
-            ? t('breeding.breed_button.single_payment', {
-                  breedingSpentCoupons: fixFloatRoundUp(singlePaymentType, { maxDecimals: 4 }),
-                  assetType,
-              })
-            : t('breeding.breed_button.mixed_payments', {
-                  breedingDiscountedValue: fixFloatRoundUp(discountedPrice as integer, { maxDecimals: 4 }),
-                  breedingSpentCoupons: fixFloatRoundUp(spentCoupons as integer, { maxDecimals: 4 }),
-                  assetType,
-                  secondAssetType: spentCoupons === 0 ? 'EGG' : 'vEGG',
-              });
+    const buttonTextCommon = selectButtonText(
+        t,
+        discountedPrice as integer,
+        spentCoupons as integer,
+        originalPrice as integer,
+        path,
+        toEggs(duckSpiceNeeded) as integer,
+    );
 
     const buttonTextMutants = t('breeding.breed_button.mixed_payments', {
-        breedingDiscountedValue: fixFloatRoundUp(mutantEggPrice as integer, { maxDecimals: 4 }),
-        breedingSpentCoupons: fixFloatRoundUp(mutantSpicePrice as integer, { maxDecimals: 4 }),
+        firstPayment: fixFloatRoundUp(mutantEggPrice as integer, { maxDecimals: 4 }),
+        secondPayment: fixFloatRoundUp(mutantSpicePrice as integer, { maxDecimals: 4 }),
         assetType: 'EGG',
         secondAssetType: 'SPICE',
     });

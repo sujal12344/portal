@@ -34,17 +34,25 @@ const notGrown = (): PipelineStage => ({
 
 const ducklingsRepository = {
     getDucklings: async (
-        assetIds: string[],
+        assetIdsOrTxsIds: string[],
         filters?: DucklingsFilters,
         sort?: Sort,
         pagination?: Pagination,
     ): Promise<Internal.DucklingEntity[]> => {
-        if (assetIds.length === 0) {
+        if (assetIdsOrTxsIds.length === 0) {
             return [];
         }
 
         return NftsModel.aggregate([
-            { $match: { assetId: { $in: assetIds as any }, type: 'DUCKLING' } },
+            {
+                $match: {
+                    $or: [
+                        { assetId: { $in: assetIdsOrTxsIds as any } },
+                        { originTransactionId: { $in: assetIdsOrTxsIds as any } },
+                    ],
+                    type: 'DUCKLING',
+                },
+            },
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             ...joinSingle({ from: 'ducklings-props', on: '$assetId=ducklings-props.assetId', to: 'props' }),
             ...when(!filters.includeGrown, notGrown()),

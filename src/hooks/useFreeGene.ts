@@ -111,7 +111,7 @@ const useFreeGene = (
             const animalData = await animalBreedingService.getBreededAnimal(userAddress, txId);
             const animalImage =
                 animalType === AnimalType.DUCKS
-                    ? animalService.getDuckImageByAssetId(animalData.assetId)
+                    ? animalService.getAnimalImageByAssetId(animalData.assetId)
                     : animalService.getAnimalImageByAssetId(animalData.assetId);
 
             return { animalData, animalImage };
