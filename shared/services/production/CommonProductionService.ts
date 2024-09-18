@@ -201,7 +201,7 @@ abstract class CommonProductionService {
                 return {
                     ...duck,
                     veggFarmingParams: {
-                        farmingPower: Math.floor((duck.veggBasePower / 100) * duck.oldRarity),
+                        farmingPower: (duck.veggBasePower / 100) * duck.oldRarity,
                         globalFarmingPower: global,
                         stakedBefore: true,
                         toClaim,
@@ -242,7 +242,7 @@ abstract class CommonProductionService {
             return {
                 ...duck,
                 veggFarmingParams: {
-                    farmingPower: Math.floor((duck.veggBasePower / 100) * duck.oldRarity),
+                    farmingPower: (duck.veggBasePower / 100) * duck.oldRarity,
                     globalFarmingPower: global,
                     stakedBefore: true,
                     toClaim,

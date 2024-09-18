@@ -177,7 +177,6 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
     const toClaimsFelines = (Number(felinesToClaim) / 1e8).toFixed(2);
     const shareVeggFarmingPower = (Number(userVeggFarmingPower) / Number(globalFarmingPowerVegg)) * 100;
     const duckVeggFarmingTab = [Tabs.OnVeggFarming];
-    console.log(userVeggFarmingPower);
     return [
         {
             isVisible: turtleTabs.includes(activeTab),

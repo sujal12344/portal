@@ -599,7 +599,7 @@ abstract class CommonDucksService {
         };
 
         //TODO; add basic farmingParams
-        // TODO: Send details to backend like fetchUserPageV2 method.
+
         if (details) {
             const eggPrdInfo = await this.productionService.addEggProductionOne(duckDetails);
             return await this.productionService.addVEggProductionOne(eggPrdInfo);
