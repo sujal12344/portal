@@ -943,9 +943,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 if (animal.farmingParams?.toClaim && animal.onFarming) {
                     toClaim[animalType] += animal?.farmingParams?.toClaim ?? 0;
                 }
-                if (animal.farmingParams?.farmingPower !== undefined) {
-                    farmingPower[animalType] += animal.farmingParams.farmingPower;
-                } else if (animal?.farmingPower !== undefined) {
+                if (animal?.farmingPower !== undefined) {
                     farmingPower[animalType] += animal.farmingPower;
                 }
                 if (animal.farmingParams?.globalFarmingPower !== undefined) {

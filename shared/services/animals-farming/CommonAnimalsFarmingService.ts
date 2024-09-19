@@ -183,20 +183,20 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
         //Optimialisation; query it 1 time outside the method, and then pass it to the method
         const global = farmingPower.find((entry) => entry.key === 'total_staked')?.value;
         const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;
-        const data = await this.fetchAnimalOwnerForFarming(animalId);
-        if (basePower && data) {
+        const owner = await this.fetchAnimalOwnerForFarming(animalId);
+        if (basePower && owner) {
             const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
-                `address_${data}_asset_${animalId}_lastCheckInterest`,
-                `address_${data}_asset_${animalId}_farmingPower`,
-                `${data}_asset_${animalId}_claimed`,
+                `address_${owner}_asset_${animalId}_lastCheckInterest`,
+                `address_${owner}_asset_${animalId}_farmingPower`,
+                `${owner}_asset_${animalId}_claimed`,
             ]);
             const assetInterest = assetInfo.find(
-                (entry) => entry.key === `address_${data}_asset_${animalId}_lastCheckInterest`,
+                (entry) => entry.key === `address_${owner}_asset_${animalId}_lastCheckInterest`,
             )?.value;
             const fullFP = assetInfo.find(
-                (entry) => entry.key === `address_${data}_asset_${animalId}_farmingPower`,
+                (entry) => entry.key === `address_${owner}_asset_${animalId}_farmingPower`,
             )?.value;
-            const claimed = assetInfo.find((entry) => entry.key === `${data}_asset_${animalId}_claimed`)?.value;
+            const claimed = assetInfo.find((entry) => entry.key === `${owner}_asset_${animalId}_claimed`)?.value;
             const toClaim = this.calculateToClaim({
                 currentInterest: globalInterest ?? int(0),
                 assetLastCheckInterest: assetInterest,

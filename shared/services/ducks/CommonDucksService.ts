@@ -681,7 +681,7 @@ abstract class CommonDucksService {
         } else if (farmingOwner) {
             const { owner, toClaim, perchColor, farmingParams } = await this.farmingService.fetchFarmingDetails(
                 nftId,
-                farmingOwner.value,
+                farmingOwner,
             );
             duckOwner = duckOwner ? duckOwner : owner;
             _result.onFarmingVegg = false;
