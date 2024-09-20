@@ -17,7 +17,7 @@ import { maxToFeedWithSignatureQueryKey } from '$/hooks/baby-ducks/useMaxToFeedW
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
-import classes from './FeedLimitBlock.module.css';
+import classes from './FeedLimitBlock.module.scss';
 
 interface Props {
     maxToFeed: number;
@@ -78,40 +78,46 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded }: Props): JSX.Element =
     });
 
     return (
-        <LinearBlock hidden={growth >= feedNeeded} title={t('duckling_page.blocks.feed_limit.title')}>
-            {!userFeedLimits ? (
-                <>
-                    <span>{maxToFeed}</span>
-                    <span className="yellow-color">
-                        <Link to="/hunt" className={classes.increaseLink}>
-                            <Trans i18nKey="duckling_page.blocks.feed_limit.duck_hunt" />
-                        </Link>
-                    </span>
-                    <span className={classes.store_link}>
-                        <Link to={ROUTES.MARKETPLACE_OFFERS_STORE}>
-                            <Trans i18nKey="duckling_page.blocks.feed_limit.store" />
-                        </Link>
-                    </span>
-                </>
-            ) : (
-                <>
-                    <select
-                        className={classes.selectFeedLimit}
-                        onChange={({ target }) => setSelectedFeedLimit(target.value)}
-                    >
-                        <option value="">{t('duckling_page.blocks.feed_limit.select_feed')}</option>
-                        {userFeedLimits.map((feedLimit, ind) => (
-                            <option key={feedLimit.assetId} value={feedLimit.assetId}>
-                                {t('common.available')} {amountOfEachFeed[ind].count} -{' '}
-                                {t(`artefacts.types.${feedLimit.name.toLowerCase().replace('-', '_')}.title`)}
-                            </option>
-                        ))}
-                    </select>
-                    <Button size="small" onClick={useFeed} disabled={!selectFeedLimit}>
-                        {t('duckling_page.blocks.feed_limit.use_feed')}
-                    </Button>
-                </>
-            )}
+        <LinearBlock
+            hidden={growth >= feedNeeded}
+            title={t('duckling_page.blocks.feed_limit.title')}
+            classNames={classes.withQuickMenu}
+        >
+            <div className={classes.defaultBlock}>
+                <span>{maxToFeed}</span>
+                <span className="yellow-color">
+                    <Link to="/hunt" className={classes.increaseLink}>
+                        <Trans i18nKey="duckling_page.blocks.feed_limit.duck_hunt" />
+                    </Link>
+                </span>
+                <span className={classes.store_link}>
+                    <Link to={ROUTES.MARKETPLACE_OFFERS_STORE}>
+                        <Trans i18nKey="duckling_page.blocks.feed_limit.store" />
+                    </Link>
+                </span>
+            </div>
+
+            <div className={classes.quickFeedLimitContainer}>
+                {userFeedLimits && userFeedLimits.length > 0 && (
+                    <>
+                        <select
+                            className={classes.selectFeedLimit}
+                            onChange={({ target }) => setSelectedFeedLimit(target.value)}
+                        >
+                            <option value="">{t('duckling_page.blocks.feed_limit.select_feed')}</option>
+                            {userFeedLimits.map((feedLimit, ind) => (
+                                <option key={feedLimit.assetId} value={feedLimit.assetId}>
+                                    {t('common.available')} {amountOfEachFeed[ind].count} -{' '}
+                                    {t(`artefacts.types.${feedLimit.name.toLowerCase().replace('-', '_')}.title`)}
+                                </option>
+                            ))}
+                        </select>
+                        <Button size="small" onClick={useFeed} disabled={!selectFeedLimit}>
+                            {t('duckling_page.blocks.feed_limit.use_feed')}
+                        </Button>
+                    </>
+                )}
+            </div>
         </LinearBlock>
     );
 };

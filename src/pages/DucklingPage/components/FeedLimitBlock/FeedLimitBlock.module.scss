@@ -1,0 +1,65 @@
+@import 'src/styles/mixins';
+
+.increaseLink {
+    color: var(--color-yellow);
+    margin-left: 5px;
+}
+
+.increaseLink:hover {
+    text-decoration: none;
+}
+
+.store_link {
+    margin-left: 20px;
+}
+
+a {
+    color: var(--color-yellow);
+}
+
+.selectFeedLimit {
+    margin: 0 20px;
+    border-radius: 20px;
+    border: none;
+    height: 40px;
+    background: #054ad5;
+    color: white;
+    font-weight: 500;
+}
+
+.withQuickMenu {
+    &:has(.selectFeedLimit) {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 20px;
+        padding: 20px 0;
+
+        .defaultBlock {
+            text-align: end;
+        }
+    }
+}
+
+@include media_768() {
+    .withQuickMenu {
+        &:has(.selectFeedLimit) {
+            padding: 0;
+
+            .defaultBlock {
+                text-align: center;
+            }
+        }
+    }
+
+    .quickFeedLimitContainer {
+        .selectFeedLimit,
+        button {
+            font-size: 14px;
+        }
+    }
+
+    .defaultBlock {
+        text-align: center;
+    }
+}

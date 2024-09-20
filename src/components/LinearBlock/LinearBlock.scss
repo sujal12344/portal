@@ -1,37 +1,52 @@
+@import 'src/styles/mixins';
+
 .linear-block {
     position: relative;
     border-top: 1px solid #353b47;
     //border-bottom: 1px solid #353B47;
-    padding: 20px 40px;
+    padding: 0px 40px;
     min-height: 66px;
+    box-sizing: content-box;
     color: white;
 
     display: flex;
     align-items: center;
+
     * {
         user-select: none;
     }
+
     .yellow-color {
         color: var(--color-yellow);
     }
+
     &__children {
-        position: absolute;
         display: flex;
         justify-content: space-between;
-        width: calc(100% - 70px);
+        width: 100%;
         align-items: center;
-        &__title {
-            //color: #8c8f96;
-        }
+
         &__content {
             border-radius: 5px;
-            padding: 5px 10px;
+            padding: 5px 0;
+            height: max-content;
         }
     }
+
     &__level {
         position: absolute;
         left: 0;
         top: 0;
         height: 100%;
+    }
+
+    @include media_768() {
+        padding: 20px 0;
+        &__children {
+            flex-direction: column;
+            &__title {
+                margin-bottom: 10px;
+            }
+        }
     }
 }

@@ -1,4 +1,5 @@
 import './LinearBlock.scss';
+import cn from 'classnames';
 
 interface IProps {
     title: string;
@@ -7,10 +8,11 @@ interface IProps {
     bgColor?: string;
     paintPercentage?: number;
     childrenBackgroundColor?: string;
+    classNames?: string;
 }
 
 const LinearBlock = (props: IProps): JSX.Element => {
-    const { title, paintPercentage, hidden, bgColor, childrenBackgroundColor, children } = props;
+    const { title, paintPercentage, hidden, bgColor, childrenBackgroundColor, children, classNames } = props;
 
     return (
         <div className="linear-block" hidden={hidden}>
@@ -26,14 +28,14 @@ const LinearBlock = (props: IProps): JSX.Element => {
 
             <div className="linear-block__children">
                 <span className="linear-block__children__title">{title}</span>
-                <span
-                    className="linear-block__children__content"
+                <div
+                    className={cn('linear-block__children__content', classNames)}
                     style={{
                         backgroundColor: childrenBackgroundColor,
                     }}
                 >
                     {children}
-                </span>
+                </div>
             </div>
         </div>
     );
