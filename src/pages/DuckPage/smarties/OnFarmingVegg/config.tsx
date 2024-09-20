@@ -1,6 +1,6 @@
 import { TFunction } from 'react-i18next';
 
-import { IDuckDetails } from '$shared/types';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 
 import { ITransactions } from '$/types';
 import getWavesExplorerLink from '$/utils/links';
@@ -9,22 +9,20 @@ import { TSwalOptions } from '$/types/swal';
 
 import { IProps as StatisticsProps } from '../../components/Statistics';
 
-export const getStatistics = ({ data, t }: { data: IDuckDetails; t: TFunction }): StatisticsProps['items'] => {
-    const { toClaim, farmingParams } = data || {};
+export const getStatistics = ({ data, t }: { data: IDuckDetailsLocked; t: TFunction }): StatisticsProps['items'] => {
+    const { veggFarmingParams } = data || {};
     return [
         {
             title: t('duckpage.main_tab.on_farming.statistics.farming_power'),
-            value: `${farmingParams?.farmingPower !== undefined ? farmingParams?.farmingPower : 0} Farming Power`,
+            value: `${veggFarmingParams?.farmingPower || 0} Farming Power`,
         },
         {
             title: t('duckpage.main_tab.on_farming.statistics.total_claimed'),
-            value: `${
-                farmingParams?.lastCheckFarmedAmount !== undefined ? farmingParams.lastCheckFarmedAmount / 1e8 : 0 / 1e8
-            } VEGG`,
+            value: `${(veggFarmingParams?.claimed || 0) / 1e8} VEGG`,
         },
         {
             title: t('duckpage.main_tab.on_farming.statistics.to_be_claimed'),
-            value: `${(getToClaim(toClaim) / 1e6).toFixed(4)} VEGG`,
+            value: `${(getToClaim(veggFarmingParams?.toClaim) / 1e6).toFixed(4)} VEGG`,
         },
     ];
 };
