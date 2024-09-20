@@ -17,9 +17,30 @@ export interface Mutant extends CommonNft {
     auction: Auction;
     connections: Connection[];
     locks: Lock[];
+    basePower?: number;
 }
 
+export interface EnrichedMutant extends Mutant {
+    farmingPower?: number;
+    farmingParams: {
+        estimatedFarmingPower?: number;
+        stakedBefore: boolean;
+        EGG: MutantAssetsFarmingParams;
+        VEGG: MutantAssetsFarmingParams;
+        SPICE: MutantAssetsFarmingParams;
+        FEED: MutantAssetsFarmingParams;
+    };
+}
+
+export interface MutantAssetsFarmingParams {
+    globalFarmingPower: number;
+    toClaim: number;
+    globalInterest: number;
+    assetInterest: number;
+    claimed: number;
+}
 export interface UserMutantsFilters extends Pagination {
     on?: addressId | addressId[];
     unlocked?: boolean;
+    rentedByMe?: boolean;
 }

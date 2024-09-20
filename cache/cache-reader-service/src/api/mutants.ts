@@ -6,6 +6,7 @@ import getQueryParams from '../utils/getQueryParams';
 import {
     getAllMutants,
     getMutants,
+    getMutantsConnections,
     getMutantsOnSale,
     getMutantsProps,
     getOneMutant,
@@ -62,6 +63,26 @@ mutantsRouter.get('/mutants-props', async (req, res) => {
                 page: 1,
                 pageSize: props.length,
                 totalSize: props.length,
+            },
+        };
+    }, res);
+});
+
+mutantsRouter.get('/mutants-connections', async (req, res) => {
+    return apiListResolver(async () => {
+        const { assetId, lockedOn } = getQueryParams(req.query, {
+            assetId: { type: 'string[]' },
+            lockedOn: { type: 'string' },
+        });
+
+        const connections = await getMutantsConnections({ assetIds: assetId, lockedOn });
+
+        return {
+            data: connections,
+            pagination: {
+                page: 1,
+                pageSize: connections.length,
+                totalSize: connections.length,
             },
         };
     }, res);

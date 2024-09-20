@@ -41,6 +41,7 @@ export const Tabs = {
     Mutants: 39,
     MutantsOnFarming: 40,
     MutantsOnSale: 41,
+    MutantsIdle: 42,
 };
 
 export const TabNames = {
@@ -73,6 +74,7 @@ export const TabNames = {
     'mutants': Tabs.Mutants,
     'mutants-on-farming': Tabs.MutantsOnFarming,
     'mutants-on-sale': Tabs.MutantsOnSale,
+    'mutants-idle': Tabs.MutantsIdle,
     'canines': Tabs.Canines,
     'canines-on-farming': Tabs.CaninesOnFarming,
     'canines-can-breed': Tabs.CaninesCanBreed,

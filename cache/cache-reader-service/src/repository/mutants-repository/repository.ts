@@ -99,6 +99,12 @@ const mutantsRepository = {
             rebase('$nft', { ownership: { owner: '$owner' } }),
             ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
             ...joinSingle({ from: 'mutant-props', on: '$assetId=mutant-props.assetId', to: 'props' }),
+            ...countMutantsWithSameProp({ to: 'mutantsWithSameGenotype', path: 'props', propField: 'genotype' }),
+            ...countMutantsWithSameProp({
+                to: 'mutantsWithSameGenotypeTemplate',
+                path: 'props',
+                propField: 'genotype',
+            }),
             ...when(exists(filters), { $match: userMutantsFilters(filters) }),
             ...joinMutantConnections({ assetIdField: '$assetId' }),
             projectMutant(),

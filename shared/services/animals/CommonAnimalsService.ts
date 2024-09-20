@@ -236,8 +236,6 @@ abstract class CommonAnimalsService {
         }
 
         return animalOnFarmingDetails.map((duck) => ({ ...duck, onSale: false, onFarming: true }));
-
-        return [];
     };
 
     getAnimalFp = (name: string) => {

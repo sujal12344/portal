@@ -4,7 +4,7 @@ import i18n from 'i18next';
 import dayjs from 'dayjs';
 import { generatePath } from 'react-router-dom';
 
-import { IMutantDetails } from '$shared/types';
+import { IMutantDetailsLocked } from '$shared/types/mutants';
 
 import getUrl from '$/utils/getUrl';
 import ROUTES from '$/constants/routes';
@@ -22,7 +22,7 @@ import st from './TabMain.module.scss';
 
 interface IGetActions {
     isOwnedByCurrentAddress: boolean;
-    data: IMutantDetails;
+    data: IMutantDetailsLocked;
     marketPrice: number;
     nftId: string;
     t: TFunction;
@@ -42,13 +42,13 @@ type TGetActions = Array<{
 }>;
 
 export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPrice }: IGetActions): TGetActions => {
-    const { status = { onMutarium: false, onSale: false } } = data;
+    const { onFarming = false, onSale = false } = data;
 
     return [
         {
             id: 'farming',
             color: 'yellow',
-            hidden: !isOwnedByCurrentAddress || status?.onSale || status.onMutarium,
+            hidden: !isOwnedByCurrentAddress || onSale || onFarming,
             href: getUrl(ROUTES.MUTANT, { nftId, tab: EMutantTabs.FARMING }),
             icon: iconFarming,
             title: (
@@ -61,7 +61,7 @@ export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPric
 
         {
             id: 'trade',
-            hidden: !isOwnedByCurrentAddress || status?.onSale || status.onMutarium,
+            hidden: !isOwnedByCurrentAddress || onSale || onFarming,
             href: getUrl(ROUTES.MUTANT, { nftId, tab: EMutantTabs.TRADE }),
             icon: iconTrade,
             mod: st.btnTrade,
@@ -75,7 +75,7 @@ export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPric
         },
         {
             id: 'send',
-            hidden: !isOwnedByCurrentAddress || status?.onSale || status.onMutarium,
+            hidden: !isOwnedByCurrentAddress || onSale || onFarming,
             href: getUrl(ROUTES.MUTANT, { nftId, tab: EMutantTabs.SEND }),
             icon: iconSend,
             mod: st.btnSend,
@@ -85,31 +85,30 @@ export const getActions = ({ isOwnedByCurrentAddress, data, nftId, t, marketPric
 };
 
 type IGetStatistics = {
-    data: IMutantDetails;
+    data: IMutantDetailsLocked;
     t: TFunction;
     i18n: i18n;
 };
 
 export const getStatistics = ({ data, t, i18n: { language } }: IGetStatistics): StatisticsProps['items'] => {
-    const { assetDetails } = data;
-    const createdDate = new Date(assetDetails.issueTimestamp);
+    const { createdAt, owner = '', name } = data;
 
     return [
         {
             title: t('duckpage.main_tab.stats.owner'),
             value: (
-                <ExternalLink className={st.link} href={generatePath(ROUTES.FARM, { address: assetDetails.owner })}>
-                    {assetDetails.owner}
+                <ExternalLink className={st.link} href={generatePath(ROUTES.FARM, { address: owner })}>
+                    {owner}
                 </ExternalLink>
             ),
         },
         {
             title: t('duckpage.main_tab.stats.hatchDate'),
-            value: dayjs(createdDate).locale(language).format('lll'),
+            value: dayjs(createdAt).locale(language).format('lll'),
         },
         {
             title: t('duckpage.main_tab.stats.genotype'),
-            value: assetDetails.description,
+            value: name,
         },
     ];
 };

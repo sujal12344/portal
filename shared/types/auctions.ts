@@ -7,6 +7,7 @@ export interface AuctionDetails {
     instantPrice: eggint | wavesint;
     owner: addressId;
     startPrice: eggint | wavesint;
+    finalPrice?: eggint | wavesint;
     startedAt: timestamp;
     status: AuctionStatusType;
     eggSell: boolean;

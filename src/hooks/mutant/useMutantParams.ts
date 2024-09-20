@@ -1,15 +1,16 @@
 import { useMemo } from 'react';
 
-import type { IMutantDetails, IMutantParamsFromGenotype } from '$shared/types';
+import type { IMutantParamsFromGenotype } from '$shared/types';
+import { IMutantDetailsV2 } from '$shared/types/mutants';
 
 import mutantsService from '$/services/api/mutants';
 
 const useMutantParams = (
-    details: IMutantDetails | undefined | null,
+    details: IMutantDetailsV2 | undefined | null,
     options: { cacheTs?: number } = {},
 ): IMutantParamsFromGenotype | undefined => {
-    const description = details?.assetDetails?.description;
-    const assetId = details?.assetDetails?.assetId;
+    const description = details?.name;
+    const assetId = details?.assetId;
     const { cacheTs } = options;
 
     return useMemo(() => {

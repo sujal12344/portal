@@ -55,6 +55,7 @@ export const projectMutant = (): PipelineStage => ({
         locks: 1,
         auction: 1,
         description: '$props.description',
+        basePower: '$props.basePower',
     },
 });
 

@@ -9,14 +9,13 @@ const convertMutantProps = (mutantProps: Internal.MutantProps): External.MutantP
     assetId: mutantProps.assetId,
     oldRarity: mutantProps.generation === 'J' ? 100 : calculateRarity(mutantProps.mutantsWithSameGenotype),
     rarity: mutantProps.generation === 'J' ? 100 : calculateRarity(mutantProps.mutantsWithSameGenesTemplate),
-    canBreed: !mutantProps.offspring,
     offspring: mutantProps.offspring,
     parents: mutantProps.parents,
     issueNumber: mutantProps.issueNumber,
     achievements: mutantProps.achievements,
     genotype: mutantProps.genotype,
     productivity: mutantProps.productivity,
-    description: mutantProps.description,
+    basePower: mutantProps.basePower,
 });
 
 const convertMutant = (mutant: Internal.MutantEntity): External.MutantEntity => ({
@@ -25,7 +24,7 @@ const convertMutant = (mutant: Internal.MutantEntity): External.MutantEntity => 
     issueHeight: mutant.issueHeight,
     createdAt: mutant.createdAt,
     issuer: mutant.issuer,
-    name: mutant.name,
+    name: mutant.description,
     originTransactionId: mutant.originTransactionId,
     type: mutant.type,
     owner: mutant.owner,
@@ -33,7 +32,6 @@ const convertMutant = (mutant: Internal.MutantEntity): External.MutantEntity => 
     auction: mutant.auction,
     connections: mutant.connections,
     locks: mutant.locks,
-    description: mutant.description,
 });
 
 export const getAllMutants = async () => {

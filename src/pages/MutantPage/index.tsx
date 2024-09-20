@@ -10,11 +10,11 @@ import Title from '$/components/common/Title';
 import Preloader from '$/components/common/Preloader';
 import BackLink from '$/components/common/BackLink';
 import { isAssetId } from '$/utils/assets';
-import useMutantDetails from '$/hooks/mutant/useMutantDetails';
 import useMutantParams from '$/hooks/mutant/useMutantParams';
 import { MutariumProvider } from '$/hooks/items/useMutariums';
-import MutantTags from '$/components/Cards/Mutant/MutantTags';
 import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
+import useMutantDetailsV2 from '$/hooks/mutant/useMutantDetailsV2';
+import AnimalTags from '$/components/animal/AnimalTags';
 
 import ImageCacheContext from './contexts/ImageCacheContext';
 import TabMain from './smarties/TabMain';
@@ -30,7 +30,7 @@ interface Props {
 const MutantPage: FC<Props> = ({ withoutHeader }) => {
     const [cacheTs, setCacheTs] = useState(0);
     const { nftId } = useRouteParams(ROUTES.MUTANT);
-    const { isLoading, data } = useMutantDetails(nftId);
+    const { isLoading, data } = useMutantDetailsV2(nftId);
     const mutantData = useMutantParams(data, { cacheTs });
     const { color = '', mutantInfo, genoType } = mutantData || {};
     const contextValue = useMemo(() => ({ resetImageCache: () => setCacheTs(Date.now()) }), [setCacheTs]);
@@ -59,15 +59,17 @@ const MutantPage: FC<Props> = ({ withoutHeader }) => {
         generationNumber: mutantData?.generationNumber,
         name: data.name,
         issueNumber: data.issueNumber,
-        farmingPower: data.farmingPower !== undefined ? data.farmingPower : 0,
+        farmingPower: data.farmingPower || data.farmingParams.estimatedFarmingPower,
+        stakedBefore: !!data.basePower,
         farmingColor: getFPColor(data.farmingPower),
         withoutGeneration: false,
-        rarity: data.rarity,
-        rarityColor: getRarityColor(data.rarity),
-        description: data.assetDetails.description,
+        rarity: data.oldRarity,
+        rarityColor: getRarityColor(data.oldRarity),
+        description: data.name,
+        isMutant: true,
     };
 
-    if (data?.assetDetails.description.includes('DUCK')) {
+    if (data?.name.includes('DUCK')) {
         return (
             <Redirect
                 to={generatePath(ROUTES.DUCK_MAIN_TAB, {
@@ -76,7 +78,7 @@ const MutantPage: FC<Props> = ({ withoutHeader }) => {
             />
         );
     }
-    if (data?.assetDetails.description.includes('TRTL')) {
+    if (data?.name.includes('TRTL')) {
         return (
             <Redirect
                 to={generatePath(ROUTES.TURTLE_MAIN_TAB, {
@@ -106,7 +108,7 @@ const MutantPage: FC<Props> = ({ withoutHeader }) => {
                             {data?.name}
                         </Title>
                         <div className={st.tagsContainer}>
-                            <MutantTags data={tagsParams} className={st.tags} tagClassName={st.tag} size="medium" />
+                            <AnimalTags data={tagsParams} className={st.tags} tagClassName={st.tag} size="medium" />
                         </div>
                     </div>
 

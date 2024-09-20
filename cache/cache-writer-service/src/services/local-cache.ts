@@ -73,7 +73,7 @@ class LocalCache {
         configService.getValue('HUNT_MULTIPLIERS_DAPP_ADDRESS'),
         configService.getValue('PETE_DAPP_ADDRESS'),
         configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS'),
-        configService.getValue('MUTANT_STAKING_DAPP_ADDRESS'),
+        configService.getValue('MUTANT_FARMING_DAPP_ADDRESS'),
     ];
 
     issuingDApps = [
@@ -120,7 +120,7 @@ class LocalCache {
         configService.getValue('OPENSEA_GATEWAY_DAPP_ADDRESS'),
         configService.getValue('RENT_DAPP_ADDRESS'),
         configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS'),
-        configService.getValue('MUTANT_STAKING_DAPP_ADDRESS'),
+        configService.getValue('MUTANT_FARMING_DAPP_ADDRESS'),
     ];
 
     async init() {

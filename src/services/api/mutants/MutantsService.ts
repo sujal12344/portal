@@ -1,7 +1,10 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import CommonMutantsService from '$shared/services/mutants/CommonMutantsService';
 import { IMutantDetails } from '$shared/types';
 import { isAddress } from '$shared/domain/guards';
 import { urlString } from '$shared/utils';
+import { getAddress } from '$shared/domain/constants';
+import { IMutantDetailsV2 } from '$shared/types/mutants';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants/urls';
 
@@ -31,6 +34,12 @@ class FrontendMutantService extends CommonMutantsService {
 
     API_URL = API_URL;
 
+    DAPPS_CONTRACTS = {
+        farming: getAddress('MUTANT_FARMING_DAPP'),
+        auction: getAddress('AUCTION_DAPP'),
+        rental: getAddress('RENT_DAPP_ADDRESS'),
+    };
+
     fetchUserPageMutants = async (address: string): Promise<IMutantDetails[]> => {
         if (!isAddress(address)) {
             return [];
@@ -44,6 +53,42 @@ class FrontendMutantService extends CommonMutantsService {
         );
 
         return data;
+    };
+
+    fetchUserPageMutantsV2 = async (address: addressId): Promise<any> => {
+        const allMutantsFromUser: Array<{ [key: string]: any }> = [];
+        if (!isAddress(address)) {
+            return [];
+        }
+
+        const { data } = await this.helperService.http.get(
+            urlString(`${API_URL}/v2/addresses/${address}/mutants/locked`),
+            {
+                params: { size: 200_000 },
+            },
+        );
+
+        const { data: result } = data;
+
+        result.data.forEach((mutant: IMutantDetailsV2) => {
+            const mutantDetails = {
+                ...mutant,
+                issueNumber: mutant.issueNumber,
+
+                onFarming: !mutant?.locks
+                    ? false
+                    : mutant.locks?.some(
+                          (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+                      ),
+                onSale: mutant.locks?.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                ),
+            };
+
+            allMutantsFromUser.push(mutantDetails);
+        });
+
+        return allMutantsFromUser;
     };
 }
 

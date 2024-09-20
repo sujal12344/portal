@@ -9,8 +9,8 @@ import mutantsFarmingService from '$/services/api/mutants-farming';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
 
 import useOracleStaticValue from '../oracle/useOracleStaticValue';
-import useMutantDetails from '../mutant/useMutantDetails';
 import useMutantParams from '../mutant/useMutantParams';
+import useMutantDetailsV2 from '../mutant/useMutantDetailsV2';
 
 export const useMutarium = (): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
@@ -81,7 +81,7 @@ const MutariumContext = React.createContext<TUserMutariums>(defaultState);
 
 const MutariumProvider: FC<MutariumProviderProps> = (props) => {
     const [nftId, setNftId] = useState(defaultState.nftId);
-    const { data } = useMutantDetails(nftId);
+    const { data } = useMutantDetailsV2(nftId);
     const { color = '' } = useMutantParams(data) || {};
     const { data: mutariums } = useMutarium();
     const [userHasMutariums, setUserHasMutariums] = useState(defaultState.userHasMutariums);
@@ -113,38 +113,30 @@ const MutariumProvider: FC<MutariumProviderProps> = (props) => {
     };
     const changeMutariumColorLetter = useCallback(
         (letter: string) => {
-            const resultMutariumColorLetter = data?.assetDetails?.description.endsWith('-JU')
-                ? checkMutariumColor(letter)
-                : color;
+            const resultMutariumColorLetter = data?.name.endsWith('-JU') ? checkMutariumColor(letter) : color;
             setMutariumColorLetter(resultMutariumColorLetter);
         },
-        [color, data?.assetDetails?.description],
+        [color, data?.name],
     );
 
     const changeNftId = useCallback(
         (name: string) => {
             setNftId(name);
-            if (!data?.assetDetails?.description?.endsWith('-JU')) {
+            if (!data?.name.endsWith('-JU')) {
                 changeMutariumColorLetter(color);
                 changeMutariumColor(color);
             }
-            if (data?.assetDetails?.description !== undefined) {
-                const farmPower = mutantsFarmingService.addMutantsFarmPower(data?.assetDetails?.description);
+            if (data?.name !== undefined) {
+                const farmPower = mutantsFarmingService.addMutantsFarmPower(data?.name);
                 changeFarmPower(farmPower);
             }
         },
-        [changeFarmPower, changeMutariumColor, changeMutariumColorLetter, color, data?.assetDetails?.description],
+        [changeFarmPower, changeMutariumColor, changeMutariumColorLetter, color, data?.name],
     );
 
     useEffect(() => {
-        if (mutariums && Object.keys(mutariums).length > 0) {
-            const checkHighMutarium = Object.keys(mutariums).reduce((acc, key) => {
-                if (key === mutariumColorLetter) {
-                    return mutariumColorLetter;
-                }
-                return acc;
-            });
-            setNumMutarium(mutariums[checkHighMutarium]);
+        if (mutariums) {
+            setNumMutarium(mutariums[mutariumColorLetter]);
             changeUserHasMutariums(numMutarium);
         }
     }, [changeUserHasMutariums, mutariumColorLetter, mutariums, numMutarium]);

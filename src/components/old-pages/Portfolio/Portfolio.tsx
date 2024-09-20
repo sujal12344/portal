@@ -8,12 +8,13 @@ import { connect } from 'react-redux';
 import { Redirect, useParams } from 'react-router-dom';
 import { Trans, withTranslation } from 'react-i18next';
 
-import type { IArtefact, Duckling, IMutantDetails } from '$shared/types';
+import type { IArtefact, Duckling } from '$shared/types';
 import { WEARABLE_ITEM_GROUP } from '$shared/constants';
 import { isAddress } from '$shared/domain/guards';
 import { isBredDuckling } from '$shared/domain/ducklings';
 import { getAddress } from '$shared/domain/constants';
 import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
+import { IMutantDetailsLocked, IMutantDetailsV2 } from '$shared/types/mutants';
 import { AnimalCalls, AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
 import { pluralize, singularize } from '$shared/utils';
 import { ITurtleDetailsLocked } from '$shared/types/turtles';
@@ -222,6 +223,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.Mutants]: 0,
             [Tabs.MutantsOnFarming]: 0,
             [Tabs.MutantsOnSale]: 0,
+            [Tabs.MutantsIdle]: 0,
             [Tabs.Canines]: 0,
             [Tabs.CaninesOnFarming]: 0,
             [Tabs.CaninesCanBreed]: 0,
@@ -261,6 +263,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.Mutants]: 1,
             [Tabs.MutantsOnFarming]: 1,
             [Tabs.MutantsOnSale]: 1,
+            [Tabs.MutantsIdle]: 1,
             [Tabs.Canines]: 1,
             [Tabs.CaninesOnFarming]: 1,
             [Tabs.CaninesCanBreed]: 1,
@@ -304,6 +307,7 @@ class Portfolio extends React.Component<IProps, IState> {
             [Tabs.Mutants]: [],
             [Tabs.MutantsOnFarming]: [],
             [Tabs.MutantsOnSale]: [],
+            [Tabs.MutantsIdle]: [],
             [Tabs.Canines]: [],
             [Tabs.CaninesOnFarming]: [],
             [Tabs.CaninesCanBreed]: [],
@@ -873,29 +877,31 @@ class Portfolio extends React.Component<IProps, IState> {
 
         const [readyDucks, turtles, canines, felines, mutants] = await Promise.all([
             ducksService.fetchUserPageDucksV2(address),
-            turtlesService.fetchUserPageTurtles(address),
+            turtlesService.fetchUserPageTurtleV2(address),
             caninesService.fetchUserPageCanineV2(address),
             felinesService.fetchUserPageFelinesV2(address),
-            mutantsService.fetchUserPageMutants(address),
+            mutantsService.fetchUserPageMutantsV2(address),
         ]);
+
         const ducksOnVeggFarming = readyDucks.filter((duck) => duck.onFarmingVegg);
         const ducksOnFarming = readyDucks.filter((duck) => duck.onFarming);
         const turtlesOnFarming = turtles.filter((turtle) => turtle.onFarming);
         const caninesOnFarming = canines.filter((canine) => canine.onFarming);
         const felinesOnFarming = felines.filter((feline) => feline.onFarming);
+        const mutantsOnFarming = mutants.filter((mutant) => mutant.onFarming);
         const ducksOnSale = readyDucks.filter((duck) => duck.onSale);
         const turtlesOnSale = turtles.filter((turtle) => turtle.onSale);
         const caninesOnSale = canines.filter((canine) => canine.onSale);
         const felinesOnSale = felines.filter((feline) => feline.onSale);
+        const mutantsOnSale = mutants.filter((mutant) => mutant.onSale);
         const fertileDucks = readyDucks.filter((duck) => duck.canBreed);
         const fertileTurtles = turtles.filter((turtle) => turtle.canBreed);
         const fertileCanines = canines.filter((canine) => canine.canBreed);
         const fertileFelines = felines.filter((feline) => feline.canBreed);
         const ducksInWars = readyDucks.filter((duck) => duck.inWars);
         const ducksInGames = readyDucks.filter((duck) => duck.inWars || duck.inHunt || duck.inRental);
-        const mutantsOnFarming = mutants.filter((mutant) => mutant.status.onMutarium);
-        const mutantsOnSale = mutants.filter((mutant) => mutant.status.onSale);
         const TurtlesIdle = turtles.filter((turtle) => !turtle.onFarming && !turtle.onSale);
+        const mutantsIdle = mutants.filter((mutant) => mutant.locks.length === 0);
         const caninesIdle = canines.filter((canine) => canine.locks.length === 0);
         const felinesIdle = felines.filter((feline) => !feline.onFarming && !feline.onSale);
         const ducksIdle = readyDucks.filter(
@@ -1049,6 +1055,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     [Tabs.Mutants]: mutants,
                     [Tabs.MutantsOnFarming]: mutantsOnFarming,
                     [Tabs.MutantsOnSale]: mutantsOnSale,
+                    [Tabs.MutantsIdle]: mutantsIdle,
                     [Tabs.Canines]: canines,
                     [Tabs.CaninesIdle]: caninesIdle,
                     [Tabs.CaninesCanBreed]: fertileCanines,
@@ -1078,6 +1085,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     [Tabs.TurtlesOnSale]: Math.ceil(turtlesOnSale.length / ITEMS_PER_PAGE),
                     [Tabs.CaninesOnSale]: Math.ceil(caninesOnSale.length / ITEMS_PER_PAGE),
                     [Tabs.DucksIdle]: Math.ceil(ducksIdle.length / ITEMS_PER_PAGE),
+                    [Tabs.MutantsIdle]: Math.ceil(mutantsIdle.length / ITEMS_PER_PAGE),
                     [Tabs.OnFarming]: Math.ceil(ducksOnFarming.length / ITEMS_PER_PAGE),
                     [Tabs.OnVeggFarming]: Math.ceil(ducksOnVeggFarming.length / ITEMS_PER_PAGE),
                     [Tabs.Mutants]: Math.ceil(mutants.length / ITEMS_PER_PAGE),
@@ -2431,19 +2439,19 @@ class Portfolio extends React.Component<IProps, IState> {
 
                                             <ModalBody>
                                                 <CardsContainer>
-                                                    {mutantsForSelectedMutarium.map((mutant: IMutantDetails) => (
+                                                    {mutantsForSelectedMutarium.map((mutant: IMutantDetailsLocked) => (
                                                         <Mutant
                                                             withoutLink
                                                             withoutGeneration
-                                                            key={mutant.assetDetails.assetId}
+                                                            key={mutant.assetId}
                                                             disabled={disableSelectMutantForMutarium}
                                                             buttonText="Select"
                                                             params={mutant}
                                                             {...(!disableSelectMutantForMutarium && {
                                                                 onClick: () =>
                                                                     this.selectMutantForMutarium(
-                                                                        mutant.assetDetails.description,
-                                                                        mutant.assetDetails.assetId,
+                                                                        mutant.name,
+                                                                        mutant.assetId,
                                                                     ),
                                                             })}
                                                         />
@@ -2742,39 +2750,50 @@ class Portfolio extends React.Component<IProps, IState> {
                                         />
                                     ))}
                                 {activeTab === Tabs.Mutants &&
-                                    itemsOnPage.map((mutant: IMutantDetails) => (
+                                    itemsOnPage.map((mutant: IMutantDetailsLocked) => (
                                         <Mutant
-                                            key={mutant?.assetDetails?.assetId}
+                                            key={mutant.assetId}
                                             disabled={!(auth && auth.address && address === auth.address)}
                                             params={mutant}
                                             onClick={
-                                                isCurrentUserPortfolio && mutant.status.onMutarium
-                                                    ? () =>
-                                                          this.claimMutantRewardFunction(mutant?.assetDetails?.assetId)
+                                                isCurrentUserPortfolio && mutant.onFarming
+                                                    ? () => this.claimMutantRewardFunction(mutant.assetId)
                                                     : undefined
                                             }
                                         />
                                     ))}
                                 {activeTab === Tabs.MutantsOnFarming &&
-                                    itemsOnPage.map((mutant: IMutantDetails) => (
+                                    itemsOnPage.map((mutant: IMutantDetailsLocked) => (
                                         <Mutant
-                                            key={mutant?.assetDetails?.assetId}
+                                            key={mutant.assetId}
                                             disabled={!(auth && auth.address && address === auth.address)}
                                             params={mutant}
                                             onClick={
-                                                isCurrentUserPortfolio && mutant.status.onMutarium
-                                                    ? () =>
-                                                          this.claimMutantRewardFunction(mutant?.assetDetails?.assetId)
+                                                isCurrentUserPortfolio && mutant.onFarming
+                                                    ? () => this.claimMutantRewardFunction(mutant.assetId)
                                                     : undefined
                                             }
                                         />
                                     ))}
                                 {activeTab === Tabs.MutantsOnSale &&
-                                    itemsOnPage.map((mutant: IMutantDetails) => (
+                                    itemsOnPage.map((mutant: IMutantDetailsV2) => (
                                         <Mutant
-                                            key={mutant?.assetDetails?.assetId}
+                                            key={mutant.assetId}
                                             disabled={!(auth && auth.address && address === auth.address)}
                                             params={mutant}
+                                        />
+                                    ))}
+                                {activeTab === Tabs.MutantsIdle &&
+                                    itemsOnPage.map((mutant: IMutantDetailsV2) => (
+                                        <Mutant
+                                            key={mutant.assetId}
+                                            disabled={!(auth && auth.address && address === auth.address)}
+                                            params={mutant}
+                                            onClick={
+                                                isCurrentUserPortfolio
+                                                    ? () => this.claimMutantRewardFunction(mutant.assetId)
+                                                    : undefined
+                                            }
                                         />
                                     ))}
                                 {activeTab === Tabs.Rebirths &&

@@ -78,7 +78,6 @@ export interface MutantProps {
     assetId: string;
     oldRarity: number;
     rarity: number;
-    canBreed: boolean;
     issueNumber: number;
     achievements: string[];
     parents: string[];
@@ -86,7 +85,6 @@ export interface MutantProps {
     offspring?: string;
     grownFrom?: string;
     productivity?: number;
-    description: string;
     basePower?: number;
 }
 

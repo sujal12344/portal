@@ -22,7 +22,7 @@ import GameModel from '../game/models/game';
 import InGameNumbers from './in-game-numbers';
 import peteService from '../services/PeteService';
 import mutantsService from '../services/MutantsService';
-
+// TODO: Maybe find a solution to this cron?
 let marketplaceUpdateInProgress = false;
 let marketplaceUpdateStartedTs = 0;
 const isMasterProcess = process.env.pm_id ? parseInt(process.env.pm_id, 10) === 0 : true;
@@ -64,8 +64,11 @@ const updateMarketplaceJob = new CronJob('*/2 * * * *', async () => {
             getOnSale: true,
             getCanBreedStatus: true,
         });
-        const readyMutants = await mutantsService.getReadyMutants(AUCTION_DAPP_ADDRESS);
         readyTurtles = readyTurtles.map((turtle) => ({ ...turtle, onSale: true }));
+        const readyMutants = await mutantsService.getReadyMutants(AUCTION_DAPP_ADDRESS, {
+            getOnSale: true,
+            getCanBreedStatus: true,
+        });
         const readyCanines = await caninesService.getReadyAnimals(AUCTION_DAPP_ADDRESS, {
             getOnSale: true,
             getCanBreedStatus: true,
@@ -107,6 +110,7 @@ const updateMarketplaceJob = new CronJob('*/2 * * * *', async () => {
             ...petes,
             ...readyMutants,
         ];
+
         let i;
         let j;
         const chunk = 30;
@@ -142,9 +146,7 @@ const updateMarketplaceJob = new CronJob('*/2 * * * *', async () => {
                 const canines = res.filter((item) => item.name.startsWith('CANI-'));
                 const felines = res.filter((item) => item.name.startsWith('FELI-'));
                 const petes = res.filter((item) => item.issuer === PETE_DAPP_ADDRESS);
-                const mutants = res.filter(
-                    (item) => item.assetDetails && item.assetDetails.description.startsWith('MTNT'),
-                );
+                const mutants = res.filter((item) => item.name.startsWith('MTNT'));
                 return MarketplaceModel.set({ ducks, items, turtles, petes, canines, felines, mutants } as any);
             })
             .catch((e) => {

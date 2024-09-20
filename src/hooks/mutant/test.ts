@@ -8,7 +8,7 @@ mutantsService.getReadyMutants('3P44yqcpfhPF2iC1nptm2ZJCTaN7VYhz9og', {
     getOnSale: true,
     getCanBreedStatus: true,
     getFreeMutants: true,
-    getOnMutarium: true,
+    getonFarming: true,
     mutantsService.getOneMutantDetails(`CnCpidK3w2maxJHQZcyjCEmoiSwRkZfJjduWdynpDGgd`);
     mutantsService.getReadyMutants('3P8gsxa1xt1xSjDP4HR728y7o9QQginK2eU');
 });*/

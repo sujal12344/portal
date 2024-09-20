@@ -213,10 +213,10 @@ export const getMutantsForSelectedMutarium = ({
     items,
     selectMutantForMutariumColor,
 }: IGetMutantsForSelectedMutarium): any[] =>
-    items[Tabs.Mutants].filter((item) => {
-        const color = item.assetDetails.description.split('-')[2][1];
+    items[Tabs.Mutants].filter(({ onSale, onFarming, name }) => {
+        const color = name.split('-')[2][1];
 
-        return !item.status.onSale && !item.status.onMutarium && color === selectMutantForMutariumColor;
+        return !onSale && !onFarming && color === selectMutantForMutariumColor;
     });
 
 interface IGetCaninesForSelectedDocking {

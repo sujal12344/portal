@@ -31,7 +31,7 @@ const useAnimalParams = (
     const { cacheTs } = options;
     let animalTypeWithMtnt;
 
-    if (animalsType === AnimalType.MUTANTS) {
+    if (animalsType === AnimalType.MUTANTS && shelf) {
         if (shelf === 1) animalTypeWithMtnt = AnimalType.DUCKS;
         else if (shelf === 2) animalTypeWithMtnt = AnimalType.TURTLES;
     } else animalTypeWithMtnt = animalsType;

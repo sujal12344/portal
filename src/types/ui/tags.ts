@@ -39,6 +39,7 @@ export type TTagsAnimalData = {
     assetId: string;
     bgColor?: string;
     canBreed?: boolean;
+    isMutant?: boolean;
     animalNumber?: number | null;
     generationName?: string;
     generationNumber?: string;

@@ -6,7 +6,7 @@ export type NftDetails = {
 
 export type ExtendedNftDetails = NftDetails & {
     status: {
-        onMutarium: boolean;
+        onFarming: boolean;
         onSale: boolean;
         onXmasStable: boolean;
         stakedOnDuckHouse: boolean;

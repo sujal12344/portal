@@ -22,7 +22,7 @@ export interface IWorldStatus {
 }
 
 export interface IStatus {
-    onMutarium: boolean;
+    onFarming: boolean;
     onXmasStable: boolean;
     stakedOnDuckHouse: boolean;
     onSale: boolean;
@@ -64,6 +64,52 @@ export interface IMutantDetails {
     canBreed?: boolean;
     genotype?: string;
     color?: string;
+}
+
+export interface IMutantDetailsV2 {
+    assetId: string;
+    oldRarity: number;
+    canBreed: boolean;
+    offspring: string | null;
+    parents: string[];
+    issueNumber: number;
+    achievements: string[];
+    grownFrom: string | null;
+    genotype: string;
+    issueHeight: number;
+    createdAt: string;
+    issuer: string;
+    name: string;
+    originTransactionId: string;
+    type: string;
+    owner: string;
+    exists: boolean;
+    connections: any[];
+    locks: any[];
+    basePower?: number;
+    farmingPower?: number;
+    farmingParams: {
+        estimatedFarmingPower?: number;
+        stakedBefore: boolean;
+        EGG: MutantAssetsFarmingParams;
+        VEGG: MutantAssetsFarmingParams;
+        SPICE: MutantAssetsFarmingParams;
+        FEED: MutantAssetsFarmingParams;
+    };
+    eggProduction?: string;
+}
+
+export interface IMutantDetailsLocked extends IMutantDetailsV2 {
+    onFarming?: boolean;
+    onSale?: boolean;
+}
+
+export interface MutantAssetsFarmingParams {
+    globalFarmingPower: number;
+    toClaim: number;
+    globalInterest: number;
+    assetInterest: number;
+    claimed: number;
 }
 
 export interface IMutantParamsFromGenotype {

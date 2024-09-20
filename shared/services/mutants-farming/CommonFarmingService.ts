@@ -22,12 +22,19 @@ import {
 import { int } from '$shared/utils';
 
 import AbstractDataFetcher from '../AbstractDataFetcher';
-import { calculateFarmPowerMutants, uniqueGenesFromMutants } from '$shared/utils/calculateFarmPower';
+import {
+    calculateFarmPowerMutants,
+    calculateFPWithMtntGenes,
+    uniqueGenesFromMutants,
+} from '$shared/utils/calculateFarmPower';
+import { EnrichedMutant, Mutant } from '$shared/types/cache-api';
+import { FarmingGlobalsV2 } from '../animals-farming/data-types';
+import { IMutantDetailsV2 } from '$shared/types/mutants';
 
-const MUTANT_STAKING_DAPP_ADDRESS = getAddress('MUTANT_STAKING_DAPP_ADDRESS');
+const MUTANT_FARMING_DAPP = getAddress('MUTANT_FARMING_DAPP');
 
 abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
-    protected DAPP_ADDRESS = MUTANT_STAKING_DAPP_ADDRESS;
+    protected DAPP_ADDRESS = MUTANT_FARMING_DAPP;
     private farmingGlobalsCache = new Cache<IFarmingGlobalsMutants>({ ttl: 5_000 });
 
     fetchMutantOwnerForFarming = async (mutantId: string) => {
@@ -85,6 +92,89 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
         return combinedResult;
     };
 
+    addFarmingProductionOne = async <T extends { oldRarity: number; assetId: string; name: string }>(
+        animal: IMutantDetailsV2,
+    ): Promise<IMutantDetailsV2> => {
+        const { estimatedBasePower, EGG, VEGG, SPICE, FEED } = await this.fetchFarmingPower(
+            animal.assetId,
+            animal.name,
+            animal.basePower,
+        );
+        if (!animal.basePower) {
+            const estimatedFarmingPower = Math.floor(
+                Math.floor(((animal.basePower ?? (estimatedBasePower as number)) / 100) * Math.floor(animal.oldRarity)),
+            );
+            return {
+                ...animal,
+                farmingParams: {
+                    estimatedFarmingPower,
+                    stakedBefore: false,
+                    EGG,
+                    VEGG,
+                    SPICE,
+                    FEED,
+                },
+            };
+        } else {
+            const farmingPower = Math.floor((Math.floor(animal.basePower) * Math.floor(animal.oldRarity)) / 100);
+            return {
+                ...animal,
+                farmingPower,
+                farmingParams: {
+                    stakedBefore: !!animal.basePower,
+                    EGG,
+                    VEGG,
+                    SPICE,
+                    FEED,
+                },
+            };
+        }
+    };
+
+    addFarmingProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
+        mutants: Mutant[],
+    ): Promise<EnrichedMutant[]> => {
+        const MutantWithProduction = mutants.map(async (mutant) => {
+            const { farmingPower, estimatedBasePower, EGG, VEGG, SPICE, FEED } = await this.fetchFarmingPower(
+                mutant.assetId,
+                mutant.name,
+                mutant.basePower,
+            );
+
+            if (!mutant.basePower) {
+                const estimatedFarmingPower = Math.floor(
+                    Math.floor(((estimatedBasePower as number) / 100) * Math.floor(mutant.oldRarity)),
+                );
+                return {
+                    ...mutant,
+                    farmingParams: {
+                        estimatedFarmingPower,
+                        stakedBefore: false,
+                        EGG,
+                        VEGG,
+                        SPICE,
+                        FEED,
+                    },
+                };
+            } else {
+                let fp =
+                    farmingPower || Math.floor((Math.floor(mutant.basePower) * Math.floor(mutant.oldRarity)) / 100);
+                return {
+                    ...mutant,
+                    farmingPower: fp,
+                    farmingParams: {
+                        stakedBefore: !!mutant.basePower,
+                        EGG,
+                        VEGG,
+                        SPICE,
+                        FEED,
+                    },
+                };
+            }
+        });
+        return Promise.all(MutantWithProduction);
+    };
+
     fetchFarmingEntriesOfMutants = async (mutantId: string, address: addressId) => {
         const farmingPower = await this.fetchDataMatch<FarmingPower>(
             `address_${address}_asset_${mutantId}_farmingPower`,
@@ -118,6 +208,96 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
             },
         };
         return farmingEntriesMutant;
+    };
+
+    fetchFarmingPower = async (
+        animalId: string,
+        name: string,
+        basePower: number | undefined,
+    ): Promise<{ farmingPower: number; [key: string]: any } | { estimatedBasePower: number; [key: string]: any }> => {
+        const assetsFarmed = ['EGG', 'VEGG', 'SPICE', 'FEED'];
+        const farmingKeys = ['total_staked', 'global_lastCheck_interest'];
+
+        const farmingDataKeys = farmingKeys.reduce((acc, key) => {
+            const newKeys = assetsFarmed.map((asset) => `${key}_${asset}`);
+            return acc.concat(newKeys);
+        }, [] as string[]);
+
+        const farmingPowerData: FarmingGlobalsV2[] = await this.fetchDataByKeys<FarmingGlobalsV2>(farmingDataKeys);
+
+        let farmingPower: number = 0;
+        let estimatedBasePower: number | undefined;
+
+        const result: { [key: string]: any } = {};
+
+        for (const category of assetsFarmed) {
+            const global = farmingPowerData.find((entry) => entry.key === `total_staked_${category}`)?.value;
+            const globalInterest = farmingPowerData.find(
+                (entry) => entry.key === `global_lastCheck_interest_${category}`,
+            )?.value;
+
+            const data = await this.fetchMutantOwnerForFarming(animalId);
+            const owner = data?.value;
+            if (basePower && owner) {
+                const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
+                    `address_${owner}_asset_${animalId}_lastCheckInterest_${category}`,
+                    `address_${owner}_asset_${animalId}_farmingPower`,
+                    `${owner}_asset_${animalId}_claimed_${category}`,
+                ]);
+
+                const assetInterest = assetInfo.find(
+                    (entry) => entry.key === `address_${owner}_asset_${animalId}_lastCheckInterest_${category}`,
+                )?.value;
+                const fullFP = assetInfo.find(
+                    (entry) => entry.key === `address_${owner}_asset_${animalId}_farmingPower`,
+                )?.value;
+                const claimed = assetInfo.find(
+                    (entry) => entry.key === `${owner}_asset_${animalId}_claimed_${category}`,
+                )?.value;
+
+                const toClaim = this.calculateToClaim({
+                    currentInterest: globalInterest ?? 0,
+                    assetLastCheckInterest: assetInterest,
+                    farmingPower: fullFP ?? 0,
+                });
+
+                farmingPower = fullFP || 0;
+
+                result[category] = {
+                    global: global || 0,
+                    toClaim: toClaim || 0,
+                    globalInterest: globalInterest || 0,
+                    assetInterest: assetInterest || 0,
+                    claimed: claimed || 0,
+                };
+            } else {
+                const height = await this.helperService.getBlockchainHeight();
+                estimatedBasePower = calculateFPWithMtntGenes(height, name);
+
+                result[category] = {
+                    global: global || 0,
+                    toClaim: 0,
+                    globalInterest: globalInterest || 0,
+                    assetInterest: 0,
+                    exactFp: 0,
+                    claimed: 0,
+                };
+            }
+        }
+
+        if (basePower) {
+            return {
+                farmingPower,
+                stakedBefore: true,
+                ...result,
+            };
+        } else {
+            return {
+                estimatedBasePower: estimatedBasePower!,
+                stakedBefore: false,
+                ...result,
+            };
+        }
     };
 
     fetchFarmingGlobals = async () => {

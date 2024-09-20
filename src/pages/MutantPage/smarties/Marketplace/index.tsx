@@ -6,25 +6,13 @@ import { useTranslation } from 'react-i18next';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { ROUTES } from '$/constants';
-import { EDuckTabs } from '$/types/duck';
 import Input from '$/components/common/Input';
 import Button from '$/components/common/Button';
-import { ETurtleTabs } from '$/types/turtle';
 import { EMutantTabs } from '$/types/mutant';
 import useMutantDetails from '$/hooks/mutant/useMutantDetails';
 
 import useInitAuction from './hooks';
 import st from './Marketplace.module.scss';
-
-const pathToRedirect = (nftId, isDuck, isMutant) => {
-    if (isMutant) {
-        return generatePath(ROUTES.MUTANT, { nftId, tab: EMutantTabs.MAIN });
-    }
-
-    return isDuck
-        ? generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })
-        : generatePath(ROUTES.TURTLE, { nftId, tab: ETurtleTabs.MAIN });
-};
 
 const Marketplace: FC = () => {
     const history = useHistory();
@@ -33,7 +21,6 @@ const Marketplace: FC = () => {
     const { t } = useTranslation();
     const { pathname } = useLocation();
 
-    const isDuck = pathname.includes('duck');
     const isMutant = pathname.includes('mutant');
 
     const { data } = useMutantDetails(nftId);
@@ -56,12 +43,11 @@ const Marketplace: FC = () => {
         onTradeSendStart: () => setDisabled(true),
         onTradeSendSuccess: async () => {
             await queryClient.invalidateQueries(['mutant-details', nftId]);
-            history.push(pathToRedirect(nftId, isDuck, isMutant));
+            history.push(generatePath(ROUTES.MUTANT, { nftId, tab: EMutantTabs.MAIN }));
         },
         onTradeSendEnd: () => setDisabled(false),
         setInitialPriceInvalidState: setInitialPriceInvalid,
         setInstantPriceInvalidState: setBuyoutPriceInvalid,
-        isTurtle: !isDuck,
         isMutant,
     });
 

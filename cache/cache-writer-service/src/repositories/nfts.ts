@@ -66,6 +66,8 @@ const nftsRepository = {
         ).exec();
     },
 
+    getNftWithoutOwner: async () => await NftOwnershipModel.find({ owner: '' }).exec(),
+
     setOwner: async (assetId: string, owner: string): Promise<void> => {
         await NftOwnershipModel.updateOne({ assetId }, { $set: { owner } }, { upsert: true }).exec();
     },

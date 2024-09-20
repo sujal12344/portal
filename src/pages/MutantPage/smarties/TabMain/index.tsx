@@ -9,8 +9,8 @@ import Button from '$/components/common/Button';
 import { useRouteParams } from '$/hooks/react-router';
 import BidsHistory from '$/pages/MutantPage/smarties/BidsHistory';
 import OnSale from '$/pages/MutantPage/smarties/OnSale';
-import useMutantDetails from '$/hooks/mutant/useMutantDetails';
 import useMutantParams from '$/hooks/mutant/useMutantParams';
+import useMutantDetailsV2 from '$/hooks/mutant/useMutantDetailsV2';
 
 import Header from '../../../DuckPage/components/Header';
 import { getActions, getStatistics } from './config';
@@ -24,7 +24,7 @@ const TabMain: FC = () => {
     const { nftId } = useRouteParams(ROUTES.MUTANT);
     const { t, i18n } = useTranslation();
 
-    const { data } = useMutantDetails(nftId);
+    const { data } = useMutantDetailsV2(nftId);
     const parameters = useMutantParams(data);
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
@@ -38,9 +38,9 @@ const TabMain: FC = () => {
         <>
             <Header />
 
-            {data.status.onMutarium && <OnFarming />}
+            {data.onFarming && <OnFarming />}
 
-            {data.status.onSale && <OnSale />}
+            {data.onSale && <OnSale />}
 
             <div className={st.buttonsContainer}>
                 <Title as="h2" size="h3" className={st.title}>

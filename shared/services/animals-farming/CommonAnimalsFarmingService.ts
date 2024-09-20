@@ -109,7 +109,7 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
                     estimatedFarmingPower,
                     lastCheckFarmedAmount: globalInterest,
                     globalFarmingPower: global,
-                    stakedBefore: !!animal.basePower,
+                    stakedBefore: false,
                     toClaim,
                     claimed,
                 },
@@ -347,7 +347,7 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
         return result;
     };
 
-    getEmptyFarmingItem = async (address: addressId): Promise<{ B?: number; G?: number; Y?: number; R?: number }> => {
+    getEmptyFarmingItem = async (address: addressId): Promise<{ [key: string]: number }> => {
         const emptyPerches = await this.fetchDataMatch(`address_${address}_${this.FARMING_ITEM_NAME}Available_.*?`, {
             avoidCache: true,
         });

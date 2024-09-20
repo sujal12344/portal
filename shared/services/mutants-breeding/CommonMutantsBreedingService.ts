@@ -359,7 +359,7 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
             return count;
         };
         const mutantName = listMutants.map((mutant) => {
-            return mutant.name.length < 16 ? mutant.description : mutant.name;
+            return mutant.name.length < 16 ? mutant.name : mutant.name;
         });
 
         const mutantNameBc = allMutantsAmount.map((mutant) => {
@@ -373,7 +373,7 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
             };
         });
         listMutants.forEach((obj) => {
-            const mutantName = obj.name.length < 16 ? obj.description : obj.name;
+            const mutantName = obj.name.length < 16 ? obj.name : obj.name;
             const newCalMutant = newAmountMutant.find((mutant) => {
                 mutant.name === mutantName;
             });

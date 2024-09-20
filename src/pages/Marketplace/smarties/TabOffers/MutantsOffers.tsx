@@ -1,7 +1,8 @@
 import React, { useMemo } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
-import { ICachedMarketplaceDuck, IMutantDetails } from '$shared/types';
+import { ICachedMarketplaceDuck } from '$shared/types';
+import { IMutantDetailsV2 } from '$shared/types/mutants';
 
 import useAuth from '$/hooks/useAuth';
 import usePrice from '$/hooks/exchangers/usePrice';
@@ -100,7 +101,7 @@ const MutantsOffers = (): JSX.Element => {
                         <Mutant
                             isAuth
                             key={assetId}
-                            params={item as unknown as IMutantDetails}
+                            params={item as unknown as IMutantDetailsV2}
                             footer={footer}
                             overlay={<UnusedItemTooltip {...itemStrategy} />}
                         >

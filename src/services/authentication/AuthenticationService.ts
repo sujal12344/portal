@@ -61,7 +61,7 @@ const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
 const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
 const WEARABLES_DAPP_ADDRESS = getAddress('WEARABLES_DAPP');
 const ACCOUNT_BOOSTER_DAPP_ADDRESS = getAddress('ACCOUNT_BOOSTER_DAPP');
-const MUTANT_STAKING_DAPP_ADDRESS = getAddress('MUTANT_STAKING_DAPP_ADDRESS');
+const MUTANT_FARMING_DAPP = getAddress('MUTANT_FARMING_DAPP');
 const DUCK_HOUSE_DAPP_ADDRESS = getAddress('DUCK_HOUSE_DAPP');
 const MEGA_DUCK_HOUSE_DAPP_ADDRESS = getAddress('MEGA_DUCK_HOUSE_DAPP');
 const XMAS_STBLE_DAPP_ADDRESS = getAddress('XMAS_STBLE_DAPP');
@@ -1486,7 +1486,7 @@ class AuthenticationService {
 
     buyMutuarium = async (authType, color, mutariumPrice: number, extraFee) => {
         const txOptions = {
-            dApp: MUTANT_STAKING_DAPP_ADDRESS,
+            dApp: MUTANT_FARMING_DAPP,
             call: {
                 function: 'buyMutuarium',
                 args: [
@@ -1706,7 +1706,7 @@ class AuthenticationService {
 
     farmingMutantClaim = async (authType, assetId, extraFee) => {
         const txOptions = {
-            dApp: MUTANT_STAKING_DAPP_ADDRESS,
+            dApp: MUTANT_FARMING_DAPP,
 
             call: {
                 function: 'claimReward',
@@ -1778,7 +1778,7 @@ class AuthenticationService {
 
     unstakeMutantNFT = async (authType, assetId, extraFee) => {
         let dappArgs = [{ type: 'string', value: assetId }];
-        let dappAddress = MUTANT_STAKING_DAPP_ADDRESS;
+        let dappAddress = MUTANT_FARMING_DAPP;
         let functionToCall = 'unstakeNFT';
         let payments = [
             {
@@ -1847,7 +1847,7 @@ class AuthenticationService {
 
     stakeMutantNFT = async (authType, assetId, extraFee) => {
         const txOptions = {
-            dApp: MUTANT_STAKING_DAPP_ADDRESS,
+            dApp: MUTANT_FARMING_DAPP,
             call: {
                 function: 'stakeNFT',
                 args: [],
@@ -2936,7 +2936,7 @@ class AuthenticationService {
 
     redeemMutuarium = async (authType, artefactId: assetId, extraFee) => {
         const txOptions = {
-            dApp: MUTANT_STAKING_DAPP_ADDRESS,
+            dApp: MUTANT_FARMING_DAPP,
             call: {
                 function: 'redeemMutuarium',
                 args: [],

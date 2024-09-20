@@ -14,30 +14,28 @@ import mutantsService from '../../services/MutantsService';
 import { formatCurrency, renderImage } from './getDuckPreviewImage';
 
 export const getMutantPreviewImage = async (id: string, auctionId?: string): Promise<string | void | Buffer> => {
-    const mutant = await mutantsService.getOneMutantDetails(id);
-    const { mutantInfo, fullColor, genoType, color } = mutantsService.getMutantParametersFromGenotype(
-        mutant.assetDetails.description,
-    );
+    const mutant = await mutantsService.getOneMutantDetailsV2(id);
+    const auctionDetails = await auctionService.fetchLastAuctionDetails(mutant.assetId);
+    const { mutantInfo, fullColor, genoType, color } = mutantsService.getMutantParametersFromGenotype(mutant.name);
     const marketParams = await scanService.fetchDuckMarketPrice(
         mutant.farmingPower,
         mutant.canBreed,
-        mutant.achievements.a && mutant.achievements.a.length > 0,
+        mutant.achievements && mutant.achievements.length > 0,
         mutant.name.split('-')[1],
     );
     const eggPrice = await getEggPrice();
     const wavesPrice = await getWavesPrice();
-    const currentPrice = mutant.status.onSale ? mutant.auction.startPrice / 1e8 : marketParams.marketPrice / 1e8;
+    const currentPrice = mutant.onSale ? auctionDetails.startPrice / 1e8 : marketParams.marketPrice / 1e8;
     const priceParams = {
-        priceType: mutant.auction.auctionId ? 'SOLD FOR' : mutant.status.onSale ? 'START PRICE' : 'MARKET PRICE',
+        priceType: auctionDetails.auctionId ? 'SOLD FOR' : mutant.onSale ? 'START PRICE' : 'MARKET PRICE',
         price: currentPrice,
         priceInUsd: Math.round(currentPrice * eggPrice),
-        currencyName: mutant.auction.eggSell || !mutant.status.onSale ? 'EGG' : 'WAVES',
-        showOnSale: mutant.status.onSale ? 'block' : 'none',
-        showInitialPrice: mutant.status.onSale ? 'block' : 'none',
+        currencyName: auctionDetails.eggSell || !mutant.onSale ? 'EGG' : 'WAVES',
+        showOnSale: mutant.onSale ? 'block' : 'none',
+        showInitialPrice: mutant.onSale ? 'block' : 'none',
     };
-    let auctionDetails;
-    if (auctionId) {
-        auctionDetails = await auctionService.fetchAuctionDetails(auctionId);
+
+    if (auctionId || auctionDetails.auctionId) {
         priceParams.price = auctionDetails.startPrice / 1e8;
         priceParams.currencyName = auctionDetails.eggSell ? 'EGG' : 'WAVES';
         if (auctionDetails.finalPrice) {
@@ -49,9 +47,7 @@ export const getMutantPreviewImage = async (id: string, auctionId?: string): Pro
             priceParams.showInitialPrice = 'block';
         }
         priceParams.priceInUsd = Math.round(
-            auctionDetails.eggSell || !mutant.status.onSale
-                ? priceParams.price * eggPrice
-                : priceParams.price * wavesPrice,
+            auctionDetails.eggSell || !mutant.onSale ? priceParams.price * eggPrice : priceParams.price * wavesPrice,
         );
     }
 
@@ -63,7 +59,7 @@ export const getMutantPreviewImage = async (id: string, auctionId?: string): Pro
         ...priceParams,
         priceInUsd: formatCurrency(priceParams.priceInUsd),
 
-        noAchievementsStatus: !mutant.achievements.a || mutant.achievements.a.length === 0 ? 'auto' : 'none',
+        noAchievementsStatus: !mutant.achievements || mutant.achievements.length === 0 ? 'auto' : 'none',
         substrateSVG: getMutantPreviewColorSubstrate(color),
         breedStatusText: mutant.canBreed ? 'Breedable' : 'Sterile',
         breedColor: mutant.canBreed ? '3f976e' : 'ec2121',

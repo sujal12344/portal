@@ -87,6 +87,15 @@ const mutantsRepository = {
             return false;
         }
     },
+
+    getMutantsWithoutBasePower: async (): Promise<MutantProps[]> => {
+        const turtles = await MutantPropsModel.find({ basePower: { $exists: false } }).exec();
+        return turtles;
+    },
+
+    addBasePower: async (assetId: string, basePower: number): Promise<void> => {
+        await MutantPropsModel.updateOne({ assetId }, { $set: { basePower } }).exec();
+    },
 };
 
 export default mutantsRepository;

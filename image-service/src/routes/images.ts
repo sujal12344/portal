@@ -201,7 +201,7 @@ const generateMutantImage = async (mutantName: string, params: ParsedQs): Promis
     let mutariumColor = null;
     const genotype = mutantName.split('.')[0];
 
-    if (params.onMutarium && (params.onMutarium as any).toLowerCase() === 'true') {
+    if (params.onFarming && (params.onFarming as any).toLowerCase() === 'true') {
         if (params.color && MUTANT_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
             mutariumColor = (params.color as any).toUpperCase();
         } else {
@@ -225,7 +225,7 @@ const generateMutantImage = async (mutantName: string, params: ParsedQs): Promis
     return generator.generateMutantFromGenotype(genotype, {
         mutariumColor,
         world,
-        //items,
+        // items,
         grayscale,
     });
 };
@@ -327,13 +327,11 @@ imageRoutes.get('/turtles/:assetId.:type', async (req, res) => {
 
 imageRoutes.get('/mutants/:assetId.:type', async (req, res) => {
     const { assetId, type } = req.params;
-
     try {
         const mutant = await cacheService.fetchMutant(assetId);
-
-        const { connections, locks, description } = mutant;
-        //const grayscale = exists === false || req.query.filter === 'grayscale';
-        const genotype = description.split('-')[1];
+        const { connections, locks, name } = mutant;
+        // const grayscale = exists === false || req.query.filter === 'grayscale';
+        const genotype = name.split('-')[1];
         const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
         const mutariumColor = onFarmingMutants(mutant) ? getMutantColor(mutant) : null;
         const world = getWorld(locks);

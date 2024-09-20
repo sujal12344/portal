@@ -2,9 +2,10 @@ import React, { FC, ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
-import { IMutantDetails } from '$shared/types';
 import { isBirthdayEvent } from '$shared/domain/events';
 import { MUTANT_COLORS } from '$shared/constants/mutants';
+import { IMutantDetailsLocked } from '$shared/types/mutants';
+import { AnimalType } from '$shared/types/animals';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import getUrl from '$/utils/getUrl';
@@ -12,9 +13,9 @@ import ROUTES from '$/constants/routes';
 import Title from '$/components/common/Title';
 import { Props as ButtonProps } from '$/components/common/Button';
 import { EMutantTabs, TMutantCardFooter } from '$/types/mutant';
-import useMutantParams from '$/hooks/mutant/useMutantParams';
-import MutantTags from '$/components/Cards/Mutant/MutantTags';
 import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
+import { useAnimalParams } from '$/hooks/animals';
+import AnimalTags from '$/components/animal/AnimalTags';
 
 import { Card, CardTemplate } from '../Card';
 import { getButtonDisabled, getButtonText, getOnClick } from './config';
@@ -30,8 +31,8 @@ export interface IProps {
     buttonText?: ReactNode;
     buttonSize?: ButtonProps['size'];
     overlay?: ReactNode;
-    params: IMutantDetails;
-    onClick?: (params: IMutantDetails) => Promise<void>;
+    params: IMutantDetailsLocked;
+    onClick?: (params: IMutantDetailsLocked) => Promise<void>;
     className?: string;
     to?: string;
     secondSection?: ReactNode;
@@ -41,8 +42,8 @@ export interface IProps {
     footerEl?: ReactNode;
     canBreed?: boolean;
 }
-function claimHandler(status, farmingData) {
-    if (status.onMutarium && farmingData) {
+function claimHandler(onFarming, farmingData) {
+    if (onFarming && farmingData) {
         for (const key in farmingData) {
             if (farmingData.hasOwnProperty(key) && typeof farmingData[key] === 'object') {
                 const item = farmingData[key];
@@ -71,7 +72,7 @@ const Mutant: FC<IProps> = (props) => {
         imageClassName,
         overlay,
         params,
-        params: { name, status, assetDetails, issueNumber, farmingPower, rarity, farmingData },
+        params: { assetId, name, onFarming, onSale, farmingParams, issueNumber, farmingPower, oldRarity },
         secondSection,
         secondSectionClassName,
         to,
@@ -84,14 +85,13 @@ const Mutant: FC<IProps> = (props) => {
     const {
         bgColor,
         color = '',
-        mutantInfo,
+        animalDetails,
         generationName,
         generationNumber,
-    } = useMutantParams(params, { cacheTs }) || {};
-
-    const href = to || getUrl(ROUTES.MUTANT, { nftId: assetDetails?.assetId, tab: EMutantTabs.MAIN });
-    const { name: title, image } = mutantInfo || {};
-    const assetId = assetDetails.assetId;
+    } = useAnimalParams(params, AnimalType.MUTANTS, undefined, { cacheTs }) || {};
+    const href = to || getUrl(ROUTES.MUTANT, { nftId: assetId, tab: EMutantTabs.MAIN });
+    const { name: title, image } = animalDetails || {};
+    const farmData = farmingParams?.estimatedFarmingPower;
     const tagsParams = {
         assetId,
         bgColor,
@@ -99,16 +99,15 @@ const Mutant: FC<IProps> = (props) => {
         generationName,
         generationNumber,
         name,
-        issueNumber,
-        farmingPower: farmingPower !== undefined ? farmingPower : 0,
-        farmingColor: getFPColor(farmingPower),
+        farmingPower: farmingPower || farmData || 0,
+        farmingColor: getFPColor(farmData),
         withoutGeneration,
-        rarity,
-        rarityColor: getRarityColor(rarity),
-        description: assetDetails.description,
+        rarity: oldRarity,
+        rarityColor: getRarityColor(oldRarity),
+        stakedBefore: onFarming || farmingParams?.stakedBefore || !!farmingPower,
     };
 
-    const claim = claimHandler(status, farmingData);
+    const claim = claimHandler(onFarming, farmingParams);
 
     const clickHandler = useEffectiveCallback(async () => {
         await onClick?.(params);
@@ -118,8 +117,7 @@ const Mutant: FC<IProps> = (props) => {
     const bg = isBirthdayEvent()
         ? `center / cover url("/turtles/birthday-bg/${color}.svg")`
         : `#${MUTANT_COLORS[color]}`;
-    const onFarming = status?.onMutarium ? status.onMutarium : false;
-    const onSale = status?.onSale ? status.onSale : false;
+
     const defaultFooter = {
         buttonSize,
         disabled: getButtonDisabled({ disabled, withoutLink, onClick }),
@@ -157,7 +155,7 @@ const Mutant: FC<IProps> = (props) => {
             <Title as="h3" size="h2" className={st.title}>
                 {title}
             </Title>
-            <MutantTags data={tagsParams} className={st.tags} />
+            <AnimalTags data={tagsParams} className={st.tags} />
             {children}
         </Component>
     );

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import CommonFelinesService from '$shared/services/felines';
 import { isAddress } from '$shared/domain/guards';
-import { IAnimalDetails } from '$shared/types/animals';
+import { IAnimalDetails, IAnimalDetailsV2 } from '$shared/types/animals';
 import { urlString } from '$shared/utils';
 import { getAddress } from '$shared/domain/constants';
 
@@ -85,7 +85,7 @@ class FrontendFelinesService extends CommonFelinesService {
 
         const { data: result } = data;
 
-        result.data.forEach((feline: IAnimalDetails) => {
+        result.data.forEach((feline: IAnimalDetailsV2) => {
             const felineDetails = {
                 ...feline,
                 issueNumber: feline.issueNumber,

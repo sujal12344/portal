@@ -20,7 +20,7 @@ export const TURTLE_TABS = [
     Tabs.TurtlesIdle,
     Tabs.TurtlesOnSale,
 ];
-export const MUTANT_TABS = [Tabs.Mutants, Tabs.MutantsOnFarming, Tabs.MutantsOnSale];
+export const MUTANT_TABS = [Tabs.Mutants, Tabs.MutantsOnFarming, Tabs.MutantsOnSale, Tabs.MutantsIdle];
 
 export const CANINE_TABS = [
     Tabs.Canines,
@@ -214,11 +214,15 @@ export const MUTANT_STATUS_ITEMS = [
     },
     {
         name: String(Tabs.MutantsOnFarming),
-        title: 'portfolio.tabs.mutant_on_farming',
+        title: 'portfolio.tabs.on_farming',
     },
     {
         name: String(Tabs.MutantsOnSale),
-        title: 'portfolio.tabs.mutant_on_sale',
+        title: 'portfolio.tabs.on_sale',
+    },
+    {
+        name: String(Tabs.MutantsIdle),
+        title: 'portfolio.tabs.idle',
     },
 ];
 

@@ -1,18 +1,20 @@
 import localCache from '../services/local-cache';
 import { sendMessage } from '../services/telegram';
-import basePowerTurtleProcessor from './processors/base-power-processor';
+import basePowerProcessor from './processors/base-power-processor';
 import processNftClear from './processors/clear-nft-processor';
 import issueNumberProcessor from './processors/issue-number-processor';
 import parentsProcessor from './processors/parents-processor';
 import processUpdateNft from './processors/update-nft-processor';
+import nftsOwnerProcessor from './processors/nft-owner-processor';
 
 export default async function continuosProcesses() {
     const processes = [
-        processNftClear,
-        processUpdateNft,
-        issueNumberProcessor,
-        parentsProcessor,
-        basePowerTurtleProcessor,
+        nftsOwnerProcessor,
+        // processNftClear,
+        // processUpdateNft,
+        // issueNumberProcessor,
+        // parentsProcessor,
+        // basePowerProcessor,
     ];
 
     await localCache.init();

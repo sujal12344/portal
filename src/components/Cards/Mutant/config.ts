@@ -1,7 +1,7 @@
 import { SyntheticEvent, ReactNode } from 'react';
 import { TFunction } from 'react-i18next';
 
-import { IMutantDetails } from '$shared/types';
+import { IMutantDetailsLocked } from '$shared/types/mutants';
 
 import { checkTooLittleToClaim } from '$/utils/ducks';
 
@@ -44,7 +44,7 @@ interface IGetButtonDisabled {
     onFarming?: boolean;
     withoutLink?: boolean;
     toClaim?: number;
-    onClick?: (...args: IMutantDetails[]) => void;
+    onClick?: (...args: IMutantDetailsLocked[]) => void;
 }
 
 export const getButtonDisabled = (data: IGetButtonDisabled): boolean => {

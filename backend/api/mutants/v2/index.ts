@@ -1,11 +1,12 @@
 import express from 'express';
-
-import nftRoutes from './nft';
-import mutantsOnAddressRoutes from './address';
+import mutantsDetailsRouter from './details';
+import manyMutantsRouter from './many';
+import achievementRoutes from './achievements';
 
 const mutantsV2Router = express.Router();
 
-mutantsV2Router.use(nftRoutes);
-mutantsV2Router.use(mutantsOnAddressRoutes);
+mutantsV2Router.use(mutantsDetailsRouter);
+mutantsV2Router.use(manyMutantsRouter);
+mutantsV2Router.use(achievementRoutes);
 
 export default mutantsV2Router;

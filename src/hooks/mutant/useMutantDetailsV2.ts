@@ -1,0 +1,24 @@
+import { useQuery, UseQueryResult } from 'react-query';
+
+import { ONE_SECOND } from '$shared/constants';
+import { IMutantDetailsLocked } from '$shared/types/mutants';
+
+import { isAssetId } from '$/utils/assets';
+import mutantsService from '$/services/api/mutants';
+
+export const mutantDetailsV2QueryKey = (nftId: string): string[] => ['mutant-details-v2', nftId];
+
+const useMutantDetailsV2 = (nftId: string): UseQueryResult<IMutantDetailsLocked> =>
+    useQuery(
+        mutantDetailsV2QueryKey(nftId),
+        async () => {
+            const mutant = await mutantsService.getOneMutantDetailsV2(nftId, true);
+            return mutant;
+        },
+        {
+            enabled: isAssetId(nftId),
+            staleTime: 2 * ONE_SECOND,
+        },
+    );
+
+export default useMutantDetailsV2;

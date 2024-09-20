@@ -30,6 +30,7 @@ const getTags = (params: IGetTags): TGetTags[] => {
         assetId,
         bgColor = '',
         canBreed = true,
+        isMutant = false,
         animalNumber,
         generationName,
         generationNumber,
@@ -102,13 +103,13 @@ const getTags = (params: IGetTags): TGetTags[] => {
             tooltipText: getRarityName(rarity, t),
         },
         {
-            isRender: canBreed,
+            isRender: canBreed && !isMutant,
             content: t('common.can_breed'),
             id: `can_breed_${assetId}`,
             theme: 'green',
         },
         {
-            isRender: !canBreed,
+            isRender: !canBreed && !isMutant,
             content: t('common.sterile'),
             id: `sterile_${assetId}`,
             theme: 'red',

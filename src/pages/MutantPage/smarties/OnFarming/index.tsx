@@ -1,11 +1,13 @@
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { MutantAssetsFarmingParams } from '$shared/types/cache-api';
+
 import { ROUTES } from '$/constants';
 import { useRouteParams } from '$/hooks/react-router';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
-import useMutantDetails from '$/hooks/mutant/useMutantDetails';
+import useMutantDetailsV2 from '$/hooks/mutant/useMutantDetailsV2';
 
 import ContentBlock from '../../../DuckPage/components/ContentBlock';
 import { useOwnedByCurrentAddress } from '../../hooks';
@@ -15,8 +17,8 @@ import useClaimHandlers from './hooks/useClaimHandlers';
 
 const farmingData = (typeReward: string, claimed: number, toClaim: number) => {
     const typeRewardData = `Reward Type: ${typeReward}`;
-    const claimedData = `Claimed: ${(claimed / 1e8).toFixed(2)}`;
-    const toClaimData = `To claim: ${(toClaim / 1e8).toFixed(2)}`;
+    const claimedData = `Claimed: ${(typeReward === 'FEED' ? claimed : claimed / 1e8).toFixed(2)}`;
+    const toClaimData = `To claim: ${(typeReward === 'FEED' ? toClaim : toClaim / 1e8).toFixed(2)}`;
     const join = `${claimedData} | ${toClaimData}`;
     return (
         <div className={st.farm_data}>
@@ -30,7 +32,7 @@ const OnFarming: FC = () => {
     const { nftId } = useRouteParams(ROUTES.MUTANT);
     const { t } = useTranslation();
 
-    const { data } = useMutantDetails(nftId);
+    const { data } = useMutantDetailsV2(nftId);
     const handleUnstake = useUnstakeHandler();
     const handleClaim = useClaimHandlers();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
@@ -45,9 +47,11 @@ const OnFarming: FC = () => {
                 <Title as="h3" size="h3" className={st.title}>
                     {t('duckpage.main_tab.on_farming.title')}
                 </Title>
-                {data.farmingData?.map((item) =>
-                    farmingData(item.typeReward, item.claimedData?.claimed || 0, item.toClaim),
-                )}
+                {Object.entries(data.farmingParams)?.map((item) => {
+                    if (item[0] === 'stakedBefore') return null;
+                    const { claimed, toClaim } = item[1] as MutantAssetsFarmingParams;
+                    return farmingData(item[0], claimed || 0, toClaim);
+                })}
             </ContentBlock>
 
             {isOwnedByCurrentAddress && (
