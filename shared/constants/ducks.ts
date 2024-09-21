@@ -850,20 +850,20 @@ export const DucklingsDescription = {
         "Nikolay Yegorovich Zhukovsky (Russian: Никола́й Его́рович Жуко́вский, January 17 1847 – March 17, 1921) was a Russian scientist, mathematician and engineer, and a founding father of modern aero- and hydrodynamics. Whereas contemporary scientists scoffed at the idea of human flight, Zhukovsky was the first to undertake the study of airflow. He is often called the Father of Russian Aviation. <a href='https://en.wikipedia.org/wiki/Nikolay_Yegorovich_Zhukovsky' target='_blank'>Wikipedia</a>",
     'zhuravlev': 'Vladimir Zhuravlev – WavesDucks Founder and Awesome Guy',
     'ivanov': 'Sasha Ivanov – Waves Protocol Founder',
-    'leonov': 'Waves Ducks Wars Developer',
+    'leonov': 'Arkimals Wars Developer',
     'nakamoto': 'Satoshi Nakamoto – Bitcoin Founder',
     'buterin': 'Vitalik Buterin – Ethereum Co-founder',
     'nazarov': 'Sergey Nazarov – ChainLink Founder',
     'zhao': 'CZ – Binance Founder',
     'yakovenko': 'Anatoly Yakovenko – Solana Founder',
     'gun': 'Emin Gun Sirer – Avalanche Funder',
-    'khomenko': 'Oleg Khomenko – Waves Ducks Community Member who helped with maths',
+    'khomenko': 'Oleg Khomenko – Arkimals Community Member who helped with maths',
     'pichulin':
-        'Dmitry Pichulin – Waves Ducks Community Member and Security Researcher who reviewed WavesDucks smart contracts',
+        'Dmitry Pichulin – Arkimals Community Member and Security Researcher who reviewed WavesDucks smart contracts',
     'van de Camp': 'Rob van de Camp – Duxplorer.com Creator and WavesDucks Early Adopter',
     'badrtdinov':
-        'Artem Badrtdinov – Waves Ducks Community Member and Security Researcher who reviewed WavesDucks smart contracts',
-    'kardan': 'Inal Kardan – Waves Ducks CTO',
+        'Artem Badrtdinov – Arkimals Community Member and Security Researcher who reviewed WavesDucks smart contracts',
+    'kardan': 'Inal Kardan – Arkimals CTO',
 };
 
 export const FREE_DUCKLING_ID = 'free-duckling';

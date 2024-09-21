@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   clean-staging-waves-ducks:
-    name: 'Clean staging waves ducks'
+    name: 'Clean staging Arkimals'
     runs-on: waves
     container:
       image: tkhoa2711/debian-curl

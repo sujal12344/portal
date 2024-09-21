@@ -25,7 +25,7 @@ const FailedScreenTemplate = ({ title, text, imgSrc, withLink }: Props): JSX.Ele
 
         {withLink && (
             <Button color="yellow" href={ROUTES.HOME} className={st.button}>
-                Join Waves Ducks
+                Join Arkimals
             </Button>
         )}
 

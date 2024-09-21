@@ -13,7 +13,7 @@ interface IProps {
 
 const Logo: FC<IProps> = ({ className }) => (
     <Link to={ROUTES.HOME} className={cn(st.logoContainer, className)}>
-        <img className={st.logoText} src={logo} alt="Waves Ducks" />
+        <img className={st.logoText} src={logo} alt="Arkimals" />
     </Link>
 );
 

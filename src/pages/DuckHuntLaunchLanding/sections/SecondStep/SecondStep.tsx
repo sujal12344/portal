@@ -33,7 +33,7 @@ const SecondStep = (): JSX.Element => (
                     </Text>
 
                     <ul className={st.list}>
-                        <li className={st.item}>How much you love Waves Ducks</li>
+                        <li className={st.item}>How much you love Arkimals</li>
                         <li className={st.item}>Any funny situations you got into while playing the game</li>
                         <li className={st.item}>Any good strategies for hunting</li>
                     </ul>

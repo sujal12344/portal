@@ -15,7 +15,7 @@ const getDomain = () =>
     process.env.NODE_ENV === 'development' ? 'https://staging.wavesducks.com' : 'https://wavesducks.com';
 const sendIndex = async (req, res) => {
     const defaultPageParams = {
-        title: 'Waves Ducks',
+        title: 'Arkimals',
         description: 'Build your own Ducks Empire based on NFTs',
         preview_image: `${getDomain()}/img/preview.png`,
         cacheId: req.query.cacheId,
@@ -51,7 +51,7 @@ const sendIndex = async (req, res) => {
                     if (!parameter) return sendFile(defaultPageParams);
                     _pageParams = {
                         ..._pageParams,
-                        title: `Portfolio of ${parameter} – Waves Ducks`,
+                        title: `Portfolio of ${parameter} – Arkimals`,
                         description: `The Duck Empire of ${parameter} as WavesDucks.com.`,
                         // preview_image: `${getDomain()}/img/waves-duck-hunters.png`
                         preview_image: `${getDomain()}/api/v1/preview/portfolio/${parameter}.png`,
@@ -77,8 +77,8 @@ const sendIndex = async (req, res) => {
                     _pageParams = {
                         title: `${duckDetails.name} (${generationName} on ${fullColorName}) with ${duck.rarity.toFixed(
                             0,
-                        )}% rarity – Waves Ducks`,
-                        description: `${duckDetails.name} duck with rarity ${duck.rarity.toFixed(0)}% – Waves Ducks`,
+                        )}% rarity – Arkimals`,
+                        description: `${duckDetails.name} duck with rarity ${duck.rarity.toFixed(0)}% – Arkimals`,
                         cacheId: defaultPageParams.cacheId,
                         preview_image: `${getDomain()}/api/v1/preview/duck/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`,
                     };
@@ -87,7 +87,7 @@ const sendIndex = async (req, res) => {
                 case 'spencerx': {
                     _pageParams = {
                         ..._pageParams,
-                        title: `SpencerX – Waves Ducks`,
+                        title: `SpencerX – Arkimals`,
                         description: `SpencerX introduces a series of personalized NFT ducks with 100% rarity`,
                         preview_image: `${getDomain()}/img/spencerx/sharing.png`,
                     };
@@ -96,7 +96,7 @@ const sendIndex = async (req, res) => {
                 case 'pokraslampas': {
                     _pageParams = {
                         ..._pageParams,
-                        title: `Pokras Lampas – Waves Ducks`,
+                        title: `Pokras Lampas – Arkimals`,
                         description: `Pokras Lampas introduces a series of personalized NFT ducks with 100% rarity`,
                         preview_image: `${getDomain()}/img/pokras/sharing.png`,
                     };
@@ -105,7 +105,7 @@ const sendIndex = async (req, res) => {
                 case 'yan': {
                     _pageParams = {
                         ..._pageParams,
-                        title: `Petr Yan – Waves Ducks`,
+                        title: `Petr Yan – Arkimals`,
                         description: `Petr Yan introduces a personalized NFT duck with 100% rarity`,
                         preview_image: `${getDomain()}/img/yan/sharing.png`,
                     };
@@ -114,7 +114,7 @@ const sendIndex = async (req, res) => {
                 case 'hunt': {
                     _pageParams = {
                         ..._pageParams,
-                        title: `Waves Ducks Hunt`,
+                        title: `Arkimals Hunt`,
                         description: `Hunt for rewards hidden all around you in augmented reality`,
                         preview_image: `${getDomain()}/img/hunt/sharing.png`,
                     };
@@ -123,7 +123,7 @@ const sendIndex = async (req, res) => {
                 case 'reward': {
                     _pageParams = {
                         ..._pageParams,
-                        title: `Waves Ducks Hunt`,
+                        title: `Arkimals Hunt`,
                         description: `Hunt for rewards hidden all around you in augmented reality`,
                         preview_image: `${getDomain()}/api/v1/preview/reward/${parameter}.png?t=${Date.now()}`,
                     };
@@ -148,10 +148,10 @@ const sendIndex = async (req, res) => {
                     _pageParams = {
                         title: `${animalDetails.name} (${generationName} with ${turtle.farmingPower.toFixed(
                             0,
-                        )} farm power – Waves Ducks`,
+                        )} farm power – Arkimals`,
                         description: `${animalDetails.name} turtle with farm power ${turtle.farmingPower.toFixed(
                             0,
-                        )} – Waves Ducks`,
+                        )} – Arkimals`,
                         cacheId: defaultPageParams.cacheId,
                         preview_image: `${getDomain()}/api/v1/preview/turtle/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`,
                     };

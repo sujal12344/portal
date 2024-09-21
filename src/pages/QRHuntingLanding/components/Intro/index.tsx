@@ -83,8 +83,8 @@ const Intro = ({ isFoundNewQrCode = false }: Props): JSX.Element => {
                     into the Raffle.
                 </li>
                 <li className={st.item}>
-                    <span className={commonSt.yellow}>Win 1 of precious Waves Ducks NFTs!</span> The more entries you
-                    get the greater your chances.
+                    <span className={commonSt.yellow}>Win 1 of precious Arkimals NFTs!</span> The more entries you get
+                    the greater your chances.
                 </li>
             </ol>
         </section>

@@ -2,8 +2,9 @@ import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
-import IconSVG from './IconSVG';
 import st from './Preloader.module.scss';
+// import ArkimalsSVG from './ArkimalsSVG';
+import IconSVG from './IconSVG';
 
 interface IProps {
     isFullSize?: boolean;

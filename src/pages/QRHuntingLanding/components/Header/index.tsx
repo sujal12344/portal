@@ -7,7 +7,7 @@ import st from './Header.module.scss';
 
 const Header = (): JSX.Element => (
     <Text as="p" className={cn(commonSt.section, st.header)}>
-        Waves Ducks Hunt Raffle
+        Arkimals Hunt Raffle
     </Text>
 );
 

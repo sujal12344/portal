@@ -38,7 +38,7 @@ const ConfidentialityModal = (): JSX.Element => {
 
             <p className={st.text}>
                 We collect personal data for only one purpose: when you have decided to take part in Waves Duck Hunt
-                Raffle, one of the Waves Ducks social activities, and submit your application.
+                Raffle, one of the Arkimals social activities, and submit your application.
             </p>
 
             <p className={st.text}>

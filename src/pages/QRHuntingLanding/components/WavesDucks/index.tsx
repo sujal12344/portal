@@ -34,14 +34,14 @@ const WavesDucks = (): JSX.Element => {
     return (
         <section className={cn(commonSt.section, st.section)}>
             <div className={st.mainPart}>
-                <Title className={cn(commonSt.title, st.title)}>What is Waves Ducks?</Title>
+                <Title className={cn(commonSt.title, st.title)}>What is Arkimals?</Title>
 
                 <Breeding />
 
                 <Text as="p" className={st.text}>
                     Meme-based NFT collection granting you access to unique experiences. Each duck is a collectible, a
-                    source of rewards, and a mighty character in Waves Ducks Metaverse. Duck’s genes determine its
-                    rarity, finance power, and abilities within the Metaverse’s worlds.
+                    source of rewards, and a mighty character in Arkimals Metaverse. Duck’s genes determine its rarity,
+                    finance power, and abilities within the Metaverse’s worlds.
                 </Text>
 
                 <ExternalLink className={st.link} href={ROUTES.HOME}>

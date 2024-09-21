@@ -26,8 +26,8 @@
         "keeper_not_installed": "설치되지 않음",
         "keeper_link": "웨이브 키퍼 사용",
         "MM_link": "Use Metamask",
-        "when_register": "Waves Ducks 게임에서 계정을 만들면 Waves.Exchange에서 자동으로 계정이 생성됩니다. 의심스러운 웹사이트에는 절대 로그인하지 마세요. Waves.Exchange 및 wavesducks.com 웹사이트를 통해서만 Waves Ducks 게임 기능에 액세스할 수 있습니다.",
-        "when_register_title": "Waves Ducks 게임에서 계정을 만들면 Waves",
+        "when_register": "Arkimals 게임에서 계정을 만들면 Waves.Exchange에서 자동으로 계정이 생성됩니다. 의심스러운 웹사이트에는 절대 로그인하지 마세요. Waves.Exchange 및 wavesducks.com 웹사이트를 통해서만 Arkimals 게임 기능에 액세스할 수 있습니다.",
+        "when_register_title": "Arkimals 게임에서 계정을 만들면 Waves",
         "description": "",
         "wx_seed_description": "",
         "keeper_description": "",
@@ -105,7 +105,7 @@
     },
     "metaverse": {
         "title": "Play 및 Earn",
-        "message": "만약 게임 개발자이고 Waves Duck Metaverse와 통합하고 싶다면 hi@wavesducks.com으로 메일 보내주세요",
+        "message": "만약 게임 개발자이고 Arkimals Metaverse와 통합하고 싶다면 hi@wavesducks.com으로 메일 보내주세요",
         "cards": {
             "wars": {
                 "title": "오리 전쟁",
@@ -216,7 +216,7 @@
         "tooltips": {
             "farming_power": "자리에서 오리가 양식할 수 있는 EGG의 수(월별). 월별 양식할 수 있는 총 EGG: {{perMonthProduction}}",
             "egg_to_claim": "당신의 오리에게서 지금 클레임할 수 있는 총 EGG 수",
-            "number_of_referrals": "귀하의 링크를 사용하여 Wave Ducks에 가입하고 오리를 부화시키거나 자리를 구입한 추천인의 수",
+            "number_of_referrals": "귀하의 링크를 사용하여 Arkimals에 가입하고 오리를 부화시키거나 자리를 구입한 추천인의 수",
             "referrals_rewards": "EGG의 수는 귀하의 추천을 통해 획득되었습니다(오리 부화 및 자리 구매에 대한 5% 보상)",
             "ducks_count": "농장에 있는 오리의 총 수",
             "farm_capitalization": "농장에 있는 모든 오리의 대략적인 비용입니다. 시장 가격은 희귀도, 유전자, 성취도 및 품종 상태에 따라 시장에서 마지막 20번의 거래에 대한 중간 가격으로 계산됩니다."
@@ -547,7 +547,7 @@
                 "title": "실제 가치 보상으로 황금 EGG를 찾는 AR 사냥",
                 "text_1": "개념. 오리는 오리 주인의 마지막 위치를 끊임없이 날아다니며 <span>보상이 들어 있는 황금 알을 낳습니다.</span> 시간이 다 떨어지기 전에 오리를 사냥하는 것이 목표입니다.",
                 "text_2": "요구 사항. 게임을 시작하려면 <span>오리</span>가 필요하고 오리를 게임에 보내려면 <span>AR 안경 세트</span>가 필요합니다. 오리를 게임에 보낸 후 7일 후에 잠금을 해제할 수 있습니다.",
-                "text_3": "보상. 황금 알을 찾을 때마다 Waves Duck Metaverse에서 사용하여 보상을 강화하거나 마켓플레이스에서 판매할 수 있는 <span>NFT, 토큰 또는 인벤토리 아이템</span>을 얻을 수 있습니다!",
+                "text_3": "보상. 황금 알을 찾을 때마다 Arkimals Metaverse에서 사용하여 보상을 강화하거나 마켓플레이스에서 판매할 수 있는 <span>NFT, 토큰 또는 인벤토리 아이템</span>을 얻을 수 있습니다!",
                 "text_4": "매개변수. <span>최대 산란 거리</span>, <span>하루에 알의 양</span> 및 <span>총 알 용량</span>은 오리의 유전자와 희귀도에 따라 다릅니다. 제한은 재설정될 수 있습니다. 최대 5회까지 추가요금이 발생합니다.",
                 "links": {
                     "landing": {
@@ -690,7 +690,7 @@
                 "instruction": {
                     "text_1": "오리는 Waves 네트워크에 잠겨 있고 Ethereum Blockchain에서 잠금 해제됩니다.",
                     "text_2": "희귀도가 50% 이상인 오리는 농사를 지을 예정입니다",
-                    "text_3": "오리는 자동으로 OpenSea.io의 \"Waves Ducks\" 컬렉션과 귀하가 보낸 주소에 연결된 프로필에 나타납니다.",
+                    "text_3": "오리는 자동으로 OpenSea.io의 \"Arkimals\" 컬렉션과 귀하가 보낸 주소에 연결된 프로필에 나타납니다.",
                     "text_4": "가격은 Opensea.io 인터페이스를 통해 설정됩니다."
                 },
                 "address": "주소",
@@ -1243,7 +1243,7 @@
         "heading_1": "EGG 스왑",
         "text_1": "우리는 생태계의 모든 제품에서 이전 토큰을 대체하는 새로운 EGG 토큰을 출시합니다.",
         "subheading_2": "EGG가 있는 경우 교체할 때입니다.",
-        "text_2": "그렇지 않으면 Waves Ducks를 계속 사용할 수 없습니다.",
+        "text_2": "그렇지 않으면 Arkimals를 계속 사용할 수 없습니다.",
         "subheading_3": "이 작업을 수행하는 이유는 무엇입니까?",
         "text_3": "최소한의 투자로 부분적인 EGG 구매를 활성화합니다.",
         "text_4": "Swop.fi의 유동성에 대한 공급자 및 거래자 위험을 줄이고 집단 농장 보상의 지불 빈도를 높입니다. 또한 EGG는 거래 수수료로 사용됩니다.",
@@ -1268,8 +1268,8 @@
             "faq_1_text": "NFT는 블록체인에 저장된 고유한 디지털 자산입니다",
             "faq_2_title": "그런데 그게 무슨 뜻이죠?",
             "faq_2_text": "음, 그것은 디지털 파일(노래, 예술 작품, 트레이딩 카드 또는 기타 무엇이든)을 블록체인에 하나의 수집 가능한 항목으로 보관할 수 있음을 의미합니다. NFT는 위조, 복사 또는 삭제하지 마세요",
-            "faq_3_title": "Waves Ducks란 무엇입니까?",
-            "faq_3_text": "Waves Ducks는 수집 가능한 NFT를 특징으로 하는 플레이 투 벌 게임입니다. 오리는 유명인과 밈의 디지털 이미지가 포함된 고유 토큰(NFT)입니다. 각 오리는 고유한 유전자형을 가지고 있어 희귀도를 결정합니다. 희귀도가 높을수록 , 오리의 가치가 높을수록 더 많은 EGG이 생산됩니다.",
+            "faq_3_title": "Arkimals란 무엇입니까?",
+            "faq_3_text": "Arkimals는 수집 가능한 NFT를 특징으로 하는 플레이 투 벌 게임입니다. 오리는 유명인과 밈의 디지털 이미지가 포함된 고유 토큰(NFT)입니다. 각 오리는 고유한 유전자형을 가지고 있어 희귀도를 결정합니다. 희귀도가 높을수록 , 오리의 가치가 높을수록 더 많은 EGG이 생산됩니다.",
             "faq_4_title": "전리품 상자가 무엇입니까?",
             "faq_4_text": "전리품 상자는 오리의 생산성을 향상시키거나 더 높은 희귀도를 위해 오리의 유전자를 조작함으로써 본질적으로 이득을 증가시키는 강력한 인공물을 얻을 기회를 제공하는 제한된 아이템입니다.",
             "faq_5_title": "$EGG 토큰이란 무엇입니까?",
@@ -1516,8 +1516,8 @@
             "buyout_button": "10000 웨이브에 대한 구매",
             "steps_question": "독특한 Super Rare Pokras Lampas Duck을 구입하는 방법은 무엇입니까?",
             "steps_step_1": "1단계",
-            "step_step_1_title": "Waves Ducks 계정 만들기",
-            "steps_step_1_text": "Waves Ducks는 Waves 블록체인의 게임입니다. 따라서 시작하려면 Waves 지갑이 필요합니다.",
+            "step_step_1_title": "Arkimals 계정 만들기",
+            "steps_step_1_text": "Arkimals는 Waves 블록체인의 게임입니다. 따라서 시작하려면 Waves 지갑이 필요합니다.",
             "step_step_1_details": "자세한 내용은 여기",
             "steps_step_2": "2단계",
             "steps_step_2_title": "입찰",
@@ -1525,8 +1525,8 @@
             "steps_step_3": "3단계",
             "step_step_3_title": "NFT 클레임",
             "step_step_3_text": " 낙찰자는 자신의 Wave 지갑에 Pokras Lampas Duck을 직접 받게 됩니다.",
-            "quot_title": "Wave Ducks는 정말 훌륭한 일을 해냈습니다!",
-            "quote_text": "오늘날 경제의 창의성은 종종 서로 다른 영역을 한데 모으는 경우가 많으며 블록체인 기반 게임 프로젝트는 탐색하고 협력하기에 가장 유망하고 흥미로운 프로젝트 중 하나입니다.\n\nWaves Ducks의 일원이 된 것을 기쁘게 생각합니다. 생태계를 만들고 글에 암호화된 두 가지 상반된 내용을 숨기는 나의 첫 게임 내 캐릭터 LUCK & WISDOM 오리를 만드세요. \n\n최고 속도로 소유자에게 $EGG 토큰을 가져오는 것 외에도 이 독특한 NFT는 주목할만한 표현이 될 것입니다. 새로운 디지털 시대의 서예. \n\n행운과 지혜의 균형은 말과 행동으로 모두 스스로 결정해야 합니다.",
+            "quot_title": "Arkimals는 정말 훌륭한 일을 해냈습니다!",
+            "quote_text": "오늘날 경제의 창의성은 종종 서로 다른 영역을 한데 모으는 경우가 많으며 블록체인 기반 게임 프로젝트는 탐색하고 협력하기에 가장 유망하고 흥미로운 프로젝트 중 하나입니다.\n\nArkimals의 일원이 된 것을 기쁘게 생각합니다. 생태계를 만들고 글에 암호화된 두 가지 상반된 내용을 숨기는 나의 첫 게임 내 캐릭터 LUCK & WISDOM 오리를 만드세요. \n\n최고 속도로 소유자에게 $EGG 토큰을 가져오는 것 외에도 이 독특한 NFT는 주목할만한 표현이 될 것입니다. 새로운 디지털 시대의 서예. \n\n행운과 지혜의 균형은 말과 행동으로 모두 스스로 결정해야 합니다.",
             "quote_author_name": "포크라스 람파스",
             "quote_author_occupation": "현대 예술가",
             "faq_1_title": "1. NFT란 무엇입니까?",
@@ -1534,7 +1534,7 @@
             "faq_2_title": "2. 하지만 그게 무슨 뜻이죠?",
             "faq_2_text": "음, 그것은 디지털 파일(노래, 예술 작품, 트레이딩 카드 또는 기타 무엇이든)을 블록체인에 하나의 수집 가능한 항목으로 보관할 수 있음을 의미합니다. NFT는 위조, 복사 또는 삭제하지 마세요",
             "faq_3_title": "3. 웨이브 덕이란 무엇입니까?",
-            "faq_3_text": "Waves Ducks는 수집 가능한 NFT를 특징으로 하는 플레이 투 벌 게임입니다. 오리는 유명인과 밈의 디지털 이미지가 포함된 고유 토큰(NFT)입니다. 각 오리는 고유한 유전자형을 가지고 있어 희귀도를 결정합니다. 희귀도가 높을수록 , 오리의 가치가 높을수록 더 많은 EGG이 생산됩니다.",
+            "faq_3_text": "Arkimals는 수집 가능한 NFT를 특징으로 하는 플레이 투 벌 게임입니다. 오리는 유명인과 밈의 디지털 이미지가 포함된 고유 토큰(NFT)입니다. 각 오리는 고유한 유전자형을 가지고 있어 희귀도를 결정합니다. 희귀도가 높을수록 , 오리의 가치가 높을수록 더 많은 EGG이 생산됩니다.",
             "faq_4_title": "4. $EGG 토큰이란 무엇입니까?",
             "faq_4_text": "$EGG 토큰은 다른 암호화폐나 현금으로 전환할 수 있는 게임 내 통화입니다. 자세한 내용은 여기를 참조하세요.",
             "faq_5_title": "5. 웨이브가 무엇인가요?",
@@ -1560,8 +1560,8 @@
             "buyout_button": "10000 웨이브에 대한 구매",
             "steps_question": "독특한 Super Rare Petr Yan Duck을 구입하는 방법은 무엇입니까?",
             "steps_step_1": "1단계",
-            "step_step_1_title": "Waves Ducks 계정 만들기",
-            "steps_step_1_text": "Waves Ducks는 Waves 블록체인의 게임입니다. 따라서 시작하려면 Waves 지갑이 필요합니다.",
+            "step_step_1_title": "Arkimals 계정 만들기",
+            "steps_step_1_text": "Arkimals는 Waves 블록체인의 게임입니다. 따라서 시작하려면 Waves 지갑이 필요합니다.",
             "step_step_1_details": "자세한 내용은 여기",
             "steps_step_2": "2단계",
             "steps_step_2_title": "입찰",
@@ -1578,7 +1578,7 @@
             "faq_2_title": "2. 하지만 그게 무슨 뜻이죠?",
             "faq_2_text": "음, 그것은 디지털 파일(노래, 예술 작품, 트레이딩 카드 또는 기타 무엇이든)을 블록체인에 하나뿐인 수집품으로 보관할 수 있음을 의미합니다. NFT는 위조, 복사 또는 삭제하지 마세요.",
             "faq_3_title": "3. 웨이브 덕이란 무엇입니까?",
-            "faq_3_text": "Waves Ducks는 수집 가능한 NFT를 특징으로 하는 플레이 투 벌 게임입니다. 오리는 유명인과 밈의 디지털 이미지가 포함된 고유 토큰(NFT)입니다. 각 오리는 고유한 유전자형을 가지고 있어 희귀도를 결정합니다. 희귀도가 높을수록 , 오리의 가치가 높을수록 더 많은 EGG이 생산됩니다.",
+            "faq_3_text": "Arkimals는 수집 가능한 NFT를 특징으로 하는 플레이 투 벌 게임입니다. 오리는 유명인과 밈의 디지털 이미지가 포함된 고유 토큰(NFT)입니다. 각 오리는 고유한 유전자형을 가지고 있어 희귀도를 결정합니다. 희귀도가 높을수록 , 오리의 가치가 높을수록 더 많은 EGG이 생산됩니다.",
             "faq_4_title": "4. $EGG 토큰이란 무엇입니까?",
             "faq_4_text": "$EGG 토큰은 다른 암호화폐나 현금으로 전환할 수 있는 게임 내 통화입니다. 자세한 내용은 여기를 참조하세요.",
             "faq_5_title": "5. 웨이브가 무엇인가요?",
@@ -1717,7 +1717,7 @@
         },
         "community": {
             "title": "커뮤니티",
-            "text": "게이머, 커뮤니티 구축자, 스트리머, 길드 등은 Waves Ducks의 성공에 기여한 것에 대해 보상을 받을 수 있습니다. 사랑을 표시하고 더 많은 $EGG를 벌기 위해 활동하세요.",
+            "text": "게이머, 커뮤니티 구축자, 스트리머, 길드 등은 Arkimals의 성공에 기여한 것에 대해 보상을 받을 수 있습니다. 사랑을 표시하고 더 많은 $EGG를 벌기 위해 활동하세요.",
             "button": "라운드에 참여",
             "cards": {
                 "mantles": {
@@ -1842,8 +1842,8 @@
         }
     },
     "spencer": {
-        "game": "Waves Ducks는 Waves 블록체인의 게임입니다. 따라서 시작하려면 Waves 지갑이 필요합니다. ",
-        "create_account": "Wave Ducks 계정 만들기",
+        "game": "Arkimals는 Waves 블록체인의 게임입니다. 따라서 시작하려면 Waves 지갑이 필요합니다. ",
+        "create_account": "Arkimals 계정 만들기",
         "details": "자세한 내용은 여기",
         "tokens": "BTC, ETH, USDT 또는 WAVES 토큰으로 입찰할 수 있습니다. ",
         "bid": "입찰",
@@ -1857,7 +1857,7 @@
         "accordion": {
             "ducks": {
                 "title": "1. 오리",
-                "text": "오리는 독특한 NFT이자 Waves Ducks Metaverse의 주인공입니다. 그들은 수집품이자 보상의 원천입니다. 각 오리는 Metaverse의 세계 내에서 희귀도, 농업 능력 및 능력을 결정하는 유전자 세트를 가지고 있습니다.",
+                "text": "오리는 독특한 NFT이자 Arkimals Metaverse의 주인공입니다. 그들은 수집품이자 보상의 원천입니다. 각 오리는 Metaverse의 세계 내에서 희귀도, 농업 능력 및 능력을 결정하는 유전자 세트를 가지고 있습니다.",
                 "buttons": {
                     "hatch": "오리 부화",
                     "구매": "오리를 구매합니다"
@@ -1875,7 +1875,7 @@
             },
             "tokens": {
                 "title": "2. 토큰들",
-                "text": "Waves Ducks는 자체 경제가 있는 세계입니다. 여기에 여러 유형의 토큰이 있습니다.",
+                "text": "Arkimals는 자체 경제가 있는 세계입니다. 여기에 여러 유형의 토큰이 있습니다.",
                 "links": {
                     "get_or_exchange_tokens": {
                         "title": "토큰을 얻거나 교환하는 방법",
@@ -1924,7 +1924,7 @@
             },
             "playAndEarn": {
                 "title": "5. 플레이 및 획득",
-                "text": "Waves Ducks Metaverse는 독특한 NFT 펑키 오리 이미지 컬렉션을 기반으로 하는 거대한 가상 세계 네트워크입니다. 다양한 방식으로 오리 캐릭터를 획득, 개발 및 수익화하거나 다양한 플레이 투 적립 모드에서 실제 보상을 받기 위해 완전히 무료로 시작하세요.",
+                "text": "Arkimals Metaverse는 독특한 NFT 펑키 오리 이미지 컬렉션을 기반으로 하는 거대한 가상 세계 네트워크입니다. 다양한 방식으로 오리 캐릭터를 획득, 개발 및 수익화하거나 다양한 플레이 투 적립 모드에서 실제 보상을 받기 위해 완전히 무료로 시작하세요.",
                 "links": {
                     "duck_paper": {
                         "title": "오리 페이퍼 2.0",

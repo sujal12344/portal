@@ -43,8 +43,8 @@
         "keeper_link": "Use Waves Keeper",
         "MM_link": "Use Metamask",
         "mobile_keeper_link": "Use Waves Keeper Mobile",
-        "when_register": "Al crear una cuenta en Waves Ducks Game, automáticamente crea una cuenta en Waves.Exchange. NUNCA inicie sesión en ningún sitio web sospechoso.  Puedes acceder a las funciones del juego Waves Ducks solo a través de los sitios web Waves.Exchange y Wavesducks.com.",
-        "when_register_title": "Al crear una cuenta en Waves Ducks Game...",
+        "when_register": "Al crear una cuenta en Arkimals Game, automáticamente crea una cuenta en Waves.Exchange. NUNCA inicie sesión en ningún sitio web sospechoso.  Puedes acceder a las funciones del juego Arkimals solo a través de los sitios web Waves.Exchange y Wavesducks.com.",
+        "when_register_title": "Al crear una cuenta en Arkimals Game...",
         "description": "",
         "wx_seed_description": "",
         "keeper_description": "",
@@ -188,8 +188,8 @@
         "allUpdates": "Todas las actualizaciones",
         "items": {
             "birthday": {
-                "title": "Un año con Waves Ducks!",
-                "text": "¡Hoy es el día! Hace apenas un año, se reveló al público Waves Ducks, que anunció el inicio de nuestro viaje como ducky. ¡Pongámonos un poco nostálgicos, recordemos cómo empezó todo y preparémonos para los eventos de celebración!",
+                "title": "Un año con Arkimals!",
+                "text": "¡Hoy es el día! Hace apenas un año, se reveló al público Arkimals, que anunció el inicio de nuestro viaje como ducky. ¡Pongámonos un poco nostálgicos, recordemos cómo empezó todo y preparémonos para los eventos de celebración!",
                 "link": {
                     "text": "Saber más",
                     "href": "https://medium.com/wavesprotocol/a-year-with-waves-ducks-5ec7dd2ff764"
@@ -311,7 +311,7 @@
             "waves_to_claim_canines": "Número total de WAVES que pueden ser reclamados ahora de tus caninos",
             "pete_to_claim_felines": "Número total de PETE que pueden ser reclamados ahora de tus felinos",
             "vegg_to_claim": "Número total de VEGG que pueden ser reclamados ahora de tus patos",
-            "number_of_referrals": "El número de referencias que se unieron a Waves Ducks usando tu enlace y eclosionaron un pato o compraron una percha",
+            "number_of_referrals": "El número de referencias que se unieron a Arkimals usando tu enlace y eclosionaron un pato o compraron una percha",
             "referrals_rewards": "El número de EGG obtenidos de tus referencias (recompensa del 5% por eclosionar patos y comprar perchas)",
             "ducks_count": "Número total de patos en tu granja",
             "turtles_count": "Número total de tortugas en tu granja",
@@ -1153,7 +1153,7 @@
                 "instruction": {
                     "text_1": "El pato será bloqueado en la red Waves y desbloqueado en la Blockchain de Ethereum",
                     "text_2": "Un pato con más del 50% de rareza será enviado a la granja",
-                    "text_3": "El pato aparecerá automáticamente en la colección “Waves Ducks” en OpenSea.io y en el perfil vinculado a la dirección a la que lo envíes",
+                    "text_3": "El pato aparecerá automáticamente en la colección “Arkimals” en OpenSea.io y en el perfil vinculado a la dirección a la que lo envíes",
                     "text_4": "El precio se fija a través de la interfaz de Opensea.io"
                 },
                 "address": "Dirección",
@@ -2155,7 +2155,7 @@
         "heading_1": "Intercambio de EGGs",
         "text_1": "Lanzamos un nuevo token EGG, reemplazando al anterior en todos los productos del ecosistema.",
         "subheading_2": "Si tienes EGG, es el momento de intercambiarlos",
-        "text_2": "De lo contrario, no podrás continuar usando Waves Ducks.",
+        "text_2": "De lo contrario, no podrás continuar usando Arkimals.",
         "subheading_3": "¿Por qué hacemos esto?",
         "text_3": "Para habilitar la compra parcial de EGG con inversiones minimizadas.",
         "text_4": "Para reducir los riesgos de liquidez de proveedores y comerciantes en Swop.fi y aumentar la frecuencia de pago de las recompensas de las granjas colectivas. Además, EGG se utilizará para las tarifas de transacción.",
@@ -2181,7 +2181,7 @@
             "faq_2_title": "¿Pero qué significa eso?",
             "faq_2_text": "Bueno, significa que un archivo digital (ya sea una canción, una obra de arte, una tarjeta coleccionable o cualquier otra cosa) se puede guardar en la cadena de bloques como un artículo coleccionable único. Los NFT no pueden ser falsificados, copiados ni eliminados",
             "faq_3_title": "¿Qué es Waves Duck?",
-            "faq_3_text": "Waves Ducks es un juego para ganar dinero que presenta NFT coleccionables. Los patos son tokens únicos (NFT) con imágenes digitales de celebridades y memes. Cada pato tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza , más valioso es el pato y más EGGS producirá",
+            "faq_3_text": "Arkimals es un juego para ganar dinero que presenta NFT coleccionables. Los patos son tokens únicos (NFT) con imágenes digitales de celebridades y memes. Cada pato tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza , más valioso es el pato y más EGGS producirá",
             "faq_4_title": "¿Qué son las cajas de botín?",
             "faq_4_text": "Las cajas de botín son artículos limitados que te ofrecen la oportunidad de obtener poderosos artefactos que esencialmente aumentan tus ganancias al mejorar la productividad de tus patos o al manipular sus genes para obtener una mayor rareza.",
             "faq_5_title": "¿Qué son los tokens $EGG?",
@@ -2720,8 +2720,8 @@
             "buyout_button": "Compra por 10000 waves",
             "steps_question": "¿Cómo comprar el exclusivo pato Pokras Lampas?",
             "steps_step_1": "paso 1",
-            "steps_step_1_title": "Crea una cuenta de Waves Ducks",
-            "steps_step_1_text": "Waves Ducks es un juego en la blockchain de Waves. Entonces, necesitas una billetera Waves para comenzar.",
+            "steps_step_1_title": "Crea una cuenta de Arkimals",
+            "steps_step_1_text": "Arkimals es un juego en la blockchain de Waves. Entonces, necesitas una billetera Waves para comenzar.",
             "steps_step_1_details": "Detalles aquí",
             "steps_step_2": "paso 2",
             "steps_step_2_title": "Hacer una oferta",
@@ -2730,7 +2730,7 @@
             "steps_step_3_title": "Reclamar el NFT",
             "steps_step_3_text": " La oferta ganadora recibirá el pato Pokras Lampas directamente en su billetera Waves.",
             "quote_title": "¡Wave patos ha hecho un gran trabajo!",
-            "quote_text": "La creatividad de la economía actual a menudo reúne diferentes dominios, y los proyectos de juegos basados en blockchain se encuentran entre los más prometedores y emocionantes para explorar y colaborar.\n\nEstoy feliz de formar parte del ecosistema Waves Ducks y crear mi primer personaje en el juego, el pato LUCK & WISDOM, que esconde dos opuestos cifrados en los escritos. \n\nAdemás de llevar tokens $EGG a máxima velocidad a su propietario, este NFT único también será una representación notable de la caligrafía en la nueva era digital. \n\nEn cuanto al equilibrio entre suerte y sabiduría, cada uno debería decidir por sí mismo, tanto de palabra como de hecho.",
+            "quote_text": "La creatividad de la economía actual a menudo reúne diferentes dominios, y los proyectos de juegos basados en blockchain se encuentran entre los más prometedores y emocionantes para explorar y colaborar.\n\nEstoy feliz de formar parte del ecosistema Arkimals y crear mi primer personaje en el juego, el pato LUCK & WISDOM, que esconde dos opuestos cifrados en los escritos. \n\nAdemás de llevar tokens $EGG a máxima velocidad a su propietario, este NFT único también será una representación notable de la caligrafía en la nueva era digital. \n\nEn cuanto al equilibrio entre suerte y sabiduría, cada uno debería decidir por sí mismo, tanto de palabra como de hecho.",
             "quote_author_name": "Pokras Lampas",
             "quote_author_occupation": "ARTISTA CONTEMPORÁNEO",
             "faq_1_title": "1. ¿Qué es un NFT?",
@@ -2738,7 +2738,7 @@
             "faq_2_title": "2. ¿Pero, qué significa eso?",
             "faq_2_text": "Bueno, significa que un archivo digital (ya sea una canción, una obra de arte, una tarjeta coleccionable o cualquier otra cosa) se puede guardar en la cadena de bloques como un artículo coleccionable único en su tipo. Los NFT no se pueden falsificar, copiar ni eliminar",
             "faq_3_title": "3. Qué es Waves Duck?",
-            "faq_3_text": "Waves Ducks es un play-to-earn que incluye NFT coleccionables. Los patos son tokens únicos (NFTs) con imágenes digitales de celebridades y memes. Cada pato tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza, más valioso será el pato y más EGG producirá.",
+            "faq_3_text": "Arkimals es un play-to-earn que incluye NFT coleccionables. Los patos son tokens únicos (NFTs) con imágenes digitales de celebridades y memes. Cada pato tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza, más valioso será el pato y más EGG producirá.",
             "faq_4_title": "4. ¿Qué son los tokens $EGG?",
             "faq_4_text": "Los tokens $EGG son monedas del juego que se pueden convertir en cualquier otra criptomoneda o efectivo, detalles aquí",
             "faq_5_title": "5. ¿Qué es Waves?",
@@ -2764,8 +2764,8 @@
             "buyout_button": "Compra por 10000 waves",
             "steps_question": "¿Cómo comprar el exclusivo pato Petr Yan?",
             "steps_step_1": "paso 1",
-            "steps_step_1_title": "Crea una cuenta de Waves Ducks",
-            "steps_step_1_text": "Waves Ducks es un juego en la blockchain de Waves. Entonces, necesitas una billetera Waves para comenzar.",
+            "steps_step_1_title": "Crea una cuenta de Arkimals",
+            "steps_step_1_text": "Arkimals es un juego en la blockchain de Waves. Entonces, necesitas una billetera Waves para comenzar.",
             "steps_step_1_details": "Detalles aquí",
             "steps_step_2": "paso 2",
             "steps_step_2_title": "Hacer una oferta",
@@ -2782,7 +2782,7 @@
             "faq_2_title": "2. ¿Pero, qué significa eso?",
             "faq_2_text": "Bueno, significa que un archivo digital (ya sea una canción, una obra de arte, una tarjeta coleccionable o cualquier otra cosa) se puede guardar en la cadena de bloques como un artículo coleccionable único en su tipo. Los NFT no se pueden falsificar, copiar ni eliminar.",
             "faq_3_title": "3. ¿Qué es Waves Duck?",
-            "faq_3_text": "Waves Ducks es un play-to-earn que incluye NFT coleccionables. Los patos son tokens únicos (NFTs) con imágenes digitales de celebridades y memes. Cada pato tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza, más valioso será el pato y más EGG producirá.",
+            "faq_3_text": "Arkimals es un play-to-earn que incluye NFT coleccionables. Los patos son tokens únicos (NFTs) con imágenes digitales de celebridades y memes. Cada pato tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza, más valioso será el pato y más EGG producirá.",
             "faq_4_title": "4. ¿Qué son los tokens $EGG?",
             "faq_4_text": "Los tokens $EGG son monedas del juego que se pueden convertir en cualquier otra criptomoneda o efectivo, detalles aquí",
             "faq_5_title": "5. ¿Qué es Waves?",
@@ -2794,7 +2794,7 @@
         "maikel": {
             "banner_title": "Maikel Delacalle",
             "banner_subtitle_1": "Famoso artista español",
-            "banner_subtitle_2": "entra en el metaverso de waves Ducks",
+            "banner_subtitle_2": "entra en el metaverso de Arkimals",
             "banner_description_1": "Te presentamos los patos NFT personalizados con rareza del 100%",
             "banner_description_2": "— Único en su clase<br/>— Velocidad máxima de farming de $EGG<br/>— No reproducible",
             "countdown": "La subasta termina en:",
@@ -2806,8 +2806,8 @@
             "place_bid_button": "Hacer una oferta",
             "buyout_button": "Comprar por 50000 waves",
             "steps_question": "¿Cómo comprar el exclusivo pato Maikel?",
-            "game": "Waves Ducks es un juego en la blockchain de Waves. Entonces, necesitas una billetera Waves para comenzar. ",
-            "create_account": "Crea una cuenta de Waves Ducks",
+            "game": "Arkimals es un juego en la blockchain de Waves. Entonces, necesitas una billetera Waves para comenzar. ",
+            "create_account": "Crea una cuenta de Arkimals",
             "details": "Detalles aquí",
             "tokens": "Puede realizar una oferta en tokens BTC, ETH, USDT o WAVES. ",
             "bid": "Hacer una oferta",
@@ -2817,8 +2817,8 @@
             "step_2": "paso 2",
             "step_3": "paso 3",
             "bottom_text": "El titular de este NFT podrá obtener entradas gratuitas para el conciertos de Maikel y un meeting personal en el backstage.",
-            "quoteTitle": "¡Waves Ducks es un gran proyecto!",
-            "quoteContent": "Varias mecánicas de juego hacen que sea divertido y fácil formar parte de este mundo, además de obtener una experiencia única y valiosos premios. Y ahora soy parte del Metaverso de Waves Ducks",
+            "quoteTitle": "¡Arkimals es un gran proyecto!",
+            "quoteContent": "Varias mecánicas de juego hacen que sea divertido y fácil formar parte de este mundo, además de obtener una experiencia única y valiosos premios. Y ahora soy parte del Metaverso de Arkimals",
             "quoteName": "Maikel Delacalle",
             "quoteText": "famoso artista español",
             "faq_1_title": "1. ¿Qué es un NFT?",
@@ -2826,7 +2826,7 @@
             "faq_2_title": "2. ¿Pero, qué significa eso?",
             "faq_2_text": "Bueno, significa que un archivo digital (ya sea una canción, una obra de arte, una tarjeta coleccionable o cualquier otra cosa) se puede guardar en la cadena de bloques como un artículo coleccionable único en su tipo. Los NFT no se pueden falsificar, copiar ni eliminar.",
             "faq_3_title": "3. ¿Qué es Waves Duck?",
-            "faq_3_text": "Waves Ducks es un play-to-earn que incluye NFT coleccionables. Los patos son tokens únicos (NFTs) con imágenes digitales de celebridades y memes. Cada pato tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza, más valioso será el pato y más EGG producirá.",
+            "faq_3_text": "Arkimals es un play-to-earn que incluye NFT coleccionables. Los patos son tokens únicos (NFTs) con imágenes digitales de celebridades y memes. Cada pato tiene su propio genotipo, lo que determina su rareza. Cuanto mayor sea la rareza, más valioso será el pato y más EGG producirá.",
             "faq_4_title": "4. ¿Qué son los tokens $EGG?",
             "faq_4_text": "Los tokens $EGG son monedas del juego que se pueden convertir en cualquier otra criptomoneda o efectivo, detalles aquí",
             "faq_5_title": "5. ¿Qué es Waves?",
@@ -2916,7 +2916,7 @@
             "round": "ronda"
         },
         "intro": {
-            "intro__title": "Waves Ducks",
+            "intro__title": "Arkimals",
             "intro__textBlock--first": "Sociedad de NFT secreta , que le otorga acceso a experiencias únicas",
             "intro__textBlock--second": "Cada pato es un objeto coleccionable, una fuente de recompensas y un personaje poderoso en la extensa red de juegos online y offline.",
             "btn": {
@@ -2984,7 +2984,7 @@
             "title": "Economía de propiedades del jugador",
             "marketplace": "Mercado de WD",
             "open-sea": "Opensea.io",
-            "desc": "Los patos y los items de Waves Ducks están representados por tokens no fungibles, conocidos como NFT. Es por eso que usted es realmente es dueño de sus activos digitales. Como jugador, puedes comprarlos y venderlos libremente en el mercado."
+            "desc": "Los patos y los items de Arkimals están representados por tokens no fungibles, conocidos como NFT. Es por eso que usted es realmente es dueño de sus activos digitales. Como jugador, puedes comprarlos y venderlos libremente en el mercado."
         },
         "in_game": {
             "title": "Números del juego",
@@ -2997,7 +2997,7 @@
         },
         "community": {
             "title": "Comunidad",
-            "text": "Los jugadores, creadores de comunidades, streamers, grupos y más, pueden ser recompensados por contribuir al éxito de Waves Ducks. Muestre su amor y manténgase activo para ganar más $EGG.",
+            "text": "Los jugadores, creadores de comunidades, streamers, grupos y más, pueden ser recompensados por contribuir al éxito de Arkimals. Muestre su amor y manténgase activo para ganar más $EGG.",
             "button": "Participar en rondas",
             "cards": {
                 "mantles": {
@@ -3141,8 +3141,8 @@
         }
     },
     "spencer": {
-        "game": "Waves Ducks es un juego en la blockchain de Waves. Entonces, necesitas una billetera Waves para comenzar. ",
-        "create_account": "Crea una cuenta de Waves Ducks",
+        "game": "Arkimals es un juego en la blockchain de Waves. Entonces, necesitas una billetera Waves para comenzar. ",
+        "create_account": "Crea una cuenta de Arkimals",
         "details": "Detalles aquí",
         "tokens": "Puede realizar una oferta en tokens BTC, ETH, USDT o WAVES. ",
         "bid": "Hacer una oferta",
@@ -3156,7 +3156,7 @@
         "accordion": {
             "ducks": {
                 "title": "1. patos",
-                "text": "Los patos son NFT únicos y los personajes principales del metaverso de Waves Ducks. Son objetos coleccionables y una fuente de recompensas. Cada pato tiene un conjunto de genes que determinan su rareza, poder de ferming y habilidades dentro de los mundos del Metaverso.",
+                "text": "Los patos son NFT únicos y los personajes principales del metaverso de Arkimals. Son objetos coleccionables y una fuente de recompensas. Cada pato tiene un conjunto de genes que determinan su rareza, poder de ferming y habilidades dentro de los mundos del Metaverso.",
                 "buttons": {
                     "hatch": "Incubar un pato",
                     "buy": "Comprar un pato"
@@ -3174,7 +3174,7 @@
             },
             "tokens": {
                 "title": "2. Tokens",
-                "text": "Waves Ducks es un mundo con su propia economía. Tenemos varios tipos de tokens aquí.",
+                "text": "Arkimals es un mundo con su propia economía. Tenemos varios tipos de tokens aquí.",
                 "links": {
                     "get_or_exchange_tokens": {
                         "title": "Cómo obtener o intercambiar tokens",
@@ -3223,7 +3223,7 @@
             },
             "playAndEarn": {
                 "title": "5. Juega y gana",
-                "text": "Waves Ducks Metaverse es una red en expansión de mundos virtuales basada en una colección NFT única de imágenes originales de Duck. Adquiere, desarrolla y monetiza tus personajes de pato de diferentes maneras o comienza de forma totalmente gratuita para recibir recompensas reales en múltiples modos play-to-earn.",
+                "text": "Arkimals Metaverse es una red en expansión de mundos virtuales basada en una colección NFT única de imágenes originales de Duck. Adquiere, desarrolla y monetiza tus personajes de pato de diferentes maneras o comienza de forma totalmente gratuita para recibir recompensas reales en múltiples modos play-to-earn.",
                 "links": {
                     "duck_paper": {
                         "title": "Duck Paper 2.0",
@@ -3417,7 +3417,7 @@
             },
             "egg": {
                 "title": "Este es el token EGG",
-                "text_1": "Es el token principal del metaverso de Waves Ducks.",
+                "text_1": "Es el token principal del metaverso de Arkimals.",
                 "text_2": "El precio actual es de"
             },
             "core_team_1": {
@@ -3429,7 +3429,7 @@
             },
             "duck": {
                 "title": "El pato",
-                "text_1": "El pato es el centro del metaverso de Waves Ducks. Lo necesitarás para realizar casi todas las acciones de la dockinga. Cada pato tiene un nombre y un número de serie.",
+                "text_1": "El pato es el centro del metaverso de Arkimals. Lo necesitarás para realizar casi todas las acciones de la dockinga. Cada pato tiene un nombre y un número de serie.",
                 "text_2": "Puede conseguir un pato en el Mercado de un miembro de nuestra comunidad, para criarlo y luego crecer a partir de un patito, o conseguirlo en una incubadora."
             },
             "genotype": {
@@ -3549,7 +3549,7 @@
                 "move_and_earn": {
                     "item": {
                         "title": "3. Muévete y gana",
-                        "text_1": "Waves Ducks Hunt es un juego de realidad aumentada sobre la búsqueda de tesoros. Necesitarás un dispositivo móvil con GPS para localizar y abrir los Golden EGGs, que aparecen como si estuvieran en tu ubicación en el mundo real.",
+                        "text_1": "Arkimals Hunt es un juego de realidad aumentada sobre la búsqueda de tesoros. Necesitarás un dispositivo móvil con GPS para localizar y abrir los Golden EGGs, que aparecen como si estuvieran en tu ubicación en el mundo real.",
                         "text_2": "El pato vuela alrededor de la última ubicación conocida del jugador y pone Golden EGGs con recompensas en su interior. El objetivo es cazarlos antes de que se agote el tiempo.",
                         "buttons": {
                             "hunt": {
@@ -3732,7 +3732,7 @@
         },
         "third_step": {
             "title": "Obtener un pato",
-            "description": "Para seguir cazando, necesitarás un NFT de Waves Ducks. Compra uno en el mercado.",
+            "description": "Para seguir cazando, necesitarás un NFT de Arkimals. Compra uno en el mercado.",
             "subsection": {
                 "title": "APY de hasta el 300% $spice",
                 "description": "La tasa anual equivalente es la tasa real de rendimiento de una inversión, basada en el precio de mercado del duck."
@@ -3740,7 +3740,7 @@
         },
         "metaverse": {
             "title": "Repite y explora el metaverso",
-            "description": "Caza para entrar en el metaverso de Waves Ducks, un mundo online de juegos play2earn. Puedes usar tus recompensas en los juegos para luchar, competir o criar patos NFT y construir tu propio imperio de ducks.",
+            "description": "Caza para entrar en el metaverso de Arkimals, un mundo online de juegos play2earn. Puedes usar tus recompensas en los juegos para luchar, competir o criar patos NFT y construir tu propio imperio de ducks.",
             "link": "Más información"
         },
         "socials": {
@@ -3773,7 +3773,7 @@
             }
         },
         "step_2": {
-            "title": "¿Eres un cazador de patos al que le encantan Waves Ducks y quieres contárselo al mundo? ¡Queremos tu ayuda!",
+            "title": "¿Eres un cazador de patos al que le encantan Arkimals y quieres contárselo al mundo? ¡Queremos tu ayuda!",
             "text": "Puedes ganar hasta $40 en $EGG si tu vídeo aparece en la campaña de lanzamiento de nuestra nueva aplicación móvil.",
             "cards": {
                 "easy": {
@@ -3784,7 +3784,7 @@
                         "time": "30 Segundos"
                     },
                     "text": "Sólo tienes que poner tu teléfono en modo horizontal y grabar un vídeo contándoselo al mundo:",
-                    "item_1": "Cuánto amas Waves Ducks",
+                    "item_1": "Cuánto amas Arkimals",
                     "item_2": "Alguna situación graciosa en la que te hayas visto envuelto mientras jugabas",
                     "item_3": "Alguna buena estrategia para cazar"
                 },

@@ -8,7 +8,7 @@ import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 
 import SidebarNavItem from './SidebarNavItem';
 import MetaVerseBtn from '../MetaVerseBtn';
-import icoPortfolio from './img/portfolio.svg';
+import icoPortfolio from './img/portfolio-logo.svg';
 import icoMarketplace from './img/marketplace.svg';
 import icoRentalplace from './img/rentalplace.svg';
 import icoPool from './img/pool.svg';

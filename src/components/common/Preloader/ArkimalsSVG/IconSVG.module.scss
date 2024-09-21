@@ -1,0 +1,36 @@
+.logoSvgInitialColor {
+    fill: #4b4f59;
+    animation: duck-load 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.logoSvgBgColor {
+    animation: duck-bg-load 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes duck-bg-load {
+    0% {
+        opacity: 0.9;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+
+    99% {
+        opacity: 0.9;
+    }
+}
+
+@keyframes duck-load {
+    0% {
+        fill: #4b4f59;
+    }
+
+    50% {
+        fill: #3a3f4a;
+    }
+
+    99% {
+        fill: #4b4f59;
+    }
+}

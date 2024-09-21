@@ -20,7 +20,7 @@ const Logo: FC<IProps> = ({ to = ROUTES.HOME, onClick, className, isMinimalistic
     <Link to={to} className={cn(st.logoContainer, className)} onClick={onClick}>
         <Icon size="large" item={icoLogo} />
 
-        {!isMinimalistic && <img className={st.logoText} src={logoText} alt="Waves Ducks" />}
+        {!isMinimalistic && <img className={st.logoText} src={logoText} alt="Arkimals" />}
     </Link>
 );
 

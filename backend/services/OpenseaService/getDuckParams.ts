@@ -151,10 +151,10 @@ Achievements: ${achievements.map((achievement) => ACHIEVEMENT_NAME[achievement])
 Farming power: ${farmingPower} EGG/mo  
   
 ***  
-Ducks are unique NFTs and the main characters of the Waves Ducks Metaverse. They are collectibles and a source of rewards. Each duck has a set of genes determining its rarity, farming power, and abilities within the Metaverse’s worlds. Acquire, develop and monetize your duck characters in different ways or get started free to receive real rewards in multiple play-and-earn modes.  
+Ducks are unique NFTs and the main characters of the Arkimals Metaverse. They are collectibles and a source of rewards. Each duck has a set of genes determining its rarity, farming power, and abilities within the Metaverse’s worlds. Acquire, develop and monetize your duck characters in different ways or get started free to receive real rewards in multiple play-and-earn modes.  
   
 ***  
-Ducks on the collection get automatically staked and generate a reward in Waves Ducks EGGs for the future buyer, which can be claimed after bringing it back to Waves Blockchain.  
+Ducks on the collection get automatically staked and generate a reward in Arkimals EGGs for the future buyer, which can be claimed after bringing it back to Waves Blockchain.  
   
 ${generatedAmountString}  
   

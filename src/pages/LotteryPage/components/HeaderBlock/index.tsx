@@ -21,7 +21,7 @@ const HeaderBlock: FC<{ buttonText: string }> = ({ buttonText }) => {
     return (
         <section className={st.background}>
             <div className={st.content}>
-                <h1 className={st.title}>Waves Ducks</h1>
+                <h1 className={st.title}>Arkimals</h1>
                 <h2 className={st.subtitle}>
                     <img className={st.crazy} src={crazy} alt="crazy" /> raffle
                 </h2>
