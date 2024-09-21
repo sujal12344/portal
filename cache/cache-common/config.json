@@ -12,7 +12,7 @@
         "COUPONS_DAPP_ADDRESS": "3P7aVqHv6fXkYuS4sRW2K17ENZMsbXi3sPV",
         "DUCK_BREEDER_DAPP_ADDRESS": "3P9REuLBnYBafDqtEu6hfzs2Rv2haSU158y",
         "TURTLES_BREEDER_DAPP_ADDRESS": "3PAAYogFMWzD3enj9WaBhmrfj7pEuAqRXVG",
-        "MUTANT_BREEDING_DAPP_ADDRESS":"3PKygHiLgLC16j5bNP1T3UUudmH98Pp2v8o",
+        "MUTANT_BREEDING_DAPP_ADDRESS": "3PKygHiLgLC16j5bNP1T3UUudmH98Pp2v8o",
         "CANINES_BREEDER_DAPP_ADDRESS": "3PFWCFZLxTbCiPFwuXWFJsCyv4pcPP8dP6t",
         "FELINES_BREEDER_DAPP_ADDRESS": "3PMisRTMyePn3R2HAJbXT58QpGoEhj25v7J",
         "LEGACY_FARMING_DAPP_ADDRESS": "3PH75p2rmMKCV2nyW4TsAdFgFtmc61mJaqA",
@@ -59,8 +59,8 @@
         "READER_PORT": 8005,
         "WRITER_PORT": 8006,
         "WRITER_HOST": "http://localhost",
-        "SENTRY_KEY": "https://c301959b81565c7d897a4c64091df4c8@o4506956638388224.ingest.us.sentry.io/4506956640485376",
-        "WRITER_SENTRY_KEY": "https://c301959b81565c7d897a4c64091df4c8@o4506956638388224.ingest.us.sentry.io/4506956640485376",
+        "SENTRY_KEY": "https://b91d3b7d0f6b71fa65739fcdc41dfa1a@sentry.blackturtle.eu/2",
+        "WRITER_SENTRY_KEY": "https://b91d3b7d0f6b71fa65739fcdc41dfa1a@sentry.blackturtle.eu/2",
         "ROLLBAR_KEY": "309031f2def64127a384953dc2c62f27",
         "RENT_DAPP_ADDRESS": "3P8FgFUEvZCD1c6FkZM3zT5eYezocydyxDD",
         "HUNT_URL": "http://localhost:9001"
@@ -122,12 +122,12 @@
         "READER_PORT": 8005,
         "WRITER_PORT": 8006,
         "WRITER_HOST": "http://localhost",
-        "SENTRY_KEY": "https://c301959b81565c7d897a4c64091df4c8@o4506956638388224.ingest.us.sentry.io/4506956640485376",
-        "WRITER_SENTRY_KEY": "https://c301959b81565c7d897a4c64091df4c8@o4506956638388224.ingest.us.sentry.io/4506956640485376",
+        "SENTRY_KEY": "https://b91d3b7d0f6b71fa65739fcdc41dfa1a@sentry.blackturtle.eu/2",
+        "WRITER_SENTRY_KEY": "https://b91d3b7d0f6b71fa65739fcdc41dfa1a@sentry.blackturtle.eu/2",
         "ROLLBAR_KEY": "309031f2def64127a384953dc2c62f27",
         "RENT_DAPP_ADDRESS": "3P355gZeQTTSwE5Cynz9FQekvWJRhASBHFC",
         "HUNT_URL": "http://localhost:9001",
-        "MUTANT_BREEDING_DAPP_ADDRESS":"",
+        "MUTANT_BREEDING_DAPP_ADDRESS": "",
         "MUTANT_FARMING_DAPP_ADDRESS": "3PH1jsDiwuCB18go9PN6hpgiLRGQCf1A22h"
     },
     "production": {
@@ -187,12 +187,12 @@
         "READER_PORT": 8005,
         "WRITER_PORT": 8006,
         "WRITER_HOST": "http://cache-writer",
-        "SENTRY_KEY": "https://c301959b81565c7d897a4c64091df4c8@o4506956638388224.ingest.us.sentry.io/4506956640485376",
-        "WRITER_SENTRY_KEY": "https://c301959b81565c7d897a4c64091df4c8@o4506956638388224.ingest.us.sentry.io/4506956640485376",
+        "SENTRY_KEY": "https://b91d3b7d0f6b71fa65739fcdc41dfa1a@sentry.blackturtle.eu/2",
+        "WRITER_SENTRY_KEY": "https://b91d3b7d0f6b71fa65739fcdc41dfa1a@sentry.blackturtle.eu/2",
         "ROLLBAR_KEY": "309031f2def64127a384953dc2c62f27",
         "RENT_DAPP_ADDRESS": "3P355gZeQTTSwE5Cynz9FQekvWJRhASBHFC",
         "HUNT_URL": "http://hunt:9001",
-        "MUTANT_BREEDING_DAPP_ADDRESS":"",
+        "MUTANT_BREEDING_DAPP_ADDRESS": "",
         "MUTANT_FARMING_DAPP_ADDRESS": "3PH1jsDiwuCB18go9PN6hpgiLRGQCf1A22h"
     }
 }

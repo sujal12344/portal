@@ -25,7 +25,7 @@ const loggerService = {
         };
 
         init({
-            dsn: 'https://c301959b81565c7d897a4c64091df4c8@o4506956638388224.ingest.us.sentry.io/4506956640485376',
+            dsn: 'https://b91d3b7d0f6b71fa65739fcdc41dfa1a@sentry.blackturtle.eu/2',
             integrations: [new BrowserTracing(), new CaptureConsole({ levels: ['error'] })],
             tracesSampleRate: 0,
             debug: isDevEnv(),
