@@ -11,6 +11,7 @@ import goldenEggsServices from '../services/golden-eggs';
 import ducksStorage from '../local-storages/ducks';
 import farmsStorage from '../local-storages/farms';
 import { IFarm } from '../database/models/farms';
+import axios from 'axios';
 
 type Egg = {
     id: string;
@@ -181,12 +182,29 @@ class WebsocketsHandlers {
 
     async handleMessage(message: ArrayBuffer) {
         const socketMessage: TSocketMessage = JSON.parse(arrayBufferToString(message));
-
-        if (socketMessage.type === SocketMessageTypesEnum.Location) {
-            return websocketsHandlers.onLocationSend(socketMessage.data);
+        try {
+            if (socketMessage.type === SocketMessageTypesEnum.Location) {
+                return await this.onLocationSend(socketMessage.data);
+            }
+        } catch (e) {
+            console.error(e);
+            sendMessage({ text: `Error while handling message HUNT: ${e.message}` });
         }
     }
 }
+
+const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN ?? '6722187123:AAET148cqVM8BaPWllBa8Tn3Br5_oZtA2Z8';
+const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID ?? '-4016398016';
+//TODO CLEAN THIS UP
+const sendMessage = async (msg: { text: string }) => {
+    try {
+        return await axios.get(
+            `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${msg.text}`,
+        );
+    } catch (error) {
+        console.error('Error while sending message to telegram', error);
+    }
+};
 
 const websocketsHandlers = new WebsocketsHandlers();
 

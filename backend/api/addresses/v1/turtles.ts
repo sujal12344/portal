@@ -21,34 +21,34 @@ const parseStringArray = (query: string | ParsedQs | Array<string | ParsedQs>): 
     return [];
 };
 
-// TurtleDetailsRoutes.get('/:address/turtles', async (req, res) => {
-//     const { address } = req.params;
+TurtleDetailsRoutes.get('/:address/turtles', async (req, res) => {
+    const { address } = req.params;
 
-//     try {
-//         const withStakedOn = parseStringArray(req.query.withStakedOn);
-//         const withParam = parseStringArray(req.query.with);
-//         const free = withStakedOn.includes('none');
-//         const onSale = withStakedOn.includes('auction');
-//         const inFarming = withStakedOn.includes('farming');
-//         const withBreedStatus = withParam.includes('breedStatus');
-//         const withFarmingStats = withParam.includes('farmingStats');
-//         const withAchievements = withParam.includes('achievements');
+    try {
+        const withStakedOn = parseStringArray(req.query.withStakedOn);
+        const withParam = parseStringArray(req.query.with);
+        const free = withStakedOn.includes('none');
+        const onSale = withStakedOn.includes('auction');
+        const inFarming = withStakedOn.includes('farming');
+        const withBreedStatus = withParam.includes('breedStatus');
+        const withFarmingStats = withParam.includes('farmingStats');
+        const withAchievements = withParam.includes('achievements');
 
-//         const turtles = await turtlesService.getReadyAnimals(address, {
-//             getFreeAnimals: free,
-//             getOnSale: onSale,
-//             getCanBreedStatus: withBreedStatus,
-//             getFarmingRewards: withFarmingStats,
-//             getAchievements: withAchievements,
-//             getOnFarming: inFarming,
-//         });
+        const turtles = await turtlesService.getReadyAnimals(address, {
+            getFreeAnimals: free,
+            getOnSale: onSale,
+            getCanBreedStatus: withBreedStatus,
+            getFarmingRewards: withFarmingStats,
+            getAchievements: withAchievements,
+            getOnFarming: inFarming,
+        });
 
-//         res.status(200).json(turtles);
-//     } catch (e) {
-//         logError(e, '[GET_TURTLES_API][ERROR]', address);
-//         httpClientErrorHandler(e, res);
-//     }
-// });
+        res.status(200).json(turtles);
+    } catch (e) {
+        logError(e, '[GET_TURTLES_API][ERROR]', address);
+        httpClientErrorHandler(e, res);
+    }
+});
 
 TurtleDetailsRoutes.get('/:address/turtles/farming', async (req, res) => {
     const { address } = req.params;

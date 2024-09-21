@@ -10,7 +10,6 @@ import { AuthorizationException } from '../structures/exceptions';
 import goldenEggsServices from './golden-eggs';
 import PetsService from '../PetsService';
 import apiService from '../ApiService';
-import duck from '../../../backend/game/models/duck';
 
 interface RopeOptions {
     ownerLastLocation: TLocation;
@@ -191,6 +190,7 @@ const ropeService = {
     calcRopeStatusAndPrice,
     isRopeEnabledForUser,
     getRopePrice,
+    increaseRopeSize,
 };
 
 export default ropeService;

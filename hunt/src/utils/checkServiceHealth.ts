@@ -1,4 +1,6 @@
 import process from 'process';
+import huntDiscountsRepository from '../repository/hunt-discounts';
+import ropeService from '../services/rope';
 
 const processStartTime = new Date();
 
@@ -10,6 +12,7 @@ interface ServiceHealthResult {
     duration: number;
     upTime: number;
     date: string;
+    userMethods: object;
 }
 
 interface ServiceHealthArgs {
@@ -29,7 +32,9 @@ export async function checkServiceHealth({
 
     const endTime = process.hrtime(startTime);
     const duration = (endTime[0] * 1e9 + endTime[1]) / 1e6; // Duration in milliseconds
-
+    //TODO: IMRPOVE THIS, add here more usefull checks
+    const address = '3PP1x7WrpDhwvRkbC85WpzBe3xcanUDY4mY';
+    const discount = await huntDiscountsRepository.getRopeDiscount(address);
     return {
         name,
         status: 'Healthy',
@@ -38,6 +43,10 @@ export async function checkServiceHealth({
         duration,
         upTime: upTimeInSeconds,
         date: new Date().toISOString(),
+        userMethods: {
+            address,
+            discount,
+        },
     };
 }
 

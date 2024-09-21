@@ -3,7 +3,7 @@ import * as https from 'https';
 import * as uws from 'uWebSockets.js';
 import { address as getAddressFromKey } from '@waves/ts-lib-crypto';
 
-import { IAuthorization, ICheat, ISocialNetwork, IUserSettings, TLocation, TOpenEggRequest } from './config/types';
+import { IAuthorization, ICheat, ISocialNetwork, IUserSettings, TOpenEggRequest } from './config/types';
 import { parseIntParam, log, isDevEnv, isStageEnv, checkDBConnection, checkServiceHealth } from './utils';
 import { jsonBodyParser } from './middlewares/parsers';
 import {
