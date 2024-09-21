@@ -212,7 +212,16 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
                 genoTypeList[animal.genotype] = 1;
             }
         });
-        const possibilities = possibleAnimals.map((animal) => ({
+
+        const uniqueAnimalsMap = new Map<string, { name: string; issuer: string; genotype: string }>();
+
+        possibleAnimals.forEach((animal) => {
+            if (!uniqueAnimalsMap.has(animal.genotype)) {
+                uniqueAnimalsMap.set(animal.genotype, animal);
+            }
+        });
+
+        const possibilities = Array.from(uniqueAnimalsMap.values()).map((animal) => ({
             ...animal,
             probability: (genoTypeList[animal.genotype] / possibleAnimalNames.length) * 100,
         }));

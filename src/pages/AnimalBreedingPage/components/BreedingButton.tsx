@@ -70,7 +70,7 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
                 case 'ducks':
                     {
                         const { waitForTransaction } = await transactionService.invokeAuthService(
-                            authService.startMutantHatching,
+                            authService.breedDucks,
                             authType,
                             selectedFirstAnimal.assetId,
                             selectedSecondAnimal.assetId,
