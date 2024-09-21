@@ -30,6 +30,11 @@ jobs:
         with:
           fetch-depth: 50
 
+      - uses: sonarsource/sonarqube-scan-action@master
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+          
       - name: Check if frontend files have changes
         uses: marceloprado/has-changed-path@v1.0.1
         id: frontend-has-changes
