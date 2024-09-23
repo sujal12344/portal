@@ -1,6 +1,7 @@
 import * as sentryLoggerService from '@sentry/node';
 import '@sentry/tracing';
 import type { CaptureContext } from '@sentry/types';
+const { nodeProfilingIntegration } = require('@sentry/profiling-node');
 
 import { configService } from './config/ConfigService';
 import { log } from './utils';
@@ -14,15 +15,19 @@ export enum SentryLoggingTags {
 }
 
 const getSentryLoggerService = () => {
-    if (process.env.NODE_ENV === 'production' && !process.env.LOCAL_PROD) {
+    if ((process.env.NODE_ENV === 'production' && !process.env.LOCAL_PROD) || process.env.SENTRY === 'enabled') {
         sentryLoggerService.init({
             dsn: configService.getValue('SENTRY_KEY'),
+            integrations: [
+                // Add our Profiling integration
+                nodeProfilingIntegration(),
+            ],
             debug: process.env.NODE_ENV !== 'production',
             environment: process.env.NODE_ENV,
             attachStacktrace: true,
             tracesSampleRate: 1.0,
         });
-
+        log('Sentry is enabled');
         return sentryLoggerService;
     }
 
