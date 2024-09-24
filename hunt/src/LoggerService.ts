@@ -21,7 +21,9 @@ const getSentryLoggerService = () => {
             integrations: [
                 // Add our Profiling integration
                 nodeProfilingIntegration(),
-                sentryLoggerService.captureConsoleIntegration(),
+                sentryLoggerService.captureConsoleIntegration({
+                    levels: ['error'],
+                }),
             ],
             debug: process.env.NODE_ENV !== 'production',
             environment: process.env.NODE_ENV,
