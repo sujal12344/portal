@@ -40,7 +40,7 @@ jobs:
         uses: marceloprado/has-changed-path@v1.0.1
         id: frontend-has-changes
         with:
-          paths: src shared .github
+          paths: src shared .github package.json
 
       - name: Check if backend files have changes
         uses: marceloprado/has-changed-path@v1.0.1
