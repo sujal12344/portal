@@ -139,7 +139,7 @@ jobs:
       repository-projects: write
     steps:
       - name: Tagging current build run
-        uses: mathieudutour/github-tag-action@v6.1
+        uses: mathieudutour/github-tag-action@v6.2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: staging/v${{ github.run_number }}
@@ -544,7 +544,7 @@ jobs:
           delete_release: false
 
       - name: Bump version and push version tag
-        uses: mathieudutour/github-tag-action@v6.1
+        uses: mathieudutour/github-tag-action@v6.2
         if: needs.check-changes.outputs.web-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -552,7 +552,7 @@ jobs:
           tag_prefix:
 
       - name: Bump version and push version tag
-        uses: mathieudutour/github-tag-action@v6.1
+        uses: mathieudutour/github-tag-action@v6.2
         if: needs.check-changes.outputs.web-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -568,7 +568,7 @@ jobs:
           delete_release: false
 
       - name: Bump version and push version tag
-        uses: mathieudutour/github-tag-action@v6.1
+        uses: mathieudutour/github-tag-action@v6.2
         if: needs.check-changes.outputs.scan-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -576,7 +576,7 @@ jobs:
           tag_prefix:
 
       - name: Bump version and push version tag
-        uses: mathieudutour/github-tag-action@v6.1
+        uses: mathieudutour/github-tag-action@v6.2
         if: needs.check-changes.outputs.scan-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -592,7 +592,7 @@ jobs:
           delete_release: false
 
       - name: Bump version and push version tag
-        uses: mathieudutour/github-tag-action@v6.1
+        uses: mathieudutour/github-tag-action@v6.2
         if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -600,7 +600,7 @@ jobs:
           tag_prefix:
 
       - name: Bump version and push version tag
-        uses: mathieudutour/github-tag-action@v6.1
+        uses: mathieudutour/github-tag-action@v6.2
         if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -616,7 +616,7 @@ jobs:
           delete_release: false
 
       - name: Bump version and push version tag
-        uses: mathieudutour/github-tag-action@v6.1
+        uses: mathieudutour/github-tag-action@v6.2
         if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -624,7 +624,7 @@ jobs:
           tag_prefix:
 
       - name: Bump version and push version tag
-        uses: mathieudutour/github-tag-action@v6.1
+        uses: mathieudutour/github-tag-action@v6.2
         if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -640,7 +640,7 @@ jobs:
           delete_release: false
 
       - name: Bump version and push version tag
-        uses: mathieudutour/github-tag-action@v6.1
+        uses: mathieudutour/github-tag-action@v6.2
         if: needs.check-changes.outputs.hunt-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -648,7 +648,7 @@ jobs:
           tag_prefix:
 
       - name: Bump version and push version tag
-        uses: mathieudutour/github-tag-action@v6.1
+        uses: mathieudutour/github-tag-action@v6.2
         if: needs.check-changes.outputs.hunt-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -664,7 +664,7 @@ jobs:
           delete_release: false
 
       - name: Bump version and push version tag
-        uses: mathieudutour/github-tag-action@v6.1
+        uses: mathieudutour/github-tag-action@v6.2
         if: needs.check-changes.outputs.images-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -672,7 +672,7 @@ jobs:
           tag_prefix:
 
       - name: Bump version and push version tag
-        uses: mathieudutour/github-tag-action@v6.1
+        uses: mathieudutour/github-tag-action@v6.2
         if: needs.check-changes.outputs.images-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
