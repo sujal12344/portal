@@ -31,11 +31,6 @@ jobs:
         with:
           fetch-depth: 50
 
-      - uses: sonarsource/sonarqube-scan-action@master
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
-          
       - name: Check if frontend files have changes
         uses: marceloprado/has-changed-path@v1.0.1
         id: frontend-has-changes
@@ -437,3 +432,32 @@ jobs:
           GIT_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
           GH_REGISTRY: "ghcr.io"
           IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-ducks-image-service:pr-check"
+
+
+  sonar:
+    name: Sonar
+    runs-on: waves
+    needs:
+      [
+        backend-typescript,
+        backend-integration-test,
+        backend-lint,
+        frontend-typescript,
+        frontend-lint,
+      ]
+    container:
+      image: tkhoa2711/debian-curl
+    steps:
+      - name: Install git
+        run: apt-get update && apt-get install -y git && git config --global --add safe.directory /__w/portal/portal
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+
+      - uses: sonarsource/sonarqube-scan-action@master
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+          

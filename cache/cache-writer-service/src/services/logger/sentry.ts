@@ -12,11 +12,17 @@ const getSentryLoggerService = () => {
             integrations: [
                 // Add our Profiling integration
                 nodeProfilingIntegration(),
+                sentryLogger.captureConsoleIntegration(),
             ],
             debug: process.env.NODE_ENV !== 'production',
             environment: process.env.NODE_ENV,
             attachStacktrace: true,
             tracesSampleRate: 1.0,
+            initialScope: {
+                tags: {
+                    service: 'cache-writer-service',
+                },
+            },
         });
         log('Sentry is enabled');
         return sentryLogger;

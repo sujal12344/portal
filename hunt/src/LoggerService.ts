@@ -21,11 +21,17 @@ const getSentryLoggerService = () => {
             integrations: [
                 // Add our Profiling integration
                 nodeProfilingIntegration(),
+                sentryLoggerService.captureConsoleIntegration(),
             ],
             debug: process.env.NODE_ENV !== 'production',
             environment: process.env.NODE_ENV,
             attachStacktrace: true,
             tracesSampleRate: 1.0,
+            initialScope: {
+                tags: {
+                    service: 'hunt',
+                },
+            },
         });
         log('Sentry is enabled');
         return sentryLoggerService;

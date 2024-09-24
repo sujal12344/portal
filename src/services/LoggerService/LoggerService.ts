@@ -1,5 +1,4 @@
 import * as Sentry from '@sentry/react';
-import { CaptureConsole } from '@sentry/integrations';
 
 import { isDevEnv } from '$shared/utils';
 
@@ -26,12 +25,23 @@ const loggerService = {
         Sentry.init({
             dsn: 'https://c301959b81565c7d897a4c64091df4c8@o4506956638388224.ingest.us.sentry.io/4506956640485376',
             integrations: [
-                new Sentry.BrowserTracing(),
-                new Sentry.BrowserProfilingIntegration(),
-                new Sentry.BrowserProfilingIntegration(),
-                new CaptureConsole({ levels: ['error'] }),
+                Sentry.browserTracingIntegration(),
+                Sentry.browserProfilingIntegration(),
+                Sentry.captureConsoleIntegration({ levels: ['error'] }),
+                Sentry.feedbackIntegration({
+                    // Additional SDK configuration goes in here, for example:
+                    colorScheme: 'system',
+                }),
+                Sentry.replayIntegration({
+                    // Additional SDK configuration goes in here, for example:
+                    maskAllText: true,
+                    blockAllMedia: true,
+                }),
             ],
             tracesSampleRate: 1,
+            profilesSampleRate: 1.0,
+            replaysSessionSampleRate: 0.1,
+            replaysOnErrorSampleRate: 1.0,
             debug: isDevEnv(),
             environment: process.env.NODE_ENV,
             attachStacktrace: true,
