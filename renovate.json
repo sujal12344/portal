@@ -2,5 +2,78 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+"packageRules": [
+
+    {
+      "groupName": "all non-major dependencies npm",
+      "groupSlug": "all-minor-patch-npm",
+      "matchDatasources": [
+        "npm"
+      ],
+      "matchDepTypes": [
+        "dependencies"
+      ],
+      "matchPackageNames": [
+        "*"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
+    },
+    {
+      "groupName": "all non-major dependencies pypi",
+      "groupSlug": "all-minor-patch-pypi",
+      "matchDatasources": [
+        "pypi"
+      ],
+      "matchDepTypes": [
+        "dependencies"
+      ],
+      "matchPackageNames": [
+        "*"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
+    },
+    {
+      "groupName": "all non-major other npm",
+      "groupSlug": "all-minor-patch-other-npm",
+      "matchDatasources": [
+        "npm"
+      ],
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "matchPackageNames": [
+        "*"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
+    },
+    {
+      "groupName": "all non-major other pypi",
+      "groupSlug": "all-minor-patch-other-pypi",
+      "matchDatasources": [
+        "pypi"
+      ],
+      "matchDepTypes": [
+        "dev"
+      ],
+      "matchPackageNames": [
+        "*"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
+    }
   ]
+
+  
 }
