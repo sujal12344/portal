@@ -12,7 +12,7 @@ jobs:
     container:
       image: tkhoa2711/debian-curl
     steps:
-      - uses: actions/delete-package-versions@v4
+      - uses: actions/delete-package-versions@v5
         with: 
           package-name: 'staging-waves-ducks'
           package-type: 'container'
@@ -24,7 +24,7 @@ jobs:
     container:
       image: tkhoa2711/debian-curl
     steps:
-      - uses: actions/delete-package-versions@v4
+      - uses: actions/delete-package-versions@v5
         with: 
           package-name: 'staging-waves-hunt'
           package-type: 'container'
@@ -34,7 +34,7 @@ jobs:
     name: 'Clean staging waves cache reader'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/delete-package-versions@v4
+      - uses: actions/delete-package-versions@v5
         with: 
           package-name: 'staging-waves-cache-reader'
           package-type: 'container'
