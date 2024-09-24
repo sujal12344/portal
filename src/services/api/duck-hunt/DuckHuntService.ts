@@ -74,7 +74,7 @@ class FrontendDuckHuntService extends CommonThirdPartyService {
             return data;
         } catch (e) {
             const error = e as AxiosError;
-            throw new Error(error?.response?.data?.message as string | undefined);
+            throw new Error(error?.response?.statusText as string | undefined);
         }
     };
 
