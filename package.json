@@ -114,7 +114,7 @@
         "react-isolated-scroll": "^0.1.1",
         "react-jdenticon": "0.0.9",
         "react-number-format": "^5.4.0",
-        "react-query": "^3.34.19",
+        "@tanstack/react-query": "^4.0.5",
         "react-redux": "^7.2.5",
         "react-router": "5.2.0",
         "react-router-dom": "5.2.0",
