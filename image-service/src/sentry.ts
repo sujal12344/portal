@@ -8,6 +8,12 @@ if ((process.env.NODE_ENV === 'production' && !process.env.LOCAL_PROD) || proces
         integrations: [
             // Add our Profiling integration
             nodeProfilingIntegration(),
+            Sentry.captureConsoleIntegration({
+                levels: ['error'],
+            }),
+            Sentry.debugIntegration(),
+            Sentry.extraErrorDataIntegration(),
+            Sentry.sessionTimingIntegration(),
         ],
         debug: process.env.NODE_ENV !== 'production',
         environment: process.env.NODE_ENV,

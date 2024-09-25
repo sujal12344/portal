@@ -1,3 +1,4 @@
+import sentryLoggerService from './LoggerService';
 import 'dotenv-flow/config';
 import * as https from 'https';
 import * as uws from 'uWebSockets.js';
@@ -27,7 +28,6 @@ import rewardsService from './RewardsService';
 import boostersService from './BoostersService';
 import shotsService from './ShotsService';
 import petsService from './PetsService';
-import sentryLoggerService from './LoggerService';
 import userSettingsService from './UserSettingsService';
 import appConfigService from './AppConfigService';
 import statsService from './StatsService';

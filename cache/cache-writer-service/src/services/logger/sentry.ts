@@ -15,6 +15,9 @@ const getSentryLoggerService = () => {
                 sentryLogger.captureConsoleIntegration({
                     levels: ['error'],
                 }),
+                sentryLogger.debugIntegration(),
+                sentryLogger.extraErrorDataIntegration(),
+                sentryLogger.sessionTimingIntegration(),
             ],
             debug: process.env.NODE_ENV !== 'production',
             environment: process.env.NODE_ENV,

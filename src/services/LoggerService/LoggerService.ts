@@ -37,14 +37,26 @@ const loggerService = {
                     maskAllText: true,
                     blockAllMedia: true,
                 }),
+                Sentry.contextLinesIntegration(),
+                Sentry.debugIntegration(),
+                Sentry.httpClientIntegration(),
+                Sentry.replayCanvasIntegration(),
+                Sentry.sessionTimingIntegration(),
+                Sentry.extraErrorDataIntegration(),
             ],
             tracesSampleRate: 1,
             profilesSampleRate: 1.0,
-            replaysSessionSampleRate: 0.1,
+            replaysSessionSampleRate: 1,
             replaysOnErrorSampleRate: 1.0,
             debug: isDevEnv(),
             environment: process.env.NODE_ENV,
             attachStacktrace: true,
+            sendDefaultPii: true,
+            initialScope: {
+                tags: {
+                    service: 'web',
+                },
+            },
         });
         console.log('Sentry is enabled');
     },

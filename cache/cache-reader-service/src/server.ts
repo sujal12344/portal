@@ -1,7 +1,8 @@
+import './sentry';
 import express from 'express';
 import cors from 'cors';
 import axios from 'axios';
-
+import * as Sentry from '@sentry/node';
 import { configService } from '../../cache-common/ConfigService';
 import apiRouter from './api';
 
@@ -24,6 +25,7 @@ app.get('*', (req, res) => {
 });
 
 const startServer = () => {
+    Sentry.setupExpressErrorHandler(app);
     app.listen(port, () => {
         console.log(`Cache backend at http://localhost:${port}`);
     });
