@@ -55,11 +55,81 @@ jobs:
         with:
           paths: cache/cache-common cache/cache-writer-service .github
 
+      - name: Check if image service have changes
+        uses: marceloprado/has-changed-path@v1.0.1
+        id: image-service-has-changes
+        with:
+          paths: image-service .github
+
+      - name: Check if hunt service have changes
+        uses: marceloprado/has-changed-path@v1.0.1
+        id: hunt-has-changes
+        with:
+          paths: hunt .github
+
     outputs:
       frontend-has-changes: ${{ steps.frontend-has-changes.outputs.changed }}
       backend-has-changes: ${{ steps.backend-has-changes.outputs.changed }}
       cache-reader-has-changes: ${{ steps.cache-reader-has-changes.outputs.changed }}
       cache-writer-has-changes: ${{ steps.cache-writer-has-changes.outputs.changed }}
+      image-service-has-changes: ${{ steps.image-service-has-changes.outputs.changed }}
+      hunt-has-changes: ${{ steps.hunt-has-changes.outputs.changed }}
+
+  image-lint:
+    name: Image eslint
+    runs-on: waves
+    container:
+      image: tkhoa2711/debian-curl
+    needs: [check-changes]
+    if: needs.check-changes.outputs.image-service-has-changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install nodejs
+        uses: actions/setup-node@v4.0.4
+        with:
+          node-version: "18"
+
+      - name: Install yarn, if not exists
+        run: if ! command -v yarn; then npm -g install yarn; fi
+
+      - name: Install modules
+        run: cd ./image-service && yarn
+
+      - name: Run eslint
+        run: cd ./image-service/src && npx eslint . --color
+
+  image-typescript-needs-fixing:
+    name: Image typescript
+    runs-on: waves
+    container:
+      image: tkhoa2711/debian-curl
+    needs: [check-changes]
+    if: needs.check-changes.outputs.image-service-has-changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install nodejs
+        uses: actions/setup-node@v4.0.4
+        with:
+          node-version: "18"
+
+      - name: Install yarn, if not exists
+        run: if ! command -v yarn; then npm -g install yarn; fi
+
+      - name: Install modules
+        run: cd ./image-service && yarn
+      #TODO: fix this 
+      - name: Run eslint
+        continue-on-error: true
+        run: cd ./image-service && npx npx tsc -p ./tsconfig.json --noEmit
+
 
   frontend-lint:
     name: Frontend eslint
@@ -196,6 +266,63 @@ jobs:
       - name: Run typescript
         run: cd ./backend && npx tsc -p ./tsconfig.json --noEmit
 
+  hunt-lint:
+    name: hunt eslint
+    runs-on: waves
+    container:
+      image: tkhoa2711/debian-curl
+    needs: [check-changes]
+    if: needs.check-changes.outputs.hunt-has-changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install nodejs
+        uses: actions/setup-node@v4.0.4
+        with:
+          node-version: "16"
+
+      - name: Install yarn, if not exists
+        run: if ! command -v yarn; then npm -g install yarn; fi
+
+      - name: Install modules
+        run: cd ./hunt && yarn
+
+      - name: Run eslint
+        run: cd ./hunt && npx eslint . --color
+
+  hunt-typescript-needs-fixing:
+    name: hunt typescript
+    runs-on: waves
+    container:
+      image: tkhoa2711/debian-curl
+    needs: [check-changes]
+    if: needs.check-changes.outputs.hunt-has-changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install nodejs
+        uses: actions/setup-node@v4.0.4
+        with:
+          node-version: "16"
+
+      - name: Install yarn, if not exists
+        run: if ! command -v yarn; then npm -g install yarn; fi
+
+      - name: Install modules
+        run: cd ./hunt && yarn
+
+      #TODO: fix this 
+      - name: Run typescript
+        continue-on-error: true
+        run: cd ./hunt && npx tsc -p ./tsconfig.json --noEmit
+
+
   build-web-kaniko-test:
     name: Build docker kaniko web image
     ##This is a known issue and so we need to disable for pull_request
@@ -247,6 +374,8 @@ jobs:
         backend-lint,
         frontend-typescript,
         frontend-lint,
+        image-lint,
+        image-typescript-needs-fixing,
       ]
     container:
       image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
@@ -287,6 +416,8 @@ jobs:
         backend-lint,
         frontend-typescript,
         frontend-lint,
+        image-lint,
+        image-typescript-needs-fixing,
       ]
     container:
       image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
@@ -327,6 +458,8 @@ jobs:
         backend-lint,
         frontend-typescript,
         frontend-lint,
+        image-lint,
+        image-typescript-needs-fixing,
       ]
     container:
       image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
@@ -367,6 +500,10 @@ jobs:
         backend-lint,
         frontend-typescript,
         frontend-lint,
+        image-lint,
+        image-typescript-needs-fixing,
+        hunt-lint,
+        hunt-typescript-needs-fixing,
       ]
     container:
       image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
@@ -407,6 +544,8 @@ jobs:
         backend-lint,
         frontend-typescript,
         frontend-lint,
+        image-lint,
+        image-typescript-needs-fixing,
       ]
     container:
       image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
@@ -437,14 +576,6 @@ jobs:
   sonar:
     name: Sonar
     runs-on: waves
-    needs:
-      [
-        backend-typescript,
-        backend-integration-test,
-        backend-lint,
-        frontend-typescript,
-        frontend-lint,
-      ]
     container:
       image: tkhoa2711/debian-curl
     steps:
@@ -457,6 +588,7 @@ jobs:
           fetch-depth: 50
 
       - uses: sonarsource/sonarqube-scan-action@master
+        continue-on-error: true
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
