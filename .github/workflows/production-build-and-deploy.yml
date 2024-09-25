@@ -154,7 +154,7 @@ jobs:
       packages: write
       contents: read
     container:
-      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
     steps:
       - name: Build and Push Image to GHCR with kaniko
         run: |
@@ -185,7 +185,7 @@ jobs:
     if: needs.check-changes.outputs.scan-has-changes == 'true'
     runs-on: waves
     container:
-      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
     steps:
       - name: Build and Push Image to GHCR with kaniko
         run: |
@@ -216,7 +216,7 @@ jobs:
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
     container:
-      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
     steps:
       - name: Build and Push Image to GHCR with kaniko
         run: |
@@ -247,7 +247,7 @@ jobs:
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
     container:
-      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
     steps:
       - name: Build and Push Image to GHCR with kaniko
         run: |
@@ -278,7 +278,7 @@ jobs:
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.hunt-has-changes == 'true'
     container:
-      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
     steps:
       - name: Build and Push Image to GHCR with kaniko
         run: |
@@ -309,7 +309,7 @@ jobs:
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.images-has-changes == 'true'
     container:
-      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
     steps:
       - name: Build and Push Image to GHCR with kaniko
         run: |

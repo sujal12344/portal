@@ -211,7 +211,7 @@ jobs:
         frontend-lint,
       ]
     container:
-      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
     steps:
       - name: Build and Push Image to GHCR with kaniko
         run: |
@@ -249,7 +249,7 @@ jobs:
         frontend-lint,
       ]
     container:
-      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
     steps:
       - name: Build and Push Image to GHCR with kaniko
         run: |
@@ -289,7 +289,7 @@ jobs:
         frontend-lint,
       ]
     container:
-      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
     steps:
       - name: Build and Push Image to GHCR with kaniko
         run: |
@@ -329,7 +329,7 @@ jobs:
         frontend-lint,
       ]
     container:
-      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
     steps:
       - name: Build and Push Image to GHCR with kaniko
         run: |
@@ -369,7 +369,7 @@ jobs:
         frontend-lint,
       ]
     container:
-      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
     steps:
       - name: Build and Push Image to GHCR with kaniko
         run: |
@@ -409,7 +409,7 @@ jobs:
         frontend-lint,
       ]
     container:
-      image: gcr.io/kaniko-project/executor:v1.20.0-debug # the kaniko image
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug # the kaniko image
     steps:
       - name: Build and Push Image to GHCR with kaniko
         run: |
