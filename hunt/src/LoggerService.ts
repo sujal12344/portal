@@ -34,6 +34,7 @@ const getSentryLoggerService = () => {
                     service: 'hunt',
                 },
             },
+            profilesSampleRate: 1.0,
         });
         log('Sentry is enabled');
         return sentryLoggerService;
