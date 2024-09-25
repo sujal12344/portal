@@ -75,7 +75,7 @@ jobs:
           fetch-depth: 1
 
       - name: Install nodejs
-        uses: actions/setup-node@v4.0.2
+        uses: actions/setup-node@v4.0.4
         with:
           node-version: "16"
 
@@ -102,7 +102,7 @@ jobs:
           fetch-depth: 1
 
       - name: Install nodejs
-        uses: actions/setup-node@v4.0.2
+        uses: actions/setup-node@v4.0.4
         with:
           node-version: "16"
 
@@ -129,7 +129,7 @@ jobs:
           fetch-depth: 1
 
       - name: Install nodejs
-        uses: actions/setup-node@v4.0.2
+        uses: actions/setup-node@v4.0.4
         with:
           node-version: "16"
 
@@ -156,7 +156,7 @@ jobs:
           fetch-depth: 1
 
       - name: Install nodejs
-        uses: actions/setup-node@v4.0.2
+        uses: actions/setup-node@v4.0.4
         with:
           node-version: "18"
 
@@ -183,7 +183,7 @@ jobs:
           fetch-depth: 1
 
       - name: Install nodejs
-        uses: actions/setup-node@v4.0.2
+        uses: actions/setup-node@v4.0.4
         with:
           node-version: "16"
 
