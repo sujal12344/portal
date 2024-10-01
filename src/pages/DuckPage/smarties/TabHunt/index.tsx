@@ -36,7 +36,7 @@ const TabHunt: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const { data: glassesCount } = useGlasses();
     const { handleSend, handleBuyAndSend } = useHuntHandlers();
     const { nftId } = useParams<{ nftId: duckId }>();
-    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const isOwnedByCurrentAddress = useOwnedByCurrentAddress(data.owner);
     const userHasGlasses = Boolean(glassesCount);
     const glassesPriceTitle = glassesPrice ? glassesPrice / DECIMAL.SPICE : 0;
     const { hunt: { totalCapacity = 0, laidEggs = 0, initialTotalCapacity = 0 } = {} } = data ?? {};

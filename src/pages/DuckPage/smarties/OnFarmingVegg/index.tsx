@@ -15,13 +15,13 @@ import useClaimHandler from './hooks/useClaimHandlers';
 import st from './OnFarmingVegg.module.scss';
 import { getStatistics } from './config';
 
-const OnFarmingVegg: FC = () => {
+const OnFarmingVegg: FC<{ owner: string }> = ({ owner }) => {
     const { nftId } = useRouteParams(ROUTES.DUCK);
     const { t } = useTranslation();
 
     const { data, data: { veggFarmingParams } = {} } = useDuckDetailsV2(nftId);
     const handleClaim = useClaimHandler();
-    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
 
     if (!data) {
         return null;

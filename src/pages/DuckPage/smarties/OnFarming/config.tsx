@@ -16,17 +16,16 @@ export const getStatistics = ({
     data: IDuckDetailsV2 & IDuckDetailsLocked;
     t: TFunction;
 }): StatisticsProps['items'] => {
-    const { farmingParams } = data || {};
+    const { farmingParams, farmingPower = 0 } = data || {};
+
     return [
         {
             title: t('duckpage.main_tab.on_farming.statistics.farming_power'),
-            value: `${
-                farmingParams?.estimatedFarmingPower !== undefined ? farmingParams?.estimatedFarmingPower.toFixed(2) : 0
-            } Farming Power`,
+            value: `${farmingPower || 0} Farming Power`,
         },
         {
             title: t('duckpage.main_tab.on_farming.statistics.total_claimed'),
-            value: `${farmingParams?.claimed !== undefined ? farmingParams.claimed / 1e8 : 0 / 1e8} EGG`,
+            value: `${(farmingParams?.claimed ? farmingParams.claimed / 1e8 : 0).toFixed(4)} EGG`,
         },
         {
             title: t('duckpage.main_tab.on_farming.statistics.to_be_claimed'),
@@ -34,13 +33,10 @@ export const getStatistics = ({
         },
         {
             title: t('duckpage.main_tab.on_farming.statistics.estimated_earning'),
-            value: `~${
-                farmingParams?.globalFarmingPower && farmingParams?.estimatedFarmingPower
-                    ? (((40 * 30.4) / farmingParams.globalFarmingPower) * farmingParams.estimatedFarmingPower).toFixed(
-                          4,
-                      )
-                    : 0
-            } EGG`,
+            value:
+                farmingParams && farmingParams.globalFarmingPower
+                    ? `~${(((40 * 30.4) / farmingParams.globalFarmingPower) * farmingPower).toFixed(4)} EGG`
+                    : `0 EGG`,
         },
     ];
 };

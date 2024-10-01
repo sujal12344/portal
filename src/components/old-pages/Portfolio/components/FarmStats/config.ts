@@ -90,7 +90,7 @@ interface IGetItems {
 type TGetItem = {
     isVisible: boolean;
     icon: string;
-    value: string;
+    value: string | number;
     tooltipText: string;
     title: string;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -177,7 +177,7 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
     const toClaimsFelines = (Number(felinesToClaim) / 1e8).toFixed(2);
     const shareVeggFarmingPower = (Number(userVeggFarmingPower) / Number(globalFarmingPowerVegg)) * 100;
     const duckVeggFarmingTab = [Tabs.OnVeggFarming];
-    console.log(userVeggFarmingPower);
+
     return [
         {
             isVisible: turtleTabs.includes(activeTab),
@@ -272,7 +272,7 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
             title: 'portfolio.ducks_number',
         },
         {
-            isVisible: !showDefault,
+            isVisible: false,
             icon: capitalizationIcon,
             value: getDuckPrice({ loaded, ducksPrice, items }),
             tooltipText: 'portfolio.tooltips.farm_capitalization',
@@ -299,7 +299,7 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
         {
             isVisible: duckVeggFarmingTab.includes(activeTab),
             icon: veggWithInfoIcon,
-            value: toClaimVegg === '...' ? null : toClaimVegg,
+            value: toClaimVegg === '...' ? 0 : toClaimVegg,
             tooltipText: 'portfolio.tooltips.vegg_to_claim',
             title: 'portfolio.vegg_to_claim',
         },

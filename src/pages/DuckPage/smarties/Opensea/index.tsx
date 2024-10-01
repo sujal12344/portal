@@ -16,7 +16,7 @@ import { useOwnedByCurrentAddress } from '../../hooks';
 import useSendToOpensea from './hooks';
 import st from './Opensea.module.scss';
 
-const Opensea: FC = () => {
+const Opensea: FC<{ owner: string }> = ({ owner }) => {
     const history = useHistory();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
@@ -31,7 +31,7 @@ const Opensea: FC = () => {
     const [disabled, setDisabled] = useState(false);
     const [address, setAddress] = useState('');
 
-    const isOwnedByCurrentAddress = useOwnedByCurrentAddress(isDuck);
+    const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
 
     const handleChange = useEffectiveCallback(({ currentTarget: { value } }) => {
         setAddressInvalid(false);

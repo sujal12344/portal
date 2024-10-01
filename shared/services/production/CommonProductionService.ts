@@ -31,6 +31,8 @@ import CommonFelinesIncubatorService from '$shared/services/felines-incubator/Co
 
 import CommonAnimalsIncubatorService from '../animals-incubator/CommonAnimalsIncubatorService';
 import { isFakeAnimal } from '$shared/domain/animals';
+import { getAddress } from '$shared/domain/constants';
+import { calculateFpWithBasePower } from '$shared/utils/calculateFarmPower';
 
 type GenotypeAmounts = {
     byGenotypeAndGeneration: Record<string, number>;
@@ -46,6 +48,8 @@ const calculateRarity = <T extends { issuer: addressId; name: string }>(amountOf
     const rarity = (1 / Math.sqrt(amount)) * 100;
     return Number.isNaN(rarity) ? 100 : rarity;
 };
+
+const VEGG_FARMING_DAPP = getAddress('VEGG_FARMING_DAPP');
 
 abstract class CommonProductionService {
     protected abstract helperService: CommonHelperService;
@@ -187,21 +191,23 @@ abstract class CommonProductionService {
     };
 
     addVEggProduction = async (ducks: Array<EnrichedDuck>): Promise<Array<veggEnrichedDuck>> => {
+        const globalData = await this.farmingService.fetchGlobalData();
         const ducksWithEggProduction = ducks.map(async (duck) => {
-            //console.log('ADD VEGG DUCK', duck);
+            const owner = duck.locks.some((lock) => lock.dApp === VEGG_FARMING_DAPP) ? duck.owner : undefined;
             if (duck.veggBasePower) {
-                //TODO: Query the vegg farming stats
                 const { global, toClaim, globalInterest, assetInterest, claimed } =
                     await this.veggFarmingService.fetchFarmingPower(
                         duck.assetId,
                         duck.name,
-                        duck.owner,
                         duck.veggBasePower,
+                        owner,
+                        globalData.globalStaked,
+                        globalData.globalLastCheck,
                     );
                 return {
                     ...duck,
                     veggFarmingParams: {
-                        farmingPower: Math.floor((duck.veggBasePower / 100) * duck.oldRarity),
+                        farmingPower: calculateFpWithBasePower(duck.veggBasePower, duck.oldRarity),
                         globalFarmingPower: global,
                         stakedBefore: true,
                         toClaim,
@@ -232,17 +238,21 @@ abstract class CommonProductionService {
         duck: IDuckDetailsV2,
     ): Promise<IDuckDetailsV2> => {
         if (duck.veggBasePower) {
+            const globalData = await this.farmingService.fetchGlobalData();
+            const owner = duck.locks.some((lock) => lock.dApp === VEGG_FARMING_DAPP) ? duck.owner : undefined;
             const { global, toClaim, globalInterest, assetInterest, claimed } =
                 await this.veggFarmingService.fetchFarmingPower(
                     duck.assetId,
                     duck.name,
-                    duck.owner,
                     duck.veggBasePower,
+                    owner,
+                    globalData.globalStaked,
+                    globalData.globalLastCheck,
                 );
             return {
                 ...duck,
                 veggFarmingParams: {
-                    farmingPower: Math.floor((duck.veggBasePower / 100) * duck.oldRarity),
+                    farmingPower: calculateFpWithBasePower(duck.veggBasePower, duck.oldRarity),
                     globalFarmingPower: global,
                     stakedBefore: true,
                     toClaim,
@@ -270,14 +280,22 @@ abstract class CommonProductionService {
     addEggProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
         ducks: Duck[],
     ): Promise<Array<EnrichedDuck>> => {
+        const globalData = await this.farmingService.fetchGlobalData();
         const ducksWithEggProduction = ducks.map(async (duck) => {
+            const owner = this.farmingService.getDuckOwnerForFarming(duck);
             const { estimatedBasePower, global, toClaim, globalInterest, assetInterest, claimed } =
-                await this.farmingService.fetchFarmingPower(duck.assetId, duck.name, duck.basePower);
+                await this.farmingService.fetchFarmingPower(
+                    duck.assetId,
+                    duck.name,
+                    duck.basePower,
+                    owner,
+                    duck.oldRarity,
+                    globalData.globalStaked,
+                    globalData.globalLastCheck,
+                );
 
             if (!duck.basePower) {
-                const estimatedFarmingPower = Math.floor(
-                    Math.floor(((duck.basePower ?? (estimatedBasePower as number)) / 100) * Math.floor(duck.oldRarity)),
-                );
+                const estimatedFarmingPower = calculateFpWithBasePower(estimatedBasePower as number, duck.oldRarity);
                 const eggProduction = this.calcEggProduction(estimatedFarmingPower, global);
                 return {
                     ...duck,
@@ -289,12 +307,12 @@ abstract class CommonProductionService {
                         stakedBefore: !!duck.basePower,
                         toClaim,
                         claimed,
-                        globalInterest, // Include globalInterest
+                        globalInterest,
                         assetInterest,
                     },
                 };
             } else {
-                const farmingPower = Math.floor((Math.floor(duck.basePower) * Math.floor(duck.oldRarity)) / 100);
+                const farmingPower = calculateFpWithBasePower(duck.basePower, duck.oldRarity);
                 const eggProduction = this.calcEggProduction(farmingPower, global);
                 return {
                     ...duck,
@@ -306,7 +324,7 @@ abstract class CommonProductionService {
                         stakedBefore: !!duck.basePower,
                         toClaim,
                         claimed,
-                        globalInterest, // Include globalInterest
+                        globalInterest,
                         assetInterest,
                     },
                 };
@@ -344,13 +362,21 @@ abstract class CommonProductionService {
     addEggProductionOne = async <T extends { oldRarity: number; assetId: string; name: string }>(
         duck: IDuckDetailsV2,
     ): Promise<IDuckDetailsV2> => {
-        const { estimatedBasePower, global, toClaim, globalInterest, assetInterest, claimed } =
-            await this.farmingService.fetchFarmingPower(duck.assetId, duck.name, duck.veggBasePower);
+        const globalData = await this.farmingService.fetchGlobalData();
+        const owner = this.farmingService.getDuckOwnerForFarming(duck);
+        const { estimatedBasePower, global, toClaim, globalInterest, claimed } =
+            await this.farmingService.fetchFarmingPower(
+                duck.assetId,
+                duck.name,
+                duck.basePower,
+                owner,
+                duck.oldRarity,
+                globalData.globalStaked,
+                globalData.globalLastCheck,
+            );
 
         if (!duck.basePower) {
-            const estimatedFarmingPower = Math.floor(
-                Math.floor(((duck.basePower ?? (estimatedBasePower as number)) / 100) * Math.floor(duck.oldRarity)),
-            );
+            const estimatedFarmingPower = calculateFpWithBasePower(estimatedBasePower as number, duck.oldRarity);
             const eggProduction = this.calcEggProduction(estimatedFarmingPower, global);
             return {
                 ...duck,
@@ -365,7 +391,7 @@ abstract class CommonProductionService {
                 },
             };
         } else {
-            const farmingPower = Math.floor((Math.floor(duck.basePower) * Math.floor(duck.oldRarity)) / 100);
+            const farmingPower = calculateFpWithBasePower(duck.basePower, duck.oldRarity);
             const eggProduction = this.calcEggProduction(farmingPower, global);
             return {
                 ...duck,
@@ -390,13 +416,15 @@ abstract class CommonProductionService {
             this.getGenotypeAmounts(),
             this.farmingService.fetchFarmingGlobals(),
         ]);
+        const globalData = await this.farmingService.fetchGlobalData();
+
         const result = nfts.map(async (nft) => {
             if (!nft?.assetId) {
                 console.log('NFT', nft);
             }
             const genotypeTemplate = this.helperService.getGenotypePattern(nft.name);
             const ducksWithSameGenes = byGenotypeAndGeneration[genotypeTemplate];
-
+            const owner = await this.farmingService.fetchDuckOwnerForFarming(nft.assetId);
             const rarity = calculateRarity(newDucks ? ducksWithSameGenes + 1 : ducksWithSameGenes, nft);
             const {
                 estimatedBasePower,
@@ -406,8 +434,16 @@ abstract class CommonProductionService {
                 globalInterest,
                 assetInterest,
                 claimed,
-            } = await this.farmingService.fetchFarmingPower(nft.assetId, nft.name, undefined);
-            const editedFp = Math.floor(((estimatedBasePower as number) / 100) * Math.floor(rarity));
+            } = await this.farmingService.fetchFarmingPower(
+                nft.assetId,
+                nft.name,
+                undefined,
+                owner,
+                undefined,
+                globalData.globalStaked,
+                globalData.globalLastCheck,
+            );
+            const editedFp = calculateFpWithBasePower(estimatedBasePower as number, rarity);
             const eggProduction = this.calcEggProduction(editedFp, global);
             return {
                 ...nft,

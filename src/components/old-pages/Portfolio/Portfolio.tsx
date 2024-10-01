@@ -33,12 +33,10 @@ import Preloader from '$/components/common/Preloader';
 import artefactService from '$/services/api/artefact';
 import turtlesFarmingService from '$/services/api/turtles-farming';
 import transactionService from '$/services/api/transaction';
-import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import rebirthService from '$/services/api/rebirth';
 import rebirthTurtleService from '$/services/api/rebirth-turtle';
 import warsService from '$/services/api/wars';
 import babyDuckService from '$/services/api/baby-duck';
-import scanService from '$/services/api/scan';
 import ducksService from '$/services/api/ducks';
 import shakeItService from '$/services/api/shakeIt';
 import duckHuntService from '$/services/api/duck-hunt';
@@ -1116,13 +1114,14 @@ class Portfolio extends React.Component<IProps, IState> {
                 },
             }),
             () => {
-                this.updateFarmCap();
+                // this.updateFarmCap();
                 this.injectHuntParams();
             },
         );
     }
 
-    async updateFarmCap() {
+    // Disabling this method since we do not use it in the overview page anymore.
+    /** async updateFarmCap() {
         const { items, stats } = this.state;
 
         if (items[Tabs.AllDucks].length === 0) {
@@ -1135,7 +1134,7 @@ class Portfolio extends React.Component<IProps, IState> {
         stats.ducksPrice = ((totalPriceInEgg / 1e8) * eggPrice).toFixed(0);
 
         this.setState({ stats });
-    }
+    }**/
 
     intervalPointer: any = null;
 

@@ -8,12 +8,9 @@ export const getRentalDucks = async (
     pagination?: Pagination,
 ): Promise<Paged<Internal.RentalDuck>> => {
     const { page, size } = withFallbackPaging(pagination);
-    const [ducks, totalSize] = await Promise.all([
-        rentalDucksRepository.getDucks(filter, pagination, sort),
-        rentalDucksRepository.getDucksTotalSize(filter),
-    ]);
+    const [ducks] = await Promise.all([rentalDucksRepository.getDucks(filter, pagination, sort)]);
 
-    return { data: ducks, pagination: { totalSize, page, pageSize: size } };
+    return { data: ducks[0].data, pagination: { totalSize: ducks[0].metadata[0].totalCount, page, pageSize: size } };
 };
 
 export const getOneRentalDuck = async (duckId: string): Promise<{ entity: Internal.RentalDuck }> => {

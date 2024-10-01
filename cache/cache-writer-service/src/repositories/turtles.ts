@@ -189,7 +189,7 @@ const turtlesRepository = {
         await TurtlePropsModel.deleteMany({ assetId: { $in: assetIds } }).exec();
     },
 
-    getAllTurtlesProps: async (filter): Promise<TurtleProps[]> => {
+    getAllTurtlesProps: async (filter = {}): Promise<TurtleProps[]> => {
         return TurtlePropsModel.find(filter).exec();
     },
 
@@ -212,6 +212,10 @@ const turtlesRepository = {
         }));
         const updates = await TurtlePropsModel.bulkWrite(bulkOperations);
         return updates.isOk();
+    },
+
+    updateExcluded: async (assetId: string) => {
+        return await TurtlePropsModel.updateOne({ assetId }, { $set: { excluded: true } }).exec();
     },
 
     getTurtlesWithoutBasePower: async (): Promise<TurtleProps[]> => {

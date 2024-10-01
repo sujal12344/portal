@@ -140,14 +140,13 @@ const sendIndex = async (req, res) => {
                         }
                     }, 7000);
 
-                    const turtle = await turtlesService.getOneAnimalDetails(parameter);
+                    const turtle = await turtlesService.getOneAnimalDetailsV2(parameter);
                     const { generationName, animalDetails } = turtlesService.getAnimalParametersFromGenotype(
                         turtle.name,
                     );
 
                     _pageParams = {
-                        title: `${animalDetails.name} (${generationName} with ${turtle.farmingPower.toFixed(
-                            0,
+                        title: `${animalDetails.name} (${generationName} with ${turtle.basePower}
                         )} farm power – Arkimals`,
                         description: `${animalDetails.name} turtle with farm power ${turtle.farmingPower.toFixed(
                             0,

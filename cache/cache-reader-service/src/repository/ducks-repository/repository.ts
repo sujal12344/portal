@@ -9,7 +9,7 @@ import {
 } from '../../../../cache-common/models';
 
 import type { Internal, Pagination, Sort, UserDucksFilters } from '../../types';
-import { groupBy, join, joinSingle, order, paginate, rebase, when } from '../../utils/aggregate-helpers';
+import { groupBy, join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
 import { totalSizeOf } from '../../domain/api';
 import { exists } from '../../utils/guards';
 import {
@@ -25,7 +25,31 @@ import {
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 
 const ducksRepository = {
-    getDucks: async (assetIds: string[], sort?: Sort, pagination?: Pagination): Promise<Internal.DuckEntity[]> => {
+    getDucksLight: async (
+        assetIds: string[],
+        sort?: Sort,
+        pagination?: Pagination,
+    ): Promise<Internal.DuckEntityProperPagination[]> => {
+        if (assetIds.length === 0) {
+            return [];
+        }
+
+        return NftsModel.aggregate([
+            { $match: { assetId: { $in: assetIds as any }, type: 'DUCK' } },
+            ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
+            ...joinDuckConnections({ assetIdField: '$assetId' }),
+            ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
+            projectDuck(),
+            ...order(sort),
+            ...paginateNew(pagination),
+        ]).exec();
+    },
+
+    getDucks: async (
+        assetIds: string[],
+        sort?: Sort,
+        pagination?: Pagination,
+    ): Promise<Internal.DuckEntityProperPagination[]> => {
         if (assetIds.length === 0) {
             return [];
         }
@@ -42,23 +66,8 @@ const ducksRepository = {
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
             projectDuck(),
             ...order(sort),
-            ...paginate(pagination),
+            ...paginateNew(pagination),
         ]).exec();
-    },
-
-    getUsersDucksTotalSize: async (addressId: string, filters?: UserDucksFilters): Promise<number> => {
-        if (!addressId || !addressId.startsWith('3P')) {
-            return 0;
-        }
-        return totalSizeOf(NftOwnershipModel, [
-            { $match: { owner: addressId } },
-            ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            { $match: { 'nft.type': 'DUCK' } },
-            rebase('$nft', { ownership: { owner: '$owner' } }),
-            ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
-            ...joinSingle({ from: 'duck-props', on: '$assetId=duck-props.assetId', to: 'props' }),
-            ...when(exists(filters), { $match: userDucksFilters(filters) }),
-        ]);
     },
 
     getUsersDucks: async (
@@ -66,7 +75,7 @@ const ducksRepository = {
         filters?: UserDucksFilters,
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.DuckEntity[]> => {
+    ): Promise<Internal.DuckEntityProperPagination[]> => {
         if (!addressId || !addressId.startsWith('3P')) {
             return [];
         }
@@ -84,22 +93,12 @@ const ducksRepository = {
             ...countDucksWithSameProp({ to: 'ducksWithSameGenesTemplate', path: 'props', propField: 'genesTemplate' }),
             projectDuck(),
             ...order(sort),
-            ...paginate({ page, size }),
+            ...paginateNew({ page, size }),
         ]);
         return aggregate.exec();
     },
 
-    getDucksOnSaleTotalSize: async (filters?: {}): Promise<number> => {
-        return totalSizeOf(LockedNftsModel, [
-            { $match: { dApp: AUCTION_DAPP_ADDRESS } },
-            ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            rebaseNftWithLocks(),
-            { $match: { type: 'DUCK' } },
-            ...joinActiveAuction({ assetIdField: '$assetId', to: 'auction' }),
-        ]);
-    },
-
-    getDucksOnSale: async (filters?: {}, sort?: Sort, pagination?: Pagination): Promise<Internal.DuckEntity[]> => {
+    getDucksOnSale: async (sort?: Sort, pagination?: Pagination): Promise<Internal.DuckEntityProperPagination[]> => {
         const { page, size } = pagination ?? {};
 
         return LockedNftsModel.aggregate([
@@ -117,7 +116,7 @@ const ducksRepository = {
             ...joinDuckConnections({ assetIdField: '$assetId' }),
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
             ...order(sort),
-            ...paginate({ page, size }),
+            ...paginateNew({ page, size }),
             projectDuck(),
         ]).exec();
     },
@@ -177,10 +176,9 @@ const ducksRepository = {
 
     getLockedDucks: async (
         toDApps: string[],
-        filters?: {},
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.DuckEntity[]> => {
+    ): Promise<Internal.DuckEntityProperPagination[]> => {
         return LockedNftsModel.aggregate([
             { $match: { dApp: { $in: toDApps as any } } },
             ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
@@ -194,7 +192,7 @@ const ducksRepository = {
             ...joinDuckConnections({ assetIdField: '$assetId' }),
             projectDuck(),
             ...order(sort),
-            ...paginate(pagination),
+            ...paginateNew(pagination),
         ]).exec();
     },
 

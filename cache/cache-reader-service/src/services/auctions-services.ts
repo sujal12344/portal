@@ -11,7 +11,7 @@ export const getAuction = async (auctionId: string) => {
         throw new NotFoundException(`Cannot find auction with id ${auctionId}`);
     }
 
-    return auction;
+    return auction as unknown as Internal.AuctionEntity;
 };
 
 export const getNftsAuctions = async (
@@ -25,7 +25,7 @@ export const getNftsAuctions = async (
     const auctions = await auctionsRepository.getAuctions({ assetIds: [assetId], ...filters }, sort);
 
     return {
-        data: auctions,
+        data: auctions[0].data,
         pagination: {
             page: 1,
             pageSize: auctions.length,
@@ -41,17 +41,14 @@ export const getAuctions = async (
 ): Promise<Paged<Internal.AuctionEntity>> => {
     const { page, size } = withFallbackPaging(pagination);
 
-    const [auctions, totalSize] = await Promise.all([
-        auctionsRepository.getAuctions(filters, sort, { page, size }),
-        auctionsRepository.getAuctionsTotalSize(filters),
-    ]);
+    const [auctions] = await Promise.all([auctionsRepository.getAuctions(filters, sort, { page, size })]);
 
     return {
-        data: auctions,
+        data: auctions[0].data,
         pagination: {
             page,
             pageSize: size,
-            totalSize,
+            totalSize: auctions[0].metadata[0].totalCount,
         },
     };
 };

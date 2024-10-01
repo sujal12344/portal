@@ -17,7 +17,7 @@ import { ROUTES } from '$/constants';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { ETurtleTabs } from '$/types/turtle';
 import { StakingItemContext, useStakingItemPrice } from '$/hooks/items/UseStakingItem';
-import { useAnimalDetails } from '$/hooks/animals';
+import { useAnimalDetailsV2 } from '$/hooks/animals';
 
 import { useImageCacheReset } from '../../hooks';
 
@@ -28,7 +28,7 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
     const { t } = useTranslation();
     const imageCacheReset = useImageCacheReset();
     const animalName = animalType.toLowerCase();
-    const { data, data: { assetId, name } = {} } = useAnimalDetails(nftId, animalType);
+    const { data, data: { assetId, name } = {} } = useAnimalDetailsV2(nftId, animalType);
     const { data: price } = useOracleStaticValue(`${animalName}PerchFee` as 'caninePerchFee' | 'felinePerchFee');
     const { data: stakingItemPrice } = useStakingItemPrice(Number(price));
     const { stakingItemColorLetter } = useContext(StakingItemContext);

@@ -32,8 +32,7 @@ caninesRouter.get('/canines/on-sale', async (req, res) => {
             size: { type: 'number' },
             page: { type: 'number' },
         });
-        const filters = {};
-        return getCaninesOnSale(filters, { page, size }, sort);
+        return getCaninesOnSale({ page, size }, sort);
     }, res);
 });
 

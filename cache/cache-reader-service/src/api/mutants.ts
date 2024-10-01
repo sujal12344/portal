@@ -34,8 +34,7 @@ mutantsRouter.get('/mutants/on-sale', async (req, res) => {
             size: { type: 'number' },
             page: { type: 'number' },
         });
-        const filters = {};
-        return getMutantsOnSale(filters, { page, size }, sort);
+        return getMutantsOnSale({ page, size }, sort);
     }, res);
 });
 

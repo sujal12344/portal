@@ -7,8 +7,7 @@ import {
 } from '../../../../cache-common/models';
 
 import type { Internal, Pagination, Sort, UserAnimalsFilters } from '../../types';
-import { join, joinSingle, order, paginate, rebase, when } from '../../utils/aggregate-helpers';
-import { totalSizeOf } from '../../domain/api';
+import { join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
 import { exists } from '../../utils/guards';
 import {
     countCaninesWithSameProp,
@@ -24,7 +23,11 @@ import { configService } from '../../../../cache-common/ConfigService';
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 
 const caninesRepository = {
-    getCanines: async (assetIds: string[], sort?: Sort, pagination?: Pagination): Promise<Internal.CanineEntity[]> => {
+    getCanines: async (
+        assetIds: string[],
+        sort?: Sort,
+        pagination?: Pagination,
+    ): Promise<Internal.CanineEntityProperPagination[]> => {
         if (assetIds.length === 0) {
             return [];
         }
@@ -45,26 +48,12 @@ const caninesRepository = {
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
             projectCanine(),
             ...order(sort),
-            ...paginate(pagination),
+            ...paginateNew(pagination),
         ])
             .exec()
             .catch((err) => {
                 console.error('errerr', err);
             }) as any;
-    },
-    getUsersCaninesTotalSize: async (addressId: string, filters?: UserAnimalsFilters): Promise<number> => {
-        if (!addressId || !addressId.startsWith('3P')) {
-            return 0;
-        }
-        return totalSizeOf(NftOwnershipModel, [
-            { $match: { owner: addressId } },
-            ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            { $match: { 'nft.type': 'CANI' } },
-            rebase('$nft', { ownership: { owner: '$owner' } }),
-            ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
-            ...joinSingle({ from: 'canine-props', on: '$assetId=canine-props.assetId', to: 'props' }),
-            ...when(exists(filters), { $match: userCaninesFilters(filters) }),
-        ]);
     },
 
     getUsersCanines: async (
@@ -72,7 +61,7 @@ const caninesRepository = {
         filters?: UserAnimalsFilters,
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.CanineEntity[]> => {
+    ): Promise<Internal.CanineEntityProperPagination[]> => {
         if (!addressId || !addressId.startsWith('3P')) {
             return [];
         }
@@ -86,26 +75,23 @@ const caninesRepository = {
             ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
             ...joinSingle({ from: 'canine-props', on: '$assetId=canine-props.assetId', to: 'props' }),
             ...countCaninesWithSameProp({ to: 'caninesWithSameGenotype', path: 'props', propField: 'genotype' }),
-            ...countCaninesWithSameProp({ to: 'caninesWithSameGenotype', path: 'props', propField: 'genotype' }),
+            ...countCaninesWithSameProp({
+                to: 'caninesWithSameGenesTemplate',
+                path: 'props',
+                propField: 'genesTemplate',
+            }),
             ...when(exists(filters), { $match: userCaninesFilters(filters) }),
             ...joinCanineConnections({ assetIdField: '$assetId' }),
             projectCanine(),
             ...order(sort),
-            ...paginate({ page, size }),
+            ...paginateNew({ page, size }),
         ]).exec();
     },
 
-    getCaninesOnSaleTotalSize: async (filters?: {}): Promise<number> => {
-        return totalSizeOf(LockedNftsModel, [
-            { $match: { dApp: AUCTION_DAPP_ADDRESS } },
-            ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            rebaseNftWithLocks(),
-            { $match: { type: 'CANI' } },
-            ...joinActiveAuction({ assetIdField: '$assetId', to: 'auction' }),
-        ]);
-    },
-
-    getCaninesOnSale: async (filters?: {}, sort?: Sort, pagination?: Pagination): Promise<Internal.CanineEntity[]> => {
+    getCaninesOnSale: async (
+        sort?: Sort,
+        pagination?: Pagination,
+    ): Promise<Internal.CanineEntityProperPagination[]> => {
         const { page, size } = pagination ?? {};
 
         return LockedNftsModel.aggregate([
@@ -127,7 +113,7 @@ const caninesRepository = {
             ...joinCanineConnections({ assetIdField: '$assetId' }),
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
             ...order(sort),
-            ...paginate({ page, size }),
+            ...paginateNew({ page, size }),
             projectCanine(),
         ]).exec();
     },
@@ -153,24 +139,11 @@ const caninesRepository = {
         ]);
     },
 
-    getLockedCaninesTotalSize: async (toDApps: string[], filters?: {}): Promise<number> => {
-        return totalSizeOf(LockedNftsModel, [
-            { $match: { dApp: { $in: toDApps as any } } },
-            ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            { $match: { 'nft.type': 'CANI' } },
-            ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
-            { $match: { 'ownership.owner': { $ne: '' } } },
-            ...joinSingle({ from: 'canine-props', on: '$nft.assetId=canine-props.assetId', to: 'props' }),
-            { $match: { 'props.excluded': { $ne: true as any } } },
-        ]);
-    },
-
     getLockedCanines: async (
         toDApps: string[],
-        filters?: {},
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.CanineEntity[]> => {
+    ): Promise<Internal.CanineEntityProperPagination[]> => {
         return LockedNftsModel.aggregate([
             { $match: { dApp: { $in: toDApps as any } } },
             ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
@@ -188,7 +161,7 @@ const caninesRepository = {
             ...joinCanineConnections({ assetIdField: '$assetId' }),
             projectCanine(),
             ...order(sort),
-            ...paginate(pagination),
+            ...paginateNew(pagination),
         ]).exec();
     },
 

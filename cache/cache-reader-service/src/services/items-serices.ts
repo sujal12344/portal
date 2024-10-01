@@ -46,7 +46,7 @@ export const getItem = async (assetId: string): Promise<Internal.ItemEntity | un
         throw new NotFoundException(`Cannot find item with assetId ${assetId}`);
     }
 
-    return item;
+    return item as unknown as Internal.ItemEntity;
 };
 
 export const getUserArGlasses = async (

@@ -10,12 +10,12 @@ import { EDuckTabs } from '$/types/duck';
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
 import { ETurtleTabs } from '$/types/turtle';
-import { useAnimalDetails } from '$/hooks/animals';
 import useAuth from '$/hooks/useAuth';
 import { EAnimalTabs } from '$/types/animal';
 import { useTurtleDetailsV2 } from '$/hooks/turtle';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import useFetchAnimalOnRental from '$/hooks/animals/useFetchAnimalOnRental';
+import { useAnimalDetailsV2 } from '$/hooks/animals';
 
 import Bids from '../Bids';
 import Statistics from '../../components/Statistics';
@@ -35,7 +35,7 @@ const OnSale: FC = () => {
 
     const { data: duckData } = useDuckDetailsV2(animalType === AnimalType.DUCKS ? nftId : '');
     const { data: turtleData } = useTurtleDetailsV2(animalType === AnimalType.TURTLES ? nftId : '');
-    const { data: animalData } = useAnimalDetails(
+    const { data: animalData } = useAnimalDetailsV2(
         animalType === AnimalType.CANINES || animalType === AnimalType.FELINES ? nftId : '',
         animalType,
     );

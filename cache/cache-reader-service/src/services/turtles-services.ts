@@ -38,7 +38,16 @@ export const getOneTurtle = async (assetId: string) => {
         throw new NotFoundException(`Turtle with assetId ${assetId} cannot be found`);
     }
 
-    return convertTurtle(turtle);
+    return convertTurtle(turtle as unknown as Internal.TurtleEntity);
+};
+
+export const getOneTurtleLight = async (assetId: string) => {
+    const [turtle] = await turtlesRepository.getTurtlesLight([assetId]);
+    if (!turtle) {
+        throw new NotFoundException(`Turtle with assetId ${assetId} cannot be found`);
+    }
+
+    return convertTurtle(turtle as unknown as Internal.TurtleEntity);
 };
 
 export const getUsersTurtles = async (
@@ -48,49 +57,35 @@ export const getUsersTurtles = async (
     pagination?: Pagination,
 ) => {
     const { page, size } = withFallbackPaging(pagination);
-    const [turtles, totalSize] = await Promise.all([
-        turtlesRepository.getUsersTurtles(address, filters, sort, { page, size }),
-        turtlesRepository.getUsersTurtlesTotalSize(address, filters),
-    ]);
+    const [turtles] = await Promise.all([turtlesRepository.getUsersTurtles(address, filters, sort, { page, size })]);
 
     return {
-        data: turtles.map(convertTurtle),
-        pagination: { totalSize, page, pageSize: size },
+        data: turtles[0].data.map(convertTurtle),
+        pagination: { totalSize: turtles[0].metadata[0].totalCount, page, pageSize: size },
     };
 };
 
 export const getLockedTurtles = async (
     dApps: string[],
-    filters?: {},
     pagination?: Pagination,
     sort?: Sort,
 ): Promise<Paged<External.TurtleEntity>> => {
     const { page, size } = withFallbackPaging(pagination);
-    const [turtles, totalSize] = await Promise.all([
-        turtlesRepository.getLockedTurtles(dApps, filters, sort, { page, size }),
-        turtlesRepository.getLockedTurtlesTotalSize(dApps, filters),
-    ]);
+    const [turtles] = await Promise.all([turtlesRepository.getLockedTurtles(dApps, sort, { page, size })]);
 
     return {
-        data: turtles.map(convertTurtle),
-        pagination: { totalSize, page, pageSize: size },
+        data: turtles[0].data.map(convertTurtle),
+        pagination: { totalSize: turtles[0].metadata[0].totalCount, page, pageSize: size },
     };
 };
 
-export const getTurtlesOnSale = async (
-    filters?: {},
-    pagination?: Pagination,
-    sort?: Sort,
-): Promise<Paged<External.TurtleEntity>> => {
+export const getTurtlesOnSale = async (pagination?: Pagination, sort?: Sort): Promise<Paged<External.TurtleEntity>> => {
     const { page, size } = withFallbackPaging(pagination);
-    const [turtles, totalSize] = await Promise.all([
-        turtlesRepository.getTurtlesOnSale(filters, sort, { page, size }),
-        turtlesRepository.getTurtlesOnSaleTotalSize(filters),
-    ]);
+    const [turtles] = await Promise.all([turtlesRepository.getTurtlesOnSale(sort, { page, size })]);
 
     return {
-        data: turtles.map(convertTurtle),
-        pagination: { totalSize, page: page, pageSize: size },
+        data: turtles[0].data.map(convertTurtle),
+        pagination: { totalSize: turtles[0].metadata[0].totalCount, page, pageSize: size },
     };
 };
 
@@ -111,7 +106,7 @@ export const getTurtles = async (
     const { page, size } = withFallbackPaging(pagination);
 
     if (filters.lockedOn?.length) {
-        return getLockedTurtles(filters.lockedOn, filters, { page, size }, sort);
+        return getLockedTurtles(filters.lockedOn, { page, size }, sort);
     }
 
     return { data: [], pagination: { page: 0, pageSize: 0, totalSize: 0 } };

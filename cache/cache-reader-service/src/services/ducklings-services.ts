@@ -1,6 +1,6 @@
 import { configService } from '../../../cache-common/ConfigService';
 
-import type { ContractIntegerData, External, Paged, Pagination, Sort } from '../types';
+import type { ContractIntegerData, External, Internal, Paged, Pagination, Sort } from '../types';
 import ducklingsRepository from '../repository/ducklings-repository';
 import ducksRepository from '../repository/ducks-repository';
 import { withFallbackPaging } from '../domain/api';
@@ -22,13 +22,14 @@ export const getDuckling = async (assetIdsOrTxsIds: string): Promise<External.Du
     }
 
     const [grownIntoDuckProps] =
-        duckling.grownByTx != null
+        (duckling as unknown as Internal.DucklingEntity).grownByTx != null
             ? await ducksRepository.getDucksProps({ grownFrom: [assetIdsOrTxsIds], includeExtinct: true })
             : [];
 
-    return convertProps({ adultDucklingsCount, grownIntoDuckProps })(duckling);
+    return convertProps({ adultDucklingsCount, grownIntoDuckProps })(duckling as unknown as Internal.DucklingEntity);
 };
 
+//TODO CONVERT THIS STILL BUT FOR SOME REASON DATA IS 0 WHEN USING PAGINATENEW
 export const getUsersDucklings = async (
     addressId: string,
     sort?: Sort,

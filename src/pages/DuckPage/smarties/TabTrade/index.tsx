@@ -21,7 +21,7 @@ import { TABS } from './config';
 import ETabs from './types';
 import st from './TabTrade.module.scss';
 
-const TabTrade: FC = () => {
+const TabTrade: FC<{ owner: string }> = ({ owner }) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const { pathname } = useLocation();
@@ -32,7 +32,7 @@ const TabTrade: FC = () => {
 
     const [currentTab, setCurrentTab] = useState<ETabs>(ETabs.MARKETPLACE);
 
-    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
 
     if (!isOwnedByCurrentAddress) {
         return (
@@ -76,7 +76,7 @@ const TabTrade: FC = () => {
 
             <LockedIfBusy>
                 {currentTab === ETabs.MARKETPLACE && <Marketplace />}
-                {currentTab === ETabs.OPENSEA && <Opensea />}
+                {currentTab === ETabs.OPENSEA && <Opensea owner={owner} />}
             </LockedIfBusy>
         </>
     );

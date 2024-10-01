@@ -3,6 +3,7 @@ import express from 'express';
 import { apiEntityResolver, apiListResolver, isSort } from '../domain/api';
 import {
     getOneTurtle,
+    getOneTurtleLight,
     getTurtles,
     getTurtlesConnections,
     getTurtlesOnSale,
@@ -32,15 +33,31 @@ turtlesRouter.get('/turtles/on-sale', async (req, res) => {
             size: { type: 'number' },
             page: { type: 'number' },
         });
-        const filters = {};
-        return getTurtlesOnSale(filters, { page, size }, sort);
+        return getTurtlesOnSale({ page, size }, sort);
     }, res);
 });
 
 turtlesRouter.get('/turtles/:turtleId', async (req, res) => {
     const { turtleId } = req.params;
     return apiEntityResolver(async () => {
+        const start = Date.now();
+
         const turtle = await getOneTurtle(turtleId);
+        const end = Date.now();
+        console.log(`Turtle Execution time normal: ${end - start} ms`);
+
+        return { entity: turtle };
+    }, res);
+});
+
+turtlesRouter.get('/turtles/light/:turtleId', async (req, res) => {
+    const { turtleId } = req.params;
+    return apiEntityResolver(async () => {
+        const start = Date.now();
+
+        const turtle = await getOneTurtleLight(turtleId);
+        const end = Date.now();
+        console.log(`Turtle Execution time light: ${end - start} ms`);
 
         return { entity: turtle };
     }, res);

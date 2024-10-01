@@ -14,15 +14,17 @@ import {
 import { capitalize, int, split } from '$shared/utils';
 import { getKeyPart } from '$shared/domain/contract-data';
 import AbstractDataFetcher from '../AbstractDataFetcher';
-import { calculateFarmPowerDucks } from '$shared/utils/calculateFarmPower';
-import { FarmStats } from '$shared/types/cache-api';
+import { Duck, FarmStats, Lock } from '$shared/types/cache-api';
 import { getEnv } from '$shared/utils';
 import { ADDRESS } from '$shared/constants';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
 
-const DUCK_FARMING_DAPP_ADDRESS = getAddress('DUCK_FARMING_DAPP');
-
+const DUCK_FARMING_DAPP = getAddress('DUCK_FARMING_DAPP');
+const DUCK_HOUSE_DAPP = getAddress('DUCK_HOUSE_DAPP');
+const MEGA_DUCK_HOUSE_DAPP = getAddress('MEGA_DUCK_HOUSE_DAPP');
+const XMAS_STBLE_DAPP = getAddress('XMAS_STBLE_DAPP');
 abstract class CommonFarmingService extends AbstractDataFetcher {
-    protected DAPP_ADDRESS = DUCK_FARMING_DAPP_ADDRESS;
+    protected DAPP_ADDRESS = DUCK_FARMING_DAPP;
     private farmingGlobalsCache = new Cache<IFarmingGlobalsV2>({ ttl: 5_000 });
 
     private addEntry = (
@@ -51,6 +53,19 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
     fetchDuckOwnerForFarming = async (duckId: duckId) => {
         const owner = await this.fetchDataByKey<Owner>(`${duckId}_owner`);
         return owner?.value;
+    };
+
+    getDuckOwnerForFarming = (duck: IDuckDetailsV2 | Duck): string | undefined => {
+        let owner: string | undefined = undefined;
+        for (const lock of duck.locks) {
+            if (lock.dApp === XMAS_STBLE_DAPP || lock.dApp === DUCK_HOUSE_DAPP || lock.dApp === MEGA_DUCK_HOUSE_DAPP) {
+                owner = lock.dApp;
+                break;
+            } else if (lock.dApp === DUCK_FARMING_DAPP) {
+                owner = duck.owner;
+            }
+        }
+        return owner;
     };
 
     //TODO: we should refactor this and fully use the cache service to determine the ducks, not go to the database itself anymore.
@@ -99,15 +114,31 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
         return this.farmingGlobalsCache.data;
     };
 
+    fetchGlobalData = async (): Promise<{ globalStaked: number; globalLastCheck: number }> => {
+        let farmingPower: Array<FarmingGlobalsV2>;
+        farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([`total_staked`, 'global_lastCheck_interest']);
+        //Optimialisation; query it 1 time outside the method, and then pass it to the method
+        const global = farmingPower.find((entry) => entry.key === 'total_staked')?.value;
+        const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;
+        return {
+            globalStaked: global ? Number(global) : 0,
+            globalLastCheck: globalInterest ? Number(globalInterest) : 0,
+        };
+    };
+
     //TODO: enrich this with claimable, stakerewards and other params
     fetchFarmingPower = async (
         animalId: animalId,
         name: string,
         basePower: number | undefined,
+        owner: string | undefined,
+        rarity: number | undefined,
+        global: number | undefined,
+        globalInterest: number | undefined,
     ): Promise<{
         production: number;
         stakedBefore: boolean;
-        exactFp: number;
+        exactFp: number | undefined;
         estimatedBasePower?: number;
         global: number;
         toClaim: number;
@@ -115,26 +146,18 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
         assetInterest: number;
         claimed: number;
     }> => {
-        let farmingPower: Array<FarmingGlobalsV2>;
-        farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([`total_staked`, 'global_lastCheck_interest']);
-        //Optimialisation; query it 1 time outside the method, and then pass it to the method
-        const global = farmingPower.find((entry) => entry.key === 'total_staked')?.value;
-        const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;
-        const owner = await this.fetchDuckOwnerForFarming(animalId);
-        if (basePower && owner) {
+        if (basePower && owner && rarity) {
             const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
                 `address_${owner}_asset_${animalId}_lastCheckInterest`,
                 `address_${owner}_asset_${animalId}_farmingPower`,
                 `${owner}_asset_${animalId}_claimed`,
             ]);
-            console.log(`address_${owner}_asset_${animalId}_lastCheckInterest`);
             const assetInterest = assetInfo.find(
                 (entry) => entry.key === `address_${owner}_asset_${animalId}_lastCheckInterest`,
             )?.value;
-            const fullFP = assetInfo.find(
-                (entry) => entry.key === `address_${owner}_asset_${animalId}_farmingPower`,
-            )?.value;
+            const fullFP = Math.floor(Math.floor((basePower / 100) * Math.floor(rarity)));
             const claimed = assetInfo.find((entry) => entry.key === `${owner}_asset_${animalId}_claimed`)?.value;
+
             const toClaim = this.calculateToClaim({
                 currentInterest: globalInterest ?? int(0),
                 assetLastCheckInterest: assetInterest,
@@ -147,26 +170,25 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
                 toClaim: toClaim,
                 globalInterest: globalInterest || 0,
                 assetInterest: assetInterest || 0,
-                exactFp: fullFP || 0,
+                exactFp: fullFP,
                 claimed: claimed || 0,
             };
-        } else {
-            const height = await this.helperService.getBlockchainHeight();
-            const multplier = ((height - 3750000) * 100) / (60 * 24 * 30 * 3);
-            const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
-            const output = (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
-            return {
-                estimatedBasePower: output,
-                stakedBefore: false,
-                global: global || 0,
-                production: 0,
-                toClaim: 0,
-                globalInterest: globalInterest || 0,
-                assetInterest: 0,
-                exactFp: 0,
-                claimed: 0,
-            };
         }
+        const height = await this.helperService.getBlockchainHeight();
+        const multplier = ((height - 3750000) * 100) / (60 * 24 * 30 * 3);
+        const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
+        const output = (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
+        return {
+            estimatedBasePower: output,
+            stakedBefore: false,
+            global: global || 0,
+            production: 0,
+            toClaim: 0,
+            globalInterest: globalInterest || 0,
+            assetInterest: 0,
+            exactFp: 0,
+            claimed: 0,
+        };
     };
 
     fetchFarmingDetails = async (duckId: duckId, owner: addressId): Promise<IFarmingDetailsV2> => {

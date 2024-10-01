@@ -93,3 +93,19 @@ export const paginate = (pagination: Pagination | undefined): PipelineStage[] =>
 
     return [{ $skip: skip }, { $limit: limit }];
 };
+
+export const paginateNew = (pagination: Pagination | undefined): PipelineStage[] => {
+    if (!pagination) {
+        return [];
+    }
+    const { page, size } = pagination;
+
+    return [
+        {
+            $facet: {
+                metadata: [{ $count: 'totalCount' }],
+                data: [{ $skip: (page - 1) * size }, { $limit: size }],
+            },
+        },
+    ];
+};

@@ -15,6 +15,7 @@ import {
 import { IFarmingDetailsV2, IFarmingEntriesV2, IFarmingGlobalsV2, IFarmingParamsV2 } from '$shared/types/farms';
 import { Canine, EnrichedCanine, EnrichedFeline, Feline } from '$shared/types/cache-api';
 import { IAnimalDetailsV2 } from '$shared/types/animals';
+import { calculateFpWithBasePower } from '$shared/utils/calculateFarmPower';
 
 abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
     protected abstract DAPP_ADDRESS: addressId;
@@ -49,19 +50,24 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
         return owner?.value;
     };
 
-    addFarmingProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
+    addFarmingProduction = async <T extends { rarity: number; assetId: string; name: string }>(
         animal: Feline[] | Canine[],
     ): Promise<Array<EnrichedFeline | EnrichedCanine>> => {
+        const globalData = await this.fetchGlobalData();
         const animalWithEggProduction = animal.map(async (animal) => {
-            const { estimatedBasePower, global, toClaim, globalInterest, assetInterest, claimed } =
-                await this.fetchFarmingPower(animal.assetId, animal.name, animal.basePower);
+            const owner = animal.locks.some((lock) => lock.dApp === this.DAPP_ADDRESS) ? animal.owner : undefined;
+            const { estimatedBasePower, global, toClaim, globalInterest, claimed } = await this.fetchFarmingPower(
+                animal.assetId,
+                animal.name,
+                animal.basePower,
+                owner,
+                animal.rarity,
+                globalData.globalStaked,
+                globalData.globalLastCheck,
+            );
 
             if (!animal.basePower) {
-                const estimatedFarmingPower = Math.floor(
-                    Math.floor(
-                        ((animal.basePower ?? (estimatedBasePower as number)) / 100) * Math.floor(animal.oldRarity),
-                    ),
-                );
+                const estimatedFarmingPower = calculateFpWithBasePower(estimatedBasePower as number, animal.rarity);
                 return {
                     ...animal,
                     farmingParams: {
@@ -74,7 +80,7 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
                     },
                 };
             } else {
-                const farmingPower = Math.floor((Math.floor(animal.basePower) * Math.floor(animal.oldRarity)) / 100);
+                const farmingPower = calculateFpWithBasePower(animal.basePower, animal.rarity);
                 return {
                     ...animal,
                     farmingPower,
@@ -91,18 +97,22 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
         return Promise.all(animalWithEggProduction);
     };
 
-    addFarmingProductionOne = async <T extends { oldRarity: number; assetId: string; name: string }>(
+    addFarmingProductionOne = async <T extends { rarity: number; assetId: string; name: string }>(
         animal: IAnimalDetailsV2,
     ): Promise<IAnimalDetailsV2> => {
+        const globalData = await this.fetchGlobalData();
+        const owner = animal.locks.some((lock) => lock.dApp === this.DAPP_ADDRESS) ? animal.owner : undefined;
         const { estimatedBasePower, global, toClaim, globalInterest, claimed } = await this.fetchFarmingPower(
             animal.assetId,
             animal.name,
             animal.basePower,
+            owner,
+            animal.rarity,
+            globalData.globalStaked,
+            globalData.globalLastCheck,
         );
         if (!animal.basePower) {
-            const estimatedFarmingPower = Math.floor(
-                Math.floor(((animal.basePower ?? (estimatedBasePower as number)) / 100) * Math.floor(animal.oldRarity)),
-            );
+            const estimatedFarmingPower = calculateFpWithBasePower(estimatedBasePower as number, animal.rarity);
             return {
                 ...animal,
                 farmingParams: {
@@ -115,7 +125,7 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
                 },
             };
         } else {
-            const farmingPower = Math.floor((Math.floor(animal.basePower) * Math.floor(animal.oldRarity)) / 100);
+            const farmingPower = calculateFpWithBasePower(animal.basePower, 20);
             return {
                 ...animal,
                 farmingPower,
@@ -163,14 +173,29 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
     fetchAnimalFarmingEntriesOnAddress = (address: addressId) =>
         this.fetchDataMatch<FarmingEntries>(`address_${address}_asset_.*?`, { avoidCache: true });
 
+    fetchGlobalData = async (): Promise<{ globalStaked: number; globalLastCheck: number }> => {
+        let farmingPower: Array<FarmingGlobalsV2>;
+        farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([`total_staked`, 'global_lastCheck_interest']);
+        //Optimialisation; query it 1 time outside the method, and then pass it to the method
+        const global = farmingPower.find((entry) => entry.key === 'total_staked')?.value;
+        const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;
+        return {
+            globalStaked: global ? Number(global) : 0,
+            globalLastCheck: globalInterest ? Number(globalInterest) : 0,
+        };
+    };
+
     fetchFarmingPower = async (
         animalId: animalId,
         name: string,
         basePower: number | undefined,
+        owner: string | undefined,
+        rarity: number | undefined,
+        global: number | undefined,
+        globalInterest: number | undefined,
     ): Promise<{
         production: number;
         stakedBefore: boolean;
-        exactFp: number;
         estimatedBasePower?: number;
         global: number;
         toClaim: number;
@@ -178,13 +203,7 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
         assetInterest: number;
         claimed: number;
     }> => {
-        let farmingPower: Array<FarmingGlobalsV2>;
-        farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([`total_staked`, 'global_lastCheck_interest']);
-        //Optimialisation; query it 1 time outside the method, and then pass it to the method
-        const global = farmingPower.find((entry) => entry.key === 'total_staked')?.value;
-        const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;
-        const owner = await this.fetchAnimalOwnerForFarming(animalId);
-        if (basePower && owner) {
+        if (basePower && owner && rarity) {
             const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
                 `address_${owner}_asset_${animalId}_lastCheckInterest`,
                 `address_${owner}_asset_${animalId}_farmingPower`,
@@ -193,9 +212,7 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
             const assetInterest = assetInfo.find(
                 (entry) => entry.key === `address_${owner}_asset_${animalId}_lastCheckInterest`,
             )?.value;
-            const fullFP = assetInfo.find(
-                (entry) => entry.key === `address_${owner}_asset_${animalId}_farmingPower`,
-            )?.value;
+            const fullFP = Math.floor(Math.floor((basePower / 100) * Math.floor(rarity)));
             const claimed = assetInfo.find((entry) => entry.key === `${owner}_asset_${animalId}_claimed`)?.value;
             const toClaim = this.calculateToClaim({
                 currentInterest: globalInterest ?? int(0),
@@ -209,26 +226,23 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
                 toClaim: toClaim,
                 globalInterest: globalInterest || 0,
                 assetInterest: assetInterest || 0,
-                exactFp: fullFP || 0,
                 claimed: claimed || 0,
             };
-        } else {
-            const height = await this.helperService.getBlockchainHeight();
-            const multplier = ((height - 3750000) * 100) / (60 * 24 * 30 * 3);
-            const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
-            const output = (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
-            return {
-                estimatedBasePower: output,
-                stakedBefore: false,
-                global: global || 0,
-                production: 0,
-                toClaim: 0,
-                globalInterest: globalInterest || 0,
-                assetInterest: 0,
-                exactFp: 0,
-                claimed: 0,
-            };
         }
+        const height = await this.helperService.getBlockchainHeight();
+        const multplier = ((height - 3750000) * 100) / (60 * 24 * 30 * 3);
+        const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
+        const output = (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
+        return {
+            estimatedBasePower: output,
+            stakedBefore: false,
+            global: global || 0,
+            production: 0,
+            toClaim: 0,
+            globalInterest: globalInterest || 0,
+            assetInterest: 0,
+            claimed: 0,
+        };
     };
 
     fetchFarmingDetails = async (animalId: animalId, owner: addressId): Promise<Partial<IFarmingDetailsV2>> => {

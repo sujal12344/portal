@@ -284,7 +284,7 @@ const ApplyFixGeneModalContent = ({
                         setIsShown(true);
                     }}
                 >
-                    <Trans i18nKey="breeding.breeding_vaccine.apply" />
+                    {t('breeding.breeding_vaccine.apply', { animalType: animalType.toLowerCase() })}
                 </Button>
                 <div className="modal show" style={{ display: 'block', position: 'initial', zIndex: 9999 }}>
                     <Modal isShown={isShown} onClose={onClose} overlayClassName={classes.modal}>

@@ -30,3 +30,11 @@ type BoosterTuple = typeof ALL_BOOSTERS;
 export type BoosterType = BoosterTuple[number];
 
 export const ALL_MUTANTS = ['ART-MUTARIUM-D', 'ART-MUTARIUM-G'];
+
+export enum AnimalPrefixes {
+    DUCK = 'DUCK',
+    TRTL = 'TRTL',
+    CANI = 'CANI',
+    FELI = 'FELI',
+    MTNT = 'MTNT',
+}

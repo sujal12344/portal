@@ -9,7 +9,7 @@ import healthRouter from './health';
 import nftsRouter from './nfts';
 import parentsRouter from './parents';
 import basePowerRouter from './turtles-basePower';
-
+import * as Sentry from '@sentry/node';
 const port = process.env.PORT || configService.getValue('WRITER_PORT') || 8006;
 
 const app = express();
@@ -35,6 +35,7 @@ app.get('*', (req, res) => {
 });
 
 const startServer = () => {
+    Sentry.setupExpressErrorHandler(app);
     app.listen(port, () => {
         console.log(`Cache backend at http://localhost:${port}`);
     });

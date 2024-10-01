@@ -20,6 +20,11 @@ export interface AuctionEntity {
     status: string;
 }
 
+export interface AuctionEntityProperPagination {
+    data: AuctionEntity[];
+    metadata: Metadata[];
+}
+
 export interface ConnectionEntity {
     duckId: string;
     assetId: string;
@@ -135,10 +140,19 @@ export interface FelineProps {
     farmingPower?: number;
 }
 
+export interface Metadata {
+    totalCount: number;
+}
+
 export interface DuckEntity extends NftEntity, DuckProps {
     auction: AuctionEntity;
     connections: ConnectionEntity[];
     locks: NftLockEntity[];
+}
+
+export interface DuckEntityProperPagination {
+    data: DuckEntity[];
+    metadata: Metadata[];
 }
 
 export interface TurtleEntity extends NftEntity, TurtleProps {
@@ -147,22 +161,40 @@ export interface TurtleEntity extends NftEntity, TurtleProps {
     locks: NftLockEntity[];
 }
 
+export interface TurtleEntityProperPagination {
+    data: TurtleEntity[];
+    metadata: Metadata[];
+}
+
 export interface MutantEntity extends NftEntity, MutantProps {
     auction: AuctionEntity;
     connections: ConnectionEntity[];
     locks: NftLockEntity[];
 }
 
+export interface MutantEntityProperPagination {
+    data: MutantEntity[];
+    metadata: Metadata[];
+}
 export interface CanineEntity extends NftEntity, CanineProps {
     auction: AuctionEntity;
     connections: ConnectionEntity[];
     locks: NftLockEntity[];
 }
 
+export interface CanineEntityProperPagination {
+    data: CanineEntity[];
+    metadata: Metadata[];
+}
 export interface FelineEntity extends NftEntity, FelineProps {
     auction: AuctionEntity;
     connections: ConnectionEntity[];
     locks: NftLockEntity[];
+}
+
+export interface FelineEntityProperPagination {
+    data: FelineEntity[];
+    metadata: Metadata[];
 }
 
 export interface FaultyDucklingEntity {
@@ -178,6 +210,11 @@ export interface DucklingEntity extends NftEntity {
     feedNeeded?: number;
     startPercentage: number;
     issuedByFeedCall: boolean;
+}
+
+export interface DucklingEntityProperPagination {
+    data: DucklingEntity[];
+    metadata: Metadata[];
 }
 
 export interface MantleEntity extends NftEntity {
@@ -200,6 +237,11 @@ export interface ArtefactEntity extends NftEntity {
 
 export type ItemEntity = MantleEntity | AccessItemEntity | ArtefactEntity;
 
+export interface ItemEntityProperPagination {
+    data: ItemEntity[];
+    metadata: Metadata[];
+}
+
 export type RentalDuck = {
     assetId: string;
     color: string;
@@ -220,6 +262,11 @@ export type RentalDuck = {
     totalCapacity: number;
     type: string;
 };
+
+export interface RentalDuckProperPagination {
+    data: RentalDuck[];
+    metadata: Metadata[];
+}
 
 export interface FarmStats {
     oldRarity: number;

@@ -6,7 +6,6 @@ import NotFoundException from '../exceptions/NotFoundException';
 
 const convertFelineProps = (felineProps: Internal.FelineProps): External.AnimalProps => ({
     assetId: felineProps.assetId,
-    oldRarity: felineProps.generation === 'J' ? 100 : calculateRarity(felineProps.felinesWithSameGenotype),
     rarity: felineProps.generation === 'J' ? 100 : calculateRarity(felineProps.felinesWithSameGenesTemplate),
     canBreed: !felineProps.offspring,
     offspring: felineProps.offspring,
@@ -40,7 +39,7 @@ export const getOneFeline = async (assetId: string) => {
         throw new NotFoundException(`Feline with assetId ${assetId} cannot be found`);
     }
 
-    return convertFeline(feline);
+    return convertFeline(feline as unknown as Internal.FelineEntity);
 };
 
 export const getUsersFelines = async (
@@ -50,49 +49,34 @@ export const getUsersFelines = async (
     pagination?: Pagination,
 ) => {
     const { page, size } = withFallbackPaging(pagination);
-    const [felines, totalSize] = await Promise.all([
-        felinesRepository.getUsersFelines(address, filters, sort, { page, size }),
-        felinesRepository.getUsersFelinesTotalSize(address, filters),
-    ]);
+    const [felines] = await Promise.all([felinesRepository.getUsersFelines(address, filters, sort, { page, size })]);
 
     return {
-        data: felines.map(convertFeline),
-        pagination: { totalSize, page, pageSize: size },
+        data: felines[0].data.map(convertFeline),
+        pagination: { totalSize: felines[0].metadata[0].totalCount, page, pageSize: size },
     };
 };
 
 export const getLockedFelines = async (
     dApps: string[],
-    filters?: {},
     pagination?: Pagination,
     sort?: Sort,
 ): Promise<Paged<External.AnimalEntity>> => {
     const { page, size } = withFallbackPaging(pagination);
-    const [felines, totalSize] = await Promise.all([
-        felinesRepository.getLockedFelines(dApps, filters, sort, { page, size }),
-        felinesRepository.getLockedFelinesTotalSize(dApps, filters),
-    ]);
-
+    const [felines] = await Promise.all([felinesRepository.getLockedFelines(dApps, sort, { page, size })]);
     return {
-        data: felines.map(convertFeline),
-        pagination: { totalSize, page, pageSize: size },
+        data: felines[0].data.map(convertFeline),
+        pagination: { totalSize: felines[0].metadata[0].totalCount, page, pageSize: size },
     };
 };
 
-export const getFelinesOnSale = async (
-    filters?: {},
-    pagination?: Pagination,
-    sort?: Sort,
-): Promise<Paged<External.AnimalEntity>> => {
+export const getFelinesOnSale = async (pagination?: Pagination, sort?: Sort): Promise<Paged<External.AnimalEntity>> => {
     const { page, size } = withFallbackPaging(pagination);
-    const [felines, totalSize] = await Promise.all([
-        felinesRepository.getFelinesOnSale(filters, sort, { page, size }),
-        felinesRepository.getFelinesOnSaleTotalSize(filters),
-    ]);
+    const [felines] = await Promise.all([felinesRepository.getFelinesOnSale(sort, { page, size })]);
 
     return {
-        data: felines.map(convertFeline),
-        pagination: { totalSize, page: page, pageSize: size },
+        data: felines[0].data.map(convertFeline),
+        pagination: { totalSize: felines[0].metadata[0].totalCount, page, pageSize: size },
     };
 };
 
@@ -113,7 +97,7 @@ export const getFelines = async (
     const { page, size } = withFallbackPaging(pagination);
 
     if (filters.lockedOn?.length) {
-        return getLockedFelines(filters.lockedOn, filters, { page, size }, sort);
+        return getLockedFelines(filters.lockedOn, { page, size }, sort);
     }
 
     return { data: [], pagination: { page: 0, pageSize: 0, totalSize: 0 } };

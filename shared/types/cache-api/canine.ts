@@ -3,7 +3,6 @@ import type { CommonNft, Connection, Lock } from './common';
 import type { Auction } from './auctions';
 
 export interface Canine extends CommonNft {
-    oldRarity: number;
     rarity: number;
     canBreed: boolean;
     offspring?: animalId;

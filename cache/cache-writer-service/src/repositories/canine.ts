@@ -147,7 +147,7 @@ const caninesRepository = {
         await CaninePropsModel.deleteMany({ assetId: { $in: assetIds } }).exec();
     },
 
-    getAllCaninesProps: async (filter): Promise<CanineProps[]> => {
+    getAllCaninesProps: async (filter = {}): Promise<CanineProps[]> => {
         return CaninePropsModel.find(filter).exec();
     },
 
@@ -170,6 +170,10 @@ const caninesRepository = {
         }));
         const updates = await CaninePropsModel.bulkWrite(bulkOperations);
         return updates.isOk();
+    },
+
+    updateExcluded: async (assetId: string) => {
+        return await CaninePropsModel.updateOne({ assetId }, { $set: { excluded: true } }).exec();
     },
 
     addBasePower: async (assetId: string, basePower: number): Promise<void> => {

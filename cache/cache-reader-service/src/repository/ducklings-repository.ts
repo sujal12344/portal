@@ -3,7 +3,7 @@ import type { PipelineStage } from 'mongoose';
 import { DucklingPropsModel, NftOwnershipModel, NftsModel } from '../../../cache-common/models';
 
 import type { DucklingsFilters, Internal, Pagination, Sort } from '../types';
-import { joinSingle, order, paginate, rebase, when } from '../utils/aggregate-helpers';
+import { joinSingle, order, paginate, paginateNew, rebase, when } from '../utils/aggregate-helpers';
 import { totalSizeOf } from '../domain/api';
 
 const projectDuckling = (): PipelineStage => ({
@@ -38,7 +38,7 @@ const ducklingsRepository = {
         filters?: DucklingsFilters,
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.DucklingEntity[]> => {
+    ): Promise<Internal.DucklingEntityProperPagination[]> => {
         if (assetIdsOrTxsIds.length === 0) {
             return [];
         }
@@ -57,7 +57,7 @@ const ducklingsRepository = {
             ...joinSingle({ from: 'ducklings-props', on: '$assetId=ducklings-props.assetId', to: 'props' }),
             ...when(!filters.includeGrown, notGrown()),
             ...order(sort),
-            ...paginate(pagination),
+            ...paginateNew(pagination),
             projectDuckling(),
         ]).exec();
     },
@@ -96,6 +96,7 @@ const ducklingsRepository = {
         ]);
     },
 
+    //TODO CONVERT THIS STILL BUT FOR SOME REASON DATA IS 0 WHEN USING PAGINATENEW
     getUsersDucklings: async (
         addressId: string,
         sort?: Sort,

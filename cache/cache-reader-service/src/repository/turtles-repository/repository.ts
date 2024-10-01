@@ -7,7 +7,7 @@ import {
 } from '../../../../cache-common/models';
 
 import type { Internal, Pagination, Sort, UserAnimalsFilters } from '../../types';
-import { join, joinSingle, order, paginate, rebase, when } from '../../utils/aggregate-helpers';
+import { join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
 import { totalSizeOf } from '../../domain/api';
 import { exists } from '../../utils/guards';
 import {
@@ -24,7 +24,35 @@ import { configService } from '../../../../cache-common/ConfigService';
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 
 const turtlesRepository = {
-    getTurtles: async (assetIds: string[], sort?: Sort, pagination?: Pagination): Promise<Internal.TurtleEntity[]> => {
+    getTurtlesLight: async (
+        assetIds: string[],
+        sort?: Sort,
+        pagination?: Pagination,
+    ): Promise<Internal.TurtleEntityProperPagination[]> => {
+        if (assetIds.length === 0) {
+            return [];
+        }
+
+        return NftsModel.aggregate([
+            { $match: { assetId: { $in: assetIds as any }, type: 'TRTL' } },
+            ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
+            ...joinTurtleConnections({ assetIdField: '$assetId' }),
+            ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
+            projectTurtle(),
+            ...order(sort),
+            ...paginateNew(pagination),
+        ])
+            .exec()
+            .catch((err) => {
+                console.error('errerr', err);
+            }) as any;
+    },
+
+    getTurtles: async (
+        assetIds: string[],
+        sort?: Sort,
+        pagination?: Pagination,
+    ): Promise<Internal.TurtleEntityProperPagination[]> => {
         if (assetIds.length === 0) {
             return [];
         }
@@ -45,26 +73,12 @@ const turtlesRepository = {
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
             projectTurtle(),
             ...order(sort),
-            ...paginate(pagination),
+            ...paginateNew(pagination),
         ])
             .exec()
             .catch((err) => {
                 console.error('errerr', err);
             }) as any;
-    },
-    getUsersTurtlesTotalSize: async (addressId: string, filters?: UserAnimalsFilters): Promise<number> => {
-        if (!addressId || !addressId.startsWith('3P')) {
-            return 0;
-        }
-        return totalSizeOf(NftOwnershipModel, [
-            { $match: { owner: addressId } },
-            ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            { $match: { 'nft.type': 'TRTL' } },
-            rebase('$nft', { ownership: { owner: '$owner' } }),
-            ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
-            ...joinSingle({ from: 'turtle-props', on: '$assetId=turtle-props.assetId', to: 'props' }),
-            ...when(exists(filters), { $match: userTurtlesFilters(filters) }),
-        ]);
     },
 
     getUsersTurtles: async (
@@ -72,7 +86,7 @@ const turtlesRepository = {
         filters?: UserAnimalsFilters,
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.TurtleEntity[]> => {
+    ): Promise<Internal.TurtleEntityProperPagination[]> => {
         if (!addressId || !addressId.startsWith('3P')) {
             return [];
         }
@@ -91,21 +105,14 @@ const turtlesRepository = {
             ...joinTurtleConnections({ assetIdField: '$assetId' }),
             projectTurtle(),
             ...order(sort),
-            ...paginate({ page, size }),
+            ...paginateNew({ page, size }),
         ]).exec();
     },
 
-    getTurtlesOnSaleTotalSize: async (filters?: {}): Promise<number> => {
-        return totalSizeOf(LockedNftsModel, [
-            { $match: { dApp: AUCTION_DAPP_ADDRESS } },
-            ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            rebaseNftWithLocks(),
-            { $match: { type: 'TRTL' } },
-            ...joinActiveAuction({ assetIdField: '$assetId', to: 'auction' }),
-        ]);
-    },
-
-    getTurtlesOnSale: async (filters?: {}, sort?: Sort, pagination?: Pagination): Promise<Internal.TurtleEntity[]> => {
+    getTurtlesOnSale: async (
+        sort?: Sort,
+        pagination?: Pagination,
+    ): Promise<Internal.TurtleEntityProperPagination[]> => {
         const { page, size } = pagination ?? {};
 
         return LockedNftsModel.aggregate([
@@ -127,7 +134,7 @@ const turtlesRepository = {
             ...joinTurtleConnections({ assetIdField: '$assetId' }),
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
             ...order(sort),
-            ...paginate({ page, size }),
+            ...paginateNew({ page, size }),
             projectTurtle(),
         ]).exec();
     },
@@ -153,24 +160,11 @@ const turtlesRepository = {
         ]);
     },
 
-    getLockedTurtlesTotalSize: async (toDApps: string[], filters?: {}): Promise<number> => {
-        return totalSizeOf(LockedNftsModel, [
-            { $match: { dApp: { $in: toDApps as any } } },
-            ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            { $match: { 'nft.type': 'TRTL' } },
-            ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
-            { $match: { 'ownership.owner': { $ne: '' } } },
-            ...joinSingle({ from: 'turtle-props', on: '$nft.assetId=turtle-props.assetId', to: 'props' }),
-            { $match: { 'props.excluded': { $ne: true as any } } },
-        ]);
-    },
-
     getLockedTurtles: async (
         toDApps: string[],
-        filters?: {},
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.TurtleEntity[]> => {
+    ): Promise<Internal.TurtleEntityProperPagination[]> => {
         return LockedNftsModel.aggregate([
             { $match: { dApp: { $in: toDApps as any } } },
             ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
@@ -188,7 +182,7 @@ const turtlesRepository = {
             ...joinTurtleConnections({ assetIdField: '$assetId' }),
             projectTurtle(),
             ...order(sort),
-            ...paginate(pagination),
+            ...paginateNew(pagination),
         ]).exec();
     },
 

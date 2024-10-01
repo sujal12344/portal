@@ -38,13 +38,21 @@ const convertDuck = (duck: Internal.DuckEntity): External.DuckEntity => ({
 });
 
 export const getOneDuck = async (assetId: string) => {
-    const [duck] = await ducksRepository.getDucks([assetId]);
-
-    if (!duck) {
+    const [ducks] = await ducksRepository.getDucks([assetId]);
+    if (!ducks) {
         throw new NotFoundException(`Duck with assetId ${assetId} cannot be found`);
     }
+    //TODO HOW TO MAKE THIS BETTER WITHOUT THIS CONVERSION
+    return convertDuck(ducks as unknown as Internal.DuckEntity);
+};
 
-    return convertDuck(duck);
+export const getOneDuckLight = async (assetId: string) => {
+    const [ducks] = await ducksRepository.getDucksLight([assetId]);
+    if (!ducks) {
+        throw new NotFoundException(`Duck with assetId ${assetId} cannot be found`);
+    }
+    //TODO HOW TO MAKE THIS BETTER WITHOUT THIS CONVERSION
+    return convertDuck(ducks as unknown as Internal.DuckEntity);
 };
 
 export const getUsersDucks = async (
@@ -58,48 +66,34 @@ export const getUsersDucks = async (
     }
 
     const { page, size } = withFallbackPaging(pagination);
-    const [ducks, totalSize] = await Promise.all([
-        ducksRepository.getUsersDucks(address, filters, sort, { page, size }),
-        ducksRepository.getUsersDucksTotalSize(address, filters),
-    ]);
+    const [ducks] = await Promise.all([ducksRepository.getUsersDucks(address, filters, sort, { page, size })]);
     return {
-        data: ducks.map(convertDuck),
-        pagination: { totalSize, page, pageSize: size },
+        data: ducks[0].data.map(convertDuck),
+        pagination: { totalSize: ducks[0].metadata[0].totalCount, page, pageSize: size },
     };
 };
 
 export const getLockedDucks = async (
     dApps: string[],
-    filters?: {},
     pagination?: Pagination,
     sort?: Sort,
 ): Promise<Paged<External.DuckEntity>> => {
     const { page, size } = withFallbackPaging(pagination);
-    const [ducks, totalSize] = await Promise.all([
-        ducksRepository.getLockedDucks(dApps, filters, sort, { page, size }),
-        ducksRepository.getLockedDucksTotalSize(dApps, filters),
-    ]);
+    const [ducks] = await Promise.all([ducksRepository.getLockedDucks(dApps, sort, { page, size })]);
 
     return {
-        data: ducks.map(convertDuck),
-        pagination: { totalSize, page, pageSize: size },
+        data: ducks[0].data.map(convertDuck),
+        pagination: { totalSize: ducks[0].metadata[0].totalCount, page, pageSize: size },
     };
 };
 
-export const getDucksOnSale = async (
-    filters?: {},
-    pagination?: Pagination,
-    sort?: Sort,
-): Promise<Paged<External.DuckEntity>> => {
+export const getDucksOnSale = async (pagination?: Pagination, sort?: Sort): Promise<Paged<External.DuckEntity>> => {
     const { page, size } = withFallbackPaging(pagination);
-    const [ducks, totalSize] = await Promise.all([
-        ducksRepository.getDucksOnSale(filters, sort, { page, size }),
-        ducksRepository.getDucksOnSaleTotalSize(filters),
-    ]);
+    const [ducks] = await Promise.all([ducksRepository.getDucksOnSale(sort, { page, size })]);
 
     return {
-        data: ducks.map(convertDuck),
-        pagination: { totalSize, page: page, pageSize: size },
+        data: ducks[0].data.map(convertDuck),
+        pagination: { totalSize: ducks[0].metadata[0].totalCount, page, pageSize: size },
     };
 };
 
@@ -120,7 +114,7 @@ export const getDucks = async (
     const { page, size } = withFallbackPaging(pagination);
 
     if (filters.lockedOn?.length) {
-        return getLockedDucks(filters.lockedOn, filters, { page, size }, sort);
+        return getLockedDucks(filters.lockedOn, { page, size }, sort);
     }
 
     return { data: [], pagination: { page: 0, pageSize: 0, totalSize: 0 } };

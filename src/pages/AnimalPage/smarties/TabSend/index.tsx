@@ -18,7 +18,7 @@ import Text from '$/components/common/Text';
 import Input from '$/components/common/Input';
 import Button from '$/components/common/Button';
 import { ETurtleTabs } from '$/types/turtle';
-import { useAnimalDetails } from '$/hooks/animals';
+import { useAnimalDetailsV2 } from '$/hooks/animals';
 
 import Header from '../../../DuckPage/components/Header';
 import LockedIfBusy from '../../../DuckPage/components/LockedIfBusy';
@@ -37,7 +37,7 @@ const TabSend: FC<PropsTabSend> = ({ animal }) => {
 
     const [recipient, setRecipient] = useState('');
 
-    const { data: { assetId } = {} } = useAnimalDetails(nftId, animal);
+    const { data: { assetId } = {} } = useAnimalDetailsV2(nftId, animal);
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
     const authType = useSelector(authTypeSelector);

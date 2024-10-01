@@ -17,14 +17,25 @@ a {
     color: var(--color-yellow);
 }
 
-.selectFeedLimit {
-    margin: 0 20px;
-    border-radius: 20px;
-    border: none;
-    height: 40px;
-    background: #054ad5;
-    color: white;
-    font-weight: 500;
+.quickFeedLimitContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+
+    .selectFeedLimit {
+        border-radius: 20px;
+        border: none;
+        height: 40px;
+        background: #054ad5;
+        color: white;
+    }
+
+    & > button,
+    .selectFeedLimit {
+        font-weight: 500;
+        width: 100%;
+    }
 }
 
 .withQuickMenu {
@@ -49,13 +60,6 @@ a {
             .defaultBlock {
                 text-align: center;
             }
-        }
-    }
-
-    .quickFeedLimitContainer {
-        .selectFeedLimit,
-        button {
-            font-size: 14px;
         }
     }
 

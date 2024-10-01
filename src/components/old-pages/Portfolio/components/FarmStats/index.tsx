@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import StatsBar from '$/components/common/StatsBar';
@@ -32,7 +32,7 @@ const FarmStats: FC<IFarmStats> = ({ loaded, className, items, stats, activeTab,
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { authType } = useAuth();
     const { t } = useTranslation();
-    const accountBoosters = useFetchAccountBoosters(address);
+    const { data: accountBoosters } = useFetchAccountBoosters(address || '');
 
     const onClaim = async () => {
         const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -66,17 +66,18 @@ const FarmStats: FC<IFarmStats> = ({ loaded, className, items, stats, activeTab,
                 )}
             </StatsBar>
             <StatsBar className={st.boosterBar}>
-                {getBoosters({ items, activeTab, accountBoosters, loaded })
-                    .filter(({ isVisible }) => isVisible)
-                    .map(({ icon, tooltipText, title, tooltipValues }) => (
-                        <BoosterItem
-                            key={title}
-                            tooltipText={tooltipText}
-                            title={title}
-                            icon={icon}
-                            {...(tooltipValues && { tooltipValues })}
-                        />
-                    ))}
+                {accountBoosters &&
+                    getBoosters({ items, activeTab, accountBoosters, loaded })
+                        .filter(({ isVisible }) => isVisible)
+                        .map(({ icon, tooltipText, title, tooltipValues }) => (
+                            <BoosterItem
+                                key={title}
+                                tooltipText={tooltipText}
+                                title={title}
+                                icon={icon}
+                                {...(tooltipValues && { tooltipValues })}
+                            />
+                        ))}
             </StatsBar>
         </MobileScrollerContainer>
     );

@@ -6,7 +6,6 @@ import NotFoundException from '../exceptions/NotFoundException';
 
 const convertCanineProps = (canineProps: Internal.CanineProps): External.AnimalProps => ({
     assetId: canineProps.assetId,
-    oldRarity: canineProps.generation === 'J' ? 100 : calculateRarity(canineProps.caninesWithSameGenotype),
     rarity: canineProps.generation === 'J' ? 100 : calculateRarity(canineProps.caninesWithSameGenesTemplate),
     canBreed: !canineProps.offspring,
     offspring: canineProps.offspring,
@@ -40,7 +39,7 @@ export const getOneCanine = async (assetId: string) => {
         throw new NotFoundException(`Canine with assetId ${assetId} cannot be found`);
     }
 
-    return convertCanine(canine);
+    return convertCanine(canine as unknown as Internal.CanineEntity);
 };
 
 export const getUsersCanines = async (
@@ -50,49 +49,35 @@ export const getUsersCanines = async (
     pagination?: Pagination,
 ) => {
     const { page, size } = withFallbackPaging(pagination);
-    const [canines, totalSize] = await Promise.all([
-        caninesRepository.getUsersCanines(address, filters, sort, { page, size }),
-        caninesRepository.getUsersCaninesTotalSize(address, filters),
-    ]);
+    const [canines] = await Promise.all([caninesRepository.getUsersCanines(address, filters, sort, { page, size })]);
 
     return {
-        data: canines.map(convertCanine),
-        pagination: { totalSize, page, pageSize: size },
+        data: canines[0].data.map(convertCanine),
+        pagination: { totalSize: canines[0].metadata[0].totalCount, page, pageSize: size },
     };
 };
 
 export const getLockedCanines = async (
     dApps: string[],
-    filters?: {},
     pagination?: Pagination,
     sort?: Sort,
 ): Promise<Paged<External.AnimalEntity>> => {
     const { page, size } = withFallbackPaging(pagination);
-    const [canines, totalSize] = await Promise.all([
-        caninesRepository.getLockedCanines(dApps, filters, sort, { page, size }),
-        caninesRepository.getLockedCaninesTotalSize(dApps, filters),
-    ]);
+    const [canines] = await Promise.all([caninesRepository.getLockedCanines(dApps, sort, { page, size })]);
 
     return {
-        data: canines.map(convertCanine),
-        pagination: { totalSize, page, pageSize: size },
+        data: canines[0].data.map(convertCanine),
+        pagination: { totalSize: canines[0].metadata[0].totalCount, page, pageSize: size },
     };
 };
 
-export const getCaninesOnSale = async (
-    filters?: {},
-    pagination?: Pagination,
-    sort?: Sort,
-): Promise<Paged<External.AnimalEntity>> => {
+export const getCaninesOnSale = async (pagination?: Pagination, sort?: Sort): Promise<Paged<External.AnimalEntity>> => {
     const { page, size } = withFallbackPaging(pagination);
-    const [canines, totalSize] = await Promise.all([
-        caninesRepository.getCaninesOnSale(filters, sort, { page, size }),
-        caninesRepository.getCaninesOnSaleTotalSize(filters),
-    ]);
+    const [canines] = await Promise.all([caninesRepository.getCaninesOnSale(sort, { page, size })]);
 
     return {
-        data: canines.map(convertCanine),
-        pagination: { totalSize, page: page, pageSize: size },
+        data: canines[0].data.map(convertCanine),
+        pagination: { totalSize: canines[0].metadata[0].totalCount, page, pageSize: size },
     };
 };
 
@@ -113,7 +98,7 @@ export const getCanines = async (
     const { page, size } = withFallbackPaging(pagination);
 
     if (filters.lockedOn?.length) {
-        return getLockedCanines(filters.lockedOn, filters, { page, size }, sort);
+        return getLockedCanines(filters.lockedOn, { page, size }, sort);
     }
 
     return { data: [], pagination: { page: 0, pageSize: 0, totalSize: 0 } };

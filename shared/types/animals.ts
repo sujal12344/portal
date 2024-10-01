@@ -42,7 +42,6 @@ export type AnimalTypeProps = {
 
 export interface AnimalProps {
     assetId: animalId;
-    oldRarity: number;
     rarity: number;
     canBreed: boolean;
     issueNumber: number;
@@ -156,7 +155,7 @@ export interface IAnimalDetails {
 
 export interface IAnimalDetailsV2 {
     assetId: string;
-    oldRarity: number;
+    rarity: number;
     canBreed: boolean;
     offspring: string | null;
     parents: string[];

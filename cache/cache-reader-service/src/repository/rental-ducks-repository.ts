@@ -3,7 +3,7 @@ import { RentalDuckStatus } from '../../../cache-common/models/rental-ducks';
 import { totalSizeOf } from '../domain/api';
 
 import type { Internal, Pagination, RentalDucksFilters, Sort } from '../types';
-import { joinSingle, order, paginate, rebase } from '../utils/aggregate-helpers';
+import { joinSingle, order, paginateNew, rebase } from '../utils/aggregate-helpers';
 import { projectRentalDuck } from './ducks-repository/utils';
 
 const ONE_DAY = 24 * 60 * 60 * 1000;
@@ -73,7 +73,7 @@ const rentalDucksRepository = {
         filter?: RentalDucksFilters,
         pagination?: Pagination,
         sort?: Sort,
-    ): Promise<Internal.RentalDuck[]> => {
+    ): Promise<Internal.RentalDuckProperPagination[]> => {
         const match = getDucksMatch(filter);
         const matchOwner = getDucksMatchOwner(filter);
 
@@ -98,24 +98,8 @@ const rentalDucksRepository = {
             projectRentalDuck(),
             { $match: matchOwner },
             ...order(sort),
-            ...paginate(pagination),
+            ...paginateNew(pagination),
         ]).exec();
-    },
-
-    getDucksTotalSize: async (filter?: RentalDucksFilters): Promise<number> => {
-        const match = getDucksMatch(filter);
-        const matchOwner = getDucksMatchOwner(filter);
-
-        return totalSizeOf(RentalDucksModel, [
-            { $match: match },
-            ...joinSingle({ from: 'nft-ownerships', on: '$duckId=nft-ownerships.assetId', to: 'ownership' }),
-            {
-                $project: {
-                    owner: '$ownership.owner',
-                },
-            },
-            { $match: matchOwner },
-        ]);
     },
 
     getMyRentedDucks: async (ownerId: string): Promise<Internal.RentalDuck[]> => {

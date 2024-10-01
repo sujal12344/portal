@@ -22,12 +22,12 @@ import useWars from './hooks';
 import RULES from './config';
 import st from './TabWars.module.scss';
 
-const TabWars: FC = () => {
+const TabWars: FC<{ owner: string }> = ({ owner }) => {
     const { t } = useTranslation();
 
     const { data: mantles } = useMantles();
 
-    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
     const userHasMantles = Boolean(mantles?.length);
 
     const {

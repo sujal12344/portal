@@ -13,14 +13,13 @@ import transactionService from '$/services/api/transaction';
 import { showSuccessMessage } from '$/services/utils';
 import showError from '$/utils/showError';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import { useAnimalDetails } from '$/hooks/animals';
-import { animalDetailsQueryKey } from '$/hooks/animals/useAnimalDetails';
+import useAnimalDetailsV2, { animalDetailsQueryKey } from '$/hooks/animals/useAnimalDetailsV2';
 
 import { useImageCacheReset } from '../../../hooks';
 
 const useInvokeUnstake = (animalId: animalId, animalType: AnimalType) => {
     const { authType } = useAuth();
-    const { data: animal } = useAnimalDetails(animalId, animalType);
+    const { data: animal } = useAnimalDetailsV2(animalId, animalType);
     const invalidateQueryCache = useInvalidateQueryCache(animalDetailsQueryKey(animalId));
     const { data: extraFee } = useOracleStaticValue('extraFee');
 

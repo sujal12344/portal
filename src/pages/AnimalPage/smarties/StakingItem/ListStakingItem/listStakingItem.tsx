@@ -13,9 +13,9 @@ import { singularize } from '$shared/utils';
 import Title from '$/components/common/Title';
 import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 import { StakingItemContext, useStakingItem, useStakingItemPrice } from '$/hooks/items/UseStakingItem';
-import { useAnimalDetails } from '$/hooks/animals';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import { useAnimalDetailsV2 } from '$/hooks/animals';
 
 import st from './listStakingItem.module.scss';
 import SelectedButton from '../SelectButton/SelectButton';
@@ -27,7 +27,7 @@ type ListStakingItemsProps = {
 
 const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType }: ListStakingItemsProps) => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { data: animalDetails } = useAnimalDetails(nftId, animalType);
+    const { data: animalDetails } = useAnimalDetailsV2(nftId, animalType);
     const { t } = useTranslation();
     const stakingItemTranslation = singularize(
         ANIMAL_PROPERTIES.find((animal) => animal.animalType === animalType)?.stakingItem ?? '',

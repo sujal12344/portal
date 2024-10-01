@@ -29,7 +29,7 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const history = useHistory();
     const { t } = useTranslation();
     const { authType } = useAuth();
-    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const isOwnedByCurrentAddress = useOwnedByCurrentAddress(data.owner);
     const rebirthPriceInt = useRebirthPrice();
     const rebirthSpentCoupunsInt = useRebirthSpentCoupons();
     const rebirthPrice = useMemo(() => toEggs(rebirthPriceInt), [rebirthPriceInt]);

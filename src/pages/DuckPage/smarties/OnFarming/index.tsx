@@ -20,13 +20,14 @@ import { IDuckDetailsLocked, IDuckDetailsV2 } from '../../../../../shared/types/
 export interface IProps {
     data?: IDuckDetailsV2 & WithHuntParams & WithRentalParams & IDuckDetailsLocked;
     toClaim?: number;
+    owner: string;
 }
-const OnFarming: FC<IProps> = ({ data, toClaim }) => {
+const OnFarming: FC<IProps> = ({ data, toClaim, owner }) => {
     // const { nftId } = useRouteParams(ROUTES.DUCK);
     const { t } = useTranslation();
 
     const handleClaim = useClaimHandler();
-    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
     const handleUnstake = useUnstakeHandler();
     if (!data) {
         return null;

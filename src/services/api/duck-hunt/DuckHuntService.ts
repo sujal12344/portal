@@ -131,9 +131,6 @@ class FrontendDuckHuntService extends CommonThirdPartyService {
     fetchStatsOnDuck = async (duckId: duckId): Promise<AssetDetails & WithHuntParams> => {
         const { data } = await helperService.http.get<AssetDetails & WithHuntParams>(
             `${API_URL}/hunt/v1/ducks/${duckId}`,
-            {
-                params: duckId,
-            },
         );
 
         return data;

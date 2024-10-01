@@ -12,7 +12,7 @@ import {
 } from '../../../cache-common/models';
 
 import type { Internal, Pagination, Sort } from '../types';
-import { join, joinSingle, order, paginate, rebase } from '../utils/aggregate-helpers';
+import { join, joinSingle, order, paginateNew, rebase } from '../utils/aggregate-helpers';
 import { totalSizeOf } from '../domain/api';
 
 const projectItem = () => ({
@@ -45,7 +45,12 @@ const getTotalSizeOfItemsForUser = (userAddress: string, $match: AnyObject = {})
     ]);
 };
 
-const getItemsForUser = (userAddress: string, $match: AnyObject, pagination?: Pagination, sort?: Sort) => {
+const getItemsForUser = (
+    userAddress: string,
+    $match: AnyObject,
+    pagination?: Pagination,
+    sort?: Sort,
+): Promise<Internal.ItemEntityProperPagination[]> => {
     return NftOwnershipModel.aggregate([
         { $match: { owner: userAddress } },
         ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
@@ -57,7 +62,7 @@ const getItemsForUser = (userAddress: string, $match: AnyObject, pagination?: Pa
         ...joinSingle({ from: 'items-props', on: '$assetId=items-props.assetId', to: 'props' }),
         projectItem(),
         ...order(sort),
-        ...paginate(pagination),
+        ...paginateNew(pagination),
     ]).exec();
 };
 
@@ -103,7 +108,7 @@ const itemsRepository = {
         pagination?: Pagination,
         sort?: Sort,
     ): Promise<Internal.MantleEntity[]> => {
-        return getItemsForUser(userAddress, { 'nft.name': 'DUCK-MANTLE-0' }, pagination, sort);
+        return getItemsForUser(userAddress, { 'nft.name': 'DUCK-MANTLE-0' }, pagination, sort)[0].data;
     },
 
     getUserArGlassesTotalSize: async (userAddress: string): Promise<number> => {
@@ -115,7 +120,7 @@ const itemsRepository = {
         pagination?: Pagination,
         sort?: Sort,
     ): Promise<Internal.AccessItemEntity[]> => {
-        return getItemsForUser(userAddress, { 'nft.name': 'ACCESS-HUNT' }, pagination, sort);
+        return getItemsForUser(userAddress, { 'nft.name': 'ACCESS-HUNT' }, pagination, sort)[0].data;
     },
 
     getUserItemsTotalSize: async (userAddress: string): Promise<number> => {
@@ -123,7 +128,7 @@ const itemsRepository = {
     },
 
     getUserItems: async (userAddress: string, pagination?: Pagination, sort?: Sort): Promise<Internal.ItemEntity[]> => {
-        return getItemsForUser(userAddress, {}, pagination, sort);
+        return getItemsForUser(userAddress, {}, pagination, sort)[0].data;
     },
 
     getAvailableUserMantlesTotalSize: async (userAddress: string): Promise<number> => {
@@ -135,7 +140,7 @@ const itemsRepository = {
         pagination?: Pagination,
         sort?: Sort,
     ): Promise<Internal.MantleEntity[]> => {
-        return getAvailableItemsForUser(userAddress, { 'nft.name': 'DUCK-MANTLE-0' }, pagination, sort);
+        return getAvailableItemsForUser(userAddress, { 'nft.name': 'DUCK-MANTLE-0' }, pagination, sort)[0].data;
     },
 
     getAvailableUserArGlassesTotalSize: async (userAddress: string): Promise<number> => {
@@ -147,7 +152,7 @@ const itemsRepository = {
         pagination?: Pagination,
         sort?: Sort,
     ): Promise<Internal.AccessItemEntity[]> => {
-        return getAvailableItemsForUser(userAddress, { 'nft.name': 'ACCESS-HUNT' }, pagination, sort);
+        return getAvailableItemsForUser(userAddress, { 'nft.name': 'ACCESS-HUNT' }, pagination, sort)[0].data;
     },
 
     getAvailableUserItemsTotalSize: async (userAddress: string): Promise<number> => {
@@ -159,10 +164,14 @@ const itemsRepository = {
         pagination?: Pagination,
         sort?: Sort,
     ): Promise<Internal.ItemEntity[]> => {
-        return getAvailableItemsForUser(userAddress, {}, pagination, sort);
+        return getAvailableItemsForUser(userAddress, {}, pagination, sort)[0].data;
     },
 
-    getItems: async (assetIds: string[], pagination?: Pagination, sort?: Sort): Promise<Internal.ItemEntity[]> => {
+    getItems: async (
+        assetIds: string[],
+        pagination?: Pagination,
+        sort?: Sort,
+    ): Promise<Internal.ItemEntityProperPagination[]> => {
         if (assetIds.length === 0) {
             return [];
         }
@@ -182,7 +191,7 @@ const itemsRepository = {
             ...joinSingle({ from: 'duck-connections', on: '$assetId=duck-connections.assetId', to: 'connection' }),
             projectItem(),
             ...order(sort),
-            ...paginate(pagination),
+            ...paginateNew(pagination),
         ]).exec();
     },
 };

@@ -66,7 +66,56 @@ const nftsRepository = {
         ).exec();
     },
 
-    getNftWithoutOwner: async () => await NftOwnershipModel.find({ owner: '' }).exec(),
+    getNftWithEmptyOwner: async (types?: string[]) => {
+        if (types) {
+            return await NftOwnershipModel.aggregate([
+                {
+                    $lookup: {
+                        from: 'nfts',
+                        localField: 'assetId',
+                        foreignField: 'assetId',
+                        as: 'nfts',
+                    },
+                },
+                {
+                    $match: {
+                        ownership: '',
+                        type: { $in: types },
+                    },
+                },
+            ]).exec();
+        }
+        return await NftOwnershipModel.find({ owner: '' }).exec();
+    },
+    getNftsWithoutOwner: async (types: string[]) => {
+        return await NftsModel.aggregate([
+            {
+                $lookup: {
+                    from: 'nft-ownerships',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'ownership',
+                },
+            },
+            {
+                $match: {
+                    ownership: { $size: 0 },
+                    type: { $in: types },
+                },
+            },
+        ]).exec();
+    },
+
+    removeOwnerFromAllAnimalsNfts: async () => {
+        const nftAssets = await NftsModel.find({ type: { $in: ['DUCK', 'TRTL', 'CANI', 'FELI', 'MTNT'] } }).select(
+            'assetId',
+        );
+        const assetIds = nftAssets.map((nft) => nft.assetId);
+
+        if (assetIds.length > 0) {
+            await NftOwnershipModel.deleteMany({ assetId: { $in: assetIds } }).exec();
+        }
+    },
 
     setOwner: async (assetId: string, owner: string): Promise<void> => {
         await NftOwnershipModel.updateOne({ assetId }, { $set: { owner } }, { upsert: true }).exec();

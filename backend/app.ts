@@ -1,3 +1,4 @@
+import './sentry';
 import express from 'express';
 import * as path from 'path';
 import cors from 'cors';
@@ -45,6 +46,7 @@ import richlistRoutes from './api/richlist';
 import mutantsRouter from './api/mutants';
 import caninesRouter from './api/canines';
 import felinesRouter from './api/felines';
+import * as Sentry from '@sentry/node';
 
 const startApp = async (): Promise<void> => {
     const app = express();
@@ -152,6 +154,7 @@ const startApp = async (): Promise<void> => {
         console.log('Starting in production mode');
         connectGameMongoose().catch(console.error);
         app.get('*', IndexRoutes);
+        Sentry.setupExpressErrorHandler(app);
         app.listen(port, () => {
             console.log(`Ducks backend prd at http://localhost:${port}`);
         });

@@ -22,11 +22,11 @@ import GlassesBlock from '../GlassesBlock';
 import RewardRatio from './RewardRatio';
 import LockTime from './LockTime';
 
-const TabDuckRent: FC = () => {
+const TabDuckRent: FC<{ owner: string }> = ({ owner }) => {
     const { t } = useTranslation();
     const { data: glassesCount } = useGlasses();
     const { data: glassesPrice } = useDappStatic(duckHuntService, 'accessItemPrice');
-    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
     const { loading, handleSend, handleBuyAndSend } = useDuckRentHandlers();
     const userHasGlasses = Boolean(glassesCount);
     const glassesPriceTitle = glassesPrice ? glassesPrice / DECIMAL.SPICE : 0;

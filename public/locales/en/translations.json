@@ -334,7 +334,6 @@
             "waves_to_claim_canines": "Total number of WAVES that can be claimed now from your canines",
             "pete_to_claim_felines": "Total number of PETE that can be claimed now from your felines",
             "vegg_to_claim": "Total number of VEGG that can be claimed now from your ducks",
-            "number_of_referrals": "The number of referrals joined Arkimals using your link and hatched a duck or bought a perch",
             "spice_to_claim_mutant": "Total number of SPICE that can be claimed now from your mutants",
             "egg_to_claim_mutant": "Total number of EGG that can be claimed now from your mutants",
             "vegg_to_claim_mutant": "Total number of VEGG that can be claimed now from your mutants",
@@ -818,7 +817,7 @@
         "breeding_vaccine": {
             "title": "Fix Gene",
             "description": "Allows you to manually select which parent's gene will be selected for a given trait when breeding",
-            "apply": "Apply and claim the duck",
+            "apply": "Apply and claim the {{animalType}}",
             "close": "Close"
         },
         "empty": {

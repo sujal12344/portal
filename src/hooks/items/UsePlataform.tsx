@@ -12,7 +12,7 @@ import helperService from '$/services/api/helper/instance';
 import caninesFarmingService from '$/services/api/canines-farming/instance';
 import felinesFarmingService from '$/services/api/felines-farming/instance';
 
-import { useAnimalDetails, useAnimalParams } from '../animals';
+import { useAnimalDetailsV2, useAnimalParams } from '../animals';
 
 export const usePlataform = (animalType: AnimalType): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
@@ -68,7 +68,7 @@ const PlataformContext = React.createContext<TUserPlataforms>(defaultState);
 const PlataformProvider: FC<PerchProviderProps> = (props) => {
     const animalType = useLocation().pathname.split('/')[1].toUpperCase() as AnimalType;
     const [nftId, setNftId] = useState(defaultState.nftId);
-    const { data: animalDetails } = useAnimalDetails(nftId, animalType);
+    const { data: animalDetails } = useAnimalDetailsV2(nftId, animalType);
     const { color = '' } = useAnimalParams(animalDetails, animalType) || {};
     const { data: perches } = usePlataform(animalType);
     const [userHasPlataforms, setUserHasPlataforms] = useState(defaultState.userHasPlataforms);

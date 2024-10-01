@@ -30,3 +30,6 @@ export const uniqueGenesFromMutants = (turtleGene, duckGene) => {
     let combinedArray: string[] = [...new Set([...turtleGene, ...duckGene])];
     return combinedArray.length;
 };
+
+export const calculateFpWithBasePower = (basePower: number, rarity: number) =>
+    Math.floor(Math.floor(basePower / 100) * rarity);

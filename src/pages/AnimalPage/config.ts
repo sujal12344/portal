@@ -12,7 +12,7 @@ export const getTagsParams = ({
     data: IAnimalDetailsV2;
     parameters: IAnimalsParamsFromGenotype;
 }): TTagsAnimalData => {
-    const { assetId, issueNumber, canBreed, name, farmingPower, oldRarity } = data;
+    const { assetId, issueNumber, canBreed, name, farmingPower, rarity } = data;
     const { bgColor, generationName, generationNumber } = parameters;
 
     return {
@@ -26,7 +26,7 @@ export const getTagsParams = ({
         farmingPower: farmingPower || data.farmingParams?.estimatedFarmingPower || 0,
         farmingColor: getFPColor(farmingPower),
         stakedBefore: !!farmingPower || data.farmingParams?.stakedBefore,
-        rarity: oldRarity,
-        rarityColor: getRarityColor(oldRarity),
+        rarity,
+        rarityColor: getRarityColor(rarity),
     };
 };

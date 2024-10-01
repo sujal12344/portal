@@ -7,7 +7,7 @@ import {
 } from '../../../../cache-common/models';
 
 import type { Internal, Pagination, Sort } from '../../types';
-import { join, joinSingle, order, paginate, rebase, when } from '../../utils/aggregate-helpers';
+import { join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
 import { totalSizeOf } from '../../domain/api';
 import { exists } from '../../utils/guards';
 import {
@@ -26,7 +26,11 @@ import { MutantProps } from '../../types/internal-entities';
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 
 const mutantsRepository = {
-    getMutants: async (assetIds: string[], sort?: Sort, pagination?: Pagination): Promise<Internal.MutantEntity[]> => {
+    getMutants: async (
+        assetIds: string[],
+        sort?: Sort,
+        pagination?: Pagination,
+    ): Promise<Internal.MutantEntityProperPagination[]> => {
         if (assetIds.length === 0) {
             return [];
         }
@@ -47,7 +51,7 @@ const mutantsRepository = {
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
             projectMutant(),
             ...order(sort),
-            ...paginate(pagination),
+            ...paginateNew(pagination),
         ])
             .exec()
             .catch((err) => {
@@ -66,27 +70,12 @@ const mutantsRepository = {
         });
     },
 
-    getUsersMutantsTotalSize: async (addressId: string, filters?: UserMutantsFilters): Promise<number> => {
-        if (!addressId || !addressId.startsWith('3P')) {
-            return 0;
-        }
-        return totalSizeOf(NftOwnershipModel, [
-            { $match: { owner: addressId } },
-            ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            { $match: { 'nft.type': 'MTNT' } },
-            rebase('$nft', { ownership: { owner: '$owner' } }),
-            ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
-            ...joinSingle({ from: 'mutant-props', on: '$assetId=mutant-props.assetId', to: 'props' }),
-            ...when(exists(filters), { $match: userMutantsFilters(filters) }),
-        ]);
-    },
-
     getUsersMutants: async (
         addressId: string,
         filters?: UserMutantsFilters,
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.MutantEntity[]> => {
+    ): Promise<Internal.MutantEntityProperPagination[]> => {
         if (!addressId || !addressId.startsWith('3P')) {
             return [];
         }
@@ -101,7 +90,7 @@ const mutantsRepository = {
             ...joinSingle({ from: 'mutant-props', on: '$assetId=mutant-props.assetId', to: 'props' }),
             ...countMutantsWithSameProp({ to: 'mutantsWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countMutantsWithSameProp({
-                to: 'mutantsWithSameGenotypeTemplate',
+                to: 'mutantsWithSameGenesTemplate',
                 path: 'props',
                 propField: 'genotype',
             }),
@@ -109,21 +98,14 @@ const mutantsRepository = {
             ...joinMutantConnections({ assetIdField: '$assetId' }),
             projectMutant(),
             ...order(sort),
-            ...paginate({ page, size }),
+            ...paginateNew({ page, size }),
         ]).exec();
     },
 
-    getMutantsOnSaleTotalSize: async (filters?: {}): Promise<number> => {
-        return totalSizeOf(LockedNftsModel, [
-            { $match: { dApp: AUCTION_DAPP_ADDRESS } },
-            ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            rebaseNftWithLocks(),
-            { $match: { type: 'MTNT' } },
-            ...joinActiveAuction({ assetIdField: '$assetId', to: 'auction' }),
-        ]);
-    },
-
-    getMutantsOnSale: async (filters?: {}, sort?: Sort, pagination?: Pagination): Promise<Internal.MutantEntity[]> => {
+    getMutantsOnSale: async (
+        sort?: Sort,
+        pagination?: Pagination,
+    ): Promise<Internal.MutantEntityProperPagination[]> => {
         const { page, size } = pagination ?? {};
 
         return LockedNftsModel.aggregate([
@@ -145,7 +127,7 @@ const mutantsRepository = {
             ...joinMutantConnections({ assetIdField: '$assetId' }),
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
             ...order(sort),
-            ...paginate({ page, size }),
+            ...paginateNew({ page, size }),
             projectMutant(),
         ]).exec();
     },
@@ -171,24 +153,11 @@ const mutantsRepository = {
         ]);
     },
 
-    getLockedMutantsTotalSize: async (toDApps: string[], filters?: {}): Promise<number> => {
-        return totalSizeOf(LockedNftsModel, [
-            { $match: { dApp: { $in: toDApps as any } } },
-            ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            { $match: { 'nft.type': 'MTNT' } },
-            ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
-            { $match: { 'ownership.owner': { $ne: '' } } },
-            ...joinSingle({ from: 'mutant-props', on: '$nft.assetId=mutant-props.assetId', to: 'props' }),
-            { $match: { 'props.excluded': { $ne: true as any } } },
-        ]);
-    },
-
     getLockedMutants: async (
         toDApps: string[],
-        filters?: {},
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.MutantEntity[]> => {
+    ): Promise<Internal.MutantEntityProperPagination[]> => {
         return LockedNftsModel.aggregate([
             { $match: { dApp: { $in: toDApps as any } } },
             ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
@@ -206,7 +175,7 @@ const mutantsRepository = {
             ...joinMutantConnections({ assetIdField: '$assetId' }),
             projectMutant(),
             ...order(sort),
-            ...paginate(pagination),
+            ...paginateNew(pagination),
         ]).exec();
     },
 

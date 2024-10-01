@@ -60,11 +60,6 @@ class FrontendFelinesService extends CommonFelinesService {
         return data;
     };
 
-    fetchOneAnimalDetails = async (nftId: string): Promise<IAnimalDetails> => {
-        const [feline] = await Promise.all([this.getOneAnimalDetails(nftId)]);
-        return feline;
-    };
-
     fetchOneAnimalDetailsV2 = async (nftId: string): Promise<any> => {
         const [feline] = await Promise.all([this.getOneAnimalDetailsV2(nftId, true)]);
         return feline;

@@ -37,6 +37,7 @@ import { RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
 import CommonVeggFarmingService from '../vegg-farming/CommonVeggFarmingService';
 import CommonFarmingService from '../farming';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
+import { FarmingGlobalsV2 } from '../farming/data-types';
 
 const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
 const DUCK_BREEDER_DAPP_ADDRESS = getAddress('DUCK_BREEDER_DAPP');
@@ -575,7 +576,6 @@ abstract class CommonDucksService {
             ...duck,
             rarity: duck.oldRarity,
             achievements: achievements.achievements.a,
-            issueNumber: achievements.achievements.n,
             onFarming: duck.locks.some(
                 (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
             ),
@@ -708,7 +708,16 @@ abstract class CommonDucksService {
         }
         const [fullData] = await this.productionService.addRarity([_result]);
         if (!_result.onFarming) {
-            const fp = await this.farmingService.fetchFarmingPower(nftId, _result.name, undefined);
+            const globalData = await this.farmingService.fetchGlobalData();
+            const fp = await this.farmingService.fetchFarmingPower(
+                nftId,
+                _result.name,
+                undefined,
+                _result.owner,
+                _result.oldRarity,
+                globalData.globalStaked,
+                globalData.globalLastCheck,
+            );
             const result = ((fp.estimatedBasePower as number) / 100) * fullData.rarity;
             fullData.farmingParams = {
                 ..._result.farmingParams,

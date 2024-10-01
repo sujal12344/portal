@@ -222,10 +222,10 @@ huntRouter.get('/*', async (req, res) => {
     const baseUrl = await duckHuntService.getBaseUrl();
 
     const resolvedUrl = `${baseUrl}${url}`;
-
     try {
         const { data } = await axios.get(resolvedUrl, {
             headers: { ...headersJson.headers, ...removeCommonHeaders(req.headers) },
+            params: req.params,
         });
 
         return res.json(data);

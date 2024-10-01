@@ -26,35 +26,6 @@ abstract class CommonFelinesService extends CommonAnimalsService {
     FARMING_DAPP_ADDRESS = '';
 
     isAnimal = <T extends { name: string }>({ name }: T) => name.indexOf('FELI-') === 0;
-
-    addFarmingProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
-        felines: Feline[],
-    ): Promise<Array<EnrichedFeline>> => {
-        const felinesWithEggProduction = felines.map(async (feline) => {
-            const { estimatedBasePower, global, toClaim, globalInterest, assetInterest, claimed } =
-                await this.farmingService.fetchFarmingPower(feline.assetId, feline.name, feline.basePower);
-
-            const farmingPower = Math.floor(
-                ((feline.basePower ?? (estimatedBasePower as number)) / 100) * Math.floor(feline.oldRarity),
-            );
-            const eggProduction = this.calcFarmingProduction(farmingPower, global);
-
-            return {
-                ...feline,
-                eggProduction,
-                farmingParams: {
-                    farmingPower,
-                    globalFarmingPower: global,
-                    stakedBefore: !!feline.basePower,
-                    toClaim,
-                    globalInterest,
-                    assetInterest,
-                    claimed,
-                },
-            };
-        });
-        return Promise.all(felinesWithEggProduction);
-    };
 }
 
 export default CommonFelinesService;

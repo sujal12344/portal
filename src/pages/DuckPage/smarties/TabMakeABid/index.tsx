@@ -9,7 +9,7 @@ import { useEggBalance, useWavesBalance } from '$/hooks/balances';
 import Input from '$/components/common/Input';
 import Button from '$/components/common/Button';
 import useTurtleDetailsV2 from '$/hooks/turtle/useTurtleDetailsV2';
-import { useAnimalDetails } from '$/hooks/animals';
+import { useAnimalDetailsV2 } from '$/hooks/animals';
 
 import Header from '../../components/Header';
 import Statistics from '../../components/Statistics';
@@ -31,7 +31,7 @@ const TabMakeABid: FC<PropsTabMakeABid> = ({ animal }) => {
 
     const { data: duckDetails } = useDuckDetails(animal === AnimalType.DUCKS ? nftId : '');
     const { data: turtleDetails } = useTurtleDetailsV2(animal === AnimalType.TURTLES ? nftId : '');
-    const { data: animalDetails } = useAnimalDetails(animal ? nftId : '', animal as AnimalType);
+    const { data: animalDetails } = useAnimalDetailsV2(animal ? nftId : '', animal as AnimalType);
 
     const data = duckDetails || turtleDetails || animalDetails;
 

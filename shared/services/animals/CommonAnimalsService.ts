@@ -1,6 +1,6 @@
 import { isAddress } from '$shared/domain/guards';
 import { Worlds } from '$shared/enums';
-import { AssetDetails, WithAchievements, WithRarityParams } from '$shared/types';
+import { AssetDetails, WithRarityParams } from '$shared/types';
 import {
     IAnimalDetailsLocked,
     IAnimalDetailsV2,
@@ -337,53 +337,6 @@ abstract class CommonAnimalsService {
         });
     };
 
-    /**
-     *
-     *  @deprecated
-     */
-
-    getOneAnimalDetails = async (nftId: string): Promise<IAnimalDetails> => {
-        let _result = await this.assetsService.fetchAssetDetailsV2<IAnimalDetails>(nftId, this.ANIMAL_PATH);
-        _result.description = '';
-
-        const auctionBalance = await this.auctionService.fetchAssetBalance(nftId);
-        _result.onSale = auctionBalance > 0;
-
-        if (_result.onSale) {
-            const auctionDetails = await this.auctionService.fetchLastAuctionDetails(nftId);
-
-            _result = {
-                ..._result,
-                ...auctionDetails,
-            };
-        }
-
-        const [farmingOwner] = await Promise.all([this.farmingService.fetchAnimalOwner(nftId)]);
-
-        if (farmingOwner) {
-            try {
-                const { toClaim, farmingParams } = await this.farmingService.fetchFarmingDetails(nftId, _result.owner);
-                _result.onFarming = true;
-                _result.toClaim = toClaim;
-                _result.farmingParams = farmingParams;
-            } catch (error) {}
-        } else {
-            _result.onFarming = false;
-            _result.rarity = _result.oldRarity;
-            const fp = await this.farmingService.fetchFarmingPower(nftId, _result.name, undefined);
-            const result =
-                (Math.floor(_result.basePower || (fp.estimatedBasePower as number)) / 100) *
-                Math.floor(_result.rarity ?? 0);
-            _result.farmingParams = {
-                farmingPower: result,
-                globalFarmingPower: fp.global,
-                stakedBefore: fp.stakedBefore,
-            };
-        }
-
-        return _result;
-    };
-
     getOneAnimalDetailsV2 = async (nftId: string, details?: boolean): Promise<IAnimalDetailsLocked> => {
         const { data } = await this.helperService.http.get<any>(
             urlString(`${this.API_URL}/v2/${this.ANIMAL_PATH}/${nftId}`),
@@ -395,7 +348,7 @@ abstract class CommonAnimalsService {
         //rarity in api is actually huntpower, and olrarity is actually rarity
         const animalDetails: IAnimalDetailsLocked = {
             ...animal,
-            rarity: animal.oldRarity,
+            rarity: animal.rarity,
             // achievements: achievements.achievements.a,
             // issueNumber: achievements.achievements.n,
             onFarming: animal.locks.some(

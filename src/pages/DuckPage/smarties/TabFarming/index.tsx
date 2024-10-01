@@ -23,11 +23,11 @@ import LockedIfBusy from '../../components/LockedIfBusy';
 import ListPerches from '../PerchBlock/ListPerches/listPerches';
 import { TRANSACTION_FEE } from '../../config';
 
-const TabFarming: FC = () => {
+const TabFarming: FC<{ owner: string }> = ({ owner }) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const { userHasPerches, changeNftId, perchColorLetter } = useContext(PerchContext);
-    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
     const { data: perchPriceInfo } = usePerchPrice();
     const { data: perchPrice } = useOracleStaticValue('perchFee');
 

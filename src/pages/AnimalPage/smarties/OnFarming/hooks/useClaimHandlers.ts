@@ -15,7 +15,7 @@ import transactionService from '$/services/api/transaction';
 import { authTypeSelector } from '$/store/selectors';
 import showError from '$/utils/showError';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import { useAnimalDetails } from '$/hooks/animals';
+import { useAnimalDetailsV2 } from '$/hooks/animals';
 
 import { getSuccessClaimMessage } from '../config';
 
@@ -23,7 +23,7 @@ const useOnFarmingHandlers = (refetch?: () => void): (() => void) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const animalType = useLocation().pathname.split('/')[1].toUpperCase() as AnimalType;
-    const { data } = useAnimalDetails(nftId, animalType as AnimalType);
+    const { data } = useAnimalDetailsV2(nftId, animalType as AnimalType);
     const assetId = data?.assetId;
 
     const openCharityModal = useJuneFirstCharityModalOpener();

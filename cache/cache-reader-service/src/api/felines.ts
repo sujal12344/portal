@@ -32,8 +32,7 @@ felinesRouter.get('/felines/on-sale', async (req, res) => {
             size: { type: 'number' },
             page: { type: 'number' },
         });
-        const filters = {};
-        return getFelinesOnSale(filters, { page, size }, sort);
+        return getFelinesOnSale({ page, size }, sort);
     }, res);
 });
 

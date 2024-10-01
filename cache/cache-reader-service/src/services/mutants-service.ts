@@ -48,7 +48,7 @@ export const getOneMutant = async (assetId: string) => {
         throw new NotFoundException(`Mutant with assetId ${assetId} cannot be found`);
     }
 
-    return convertMutant(mutant);
+    return convertMutant(mutant as unknown as Internal.MutantEntity);
 };
 
 export const getUsersMutants = async (
@@ -58,49 +58,35 @@ export const getUsersMutants = async (
     pagination?: Pagination,
 ) => {
     const { page, size } = withFallbackPaging(pagination);
-    const [mutants, totalSize] = await Promise.all([
-        mutantsRepository.getUsersMutants(address, filters, sort, { page, size }),
-        mutantsRepository.getUsersMutantsTotalSize(address, filters),
-    ]);
+    const [mutants] = await Promise.all([mutantsRepository.getUsersMutants(address, filters, sort, { page, size })]);
 
     return {
-        data: mutants.map(convertMutant),
-        pagination: { totalSize, page, pageSize: size },
+        data: mutants[0].data.map(convertMutant),
+        pagination: { totalSize: mutants[0].metadata[0].totalCount, page, pageSize: size },
     };
 };
 
 export const getLockedMutants = async (
     dApps: string[],
-    filters?: {},
     pagination?: Pagination,
     sort?: Sort,
 ): Promise<Paged<External.MutantEntity>> => {
     const { page, size } = withFallbackPaging(pagination);
-    const [mutants, totalSize] = await Promise.all([
-        mutantsRepository.getLockedMutants(dApps, filters, sort, { page, size }),
-        mutantsRepository.getLockedMutantsTotalSize(dApps, filters),
-    ]);
+    const [mutants] = await Promise.all([mutantsRepository.getLockedMutants(dApps, sort, { page, size })]);
 
     return {
-        data: mutants.map(convertMutant),
-        pagination: { totalSize, page, pageSize: size },
+        data: mutants[0].data.map(convertMutant),
+        pagination: { totalSize: mutants[0].metadata[0].totalCount, page, pageSize: size },
     };
 };
 
-export const getMutantsOnSale = async (
-    filters?: {},
-    pagination?: Pagination,
-    sort?: Sort,
-): Promise<Paged<External.MutantEntity>> => {
+export const getMutantsOnSale = async (pagination?: Pagination, sort?: Sort): Promise<Paged<External.MutantEntity>> => {
     const { page, size } = withFallbackPaging(pagination);
-    const [mutants, totalSize] = await Promise.all([
-        mutantsRepository.getMutantsOnSale(filters, sort, { page, size }),
-        mutantsRepository.getMutantsOnSaleTotalSize(filters),
-    ]);
+    const [mutants] = await Promise.all([mutantsRepository.getMutantsOnSale(sort, { page, size })]);
 
     return {
-        data: mutants.map(convertMutant),
-        pagination: { totalSize, page: page, pageSize: size },
+        data: mutants[0].data.map(convertMutant),
+        pagination: { totalSize: mutants[0].metadata[0].totalCount, page, pageSize: size },
     };
 };
 
@@ -121,7 +107,7 @@ export const getMutants = async (
     const { page, size } = withFallbackPaging(pagination);
 
     if (filters.lockedOn?.length) {
-        return getLockedMutants(filters.lockedOn, filters, { page, size }, sort);
+        return getLockedMutants(filters.lockedOn, { page, size }, sort);
     }
 
     return { data: [], pagination: { page: 0, pageSize: 0, totalSize: 0 } };

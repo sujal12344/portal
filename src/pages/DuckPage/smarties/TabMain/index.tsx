@@ -30,10 +30,10 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const { nftId } = useRouteParams(ROUTES.DUCK);
     const { t, i18n } = useTranslation();
 
-    const { rental, onFarming, onSale, onFarmingVegg, inWars, farmingParams, isOnOpensea, inHunt } = data;
+    const { rental, onFarming, onSale, onFarmingVegg, inWars, farmingParams, isOnOpensea, inHunt, owner } = data;
     const parameters = useDuckParams(data);
 
-    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
 
     const marketPrice = useMarketPrice();
 
@@ -48,9 +48,9 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
 
             {rental && <InRental />}
 
-            {onFarming && <OnFarming data={data} toClaim={farmingParams?.toClaim} />}
+            {onFarming && <OnFarming data={data} toClaim={farmingParams?.toClaim} owner={owner} />}
 
-            {onFarmingVegg && <OnFarmingVegg />}
+            {onFarmingVegg && <OnFarmingVegg owner={owner} />}
 
             {onSale && <OnSale />}
 

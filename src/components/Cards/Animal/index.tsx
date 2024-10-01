@@ -99,8 +99,8 @@ const Animal: FC<IProps> = (props) => {
         farmingColor: getFPColor(farmData),
         withoutGeneration,
         canBreed,
-        rarity: data?.oldRarity,
-        rarityColor: getRarityColor(data?.oldRarity),
+        rarity: data?.rarity,
+        rarityColor: getRarityColor(data?.rarity),
         stakedBefore: onFarming || farmingParams?.stakedBefore || !!data?.farmingPower,
     };
 

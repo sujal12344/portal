@@ -10,7 +10,7 @@ import { getSellAssetName } from '$/utils/ducks';
 import { useTurtleDetailsV2 } from '$/hooks/turtle';
 import useFetchAnimalOnRental from '$/hooks/animals/useFetchAnimalOnRental';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
-import { useAnimalDetails } from '$/hooks/animals';
+import { useAnimalDetailsV2 } from '$/hooks/animals';
 
 type TBid = {
     amount: number;
@@ -48,7 +48,7 @@ const useBids = (): TUseBids => {
 
     const { data: duckData } = useDuckDetailsV2(animalName === AnimalType.DUCKS ? nftId : '');
     const { data: turtleData } = useTurtleDetailsV2(animalName === AnimalType.TURTLES ? nftId : '');
-    const { data: animalData } = useAnimalDetails(
+    const { data: animalData } = useAnimalDetailsV2(
         animalName === AnimalType.CANINES || animalName === AnimalType.FELINES ? nftId : '',
         animalName,
     );

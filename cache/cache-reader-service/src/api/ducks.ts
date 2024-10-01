@@ -1,7 +1,14 @@
 import express from 'express';
 
 import { apiEntityResolver, apiListResolver, isSort } from '../domain/api';
-import { getDucks, getDucksConnections, getDucksOnSale, getDucksProps, getOneDuck } from '../services/ducks-services';
+import {
+    getDucks,
+    getDucksConnections,
+    getDucksOnSale,
+    getDucksProps,
+    getOneDuck,
+    getOneDuckLight,
+} from '../services/ducks-services';
 import getQueryParams from '../utils/getQueryParams';
 
 const ducksRouter = express.Router();
@@ -25,8 +32,7 @@ ducksRouter.get('/ducks/on-sale', async (req, res) => {
             size: { type: 'number' },
             page: { type: 'number' },
         });
-        const filters = {};
-        return getDucksOnSale(filters, { page, size }, sort);
+        return getDucksOnSale({ page, size }, sort);
     }, res);
 });
 
@@ -34,8 +40,22 @@ ducksRouter.get('/ducks/:duckId', async (req, res) => {
     const { duckId } = req.params;
 
     return apiEntityResolver(async () => {
+        const start = Date.now();
         const duck = await getOneDuck(duckId);
+        const end = Date.now();
+        console.log(`Duck Execution time normal: ${end - start} ms`);
+        return { entity: duck };
+    }, res);
+});
 
+ducksRouter.get('/ducks/light/:duckId', async (req, res) => {
+    const { duckId } = req.params;
+
+    return apiEntityResolver(async () => {
+        const start = Date.now();
+        const duck = await getOneDuckLight(duckId);
+        const end = Date.now();
+        console.log(`Duck Execution time light: ${end - start} ms`);
         return { entity: duck };
     }, res);
 });

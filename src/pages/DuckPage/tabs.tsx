@@ -22,14 +22,14 @@ type Prop = IDuckDetailsV2 & WithHuntParams & WithRentalParams & IDuckDetailsLoc
 const TABS = (data: Prop): Record<EDuckTabs, JSX.Element> => ({
     [EDuckTabs.MAIN]: <TabMain data={data} />,
     [EDuckTabs.HUNT]: <TabHunt data={data} />,
-    [EDuckTabs.WARS]: <TabWars />,
+    [EDuckTabs.WARS]: <TabWars owner={data.owner} />,
     [EDuckTabs.SEND]: <TabSend data={data} />,
-    [EDuckTabs.FARMING]: <TabFarming />,
+    [EDuckTabs.FARMING]: <TabFarming owner={data.owner} />,
     [EDuckTabs.VEGG_FARMING]: <TabVeggFarming data={data} />,
-    [EDuckTabs.TRADE]: <TabTrade />,
+    [EDuckTabs.TRADE]: <TabTrade owner={data.owner} />,
     [EDuckTabs.REBIRTH]: <TabRebirth data={data} />,
     [EDuckTabs.MAKE_A_BID]: <TabMakeABid />,
-    [EDuckTabs.RENT]: <TabDuckRent />,
+    [EDuckTabs.RENT]: <TabDuckRent owner={data.owner} />,
 });
 
 export default TABS;

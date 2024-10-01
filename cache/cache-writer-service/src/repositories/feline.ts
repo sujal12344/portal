@@ -148,7 +148,7 @@ const felinesRepository = {
         await FelinePropsModel.deleteMany({ assetId: { $in: assetIds } }).exec();
     },
 
-    getAllFelinesProps: async (filter): Promise<FelineProps[]> => {
+    getAllFelinesProps: async (filter = {}): Promise<FelineProps[]> => {
         return FelinePropsModel.find(filter).exec();
     },
 
@@ -171,6 +171,10 @@ const felinesRepository = {
         }));
         const updates = await FelinePropsModel.bulkWrite(bulkOperations);
         return updates.isOk();
+    },
+
+    updateExcluded: async (assetId: string) => {
+        return await FelinePropsModel.updateOne({ assetId }, { $set: { excluded: true } }).exec();
     },
 
     addBasePower: async (assetId: string, basePower: number): Promise<void> => {

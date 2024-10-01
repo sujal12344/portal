@@ -174,7 +174,7 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
         assetLastCheckInterest = int(0),
         farmingPower = int(0),
     }: {
-        currentInterest: integer;
+        currentInterest: number;
         assetLastCheckInterest?: integer;
         farmingPower?: integer;
     }) => ((currentInterest - assetLastCheckInterest) * farmingPower) / 1e8;
@@ -196,8 +196,10 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
     fetchFarmingPower = async (
         duckId: duckId,
         name: string,
-        owner: string,
-        basePower: number,
+        basePower: number | undefined,
+        owner: string | undefined,
+        global: number | undefined,
+        globalInterest: number | undefined,
     ): Promise<{
         production: number;
         exactFp: number;
@@ -208,13 +210,7 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
         assetInterest: number;
         claimed: number;
     }> => {
-        const farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([
-            `total_staked`,
-            'global_lastCheck_interest',
-        ]);
-        const global = farmingPower.find((entry) => entry.key === 'total_staked')?.value;
-        const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;
-        if (basePower) {
+        if (basePower && owner) {
             const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
                 `address_${owner}_asset_${duckId}_lastCheckInterest`,
                 `address_${owner}_asset_${duckId}_farmingPower`,

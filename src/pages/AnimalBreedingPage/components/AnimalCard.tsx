@@ -52,7 +52,7 @@ const AnimalCard = ({ animal, path, selectAnimal, text, shelf }: AnimalCardProps
         generationName,
         generationNumber,
         name: animal.name,
-        rarity: animal.oldRarity ?? animal.rarity,
+        rarity: animal.rarity,
         rarityColor: getRarityColor(animal.rarity),
         farmingPower:
             data?.farmingPower ||

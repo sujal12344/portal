@@ -1,3 +1,4 @@
+import './sentry';
 import express from 'express';
 import cors from 'cors';
 import { createServer } from 'http';
@@ -14,6 +15,7 @@ import DuckModel from './game/models/duck';
 import MatchmakingRoom from './game/MatchmakingRoom';
 import BullQueues from './game/bullmq/BullQueues';
 import BullBoard from './game/bullmq/monitor/BullBoard';
+import * as Sentry from '@sentry/node';
 
 const PORT = MetaServerService.isMetaServer
     ? Number(process.env.PORT)
@@ -83,12 +85,13 @@ connectGameMongoose().then(
                 bullBoard.serverAdapter.getRouter(),
             );
             console.log(`Bull dashboard available at http://localhost:${PORT}${bullBoard.PATH}`);
-
+            Sentry.setupExpressErrorHandler(app);
             app.listen(PORT, () => {
                 console.log(`Ducks game server is listening on http://localhost:${PORT}`);
             });
         } else {
             gameServer.onShutdown(() => console.log('server is down'));
+            Sentry.setupExpressErrorHandler(app);
             gameServer.listen(PORT).then(() => {
                 console.log(`redis: connected ${process.env.REDIS_URL}`);
                 console.log(`Ducks game server is listening on http://localhost:${PORT}`);

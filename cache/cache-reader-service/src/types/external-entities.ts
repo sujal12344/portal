@@ -90,7 +90,6 @@ export interface MutantProps {
 
 export interface AnimalProps {
     assetId: string;
-    oldRarity: number;
     rarity: number;
     canBreed: boolean;
     issueNumber: number;
@@ -123,7 +122,6 @@ export interface MutantEntity extends NftEntity, MutantProps {
     connections: ConnectionEntity[];
     locks: NftLockEntity[];
 }
-
 export interface AnimalEntity extends NftEntity, AnimalProps {
     exists: boolean;
     auction: AuctionEntity;

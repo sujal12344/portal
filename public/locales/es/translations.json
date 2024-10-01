@@ -685,7 +685,7 @@
         "breeding_vaccine": {
             "title": "Vacuna de cría",
             "description": "Le permite seleccionar manualmente qué gen de los padres se seleccionará para un rasgo determinado al reproducirse.",
-            "apply": "Aplicar y reclamar el pato",
+            "apply": "Aplicar y reclamar el {{animalType}}",
             "close": "Cerrar"
         },
         "empty": {

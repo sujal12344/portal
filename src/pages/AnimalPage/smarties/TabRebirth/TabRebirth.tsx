@@ -15,7 +15,7 @@ import transactionService from '$/services/api/transaction';
 import Button from '$/components/common/Button';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { showErrorMessage } from '$/services/utils';
-import { useAnimalDetails } from '$/hooks/animals';
+import { useAnimalDetailsV2 } from '$/hooks/animals';
 
 import Header from '../../components/Header';
 import LockedIfBusy from '../../components/LockedIfBusy';
@@ -34,7 +34,7 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
     const { authType } = useAuth();
     const animalName = animal.toLowerCase();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
-    const { data: { assetId } = {} } = useAnimalDetails(nftId, animal);
+    const { data: { assetId } = {} } = useAnimalDetailsV2(nftId, animal);
 
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const firstRebirthAssetPrice = animal === AnimalType.FELINES ? 'Pete' : 'Waves';
