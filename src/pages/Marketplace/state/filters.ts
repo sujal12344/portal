@@ -10,6 +10,7 @@ import { EDealTypes, EItemTypes, EStrategies } from '../types';
 export type Filters = {
     artefactTypes: string[];
     breeding: string[];
+    price: string[];
     budgetFrom?: number;
     budgetTo?: number;
     farmingPowerFrom?: number;
@@ -32,6 +33,7 @@ const getDefaultValues = (obj: Record<string, unknown>): string[] => Object.keys
 export const DEFAULT_FILTERS = {
     artefactTypes: Object.values(ARTEFACT_TYPE),
     breeding: ['canBreed', 'sterile'],
+    price: ['egg', 'waves'],
     budgetFrom: 0,
     budgetTo: MAX_BUDGET_TO,
     farmingPowerFrom: 0,

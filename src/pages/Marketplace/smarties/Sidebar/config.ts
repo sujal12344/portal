@@ -98,6 +98,16 @@ export const BREEDING_ITEMS = [
         title: 'marketplace.sterile',
     },
 ];
+export const PRICE_ITEMS = [
+    {
+        name: 'egg',
+        title: 'marketplace.eggs',
+    },
+    {
+        name: 'waves',
+        title: 'marketplace.waves',
+    },
+];
 
 export const GENES_ITEMS = Object.entries(genesisDucks).map(([name, { languageTag: title }]) => ({ name, title }));
 export const TURTLE_GENES_ITEMS = Object.entries(genesisTurtles).map(([name, { languageTag: title }]) => ({

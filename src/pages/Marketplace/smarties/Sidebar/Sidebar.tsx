@@ -36,6 +36,7 @@ import {
     GENES_ITEMS,
     MUTANT_COLORS_ITEMS,
     MUTANT_GENES_ITEMS,
+    PRICE_ITEMS,
     TURTLE_COLORS_ITEMS,
     TURTLE_GENES_ITEMS,
 } from './config';
@@ -203,6 +204,13 @@ const Sidebar: FC<IProps> = ({ className }) => {
                                 paramName="breeding"
                                 title={t('marketplace.breeding')}
                                 items={BREEDING_ITEMS}
+                            />
+
+                            <CheckboxesSection
+                                className={st.section}
+                                paramName="price"
+                                title={t('marketplace.price')}
+                                items={PRICE_ITEMS}
                             />
 
                             <CheckboxesSection

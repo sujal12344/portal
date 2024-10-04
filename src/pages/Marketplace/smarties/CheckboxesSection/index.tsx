@@ -20,7 +20,8 @@ interface IProps {
         | 'hasAchievements'
         | 'artefactTypes'
         | 'cataloguePlacement'
-        | 'uniqueGenes';
+        | 'uniqueGenes'
+        | 'price';
 }
 
 const CheckboxesSection: FC<IProps> = ({ className, items = [], paramName, title: mainTitle }) => {

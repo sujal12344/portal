@@ -890,6 +890,8 @@
         "generations": "Поколения",
         "artefactTypes": "Типы",
         "breeding": "Скрещивание",
+        "eggs": "EGGs",
+        "waves": "WAVES",
         "can_breed": "Может скрещиваться",
         "sterile": "Стерильная",
         "duck_item": {

@@ -32,6 +32,7 @@ const getDefaultFilters = <T extends TFilteredOffers | TFilteredBidOffers>(
 ): T[] => {
     const {
         breeding,
+        price,
         budgetFrom = 0,
         budgetTo = MAX_BUDGET_TO,
         farmingPowerFrom = 0,
@@ -81,6 +82,22 @@ const getDefaultFilters = <T extends TFilteredOffers | TFilteredBidOffers>(
             }
 
             return isCanBreed === canBreed;
+        })
+        .filter(({ auction: { eggSell } }) => {
+            const isWavesSell = price.includes('waves');
+            const isEggsSell = price.includes('egg');
+            const isAllOptions = (isWavesSell && isEggsSell) || (!isWavesSell && !isEggsSell);
+
+            if (isAllOptions) {
+                return true;
+            }
+            if (isWavesSell) {
+                return !eggSell;
+            }
+            if (isEggsSell) {
+                return !!eggSell;
+            }
+            return true;
         })
         .filter(({ rarity }) => rarity === -1 || (rarity >= rarityFrom && rarity <= rarityTo) || rarity === undefined)
         .filter((parameters) => {
