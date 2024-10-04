@@ -16,13 +16,13 @@ export const useHatchingTurtles = (address: addressId): UseQueryResult<HatchingT
 export const hatchingCaninesQueryKey = (address: addressId): string[] => ['hatching-canines', address];
 
 export const useHatchingCanines = (address: addressId): UseQueryResult<[]> =>
-    useQuery(hatchingTurtlesQueryKey(address), () => caninesIncubatorService.fetchHatchingAnimalParams(address), {
+    useQuery(hatchingCaninesQueryKey(address), () => caninesIncubatorService.fetchHatchingAnimalParams(address), {
         cacheTime: 0,
     });
 
 export const hatchingFelinesQueryKey = (address: addressId): string[] => ['hatching-felines', address];
 
 export const useHatchingFelines = (address: addressId): UseQueryResult<[]> =>
-    useQuery(hatchingTurtlesQueryKey(address), () => felinesIncubatorService.fetchHatchingAnimalParams(address), {
+    useQuery(hatchingFelinesQueryKey(address), () => felinesIncubatorService.fetchHatchingAnimalParams(address), {
         cacheTime: 0,
     });
