@@ -19,6 +19,8 @@ import { AnimalCalls, AnimalType, IAnimalDetailsLocked } from '$shared/types/ani
 import { pluralize, singularize } from '$shared/utils';
 import { ITurtleDetailsLocked } from '$shared/types/turtles';
 
+import getUrl from '$/utils/getUrl';
+import { EDuckTabs } from '$/types/duck';
 import peteService from '$/services/api/pete';
 import useAuth from '$/hooks/useAuth';
 import { indexBy, not, prop } from '$/utils/functional';
@@ -2158,30 +2160,48 @@ class Portfolio extends React.Component<IProps, IState> {
                                     activeTab === Tabs.InGames ||
                                     activeTab === Tabs.CanBreed) &&
                                     itemsOnPage.map((duck: IDuckDetailsLocked) => {
+                                        const isDuckIdle =
+                                            !duck.onSale &&
+                                            !duck.inRental &&
+                                            !duck.inWars &&
+                                            !duck.onFarmingVegg &&
+                                            !duck.onFarming &&
+                                            !duck.inHunt;
+
                                         const onClickProps =
-                                            isCurrentUserPortfolio && duck.onFarming
+                                            isCurrentUserPortfolio && isDuckIdle
                                                 ? {
                                                       onClick: async () => {
-                                                          if (duck.onFarming === true) {
-                                                              await this.claimRewardFunction(
-                                                                  duck,
-                                                                  false,
-                                                                  duck.onFarming,
-                                                              );
-                                                          }
+                                                          const href = getUrl(ROUTES.DUCK, {
+                                                              nftId: duck.assetId,
+                                                              tab: EDuckTabs.MAIN,
+                                                          });
+                                                          window.location.href = href;
                                                       },
                                                   }
-                                                : {
-                                                      onClick: async () => {
-                                                          if (isCurrentUserPortfolio && duck.onFarmingVegg) {
-                                                              await this.claimRewardFunction(
-                                                                  duck,
-                                                                  duck.onFarmingVegg,
-                                                                  false,
-                                                              );
-                                                          }
-                                                      },
-                                                  };
+                                                : duck.onFarming
+                                                  ? {
+                                                        onClick: async () => {
+                                                            if (duck.onFarming === true) {
+                                                                await this.claimRewardFunction(
+                                                                    duck,
+                                                                    false,
+                                                                    duck.onFarming,
+                                                                );
+                                                            }
+                                                        },
+                                                    }
+                                                  : {
+                                                        onClick: async () => {
+                                                            if (isCurrentUserPortfolio && duck.onFarmingVegg) {
+                                                                await this.claimRewardFunction(
+                                                                    duck,
+                                                                    duck.onFarmingVegg,
+                                                                    false,
+                                                                );
+                                                            }
+                                                        },
+                                                    };
                                         return <DuckV2 key={duck.assetId} params={duck} {...onClickProps} />;
                                     })}
 
@@ -2710,7 +2730,13 @@ class Portfolio extends React.Component<IProps, IState> {
                                             params={duck}
                                             onClick={
                                                 isCurrentUserPortfolio
-                                                    ? () => this.claimRewardFunction(duck, false, false)
+                                                    ? async () => {
+                                                          const href = getUrl(ROUTES.DUCK, {
+                                                              nftId: duck.assetId,
+                                                              tab: EDuckTabs.MAIN,
+                                                          });
+                                                          window.location.href = href;
+                                                      }
                                                     : undefined
                                             }
                                         />
