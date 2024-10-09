@@ -4,7 +4,6 @@ import removeNft from './removeNft';
 
 const burnNft = async (assetStateUpdate: AssetStateUpdate) => {
     const { assetId } = getChangedAsset(assetStateUpdate);
-
     await removeNft(assetId);
 };
 

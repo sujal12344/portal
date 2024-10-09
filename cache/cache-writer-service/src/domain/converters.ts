@@ -113,7 +113,6 @@ const convertAssetDetails = (assetDetails: _waves_events_StateUpdate_AssetDetail
     }
     const char =
         process.env.NODE_ENV === 'production' || process.env.LOCAL_PROD ? MAIN_NET_CHAIN_ID : TEST_NET_CHAIN_ID;
-    console.log('char', char, process.env.NODE_ENV, process.env.LOCAL_PROD);
     return {
         assetId: convertAssetId(assetDetails.asset_id),
         nft: assetDetails.nft,
