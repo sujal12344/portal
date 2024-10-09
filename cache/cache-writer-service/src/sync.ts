@@ -19,7 +19,8 @@ const ducklingsProcessor = DucklingsProcessor.getInstance();
 const recoveryBlocksCount = 100;
 
 const startSync = async () => {
-    const accountsApi = new AccountsApi({ log: { level: 'error', format: withDate } });
+    const accountsApi = new AccountsApi({ log: { level: 'error', format: withDate }, grpcUri: process.env.GRPC_URL });
+    console.log('accountsApi GRPC_URL', process.env.GRPC_URL);
 
     const [currentHeight, currentNftHeight, currentTxHeight] = await Promise.all([
         blockchainCursor.setup({ getDefaultHeight: async () => (await fetchBlockchainHeight()) - 3 }),
