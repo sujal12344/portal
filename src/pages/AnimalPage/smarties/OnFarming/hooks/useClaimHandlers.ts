@@ -9,7 +9,6 @@ import { AnimalType } from '$shared/types/animals';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { duckDetailsQueryKey } from '$/hooks/duck/useDuckDetails';
-import useJuneFirstCharityModalOpener from '$/hooks/useJuneFirstCharityModalOpener';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import { authTypeSelector } from '$/store/selectors';
@@ -26,7 +25,6 @@ const useOnFarmingHandlers = (refetch?: () => void): (() => void) => {
     const { data } = useAnimalDetailsV2(nftId, animalType as AnimalType);
     const assetId = data?.assetId;
 
-    const openCharityModal = useJuneFirstCharityModalOpener();
     const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId));
 
     const authType = useSelector(authTypeSelector);
@@ -47,8 +45,6 @@ const useOnFarmingHandlers = (refetch?: () => void): (() => void) => {
             await invalidateCache();
             await swal(getSuccessClaimMessage({ transaction, t, animalType }));
             if (refetch) refetch();
-
-            openCharityModal();
         } catch (err) {
             showError(err, t);
         }

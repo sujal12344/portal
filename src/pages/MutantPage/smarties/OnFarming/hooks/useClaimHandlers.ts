@@ -7,7 +7,6 @@ import swal from '@sweetalert/with-react';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { duckDetailsQueryKey } from '$/hooks/duck/useDuckDetails';
-import useJuneFirstCharityModalOpener from '$/hooks/useJuneFirstCharityModalOpener';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import { authTypeSelector } from '$/store/selectors';
@@ -22,7 +21,6 @@ const useClaimHandlers = (): (() => void) => {
     const { t } = useTranslation();
 
     const { data } = useMutantDetails(nftId);
-    const openCharityModal = useJuneFirstCharityModalOpener();
     const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId));
 
     const authType = useSelector(authTypeSelector);
@@ -41,7 +39,6 @@ const useClaimHandlers = (): (() => void) => {
             await waitForTransaction();
             await invalidateCache();
             await swal(getSuccessClaimMessage({ transaction, t }));
-            openCharityModal();
         } catch (err) {
             showError(err, t);
         }

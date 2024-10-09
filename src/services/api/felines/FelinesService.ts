@@ -70,35 +70,39 @@ class FrontendFelinesService extends CommonFelinesService {
         if (!isAddress(address)) {
             return [];
         }
+        try {
+            const { data } = await this.helperService.http.get(
+                urlString(`${API_URL}/v2/addresses/${address}/felines/locked`),
+                {
+                    params: { size: 200_000 },
+                },
+            );
 
-        const { data } = await this.helperService.http.get(
-            urlString(`${API_URL}/v2/addresses/${address}/felines/locked`),
-            {
-                params: { size: 200_000 },
-            },
-        );
+            const { data: result } = data;
 
-        const { data: result } = data;
+            result.data.forEach((feline: IAnimalDetailsV2) => {
+                const felineDetails = {
+                    ...feline,
+                    issueNumber: feline.issueNumber,
 
-        result.data.forEach((feline: IAnimalDetailsV2) => {
-            const felineDetails = {
-                ...feline,
-                issueNumber: feline.issueNumber,
+                    onFarming: !feline?.locks
+                        ? false
+                        : feline.locks?.some(
+                              (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+                          ),
+                    onSale: feline.locks?.some(
+                        (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                    ),
+                };
 
-                onFarming: !feline?.locks
-                    ? false
-                    : feline.locks?.some(
-                          (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
-                      ),
-                onSale: feline.locks?.some(
-                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
-                ),
-            };
+                allFelineFromUser.push(felineDetails);
+            });
 
-            allFelineFromUser.push(felineDetails);
-        });
-
-        return allFelineFromUser;
+            return allFelineFromUser;
+        } catch (error) {
+            console.error('[ERROR][FETCH USER PAGE FELINES]', error);
+            return [];
+        }
     };
 }
 

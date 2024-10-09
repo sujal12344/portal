@@ -6,7 +6,6 @@ import { useRouteParams } from '$/hooks/react-router';
 import { duckDetailsQueryKey, useDuckDetails } from '$/hooks/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import useJuneFirstCharityModalOpener from '$/hooks/useJuneFirstCharityModalOpener';
 import { ducksForDuckhouseQueryKey } from '$/hooks/duck/useDucksForDuckhouse';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
@@ -53,7 +52,6 @@ const useInvokeUnstake = (duckId: duckId) => {
 const useOnFarmingHandlers = (): (() => Promise<void>) => {
     const { nftId } = useRouteParams(ROUTES.DUCK);
     const { t } = useTranslation();
-    const openCharityModal = useJuneFirstCharityModalOpener();
     const invokeUnstake = useInvokeUnstake(nftId);
     const imageCacheReset = useImageCacheReset();
 
@@ -63,7 +61,6 @@ const useOnFarmingHandlers = (): (() => Promise<void>) => {
             imageCacheReset();
 
             showSuccessMessage(t, 'duckpage.farming.removed_from_farming');
-            openCharityModal();
         } catch (err) {
             showError(err, t);
         }

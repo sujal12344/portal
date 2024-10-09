@@ -3,8 +3,7 @@ import axios from 'axios';
 import { configService } from '../../../cache-common/ConfigService';
 import { IOneContractStateKey } from '../../../cache-common/types';
 
-const NODE_URL = process.env.NODE_URL || 'https://cluster.node.turtlenetwork.eu';
-
+const NODE_URL = configService.getValue('NODE_URL');
 const EGG_ASSET_ID = configService.getValue('EGG_ASSET_ID');
 
 export const fetchCollectiveFarmAddresses = async (): Promise<string[]> => {

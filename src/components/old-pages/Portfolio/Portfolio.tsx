@@ -3,7 +3,6 @@ import React from 'react';
 import { bindActionCreators } from 'redux';
 import { Alert, Button, Modal, ModalBody, ModalFooter, ModalHeader } from 'reactstrap';
 import cn from 'classnames';
-import Swal from 'sweetalert2';
 import { connect } from 'react-redux';
 import { Redirect, useParams } from 'react-router-dom';
 import { Trans, withTranslation } from 'react-i18next';
@@ -62,7 +61,6 @@ import {
 } from '$/components/Cards';
 import WelcomeView from '$/components/WelcomeView';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
-import useJuneFirstCharityModalOpener from '$/hooks/useJuneFirstCharityModalOpener';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import turtlesService from '$/services/api/turtles';
 import caninesService from '$/services/api/canines';
@@ -83,7 +81,6 @@ import type { ICommonPageProps, ICommonPageState } from '../common.types';
 import ArtefactOpenModal from './components/ArtefactOpenModal';
 import CollapsablePagination from '../../common/CollapsablePagination';
 import { allMutantFarmData, findTabNameByIndex, getOrderByTypes, TabNames, Tabs } from './misc';
-import ClaimMantleModal from './components/ClaimMantleModal';
 import { BuyPerchPage } from './components/BuyPerchPage';
 import Filters from './components/Filters';
 import TopBar from './components/TopBar';
@@ -117,7 +114,6 @@ interface IProps extends ICommonPageProps {
     actions: any;
     match: any;
     i18n: any;
-    openCharityModal: () => void;
     extraFee: any;
     duplicatorFee: any;
     potionFee: any;
@@ -428,37 +424,6 @@ class Portfolio extends React.Component<IProps, IState> {
                 this.setState({
                     loaded: true,
                 });
-            }
-        }
-        if (this.props.auth && this.props.auth.address) {
-            try {
-                const swopRewards = await apiService.getSwopPromoDetails(this.props.auth.address);
-
-                if (swopRewards && swopRewards.type === 'Perch' && !swopRewards.claimed) {
-                    this.setState({
-                        showBuyPerch: true,
-                        hasFreePerch: true,
-                    });
-                } else if (swopRewards && swopRewards.type === 'Mantle' && !swopRewards.claimed) {
-                    ClaimMantleModal.fire({
-                        t: this.props.t,
-                        auth: this.props.auth,
-                        afterClaim: async (choice: string) => {
-                            if (choice === 'mantle') {
-                                await this.updateFreeMantles(this.props.auth.address);
-                                this.setState({
-                                    activeTab: Tabs.Artefacts,
-                                });
-                            } else {
-                                showSuccessMessage(this.props.t, 'You just successfully claimed 0.02 worth ');
-                            }
-                            Swal.close();
-                        },
-                    });
-                }
-            } catch (e) {
-                // eslint-disable-next-line no-console
-                console.error(e);
             }
         }
     }
@@ -885,35 +850,30 @@ class Portfolio extends React.Component<IProps, IState> {
 
         const ducksOnVeggFarming = readyDucks.filter((duck) => duck.onFarmingVegg);
         const ducksOnFarming = readyDucks.filter((duck) => duck.onFarming);
-        const turtlesOnFarming = turtles.filter((turtle) => turtle.onFarming);
-        const caninesOnFarming = canines.filter((canine) => canine.onFarming);
-        const felinesOnFarming = felines.filter((feline) => feline.onFarming);
-        const mutantsOnFarming = mutants.filter((mutant) => mutant.onFarming);
         const ducksOnSale = readyDucks.filter((duck) => duck.onSale);
-        const turtlesOnSale = turtles.filter((turtle) => turtle.onSale);
-        const caninesOnSale = canines.filter((canine) => canine.onSale);
-        const felinesOnSale = felines.filter((feline) => feline.onSale);
-        const mutantsOnSale = mutants.filter((mutant) => mutant.onSale);
         const fertileDucks = readyDucks.filter((duck) => duck.canBreed);
-        const fertileTurtles = turtles.filter((turtle) => turtle.canBreed);
-        const fertileCanines = canines.filter((canine) => canine.canBreed);
-        const fertileFelines = felines.filter((feline) => feline.canBreed);
         const ducksInWars = readyDucks.filter((duck) => duck.inWars);
         const ducksInGames = readyDucks.filter((duck) => duck.inWars || duck.inHunt || duck.inRental);
+        const ducksIdle = readyDucks.filter((duck) => duck.locks.length === 0);
+
+        const turtlesOnFarming = turtles.filter((turtle) => turtle.onFarming);
+        const turtlesOnSale = turtles.filter((turtle) => turtle.onSale);
         const TurtlesIdle = turtles.filter((turtle) => !turtle.onFarming && !turtle.onSale);
+        const fertileTurtles = turtles.filter((turtle) => turtle.canBreed);
+
+        const mutantsOnFarming = mutants.filter((mutant) => mutant.onFarming);
+        const mutantsOnSale = mutants.filter((mutant) => mutant.onSale);
         const mutantsIdle = mutants.filter((mutant) => mutant.locks.length === 0);
+
+        const caninesOnFarming = canines.filter((canine) => canine.onFarming);
+        const caninesOnSale = canines.filter((canine) => canine.onSale);
+        const fertileCanines = canines.filter((canine) => canine.canBreed);
         const caninesIdle = canines.filter((canine) => canine.locks.length === 0);
-        const felinesIdle = felines.filter((feline) => !feline.onFarming && !feline.onSale);
-        const ducksIdle = readyDucks.filter(
-            (duck) =>
-                !duck.onSale &&
-                !duck.inRental &&
-                !duck.inWars &&
-                !duck.onFarmingVegg &&
-                !duck.onFarming &&
-                !duck.stakedOnDuckHouse &&
-                !duck.inHunt,
-        );
+
+        const felinesOnFarming = felines.filter((feline) => feline.onFarming);
+        const felinesOnSale = felines.filter((feline) => feline.onSale);
+        const fertileFelines = felines.filter((feline) => feline.canBreed);
+        const felinesIdle = felines.filter((feline) => feline.locks.length === 0);
 
         /* Despite the canine and feline stakes, here it is as an egg for reasons of practicality.
          One day when the portfolio is refactored, this must be changed. */
@@ -1379,7 +1339,6 @@ class Portfolio extends React.Component<IProps, IState> {
                 isVeggFarming ? 'portfolio.successfully_claimed_vegg' : 'portfolio.successfully_claimed_asset',
                 { asset: pluralize(AnimalCalls[animalType].farmingAsset) },
             );
-            this.props.openCharityModal();
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
         }
@@ -1399,7 +1358,6 @@ class Portfolio extends React.Component<IProps, IState> {
             this.updateDucks(this.state.address);
             this.props.actions.updateBalances(this.props.auth.address);
             showSuccessMessage(this.props.t, 'portfolio.successfully_claimed_reward');
-            this.props.openCharityModal();
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
         }
@@ -2996,7 +2954,6 @@ const WrappedPortfolio = withTranslation('translations')(connect(mapStateToProps
 
 // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
 const PortfolioWrapper = (props) => {
-    const openCharityModal = useJuneFirstCharityModalOpener();
     const { userAddress } = useAuth();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { data: duplicatorFee } = useOracleStaticValue('duplicatorFee');
@@ -3010,7 +2967,6 @@ const PortfolioWrapper = (props) => {
             {...props}
             address={address}
             extraFee={extraFee}
-            openCharityModal={openCharityModal}
             duplicatorFee={duplicatorFee}
             potionFee={potionFee}
         />

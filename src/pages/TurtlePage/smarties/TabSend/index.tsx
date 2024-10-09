@@ -4,6 +4,8 @@ import { Redirect, useHistory, useParams } from 'react-router-dom';
 import { useQueryClient } from 'react-query';
 import { useTranslation } from 'react-i18next';
 
+import { isAddress } from '$shared/domain/guards';
+
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
@@ -39,7 +41,7 @@ const TabSend: FC = () => {
     const handleChangeRecipient = useCallback(({ currentTarget: { value } }) => setRecipient(value), []);
 
     const handleSend = useEffectiveCallback(async () => {
-        if (recipient?.startsWith('3P')) {
+        if (isAddress(recipient)) {
             try {
                 const { waitForTransaction } = await transactionService.invokeAuthService(
                     authService.transferNft,

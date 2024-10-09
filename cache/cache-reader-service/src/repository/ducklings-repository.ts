@@ -5,6 +5,7 @@ import { DucklingPropsModel, NftOwnershipModel, NftsModel } from '../../../cache
 import type { DucklingsFilters, Internal, Pagination, Sort } from '../types';
 import { joinSingle, order, paginate, paginateNew, rebase, when } from '../utils/aggregate-helpers';
 import { totalSizeOf } from '../domain/api';
+import { isAddress } from '../utils/guards';
 
 const projectDuckling = (): PipelineStage => ({
     $project: {
@@ -102,7 +103,7 @@ const ducklingsRepository = {
         sort?: Sort,
         pagination?: Pagination,
     ): Promise<Internal.DucklingEntity[]> => {
-        if (!addressId || !addressId.startsWith('3P')) {
+        if (!addressId || !isAddress(addressId)) {
             return [];
         }
 

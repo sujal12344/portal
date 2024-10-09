@@ -15,7 +15,6 @@ import Header from '../../components/Header';
 import { BulletListItem } from '../../components/BulletList';
 import LockedIfBusy from '../../components/LockedIfBusy';
 import { useOwnedByCurrentAddress } from '../../hooks';
-import Opensea from '../Opensea';
 import Marketplace from '../Marketplace';
 import { TABS } from './config';
 import ETabs from './types';
@@ -74,10 +73,7 @@ const TabTrade: FC<{ owner: string }> = ({ owner }) => {
                 </BulletListItem>
             </ul>
 
-            <LockedIfBusy>
-                {currentTab === ETabs.MARKETPLACE && <Marketplace />}
-                {currentTab === ETabs.OPENSEA && <Opensea owner={owner} />}
-            </LockedIfBusy>
+            <LockedIfBusy>{currentTab === ETabs.MARKETPLACE && <Marketplace />}</LockedIfBusy>
         </>
     );
 };

@@ -11,7 +11,7 @@ import {
 import type { Internal, Pagination, Sort, UserDucksFilters } from '../../types';
 import { groupBy, join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
 import { totalSizeOf } from '../../domain/api';
-import { exists } from '../../utils/guards';
+import { exists, isAddress } from '../../utils/guards';
 import {
     countDucksWithSameProp,
     joinActiveAuction,
@@ -76,7 +76,7 @@ const ducksRepository = {
         sort?: Sort,
         pagination?: Pagination,
     ): Promise<Internal.DuckEntityProperPagination[]> => {
-        if (!addressId || !addressId.startsWith('3P')) {
+        if (!addressId || !isAddress(addressId)) {
             return [];
         }
         const { page = 1, size = 16 } = pagination ?? {};

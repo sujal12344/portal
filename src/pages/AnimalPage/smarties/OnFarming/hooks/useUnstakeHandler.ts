@@ -7,7 +7,6 @@ import useAuth from '$/hooks/useAuth';
 import { useRouteParams } from '$/hooks/react-router';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import useJuneFirstCharityModalOpener from '$/hooks/useJuneFirstCharityModalOpener';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import { showSuccessMessage } from '$/services/utils';
@@ -44,7 +43,6 @@ const useInvokeUnstake = (animalId: animalId, animalType: AnimalType) => {
 const useOnFarmingHandlers = (animalType: AnimalType): (() => Promise<void>) => {
     const { nftId } = useRouteParams(ROUTES[animalType]);
     const { t } = useTranslation();
-    const openCharityModal = useJuneFirstCharityModalOpener();
     const invokeUnstake = useInvokeUnstake(nftId, animalType);
     const imageCacheReset = useImageCacheReset();
 
@@ -54,7 +52,6 @@ const useOnFarmingHandlers = (animalType: AnimalType): (() => Promise<void>) => 
             imageCacheReset();
 
             showSuccessMessage(t, `${animalType.toLowerCase()}_page.farming.removed_from_farming`);
-            openCharityModal();
         } catch (err) {
             showError(err, t);
         }

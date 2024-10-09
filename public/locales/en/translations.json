@@ -952,11 +952,6 @@
         "highest_bid": "Highest Bid",
         "confirm_auction_cancel": "Are you sure you want to cancel current auction? You won't be able to accept any bids.",
         "confirm_auction_cancel_btn": "Yes, cancel auction!",
-        "opensea": {
-            "started": "Duck sent to Opensea successfully",
-            "ending": "The unlock process can be a bit long. Please be patient",
-            "ended": "Duck successfully retrieved from Opensea"
-        },
         "auction": {
             "started": "An auction has successfully started!",
             "currency_change_warning": "Please note that trading currency for ducks was changed to EGG!",
@@ -1014,11 +1009,6 @@
                 "bids": {
                     "title": "Bids"
                 }
-            },
-            "on_opensea": {
-                "title": "On Opensea.io ↗",
-                "unlock_btn": "Unlock",
-                "farmed": "Farmed"
             },
             "in_wars": {
                 "title": "In Duck Wars",
@@ -1329,21 +1319,6 @@
                 "buyout_price": "Buyout price",
                 "optional_comment": "Optional comment",
                 "btn_text": "Start auction"
-            },
-            "no_opensea": {
-                "text": "Only Jackpots, 100% Obstinate, and ducks with X-mas Hat or Pompadour can be placed on Opensea.io"
-            },
-            "opensea": {
-                "tab_label": "Opensea.io",
-                "instruction": {
-                    "text_1": "The duck will be locked on the Waves network and unlocked in Ethereum Blockchain",
-                    "text_2": "A duck with over 50% rarity will be sent to farming",
-                    "text_3": "The duck will automatically appear in the “Arkimals” collection at OpenSea.io and in the profile tied to the address you send it to",
-                    "text_4": "The price is set through the Opensea.io interface"
-                },
-                "address": "Address",
-                "btn_text": "Send to Opensea.io",
-                "warning": "Transaction fee is 1 EGG"
             }
         },
         "full_guide_link": "Full Guide",
@@ -3378,7 +3353,6 @@
         "economy": {
             "title": "Player-owned economy",
             "marketplace": "WD Marketplace",
-            "open-sea": "Opensea.io",
             "desc": "Ducks and items in Arkimals are represented by non-fungible tokens, known as NFTs. That's why you truly own your digital assets. As a player, you can freely buy and sell them on the marketplace."
         },
         "in_game": {
@@ -3592,10 +3566,6 @@
                     "sell_duck": {
                         "title": "Marketpalce: how to sell a duck",
                         "link": "https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves"
-                    },
-                    "open_sea": {
-                        "title": "OpenSea: How to transfer duck",
-                        "link": "https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves/opensea-how-to-transfer-duck"
                     },
                     "duck_wars": {
                         "title": "Duck Wars: How to send your duck into battles",

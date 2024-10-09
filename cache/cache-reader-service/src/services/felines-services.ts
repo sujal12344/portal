@@ -53,7 +53,7 @@ export const getUsersFelines = async (
 
     return {
         data: felines[0].data.map(convertFeline),
-        pagination: { totalSize: felines[0].metadata[0].totalCount, page, pageSize: size },
+        pagination: { totalSize: felines[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
     };
 };
 
@@ -66,7 +66,7 @@ export const getLockedFelines = async (
     const [felines] = await Promise.all([felinesRepository.getLockedFelines(dApps, sort, { page, size })]);
     return {
         data: felines[0].data.map(convertFeline),
-        pagination: { totalSize: felines[0].metadata[0].totalCount, page, pageSize: size },
+        pagination: { totalSize: felines[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
     };
 };
 
@@ -76,7 +76,7 @@ export const getFelinesOnSale = async (pagination?: Pagination, sort?: Sort): Pr
 
     return {
         data: felines[0].data.map(convertFeline),
-        pagination: { totalSize: felines[0].metadata[0].totalCount, page, pageSize: size },
+        pagination: { totalSize: felines[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
     };
 };
 

@@ -39,7 +39,6 @@ export interface IDuckDetails extends IAsset {
     canBreed?: boolean;
     eggSell?: boolean;
     inWars?: boolean;
-    isOnOpensea?: boolean;
     lockedInGame?: boolean;
     onFarmingVegg?: boolean;
     onXmasStable?: boolean;
@@ -165,9 +164,6 @@ export interface IDuckDetailsLocked extends IDuckDetailsV2 {
     inWars?: boolean;
     // TODO: hunt does not appear to be correct in locks?
     inHunt?: boolean;
-
-    // TODO: check if it works
-    isOnOpensea?: boolean;
 }
 
 export interface HatchingDuckParams {

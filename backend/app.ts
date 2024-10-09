@@ -19,7 +19,6 @@ import ImageRoutes from './api/images/ImageRoutes';
 import PaymentLogRoutes from './api/payment-log/PaymentLogRoutes';
 import AnalyticsRoutes from './api/analytics/AnalyticsRoutes';
 import IndexRoutes from './api/landing/IndexPage';
-import openseaRouter from './api/opensea';
 import featureFlagsRouter from './api/features';
 import jobsRouter from './api/jobs';
 import eventsRouter from './api/qr-hunt';
@@ -65,8 +64,6 @@ const startApp = async (): Promise<void> => {
     app.use('/api/v1/turtle-names', (req, res) => res.json(Turtles));
     app.use('/api/v1/canine-names', (req, res) => res.json(Canines));
     app.use('/api/v1/feline-names', (req, res) => res.json(Felines));
-
-    app.use('/api', openseaRouter);
 
     app.use('/api/v1', appConfigsRouter);
     app.use('/api/v1', announcementsRouter);

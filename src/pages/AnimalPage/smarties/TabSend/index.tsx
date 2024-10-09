@@ -5,6 +5,7 @@ import { useQueryClient } from 'react-query';
 import { useTranslation } from 'react-i18next';
 
 import { AnimalType } from '$shared/types/animals';
+import { isAddress } from '$shared/domain/guards';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { authService } from '$/services/authentication';
@@ -45,7 +46,7 @@ const TabSend: FC<PropsTabSend> = ({ animal }) => {
     const handleChangeRecipient = useCallback(({ currentTarget: { value } }) => setRecipient(value), []);
 
     const handleSend = useEffectiveCallback(async () => {
-        if (recipient?.startsWith('3P')) {
+        if (isAddress(recipient)) {
             try {
                 const { waitForTransaction } = await transactionService.invokeAuthService(
                     authService.transferNft,

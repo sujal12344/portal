@@ -48,7 +48,7 @@ export const getAuctions = async (
         pagination: {
             page,
             pageSize: size,
-            totalSize: auctions[0].metadata[0].totalCount,
+            totalSize: auctions[0].metadata[0]?.totalCount ?? 0,
         },
     };
 };

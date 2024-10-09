@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Redirect, Route, Switch } from 'react-router-dom';
+import { Route, Switch } from 'react-router-dom';
 
 import { AnimalType } from '$shared/types/animals';
 
@@ -10,10 +10,8 @@ import { ONBOARDING } from '$/browser/localStorage';
 import useLocalStorage from '$/hooks/local-storage';
 import StatisticsStatsDetails from '$/pages/StatisticsStatsDetails';
 import StatsPlayerDetails from '$/pages/StatsPlayersDetails';
-import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 
 const Guide = lazy(() => import('../pages/GuidePage'));
-const Lottery = lazy(() => import('../pages/LotteryPage'));
 const Onboarding = lazy(() => import('../pages/OnboardingPage'));
 const SwapPage = lazy(() => import('../pages/SwapPage'));
 const PlayAndEarnModal = lazy(() => import('../pages/PlayAndEarnPage'));
@@ -70,7 +68,6 @@ export const WithProps = (Component, props) => (routeProps) => <Component {...ro
 
 const AppRoutes = (): JSX.Element => {
     const [onboardingWasCompleted] = useLocalStorage(ONBOARDING, Boolean);
-    const { isEnabled } = useFeatureFlag('FELINES_ENABLED', { withLoading: true });
 
     if (!onboardingWasCompleted) {
         return (
@@ -117,14 +114,11 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.FELINE} component={WithProps(AnimalPage, { animal: AnimalType.FELINES })} />
                     <Route path={ROUTES.ITEM_CRAFTING} component={ItemMergingPage} />
                     <Route path={ROUTES.GUIDE} component={Guide} />
-                    <Route path={ROUTES.RAFFLE} component={Lottery} />
                     <Route path={ROUTES.ONBOARDING} component={Onboarding} />
                     <Route path={ROUTES.HATCH_DUCK} component={HatchDuck} />
                     <Route path={ROUTES.HATCH_TURTLE} component={HatchTurtle} />
                     <Route path={ROUTES.HATCH_CANINE} component={HatchCanine} />
-                    <Route path={ROUTES.HATCH_FELINE} component={HatchFeline}>
-                        {!isEnabled && <Redirect to="hatch-duck" />}
-                    </Route>
+                    <Route path={ROUTES.HATCH_FELINE} component={HatchFeline} />
                     <Route path={ROUTES.SETTINGS} component={Settings} />
                     <Route path={ROUTES.REFERRALS} component={Referrals} />
                     <Route path={ROUTES.BALANCE} component={Balance} />

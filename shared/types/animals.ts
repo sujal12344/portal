@@ -117,7 +117,6 @@ export interface IAnimalDetails {
     onFarming?: boolean;
     canBreed?: boolean;
     eggSell?: boolean;
-    isOnOpensea?: boolean;
     eggProduction?: string;
     basePower?: number;
     farmingParams?: {

@@ -70,34 +70,39 @@ class FrontendCaninesService extends CommonCaninesService {
         if (!isAddress(address)) {
             return [];
         }
+        try {
+            const { data } = await this.helperService.http.get(
+                urlString(`${API_URL}/v2/addresses/${address}/canines/locked`),
+                {
+                    params: { size: 200_000 },
+                },
+            );
 
-        const { data } = await this.helperService.http.get(
-            urlString(`${API_URL}/v2/addresses/${address}/canines/locked`),
-            {
-                params: { size: 200_000 },
-            },
-        );
+            const { data: result } = data;
 
-        const { data: result } = data;
-        result.data.forEach((canine: IAnimalDetailsV2) => {
-            const canineDetails = {
-                ...canine,
-                issueNumber: canine.issueNumber,
+            result.data.forEach((canine: IAnimalDetailsV2) => {
+                const canineDetails = {
+                    ...canine,
+                    issueNumber: canine.issueNumber,
 
-                onFarming: !canine?.locks
-                    ? false
-                    : canine.locks?.some(
-                          (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
-                      ),
-                onSale: canine.locks?.some(
-                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
-                ),
-            };
+                    onFarming: !canine?.locks
+                        ? false
+                        : canine.locks?.some(
+                              (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+                          ),
+                    onSale: canine.locks?.some(
+                        (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                    ),
+                };
 
-            allCaninesFromUser.push(canineDetails);
-        });
+                allCaninesFromUser.push(canineDetails);
+            });
 
-        return allCaninesFromUser;
+            return allCaninesFromUser;
+        } catch (error) {
+            console.error('[ERROR][FETCH USER PAGE TURTLES]', error);
+            return [];
+        }
     };
 }
 

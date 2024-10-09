@@ -67,7 +67,6 @@ export interface DuckDetails extends Asset {
     canBreed?: boolean;
     eggSell?: boolean;
     inWars?: boolean;
-    isOnOpensea?: boolean;
     lockedInGame?: boolean;
     onFarming?: boolean;
     onSale?: boolean;

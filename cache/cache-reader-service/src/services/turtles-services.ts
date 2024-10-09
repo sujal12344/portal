@@ -61,7 +61,7 @@ export const getUsersTurtles = async (
 
     return {
         data: turtles[0].data.map(convertTurtle),
-        pagination: { totalSize: turtles[0].metadata[0].totalCount, page, pageSize: size },
+        pagination: { totalSize: turtles[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
     };
 };
 
@@ -75,7 +75,7 @@ export const getLockedTurtles = async (
 
     return {
         data: turtles[0].data.map(convertTurtle),
-        pagination: { totalSize: turtles[0].metadata[0].totalCount, page, pageSize: size },
+        pagination: { totalSize: turtles[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
     };
 };
 
@@ -85,7 +85,7 @@ export const getTurtlesOnSale = async (pagination?: Pagination, sort?: Sort): Pr
 
     return {
         data: turtles[0].data.map(convertTurtle),
-        pagination: { totalSize: turtles[0].metadata[0].totalCount, page, pageSize: size },
+        pagination: { totalSize: turtles[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
     };
 };
 

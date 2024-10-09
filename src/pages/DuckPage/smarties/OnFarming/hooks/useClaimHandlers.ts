@@ -8,7 +8,6 @@ import { useDuckDetails } from '$/hooks/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { duckDetailsQueryKey } from '$/hooks/duck/useDuckDetails';
-import useJuneFirstCharityModalOpener from '$/hooks/useJuneFirstCharityModalOpener';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import { authTypeSelector } from '$/store/selectors';
@@ -22,7 +21,6 @@ const useOnFarmingHandlers = (): (() => void) => {
     const { t } = useTranslation();
 
     const { data: { assetId, duckHouseType } = {} } = useDuckDetails(nftId);
-    const openCharityModal = useJuneFirstCharityModalOpener();
     const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId));
 
     const authType = useSelector(authTypeSelector);
@@ -54,8 +52,6 @@ const useOnFarmingHandlers = (): (() => void) => {
                 await invalidateCache();
                 await swal(getSuccessClaimMessage({ transaction, t }));
             }
-
-            openCharityModal();
         } catch (err) {
             showError(err, t);
         }

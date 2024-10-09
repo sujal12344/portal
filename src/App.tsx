@@ -10,7 +10,6 @@ import { isWebpSupported } from '$/browser/webp';
 import useAppConfig from '$/hooks/useAppConfig';
 import useDynamicVh from '$/hooks/useDynamicVh';
 import NewsModal from '$/components/modals/NewsModal';
-import CharityFirstJuneModal from '$/components/modals/CharityFirstJuneModal';
 import history from '$/services/history';
 import UnderConstructionPage from '$/pages/UnderConstructionPage';
 
@@ -37,7 +36,6 @@ const App = (): JSX.Element => {
         <Router history={history}>
             <Routes />
             <NewsModal />
-            <CharityFirstJuneModal />
             <ToastContainer position="top-right" />
         </Router>
     );

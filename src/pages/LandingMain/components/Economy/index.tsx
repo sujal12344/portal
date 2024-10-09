@@ -37,15 +37,6 @@ const Economy = (): JSX.Element => {
                             >
                                 → {t('landing_main.economy.marketplace')}
                             </a>
-
-                            <a
-                                href="https://opensea.io/collection/waves-ducks-official"
-                                target="_blank"
-                                rel="nofollow noreferrer noreferrer"
-                                className="economy__main-link"
-                            >
-                                → {t('landing_main.economy.open-sea')}
-                            </a>
                         </div>
                     </div>
                 </div>

@@ -24,10 +24,8 @@ const CosmeticItems = (): JSX.Element | null => {
     const forbiddenCombinationHeadTypes = ['HEAD', 'HELMET', 'MASK'];
     const { userAddress } = useAuth();
     const { nftId } = useRouteParams(ROUTES.DUCK);
-    const {
-        data: { name = '', owner, onSale, onFarming, lockedInGame, isOnOpensea, inWars, world = Worlds.None } = {},
-        isLoading,
-    } = useDuckDetails(nftId);
+    const { data: { name = '', owner, onSale, onFarming, lockedInGame, inWars, world = Worlds.None } = {}, isLoading } =
+        useDuckDetails(nftId);
     const { data: duckConnections = DEFAULT_CONNECTIONS } = useDuckConnections(nftId);
     const { data: usersCosmetics = DEFAULT_USER_COSMETICS } = useCosmeticItemsByGroup(userAddress);
     const connections = useMemo(
@@ -54,7 +52,7 @@ const CosmeticItems = (): JSX.Element | null => {
         [duckConnections, usersCosmetics],
     );
     const isOwned = owner === userAddress;
-    const isLocked = onSale || onFarming || lockedInGame || isOnOpensea || inWars || world !== Worlds.None;
+    const isLocked = onSale || onFarming || lockedInGame || inWars || world !== Worlds.None;
     const duckTypesFromDuckConnections = duckConnections.map(({ type }) => type);
     const duckHasItemForbiddenCombination = duckTypesFromDuckConnections.some((duckItemType) =>
         forbiddenCombinationHeadTypes.includes(duckItemType.toUpperCase()),

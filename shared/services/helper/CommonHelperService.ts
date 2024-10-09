@@ -1,12 +1,10 @@
-import type { AssetDetails, ContractData, HttpClient, IAsset, ILastBlockHeader } from '../../types';
+import type { AssetDetails, ContractData, HttpClient, ILastBlockHeader } from '../../types';
 import { headersJson, possibleGenes } from '../../constants';
 import CacheMap from '../../structures/CacheMap';
 import { isAddress } from '../../domain/guards';
 import { getAddress } from '../../domain/constants';
 import { chunkUpBy, int, urlString, withCache } from '../../utils';
 
-const SWOP_PROMO_ADDRESS = getAddress('SWOP_PROMO');
-const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
 const COUPONS_DAPP_ADDRESS = getAddress('COUPONS_DAPP');
 
 abstract class CommonHelperService {
@@ -160,21 +158,6 @@ abstract class CommonHelperService {
         const { data: tokenHolders } = await this.http.get(`${this.NODE_URL}/assets/${nftId}/distribution`);
         const assetHolder = Object.keys(tokenHolders);
         return assetHolder[0];
-    };
-
-    getSwopPromoDetails = async (address: string): Promise<{ claimed: boolean; type: string }> => {
-        const { data: swopPromoKeys } = await this.http.get(
-            urlString(`${this.NODE_URL}/addresses/data/${SWOP_PROMO_ADDRESS}`, {
-                key: [`reward_${address}_claimed`, `reward_${address}_type`],
-            }),
-        );
-
-        return swopPromoKeys.reduce((acc, kv) => {
-            const _key = kv.key.split('_')[2];
-            // eslint-disable-next-line no-param-reassign
-            acc[_key] = kv.value;
-            return acc;
-        }, {});
     };
 
     getAnimalFarmPower = async (name: string) => {

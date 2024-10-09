@@ -253,7 +253,7 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
             value:
                 felinesPeteProductionActive === '...'
                     ? felinesPeteProductionActive
-                    : separateThousands(Number(stats.farmingPower.felines)),
+                    : separateThousands(Number(stats?.farmingPower?.felines ?? 0)),
             tooltipText: 'portfolio.tooltips.pete_farming_power',
             tooltipValues: { share: shareUserFelineFarmPower, globalTurtleFarmPower: globalFarmingPower.felines },
             icon: peteService.getPeteImage(),

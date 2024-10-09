@@ -2244,7 +2244,6 @@
         "economy": {
             "title": "Экономика, принадлежащая игрокам",
             "marketplace": "WD Marketplace",
-            "open-sea": "Opensea.io",
             "desc": "Утки и предметы в Arkimals являются невзаимозаменяемыми токенами, или NFT. Благодаря этой технологии, вы действительно владеете вашими цифровыми активами. Как игрок, вы можете свободно покупать и продавать их на рынке"
         },
         "in_game": {
@@ -2424,9 +2423,6 @@
                     },
                     "sell_duck": {
                         "title": "Marketpalce: how to sell a duck"
-                    },
-                    "open_sea": {
-                        "title": "OpenSea: How to transfer duck"
                     },
                     "duck_wars": {
                         "title": "Duck Wars: How to send your duck into battles"

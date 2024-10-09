@@ -53,7 +53,7 @@ export const getUsersCanines = async (
 
     return {
         data: canines[0].data.map(convertCanine),
-        pagination: { totalSize: canines[0].metadata[0].totalCount, page, pageSize: size },
+        pagination: { totalSize: canines[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
     };
 };
 
@@ -67,7 +67,7 @@ export const getLockedCanines = async (
 
     return {
         data: canines[0].data.map(convertCanine),
-        pagination: { totalSize: canines[0].metadata[0].totalCount, page, pageSize: size },
+        pagination: { totalSize: canines[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
     };
 };
 
@@ -77,7 +77,7 @@ export const getCaninesOnSale = async (pagination?: Pagination, sort?: Sort): Pr
 
     return {
         data: canines[0].data.map(convertCanine),
-        pagination: { totalSize: canines[0].metadata[0].totalCount, page, pageSize: size },
+        pagination: { totalSize: canines[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
     };
 };
 

@@ -26,7 +26,6 @@ export enum GuideLinks { //the number on final of enum is to show which tab is t
     ExchangeTokens_2 = 'https://waves-ducks-1.gitbook.io/guides/buy-waves-ducks-egg-for-crypto',
     Farming_3 = 'https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs',
     Marketplace_3 = 'https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves',
-    OpenSea_3 = 'https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves/opensea-how-to-transfer-duck',
     DuckWars_3 = 'https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles',
     DuckHuntNdRentalIMO_3 = 'https://waves-ducks-1.gitbook.io/guides/waves-duck-hunt-how-to-catch-eggs',
     HowToCatchEggs_3 = 'https://waves-ducks-1.gitbook.io/guides/waves-duck-hunt-how-to-catch-eggs/how-to-rent-a-duck',
@@ -44,7 +43,6 @@ export enum DuckLinks {
     DuckWarsFullGuide = 'https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles',
     Rebirth_HowRebirthDuck = 'https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/rebirth-what-to-do-with-the-duck-after-breeding',
     Rental_SendToRental = 'https://waves-ducks-1.gitbook.io/guides/waves-duck-hunt-how-to-catch-eggs/how-to-rent-a-duck',
-    Trade_Opensea = 'https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves/opensea-how-to-transfer-duck',
 }
 
 export enum TurtleLinks {

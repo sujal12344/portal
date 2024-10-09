@@ -4,13 +4,11 @@ import cn from 'classnames';
 
 import { ROUTES } from '$/constants';
 import { animalsEnum } from '$/hooks/animals/useAnimalParams';
-import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 
 import st from '../HatchPage.module.scss';
 
 const AnimalToHatch = ({ pathname }: { pathname: string }): JSX.Element => {
     const { t } = useTranslation();
-    const { isEnabled } = useFeatureFlag('FELINES_ENABLED', { withLoading: true });
 
     const links = [
         {
@@ -33,7 +31,7 @@ const AnimalToHatch = ({ pathname }: { pathname: string }): JSX.Element => {
             url: ROUTES.HATCH_FELINE,
             title: t('header.hatch_feline'),
         },
-    ].filter((link) => (!isEnabled ? link.type !== animalsEnum.FELINE : true));
+    ];
 
     return (
         <div className={st.routesContainer}>

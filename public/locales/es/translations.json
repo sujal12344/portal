@@ -644,7 +644,7 @@
     },
     "breeding": {
         "breeding": "Cría",
-        "modal_empty_animal":"No tienes un animal para criar",
+        "modal_empty_animal": "No tienes un animal para criar",
         "select_animal_modal": {
             "title": "Selecciona un pato para criar",
             "card_button": {
@@ -775,11 +775,6 @@
         "highest_bid": "Oferta más alta",
         "confirm_auction_cancel": "¿Está seguro de que desea cancelar la subasta actual?  No podrá aceptar ninguna oferta.",
         "confirm_auction_cancel_btn": "¡Sí, cancelar la subasta!",
-        "opensea": {
-            "started": "Pato enviado a Opensea con éxito",
-            "ending": "El proceso de desbloqueo puede ser un poco largo. Por favor sea paciente",
-            "ended": "Pato recuperado con éxito de Opensea"
-        },
         "auction": {
             "started": "¡La subasta ha comenzado con éxito!",
             "currency_change_warning": "¡Tenga en cuenta que la moneda de trading por patos se cambió a EGG!",
@@ -836,11 +831,6 @@
                 "bids": {
                     "title": "Ofertas"
                 }
-            },
-            "on_opensea": {
-                "title": "En Opensea.io ↗",
-                "unlock_btn": "Desbloquear",
-                "farmed": "Farmed"
             },
             "in_wars": {
                 "title": "En Duck Wars",
@@ -1144,21 +1134,6 @@
                 "buyout_price": "Precio de compra",
                 "optional_comment": "Comentario opcional",
                 "btn_text": "Iniciar subasta"
-            },
-            "no_opensea": {
-                "text": "Solo se pueden colocar Jackpots, 100% Obstinate y patos con sombrero navideño o copete en Opensea.io"
-            },
-            "opensea": {
-                "tab_label": "Opensea.io",
-                "instruction": {
-                    "text_1": "El pato será bloqueado en la red Waves y desbloqueado en la Blockchain de Ethereum",
-                    "text_2": "Un pato con más del 50% de rareza será enviado a la granja",
-                    "text_3": "El pato aparecerá automáticamente en la colección “Arkimals” en OpenSea.io y en el perfil vinculado a la dirección a la que lo envíes",
-                    "text_4": "El precio se fija a través de la interfaz de Opensea.io"
-                },
-                "address": "Dirección",
-                "btn_text": "Enviar a Opensea.io",
-                "warning": "La tarifa de transacción es 1 EGG"
             }
         },
         "full_guide_link": "Guía completa",
@@ -2984,8 +2959,7 @@
         },
         "economy": {
             "title": "Economía de propiedades del jugador",
-            "marketplace": "Mercado de WD",
-            "open-sea": "Opensea.io",
+            "marketplace": "Mercado de Ark",
             "desc": "Los patos y los items de Arkimals están representados por tokens no fungibles, conocidos como NFT. Es por eso que usted es realmente es dueño de sus activos digitales. Como jugador, puedes comprarlos y venderlos libremente en el mercado."
         },
         "in_game": {
@@ -3199,10 +3173,6 @@
                     "sell_duck": {
                         "title": "Mercado: Cómo vender un pato",
                         "link": "https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves"
-                    },
-                    "open_sea": {
-                        "title": "OpenSea: Cómo transferir un pato",
-                        "link": "https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves/opensea-how-to-transfer-duck"
                     },
                     "duck_wars": {
                         "title": "Duck Wars: Cómo enviar tu pato a las batallas",

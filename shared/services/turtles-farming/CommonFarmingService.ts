@@ -44,17 +44,20 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
     fetchTurtlesParamsOnAddress = async (address: addressId): Promise<Record<assetId, IFarmingEntries>> => {
         const entries = await this.fetchFarmingEntriesOnAddress(address);
 
-        const intermediateResult = entries.reduce((result: Record<assetId, any>, { key, value }) => {
-            const [, assetId, , , paramName] = split(key, '_');
+        const intermediateResult = entries.reduce(
+            (result: Record<assetId, any>, { key, value }) => {
+                const [, assetId, , , paramName] = split(key, '_');
 
-            if (!(assetId in result)) {
-                result[assetId] = {} as IFarmingEntries;
-            }
+                if (!(assetId in result)) {
+                    result[assetId] = {} as IFarmingEntries;
+                }
 
-            this.addEntry(result[assetId], paramName as any, value);
+                this.addEntry(result[assetId], paramName as any, value);
 
-            return result;
-        }, {} as Record<assetId, any>);
+                return result;
+            },
+            {} as Record<assetId, any>,
+        );
 
         return Object.entries(intermediateResult)
             .filter(([, { power }]) => power > 0)
@@ -81,8 +84,8 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
         if (totalResponse != undefined) {
             const totalValues = {
                 globalLastCheckInterestHeight: int(0),
-                globalLastCheckInterest: totalResponse[0].value,
-                globalFarmingPower: totalResponse[1].value,
+                globalLastCheckInterest: totalResponse[0]?.value ?? int(0),
+                globalFarmingPower: totalResponse[1]?.value ?? int(0),
             };
             this.farmingGlobalsCache.data = totalValues;
             return this.farmingGlobalsCache.data;

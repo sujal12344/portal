@@ -39,8 +39,6 @@ export const apiService = {
     getTotalLiquidity: collectiveFarmsService.getTotalLiquidity,
     getArtefactTypeFromBox: artefactService.getArtefactTypeFromBox,
     getCollectiveFarmRewards: collectiveFarmsService.getCollectiveFarmRewards,
-    getCommunityDuckVotes: ducksService.getCommunityDuckVotes,
-    getSwopPromoDetails: helperService.getSwopPromoDetails,
     plainText: helperService.plainText,
     numberFormatter: helperService.numberFormatter,
     convertMillisecondsToDuckTimeString: ducksService.convertMillisecondsToDuckTimeString,

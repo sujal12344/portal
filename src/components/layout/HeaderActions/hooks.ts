@@ -3,6 +3,8 @@ import { useHistory } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { Return } from 'react-cool-onclickoutside';
 
+import { isAddress } from '$shared/domain/guards';
+
 import { useToggleOpen } from '$/hooks/useToggleOpen';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import getUrl from '$/utils/getUrl';
@@ -25,7 +27,7 @@ const useSearch = (): TUseSearch => {
     const { isOpen: isShowSearch, ref: searchRef, setOpen } = useToggleOpen();
 
     const handleSearchSubmit = useEffectiveCallback((event) => {
-        if (search.startsWith('3P')) {
+        if (isAddress(search)) {
             setOpen(false);
             history.push(getUrl(ROUTES.FARM, { address: search }));
         } else {

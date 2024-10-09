@@ -8,7 +8,7 @@ import {
 
 import type { Internal, Pagination, Sort, UserAnimalsFilters } from '../../types';
 import { join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
-import { exists } from '../../utils/guards';
+import { exists, isAddress } from '../../utils/guards';
 import {
     countCaninesWithSameProp,
     joinActiveAuction,
@@ -62,7 +62,7 @@ const caninesRepository = {
         sort?: Sort,
         pagination?: Pagination,
     ): Promise<Internal.CanineEntityProperPagination[]> => {
-        if (!addressId || !addressId.startsWith('3P')) {
+        if (!addressId || !isAddress(addressId)) {
             return [];
         }
         const { page = 1, size = 16 } = pagination ?? {};

@@ -1,4 +1,4 @@
-export const isFeatureActiveLocally = (key: string): boolean => {
+const isFeatureActiveLocally = (key: string): boolean => {
     const features = localStorage.getItem('waves_ducks_features');
 
     if (!features) {
@@ -8,4 +8,4 @@ export const isFeatureActiveLocally = (key: string): boolean => {
     return features.split(',').includes(key);
 };
 
-export const isOpenseaEnabled = (): boolean => isFeatureActiveLocally('OPENSEA');
+export default isFeatureActiveLocally;

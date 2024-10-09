@@ -5,14 +5,7 @@ import type CommonArtefactService from '../artefact';
 import type CommonAccountBoosterService from '../account-boosters';
 import type CommonIncubatorService from '../incubator';
 import type CommonCouponsService from '../coupons';
-import type {
-    CollectiveFarmBalance,
-    Estimated,
-    TokenBalance,
-    CommonCollectiveFarms,
-    TokenInfo,
-    IContractStateKey,
-} from './types';
+import type { CollectiveFarmBalance, Estimated, TokenBalance, CommonCollectiveFarms, TokenInfo } from './types';
 import { ASSET, Assets } from '../../constants';
 import { ASSETS_BIMAP, getAddress, getAssetID } from '../../domain/constants';
 import { isAddress } from '../../domain/guards';
@@ -27,8 +20,6 @@ import {
 import { log } from '../log';
 
 const PUZZLE_POOLS = getAddress('PUZZLE_POOLS');
-
-export const API_URL = 'https://wavesducks.wavesnodes.com';
 
 const XTN_ASSET_ID = getAssetID('XTN');
 const EGG_ASSET_ID = getAssetID('EGG');
@@ -373,6 +364,7 @@ abstract class CommonPricesBalanceService {
             assetId: assetId;
             balance: integer;
         }>(`${this.helperService.NODE_URL}/assets/balance/${address}/${assetId}`);
+        console.log(balance);
 
         return balance;
     };

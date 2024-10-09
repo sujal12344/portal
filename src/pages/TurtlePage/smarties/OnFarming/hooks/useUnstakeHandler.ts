@@ -5,7 +5,6 @@ import useAuth from '$/hooks/useAuth';
 import { useRouteParams } from '$/hooks/react-router';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import useJuneFirstCharityModalOpener from '$/hooks/useJuneFirstCharityModalOpener';
 import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
 import { showSuccessMessage } from '$/services/utils';
@@ -42,7 +41,6 @@ const useInvokeUnstake = (turtleId: turtleId) => {
 const useOnFarmingHandlers = (): (() => Promise<void>) => {
     const { nftId } = useRouteParams(ROUTES.TURTLE);
     const { t } = useTranslation();
-    const openCharityModal = useJuneFirstCharityModalOpener();
     const invokeUnstake = useInvokeUnstake(nftId);
     const imageCacheReset = useImageCacheReset();
 
@@ -52,7 +50,6 @@ const useOnFarmingHandlers = (): (() => Promise<void>) => {
             imageCacheReset();
 
             showSuccessMessage(t, 'turtlepage.farming.removed_from_farming');
-            openCharityModal();
         } catch (err) {
             showError(err, t);
         }

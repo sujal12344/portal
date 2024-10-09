@@ -48,8 +48,6 @@ const DUCK_BREEDER_DAPP_ADDRESS = getAddress('DUCK_BREEDER_DAPP');
 const TURTLES_BREEDER_DAPP_ADDRESS = getAddress('TURTLES_BREEDER_DAPP');
 const CANINES_BREEDER_DAPP_ADDRESS = getAddress('CANINES_BREEDER_DAPP');
 const FELINES_BREEDER_DAPP_ADDRESS = getAddress('FELINES_BREEDER_DAPP');
-const COMMUNITY_DUCK_DAPP_ADDRESS = getAddress('COMMUNITY_DUCK_DAPP');
-const COMMUNITY_DUCK_DAPP_ADDRESS_2023 = getAddress('COMMUNITY_DUCK_DAPP_2023');
 const DUCK_FARMING_DAPP_ADDRESS = getAddress('DUCK_FARMING_DAPP');
 const VEGG_FARMING_DAPP_ADDRESS = getAddress('VEGG_FARMING_DAPP');
 const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
@@ -72,16 +70,12 @@ const CANINE_REBIRTH_DAPP_ADDRESS = getAddress('CANINE_REBIRTH_DAPP');
 const FELINE_REBIRTH_DAPP_ADDRESS = getAddress('FELINE_REBIRTH_DAPP');
 const SPENCER_PROXY_DAPP_ADDRESS = getAddress('SPENCER_PROXY_DAPP');
 const SWAP_DAPP_ADDRESS = getAddress('SWAP_DAPP');
-const SWOP_PROMO_ADDRESS = getAddress('SWOP_PROMO');
-const OPENSEA_GATEWAY_ADDRESS = getAddress('OPENSEA_GATEWAY_DAPP');
 const ROPE_EGG_ADDRESS = getAddress('ROPE_EGG_DAPP');
 const RECHARGE_TOTAL_CAPACITY_ADDRESS = getAddress('DUCK_CAPACITY_DAPP');
 const SKILL_TREE_DAPP = getAddress('SKILL_TREE_DAPP');
 const SWOP_DAPP_ADDRESS = getAddress('SWOP_DAPP');
-const LOTTERY_DAPP_ADDRESS = getAddress('LOTTERY_DAPP_ADDRESS');
 const RENT_ADDRESS = getAddress('RENT_DAPP_ADDRESS');
 const USDT_ASSET_ID = getAssetID('USDT');
-const LOTTERY_ASSET_ID = isDevEnv() ? EGG_ASSET_ID : USDT_ASSET_ID;
 const AMM_DAPP_LAYER_2_ADDRESS = getAddress('AMM_DAPP_LAYER_2_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
 const CANINES_INCUBATOR_DAPP_ADDRESS = getAddress('CANINES_INCUBATOR_DAPP');
@@ -1614,29 +1608,6 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    claimFreeMantle = async (authType, choise, assetId) => {
-        const txOptions = {
-            dApp: SWOP_PROMO_ADDRESS,
-            // fee: await this.getTotalFee(500000),
-            call: {
-                function: 'claimMantle',
-                args: [
-                    {
-                        type: 'string',
-                        value: choise,
-                    },
-                    {
-                        type: 'string',
-                        value: assetId,
-                    },
-                ],
-            },
-            payment: [],
-        };
-
-        return this.doSign(authType, txOptions);
-    };
-
     turtleFarmingClaim = async (authType, extraFee) => {
         const txOptions = {
             dApp: TURTLES_FARMING_DAPP_ADDRESS,
@@ -2839,79 +2810,6 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    voteForCommunityDuck = async (authType, candidate) => {
-        const txOptions = {
-            dApp: COMMUNITY_DUCK_DAPP_ADDRESS,
-            call: {
-                function: 'voteFor',
-                args: [
-                    {
-                        type: 'string',
-                        value: candidate,
-                    },
-                ],
-            },
-            payment: payment([
-                {
-                    assetId: EGG_ASSET_ID,
-                    amount: 0.03 * 1e8,
-                },
-            ]),
-        };
-
-        return this.doSign(authType, txOptions);
-    };
-
-    voteForCommunityDuck2023 = async (authType, candidate) => {
-        const txOptions = {
-            dApp: COMMUNITY_DUCK_DAPP_ADDRESS_2023,
-            call: {
-                function: 'voteFor',
-                args: [
-                    {
-                        type: 'string',
-                        value: candidate,
-                    },
-                ],
-            },
-            payment: payment([
-                {
-                    assetId: EGG_ASSET_ID,
-                    amount: 0.1 * 1e8,
-                },
-            ]),
-        };
-
-        return this.doSign(authType, txOptions);
-    };
-
-    buyTicket = async (authType, count, discount) => {
-        let amount = count * DECIMALS.USDT;
-        if (discount) {
-            amount = amount - (amount * discount) / 100;
-        }
-        const txOptions = {
-            dApp: LOTTERY_DAPP_ADDRESS,
-            call: {
-                function: 'buyTicket',
-                args: [
-                    {
-                        type: 'integer',
-                        value: count,
-                    },
-                ],
-            },
-            payment: payment([
-                {
-                    assetId: LOTTERY_ASSET_ID,
-                    amount,
-                },
-            ]),
-        };
-
-        return this.doSign(authType, txOptions);
-    };
-
     oneTimeUseFeed = async (authType, artefactId: assetId, extraFee) => {
         const txOptions = {
             dApp: ACCOUNT_BOOSTER_DAPP_ADDRESS,
@@ -3355,28 +3253,6 @@ class AuthenticationService {
                     assetId: artefactId,
                     amount: 1,
                 })),
-            ]),
-        };
-
-        return this.doSign(authType, txOptions);
-    };
-
-    sendToOpensea = async (authType, duckId: duckId, recipient: string) => {
-        const txOptions = {
-            dApp: OPENSEA_GATEWAY_ADDRESS,
-            call: {
-                function: 'stakeAndSendToGateway',
-                args: [{ type: 'string', value: recipient }],
-            },
-            payment: payment([
-                {
-                    assetId: duckId,
-                    amount: 1,
-                },
-                {
-                    assetId: EGG_ASSET_ID,
-                    amount: roundUp(1e8),
-                },
             ]),
         };
 

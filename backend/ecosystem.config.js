@@ -67,7 +67,7 @@ module.exports = {
                 SELF_HOSTNAME: '127.0.0.1',
                 MONGO_URL: process.env.MONGO_URL,
                 GAME_MONGO_URL: process.env.GAME_MONGO_URL,
-                NODE_URL: 'https://cluster.node.turtlenetwork.eu',
+                NODE_URL: process.env.NODE_URL || 'https://cluster.node.turtlenetwork.eu',
                 // This seed needs to be filled manually on the server
                 GAME_TRANSFER_SEED: process.env.GAME_TRANSFER_SEED,
                 SCAN_URL: process.env.SCAN_URL || 'http://51.158.79.187:5001',

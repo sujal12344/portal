@@ -41,9 +41,6 @@ import { FarmingGlobalsV2 } from '../farming/data-types';
 
 const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
 const DUCK_BREEDER_DAPP_ADDRESS = getAddress('DUCK_BREEDER_DAPP');
-const COMMUNITY_DUCK_DAPP_ADDRESS = getAddress('COMMUNITY_DUCK_DAPP');
-const COMMUNITY_DUCK_DAPP_ADDRESS_2023 = getAddress('COMMUNITY_DUCK_DAPP_2023');
-const LOTTERY_DAPP_ADDRESS = getAddress('LOTTERY_DAPP_ADDRESS');
 
 const WEARABLES_DAPP_ADDRESS = getAddress('WEARABLES_DAPP');
 
@@ -81,81 +78,6 @@ abstract class CommonDucksService {
     };
 
     isDuck = <T extends { name: string }>({ name }: T) => name.indexOf('DUCK-') === 0;
-
-    getCommunityDuckVotes = async (): Promise<any> => {
-        const { fetchData } = this.helperService;
-        const url = urlString(`addresses/data/${COMMUNITY_DUCK_DAPP_ADDRESS}`, {
-            matches: 'candidate_.*?_sum',
-        });
-
-        const { data: candidatesSum } = await fetchData(url);
-        return candidatesSum.reduce((acc, kv) => {
-            const [, slug] = kv.key.split('_');
-            // eslint-disable-next-line no-param-reassign
-            acc[slug] = kv.value;
-            return acc;
-        }, Object.create(null));
-    };
-
-    getLotteryData = async (
-        address: string,
-    ): Promise<{ total: number; endTime: number; startTime: number; tickets: string[]; winners: Winners | null }> => {
-        const { fetchData } = this.helperService;
-        const url = urlString(`addresses/data/${LOTTERY_DAPP_ADDRESS}`);
-
-        const { data } = await fetchData(url, false);
-        const result = data.reduce(
-            (acc, element) => {
-                if (element.key === 'total') {
-                    acc.total = element.value as number;
-                    return acc;
-                }
-                if (element.key === 'static_endTime') {
-                    acc.endTime = element.value as number;
-                    return acc;
-                }
-                if (element.key === 'static_startTime') {
-                    acc.startTime = element.value as number;
-                    return acc;
-                }
-
-                if (element.key.startsWith('winner_')) {
-                    if (!acc.winners) {
-                        acc.winners = {};
-                    }
-                    Object.values(PrizeEnum).forEach((prize) => {
-                        if (element.key.endsWith(prize)) {
-                            if (!acc.winners[prize]) {
-                                acc.winners[prize] = {
-                                    tickets: [],
-                                    addresses: [],
-                                };
-                            }
-                            acc.winners[prize].tickets.push(element.value);
-                            acc.winners[prize].addresses.push(
-                                element.key.replace(`_${prize}`, '').replace('winner_', ''),
-                            );
-                        }
-                    });
-                    return acc;
-                }
-                if (element.value === address && element.key.startsWith('ticket_')) {
-                    acc.tickets.push(element.key.replace('ticket_', ''));
-                    return acc;
-                }
-                return acc;
-            },
-            {
-                total: 0,
-                endTime: 0,
-                startTime: 0,
-                tickets: [] as string[],
-                winners: null,
-            },
-        );
-
-        return result;
-    };
 
     addAchievements = async <T extends { assetId: assetId }>(nfts: T[]): Promise<Array<T & WithAchievements>> => {
         const achievements = await this.scanService.fetchAchievementsForDucks(nfts);
@@ -639,7 +561,6 @@ abstract class CommonDucksService {
             this.xmasStbleService.fetchStakedDucks(nftId),
             this.rentalDucksService.fetchOneRentalDuck(nftId),
         ]);
-        _result.isOnOpensea = !!sDucks;
         _result.inWars = !!warsDAppResponse;
         _result.onSale = duckOnAuctionBalance > 0;
         _result.artefacts = {};

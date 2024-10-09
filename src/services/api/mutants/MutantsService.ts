@@ -60,35 +60,39 @@ class FrontendMutantService extends CommonMutantsService {
         if (!isAddress(address)) {
             return [];
         }
+        try {
+            const { data } = await this.helperService.http.get(
+                urlString(`${API_URL}/v2/addresses/${address}/mutants/locked`),
+                {
+                    params: { size: 200_000 },
+                },
+            );
 
-        const { data } = await this.helperService.http.get(
-            urlString(`${API_URL}/v2/addresses/${address}/mutants/locked`),
-            {
-                params: { size: 200_000 },
-            },
-        );
+            const { data: result } = data;
 
-        const { data: result } = data;
+            result.data.forEach((mutant: IMutantDetailsV2) => {
+                const mutantDetails = {
+                    ...mutant,
+                    issueNumber: mutant.issueNumber,
 
-        result.data.forEach((mutant: IMutantDetailsV2) => {
-            const mutantDetails = {
-                ...mutant,
-                issueNumber: mutant.issueNumber,
+                    onFarming: !mutant?.locks
+                        ? false
+                        : mutant.locks?.some(
+                              (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+                          ),
+                    onSale: mutant.locks?.some(
+                        (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                    ),
+                };
 
-                onFarming: !mutant?.locks
-                    ? false
-                    : mutant.locks?.some(
-                          (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
-                      ),
-                onSale: mutant.locks?.some(
-                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
-                ),
-            };
+                allMutantsFromUser.push(mutantDetails);
+            });
 
-            allMutantsFromUser.push(mutantDetails);
-        });
-
-        return allMutantsFromUser;
+            return allMutantsFromUser;
+        } catch (error) {
+            console.error('[ERROR][FETCH USER PAGE MUTANTS]', error);
+            return [];
+        }
     };
 }
 

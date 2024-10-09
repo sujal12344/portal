@@ -9,7 +9,7 @@ import {
 import type { Internal, Pagination, Sort, UserAnimalsFilters } from '../../types';
 import { join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
 import { totalSizeOf } from '../../domain/api';
-import { exists } from '../../utils/guards';
+import { exists, isAddress } from '../../utils/guards';
 import {
     countFelinesWithSameProp,
     joinActiveAuction,
@@ -63,7 +63,7 @@ const felinesRepository = {
         sort?: Sort,
         pagination?: Pagination,
     ): Promise<Internal.FelineEntityProperPagination[]> => {
-        if (!addressId || !addressId.startsWith('3P')) {
+        if (!addressId || !isAddress(addressId)) {
             return [];
         }
         const { page = 1, size = 16 } = pagination ?? {};

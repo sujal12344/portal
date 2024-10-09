@@ -1,5 +1,5 @@
 import { isAddress } from '$shared/domain/guards';
-
+// TODO: CHECK IF IS IT FOR THE LEGACY GAME METARACE, AND IF IS IT, REMOVE FROM THE CODE
 export const AVAILABLE_HOSTS =
     process.env.NODE_ENV === 'production'
         ? [

@@ -20,7 +20,6 @@ export type { WavesError, SignerError } from './exceptions';
 export type { CurrencyType, CryptoCurrencyType } from './currencies';
 export type { Nullable, Primitive } from './common';
 export type { DuckConnectionType, DuckConnections } from './connections';
-export type { OpenseaNft } from './opensea';
 export type { RecordByEnv, IEventEmitter } from './structures';
 export type {
     WithAchievements,

@@ -14,7 +14,6 @@ import Header from '../../components/Header';
 import Statistics from '../../components/Statistics';
 import OnSale from '../OnSale';
 import InWars from '../InWars';
-import OnOpensea from '../OnOpensea';
 import InDuckHunt from '../InDuckHunt';
 import BidsHistory from '../BidsHistory';
 import useMarketPrice from '../OnSale/hooks/useMarketPrice';
@@ -30,7 +29,7 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const { nftId } = useRouteParams(ROUTES.DUCK);
     const { t, i18n } = useTranslation();
 
-    const { rental, onFarming, onSale, onFarmingVegg, inWars, farmingParams, isOnOpensea, inHunt, owner } = data;
+    const { rental, onFarming, onSale, onFarmingVegg, inWars, farmingParams, inHunt, owner } = data;
     const parameters = useDuckParams(data);
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
@@ -54,12 +53,10 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
 
             {onSale && <OnSale />}
 
-            {isOnOpensea && <OnOpensea />}
-
             {inWars && <InWars />}
 
             {!rental && inHunt && <InDuckHunt />}
-            {!rental && !onFarming && !onFarmingVegg && !onSale && !isOnOpensea && !inWars && !inHunt && (
+            {!rental && !onFarming && !onFarmingVegg && !onSale && !inWars && !inHunt && (
                 <div className={st.buttonsContainer}>
                     <Title as="h2" size="h3" className={st.title}>
                         {t('duckpage.main_tab.actions.title')}

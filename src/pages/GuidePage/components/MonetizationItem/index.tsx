@@ -36,10 +36,6 @@ const MonetizationItem: FC<Props> = ({ activeId, onClick }) => {
                     <Trans i18nKey="guide_page.accordion.monetization.links.sell_duck.title" />
                 </ExternalLink>
 
-                <ExternalLink href={GuideLinks.OpenSea_3}>
-                    <Trans i18nKey="guide_page.accordion.monetization.links.open_sea.title" />
-                </ExternalLink>
-
                 <ExternalLink href={GuideLinks.DuckWars_3}>
                     <Trans i18nKey="guide_page.accordion.monetization.links.duck_wars.title" />
                 </ExternalLink>

@@ -415,11 +415,6 @@
         "highest_bid": "가장 높은 입찰가",
         "confirm_auction_cancel": "현재 경매를 취소하시겠습니까? 입찰을 수락할 수 없습니다.",
         "confirm_auction_cancel_btn": "예, 경매를 취소하세요!",
-        "opensea": {
-            "started": "오리를 Opensea에 성공적으로 보냈습니다",
-            "ending": "잠금 해제 과정이 다소 오래 걸릴 수 있습니다. 잠시만 기다려 주세요",
-            "ended": "Opensea에서 오리를 성공적으로 회수했습니다"
-        },
         "auction": {
             "started": "경매가 성공적으로 시작되었습니다!",
             "currency_change_warning": "오리 거래 화폐가 EGG로 변경되었음을 알려드립니다!",
@@ -477,11 +472,6 @@
                 "bids": {
                     "title": "입찰"
                 }
-            },
-            "on_opensea": {
-                "title": "Opensea.io ↗에서",
-                "unlock_btn": "잠금 해제",
-                "farmed": "농사한"
             },
             "in_wars": {
                 "title": "오리 전쟁에서",
@@ -681,21 +671,6 @@
                 "buyout_price": "매수 가격",
                 "optional_comment": "선택적 코멘트",
                 "btn_text": "경매 시작"
-            },
-            "no_opensea": {
-                "text": "Opensea.io에는 잭팟, 100% 고집, X-mas 모자 또는 퐁파두르가 있는 오리만 배치할 수 있습니다."
-            },
-            "opensea": {
-                "tab_label": "Opensea.io",
-                "instruction": {
-                    "text_1": "오리는 Waves 네트워크에 잠겨 있고 Ethereum Blockchain에서 잠금 해제됩니다.",
-                    "text_2": "희귀도가 50% 이상인 오리는 농사를 지을 예정입니다",
-                    "text_3": "오리는 자동으로 OpenSea.io의 \"Arkimals\" 컬렉션과 귀하가 보낸 주소에 연결된 프로필에 나타납니다.",
-                    "text_4": "가격은 Opensea.io 인터페이스를 통해 설정됩니다."
-                },
-                "address": "주소",
-                "btn_text": "Opensea.io로 보내기",
-                "warning": "거래 수수료는 1 EGG입니다"
             }
         },
         "full_guide_link": "전체 가이드",
@@ -1702,8 +1677,7 @@
         },
         "economy": {
             "title": "플레이어 소유 경제",
-            "marketplace": "WD 마켓플레이스",
-            "open-sea": "Opensea.io",
+            "marketplace": "ARK 마켓플레이스",
             "desc": "Ducks와 Waves Duck의 항목은 NFT라고 하는 대체 불가능한 토큰으로 표시됩니다. 그렇기 때문에 디지털 자산을 진정으로 소유할 수 있습니다. 플레이어는 시장에서 자유롭게 사고 팔 수 있습니다."
         },
         "in_game": {
@@ -1898,10 +1872,6 @@
                     "sell_duck": {
                         "title": "마켓플레이스: 오리를 파는 방법",
                         "link": "https://help.wavesducks.com/en/articles/5824830-marketplace-how-to-exchange-a-duck-for-eggs-or-vice-versa"
-                    },
-                    "open_sea": {
-                        "title": "OpenSea: 오리를 옮기는 방법",
-                        "link": "https://help.wavesducks.com/en/articles/6092231-opensea-how-to-transfer-duck"
                     },
                     "duck_wars": {
                         "title": "Duck Wars: 오리를 전투에 보내는 방법",

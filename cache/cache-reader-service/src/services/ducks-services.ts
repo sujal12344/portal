@@ -69,7 +69,7 @@ export const getUsersDucks = async (
     const [ducks] = await Promise.all([ducksRepository.getUsersDucks(address, filters, sort, { page, size })]);
     return {
         data: ducks[0].data.map(convertDuck),
-        pagination: { totalSize: ducks[0].metadata[0].totalCount, page, pageSize: size },
+        pagination: { totalSize: ducks[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
     };
 };
 
@@ -83,7 +83,7 @@ export const getLockedDucks = async (
 
     return {
         data: ducks[0].data.map(convertDuck),
-        pagination: { totalSize: ducks[0].metadata[0].totalCount, page, pageSize: size },
+        pagination: { totalSize: ducks[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
     };
 };
 
@@ -93,7 +93,7 @@ export const getDucksOnSale = async (pagination?: Pagination, sort?: Sort): Prom
 
     return {
         data: ducks[0].data.map(convertDuck),
-        pagination: { totalSize: ducks[0].metadata[0].totalCount, page, pageSize: size },
+        pagination: { totalSize: ducks[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
     };
 };
 

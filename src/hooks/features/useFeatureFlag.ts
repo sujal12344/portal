@@ -4,7 +4,7 @@ import { useQuery } from 'react-query';
 import { FEATURE, type FeatureKey } from '$shared/constants';
 
 import * as featuresService from '$/services/api/features/instance';
-import { isFeatureActiveLocally } from '$/browser/features';
+import isFeatureActiveLocally from '$/browser/features';
 
 type Return = { isLoading: boolean; isEnabled: boolean };
 

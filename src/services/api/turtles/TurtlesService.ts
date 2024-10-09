@@ -88,34 +88,39 @@ class FrontendTurtleService extends CommonTurtlesService {
         if (!isAddress(address)) {
             return [];
         }
+        try {
+            const { data } = await this.helperService.http.get(
+                urlString(`${API_URL}/v2/addresses/${address}/turtles/locked`),
+                {
+                    params: { size: 200_000 },
+                },
+            );
 
-        const { data } = await this.helperService.http.get(
-            urlString(`${API_URL}/v2/addresses/${address}/turtles/locked`),
-            {
-                params: { size: 200_000 },
-            },
-        );
+            const { data: result } = data;
 
-        const { data: result } = data;
-        result.data.forEach((turtle: IAnimalDetailsV2) => {
-            const turtleDetails = {
-                ...turtle,
-                issueNumber: turtle.issueNumber,
+            result.data.forEach((turtle: IAnimalDetailsV2) => {
+                const turtleDetails = {
+                    ...turtle,
+                    issueNumber: turtle.issueNumber,
 
-                onFarming: !turtle?.locks
-                    ? false
-                    : turtle.locks?.some(
-                          (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
-                      ),
-                onSale: turtle.locks?.some(
-                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
-                ),
-            };
+                    onFarming: !turtle?.locks
+                        ? false
+                        : turtle.locks?.some(
+                              (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+                          ),
+                    onSale: turtle.locks?.some(
+                        (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                    ),
+                };
 
-            allTurtlesFromUser.push(turtleDetails);
-        });
+                allTurtlesFromUser.push(turtleDetails);
+            });
 
-        return allTurtlesFromUser;
+            return allTurtlesFromUser;
+        } catch (error) {
+            console.error('[ERROR][FETCH USER PAGE TURTLES]', error);
+            return [];
+        }
     };
 
     fetchFreeTurtlesBreeding = async (address: addressId, forMutants = false): Promise<ITurtleDetailsV2[]> => {

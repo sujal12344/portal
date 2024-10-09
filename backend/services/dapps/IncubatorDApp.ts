@@ -20,16 +20,13 @@ class IncubatorDApp extends AbstractDApp {
         fee: 900000,
     }));
 
-    startDuckHatchingForAddress = this.createInvokeScript(
-        (address: addressId) => ({
-            call: {
-                function: 'startDuckHatchingForAddress',
-                args: [{ type: 'string', value: address }],
-            },
-            fee: 900000,
-        }),
-        SEED.SWOP_PROMO,
-    );
+    startDuckHatchingForAddress = this.createInvokeScript((address: addressId) => ({
+        call: {
+            function: 'startDuckHatchingForAddress',
+            args: [{ type: 'string', value: address }],
+        },
+        fee: 900000,
+    }));
 }
 
 export const { issueJackpot, startDuckHatchingForAddress } = new IncubatorDApp();

@@ -368,17 +368,12 @@ abstract class CommonTurtlesService {
         _result = (await this.turtleBreedingService.addCanBreed([_result]))[0];
         _result = (await this.addAchievements([_result]))[0];
         _result.description = '';
-        const [
-            // sTurtles,
-            turtleOnAuctionBalance,
-            farmingOwner,
-        ] = await Promise.all([
+        const [turtleOnAuctionBalance, farmingOwner] = await Promise.all([
             // this.stakedTurtleService.fetchTurtleOwner(nftId),
             this.auctionService.fetchAssetBalance(nftId),
             this.turtleFarmingService.fetchTurtleOwner(nftId),
         ]);
 
-        // _result.isOnOpensea = !!sTurtles;
         _result.onSale = turtleOnAuctionBalance > 0;
         if (farmingOwner) {
             const { owner, toClaim, perchColor, farmingParams } = await this.turtleFarmingService.fetchFarmingDetails(

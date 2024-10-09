@@ -30,7 +30,6 @@ export interface ITurtlesDetails {
     onFarming?: boolean;
     canBreed?: boolean;
     eggSell?: boolean;
-    isOnOpensea?: boolean;
     eggProduction?: string;
     basePower?: number;
     farmingParams?: {
@@ -151,7 +150,6 @@ export interface ITurtleDetailsV2 {
     isArtefact: boolean;
     auctionId?: string;
     eggSell?: boolean;
-    isOnOpensea?: boolean;
     gameUnlockTime?: number;
     instantPrice?: number;
     perchColor?: string;

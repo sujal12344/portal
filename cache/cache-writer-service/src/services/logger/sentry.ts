@@ -19,7 +19,7 @@ const getSentryLoggerService = () => {
                 sentryLogger.extraErrorDataIntegration(),
                 sentryLogger.sessionTimingIntegration(),
             ],
-            debug: process.env.NODE_ENV !== 'production',
+            debug: false,
             environment: process.env.NODE_ENV,
             attachStacktrace: true,
             tracesSampleRate: 1.0,

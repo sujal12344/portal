@@ -28,7 +28,6 @@ const TURTLES_FARMING_DAPP_ADDRESS = configService.getValue('TURTLES_FARMING_DAP
 const CANINES_FARMING_DAPP_ADDRESS = configService.getValue('CANINES_FARMING_DAPP_ADDRESS');
 const FELINES_FARMING_DAPP_ADDRESS = configService.getValue('FELINES_FARMING_DAPP_ADDRESS');
 const SDUCK_DAPP_ADDRESS = configService.getValue('SDUCK_DAPP_ADDRESS');
-const OPENSEA_GATEWAY_DAPP_ADDRESS = configService.getValue('OPENSEA_GATEWAY_DAPP_ADDRESS');
 const DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('DUCK_HOUSE_DAPP_ADDRESS');
 const MEGA_DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('MEGA_DUCK_HOUSE_DAPP_ADDRESS');
 const LEGACY_DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('LEGACY_DUCK_HOUSE_DAPP_ADDRESS');
@@ -198,12 +197,6 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                 [FELINES_FARMING_DAPP_ADDRESS]: felinesRepository,
             };
 
-            if (hasInvocationOf(OPENSEA_GATEWAY_DAPP_ADDRESS).methods('sendToGateway', 'stakeAndSendToGateway')) {
-                const [assetId] = nftsTransfers.transferExists({ toAddress: LEGACY_FARMING_DAPP_ADDRESS })
-                    ? nftsTransfers.toAddress(LEGACY_FARMING_DAPP_ADDRESS)
-                    : nftsTransfers.toAddress(SDUCK_DAPP_ADDRESS);
-                await lockNft({ intoDApp: OPENSEA_GATEWAY_DAPP_ADDRESS, assetId });
-            }
             if (hasInvocationOf(VEGG_FARMING_DAPP_ADDRESS).methods('stakeNFT')) {
                 for (const assetId of nftsTransfers.toAddress(VEGG_FARMING_DAPP_ADDRESS)) {
                     const basePower = transaction.stateUpdates.dataEntries.find(
@@ -265,7 +258,6 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                 ).methods('unstakeDuckHouse') ||
                 hasInvocationOf(NEW_HUNT_DAPP_ADDRESS).methods('unlockDuck', 'unlockDuckOther') ||
                 hasInvocationOf(AUCTION_DAPP_ADDRESS).methods('acceptBid', 'instantBuy', 'cancelAuction') ||
-                hasInvocationOf(OPENSEA_GATEWAY_DAPP_ADDRESS).methods('sendFromGateway', 'unstakeAndSendFromGateway') ||
                 hasInvocationOf(LEGACY_FARMING_DAPP_ADDRESS).methods(
                     'unstakeJackpot',
                     'unstakeNFT',

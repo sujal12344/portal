@@ -62,7 +62,7 @@ export const getUsersMutants = async (
 
     return {
         data: mutants[0].data.map(convertMutant),
-        pagination: { totalSize: mutants[0].metadata[0].totalCount, page, pageSize: size },
+        pagination: { totalSize: mutants[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
     };
 };
 
@@ -76,7 +76,7 @@ export const getLockedMutants = async (
 
     return {
         data: mutants[0].data.map(convertMutant),
-        pagination: { totalSize: mutants[0].metadata[0].totalCount, page, pageSize: size },
+        pagination: { totalSize: mutants[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
     };
 };
 
@@ -86,7 +86,7 @@ export const getMutantsOnSale = async (pagination?: Pagination, sort?: Sort): Pr
 
     return {
         data: mutants[0].data.map(convertMutant),
-        pagination: { totalSize: mutants[0].metadata[0].totalCount, page, pageSize: size },
+        pagination: { totalSize: mutants[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
     };
 };
 

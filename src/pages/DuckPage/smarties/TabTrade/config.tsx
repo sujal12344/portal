@@ -6,8 +6,4 @@ export const TABS = [
         slug: ETabs.MARKETPLACE,
         title: 'Marketplace',
     },
-    {
-        slug: ETabs.OPENSEA,
-        title: 'Opensea.io',
-    },
 ];
