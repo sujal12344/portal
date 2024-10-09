@@ -48,17 +48,17 @@ export const hasNewAsset = ({ before, after }: AssetStateUpdate) =>
         after.issuer === configService.getValue('PETE_DAPP_ADDRESS'));
 
 export const hasAssetBurn = ({ before, after }: AssetStateUpdate) =>
-    (before?.volume == 1 &&
-        after?.volume == 0 &&
-        after.nft === true &&
-        (after.name.startsWith('DUCK-') ||
-            after.name.startsWith('ART-') ||
-            after.name.startsWith('ACCESS-') ||
-            after.name.startsWith('BABY-'))) ||
-    after.name.startsWith('MTNT-') ||
-    after.name.startsWith('TRTL-') ||
-    after.name.startsWith('CANI-') ||
-    after.name.startsWith('FELI-');
+    before?.volume == 1 &&
+    after?.volume == 0 &&
+    after.nft === true &&
+    (after.name.startsWith('DUCK-') ||
+        after.name.startsWith('ART-') ||
+        after.name.startsWith('ACCESS-') ||
+        after.name.startsWith('BABY-') ||
+        after.name.startsWith('MTNT-') ||
+        after.name.startsWith('TRTL-') ||
+        after.name.startsWith('CANI-') ||
+        after.name.startsWith('FELI-'));
 
 export const getChangedAsset = (assetStateUpdate: AssetStateUpdate): AssetDetails => assetStateUpdate.after;
 
