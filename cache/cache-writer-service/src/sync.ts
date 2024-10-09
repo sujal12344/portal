@@ -13,14 +13,18 @@ import DucklingsProcessor from './services/ducklings/DucklingsProcessor';
 import { blockchainCursor, nftsBlockchainCursor, txsBlockchainCursor } from './services/locator';
 import { fetchBlockchainHeight } from './services/node-services';
 import { setupLocks } from './services/nft-services';
+import { configService } from '../../cache-common/ConfigService';
 
 const achievementsProcessor = DucksAchievementsProcessor.getInstance();
 const ducklingsProcessor = DucklingsProcessor.getInstance();
 const recoveryBlocksCount = 100;
 
 const startSync = async () => {
-    const accountsApi = new AccountsApi({ log: { level: 'error', format: withDate }, grpcUri: process.env.GRPC_URL });
-    console.log('accountsApi GRPC_URL', process.env.GRPC_URL);
+    const accountsApi = new AccountsApi({
+        log: { level: 'error', format: withDate },
+        grpcUri: configService.getValue('GRPC_URL'),
+    });
+    console.log('accountsApi GRPC_URL', configService.getValue('GRPC_URL'));
 
     const [currentHeight, currentNftHeight, currentTxHeight] = await Promise.all([
         blockchainCursor.setup({ getDefaultHeight: async () => (await fetchBlockchainHeight()) - 3 }),
