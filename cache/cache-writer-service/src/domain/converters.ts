@@ -1,5 +1,5 @@
 import type { Long } from '@grpc/proto-loader';
-import { address, base58Encode } from '@waves/ts-lib-crypto';
+import { address, base58Encode, MAIN_NET_CHAIN_ID, TEST_NET_CHAIN_ID } from '@waves/ts-lib-crypto';
 import type {
     _waves_DataTransactionData_DataEntry,
     _waves_events_StateUpdate_AssetDetails,
@@ -111,6 +111,8 @@ const convertAssetDetails = (assetDetails: _waves_events_StateUpdate_AssetDetail
     if (assetDetails == null) {
         return null;
     }
+    const char =
+        process.env.NODE_ENV === 'production' || process.env.LOCAL_PROD ? MAIN_NET_CHAIN_ID : TEST_NET_CHAIN_ID;
 
     return {
         assetId: convertAssetId(assetDetails.asset_id),
