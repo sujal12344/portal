@@ -22,9 +22,9 @@ const recoveryBlocksCount = 100;
 const startSync = async () => {
     const accountsApi = new AccountsApi({
         log: { level: 'error', format: withDate },
-        grpcUri: configService.getValue('GRPC_URL'),
+        grpcUri: configService.getValue('API_GRPC_URL'),
     });
-    console.log('accountsApi GRPC_URL', configService.getValue('GRPC_URL'));
+    console.log('accountsApi API_GRPC_URL', configService.getValue('API_GRPC_URL'));
 
     const [currentHeight, currentNftHeight, currentTxHeight] = await Promise.all([
         blockchainCursor.setup({ getDefaultHeight: async () => (await fetchBlockchainHeight()) - 3 }),
