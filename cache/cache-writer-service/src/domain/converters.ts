@@ -120,7 +120,7 @@ const convertAssetDetails = (assetDetails: _waves_events_StateUpdate_AssetDetail
         name: assetDetails.name as NftName,
         decimals: assetDetails.decimals,
         description: assetDetails.description,
-        issuer: address({ publicKey: base58Encode(assetDetails.issuer) }),
+        issuer: address(base58Encode(assetDetails.issuer), char),
         lastUpdatedHeight: assetDetails.last_updated,
         volume: Number(assetDetails.volume),
     };
