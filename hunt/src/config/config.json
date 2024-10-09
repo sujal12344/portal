@@ -2,6 +2,7 @@
     "development": {
         "NODE_URL": "https://nodes-testnet.wavesnodes.com",
         "GRPC_URL": "nodes-testnet.wavesnodes.com:6881",
+        "API_GRPC_URL": "nodes-testnet.wavesnodes.com:6870",
         "RESERVE_NODE_URL": "https://nodes-testnet.wavesnodes.com",
         "MONGO_USER": "root",
         "MONGO_PASS": "example",
@@ -38,6 +39,7 @@
         "NODE_URL": "https://cluster.node.turtlenetwork.eu",
         "RESERVE_NODE_URL": "http://node2.duxplorer.com:6869",
         "GRPC_URL": "grpc-wavesducks.wavesnodes.com:6881",
+        "API_GRPC_URL": "nodes.wavesnodes.com:6870",
         "MONGO_USER": "root",
         "MONGO_PASS": "example",
         "MONGO_HOST": "localhost",
@@ -74,6 +76,7 @@
         "NODE_URL": "https://cluster.node.turtlenetwork.eu",
         "RESERVE_NODE_URL": "http://node2.duxplorer.com:6869",
         "GRPC_URL": "195.201.204.199:6888",
+        "API_GRPC_URL": "nodes.wavesnodes.com:6870",
         "BACKEND_URL": "http://web:8000",
         "UWS_PORT": 9001,
         "SENTRY_KEY": "https://b91d3b7d0f6b71fa65739fcdc41dfa1a@sentry.blackturtle.eu/2",

@@ -1,10 +1,12 @@
 import { AccountsApi, type StateData } from 'waves-grpc-services-client';
 import { measureTimeSpent } from '../utils';
+import { configService } from '../config/ConfigService';
 
 class QueuedAccountsApi extends AccountsApi {
     protected queue: Array<() => Promise<StateData[]>> = [];
 
     override async fetchState(address: string): Promise<StateData[]> {
+        this.grpcUri = configService.getValue('API_GRPC_URL');
         const promise = new Promise<StateData[]>(async (resolve) => {
             this.queue.push(() => promise);
             if (this.queue.length > 1) {
