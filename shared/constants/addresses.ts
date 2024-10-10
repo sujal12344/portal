@@ -44,7 +44,7 @@ export type Addresses = {
     BURN_DAPP: string;
     RENT_DAPP_ADDRESS: string;
     AMM_DAPP_LAYER_2_ADDRESS: string;
-    PETE_DAPP_ADDRESS?: string;
+    PETE_DAPP_ADDRESS: string;
     CF_AMM_DAPP: string;
     PETE_POOL_DAPP: string;
     NATIVE_POOL_DAPP: string;
@@ -108,6 +108,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         PETE_POOL_DAPP: '3NAxFRdHPdjEy2RNC7Y6EmjuUXRhD2KXC9N',
         NATIVE_POOL_DAPP: '3N28mjf56ZDzhGpFQVgFTuA6U6snixN1F4F',
         CF_POOL_DAPP: '3MzHdX1Ph87dTGHUuucyGnaxoK2fZ9UJpUn',
+        PETE_DAPP_ADDRESS: '3N2PjXqef29HexCE7PeGZa9eRjS2jVeaFe4',
         LEASING_ADDRESS: '3Mx9X6Dpj3thXL2So77C4DG9AmBM4WX8Mvw',
         COLLECTIVE_FARMS_MASTER: '3N6hCjxTRqj7PpGbaiUn8XjUoUMFVX8Coaz',
     },
@@ -218,6 +219,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         NATIVE_POOL_DAPP: '3N28mjf56ZDzhGpFQVgFTuA6U6snixN1F4F',
         CF_POOL_DAPP: '3MzHdX1Ph87dTGHUuucyGnaxoK2fZ9UJpUn',
         LEASING_ADDRESS: '3Mx9X6Dpj3thXL2So77C4DG9AmBM4WX8Mvw',
+        PETE_DAPP_ADDRESS: '3N2PjXqef29HexCE7PeGZa9eRjS2jVeaFe4',
         COLLECTIVE_FARMS_MASTER: '3N6hCjxTRqj7PpGbaiUn8XjUoUMFVX8Coaz',
     },
 };

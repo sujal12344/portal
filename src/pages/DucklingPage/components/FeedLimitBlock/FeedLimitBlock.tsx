@@ -32,10 +32,8 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded }: Props): JSX.Element =
     const [selectFeedLimit, setSelectedFeedLimit] = useState<string | undefined>();
     const invalidateQueryCache = useInvalidateQueryCache(maxToFeedWithSignatureQueryKey(userAddress));
     const { data: extraFee } = useOracleStaticValue('extraFee');
-
-    const userAllFeedLimits: IArtefact[] | undefined = data?.filter((item: IArtefact) =>
-        item.type.includes('ART-FEED'),
-    );
+    const isFeed = /^ART-FEED\d+$/;
+    const userAllFeedLimits: IArtefact[] | undefined = data?.filter((item: IArtefact) => isFeed.test(item.type));
 
     const userFeedLimits = userAllFeedLimits
         ?.reduce<IArtefact[]>((acc, item) => {

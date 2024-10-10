@@ -11,9 +11,8 @@ const useLastBlock = (options: { enabled?: boolean } = {}): UseQueryResult<ILast
     const { enabled = true } = options;
 
     return useQuery(lastBlockQueryKey(), () => helperService.getBlockchainLastBlockHeader(), {
-        staleTime: 10 * ONE_SECOND,
+        staleTime: 30 * ONE_SECOND,
         enabled,
-        refetchInterval: 10 * ONE_SECOND,
     });
 };
 

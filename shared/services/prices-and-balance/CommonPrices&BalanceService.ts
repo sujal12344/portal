@@ -364,7 +364,6 @@ abstract class CommonPricesBalanceService {
             assetId: assetId;
             balance: integer;
         }>(`${this.helperService.NODE_URL}/assets/balance/${address}/${assetId}`);
-        console.log(balance);
 
         return balance;
     };
@@ -558,7 +557,7 @@ abstract class CommonPricesBalanceService {
             this.getPerchDiscount(userAddress, isAvailable),
             this.couponsService.fetchAvailableCoupons(userAddress),
         ]);
-        console.log(discount, coupons);
+
         const discountedPrice = roundUp(subtractPercent(pricePerch, discount));
         const result = this.couponsService.calculateDiscountedPrice(discountedPrice, coupons);
         return result;

@@ -8,7 +8,7 @@ import { Redirect, useParams } from 'react-router-dom';
 import { Trans, withTranslation } from 'react-i18next';
 
 import type { IArtefact, Duckling } from '$shared/types';
-import { WEARABLE_ITEM_GROUP } from '$shared/constants';
+import { ITEM_GROUP, WEARABLE_ITEM_GROUP } from '$shared/constants';
 import { isAddress } from '$shared/domain/guards';
 import { isBredDuckling } from '$shared/domain/ducklings';
 import { getAddress } from '$shared/domain/constants';
@@ -2289,21 +2289,26 @@ class Portfolio extends React.Component<IProps, IState> {
                                                 }
                                             />
                                         ))}
-                                        {arrayArtifacts.map((artefact) => (
-                                            <AbstractArtefact
-                                                artefact={artefact.item}
-                                                key={artefact.item.assetId}
-                                                onClick={() =>
-                                                    artefact.count === 1
-                                                        ? this.useArtefact(artefact.item)
-                                                        : this.selectArtefactForItemsClick(artefact.item)
-                                                }
-                                                footerButtonText={
-                                                    artefact.count === 1 ? t('artefact.use') : t('artefact.more')
-                                                }
-                                                num={artefact.count}
-                                            />
-                                        ))}
+                                        {arrayArtifacts.map((artefact) => {
+                                            if (!Object.keys(ITEM_GROUP).some((item) => item === artefact.item.name))
+                                                return; // Prevents items that were minted incorrectly or that were not added to the items array from being entered.
+
+                                            return (
+                                                <AbstractArtefact
+                                                    artefact={artefact.item}
+                                                    key={artefact.item.assetId}
+                                                    onClick={() =>
+                                                        artefact.count === 1
+                                                            ? this.useArtefact(artefact.item)
+                                                            : this.selectArtefactForItemsClick(artefact.item)
+                                                    }
+                                                    footerButtonText={
+                                                        artefact.count === 1 ? t('artefact.use') : t('artefact.more')
+                                                    }
+                                                    num={artefact.count}
+                                                />
+                                            );
+                                        })}
 
                                         <Modal isOpen={perchModal} size="lg" toggle={this.togglePerchModal}>
                                             <ModalHeader toggle={this.togglePerchModal}>
