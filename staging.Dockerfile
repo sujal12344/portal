@@ -1,4 +1,4 @@
-FROM node:16 AS build-stage
+FROM node:18 AS build-stage
 WORKDIR /app
 COPY package.json /app/
 COPY tsconfig.json /app/
@@ -15,7 +15,7 @@ RUN export NODE_ENV="DEVELOPMENT"
 RUN yarn build:staging
 
 
-FROM node:16-slim
+FROM node:18-slim
 RUN apt-get update \
   && apt-get install -y wget gnupg \
   && wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add - \

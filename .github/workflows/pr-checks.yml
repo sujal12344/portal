@@ -147,7 +147,7 @@ jobs:
       - name: Install nodejs
         uses: actions/setup-node@v4.0.4
         with:
-          node-version: "16"
+          node-version: "18"
 
       - name: Install yarn, if not exists
         run: if ! command -v yarn; then npm -g install yarn; fi
@@ -174,7 +174,7 @@ jobs:
       - name: Install nodejs
         uses: actions/setup-node@v4.0.4
         with:
-          node-version: "16"
+          node-version: "18"
 
       - name: Install yarn, if not exists
         run: if ! command -v yarn; then npm -g install yarn; fi

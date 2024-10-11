@@ -2,7 +2,7 @@ import { Autoplay, Mousewheel, Navigation } from 'swiper';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Swiper, SwiperSlide } from 'swiper/react/swiper-react';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { economyCardsData } from './config';
 import useEconomyCards from './hooks';

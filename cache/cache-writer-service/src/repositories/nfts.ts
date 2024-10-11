@@ -87,6 +87,7 @@ const nftsRepository = {
         }
         return await NftOwnershipModel.find({ owner: '' }).exec();
     },
+
     getNftsWithoutOwner: async (types: string[]) => {
         return await NftsModel.aggregate([
             {

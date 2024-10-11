@@ -3,8 +3,8 @@ import { EffectFade } from 'swiper';
 import { useSetRecoilState } from 'recoil';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
-import 'swiper/swiper.min.css';
-import 'swiper/modules/effect-fade/effect-fade.scss';
+import 'swiper/css';
+import 'swiper/css/effect-fade';
 
 import useWindowSize from '$/hooks/useWindowSize';
 

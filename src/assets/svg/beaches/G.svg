@@ -1,39 +1,36 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Generator: Adobe Illustrator 26.3.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-
 <svg
 		version="1.1"
 		id="beach"
 		x="0px"
 		y="0px"
 		viewBox="0 0 510.24 299.99999"
-		xml:space="preserve"
-		sodipodi:docname="G.svg"
+		xmlSpace="preserve"
+		sodipodiDocname="G.svg"
 		width="510.23999"
 		height="300"
-		inkscape:version="1.3 (1:1.3+202307231459+0e150ed6c4)"
-		xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-		xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+		inkscapeVersion="1.3 (1:1.3+202307231459+0e150ed6c4)"
+		xmlnsInkscape="http://www.inkscape.org/namespaces/inkscape"
+		xmlnsSodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
 		xmlns="http://www.w3.org/2000/svg"
 ><defs
-   id="defs361" /><sodipodi:namedview
+   id="defs361" /><sodipodiNamedview
    id="namedview361"
    pagecolor="#ffffff"
    bordercolor="#000000"
    borderopacity="0.25"
-   inkscape:showpageshadow="2"
-   inkscape:pageopacity="0.0"
-   inkscape:pagecheckerboard="0"
-   inkscape:deskcolor="#d1d1d1"
-   inkscape:zoom="1.3707834"
-   inkscape:cx="255.32844"
-   inkscape:cy="297.64001"
-   inkscape:window-width="1846"
-   inkscape:window-height="1016"
-   inkscape:window-x="0"
-   inkscape:window-y="0"
-   inkscape:window-maximized="1"
-   inkscape:current-layer="beach" />&#10;<style
+   inkscapeShowpageshadow="2"
+   inkscapePageopacity="0.0"
+   inkscapePagecheckerboard="0"
+   inkscapeDeskcolor="#d1d1d1"
+   inkscapeZoom="1.3707834"
+   inkscapeCx="255.32844"
+   inkscapeCy="297.64001"
+   inkscapeWindow-width="1846"
+   inkscapeWindow-height="1016"
+   inkscapeWindow-x="0"
+   inkscapeWindow-y="0"
+   inkscapeWindow-maximized="1"
+   inkscapeCurrent-layer="beach" />&#10;<style
    type="text/css"
    id="style1">&#10;	.st0{fill:#2D512B;}&#10;	.st1{fill:#2A8E20;}&#10;	.st2{fill:#7297C1;}&#10;	.st3{fill:#7C665F;}&#10;	.st4{fill:#565163;}&#10;	.st5{fill:#99837F;}&#10;	.st6{fill:#A8979A;}&#10;	.st7{fill:#4B4C68;}&#10;	.st8{fill:#3D4166;}&#10;	.st9{fill:#686A89;}&#10;	.st10{fill:#726070;}&#10;	.st11{fill:#727293;}&#10;	.st12{fill:#575772;}&#10;	.st13{fill:#666176;}&#10;	.st14{fill:#898195;}&#10;	.st15{fill:#514A5E;}&#10;	.st16{fill:#8F8FB2;}&#10;	.st17{fill:#A09DB4;}&#10;	.st18{fill:#3A3B56;}&#10;	.st19{fill:#66667F;}&#10;	.st20{fill:#AA9D9A;}&#10;	.st21{fill:#5E6679;}&#10;	.st22{fill:#7F6E74;}&#10;	.st23{fill:#7E7F9B;}&#10;	.st24{fill:#353756;}&#10;	.st25{fill:#686982;}&#10;	.st26{fill:#797FA0;}&#10;	.st27{fill:#9EA4C4;}&#10;	.st28{fill:#544659;}&#10;	.st29{fill:#87717A;}&#10;	.st30{fill:#A895A1;}&#10;	.st31{fill:#494C6D;}&#10;	.st32{fill:#866A89;}&#10;	.st33{fill:#705D7A;}&#10;	.st34{fill:#604F6C;}&#10;	.st35{fill:#A589A9;}&#10;	.st36{fill:#C4ADCC;}&#10;	.st37{fill:#79819B;}&#10;	.st38{fill:#50537F;}&#10;	.st39{fill:#B568B8;}&#10;	.st40{fill:#CE89D6;}&#10;	.st41{fill:#8C4B95;}&#10;	.st42{fill:#4A4D68;}&#10;	.st43{fill:#696E91;}&#10;	.st44{fill:#867993;}&#10;	.st45{fill:#706781;}&#10;	.st46{fill:#605872;}&#10;	.st47{fill:#A598B3;}&#10;	.st48{fill:#C4B9D4;}&#10;	.st49{fill:#937DA1;}&#10;	.st50{fill:#4A5A77;}&#10;	.st51{fill:#68738E;}&#10;	.st52{fill:#BFABA5;}&#10;	.st53{fill:#737799;}&#10;	.st54{fill:#52567A;}&#10;	.st55{fill:#7A7291;}&#10;	.st56{fill:#464760;}&#10;	.st57{fill:#8E94B7;}&#10;	.st58{fill:#827590;}&#10;	.st59{fill:#7F7C8B;}&#10;	.st60{fill:#968CA7;}&#10;	.st61{fill:#7679A5;}&#10;	.st62{fill:#6D6B7F;}&#10;	.st63{fill:#2F7763;}&#10;	.st64{fill:#15828C;}&#10;	.st65{fill:#11AA5F;}&#10;	.st66{fill:#14E270;}&#10;	.st67{fill:#0EA8A9;}&#10;	.st68{fill:#00E8D8;}&#10;	.st69{fill:#31FFB3;}&#10;	.st70{fill:#FFFFFF;}&#10;	.st71{fill:#097034;}&#10;	.st72{fill:#0ED6A9;}&#10;	.st73{fill:#2F7799;}&#10;	.st74{fill:#1C81B7;}&#10;	.st75{fill:#0081E1;}&#10;	.st76{fill:#11B7C5;}&#10;	.st77{fill:#00BEF4;}&#10;	.st78{fill:#BBFFF7;}&#10;	.st79{fill:#395677;}&#10;	.st80{fill:#365E64;}&#10;	.st81{fill:#368B64;}&#10;	.st82{fill:#636B8C;}&#10;	.st83{fill:#665B75;}&#10;	.st84{fill:#42374B;}&#10;	.st85{fill:#FF6896;}&#10;	.st86{fill:#FF72B4;}&#10;	.st87{fill:#ED72DE;}&#10;	.st88{fill:#FEA8C2;}&#10;	.st89{fill:#EDAFF1;}&#10;	.st90{fill:#FFF0F4;}&#10;	.st91{fill:#A88231;}&#10;	.st92{fill:#876362;}&#10;	.st93{fill:#C19C57;}&#10;	.st94{fill:#826ABF;}&#10;	.st95{fill:#4F427F;}&#10;	.st96{fill:#A99BDB;}&#10;	.st97{fill:none;stroke:#000017;stroke-width:2;stroke-miterlimit:10;}&#10;	.st98{fill:#000017;}&#10;	.st99{fill:#61373D;}&#10;	.st100{fill:#B57671;}&#10;	.st101{fill:#926264;}&#10;	.st102{fill:#75474D;}&#10;	.st103{fill:#542A31;}&#10;	.st104{fill:#A67272;}&#10;	.st105{fill:#99686C;}&#10;	.st106{fill:#542D3A;}&#10;	.st107{fill:#EED6E2;}&#10;	.st108{fill:#9E8793;}&#10;	.st109{fill:#80636D;}&#10;	.st110{fill:#BCAFBA;}&#10;	.st111{fill:#FFF5FF;}&#10;	.st112{fill:#E6C8D3;}&#10;	.st113{fill:#421820;}&#10;	.st114{fill:#82575B;}&#10;	.st115{fill:#7A4D54;}&#10;	.st116{fill:#B58384;}&#10;	.st117{fill:#304C17;}&#10;	.st118{fill:#6BAD1A;}&#10;	.st119{fill:#8C5254;}&#10;	.st120{fill:#63383E;}&#10;	.st121{fill:#683D42;}&#10;	.st122{fill:#3D722B;}&#10;	.st123{fill:#A36C70;}&#10;	.st124{opacity:0.5;fill:#FFF5FF;}&#10;	.st125{fill:#1F0000;}&#10;	.st126{fill:none;stroke:#1F0000;stroke-width:2;stroke-miterlimit:10;}&#10;	.st127{fill:#C26948;}&#10;	.st128{fill:#FF9061;}&#10;	.st129{fill:#8A473B;}&#10;	.st130{fill:#FFA5E2;}&#10;	.st131{fill:#FFCCF2;}&#10;	.st132{fill:#97577A;}&#10;	.st133{fill:#E546CC;}&#10;	.st134{opacity:0.55;fill:#97577A;}&#10;	.st135{fill:none;stroke:#B61DA0;stroke-miterlimit:10;}&#10;	.st136{fill:#F291FF;}&#10;	.st137{fill:#FFB8FF;}&#10;	.st138{fill:#8A43AA;}&#10;	.st139{fill:#D832FC;}&#10;	.st140{opacity:0.55;fill:#8A43AA;}&#10;	.st141{fill:none;stroke:#A909D0;stroke-miterlimit:10;}&#10;	.st142{fill:#B61DA0;stroke:#B61DA0;stroke-miterlimit:10;}&#10;	.st143{fill:#F291FF;stroke:#A909D0;stroke-miterlimit:10;}&#10;	.st144{fill:#FFC5FF;}&#10;	.st145{fill:#FF6BEF;}&#10;	.st146{fill:#DD5CF7;}&#10;	.st147{fill:#FBA6FF;}&#10;	.st148{fill:#7A4C52;}&#10;	.st149{fill:#83A200;}&#10;	.st150{fill:#96B122;}&#10;	.st151{fill:#3C722A;}&#10;	.st152{fill:#23681D;}&#10;	.st153{fill:#1A5413;}&#10;	.st154{fill:#3CAE2A;}&#10;	.st155{fill:#55962A;}&#10;	.st156{fill:#386D00;}&#10;	.st157{fill:#16DD00;}&#10;	.st158{fill:#31682D;}&#10;	.st159{fill:#F2CF00;}&#10;	.st160{fill:#F28E00;}&#10;	.st161{fill:#FFE969;}&#10;	.st162{fill:#9B4D19;}&#10;	.st163{fill:#FFA166;}&#10;	.st164{fill:#FF6066;}&#10;	.st165{fill:#FFBBCF;}&#10;	.st166{fill:#FFD1FF;}&#10;	.st167{fill:#C11F7F;}&#10;	.st168{fill:#A9CCFF;}&#10;	.st169{fill:#DA7DFF;}&#10;	.st170{fill:#FFF63C;}&#10;	.st171{fill:#6A5872;}&#10;	.st172{fill:#C85872;}&#10;	.st173{fill:#EECCFF;}&#10;	.st174{fill:#FF7DFF;}&#10;	.st175{fill:#AF5872;}&#10;	.st176{fill:#FF5872;}&#10;	.st177{fill:#FFE4AE;}&#10;	.st178{fill:#FFCE40;}&#10;	.st179{fill:#FFBBAE;}&#10;	.st180{fill:#FFA540;}&#10;	.st181{fill:#C2D5FF;}&#10;	.st182{fill:#C2BFD6;}&#10;	.st183{fill:#EDE49D;}&#10;	.st184{fill:#E2AC00;}&#10;	.st185{fill:#A2DADD;}&#10;	.st186{fill:none;stroke:#000000;stroke-width:2;stroke-miterlimit:10;}&#10;	.st187{opacity:0.4;fill:#55962A;}&#10;	.st188{opacity:0.4;fill:#3C722A;}&#10;	.st189{fill:#56960C;}&#10;	.st190{fill:#C87E59;}&#10;	.st191{fill:#F7A35E;}&#10;	.st192{fill:#FCAA57;}&#10;	.st193{fill:#FFB966;}&#10;	.st194{fill:#844327;}&#10;	.st195{fill:#D13B6A;}&#10;	.st196{fill:#E2C698;}&#10;	.st197{fill:#9DA0A5;}&#10;	.st198{fill:#F4E3CB;}&#10;	.st199{fill:#F4717D;}&#10;	.st200{fill:#F9ACB6;}&#10;	.st201{fill:#AA7F5E;}&#10;	.st202{fill:#6A6B72;}&#10;	.st203{opacity:0.3;fill:#6A6B72;}&#10;	.st204{fill:#0064B6;}&#10;	.st205{fill:#6DA9D1;}&#10;	.st206{fill:#225475;}&#10;	.st207{fill:#11374C;}&#10;	.st208{fill:#FF7232;}&#10;	.st209{fill:#FC63A1;}&#10;	.st210{fill:#B2366E;}&#10;	.st211{fill:#83366E;}&#10;	.st212{fill:#FF9FCB;}&#10;	.st213{fill:#009DB6;}&#10;	.st214{fill:#495363;}&#10;	.st215{fill:#98B2D8;}&#10;	.st216{fill:#A89486;}&#10;	.st217{fill:#5BBE00;}&#10;	.st218{fill:#2E6D27;}&#10;	.st219{fill:#FF40FB;}&#10;	.st220{fill:#FFE040;}&#10;	.st221{fill:#FF6040;}&#10;	.st222{fill:#FF81FB;}&#10;	.st223{fill:#FFFBCF;}&#10;	.st224{fill:#ADEA6E;}&#10;	.st225{opacity:0.4;fill:#C87E59;}&#10;	.st226{opacity:0.4;fill:#844327;}&#10;	.st227{opacity:0.4;fill:#61373D;}&#10;	.st228{opacity:0.4;fill:#542A31;}&#10;	.st229{opacity:0.4;fill:#353756;}&#10;	.st230{opacity:0.4;fill:#32293A;}&#10;</style>&#10;<path
    class="st0"

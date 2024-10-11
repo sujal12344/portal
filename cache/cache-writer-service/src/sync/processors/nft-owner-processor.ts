@@ -83,7 +83,6 @@ async function fetchAnimalOwnerData(nftId: string) {
                     return rentOwner.value;
                 }
             }
-
             if (owner === AUCTION_DAPP_ADDRESS) {
                 const url = `${NODE_URL}/addresses/data/${owner}?matches=.%2A(_lockedNFT).%2A`;
                 const response = await axios.get(url);
@@ -93,7 +92,6 @@ async function fetchAnimalOwnerData(nftId: string) {
                     return auctionOwner.value;
                 }
             }
-
             if (owner === HUNT_DAPP_ADDRESS) {
                 const url = `${NODE_URL}/addresses/data/${owner}?matches=.%2A(duck_${nftId}_owner).%2A`;
                 const response = await axios.get(url);
@@ -114,7 +112,6 @@ async function fetchAnimalOwnerData(nftId: string) {
 
             return owner;
         }
-
         return '';
     } catch (error) {
         console.error(`Error fetching nft owner data`, error);

@@ -1,6 +1,5 @@
 import mitt from 'mitt';
 
-import { createAddress } from '@keeper-wallet/waves-crypto/dist/createAddress';
 import { base58Decode, base58Encode, base64Encode } from '@waves/ts-lib-crypto';
 import { Web3Modal } from '@web3modal/standalone';
 import Client from '@walletconnect/sign-client';
@@ -18,6 +17,7 @@ import type {
 } from '@waves/signer';
 import { ExchangeTransactionOrder, SignedIExchangeTransactionOrder } from '@waves/ts-types';
 import openAnotherWebsite from 'src/browser/links';
+import { createAddress } from '@keeper-wallet/waves-crypto';
 
 import { NODE_URL } from '$/constants';
 
@@ -63,8 +63,8 @@ export class ProviderKeeperMobile implements Provider {
         const icons = meta?.icon
             ? [meta.icon]
             : appMeta?.icons && appMeta?.icons.length !== 0
-            ? appMeta.icons
-            : ['https://avatars.githubusercontent.com/u/96250405'];
+              ? appMeta.icons
+              : ['https://avatars.githubusercontent.com/u/96250405'];
 
         this.clientPromise = Client.init({
             projectId: 'a0420022b6c75736a3f7718c1c433ed3',

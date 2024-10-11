@@ -3,7 +3,7 @@ import { Mousewheel } from 'swiper';
 import React, { forwardRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Swiper, SwiperSlide } from 'swiper/react/swiper-react';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { COMMUNITY_LINK } from '$shared/constants';
 
