@@ -199,12 +199,10 @@ class FrontendDucksService extends CommonDucksService {
             const { data: result } = data;
 
             const AddAchievementsPromises = result.data.map((duck) => duck);
-            const resultDuckWithAch = await scanService.fetchAchievementsForDucks(AddAchievementsPromises);
             // TODO: check if rental is correct
             AddAchievementsPromises.forEach((duck) => {
                 const duckDetails = {
                     ...duck,
-                    achievements: resultDuckWithAch[duck.assetId].a,
 
                     onFarming: duck.locks.some(
                         (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,

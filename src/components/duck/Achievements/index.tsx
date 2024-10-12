@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 
 import { ACHIEVEMENT_TYPES } from '$shared/constants';
+import { AnimalType } from '$shared/types/animals';
+import { singularize } from '$shared/utils';
 
 import Tooltip from '$/components/common/Tooltip';
 
@@ -12,9 +14,10 @@ interface IProps {
     className?: string;
     itemClassName?: string;
     items?: string[];
+    animalType: AnimalType;
 }
 
-const Achievements: FC<IProps> = ({ className, items = [], itemClassName }) => {
+const Achievements: FC<IProps> = ({ className, items = [], itemClassName, animalType }) => {
     const { t } = useTranslation();
 
     if (!items.length) {
@@ -37,7 +40,9 @@ const Achievements: FC<IProps> = ({ className, items = [], itemClassName }) => {
         >
             <b>{t(`achievement.${achievement}`)}</b>
             <br />
-            {t(`achievement.${achievement}_description`)}
+            {t(`achievement.${achievement}_description`, {
+                animalType: singularize(t(`animals.${animalType.toLowerCase()}s`)).toLowerCase(),
+            })}
         </Tooltip>
     ));
 

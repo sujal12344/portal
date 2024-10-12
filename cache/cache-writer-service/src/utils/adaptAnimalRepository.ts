@@ -3,6 +3,10 @@ import caninesRepository from '../repositories/canine';
 import ducksRepository from '../repositories/ducks';
 import felinesRepository from '../repositories/feline';
 import turtlesRepository from '../repositories/turtles';
+import CaninesAchievementsProcessor from '../services/achievements/CaninesAchievementsProcessor';
+import DucksAchievementsProcessor from '../services/achievements/DucksAchievementsProcessor';
+import FelinesAchievementsProcessor from '../services/achievements/FelinesAchievementsProcessor';
+import TurtlesAchievementsProcessor from '../services/achievements/TurtleAchievementsProcessor';
 
 const DUCKS_INCUBATOR_DAPP_ADDRESS = configService.getValue('INCUBATOR_DAPP_ADDRESS');
 const DUCKS_BREEDER_DAPP_ADDRESS = configService.getValue('BREEDER_DAPP_ADDRESS');
@@ -13,12 +17,19 @@ const CANINES_BREEDER_DAPP_ADDRESS = configService.getValue('CANINES_BREEDER_DAP
 const FELINES_INCUBATOR_DAPP_ADDRESS = configService.getValue('FELINES_INCUBATOR_DAPP_ADDRESS');
 const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAPP_ADDRESS');
 
-const responseAnimalRepository = (incubator: string, breeder: string, repository, animal: string) => {
+const responseAnimalRepository = (
+    incubator: string,
+    breeder: string,
+    repository,
+    animal: string,
+    achievementsProcessor,
+) => {
     return {
         incubatorDappAddress: incubator,
         breederDappAddress: breeder,
         repository: repository,
         animal,
+        achievementsProcessor,
     };
 };
 
@@ -27,21 +38,25 @@ const animalConfig = {
         incubatorDappAddress: DUCKS_INCUBATOR_DAPP_ADDRESS,
         breederDappAddress: DUCKS_BREEDER_DAPP_ADDRESS,
         repository: ducksRepository,
+        achievementsProcessor: DucksAchievementsProcessor.getInstance(),
     },
     TRTL: {
         incubatorDappAddress: TURTLES_INCUBATOR_DAPP_ADDRESS,
         breederDappAddress: TURTLES_BREEDER_DAPP_ADDRESS,
         repository: turtlesRepository,
+        achievementsProcessor: TurtlesAchievementsProcessor.getInstance(),
     },
     CANI: {
         incubatorDappAddress: CANINES_INCUBATOR_DAPP_ADDRESS,
         breederDappAddress: CANINES_BREEDER_DAPP_ADDRESS,
         repository: caninesRepository,
+        achievementsProcessor: CaninesAchievementsProcessor.getInstance(),
     },
     FELI: {
         incubatorDappAddress: FELINES_INCUBATOR_DAPP_ADDRESS,
         breederDappAddress: FELINES_BREEDER_DAPP_ADDRESS,
         repository: felinesRepository,
+        achievementsProcessor: FelinesAchievementsProcessor.getInstance(),
     },
 };
 
@@ -50,8 +65,14 @@ export const adaptAnimalRepository = (animalType: string) => {
 
     for (const key in animalConfig) {
         if (animalTypeUpper.includes(key)) {
-            const { incubatorDappAddress, breederDappAddress, repository } = animalConfig[key];
-            return responseAnimalRepository(incubatorDappAddress, breederDappAddress, repository, key);
+            const { incubatorDappAddress, breederDappAddress, repository, achievementsProcessor } = animalConfig[key];
+            return responseAnimalRepository(
+                incubatorDappAddress,
+                breederDappAddress,
+                repository,
+                achievementsProcessor,
+                key,
+            );
         }
     }
 

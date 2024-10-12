@@ -3,6 +3,7 @@ export const ACHIEVEMENT_TYPES = {
     'lasttrain': { color: 'silver' },
     '1000waves': { color: 'silver' },
     'total100': { color: 'silver' },
+    'millesimal': { color: 'golden' },
     'color100': { color: 'silver' },
     'multigen': { color: 'golden' },
     'destroyer': { color: 'golden' },

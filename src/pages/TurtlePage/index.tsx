@@ -3,6 +3,7 @@ import { generatePath, Redirect, Route, Switch } from 'react-router-dom';
 import cn from 'classnames';
 
 import { TURTLE_COLORS } from '$shared/constants';
+import { AnimalType } from '$shared/types/animals';
 
 import { ROUTES } from '$/constants';
 import { useTurtleParams } from '$/hooks/turtle';
@@ -92,8 +93,9 @@ const TurtlePage: FC<Props> = ({ withoutHeader }) => {
                             />
                             <Achievements
                                 className={st.achievements}
-                                items={achievements?.a}
+                                items={achievements}
                                 itemClassName={st.achievement}
+                                animalType={AnimalType.TURTLES}
                             />
                         </div>
                     </div>

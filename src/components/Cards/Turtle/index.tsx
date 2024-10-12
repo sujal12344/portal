@@ -5,8 +5,9 @@ import cn from 'classnames';
 import { TURTLE_COLORS } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
 import { ITurtleDetailsLocked, ITurtleDetailsV2 } from '$shared/types/turtles';
+import { AnimalType } from '$shared/types/animals';
 
-import { useTurtleDetailsV2, useTurtleParams } from '$/hooks/turtle';
+import { useTurtleParams } from '$/hooks/turtle';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import getUrl from '$/utils/getUrl';
 import ROUTES from '$/constants/routes';
@@ -79,17 +80,17 @@ const Turtle: FC<IProps> = (props) => {
 
     const href = to || getUrl(ROUTES.TURTLE, { nftId: assetId, tab: ETurtleTabs.MAIN });
     const { name: title, image } = animalDetails || {};
-    const { data: turtle } = useTurtleDetailsV2(assetId);
-    const achievementsData = turtle?.achievements;
+
+    const achievementsData = params?.achievements;
     const tagsParams = {
         assetId,
         bgColor,
-        animalNumber: turtle?.issueNumber,
+        animalNumber: params?.issueNumber,
         generationName,
         generationNumber,
         name,
-        farmingPower: turtle?.basePower,
-        farmingColor: getFPColor(turtle?.basePower),
+        farmingPower: params?.basePower,
+        farmingColor: getFPColor(params?.basePower),
         withoutGeneration,
         canBreed,
     };
@@ -140,7 +141,12 @@ const Turtle: FC<IProps> = (props) => {
                 {title}
             </Title>
             <TurtleTags data={tagsParams} className={st.tags} />
-            <Achievements className={st.achievements} items={achievementsData?.a} itemClassName={st.achievement} />
+            <Achievements
+                className={st.achievements}
+                items={achievementsData}
+                itemClassName={st.achievement}
+                animalType={AnimalType.TURTLES}
+            />
             {children}
         </Component>
     );

@@ -13,9 +13,17 @@ import DucklingsProcessor from './services/ducklings/DucklingsProcessor';
 import { blockchainCursor, nftsBlockchainCursor, txsBlockchainCursor } from './services/locator';
 import { fetchBlockchainHeight } from './services/node-services';
 import { setupLocks } from './services/nft-services';
+import TurtlesAchievementsProcessor from './services/achievements/TurtleAchievementsProcessor';
+import CaninesAchievementsProcessor from './services/achievements/CaninesAchievementsProcessor';
+import MutantsAchievementsProcessor from './services/achievements/MutantsAchievementsProcessor';
+import FelinesAchievementsProcessor from './services/achievements/FelinesAchievementsProcessor';
 import { configService } from '../../cache-common/ConfigService';
 
-const achievementsProcessor = DucksAchievementsProcessor.getInstance();
+const ducksAchievementsProcessor = DucksAchievementsProcessor.getInstance();
+const turtlesAchievementsProcessor = TurtlesAchievementsProcessor.getInstance();
+const caninesAchievementsProcessor = CaninesAchievementsProcessor.getInstance();
+const felinesAchievementsProcessor = FelinesAchievementsProcessor.getInstance();
+const mutantsAchievementsProcessor = MutantsAchievementsProcessor.getInstance();
 const ducklingsProcessor = DucklingsProcessor.getInstance();
 const recoveryBlocksCount = 100;
 
@@ -34,7 +42,11 @@ const startSync = async () => {
 
     await localCache.setup({ currentNftHeight });
     await Promise.all([
-        achievementsProcessor.setup({ currentHeight: currentNftHeight }),
+        ducksAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
+        turtlesAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
+        caninesAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
+        felinesAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
+        mutantsAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
         ducklingsProcessor.setup({ currentHeight: currentNftHeight }),
         setupLocks({ currentHeight: currentNftHeight }),
     ]);

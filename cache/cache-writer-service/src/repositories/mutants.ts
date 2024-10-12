@@ -1,4 +1,6 @@
+import { NftsModel } from '../../../cache-common/models';
 import MutantPropsModel, { MutantProps } from '../../../cache-common/models/mutant-props';
+import { LocalCacheAnimal } from '../types';
 
 const mutantsRepository = {
     getLastIssuedNumber: async (assetId?: string) => {
@@ -9,6 +11,37 @@ const mutantsRepository = {
     updateOffspring: async (parent1: string, parent2: string, offspring: string, parents: string[]): Promise<void> => {
         await MutantPropsModel.updateMany({ assetId: { $in: [parent1, parent2] } }, { $set: { offspring } }).exec();
         await MutantPropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
+    },
+
+    getUntilHeight: async (height: number): Promise<LocalCacheAnimal[]> => {
+        return NftsModel.aggregate([
+            { $match: { type: 'MTNT', issueHeight: { $lt: height } } },
+            {
+                $lookup: {
+                    from: 'mutant-props',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'props',
+                },
+            },
+            { $unwind: { path: '$props', preserveNullAndEmptyArrays: true } },
+            { $sort: { 'props.issueNumber': -1 } },
+            {
+                $project: {
+                    assetId: 1,
+                    issueHeight: 1,
+                    issuer: 1,
+                    name: 1,
+                    createdAt: 1,
+                    color: '$props.color',
+                    generation: '$props.generation',
+                    genesTemplate: '$props.genesTemplate',
+                    issueNumber: '$props.issueNumber',
+                    parents: '$props.parents',
+                    grownFrom: '$props.grownFrom',
+                },
+            },
+        ]).exec();
     },
 
     upsertMutantProps: async ({
@@ -44,6 +77,14 @@ const mutantsRepository = {
         )
             .exec()
             .catch((e) => console.log('Error upserting mutant with ' + assetId, e));
+    },
+
+    addAchievements: async (assetId, achievements: string[]): Promise<void> => {
+        await MutantPropsModel.updateOne({ assetId }, { $addToSet: { achievements } }).exec();
+    },
+
+    removeAllAchievements: async (): Promise<void> => {
+        await MutantPropsModel.updateMany({}, { $set: { achievements: [] } }).exec();
     },
 
     removeOne: async (assetId: string): Promise<void> => {

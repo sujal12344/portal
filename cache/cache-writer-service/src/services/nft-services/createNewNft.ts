@@ -35,6 +35,8 @@ import { adaptAnimalRepository } from '../../utils/adaptAnimalRepository';
 import getAnimalsParents from './getAnimalsParents';
 import setAnimalParentingRelations from './setAnimalParentingRelations';
 import calculateTurtleBasePower from '../../utils/calculateTurtleBasePower';
+import TurtlesAchievementsProcessor from '../achievements/TurtleAchievementsProcessor';
+import MutantsAchievementsProcessor from '../achievements/MutantsAchievementsProcessor';
 
 const DUCK_INCUBATOR_DAPP_ADDRESS = configService.getValue('DUCK_INCUBATOR_DAPP_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS');
@@ -43,7 +45,9 @@ const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAP
 const BREEDING_BABY_DUCKS_DAPP_ADDRESS = configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS');
 const MUTANT_BREEDING_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS');
 
-const achievementsProcessor = DucksAchievementsProcessor.getInstance();
+const ducksAchievementsProcessor = DucksAchievementsProcessor.getInstance();
+const turtlesAchievementsProcessor = TurtlesAchievementsProcessor.getInstance();
+const mutantsAchievementsProcessor = MutantsAchievementsProcessor.getInstance();
 const ducklingsProcessor = DucklingsProcessor.getInstance();
 
 const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: AssetStateUpdate) => {
@@ -123,8 +127,8 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         });
         await setDucksParentingRelations(parents, assetId);
 
-        await achievementsProcessor
-            .processNewDuck({
+        await ducksAchievementsProcessor
+            .processNewAnimal({
                 assetId,
                 color,
                 name,
@@ -175,6 +179,19 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         });
         await setTurtlesParentingRelations(parents, assetId);
 
+        await turtlesAchievementsProcessor.processNewAnimal({
+            assetId,
+            color,
+            name,
+            generation,
+            genesTemplate,
+            issuer,
+            issueHeight,
+            issueNumber,
+            createdAt,
+            parents,
+        });
+
         localCache.lastIssuedTurtleNumber = issueNumber;
     }
 
@@ -207,6 +224,20 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             issueNumber,
             description,
         });
+
+        await mutantsAchievementsProcessor.processNewAnimal({
+            assetId,
+            color,
+            name,
+            generation,
+            genesTemplate,
+            issuer,
+            issueHeight,
+            issueNumber,
+            createdAt,
+            parents,
+        });
+
         await setMutantsParentingRelations(parents, assetId);
         await updateParentsAnimals(assetId, parents);
         localCache.lastIssuedMutantNumber = issueNumber;
@@ -217,7 +248,8 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         const color = getDuckColor(name);
         const generation = getDuckGeneration(name);
         const genotype = `${genesTemplate}-${generation}`;
-        const { breederDappAddress, incubatorDappAddress, repository, animal } = adaptAnimalRepository(name);
+        const { breederDappAddress, incubatorDappAddress, repository, animal, achievementsProcessor } =
+            adaptAnimalRepository(name);
         const animalResponse = await repository.getOneAnimal(assetId);
         let issueNumber: number;
 
@@ -251,6 +283,19 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             generation,
             genesTemplate,
             issueNumber,
+        });
+
+        await achievementsProcessor.processNewAnimal({
+            assetId,
+            color,
+            name,
+            generation,
+            genesTemplate,
+            issuer,
+            issueHeight,
+            issueNumber,
+            createdAt,
+            parents,
         });
 
         await setAnimalParentingRelations(parents, assetId, repository);

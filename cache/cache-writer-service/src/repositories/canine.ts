@@ -1,5 +1,7 @@
+import { NftsModel } from '../../../cache-common/models';
 import CanineConnectionModel, { CanineConnection } from '../../../cache-common/models/canine-connections';
 import CaninePropsModel, { CanineProps } from '../../../cache-common/models/canine-props';
+import { LocalCacheAnimal } from '../types';
 
 const caninesRepository = {
     getLastIssuedNumber: async (assetId?: string) => {
@@ -15,6 +17,37 @@ const caninesRepository = {
         return canine?.issueNumber ?? 0;
     },
 
+    getUntilHeight: async (height: number): Promise<LocalCacheAnimal[]> => {
+        return NftsModel.aggregate([
+            { $match: { type: 'CANI', issueHeight: { $lt: height } } },
+            {
+                $lookup: {
+                    from: 'canine-props',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'props',
+                },
+            },
+            { $unwind: { path: '$props', preserveNullAndEmptyArrays: true } },
+            { $sort: { 'props.issueNumber': -1 } },
+            {
+                $project: {
+                    assetId: 1,
+                    issueHeight: 1,
+                    issuer: 1,
+                    name: 1,
+                    createdAt: 1,
+                    color: '$props.color',
+                    generation: '$props.generation',
+                    genesTemplate: '$props.genesTemplate',
+                    issueNumber: '$props.issueNumber',
+                    parents: '$props.parents',
+                    grownFrom: '$props.grownFrom',
+                },
+            },
+        ]).exec();
+    },
+
     getOneAnimal: async (assetId?: string) => {
         if (assetId) {
             return await CaninePropsModel.findOne({
@@ -28,6 +61,10 @@ const caninesRepository = {
 
     addAchievements: async (assetId, achievements: string[]): Promise<void> => {
         await CaninePropsModel.updateOne({ assetId }, { $addToSet: { achievements } }).exec();
+    },
+
+    removeAllAchievements: async (): Promise<void> => {
+        await CaninePropsModel.updateMany({}, { $set: { achievements: [] } }).exec();
     },
 
     upsertCanineConnection: async (connection: {

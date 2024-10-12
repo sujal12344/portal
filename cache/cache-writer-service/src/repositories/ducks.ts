@@ -5,7 +5,7 @@ import {
     DuckPropsModel,
     NftsModel,
 } from '../../../cache-common/models';
-import type { LocalCacheDuck } from '../types';
+import type { LocalCacheAnimal } from '../types';
 
 const ducksRepository = {
     getLastIssuedNumber: async (assetId?: string | null) => {
@@ -28,7 +28,7 @@ const ducksRepository = {
         return null;
     },
 
-    getUntilHeight: async (height: number): Promise<LocalCacheDuck[]> => {
+    getUntilHeight: async (height: number): Promise<LocalCacheAnimal[]> => {
         return NftsModel.aggregate([
             { $match: { type: 'DUCK', issueHeight: { $lt: height } } },
             {
@@ -61,6 +61,10 @@ const ducksRepository = {
 
     addAchievements: async (assetId, achievements: string[]): Promise<void> => {
         await DuckPropsModel.updateOne({ assetId }, { $addToSet: { achievements } }).exec();
+    },
+
+    removeAllAchievements: async (): Promise<void> => {
+        await DuckPropsModel.updateMany({}, { $set: { achievements: [] } }).exec();
     },
 
     upsertDuckConnection: async (connection: {

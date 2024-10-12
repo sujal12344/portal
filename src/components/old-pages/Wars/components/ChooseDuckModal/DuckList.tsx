@@ -3,6 +3,7 @@ import { Trans } from 'react-i18next';
 
 import type { IDuckType } from '$shared/types';
 import { DUCK_COLORS } from '$shared/constants';
+import { AnimalType } from '$shared/types/animals';
 
 import ducksService from '$/services/api/ducks';
 import GameApiService from '$/services/Wars/GameApiService';
@@ -76,6 +77,7 @@ const DuckList: FC<DuckListProps> = ({ ducks, onDuckSelect, fetchDucks, children
                                         className="duck-card-achievements"
                                         items={achievements.a}
                                         itemClassName="duck-card-achievement"
+                                        animalType={AnimalType.DUCKS}
                                     />
 
                                     <div className={classes.duck__lvl}>{duck.lvl} lvl</div>

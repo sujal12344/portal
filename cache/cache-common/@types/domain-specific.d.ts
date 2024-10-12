@@ -1,6 +1,7 @@
 declare type addressId = string;
 declare type addressAlias = `alias:${string}:${string}`;
 declare type nftId = string;
+declare type animalId = nftId;
 declare type duckId = nftId;
 declare type sduckId = nftId;
 declare type itemId = nftId;

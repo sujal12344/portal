@@ -5,6 +5,7 @@ import processNftClear from './processors/clear-nft-processor';
 import issueNumberProcessor from './processors/issue-number-processor';
 import parentsProcessor from './processors/parents-processor';
 import processUpdateNft from './processors/update-nft-processor';
+import processAchievements from './processors/achievements-processors';
 import nftsOwnerProcessor from './processors/nft-owner-processor';
 import excludedProcessor from './processors/nft-excluded-processors';
 
@@ -17,6 +18,7 @@ export default async function continuosProcesses() {
         parentsProcessor,
         basePowerProcessor,
         excludedProcessor,
+        processAchievements,
     ];
 
     await localCache.init();

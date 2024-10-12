@@ -9,6 +9,7 @@ import { DUCK_COLORS } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
 import { RentalDuckStatus } from '$shared/types/marketplaces';
 import { getAddress } from '$shared/domain/constants';
+import { AnimalType } from '$shared/types/animals';
 
 import { useDuckDetails, useDuckParams } from '$/hooks/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -246,7 +247,12 @@ const Duck: FC<IProps> = (props) => {
 
             <DuckTags data={tagsParams} className={st.tags} />
 
-            <Achievements className={st.achievements} items={achievementsData?.a} itemClassName={st.achievement} />
+            <Achievements
+                className={st.achievements}
+                items={achievementsData?.a}
+                itemClassName={st.achievement}
+                animalType={AnimalType.DUCKS}
+            />
 
             {children}
         </Component>

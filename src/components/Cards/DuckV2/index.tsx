@@ -9,6 +9,7 @@ import { isBirthdayEvent } from '$shared/domain/events';
 // import { RentalDuckStatus } from '$shared/types/marketplaces';
 import { getAddress } from '$shared/domain/constants';
 import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
+import { AnimalType } from '$shared/types/animals';
 
 import useDuckDetailsWithoutExtraV2 from '$/hooks/duck/useDuckDetailsWithoutExtraV2';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
@@ -246,7 +247,12 @@ const Duckv2: FC<IProps> = (props) => {
 
             <DuckTags data={tagsParams} className={st.tags} />
 
-            <Achievements className={st.achievements} items={achievementsData} itemClassName={st.achievement} />
+            <Achievements
+                className={st.achievements}
+                items={achievementsData}
+                itemClassName={st.achievement}
+                animalType={AnimalType.DUCKS}
+            />
 
             {children}
         </Component>

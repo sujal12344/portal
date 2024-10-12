@@ -1,6 +1,7 @@
 import { NftsModel } from '../../../cache-common/models';
 import FelineConnectionModel, { FelineConnection } from '../../../cache-common/models/feline-connections';
 import FelinePropsModel, { FelineProps } from '../../../cache-common/models/feline-props';
+import { LocalCacheAnimal } from '../types';
 
 const felinesRepository = {
     getLastIssuedNumber: async (assetId?: string) => {
@@ -27,8 +28,43 @@ const felinesRepository = {
         return null;
     },
 
+    getUntilHeight: async (height: number): Promise<LocalCacheAnimal[]> => {
+        return NftsModel.aggregate([
+            { $match: { type: 'FELI', issueHeight: { $lt: height } } },
+            {
+                $lookup: {
+                    from: 'feline-props',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'props',
+                },
+            },
+            { $unwind: { path: '$props', preserveNullAndEmptyArrays: true } },
+            { $sort: { 'props.issueNumber': -1 } },
+            {
+                $project: {
+                    assetId: 1,
+                    issueHeight: 1,
+                    issuer: 1,
+                    name: 1,
+                    createdAt: 1,
+                    color: '$props.color',
+                    generation: '$props.generation',
+                    genesTemplate: '$props.genesTemplate',
+                    issueNumber: '$props.issueNumber',
+                    parents: '$props.parents',
+                    grownFrom: '$props.grownFrom',
+                },
+            },
+        ]).exec();
+    },
+
     addAchievements: async (assetId, achievements: string[]): Promise<void> => {
         await FelinePropsModel.updateOne({ assetId }, { $addToSet: { achievements } }).exec();
+    },
+
+    removeAllAchievements: async (): Promise<void> => {
+        await FelinePropsModel.updateMany({}, { $set: { achievements: [] } }).exec();
     },
 
     upsertFelineConnection: async (connection: {

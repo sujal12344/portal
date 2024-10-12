@@ -492,12 +492,10 @@ abstract class CommonDucksService {
     getOneDuckDetailsV2 = async (nftId: string, details?: boolean): Promise<IDuckDetailsLocked> => {
         const { data } = await this.helperService.http.get<any>(urlString(`${this.API_URL}/v2/ducks/${nftId}`), {});
         const duck = data.entity;
-        const achievements = (await this.addAchievements([duck]))[0];
         //rarity in api is actually huntpower, and olrarity is actually rarity
         const duckDetails: IDuckDetailsLocked = {
             ...duck,
             rarity: duck.oldRarity,
-            achievements: achievements.achievements.a,
             onFarming: duck.locks.some(
                 (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
             ),

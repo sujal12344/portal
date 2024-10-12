@@ -146,11 +146,8 @@ const sendIndex = async (req, res) => {
                     );
 
                     _pageParams = {
-                        title: `${animalDetails.name} (${generationName} with ${turtle.basePower}
-                        )} farm power – Arkimals`,
-                        description: `${animalDetails.name} turtle with farm power ${turtle.farmingPower.toFixed(
-                            0,
-                        )} – Arkimals`,
+                        title: `${animalDetails.name} (${generationName} with ${turtle.basePower} farm power – Arkimals`,
+                        description: `${animalDetails.name} turtle with farm power ${turtle.basePower} – Arkimals`,
                         cacheId: defaultPageParams.cacheId,
                         preview_image: `${getDomain()}/api/v1/preview/turtle/${parameter}.png?t=${Date.now()}${cacheIdString}${auctionIdString}`,
                     };

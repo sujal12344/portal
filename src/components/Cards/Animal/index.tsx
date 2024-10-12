@@ -17,6 +17,7 @@ import AnimalTags from '$/components/animal/AnimalTags';
 import { Props as ButtonProps } from '$/components/common/Button';
 import { getToClaim } from '$/utils/ducks';
 import useAnimalDetailsV2 from '$/hooks/animals/useAnimalDetailsV2';
+import Achievements from '$/components/duck/Achievements';
 
 import { Card, CardTemplate } from '../Card';
 import { getButtonDisabled, getButtonText, getOnClick } from './config';
@@ -163,6 +164,12 @@ const Animal: FC<IProps> = (props) => {
                 {title}
             </Title>
             <AnimalTags data={tagsParams} className={st.tags} />
+            <Achievements
+                className={st.achievements}
+                items={params.achievements}
+                itemClassName={st.achievement}
+                animalType={animal}
+            />
             {children}
         </Component>
     );

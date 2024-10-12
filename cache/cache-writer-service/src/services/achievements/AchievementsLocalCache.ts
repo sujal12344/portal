@@ -1,19 +1,19 @@
-import type { LocalCacheDuck } from '../../types';
+import type { LocalCacheAnimal } from '../../types';
 import { last } from '../../utils/lists';
 
-class AchievementsDucksLocalCache {
+class AchievementsLocalCache {
     private list: string[] = [];
-    private map = new Map<string, LocalCacheDuck>();
+    private map = new Map<string, LocalCacheAnimal>();
 
-    getAll(): LocalCacheDuck[] {
+    getAll(): LocalCacheAnimal[] {
         return [...this.map.values()];
     }
 
-    getLast(): LocalCacheDuck | null {
+    getLast(): LocalCacheAnimal | null {
         return this.map.get(last(this.list)) ?? null;
     }
 
-    get(assetId: duckId): LocalCacheDuck | null {
+    get(assetId: duckId): LocalCacheAnimal | null {
         return this.map.get(assetId) ?? null;
     }
 
@@ -21,7 +21,7 @@ class AchievementsDucksLocalCache {
         return this.map.has(assetId);
     }
 
-    add(...ducks: LocalCacheDuck[]): void {
+    add(...ducks: LocalCacheAnimal[]): void {
         ducks.forEach((duck) => {
             this.list.push(duck.assetId);
             this.map.set(duck.assetId, duck);
@@ -29,4 +29,4 @@ class AchievementsDucksLocalCache {
     }
 }
 
-export default AchievementsDucksLocalCache;
+export default AchievementsLocalCache;

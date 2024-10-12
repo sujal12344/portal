@@ -66,6 +66,10 @@ const turtlesRepository = {
         await TurtlePropsModel.updateOne({ assetId }, { $addToSet: { achievements } }).exec();
     },
 
+    removeAllAchievements: async (): Promise<void> => {
+        await TurtlePropsModel.updateMany({}, { $set: { achievements: [] } }).exec();
+    },
+
     upsertTurtleConnection: async (connection: {
         turtleId: string;
         assetId: string;

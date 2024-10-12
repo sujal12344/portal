@@ -16,6 +16,7 @@ import { EMutantTabs, TMutantCardFooter } from '$/types/mutant';
 import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
 import { useAnimalParams } from '$/hooks/animals';
 import AnimalTags from '$/components/animal/AnimalTags';
+import Achievements from '$/components/duck/Achievements';
 
 import { Card, CardTemplate } from '../Card';
 import { getButtonDisabled, getButtonText, getOnClick } from './config';
@@ -156,6 +157,12 @@ const Mutant: FC<IProps> = (props) => {
                 {title}
             </Title>
             <AnimalTags data={tagsParams} className={st.tags} />
+            <Achievements
+                className={st.achievements}
+                itemClassName={st.achievement}
+                items={params.achievements}
+                animalType={AnimalType.MUTANTS}
+            />
             {children}
         </Component>
     );

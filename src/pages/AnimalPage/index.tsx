@@ -16,8 +16,8 @@ import AnimalTags from '$/components/animal/AnimalTags';
 import BackLink from '$/components/common/BackLink';
 import { isAssetId } from '$/utils/assets';
 import { StakingItemProvider } from '$/hooks/items/UseStakingItem';
-import AchievementsAnimal from '$/components/animal/Achievements';
 import useAnimalDetailsV2 from '$/hooks/animals/useAnimalDetailsV2';
+import Achievements from '$/components/duck/Achievements';
 
 import ImageCacheContext from './contexts/ImageCacheContext';
 import TabMain from './smarties/TabMain';
@@ -88,11 +88,17 @@ const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
                                 data={getTagsParams({ data, parameters })}
                                 size="medium"
                             />
-                            <AchievementsAnimal
+                            {/* <AchievementsAnimal             Enable it when another animals had different achievements.
                                 className={st.achievements}
                                 items={achievements}
                                 itemClassName={st.achievement}
                                 animal={animal}
+                            /> */}
+                            <Achievements
+                                className={st.achievements}
+                                items={achievements}
+                                itemClassName={st.achievement}
+                                animalType={animal}
                             />
                         </div>
                     </div>

@@ -4,6 +4,7 @@ import cn from 'classnames';
 
 import { DUCK_COLORS } from '$shared/constants';
 import { isJackpot } from '$shared/domain/ducks';
+import { AnimalType } from '$shared/types/animals';
 
 import { PerchProvider } from '$/hooks/items/UsePerches';
 import { ROUTES } from '$/constants';
@@ -114,6 +115,7 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
                                     className={st.achievements}
                                     items={data.achievements}
                                     itemClassName={st.achievement}
+                                    animalType={AnimalType.DUCKS}
                                 />
                             </div>
 
