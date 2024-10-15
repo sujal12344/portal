@@ -1,4 +1,4 @@
-FROM node:16 as build-stage
+FROM node:18 as build-stage
 WORKDIR /app/
 COPY ./cache-writer-service/package.json /app/
 COPY ./cache-writer-service/yarn.lock /app/
@@ -13,7 +13,7 @@ WORKDIR /app/cache-writer-service
 RUN yarn build
 
 
-FROM node:16-slim
+FROM node:18-slim
 COPY --from=build-stage /app/cache-writer-service/build/ /app/build
 COPY ./cache-writer-service/package.json /app/
 COPY ./cache-writer-service/tsconfig.json /app/

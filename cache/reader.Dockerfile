@@ -1,4 +1,4 @@
-FROM node:16 as build-stage
+FROM node:18 as build-stage
 WORKDIR /app/
 COPY ./cache-reader-service/package*.json /app/
 COPY ./cache-reader-service/tsconfig.json /app/cache-reader-service/
@@ -10,7 +10,7 @@ WORKDIR /app/cache-reader-service
 RUN npm run build
 
 
-FROM node:16-slim
+FROM node:18-slim
 COPY --from=build-stage /app/cache-reader-service/build/ /app/build
 COPY ./cache-reader-service/package*.json /app/
 COPY ./cache-reader-service/tsconfig.json /app/

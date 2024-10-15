@@ -1,4 +1,4 @@
-FROM node:16 as build-stage
+FROM node:18 as build-stage
 WORKDIR /app
 COPY package.json /app/
 COPY tsconfig.json /app/
@@ -9,7 +9,7 @@ RUN export NODE_OPTIONS="--max-old-space-size=8192"
 RUN yarn build
 
 
-FROM node:16-slim
+FROM node:18-slim
 COPY yarn.lock /app/
 COPY --from=build-stage /app/build/ /app/build
 WORKDIR /app
