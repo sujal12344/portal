@@ -168,7 +168,8 @@ abstract class CommonHelperService {
         } else {
             const uniqueGenes: number = new Set(gene).size;
             const height = await this.getBlockchainHeight();
-            const multplier = ((height - 3750000) * 100) / (60 * 24 * 30 * 3);
+            const multplier =
+                ((height - Number(process.env.FARMING_CALCULATION_VALUE || 3750000)) * 100) / (60 * 24 * 30 * 3);
             const farmPower = (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
             return Math.floor(farmPower);
         }

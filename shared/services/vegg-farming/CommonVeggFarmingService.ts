@@ -126,17 +126,20 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
     fetchDucksParamsOnAddress = async (address: addressId): Promise<Record<assetId, IFarmingEntriesV2>> => {
         const entries = await this.fetchFarmingEntriesOnAddress(address);
 
-        const intermediateResult = entries.reduce((result: Record<assetId, IFarmingEntriesV2>, { key, value }) => {
-            const [, , , assetId, paramName] = split(key, '_');
+        const intermediateResult = entries.reduce(
+            (result: Record<assetId, IFarmingEntriesV2>, { key, value }) => {
+                const [, , , assetId, paramName] = split(key, '_');
 
-            if (!(assetId in result)) {
-                result[assetId] = {} as IFarmingEntriesV2;
-            }
+                if (!(assetId in result)) {
+                    result[assetId] = {} as IFarmingEntriesV2;
+                }
 
-            this.addEntry(result[assetId], paramName, value);
+                this.addEntry(result[assetId], paramName, value);
 
-            return result;
-        }, {} as Record<assetId, IFarmingEntriesV2>);
+                return result;
+            },
+            {} as Record<assetId, IFarmingEntriesV2>,
+        );
 
         return Object.entries(intermediateResult)
             .filter(([, { farmingPower }]) => farmingPower > 0)
@@ -240,7 +243,8 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
             };
         } else {
             const height = await this.helperService.getBlockchainHeight();
-            const multplier = ((height - 3750000) * 100) / (60 * 24 * 30 * 3);
+            const multplier =
+                ((height - Number(process.env.FARMING_CALCULATION_VALUE || 3750000)) * 100) / (60 * 24 * 30 * 3);
             const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
             //WE DO IT *97/100 because of rounding and users otherwise cry with wrong rounding
             const output = (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;

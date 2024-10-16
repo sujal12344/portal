@@ -230,7 +230,8 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
             };
         }
         const height = await this.helperService.getBlockchainHeight();
-        const multplier = ((height - 3750000) * 100) / (60 * 24 * 30 * 3);
+        const multplier =
+            ((height - Number(process.env.FARMING_CALCULATION_VALUE || 3750000)) * 100) / (60 * 24 * 30 * 3);
         const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
         const output = (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
         return {
@@ -277,17 +278,20 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
     fetchAnimalParamsOnAddress = async (address: addressId): Promise<Record<assetId, IFarmingEntriesV2>> => {
         const entries = await this.fetchAnimalFarmingEntriesOnAddress(address);
 
-        const intermediateResult = entries.reduce((result: Record<assetId, any>, { key, value }) => {
-            const [_address, _owner, _asset, assetId, paramName] = key.split('_');
+        const intermediateResult = entries.reduce(
+            (result: Record<assetId, any>, { key, value }) => {
+                const [_address, _owner, _asset, assetId, paramName] = key.split('_');
 
-            if (!(assetId in result)) {
-                result[assetId] = {} as IFarmingEntriesV2;
-            }
+                if (!(assetId in result)) {
+                    result[assetId] = {} as IFarmingEntriesV2;
+                }
 
-            this.addEntry(result[assetId], paramName as any, value);
+                this.addEntry(result[assetId], paramName as any, value);
 
-            return result;
-        }, {} as Record<assetId, any>);
+                return result;
+            },
+            {} as Record<assetId, any>,
+        );
 
         return Object.entries(intermediateResult)
             .filter(([, { farmingPower }]) => farmingPower > 0)
