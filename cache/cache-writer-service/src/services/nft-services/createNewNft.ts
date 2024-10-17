@@ -98,7 +98,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             .get();
         const startHatchingTxId = finishDuckHatching?.args[0]?.toString();
         const grownFrom = finishDuckHatching
-            ? ducklingsProcessor.getAssetByGrowTx(startHatchingTxId) ??
+            ? (ducklingsProcessor.getAssetByGrowTx(startHatchingTxId) ??
               finishDuckHatching.payments.find(({ assetId }) => {
                   const name = localCache.getNftNameByAssetId(assetId);
                   if (name) {
@@ -106,15 +106,15 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
                   }
                   return;
               })?.assetId ??
-              ''
+              '')
             : null;
 
         const parents =
             startHatchingTxId && grownFrom
                 ? await getDucksParents(transaction, startHatchingTxId, grownFrom)
                 : startHatchingTxId
-                ? await getAnimalsParents(transaction, startHatchingTxId, breederDappAddress, animal)
-                : [];
+                  ? await getAnimalsParents(transaction, startHatchingTxId, breederDappAddress, animal)
+                  : [];
 
         await ducksRepository.upsertDuckProps({
             assetId,

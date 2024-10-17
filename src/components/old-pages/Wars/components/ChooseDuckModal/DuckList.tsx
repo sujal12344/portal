@@ -16,11 +16,11 @@ const orderBy = (leftDuck: IDuckType, rightDuck: IDuckType) =>
     leftDuck.rentedBy?.length && rightDuck.rentedBy?.length
         ? 0
         : // eslint-disable-next-line no-nested-ternary
-        leftDuck.rentedBy?.length
-        ? 1
-        : rightDuck.rentedBy?.length
-        ? -1
-        : rightDuck.lvl - leftDuck.lvl;
+          leftDuck.rentedBy?.length
+          ? 1
+          : rightDuck.rentedBy?.length
+            ? -1
+            : rightDuck.lvl - leftDuck.lvl;
 
 interface DuckListProps {
     ducks: IDuckType[];

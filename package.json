@@ -19,6 +19,7 @@
         "kill-mongod": "pkill -f mongod",
         "run-install": "concurrently \\\"cd cache/cache-writer-service/ && yarn install\\\" \\\"cd cache/cache-reader-service/ && yarn install\\\" \\\"cd scanOld/app/ && yarn install\\\" \\\"cd backend && yarn install\\\" \\\"cd hunt && yarn install\\\" \\\"yarn install\\\"",
         "run-dev": "concurrently \\\"cd cache/cache-writer-service/ && npm run start\\\" \\\"cd cache/cache-reader-service/ && npm run start\\\" \\\"cd scanOld/app/ && python3 index.py\\\" \\\"cd  backend && npm run start\\\" \\\"cd hunt && npm run start\\\" \\\"npm run start\\\"",
+        "run-dev-mac": "concurrently \"cd cache/cache-writer-service/ && npm run start\" \"cd cache/cache-reader-service/ && npm run start\" \"cd scanOld/app/ && python3 index.py\" \"cd backend && npm run start\" \"cd hunt && npm run start\" \"npm run start\"",
         "prepare": "husky install"
     },
     "resolutions": {
