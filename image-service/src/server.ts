@@ -15,6 +15,6 @@ app.use('/api', imageRoutes);
 export const startServer = (): void => {
     Sentry.setupExpressErrorHandler(app);
     app.listen(port, () => {
-        log(`Ducks image service at http://localhost:${port}`);
+        log(`Image service at http://localhost:${port}`);
     });
 };

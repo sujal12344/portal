@@ -1817,7 +1817,8 @@
             "bulldog": "A (Bulldog Encryptor)",
             "shepherd": "B (Shepherd Prototype)",
             "shiba": "C (Shepherd Prototype)",
-            "chihuahua": "D (Chihuahua Cyclotron)"
+            "chihuahua": "D (Chihuahua Cyclotron)",
+            "beaglebyte": "E (Beaglebyte Prime)"
         },
         "has_achievements": {
             "title": "Has Achievements",

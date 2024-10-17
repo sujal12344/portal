@@ -3,10 +3,12 @@ export const Canines = {
     BBBBBBBB: { name: 'Shepherd Prototype' },
     CCCCCCCC: { name: 'Shiba Machina' },
     DDDDDDDD: { name: 'Chihuahua Cyclotron' },
+    EEEEEEEE: { name: 'Beaglebyte Prime' },
     A: ['Bu', 'll', 'dog', ' ', 'En', 'cr', 'yp', 'tor'],
     B: ['Sh', 'ep', 'he', 'rd', ' ', 'Pro', 'to', 'type'],
     C: ['S', 'hi', 'ba', ' ', 'Ma', 'c', 'hi', 'na'],
     D: ['Chi', 'hua', 'hua', ' ', 'Cy', 'clo', 'tr', 'on'],
+    E: ['Be', 'a', 'gle', 'by', 'te', ' ', 'Pri', 'me'],
 };
 
 export const genesisCanines = {
@@ -22,9 +24,12 @@ export const genesisCanines = {
     D: {
         languageTag: 'marketplace.has_genes.chihuahua',
     },
+    E: {
+        languageTag: 'marketplace.has_genes.beaglebyte',
+    },
 };
 
-export const CANINE_CURRENT_GENESIS = ['AAAAAAAA', 'BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD'];
+export const CANINE_CURRENT_GENESIS = ['BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD', 'EEEEEEEE'];
 
 export const CANINE_COLORS = {
     A: 'd76660',
