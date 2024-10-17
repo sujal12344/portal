@@ -9,7 +9,6 @@ import cn from 'classnames';
 import icoBell from '$/assets/sprite/bell.svg';
 import { NewsCard, NewsCardsContainer } from '$/components/Cards';
 import Title from '$/components/common/Title';
-import Icon from '$/components/common/Icon';
 import { useUnseenAnnouncements } from '$/hooks/announcements';
 
 import SETTINGS from './config';
@@ -73,7 +72,7 @@ const Notifier: FC<Props> = ({ className }) => {
                 onClick={handleToggle}
                 ref={ref}
             >
-                <Icon size="middle" item={icoBell} />
+                <img src={icoBell} alt="bell" className={st.icoBell} />
 
                 {Boolean(unreadCount) && <span className={st.unreadCount}>{unreadCount}</span>}
             </button>

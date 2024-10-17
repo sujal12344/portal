@@ -18,7 +18,7 @@ interface Props {
 }
 
 const AnimalPreview: FC<Props> = ({ name, assetId, animalImg, color, description }) => {
-    const bgColor = description ? `#${color[description[description.length - 1]]}` : `#${color[name[name.length - 1]]}`;
+    const bgColor = `#${color[name[name.length - 1]]}`;
     return (
         <div className={st.imageContainer}>
             <img

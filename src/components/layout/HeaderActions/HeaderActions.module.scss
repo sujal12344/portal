@@ -59,6 +59,8 @@ $field-height: 40px;
     .isShowSearch & {
         opacity: 0;
     }
+    filter: invert(1);
+    scale: 0.5;
 }
 
 .icoClose {
@@ -68,6 +70,8 @@ $field-height: 40px;
     .isShowSearch & {
         opacity: 1;
     }
+    width: 24px;
+    height: 24px;
 }
 
 .loginBtn {
@@ -78,7 +82,9 @@ $field-height: 40px;
 }
 
 .form {
-    transition: width 0.15s linear, padding-right 0.15s linear;
+    transition:
+        width 0.15s linear,
+        padding-right 0.15s linear;
     will-change: width, padding-right;
     font-size: 0;
     overflow: hidden;

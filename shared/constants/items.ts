@@ -123,4 +123,5 @@ export const ITEM_GROUP: Record<`ART-${string}`, ItemGroupType> = {
     'ART-FEED500': 'CONSUMABLE',
     'ART-MUTARIUM-D': 'CONSUMABLE',
     'ART-MUTARIUM-G': 'CONSUMABLE',
+    'ART-POTION': 'CONSUMABLE',
 };

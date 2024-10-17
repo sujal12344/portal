@@ -7,10 +7,11 @@ import { int, stringifyFloat } from '$shared/utils';
 import { useEggBalance, usePeteBalance, useSpiceBalance, useWavesBalance } from '$/hooks/balances';
 import useCoupons from '$/hooks/balances/useCoupons';
 import BalanceItem from '$/components/layout/BalanceWidget/BalanceItem';
-import icoEgg from '$/assets/sprite/egg.svg';
-import icoWaves from '$/assets/sprite/waves.svg';
-import icoSpice from '$/assets/sprite/spice.svg';
+import icoEgg from '$/assets/svg/egg.svg';
+import icoWaves from '$/assets/svg/waves.svg';
+import icoSpice from '$/assets/svg/spice.svg';
 import icoPete from '$/assets/sprite/DUCK-GGGGGGGG.svg';
+import icoVEGG from '$/assets/svg/vegg.svg';
 
 import st from './BalanceWidget.module.scss';
 
@@ -35,7 +36,7 @@ const BalanceWidget: FC<IProps> = ({ active, className }) => {
     return (
         <div className={cn(st.widget, { [st.active]: active }, className, 'header-actions-item-event')}>
             <BalanceItem title={eggsTitle} icon={icoEgg} color="default" />
-            {vEggsBalance !== 0 && <BalanceItem title={vEggTitle} icon={icoEgg} color="pink" />}
+            {vEggsBalance !== 0 && <BalanceItem title={vEggTitle} icon={icoVEGG} color="pink" />}
             <BalanceItem title={wavesTitle} icon={icoWaves} color="default" />
             <BalanceItem title={spiceTitle} icon={icoSpice} color="default" />
             <BalanceItem title={peteTitle} icon={icoPete} color="default" className={st.icoPete} />

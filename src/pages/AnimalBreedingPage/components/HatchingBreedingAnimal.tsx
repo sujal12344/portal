@@ -124,7 +124,6 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
                             assetId={animalData.assetId}
                             animalImg={animalImage}
                             color={color}
-                            description={animalData.description}
                         />
                     ),
                 });

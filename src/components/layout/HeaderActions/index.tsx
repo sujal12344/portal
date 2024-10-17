@@ -10,7 +10,6 @@ import icoClose from '$/assets/sprite/close.svg';
 import icoSearch from '$/assets/sprite/search.svg';
 import { authSelector } from '$/store/selectors';
 import ROUTES from '$/constants/routes';
-import Icon from '$/components/common/Icon';
 import Input from '$/components/common/Input';
 import Notifier from '$/components/layout/Notifier';
 import BalanceWidget from '$/components/layout/BalanceWidget';
@@ -82,8 +81,8 @@ const HeaderActions: FC<IProps> = ({ className, widgetClassName }) => {
                 className={cn(st.action, st.searchBtn, 'header-actions-item-event')}
                 onClick={handleToggleSearch}
             >
-                <Icon size="middle" item={icoSearch} className={cn(st.ico, st.icoSearch)} />
-                <Icon item={icoClose} className={cn(st.ico, st.icoClose)} />
+                <img src={icoSearch} alt="search" className={cn(st.ico, st.icoSearch)} />
+                <img src={icoClose} alt="close" className={cn(st.ico, st.icoClose)} />
             </button>
             {eventIsEnabled && (
                 <button
