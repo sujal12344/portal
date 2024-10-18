@@ -74,6 +74,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
     await nftsRepository.setOwner(assetId, owner);
 
     if (isDuck({ name })) {
+        console.log(name, 'duck name');
         const { breederDappAddress, incubatorDappAddress, repository, animal } = adaptAnimalRepository(name);
         const genesTemplate = getGenesTemplate(name);
         const color = getDuckColor(name);
@@ -81,7 +82,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         const genotype = `${genesTemplate}-${generation}`;
         const animalResponse = await ducksRepository.getOneAnimal(assetId);
         let issueNumber: number;
-
+        console.log('printing debug data', animalResponse, assetId, localCache.lastIssuedDuckNumber);
         if (!animalResponse) {
             issueNumber = localCache.lastIssuedDuckNumber + 1;
         } else {
