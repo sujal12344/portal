@@ -95,8 +95,32 @@ const mutantsRepository = {
         await MutantPropsModel.deleteMany({ assetId: { $in: assetIds } }).exec();
     },
 
-    getAllMutantsProps: async (filter): Promise<MutantProps[]> => {
+    getAllMutantsProps: async (filter?): Promise<MutantProps[]> => {
         return MutantPropsModel.find(filter).exec();
+    },
+
+    getAllLocked: async (dApp: string): Promise<{ assetId: string; farmingPower: number }[]> => {
+        return MutantPropsModel.aggregate([
+            {
+                $lookup: {
+                    from: 'locked-nfts',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'locks',
+                },
+            },
+            {
+                $match: {
+                    'locks.dApp': dApp,
+                },
+            },
+            {
+                $project: {
+                    assetId: 1,
+                    farmingPower: 1,
+                },
+            },
+        ]).exec();
     },
 
     addCleaningCheck: async (assetIds: string[]): Promise<void> => {
@@ -136,6 +160,14 @@ const mutantsRepository = {
 
     addBasePower: async (assetId: string, basePower: number): Promise<void> => {
         await MutantPropsModel.updateOne({ assetId }, { $set: { basePower } }).exec();
+    },
+
+    addFarmingPower: async (assetId: string, farmingPower: number): Promise<void> => {
+        await MutantPropsModel.updateOne({ assetId }, { $set: { farmingPower } }).exec();
+    },
+
+    removeFarmingPower: async (assetId: string): Promise<void> => {
+        await MutantPropsModel.updateOne({ assetId }, { $unset: { farmingPower: null } }).exec();
     },
 };
 

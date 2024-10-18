@@ -896,7 +896,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 toClaimVegg += duck.veggFarmingParams?.toClaim > 0 ? duck.veggFarmingParams.toClaim : 0;
             }
             if (duck.veggFarmingParams?.farmingPower !== undefined) {
-                veggFarmingPower += duck.veggFarmingParams.farmingPower;
+                veggFarmingPower += duck.veggFarmingPower;
             }
             if (duck.veggFarmingParams?.globalFarmingPower !== undefined && globalVeggFarmingPower === 0) {
                 globalVeggFarmingPower = duck.veggFarmingParams.globalFarmingPower;

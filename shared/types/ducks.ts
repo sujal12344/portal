@@ -142,7 +142,6 @@ export interface IDuckDetailsV2 {
         claimed?: number;
     };
     veggFarmingParams?: {
-        farmingPower: number;
         globalFarmingPower: number;
         stakedBefore: boolean;
         toClaim: number;
@@ -151,6 +150,7 @@ export interface IDuckDetailsV2 {
         claimed: number;
     };
     farmingPower?: number;
+    veggFarmingPower?: number;
     eggProduction?: string;
     basePower?: number;
     veggBasePower?: number;

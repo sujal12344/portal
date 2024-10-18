@@ -1,4 +1,5 @@
 import {
+    CaninePropsModel,
     NftsModel,
     type TurtleConnection,
     TurtleConnectionModel,
@@ -195,6 +196,31 @@ const turtlesRepository = {
 
     getAllTurtlesProps: async (filter = {}): Promise<TurtleProps[]> => {
         return TurtlePropsModel.find(filter).exec();
+    },
+
+    getAllLocked: async (dApp: string): Promise<{ assetId: string }[]> => {
+        return CaninePropsModel.aggregate([
+            {
+                $lookup: {
+                    from: 'locked-nfts',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'locks',
+                },
+            },
+            {
+                $match: {
+                    'locks.dApp': {
+                        $elemMatch: { $eq: dApp },
+                    },
+                },
+            },
+            {
+                $project: {
+                    assetId: 1,
+                },
+            },
+        ]).exec();
     },
 
     addCleaningCheck: async (assetIds: string[]): Promise<void> => {

@@ -15,6 +15,7 @@ export interface MutantProps {
     productivity?: number;
     cleaningCheckDate?: Date;
     basePower?: number;
+    farmingPower?: number;
 }
 
 const { Types } = Schema;
@@ -34,6 +35,7 @@ const mutantPropSchema = new Schema<MutantProps>({
     productivity: { type: Types.Number },
     cleaningCheckDate: { type: Types.Date, required: false },
     basePower: { type: Types.Number, required: false },
+    farmingPower: { type: Types.Number },
 });
 
 const MutantPropsModel = model<MutantProps>('MutantProps', mutantPropSchema, 'mutant-props');

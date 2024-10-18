@@ -14,6 +14,7 @@ export interface CanineProps {
     productivity?: number;
     cleaningCheckDate?: Date;
     basePower?: number;
+    farmingPower?: number;
 }
 
 const { Types } = Schema;
@@ -32,6 +33,7 @@ const caninePropSchema = new Schema<CanineProps>({
     productivity: { type: Types.Number },
     cleaningCheckDate: { type: Types.Date, required: false },
     basePower: { type: Types.Number, required: false },
+    farmingPower: { type: Types.Number },
 });
 
 const CaninePropsModel = model<CanineProps>('CanineProps', caninePropSchema, 'canine-props');

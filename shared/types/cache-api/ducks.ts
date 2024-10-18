@@ -20,6 +20,8 @@ export interface Duck extends CommonNft {
     huntPower?: number;
     basePower?: number;
     veggBasePower?: number;
+    farmingPower?: number;
+    veggFarmingPower?: number;
     genotype?: string;
 }
 
@@ -38,8 +40,7 @@ export interface EnrichedDuck extends Duck {
 }
 
 export interface veggEnrichedDuck extends Duck {
-    veggFarmingParams: {
-        farmingPower: number;
+    veggFarmingParams?: {
         globalFarmingPower: number;
         stakedBefore: boolean;
         toClaim: number;

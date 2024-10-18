@@ -10,7 +10,7 @@ import BalanceItem from '$/components/layout/BalanceWidget/BalanceItem';
 import icoEgg from '$/assets/svg/egg.svg';
 import icoWaves from '$/assets/svg/waves.svg';
 import icoSpice from '$/assets/svg/spice.svg';
-import icoPete from '$/assets/sprite/DUCK-GGGGGGGG.svg';
+import icoPete from '$/assets/svg/DUCK-GGGGGGGG.svg';
 import icoVEGG from '$/assets/svg/vegg.svg';
 
 import st from './BalanceWidget.module.scss';

@@ -4,6 +4,7 @@ export const MUTANT_COLORS = {
     C: '113c70',
     D: '5a1212',
     G: 'cb860f',
+    U: 'E6D4EF',
 };
 
 export const MutantColorNames = {

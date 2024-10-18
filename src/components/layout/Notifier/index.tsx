@@ -6,7 +6,7 @@ import useOnclickOutside from 'react-cool-onclickoutside';
 import { useRecoilState } from 'recoil';
 import cn from 'classnames';
 
-import icoBell from '$/assets/sprite/bell.svg';
+import icoBell from '$/assets/svg/bell.svg';
 import { NewsCard, NewsCardsContainer } from '$/components/Cards';
 import Title from '$/components/common/Title';
 import { useUnseenAnnouncements } from '$/hooks/announcements';

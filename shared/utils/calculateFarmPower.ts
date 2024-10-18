@@ -15,10 +15,8 @@ export const calculateFarmPowerMutants = (height, uniqueGenes) => {
     return output;
 };
 
-export const calculateFPWithMtntGenes = (height, name) => {
-    const multplier = Math.floor(
-        ((height - Number(process.env.FARMING_CALCULATION_VALUE || 3750000)) * 100) / (60 * 24 * 30 * 3),
-    );
+export const calculateFPWithMtntGenes = (height: integer, name: string) => {
+    const multplier = Math.floor(((height - Number(process.env.FARMING_CALCULATION_VALUE)) * 100) / (60 * 24 * 30 * 3));
     const [_, genotype, generation] = name.split('-');
     const calculatableGenes = genotype
         .split('')
@@ -35,5 +33,4 @@ export const uniqueGenesFromMutants = (turtleGene, duckGene) => {
     return combinedArray.length;
 };
 
-export const calculateFpWithBasePower = (basePower: number, rarity: number) =>
-    Math.floor(Math.floor(basePower / 100) * rarity);
+export const calculateFpWithBasePower = (basePower: number, rarity: number) => Math.floor((basePower / 100) * rarity);

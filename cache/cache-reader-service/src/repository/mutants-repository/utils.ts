@@ -56,6 +56,7 @@ export const projectMutant = (): PipelineStage => ({
         auction: 1,
         description: '$props.description',
         basePower: '$props.basePower',
+        farmingPower: '$props.farmingPower',
     },
 });
 

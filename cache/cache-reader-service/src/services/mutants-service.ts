@@ -16,6 +16,7 @@ const convertMutantProps = (mutantProps: Internal.MutantProps): External.MutantP
     genotype: mutantProps.genotype,
     productivity: mutantProps.productivity,
     basePower: mutantProps.basePower,
+    farmingPower: mutantProps.farmingPower,
 });
 
 const convertMutant = (mutant: Internal.MutantEntity): External.MutantEntity => ({

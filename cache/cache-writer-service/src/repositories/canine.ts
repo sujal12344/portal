@@ -188,6 +188,30 @@ const caninesRepository = {
         return CaninePropsModel.find(filter).exec();
     },
 
+    getAllLocked: async (dApp: string): Promise<{ assetId: string; farmingPower: number }[]> => {
+        return CaninePropsModel.aggregate([
+            {
+                $lookup: {
+                    from: 'locked-nfts',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'locks',
+                },
+            },
+            {
+                $match: {
+                    'locks.dApp': dApp,
+                },
+            },
+            {
+                $project: {
+                    assetId: 1,
+                    farmingPower: 1,
+                },
+            },
+        ]).exec();
+    },
+
     addCleaningCheck: async (assetIds: string[]): Promise<void> => {
         await CaninePropsModel.updateMany(
             { assetId: { $in: assetIds } },
@@ -215,6 +239,14 @@ const caninesRepository = {
 
     addBasePower: async (assetId: string, basePower: number): Promise<void> => {
         await CaninePropsModel.updateOne({ assetId }, { $set: { basePower } }).exec();
+    },
+
+    addFarmingPower: async (assetId: string, farmingPower: number): Promise<void> => {
+        await CaninePropsModel.updateOne({ assetId }, { $set: { farmingPower } }).exec();
+    },
+
+    removeFarmingPower: async (assetId: string): Promise<void> => {
+        await CaninePropsModel.updateOne({ assetId }, { $unset: { farmingPower: null } }).exec();
     },
 };
 

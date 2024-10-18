@@ -99,8 +99,9 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
             animal.assetId,
             animal.name,
             animal.basePower,
+            animal.farmingPower,
         );
-        if (!animal.basePower) {
+        if (!animal.farmingPower) {
             const estimatedFarmingPower = Math.floor(
                 Math.floor(((animal.basePower ?? (estimatedBasePower as number)) / 100) * Math.floor(animal.oldRarity)),
             );
@@ -116,10 +117,8 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
                 },
             };
         } else {
-            const farmingPower = Math.floor((Math.floor(animal.basePower) * Math.floor(animal.oldRarity)) / 100);
             return {
                 ...animal,
-                farmingPower,
                 farmingParams: {
                     stakedBefore: !!animal.basePower,
                     EGG,
@@ -139,9 +138,10 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
                 mutant.assetId,
                 mutant.name,
                 mutant.basePower,
+                mutant.farmingPower,
             );
 
-            if (!mutant.basePower) {
+            if (!mutant.farmingPower) {
                 const estimatedFarmingPower = Math.floor(
                     Math.floor(((estimatedBasePower as number) / 100) * Math.floor(mutant.oldRarity)),
                 );
@@ -157,11 +157,8 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
                     },
                 };
             } else {
-                let fp =
-                    farmingPower || Math.floor((Math.floor(mutant.basePower) * Math.floor(mutant.oldRarity)) / 100);
                 return {
                     ...mutant,
-                    farmingPower: fp,
                     farmingParams: {
                         stakedBefore: !!mutant.basePower,
                         EGG,
@@ -214,7 +211,8 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
         animalId: string,
         name: string,
         basePower: number | undefined,
-    ): Promise<{ farmingPower: number; [key: string]: any } | { estimatedBasePower: number; [key: string]: any }> => {
+        farmingPower: number | undefined,
+    ): Promise<{ [key: string]: any } | { estimatedBasePower: number; [key: string]: any }> => {
         const assetsFarmed = ['EGG', 'VEGG', 'SPICE', 'FEED'];
         const farmingKeys = ['total_staked', 'global_lastCheck_interest'];
 
@@ -225,7 +223,6 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
 
         const farmingPowerData: FarmingGlobalsV2[] = await this.fetchDataByKeys<FarmingGlobalsV2>(farmingDataKeys);
 
-        let farmingPower: number = 0;
         let estimatedBasePower: number | undefined;
 
         const result: { [key: string]: any } = {};
@@ -238,19 +235,16 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
 
             const data = await this.fetchMutantOwnerForFarming(animalId);
             const owner = data?.value;
-            if (basePower && owner) {
+            if (farmingPower && owner) {
                 const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
                     `address_${owner}_asset_${animalId}_lastCheckInterest_${category}`,
-                    `address_${owner}_asset_${animalId}_farmingPower`,
                     `${owner}_asset_${animalId}_claimed_${category}`,
                 ]);
 
                 const assetInterest = assetInfo.find(
                     (entry) => entry.key === `address_${owner}_asset_${animalId}_lastCheckInterest_${category}`,
                 )?.value;
-                const fullFP = assetInfo.find(
-                    (entry) => entry.key === `address_${owner}_asset_${animalId}_farmingPower`,
-                )?.value;
+
                 const claimed = assetInfo.find(
                     (entry) => entry.key === `${owner}_asset_${animalId}_claimed_${category}`,
                 )?.value;
@@ -258,10 +252,8 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
                 const toClaim = this.calculateToClaim({
                     currentInterest: globalInterest ?? 0,
                     assetLastCheckInterest: assetInterest,
-                    farmingPower: fullFP ?? 0,
+                    farmingPower: farmingPower,
                 });
-
-                farmingPower = fullFP || 0;
 
                 result[category] = {
                     global: global || 0,
@@ -272,7 +264,7 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
                 };
             } else {
                 const height = await this.helperService.getBlockchainHeight();
-                estimatedBasePower = calculateFPWithMtntGenes(height, name);
+                estimatedBasePower = basePower || calculateFPWithMtntGenes(height, name);
 
                 result[category] = {
                     global: global || 0,
@@ -285,9 +277,8 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
             }
         }
 
-        if (basePower) {
+        if (farmingPower) {
             return {
-                farmingPower,
                 stakedBefore: true,
                 ...result,
             };

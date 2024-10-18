@@ -8,6 +8,7 @@ import processUpdateNft from './processors/update-nft-processor';
 import processAchievements from './processors/achievements-processors';
 import nftsOwnerProcessor from './processors/nft-owner-processor';
 import excludedProcessor from './processors/nft-excluded-processors';
+import farmingPowerProcessors from './processors/farming-power-processor';
 
 export default async function continuosProcesses() {
     const processes = [
@@ -19,6 +20,7 @@ export default async function continuosProcesses() {
         basePowerProcessor,
         excludedProcessor,
         processAchievements,
+        farmingPowerProcessors,
     ];
 
     await localCache.init();

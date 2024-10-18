@@ -179,7 +179,7 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
     }: {
         currentInterest: number;
         assetLastCheckInterest?: integer;
-        farmingPower?: integer;
+        farmingPower?: number;
     }) => ((currentInterest - assetLastCheckInterest) * farmingPower) / 1e8;
 
     getEmptyPerches = async (address: addressId): Promise<{ B?: number; G?: number; Y?: number; R?: number }> => {
@@ -198,67 +198,40 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
 
     fetchFarmingPower = async (
         duckId: duckId,
-        name: string,
-        basePower: number | undefined,
+        farmingPower: number,
         owner: string | undefined,
         global: number | undefined,
         globalInterest: number | undefined,
     ): Promise<{
         production: number;
-        exactFp: number;
-        fp: number;
         global: number;
         toClaim: number;
         globalInterest: number;
         assetInterest: number;
         claimed: number;
     }> => {
-        if (basePower && owner) {
-            const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
-                `address_${owner}_asset_${duckId}_lastCheckInterest`,
-                `address_${owner}_asset_${duckId}_farmingPower`,
-                `${owner}_asset_${duckId}_claimed`,
-            ]);
-            const assetInterest = assetInfo.find(
-                (entry) => entry.key === `address_${owner}_asset_${duckId}_lastCheckInterest`,
-            )?.value;
-            const fullFP = assetInfo.find(
-                (entry) => entry.key === `address_${owner}_asset_${duckId}_farmingPower`,
-            )?.value;
-            const claimed = assetInfo.find((entry) => entry.key === `${owner}_asset_${duckId}_claimed`)?.value;
-            const toClaim = this.calculateToClaim({
-                currentInterest: globalInterest || int(0),
-                assetLastCheckInterest: assetInterest,
-                farmingPower: fullFP,
-            });
-            return {
-                fp: basePower,
-                global: global || 0,
-                production: 0,
-                toClaim: toClaim,
-                globalInterest: globalInterest || 0,
-                assetInterest: assetInterest || 0,
-                exactFp: fullFP || 0,
-                claimed: claimed || 0,
-            };
-        } else {
-            const height = await this.helperService.getBlockchainHeight();
-            const multplier =
-                ((height - Number(process.env.FARMING_CALCULATION_VALUE || 3750000)) * 100) / (60 * 24 * 30 * 3);
-            const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
-            //WE DO IT *97/100 because of rounding and users otherwise cry with wrong rounding
-            const output = (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
-            return {
-                fp: output,
-                global: global || 0,
-                production: 0,
-                toClaim: 0,
-                globalInterest: globalInterest || 0,
-                assetInterest: 0,
-                exactFp: 0,
-                claimed: 0,
-            };
-        }
+        const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
+            `address_${owner}_asset_${duckId}_lastCheckInterest`,
+            `${owner}_asset_${duckId}_claimed`,
+        ]);
+        const assetInterest = assetInfo.find(
+            (entry) => entry.key === `address_${owner}_asset_${duckId}_lastCheckInterest`,
+        )?.value;
+
+        const claimed = assetInfo.find((entry) => entry.key === `${owner}_asset_${duckId}_claimed`)?.value;
+        const toClaim = this.calculateToClaim({
+            currentInterest: globalInterest || int(0),
+            assetLastCheckInterest: assetInterest,
+            farmingPower,
+        });
+        return {
+            global: global || 0,
+            production: 0,
+            toClaim: toClaim,
+            globalInterest: globalInterest || 0,
+            assetInterest: assetInterest || 0,
+            claimed: claimed || 0,
+        };
     };
 }
 

@@ -29,9 +29,9 @@ export const genesisFelines = {
 export const FELINE_COLORS = {
     A: '0071F7',
     B: '2FEBC4',
-    // C: 'cc7373',
     C: 'F5F05C',
     D: 'AAED64',
+    U: 'E6D4EF',
 };
 
 export const FelineColorNames = {

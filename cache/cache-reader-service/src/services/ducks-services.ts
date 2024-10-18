@@ -19,6 +19,8 @@ const convertDuckProps = (duckProps: Internal.DuckProps): External.DuckProps => 
     productivity: duckProps.productivity,
     basePower: duckProps.basePower,
     veggBasePower: duckProps.veggBasePower,
+    farmingPower: duckProps.farmingPower,
+    veggFarmingPower: duckProps.veggFarmingPower,
 });
 
 const convertDuck = (duck: Internal.DuckEntity): External.DuckEntity => ({

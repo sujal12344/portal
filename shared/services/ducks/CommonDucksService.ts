@@ -632,6 +632,7 @@ abstract class CommonDucksService {
                 nftId,
                 _result.name,
                 undefined,
+                undefined,
                 _result.owner,
                 _result.oldRarity,
                 globalData.globalStaked,

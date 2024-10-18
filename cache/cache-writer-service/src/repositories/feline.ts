@@ -188,6 +188,30 @@ const felinesRepository = {
         return FelinePropsModel.find(filter).exec();
     },
 
+    getAllLocked: async (dApp: string): Promise<{ assetId: string; farmingPower: number }[]> => {
+        return FelinePropsModel.aggregate([
+            {
+                $lookup: {
+                    from: 'locked-nfts',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'locks',
+                },
+            },
+            {
+                $match: {
+                    'locks.dApp': dApp,
+                },
+            },
+            {
+                $project: {
+                    assetId: 1,
+                    farmingPower: 1,
+                },
+            },
+        ]).exec();
+    },
+
     addCleaningCheck: async (assetIds: string[]): Promise<void> => {
         await FelinePropsModel.updateMany(
             { assetId: { $in: assetIds } },
@@ -215,6 +239,14 @@ const felinesRepository = {
 
     addBasePower: async (assetId: string, basePower: number): Promise<void> => {
         await FelinePropsModel.updateOne({ assetId }, { $set: { basePower } }).exec();
+    },
+
+    addFarmingPower: async (assetId: string, farmingPower: number): Promise<void> => {
+        await FelinePropsModel.updateOne({ assetId }, { $set: { farmingPower } }).exec();
+    },
+
+    removeFarmingPower: async (assetId: string): Promise<void> => {
+        await FelinePropsModel.updateOne({ assetId }, { $unset: { farmingPower: null } }).exec();
     },
 };
 

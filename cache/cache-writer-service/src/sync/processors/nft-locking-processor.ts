@@ -202,8 +202,14 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                     const basePower = transaction.stateUpdates.dataEntries.find(
                         (entry) => entry.key === `${assetId}_basePower`,
                     );
+                    const farmingPower = transaction.stateUpdates.dataEntries.find((entry) =>
+                        new RegExp(`address_.*_asset_${assetId}_farmingPower`).test(entry.key),
+                    );
                     if (basePower) {
                         await ducksRepository.addVeggBasePower(assetId, getNumberValue(basePower));
+                    }
+                    if (farmingPower) {
+                        await ducksRepository.addVeggFarmingPower(assetId, getNumberValue(basePower));
                     }
                     await lockNft({ intoDApp: VEGG_FARMING_DAPP_ADDRESS, assetId });
                 }
@@ -217,13 +223,20 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                 const animalDapp = animalInvoked[0];
 
                 for (const assetId of nftsTransfers.toAddress(animalDapp)) {
-                    if (animalRepository && 'addBasePower' in animalRepository) {
-                        const basePower = transaction.stateUpdates.dataEntries.find(
-                            (entry) => entry.key === `${assetId}_basePower` || entry.key === `${assetId}_power`,
+                    const basePower = transaction.stateUpdates.dataEntries.find(
+                        (entry) => entry.key === `${assetId}_basePower` || entry.key === `${assetId}_power`,
+                    );
+                    if (basePower) {
+                        await animalRepository.addBasePower(assetId, getNumberValue(basePower));
+                    }
+
+                    if (animalRepository && 'addFarmingPower' in animalRepository) {
+                        const farmingPower = transaction.stateUpdates.dataEntries.find((entry) =>
+                            new RegExp(`address_.*_asset_${assetId}_farmingPower`).test(entry.key),
                         );
 
-                        if (basePower) {
-                            await animalRepository.addBasePower(assetId, getNumberValue(basePower));
+                        if (farmingPower) {
+                            await animalRepository.addFarmingPower(assetId, getNumberValue(farmingPower));
                         }
                     }
                     await lockNft({ intoDApp: animalDapp, assetId });
@@ -264,17 +277,24 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                     'unstakeJackpotWithoutClaimEgg',
                     'unstakeNFTWithoutClaim',
                 ) ||
-                hasInvocationOf(PETE_DAPP_ADDRESS).methods('unstakeNFTPete') ||
-                hasInvocationOf(
-                    DUCK_FARMING_DAPP_ADDRESS,
-                    TURTLES_FARMING_DAPP_ADDRESS,
-                    MUTANT_FARMING_DAPP_ADDRESS,
-                    CANINES_FARMING_DAPP_ADDRESS,
-                    FELINES_FARMING_DAPP_ADDRESS,
-                ).methods('unstakeNFT')
+                hasInvocationOf(PETE_DAPP_ADDRESS).methods('unstakeNFTPete')
             ) {
                 for (const { asset } of nftsTransfers.all()) {
                     await unlockNft({ assetId: asset });
+                }
+            }
+
+            const unstakeAnimalInvoked = Object.entries(animalFarmingDappMap).find(([dapp, repository]) =>
+                hasInvocationOf(dapp).methods('unstakeNFT'),
+            );
+            if (unstakeAnimalInvoked) {
+                const animalRepository = unstakeAnimalInvoked[1];
+                const animalDapp = unstakeAnimalInvoked[0];
+
+                for (const assetId of nftsTransfers.toAddress(animalDapp)) {
+                    await unlockNft({ assetId });
+
+                    if ('removeFarmingPower' in animalRepository) await animalRepository.removeFarmingPower(assetId);
                 }
             }
 

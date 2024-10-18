@@ -202,6 +202,30 @@ const ducksRepository = {
         return DuckPropsModel.find(filter).exec();
     },
 
+    getAllLocked: async (dApp: string): Promise<{ assetId: string; farmingPower: number }[]> => {
+        return DuckPropsModel.aggregate([
+            {
+                $lookup: {
+                    from: 'locked-nfts',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'locks',
+                },
+            },
+            {
+                $match: {
+                    'locks.dApp': dApp,
+                },
+            },
+            {
+                $project: {
+                    assetId: 1,
+                    farmingPower: 1,
+                },
+            },
+        ]).exec();
+    },
+
     getNoParents: async (): Promise<DuckProps[]> => {
         const ducks = await DuckPropsModel.find({
             $or: [
@@ -244,8 +268,24 @@ const ducksRepository = {
         await DuckPropsModel.updateOne({ assetId }, { $unset: { basePower: null } }).exec();
     },
 
+    addFarmingPower: async (assetId: string, farmingPower: number): Promise<void> => {
+        await DuckPropsModel.updateOne({ assetId }, { $set: { farmingPower } }).exec();
+    },
+
+    removeFarmingPower: async (assetId: string): Promise<void> => {
+        await DuckPropsModel.updateOne({ assetId }, { $unset: { farmingPower: null } }).exec();
+    },
+
     addVeggBasePower: async (assetId: string, veggBasePower: number): Promise<void> => {
         await DuckPropsModel.updateOne({ assetId }, { $set: { veggBasePower } }).exec();
+    },
+
+    addVeggFarmingPower: async (assetId: string, veggFarmingPower: number): Promise<void> => {
+        await DuckPropsModel.updateOne({ assetId }, { $set: { veggFarmingPower } }).exec();
+    },
+
+    removeVeggFarmingPower: async (assetId: string): Promise<void> => {
+        await DuckPropsModel.updateOne({ assetId }, { $unset: { veggFarmingPower: null } }).exec();
     },
 };
 

@@ -10,10 +10,10 @@ import { DUCK_COLORS } from '$shared/constants';
 import { TUserPerches, usePerchPrice } from '$/hooks/items/UsePerches';
 import imgPerch from '$/assets/svg/perch.svg';
 import Title from '$/components/common/Title';
-import { useDuckDetails } from '$/hooks/duck';
 import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 import { getVPerchUrl } from '$/utils/cards';
 import { useVPerchPrice } from '$/hooks/items/useVPerches';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 
 import st from './listPerches.module.scss';
 import SelectedButton from '../SelectButton/SelectButton';
@@ -26,7 +26,7 @@ interface ListPerchesProps {
 
 const ListPerches: FC<ListPerchesProps> = ({ perchesList, perchContext, isVeggFarming }) => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { data: duckDetails } = useDuckDetails(nftId);
+    const { data: duckDetails } = useDuckDetailsV2(nftId);
     const { t } = useTranslation();
     const { userHasPerches, perchColor: backgroundColor, changePerchColorLetter } = useContext(perchContext);
     const { data: perches } = perchesList();

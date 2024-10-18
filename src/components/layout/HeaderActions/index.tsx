@@ -6,8 +6,8 @@ import cn from 'classnames';
 
 import { isDevEnv } from '$shared/utils';
 
-import icoClose from '$/assets/sprite/close.svg';
-import icoSearch from '$/assets/sprite/search.svg';
+import icoClose from '$/assets/svg/close.svg';
+import icoSearch from '$/assets/svg/search.svg';
 import { authSelector } from '$/store/selectors';
 import ROUTES from '$/constants/routes';
 import Input from '$/components/common/Input';

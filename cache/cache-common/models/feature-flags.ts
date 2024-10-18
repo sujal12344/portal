@@ -10,8 +10,8 @@ const { Types } = Schema;
 
 const featureFlagsSchema = new Schema<FeatureFlags>({
     id: { type: Types.String },
-    feature: { type: Types.String },
-    enabled: { type: Types.Boolean },
+    feature: { type: Types.String, required: true },
+    enabled: { type: Types.Boolean, required: true },
 });
 
 const FeatureFlagsModel = model<FeatureFlags>('FeatureFlags', featureFlagsSchema, 'feature-flags');

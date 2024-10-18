@@ -17,6 +17,8 @@ export interface DuckProps {
     cleaningCheckDate?: Date;
     basePower?: number;
     veggBasePower?: number;
+    farmingPower?: number;
+    veggFarmingPower?: number;
 }
 
 const { Types } = Schema;
@@ -38,6 +40,8 @@ const duckPropSchema = new Schema<DuckProps>({
     cleaningCheckDate: { type: Types.Date, required: false },
     basePower: { type: Types.Number },
     veggBasePower: { type: Types.Number },
+    farmingPower: { type: Types.Number },
+    veggFarmingPower: { type: Types.Number },
 });
 
 const DuckPropsModel = model<DuckProps>('DuckProps', duckPropSchema, 'duck-props');

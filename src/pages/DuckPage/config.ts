@@ -60,7 +60,7 @@ export const getTagsParams = ({
         huntCapacityLeft: hunt ? Math.max(hunt.totalCapacity - hunt.laidEggs, 0) : 0,
         huntPower,
         farmingPower: data.farmingPower || data.farmingParams?.estimatedFarmingPower || 0,
-        stakedBefore: data.farmingParams?.stakedBefore !== false,
+        stakedBefore: !!data.basePower,
         houseType: house,
     };
 };

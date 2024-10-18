@@ -10,11 +10,11 @@ import { TSwalOptions } from '$/types/swal';
 import { IProps as StatisticsProps } from '../../components/Statistics';
 
 export const getStatistics = ({ data, t }: { data: IDuckDetailsLocked; t: TFunction }): StatisticsProps['items'] => {
-    const { veggFarmingParams } = data || {};
+    const { veggFarmingParams, veggFarmingPower } = data || {};
     return [
         {
             title: t('duckpage.main_tab.on_farming.statistics.farming_power'),
-            value: `${veggFarmingParams?.farmingPower || 0} Farming Power`,
+            value: `${veggFarmingPower || 0} Farming Power`,
         },
         {
             title: t('duckpage.main_tab.on_farming.statistics.total_claimed'),

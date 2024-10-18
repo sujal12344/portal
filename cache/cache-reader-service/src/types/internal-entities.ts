@@ -67,6 +67,8 @@ export interface DuckProps {
     productivity?: number;
     basePower?: number;
     veggBasePower?: number;
+    farmingPower?: number;
+    veggFarmingPower?: number;
 }
 
 export interface TurtleProps {
@@ -102,6 +104,7 @@ export interface MutantProps {
     excluded: boolean;
     productivity?: number;
     basePower?: number;
+    farmingPower?: number;
 }
 
 export interface CanineProps {
@@ -120,6 +123,7 @@ export interface CanineProps {
     excluded: boolean;
     productivity?: number;
     basePower?: number;
+    farmingPower?: number;
 }
 
 export interface FelineProps {

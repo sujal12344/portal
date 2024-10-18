@@ -108,6 +108,8 @@ export const projectDuck = (): PipelineStage => ({
         auction: 1,
         basePower: '$props.basePower',
         veggBasePower: '$props.veggBasePower',
+        farmingPower: '$props.farmingPower',
+        veggFarmingPower: '$props.veggFarmingPower',
     },
 });
 

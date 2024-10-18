@@ -131,6 +131,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
         animalId: animalId,
         name: string,
         basePower: number | undefined,
+        farmingPower: number | undefined,
         owner: string | undefined,
         rarity: number | undefined,
         global: number | undefined,
@@ -138,7 +139,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
     ): Promise<{
         production: number;
         stakedBefore: boolean;
-        exactFp: number | undefined;
+        farmingPower?: number | undefined;
         estimatedBasePower?: number;
         global: number;
         toClaim: number;
@@ -146,22 +147,21 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
         assetInterest: number;
         claimed: number;
     }> => {
-        if (basePower && owner && rarity) {
+        if (farmingPower && owner && rarity) {
             const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
                 `address_${owner}_asset_${animalId}_lastCheckInterest`,
-                `address_${owner}_asset_${animalId}_farmingPower`,
                 `${owner}_asset_${animalId}_claimed`,
             ]);
             const assetInterest = assetInfo.find(
                 (entry) => entry.key === `address_${owner}_asset_${animalId}_lastCheckInterest`,
             )?.value;
-            const fullFP = Math.floor(Math.floor((basePower / 100) * Math.floor(rarity)));
+
             const claimed = assetInfo.find((entry) => entry.key === `${owner}_asset_${animalId}_claimed`)?.value;
 
             const toClaim = this.calculateToClaim({
                 currentInterest: globalInterest ?? int(0),
                 assetLastCheckInterest: assetInterest,
-                farmingPower: fullFP ?? int(0),
+                farmingPower,
             });
             return {
                 stakedBefore: true,
@@ -170,24 +170,23 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
                 toClaim: toClaim,
                 globalInterest: globalInterest || 0,
                 assetInterest: assetInterest || 0,
-                exactFp: fullFP,
+                farmingPower,
                 claimed: claimed || 0,
             };
         }
+
         const height = await this.helperService.getBlockchainHeight();
-        const multplier =
-            ((height - Number(process.env.FARMING_CALCULATION_VALUE || 3750000)) * 100) / (60 * 24 * 30 * 3);
+        const multplier = ((height - Number(process.env.FARMING_CALCULATION_VALUE)) * 100) / (60 * 24 * 30 * 3);
         const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
-        const output = (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
+        const estimatedBasePower = basePower || (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
         return {
-            estimatedBasePower: output,
+            estimatedBasePower,
             stakedBefore: false,
             global: global || 0,
             production: 0,
             toClaim: 0,
             globalInterest: globalInterest || 0,
             assetInterest: 0,
-            exactFp: 0,
             claimed: 0,
         };
     };

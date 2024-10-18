@@ -15,6 +15,7 @@ const convertFelineProps = (felineProps: Internal.FelineProps): External.AnimalP
     genotype: felineProps.genotype,
     productivity: felineProps.productivity,
     basePower: felineProps.basePower,
+    farmingPower: felineProps.farmingPower,
 });
 
 const convertFeline = (feline: Internal.FelineEntity): External.AnimalEntity => ({

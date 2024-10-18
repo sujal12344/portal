@@ -4,6 +4,7 @@ export const Canines = {
     CCCCCCCC: { name: 'Shiba Machina' },
     DDDDDDDD: { name: 'Chihuahua Cyclotron' },
     EEEEEEEE: { name: 'Beaglebyte Prime' },
+    WWWWHWTF: { name: 'HWEEN Canine 2024', unique: true },
     A: ['Bu', 'll', 'dog', ' ', 'En', 'cr', 'yp', 'tor'],
     B: ['Sh', 'ep', 'he', 'rd', ' ', 'Pro', 'to', 'type'],
     C: ['S', 'hi', 'ba', ' ', 'Ma', 'c', 'hi', 'na'],
@@ -36,6 +37,7 @@ export const CANINE_COLORS = {
     B: 'a955eb',
     C: '319851',
     D: '52c5ff',
+    U: 'E6D4EF',
 };
 
 export const CanineColorNames = {

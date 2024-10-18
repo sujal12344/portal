@@ -18,10 +18,10 @@ export interface Mutant extends CommonNft {
     connections: Connection[];
     locks: Lock[];
     basePower?: number;
+    farmingPower?: number;
 }
 
 export interface EnrichedMutant extends Mutant {
-    farmingPower?: number;
     farmingParams: {
         estimatedFarmingPower?: number;
         stakedBefore: boolean;

@@ -59,6 +59,8 @@ export interface DuckProps {
     productivity?: number;
     basePower?: number;
     veggBasePower?: number;
+    farmingPower?: number;
+    veggFarmingPower?: number;
 }
 
 export interface TurtleProps {
@@ -86,6 +88,7 @@ export interface MutantProps {
     grownFrom?: string;
     productivity?: number;
     basePower?: number;
+    farmingPower?: number;
 }
 
 export interface AnimalProps {
@@ -100,6 +103,7 @@ export interface AnimalProps {
     grownFrom?: string;
     productivity?: number;
     basePower?: number;
+    farmingPower?: number;
 }
 
 export interface DuckEntity extends NftEntity, DuckProps {

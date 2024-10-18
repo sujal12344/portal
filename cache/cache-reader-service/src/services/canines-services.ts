@@ -15,6 +15,7 @@ const convertCanineProps = (canineProps: Internal.CanineProps): External.AnimalP
     genotype: canineProps.genotype,
     productivity: canineProps.productivity,
     basePower: canineProps.basePower,
+    farmingPower: canineProps.farmingPower,
 });
 
 const convertCanine = (canine: Internal.CanineEntity): External.AnimalEntity => ({
