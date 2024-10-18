@@ -140,6 +140,7 @@ class LocalCache {
         this.lastIssuedTurtleNumber = lastIssuedTurtleNumber;
         this.lastIssuedCanineNumber = lastIssuedCanineNumber;
         this.lastIssuedFelineNumber = lastIssuedFelineNumber;
+        this.lastIssuedMutantNumber = lastIssuedMutantNumber;
     }
 
     async setup({ currentNftHeight }: { currentNftHeight: number }): Promise<void> {
@@ -178,6 +179,7 @@ class LocalCache {
         this.lastIssuedTurtleNumber = lastIssuedTurtleNumber;
         this.lastIssuedCanineNumber = lastIssuedCanineNumber;
         this.lastIssuedFelineNumber = lastIssuedFelineNumber;
+        this.lastIssuedMutantNumber = lastIssuedMutantNumber;
 
         tokens.forEach((collectiveFarm, tokenId) => this.collectiveFarmByShareAssetId.set(tokenId, collectiveFarm));
         nftCache.forEach((nft) => this.indexedNfts.add(nft));

@@ -74,8 +74,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
     await nftsRepository.setOwner(assetId, owner);
 
     if (isDuck({ name })) {
-        console.log(name, 'duck name');
-        const { breederDappAddress, incubatorDappAddress, repository, animal } = adaptAnimalRepository(name);
+        const { breederDappAddress, animal } = adaptAnimalRepository(name);
         const genesTemplate = getGenesTemplate(name);
         const color = getDuckColor(name);
         const generation = getDuckGeneration(name);
@@ -84,7 +83,8 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         let issueNumber: number;
         console.log('printing debug data', animalResponse, assetId, localCache.lastIssuedDuckNumber);
         if (!animalResponse) {
-            issueNumber = localCache.lastIssuedDuckNumber + 1;
+            localCache.lastIssuedDuckNumber += 1;
+            issueNumber = localCache.lastIssuedDuckNumber;
         } else {
             issueNumber = animalResponse.issueNumber;
         }
@@ -156,7 +156,8 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         const animalResponse = await turtlesRepository.getOneAnimal(assetId);
         let issueNumber: number;
         if (!animalResponse) {
-            issueNumber = localCache.lastIssuedTurtleNumber + 1;
+            localCache.lastIssuedTurtleNumber += 1;
+            issueNumber = localCache.lastIssuedTurtleNumber;
         } else {
             issueNumber = animalResponse.issueNumber;
         }
@@ -256,12 +257,12 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
 
         if (!animalResponse) {
             if (animal === 'CANI') {
-                issueNumber = localCache.lastIssuedCanineNumber + 1;
                 localCache.lastIssuedCanineNumber += 1;
+                issueNumber = localCache.lastIssuedCanineNumber;
             }
             if (animal === 'FELI') {
-                issueNumber = localCache.lastIssuedFelineNumber + 1;
                 localCache.lastIssuedFelineNumber += 1;
+                issueNumber = localCache.lastIssuedFelineNumber;
             }
         } else {
             issueNumber = animalResponse.issueNumber;
@@ -277,14 +278,16 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             ? await getAnimalsParents(transaction, startHatchingTxId, breederDappAddress, animal)
             : [];
 
-        await repository.upsertProps({
-            assetId,
-            color,
-            genotype,
-            generation,
-            genesTemplate,
-            issueNumber,
-        });
+        if ('upsertProps' in repository) {
+            await repository.upsertProps({
+                assetId,
+                color,
+                genotype,
+                generation,
+                genesTemplate,
+                issueNumber,
+            });
+        }
 
         await achievementsProcessor.processNewAnimal({
             assetId,

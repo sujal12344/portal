@@ -25,8 +25,8 @@ class CaninesAchievementsProcessor extends AnimalsAchievementsProcessor {
     private static _instance: CaninesAchievementsProcessor;
     achievementsPermissison = caninesAchievementsPermission;
     repository = caninesRepository;
-    FINISHED_GENES = [];
-    COLORS = ['A', 'B', 'C', 'D'];
+    FINISHED_GENES = ['A'];
+    COLORS = ['B', 'C', 'D', 'E'];
 
     private constructor() {
         super();

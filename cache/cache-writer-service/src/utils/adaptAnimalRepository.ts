@@ -2,11 +2,14 @@ import { configService } from '../../../cache-common/ConfigService';
 import caninesRepository from '../repositories/canine';
 import ducksRepository from '../repositories/ducks';
 import felinesRepository from '../repositories/feline';
+import mutantsRepository from '../repositories/mutants';
 import turtlesRepository from '../repositories/turtles';
 import CaninesAchievementsProcessor from '../services/achievements/CaninesAchievementsProcessor';
 import DucksAchievementsProcessor from '../services/achievements/DucksAchievementsProcessor';
 import FelinesAchievementsProcessor from '../services/achievements/FelinesAchievementsProcessor';
+import MutantsAchievementsProcessor from '../services/achievements/MutantsAchievementsProcessor';
 import TurtlesAchievementsProcessor from '../services/achievements/TurtleAchievementsProcessor';
+import { AnimalsRepository } from '../types';
 
 const DUCKS_INCUBATOR_DAPP_ADDRESS = configService.getValue('INCUBATOR_DAPP_ADDRESS');
 const DUCKS_BREEDER_DAPP_ADDRESS = configService.getValue('BREEDER_DAPP_ADDRESS');
@@ -20,9 +23,14 @@ const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAP
 const responseAnimalRepository = (
     incubator: string,
     breeder: string,
-    repository,
+    repository: Exclude<AnimalsRepository, typeof mutantsRepository>,
     animal: string,
-    achievementsProcessor,
+    achievementsProcessor:
+        | DucksAchievementsProcessor
+        | TurtlesAchievementsProcessor
+        | MutantsAchievementsProcessor
+        | CaninesAchievementsProcessor
+        | FelinesAchievementsProcessor,
 ) => {
     return {
         incubatorDappAddress: incubator,
@@ -70,8 +78,8 @@ export const adaptAnimalRepository = (animalType: string) => {
                 incubatorDappAddress,
                 breederDappAddress,
                 repository,
-                achievementsProcessor,
                 key,
+                achievementsProcessor,
             );
         }
     }
