@@ -1,9 +1,9 @@
 {
     "development": {
-        "NODE_URL": "https://nodes-testnet.wavesnodes.com",
+        "NODE_URL": "https:/testnet.node.blackturtle.eu",
         "GRPC_URL": "nodes-testnet.wavesnodes.com:6881",
         "API_GRPC_URL": "nodes-testnet.wavesnodes.com:6870",
-        "RESERVE_NODE_URL": "https://nodes-testnet.wavesnodes.com",
+        "RESERVE_NODE_URL": "https:/testnet.node.blackturtle.eu",
         "MONGO_USER": "root",
         "MONGO_PASS": "example",
         "MONGO_HOST": "localhost",
