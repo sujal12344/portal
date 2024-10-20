@@ -63,7 +63,7 @@ abstract class CommonUrlRecord {
                 console.log('NODE_URL WAS NOT DEFINED IN PRODUCTION');
                 return 'https://cluster.node.turtlenetwork.eu';
             }
-            return 'https:/testnet.node.blackturtle.eu';
+            return 'https://testnet.node.blackturtle.eu';
         }
         console.log('NODE_URL WAS DEFINED', process.env.NODE_URL);
         return process.env.NODE_URL;
