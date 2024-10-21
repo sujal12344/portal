@@ -1,6 +1,7 @@
 import { Types } from 'mongoose';
 import type { NftName } from '../../../cache-common/types';
 import { type LockedNft, LockedNftsModel, type Nft, NftOwnershipModel, NftsModel } from '../../../cache-common/models';
+import BlacklistedNftsModel, { BlacklistedNft } from '../../../cache-common/models/blacklisted-nfts';
 
 const nftsRepository = {
     getForCache: (): Promise<Array<{ assetId: nftId; owner: addressId; name: NftName }>> => {
@@ -65,6 +66,17 @@ const nftsRepository = {
             { upsert: true },
         ).exec();
     },
+
+    setBlacklisted: async (blacklistedId: string, newNftAssetId: string): Promise<void> => {
+        BlacklistedNftsModel.updateOne(
+            { assetId: blacklistedId },
+            {
+                $set: {
+                    assetId: blacklistedId,
+                    newNftAssetId,
+                },
+            },
+        );
 
     getNftWithEmptyOwner: async (types?: string[]) => {
         if (types) {
@@ -161,6 +173,37 @@ const nftsRepository = {
 
     getNftByAssetId: async (assetId: string): Promise<Nft> => {
         return NftsModel.findOne({ assetId }).exec();
+    },
+
+    getBlacklistedById: async (assetId: string): Promise<BlacklistedNft> => {
+        return BlacklistedNftsModel.findOne({ assetId }).exec();
+    },
+
+    replaceAssetId: async (blacklistedId: string, newAssetId: string): Promise<void> => {
+        const blacklistedDocNft = await NftsModel.findOne({ assetId: blacklistedId }).exec();
+        const newAssetDocNft = await NftsModel.findOne({ assetId: newAssetId }).exec();
+
+        const blacklistedDocOwnership = await NftOwnershipModel.findOne({ assetId: blacklistedId }).exec();
+        const newAssetDocOwnership = await NftOwnershipModel.findOne({ assetId: newAssetId }).exec();
+
+        const blacklistedDocLocked = await LockedNftsModel.findOne({ assetId: blacklistedId }).exec();
+        const newAssetDocLocked = await LockedNftsModel.findOne({ assetId: newAssetId }).exec();
+
+        if (blacklistedDocNft && newAssetDocNft) {
+            await NftsModel.deleteOne({ assetId: newAssetId }).exec();
+        }
+
+        if (blacklistedDocOwnership && newAssetDocOwnership) {
+            await NftOwnershipModel.deleteOne({ assetId: newAssetId }).exec();
+        }
+
+        if (blacklistedDocLocked && newAssetDocLocked) {
+            await LockedNftsModel.deleteOne({ assetId: newAssetId }).exec();
+        }
+
+        await NftsModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec();
+        await NftOwnershipModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec();
+        await LockedNftsModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec();
     },
 };
 

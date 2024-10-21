@@ -241,6 +241,24 @@ const felinesRepository = {
         await FelinePropsModel.updateOne({ assetId }, { $set: { basePower } }).exec();
     },
 
+    replaceAssetId: async (blacklistedId: string, newAssetId: string): Promise<void> => {
+        const blacklistedDocProps = await FelinePropsModel.findOne({ assetId: blacklistedId }).exec();
+        const newAssetDocProps = await FelinePropsModel.findOne({ assetId: newAssetId }).exec();
+        const blacklistedDocConnection = await FelineConnectionModel.findOne({ assetId: blacklistedId }).exec();
+        const newAssetDocConnection = await FelineConnectionModel.findOne({ assetId: newAssetId }).exec();
+
+        if (blacklistedDocProps && newAssetDocProps) {
+            await FelinePropsModel.deleteOne({ assetId: newAssetId }).exec();
+        }
+        if (blacklistedDocConnection && newAssetDocConnection) {
+            await FelineConnectionModel.deleteOne({ assetId: newAssetId }).exec();
+        }
+
+        await Promise.all([
+            FelinePropsModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec(),
+            FelineConnectionModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec(),
+        ]);
+
     addFarmingPower: async (assetId: string, farmingPower: number): Promise<void> => {
         await FelinePropsModel.updateOne({ assetId }, { $set: { farmingPower } }).exec();
     },

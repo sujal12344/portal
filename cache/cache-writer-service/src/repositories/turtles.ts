@@ -249,12 +249,34 @@ const turtlesRepository = {
     },
 
     getTurtlesWithoutBasePower: async (): Promise<TurtleProps[]> => {
-        const turtles = await TurtlePropsModel.find({ basePower: { $exists: false } }).exec();
+        const turtles = await TurtlePropsModel.find({
+            basePower: { $exists: false },
+            genotype: { $exists: true },
+        }).exec();
         return turtles;
     },
 
     addBasePower: async (assetId: string, basePower: number): Promise<void> => {
         await TurtlePropsModel.updateOne({ assetId }, { $set: { basePower } }).exec();
+    },
+
+    replaceAssetId: async (blacklistedId: string, newAssetId: string): Promise<void> => {
+        const blacklistedDocProps = await TurtlePropsModel.findOne({ assetId: blacklistedId }).exec();
+        const newAssetDocProps = await TurtlePropsModel.findOne({ assetId: newAssetId }).exec();
+        const blacklistedDocConnection = await TurtleConnectionModel.findOne({ assetId: blacklistedId }).exec();
+        const newAssetDocConnection = await TurtleConnectionModel.findOne({ assetId: newAssetId }).exec();
+
+        if (blacklistedDocProps && newAssetDocProps) {
+            await TurtlePropsModel.deleteOne({ assetId: newAssetId }).exec();
+        }
+        if (blacklistedDocConnection && newAssetDocConnection) {
+            await TurtleConnectionModel.deleteOne({ assetId: newAssetId }).exec();
+        }
+
+        await Promise.all([
+            TurtlePropsModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec(),
+            TurtleConnectionModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec(),
+        ]);
     },
 };
 

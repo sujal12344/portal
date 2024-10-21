@@ -37,8 +37,9 @@ const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAP
 function getAssetId(str) {
     const regex = /^asset_(.*?)_children$/;
     const match = str.match(regex);
+    const blacklistedRegex = /^(.*?)_blacklisted$/;
 
-    if (match) {
+    if (match && !blacklistedRegex) {
         return match[1];
     }
 
@@ -103,6 +104,7 @@ const processBatch = async (batch) => {
                 const { name, assetId } = process;
 
                 const nft = await nftsRepository.getNftByAssetId(assetId);
+
                 if (!nft) {
                     const response = await processCreateNft(process);
                     console.log('New NFT has been created:', response);
@@ -163,7 +165,7 @@ const processUpdateNft = async () => {
     const mutants = await mutantsRepository.getAllMutantsProps({});
     const canines = await caninesRepository.getAllCaninesProps({});
     const felines = await felinesRepository.getAllFelinesProps({});
-
+  
     const urls = {
         duck: `${NODE_URL}/addresses/data/${DUCK_BREEDER_DAPP_ADDRESS}?matches=.%2A(_children).%2A`,
         turtle: `${NODE_URL}/addresses/data/${TURTLES_BREEDER_DAPP_ADDRESS}?matches=.%2A(_children).%2A`,

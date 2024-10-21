@@ -241,12 +241,31 @@ const caninesRepository = {
         await CaninePropsModel.updateOne({ assetId }, { $set: { basePower } }).exec();
     },
 
+    replaceAssetId: async (blacklistedId: string, newAssetId: string): Promise<void> => {
+        const blacklistedDocProps = await CaninePropsModel.findOne({ assetId: blacklistedId }).exec();
+        const newAssetDocProps = await CaninePropsModel.findOne({ assetId: newAssetId }).exec();
+        const blacklistedDocConnection = await CanineConnectionModel.findOne({ assetId: blacklistedId }).exec();
+        const newAssetDocConnection = await CanineConnectionModel.findOne({ assetId: newAssetId }).exec();
+
+        if (blacklistedDocProps && newAssetDocProps) {
+            await CaninePropsModel.deleteOne({ assetId: newAssetId }).exec();
+        }
+        if (blacklistedDocConnection && newAssetDocConnection) {
+            await CanineConnectionModel.deleteOne({ assetId: newAssetId }).exec();
+        }
+
+        await Promise.all([
+            CaninePropsModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec(),
+            CanineConnectionModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec(),
+        ]);
+
     addFarmingPower: async (assetId: string, farmingPower: number): Promise<void> => {
         await CaninePropsModel.updateOne({ assetId }, { $set: { farmingPower } }).exec();
     },
 
     removeFarmingPower: async (assetId: string): Promise<void> => {
         await CaninePropsModel.updateOne({ assetId }, { $unset: { farmingPower: null } }).exec();
+
     },
 };
 

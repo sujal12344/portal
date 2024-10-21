@@ -63,14 +63,14 @@
         "HUNT_TRANSFER_SEED": "",
         "REDIS_URL": "redis://127.0.0.1:6379",
         "SKILL_TREE_DAPP": "3P5x9RxuqbMaVFPsaycvXHeFZXPmcswxA1c",
-        "RENT_DAPP_ADDRESS": "3P355gZeQTTSwE5Cynz9FQekvWJRhASBHFC",
+        "RENT_DAPP_ADDRESS": "3PEgzEYXMbAHU4ZuAPrd6HanY4LW4Ee5J6F",
         "CACHE_READER_URL": "https://cache.staging.wavesducks.com",
         "CACHE_WRITER_URL": "http://localhost:8006",
         "AUCTION_DAPP_ADDRESS": "3PEBtiSVLrqyYxGd76vXKu8FFWWsD1c5uYG",
         "HUNT_MULTIPLIERS_DAPP_ADDRESS": "3PKT5NZDqGVLuetk8J94Mqz5w9oCr8m3Z1h",
         "WEARABLES_DAPP_ADDRESS": "3PCxXZk5r9nL8ppcqRjDAqeYWzRQSDapxWw",
         "LOOT_BOXES_DAPP_ADDRESS": "3P5E9xamcWoymiqLx8ZdmR7o4fJSRMGp1WR",
-        "XMAS_STBLE_DAPP_ADDRESS": "3PPyYYmEkvneaAoBPLCe3BEmtzTiKdco91x"
+        "XMAS_STBLE_DAPP_ADDRESS": "3PAehH4ZP62QEj4swakf6FU9CLaVvY3qddh"
     },
     "production": {
         "NODE_URL": "https://cluster.node.turtlenetwork.eu",
@@ -95,13 +95,13 @@
         "HUNT_TRANSFER_SEED": "",
         "REDIS_URL": "redis://redis:6379",
         "SKILL_TREE_DAPP": "3P5gckRPNh1ve5mZS4SkFY3T8pYqaApjqCi",
-        "RENT_DAPP_ADDRESS": "3P355gZeQTTSwE5Cynz9FQekvWJRhASBHFC",
+        "RENT_DAPP_ADDRESS": "3PEgzEYXMbAHU4ZuAPrd6HanY4LW4Ee5J6F",
         "CACHE_READER_URL": "http://cache-reader:8005",
         "CACHE_WRITER_URL": "http://cache-writer:8006",
         "AUCTION_DAPP_ADDRESS": "3PEBtiSVLrqyYxGd76vXKu8FFWWsD1c5uYG",
         "HUNT_MULTIPLIERS_DAPP_ADDRESS": "3PKT5NZDqGVLuetk8J94Mqz5w9oCr8m3Z1h",
         "WEARABLES_DAPP_ADDRESS": "3PCxXZk5r9nL8ppcqRjDAqeYWzRQSDapxWw",
         "LOOT_BOXES_DAPP_ADDRESS": "3P5E9xamcWoymiqLx8ZdmR7o4fJSRMGp1WR",
-        "XMAS_STBLE_DAPP_ADDRESS": "3PPyYYmEkvneaAoBPLCe3BEmtzTiKdco91x"
+        "XMAS_STBLE_DAPP_ADDRESS": "3PAehH4ZP62QEj4swakf6FU9CLaVvY3qddh"
     }
 }

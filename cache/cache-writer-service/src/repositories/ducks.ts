@@ -280,6 +280,24 @@ const ducksRepository = {
         await DuckPropsModel.updateOne({ assetId }, { $set: { veggBasePower } }).exec();
     },
 
+    replaceAssetId: async (blacklistedId: string, newAssetId: string): Promise<void> => {
+        const blacklistedDocProps = await DuckPropsModel.findOne({ assetId: blacklistedId }).exec();
+        const newAssetDocProps = await DuckPropsModel.findOne({ assetId: newAssetId }).exec();
+        const blacklistedDocConnection = await DuckConnectionModel.findOne({ assetId: blacklistedId }).exec();
+        const newAssetDocConnection = await DuckConnectionModel.findOne({ assetId: newAssetId }).exec();
+
+        if (blacklistedDocProps && newAssetDocProps) {
+            await DuckPropsModel.deleteOne({ assetId: newAssetId }).exec();
+        }
+        if (blacklistedDocConnection && newAssetDocConnection) {
+            await DuckConnectionModel.deleteOne({ assetId: newAssetId }).exec();
+        }
+
+        await Promise.all([
+            DuckPropsModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec(),
+            DuckConnectionModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec(),
+        ]);
+
     addVeggFarmingPower: async (assetId: string, veggFarmingPower: number): Promise<void> => {
         await DuckPropsModel.updateOne({ assetId }, { $set: { veggFarmingPower } }).exec();
     },
