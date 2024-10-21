@@ -349,6 +349,10 @@ jobs:
       runs-on: waves
       container:
         image: tkhoa2711/debian-curl
+      permissions:
+        contents: write
+        pull-requests: write
+        repository-projects: write
       steps:
         - name: Deploy
           uses: appleboy/ssh-action@master

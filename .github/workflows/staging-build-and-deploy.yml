@@ -353,6 +353,10 @@ jobs:
     runs-on: waves
     container:
       image: tkhoa2711/debian-curl
+    permissions:
+      contents: write
+      pull-requests: write
+      repository-projects: write
     steps:
       - name: Stop web tag
         #if: needs.check-changes.outputs.web-has-changes == 'true'
