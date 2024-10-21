@@ -258,6 +258,7 @@ const caninesRepository = {
             CaninePropsModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec(),
             CanineConnectionModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec(),
         ]);
+    },
 
     addFarmingPower: async (assetId: string, farmingPower: number): Promise<void> => {
         await CaninePropsModel.updateOne({ assetId }, { $set: { farmingPower } }).exec();
@@ -265,7 +266,6 @@ const caninesRepository = {
 
     removeFarmingPower: async (assetId: string): Promise<void> => {
         await CaninePropsModel.updateOne({ assetId }, { $unset: { farmingPower: null } }).exec();
-
     },
 };
 

@@ -77,6 +77,7 @@ const nftsRepository = {
                 },
             },
         );
+    },
 
     getNftWithEmptyOwner: async (types?: string[]) => {
         if (types) {

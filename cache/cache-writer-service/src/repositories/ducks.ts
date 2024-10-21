@@ -297,6 +297,7 @@ const ducksRepository = {
             DuckPropsModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec(),
             DuckConnectionModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec(),
         ]);
+    },
 
     addVeggFarmingPower: async (assetId: string, veggFarmingPower: number): Promise<void> => {
         await DuckPropsModel.updateOne({ assetId }, { $set: { veggFarmingPower } }).exec();

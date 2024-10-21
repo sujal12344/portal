@@ -28,7 +28,7 @@ RUN apt-get update \
 RUN npm install pm2 -g
 COPY yarn.lock /app/
 COPY config-overrides.js /app/
-COPY --from=build-stage:16 /app/build/ /app/build
+COPY --from=build-stage /app/build/ /app/build
 COPY ./src /app/src
 COPY ./backend /app/backend
 COPY ./shared /app/shared

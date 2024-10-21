@@ -258,6 +258,7 @@ const felinesRepository = {
             FelinePropsModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec(),
             FelineConnectionModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec(),
         ]);
+    },
 
     addFarmingPower: async (assetId: string, farmingPower: number): Promise<void> => {
         await FelinePropsModel.updateOne({ assetId }, { $set: { farmingPower } }).exec();
