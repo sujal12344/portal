@@ -19,7 +19,7 @@ concurrency:
 jobs:
   check-changes:
     name: Changes
-    runs-on: waves
+    runs-on: checks
     container:
       image: tkhoa2711/debian-curl
     steps:
@@ -77,7 +77,7 @@ jobs:
 
   image-lint:
     name: Image eslint
-    runs-on: waves
+    runs-on: checks
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -104,7 +104,7 @@ jobs:
 
   image-typescript-needs-fixing:
     name: Image typescript
-    runs-on: waves
+    runs-on: checks
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -133,7 +133,7 @@ jobs:
 
   frontend-lint:
     name: Frontend eslint
-    runs-on: waves
+    runs-on: checks
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -160,7 +160,7 @@ jobs:
 
   frontend-typescript:
     name: Frontend typescript
-    runs-on: waves
+    runs-on: checks
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -187,7 +187,7 @@ jobs:
 
   backend-lint:
     name: Backend eslint
-    runs-on: waves
+    runs-on: checks
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -214,7 +214,7 @@ jobs:
 
   backend-integration-test:
     name: Backend integration test
-    runs-on: waves
+    runs-on: checks
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -241,7 +241,7 @@ jobs:
 
   backend-typescript:
     name: Backend typescript
-    runs-on: waves
+    runs-on: checks
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -268,7 +268,7 @@ jobs:
 
   hunt-lint:
     name: hunt eslint
-    runs-on: waves
+    runs-on: checks
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -295,7 +295,7 @@ jobs:
 
   hunt-typescript-needs-fixing:
     name: hunt typescript
-    runs-on: waves
+    runs-on: checks
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
@@ -328,7 +328,7 @@ jobs:
     ##This is a known issue and so we need to disable for pull_request
     #https://github.com/GoogleContainerTools/kaniko/issues/3011
     if: github.event_name != 'pull_request'
-    runs-on: waves
+    runs-on: checks
     needs:
       [
         backend-typescript,
@@ -363,7 +363,7 @@ jobs:
 
   build-scan-kaniko-test:
     name: Build docker kaniko scan image
-    runs-on: waves
+    runs-on: checks
     ##This is a known issue and so we need to disable for pull_request
     #https://github.com/GoogleContainerTools/kaniko/issues/3011
     if: github.event_name != 'pull_request'
@@ -405,7 +405,7 @@ jobs:
 
   build-cache-kaniko-test:
     name: Build docker kaniko cache image
-    runs-on: waves
+    runs-on: checks
     ##This is a known issue and so we need to disable for pull_request
     #https://github.com/GoogleContainerTools/kaniko/issues/3011
     if: github.event_name != 'pull_request'
@@ -447,7 +447,7 @@ jobs:
 
   build-cache-reader-kaniko-test:
     name: Build docker kaniko cache reader image
-    runs-on: waves
+    runs-on: checks
     ##This is a known issue and so we need to disable for pull_request
     #https://github.com/GoogleContainerTools/kaniko/issues/3011
     if: github.event_name != 'pull_request'
@@ -489,7 +489,7 @@ jobs:
 
   build-hunt-kaniko-test:
     name: Build docker kaniko hunt image
-    runs-on: waves
+    runs-on: checks
     ##This is a known issue and so we need to disable for pull_request
     #https://github.com/GoogleContainerTools/kaniko/issues/3011
     if: github.event_name != 'pull_request'
@@ -533,7 +533,7 @@ jobs:
 
   build-images-kaniko-test:
     name: Build docker kaniko images image
-    runs-on: waves
+    runs-on: checks
     ##This is a known issue and so we need to disable for pull_request
     #https://github.com/GoogleContainerTools/kaniko/issues/3011
     if: github.event_name != 'pull_request'
@@ -575,7 +575,7 @@ jobs:
 
   sonar:
     name: Sonar
-    runs-on: waves
+    runs-on: checks
     container:
       image: tkhoa2711/debian-curl
     steps:
