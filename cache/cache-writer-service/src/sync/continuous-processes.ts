@@ -18,7 +18,6 @@ export default async function continuosProcesses() {
         nftsOwnerProcessor,
         issueNumberProcessor,
         parentsProcessor,
-        basePowerTurtleProcessor,
         replaceStolenProcessor,
         basePowerProcessor,
         excludedProcessor,
