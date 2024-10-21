@@ -2290,7 +2290,10 @@ class Portfolio extends React.Component<IProps, IState> {
                                             />
                                         ))}
                                         {arrayArtifacts.map((artefact) => {
-                                            if (!Object.keys(ITEM_GROUP).some((item) => item === artefact.item.name))
+                                            if (
+                                                process.env.NODE_ENV !== 'production' &&
+                                                !Object.keys(ITEM_GROUP).some((item) => item === artefact.item.name)
+                                            )
                                                 return; // Prevents items that were minted incorrectly or that were not added to the items array from being entered.
 
                                             return (
