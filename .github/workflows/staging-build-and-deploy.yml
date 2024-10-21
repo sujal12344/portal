@@ -9,7 +9,7 @@ env:
 jobs:
   check-changes:
     name: Changes
-    runs-on: waves
+    runs-on: all
     container:
       image: tkhoa2711/debian-curl
     steps:
@@ -130,7 +130,7 @@ jobs:
 
   prepare:
     name: Prepare for build
-    runs-on: waves
+    runs-on: all
     container:
       image: tkhoa2711/debian-curl
     permissions:
@@ -147,7 +147,7 @@ jobs:
 
   build-web-kaniko:
     name: Build docker kaniko web image
-    runs-on: waves
+    runs-on: all
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.web-has-changes == 'true'
     container:
@@ -177,7 +177,7 @@ jobs:
 
   build-scan-kaniko:
     name: Build docker kaniko scan image
-    runs-on: waves
+    runs-on: all
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.scan-has-changes == 'true'
     container:
@@ -208,7 +208,7 @@ jobs:
 
   build-cache-writer-kaniko:
     name: Build docker kaniko cache image
-    runs-on: waves
+    runs-on: all
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
     container:
@@ -239,7 +239,7 @@ jobs:
 
   build-cache-reader-kaniko:
     name: Build docker kaniko cache reader image
-    runs-on: waves
+    runs-on: all
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
     container:
@@ -270,7 +270,7 @@ jobs:
 
   build-hunt-kaniko:
     name: Build docker kaniko hunt image
-    runs-on: waves
+    runs-on: all
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.hunt-has-changes == 'true'
     container:
@@ -301,7 +301,7 @@ jobs:
 
   build-images-kaniko:
     name: Build docker kaniko images image
-    runs-on: waves
+    runs-on: all
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.images-has-changes == 'true'
     container:
