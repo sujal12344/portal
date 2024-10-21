@@ -291,7 +291,7 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                 const animalRepository = unstakeAnimalInvoked[1];
                 const animalDapp = unstakeAnimalInvoked[0];
 
-                for (const assetId of nftsTransfers.toAddress(animalDapp)) {
+                for (const assetId of nftsTransfers.fromAddress(animalDapp)) {
                     await unlockNft({ assetId });
 
                     if ('removeFarmingPower' in animalRepository) await animalRepository.removeFarmingPower(assetId);
