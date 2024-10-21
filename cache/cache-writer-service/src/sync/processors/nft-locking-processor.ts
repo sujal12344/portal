@@ -287,14 +287,15 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
             const unstakeAnimalInvoked = Object.entries(animalFarmingDappMap).find(([dapp, repository]) =>
                 hasInvocationOf(dapp).methods('unstakeNFT'),
             );
+
             if (unstakeAnimalInvoked) {
                 const animalRepository = unstakeAnimalInvoked[1];
-                const animalDapp = unstakeAnimalInvoked[0];
 
-                for (const assetId of nftsTransfers.fromAddress(animalDapp)) {
-                    await unlockNft({ assetId });
+                for (const { asset } of nftsTransfers.all()) {
+                    await unlockNft({ assetId: asset });
 
-                    if ('removeFarmingPower' in animalRepository) await animalRepository.removeFarmingPower(assetId);
+
+                    if ('removeFarmingPower' in animalRepository) await animalRepository.removeFarmingPower(asset);
                 }
             }
 
