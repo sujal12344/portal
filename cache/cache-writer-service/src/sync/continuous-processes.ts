@@ -30,7 +30,12 @@ export default async function continuosProcesses() {
     sendMessage({ text: `SYNCING DATA STARTED ${process.env.NODE_ENV}` });
     for (const p of processes) {
         sendMessage({ text: `SYNCING DATA STARTED ${process.env.NODE_ENV} ${p.name}` });
-        await p();
+        try {
+            await p();
+        } catch (e) {
+            console.error(e);
+            sendMessage({ text: `SYNCING DATA ERROR ${process.env.NODE_ENV} ${p.name} ${e}` });
+        }
         sendMessage({ text: `SYNCING DATA FINISHED ${process.env.NODE_ENV} ${p.name}` });
     }
     await sendMessage({ text: `SYNCING DATA FINISHED ${process.env.NODE_ENV}` });
