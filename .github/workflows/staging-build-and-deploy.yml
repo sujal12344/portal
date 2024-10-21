@@ -146,7 +146,7 @@ jobs:
           tag_prefix:
 
   build-web-kaniko:
-    name: Build docker kaniko web image
+    name: Build docker kaniko a web image
     runs-on: all
     needs: [check-changes, prepare]
     if: needs.check-changes.outputs.web-has-changes == 'true'

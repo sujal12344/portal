@@ -324,7 +324,7 @@ jobs:
 
 
   build-web-kaniko-test:
-    name: Build docker kaniko web image
+    name: Build docker kaniko a web image
     ##This is a known issue and so we need to disable for pull_request
     #https://github.com/GoogleContainerTools/kaniko/issues/3011
     if: github.event_name != 'pull_request'
