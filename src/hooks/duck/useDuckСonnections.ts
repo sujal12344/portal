@@ -9,7 +9,7 @@ export const duckConnectionsQueryKey = (nftId: duckId): string[] => ['duck-conne
 
 const useDuckConnections = (nftId: duckId): UseQueryResult<DuckConnection[]> =>
     useQuery(duckConnectionsQueryKey(nftId), () => ducksService.fetchDuckConnections(nftId), {
-        staleTime: 2 * ONE_SECOND,
+        staleTime: 20 * ONE_SECOND,
     });
 
 export default useDuckConnections;

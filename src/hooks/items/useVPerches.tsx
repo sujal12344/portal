@@ -19,7 +19,7 @@ export const useVPerchPrice = (): UseQueryResult<eggint> => {
     const address = useSelector(authAddressSelector);
     const { data: vPerchPrice } = useOracleStaticValue('veggPerchFee');
     return useQuery(['vperch-price', address], () => vPerchPrice || null, {
-        staleTime: 10000,
+        staleTime: 60000,
     });
 };
 

@@ -80,7 +80,7 @@ export const useFarmingStats = (): {
         await Promise.all([downloadPoolState(), downloadBlockchainBalances()]);
     });
 
-    useQuery(farmingStatsQueryKey(), () => fetchData(), { staleTime: 5000, refetchInterval: 10000 });
+    useQuery(farmingStatsQueryKey(), () => fetchData(), { staleTime: 40000, refetchInterval: 30000 });
 
     useEffect(() => {
         const availableToClaim = calculateTotalRewardValue();

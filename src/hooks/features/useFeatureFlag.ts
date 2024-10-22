@@ -18,7 +18,7 @@ function useFeatureFlag(
     { defaultValue, withLoading }: { defaultValue?: boolean; withLoading?: true } = {},
 ): boolean | Return {
     const { data = defaultFeatures, isLoading } = useQuery(['features'], () => featuresService.getActiveFeatures(), {
-        staleTime: 1000,
+        staleTime: 20000,
         refetchOnMount: false,
     });
 

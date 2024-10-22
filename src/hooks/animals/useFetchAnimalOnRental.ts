@@ -11,7 +11,7 @@ export const animalOnRentalQueryKey = (nftId: animalId): string[] => ['animal-re
 const useFetchAnimalOnRental = (nftId: string): UseQueryResult<AuctionDetails> =>
     useQuery(animalOnRentalQueryKey(nftId), () => auctionService.fetchLastAuctionDetails(nftId), {
         enabled: isAssetId(nftId),
-        staleTime: 2 * ONE_SECOND,
+        staleTime: 10 * ONE_SECOND,
     });
 
 export default useFetchAnimalOnRental;

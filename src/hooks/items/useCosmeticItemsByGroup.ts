@@ -9,7 +9,7 @@ export const cosmeticItemsByGroupQueryKey = (addressId: addressId): string[] => 
 
 const useCosmeticItemsByGroup = (addressId: addressId): UseQueryResult<Record<DuckConnectionType, AssetDetails[]>> =>
     useQuery(cosmeticItemsByGroupQueryKey(addressId), () => artefactService.fetchCosmeticsOnAddressByGroup(addressId), {
-        staleTime: 2 * ONE_SECOND,
+        staleTime: 20 * ONE_SECOND,
     });
 
 export default useCosmeticItemsByGroup;

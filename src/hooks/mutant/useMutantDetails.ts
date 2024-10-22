@@ -17,7 +17,7 @@ const useMutantDetails = (nftId: string): UseQueryResult<IMutantDetails> =>
         },
         {
             enabled: isAssetId(nftId),
-            staleTime: 2 * ONE_SECOND,
+            staleTime: 20 * ONE_SECOND,
         },
     );
 

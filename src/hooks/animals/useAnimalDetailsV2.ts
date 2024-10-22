@@ -28,7 +28,7 @@ const useAnimalDetails = (nftId: string, animalType: AnimalType): UseQueryResult
     const animalService = changeServiceTypeAnimal(animalType);
     return useQuery(animalDetailsQueryKey(nftId), () => animalService.fetchOneAnimalDetailsV2(nftId), {
         enabled: isAssetId(nftId),
-        staleTime: 2 * ONE_SECOND,
+        staleTime: 10 * ONE_SECOND,
     });
 };
 

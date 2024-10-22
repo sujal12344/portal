@@ -12,7 +12,7 @@ export const duckDetailsQueryKey = (nftId: duckId): string[] => ['duck-details',
 const useDuckDetails = (nftId: string): UseQueryResult<IDuckDetails & WithHuntParams & WithRentalParams> =>
     useQuery(duckDetailsQueryKey(nftId), () => ducksService.fetchOneDuckDetails(nftId), {
         enabled: isAssetId(nftId),
-        staleTime: 2 * ONE_SECOND,
+        staleTime: 10 * ONE_SECOND,
     });
 
 export default useDuckDetails;

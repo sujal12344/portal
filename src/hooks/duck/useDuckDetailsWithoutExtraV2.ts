@@ -15,7 +15,7 @@ const useDuckDetailsWithoutExtra = (
 ): UseQueryResult<IDuckDetailsV2 & WithHuntParams & WithRentalParams> =>
     useQuery(duckDetailsQueryKey(nftId), () => ducksService.fetchOneDuckDetailsWithoutExtraV2(nftId), {
         enabled: isAssetId(nftId),
-        staleTime: 2 * ONE_SECOND,
+        staleTime: 10 * ONE_SECOND,
     });
 
 export default useDuckDetailsWithoutExtra;

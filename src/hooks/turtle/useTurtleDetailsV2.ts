@@ -11,7 +11,7 @@ export const turtleDetailsQueryKey = (nftId: turtleId): string[] => ['turtle-det
 const useTurtleDetailsV2 = (nftId: string): UseQueryResult<ITurtleDetailsLocked> =>
     useQuery(turtleDetailsQueryKey(nftId), () => turtlesService.fetchOneAnimalDetailsV2(nftId), {
         enabled: isAssetId(nftId),
-        staleTime: 2 * ONE_SECOND,
+        staleTime: 20 * ONE_SECOND,
     });
 
 export default useTurtleDetailsV2;
