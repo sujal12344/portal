@@ -31,10 +31,14 @@ export default async function continuosProcesses() {
         try {
             await p();
         } catch (e) {
-            sentryLoggerService.captureException(e, {
-                extra: { message: `SYNCING DATA ERROR ${process.env.NODE_ENV} ${p.name} ${e}` },
-            });
-            sendMessage({ text: `SYNCING DATA ERROR ${process.env.NODE_ENV} ${p.name} ${e}` });
+            try {
+                sentryLoggerService.captureException(e, {
+                    extra: { message: `SYNCING DATA ERROR ${process.env.NODE_ENV} ${p.name} ${e}` },
+                });
+                sendMessage({ text: `SYNCING DATA ERROR ${process.env.NODE_ENV} ${p.name} ${e}` });
+            } catch (e) {
+                console.error(`Error sending message to telegram: ${e}`);
+            }
         }
         sendMessage({ text: `SYNCING DATA FINISHED ${process.env.NODE_ENV} ${p.name}` });
     }
