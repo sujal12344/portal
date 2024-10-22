@@ -35,6 +35,7 @@ export const useFarmingStats = (): {
         setBlockchainBalances(dataMap);
     });
 
+    //TOOD; this is weird ass shit clean it
     const downloadPoolState = useEffectiveCallback(async () => {
         const data = await TurtlesFarmingService.getState();
         const dataMap = new Map();
@@ -44,6 +45,7 @@ export const useFarmingStats = (): {
         data.forEach((kv) => {
             dataMap.set(kv.key, kv.value);
             if (kv.key === 'total_staked') {
+                console.log('kak3', kv, kv.value);
                 globalBalances.push(kv);
                 setBalance({ tokenValue: kv.value });
             }
