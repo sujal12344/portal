@@ -45,11 +45,6 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
         return record;
     };
 
-    fetchAnimalOwnerForFarming = async (animalId: animalId) => {
-        const owner = await this.fetchDataByKey<Owner>(`${animalId}_owner`);
-        return owner?.value;
-    };
-
     addFarmingProduction = async <T extends { rarity: number; assetId: string; name: string }>(
         animal: Feline[] | Canine[],
     ): Promise<Array<EnrichedFeline | EnrichedCanine>> => {
@@ -314,8 +309,6 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
 
         return this.farmingGlobalsCache.data;
     };
-
-    fetchAnimalOwner = (animalId: animalId) => this.fetchDataByKey<Owner>(`${animalId}_owner`, { avoidCache: true });
 
     /**
      * Returns the duck farming details

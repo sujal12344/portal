@@ -5,7 +5,7 @@ import { getAddress } from '../../domain/constants';
 import { getKeyPart } from '../../domain/contract-data';
 import Cache from '../../structures/Cache';
 import AbstractDataFetcher from '../AbstractDataFetcher';
-import type { FarmingEntries, FarmingGlobals, FarmingPower, Owner } from './data-types';
+import type { FarmingEntries, FarmingGlobals, Owner } from './data-types';
 
 const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
 

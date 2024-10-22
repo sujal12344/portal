@@ -537,7 +537,6 @@ abstract class CommonDucksService {
         const [
             warsDAppResponse,
             duckHuntDAppResponse,
-            sDucks,
             duckOnAuctionBalance,
             farmingOwner,
             veggFarmingOwner,
@@ -549,7 +548,6 @@ abstract class CommonDucksService {
         ] = await Promise.all([
             this.warsService.fetchWornMantleParams(nftId),
             this.duckHuntService.fetchLockedDuckParams(nftId),
-            this.stakedDuckService.fetchDuckOwner(nftId),
             this.auctionService.fetchAssetBalance(nftId),
             this.farmingService.fetchDuckOwnerForFarming(nftId),
             this.veggFarmingService.fetchDuckOwnerForVegg(nftId),
