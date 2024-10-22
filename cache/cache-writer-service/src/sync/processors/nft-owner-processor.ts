@@ -153,9 +153,17 @@ const animalNftsOwnerProcessor = async () => {
             ...animalsWithoutOwner.map(({ assetId }) => ({ assetId })),
         ];
 
-        await Promise.all(allAnimals.map((animal) => proccessOwner(animal))).then(() =>
-            console.log('All Animals Owner are defined.'),
-        );
+        allAnimals.forEach((animal) => {
+            console.log('Processing owner for animal', animal.assetId);
+            try {
+                proccessOwner(animal);
+            } catch (err) {
+                console.error(`Error on fetch Owner for animal ${animal.assetId}`, err);
+            }
+        });
+        //await Promise.all(allAnimals.map((animal) => proccessOwner(animal))).then(() =>
+        //    console.log('All Animals Owner are defined.'),
+        //);
     } catch (err) {
         console.error('ERROR on fetch Owner for animal', err);
     }
