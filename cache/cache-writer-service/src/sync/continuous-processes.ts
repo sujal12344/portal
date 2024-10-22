@@ -8,6 +8,7 @@ import replaceStolenProcessor from './security-processors/replace-stolen-process
 import processAchievements from './processors/achievements-processors';
 import nftsOwnerProcessor from './processors/nft-owner-processor';
 import farmingPowerProcessors from './processors/farming-power-processor';
+import sentryLoggerService, { withDate } from '../services/logger';
 
 export default async function continuosProcesses() {
     const processes = [
@@ -29,7 +30,9 @@ export default async function continuosProcesses() {
         try {
             await p();
         } catch (e) {
-            console.error(e);
+            sentryLoggerService.captureException(e, {
+                extra: { message: `SYNCING DATA ERROR ${process.env.NODE_ENV} ${p.name} ${e}` },
+            });
             sendMessage({ text: `SYNCING DATA ERROR ${process.env.NODE_ENV} ${p.name} ${e}` });
         }
         sendMessage({ text: `SYNCING DATA FINISHED ${process.env.NODE_ENV} ${p.name}` });
