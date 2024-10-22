@@ -73,21 +73,20 @@ async function processAchievements() {
     if (refetchAchievementsIsEnabled) {
         console.log('Refetch flag is Enabled! Starting a full achievements update');
         await Promise.all([
-            await ducksRepository.removeAllAchievements(),
-            await turtlesRepository.removeAllAchievements(),
-            await caninesRepository.removeAllAchievements(),
-            await felinesRepository.removeAllAchievements(),
-            await mutantsRepository.removeAllAchievements(),
-            await flagsRepository.disableFlag('REFETCH_ACHIEVEMENTS'),
+            ducksRepository.removeAllAchievements(),
+            turtlesRepository.removeAllAchievements(),
+            caninesRepository.removeAllAchievements(),
+            felinesRepository.removeAllAchievements(),
+            mutantsRepository.removeAllAchievements(),
+            flagsRepository.disableFlag('REFETCH_ACHIEVEMENTS'),
         ]);
     }
-    await Promise.all([
-        processDucksAchievements(currentHeight),
-        processTurtlesAchievements(currentHeight),
-        processCaninesAchievements(currentHeight),
-        proccessFelinesAchievements(currentHeight),
-        proccessMutantsAchievements(currentHeight),
-    ]);
+
+    await processDucksAchievements(currentHeight);
+    await processTurtlesAchievements(currentHeight);
+    await processCaninesAchievements(currentHeight);
+    await proccessFelinesAchievements(currentHeight);
+    await proccessMutantsAchievements(currentHeight);
 }
 
 export default processAchievements;

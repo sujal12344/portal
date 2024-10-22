@@ -1,5 +1,5 @@
 import ducksRepository from '../../repositories/ducks';
-import { AchievementsPermissions, LocalCacheAnimal } from '../../types';
+import { AchievementsPermissions } from '../../types';
 import AnimalsAchievementsProcessor from './AnimalsAchievementsProcessor';
 
 const ducksAchievementsPermission: AchievementsPermissions = {
@@ -28,6 +28,13 @@ class DucksAchievementsProcessor extends AnimalsAchievementsProcessor {
     FINISHED_GENES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'Z'];
     COLORS = ['R', 'G', 'B', 'Y'];
 
+    static getInstance(): DucksAchievementsProcessor {
+        if (!DucksAchievementsProcessor._instance) {
+            DucksAchievementsProcessor._instance = new DucksAchievementsProcessor();
+        }
+        return DucksAchievementsProcessor._instance;
+    }
+
     private constructor() {
         super();
         this.initializeAnimalsCountByColor();
@@ -37,17 +44,6 @@ class DucksAchievementsProcessor extends AnimalsAchievementsProcessor {
         this.COLORS.forEach((color) => {
             this.animalsCountByColor.set(color, 0);
         });
-    }
-
-    static getInstance(): DucksAchievementsProcessor {
-        if (!DucksAchievementsProcessor._instance) {
-            DucksAchievementsProcessor._instance = new DucksAchievementsProcessor();
-        }
-        return DucksAchievementsProcessor._instance;
-    }
-
-    protected getColors(): string[] {
-        return this.COLORS;
     }
 }
 
