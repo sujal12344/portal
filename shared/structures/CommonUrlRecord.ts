@@ -56,16 +56,12 @@ abstract class CommonUrlRecord {
     }
 
     get NODE_URL() {
-        console.log('NODE_URL ACC', process.env.NODE_URL);
         if (!process.env.NODE_URL) {
-            console.log('NODE_URL WAS NOT DEFINED', process.env.NODE_ENV);
             if (process.env.NODE_ENV === 'production' || !process.env.NODE_ENV) {
-                console.log('NODE_URL WAS NOT DEFINED IN PRODUCTION');
                 return 'https://cluster.node.turtlenetwork.eu';
             }
             return 'https://testnet.node.blackturtle.eu';
         }
-        console.log('NODE_URL WAS DEFINED', process.env.NODE_URL);
         return process.env.NODE_URL;
     }
 

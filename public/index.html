@@ -27,40 +27,6 @@
 
     <body>
         <div id="app"></div>
-        <script>
-            window.isProd = '%NODE_ENV%' !== 'development';
-            const addGoogleAdSense = () => {
-                const scriptElement = document.createElement('script');
-                scriptElement.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9048390391266556';
-                scriptElement.crossOrigin = 'anonymous';
-                document.head.appendChild(scriptElement);
-            }
-            const addGoogleTagManager = () => {
-                const scriptElement = document.createElement('script');
-                scriptElement.src = 'https://www.googletagmanager.com/gtag/js?id=UA-202537264-1';
-                scriptElement.crossOrigin = 'anonymous';
-                document.body.appendChild(scriptElement);
-            }
-
-            if (window.isProd) {
-                addGoogleAdSense();
-                addGoogleTagManager();
-                
-                ;(function (w, d, s, l, i) {
-                    w[l] = w[l] || []
-                    w[l].push({
-                        'gtm.start': new Date().getTime(),
-                        event: 'gtm.js',
-                    })
-                    var f = d.getElementsByTagName(s)[0],
-                        j = d.createElement(s),
-                        dl = l != 'dataLayer' ? '&l=' + l : ''
-                    j.async = true
-                    j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl
-                    f.parentNode.insertBefore(j, f)
-                })(window, document, 'script', 'dataLayer', 'GTM-N35JJFC')
-            }
-        </script>
         <script defer>
             if (window.isProd) {
                 window.dataLayer = window.dataLayer || []
