@@ -5,7 +5,6 @@ import { Claimed, FarmingEntries, FarmingGlobals, FarmingPower, LastCheckInteres
 import { capitalize, int, split } from '$shared/utils';
 import { getKeyPart } from '$shared/domain/contract-data';
 import AbstractDataFetcher from '../AbstractDataFetcher';
-import { FarmingGlobalsV2 } from '$shared/services/farming/data-types';
 
 const VEGG_FARMING_DAPP_ADDRESS = getAddress('VEGG_FARMING_DAPP');
 

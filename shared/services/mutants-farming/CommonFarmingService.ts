@@ -297,8 +297,8 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
         }
 
         const [globalLastCheck, totalStaked] = await Promise.all([
-            this.fetchDataMatch<GlobalLastCheckInterest>('global_lastCheck_interest_.*', { avoidCache: true }),
-            this.fetchDataMatch<TotalStaked>('total_staked_.*', { avoidCache: true }),
+            this.fetchDataMatch<GlobalLastCheckInterest>('global_lastCheck_interest_.*'),
+            this.fetchDataMatch<TotalStaked>('total_staked_.*'),
         ]);
 
         const allGlobalData = [...globalLastCheck, ...totalStaked];
