@@ -6,6 +6,7 @@ import flagsRepository from '../../repositories/flags';
 import { time } from 'console';
 
 const NODE_URL = configService.getValue('SYNC_NODE_URL');
+const NODE2_URL = configService.getValue('NODE_URL');
 
 const HUNT_DAPP_ADDRESS = configService.getValue('NEW_HUNT_DAPP_ADDRESS');
 const GAME_DAPP_ADDRESS = configService.getValue('GAME_DAPP_ADDRESS');
@@ -113,7 +114,7 @@ async function fetchAnimalOwnerData(nftId: string) {
 
             return owner;
         }
-        return '';
+        return 'BURNED';
     } catch (error) {
         console.error(`Error fetching nft owner data`, error);
         return '';
