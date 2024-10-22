@@ -373,11 +373,10 @@ abstract class CommonProductionService {
         nfts: T[],
         { newDucks }: { newDucks: boolean } = { newDucks: false },
     ): Promise<Array<T & WithRarityParams>> => {
-        const [{ byGenotypeAndGeneration }, { globalStaked }] = await Promise.all([
+        const [{ byGenotypeAndGeneration }, { globalStaked, globalLastCheck }] = await Promise.all([
             this.getGenotypeAmounts(),
             this.farmingService.fetchFarmingGlobals(),
         ]);
-        const globalData = await this.farmingService.fetchGlobalData();
 
         const result = nfts.map(async (nft) => {
             if (!nft?.assetId) {
@@ -402,8 +401,8 @@ abstract class CommonProductionService {
                 undefined,
                 owner,
                 undefined,
-                globalData.globalStaked,
-                globalData.globalLastCheck,
+                globalStaked,
+                globalLastCheck,
             );
             const editedFp = calculateFpWithBasePower(estimatedBasePower as number, rarity);
             const eggProduction = this.calcEggProduction(editedFp, global);
