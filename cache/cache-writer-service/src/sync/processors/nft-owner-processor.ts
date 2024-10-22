@@ -115,7 +115,6 @@ async function fetchAnimalOwnerData(nftId: string) {
         return '';
     } catch (error) {
         console.error(`Error fetching nft owner data`, error);
-        throw error;
     }
 }
 

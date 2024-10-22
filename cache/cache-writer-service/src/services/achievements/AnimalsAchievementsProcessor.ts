@@ -4,12 +4,11 @@ import type { AchievementsPermissions, AnimalsRepository, LocalCacheAnimal, Pars
 import { getGenesisGene, haveSimilarGenes, isGenesis, isJackpot } from '../../domain/ducks';
 import { findDataEntryByKey } from '../../domain/filters';
 import AchievementsUpdater from './AchievementsUpdater';
-import { unique } from '../../utils/lists';
 import { blockchainCursor, nftsBlockchainCursor } from '../locator';
 import axios from 'axios';
 
 const EGG_ASSET_ID = configService.getValue('EGG_ASSET_ID');
-const NODE_URL = configService.getValue('NODE_URL');
+const NODE_URL = configService.getValue('SYNC_NODE_URL');
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 
 const xmasInterval = [new Date('2022-12-24T12:00:00Z'), new Date('2022-12-25T23:59:00Z')];
