@@ -3,6 +3,7 @@ import { configService } from '../../../../cache-common/ConfigService';
 import nftsRepository from '../../repositories/nfts';
 import { AnimalPrefixes } from '../../../../cache-common/types';
 import flagsRepository from '../../repositories/flags';
+import { time } from 'console';
 
 const NODE_URL = configService.getValue('SYNC_NODE_URL');
 
@@ -115,6 +116,7 @@ async function fetchAnimalOwnerData(nftId: string) {
         return '';
     } catch (error) {
         console.error(`Error fetching nft owner data`, error);
+        return '';
     }
 }
 
@@ -153,14 +155,14 @@ const animalNftsOwnerProcessor = async () => {
             ...animalsWithoutOwner.map(({ assetId }) => ({ assetId })),
         ];
 
-        allAnimals.forEach((animal) => {
-            console.log('Processing owner for animal', animal.assetId);
+        for (const animal of allAnimals) {
             try {
-                proccessOwner(animal);
+                await proccessOwner(animal);
             } catch (err) {
                 console.error(`Error on fetch Owner for animal ${animal.assetId}`, err);
             }
-        });
+        }
+
         //await Promise.all(allAnimals.map((animal) => proccessOwner(animal))).then(() =>
         //    console.log('All Animals Owner are defined.'),
         //);
