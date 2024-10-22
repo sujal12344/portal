@@ -245,7 +245,7 @@ abstract class CommonProductionService {
         const globalData = await this.farmingService.fetchGlobalData();
 
         const ducksWithEggProduction = ducks.map(async (duck) => {
-            const owner = this.farmingService.getDuckOwnerForFarming(duck);
+            const owner = duck.owner ? duck.owner : this.farmingService.getDuckOwnerForFarming(duck);
             const { estimatedBasePower, global, toClaim, globalInterest, assetInterest, claimed } =
                 await this.farmingService.fetchFarmingPower(
                     duck.assetId,
