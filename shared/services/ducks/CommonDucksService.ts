@@ -635,6 +635,7 @@ abstract class CommonDucksService {
                 _result.oldRarity,
                 globalData.globalStaked,
                 globalData.globalLastCheck,
+                undefined,
             );
             const result = ((fp.estimatedBasePower as number) / 100) * fullData.rarity;
             fullData.farmingParams = {

@@ -4,7 +4,7 @@ import nftsRepository from '../../repositories/nfts';
 import { AnimalPrefixes } from '../../../../cache-common/types';
 import flagsRepository from '../../repositories/flags';
 
-const NODE_URL = configService.getValue('NODE_URL');
+const NODE_URL = configService.getValue('SYNC_NODE_URL');
 
 const HUNT_DAPP_ADDRESS = configService.getValue('NEW_HUNT_DAPP_ADDRESS');
 const GAME_DAPP_ADDRESS = configService.getValue('GAME_DAPP_ADDRESS');

@@ -193,7 +193,7 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
         claimed: number;
     }> => {
         if (farmingPower && owner && rarity) {
-            const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
+            const assetInfo = await this.fetchDataByKeys<LastCheckInterest | Claimed>([
                 `address_${owner}_asset_${animalId}_lastCheckInterest`,
                 `${owner}_asset_${animalId}_claimed`,
             ]);

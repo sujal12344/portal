@@ -136,6 +136,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
         rarity: number | undefined,
         global: number | undefined,
         globalInterest: number | undefined,
+        chainHeight: number | undefined,
     ): Promise<{
         production: number;
         stakedBefore: boolean;
@@ -148,7 +149,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
         claimed: number;
     }> => {
         if (farmingPower && owner && rarity) {
-            const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
+            const assetInfo = await this.fetchDataByKeys<LastCheckInterest | Claimed>([
                 `address_${owner}_asset_${animalId}_lastCheckInterest`,
                 `${owner}_asset_${animalId}_claimed`,
             ]);
@@ -175,7 +176,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
             };
         }
 
-        const height = await this.helperService.getBlockchainHeight();
+        const height = chainHeight ? chainHeight : await this.helperService.getBlockchainHeight();
         const multplier = ((height - Number(process.env.FARMING_CALCULATION_VALUE)) * 100) / (60 * 24 * 30 * 3);
         const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
         const estimatedBasePower = basePower || (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;

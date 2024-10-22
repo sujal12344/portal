@@ -26,6 +26,7 @@ import { isFakeAnimal } from '$shared/domain/animals';
 import { getAddress } from '$shared/domain/constants';
 import { calculateFpWithBasePower } from '$shared/utils/calculateFarmPower';
 import CommonArtefactService from '../artefact';
+import { he } from 'date-fns/locale';
 
 type GenotypeAmounts = {
     byGenotypeAndGeneration: Record<string, number>;
@@ -188,7 +189,7 @@ abstract class CommonProductionService {
         const ducksWithEggProduction = ducks.map(async (duck) => {
             const owner = duck.locks.some((lock) => lock.dApp === VEGG_FARMING_DAPP) ? duck.owner : undefined;
             //TODO: ugly, but using farmingPower is pkain wrong
-            if (owner) {
+            if (duck.veggFarmingPower && duck.owner) {
                 const { global, toClaim, globalInterest, assetInterest, claimed } =
                     await this.veggFarmingService.fetchFarmingPower(
                         duck.assetId,
@@ -244,7 +245,7 @@ abstract class CommonProductionService {
         ducks: Duck[],
     ): Promise<Array<EnrichedDuck>> => {
         const globalData = await this.farmingService.fetchGlobalData();
-
+        const height = await this.helperService.getBlockchainHeight();
         const ducksWithEggProduction = ducks.map(async (duck) => {
             const owner = duck.owner ? duck.owner : this.farmingService.getDuckOwnerForFarming(duck);
 
@@ -258,6 +259,7 @@ abstract class CommonProductionService {
                     duck.oldRarity,
                     globalData.globalStaked,
                     globalData.globalLastCheck,
+                    height,
                 );
 
             if (!duck.farmingPower) {
@@ -339,6 +341,7 @@ abstract class CommonProductionService {
                 duck.oldRarity,
                 globalData.globalStaked,
                 globalData.globalLastCheck,
+                undefined,
             );
         if (!duck.farmingPower) {
             const estimatedFarmingPower = calculateFpWithBasePower(estimatedBasePower as number, duck.oldRarity);
@@ -405,6 +408,7 @@ abstract class CommonProductionService {
                 undefined,
                 globalStaked,
                 globalLastCheck,
+                undefined,
             );
             const editedFp = calculateFpWithBasePower(estimatedBasePower as number, rarity);
             const eggProduction = this.calcEggProduction(editedFp, global);

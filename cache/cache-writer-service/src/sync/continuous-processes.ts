@@ -1,3 +1,5 @@
+import '../services/logger/sentry';
+import sentryLoggerService, { withDate } from '../services/logger';
 import localCache from '../services/local-cache';
 import { sendMessage } from '../services/telegram';
 import processNftClear from './processors/clear-nft-processor';
@@ -8,7 +10,6 @@ import replaceStolenProcessor from './security-processors/replace-stolen-process
 import processAchievements from './processors/achievements-processors';
 import nftsOwnerProcessor from './processors/nft-owner-processor';
 import farmingPowerProcessors from './processors/farming-power-processor';
-import sentryLoggerService, { withDate } from '../services/logger';
 
 export default async function continuosProcesses() {
     const processes = [
@@ -41,10 +42,19 @@ export default async function continuosProcesses() {
 
     // Then execute them every 12 hours
     setInterval(async () => {
-        sendMessage({ text: `SYNCING DATA STARTED ${process.env.NODE_ENV}` });
-        for (const process of processes) {
-            await process();
+        sendMessage({ text: `SYNCING DATA STARTED INTERVAL ${process.env.NODE_ENV}` });
+        for (const p of processes) {
+            sendMessage({ text: `SYNCING DATA STARTED INTERVAL ${process.env.NODE_ENV} ${p.name}` });
+            try {
+                await p();
+            } catch (e) {
+                sentryLoggerService.captureException(e, {
+                    extra: { message: `SYNCING DATA ERROR INTERVAL ${process.env.NODE_ENV} ${p.name} ${e}` },
+                });
+                sendMessage({ text: `SYNCING DATA ERROR INTERVAL ${process.env.NODE_ENV} ${p.name} ${e}` });
+            }
+            sendMessage({ text: `SYNCING DATA FINISHED INTERVAL ${process.env.NODE_ENV} ${p.name}` });
         }
-        await sendMessage({ text: `SYNCING DATA FINISHED ${process.env.NODE_ENV}` });
+        await sendMessage({ text: `SYNCING DATA FINISHED INTERVAL ${process.env.NODE_ENV}` });
     }, 43200000);
 }
