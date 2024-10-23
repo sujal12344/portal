@@ -891,11 +891,12 @@ class Portfolio extends React.Component<IProps, IState> {
         let globalVeggFarmingPower = 0;
         const globalFarmingPower = { ...defaultAnimalsValue };
         const farmingPower = { ...defaultAnimalsValue };
+
         ducksOnVeggFarming.forEach((duck) => {
             if (duck.veggFarmingParams?.toClaim) {
                 toClaimVegg += duck.veggFarmingParams?.toClaim > 0 ? duck.veggFarmingParams.toClaim : 0;
             }
-            if (duck.veggFarmingParams?.farmingPower !== undefined) {
+            if (duck.veggFarmingPower !== undefined) {
                 veggFarmingPower += duck.veggFarmingPower;
             }
             if (duck.veggFarmingParams?.globalFarmingPower !== undefined && globalVeggFarmingPower === 0) {

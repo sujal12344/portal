@@ -34,6 +34,7 @@ const getTags = (params: IGetTags): TGetTags[] => {
         huntCapacityLeft,
         huntCapacityTotal,
         huntPower,
+        veggFarmingPower,
         farmingPower,
         stakedBefore,
         houseType,
@@ -97,7 +98,18 @@ const getTags = (params: IGetTags): TGetTags[] => {
             theme: 'genotype',
         },
         {
-            isRender: stakedBefore,
+            isRender: Boolean(veggFarmingPower),
+            content: (
+                <>
+                    {t('duck.farmPower')}
+                    <strong>{veggFarmingPower && veggFarmingPower.toFixed(0)}</strong>
+                </>
+            ),
+            id: `fp_${assetId}`,
+            theme: 'pink',
+        },
+        {
+            isRender: stakedBefore && !veggFarmingPower,
             content: (
                 <>
                     {t('duck.farmPower')}
@@ -108,7 +120,7 @@ const getTags = (params: IGetTags): TGetTags[] => {
             theme: 'genotype',
         },
         {
-            isRender: !stakedBefore,
+            isRender: !stakedBefore && !veggFarmingPower,
             content: (
                 <>
                     {t('duck.farmPower')}

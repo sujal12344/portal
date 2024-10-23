@@ -161,6 +161,7 @@ const Duckv2: FC<IProps> = (props) => {
         huntPower: rarity || -1234,
         farmingPower: fp || 0,
         stakedBefore: Boolean(basePower),
+        veggFarmingPower: params.veggFarmingPower,
         houseType: house,
     };
     const claim = useMemo(() => {

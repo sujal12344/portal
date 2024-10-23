@@ -187,14 +187,12 @@ abstract class CommonProductionService {
     addVEggProduction = async (ducks: Array<EnrichedDuck>): Promise<Array<veggEnrichedDuck>> => {
         const globalData = await this.farmingService.fetchGlobalData();
         const ducksWithEggProduction = ducks.map(async (duck) => {
-            const owner = duck.locks.some((lock) => lock.dApp === VEGG_FARMING_DAPP) ? duck.owner : undefined;
-            //TODO: ugly, but using farmingPower is pkain wrong
             if (duck.veggFarmingPower && duck.owner) {
                 const { global, toClaim, globalInterest, assetInterest, claimed } =
                     await this.veggFarmingService.fetchFarmingPower(
                         duck.assetId,
                         duck.veggFarmingPower || 0,
-                        owner,
+                        duck.owner,
                         globalData.globalStaked,
                         globalData.globalLastCheck,
                     );

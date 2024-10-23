@@ -14,6 +14,7 @@ export type TTagsData = {
     huntCapacityTotal: number;
     huntPower: number;
     farmingPower: number;
+    veggFarmingPower?: number;
     stakedBefore: boolean;
     houseType: { title: string; value: number } | null;
 };
@@ -80,4 +81,5 @@ export type TagTheme =
     | 'black'
     | 'fancy'
     | 'silver'
-    | 'blue';
+    | 'blue'
+    | 'pink';
