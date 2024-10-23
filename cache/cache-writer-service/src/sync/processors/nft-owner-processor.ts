@@ -10,7 +10,7 @@ const NODE2_URL = configService.getValue('NODE_URL');
 
 const HUNT_DAPP_ADDRESS = configService.getValue('NEW_HUNT_DAPP_ADDRESS');
 const GAME_DAPP_ADDRESS = configService.getValue('GAME_DAPP_ADDRESS');
-const RENT_DAPP_ADDRESS = configService.getValue('GAME_DAPP_ADDRESS');
+const RENT_DAPP_ADDRESS = configService.getValue('RENT_DAPP_ADDRESS');
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 const VEGG_FARMING_DAPP_ADDRESS = configService.getValue('VEGG_FARMING_DAPP_ADDRESS');
 const DUCK_FARMING_DAPP_ADDRESS = configService.getValue('DUCK_FARMING_DAPP_ADDRESS');
@@ -44,16 +44,16 @@ async function fetchAnimalOwnerData(nftId: string) {
         const owner = Object.keys(animalOwnerData.data)[0];
         if (owner) {
             if (owner === DUCK_FARMING_DAPP_ADDRESS) {
-                const duckFarmingUrl = `${NODE_URL}/addresses/data/${DUCK_FARMING_DAPP_ADDRESS}?matches=.%2A(${nftId}_owner).%2A`;
+                const duckFarmingUrl = `${NODE_URL}/addresses/data/${DUCK_FARMING_DAPP_ADDRESS}?matches=.%2A(${nftId}_owner)$`;
                 const response = await axios.get(duckFarmingUrl);
                 const farmingOwner = response.data[0].value;
                 for (const houseAddress of HOUSE_DAPPS) {
                     if (farmingOwner === houseAddress) {
-                        const houseUrl = `${NODE_URL}/addresses/data/${houseAddress}?matches=.%2A(${nftId}_duck_house).%2A`;
+                        const houseUrl = `${NODE_URL}/addresses/data/${houseAddress}?matches=.%2A(${nftId}_duck_house)$`;
                         const response = await axios.get(houseUrl);
                         const duckOnHouse = response.data[0].value;
 
-                        const houseOwnerUrl = `${NODE_URL}/addresses/data/${houseAddress}?matches=.%2A(${duckOnHouse}_owner).%2A`;
+                        const houseOwnerUrl = `${NODE_URL}/addresses/data/${houseAddress}?matches=.%2A(${duckOnHouse}_owner)$`;
                         const responseHouseOwner = await axios.get(houseOwnerUrl);
                         const duckOnHouseOwner = responseHouseOwner.data[0].value;
 
@@ -68,7 +68,7 @@ async function fetchAnimalOwnerData(nftId: string) {
 
             for (const address of FARMING_DAPPS) {
                 if (owner === address) {
-                    const url = `${NODE_URL}/addresses/data/${address}?matches=.%2A(${nftId}_owner).%2A`;
+                    const url = `${NODE_URL}/addresses/data/${address}?matches=.%2A(${nftId}_owner)$`;
                     const response = await axios.get(url);
                     const farmingOwner = response.data[0];
                     if (farmingOwner) {
@@ -78,7 +78,7 @@ async function fetchAnimalOwnerData(nftId: string) {
             }
 
             if (owner === RENT_DAPP_ADDRESS) {
-                const url = `${NODE_URL}/addresses/data/${owner}?matches=.%2A(duck_${nftId}_owner).%2A`;
+                const url = `${NODE_URL}/addresses/data/${owner}?matches=.%2A(duck_${nftId}_owner)$`;
                 const response = await axios.get(url);
                 const rentOwner = response.data[0];
                 if (rentOwner) {
@@ -86,16 +86,16 @@ async function fetchAnimalOwnerData(nftId: string) {
                 }
             }
             if (owner === AUCTION_DAPP_ADDRESS) {
-                const url = `${NODE_URL}/addresses/data/${owner}?matches=.%2A(_lockedNFT).%2A`;
+                const url = `${NODE_URL}/addresses/data/${owner}?matches=.%2A(_lockedNFT)$`;
                 const response = await axios.get(url);
                 const auctionOwner = response.data.find((item) => item.value === nftId);
 
                 if (auctionOwner) {
-                    return auctionOwner.value;
+                    return auctionOwner.key.split('_')[1];
                 }
             }
             if (owner === HUNT_DAPP_ADDRESS) {
-                const url = `${NODE_URL}/addresses/data/${owner}?matches=.%2A(duck_${nftId}_owner).%2A`;
+                const url = `${NODE_URL}/addresses/data/${owner}?matches=.%2A(duck_${nftId}_owner)$`;
                 const response = await axios.get(url);
                 const huntOwner = response.data[0];
                 if (huntOwner) {
@@ -138,15 +138,6 @@ const animalNftsOwnerProcessor = async () => {
     console.log('Starting sync owner processor for all Animals');
 
     try {
-        const refetchOwnerIsEnabled = await flagsRepository.getFlagStatus('REFETCH_OWNER');
-
-        if (refetchOwnerIsEnabled) {
-            console.log('Refetch flag is Enabled! Starting a full owner update');
-            await nftsRepository
-                .removeOwnerFromAllAnimalsNfts()
-                .then(() => flagsRepository.disableFlag('REFETCH_OWNER'));
-        }
-
         const [animalsWithEmptyOwner, animalsWithoutOwner] = await Promise.all([
             nftsRepository.getNftWithEmptyOwner(Object.values(AnimalPrefixes)),
             nftsRepository.getNftsWithoutOwner(Object.values(AnimalPrefixes)),
