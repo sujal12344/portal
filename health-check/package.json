@@ -12,7 +12,7 @@
     "dependencies": {
         "axios": "0.23.0",
         "node-telegram-bot-api": "0.64.0",
-        "pino": "8.16.1",
+        "pino": "9.5.0",
         "pino-pretty": "10.2.3"
     },
     "devDependencies": {
