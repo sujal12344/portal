@@ -1,6 +1,7 @@
 module.exports = [
     {
         script: '/app/build/index.js',
+        instances: +process.env.BACKEND_INSTANCES || 8,
         name: 'duck-hunt',
         env: {
             NODE_ENV: process.env.NODE_ENV || 'production',

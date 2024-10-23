@@ -3,7 +3,7 @@ module.exports = {
         {
             name: 'BACKEND',
             script: './bundle.js',
-            instances: +process.env.BACKEND_INSTANCES || 4,
+            instances: +process.env.BACKEND_INSTANCES || 8,
             autorestart: true,
             exec_mode: 'cluster_mode',
             watch: false,
