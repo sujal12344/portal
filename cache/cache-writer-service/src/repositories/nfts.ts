@@ -92,7 +92,7 @@ const nftsRepository = {
                 },
                 {
                     $match: {
-                        ownership: '',
+                        owner: '',
                         type: { $in: types },
                     },
                 },
