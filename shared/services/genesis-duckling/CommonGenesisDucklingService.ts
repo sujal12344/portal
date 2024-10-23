@@ -90,7 +90,7 @@ abstract class CommonGenesisDucklingService extends AbstractDataFetcher<AllData>
 
     getUserNonceForFeed = async (address: addressId): Promise<number> => {
         try {
-            const nonce = await this.fetchDataByKey<AddressNonce>(`address_${address}_nonce`);
+            const nonce = await this.fetchDataByKey<AddressNonce>(`address_${address}_nonce`, { avoidCache: true });
 
             if (nonce) {
                 return nonce.value + 1;
