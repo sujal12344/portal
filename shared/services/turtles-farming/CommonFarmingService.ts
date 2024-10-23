@@ -96,7 +96,7 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
         return this.farmingGlobalsCache.data;
     };
 
-    fetchTurtleOwner = (turtleId: turtleId) => this.fetchDataByKey<Owner>(`${turtleId}_owner`, { avoidCache: true });
+    fetchTurtleOwner = (turtleId: turtleId) => this.fetchDataByKey<Owner>(`${turtleId}_owner`);
 
     fetchFarmingDetails = async (turtleId: turtleId, owner: addressId): Promise<IFarmingDetails> => {
         const [farmingEntries, blockchainHeight, totalValues] = await Promise.all([

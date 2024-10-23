@@ -43,7 +43,6 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
     fetchFarmingEntriesOfDucks = async (duckId: duckId, address: addressId) => {
         const farmingPower = (await this.fetchDataMatch<FarmingPower>(
             `address_${address}_asset_${duckId}_farmingPower`,
-            { avoidCache: true },
         )) || [
             {
                 key: `address_${address}_asset_${duckId}_farmingPower`,
@@ -51,9 +50,7 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
                 value: 0,
             },
         ];
-        const claimed = (await this.fetchDataMatch<Claimed>(`${address}_asset_${duckId}_claimed`, {
-            avoidCache: true,
-        })) || [
+        const claimed = (await this.fetchDataMatch<Claimed>(`${address}_asset_${duckId}_claimed`)) || [
             {
                 key: `${address}_asset_${duckId}_claimed`,
                 type: 'integer',
@@ -62,7 +59,6 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
         ];
         const lastCheckInterest = (await this.fetchDataMatch<LastCheckInterest>(
             `address_${address}_asset_${duckId}_lastCheckInterest`,
-            { avoidCache: true },
         )) || [
             {
                 key: `address_${address}_asset_${duckId}_lastCheckInterest`,
@@ -93,9 +89,8 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
     };
 
     fetchFarmingVeggDetails = async (duckId: duckId, owner: addressId): Promise<IFarmingDetailsV2> => {
-        const [farmingEntries, blockchainHeight, totalValues] = await Promise.all([
+        const [farmingEntries, totalValues] = await Promise.all([
             this.fetchFarmingEntriesOfDucks(duckId, owner),
-            this.helperService.getBlockchainHeight(),
             this.fetchFarmingVeggGlobals(),
         ]);
 
