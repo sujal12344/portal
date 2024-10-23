@@ -15,6 +15,7 @@ COPY ./yarn.lock /app/
 COPY ./tsconfig.json /app/
 COPY ./ecosystem.config.js /app
 WORKDIR /app/
+ENV NODE_OPTIONS="--max-old-space-size=4000"
 RUN yarn
 RUN npm install -g pm2
 EXPOSE 9001
