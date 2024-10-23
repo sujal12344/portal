@@ -215,7 +215,7 @@ abstract class CommonPeteService extends AbstractDataFetcher {
 
     getPeteStakedToken = async (addressUser: string) => {
         const token = `${addressUser}_userTokenStaked`;
-        const result = await this.fetchDataMatch<PeteStaked>(token, { avoidCache: true });
+        const result = await this.fetchDataMatch<PeteStaked>(token);
         return result.length > 0 ? result[0].value : 0;
     };
 
@@ -239,19 +239,19 @@ abstract class CommonPeteService extends AbstractDataFetcher {
 
     getPeteStakedNfts = async () => {
         const token = `.*_.*_userNFTStakedId`;
-        const result = await this.fetchDataMatch<PeteStakedNft>(token, { avoidCache: true });
+        const result = await this.fetchDataMatch<PeteStakedNft>(token);
         return result.length > 0 ? result : [];
     };
 
     getUserPeteStakedNft = async (addressUser: string) => {
         const token = `${addressUser}_.*_userNFTStakedId`;
-        const result = await this.fetchDataMatch<PeteStakedNft>(token, { avoidCache: true });
+        const result = await this.fetchDataMatch<PeteStakedNft>(token);
         return result.length > 0 ? result : [];
     };
 
     getNFTAvailableClaimPete = async (addressUser: string) => {
         const token = `${addressUser}_NFTUserAvailableClaim`;
-        const result = await this.fetchDataMatch<PeteClaimStakedNft>(token, { avoidCache: true });
+        const result = await this.fetchDataMatch<PeteClaimStakedNft>(token);
         return result.length > 0 ? result[0].value : 0;
     };
 }

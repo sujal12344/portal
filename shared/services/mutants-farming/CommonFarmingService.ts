@@ -175,14 +175,10 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
     fetchFarmingEntriesOfMutants = async (mutantId: string, address: addressId) => {
         const farmingPower = await this.fetchDataMatch<FarmingPower>(
             `address_${address}_asset_${mutantId}_farmingPower`,
-            { avoidCache: true },
         );
-        const claimed = await this.fetchDataMatch<Claimed>(`${address}_asset_${mutantId}_claimed_.*`, {
-            avoidCache: true,
-        });
+        const claimed = await this.fetchDataMatch<Claimed>(`${address}_asset_${mutantId}_claimed_.*`);
         const lastCheckInterest = await this.fetchDataMatch<LastCheckInterest>(
             `address_${address}_asset_${mutantId}_lastCheckInterest_.*`,
-            { avoidCache: true },
         );
 
         const farmingEntriesMutant = {

@@ -82,16 +82,10 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
     };
 
     fetchFarmingEntriesOfDucks = async (duckId: duckId, address: addressId) => {
-        const farmingPower = await this.fetchDataMatch<FarmingPower>(
-            `address_${address}_asset_${duckId}_farmingPower`,
-            { avoidCache: true },
-        );
-        const claimed = await this.fetchDataMatch<Claimed>(`${address}_asset_${duckId}_claimed`, {
-            avoidCache: true,
-        });
+        const farmingPower = await this.fetchDataMatch<FarmingPower>(`address_${address}_asset_${duckId}_farmingPower`);
+        const claimed = await this.fetchDataMatch<Claimed>(`${address}_asset_${duckId}_claimed`);
         const lastCheckInterest = await this.fetchDataMatch<LastCheckInterest>(
             `address_${address}_asset_${duckId}_lastCheckInterest`,
-            { avoidCache: true },
         );
         return [farmingPower[0], claimed[0], lastCheckInterest[0]];
     };

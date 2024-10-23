@@ -36,10 +36,10 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
     };
 
     fetchFarmingEntriesOfTurtles = (turtleId: turtleId, address: addressId) =>
-        this.fetchDataMatch<FarmingEntries>(`${turtleId}_owner_${address}_.*?`, { avoidCache: true });
+        this.fetchDataMatch<FarmingEntries>(`${turtleId}_owner_${address}_.*?`);
 
     fetchFarmingEntriesOnAddress = (address: addressId) =>
-        this.fetchDataMatch<FarmingEntries>(`assetId_.*?_owner_${address}_.*?`, { avoidCache: true });
+        this.fetchDataMatch<FarmingEntries>(`assetId_.*?_owner_${address}_.*?`);
 
     fetchTurtlesParamsOnAddress = async (address: addressId): Promise<Record<assetId, IFarmingEntries>> => {
         const entries = await this.fetchFarmingEntriesOnAddress(address);
