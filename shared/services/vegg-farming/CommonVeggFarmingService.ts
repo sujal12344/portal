@@ -5,6 +5,7 @@ import { Claimed, FarmingEntries, FarmingGlobals, FarmingPower, LastCheckInteres
 import { capitalize, int, split } from '$shared/utils';
 import { getKeyPart } from '$shared/domain/contract-data';
 import AbstractDataFetcher from '../AbstractDataFetcher';
+import { FarmingGlobalsV2 } from '../farming/data-types';
 
 const VEGG_FARMING_DAPP_ADDRESS = getAddress('VEGG_FARMING_DAPP');
 
@@ -188,6 +189,17 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
             }
         });
         return result;
+    };
+
+    fetchGlobalData = async (): Promise<{ globalStaked: number; globalLastCheck: number }> => {
+        let farmingPower: Array<FarmingGlobalsV2>;
+        farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([`total_staked`, 'global_lastCheck_interest']);
+        const global = farmingPower.find((entry) => entry.key === 'total_staked')?.value;
+        const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;
+        return {
+            globalStaked: global ? Number(global) : 0,
+            globalLastCheck: globalInterest ? Number(globalInterest) : 0,
+        };
     };
 
     fetchFarmingPower = async (

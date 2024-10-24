@@ -185,7 +185,7 @@ abstract class CommonProductionService {
     };
 
     addVEggProduction = async (ducks: Array<EnrichedDuck>): Promise<Array<veggEnrichedDuck>> => {
-        const globalData = await this.farmingService.fetchGlobalData();
+        const globalData = await this.veggFarmingService.fetchGlobalData();
         const ducksWithEggProduction = ducks.map(async (duck) => {
             if (duck.veggFarmingPower && duck.owner) {
                 const { global, toClaim, globalInterest, assetInterest, claimed } =
@@ -216,13 +216,12 @@ abstract class CommonProductionService {
     addVEggProductionOne = async <T extends { oldRarity: number; assetId: string; name: string }>(
         duck: IDuckDetailsV2,
     ): Promise<IDuckDetailsV2> => {
-        const globalData = await this.farmingService.fetchGlobalData();
-        const owner = duck.locks.some((lock) => lock.dApp === VEGG_FARMING_DAPP) ? duck.owner : undefined;
+        const globalData = await this.veggFarmingService.fetchGlobalData();
         const { global, toClaim, globalInterest, assetInterest, claimed } =
             await this.veggFarmingService.fetchFarmingPower(
                 duck.assetId,
                 duck.veggFarmingPower || 0,
-                owner,
+                duck.owner,
                 globalData.globalStaked,
                 globalData.globalLastCheck,
             );
