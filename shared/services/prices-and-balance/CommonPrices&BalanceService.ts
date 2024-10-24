@@ -379,17 +379,11 @@ abstract class CommonPricesBalanceService {
 
     getSpicesBalance = this.getAssetBalanceNumber(SPICE_ASSET_ID);
 
-    getOldEggsBalance = this.getAssetBalanceNumber(OLD_EGG_ASSET_ID);
-
     getPeteBalance = this.getAssetBalanceNumber(PETE_ASSET_ID);
 
     getXTNBalance = this.getAssetBalanceNumber(XTN_ASSET_ID);
 
     getUSDTBalance = this.getAssetBalanceNumber(USDT_ASSET_ID);
-
-    getBTCBalance = this.getAssetBalanceNumber(BTC_ASSET_ID);
-
-    getETHBalance = this.getAssetBalanceNumber(ETH_ASSET_ID);
 
     getDuxplorerCollectiveJsonData = async (): Promise<DuxplorerCollectiveStat[]> =>
         (await this.helperService.http.get(`${this.DUXPLORER_URL}/collective2/json`)).data;

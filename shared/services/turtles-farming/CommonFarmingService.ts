@@ -12,7 +12,7 @@ const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
 abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
     protected DAPP_ADDRESS = TURTLES_FARMING_DAPP_ADDRESS;
 
-    private farmingGlobalsCache = new Cache<IFarmingGlobals>({ ttl: 5_000 });
+    private farmingGlobalsCache = new Cache<IFarmingGlobals>({ ttl: 30_000 });
 
     private addEntry = (
         record: IFarmingEntries,

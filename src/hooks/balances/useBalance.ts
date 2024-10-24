@@ -10,8 +10,7 @@ import pricesBalanceService from '$/services/api/prices-and-balance';
 
 export const createUserBalanceQueryKey =
     (currency: keyof Assets) =>
-    (authAddress: addressId): string[] =>
-        ['user-balance', currency, authAddress];
+    (authAddress: addressId): string[] => ['user-balance', currency, authAddress];
 
 export const userWavesBalanceQueryKey = createUserBalanceQueryKey('WAVES');
 export const userEGGBalanceQueryKey = createUserBalanceQueryKey('EGG');
@@ -51,8 +50,6 @@ const createTokenDetailBalance =
 export const useWavesBalance = createUserBalance(userWavesBalanceQueryKey, pricesBalanceService.getWavesBalance);
 
 export const useEggBalance = createUserBalance(userEGGBalanceQueryKey, pricesBalanceService.getEggsBalance);
-
-export const useOldEggBalance = createUserBalance(userOldEGGBalanceQueryKey, pricesBalanceService.getOldEggsBalance);
 
 export const useSpiceBalance = createUserBalance(userSPICEBalanceQueryKey, pricesBalanceService.getSpicesBalance);
 

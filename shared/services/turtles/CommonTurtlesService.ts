@@ -3,13 +3,7 @@ import { attempt, capitalize, getUrlToPNGithTimeStamp, getUrlToSVGWithTimeStamp,
 import { TURTLE_GENERATION_NAMES, TurtleColorNames, Turtles } from '$shared/constants/turtles';
 import { Worlds } from '$shared/enums';
 import { TURTLE_COLORS } from '$shared/constants';
-import {
-    AssetDetails,
-    ITurtleParamsFromGenotype,
-    ITurtlesDetails,
-    WithAchievements,
-    WithRarityParams,
-} from '$shared/types';
+import { AssetDetails, ITurtlesDetails, WithAchievements, WithRarityParams } from '$shared/types';
 import CommonTurtlesIncubatorService from '../turtles-incubator';
 import CommonAssetsService from '../assets';
 import CommonProductionService from '../production';

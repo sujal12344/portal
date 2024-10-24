@@ -172,8 +172,6 @@ interface IState extends ICommonPageState {
     orderBy: string;
     orderByAsc: boolean;
 
-    redirectToSwap?: boolean;
-
     availableDucks: IDuckDetailsV2[];
 }
 
@@ -365,7 +363,6 @@ class Portfolio extends React.Component<IProps, IState> {
 
         orderBy: getOrderByTypes(this.props.t).hatchDate,
         orderByAsc: true,
-        redirectToSwap: false,
 
         availableDucks: [],
     };
@@ -415,7 +412,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 this.intervalPointer = setInterval(() => {
                     if (!this.state.loaded) return;
                     this.updateDucks(address);
-                }, 60000);
+                }, 90000);
             } catch (e) {
                 // eslint-disable-next-line no-console
                 console.log(e);
@@ -966,7 +963,8 @@ class Portfolio extends React.Component<IProps, IState> {
                 ? 0
                 : ((farmingPower.felines / globalFarmingPower.felines) * 100).toFixed(2);
 
-        referralService
+        //TODO: commented this out as it is not used (I believe, leaving it here in case i am wrong)
+        /***referralService
             .getReferrerReward(address)
             .then((res) => {
                 this.setState(({ stats: oldStats }) => ({
@@ -983,6 +981,7 @@ class Portfolio extends React.Component<IProps, IState> {
         referralService
             .getReferralsCount(address)
             .then((res) => {
+                console.log('portfolio ref');
                 this.setState(({ stats: oldStats }) => ({
                     stats: {
                         ...oldStats,
@@ -993,6 +992,7 @@ class Portfolio extends React.Component<IProps, IState> {
             .catch((e) => {
                 showSuccessMessage(this.props.t, e.message.toString());
             });
+        ***/
 
         this.props.actions.updateBalances(this.props.auth.address);
         this.setState(
@@ -2069,8 +2069,6 @@ class Portfolio extends React.Component<IProps, IState> {
                     'portfolio--empty': isOtherPortfolioEmpty,
                 })}
             >
-                {this.state.redirectToSwap && <Redirect to={ROUTES.SWAP_EGG} />}
-
                 {showBuyPerch && (
                     <BuyPerchPage
                         selectedPerchColor={selectedPerchColor}

@@ -19,7 +19,6 @@ export const apiService = {
     getAssetBalance: pricesBalanceService.getAssetBalance,
     getWavesBalance: pricesBalanceService.getWavesBalance,
     getPuzzleAssetPrices: pricesBalanceService.getPuzzleAssetPrices,
-    getOldEggsBalance: pricesBalanceService.getOldEggsBalance,
     getUserPageBalance: pricesBalanceService.getUserPageBalance,
     getAssetBalances: pricesBalanceService.getAssetBalances,
     getCollectiveFarms: collectiveFarmsService.getCollectiveFarms,

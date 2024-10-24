@@ -41,10 +41,6 @@ const Routes = ({ location }) => (
             <Route path={ROUTES.PETE} component={AppRoutes} />
             <Route path={ROUTES.BREEDING} component={AppRoutes} />
             <Route path={ROUTES.MUTANT} component={AppRoutes} />
-            <Route path={ROUTES.DUCK_OF_THE_YEAR_2021} component={AppRoutes} />
-            <Route path={ROUTES.DUCK_OF_THE_YEAR_2022} component={AppRoutes} />
-            <Route path={ROUTES.DUCK_OF_THE_YEAR} component={AppRoutes} />
-            <Route path={ROUTES.SWAP_EGG} component={AppRoutes} />
             <Route path={ROUTES.OLD_MARKETPLACE} component={AppRoutes} />
             <Route path={ROUTES.MARKETPLACE} component={AppRoutes} />
             <Route path={ROUTES.COLLECTIVE_FARMS} component={AppRoutes} />

@@ -13,7 +13,6 @@ import StatsPlayerDetails from '$/pages/StatsPlayersDetails';
 
 const Guide = lazy(() => import('../pages/GuidePage'));
 const Onboarding = lazy(() => import('../pages/OnboardingPage'));
-const SwapPage = lazy(() => import('../pages/SwapPage'));
 const PlayAndEarnModal = lazy(() => import('../pages/PlayAndEarnPage'));
 const Portfolio = lazy(() => import('../components/old-pages/Portfolio/Portfolio'));
 const DuckPage = lazy(() => import('../pages/DuckPage'));
@@ -96,7 +95,6 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.ITEM} component={ArtefactPage} />
                     <Route path={ROUTES.PETE} component={PetePage} />
                     <Route path={ROUTES.BREEDING} component={BreedingPage} />
-                    <Route path={ROUTES.SWAP_EGG} component={SwapPage} />
                     <Route path={ROUTES.MARKETPLACE_OFFERS} component={Marketplace} />
                     <Route path={ROUTES.MARKETPLACE_BIDS} component={MyBidsPage} />
                     <Route path={ROUTES.MARKETPLACE_RENT} component={MarketplaceRental} />

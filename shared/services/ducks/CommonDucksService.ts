@@ -198,7 +198,6 @@ abstract class CommonDucksService {
         const ducksOnFarmingDetails = await this.assetsService.fetchAssetsDetails(Object.keys(farmingEntriesByDuckId));
 
         if (withRewards) {
-            const blockchainHeight = await this.helperService.getBlockchainHeight();
             const totalValues = await this.veggFarmingService.fetchFarmingVeggGlobals();
 
             return ducksOnFarmingDetails.map((duck) => {
@@ -317,7 +316,6 @@ abstract class CommonDucksService {
             getAllRentedDucks = false,
             getRented = false,
         } = options;
-
         const [
             freeDucks,
             ducksOnSale,

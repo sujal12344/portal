@@ -109,12 +109,8 @@ const ROUTES = {
     WELCOME: '/welcome',
     BUY_EGG: '/get-egg',
     BUY_EGG_EXCHANGES: '/get-egg/exchanges',
-    SWAP_EGG: '/swap',
 
     PLAY_AND_EARN_MODAL: '/play-and-earn',
-    DUCK_OF_THE_YEAR: '/duck-of-the-year',
-    DUCK_OF_THE_YEAR_2021: '/duck-of-the-year/2021',
-    DUCK_OF_THE_YEAR_2022: '/duck-of-the-year/2022',
 
     FARMS_LEADERBOARD: '/promo/fight/farms/leaderboard',
     FIGHT: '/promo/fight',
