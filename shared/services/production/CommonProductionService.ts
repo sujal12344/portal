@@ -6,7 +6,7 @@ import type CommonIncubatorService from '../incubator';
 import type CommonTurtlesIncubatorService from '../turtles-incubator';
 import type CommonTurtlesFarmingService from '../turtles-farming';
 
-import { isFakeDuck, isJackpot } from '../../domain/ducks';
+import { isJackpot } from '../../domain/ducks';
 import { getKeyPart } from '../../domain/contract-data';
 import { withCache } from '../../utils';
 import CommonFarmingService from '../farming/CommonFarmingService';
@@ -25,8 +25,6 @@ import CommonAnimalsIncubatorService from '../animals-incubator/CommonAnimalsInc
 import { isFakeAnimal } from '$shared/domain/animals';
 import { getAddress } from '$shared/domain/constants';
 import { calculateFpWithBasePower } from '$shared/utils/calculateFarmPower';
-import CommonArtefactService from '../artefact';
-import { he } from 'date-fns/locale';
 
 type GenotypeAmounts = {
     byGenotypeAndGeneration: Record<string, number>;

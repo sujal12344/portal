@@ -267,7 +267,7 @@ abstract class CommonHelperService {
         const { data: blockchainHeight } = await this.fetchData<{ height: number }>(`blocks/height`);
 
         return int(blockchainHeight.height);
-    }, 20_000);
+    }, 40_000);
 
     getUserExperience = async (address: addressId) => {
         const { data: experience } = await this.http.get(

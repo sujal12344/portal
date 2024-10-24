@@ -1,5 +1,5 @@
 import '../services/logger/sentry';
-import sentryLoggerService, { withDate } from '../services/logger';
+import sentryLoggerService from '../services/logger';
 import localCache from '../services/local-cache';
 import { sendMessage } from '../services/telegram';
 import processNftClear from './processors/clear-nft-processor';
