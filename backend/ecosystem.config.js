@@ -3,7 +3,7 @@ module.exports = {
         {
             name: 'BACKEND',
             script: './bundle.js',
-            instances: +process.env.BACKEND_INSTANCES || 8,
+            instances: +process.env.BACKEND_INSTANCES || 24,
             autorestart: true,
             exec_mode: 'cluster_mode',
             watch: false,
@@ -19,7 +19,7 @@ module.exports = {
             script: './gameServer.js',
             autorestart: true,
             watch: false,
-            instances: +process.env.GAME_METASERVER_INSTANCES || 20,
+            instances: +process.env.GAME_METASERVER_INSTANCES || 10,
             time: true,
             exec_mode: 'cluster',
             env: {

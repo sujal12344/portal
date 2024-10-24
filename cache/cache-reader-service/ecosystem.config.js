@@ -3,7 +3,7 @@ module.exports = [
         script: '/app/build/cache-reader-service/src/cache-reader.js',
         name: 'app',
         exec_mode: 'cluster',
-        instances: +process.env.CACHE_READER_INSTANCES || 32,
+        instances: +process.env.CACHE_READER_INSTANCES || 16,
         env: {
             NODE_ENV: process.env.NODE_ENV || 'production',
         },
