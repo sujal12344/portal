@@ -92,9 +92,12 @@ const nftsRepository = {
                 },
                 {
                     $match: {
-                        owner: '',
-                        type: { $in: types },
+                        'owner': '',
+                        'nfts.type': { $in: types },
                     },
+                },
+                {
+                    $unwind: '$nfts', // Certifica-se de que o filtro 'nfts.type' funcione corretamente
                 },
             ]).exec();
         }

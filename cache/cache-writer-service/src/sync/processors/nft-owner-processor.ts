@@ -139,8 +139,8 @@ const animalNftsOwnerProcessor = async () => {
 
     try {
         const [animalsWithEmptyOwner, animalsWithoutOwner] = await Promise.all([
-            nftsRepository.getNftWithEmptyOwner(Object.values(AnimalPrefixes)),
-            nftsRepository.getNftsWithoutOwner(Object.values(AnimalPrefixes)),
+            nftsRepository.getNftWithEmptyOwner([...Object.values(AnimalPrefixes), 'DUCKLING']),
+            nftsRepository.getNftsWithoutOwner([...Object.values(AnimalPrefixes), 'DUCKLING']),
         ]);
         const allAnimals = [
             ...animalsWithEmptyOwner.map(({ assetId }) => ({ assetId })),
