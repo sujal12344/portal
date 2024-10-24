@@ -91,7 +91,7 @@
         "dayjs": "^1.10.7",
         "dom-align": "^1.12.3",
         "dotenv": "^16.0.3",
-        "dotenv-expand": "^10.0.0",
+        "dotenv-expand": "^11.0.0",
         "highcharts": "^9.1.2",
         "highcharts-react-official": "^3.0.0",
         "i18next": "12.1.0",
