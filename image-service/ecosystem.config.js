@@ -2,7 +2,7 @@ module.exports = [
     {
         name: 'IMAGE_SERVICE',
         script: './bundle.js',
-        instances: +process.env.INSTANCES || 4,
+        instances: +process.env.INSTANCES || 2,
         autorestart: true,
         exec_mode: 'cluster',
         watch: false,
