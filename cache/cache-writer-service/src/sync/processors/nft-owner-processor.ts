@@ -22,6 +22,7 @@ const MUTANT_FARMING_DAPP_ADDRESS = configService.getValue('MUTANT_FARMING_DAPP_
 const DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('DUCK_HOUSE_DAPP_ADDRESS');
 const MEGA_DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('MEGA_DUCK_HOUSE_DAPP_ADDRESS');
 const XSTBLE_DAPP_ADDRESS = configService.getValue('XMAS_STBLE_DAPP_ADDRESS');
+const ACCOUNT_BOOSTER_DAPP_ADDRESS = configService.getValue('ACCOUNT_BOOSTER_DAPP_ADDRESS');
 
 const FARMING_DAPPS = [
     VEGG_FARMING_DAPP_ADDRESS,
@@ -95,7 +96,7 @@ async function fetchAnimalOwnerData(nftId: string) {
                 }
             }
             if (owner === HUNT_DAPP_ADDRESS) {
-                const url = `${NODE_URL}/addresses/data/${owner}?matches=.%2A(duck_${nftId}_owner)$`;
+                const url = `${NODE_URL}/addresses/data/${owner}?matches=.%2A(${nftId}_owner)$`;
                 const response = await axios.get(url);
                 const huntOwner = response.data[0];
                 if (huntOwner) {
@@ -109,6 +110,23 @@ async function fetchAnimalOwnerData(nftId: string) {
                 const gameOwner = response.data[0]; // just wars for now i think
                 if (gameOwner) {
                     return gameOwner.key.split('_')[1];
+                }
+            }
+            for (const houseAddress of HOUSE_DAPPS) {
+                if (owner === houseAddress) {
+                    const houseOwnerUrl = `${NODE_URL}/addresses/data/${houseAddress}?matches=.%2A(${nftId}_owner)$`;
+                    const responseHouseOwner = await axios.get(houseOwnerUrl);
+                    const houseOwner = responseHouseOwner.data[0].value;
+
+                    return houseOwner;
+                }
+            }
+            if (owner === ACCOUNT_BOOSTER_DAPP_ADDRESS) {
+                const url = `${NODE_URL}/addresses/data/${owner}?matches=.%2A(${nftId}_owner)$`;
+                const response = await axios.get(url);
+                const accountBoosterOwner = response.data[0];
+                if (accountBoosterOwner) {
+                    return accountBoosterOwner.value;
                 }
             }
 
@@ -138,14 +156,10 @@ const animalNftsOwnerProcessor = async () => {
     console.log('Starting sync owner processor for all Animals');
 
     try {
-        const [animalsWithEmptyOwner, animalsWithoutOwner] = await Promise.all([
-            nftsRepository.getNftWithEmptyOwner([...Object.values(AnimalPrefixes), 'DUCKLING']),
+        const [animalsWithoutOwner] = await Promise.all([
             nftsRepository.getNftsWithoutOwner([...Object.values(AnimalPrefixes), 'DUCKLING']),
         ]);
-        const allAnimals = [
-            ...animalsWithEmptyOwner.map(({ assetId }) => ({ assetId })),
-            ...animalsWithoutOwner.map(({ assetId }) => ({ assetId })),
-        ];
+        const allAnimals = [...animalsWithoutOwner.map(({ assetId }) => ({ assetId }))];
 
         for (const animal of allAnimals) {
             try {

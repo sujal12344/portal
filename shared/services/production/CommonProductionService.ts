@@ -237,7 +237,7 @@ abstract class CommonProductionService {
             },
         };
     };
-
+    //Do we really use egg production here? Maybe we should not query it
     addEggProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
         ducks: Duck[],
     ): Promise<Array<EnrichedDuck>> => {
