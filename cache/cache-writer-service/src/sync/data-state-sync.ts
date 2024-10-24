@@ -12,16 +12,18 @@ const syncStateFromScratch = async (address: string, dataEntriesApi: IDataStateA
 
         await OneContractStateKeyModel.markToDelete(address);
         await OneContractStateKeyModel.cacheBatch(
-            state.map(({ key, value, type }) => ({
-                contract: address,
-                key,
-                value,
-                type,
-                prefix: key.split('_')[0],
-                suffixes: getSuffixesForKey(key),
-                fullKey: `${address}-${key}`,
-                toDelete: false,
-            })),
+            state
+                .map(({ key, value, type }) => ({
+                    contract: address,
+                    key,
+                    value,
+                    type,
+                    prefix: key.split('_')[0],
+                    suffixes: getSuffixesForKey(key),
+                    fullKey: `${address}-${key}`,
+                    toDelete: false,
+                }))
+                .filter(({ key }) => !key.toLowerCase().includes('debug')),
         );
         await OneContractStateKeyModel.purgeContract(address);
     } catch (e) {

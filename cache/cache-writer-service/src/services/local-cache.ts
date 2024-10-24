@@ -53,7 +53,7 @@ class LocalCache {
         configService.getValue('BABY_DUCKS_DAPP_ADDRESS'),
         configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS'),
         configService.getValue('COLLECTIVE_FARMS_MASTER_ADDRESS'),
-        configService.getValue('MARKETPLACE_PROXY_ADDRESS'),
+        //configService.getValue('MARKETPLACE_PROXY_ADDRESS'),
         configService.getValue('GAME_DAPP_ADDRESS'),
         configService.getValue('PUZZLE_POOL1'),
         configService.getValue('PUZZLE_POOL2'),
