@@ -5,7 +5,7 @@ import { int } from '$shared/utils';
 import rebirthService from '$/services/api/rebirth';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 
-export const rebirthPriceQueryKey = (): string[] => ['rebirth-price'];
+const rebirthPriceQueryKey = (): string[] => ['rebirth-price'];
 
 const useRebirthPrice = (): eggint => {
     const { data: rebirthPrice } = useQuery(rebirthPriceQueryKey(), () => rebirthService.getRebirthPrice(), {

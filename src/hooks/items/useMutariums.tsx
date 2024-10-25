@@ -46,7 +46,7 @@ export const useMutariumPrice = (): UseQueryResult<number> => {
     );
 };
 
-export type TUserMutariums = {
+type TUserMutariums = {
     nftId: string;
     changeNftId: (value: string) => void;
     userHasMutariums: boolean;

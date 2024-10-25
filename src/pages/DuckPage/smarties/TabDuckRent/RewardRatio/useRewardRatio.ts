@@ -4,8 +4,6 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { MAX_REWARD_RATIO, MIN_REWARD_RATIO } from '$/pages/MarketplaceRental/constants';
 import useRentalStaticKeys from '$/hooks/marketplace-rental/useRentalStaticKeys';
 
-export const MIN = 1;
-export const MAX = MAX_REWARD_RATIO;
 const DEFAULT = '50';
 
 const normalizeValue = (incomeValue, min = MIN_REWARD_RATIO, max = MAX_REWARD_RATIO) => {

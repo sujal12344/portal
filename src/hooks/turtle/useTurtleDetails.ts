@@ -6,7 +6,7 @@ import { ONE_SECOND } from '$shared/constants';
 import turtlesService from '$/services/api/turtles';
 import { isAssetId } from '$/utils/assets';
 
-export const turtleDetailsQueryKey = (nftId: turtleId): string[] => ['turtle-details', nftId];
+const turtleDetailsQueryKey = (nftId: turtleId): string[] => ['turtle-details', nftId];
 
 const useTurtleDetailsV2 = (nftId: string): UseQueryResult<ITurtlesDetails> =>
     useQuery(turtleDetailsQueryKey(nftId), () => turtlesService.fetchOneTurtleDetails(nftId), {

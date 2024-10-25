@@ -7,7 +7,7 @@ import auctionService from '$/services/api/auctions';
 
 import useAuth from '../useAuth';
 
-export const getMarketplaceMyRentedDucksKey = () => ['marketplace-rental-offers', 'my-ducks'];
+const getMarketplaceMyRentedDucksKey = () => ['marketplace-rental-offers', 'my-ducks'];
 
 const useMarketplaceMyRentedDucks = (): UseQueryResult<ICachedRentalMarketplace> => {
     const { userAddress } = useAuth();

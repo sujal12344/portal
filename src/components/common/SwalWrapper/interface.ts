@@ -27,5 +27,4 @@ export interface SwalWrapperExtendedInterface extends SwalWrapperInterface {}
 export enum SwalType {
     Simple = 'simple',
     ClaimLoader = 'claimLoader',
-    RequestNumber = 'requestNumber',
 }

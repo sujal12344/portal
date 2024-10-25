@@ -10,13 +10,4 @@ export type ExchangeData = {
 export enum BuyCryptoStepsEnum {
     SET_EXCHANGE_DATA = 'SET_EXCHANGE_DATA',
     SUCCESS = 'SUCCESS',
-    DO_DEPOSIT = 'DO_DEPOSIT',
-    EXPECTATION = 'EXPECTATION',
-    RECEIVED = 'RECEIVED',
-}
-
-export enum BuyVariants {
-    CRYPTO = 'CRYPTO',
-    BANK_CARD = 'BANK_CARD',
-    EXCHANGERS = 'EXCHANGERS',
 }

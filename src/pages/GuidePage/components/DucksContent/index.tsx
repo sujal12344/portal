@@ -4,7 +4,7 @@ import cn from 'classnames';
 import ducksService from '$/services/api/ducks';
 
 import { bodyParts, INITIAL_GENOTYPE } from './constants';
-import { getRandomGenotype } from './utils';
+import getRandomGenotype from './utils';
 import reloadImg from './assets/reload.svg';
 import st from './DucksContent.module.scss';
 

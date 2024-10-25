@@ -1,11 +1,11 @@
-export interface CommunityCard {
+interface CommunityCard {
     class: string;
     link: string;
     name: string;
     price: string;
     imgSrc: string;
 }
-export const data: CommunityCard[] = [
+const data: CommunityCard[] = [
     {
         class: 'mantles',
         link: 'landing_main.community.cards.mantles.link',
@@ -63,3 +63,5 @@ export const data: CommunityCard[] = [
         imgSrc: './img/landingMain/communityCards/crack.svg',
     },
 ];
+
+export default data;

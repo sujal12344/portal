@@ -1,6 +1,6 @@
 export type { Announcement } from './announcements';
 export type { UrlParams, Sort, SortDirection, Pagination, EntityResponse, EntityListResponse } from './api';
-export type { ArtefactAssetDetails, ArtefactType, ArtefactDetails, ArtefactCooldown, ItemGroupType } from './artefacts';
+export type { ArtefactType, ArtefactDetails, ArtefactCooldown, ItemGroupType } from './artefacts';
 export type { IAsset, INft, IAssetBalances, AssetDetails, NftName, Nft } from './assets';
 export type {
     BidStatusType,
@@ -33,19 +33,10 @@ export type {
     WithRarityParams,
     DuckProps,
     DuckConnection,
-    Winners,
 } from './ducks';
 export type { IDuckling, IWithLevel, DucklingParams, Duckling } from './ducklings';
 export type { ISocialProviderUserData } from './social-provider';
-export type {
-    IFarm,
-    IFarmType,
-    IFarmingGlobals,
-    IFarmingParams,
-    IFarmingDetails,
-    IFarmingEntries,
-    IBoostGlobals,
-} from './farms';
+export type { IFarm, IFarmType, IFarmingGlobals, IFarmingParams, IFarmingDetails, IFarmingEntries } from './farms';
 export type { ILastBlockHeader } from './last-block';
 export type {
     HttpMethod,
@@ -98,7 +89,6 @@ export type {
     GameplayTransactionType,
 } from './gameplays';
 export type { DuckAchievements, TurtleAchievements } from './scan';
-export type { SwapFiExchanger } from './swap-fi';
 export type {
     HuntDuck,
     HuntObjects,

@@ -4,7 +4,7 @@ import useUserSkills from './useUserSkills';
 
 export const BASE_STEALING_CHANCE = 30;
 
-export function useUserStealingChance(): number {
+function useUserStealingChance(): number {
     const { data: skills } = useUserSkills();
 
     const bonus =

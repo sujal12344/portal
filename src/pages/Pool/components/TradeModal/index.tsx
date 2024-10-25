@@ -21,7 +21,7 @@ import Footer from './Footer';
 import { useTradeOptions } from '../../hooks/useTradeOptions';
 import { BuyWithCryptoContext } from '../../context';
 
-export type Props = { isOpen: boolean; setIsOpen: (boolean) => void };
+type Props = { isOpen: boolean; setIsOpen: (boolean) => void };
 
 const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
     const { selectedPool } = useContext(BuyWithCryptoContext);

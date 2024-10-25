@@ -1,4 +1,4 @@
-export const toFixed =
+const toFixed =
     (fractionDigits: number) =>
     (n: number | string): string => {
         const num = typeof n === 'string' ? parseFloat(n) : n;

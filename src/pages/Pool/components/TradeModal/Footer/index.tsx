@@ -11,7 +11,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import classes from './Footer.module.css';
 
-export type Props = {
+type Props = {
     priceImpact: number;
     minimumToReceive: number;
     receiveCurrency: string;

@@ -4,7 +4,7 @@ import { IRopeEggPriceWithSignature } from '$shared/types/ducks';
 
 import duckHuntService from '$/services/api/duck-hunt';
 
-export const useRopeEggPriceWithSignatureQueryKey = (address: addressId, eggId: string | undefined = ''): string[] => [
+const useRopeEggPriceWithSignatureQueryKey = (address: addressId, eggId: string | undefined = ''): string[] => [
     'rope-egg-price-with-signature',
     address,
     eggId,

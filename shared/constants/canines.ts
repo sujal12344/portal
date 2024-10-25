@@ -49,7 +49,7 @@ export const CanineColorNames = {
     U: 'Purple',
 };
 
-export const CANINE_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
+const CANINE_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
 
 export const CANINE_GENERATION_NAMES: Record<
     (typeof CANINE_GENERATIONS)[number],

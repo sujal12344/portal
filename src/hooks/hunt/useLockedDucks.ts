@@ -6,7 +6,7 @@ import { IDuckDetails } from '$shared/types';
 import { authAddressSelector } from '$/store/selectors';
 import ducksService from '$/services/api/ducks';
 
-export const lockedDucksQueryKey = (authAddress: addressId): string[] => ['duck-hunt-locked-ducks', authAddress];
+const lockedDucksQueryKey = (authAddress: addressId): string[] => ['duck-hunt-locked-ducks', authAddress];
 
 const useLockedDucks = (): UseQueryResult<IDuckDetails[]> => {
     const address = useSelector(authAddressSelector);

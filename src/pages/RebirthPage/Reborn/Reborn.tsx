@@ -1,5 +1,3 @@
-import React from 'react';
-
 import './Reborn.scss';
 
 export interface Props {

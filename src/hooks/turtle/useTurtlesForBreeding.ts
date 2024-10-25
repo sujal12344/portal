@@ -5,7 +5,7 @@ import { ONE_MINUTE } from '$shared/constants';
 
 import turtlesService from '$/services/api/turtles';
 
-export const turtlesForBreedingQueryKey = (userAddress: addressId): string[] => ['turtles-for-breeding', userAddress];
+const turtlesForBreedingQueryKey = (userAddress: addressId): string[] => ['turtles-for-breeding', userAddress];
 
 const useTurtlesForBreeding = (userAddress: addressId): UseQueryResult<ITurtlesDetails[]> =>
     useQuery(

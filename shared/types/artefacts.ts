@@ -9,13 +9,6 @@ export interface ArtefactDetails extends AssetDetails {
     name: ArtefactType;
 }
 
-export interface ArtefactAssetDetails extends ArtefactDetails {
-    type: string;
-    id: assetId;
-    owner: addressId;
-    title: string;
-}
-
 export interface ArtefactCooldown {
     isInCooldown: boolean;
     lastUnstakeHeight: blocksHeight;

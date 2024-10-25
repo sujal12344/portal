@@ -3,7 +3,6 @@ import type {
     ContractStringData,
     IDuckDetails,
     IDuckParamsFromGenotype,
-    Winners,
     WithAchievements,
     WithRarityParams,
 } from '../../types';
@@ -32,7 +31,7 @@ import { getAddress } from '../../domain/constants';
 import { isJackpot } from '../../domain/ducks';
 import { isAddress } from '../../domain/guards';
 import { attempt, capitalize, chunkUpBy, getUrlToSVGWithTimeStamp, split, urlString } from '../../utils';
-import { PrizeEnum, Worlds } from '../../enums';
+import { Worlds } from '../../enums';
 import { RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
 import CommonVeggFarmingService from '../vegg-farming/CommonVeggFarmingService';
 import CommonFarmingService from '../farming';

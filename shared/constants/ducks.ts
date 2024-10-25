@@ -192,7 +192,7 @@ export const genesisDucks = {
     },
 };
 
-export const genesisGenes = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', ' Z'];
+const genesisGenes = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', ' Z'];
 
 export const possibleGenes = [
     ...genesisGenes,
@@ -866,5 +866,3 @@ export const DucklingsDescription = {
         'Artem Badrtdinov – Arkimals Community Member and Security Researcher who reviewed WavesDucks smart contracts',
     'kardan': 'Inal Kardan – Arkimals CTO',
 };
-
-export const FREE_DUCKLING_ID = 'free-duckling';

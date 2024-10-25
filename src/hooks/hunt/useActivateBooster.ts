@@ -13,7 +13,7 @@ import useOracleStaticValue from '../oracle/useOracleStaticValue';
 
 export type TActivateBoosterArg = { boosterType: HuntBooster['name'] };
 
-export const useActivateBooster = (): { activateBooster: (boosterId: string) => Promise<void> } => {
+const useActivateBooster = (): { activateBooster: (boosterId: string) => Promise<void> } => {
     const { authType, userAddress } = useAuth();
     const invalidateQueryCache = useInvalidateQueryCache();
     const { t } = useTranslation();

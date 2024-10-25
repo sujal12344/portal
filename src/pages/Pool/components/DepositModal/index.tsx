@@ -16,7 +16,7 @@ import useAuth from '$/hooks/useAuth';
 
 import classes from './DepositModal.module.css';
 
-export type Props = {
+type Props = {
     isOpen: boolean;
     setIsOpen: (boolean) => void;
     balances: Balance[];

@@ -11,7 +11,7 @@ import st from './MyPoolBalance.module.css';
 import DepositModal from '../../DepositModal';
 import WithdrawModal from '../../WithdrawModal';
 
-export type Props = {
+type Props = {
     share: number;
     shareValue: number;
     balances: Balance[];

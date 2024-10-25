@@ -43,7 +43,7 @@ export const FelineColorNames = {
     U: 'Purple',
 };
 
-export const FELINE_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
+const FELINE_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
 
 export const FELINE_GENERATION_NAMES: Record<
     (typeof FELINE_GENERATIONS)[number],

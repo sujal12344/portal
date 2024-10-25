@@ -43,8 +43,5 @@ export enum EMarketplaceSorting {
     RARITY = 'rarity',
     EST_BUYBACK = 'estBuyback',
     EST_REWARD = 'estReward',
-    SPEED = 'speed',
-    WEIGHT = 'weight',
-    CONTROL = 'control',
     EGGS_PER_DAY = 'eggsPerDay',
 }

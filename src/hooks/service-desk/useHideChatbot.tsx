@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 import useEffectiveCallback from '../useEffectiveCallback';
 
-export const useHideChatbot = (): void => {
+const useHideChatbot = (): void => {
     const getElement = useEffectiveCallback(
         () => (document.getElementsByTagName('chat-widget') as HTMLCollectionOf<HTMLElement>)[0],
     );

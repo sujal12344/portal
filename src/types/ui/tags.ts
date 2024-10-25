@@ -19,10 +19,6 @@ export type TTagsData = {
     houseType: { title: string; value: number } | null;
 };
 
-export type TUpperTagsData = {
-    assetId: string;
-};
-
 export type TTagsTurtleData = {
     assetId: string;
     bgColor?: string;
@@ -52,21 +48,6 @@ export type TTagsAnimalData = {
     rarity?: number;
     rarityColor?: string;
     stakedBefore?: boolean;
-};
-
-export type TTagsMutantData = {
-    assetId: string;
-    bgColor?: string;
-    mutantNumber?: number | null;
-    generationName?: string;
-    generationNumber?: string;
-    name: string;
-    farmingPower?: number;
-    farmingColor: string;
-    withoutGeneration?: boolean;
-    description: string;
-    rarity?: number;
-    rarityColor: string;
 };
 
 export type TagTheme =

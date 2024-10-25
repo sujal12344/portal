@@ -3,7 +3,6 @@ import type { ArtefactType } from './artefacts';
 import type { AuctionDetails, WithBids } from './auctions';
 import type { DuckAchievements } from './scan';
 import type { RopeStatusEnum } from './hunt';
-import { PrizeEnum } from '$shared/enums';
 import { IFarmingParamsV3 } from '$shared/types/farms';
 
 export interface WithAchievements {
@@ -270,12 +269,3 @@ export interface IUnstakeDuckSignature {
     signature: string;
     timestamp: integer;
 }
-
-export type Winner = {
-    addresses: string[];
-    tickets: string[];
-};
-
-export type Winners = {
-    [key in PrizeEnum]: Winner;
-};

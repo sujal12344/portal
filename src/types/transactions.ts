@@ -1,24 +1,3 @@
-/**
- * @deprecated
- */
-export interface ITransactionsInfo {
-    type: number;
-    id: string;
-    sender: string;
-    senderPublicKey: string;
-    recipient: string;
-    assetId: string;
-    amount: number;
-    fee: number;
-    timestamp: number;
-    attachment: number;
-    signature: string;
-    height: number;
-    stateChanges: {
-        transfers: Array<{ address: string; asset: string; amount: number }>;
-    };
-}
-
 export interface IMassTransfer {
     applicationStatus: string;
     assetId: string;

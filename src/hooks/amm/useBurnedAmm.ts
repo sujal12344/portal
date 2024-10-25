@@ -4,7 +4,7 @@ import { IDappAddress } from '$shared/types/burnedEggs';
 
 import AMMPoolService from '$/services/api/AMM-pool';
 
-export const ammKey = (): string[] => ['amm-pool'];
+const ammKey = (): string[] => ['amm-pool'];
 
 const useBurnedAmm = (): UseQueryResult<IDappAddress[]> =>
     useQuery(ammKey(), () => AMMPoolService.fetchAmmPool(), { staleTime: Infinity });

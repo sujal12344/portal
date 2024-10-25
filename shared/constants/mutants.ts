@@ -18,7 +18,7 @@ export const MutantColorNames = {
     U: 'Purple',
 };
 
-export const MUTANT_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
+const MUTANT_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
 
 export const MUTANT_GENERATION_NAMES: Record<
     (typeof MUTANT_GENERATIONS)[number],

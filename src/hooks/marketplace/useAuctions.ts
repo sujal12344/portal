@@ -5,7 +5,7 @@ import { AuctionEntity } from '$shared/types/auctions';
 
 import cacheService from '$/services/api/cache';
 
-export const auctionsMarketplaceQueryKey = ['auctions-marketplace'];
+const auctionsMarketplaceQueryKey = ['auctions-marketplace'];
 
 const useAuctions = (auctionIds: string[]): UseQueryResult<AuctionEntity[]> =>
     useQuery(auctionsMarketplaceQueryKey, () => cacheService.fetchAuctions(auctionIds), {

@@ -1,7 +1,7 @@
 import React from 'react';
 
 import './RebirthPreloader.scss';
-import { preloaders } from './preloaders';
+import preloaders from './preloaders';
 
 const preventDragHandler = (e: React.MouseEvent<HTMLElement>) => {
     e.preventDefault();

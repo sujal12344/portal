@@ -9,7 +9,7 @@ import classes from './SelectPool.module.css';
 import { BuyWithCryptoContext } from '../../context';
 import { AMMDetails } from '../../types';
 
-export type Props = {
+type Props = {
     isOpen: boolean;
     setIsOpen: (boolean) => void;
     pools: Array<{ address: string; details: AMMDetails }>;

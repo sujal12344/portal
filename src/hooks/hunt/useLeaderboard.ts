@@ -7,7 +7,7 @@ import useUserInfo from '$/hooks/hunt/useUserInfo';
 import { LeaderboardEnum, LeaderboardRow } from '$/types/hunt';
 import { showErrorMessage } from '$/services/utils';
 
-export const leaderboardQueryKey = (authAddress: addressId, level?: number): [string, string, number | undefined] => [
+const leaderboardQueryKey = (authAddress: addressId, level?: number): [string, string, number | undefined] => [
     'duck-hunt-leaderboard',
     authAddress,
     level,

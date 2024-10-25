@@ -71,7 +71,7 @@ export const TurtleColorNames = {
     U: 'Purple',
 };
 
-export const TURTLE_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
+const TURTLE_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
 
 export const TURTLE_GENERATION_NAMES: Record<
     (typeof TURTLE_GENERATIONS)[number],

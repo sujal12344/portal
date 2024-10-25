@@ -53,12 +53,6 @@ export interface IFarmingGlobals {
     globalLastCheckInterestHeight: integer;
 }
 
-export interface IBoostGlobals {
-    totalBoost: number;
-    duckBoost?: number;
-    accountBoost?: number;
-}
-
 export type IFarmingEntries = {
     farmingPower: integer;
     lastCheckInterest: integer;

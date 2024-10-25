@@ -6,7 +6,7 @@ import { DuckLinks } from '$shared/utils/links';
 
 import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
-import { useGlasses } from '$/hooks/items/useGlasses';
+import useGlasses from '$/hooks/items/useGlasses';
 import useDappStatic from '$/hooks/dapp/useDappStatic';
 import duckHuntService from '$/services/api/duck-hunt';
 import ExternalLink from '$/components/common/ExternalLink';

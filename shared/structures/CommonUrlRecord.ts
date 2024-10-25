@@ -39,22 +39,6 @@ abstract class CommonUrlRecord {
         return process.env.DEPOSIT_WAVES_URL || 'https://waves.exchange/deposit/WAVES';
     }
 
-    get DEPOSIT_XTN_URL() {
-        return process.env.DEPOSIT_XTN_URL || 'https://waves.exchange/deposit/XTN';
-    }
-
-    get DEPOSIT_USDT_URL() {
-        return process.env.DEPOSIT_USDT_URL || 'https://waves.exchange/deposit/USDT';
-    }
-
-    get BUY_WAVES_URL() {
-        return process.env.BUY_WAVES_URL || 'https://waves.exchange/buycrypto/buywaves';
-    }
-
-    get BUY_EGGS_URL() {
-        return process.env.BUY_EGGS_URL || 'https://waves.exchange/buycrypto/buyEGG';
-    }
-
     get NODE_URL() {
         if (!process.env.NODE_URL) {
             if (process.env.NODE_ENV === 'production' || !process.env.NODE_ENV) {
