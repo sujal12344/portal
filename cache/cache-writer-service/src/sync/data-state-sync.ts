@@ -23,7 +23,7 @@ const syncStateFromScratch = async (address: string, dataEntriesApi: IDataStateA
                     fullKey: `${address}-${key}`,
                     toDelete: false,
                 }))
-                .filter(({ key }) => !key.toLowerCase().includes('debug')),
+                .filter(({ key }) => !key.toLowerCase().includes('debug') && !key.toLowerCase().includes('_lap_')),
         );
         await OneContractStateKeyModel.purgeContract(address);
     } catch (e) {
