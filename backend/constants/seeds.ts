@@ -8,7 +8,6 @@ const getSeed = (name: string) => {
 
 const SEED = {
     INCUBATOR: getSeed('INCUBATOR_SEED'),
-    SWOP_PROMO: getSeed('SWOP_PROMO_SEED'),
     MASTER_ACCOUNT: getSeed('MASTER_ACCOUNT_SEED'),
     GAME_ACCOUNT: getSeed('GAME_ACCOUNT_SEED'),
     GAME_TRANSFER: getSeed('GAME_TRANSFER_SEED'),
