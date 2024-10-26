@@ -1,4 +1,4 @@
-import type { ApiDuck, IDuck, TLocation, WithLastUpdated } from '../config/types';
+import type { IDuck, TLocation, WithLastUpdated } from '../config/types';
 import { LocationTypesEnum } from '../config/types';
 import userLocationsRepository from '../repository/user-locations';
 import duckLocationsRepository from '../repository/duck-locations';
@@ -12,7 +12,6 @@ import ducksStorage from '../local-storages/ducks';
 import rentalDucksStorage from '../local-storages/rental-ducks';
 import farmStorage from '../local-storages/farms';
 import { getRandomInteger, randomFromSeed, toRecord } from '../utils';
-import { configService } from '../config/ConfigService';
 
 class DucksInGameService {
     private getRandomOwnerLocation = async (duck: IDuck): Promise<TLocation> => {
