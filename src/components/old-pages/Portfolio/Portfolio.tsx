@@ -44,6 +44,10 @@ import duckHuntService from '$/services/api/duck-hunt';
 import veggFarmingService from '$/services/api/vegg-farming';
 import farmingService from '$/services/api/farming';
 import mutantsFarmingService from '$/services/api/mutants-farming';
+
+//import referralService from '$/services/api/referral';
+
+
 import {
     ArGlasses,
     CardsContainer,

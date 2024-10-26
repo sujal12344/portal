@@ -329,6 +329,36 @@ jobs:
           GH_REGISTRY: "ghcr.io"
           IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-ducks-image-service:latest"
 
+  sonar:
+    name: Sonar
+    needs:
+      [
+        check-changes,
+        build-web-kaniko,
+        build-scan-kaniko,
+        build-cache-writer-kaniko,
+        build-cache-reader-kaniko,
+        build-hunt-kaniko,
+        build-images-kaniko,
+      ]
+    runs-on: checks
+    container:
+      image: tkhoa2711/debian-curl
+    steps:
+      - name: Install git
+        run: apt-get update && apt-get install -y git && git config --global --add safe.directory /__w/portal/portal
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+
+      - uses: sonarsource/sonarqube-scan-action@master
+        continue-on-error: true
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
   deploy:
     name: Deploy on staging
     needs:
@@ -342,7 +372,7 @@ jobs:
         build-images-kaniko,
       ]
     if: |
-      ${{ success()  && (
+      ${{ success() && !cancelled() && (
         needs.check-changes.outputs.web-has-changes == 'true' ||
         needs.check-changes.outputs.scan-has-changes == 'true' ||
         needs.check-changes.outputs.cache-writer-has-changes == 'true' ||

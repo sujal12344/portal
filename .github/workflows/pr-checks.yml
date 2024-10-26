@@ -1,6 +1,7 @@
 name: Checks
 env:
   KANIKO_CACHE_ARGS: "--cache=true --cache-copy-layers=true"
+  
 on:
   push:
     branches:
@@ -572,24 +573,4 @@ jobs:
           GH_REGISTRY: "ghcr.io"
           IMAGE_NAME: "ghcr.io/waves-ducks-core/staging-ducks-image-service:pr-check"
 
-
-  sonar:
-    name: Sonar
-    runs-on: checks
-    container:
-      image: tkhoa2711/debian-curl
-    steps:
-      - name: Install git
-        run: apt-get update && apt-get install -y git && git config --global --add safe.directory /__w/portal/portal
-
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 50
-
-      - uses: sonarsource/sonarqube-scan-action@master
-        continue-on-error: true
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
           

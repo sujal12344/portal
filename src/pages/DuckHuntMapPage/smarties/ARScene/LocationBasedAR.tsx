@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { MutableRefObject, RefObject, useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import * as THREEx from 'locar';
 
 import { useFrame, useThree } from '@react-three/fiber';
-import * as THREEx from '@ar-js-org/ar.js/three.js/build/ar-threex-location-only';
 
 import { isMobile } from '$/browser/user-agent';
 
@@ -73,14 +73,5 @@ const LocationBasedAR = ({ arVideoRef, threexRef, onError }: Props): null => {
 
     return null;
 };
-// const originalLonLatToWorldCoords = THREEx.LocationBased.prototype.lonLatToWorldCoords;
-// THREEx.LocationBased.prototype.lonLatToWorldCoords = function () {
-//   console.log(`setWorldPosition params: ${Array.prototype.slice.call(arguments).join('; ')}`);
-//   const result = originalLonLatToWorldCoords.apply(this, Array.prototype.slice.apply(arguments));
-//   result.forEach((v: any, i: number) => result[i] = Math.abs(v));
-//   // debugger;
-//   console.log(`setWorldPosition result: ${result.join('; ')}`);
-//   return result;
-// }
 
 export default LocationBasedAR;

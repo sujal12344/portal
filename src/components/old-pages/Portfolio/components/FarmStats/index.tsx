@@ -2,11 +2,13 @@
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { int } from '$shared/utils';
+
 import StatsBar from '$/components/common/StatsBar';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
 import { Tabs } from '$/components/old-pages/Portfolio/misc';
 import Button from '$/components/common/Button';
-import { useFarmingStats } from '$/pages/TurtlePage/hooks/useFarmingStats';
+import useTurtleFarmingStats from '$/pages/TurtlePage/hooks/useFarmingStats';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
@@ -28,7 +30,7 @@ interface IFarmStats {
 }
 
 const FarmStats: FC<IFarmStats> = ({ loaded, className, items, stats, activeTab, address }) => {
-    const { availableToClaim } = useFarmingStats();
+    const { data: availableToClaim = int(0) } = useTurtleFarmingStats();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { authType } = useAuth();
     const { t } = useTranslation();

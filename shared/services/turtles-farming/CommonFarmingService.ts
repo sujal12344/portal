@@ -218,21 +218,6 @@ abstract class CommonTurtlesFarmingService extends AbstractDataFetcher {
         return result;
     };
 
-    getState = async (): Promise<Array<{ key: string; value: any }>> => {
-        const { data: state } = await this.helperService.fetchData(
-            urlString(`addresses/data/${this.DAPP_ADDRESS}`),
-            false,
-        );
-
-        return state;
-    };
-
-    getBlockchainBalances = async (): Promise<Array<{ key: string; value: any }>> => {
-        const { data } = await this.helperService.fetchData(urlString(`assets/balance/${this.DAPP_ADDRESS}`), false);
-
-        return data.balances;
-    };
-
     getAddressFarmPower = async (userAddress: string): Promise<number> => {
         const { data } = await this.helperService.fetchData(
             urlString(`addresses/data/${this.DAPP_ADDRESS}`, { matches: `total_staked_${userAddress}` }),

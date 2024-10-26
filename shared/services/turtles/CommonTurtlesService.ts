@@ -244,8 +244,6 @@ abstract class CommonTurtlesService {
         }
 
         return turtlesOnFarmingDetails.map((turtle) => ({ ...turtle, onSale: false, onFarming: true }));
-
-        return [];
     };
 
     getAnimalGeneration = (name: string) => {

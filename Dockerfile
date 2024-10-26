@@ -5,6 +5,7 @@ WORKDIR /app
 COPY package.json /app/
 COPY tsconfig.json /app/
 COPY yarn.lock /app/
+COPY ./locar-1.0.0.tgz /app/
 RUN yarn --prod
 COPY ./public /app/public
 COPY ./src /app/src
@@ -25,6 +26,7 @@ RUN apt-get update \
     && apt-get install -y google-chrome-stable fonts-ipafont-gothic fonts-wqy-zenhei fonts-thai-tlwg fonts-kacst fonts-freefont-ttf libxss1 libxshmfence1 libglu1 \
       --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
+COPY ./locar-1.0.0.tgz /app/
 ENV NODE_OPTIONS="--max-old-space-size=4000"
 RUN npm install pm2 -g
 COPY yarn.lock /app/
