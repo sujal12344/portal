@@ -1,3 +1,4 @@
+import './LoggerService;';
 import sentryLoggerService from './LoggerService';
 import 'dotenv-flow/config';
 import * as https from 'https';
