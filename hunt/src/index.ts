@@ -1,4 +1,4 @@
-import './LoggerService;';
+import './LoggerService';
 import 'dotenv-flow/config';
 import { mongoService } from './database';
 import QueuedAccountsApi from './structures/QueuedAccountsApi';
