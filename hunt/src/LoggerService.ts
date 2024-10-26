@@ -33,7 +33,7 @@ if ((process.env.NODE_ENV === 'production' && !process.env.LOCAL_PROD) || proces
         tracesSampleRate: 1.0,
         initialScope: {
             tags: {
-                service: 'cache-writer',
+                service: 'hunt',
             },
         },
         // Set sampling rate for profiling
