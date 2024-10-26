@@ -13,6 +13,7 @@ import { ICheat, RangeInfo } from '$shared/types/hunt';
 import type { HuntUserSettings, LongLat } from '$/types';
 import { API_URL, NODE_URL } from '$/constants';
 import helperService from '$/services/api/helper';
+import loggerService from '$/services/LoggerService';
 import { getDeviceId } from '$/browser/localStorage';
 import {
     AdminHuntCaughtEggsStatsForCalendar,
@@ -74,6 +75,7 @@ class FrontendDuckHuntService extends CommonThirdPartyService {
             return data;
         } catch (e) {
             const error = e as AxiosError;
+            loggerService.captureException(e);
             throw new Error(error?.response?.statusText as string | undefined);
         }
     };

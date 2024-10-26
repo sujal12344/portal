@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React from 'react';
 import * as dayjs from 'dayjs';
 import axios from 'axios';
 
@@ -9,11 +8,14 @@ import LocalizedFormat from 'dayjs/plugin/localizedFormat';
 
 import { AuthDataSignService } from '$/services/authentication';
 import queryClient from '$/services/query-client';
+import loggerService from '$/services/LoggerService';
 import { store } from '$/store';
 
 import './i18n';
 import App from './App';
 import AppProvider from './providers';
+
+loggerService.init();
 
 declare global {
     interface Window {

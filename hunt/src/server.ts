@@ -319,10 +319,10 @@ server.post('/api/v1/ducks/stats', jsonBodyParser<{ ducks: DuckLike[] }>(), asyn
 });
 
 server.post('/api/v1/open', playAbilityMiddleware, jsonBodyParser<TOpenEggRequest>(), async (context, res, resolve) => {
-    const version = getAppVersion(context);
     const { body } = context;
-
     try {
+        const version = getAppVersion(context);
+
         const result = await rewardsService.openEgg(body, version);
         resolve(
             jsonResponse('200 OK', {
