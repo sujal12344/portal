@@ -19,7 +19,7 @@ const getParams = <R extends string = string>(route: R, req: uws.HttpRequest): R
 const getQuery = (req: uws.HttpRequest): QueryMap => {
     const queryMap = req
         .getQuery()
-        ?.split('&')
+        .split('&')
         .reduce((map: Record<string, string[]>, pair) => {
             const [key, value] = pair.split('=');
             if (!map[key]) {

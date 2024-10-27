@@ -104,6 +104,7 @@ export const middleware = <P>(
         try {
             return await cb(context, res);
         } catch (e) {
+            console.error(e);
             errorResponse(e)(res);
         }
     };
@@ -136,6 +137,7 @@ function handleRoute<R extends string>(route: R, ...handlers: Array<RouteMiddlew
             if (res.aborted) {
                 return;
             }
+            console.error(e);
             errorResponse(e)(res);
         }
     };
@@ -274,7 +276,7 @@ export const createServer = () => {
         app = app.del(route, handleRoute(route, ...handlers));
     }
 
-    function ws(route: string, resolver: uws.WebSocketBehavior<UserData>) {
+    function ws<T>(route: string, resolver: uws.WebSocketBehavior<T>) {
         app = app.ws(route, resolver);
     }
 

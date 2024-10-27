@@ -49,7 +49,7 @@
         "semver": "^7.3.8",
         "typescript": "^4.3.5",
         "typescript-transpile-only": "^0.0.4",
-        "uWebSockets.js": "uNetworking/uWebSockets.js#v20.48.0",
+        "uWebSockets.js": "uNetworking/uWebSockets.js#v20.16.0",
         "waves-grpc-services-client": "^0.1.6"
     },
     "devDependencies": {

@@ -419,6 +419,7 @@ server.post('/api/v1/ducks/:duckId/unlock-requests', antiCheatGuardMiddleware, a
 
     try {
         if (!auth.publicKey) {
+            console.error('Public key is not defined');
             return resolve(errorResponse({ status: '400 Bad Request', message: 'Public key is not defined' }));
         }
         const address = getAddressFromKey({ publicKey: auth.publicKey });
@@ -875,6 +876,7 @@ server.post(
     async (context, res, resolve) => {
         const publicKey = context.query.get('k');
         if (!publicKey) {
+            console.error('Public key is not defined');
             return resolve(errorResponse({ status: '400 Bad Request', message: 'Public key is not defined' }));
         }
         const address = getAddressFromKey({ publicKey });
