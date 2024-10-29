@@ -18,12 +18,6 @@ export interface Lap {
     getId: () => string;
 }
 
-export interface MonthlyLap {
-    position: number;
-    address: string;
-    wins: number;
-}
-
 export interface LapItem {
     players: Number;
     earned: Number;
@@ -33,16 +27,6 @@ export interface LapItem {
     name?: string;
     shareTokensConverted: Boolean;
     shareTokensDistributed: Boolean;
-}
-
-export interface LapDetail {
-    farm: string;
-    ducksCount: number;
-    players: number;
-    earned: number | null;
-    games: number;
-    wins: number;
-    name: string;
 }
 
 export interface ObjLapItem {

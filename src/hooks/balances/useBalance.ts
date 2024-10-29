@@ -8,7 +8,7 @@ import { int } from '$shared/utils';
 import pricesBalanceService from '$/services/api/prices-and-balance';
 import { authAddressSelector } from '$/store/selectors';
 
-export const createUserBalanceQueryKey =
+const createUserBalanceQueryKey =
     (currency: keyof Assets) =>
     (authAddress: addressId): string[] => ['user-balance', currency, authAddress];
 

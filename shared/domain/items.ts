@@ -10,6 +10,4 @@ export const isWearable = (nft: { name: string }): nft is ArtefactDetails => nft
 
 export const getItemGroups = (): ItemGroupType[] => unique(Object.values(ITEM_GROUP));
 
-export const getWearableItemTypes = (): Array<`ART-${string}`> => keys(WEARABLE_ITEM_GROUP);
-
 export const getWearableItemGroups = (): DuckConnectionType[] => unique(Object.values(WEARABLE_ITEM_GROUP));

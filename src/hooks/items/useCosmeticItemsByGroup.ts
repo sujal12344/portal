@@ -5,7 +5,7 @@ import { AssetDetails, DuckConnectionType } from '$shared/types';
 
 import artefactService from '$/services/api/artefact';
 
-export const cosmeticItemsByGroupQueryKey = (addressId: addressId): string[] => ['cosmetic-items', addressId];
+const cosmeticItemsByGroupQueryKey = (addressId: addressId): string[] => ['cosmetic-items', addressId];
 
 const useCosmeticItemsByGroup = (addressId: addressId): UseQueryResult<Record<DuckConnectionType, AssetDetails[]>> =>
     useQuery(cosmeticItemsByGroupQueryKey(addressId), () => artefactService.fetchCosmeticsOnAddressByGroup(addressId), {

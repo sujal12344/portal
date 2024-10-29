@@ -24,7 +24,7 @@ export interface IPlayerType {
         result: Array<{ address: string }>;
     };
 }
-export const bannedUsersWarsQueryKey = (): unknown[] => ['banned-users-wars'];
+const bannedUsersWarsQueryKey = (): unknown[] => ['banned-users-wars'];
 
 const useBannedUsersWars = (): UseQueryResult<IPlayerType[]> => {
     const { requireSignature, publicKey } = useAuth();

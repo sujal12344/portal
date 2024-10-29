@@ -3,7 +3,7 @@ import dayjs from 'dayjs';
 import formatsMap from './config';
 import { Time, TimeFormatsEnum } from './types';
 
-export const getTimeToDeadline = (deadline: string | Date, showDays?: boolean): Time => {
+const getTimeToDeadline = (deadline: string | Date, showDays?: boolean): Time => {
     const timestampDiff = dayjs(deadline).valueOf() - dayjs().valueOf();
     const secondsDiff = timestampDiff / 1000;
 

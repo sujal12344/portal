@@ -11,9 +11,4 @@ export const useTurtleIncubationDiscount = (): integer | undefined => {
     return useDiscountedPrice(turtleIncubationFee).discountedPrice;
 };
 
-export const useTurtleIncubationSpentCoupons = (): integer | undefined => {
-    const { data: turtleIncubationFee } = useOracleStaticValue('turtleIncubationFee');
-    return useDiscountedPrice(turtleIncubationFee).spentCoupons;
-};
-
 export default useTurtleIncubationPrice;

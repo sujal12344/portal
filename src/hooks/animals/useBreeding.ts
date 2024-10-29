@@ -21,14 +21,14 @@ export const useBreedingFelines = (address: addressId): UseQueryResult<HatchingA
         staleTime: Infinity,
     });
 
-export const breedingTurtlesQueryKey = (address: addressId): string[] => ['breeding-turtles', address];
+const breedingTurtlesQueryKey = (address: addressId): string[] => ['breeding-turtles', address];
 
 export const useBreedingTurtles = (address: addressId): UseQueryResult<HatchingAnimalsParams[]> =>
     useQuery(breedingTurtlesQueryKey(address), () => turtlesBreedingService.fetchBreedingAnimalsParams(address), {
         staleTime: Infinity,
     });
 
-export const breedingDucksQueryKey = (address: addressId): string[] => ['breeding-ducks', address];
+const breedingDucksQueryKey = (address: addressId): string[] => ['breeding-ducks', address];
 
 export const useBreedingDucks = (address: addressId): UseQueryResult<HatchingAnimalsParams[]> =>
     useQuery(breedingDucksQueryKey(address), () => breedingService.fetchBreedingAnimalsParams(address), {

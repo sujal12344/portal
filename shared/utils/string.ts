@@ -4,7 +4,7 @@ export const capitalize = <T extends string>(str: T): Capitalize<T> =>
 export const split = <S extends string, D extends string>(str: S, delimiter: D): Split<S, D> =>
     str.split(delimiter) as any;
 
-export const join = <S extends string[], G extends string>(str: S, glue: G): Join<S, G> => str.join(glue) as any;
+//export const join = <S extends string[], G extends string>(str: S, glue: G): Join<S, G> => str.join(glue) as any;
 
 export const camelCase = <T extends string>(str: T): ToCamelCase<T> =>
     str
@@ -25,10 +25,10 @@ export const pluralize = (str: string, withquotes: boolean = false): string => {
             ? `${str.slice(0, -1)}'s${str.slice(-1)}`
             : `${str.slice(0, -1)}s${str.slice(-1)}`
         : !str.endsWith('s') && withquotes
-        ? `${str}'s`
-        : !str.endsWith('s')
-        ? `${str}s`
-        : str;
+          ? `${str}'s`
+          : !str.endsWith('s')
+            ? `${str}s`
+            : str;
 
     return camelCase(newString);
 };

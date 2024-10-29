@@ -6,7 +6,7 @@ import { WithHuntParams } from '$shared/types/hunt';
 import ducksService from '$/services/api/ducks';
 import { isAssetId } from '$/utils/assets';
 
-export const duckHuntDetailsQueryKey = (nftId: duckId): string[] => ['duck-hunt-details', nftId];
+const duckHuntDetailsQueryKey = (nftId: duckId): string[] => ['duck-hunt-details', nftId];
 
 const useDuckHuntDetails = (nftId: string): UseQueryResult<WithHuntParams> =>
     useQuery(duckHuntDetailsQueryKey(nftId), () => ducksService.fetchOneDuckHuntDetails(nftId), {

@@ -23,18 +23,4 @@ const useFelineHatchPrice = (): eggint => {
     return pricesAndBalanceService.calculateAnimalHatchPrice(lastFelineHatchPrice);
 };
 
-export const useFelineHatchSpentCoupons = (): eggint => {
-    const { data: coupons } = useCoupons();
-    const { data: lastFelineHatchPrice } = useQuery(
-        felineHatchPriceQueryKey(),
-        () => felinesIncubatorService.fetchLastAnimalHatchPrice(),
-        { staleTime: Infinity },
-    );
-
-    if (!lastFelineHatchPrice || !coupons) {
-        return lastFelineHatchPrice ?? int(0);
-    }
-
-    return pricesAndBalanceService.calculatedFelineHatchSpentCoupons(lastFelineHatchPrice, coupons);
-};
 export default useFelineHatchPrice;

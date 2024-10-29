@@ -53,7 +53,7 @@ export class GameplayActionSchema extends Schema implements GameplayAction {
     }
 }
 
-export class GameplayPlayerDuckAchievementsSchema extends Schema implements DuckAchievements {
+class GameplayPlayerDuckAchievementsSchema extends Schema implements DuckAchievements {
     @type(['string'])
     a: string[];
 
@@ -67,7 +67,7 @@ export class GameplayPlayerDuckAchievementsSchema extends Schema implements Duck
     }
 }
 
-export class GameplayPlayerDuckSchema extends Schema implements GameplayPlayerDuck {
+class GameplayPlayerDuckSchema extends Schema implements GameplayPlayerDuck {
     @type('string')
     name: string;
 

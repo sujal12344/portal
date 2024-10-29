@@ -6,7 +6,7 @@ import caninesIncubatorService from '$/services/api/canines-incubator';
 import felinesIncubatorService from '$/services/api/felines-incubator';
 import turtlesIncubatorService from '$/services/api/turtles-incubator';
 
-export const hatchingTurtlesQueryKey = (address: addressId): string[] => ['hatching-turtles', address];
+const hatchingTurtlesQueryKey = (address: addressId): string[] => ['hatching-turtles', address];
 
 export const useHatchingTurtles = (address: addressId): UseQueryResult<HatchingTurtlesParams[]> =>
     useQuery(hatchingTurtlesQueryKey(address), () => turtlesIncubatorService.fetchHatchingAnimalParams(address), {

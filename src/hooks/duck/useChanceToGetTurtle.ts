@@ -7,7 +7,7 @@ import productionService from '$/services/api/production';
 import turtlesBreedingService from '$/services/api/turtles-breeding';
 import { uniqBy } from '$/utils/functional';
 
-export const chanceToGetTurtleQueryKey = (firstTurtleName: string, secondTurtleName: string): string[] => [
+const chanceToGetTurtleQueryKey = (firstTurtleName: string, secondTurtleName: string): string[] => [
     'chances-to-get-turtle-from',
     firstTurtleName,
     secondTurtleName,

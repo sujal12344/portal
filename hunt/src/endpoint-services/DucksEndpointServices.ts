@@ -1,6 +1,6 @@
 import apiService from '../ApiService';
 import appConfigService from '../AppConfigService';
-import type { ApiDuck } from '../config/types';
+import type { ApiDuck, ApiDuckV2 } from '../config/types';
 import huntStorage from '../contracts-storages/hunt';
 import { getMaxRadius } from '../domain/locations';
 import goldenEggRepository from '../repository/golden-eggs';
@@ -87,6 +87,16 @@ class DucksEndpointServices {
 
     getOne = async (duckId: string): Promise<ApiDuck & WithPartialHuntParams> => {
         const duck = await apiService.getOneDuckDetails(duckId);
+        const duckWithInjectedHuntParams = await this.injectHuntParams(duck);
+        return duckWithInjectedHuntParams;
+    };
+
+    getOneV2 = async (duckId: string): Promise<ApiDuckV2 & WithPartialHuntParams> => {
+        const duck = await apiService.getOneDuckDetailsV2(duckId);
+        if (!duck.huntPower) {
+            duck.huntPower = duck.rarity;
+            duck.rarity = duck.oldRarity;
+        }
         const duckWithInjectedHuntParams = await this.injectHuntParams(duck);
         return duckWithInjectedHuntParams;
     };

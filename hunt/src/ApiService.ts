@@ -2,7 +2,7 @@ import axios from 'axios';
 
 import { KnownReferrers } from '../../backend/models/mongo/known-referrer';
 import { configService } from './config/ConfigService';
-import type { ApiDuck } from './config/types';
+import type { ApiDuck, ApiDuckEntity, ApiDuckV2 } from './config/types';
 import { ONE_MINUTE } from './constants';
 import { isPortTaken } from './domain/net';
 import CacheMap from './structures/CacheMap';
@@ -19,10 +19,7 @@ interface Pagination {
     pageSize: number;
     totalSize: number;
 }
-interface DataResponse {
-    data: ApiDuck[];
-    pagination: Pagination;
-}
+
 export class ApiService {
     protected ducksCache = new CacheMap<string, Promise<ApiDuck>>({ ttl: ONE_MINUTE });
 
@@ -117,6 +114,20 @@ export class ApiService {
                 throw new BackendException(e);
             }
         });
+    }
+
+    async getOneDuckDetailsV2(duckId: string): Promise<ApiDuckV2> {
+        if (!(await this.isBackendRunning())) {
+            return null;
+        }
+
+        try {
+            const { data } = await axios.get<ApiDuckEntity>(`${BACKEND_URL}/api/v2/ducks/${duckId}`);
+            return data.entity;
+        } catch (e) {
+            log('[ERROR][GET DUCK DETAILS V2]', e);
+            return null;
+        }
     }
 
     async getAllXmasStbleDucks(address: string): Promise<any> {

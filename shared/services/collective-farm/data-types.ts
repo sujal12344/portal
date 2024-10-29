@@ -6,5 +6,5 @@ export type CollectiveFarmPublicKey = ContractStringData<`f_${addressId}_pk`, pu
 export type CollectiveFarmStakeAddress = ContractStringData<`f_${addressId}_stake_address`, addressId>;
 
 export type AllowedContracts = ContractStringData<'allowed_contracts', Join<addressId[], ';'>>;
-export type LiquidityThreshold = ContractIntegerData<'LIQUIDITY_THRESHOLD'>;
+//export type LiquidityThreshold = ContractIntegerData<'LIQUIDITY_THRESHOLD'>;
 export type MarketPrice = ContractIntegerData<`r-${number}-b-${number}`>;

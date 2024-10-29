@@ -7,7 +7,7 @@ import breedingService from '$/services/api/breeding';
 import productionService from '$/services/api/production';
 import { uniqBy } from '$/utils/functional';
 
-export const chanceToGetDuckQueryKey = (firstDuckName: string, secondDuckName: string): string[] => [
+const chanceToGetDuckQueryKey = (firstDuckName: string, secondDuckName: string): string[] => [
     'chances-to-get-duck-from',
     firstDuckName,
     secondDuckName,

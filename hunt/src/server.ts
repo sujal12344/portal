@@ -292,6 +292,18 @@ server.get('/api/v1/ducks/:duckId', async (context, res, resolve) => {
     }
 });
 
+server.get('/api/v2/ducks/:duckId', async (context, res, resolve) => {
+    const { duckId } = context.params;
+
+    try {
+        const duck = await ducksEndpointServices.getOneV2(duckId);
+        resolve(jsonResponse('200 OK', duck));
+    } catch (e) {
+        log('[ERROR][GET DUCK]', duckId, e);
+        resolve(errorResponse(e));
+    }
+});
+
 server.get('/api/v1/ducks/:duckId/stats', async (context, res, resolve) => {
     const { duckId } = context.params;
 

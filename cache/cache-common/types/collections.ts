@@ -9,23 +9,9 @@ export interface IOneContractStateKey {
     value: any | boolean;
 }
 
-export interface IBalanceChange {
-    transactionId: string;
-    height: number;
-    timestamp: Date;
-}
-
 export interface ITransactionData {
     id: string;
     timestamp: number;
-}
-
-export interface IInvestor {
-    shareAssetId: string;
-    timestamp: any;
-    balance: number;
-    address: string;
-    collectiveFarm: string;
 }
 
 export interface ICollectiveFarmType {

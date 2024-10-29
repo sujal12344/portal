@@ -7,7 +7,7 @@ import { DATE } from '$/constants';
 import duckHuntService from '$/services/api/duck-hunt';
 import { AdminHuntCaughtEggsStatsForCalendar } from '$/types/duck';
 
-export const huntOpenedEggsKey = ['hunt-opened-eggs'];
+const huntOpenedEggsKey = ['hunt-opened-eggs'];
 
 const useHuntOpenedEggs = (): UseQueryResult<AdminHuntCaughtEggsStatsForCalendar[]> => {
     const currentTo = new Date();

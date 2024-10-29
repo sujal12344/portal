@@ -1,3 +1,4 @@
+import { bool } from 'aws-sdk/clients/signer';
 import type { FeatureKey } from '../types';
 
 export interface LatLng {
@@ -37,6 +38,27 @@ export interface ApiDuck {
         rentedBy: string;
         owner: string;
     };
+}
+export interface ApiDuckV2 {
+    assetId: string;
+    oldRarity: number;
+    rarity: number;
+    canBreed: boolean;
+    offSpring: string | undefined;
+    parents: string[];
+    issueNumber: number;
+    achievements: string[];
+    genotype: string;
+    issueHeight: number;
+    name: string;
+    owner: string;
+    locks: any[];
+    huntPower: number | undefined;
+    issueTimestamp: number | undefined;
+}
+
+export interface ApiDuckEntity {
+    entity: ApiDuckV2;
 }
 
 export interface IDuck {

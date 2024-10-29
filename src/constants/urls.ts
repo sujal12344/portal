@@ -49,7 +49,6 @@ class FrontendUrlRecord extends CommonUrlRecord {
 export const {
     APP_URL,
     DOMAIN_HOST,
-    HUNT_SERVICE_HOST,
     HUNT_WEB_SOCKET_URL,
     HUNT_SERVICE_URL,
     BACKEND_SWOPFI_URL,
@@ -57,7 +56,7 @@ export const {
     NODE_URL,
     DEPOSIT_WAVES_URL,
     DATA_SERVICE_URL,
-    SWOP_EXCHANGE_URL,
+    //SWOP_EXCHANGE_URL,
     API_URL,
     BLOCKCHAIN_URL,
     SCAN_URL,

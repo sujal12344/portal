@@ -5,7 +5,7 @@ import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
 import type { AdminUserWithEggs } from '$/types/duck';
 
-export const useNotPaidUsersQueryKey = (): unknown[] => ['not-paid-users'];
+const useNotPaidUsersQueryKey = (): unknown[] => ['not-paid-users'];
 
 const useNotPaidUsers = (): UseQueryResult<AdminUserWithEggs[]> => {
     const { requireSignature, publicKey } = useAuth();

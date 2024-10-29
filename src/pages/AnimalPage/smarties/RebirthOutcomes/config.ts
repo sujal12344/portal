@@ -57,7 +57,7 @@ const imgGenesisTurtle = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS_TURTLE'
 const NEW_OUTCOMES = (thanskgivingEnabled: boolean): OutcomeChances =>
     thanskgivingEnabled ? THANKSGIVING_OUTCOME : {};
 
-export const rebirthOutcomesDucks = (thanskgivingEnabled = false): OutcomesProps[] => [
+const rebirthOutcomesDucks = (thanskgivingEnabled = false): OutcomesProps[] => [
     {
         title: 'docking_a',
         img: dockingA,
@@ -163,7 +163,7 @@ export const rebirthOutcomesDucks = (thanskgivingEnabled = false): OutcomesProps
         chance: '3%',
     },
 ];
-export const rebirthOutcomesTurtles = (thanskgivingEnabled = false): OutcomesProps[] => [
+const rebirthOutcomesTurtles = (thanskgivingEnabled = false): OutcomesProps[] => [
     {
         title: 'docking_a',
         img: dockingA,
@@ -269,7 +269,7 @@ export const rebirthOutcomesTurtles = (thanskgivingEnabled = false): OutcomesPro
         chance: '3%',
     },
 ];
-export const rebirthOutcomesCanines = (thanskgivingEnabled = false): OutcomesProps[] => [
+const rebirthOutcomesCanines = (thanskgivingEnabled = false): OutcomesProps[] => [
     {
         title: 'docking_a',
         img: dockingA,
@@ -375,7 +375,7 @@ export const rebirthOutcomesCanines = (thanskgivingEnabled = false): OutcomesPro
         chance: '3%',
     },
 ];
-export const rebirthOutcomesFelines = (thanskgivingEnabled = false): OutcomesProps[] => [
+const rebirthOutcomesFelines = (thanskgivingEnabled = false): OutcomesProps[] => [
     {
         title: 'battleground_a',
         img: battlegroundA,

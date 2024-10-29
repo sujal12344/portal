@@ -5,7 +5,7 @@ import { Lap } from '$shared/types/warsStats';
 
 import gameStatsService from '$/services/api/game-stats';
 
-export const duckWarsStatsDetailsKey = ['wars-stats-details-key'];
+const duckWarsStatsDetailsKey = ['wars-stats-details-key'];
 
 const useStatsDetails = (lapId: string): UseQueryResult<Lap> =>
     useQuery(duckWarsStatsDetailsKey, () => gameStatsService.getLapsDetails(lapId), {

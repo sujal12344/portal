@@ -4,7 +4,7 @@ import { FELINE_COLORS } from './felines';
 import { MUTANT_COLORS } from './mutants';
 import { TURTLE_COLORS } from './turtles';
 
-export const ANIMAL_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
+const ANIMAL_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
 
 export const ANIMAL_GENERATION_NAMES: Record<
     (typeof ANIMAL_GENERATIONS)[number],

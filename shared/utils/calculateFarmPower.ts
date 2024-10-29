@@ -1,11 +1,3 @@
-export const calculateFarmPowerDucks = (height, name) => {
-    const multplier = ((height - Number(process.env.FARMING_CALCULATION_VALUE || 3750000)) * 100) / (60 * 24 * 30 * 3);
-    const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
-    //WE DO IT *97/100 because of rounding and users otherwise cry with wrong rounding
-    const output = (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
-    return output;
-};
-
 export const calculateFarmPowerMutants = (height, uniqueGenes) => {
     const multplier = Math.floor(
         ((height - Number(process.env.FARMING_CALCULATION_VALUE || 3750000)) * 100) / (60 * 24 * 30 * 3),
