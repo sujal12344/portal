@@ -4,7 +4,7 @@ import type { ICollectiveFarms } from '$shared/types';
 
 import collectiveFarmsService from '$/services/api/collective-farm';
 
-export const collectiveFarmListQueryKey = (): string[] => ['collective-farms'];
+const collectiveFarmListQueryKey = (): string[] => ['collective-farms'];
 
 const useCollectiveFarmList = (): UseQueryResult<ICollectiveFarms[]> =>
     useQuery(collectiveFarmListQueryKey(), async () => collectiveFarmsService.getActiveCollectiveFarms(), {

@@ -28,11 +28,7 @@ export enum AnimalType {
     FELINES = 'FELINE',
 }
 
-export type AnimalOracleValues = {
-    rebirth: 'turtleWavesRebirthPrice' | 'canineWavesRebirthPrice' | 'felinePeteRebirthPrice';
-};
-
-export type AnimalTypeProps = {
+type AnimalTypeProps = {
     acronym: AnimalTypeAcronyms;
     dapp: string;
     sc_call: ContractAnimalType;
