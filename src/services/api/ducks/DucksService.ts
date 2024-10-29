@@ -120,7 +120,7 @@ class FrontendDucksService extends CommonDucksService {
     fetchOneDuckDetailsV2 = async (nftId: string): Promise<IDuckDetailsLocked & WithHuntParams & WithRentalParams> => {
         const [duck, data, rental] = await Promise.all([
             this.getOneDuckDetailsV2(nftId, true),
-            this.duckHuntService.fetchStatsOnDuck(nftId),
+            this.duckHuntService.fetchStatsOnDuckV2(nftId),
             this.rentalDucksService.fetchOneRentalDuck(nftId),
         ]);
 

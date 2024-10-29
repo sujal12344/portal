@@ -21,7 +21,7 @@ import ROUTES from '$/constants/routes';
 import { useDuckParams } from '$/hooks/duck';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import useDuckDetailsWithoutExtraV2 from '$/hooks/duck/useDuckDetailsWithoutExtraV2';
-import useDuckHuntDetails from '$/hooks/duck/useHuntDetails';
+import useDuckHuntDetailsV2 from '$/hooks/duck/useHuntDetailsV2';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { EDuckTabs, TDuckCardFooter } from '$/types/duck';
 import { getToClaim } from '$/utils/ducks';
@@ -123,7 +123,7 @@ const Duckv2: FC<IProps> = (props) => {
         huntData = duckDetailsData?.hunt;
         fp = farmingPower || duckDetailsData?.farmingParams?.estimatedFarmingPower;
     } else if (!withoutExtra) {
-        const { data } = useDuckHuntDetails(assetId);
+        const { data } = useDuckHuntDetailsV2(assetId);
         huntData = data?.hunt;
     } else {
         // eslint-disable-next-line no-console
