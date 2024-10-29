@@ -11,7 +11,7 @@ COPY ./shared /app/shared
 COPY ./*.js /app/
 COPY ./.env.development /app/
 COPY ./.env.development /app/.env
-RUN export NODE_OPTIONS="--max-old-space-size=8192"
+RUN export NODE_OPTIONS="--max-old-space-size=12000"
 RUN export NODE_ENV="DEVELOPMENT"
 RUN yarn build:staging
 
