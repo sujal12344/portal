@@ -84,6 +84,14 @@ class FrontendDucksService extends CommonDucksService {
         };
     };
 
+    fetchOneDuckHuntDetailsV2 = async (nftId: string): Promise<WithHuntParams> => {
+        const data = await this.duckHuntService.fetchStatsOnDuckV2(nftId);
+        return {
+            hunt: data.hunt,
+            huntPower: data.huntPower,
+        };
+    };
+
     /** @deprecated */
     fetchOneDuckDetailsWithoutExtra = async (nftId: string): Promise<IDuckDetails> => {
         const [duck] = await Promise.all([this.getOneDuckDetails(nftId)]);
