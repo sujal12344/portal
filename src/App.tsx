@@ -3,8 +3,9 @@ import { Router } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 
 import 'react-toastify/dist/ReactToastify.css';
-import './styles/app.scss';
+//TODO: DO NOT SWAP THOSE IT WILL KILL THE UI
 import './styles/bootstrap.scss';
+import './styles/app.scss';
 
 import { isWebpSupported } from '$/browser/webp';
 import NewsModal from '$/components/modals/NewsModal';
