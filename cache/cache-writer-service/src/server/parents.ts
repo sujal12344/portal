@@ -1,10 +1,10 @@
 import express from 'express';
-import ducksRepository from '../repositories/ducks';
-import { fetchParentData, proccessAnimal } from '../sync/processors/parents-processor';
 import { configService } from '../../../cache-common/ConfigService';
 import caninesRepository from '../repositories/canine';
-import turtlesRepository from '../repositories/turtles';
+import ducksRepository from '../repositories/ducks';
 import felinesRepository from '../repositories/feline';
+import turtlesRepository from '../repositories/turtles';
+import { fetchParentData, proccessAnimal } from '../sync/processors/parents-processor';
 
 const parentsRouter = express.Router();
 const DUCK_BREEDER_DAPP_ADDRESS = configService.getValue('DUCK_BREEDER_DAPP_ADDRESS');

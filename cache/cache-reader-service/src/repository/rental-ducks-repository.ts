@@ -1,6 +1,5 @@
 import { RentalDucksModel } from '../../../cache-common/models';
 import { RentalDuckStatus } from '../../../cache-common/models/rental-ducks';
-import { totalSizeOf } from '../domain/api';
 
 import type { Internal, Pagination, RentalDucksFilters, Sort } from '../types';
 import { joinSingle, order, paginateNew, rebase } from '../utils/aggregate-helpers';

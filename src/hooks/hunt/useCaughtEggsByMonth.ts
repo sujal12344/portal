@@ -1,7 +1,7 @@
 import { useMutation, UseMutationResult } from 'react-query';
 
-import duckHuntService from '$/services/api/duck-hunt';
 import useAuth from '$/hooks/useAuth';
+import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
 import { AdminHuntCaughtEggsStatsForCalendar } from '$/types/duck';
 

@@ -1,5 +1,5 @@
-import React, { MutableRefObject, useEffect, useRef, useState } from 'react';
-import { AnimationMixer, type Group, LoopOnce, Vector3 } from 'three';
+import { MutableRefObject, useEffect, useRef, useState } from 'react';
+import { AnimationMixer, LoopOnce, Vector3, type Group } from 'three';
 
 import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
@@ -7,8 +7,8 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
 import type { HuntEgg, HuntReward } from '$shared/types';
 import { sleep } from '$shared/utils';
 
-import FrustumCheck from './FrustumCheck';
 import arSceneEventBus from './ARSceneEventBus';
+import FrustumCheck from './FrustumCheck';
 
 const eggModelScale = new Vector3(1, 1, 1);
 

@@ -1,20 +1,20 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import CommonCaninesService from '$shared/services/canines';
+import { getAddress } from '$shared/domain/constants';
 import { isAddress } from '$shared/domain/guards';
+import CommonCaninesService from '$shared/services/canines';
 import { IAnimalDetails, IAnimalDetailsV2 } from '$shared/types/animals';
 import { urlString } from '$shared/utils';
-import { getAddress } from '$shared/domain/constants';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
 
 import assetsService from '../assets';
 import auctionService from '../auctions';
 import caninesBreedingService from '../canines-breeding';
+import caninesFarmingService from '../canines-farming/instance';
 import caninesIncubatorService from '../canines-incubator';
 import helperService from '../helper';
 import productionService from '../production';
 import scanService from '../scan';
-import caninesFarmingService from '../canines-farming/instance';
 
 class FrontendCaninesService extends CommonCaninesService {
     breedingService = caninesBreedingService;

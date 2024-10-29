@@ -18,18 +18,18 @@ interface FieldProps {
 type ParseField<F extends FieldProps> = F['type'] extends 'string'
     ? string
     : F['type'] extends 'string[]'
-    ? string[]
-    : F['type'] extends 'number'
-    ? number
-    : F['type'] extends 'number[]'
-    ? number[]
-    : F['type'] extends 'boolean'
-    ? boolean
-    : F['type'] extends 'object'
-    ? object
-    : F['type'] extends (field: any) => field is infer R
-    ? R
-    : unknown;
+      ? string[]
+      : F['type'] extends 'number'
+        ? number
+        : F['type'] extends 'number[]'
+          ? number[]
+          : F['type'] extends 'boolean'
+            ? boolean
+            : F['type'] extends 'object'
+              ? object
+              : F['type'] extends (field: any) => field is infer R
+                ? R
+                : unknown;
 
 type RequiredFields<Fields extends Record<string, FieldProps>> = {
     [K in keyof Fields]: Fields[K]['required'] extends true ? K : never;

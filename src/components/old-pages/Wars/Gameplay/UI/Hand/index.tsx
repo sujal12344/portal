@@ -1,11 +1,11 @@
 import { FC, useMemo, useState } from 'react';
 
-import type { Gameplay, GameplayMove, GameplayTurnState, WarsState } from '$shared/types';
 import { calculateDefencePointsCount } from '$shared/domain/gameplay';
 import { GameplayActionTarget } from '$shared/enums';
+import type { Gameplay, GameplayMove, GameplayTurnState, WarsState } from '$shared/types';
 
-import GameplayService from '$/services/Wars/GameplayService';
 import FarmTitles from '$/services/FarmTitles';
+import GameplayService from '$/services/Wars/GameplayService';
 
 import MoveCard from '../../../components/MoveCard';
 import classes from './Hand.module.sass';

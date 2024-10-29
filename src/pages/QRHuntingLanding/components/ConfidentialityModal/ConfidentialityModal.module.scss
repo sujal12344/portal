@@ -11,7 +11,9 @@
     background: transparentize($color-dark, 0.1);
     visibility: hidden;
     opacity: 0;
-    transition: opacity 0.3s, visibility 0.3s;
+    transition:
+        opacity 0.3s,
+        visibility 0.3s;
 
     &.open {
         visibility: visible;

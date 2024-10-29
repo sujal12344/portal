@@ -1,16 +1,16 @@
 import { useTranslation } from 'react-i18next';
 
-import { noop } from '$shared/utils';
 import { EGG_DECIMALS } from '$shared/constants';
+import { noop } from '$shared/utils';
 
+import Button from '$/components/common/Button';
 import Modal from '$/components/common/Modal';
 import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
-import { useOnEscapePress } from '$/hooks/useToggleOpen';
 import useRentalStaticKeys from '$/hooks/marketplace-rental/useRentalStaticKeys';
+import { useOnEscapePress } from '$/hooks/useToggleOpen';
 
-import classes from './GuaranteeModal.module.css';
 import { getDuckRentFee } from '../../utils';
+import classes from './GuaranteeModal.module.css';
 
 const GuaranteeModal = ({
     isOpen,

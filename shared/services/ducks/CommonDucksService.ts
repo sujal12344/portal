@@ -1,3 +1,17 @@
+import { IDuckDetailsLocked } from '$shared/types/ducks';
+import { RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
+import {
+    DUCKLINGS_FIRST_LAP_START_TS,
+    DUCKLINGS_LAP_LENGTH_TS,
+    DUCK_COLORS,
+    DUCK_GENERATION_NAMES,
+    DuckColorNames,
+    Ducks,
+} from '../../constants';
+import { getAddress } from '../../domain/constants';
+import { isJackpot } from '../../domain/ducks';
+import { isAddress } from '../../domain/guards';
+import { Worlds } from '../../enums';
 import type {
     AssetDetails,
     ContractStringData,
@@ -6,37 +20,22 @@ import type {
     WithAchievements,
     WithRarityParams,
 } from '../../types';
-import type CommonHelperService from '../helper';
+import { attempt, capitalize, chunkUpBy, getUrlToSVGWithTimeStamp, split, urlString } from '../../utils';
 import type CommonArtefactService from '../artefact';
+import type CommonAssetsService from '../assets';
+import type CommonAuctionService from '../auction';
 import type CommonBreedingService from '../breeding';
+import type CommonDuckHouseService from '../duck-house';
+import CommonFarmingService from '../farming';
+import type CommonHelperService from '../helper';
 import type CommonIncubatorService from '../incubator';
 import type CommonProductionService from '../production';
-import type CommonAssetsService from '../assets';
-import type CommonWarsService from '../wars';
-import type CommonThirdPartyService from '../third-party';
-import type CommonStakedDuckService from '../staked-duck';
-import type CommonAuctionService from '../auction';
-import type CommonDuckHouseService from '../duck-house';
-import type CommonScanService from '../scan';
 import type CommonRentalDucksService from '../rental-ducks';
-import {
-    DUCK_COLORS,
-    DUCK_GENERATION_NAMES,
-    DuckColorNames,
-    DUCKLINGS_FIRST_LAP_START_TS,
-    DUCKLINGS_LAP_LENGTH_TS,
-    Ducks,
-} from '../../constants';
-import { getAddress } from '../../domain/constants';
-import { isJackpot } from '../../domain/ducks';
-import { isAddress } from '../../domain/guards';
-import { attempt, capitalize, chunkUpBy, getUrlToSVGWithTimeStamp, split, urlString } from '../../utils';
-import { Worlds } from '../../enums';
-import { RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
+import type CommonScanService from '../scan';
+import type CommonStakedDuckService from '../staked-duck';
+import type CommonThirdPartyService from '../third-party';
 import CommonVeggFarmingService from '../vegg-farming/CommonVeggFarmingService';
-import CommonFarmingService from '../farming';
-import { IDuckDetailsLocked } from '$shared/types/ducks';
-import { FarmingGlobalsV2 } from '../farming/data-types';
+import type CommonWarsService from '../wars';
 
 const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
 const DUCK_BREEDER_DAPP_ADDRESS = getAddress('DUCK_BREEDER_DAPP');

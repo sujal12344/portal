@@ -1,17 +1,17 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 
-import type { WarsState } from '$shared/types';
 import { WarsStage } from '$shared/enums';
+import type { WarsState } from '$shared/types';
 
+import ContentWrapper from '$/components/layout/ContentWrapper';
+import GameplayService from '$/services/Wars/GameplayService';
 import type { RootState } from '$/store';
 import { cleanupGameplay, loadFarms, loadGameData } from '$/store/actions/wars.actions';
-import GameplayService from '$/services/Wars/GameplayService';
-import ContentWrapper from '$/components/layout/ContentWrapper';
 
-import styles from './CollectiveFarms.module.scss';
-import CollectiveFarmCard from './Card/Card';
 import PageLoader from '../../../common/PageLoader';
+import CollectiveFarmCard from './Card/Card';
+import styles from './CollectiveFarms.module.scss';
 
 const ChooseCollectiveFarm = (): JSX.Element => {
     const wars = useSelector<RootState>((state) => state.wars, shallowEqual) as WarsState;

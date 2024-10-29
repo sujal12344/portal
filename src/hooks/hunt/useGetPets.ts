@@ -3,8 +3,8 @@ import { useSelector } from 'react-redux';
 
 import { IPets } from '$shared/types/ducks';
 
-import { authAddressSelector } from '$/store/selectors';
 import ducksService from '$/services/api/ducks';
+import { authAddressSelector } from '$/store/selectors';
 
 const lockedDucksQueryKey = (authAddress: addressId): string[] => ['pets-bonusses', authAddress];
 

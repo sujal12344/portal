@@ -1,6 +1,6 @@
-import { UNKNOWN_ADDRESS } from '../constants';
-import statsService from '../StatsService';
 import appConfigService from '../AppConfigService';
+import statsService from '../StatsService';
+import { UNKNOWN_ADDRESS } from '../constants';
 import goldenEggsServices from '../services/golden-eggs';
 
 type UserStats = {

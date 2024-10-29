@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 
 import arSceneEventBus from './ARSceneEventBus';
 import classes from './debug.module.scss';

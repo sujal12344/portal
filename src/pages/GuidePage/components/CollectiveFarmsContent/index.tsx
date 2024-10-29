@@ -1,14 +1,14 @@
-import React, { FC, useMemo, useState } from 'react';
+import { FC, useMemo, useState } from 'react';
 import { Trans } from 'react-i18next';
 
-import { useCommonCollectiveFarms } from '$/hooks/farms';
-import { sort } from '$/utils/functional';
 import Preloader from '$/components/common/Preloader';
 import { useEGGTokenDetailsBalance } from '$/hooks/balances';
+import { useCommonCollectiveFarms } from '$/hooks/farms';
+import { sort } from '$/utils/functional';
 
-import Table from './Table';
-import RangeWithInput from './RangeWithInput';
 import st from './CollectiveFarmsContent.module.scss';
+import RangeWithInput from './RangeWithInput';
+import Table from './Table';
 
 const DEFAULT_COUNT = 10;
 

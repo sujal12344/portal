@@ -1,10 +1,10 @@
 import 'dotenv-flow/config';
+import appConfig from '../AppConfigService';
+import { mongoService } from '../database';
 import CheatDetectionWorker from './cheatDetection/CheatDetectionWorker';
-import PaySubmittedRewardsWorker from './paySubmittedRewards/PaySubmittedRewardsWorker';
 import { CheatDetectionWorkerMaintainQueue, GetCheatsWorkerQueue } from './cheatDetection/CheatDetectionWorkerQueue';
 import { AggregateDuckProductivityQueue } from './duckProductivity/AggregateDuckGenotypesWorkerQueue';
-import { mongoService } from '../database';
-import appConfig from '../AppConfigService';
+import PaySubmittedRewardsWorker from './paySubmittedRewards/PaySubmittedRewardsWorker';
 
 (async () => {
     await mongoService.connectMongoose();

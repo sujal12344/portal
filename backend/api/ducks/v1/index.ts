@@ -1,7 +1,7 @@
 import express from 'express';
 
-import nftRoutes from './nft';
 import ducksOnAddressRoutes from './address';
+import nftRoutes from './nft';
 
 const ducksV1Router = express.Router();
 

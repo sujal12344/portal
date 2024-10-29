@@ -1,14 +1,13 @@
-import React from 'react';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { useHuntUserSettings } from '$/hooks/hunt/hunt-user-settings';
 import Map from '$/components/Map';
+import { useHuntUserSettings } from '$/hooks/hunt/hunt-user-settings';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { BoosterType } from '$/types/hunt';
 
+import { activeBoosterSelectedAtom, mapLoadedAtom } from '../../state';
 import SideControls from '../SideControls';
 import { Ducks, EggMarkers, UserArrowMarker } from './elements';
-import { activeBoosterSelectedAtom, mapLoadedAtom } from '../../state';
 import SnowballEffect from './elements/SnowballEffect';
 
 const MapContent = (): JSX.Element => {

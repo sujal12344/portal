@@ -1,5 +1,5 @@
-import { useSelector } from 'react-redux';
 import { useQuery, UseQueryResult } from 'react-query';
+import { useSelector } from 'react-redux';
 
 import { WarsState } from '$shared/types';
 

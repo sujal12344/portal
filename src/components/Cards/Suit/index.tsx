@@ -1,12 +1,12 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { DUCK_COLORS } from '$shared/constants';
 
 import Title from '$/components/common/Title';
 
-import { Card } from '../Card';
 import st from '../Artefact/Artefact.module.scss';
+import { Card } from '../Card';
 
 interface IProps {
     hideFooter?: boolean;

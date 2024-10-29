@@ -1,5 +1,5 @@
-import './LinearBlock.scss';
 import cn from 'classnames';
+import './LinearBlock.scss';
 
 interface IProps {
     title: string;

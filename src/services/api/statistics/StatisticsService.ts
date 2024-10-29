@@ -1,8 +1,8 @@
 import dayjs from 'dayjs';
 
-import { urlString } from '$shared/utils';
-import { NftStatistic } from '$shared/types/cache-api';
 import CommonStatisticsService from '$shared/services/statistics';
+import { NftStatistic } from '$shared/types/cache-api';
+import { urlString } from '$shared/utils';
 
 import { API_URL } from '$/constants/urls';
 

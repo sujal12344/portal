@@ -1,6 +1,6 @@
-import { Modal, ModalBody, ModalHeader, Spinner } from 'reactstrap';
 import { useContext, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Modal, ModalBody, ModalHeader, Spinner } from 'reactstrap';
 
 import { AnimalType } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
@@ -8,8 +8,8 @@ import { singularize } from '$shared/utils';
 import { CardsContainer } from '$/components/Cards';
 import useAuth from '$/hooks/useAuth';
 
-import useFetchAnimalsToBreeding from '../utils/useFetchAnimalsToBreeding';
 import { breedingContext } from '../context';
+import useFetchAnimalsToBreeding from '../utils/useFetchAnimalsToBreeding';
 import AnimalModalBody from './AnimalModalBody';
 
 const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {

@@ -1,27 +1,26 @@
-import React from 'react';
-import { useSetRecoilState } from 'recoil';
 import { useTranslation } from 'react-i18next';
+import { useSetRecoilState } from 'recoil';
 
-import { limit } from '$shared/utils';
 import { roundAmount, unitAmount } from '$shared/domain/amounts';
+import { limit } from '$shared/utils';
 
 import { ROUTES } from '$/constants';
-import useAuth from '$/hooks/useAuth';
+import useBabyDuckDetails, { babyDuckQueryKey } from '$/hooks/baby-ducks/useBabyDuckDetails';
+import { useSpiceBalance } from '$/hooks/balances';
+import { dappStaticQueryKey } from '$/hooks/dapp/useDappStatic';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
+import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import useBabyDuckDetails, { babyDuckQueryKey } from '$/hooks/baby-ducks/useBabyDuckDetails';
-import { dappStaticQueryKey } from '$/hooks/dapp/useDappStatic';
+import bredDucklingService from '$/services/api/bred-duckling';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import bredDucklingService from '$/services/api/bred-duckling';
-import { useSpiceBalance } from '$/hooks/balances';
 import { fixFloat, omitZeros } from '$/utils/formatNumber';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
-import { isFeedingAtom } from '../../../state';
 import Feeding from '../../../components/Feeding';
+import { isFeedingAtom } from '../../../state';
 
 const Feed = (): JSX.Element => {
     const { t } = useTranslation();

@@ -1,9 +1,9 @@
-import type { IFarmingDetails, IFarmingEntries, IFarmingGlobals, IFarmingParams } from '../../types';
 import { REWARD_PER_BLOCK, SCALE } from '../../constants';
-import { int, roundUp, split, urlString } from '../../utils';
 import { getAddress } from '../../domain/constants';
 import { getKeyPart } from '../../domain/contract-data';
 import Cache from '../../structures/Cache';
+import type { IFarmingDetails, IFarmingEntries, IFarmingGlobals, IFarmingParams } from '../../types';
+import { int, roundUp, split, urlString } from '../../utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import type { FarmingEntries, FarmingGlobals, Owner } from './data-types';
 

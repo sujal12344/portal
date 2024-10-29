@@ -1,22 +1,22 @@
-import React, { FC, useContext, useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import React, { FC, useContext, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { UseQueryResult } from 'react-query';
+import { useParams } from 'react-router-dom';
 
-import { isJackpot } from '$shared/domain/ducks';
 import { DUCK_COLORS } from '$shared/constants';
+import { isJackpot } from '$shared/domain/ducks';
 
-import { TUserPerches, usePerchPrice } from '$/hooks/items/UsePerches';
 import imgPerch from '$/assets/svg/perch.svg';
 import Title from '$/components/common/Title';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
+import { TUserPerches, usePerchPrice } from '$/hooks/items/UsePerches';
+import { useVPerchPrice } from '$/hooks/items/useVPerches';
 import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 import { getVPerchUrl } from '$/utils/cards';
-import { useVPerchPrice } from '$/hooks/items/useVPerches';
-import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 
-import st from './listPerches.module.scss';
 import SelectedButton from '../SelectButton/SelectButton';
+import st from './listPerches.module.scss';
 
 interface ListPerchesProps {
     perchesList: () => UseQueryResult<Record<string, number>>;

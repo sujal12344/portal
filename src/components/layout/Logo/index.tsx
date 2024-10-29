@@ -1,10 +1,10 @@
-import React, { FC } from 'react';
-import { Link } from 'react-router-dom';
 import cn from 'classnames';
+import { FC } from 'react';
+import { Link } from 'react-router-dom';
 
 import icoLogo from '$/assets/sprite/logo.svg';
-import ROUTES from '$/constants/routes';
 import Icon from '$/components/common/Icon';
+import ROUTES from '$/constants/routes';
 
 import logoText from './img/logo-text.png';
 import st from './Logo.module.scss';

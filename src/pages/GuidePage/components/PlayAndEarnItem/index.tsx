@@ -3,11 +3,11 @@ import { Trans, useTranslation } from 'react-i18next';
 
 import { GuideLinks } from '$shared/utils/links';
 
-import GuideEnum from '$/pages/GuidePage/config';
 import ExternalLink from '$/components/common/ExternalLink';
+import GuideEnum from '$/pages/GuidePage/config';
 
-import GuideAccordionSummary from '../GuideAccordionSummary';
 import st from '../../GuidePage.module.scss';
+import GuideAccordionSummary from '../GuideAccordionSummary';
 
 interface Props {
     activeId: GuideEnum;

@@ -1,4 +1,3 @@
-import React from 'react';
 // Sweet Alert
 import swal from 'sweetalert';
 

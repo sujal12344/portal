@@ -1,14 +1,14 @@
 import { getAddress } from '$shared/domain/constants';
-import CommonThirdPartyService from '$shared/services/third-party';
 import { log, logError } from '$shared/services/log';
+import CommonThirdPartyService from '$shared/services/third-party';
 import { isDevOnlyEnv, singleton } from '$shared/utils';
 
-import { HUNT_SERVICE_URL } from '../constants';
-import helperService from './HelperService';
-import { isPortTaken } from '../utils';
-import axios from 'axios';
-import { TRewardPreview } from '$shared/types/hunt';
 import { AuthSignature } from '$shared/types';
+import { TRewardPreview } from '$shared/types/hunt';
+import axios from 'axios';
+import { HUNT_SERVICE_URL } from '../constants';
+import { isPortTaken } from '../utils';
+import helperService from './HelperService';
 
 const HUNT_DAPP = getAddress('HUNT_DAPP');
 

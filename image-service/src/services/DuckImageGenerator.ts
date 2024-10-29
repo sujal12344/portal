@@ -1,12 +1,12 @@
-import type { DuckConnections } from '$shared/types';
 import { ANIMAL_PREFIXES, Worlds } from '$shared/enums';
+import type { DuckConnections } from '$shared/types';
 import { unique } from '$shared/utils';
 
 import type { PerchProperties } from '../types';
-import { COMMON_DUCK_STYLE, DUCK_PARAMETER, JACKPOT_ALIAS } from './imageGenerator/constants';
+import { AnimalPaths } from '../types/animals';
 import { folderContents, readFile } from '../utils';
 import AnimalImageGenerator, { getStyles, getStylesPath } from './AnimalImageGenerator';
-import { AnimalPaths } from '../types/animals';
+import { COMMON_DUCK_STYLE, DUCK_PARAMETER, JACKPOT_ALIAS } from './imageGenerator/constants';
 
 const STYLES = folderContents('/styles');
 

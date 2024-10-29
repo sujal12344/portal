@@ -3,8 +3,8 @@ import { useRecoilValue, useSetRecoilState } from 'recoil';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { Filters, filtersAtom, filtersAtomSelector } from '../state/filters';
-import useQueryParam, { TUseQueryParams } from './useQueryParam';
 import paginationAtom from '../state/pagination';
+import useQueryParam, { TUseQueryParams } from './useQueryParam';
 
 function useFilters<K extends keyof Filters>(paramName: K): TUseQueryParams<Filters[K]> {
     const setFilters = useSetRecoilState(filtersAtom);

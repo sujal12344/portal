@@ -3,8 +3,8 @@ import { FC } from 'react';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
 import TaskButton from '$/components/TaskButton/TaskButton';
 
-import st from './UserData.module.scss';
 import UserExperience from '../../../../UserExperience/UserExperience';
+import st from './UserData.module.scss';
 
 interface Props {
     className?: string;

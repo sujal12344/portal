@@ -1,10 +1,9 @@
-import React from 'react';
 import { useSetRecoilState } from 'recoil';
 
-import { ROUTES } from '$/constants';
 import Button from '$/components/common/Button';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { ROUTES } from '$/constants';
 import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { rewardErrorAtom } from '../../state';
 import classes from './ErrorView.module.css';

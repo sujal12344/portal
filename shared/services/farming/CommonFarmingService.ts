@@ -1,6 +1,12 @@
+import { ADDRESS } from '$shared/constants';
 import { getAddress } from '$shared/domain/constants';
+import { getKeyPart } from '$shared/domain/contract-data';
+import { Duck, FarmStats } from '$shared/types/cache-api';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
 import { IFarmingDetailsV2, IFarmingEntriesV2, IFarmingGlobalsV2, IFarmingParamsV2 } from '$shared/types/farms';
+import { capitalize, getEnv, int, split } from '$shared/utils';
 import Cache from '../../structures/Cache';
+import AbstractDataFetcher from '../AbstractDataFetcher';
 import {
     Claimed,
     FarmingEntries,
@@ -11,13 +17,6 @@ import {
     OriginalCaller,
     Owner,
 } from './data-types';
-import { capitalize, int, split } from '$shared/utils';
-import { getKeyPart } from '$shared/domain/contract-data';
-import AbstractDataFetcher from '../AbstractDataFetcher';
-import { Duck, FarmStats, Lock } from '$shared/types/cache-api';
-import { getEnv } from '$shared/utils';
-import { ADDRESS } from '$shared/constants';
-import { IDuckDetailsV2 } from '$shared/types/ducks';
 
 const DUCK_FARMING_DAPP = getAddress('DUCK_FARMING_DAPP');
 const DUCK_HOUSE_DAPP = getAddress('DUCK_HOUSE_DAPP');
@@ -117,6 +116,60 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
         return {
             globalStaked: global ? Number(global) : 0,
             globalLastCheck: globalInterest ? Number(globalInterest) : 0,
+        };
+    };
+
+    calcFarmingPower = async (
+        name: string,
+        basePower: number | undefined,
+        farmingPower: number | undefined,
+        global: number | undefined,
+        globalInterest: number | undefined,
+        chainHeight: number | undefined,
+        assetInterest: number | undefined,
+        claimed: number | undefined,
+    ): Promise<{
+        production: number;
+        stakedBefore: boolean;
+        farmingPower?: number | undefined;
+        estimatedBasePower?: number;
+        global: number;
+        toClaim: number;
+        globalInterest: number;
+        assetInterest: number;
+        claimed: number;
+    }> => {
+        if (farmingPower && assetInterest) {
+            const toClaim = this.calculateToClaim({
+                currentInterest: globalInterest ?? int(0),
+                assetLastCheckInterest: assetInterest,
+                farmingPower,
+            });
+            return {
+                stakedBefore: true,
+                global: global || 0,
+                production: 0,
+                toClaim: toClaim,
+                globalInterest: globalInterest || 0,
+                assetInterest: assetInterest || 0,
+                farmingPower,
+                claimed: claimed || 0,
+            };
+        }
+
+        const height = chainHeight ? chainHeight : await this.helperService.getBlockchainHeight();
+        const multplier = ((height - Number(process.env.FARMING_CALCULATION_VALUE)) * 100) / (60 * 24 * 30 * 3);
+        const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
+        const estimatedBasePower = basePower || (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
+        return {
+            estimatedBasePower,
+            stakedBefore: false,
+            global: global || 0,
+            production: 0,
+            toClaim: 0,
+            globalInterest: globalInterest || 0,
+            assetInterest: 0,
+            claimed: 0,
         };
     };
 

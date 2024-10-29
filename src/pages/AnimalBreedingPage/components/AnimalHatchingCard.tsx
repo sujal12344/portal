@@ -3,15 +3,15 @@ import { useContext, useEffect } from 'react';
 import { ILastBlockHeader } from '$shared/types';
 // import { HatchingAnimalsParams } from '$shared/types/animals';
 
+import HatchedCardPlaceholder from '$/components/Cards/HatchedCardPlaceHolder';
 import useCaninePageData from '$/pages/HatchCaninePage/hooks/usePageData';
+import { usePageData as useDuckPageData } from '$/pages/HatchDuckPage/hooks';
 import useFelinePageData from '$/pages/HatchFelinePage/hooks/usePageData';
 import { usePageData as useTurtlePageData } from '$/pages/HatchTurtlePage/hooks';
-import { usePageData as useDuckPageData } from '$/pages/HatchDuckPage/hooks';
-import HatchedCardPlaceholder from '$/components/Cards/HatchedCardPlaceHolder';
 
+import { breedingContext, claimContext } from '../context';
 import { usePageData as useMutantPageData } from '../smarties/useMutantPageData';
 import HatchingBreedingAnimal from './HatchingBreedingAnimal';
-import { breedingContext, claimContext } from '../context';
 
 const TagBreeding = ({ lastBlock, breeding, updatePageData, refetchBreeding, path }): JSX.Element => {
     const hasValueToShow = () => lastBlock && breeding && breeding.length > 0;

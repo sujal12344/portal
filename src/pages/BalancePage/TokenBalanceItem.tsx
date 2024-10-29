@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 import type { Assets } from '$shared/constants';
 import { getAssetID } from '$shared/domain/constants';
 
 import BalanceItemTemplate from './BalanceItemTemplate';
-import TokenBalanceItemControls from './TokenBalanceItemControls';
-import { useBalance, useIsMobile } from './hooks';
 import classes from './BalancePage.module.scss';
 import LeaseTransaction from './LeaseComponet/LeaseTransaction';
+import TokenBalanceItemControls from './TokenBalanceItemControls';
+import { useBalance, useIsMobile } from './hooks';
 
 interface Props {
     assetName: keyof Assets;

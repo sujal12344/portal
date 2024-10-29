@@ -1,17 +1,17 @@
-import React, { FC, useMemo } from 'react';
 import cn from 'classnames';
+import { FC, useMemo } from 'react';
 
 import { toEggs, toPete, toSpice, toWaves } from '$shared/domain/amounts';
 import { int, stringifyFloat } from '$shared/utils';
 
+import icoPete from '$/assets/svg/DUCK-GGGGGGGG.svg';
+import icoEgg from '$/assets/svg/egg.svg';
+import icoSpice from '$/assets/svg/spice.svg';
+import icoVEGG from '$/assets/svg/vegg.svg';
+import icoWaves from '$/assets/svg/waves.svg';
+import BalanceItem from '$/components/layout/BalanceWidget/BalanceItem';
 import { useEggBalance, usePeteBalance, useSpiceBalance, useWavesBalance } from '$/hooks/balances';
 import useCoupons from '$/hooks/balances/useCoupons';
-import BalanceItem from '$/components/layout/BalanceWidget/BalanceItem';
-import icoEgg from '$/assets/svg/egg.svg';
-import icoWaves from '$/assets/svg/waves.svg';
-import icoSpice from '$/assets/svg/spice.svg';
-import icoPete from '$/assets/svg/DUCK-GGGGGGGG.svg';
-import icoVEGG from '$/assets/svg/vegg.svg';
 
 import st from './BalanceWidget.module.scss';
 

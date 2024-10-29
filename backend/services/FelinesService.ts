@@ -49,10 +49,11 @@ class BackendFelinesService extends CommonFelinesService {
             unlocked?: boolean;
             rentedByMe?: boolean;
             details?: boolean;
+            newurl?: boolean;
         },
         sort?: Sort,
     ): Promise<{ data: EnrichedFeline[] | Feline[]; pagination: Pagination }> => {
-        const { unlocked, on, rentedByMe, size, page } = filters ?? {};
+        const { unlocked, on, rentedByMe, size, page, newurl } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersFelines(
             address,
             { on, unlocked, rentedByMe, page, size },
@@ -60,7 +61,9 @@ class BackendFelinesService extends CommonFelinesService {
         );
 
         if (!rentedByMe) {
-            const eggPrdInfo = await this.farmingService.addFarmingProduction(data);
+            const eggPrdInfo = newurl
+                ? await this.farmingService.addFarmingProductionAlternate(data)
+                : await this.farmingService.addFarmingProduction(data);
             return {
                 data: eggPrdInfo as EnrichedFeline[],
                 pagination,

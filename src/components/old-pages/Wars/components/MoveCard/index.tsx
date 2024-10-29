@@ -1,10 +1,10 @@
+import cn from 'classnames';
 import { FC, useState } from 'react';
 import { Trans } from 'react-i18next';
-import cn from 'classnames';
 
-import type { GameplayMove } from '$shared/types';
 import { BASE_POWER } from '$shared/constants';
 import { GameplayActionType } from '$shared/enums';
+import type { GameplayMove } from '$shared/types';
 
 import classes from './MoveCard.module.sass';
 

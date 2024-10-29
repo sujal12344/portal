@@ -10,12 +10,6 @@ export enum BreedingLinks {
     HowToBreed = 'https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/breeding-how-to-create-a-unique-duck',
 }
 
-export enum TurtleBreedingLinks {
-    HowToBreed = 'https://waves-ducks-1.gitbook.io/guides/everything-about-turtles#breeding-how-to-get-a-unique-turtle',
-}
-export enum MutantsBreedingLinks {
-    HowToBreed = 'https://waves-ducks-1.gitbook.io/guides/mutants#how-to-hatch-a-mutant',
-}
 export enum CollectiveFarmsLinks {
     HowGetIncome = 'https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs/collective-farms-how-to-get-rewards-even-if-you-dont-have-a-duck-yet', //change the font color to yellow
 }
@@ -49,10 +43,6 @@ export enum MutantLinks {
 }
 export enum MarketplaceLinks {
     Rental_HowRentDuck = 'https://waves-ducks-1.gitbook.io/guides/waves-duck-hunt-how-to-catch-eggs/how-to-rent-a-duck',
-}
-
-export enum PoolLinks {
-    HowProvideLiquidity = 'https://waves-ducks-1.gitbook.io/guides/buy-waves-ducks-egg-for-crypto',
 }
 
 export enum DuckWarsLinks {

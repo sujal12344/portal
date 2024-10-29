@@ -1,11 +1,10 @@
-import ducksRepository from '../../repositories/ducks';
-import nftsRepository from '../../repositories/nfts';
-import ducklingsRepository from '../../repositories/ducklings';
-import turtlesRepository from '../../repositories/turtles';
-import { DucklingsProps, DuckProps, Nft, TurtleProps } from '../../../../cache-common/models';
-import mutantsRepository from '../../repositories/mutants';
 import caninesRepository from '../../repositories/canine';
+import ducklingsRepository from '../../repositories/ducklings';
+import ducksRepository from '../../repositories/ducks';
 import felinesRepository from '../../repositories/feline';
+import mutantsRepository from '../../repositories/mutants';
+import nftsRepository from '../../repositories/nfts';
+import turtlesRepository from '../../repositories/turtles';
 
 const batchRemoveNft = async (assetsIds: string[]): Promise<void> => {
     console.log('Removing nfts in batch');

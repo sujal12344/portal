@@ -1,13 +1,13 @@
-import React, { FC, useState } from 'react';
-import { Link } from 'react-router-dom';
-import IsolatedScroll from 'react-isolated-scroll';
+import { FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import IsolatedScroll from 'react-isolated-scroll';
+import { Link } from 'react-router-dom';
 
 import { IArtefact, NftName } from '$shared/types';
 
 import ROUTES from '$/constants/routes';
-import useAuth from '$/hooks/useAuth';
 import useArtefactUser from '$/hooks/items/useArtefactUser';
+import useAuth from '$/hooks/useAuth';
 
 import st from './CosmeticItems.module.scss';
 import RemoveItem from './RemoveItem';

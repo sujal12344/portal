@@ -1,5 +1,5 @@
-import { useRecoilValue } from 'recoil';
 import { useMemo } from 'react';
+import { useRecoilValue } from 'recoil';
 
 import { useQrHuntContext } from './QrHuntContext';
 import isFinishedAtom from './state/isFinishedAtom';

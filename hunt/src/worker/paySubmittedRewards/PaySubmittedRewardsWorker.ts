@@ -1,16 +1,15 @@
-import { PayDailySubmittedRewards, PayUserSubmittedRewards } from './PaySubmittedRewardsWorkerQueue';
-import { paymentsService } from '../../payments/PaymentsService';
-import huntEggRewardsRepository from '../../repository/hunt-egg-rewards';
-import goldenEggRepository from '../../repository/golden-eggs';
-import cheatsRepository from '../../repository/cheats';
-import { EHuntEggRewardStatus } from '../../config/types';
-import { batchEntries } from '../../utils';
 import dayjs from 'dayjs';
-import { adaptData, groupByReceiverAddress, handleError, logJobDetails } from './utils';
-import { PayUserSubmittedRewardsData } from './types';
-import { log } from '../../utils';
-import referralRepository from '../../repository/referral';
+import { EHuntEggRewardStatus } from '../../config/types';
+import { paymentsService } from '../../payments/PaymentsService';
+import cheatsRepository from '../../repository/cheats';
+import goldenEggRepository from '../../repository/golden-eggs';
+import huntEggRewardsRepository from '../../repository/hunt-egg-rewards';
 import knownReferralRepository from '../../repository/known-referrer';
+import referralRepository from '../../repository/referral';
+import { batchEntries, log } from '../../utils';
+import { PayDailySubmittedRewards, PayUserSubmittedRewards } from './PaySubmittedRewardsWorkerQueue';
+import { PayUserSubmittedRewardsData } from './types';
+import { adaptData, groupByReceiverAddress, handleError, logJobDetails } from './utils';
 
 const BATCH_SIZE = 100;
 

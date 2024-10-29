@@ -1,22 +1,22 @@
-import { useRecoilValue, useSetRecoilState } from 'recoil';
 import cn from 'classnames';
 import { useSelector } from 'react-redux';
+import { useRecoilValue, useSetRecoilState } from 'recoil';
 
-import { QR_HUNT_WIN_TYPE } from '$shared/enums';
 import { isAddress } from '$shared/domain/guards';
+import { QR_HUNT_WIN_TYPE } from '$shared/enums';
 
-import { useToggleState } from '$/hooks/utils';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import Button from '$/components/common/Button';
-import { authAddressSelector } from '$/store/selectors';
 import { ROUTES } from '$/constants';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { useToggleState } from '$/hooks/utils';
+import { authAddressSelector } from '$/store/selectors';
 
-import { collectAtom, isVerifiedAtom, prizeAtom } from '../../state/participants';
-import { useIsFinished } from '../../hooks';
 import { useQrHuntContext } from '../../QrHuntContext';
+import { useIsFinished } from '../../hooks';
+import { collectAtom, isVerifiedAtom, prizeAtom } from '../../state/participants';
 import PhoneForm from '../PhoneForm';
-import Timer from './Timer';
 import st from './ClaimEntry.module.scss';
+import Timer from './Timer';
 
 const ClaimButton = (): JSX.Element => {
     const address = useSelector(authAddressSelector);

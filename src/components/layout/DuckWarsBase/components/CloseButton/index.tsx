@@ -1,5 +1,5 @@
-import type { FC } from 'react';
 import cn from 'classnames';
+import type { FC } from 'react';
 
 import icoClose from '$/assets/sprite/close.svg';
 import Icon from '$/components/common/Icon';

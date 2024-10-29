@@ -2,11 +2,11 @@ import express from 'express';
 
 import { apiEntityResolver, apiListResolver, isSort } from '../domain/api';
 import {
-    getOneFeline,
     getFelines,
     getFelinesConnections,
     getFelinesOnSale,
     getFelinesProps,
+    getOneFeline,
 } from '../services/felines-services';
 import getQueryParams from '../utils/getQueryParams';
 

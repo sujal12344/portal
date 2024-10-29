@@ -1,5 +1,5 @@
-import { useSelector } from 'react-redux';
 import { useQuery, UseQueryResult } from 'react-query';
+import { useSelector } from 'react-redux';
 
 import duckHuntService from '$/services/api/duck-hunt';
 import { authAddressSelector } from '$/store/selectors';

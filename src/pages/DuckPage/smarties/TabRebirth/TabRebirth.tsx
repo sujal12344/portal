@@ -1,29 +1,29 @@
 import { FC, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
 import { useHistory } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 
 import swal from '@sweetalert/with-react';
 
 import { toEggs } from '$shared/domain/amounts';
 import { AnimalType } from '$shared/types/animals';
 
-import useAuth from '$/hooks/useAuth';
-import useRebirthPrice, { useRebirthSpentCoupons } from '$/hooks/prices/useRebirthPrice';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { ROUTES } from '$/constants';
-import { authService } from '$/services/authentication';
-import transactionService from '$/services/api/transaction';
 import Button from '$/components/common/Button';
+import { ROUTES } from '$/constants';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useRebirthPrice, { useRebirthSpentCoupons } from '$/hooks/prices/useRebirthPrice';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
 import { showErrorMessage } from '$/services/utils';
 
 import Header from '../../components/Header';
 import LockedIfBusy from '../../components/LockedIfBusy';
-import RebirthOutcomes from '../RebirthOutcomes';
-import { useOwnedByCurrentAddress } from '../../hooks';
-import st from './TabRebirth.module.scss';
 import { DuckTabsProps } from '../../config';
+import { useOwnedByCurrentAddress } from '../../hooks';
+import RebirthOutcomes from '../RebirthOutcomes';
+import st from './TabRebirth.module.scss';
 
 const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const history = useHistory();

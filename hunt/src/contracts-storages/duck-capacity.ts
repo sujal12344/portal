@@ -1,6 +1,6 @@
-import type { AdditionalCapacityEntry, AdditionalCapacity, ContractDataUpdate } from '../types';
 import { configService } from '../config/ConfigService';
 import ContractDataStorage from '../structures/ContractDataStorage';
+import type { AdditionalCapacity, AdditionalCapacityEntry, ContractDataUpdate } from '../types';
 
 class DuckCapacityContractDataStorage extends ContractDataStorage<AdditionalCapacityEntry> {
     protected override ADDRESS = configService.getValue('DUCK_CAPACITY_ADDRESS');

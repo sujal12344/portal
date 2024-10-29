@@ -1,7 +1,7 @@
-import React, { createRef, FC, useEffect } from 'react';
+import { createRef, FC, useEffect } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
-import type { WarsState, Gameplay } from '$shared/types';
+import type { Gameplay, WarsState } from '$shared/types';
 
 import classes from '../UI.module.sass';
 // import GameplayService from '../../../../../../services/Wars/GameplayService';

@@ -1,6 +1,6 @@
-import React, { FC } from 'react';
-import { Link } from 'react-router-dom';
+import { FC } from 'react';
 import { Trans } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
 import ROUTES from '$/constants/routes';
 

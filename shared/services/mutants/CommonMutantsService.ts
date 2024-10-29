@@ -13,15 +13,13 @@ import {
     split,
     urlString,
 } from '$shared/utils';
+import CommonAnimalsService from '../animals/CommonAnimalsService';
 import CommonAssetsService from '../assets';
 import CommonAuctionService from '../auction';
 import CommonHelperService from '../helper';
 import CommonMutantsBreedingService from '../mutants-breeding/CommonMutantsBreedingService';
 import CommonFarmingService from '../mutants-farming/CommonFarmingService';
-import { ExtendedNftDetails, NftDetails } from './data-types';
-import { organizeItemProps } from './utils/organizeProps';
 import CommonScanService from '../scan/CommonScanService';
-import CommonAnimalsService from '../animals/CommonAnimalsService';
 
 const MUTANTS_BREEDER_DAPP_ADDRESS = getAddress('MUTANTS_BREEDER_DAPP');
 

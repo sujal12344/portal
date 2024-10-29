@@ -1,8 +1,8 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { Trans } from 'react-i18next';
 
-import artefactService from '$/services/api/artefact';
 import Tag from '$/components/common/Tag';
+import artefactService from '$/services/api/artefact';
 
 import usePageData from '../hooks/usePageData';
 import classes from './artefacts.module.css';

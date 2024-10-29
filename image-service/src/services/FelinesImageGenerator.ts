@@ -1,7 +1,7 @@
-import { FELINE_PARAMETER, COMMON_FELINE_STYLE } from './imageGenerator/constantsFeline';
-import AnimalImageGenerator from './AnimalImageGenerator';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { AnimalPaths } from '../types/animals';
+import AnimalImageGenerator from './AnimalImageGenerator';
+import { COMMON_FELINE_STYLE, FELINE_PARAMETER } from './imageGenerator/constantsFeline';
 
 class FelineImageGenerator extends AnimalImageGenerator {
     ANIMAL_PARAMETER = FELINE_PARAMETER;

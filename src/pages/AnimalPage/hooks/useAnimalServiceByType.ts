@@ -1,6 +1,7 @@
 import { AnimalType } from '$shared/types/animals';
 
 import breedingService from '$/services/api/breeding';
+import caninesService from '$/services/api/canines';
 import caninesBreedingService from '$/services/api/canines-breeding/instance';
 import caninesFarmingService from '$/services/api/canines-farming/instance';
 import caninesIncubatorService from '$/services/api/canines-incubator';
@@ -11,6 +12,9 @@ import felinesService from '$/services/api/felines';
 import felinesFarmingService from '$/services/api/felines-farming/instance';
 import felinesIncubatorService from '$/services/api/felines-incubator';
 import incubatorService from '$/services/api/incubator';
+import mutantsService from '$/services/api/mutants';
+import mutantsBreedingService from '$/services/api/mutants-breeding';
+import mutantsFarmingService from '$/services/api/mutants-farming';
 import rebirthService from '$/services/api/rebirth';
 import rebirthCanineService from '$/services/api/rebirth-canine';
 import rebirthFelineService from '$/services/api/rebirth-feline';
@@ -19,10 +23,6 @@ import turtlesService from '$/services/api/turtles';
 import turtlesBreedingService from '$/services/api/turtles-breeding';
 import turtlesFarmingService from '$/services/api/turtles-farming';
 import turtlesIncubatorService from '$/services/api/turtles-incubator';
-import caninesService from '$/services/api/canines';
-import mutantsBreedingService from '$/services/api/mutants-breeding';
-import mutantsFarmingService from '$/services/api/mutants-farming';
-import mutantsService from '$/services/api/mutants';
 
 // interface ServicesProps {
 //     animal: FrontendDucksService | FrontendTurtleService | FrontendCaninesService | FrontendFelinesService,

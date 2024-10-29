@@ -1,5 +1,5 @@
-import { createElement, FC, ReactNode } from 'react';
 import cn from 'classnames';
+import { createElement, FC, ReactNode } from 'react';
 
 import st from './Text.module.scss';
 

@@ -1,8 +1,8 @@
 import * as uws from 'uWebSockets.js';
 
-import { ParamContext } from '../types';
-import { RequestException } from '../structures/exceptions';
 import { bodyExtractor } from '../domain/server-helpers';
+import { RequestException } from '../structures/exceptions';
+import { ParamContext } from '../types';
 import { log } from '../utils';
 
 export const jsonBodyParser =

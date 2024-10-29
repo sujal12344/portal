@@ -1,4 +1,4 @@
-import { type TransactionDetails, TransactionDetailsModel } from '../../../cache-common/models';
+import { TransactionDetailsModel, type TransactionDetails } from '../../../cache-common/models';
 
 const EXCLUDE = {
     '_id': false,

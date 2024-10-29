@@ -1,7 +1,7 @@
 import express from 'express';
 
-import nftRoutes from './nft';
 import turtlesOnAddressRoutes from './address';
+import nftRoutes from './nft';
 
 const turtlesV1Router = express.Router();
 

@@ -1,9 +1,9 @@
-import { ReactNode } from 'react';
 import cn from 'classnames';
+import { ReactNode } from 'react';
 
+import Spinner from '$/components/common/Spinner';
 import Title from '$/components/common/Title';
 import { formatCurrency } from '$/services/utils';
-import Spinner from '$/components/common/Spinner';
 
 import classes from './BalancePage.module.scss';
 

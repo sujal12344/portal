@@ -1,14 +1,14 @@
-import type { Duckling, EntityListResponse, EntityResponse, IMaxToFeedWithSignature } from '$shared/types';
-import { int, urlString } from '$shared/utils';
 import { isAddress } from '$shared/domain/guards';
 import CommonBabyDuckService from '$shared/services/baby-duck';
+import type { Duckling, EntityListResponse, EntityResponse, IMaxToFeedWithSignature } from '$shared/types';
 import { FaultyDuckling } from '$shared/types/ducklings';
+import { int, urlString } from '$shared/utils';
 
 import { API_URL } from '$/constants/urls';
 
-import helperService from '../helper';
 import assetsService from '../assets';
 import genesisDucklingService from '../genesis-duckling';
+import helperService from '../helper';
 
 class FrontendBabyDuckService extends CommonBabyDuckService {
     helperService = helperService;

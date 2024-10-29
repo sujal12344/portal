@@ -5,11 +5,11 @@ import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { AnimalType } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
-import { getStakingItemUrl } from '$/utils/cards';
 import Title from '$/components/common/Title';
+import { getStakingItemUrl } from '$/utils/cards';
 
-import { Card } from '../Card';
 import st from '../Artefact/Artefact.module.scss';
+import { Card } from '../Card';
 
 interface IProps {
     hideFooter?: boolean;

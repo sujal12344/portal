@@ -1,7 +1,7 @@
 import express from 'express';
 
-import cacheService from '../../services/CacheService';
 import appConfigService from '../../services/AppConfigService';
+import cacheService from '../../services/CacheService';
 
 const BlockchainRoutes = express.Router();
 

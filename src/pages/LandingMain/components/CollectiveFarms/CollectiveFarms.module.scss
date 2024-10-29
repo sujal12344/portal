@@ -2,55 +2,55 @@
 @import 'src/styles/app/common/variables';
 
 .text {
-  max-width: 610px;
-  align-self: center;
-  margin-bottom: 80px;
+    max-width: 610px;
+    align-self: center;
+    margin-bottom: 80px;
 
-  @include media_768() {
-    margin-bottom: 30px;
-  }
+    @include media_768() {
+        margin-bottom: 30px;
+    }
 }
 
 .percentageDesc {
-  font-size: $s-font-size;
-  text-align: center;
+    font-size: $s-font-size;
+    text-align: center;
 }
 
 .percentage {
-  font-size: 160px;
-  text-align: center;
-  font-weight: 500;
+    font-size: 160px;
+    text-align: center;
+    font-weight: 500;
 
-  @include media_768() {
-    font-size: 70px;
-  }
+    @include media_768() {
+        font-size: 70px;
+    }
 }
 
 .farmsList {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
 .farm {
-  @include square(54);
-  border-radius: 50%;
-  object-fit: cover;
-  display: block;
-  margin-left: -6px;
+    @include square(54);
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin-left: -6px;
 
-  @include media_768() {
-    @include square(48);
-  }
+    @include media_768() {
+        @include square(48);
+    }
 }
 
 .button {
-  width: fit-content;
-  margin-top: 140px;
-  padding: 0 30px;
-  align-self: center;
+    width: fit-content;
+    margin-top: 140px;
+    padding: 0 30px;
+    align-self: center;
 
-  @include media_768() {
-    margin-top: 30px;
-  }
+    @include media_768() {
+        margin-top: 30px;
+    }
 }

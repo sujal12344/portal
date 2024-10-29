@@ -1,5 +1,5 @@
 import { model, Schema } from 'mongoose';
-import type { IUser, ISocialNetwork } from '../../config/types';
+import type { ISocialNetwork, IUser } from '../../config/types';
 
 const socialNetworkSchema = new Schema<ISocialNetwork>(
     {

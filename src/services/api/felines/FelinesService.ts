@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import CommonFelinesService from '$shared/services/felines';
+import { getAddress } from '$shared/domain/constants';
 import { isAddress } from '$shared/domain/guards';
+import CommonFelinesService from '$shared/services/felines';
 import { IAnimalDetails, IAnimalDetailsV2 } from '$shared/types/animals';
 import { urlString } from '$shared/utils';
-import { getAddress } from '$shared/domain/constants';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
 
@@ -11,10 +11,10 @@ import assetsService from '../assets';
 import auctionService from '../auctions';
 import felineBreedingService from '../feline-breeding';
 import felinesFarmingService from '../felines-farming/instance';
+import felinesIncubatorService from '../felines-incubator';
 import helperService from '../helper';
 import productionService from '../production';
 import scanService from '../scan';
-import felinesIncubatorService from '../felines-incubator';
 
 class FrontendFelinesService extends CommonFelinesService {
     breedingService = felineBreedingService;

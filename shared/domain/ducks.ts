@@ -1,8 +1,8 @@
-import type { IDuckDetails } from '../types';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
 import { DucklingAdjectives, DucklingsDescription } from '../constants';
+import type { IDuckDetails } from '../types';
 import { capitalize } from '../utils';
 import { getAddress } from './constants';
-import { IDuckDetailsV2 } from '$shared/types/ducks';
 
 const DUCK_BREEDER_DAPP_ADDRESS = getAddress('DUCK_BREEDER_DAPP');
 const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');

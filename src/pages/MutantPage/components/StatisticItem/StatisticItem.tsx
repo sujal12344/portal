@@ -1,6 +1,6 @@
-import React, { type ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import Text from '$/components/common/Text';
 

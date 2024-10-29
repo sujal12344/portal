@@ -1,5 +1,5 @@
-import { ChangeEventHandler, FC, ReactNode, useEffect, useRef } from 'react';
 import cn from 'classnames';
+import { ChangeEventHandler, FC, ReactNode, useEffect, useRef } from 'react';
 
 import st from './Input.module.scss';
 

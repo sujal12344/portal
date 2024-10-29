@@ -1,5 +1,5 @@
-import imgDuckAndEgg from './assets/duck-and-egg.svg';
 import GuideContent from '../../../../components/GuideContent';
+import imgDuckAndEgg from './assets/duck-and-egg.svg';
 
 const PassiveIncomeContent = (): JSX.Element => (
     <GuideContent

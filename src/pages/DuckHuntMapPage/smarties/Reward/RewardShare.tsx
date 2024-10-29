@@ -1,4 +1,4 @@
-import { useRecoilValue } from 'recoil';
+import { FC } from 'react';
 import {
     FacebookIcon,
     FacebookShareButton,
@@ -7,12 +7,12 @@ import {
     TwitterIcon,
     TwitterShareButton,
 } from 'react-share';
-import { FC } from 'react';
+import { useRecoilValue } from 'recoil';
 
 import { RewardTypesEnum } from '$shared/types/hunt';
 
-import { APP_URL } from '$/constants';
 import HuntText from '$/components/duck-hunt/HuntText';
+import { APP_URL } from '$/constants';
 import CopyBox from '$/pages/BuyEggPage/features/components/CopyBox';
 
 import { rewardAtom } from '../../state';

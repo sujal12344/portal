@@ -1,4 +1,3 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
@@ -6,14 +5,14 @@ import type { CollectiveFarmBalance } from '$shared/services/prices-and-balance'
 import { getUnstaked } from '$/services/collective-farms';
 import { omitZeros, toFixed8 } from '$/utils/formatNumber';
 
-import { ClaimButton, InvestLink, StakeButton, UnlockButton } from './buttons';
-import Detail from './Detail';
 import BalanceItemTemplate from './BalanceItemTemplate';
-import UnlockModal from './UnlockModal';
-import StakeModal from './StakeModal';
-import CollectiveFarmTag from './CollectiveFarmTag';
-import { useIsMobile } from './hooks';
 import classes from './BalancePage.module.scss';
+import CollectiveFarmTag from './CollectiveFarmTag';
+import Detail from './Detail';
+import StakeModal from './StakeModal';
+import UnlockModal from './UnlockModal';
+import { ClaimButton, InvestLink, StakeButton, UnlockButton } from './buttons';
+import { useIsMobile } from './hooks';
 
 interface Props {
     collectiveFarmBalance: CollectiveFarmBalance;

@@ -1,24 +1,24 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
-import { ROUTES } from '$/constants';
-import useAuth from '$/hooks/useAuth';
-import { useRouteParams } from '$/hooks/react-router';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useBabyDuckDetails, { babyDucksQueryKey } from '$/hooks/baby-ducks/useBabyDuckDetails';
-import useTurningIntoAnimalTimer from '$/hooks/baby-ducks/useTurningIntoDuckTimer';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { dappStaticQueryKey } from '$/hooks/dapp/useDappStatic';
-import { hatchingDucksQueryKey } from '$/hooks/duck/useHatchingDucks';
-import { ducksForBreedingQueryKey } from '$/hooks/duck/useDucksForBreeding';
-import { authService } from '$/services/authentication';
-import transactionService from '$/services/api/transaction';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import genesisDucklingService from '$/services/api/genesis-duckling';
 import Button from '$/components/common/Button';
 import Spinner from '$/components/common/Spinner';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { ROUTES } from '$/constants';
 import useActiveBreedingList from '$/hooks/baby-ducks/useActiveBreedingList';
+import useBabyDuckDetails, { babyDucksQueryKey } from '$/hooks/baby-ducks/useBabyDuckDetails';
+import useTurningIntoAnimalTimer from '$/hooks/baby-ducks/useTurningIntoDuckTimer';
+import { dappStaticQueryKey } from '$/hooks/dapp/useDappStatic';
+import { ducksForBreedingQueryKey } from '$/hooks/duck/useDucksForBreeding';
+import { hatchingDucksQueryKey } from '$/hooks/duck/useHatchingDucks';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { useRouteParams } from '$/hooks/react-router';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import genesisDucklingService from '$/services/api/genesis-duckling';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
 import classes from './TurnIntoDuck.module.css';
 

@@ -1,23 +1,23 @@
-import { useHistory, useParams } from 'react-router-dom';
-import { useSelector } from 'react-redux';
-import { useQueryClient } from 'react-query';
-import { useTranslation } from 'react-i18next';
 import { useContext } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useQueryClient } from 'react-query';
+import { useSelector } from 'react-redux';
+import { useHistory, useParams } from 'react-router-dom';
 
 import { AnimalType } from '$shared/types/animals';
 
+import { ROUTES } from '$/constants';
+import { useAnimalDetailsV2 } from '$/hooks/animals';
+import { StakingItemContext, useStakingItemPrice } from '$/hooks/items/UseStakingItem';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
 import { showSuccessMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
+import { ETurtleTabs } from '$/types/turtle';
 import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
-import { ROUTES } from '$/constants';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import { ETurtleTabs } from '$/types/turtle';
-import { StakingItemContext, useStakingItemPrice } from '$/hooks/items/UseStakingItem';
-import { useAnimalDetailsV2 } from '$/hooks/animals';
 
 import { useImageCacheReset } from '../../hooks';
 

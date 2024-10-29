@@ -2,8 +2,8 @@ import { address } from '@waves/ts-lib-crypto';
 
 import { SESSION_TTL } from '$shared/constants';
 
-import authService from './instance';
 import AuthDataSignStore from './AuthDataSignStore';
+import authService from './instance';
 
 function delay(ms: number): Promise<void> {
     return new Promise<void>((resolve) => setTimeout(resolve, ms));

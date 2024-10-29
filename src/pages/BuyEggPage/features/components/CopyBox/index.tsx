@@ -1,7 +1,7 @@
 import cn from 'classnames';
 
-import copyIcon from '$/assets/sprite/copy.svg';
 import checkIcon from '$/assets/sprite/check.svg';
+import copyIcon from '$/assets/sprite/copy.svg';
 import Icon from '$/components/common/Icon';
 import useCopyToClipboard from '$/hooks/clipboard';
 

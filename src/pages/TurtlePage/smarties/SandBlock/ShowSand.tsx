@@ -1,10 +1,8 @@
-import React from 'react';
-
-import imgPerch from '$/assets/svg/perch.svg';
-import SandImage from '$/assets/svg/beaches/S.svg';
-import GrassImage from '$/assets/svg/beaches/G.svg';
 import DirtImage from '$/assets/svg/beaches/D.svg';
+import GrassImage from '$/assets/svg/beaches/G.svg';
 import RockImage from '$/assets/svg/beaches/R.svg';
+import SandImage from '$/assets/svg/beaches/S.svg';
+import imgPerch from '$/assets/svg/perch.svg';
 
 const ShowSand = (sandColorLetter: string): JSX.Element => {
     if (sandColorLetter === 'S') {

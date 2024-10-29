@@ -1,8 +1,8 @@
 import { TFunction } from 'react-i18next';
 
+import breedImg from './assets/breed.svg';
 import farmingImg from './assets/farming.svg';
 import metaverseImg from './assets/metaverse.svg';
-import breedImg from './assets/breed.svg';
 
 type Item = {
     imgSrc: string;

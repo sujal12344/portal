@@ -1,11 +1,11 @@
 import cn from 'classnames';
-import { useTranslation } from 'react-i18next';
 import { forwardRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
-import Text from '$/components/common/Text';
-import { ROUTES } from '$/constants';
 import Button from '$/components/common/Button';
+import Text from '$/components/common/Text';
 import DucklingLifecycle from '$/components/DucklingLifecycle';
+import { ROUTES } from '$/constants';
 
 import commonSt from '../../Landing.module.scss';
 import getItems from './config';

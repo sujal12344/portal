@@ -1,5 +1,5 @@
-import type { DataEntryUpdate, InvokeMethod, ParsedTransaction, SubCall } from '../types';
 import { CONNECTION_BY_TYPE } from '../constants';
+import type { DataEntryUpdate, InvokeMethod, ParsedTransaction, SubCall } from '../types';
 
 type Prop = {
     regexp: RegExp;

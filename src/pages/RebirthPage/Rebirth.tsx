@@ -1,41 +1,41 @@
-import { useState, useEffect } from 'react';
-import { Redirect, useLocation, useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { Redirect, useLocation, useParams } from 'react-router-dom';
 import { Button } from 'reactstrap';
 
 import swal from '@sweetalert/with-react';
 
 import { DUCK_COLORS } from '$shared/constants';
 import { IArtefact, ILastBlockHeader, RebirthProps } from '$shared/types';
-import { IDuckDetailsV2 } from '$shared/types/ducks';
 import { AnimalType } from '$shared/types/animals';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
 import { singularize } from '$shared/utils';
 
-import oracleService from '$/services/api/oracle';
-import getUrl from '$/utils/getUrl';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import { authService } from '$/services/authentication';
-import ducksService from '$/services/api/ducks';
-import helperService from '$/services/api/helper';
-import rebirthService from '$/services/api/rebirth';
-import transactionService from '$/services/api/transaction';
-import rebirthTurtleService from '$/services/api/rebirth-turtle';
-import { ROUTES } from '$/constants';
-import { EDuckTabs } from '$/types/duck';
 import Preloader from '$/components/common/Preloader';
-import ContentWrapper from '$/components/layout/ContentWrapper';
-import { SwalType } from '$/components/common/SwalWrapper/interface';
 import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import { SwalType } from '$/components/common/SwalWrapper/interface';
+import ContentWrapper from '$/components/layout/ContentWrapper';
+import { ROUTES } from '$/constants';
+import useAuth from '$/hooks/useAuth';
+import artefactService from '$/services/api/artefact';
+import caninesService from '$/services/api/canines';
+import ducksService from '$/services/api/ducks';
+import felinesService from '$/services/api/felines';
+import helperService from '$/services/api/helper';
+import oracleService from '$/services/api/oracle';
+import rebirthService from '$/services/api/rebirth';
 import rebirthCanineService from '$/services/api/rebirth-canine';
 import rebirthFelineService from '$/services/api/rebirth-feline';
-import artefactService from '$/services/api/artefact';
-import useAuth from '$/hooks/useAuth';
+import rebirthTurtleService from '$/services/api/rebirth-turtle';
+import transactionService from '$/services/api/transaction';
 import turtlesService from '$/services/api/turtles';
-import caninesService from '$/services/api/canines';
-import felinesService from '$/services/api/felines';
+import { authService } from '$/services/authentication';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import { EDuckTabs } from '$/types/duck';
+import getUrl from '$/utils/getUrl';
 
-import RebirthPreview from './RebirthPreview/RebirthPreview';
 import RebirthPreloader from './RebirthPreloader';
+import RebirthPreview from './RebirthPreview/RebirthPreview';
 
 import './Rebirth.scss';
 

@@ -2,8 +2,8 @@ import { useQuery } from 'react-query';
 
 import { int } from '$shared/utils';
 
-import rebirthService from '$/services/api/rebirth';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import rebirthService from '$/services/api/rebirth';
 
 const rebirthPriceQueryKey = (): string[] => ['rebirth-price'];
 

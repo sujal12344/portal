@@ -1,7 +1,7 @@
 import type { NftName } from '../../../../cache-common/types';
 
-import ducklingsRepository from '../../repositories/ducklings';
 import { getDuckGeneration, getHighestGeneration, getNextGeneration } from '../../domain/ducks';
+import ducklingsRepository from '../../repositories/ducklings';
 
 const setDucksParentingRelations = async (parents: Array<{ assetId: duckId; name: NftName }>, child: ducklingId) => {
     if (parents.length === 0) {

@@ -1,15 +1,15 @@
-import express from 'express';
-import cors from 'cors';
 import axios from 'axios';
 import bodyParser from 'body-parser';
+import cors from 'cors';
+import express from 'express';
 
+import * as Sentry from '@sentry/node';
 import { configService } from '../../../cache-common/ConfigService';
-import apiRouter from './router';
 import healthRouter from './health';
 import nftsRouter from './nfts';
 import parentsRouter from './parents';
+import apiRouter from './router';
 import basePowerRouter from './turtles-basePower';
-import * as Sentry from '@sentry/node';
 const port = process.env.PORT || configService.getValue('WRITER_PORT') || 8006;
 
 const app = express();

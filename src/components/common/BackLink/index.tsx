@@ -1,6 +1,6 @@
+import cn from 'classnames';
 import { FC } from 'react';
 import { useHistory } from 'react-router-dom';
-import cn from 'classnames';
 
 import st from './BackLink.module.scss';
 

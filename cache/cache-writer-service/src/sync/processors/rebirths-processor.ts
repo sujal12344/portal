@@ -1,8 +1,8 @@
 import { configService } from '../../../../cache-common/ConfigService';
 
-import type { ParsedTransaction } from '../../types';
 import { getInvocation } from '../../domain/updates';
 import { saveRebirths } from '../../services/rebirths';
+import type { ParsedTransaction } from '../../types';
 
 const DUCK_REBIRTH_DAPP_ADDRESS = configService.getValue('DUCK_REBIRTH_DAPP_ADDRESS');
 const TURTLE_REBIRTH_DAPP_ADDRESS = configService.getValue('TURTLE_REBIRTH_DAPP_ADDRESS');

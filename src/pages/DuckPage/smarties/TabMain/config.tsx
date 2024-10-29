@@ -1,29 +1,29 @@
+import dayjs from 'dayjs';
+import i18n from 'i18next';
 import { ReactNode } from 'react';
 import { TFunction, Trans } from 'react-i18next';
-import i18n from 'i18next';
-import dayjs from 'dayjs';
 import { generatePath } from 'react-router-dom';
 
 import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 
-import getUrl from '$/utils/getUrl';
-import { getPrice } from '$/utils/ducks';
+import { Props as ButtonProps } from '$/components/common/Button';
+import ExternalLink from '$/components/common/ExternalLink';
+import Text from '$/components/common/Text';
 import ROUTES from '$/constants/routes';
 import { EDuckTabs } from '$/types/duck';
-import { Props as ButtonProps } from '$/components/common/Button';
-import Text from '$/components/common/Text';
-import ExternalLink from '$/components/common/ExternalLink';
+import { getPrice } from '$/utils/ducks';
+import getUrl from '$/utils/getUrl';
 
 import { IProps as StatisticsProps } from '../../components/Statistics';
-import icoHunt from './img/hunt.svg';
-import icoFarming from './img/farming.svg';
-import icoVeggFarming from './img/veggFarming.svg';
-import icoDuckWars from './img/duck-wars.svg';
-import icoTrade from './img/trade.svg';
-import icoRent from './img/rent.svg';
-import icoRebirth from './img/rebirth.svg';
-import icoSend from './img/send.svg';
 import st from './TabMain.module.scss';
+import icoDuckWars from './img/duck-wars.svg';
+import icoFarming from './img/farming.svg';
+import icoHunt from './img/hunt.svg';
+import icoRebirth from './img/rebirth.svg';
+import icoRent from './img/rent.svg';
+import icoSend from './img/send.svg';
+import icoTrade from './img/trade.svg';
+import icoVeggFarming from './img/veggFarming.svg';
 
 interface IGetActions {
     isOwnedByCurrentAddress: boolean;

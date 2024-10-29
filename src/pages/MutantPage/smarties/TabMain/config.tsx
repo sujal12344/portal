@@ -1,19 +1,19 @@
+import dayjs from 'dayjs';
+import i18n from 'i18next';
 import { ReactNode } from 'react';
 import { TFunction, Trans } from 'react-i18next';
-import i18n from 'i18next';
-import dayjs from 'dayjs';
 import { generatePath } from 'react-router-dom';
 
 import { IMutantDetailsLocked } from '$shared/types/mutants';
 
-import getUrl from '$/utils/getUrl';
-import ROUTES from '$/constants/routes';
-import { Props as ButtonProps } from '$/components/common/Button';
-import Text from '$/components/common/Text';
-import ExternalLink from '$/components/common/ExternalLink';
-import { getPrice } from '$/utils/ducks';
 import iconFarming from '$/assets/svg/turtles/turtle-farming.svg';
+import { Props as ButtonProps } from '$/components/common/Button';
+import ExternalLink from '$/components/common/ExternalLink';
+import Text from '$/components/common/Text';
+import ROUTES from '$/constants/routes';
 import { EMutantTabs } from '$/types/mutant';
+import { getPrice } from '$/utils/ducks';
+import getUrl from '$/utils/getUrl';
 
 import { IProps as StatisticsProps } from '../../../DuckPage/components/Statistics';
 import iconSend from '../../../DuckPage/smarties/TabMain/img/send.svg';

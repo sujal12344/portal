@@ -1,4 +1,4 @@
-import { type DirectMarketProduct, DirectMarketProductModel } from '../../../cache-common/models';
+import { DirectMarketProductModel, type DirectMarketProduct } from '../../../cache-common/models';
 
 const directMarketRepository = {
     upsertOne: async (data: DirectMarketProduct): Promise<void> => {

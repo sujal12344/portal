@@ -2,8 +2,8 @@ import { useQuery, UseQueryResult } from 'react-query';
 
 import { AssetDetails } from '$shared/types';
 
-import helperService from '$/services/api/helper';
 import { NODE_URL } from '$/constants';
+import helperService from '$/services/api/helper';
 
 interface TokensDetails {
     assets: string[];

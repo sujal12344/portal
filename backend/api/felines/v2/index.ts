@@ -1,7 +1,7 @@
 import express from 'express';
+import achievementRoutes from './achievements';
 import felinesDetailsRouter from './details';
 import manyFelinesRouter from './many';
-import achievementRoutes from './achievements';
 
 const felinesV2Router = express.Router();
 

@@ -1,6 +1,6 @@
+import cn from 'classnames';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
-import cn from 'classnames';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { scrollToAnchor } from '$/utils/scrollFunctions';

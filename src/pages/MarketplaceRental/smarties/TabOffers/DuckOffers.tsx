@@ -1,22 +1,22 @@
 import { RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
 
+import { CardsContainer, Duck } from '$/components/Cards';
+import TabsMenu from '$/components/TabsMenu';
+import CollapsablePagination from '$/components/common/CollapsablePagination';
+import Spinner from '$/components/common/Spinner';
 import usePrice from '$/hooks/exchangers/usePrice';
 import { useMarketplaceRentalOffers } from '$/hooks/marketplace-rental';
-import Spinner from '$/components/common/Spinner';
-import { CardsContainer, Duck } from '$/components/Cards';
-import CollapsablePagination from '$/components/common/CollapsablePagination';
 import useAuth from '$/hooks/useAuth';
-import TabsMenu from '$/components/TabsMenu';
 
-import EmptyIssue from '../EmptyIssue';
-import RentedItemTooltip from '../RentedItemTooltip';
-import { useFilters, usePaginationData } from '../../hooks';
-import st from './TabOffers.module.scss';
-import DuckFooter from './DuckFooter';
 import CardDuckHunt from '../../components/CardDuckHunt';
-import useDuckRentHandlers from '../../hooks/useDuckRentHandlers';
 import GuaranteeModal from '../../components/GuaranteeModal';
 import RentSuccessModal from '../../components/RentSuccessModal';
+import { useFilters, usePaginationData } from '../../hooks';
+import useDuckRentHandlers from '../../hooks/useDuckRentHandlers';
+import EmptyIssue from '../EmptyIssue';
+import RentedItemTooltip from '../RentedItemTooltip';
+import DuckFooter from './DuckFooter';
+import st from './TabOffers.module.scss';
 
 const tabs = [
     {

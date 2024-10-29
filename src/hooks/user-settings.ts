@@ -3,8 +3,8 @@ import { useMutation, UseMutationResult, useQuery, UseQueryResult } from 'react-
 import type { UserSettings } from '$shared/types';
 
 import useAuth from '$/hooks/useAuth';
-import userSettingsService from '$/services/api/user-settings';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import userSettingsService from '$/services/api/user-settings';
 
 const userSettingsQueryKey = (address: string): string[] => ['user-settings', address];
 

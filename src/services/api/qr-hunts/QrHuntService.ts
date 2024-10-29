@@ -1,10 +1,10 @@
 import axios, { AxiosError } from 'axios';
 
-import type { QRHuntParticipant } from '$shared/types';
 import { QR_HUNT_ERROR_CODE, QR_HUNT_EVENT, QR_HUNT_WIN_TYPE } from '$shared/enums';
+import type { QRHuntParticipant } from '$shared/types';
 
-import { API_URL } from '$/constants';
 import getDeviceId from '$/browser/localStorage/deviceId';
+import { API_URL } from '$/constants';
 import { axiosErrorHandler } from '$/utils/axios';
 
 interface ApiError {

@@ -1,19 +1,19 @@
-import { useMemo } from 'react';
 import cn from 'classnames';
+import { useMemo } from 'react';
 import { useRecoilValue } from 'recoil';
 
-import Title from '$/components/common/Title';
 import Text from '$/components/common/Text';
+import Title from '$/components/common/Title';
 import useWindowSize from '$/hooks/useWindowSize';
 
+import commonSt from '../../LandingQrHunt.module.scss';
 import { useQrHuntContext } from '../../QrHuntContext';
 import { useIsFinished } from '../../hooks';
 import { collectAtom } from '../../state/participants';
-import commonSt from '../../LandingQrHunt.module.scss';
-import duckImg from './assets/duck.svg';
-import confettiImg from './assets/confetti.svg';
-import confettiTabletImg from './assets/confetti-tablet.svg';
 import st from './Intro.module.scss';
+import confettiTabletImg from './assets/confetti-tablet.svg';
+import confettiImg from './assets/confetti.svg';
+import duckImg from './assets/duck.svg';
 
 const getImage = (foundNewQrCode, isMobile) => {
     if (foundNewQrCode && isMobile) {

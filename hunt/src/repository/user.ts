@@ -1,4 +1,4 @@
-import type { IUser, SkillId, ISocialNetwork } from '../config/types';
+import type { ISocialNetwork, IUser, SkillId } from '../config/types';
 import { UserModel, goldenEggModel } from '../database';
 import { formatValidationError } from '../domain/error';
 import { isReadonly } from '../utils';

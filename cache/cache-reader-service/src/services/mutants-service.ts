@@ -1,8 +1,8 @@
-import type { External, Internal, Paged, Pagination, Sort } from '../types';
-import mutantsRepository from '../repository/mutants-repository';
-import { calculateRarity } from '../domain/ducks'; // TODO: turtles
 import { withFallbackPaging } from '../domain/api';
+import { calculateRarity } from '../domain/ducks'; // TODO: turtles
 import NotFoundException from '../exceptions/NotFoundException';
+import mutantsRepository from '../repository/mutants-repository';
+import type { External, Internal, Paged, Pagination, Sort } from '../types';
 import { UserMutantsFilters } from '../types/mutants-api';
 
 const convertMutantProps = (mutantProps: Internal.MutantProps): External.MutantProps => ({

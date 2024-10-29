@@ -1,8 +1,8 @@
 import { atom } from 'recoil';
 
 import { GENERATIONS } from '$shared/constants';
-import { ARTEFACT_TYPE } from '$shared/enums';
 import { getItemGroups } from '$shared/domain/items';
+import { ARTEFACT_TYPE } from '$shared/enums';
 
 import { MAX_BUDGET_TO, MAX_FARM_POWER_TO } from '../constants';
 import { EDealTypes, EItemTypes, EStrategies } from '../types';

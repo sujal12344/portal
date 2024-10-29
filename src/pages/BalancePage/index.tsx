@@ -1,8 +1,8 @@
 import { FC } from 'react';
 
-import TokenBalanceItem from './TokenBalanceItem';
-import CollectiveFarmsBalances from './CollectiveFarmsBalances';
 import cn from './BalancePage.module.scss';
+import CollectiveFarmsBalances from './CollectiveFarmsBalances';
+import TokenBalanceItem from './TokenBalanceItem';
 import TokenBalancePeteItem from './TokenBalancePeteItem';
 
 const BalancePage: FC = () => (

@@ -1,6 +1,6 @@
-import React, { FC } from 'react';
-import { Trans } from 'react-i18next';
 import cn from 'classnames';
+import { FC } from 'react';
+import { Trans } from 'react-i18next';
 
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
 

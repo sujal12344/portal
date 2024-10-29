@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom';
 
 import { ICachedMarketplaceDuck } from '$shared/types';
 
-import { useDuckParams } from '$/hooks/duck';
-import getUrl from '$/utils/getUrl';
-import { ROUTES } from '$/constants';
-import { EDuckTabs } from '$/types/duck';
 import DuckCoverContent from '$/components/Cards/Duck/DuckCoverContent';
+import { ROUTES } from '$/constants';
+import { useDuckParams } from '$/hooks/duck';
+import { EDuckTabs } from '$/types/duck';
+import getUrl from '$/utils/getUrl';
 
 import st from './YourRentedDucks.module.css';
 

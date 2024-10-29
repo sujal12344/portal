@@ -1,31 +1,30 @@
-import React from 'react';
-import { useSetRecoilState } from 'recoil';
 import { useTranslation } from 'react-i18next';
+import { useSetRecoilState } from 'recoil';
 
 import { DECIMAL } from '$shared/constants';
-import { int, limit } from '$shared/utils';
 import { unitAmount } from '$shared/domain/amounts';
+import { int, limit } from '$shared/utils';
 
 import { ROUTES } from '$/constants';
-import useAuth from '$/hooks/useAuth';
-import { useRouteParams } from '$/hooks/react-router';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import useBabyDuckDetails, { babyDuckQueryKey } from '$/hooks/baby-ducks/useBabyDuckDetails';
 import useMaxToFeedWithSignature, {
     maxToFeedWithSignatureQueryKey,
 } from '$/hooks/baby-ducks/useMaxToFeedWithSignature';
-import useBabyDuckDetails, { babyDuckQueryKey } from '$/hooks/baby-ducks/useBabyDuckDetails';
-import { dappStaticQueryKey } from '$/hooks/dapp/useDappStatic';
-import { authService } from '$/services/authentication';
-import transactionService from '$/services/api/transaction';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import genesisDucklingService from '$/services/api/genesis-duckling';
 import { useSpiceBalance } from '$/hooks/balances';
-import { fixFloat, omitZeros } from '$/utils/formatNumber';
+import { dappStaticQueryKey } from '$/hooks/dapp/useDappStatic';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { useRouteParams } from '$/hooks/react-router';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import genesisDucklingService from '$/services/api/genesis-duckling';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import { fixFloat, omitZeros } from '$/utils/formatNumber';
 
-import { isFeedingAtom } from '../../../state';
 import Feeding from '../../../components/Feeding';
+import { isFeedingAtom } from '../../../state';
 
 const Feed = (): JSX.Element => {
     const { t } = useTranslation();

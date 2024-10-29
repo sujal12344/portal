@@ -1,8 +1,8 @@
-import useWebSocketHuntService from '$/hooks/useWebSocketHuntService';
 import { useInterval } from '$/hooks/timers';
-import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
-import useAuth from '$/hooks/useAuth';
 import useAppConfig from '$/hooks/useAppConfig';
+import useAuth from '$/hooks/useAuth';
+import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
+import useWebSocketHuntService from '$/hooks/useWebSocketHuntService';
 
 const useSendHuntLocation = (): void => {
     const { signature, userAddress } = useAuth();

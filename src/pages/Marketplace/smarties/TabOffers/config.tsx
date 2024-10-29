@@ -1,19 +1,19 @@
 import type { History } from 'history';
-import { generatePath } from 'react-router';
 import { Trans } from 'react-i18next';
+import { generatePath } from 'react-router';
 
-import type { ICachedMarketplaceAuction, ICachedMarketplaceDuck, IDuckStrategy } from '$shared/types';
 import { WAVES_DECIMALS } from '$shared/constants';
+import type { ICachedMarketplaceAuction, ICachedMarketplaceDuck, IDuckStrategy } from '$shared/types';
 import { urlString } from '$shared/utils';
 
-import { formatCurrency } from '$/services/utils';
-import getUrl from '$/utils/getUrl';
-import { getPrice } from '$/utils/ducks';
 import { ROUTES } from '$/constants';
+import { formatCurrency } from '$/services/utils';
 import { EDuckTabs, TDuckCardFooter } from '$/types/duck';
+import { getPrice } from '$/utils/ducks';
+import getUrl from '$/utils/getUrl';
 
-import icoEgg from '../../img/egg.svg';
 import CardFooterButton from '../../components/CardFooterButton';
+import icoEgg from '../../img/egg.svg';
 import { EDealTypes, EStrategies } from '../../types';
 import st from './TabOffers.module.scss';
 

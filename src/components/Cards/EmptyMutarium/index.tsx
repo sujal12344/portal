@@ -1,10 +1,10 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MUTANT_COLORS } from '$shared/constants/mutants';
 
-import { getMutariumUrl } from '$/utils/cards';
 import Title from '$/components/common/Title';
+import { getMutariumUrl } from '$/utils/cards';
 
 import { Card } from '../Card';
 import st from './EmptyMutarium.module.scss';

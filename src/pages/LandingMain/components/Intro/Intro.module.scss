@@ -2,138 +2,139 @@
 @import 'src/styles/mixins';
 
 .intro {
-  position: relative;
-  height: 300vh;
+    position: relative;
+    height: 300vh;
 }
 
 .sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .svgSection {
-  flex: 1 1 100%;
+    flex: 1 1 100%;
 }
 
 .textSection {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex: 1 0 40%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 0 40%;
 
-
-  @include media_768() {
-    min-height: 200px;
-  }
+    @include media_768() {
+        min-height: 200px;
+    }
 }
 
 .textSectionTop {
-  flex: 1;
-  display: flex;
+    flex: 1;
+    display: flex;
 }
 
 .textBlock {
-  position: absolute;
-  left: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  opacity: 0;
-  transform: translateX(-50%) translateY(-100px);
-  transition: opacity 0.5s, transform 1s;
+    position: absolute;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transform: translateX(-50%) translateY(-100px);
+    transition:
+        opacity 0.5s,
+        transform 1s;
 
-  &.textBlockOne {
-    width: 475px;
-  }
-
-  &.textBlockTwo {
-    width: 531px;
-  }
-
-  &.visible {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  @include media_768() {
-    gap: 15px;
-    padding: 0 40px;
-
-    &.textBlockOne,
-    &.textBlockTwo {
-      width: 100%;
+    &.textBlockOne {
+        width: 475px;
     }
 
     &.textBlockTwo {
-      margin-top: 15px;
-      padding: 0 20px;
+        width: 531px;
     }
-  }
+
+    &.visible {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    @include media_768() {
+        gap: 15px;
+        padding: 0 40px;
+
+        &.textBlockOne,
+        &.textBlockTwo {
+            width: 100%;
+        }
+
+        &.textBlockTwo {
+            margin-top: 15px;
+            padding: 0 20px;
+        }
+    }
 }
 
 .textBlockTitle {
-  font-size: 44px;
-  line-height: 1.1;
-  margin-bottom: 20px;
+    font-size: 44px;
+    line-height: 1.1;
+    margin-bottom: 20px;
 
-  @media screen and (min-width: 767px) and (max-height: 800px) {
-    font-size: 40px;
-    margin-bottom: 16px;
-  }
+    @media screen and (min-width: 767px) and (max-height: 800px) {
+        font-size: 40px;
+        margin-bottom: 16px;
+    }
 
-  @include media_768() {
-    font-size: 32px;
-    margin-bottom: 10px;
-  }
+    @include media_768() {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
 }
 
 .textBlockText {
-  font-size: 24px;
-  line-height: 1.33;
+    font-size: 24px;
+    line-height: 1.33;
 
-  @media screen and (min-width: 767px) and (max-height: 800px) {
-    font-size: 21px;
-  }
+    @media screen and (min-width: 767px) and (max-height: 800px) {
+        font-size: 21px;
+    }
 
-  @include media_768() {
-    font-size: 18px;
-  }
+    @include media_768() {
+        font-size: 18px;
+    }
 }
 
 .joinButton {
-  width: 276px;
-  margin-top: 170px;
-  font-size: $l-font-size;
+    width: 276px;
+    margin-top: 170px;
+    font-size: $l-font-size;
 
-  @include media_768() {
-    margin-top: 130px;
-  }
+    @include media_768() {
+        margin-top: 130px;
+    }
 }
 
 .arrowDown {
-  flex: 0 0 50px;
-  animation: float 5s ease-in-out infinite;
+    flex: 0 0 50px;
+    animation: float 5s ease-in-out infinite;
 
-  @include media_768() {
-    display: none;
-  }
+    @include media_768() {
+        display: none;
+    }
 }
 
 @keyframes float {
-  0% {
-    transform: translateY(8px);
-  }
+    0% {
+        transform: translateY(8px);
+    }
 
-  50% {
-    transform: translateY(-8px);
-  }
+    50% {
+        transform: translateY(-8px);
+    }
 
-  100% {
-    transform: translateY(8px);
-  }
+    100% {
+        transform: translateY(8px);
+    }
 }

@@ -1,7 +1,7 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import type { IDuckType, IDuckWarsStats } from '$shared/types/games';
 import { ONE_MINUTE } from '$shared/constants';
+import type { IDuckType, IDuckWarsStats } from '$shared/types/games';
 
 import gameService from '$/services/api/game';
 

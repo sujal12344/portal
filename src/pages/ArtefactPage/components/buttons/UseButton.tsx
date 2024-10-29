@@ -2,13 +2,13 @@ import { Trans } from 'react-i18next';
 import { generatePath, Link } from 'react-router-dom';
 
 import { ROUTES } from '$/constants';
-import artefactService from '$/services/api/artefact';
 import useAuth from '$/hooks/useAuth';
+import artefactService from '$/services/api/artefact';
 
 import usePageData from '../../hooks/usePageData';
 import ActionButton from './ActionButton';
-import StakeButton from './StakeButton';
 import CooldownButton from './CooldownButton';
+import StakeButton from './StakeButton';
 import UseItemOnAccountButton from './UseItemOnAccountButton';
 import UseShakeItButton from './UseShakeItButton';
 

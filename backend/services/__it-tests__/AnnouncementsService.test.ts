@@ -1,5 +1,5 @@
 import 'jest';
-import { connect, clearDatabase, closeDatabase } from '../../testing/db';
+import { clearDatabase, closeDatabase, connect } from '../../testing/db';
 import announcementsService from '../AnnouncementsService';
 
 jest.mock('../../models/mongo');

@@ -1,6 +1,5 @@
 import process from 'process';
 import huntDiscountsRepository from '../repository/hunt-discounts';
-import ropeService from '../services/rope';
 
 const processStartTime = new Date();
 

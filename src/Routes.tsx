@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react';
 import { Route, Switch, withRouter } from 'react-router-dom';
 
-import ROUTES from '$/constants/routes';
 import PageLoader from '$/components/common/PageLoader';
+import ROUTES from '$/constants/routes';
 
 const LoginRoutes = lazy(() => import('./routes/LoginRoutes'));
 const DuckWarsRoutes = lazy(() => import('./routes/DuckWarsRoutes'));

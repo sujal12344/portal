@@ -1,5 +1,5 @@
-import type { AssetDetails } from './assets';
 import type { ARTEFACT_TYPE, ITEM_GROUP_TYPE } from '../enums';
+import type { AssetDetails } from './assets';
 
 export type ArtefactType = EnumValues<ARTEFACT_TYPE>;
 

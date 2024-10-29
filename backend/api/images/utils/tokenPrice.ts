@@ -23,4 +23,4 @@ const getEggPrice = async (): Promise<number> => {
     return eggCachedPrice;
 };
 
-export { getWavesPrice, getEggPrice };
+export { getEggPrice, getWavesPrice };

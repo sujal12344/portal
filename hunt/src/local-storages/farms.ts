@@ -1,6 +1,6 @@
+import { IFarm } from '../database/models/farms';
 import farmsRepository from '../repository/farm';
 import { measureTimeSpent } from '../utils';
-import { IFarm } from '../database/models/farms';
 
 class FarmStorage {
     protected farms = new Map<string, IFarm>();

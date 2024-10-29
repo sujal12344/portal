@@ -1,9 +1,9 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import type { AdminUserWithEggs } from '$/types/duck';
+import useAuth from '$/hooks/useAuth';
 import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
-import useAuth from '$/hooks/useAuth';
+import type { AdminUserWithEggs } from '$/types/duck';
 
 interface CaughtEggsByPeriodParams {
     userAddressOrDeviceId?: addressId | string;

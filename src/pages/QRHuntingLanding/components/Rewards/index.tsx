@@ -4,10 +4,10 @@ import { useCallback } from 'react';
 import Title from '$/components/common/Title';
 
 import commonSt from '../../LandingQrHunt.module.scss';
-import { data } from './config';
 import { useQrHuntContext } from '../../QrHuntContext';
 import CardsList from '../CardsList';
 import st from './Rewards.module.scss';
+import { data } from './config';
 
 const Rewards = (): JSX.Element => {
     const { eventType } = useQrHuntContext();

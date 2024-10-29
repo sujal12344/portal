@@ -1,10 +1,10 @@
-import type { DuckConnections } from '$shared/types';
-import { log } from '$shared/services/log';
 import { Worlds } from '$shared/enums';
+import { log } from '$shared/services/log';
+import type { DuckConnections } from '$shared/types';
 
+import { AnimalPaths } from '../../types/animals';
 import BeachImageGenerator from '../StakeItemImageGenerator';
 import TurtleImageGenerator from '../TurtleImageGenerator';
-import { AnimalPaths } from '../../types/animals';
 
 const wrapper = ({
     contents = '',

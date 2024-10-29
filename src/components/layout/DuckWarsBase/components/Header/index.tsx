@@ -1,19 +1,19 @@
-import React, { useEffect, useRef, useState, ReactElement } from 'react';
-import { Link, Redirect } from 'react-router-dom';
-import { shallowEqual, useDispatch, useSelector } from 'react-redux';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { ReactElement, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { shallowEqual, useDispatch, useSelector } from 'react-redux';
+import { Link, Redirect } from 'react-router-dom';
 
+import HeaderDropdownMenu from '$/components/layout/HeaderDropdownMenu';
 import { ROUTES } from '$/constants';
-import type { RootState } from '$/store';
-import usePrevious from '$/hooks/usePrevious';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import usePrevious from '$/hooks/usePrevious';
+import type { RootState } from '$/store';
 import { UPDATE_BALANCES } from '$/store/actions/actions';
 import reachGoal from '$/utils/reachGoal';
-import HeaderDropdownMenu from '$/components/layout/HeaderDropdownMenu';
 
-import Logo from '../Logo';
 import CloseButton from '../CloseButton';
+import Logo from '../Logo';
 import st from './Header.module.scss';
 
 interface IProps {

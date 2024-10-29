@@ -1,9 +1,9 @@
 import axios, { AxiosError } from 'axios';
-import getAllNfts from '../../services/nft-services/getAllNfts';
-import { readFileSync, writeFileSync, existsSync } from 'fs';
-import batchUpdateNft from '../../services/nft-services/batchUpdateNft';
-import batchRemoveNft from '../../services/nft-services/batchRemoveNft';
+import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { configService } from '../../../../cache-common/ConfigService';
+import batchRemoveNft from '../../services/nft-services/batchRemoveNft';
+import batchUpdateNft from '../../services/nft-services/batchUpdateNft';
+import getAllNfts from '../../services/nft-services/getAllNfts';
 
 const BATCH_SIZE = 100;
 const ERROR_FILE_PATH = 'errorIds.json';

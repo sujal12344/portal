@@ -1,23 +1,23 @@
-import './Wars.sass';
 import React, { FC, useEffect, useState } from 'react';
+import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { RouteComponentProps } from 'react-router';
 import { Redirect, Route, Switch } from 'react-router-dom';
-import { shallowEqual, useDispatch, useSelector } from 'react-redux';
+import './Wars.sass';
 
-import type { WarsState } from '$shared/types';
 import { WarsStage } from '$shared/enums';
+import type { WarsState } from '$shared/types';
 
 import { AuthDataSignService } from '$/services/authentication';
 import { loadGameData } from '$/store/actions/wars.actions';
 
-import Gameplay from './Gameplay';
-import Leaderboard from './Leaderboard';
 import PageLoader from '../../common/PageLoader';
-import Rules from './Rules';
-import PersonalLeaderboard from './PersonalLeaderboard';
-import Error from './Error';
 import ChooseCollectiveFarm from '../Wars2/ChooseCollectiveFarm/ChooseCollectiveFarm';
 import ChooseDuck from '../Wars2/ChooseDuck/ChooseDuck';
+import Error from './Error';
+import Gameplay from './Gameplay';
+import Leaderboard from './Leaderboard';
+import PersonalLeaderboard from './PersonalLeaderboard';
+import Rules from './Rules';
 
 type AuthType = {
     auth: {

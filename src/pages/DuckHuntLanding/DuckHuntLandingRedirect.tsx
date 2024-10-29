@@ -1,11 +1,10 @@
-import React from 'react';
 import { useQuery } from 'react-query';
-import { Redirect } from 'react-router-dom';
 import { generatePath } from 'react-router';
+import { Redirect } from 'react-router-dom';
 
+import PageLoader from '$/components/common/PageLoader';
 import { ROUTES } from '$/constants';
 import geoIpService from '$/services/api/geo-ip';
-import PageLoader from '$/components/common/PageLoader';
 
 const DuckHuntLandingRedirect = (): JSX.Element => {
     const { data: countryCode = '', isLoading } = useQuery(

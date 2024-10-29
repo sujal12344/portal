@@ -1,6 +1,6 @@
-import KnownReferrersModel, { KnownReferrers } from '../models/mongo/known-referrer';
 import { HUNT_SERVICE_URL } from '../constants';
 import KnownAddressModel, { type KnownAddress } from '../models/mongo/known-addresses';
+import KnownReferrersModel, { KnownReferrers } from '../models/mongo/known-referrer';
 import helperService from './HelperService';
 
 class AdminService {

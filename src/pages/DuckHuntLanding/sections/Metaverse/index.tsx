@@ -1,10 +1,10 @@
 import { VFC } from 'react';
 import { Trans } from 'react-i18next';
 
-import Text from '$/components/common/Text';
 import ExternalLink from '$/components/common/ExternalLink';
-import { ROUTES } from '$/constants';
+import Text from '$/components/common/Text';
 import HuntText from '$/components/duck-hunt/HuntText';
+import { ROUTES } from '$/constants';
 
 import infinityImg from '../../assets/infinity.svg';
 import st from './Metaverse.module.scss';

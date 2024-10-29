@@ -1,15 +1,15 @@
+import cn from 'classnames';
 import { FC, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import cn from 'classnames';
 
 import { Balance } from '$shared/services/AMM-pool';
 
 import Button from '$/components/common/Button';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import st from './MyPoolBalance.module.css';
 import DepositModal from '../../DepositModal';
 import WithdrawModal from '../../WithdrawModal';
+import st from './MyPoolBalance.module.css';
 
 type Props = {
     share: number;

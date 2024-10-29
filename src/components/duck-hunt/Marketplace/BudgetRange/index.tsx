@@ -1,7 +1,7 @@
-import { SyntheticEvent, useState, VFC, useCallback, Dispatch, SetStateAction, useEffect } from 'react';
+import { Dispatch, SetStateAction, SyntheticEvent, VFC, useCallback, useEffect, useState } from 'react';
 
-import Text from '$/components/common/Text';
 import Range from '$/components/common/Range';
+import Text from '$/components/common/Text';
 
 import st from './BudgetRange.module.scss';
 

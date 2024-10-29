@@ -1,12 +1,12 @@
 import { forwardRef } from 'react';
 
-import { ROUTES } from '$/constants';
-import useHuntTheme from '$/hooks/themes/useHuntTheme';
 import Icon from '$/components/common/Icon';
+import { ROUTES } from '$/constants';
 import useLevelInfo from '$/hooks/hunt/useLevelInfo';
+import useHuntTheme from '$/hooks/themes/useHuntTheme';
 
-import { RoundLink } from '../controls';
 import imgAvatar from '../../../assets/sprite/duckling.svg';
+import { RoundLink } from '../controls';
 
 const ProfileLink = forwardRef<HTMLAnchorElement>((_, ref) => {
     const { value: theme } = useHuntTheme();

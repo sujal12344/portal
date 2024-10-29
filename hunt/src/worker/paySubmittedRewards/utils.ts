@@ -1,6 +1,6 @@
-import huntEggRewardsRepository from '../../repository/hunt-egg-rewards';
-import { IGoldenEgg, RewardTypesEnum } from '../../config/types';
 import loggerService, { SentryLoggingTags } from '../../LoggerService';
+import { IGoldenEgg, RewardTypesEnum } from '../../config/types';
+import huntEggRewardsRepository from '../../repository/hunt-egg-rewards';
 import { log } from '../../utils';
 
 export const groupByReceiverAddress = (eggs): { [key: string]: IGoldenEgg[] } =>

@@ -1,17 +1,17 @@
-import React, { ChangeEvent, useCallback, useMemo } from 'react';
-import { useRecoilState, useRecoilValue } from 'recoil';
+import { ChangeEvent, useCallback, useMemo } from 'react';
 import { Trans } from 'react-i18next';
+import { useRecoilState, useRecoilValue } from 'recoil';
 
 import { toEggs } from '$shared/domain/amounts';
 import { assertInt, int } from '$shared/utils';
 
 import { useEggBalance } from '$/hooks/balances';
 
+import Labeled from './components/Labeled';
+import useCurrentAuctionBids from './hooks/useCurrentAuctionBids';
+import usePageData from './hooks/usePageData';
 import { bidPriceAtom, bidPriceInvalidAtom, initialPriceInvalidAtom } from './state/form-elements';
 import { disabledBidPriceAtom } from './state/view-states';
-import usePageData from './hooks/usePageData';
-import useCurrentAuctionBids from './hooks/useCurrentAuctionBids';
-import Labeled from './components/Labeled';
 import { fixedCurrency, getHighestBidAmount } from './utils';
 
 const PlaceBidPanel = (): JSX.Element => {

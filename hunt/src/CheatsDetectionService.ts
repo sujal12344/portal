@@ -1,7 +1,7 @@
-import userLocationsRepository from './repository/user-locations';
 import { TLocation, TUserLocation, TUserLocationMeta } from './config/types';
 import { getPreciseDistance } from './domain/locations';
 import cheatsRepository from './repository/cheats';
+import userLocationsRepository from './repository/user-locations';
 
 enum TIME_DIFF_TYPES {
     'last' = 'Last',

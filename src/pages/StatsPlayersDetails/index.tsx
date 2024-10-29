@@ -7,9 +7,9 @@ import { Spinner } from 'reactstrap';
 import Button from '$/components/common/Button';
 
 import st from './StatsPlayersDetails.module.css';
-import usePlayersDetails from './hook/usePlayersDetails';
-import TableStatsPlayer from './components/TableStatsPlayer';
 import TableStatsMobile from './components/TableStatsMobile';
+import TableStatsPlayer from './components/TableStatsPlayer';
+import usePlayersDetails from './hook/usePlayersDetails';
 
 interface Props {
     lapid: string;

@@ -1,24 +1,24 @@
 import { Redirect, Route, Switch } from 'react-router-dom';
 
+import PageLoader from '$/components/common/PageLoader';
 import ROUTES from '$/constants/routes';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
-import PageLoader from '$/components/common/PageLoader';
-import DuckHuntProfile from '$/pages/DuckHuntProfile';
+import useHuntTheme from '$/hooks/themes/useHuntTheme';
+import DuckHuntGetEgg from '$/pages/DuckHuntGetEgg';
 import DuckHuntLanding from '$/pages/DuckHuntLanding';
+import DuckHuntLandingRedirect from '$/pages/DuckHuntLanding/DuckHuntLandingRedirect';
+import DuckHuntLaunchLanding from '$/pages/DuckHuntLaunchLanding';
+import DuckHuntLeaderboardPage from '$/pages/DuckHuntLeaderboardPage';
 import DuckHuntMapPage from '$/pages/DuckHuntMapPage';
+import DuckHuntMarketplace from '$/pages/DuckHuntMarketplace';
 import MarketDucksPage from '$/pages/DuckHuntNeedADuck/MarketDucksPage';
 import MyDucksPage from '$/pages/DuckHuntNeedADuck/MyDucksPage';
-import DuckPage from '$/pages/DuckPage';
-import DuckHuntGetEgg from '$/pages/DuckHuntGetEgg';
-import DuckHuntRewards from '$/pages/DuckHuntRewards';
-import DuckHuntMarketplace from '$/pages/DuckHuntMarketplace';
-import UnderConstructionPage from '$/pages/UnderConstructionPage';
-import DuckHuntLeaderboardPage from '$/pages/DuckHuntLeaderboardPage';
-import DuckHuntLandingRedirect from '$/pages/DuckHuntLanding/DuckHuntLandingRedirect';
-import DuckHuntProfileSkills from '$/pages/DuckHuntProfileSkills';
-import DuckHuntLaunchLanding from '$/pages/DuckHuntLaunchLanding';
-import useHuntTheme from '$/hooks/themes/useHuntTheme';
+import DuckHuntProfile from '$/pages/DuckHuntProfile';
 import DuckHuntProfilePets from '$/pages/DuckHuntProfilePets';
+import DuckHuntProfileSkills from '$/pages/DuckHuntProfileSkills';
+import DuckHuntRewards from '$/pages/DuckHuntRewards';
+import DuckPage from '$/pages/DuckPage';
+import UnderConstructionPage from '$/pages/UnderConstructionPage';
 
 const DuckHuntLandingRoutes = () => (
     <Switch>

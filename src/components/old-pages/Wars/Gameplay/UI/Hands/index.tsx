@@ -1,9 +1,9 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 
-import type { WarsState, Gameplay, GameplayTurnState } from '$shared/types';
+import type { Gameplay, GameplayTurnState, WarsState } from '$shared/types';
 
-import classes from './Hands.module.sass';
 import Hand from '../Hand';
+import classes from './Hands.module.sass';
 
 interface HandsProps {
     wars: WarsState;

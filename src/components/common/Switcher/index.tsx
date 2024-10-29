@@ -1,5 +1,5 @@
-import { FC, SyntheticEvent } from 'react';
 import cn from 'classnames';
+import { FC, SyntheticEvent } from 'react';
 
 import st from './Switcher.module.scss';
 

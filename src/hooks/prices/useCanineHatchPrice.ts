@@ -3,8 +3,8 @@ import { useQuery } from 'react-query';
 import { int } from '$shared/utils';
 
 import useCoupons from '$/hooks/balances/useCoupons';
-import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import caninesIncubatorService from '$/services/api/canines-incubator';
+import pricesAndBalanceService from '$/services/api/prices-and-balance';
 
 export const canineHatchPriceQueryKey = (): string[] => ['last-canine-hatch-price'];
 

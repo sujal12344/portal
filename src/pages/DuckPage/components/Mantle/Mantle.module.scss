@@ -7,7 +7,9 @@
 .btn {
     @include radius();
     background-color: $color-dark-gray;
-    transition: background-color 0.2s linear, color 0.2s linear;
+    transition:
+        background-color 0.2s linear,
+        color 0.2s linear;
     will-change: background-color, color;
     display: flex;
     align-items: center;
@@ -35,7 +37,9 @@
     @include f-center();
     background-color: $color-dark-gray;
     color: $color-white;
-    transition: opacity 0.2s linear, transform 0.2s linear;
+    transition:
+        opacity 0.2s linear,
+        transform 0.2s linear;
     will-change: opacity, transform;
     position: absolute;
     top: 50%;
@@ -73,7 +77,10 @@
 .imageContainer {
     @include f-center();
     @include circle(53);
-    transition: width 0.2s linear, height 0.2s linear, background-color 0.2s linear;
+    transition:
+        width 0.2s linear,
+        height 0.2s linear,
+        background-color 0.2s linear;
     will-change: width, height, background-color;
     margin-right: 16px;
 
@@ -106,7 +113,9 @@
 
 .content {
     @include bottom-radius();
-    transition: max-height 0.2s linear, padding-bottom 0.2s linear;
+    transition:
+        max-height 0.2s linear,
+        padding-bottom 0.2s linear;
     will-change: max-height, padding-bottom;
     background-color: $color-dark-gray;
     overflow: hidden;

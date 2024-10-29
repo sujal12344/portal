@@ -1,7 +1,7 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import { AssetDetails, DuckConnectionType } from '$shared/types';
 import { ONE_SECOND } from '$shared/constants';
+import { AssetDetails, DuckConnectionType } from '$shared/types';
 
 import artefactService from '$/services/api/artefact';
 

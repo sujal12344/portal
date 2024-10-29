@@ -1,20 +1,20 @@
 import { AxiosError } from 'axios';
 
-import type { AdminEgg, AssetDetails, AuthSignature, HuntReward, HuntUserStats, WithHuntParams } from '$shared/types';
-import { isAddress } from '$shared/domain/guards';
-import { getAddress } from '$shared/domain/constants';
-import { encodeHuntShot } from '$shared/domain/hunt';
 import { headersJson } from '$shared/constants';
+import { getAddress } from '$shared/domain/constants';
+import { isAddress } from '$shared/domain/guards';
+import { encodeHuntShot } from '$shared/domain/hunt';
 import CommonThirdPartyService from '$shared/services/third-party';
+import type { AdminEgg, AssetDetails, AuthSignature, HuntReward, HuntUserStats, WithHuntParams } from '$shared/types';
 import { IDuckUnstackRequestResponse, IRopeEggPriceWithSignature, IUnstakeDuckSignature } from '$shared/types/ducks';
-import { urlString } from '$shared/utils';
 import { ICheat, RangeInfo } from '$shared/types/hunt';
+import { urlString } from '$shared/utils';
 
-import type { HuntUserSettings, LongLat } from '$/types';
-import { API_URL, NODE_URL } from '$/constants';
-import helperService from '$/services/api/helper';
-import loggerService from '$/services/LoggerService';
 import { getDeviceId } from '$/browser/localStorage';
+import { API_URL, NODE_URL } from '$/constants';
+import loggerService from '$/services/LoggerService';
+import helperService from '$/services/api/helper';
+import type { HuntUserSettings, LongLat } from '$/types';
 import {
     AdminHuntCaughtEggsStatsForCalendar,
     AdminHuntDailyCaughtEggsReward,

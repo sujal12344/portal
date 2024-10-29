@@ -1,14 +1,14 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useSetRecoilState } from 'recoil';
 
 import useAuth from '$/hooks/useAuth';
 
-import { collectAtom, isVerifiedAtom, prizeAtom } from './state/participants';
-import { useQrHuntContext } from './QrHuntContext';
-import { useIsFinished } from './hooks';
-import Intro from './components/Intro';
 import FinishedPage from './FinishedPage';
 import LandingTemplate from './LandingTemplate';
+import { useQrHuntContext } from './QrHuntContext';
+import Intro from './components/Intro';
+import { useIsFinished } from './hooks';
+import { collectAtom, isVerifiedAtom, prizeAtom } from './state/participants';
 
 const MainPage = (): JSX.Element => {
     const { userAddress } = useAuth();

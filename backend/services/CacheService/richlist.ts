@@ -1,8 +1,8 @@
 // eslint-disable-next-line import/no-relative-packages
 import { ASSET } from '../../../shared/constants';
 // eslint-disable-next-line import/no-relative-packages
-import { AssetDetails, CacheApi } from '../../../shared/types';
 import { EggsRichlist } from '$shared/types/cache-api';
+import { AssetDetails, CacheApi } from '../../../shared/types';
 import { NODE_URL } from '../../constants';
 import helperService from '../HelperService';
 import { getMany } from './common';

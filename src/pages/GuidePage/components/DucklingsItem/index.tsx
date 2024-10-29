@@ -1,17 +1,17 @@
-import { FC } from 'react';
 import cn from 'classnames';
+import { FC } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { GuideLinks } from '$shared/utils/links';
 
-import GuideEnum from '$/pages/GuidePage/config';
-import ExternalLink from '$/components/common/ExternalLink';
 import ducklingIcon from '$/assets/svg/duckling.svg';
 import Button from '$/components/common/Button';
+import ExternalLink from '$/components/common/ExternalLink';
 import ROUTES from '$/constants/routes';
+import GuideEnum from '$/pages/GuidePage/config';
 
-import GuideAccordionSummary from '../GuideAccordionSummary';
 import st from '../../GuidePage.module.scss';
+import GuideAccordionSummary from '../GuideAccordionSummary';
 
 interface Props {
     activeId: GuideEnum;

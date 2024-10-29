@@ -44,7 +44,9 @@
 }
 
 .icoArrow {
-    transition: opacity 0.2s linear, transform 0.2s linear;
+    transition:
+        opacity 0.2s linear,
+        transform 0.2s linear;
     will-change: opacity, transform;
     transform: translateY(-50%);
     position: absolute;
@@ -65,7 +67,9 @@
     @include scroll-touch(y);
     @include bottom-radius(10);
     background-color: $color-dark-gray;
-    transition: padding 0.2s linear, max-height 0.2s linear;
+    transition:
+        padding 0.2s linear,
+        max-height 0.2s linear;
     will-change: padding, max-height;
     max-height: 0;
     padding: 0 10px;

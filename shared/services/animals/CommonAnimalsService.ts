@@ -2,9 +2,9 @@ import { isAddress } from '$shared/domain/guards';
 import { Worlds } from '$shared/enums';
 import { AssetDetails, WithRarityParams } from '$shared/types';
 import {
+    IAnimalDetails,
     IAnimalDetailsLocked,
     IAnimalDetailsV2,
-    IAnimalDetails,
     IAnimalsParamsFromGenotype,
 } from '$shared/types/animals';
 import {

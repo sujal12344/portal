@@ -1,8 +1,8 @@
-import React, { useCallback } from 'react';
+import { useCallback } from 'react';
 import { useSetRecoilState } from 'recoil';
 
-import ActionButton from './ActionButton';
 import { isPeteStakeAtom, isStakeModalOpenAtom } from '../state';
+import ActionButton from './ActionButton';
 
 interface Props {
     contract: string;

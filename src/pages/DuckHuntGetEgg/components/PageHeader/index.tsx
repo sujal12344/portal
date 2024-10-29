@@ -1,8 +1,8 @@
 import { VFC } from 'react';
 
-import HuntText from '$/components/duck-hunt/HuntText';
-import Text from '$/components/common/Text';
 import BackLink from '$/components/common/BackLink';
+import Text from '$/components/common/Text';
+import HuntText from '$/components/duck-hunt/HuntText';
 
 import st from './PageHeader.module.scss';
 

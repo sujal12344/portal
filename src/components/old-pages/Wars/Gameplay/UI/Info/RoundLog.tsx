@@ -1,8 +1,8 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { Trans } from 'react-i18next';
 
-import type { GameplayPlayerMove, GameplayRound, GameplayRoundResult, WarsState } from '$shared/types';
 import { GameplayActionType } from '$shared/enums';
+import type { GameplayPlayerMove, GameplayRound, GameplayRoundResult, WarsState } from '$shared/types';
 
 import classes from '../UI.module.sass';
 

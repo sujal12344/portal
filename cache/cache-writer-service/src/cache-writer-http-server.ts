@@ -1,7 +1,7 @@
 import connectMongoose from '../../cache-common/mongo-service';
 
-import { log } from './services/logger';
 import startServer from './server';
+import { log } from './services/logger';
 
 process.on('unhandledRejection', (reason, p) => {
     // @ts-expect-error auto-switched from ts-ignore

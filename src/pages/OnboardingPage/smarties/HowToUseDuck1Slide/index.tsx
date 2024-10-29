@@ -1,12 +1,12 @@
 import { Trans } from 'react-i18next';
 
-import Text from '$/components/common/Text';
 import duckElonQueen from '$/assets/svg/ducks/elon-queen.svg';
+import Text from '$/components/common/Text';
 
 import DuckScheme from '../../components/DuckScheme';
+import DuckTag from '../../components/DuckTag';
 import TextBlock from '../../components/TextBlock';
 import TwoPartsTemplate from '../../components/TwoPartsTemplate';
-import DuckTag from '../../components/DuckTag';
 import st from './HowToUseDuck1Slide.module.scss';
 
 const HowToUseDuck1Slide = (): JSX.Element => (

@@ -3,9 +3,9 @@ import { TFunction } from 'react-i18next';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
 
 import { ITransactions } from '$/types';
-import getWavesExplorerLink from '$/utils/links';
-import { getToClaim } from '$/utils/ducks';
 import { TSwalOptions } from '$/types/swal';
+import { getToClaim } from '$/utils/ducks';
+import getWavesExplorerLink from '$/utils/links';
 
 import { IProps as StatisticsProps } from '../../components/Statistics';
 

@@ -1,5 +1,3 @@
-import React from 'react';
-
 import type { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
 
 import { useClaimReward } from '../hooks';

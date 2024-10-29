@@ -1,5 +1,3 @@
-import React from 'react';
-
 import ContentTextBox from '../ContentTextBox/ContentTextBox';
 import './TextBox.scss';
 

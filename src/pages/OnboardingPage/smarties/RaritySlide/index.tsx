@@ -1,13 +1,13 @@
 import { Trans } from 'react-i18next';
 
-import Text from '$/components/common/Text';
 import duckElon from '$/assets/svg/ducks/elon.svg';
+import Text from '$/components/common/Text';
 import useWindowSize from '$/hooks/useWindowSize';
 
 import DuckScheme from '../../components/DuckScheme';
+import DuckTag from '../../components/DuckTag';
 import TextBlock from '../../components/TextBlock';
 import TwoPartsTemplate from '../../components/TwoPartsTemplate';
-import DuckTag from '../../components/DuckTag';
 import st from './RaritySlide.module.scss';
 
 const RaritySlide = (): JSX.Element => {

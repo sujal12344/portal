@@ -1,4 +1,4 @@
-import type { ContractStringData, ContractIntegerData, ContractBooleanData } from './contract-data';
+import type { ContractBooleanData, ContractIntegerData, ContractStringData } from './contract-data';
 
 export type HuntAccessItemAssetId = ContractStringData<`static_accessItemAssetId`>;
 export type HuntAccessItemPrice = ContractIntegerData<`static_accessItemPrice`>;

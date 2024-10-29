@@ -1,5 +1,5 @@
-import imgTractor from './assets/tractor.svg';
 import GuideContent from '../../../../components/GuideContent';
+import imgTractor from './assets/tractor.svg';
 
 const PlayAndEarnContent = (): JSX.Element => (
     <GuideContent

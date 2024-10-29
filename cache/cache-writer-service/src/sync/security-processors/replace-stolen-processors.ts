@@ -1,9 +1,9 @@
 import axios from 'axios';
 import { configService } from '../../../../cache-common/ConfigService';
-import ducksRepository from '../../repositories/ducks';
-import turtlesRepository from '../../repositories/turtles';
 import caninesRepository from '../../repositories/canine';
+import ducksRepository from '../../repositories/ducks';
 import felinesRepository from '../../repositories/feline';
+import turtlesRepository from '../../repositories/turtles';
 // import mutantsRepository from '../../repositories/mutants';
 import nftsRepository from '../../repositories/nfts';
 import ClassesRepository from '../../types/classes-repositories';

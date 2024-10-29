@@ -1,19 +1,19 @@
 import { FC } from 'react';
-import { Link } from 'react-router-dom';
-import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
+import { Link } from 'react-router-dom';
 
+import Button from '$/components/common/Button';
+import Text from '$/components/common/Text';
+import { ROUTES } from '$/constants';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import getUrl from '$/utils/getUrl';
 import { authAddressSelector } from '$/store/selectors';
 import { getPrice } from '$/utils/ducks';
-import { ROUTES } from '$/constants';
-import Text from '$/components/common/Text';
-import Button from '$/components/common/Button';
+import getUrl from '$/utils/getUrl';
 
-import st from './BidsHistory.module.scss';
 import useBids from '../../hooks/useBids';
 import useBidsData from '../../hooks/useBidsData';
+import st from './BidsHistory.module.scss';
 
 interface IProps {
     className?: string;

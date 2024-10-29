@@ -1,8 +1,8 @@
 import express from 'express';
 import type { ParsedQs } from 'qs';
 
-import { logError } from '$shared/services/log';
 import { httpClientErrorHandler } from '$shared/domain/exceptions';
+import { logError } from '$shared/services/log';
 
 import turtlesService from '../../../services/TurtlesService';
 

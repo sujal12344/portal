@@ -1,19 +1,19 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import { useHistory } from 'react-router';
 import cn from 'classnames';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useHistory } from 'react-router';
+import { useLocation } from 'react-router-dom';
 
-import Button from '$/components/common/Button';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import useBan from '$/hooks/wars/useBan';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import HuntCaughtEggsSearch from '$/components/admin/HuntCaughtEggsSearch';
-import useWarsLapInfo from '$/hooks/wars/useWarsLapInfo';
+import Button from '$/components/common/Button';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useBan from '$/hooks/wars/useBan';
 import useWars from '$/hooks/wars/useWars';
+import useWarsLapInfo from '$/hooks/wars/useWarsLapInfo';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
-import st from './AdminWarsMatchesPage.module.css';
 import ROUTES from '../../constants/routes';
+import st from './AdminWarsMatchesPage.module.css';
 
 const getJsonIndented = (obj) => JSON.stringify(obj, null, 4).replace(/["{[,\}\]]/g, '');
 // const cleanObjectFromRounds = (obj) =>

@@ -1,13 +1,13 @@
-import { useSelector } from 'react-redux';
-import { useQuery, UseQueryResult } from 'react-query';
 import React, { FC, useCallback, useEffect, useMemo, useState } from 'react';
+import { useQuery, UseQueryResult } from 'react-query';
+import { useSelector } from 'react-redux';
 
 import { DUCK_COLORS } from '$shared/constants';
 
 import { useDuckDetails, useDuckParams } from '$/hooks/duck';
-import { authAddressSelector } from '$/store/selectors';
 import farmingService from '$/services/api/farming';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
+import { authAddressSelector } from '$/store/selectors';
 
 import useOracleStaticValue from '../oracle/useOracleStaticValue';
 
@@ -154,4 +154,4 @@ const PerchProvider: FC<PerchProviderProps> = (props) => {
 
     return <PerchContext.Provider value={contextValue}>{props.children}</PerchContext.Provider>;
 };
-export { PerchProvider, PerchContext };
+export { PerchContext, PerchProvider };

@@ -2,12 +2,12 @@ import { useState } from 'react';
 
 import ContentWrapper from '$/components/layout/ContentWrapper';
 
+import Breedability from './components/Breedability';
 import Header from './components/Header';
 import Shelf from './components/Shelf';
+import UniqueGenesTable from './components/UniqueGenesTable';
 import { BreedingProvider } from './context';
 import styles from './styles.module.scss';
-import Breedability from './components/Breedability';
-import UniqueGenesTable from './components/UniqueGenesTable';
 
 const BreedingCalculator = (): JSX.Element => {
     const [genotypesInShelf, setGenotypesInShelf] = useState<string[]>([]);

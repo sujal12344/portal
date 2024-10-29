@@ -1,8 +1,8 @@
 import axios from 'axios';
 
+import { log } from '$shared/services/log';
 import type { CacheApi, UrlParams } from '$shared/types';
 import { isDevEnv, isDevOnlyEnv, singleton, urlString } from '$shared/utils';
-import { log } from '$shared/services/log';
 
 import { isPortTaken } from '../utils';
 

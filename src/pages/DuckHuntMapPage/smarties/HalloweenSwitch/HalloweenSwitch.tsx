@@ -1,9 +1,7 @@
-import React from 'react';
-
 import Button from '$/components/common/Button';
+import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 
 import classes from './HalloweenSwitch.module.css';
 

@@ -1,22 +1,22 @@
-import { useSelector } from 'react-redux';
+import debounce from 'lodash.debounce';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import debounce from 'lodash.debounce';
+import { useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 
 import { DUCK_INCREASE_CAPACITY_LIMIT } from '$shared/constants';
 
-import duckHuntService from '$/services/api/duck-hunt';
-import { authTypeSelector } from '$/store/selectors';
-import useRangeWithInput, { UseRangeWithInputReturnType } from '$/hooks/useRangeWithInput';
-import { authService } from '$/services/authentication';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import transactionService from '$/services/api/transaction';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 import { duckDetailsQueryKey } from '$/hooks/duck';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import useRangeWithInput, { UseRangeWithInputReturnType } from '$/hooks/useRangeWithInput';
+import duckHuntService from '$/services/api/duck-hunt';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import { authTypeSelector } from '$/store/selectors';
 
 interface UseDuckIncreaseCapacity extends UseRangeWithInputReturnType {
     calculateIncreaseEggsCapacity: (oldEggs: integer, newEggs: integer) => Promise<integer>;

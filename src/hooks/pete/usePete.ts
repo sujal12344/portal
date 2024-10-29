@@ -6,13 +6,13 @@ import peteService from '$/services/api/pete';
 
 export const peteQueryKey = (nftId: assetId): string[] => ['petes', nftId];
 
-export const peteStakedTokenQueryKey = (addressId: addressId): string[] => ['peteStaked', addressId];
+const peteStakedTokenQueryKey = (addressId: addressId): string[] => ['peteStaked', addressId];
 
-export const peteToClaimTokenQueryKey = (addressId: addressId): string[] => ['peteClaim', addressId];
+const peteToClaimTokenQueryKey = (addressId: addressId): string[] => ['peteClaim', addressId];
 
-export const peteStakedNftQueyKey = (addressId: addressId): string[] => ['peteStakedNft', addressId];
+const peteStakedNftQueyKey = (addressId: addressId): string[] => ['peteStakedNft', addressId];
 
-export const peteNFTClaimQueryKey = (addressId: addressId): string[] => ['peteNFTClaim', addressId];
+const peteNFTClaimQueryKey = (addressId: addressId): string[] => ['peteNFTClaim', addressId];
 
 const usePete = (nftId: nftId): UseQueryResult<IPete> =>
     useQuery(peteQueryKey(nftId), () => peteService.getPeteDetails(nftId), { staleTime: 120000 });

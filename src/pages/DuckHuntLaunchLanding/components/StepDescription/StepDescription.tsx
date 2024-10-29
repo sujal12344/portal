@@ -1,6 +1,6 @@
+import cn from 'classnames';
 import { VFC } from 'react';
 import { useTranslation } from 'react-i18next';
-import cn from 'classnames';
 
 import Text from '$/components/common/Text';
 import HuntText from '$/components/duck-hunt/HuntText';

@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { TFunction } from 'react-i18next';
 
-import { PossibleMutant } from '$shared/types/mutants';
 import type { WithRarityParams } from '$shared/types';
+import { PossibleMutant } from '$shared/types/mutants';
 
-import './GenotypeRarityProbabilityTable.scss';
 import Pagination from '$/components/ChanceGetDuck/GenotypeRarityProbabilityTable/Pagination';
+import './GenotypeRarityProbabilityTable.scss';
 
 interface Props {
     data: Array<PossibleMutant & WithRarityParams>;

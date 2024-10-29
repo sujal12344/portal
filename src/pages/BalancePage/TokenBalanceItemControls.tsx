@@ -1,7 +1,5 @@
-import React from 'react';
-
-import { BuyInPool, BuyViaCryptoButton, DepositLink } from './buttons';
 import classes from './BalancePage.module.scss';
+import { BuyInPool, BuyViaCryptoButton, DepositLink } from './buttons';
 
 interface Props {
     isEgg: boolean;

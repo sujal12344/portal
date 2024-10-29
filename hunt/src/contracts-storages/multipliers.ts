@@ -1,7 +1,7 @@
-import type { ContractDataUpdate, MultipliersEntry, RewardMultiplier, RewardMultiplierDuration } from '../types';
-import { ONE_MINUTE, ONE_SECOND } from '../constants';
 import { configService } from '../config/ConfigService';
+import { ONE_MINUTE, ONE_SECOND } from '../constants';
 import ContractDataStorage from '../structures/ContractDataStorage';
+import type { ContractDataUpdate, MultipliersEntry, RewardMultiplier, RewardMultiplierDuration } from '../types';
 
 const durationToMs = (duration: string) => {
     const times = parseFloat(duration);

@@ -1,6 +1,6 @@
+import cn from 'classnames';
 import { FC, ReactNode, useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import cn from 'classnames';
 
 import st from './Wrap.module.scss';
 

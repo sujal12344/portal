@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 
 import { IDuckStrategy } from '$shared/types';
 
-import imgPerch from '$/assets/svg/perch.svg';
 import imgGlasses from '$/assets/svg/optic-glasses.svg';
+import imgPerch from '$/assets/svg/perch.svg';
 import Tooltip from '$/components/common/Tooltip';
 
 import { useFilters } from '../../hooks';

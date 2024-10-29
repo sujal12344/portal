@@ -1,12 +1,12 @@
 import { configService } from '../../../../cache-common/ConfigService';
 
-import type { ParsedTransaction } from '../../types';
 import { REGEXP } from '../../constants';
 import { getKeyPart } from '../../domain/filters';
 import { processUpdates } from '../../domain/updates';
+import itemsRepository from '../../repositories/items';
 import DucklingsProcessor from '../../services/ducklings/DucklingsProcessor';
 import { setDirectMarket, setPerchByColor } from '../../services/items-services';
-import itemsRepository from '../../repositories/items';
+import type { ParsedTransaction } from '../../types';
 
 const GAME_DAPP_ADDRESS = configService.getValue('GAME_DAPP_ADDRESS');
 const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');

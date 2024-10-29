@@ -2,8 +2,8 @@ import { TFunction } from 'react-i18next';
 
 import { IMutantDetails } from '$shared/types';
 
-import { getPrice } from '$/utils/ducks';
 import { TSwalOptions } from '$/types/swal';
+import { getPrice } from '$/utils/ducks';
 
 import { IProps as StatisticsProps } from '../../components/Statistics';
 

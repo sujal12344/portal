@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import { useRecoilState, useSetRecoilState } from 'recoil';
 
-import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
-import useWebSocketHuntService from '$/hooks/useWebSocketHuntService';
-import useAppConfig from '$/hooks/useAppConfig';
 import { calculateDistanceFromCurrentLocation } from '$/browser/geolocation';
 import useUserRange from '$/hooks/hunt/useUserRange';
+import useAppConfig from '$/hooks/useAppConfig';
+import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
+import useWebSocketHuntService from '$/hooks/useWebSocketHuntService';
 
 import { eggIsNearAtom, nearestEggAtom } from '../state';
 

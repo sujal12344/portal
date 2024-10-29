@@ -1,4 +1,3 @@
-import { ADDRESS } from '$shared/constants';
 import { getAddress } from '$shared/domain/constants';
 import { Nft } from './assets';
 

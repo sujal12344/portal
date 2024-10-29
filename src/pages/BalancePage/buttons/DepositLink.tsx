@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { DEPOSIT_WAVES_URL } from '$/constants';
 
 import MainActionButton from './MainActionButton';

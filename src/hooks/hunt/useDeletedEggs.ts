@@ -2,8 +2,8 @@ import { useMutation, UseMutationResult, useQueryClient } from 'react-query';
 
 import { AdminEgg } from '$shared/types';
 
-import duckHuntService from '$/services/api/duck-hunt';
 import useAuth from '$/hooks/useAuth';
+import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
 
 const deletedEggsQueryKey = (address: string): string[] => ['deleted-eggs', address];

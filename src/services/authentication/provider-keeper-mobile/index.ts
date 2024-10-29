@@ -1,7 +1,6 @@
 import mitt from 'mitt';
 
-import { base58Decode, base58Encode, base64Encode } from '@waves/ts-lib-crypto';
-import { Web3Modal } from '@web3modal/standalone';
+import { createAddress } from '@keeper-wallet/waves-crypto';
 import Client from '@walletconnect/sign-client';
 import type { SessionTypes } from '@walletconnect/types';
 import { getAppMetadata, getSdkError } from '@walletconnect/utils';
@@ -15,9 +14,10 @@ import type {
     TypedData,
     UserData,
 } from '@waves/signer';
+import { base58Decode, base58Encode, base64Encode } from '@waves/ts-lib-crypto';
 import { ExchangeTransactionOrder, SignedIExchangeTransactionOrder } from '@waves/ts-types';
+import { Web3Modal } from '@web3modal/standalone';
 import openAnotherWebsite from 'src/browser/links';
-import { createAddress } from '@keeper-wallet/waves-crypto';
 
 import { NODE_URL } from '$/constants';
 

@@ -1,6 +1,6 @@
-import { Autoplay, Mousewheel, Navigation } from 'swiper';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Autoplay, Mousewheel, Navigation } from 'swiper';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 

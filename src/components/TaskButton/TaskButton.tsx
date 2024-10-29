@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Button } from 'reactstrap';
 
 import iconTask from '$/assets/svg/tasks.svg';
-import useAuth from '$/hooks/useAuth';
 import Text from '$/components/common/Text';
+import useAuth from '$/hooks/useAuth';
 
 import useTasksHandler from './Task/hooks/useTasksHandler';
 import st from './taskbutton.module.scss';

@@ -1,6 +1,6 @@
-import type { Internal, Paged, Pagination, RentalDucksFilters, Sort } from '../types';
-import rentalDucksRepository from '../repository/rental-ducks-repository';
 import { withFallbackPaging } from '../domain/api';
+import rentalDucksRepository from '../repository/rental-ducks-repository';
+import type { Internal, Paged, Pagination, RentalDucksFilters, Sort } from '../types';
 
 export const getRentalDucks = async (
     filter?: RentalDucksFilters,

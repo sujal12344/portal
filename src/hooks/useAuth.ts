@@ -2,15 +2,15 @@ import { useSelector } from 'react-redux';
 import { useRecoilState } from 'recoil';
 
 import { isAddress } from '$shared/domain/guards';
-import { int } from '$shared/utils';
 import { RequireSignatureResult } from '$shared/types/auth';
+import { int } from '$shared/utils';
 
-import { authAddressSelector, authPublicKeySelector, authTypeSelector } from '$/store/selectors';
 import { AuthDataSignStore, authService } from '$/services/authentication';
 import state from '$/state';
+import { authAddressSelector, authPublicKeySelector, authTypeSelector } from '$/store/selectors';
 
-import useEffectiveCallback from './useEffectiveCallback';
 import useCallLogin from './useCallLogin';
+import useEffectiveCallback from './useEffectiveCallback';
 
 interface Auth {
     userAddress: addressId;

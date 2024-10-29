@@ -1,6 +1,6 @@
+import type CommonAssetsService from '../assets';
 import type CommonGenesisDucklingService from '../genesis-duckling';
 import type CommonHelperService from '../helper';
-import type CommonAssetsService from '../assets';
 
 abstract class CommonBabyDuckService {
     abstract assetsService: CommonAssetsService;

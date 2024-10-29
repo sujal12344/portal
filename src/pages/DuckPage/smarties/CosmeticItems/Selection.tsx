@@ -1,7 +1,7 @@
-import React, { FC } from 'react';
-import { Link } from 'react-router-dom';
-import IsolatedScroll from 'react-isolated-scroll';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
+import IsolatedScroll from 'react-isolated-scroll';
+import { Link } from 'react-router-dom';
 
 import ROUTES from '$/constants/routes';
 

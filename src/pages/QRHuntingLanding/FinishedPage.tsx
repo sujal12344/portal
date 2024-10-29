@@ -1,16 +1,15 @@
-import React from 'react';
 import { useRecoilValue } from 'recoil';
 
-import { QR_HUNT_WIN_TYPE } from '$shared/enums';
 import { isAddress } from '$shared/domain/guards';
+import { QR_HUNT_WIN_TYPE } from '$shared/enums';
 
 import useAuth from '$/hooks/useAuth';
 
-import { Loose, NotParticipated } from './components/FailedScreen';
-import { collectAtom, prizeAtom } from './state/participants';
-import Win from './components/Win';
-import Intro from './components/Intro';
 import LandingTemplate from './LandingTemplate';
+import { Loose, NotParticipated } from './components/FailedScreen';
+import Intro from './components/Intro';
+import Win from './components/Win';
+import { collectAtom, prizeAtom } from './state/participants';
 
 const FinishedPage = (): JSX.Element => {
     const { userAddress } = useAuth();

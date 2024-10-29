@@ -1,13 +1,12 @@
-import React from 'react';
 import { Trans } from 'react-i18next';
 import { Alert } from 'reactstrap';
 
-import useAuth from '$/hooks/useAuth';
 import { useEggPrice, useWavesPrice } from '$/hooks/exchangers/prices';
+import useAuth from '$/hooks/useAuth';
 
 import useBidHandlers from '../hooks/useBidHandlers';
-import useItemOwnership from '../hooks/useItemOwnership';
 import useCurrentAuctionBids from '../hooks/useCurrentAuctionBids';
+import useItemOwnership from '../hooks/useItemOwnership';
 import BidOption from './BidOption';
 
 const CurrentAuction = (): JSX.Element => {

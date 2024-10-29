@@ -7,8 +7,8 @@ import { ROUTES } from '$/constants';
 import BuyEggAccordionSummary from './BuyEggAccordionSummary';
 import BuyWithCryptoContent from './BuyWithCryptoContent';
 import ExchangeContent from './ExchangeContent';
-import { Details, Summary } from './types';
 import { ProviderProps } from './features/context';
+import { Details, Summary } from './types';
 
 export const getSummaries = (
     t: TFunction,

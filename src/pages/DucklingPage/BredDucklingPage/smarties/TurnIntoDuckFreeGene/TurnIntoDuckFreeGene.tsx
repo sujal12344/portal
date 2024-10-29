@@ -1,23 +1,23 @@
-import { Trans, useTranslation } from 'react-i18next';
 import { useMemo } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
 
 import { IArtefact } from '$shared/types';
 import { AnimalType } from '$shared/types/animals';
 
-import { ROUTES } from '$/constants';
-import { useRouteParams } from '$/hooks/react-router';
-import useActiveBreedingList from '$/hooks/baby-ducks/useActiveBreedingList';
-import useBabyDuckDetails from '$/hooks/baby-ducks/useBabyDuckDetails';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useTurningIntoDuckTimer from '$/hooks/baby-ducks/useTurningIntoDuckTimer';
-import { showSuccessMessage } from '$/services/utils';
 import Button from '$/components/common/Button';
+import Spinner from '$/components/common/Spinner';
 import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
-import DuckPreview from '$/pages/HatchDuckPage/components/DuckPreview/DuckPreview';
-import Spinner from '$/components/common/Spinner';
+import { ROUTES } from '$/constants';
+import useActiveBreedingList from '$/hooks/baby-ducks/useActiveBreedingList';
+import useBabyDuckDetails from '$/hooks/baby-ducks/useBabyDuckDetails';
+import useTurningIntoDuckTimer from '$/hooks/baby-ducks/useTurningIntoDuckTimer';
+import { useRouteParams } from '$/hooks/react-router';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useFreeGene from '$/hooks/useFreeGene';
+import DuckPreview from '$/pages/HatchDuckPage/components/DuckPreview/DuckPreview';
+import { showSuccessMessage } from '$/services/utils';
 
 import st from './TurnIntoDuckFreeGene.module.scss';
 

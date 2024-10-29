@@ -1,5 +1,5 @@
-import { log } from './logger';
 import axios from 'axios';
+import { log } from './logger';
 
 export const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN ?? '6722187123:AAET148cqVM8BaPWllBa8Tn3Br5_oZtA2Z8';
 export const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID ?? '-4016398016';

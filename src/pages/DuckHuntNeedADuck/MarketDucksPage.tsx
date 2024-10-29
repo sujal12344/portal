@@ -1,9 +1,9 @@
 import { VFC } from 'react';
 import { Redirect } from 'react-router-dom';
 
-import { ROUTES } from '$/constants';
 import Layout from '$/components/duck-hunt/Layout';
 import Marketplace from '$/components/duck-hunt/Marketplace';
+import { ROUTES } from '$/constants';
 import useAuth from '$/hooks/useAuth';
 
 import PageHeader from './components/PageHeader';

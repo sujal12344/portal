@@ -1,6 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
 import Jdenticon from 'react-jdenticon';
+import { Link } from 'react-router-dom';
 import { Button } from 'reactstrap';
 
 import { WAVES_DECIMALS } from '$shared/constants';

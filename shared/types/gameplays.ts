@@ -1,6 +1,6 @@
+import { Poison } from '../../backend/game/FightGameplaySchema';
 import type { GameplayActionTarget, GameplayActionType } from '../enums';
 import type { DuckAchievements } from './scan';
-import { Poison } from '../../backend/game/FightGameplaySchema';
 
 export interface GameplayAction {
     count?: number;

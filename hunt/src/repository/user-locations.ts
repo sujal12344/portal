@@ -1,7 +1,7 @@
 import type { TUserLocation, TUserLocationMeta } from '../config/types';
-import type { DeviceLocation } from '../types';
 import { UNKNOWN_ADDRESS } from '../constants';
-import { userLocationModel, UserCurrentLocationModel, deviceAddressModel } from '../database';
+import { UserCurrentLocationModel, deviceAddressModel, userLocationModel } from '../database';
+import type { DeviceLocation } from '../types';
 import { isReadonly } from '../utils';
 
 const userLocationsRepository = {

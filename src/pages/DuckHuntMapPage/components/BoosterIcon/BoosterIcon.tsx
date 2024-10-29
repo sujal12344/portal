@@ -1,5 +1,5 @@
-import { BoosterType } from '$/types/hunt';
 import artefactService from '$/services/api/artefact';
+import { BoosterType } from '$/types/hunt';
 
 interface Props {
     type: BoosterType;

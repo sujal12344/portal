@@ -1,8 +1,8 @@
-import type { External, Internal, Paged, Pagination, Sort, UserAnimalsFilters } from '../types';
-import caninesRepository from '../repository/canines-repository';
-import { calculateRarity } from '../domain/ducks'; // TODO: canines
 import { withFallbackPaging } from '../domain/api';
+import { calculateRarity } from '../domain/ducks'; // TODO: canines
 import NotFoundException from '../exceptions/NotFoundException';
+import caninesRepository from '../repository/canines-repository';
+import type { External, Internal, Paged, Pagination, Sort, UserAnimalsFilters } from '../types';
 
 const convertCanineProps = (canineProps: Internal.CanineProps): External.AnimalProps => ({
     assetId: canineProps.assetId,

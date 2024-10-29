@@ -1,6 +1,6 @@
-import type CommonHelperService from '../helper';
 import { getAddress } from '../../domain/constants';
 import AbstractDataFetcher from '../AbstractDataFetcher';
+import type CommonHelperService from '../helper';
 import type { Duck, DuckOwner, StakedDuck } from './data-types';
 
 const STAKED_DUCK_DAPP_ADDRESS = getAddress('SDUCK_DAPP');

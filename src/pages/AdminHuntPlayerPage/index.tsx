@@ -1,19 +1,19 @@
+import cn from 'classnames';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
 import { Label } from 'reactstrap';
-import { useTranslation } from 'react-i18next';
-import cn from 'classnames';
 
 import { DECIMAL } from '$shared/constants';
 
-import Button from '$/components/common/Button';
 import HuntCaughtEggsSearch from '$/components/admin/HuntCaughtEggsSearch';
-import useHuntPlayerInfo from '$/hooks/hunt/useHuntPlayerInfo';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import Button from '$/components/common/Button';
 import ROUTES from '$/constants/routes';
-import useRemoveSubmittedCheat from '$/hooks/hunt/useRemoveSubmittedCheat';
+import useHuntPlayerInfo from '$/hooks/hunt/useHuntPlayerInfo';
 import usePayPlayerRewards from '$/hooks/hunt/usePayPlayerRewards';
+import useRemoveSubmittedCheat from '$/hooks/hunt/useRemoveSubmittedCheat';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { showSuccessMessage } from '$/services/utils';
 
 import st from './AdminHuntPlayerPage.module.css';

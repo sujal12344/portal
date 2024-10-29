@@ -1,10 +1,10 @@
 import CommonWarsService from '$shared/services/wars';
 
-import assetsService from './AssetsService';
-import helperService from './HelperService';
+import MatchModel from '../game/models/match';
 import PlayerModel from '../game/models/player';
 import { IPlayerType } from '../game/models/player/IPlayerType';
-import MatchModel from '../game/models/match';
+import assetsService from './AssetsService';
+import helperService from './HelperService';
 
 class BackendWarsService extends CommonWarsService {
     helperService = helperService;

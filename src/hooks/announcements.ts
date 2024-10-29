@@ -3,8 +3,8 @@ import { QueryKey, useMutation, UseMutationResult, useQuery, UseQueryResult } fr
 import type { UserAnnouncement } from '$shared/types';
 
 import useAuth from '$/hooks/useAuth';
-import userAnnouncementsService from '$/services/api/user-announcements';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import userAnnouncementsService from '$/services/api/user-announcements';
 import { Announcement } from '$/types';
 
 const userAnnouncementsQueryKey = (

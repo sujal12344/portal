@@ -1,26 +1,26 @@
-import React, { FC, useMemo, useState } from 'react';
-import { generatePath, Redirect, Route, Switch } from 'react-router-dom';
 import cn from 'classnames';
+import { FC, useMemo, useState } from 'react';
+import { Redirect, Route, Switch, generatePath } from 'react-router-dom';
 
 import { MUTANT_COLORS } from '$shared/constants/mutants';
 
-import { ROUTES } from '$/constants';
-import { useRouteParams } from '$/hooks/react-router';
-import Title from '$/components/common/Title';
-import Preloader from '$/components/common/Preloader';
-import BackLink from '$/components/common/BackLink';
-import { isAssetId } from '$/utils/assets';
-import useMutantParams from '$/hooks/mutant/useMutantParams';
-import { MutariumProvider } from '$/hooks/items/useMutariums';
-import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
-import useMutantDetailsV2 from '$/hooks/mutant/useMutantDetailsV2';
 import AnimalTags from '$/components/animal/AnimalTags';
+import BackLink from '$/components/common/BackLink';
+import Preloader from '$/components/common/Preloader';
+import Title from '$/components/common/Title';
+import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
+import { ROUTES } from '$/constants';
+import { MutariumProvider } from '$/hooks/items/useMutariums';
+import useMutantDetailsV2 from '$/hooks/mutant/useMutantDetailsV2';
+import useMutantParams from '$/hooks/mutant/useMutantParams';
+import { useRouteParams } from '$/hooks/react-router';
+import { isAssetId } from '$/utils/assets';
 
-import ImageCacheContext from './contexts/ImageCacheContext';
-import TabMain from './smarties/TabMain';
 import st from './MutantPage.module.scss';
-import TabSend from './smarties/TabSend';
+import ImageCacheContext from './contexts/ImageCacheContext';
 import TabFarming from './smarties/TabFarming';
+import TabMain from './smarties/TabMain';
+import TabSend from './smarties/TabSend';
 import TabTrade from './smarties/TabTrade';
 
 interface Props {

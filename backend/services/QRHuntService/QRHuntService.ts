@@ -1,18 +1,18 @@
-import type { QRHuntParticipant } from '$shared/types';
 import { QR_HUNT_ERROR_CODE, QR_HUNT_EVENT, QR_HUNT_WIN_TYPE } from '$shared/enums';
-import { camelCase, getRandomInt } from '$shared/utils';
 import { log } from '$shared/services/log';
+import type { QRHuntParticipant } from '$shared/types';
+import { camelCase, getRandomInt } from '$shared/utils';
 
 import qrHuntDeviceModel from '../../models/mongo/qr-hunt-devices';
 import qrHuntParticipantModel, { QrHuntParticipant } from '../../models/mongo/qr-hunt-participants';
-import QrHuntError from './QrHuntError';
 import TwilioService from '../TwilioService';
+import QrHuntError from './QrHuntError';
 
-import { issueJackpot, startDuckHatchingForAddress } from '../dapps/IncubatorDApp';
 import transactionService from '../TransactionService';
-import permissionlessCodes from './permissionlessCodes.json';
+import { issueJackpot, startDuckHatchingForAddress } from '../dapps/IncubatorDApp';
 import consensusCodes from './consensusCodes.json';
 import nftNycCodes from './nftNycCodes.json';
+import permissionlessCodes from './permissionlessCodes.json';
 
 class QRHuntService {
     static CODES = {

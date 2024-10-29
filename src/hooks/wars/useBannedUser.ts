@@ -1,8 +1,8 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import { showErrorMessage } from '$/services/utils';
 import useAuth from '$/hooks/useAuth';
 import adminService from '$/services/api/admin/AdminService';
+import { showErrorMessage } from '$/services/utils';
 
 export interface IPlayerStatsType {
     wins: number;

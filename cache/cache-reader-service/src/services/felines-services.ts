@@ -1,8 +1,8 @@
-import type { External, Internal, Paged, Pagination, Sort, UserAnimalsFilters } from '../types';
-import felinesRepository from '../repository/felines-repository';
-import { calculateRarity } from '../domain/ducks'; // TODO: felines
 import { withFallbackPaging } from '../domain/api';
+import { calculateRarity } from '../domain/ducks'; // TODO: felines
 import NotFoundException from '../exceptions/NotFoundException';
+import felinesRepository from '../repository/felines-repository';
+import type { External, Internal, Paged, Pagination, Sort, UserAnimalsFilters } from '../types';
 
 const convertFelineProps = (felineProps: Internal.FelineProps): External.AnimalProps => ({
     assetId: felineProps.assetId,

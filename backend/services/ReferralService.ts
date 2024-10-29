@@ -1,7 +1,7 @@
 import CommonReferralService from '$shared/services/referrals';
 
-import helperService from './HelperService';
 import ReferralModel, { Referral } from '../models/mongo/referral';
+import helperService from './HelperService';
 
 class ReferralService extends CommonReferralService {
     helperService = helperService;

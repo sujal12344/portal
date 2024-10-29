@@ -1,6 +1,11 @@
-import { capitalize, int, urlString } from '../../utils';
+import { ContractIntegerData } from '$shared/types';
+import { IAnimalDetailsV2 } from '$shared/types/animals';
+import { Canine, EnrichedCanine, EnrichedFeline, Feline } from '$shared/types/cache-api';
+import { IFarmingEntriesV2, IFarmingGlobalsV2, IFarmingParamsV2 } from '$shared/types/farms';
+import { calculateFpWithBasePower } from '$shared/utils/calculateFarmPower';
 import { getKeyPart } from '../../domain/contract-data';
 import Cache from '../../structures/Cache';
+import { capitalize, int } from '../../utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import {
     Claimed,
@@ -10,12 +15,7 @@ import {
     FarmingPower,
     LastCheckInterest,
     OriginalCaller,
-    Owner,
 } from './data-types';
-import { IFarmingDetailsV2, IFarmingEntriesV2, IFarmingGlobalsV2, IFarmingParamsV2 } from '$shared/types/farms';
-import { Canine, EnrichedCanine, EnrichedFeline, Feline } from '$shared/types/cache-api';
-import { IAnimalDetailsV2 } from '$shared/types/animals';
-import { calculateFpWithBasePower } from '$shared/utils/calculateFarmPower';
 
 abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
     protected abstract DAPP_ADDRESS: addressId;
@@ -43,6 +43,75 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
         }
 
         return record;
+    };
+
+    addFarmingProductionAlternate = async <T extends { rarity: number; assetId: string; name: string }>(
+        animals: Feline[] | Canine[],
+    ): Promise<Array<EnrichedFeline | EnrichedCanine>> => {
+        const globalData = await this.fetchGlobalData();
+        const keys: string[] = [];
+
+        animals.forEach((animal) => {
+            if (animal.farmingPower && animal.owner && animal.rarity) {
+                keys.push(`address_${animal.owner}_asset_${animal.assetId}_lastCheckInterest`);
+                keys.push(`${animal.owner}_asset_${animal.assetId}_claimed`);
+
+                keys.push(animal.assetId);
+            }
+        });
+        const allKeys = await this.helperService.fetchContractDataByKeys<ContractIntegerData>(this.DAPP_ADDRESS, keys, {
+            useCache: true,
+        });
+
+        const animalWithEggProduction = animals.map(async (animal) => {
+            const assetInterestKey = allKeys.find(
+                (item) => item.key === `address_${animal.owner}_asset_${animal.assetId}_lastCheckInterest`,
+            )?.value;
+            const claimedKey = allKeys.find(
+                (items) => items.key === `${animal.owner}_asset_${animal.assetId}_claimed`,
+            )?.value;
+
+            const { estimatedBasePower, global, toClaim, globalInterest, claimed } = await this.calcFarmingPower(
+                animal.name,
+                animal.basePower,
+                animal.farmingPower,
+                animal.owner,
+                animal.rarity,
+                globalData.globalStaked,
+                globalData.globalLastCheck,
+                assetInterestKey,
+                claimedKey,
+            );
+
+            if (!animal.basePower) {
+                const estimatedFarmingPower = calculateFpWithBasePower(estimatedBasePower as number, animal.rarity);
+                return {
+                    ...animal,
+                    farmingParams: {
+                        estimatedFarmingPower,
+                        lastCheckFarmedAmount: globalInterest,
+                        globalFarmingPower: global,
+                        stakedBefore: !!animal.basePower,
+                        toClaim,
+                        claimed,
+                    },
+                };
+            } else {
+                const farmingPower = calculateFpWithBasePower(animal.basePower, animal.rarity);
+                return {
+                    ...animal,
+                    farmingPower,
+                    farmingParams: {
+                        lastCheckFarmedAmount: globalInterest,
+                        globalFarmingPower: global,
+                        stakedBefore: !!animal.basePower,
+                        toClaim,
+                        claimed,
+                    },
+                };
+            }
+        });
+        return Promise.all(animalWithEggProduction);
     };
 
     addFarmingProduction = async <T extends { rarity: number; assetId: string; name: string }>(
@@ -233,32 +302,56 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
         };
     };
 
-    fetchFarmingDetails = async (animalId: animalId, owner: addressId): Promise<Partial<IFarmingDetailsV2>> => {
-        const [farmingEntries, totalValues] = await Promise.all([
-            this.fetchFarmingEntriesOfAnimal(animalId, owner),
-            this.fetchFarmingGlobals(),
-        ]);
+    calcFarmingPower = async (
+        name: string,
+        basePower: number | undefined,
+        farmingPower: number | undefined,
+        owner: string | undefined,
+        rarity: number | undefined,
+        global: number | undefined,
+        globalInterest: number | undefined,
+        assetInterest: number | undefined,
+        claimed: number | undefined,
+    ): Promise<{
+        production: number;
+        stakedBefore: boolean;
+        estimatedBasePower?: number;
+        global: number;
+        toClaim: number;
+        globalInterest: number;
+        assetInterest: number;
+        claimed: number;
+    }> => {
+        if (farmingPower && owner && rarity) {
+            const toClaim = this.calculateToClaim({
+                currentInterest: globalInterest ?? int(0),
+                assetLastCheckInterest: assetInterest,
+                farmingPower: farmingPower,
+            });
+            return {
+                stakedBefore: true,
+                global: global || 0,
+                production: 0,
+                toClaim: toClaim,
+                globalInterest: globalInterest || 0,
+                assetInterest: assetInterest || 0,
+                claimed: claimed || 0,
+            };
+        }
 
-        const farmingEntriesByKeys = farmingEntries.reduce((result: IFarmingEntriesV2 | null, { key, value }) => {
-            let nameKey: 'farmingPower' | 'lastCheckInterest' | undefined | string = getKeyPart(key, 4);
-
-            if (nameKey === undefined) {
-                nameKey = getKeyPart(key, 3) as 'farmingPower' | 'lastCheckInterest' | undefined | string;
-            }
-
-            if (result === null) {
-                result = {} as IFarmingEntriesV2;
-            }
-            return this.addEntry(result, nameKey, value) || result;
-        }, {} as IFarmingEntriesV2);
-        const { farmingParams, toClaim } = this.calculateFarmingDetails(
-            farmingEntriesByKeys as unknown as IFarmingEntriesV2,
-            totalValues,
-        );
-
+        const height = await this.helperService.getBlockchainHeight();
+        const multplier = ((height - Number(process.env.FARMING_CALCULATION_VALUE)) * 100) / (60 * 24 * 30 * 3);
+        const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
+        const estimatedBasePower = basePower || (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
         return {
-            farmingParams,
-            toClaim,
+            estimatedBasePower,
+            stakedBefore: false,
+            global: global || 0,
+            production: 0,
+            toClaim: 0,
+            globalInterest: globalInterest || 0,
+            assetInterest: 0,
+            claimed: 0,
         };
     };
 
@@ -364,51 +457,6 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
             }
         });
         return result;
-    };
-
-    getState = async (): Promise<Array<{ key: string; value: any }>> => {
-        const { data: state } = await this.helperService.fetchData(
-            urlString(`addresses/data/${this.DAPP_ADDRESS}`),
-            false,
-        );
-
-        return state;
-    };
-
-    getBlockchainBalances = async (): Promise<Array<{ key: string; value: any }>> => {
-        const { data } = await this.helperService.fetchData(urlString(`assets/balance/${this.DAPP_ADDRESS}`), false);
-
-        return data.balances;
-    };
-
-    getAnimalsFarmPower = async (data: { name: string; genotype: string; probability: number }[]) => {
-        const possiblesAnimalFarmPower: { name: string; genotype: string; farmPower: number; probability: number }[] =
-            [];
-        for (const animal of data) {
-            const farmPower = await this.helperService.getAnimalFarmPower(animal.name);
-            possiblesAnimalFarmPower.push({
-                name: animal.name,
-                genotype: animal.genotype,
-                farmPower: farmPower,
-                probability: animal.probability,
-            });
-        }
-        return possiblesAnimalFarmPower;
-    };
-
-    getAddressFarmPower = async (userAddress: string): Promise<number> => {
-        const { data } = await this.helperService.fetchData(
-            urlString(`addresses/data/${this.DAPP_ADDRESS}`, { matches: `total_staked_${userAddress}` }),
-            false,
-        );
-        if (data != undefined) {
-            if (data.length == 0) {
-                return 0;
-            } else {
-                return data[0].value;
-            }
-        }
-        return 0;
     };
 }
 

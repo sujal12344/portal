@@ -1,5 +1,5 @@
-import itemsRepository from '../repositories/items';
 import directMarketRepository from '../repositories/direct-market';
+import itemsRepository from '../repositories/items';
 
 export const setPerchByColor = async (owner: string, record: Record<string, number>) => {
     for (const [color, available] of Object.entries(record)) {

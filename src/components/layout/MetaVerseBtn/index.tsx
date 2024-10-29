@@ -1,10 +1,10 @@
-import React, { FC } from 'react';
-import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
-import ROUTES from '$/constants/routes';
 import Title from '$/components/common/Title';
+import ROUTES from '$/constants/routes';
 
 import st from './MetaVerseBtn.module.scss';
 

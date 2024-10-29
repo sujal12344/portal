@@ -1,14 +1,14 @@
 import { useQuery, UseQueryResult } from 'react-query';
 import { useRecoilValue } from 'recoil';
 
-import type { ICachedRentalMarketplace } from '$shared/types';
 import { ONE_MINUTE } from '$shared/constants';
+import type { ICachedRentalMarketplace } from '$shared/types';
 
-import auctionService from '$/services/api/auctions';
-import { Filters, filtersAtomSelector } from '$/pages/MarketplaceRental/state/filters';
-import useSorts from '$/pages/MarketplaceRental/hooks/useSorts';
 import usePagination from '$/pages/MarketplaceRental/hooks/usePagination';
+import useSorts from '$/pages/MarketplaceRental/hooks/useSorts';
+import { Filters, filtersAtomSelector } from '$/pages/MarketplaceRental/state/filters';
 import { OrderDirection } from '$/pages/MarketplaceRental/state/sorts';
+import auctionService from '$/services/api/auctions';
 
 import useAuth from '../useAuth';
 

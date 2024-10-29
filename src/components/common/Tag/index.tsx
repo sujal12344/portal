@@ -1,9 +1,9 @@
-import React, { FC } from 'react';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
-import type { TagTheme } from '$/types/ui/tags';
 import TooltipItem from '$/components/old-pages/Portfolio/TooltipItem';
+import type { TagTheme } from '$/types/ui/tags';
 
 import Text from '../Text';
 import st from './Tag.module.scss';

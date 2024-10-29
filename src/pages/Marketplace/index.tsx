@@ -1,8 +1,8 @@
 import { FC } from 'react';
 
+import st from './Marketplace.module.scss';
 import Sidebar from './smarties/Sidebar';
 import TabOffers from './smarties/TabOffers';
-import st from './Marketplace.module.scss';
 
 const Marketplace: FC = () => (
     <div className={st.marketplace}>

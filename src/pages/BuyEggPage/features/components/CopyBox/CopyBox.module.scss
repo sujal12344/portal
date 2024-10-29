@@ -59,7 +59,9 @@
 
 .icon {
     @include abs-center();
-    transition: transform 0.2s, color 0.2s;
+    transition:
+        transform 0.2s,
+        color 0.2s;
     transform-origin: center center;
     color: transparentize($color-white, 0.35);
     transform: translate(-50%, -50%) scale(0);

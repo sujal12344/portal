@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Trans } from 'react-i18next';
 
 import st from './SimpleCardsList.module.scss';

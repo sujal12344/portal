@@ -1,11 +1,11 @@
-import { FC, MouseEvent } from 'react';
-import { createPortal } from 'react-dom';
-import useOnclickOutside from 'react-cool-onclickoutside';
 import cn from 'classnames';
+import { FC, MouseEvent } from 'react';
+import useOnclickOutside from 'react-cool-onclickoutside';
+import { createPortal } from 'react-dom';
 
 import icoClose from '$/assets/sprite/close.svg';
-import useLockBodyScroll from '$/hooks/useLockBodyScroll';
 import Icon from '$/components/common/Icon';
+import useLockBodyScroll from '$/hooks/useLockBodyScroll';
 
 import st from './Modal.module.scss';
 

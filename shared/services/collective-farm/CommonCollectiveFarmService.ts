@@ -1,6 +1,6 @@
-import type { ICollectiveFarms } from '../../types';
 import { toEggs } from '../../domain/amounts';
 import { getAddress } from '../../domain/constants';
+import type { ICollectiveFarms } from '../../types';
 import { int } from '../../utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import type CommonHelperService from '../helper/CommonHelperService';

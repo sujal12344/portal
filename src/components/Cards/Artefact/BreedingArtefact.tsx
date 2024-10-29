@@ -1,12 +1,11 @@
-import React from 'react';
-import { generatePath } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { generatePath } from 'react-router-dom';
 
 import type { IArtefact } from '$shared/types';
 
 import { ROUTES } from '$/constants';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { useRouteParams } from '$/hooks/react-router';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import AbstractArtefact from './AbstractArtefact';
 

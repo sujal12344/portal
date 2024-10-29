@@ -1,7 +1,7 @@
 import { Schema } from 'mongoose';
 
-import type { QrHuntParticipant, QrHuntParticipantModel } from './types';
 import { cacheMongoose } from '../index';
+import type { QrHuntParticipant, QrHuntParticipantModel } from './types';
 
 const { Types } = Schema;
 

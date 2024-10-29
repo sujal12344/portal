@@ -1,10 +1,10 @@
 import { configService } from '../../../../cache-common/ConfigService';
 
-import type { ParsedTransaction } from '../../types';
-import { getInvocation } from '../../domain/updates';
-import { saveBoosters } from '../../services/boosters';
 import { ALL_BOOSTERS, BoosterType } from '../../../../cache-common/types';
 import { getChangedAsset } from '../../domain/nfts';
+import { getInvocation } from '../../domain/updates';
+import { saveBoosters } from '../../services/boosters';
+import type { ParsedTransaction } from '../../types';
 
 const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 

@@ -1,17 +1,29 @@
 import { useRef } from 'react';
 import { useRecoilValue } from 'recoil';
 
-import PageLoader from '$/components/common/PageLoader';
 import HiddenBeautyView from '$/components/HiddenBeautyView';
-import DuckHuntLayout from '$/components/layout/DuckHuntLayout';
-import useSendHuntLocation from '$/hooks/hunt/useSendHuntLocation';
-import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
-import useIsCollectiveFarm from '$/hooks/farms/useIsCollectiveFarm';
-import useCheckLiveness from '$/hooks/hunt/useCheckLiveness';
-import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import VerificationDialog from '$/components/VerificationDialog';
+import PageLoader from '$/components/common/PageLoader';
+import DuckHuntLayout from '$/components/layout/DuckHuntLayout';
+import useIsCollectiveFarm from '$/hooks/farms/useIsCollectiveFarm';
+import useFeatureFlag from '$/hooks/features/useFeatureFlag';
+import useCheckLiveness from '$/hooks/hunt/useCheckLiveness';
+import useSendHuntLocation from '$/hooks/hunt/useSendHuntLocation';
 import useHideChatbot from '$/hooks/service-desk/useHideChatbot';
+import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
 
+import useEggApproach from './hooks/useEggApproach';
+import ARScene from './smarties/ARScene';
+import ArSceneFooter from './smarties/ArSceneFooter';
+import BottomDialogs from './smarties/BottomDialogs';
+import ErrorView from './smarties/ErrorView';
+import LocationRequiredText from './smarties/LocationRequiredText';
+import MapContent from './smarties/MapContent';
+import MapFooter from './smarties/MapFooter';
+import MapHeader from './smarties/MapHeader';
+import Onboarding from './smarties/Onboarding';
+import Reward from './smarties/Reward';
+import WarningPopup from './smarties/WarningPopup';
 import {
     arSceneOpenedAtom,
     isAccountBlockedAtom,
@@ -20,18 +32,6 @@ import {
     rewardAtom,
     rewardErrorAtom,
 } from './state';
-import useEggApproach from './hooks/useEggApproach';
-import MapHeader from './smarties/MapHeader';
-import MapFooter from './smarties/MapFooter';
-import ARScene from './smarties/ARScene';
-import ArSceneFooter from './smarties/ArSceneFooter';
-import LocationRequiredText from './smarties/LocationRequiredText';
-import WarningPopup from './smarties/WarningPopup';
-import Reward from './smarties/Reward';
-import Onboarding from './smarties/Onboarding';
-import MapContent from './smarties/MapContent';
-import BottomDialogs from './smarties/BottomDialogs';
-import ErrorView from './smarties/ErrorView';
 
 const DuckHuntMapContent = (): JSX.Element => {
     const isARSceneOpened = useRecoilValue(arSceneOpenedAtom);

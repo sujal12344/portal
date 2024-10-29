@@ -1,7 +1,7 @@
-import type { AssetDetails, DuckAchievements } from '$shared/types';
 import CommonScanService from '$shared/services/scan';
-import { chunkUpBy, urlString } from '$shared/utils';
+import type { AssetDetails, DuckAchievements } from '$shared/types';
 import { MutantAchievements } from '$shared/types/scan';
+import { chunkUpBy, urlString } from '$shared/utils';
 
 import { SCAN_URL } from '$/constants';
 

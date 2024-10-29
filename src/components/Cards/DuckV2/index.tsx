@@ -1,31 +1,31 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react-hooks/rules-of-hooks */
+import cn from 'classnames';
 import { FC, ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import cn from 'classnames';
 
 import { DUCK_COLORS } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
 // import { RentalDuckStatus } from '$shared/types/marketplaces';
 import { getAddress } from '$shared/domain/constants';
-import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 import { AnimalType } from '$shared/types/animals';
+import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 
-import useDuckDetailsWithoutExtraV2 from '$/hooks/duck/useDuckDetailsWithoutExtraV2';
-import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
-import { useDuckParams } from '$/hooks/duck';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import getUrl from '$/utils/getUrl';
-import ROUTES from '$/constants/routes';
-import { getRarityColor } from '$/components/old-pages/Portfolio/misc';
-import { EDuckTabs, TDuckCardFooter } from '$/types/duck';
+import { Props as ButtonProps } from '$/components/common/Button';
 import Title from '$/components/common/Title';
+import Achievements from '$/components/duck/Achievements';
 import DuckSoundPlayer from '$/components/duck/DuckSoundPlayer';
 import DuckTags from '$/components/duck/DuckTags';
-import Achievements from '$/components/duck/Achievements';
-import { Props as ButtonProps } from '$/components/common/Button';
-import { getToClaim } from '$/utils/ducks';
+import { getRarityColor } from '$/components/old-pages/Portfolio/misc';
+import ROUTES from '$/constants/routes';
+import { useDuckParams } from '$/hooks/duck';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
+import useDuckDetailsWithoutExtraV2 from '$/hooks/duck/useDuckDetailsWithoutExtraV2';
 import useDuckHuntDetails from '$/hooks/duck/useHuntDetails';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { EDuckTabs, TDuckCardFooter } from '$/types/duck';
+import { getToClaim } from '$/utils/ducks';
+import getUrl from '$/utils/getUrl';
 
 import { Card, CardTemplate } from '../Card';
 import { getButtonDisabled, getButtonText, getOnClick } from './config';

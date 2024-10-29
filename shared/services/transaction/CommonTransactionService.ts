@@ -1,5 +1,5 @@
-import CommonHelperService from '../helper';
 import { IInvokeScriptTransaction, ITransaction } from '../../types';
+import CommonHelperService from '../helper';
 
 abstract class CommonTransactionService {
     abstract NODE_URL: string;

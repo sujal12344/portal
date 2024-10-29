@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { Route } from 'react-router';
 
 import { CURRENT_GENESIS } from '$shared/constants';
@@ -7,8 +7,8 @@ import { getRandomElement } from '$shared/utils';
 import { ROUTES } from '$/constants';
 import ducksService from '$/services/api/ducks';
 
-import Card from './Card';
 import flyingSpices from '../../assets/slider/flying_spices.svg';
+import Card from './Card';
 import st from './SimpleCardsList.module.scss';
 
 const LocalLegendCard = ({ genotype }: { genotype: string }): JSX.Element => {

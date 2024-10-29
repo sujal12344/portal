@@ -1,13 +1,13 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ROUTES } from '$/constants';
 import { useDuckDetails } from '$/hooks/duck';
-import { useRouteParams } from '$/hooks/react-router';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
-import { fixFloat } from '$/utils/formatNumber';
+import { useRouteParams } from '$/hooks/react-router';
 import artefactService from '$/services/api/artefact';
 import staticsService from '$/services/statics';
+import { fixFloat } from '$/utils/formatNumber';
 
 import RebirthOutcome from '../../components/RebirthOutcome';
 import RebirthOutcomeWrapper from '../../components/RebirthOutcomeWrapper';

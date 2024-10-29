@@ -1,7 +1,7 @@
 import { ChangeEvent, RefObject, SyntheticEvent, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSelector } from 'react-redux';
 import { useQuery } from 'react-query';
+import { useSelector } from 'react-redux';
 import { useSetRecoilState } from 'recoil';
 
 import type { Assets } from '$shared/constants';
@@ -9,20 +9,20 @@ import { ONE_MINUTE } from '$shared/constants';
 import type { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
 
 import { ASYNC_STATE } from '$/constants';
-import useWindowSize from '$/hooks/useWindowSize';
-import useRangeWithInput from '$/hooks/useRangeWithInput';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import useAuth from '$/hooks/useAuth';
 import { collectiveFarmsBalanceQueryKey } from '$/hooks/farms/useCollectiveFarmsBalance';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import useRangeWithInput from '$/hooks/useRangeWithInput';
+import useWindowSize from '$/hooks/useWindowSize';
 import pricesBalanceService from '$/services/api/prices-and-balance';
-import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
-import { authAddressSelector, authTypeSelector } from '$/store/selectors';
+import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import { sweetSuccess } from '$/wrappers/swal';
+import { authAddressSelector, authTypeSelector } from '$/store/selectors';
 import { toFixed8 } from '$/utils/formatNumber';
 import showError from '$/utils/showError';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { sweetSuccess } from '$/wrappers/swal';
 
 import { useImageCacheReset } from '../DuckPage/hooks';
 import { balancesState } from './state';

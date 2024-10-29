@@ -1,13 +1,13 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { useSetRecoilState } from 'recoil';
 
+import { Worlds } from '$shared/enums';
 import type { HuntDuck } from '$shared/types';
 import { split } from '$shared/utils';
-import { Worlds } from '$shared/enums';
 
 import { MapMarker } from '$/components/Map';
-import ducksService from '$/services/api/ducks';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import ducksService from '$/services/api/ducks';
 
 import { currentBottomDialogAtom, selectedDuckAtom } from '../../../state';
 

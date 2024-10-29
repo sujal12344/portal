@@ -1,10 +1,10 @@
 import { configService } from '../../../../cache-common/ConfigService';
 
-import type { ParsedTransaction } from '../../types';
 import { getIssuedAssets } from '../../domain/nfts';
-import localCache from '../local-cache';
 import dataStateRepository from '../../repositories/data-state';
 import ducklingsRepository from '../../repositories/ducklings';
+import type { ParsedTransaction } from '../../types';
+import localCache from '../local-cache';
 
 const DUCK_BREEDER_DAPP_ADDRESS = configService.getValue('DUCK_BREEDER_DAPP_ADDRESS');
 

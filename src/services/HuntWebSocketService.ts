@@ -1,10 +1,10 @@
+import PubSub from '$shared/structures/PubSub';
 import type { HuntObjects } from '$shared/types';
 import { attempt, parseJSON, stringifyJSON } from '$shared/utils';
-import PubSub from '$shared/structures/PubSub';
 
-import type { LongLat } from '$/types';
-import { HUNT_WEB_SOCKET_URL } from '$/constants';
 import { getDeviceId } from '$/browser/localStorage';
+import { HUNT_WEB_SOCKET_URL } from '$/constants';
+import type { LongLat } from '$/types';
 
 class HuntWebSocketService extends PubSub<HuntObjects> {
     private instance: WebSocket | null = null;

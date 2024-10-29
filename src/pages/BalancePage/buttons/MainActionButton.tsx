@@ -1,6 +1,6 @@
-import React, { SyntheticEvent } from 'react';
-import { Trans } from 'react-i18next';
 import cn from 'classnames';
+import { SyntheticEvent } from 'react';
+import { Trans } from 'react-i18next';
 
 import Button from '$/components/common/Button';
 

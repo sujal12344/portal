@@ -2,25 +2,25 @@ import { base58Encode } from '@waves/ts-lib-crypto';
 import dayjs from 'dayjs';
 import type { TransactionMetadata } from 'waves-grpc-services-client';
 
-import type { SkillId, SkillValues, ILeaderboardItem, ISocialNetwork, ILeaderboardParams, IUser } from './config/types';
+import apiService from './ApiService';
+import appConfigService from './AppConfigService';
 import { configService } from './config/ConfigService';
-import userRepository from './repository/user';
-import goldenEggRepository from './repository/golden-eggs';
+import type { ILeaderboardItem, ILeaderboardParams, ISocialNetwork, IUser, SkillId, SkillValues } from './config/types';
 import { SkillType } from './config/types';
-import { getUpgradePoints, getActualLevel } from './domain/level';
-import { getEnabledSkills } from './domain/skills';
 import { DEFAULT_SKILL_VALUES } from './constants';
+import wearableContractDataStorage from './contracts-storages/wearable';
+import { getActualLevel, getUpgradePoints } from './domain/level';
+import { getEnabledSkills } from './domain/skills';
+import ducksStorage from './local-storages/ducks';
+import userSkillsStorage from './local-storages/user-skills';
+import goldenEggRepository from './repository/golden-eggs';
 import huntSkillsRepository from './repository/hunt-skills';
+import userRepository from './repository/user';
+import gameParamsServices from './services/game-params';
 import huntConfigsService from './services/hunt-configs';
 import { RequestException } from './structures/exceptions';
-import { log } from './utils';
-import appConfigService from './AppConfigService';
-import userSkillsStorage from './local-storages/user-skills';
-import apiService from './ApiService';
-import gameParamsServices from './services/game-params';
 import { HuntDuckDetails } from './types';
-import ducksStorage from './local-storages/ducks';
-import wearableContractDataStorage from './contracts-storages/wearable';
+import { log } from './utils';
 
 const HUNT_DAPP_ADDRESS = configService.getValue('HUNT_DAPP');
 

@@ -1,7 +1,7 @@
 import { configService } from '../../../../cache-common/ConfigService';
-import type { ParsedTransaction } from '../../types';
 import { getInvocation } from '../../domain/updates';
 import { saveShakeIt } from '../../services/shakeIt';
+import type { ParsedTransaction } from '../../types';
 
 const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 

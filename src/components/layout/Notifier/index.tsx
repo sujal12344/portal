@@ -1,19 +1,19 @@
-import React, { FC, useEffect, useRef } from 'react';
+import cn from 'classnames';
+import domAlign from 'dom-align';
+import { FC, useEffect, useRef } from 'react';
+import useOnclickOutside from 'react-cool-onclickoutside';
 import { createPortal } from 'react-dom';
 import { Trans } from 'react-i18next';
-import domAlign from 'dom-align';
-import useOnclickOutside from 'react-cool-onclickoutside';
 import { useRecoilState } from 'recoil';
-import cn from 'classnames';
 
 import icoBell from '$/assets/svg/bell.svg';
 import { NewsCard, NewsCardsContainer } from '$/components/Cards';
 import Title from '$/components/common/Title';
 import { useUnseenAnnouncements } from '$/hooks/announcements';
 
+import st from './Notifier.module.scss';
 import SETTINGS from './config';
 import { notifierOpenAtom } from './state';
-import st from './Notifier.module.scss';
 
 interface Props {
     className?: string;

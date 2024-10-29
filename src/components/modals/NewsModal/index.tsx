@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { useRecoilState } from 'recoil';
 
@@ -8,22 +8,22 @@ import { isDevEnv } from '$shared/utils';
 
 import { setAcceptedTerms } from '$/browser/localStorage';
 import { getAcceptedTerms } from '$/browser/localStorage/acceptedTerms';
-import useWindowSize from '$/hooks/useWindowSize';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import Overlay from '$/components/Overlay';
 import { NewsCard, NewsCardsContainer } from '$/components/Cards';
-import Logo from '$/components/layout/Logo';
+import Overlay from '$/components/Overlay';
 import Title from '$/components/common/Title';
+import Logo from '$/components/layout/Logo';
 import { notifierOpenAtom } from '$/components/layout/Notifier/state';
 import { ROUTES } from '$/constants';
+import { useUnseenAnnouncements, useViewAllUserAnnouncements } from '$/hooks/announcements';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useWindowSize from '$/hooks/useWindowSize';
 import { authAddressSelector } from '$/store/selectors';
 import getUrl from '$/utils/getUrl';
-import { useUnseenAnnouncements, useViewAllUserAnnouncements } from '$/hooks/announcements';
 
-import { useOpenNews } from './hooks';
-import { TERMS_ID } from './config';
-import TermsCard from './TermsCard';
 import st from './NewsModal.module.scss';
+import TermsCard from './TermsCard';
+import { TERMS_ID } from './config';
+import { useOpenNews } from './hooks';
 
 const NewsModal = (): JSX.Element => {
     const { t } = useTranslation();

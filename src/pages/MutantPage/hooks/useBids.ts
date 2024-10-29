@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 
-import { IAuctionBidForAsset } from '$shared/types';
 import { WAVES_DECIMALS } from '$shared/constants';
+import { IAuctionBidForAsset } from '$shared/types';
 
 import useBidsForAsset from '$/hooks/auctions/useBidsForAsset';
-import { getSellAssetName } from '$/utils/ducks';
 import useMutantDetails from '$/hooks/mutant/useMutantDetails';
+import { getSellAssetName } from '$/utils/ducks';
 
 type TBid = {
     amount: number;

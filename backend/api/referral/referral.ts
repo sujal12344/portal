@@ -1,10 +1,10 @@
-import express from 'express';
-import { logError } from '$shared/services/log';
 import { httpClientErrorHandler } from '$shared/domain/exceptions';
+import { logError } from '$shared/services/log';
+import express from 'express';
 import authGuard from '../../middlewares/authGuard';
+import collectiveFarmService from '../../services/CollectiveFarmService';
 import duckHuntService from '../../services/DuckHuntService';
 import referralService from '../../services/ReferralService';
-import collectiveFarmService from '../../services/CollectiveFarmService';
 
 const referralsRouter = express.Router();
 

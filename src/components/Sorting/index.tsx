@@ -1,8 +1,8 @@
-import { FC, SyntheticEvent, useState } from 'react';
 import cn from 'classnames';
+import { FC, SyntheticEvent, useState } from 'react';
 
+import { default as Dropdown, IProps as DropdownProps } from '$/components/Dropdown';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { IProps as DropdownProps, default as Dropdown } from '$/components/Dropdown';
 
 import st from './Sorting.module.scss';
 

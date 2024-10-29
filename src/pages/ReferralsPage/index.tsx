@@ -1,14 +1,14 @@
-import React, { FC, useCallback } from 'react';
+import { FC, useCallback } from 'react';
 import { WithTranslation, withTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 
-import { copyToClipboard, showSuccessMessage } from '$/services/utils';
 import Button from '$/components/common/Button';
-import UserReferenceTable from '$/components/UserReferenceTable';
-import UserReferenceRankingTable from '$/components/UserReferenceRankingTable';
-import StatsBarItemReferral from '$/components/common/StatsBarItemReferral';
 import ExternalLink from '$/components/common/ExternalLink';
+import StatsBarItemReferral from '$/components/common/StatsBarItemReferral';
 import styles from '$/components/layout/DuckWarsBase/components/Sidebar/components/GuideLink/GuideLink.module.scss';
+import UserReferenceRankingTable from '$/components/UserReferenceRankingTable';
+import UserReferenceTable from '$/components/UserReferenceTable';
+import { copyToClipboard, showSuccessMessage } from '$/services/utils';
 
 import { usePageData, useReferrerData, useReferrerRanking } from './hooks';
 import st from './Referrals.module.scss';

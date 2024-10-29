@@ -1,20 +1,20 @@
-import React, { FC, useMemo } from 'react';
+import { FC, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { toEggs } from '$shared/domain/amounts';
 
-import { showErrorMessage } from '$/services/utils';
-import { authService } from '$/services/authentication';
-import transactionService from '$/services/api/transaction';
-import useAuth from '$/hooks/useAuth';
+import Button from '$/components/common/Button';
 import { couponsQueryKey } from '$/hooks/balances/useCoupons';
+import useDuckHatchPrice, { duckHatchPriceQueryKey, useDuckHatchSpentCoupons } from '$/hooks/prices/useDuckHatchPrice';
+import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import useDuckHatchPrice, { duckHatchPriceQueryKey, useDuckHatchSpentCoupons } from '$/hooks/prices/useDuckHatchPrice';
-import Button from '$/components/common/Button';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showErrorMessage } from '$/services/utils';
 
-import { getConfirmHatchingModalOptions } from './config';
 import st from '../HatchDuckPage.module.scss';
+import { getConfirmHatchingModalOptions } from './config';
 
 interface Props {
     updatePageData: () => void;

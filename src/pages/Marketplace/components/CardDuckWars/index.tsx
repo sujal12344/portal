@@ -1,12 +1,12 @@
-import { FC } from 'react';
 import cn from 'classnames';
+import { FC } from 'react';
 
 import Title from '$/components/common/Title';
 
+import st from './CardDuckWars.module.scss';
 import average from './img/average.svg';
 import bulletproof from './img/bulletproof.svg';
 import oneStep from './img/oneStep.svg';
-import st from './CardDuckWars.module.scss';
 
 const IMAGES_MAP = { average, bulletproof, oneStep };
 

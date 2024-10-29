@@ -1,9 +1,7 @@
-import React from 'react';
-
-import { ROUTES } from '$/constants';
-import { RoundLink } from '$/components/duck-hunt/controls';
-import Icon from '$/components/common/Icon';
 import ranking from '$/assets/sprite/ranking.svg';
+import Icon from '$/components/common/Icon';
+import { RoundLink } from '$/components/duck-hunt/controls';
+import { ROUTES } from '$/constants';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
 

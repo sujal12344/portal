@@ -1,11 +1,11 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 
-import type { Gameplay, GameplayTurnState, WarsState } from '$shared/types';
 import { WarsStage } from '$shared/enums';
+import type { Gameplay, GameplayTurnState, WarsState } from '$shared/types';
 
+import Hands from './Hands';
 import Matchmaking from './Matchmaking';
 import SignGame from './SignGame';
-import Hands from './Hands';
 import classes from './UI.module.sass';
 
 interface UIProps {

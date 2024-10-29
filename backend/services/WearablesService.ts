@@ -1,11 +1,11 @@
-import type { ArtefactType, DuckConnections } from '$shared/types';
+import { getDataKeyPart } from '$shared/domain/contract-data';
+import { getItemGroupByType } from '$shared/domain/items';
+import { WEARABLE_ITEMS } from '$shared/services/artefact';
+import CommonWearablesService from '$shared/services/wearables';
 import type { WornArtefact } from '$shared/services/wearables/data-types';
 import CacheMap from '$shared/structures/CacheMap';
-import { WEARABLE_ITEMS } from '$shared/services/artefact';
-import { getDataKeyPart } from '$shared/domain/contract-data';
+import type { ArtefactType, DuckConnections } from '$shared/types';
 import { toRecord } from '$shared/utils';
-import { getItemGroupByType } from '$shared/domain/items';
-import CommonWearablesService from '$shared/services/wearables';
 
 import helperService from './HelperService';
 

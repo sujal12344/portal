@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { Trans } from 'react-i18next';
 
 import Tag from '$/components/common/Tag';

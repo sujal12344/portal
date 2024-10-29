@@ -2,12 +2,12 @@ import * as wt from '@waves/waves-transactions';
 
 import { log } from '$shared/services/log';
 
+import { getAddress } from '$shared/domain/constants';
+import { Duck, EnrichedDuck } from '$shared/types/cache-api';
 import { NODE_URL } from '../constants';
 import { getCollectiveFarmsObject } from '../models/mongo/farm';
-import helperService from '../services/HelperService';
 import ducksService from '../services/DucksService';
-import { Duck, EnrichedDuck } from '$shared/types/cache-api';
-import { getAddress } from '$shared/domain/constants';
+import helperService from '../services/HelperService';
 
 const getMasterAccountSeed = (): string => {
     if (process.env.NODE_ENV !== 'development') {

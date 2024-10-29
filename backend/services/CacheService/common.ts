@@ -1,6 +1,6 @@
+import { log } from '$shared/services/log';
 import { CacheApi, UrlParams } from '$shared/types';
 import { isDevOnlyEnv, singleton, urlString } from '$shared/utils';
-import { log } from '$shared/services/log';
 
 import { CACHE_READER_URL } from '../../constants';
 import { isPortTaken } from '../../utils';

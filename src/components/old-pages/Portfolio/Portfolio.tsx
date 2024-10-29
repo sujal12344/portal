@@ -1,55 +1,28 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React from 'react';
-import { bindActionCreators } from 'redux';
-import { Alert, Button, Modal, ModalBody, ModalFooter, ModalHeader } from 'reactstrap';
 import cn from 'classnames';
+import React from 'react';
+import { Trans, withTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 import { Redirect, useParams } from 'react-router-dom';
-import { Trans, withTranslation } from 'react-i18next';
+import { Alert, Button, Modal, ModalBody, ModalFooter, ModalHeader } from 'reactstrap';
+import { bindActionCreators } from 'redux';
 
-import type { IArtefact, Duckling } from '$shared/types';
 import { ITEM_GROUP, WEARABLE_ITEM_GROUP } from '$shared/constants';
-import { isAddress } from '$shared/domain/guards';
-import { isBredDuckling } from '$shared/domain/ducklings';
 import { getAddress } from '$shared/domain/constants';
+import { isBredDuckling } from '$shared/domain/ducklings';
+import { isAddress } from '$shared/domain/guards';
+import type { Duckling, IArtefact } from '$shared/types';
+import { AnimalCalls, AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
 import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 import { IMutantDetailsLocked, IMutantDetailsV2 } from '$shared/types/mutants';
-import { AnimalCalls, AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
-import { pluralize, singularize } from '$shared/utils';
 import { ITurtleDetailsLocked } from '$shared/types/turtles';
-
-import getUrl from '$/utils/getUrl';
-import { EDuckTabs } from '$/types/duck';
-import peteService from '$/services/api/pete';
-import useAuth from '$/hooks/useAuth';
-import { indexBy, not, prop } from '$/utils/functional';
-import { apiService } from '$/services/apiService';
-import mutantsService from '$/services/api/mutants';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import * as actions from '$/store/actions/actions';
-import ROUTES from '$/constants/routes';
-import ContentWrapper from '$/components/layout/ContentWrapper';
-import { authService } from '$/services/authentication';
-import Preloader from '$/components/common/Preloader';
-import artefactService from '$/services/api/artefact';
-import turtlesFarmingService from '$/services/api/turtles-farming';
-import transactionService from '$/services/api/transaction';
-import rebirthService from '$/services/api/rebirth';
-import rebirthTurtleService from '$/services/api/rebirth-turtle';
-import warsService from '$/services/api/wars';
-import babyDuckService from '$/services/api/baby-duck';
-import ducksService from '$/services/api/ducks';
-import shakeItService from '$/services/api/shakeIt';
-import duckHuntService from '$/services/api/duck-hunt';
-import veggFarmingService from '$/services/api/vegg-farming';
-import farmingService from '$/services/api/farming';
-import mutantsFarmingService from '$/services/api/mutants-farming';
-
-//import referralService from '$/services/api/referral';
-
+import { pluralize, singularize } from '$shared/utils';
 
 import {
+    AbstractArtefact,
+    Animal,
     ArGlasses,
+    Artefact,
     CardsContainer,
     DucklingCard,
     EmptyBeach,
@@ -57,50 +30,73 @@ import {
     FreeMantle,
     LootBox,
     RebirthGates,
-    AbstractArtefact,
-    Artefact,
-    Animal,
     Turtle,
 } from '$/components/Cards';
+import DuckV2 from '$/components/Cards/DuckV2';
+import EmptyMutarium from '$/components/Cards/EmptyMutarium';
+import EmptyStakingItem from '$/components/Cards/EmptyStakingItem';
+import Mutant from '$/components/Cards/Mutant';
+import PeteCard from '$/components/Cards/PeteCard/PeteCard';
+import ShakeItGates from '$/components/Cards/ShakeItGates';
 import WelcomeView from '$/components/WelcomeView';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
+import Preloader from '$/components/common/Preloader';
+import ContentWrapper from '$/components/layout/ContentWrapper';
+import ROUTES from '$/constants/routes';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import turtlesService from '$/services/api/turtles';
+import useAuth from '$/hooks/useAuth';
+import artefactService from '$/services/api/artefact';
+import babyDuckService from '$/services/api/baby-duck';
 import caninesService from '$/services/api/canines';
-import felinesService from '$/services/api/felines';
-import PeteCard from '$/components/Cards/PeteCard/PeteCard';
-import Mutant from '$/components/Cards/Mutant';
-import ShakeItGates from '$/components/Cards/ShakeItGates';
-import EmptyMutarium from '$/components/Cards/EmptyMutarium';
-import DuckV2 from '$/components/Cards/DuckV2';
 import caninesFarmingService from '$/services/api/canines-farming/instance';
-import EmptyStakingItem from '$/components/Cards/EmptyStakingItem';
-import rebirthCanineService from '$/services/api/rebirth-canine';
+import duckHuntService from '$/services/api/duck-hunt';
+import ducksService from '$/services/api/ducks';
+import farmingService from '$/services/api/farming';
+import felinesService from '$/services/api/felines';
 import felinesFarmingService from '$/services/api/felines-farming/instance';
+import mutantsService from '$/services/api/mutants';
+import mutantsFarmingService from '$/services/api/mutants-farming';
+import peteService from '$/services/api/pete';
+import rebirthService from '$/services/api/rebirth';
+import rebirthCanineService from '$/services/api/rebirth-canine';
 import rebirthFelineService from '$/services/api/rebirth-feline';
+import rebirthTurtleService from '$/services/api/rebirth-turtle';
+import shakeItService from '$/services/api/shakeIt';
+import transactionService from '$/services/api/transaction';
+import turtlesService from '$/services/api/turtles';
+import turtlesFarmingService from '$/services/api/turtles-farming';
+import veggFarmingService from '$/services/api/vegg-farming';
+import warsService from '$/services/api/wars';
+import { apiService } from '$/services/apiService';
+import { authService } from '$/services/authentication';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import * as actions from '$/store/actions/actions';
+import { EDuckTabs } from '$/types/duck';
+import { indexBy, not, prop } from '$/utils/functional';
+import getUrl from '$/utils/getUrl';
 
-import SelectDuckForArtefactModal from './components/Modals/DuckModal/SelectDuckForArtefactModal';
-import type { ICommonPageProps, ICommonPageState } from '../common.types';
-import ArtefactOpenModal from './components/ArtefactOpenModal';
 import CollapsablePagination from '../../common/CollapsablePagination';
-import { allMutantFarmData, findTabNameByIndex, getOrderByTypes, TabNames, Tabs } from './misc';
+import type { ICommonPageProps, ICommonPageState } from '../common.types';
+import './Portfolio.scss';
+import ArtefactOpenModal from './components/ArtefactOpenModal';
 import { BuyPerchPage } from './components/BuyPerchPage';
 import Filters from './components/Filters';
+import SelectArtefactForArtefactModal from './components/Modals/ArtefactModal/SelectArtefactForArtefactModal';
+import SelectDuckForArtefactModal from './components/Modals/DuckModal/SelectDuckForArtefactModal';
 import TopBar from './components/TopBar';
 import { getTriggerBlocks } from './components/TriggerBlock';
 import {
-    getDucksForSelectedPerch,
-    getTurtlesForSelectedBeach,
+    ITEMS_PER_PAGE,
     getArtefactsForSelectedItem,
     getCaninesForSelectedDocking,
+    getDucksForSelectedPerch,
     getFelinesForSelectedBattleground,
     getItemsOnPage,
     getItemsPerPage,
-    ITEMS_PER_PAGE,
     getMutantsForSelectedMutarium,
+    getTurtlesForSelectedBeach,
 } from './config';
-import './Portfolio.scss';
-import SelectArtefactForArtefactModal from './components/Modals/ArtefactModal/SelectArtefactForArtefactModal';
+import { TabNames, Tabs, allMutantFarmData, findTabNameByIndex, getOrderByTypes } from './misc';
 
 interface IStats {
     ducksEggProduction: string | number;

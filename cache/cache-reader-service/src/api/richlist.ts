@@ -1,9 +1,9 @@
 import express from 'express';
 
 import { apiListResolver } from '../domain/api';
-import { getRichlists, getExcludeds, getTotalCirculationEggs } from '../services/richlist-services';
-import getQueryParams from '../utils/getQueryParams';
+import { getExcludeds, getRichlists, getTotalCirculationEggs } from '../services/richlist-services';
 import { RichList } from '../types/richlist';
+import getQueryParams from '../utils/getQueryParams';
 
 const richlistRouter = express.Router();
 

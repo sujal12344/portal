@@ -1,5 +1,5 @@
-import type { HuntReward } from '$shared/types';
 import EventEmitter from '$shared/structures/EventEmitter';
+import type { HuntReward } from '$shared/types';
 
 type AREvents = {
     EGG_CAPTURED_ANIMATION_START: never;

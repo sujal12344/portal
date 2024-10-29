@@ -1,5 +1,5 @@
-import React, { forwardRef, ReactNode, SyntheticEvent, useEffect, useRef } from 'react';
 import cn from 'classnames';
+import { forwardRef, ReactNode, SyntheticEvent, useEffect, useRef } from 'react';
 
 import st from './InputWithIcon.module.scss';
 

@@ -1,29 +1,29 @@
+import cn from 'classnames';
 import { FC, useContext } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import cn from 'classnames';
 import { generatePath, useLocation } from 'react-router';
 
+import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { IArtefact } from '$shared/types';
 import { AnimalColorsProps, AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
-import { ANIMAL_PROPERTIES } from '$shared/constants';
 
-import Swal from '$/components/Swal';
 import icoTooltip from '$/assets/sprite/tooltip.svg';
+import Swal from '$/components/Swal';
 import Icon from '$/components/common/Icon';
-import useAuth from '$/hooks/useAuth';
-import useArtefactUser from '$/hooks/items/useArtefactUser';
-import useFreeGene from '$/hooks/useFreeGene';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { showSuccessMessage } from '$/services/utils';
-import { SwalType } from '$/components/common/SwalWrapper/interface';
 import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
-import { claimContext } from '$/pages/AnimalBreedingPage/context';
+import { SwalType } from '$/components/common/SwalWrapper/interface';
 import { ROUTES } from '$/constants';
+import useArtefactUser from '$/hooks/items/useArtefactUser';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useFreeGene from '$/hooks/useFreeGene';
+import { claimContext } from '$/pages/AnimalBreedingPage/context';
 import AnimalPreview from '$/pages/HatchAnimalPage/AnimalPreview';
+import { showSuccessMessage } from '$/services/utils';
 
-import st from './HatchedAnimalCard.module.scss';
 import { Card } from '../Card';
+import st from './HatchedAnimalCard.module.scss';
 
 interface IProps {
     animalClaimedSwalOptions;

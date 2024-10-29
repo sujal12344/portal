@@ -1,10 +1,10 @@
-import { promisify } from 'util';
 import { Document, Model, model, Schema } from 'mongoose';
+import { promisify } from 'util';
 
 import type { IDuckType } from '$shared/types';
 
-import { getCacheData, redisClient, removeCachedData, setCacheData } from '../../../cache';
 import { WarsResponseMessage } from '$shared/enums';
+import { getCacheData, redisClient, removeCachedData, setCacheData } from '../../../cache';
 
 // TODO: Maybe referencing through 'this' could help eliminate this suppression
 /* eslint-disable @typescript-eslint/no-use-before-define */

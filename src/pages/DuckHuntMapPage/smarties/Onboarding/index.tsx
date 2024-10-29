@@ -1,11 +1,11 @@
-import { RefObject, useCallback, useMemo, useRef, useState, VFC } from 'react';
-import { Tooltip } from 'reactstrap';
 import cn from 'classnames';
 import dayjs from 'dayjs';
+import { RefObject, useCallback, useMemo, useRef, useState, VFC } from 'react';
+import { Tooltip } from 'reactstrap';
 
+import { getHuntOnboardingWasCompleted, setHuntOnboardingWasCompleted } from '$/browser/localStorage';
 import Button from '$/components/common/Button';
 import Timer, { TimeFormatsEnum } from '$/components/common/Timer';
-import { getHuntOnboardingWasCompleted, setHuntOnboardingWasCompleted } from '$/browser/localStorage';
 
 import goldenEgg from '../../assets/golden-egg.png';
 import stepInfo from './config';

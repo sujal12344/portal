@@ -5,8 +5,8 @@ import CommonBreedingService from '$shared/services/breeding';
 
 import { DUXPLORER_URL } from '$/constants';
 
-import helperService from '../helper';
 import assetsService from '../assets';
+import helperService from '../helper';
 import transactionService from '../transaction';
 
 class FrontendBreedingService extends CommonBreedingService {

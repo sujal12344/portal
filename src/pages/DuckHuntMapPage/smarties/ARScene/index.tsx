@@ -1,4 +1,4 @@
-import React, { createRef, memo, Suspense, useEffect, useRef } from 'react';
+import { createRef, memo, Suspense, useEffect, useRef } from 'react';
 import { useSetRecoilState } from 'recoil';
 
 import { Canvas } from '@react-three/fiber';
@@ -6,17 +6,17 @@ import { Canvas } from '@react-three/fiber';
 import type { HuntEgg } from '$shared/types';
 import { isDevEnv } from '$shared/utils';
 
-import duckHuntService from '$/services/api/duck-hunt';
-import loggerService from '$/services/LoggerService';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import duckHuntService from '$/services/api/duck-hunt';
+import loggerService from '$/services/LoggerService';
 
-import EggModel from './EggModel';
-import LocationBasedAR from './LocationBasedAR';
-import arSceneEventBus from './ARSceneEventBus';
-import Debug from './Debug';
 import { arSceneCanCaptureAtom, arSceneOpenedAtom, nearestEggAtom, rewardAtom, rewardErrorAtom } from '../../state';
 import classes from './ARScene.module.scss';
+import arSceneEventBus from './ARSceneEventBus';
+import Debug from './Debug';
+import EggModel from './EggModel';
+import LocationBasedAR from './LocationBasedAR';
 
 interface Props {
     egg: HuntEgg;

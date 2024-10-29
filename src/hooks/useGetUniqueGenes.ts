@@ -1,11 +1,11 @@
 import { PossibleDuck, PossibleTurtle, WithRarityParams } from '$shared/types';
-import { PossibleMutant } from '$shared/types/mutants';
 import { PossibleAnimal } from '$shared/types/animals';
+import { PossibleMutant } from '$shared/types/mutants';
 import { WithFarmPowerParams } from '$shared/types/turtles';
 
 import useChanceToGetDuck from './duck/useChanceToGetDuck';
-import useChanceToGetMutant from './mutant/useChanceToGetMutant';
 import useChanceToGetTurtle from './duck/useChanceToGetTurtle';
+import useChanceToGetMutant from './mutant/useChanceToGetMutant';
 
 /* eslint-disable react-hooks/rules-of-hooks */
 const useGetUniqueGenes = (firstGenotype: string, secondGenotype: string): Record<string, number> => {

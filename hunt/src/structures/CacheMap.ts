@@ -82,12 +82,15 @@ class CacheMap<K extends keyof any = string, D = any> {
     }
 
     toRecord() {
-        return [...this.map.entries()].reduce((record, [key, cache]) => {
-            if (cache.data) {
-                record[key] = cache.data;
-            }
-            return record;
-        }, {} as Record<K, D>);
+        return [...this.map.entries()].reduce(
+            (record, [key, cache]) => {
+                if (cache.data) {
+                    record[key] = cache.data;
+                }
+                return record;
+            },
+            {} as Record<K, D>,
+        );
     }
 }
 

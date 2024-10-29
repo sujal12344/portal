@@ -36,7 +36,9 @@ $offset-y: 50px;
     font-size: $s-font-size;
     opacity: 0;
     visibility: hidden;
-    transition: 0.2s opacity, 0.2s visibility;
+    transition:
+        0.2s opacity,
+        0.2s visibility;
     width: max-content;
 
     .showHint & {

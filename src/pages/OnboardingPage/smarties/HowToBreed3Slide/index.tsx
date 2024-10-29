@@ -1,10 +1,10 @@
-import { Trans } from 'react-i18next';
 import { useEffect, useRef } from 'react';
+import { Trans } from 'react-i18next';
 import { useRecoilValue } from 'recoil';
 
-import duckElon from '$/assets/svg/ducks/elon.svg';
 import duckDramaQueen from '$/assets/svg/ducks/drama-queen.svg';
 import duckling from '$/assets/svg/ducks/duckling.svg';
+import duckElon from '$/assets/svg/ducks/elon.svg';
 import useWindowSize from '$/hooks/useWindowSize';
 
 import DuckScheme from '../../components/DuckScheme';

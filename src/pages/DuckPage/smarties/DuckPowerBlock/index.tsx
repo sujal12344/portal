@@ -1,13 +1,13 @@
 import { FC } from 'react';
-import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 
 import Title from '$/components/common/Title';
 import { useDuckDetails } from '$/hooks/duck';
 
 import ContentBlock from '../../components/ContentBlock';
-import DuckPowerItem from './DuckPowerItem';
 import st from './DuckPowerBlock.module.scss';
+import DuckPowerItem from './DuckPowerItem';
 
 const DuckPowerBlock: FC = () => {
     const { t } = useTranslation();

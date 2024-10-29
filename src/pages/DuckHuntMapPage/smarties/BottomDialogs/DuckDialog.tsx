@@ -1,10 +1,9 @@
-import React from 'react';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 
 import BottomDialog from '$/components/duck-hunt/BottomDialog';
 import BottomDialogRow from '$/components/duck-hunt/BottomDialogRow';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useDistanceFromUser from '$/hooks/geolocations/useDistanceFromUser';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { currentBottomDialogAtom, selectedDuckAtom } from '../../state';
 

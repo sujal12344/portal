@@ -46,4 +46,4 @@ const filesContent = {
     }),
 };
 
-export { filesContent, engLanguageFile };
+export { engLanguageFile, filesContent };

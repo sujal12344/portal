@@ -1,12 +1,12 @@
-import { BreedingMutantParams } from '$shared/types/mutants';
 import { ILastBlockHeader } from '$shared/types';
+import { BreedingMutantParams } from '$shared/types/mutants';
 
-import useAuth from '$/hooks/useAuth';
+import { userEGGBalanceQueryKey, userWavesBalanceQueryKey } from '$/hooks/balances';
 import useLastBlock, { lastBlockQueryKey } from '$/hooks/blockchain/useLastBlock';
+import useBreedingMutants, { breedingMutantsQueryKey } from '$/hooks/mutant/useBreedingMutants';
+import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { userEGGBalanceQueryKey, userWavesBalanceQueryKey } from '$/hooks/balances';
-import useBreedingMutants, { breedingMutantsQueryKey } from '$/hooks/mutant/useBreedingMutants';
 
 interface PageData {
     breedingMutants: BreedingMutantParams[] | undefined;

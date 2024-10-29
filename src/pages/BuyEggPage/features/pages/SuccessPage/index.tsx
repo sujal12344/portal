@@ -1,12 +1,12 @@
 import { Trans } from 'react-i18next';
 import { generatePath } from 'react-router';
 
-import ROUTES from '$/constants/routes';
-import { WelcomeContent } from '$/components/WelcomeView';
-import Text from '$/components/common/Text';
-import marketplaceIcon from '$/assets/svg/button-circles/marketplace.svg';
 import eggsIcon from '$/assets/svg/button-circles/eggs.svg';
+import marketplaceIcon from '$/assets/svg/button-circles/marketplace.svg';
+import { WelcomeContent } from '$/components/WelcomeView';
 import WelcomeLink from '$/components/WelcomeView/WelcomeLink';
+import Text from '$/components/common/Text';
+import ROUTES from '$/constants/routes';
 
 import Page from '../../components/Page';
 import { useBuyWithCrypto } from '../../context';

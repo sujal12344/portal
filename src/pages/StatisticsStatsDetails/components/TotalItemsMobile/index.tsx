@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 
 import { Lap } from '$shared/types/warsStats';
 
-import TotalItem from '../TotalItem';
 import st from '../../StatisticsStatsDetails.module.css';
+import TotalItem from '../TotalItem';
 
 interface IProps {
     lapDetails: Lap | undefined;

@@ -1,7 +1,7 @@
 import CommonPeteService from '$shared/services/pete/CommonPeteService';
 import assetsService from './AssetsService';
-import helperService from './HelperService';
 import auctionService from './AuctionService';
+import helperService from './HelperService';
 
 class BackendPeteService extends CommonPeteService {
     helperService = helperService;

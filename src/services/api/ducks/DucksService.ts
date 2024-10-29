@@ -1,29 +1,29 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import type { DuckConnection, IDuckDetails, WithHuntParams } from '$shared/types';
-import { urlString } from '$shared/utils';
+import { getAddress } from '$shared/domain/constants';
 import { isAddress } from '$shared/domain/guards';
 import CommonDucksService from '$shared/services/ducks';
-import { WithRentalParams } from '$shared/types/hunt';
+import type { DuckConnection, IDuckDetails, WithHuntParams } from '$shared/types';
 import { IDuckDetailsLocked, IDuckDetailsV2, IPets } from '$shared/types/ducks';
-import { getAddress } from '$shared/domain/constants';
+import { WithRentalParams } from '$shared/types/hunt';
+import { urlString } from '$shared/utils';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
 
-import helperService from '../helper';
-import auctionsService from '../auctions';
-import breedingService from '../breeding';
 import artefactService from '../artefact';
 import assetsService from '../assets';
-import productionService from '../production';
+import auctionsService from '../auctions';
+import breedingService from '../breeding';
 import { duckHouseService, megaDuckHouseService, xmasStbleService } from '../duck-houses';
-import stakedDuckService from '../staked-duck';
 import duckHuntService from '../duck-hunt';
-import rentalDucksService from '../rental-ducks';
-import warsService from '../wars';
-import incubatorService from '../incubator';
-import scanService from '../scan';
-import veggFarmingService from '../vegg-farming';
 import farmingService from '../farming';
+import helperService from '../helper';
+import incubatorService from '../incubator';
+import productionService from '../production';
+import rentalDucksService from '../rental-ducks';
+import scanService from '../scan';
+import stakedDuckService from '../staked-duck';
+import veggFarmingService from '../vegg-farming';
+import warsService from '../wars';
 
 class FrontendDucksService extends CommonDucksService {
     helperService = helperService;

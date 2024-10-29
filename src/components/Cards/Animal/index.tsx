@@ -1,28 +1,28 @@
-import React, { FC, ReactNode, useMemo, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC, ReactNode, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
 import { AnimalColorsProps, AnimalType, IAnimalDetailsLocked, IAnimalDetailsV2 } from '$shared/types/animals';
 
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { useAnimalParams } from '$/hooks/animals';
-import getUrl from '$/utils/getUrl';
-import ROUTES from '$/constants/routes';
-import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
-import { EAnimalTabs, TAnimalCardFooter } from '$/types/animal';
-import Title from '$/components/common/Title';
 import AnimalTags from '$/components/animal/AnimalTags';
 import { Props as ButtonProps } from '$/components/common/Button';
-import { getToClaim } from '$/utils/ducks';
-import useAnimalDetailsV2 from '$/hooks/animals/useAnimalDetailsV2';
+import Title from '$/components/common/Title';
 import Achievements from '$/components/duck/Achievements';
+import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
+import ROUTES from '$/constants/routes';
+import { useAnimalParams } from '$/hooks/animals';
+import useAnimalDetailsV2 from '$/hooks/animals/useAnimalDetailsV2';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { EAnimalTabs, TAnimalCardFooter } from '$/types/animal';
+import { getToClaim } from '$/utils/ducks';
+import getUrl from '$/utils/getUrl';
 
 import { Card, CardTemplate } from '../Card';
-import { getButtonDisabled, getButtonText, getOnClick } from './config';
 import st from './Animal.module.scss';
 import AnimalCoverContent from './AnimalCoverContent';
+import { getButtonDisabled, getButtonText, getOnClick } from './config';
 
 export interface IProps {
     isAuth?: boolean;

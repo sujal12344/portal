@@ -2,8 +2,8 @@ import { useMutation, UseMutationResult } from 'react-query';
 
 import { ICheat } from '$shared/types/hunt';
 
-import duckHuntService from '$/services/api/duck-hunt';
 import useAuth from '$/hooks/useAuth';
+import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
 
 const useBlockUser = (): UseMutationResult<ICheat, unknown, { cheat: ICheat; date: string }> => {

@@ -1,7 +1,7 @@
 import { ICollectiveFarmReward, ICollectiveFarmRewardPayment, ICollectiveFarms } from '$shared/types';
 
-import { getBaseUrl } from './common';
 import helperService from '../HelperService';
+import { getBaseUrl } from './common';
 
 export const fetchCollectiveFarms = async (): Promise<ICollectiveFarms[]> => {
     const baseUrl = await getBaseUrl();

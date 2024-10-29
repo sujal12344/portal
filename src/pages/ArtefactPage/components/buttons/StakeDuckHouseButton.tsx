@@ -1,10 +1,9 @@
-import React from 'react';
 import { Trans } from 'react-i18next';
 
 import type { IArtefact } from '$shared/types';
 
-import useStakeableDuckHouseHandler from '$/hooks/items/useStakeableDuckHouseHandler';
 import useDuckHouseDucks from '$/hooks/items/useDuckHouseDucks';
+import useStakeableDuckHouseHandler from '$/hooks/items/useStakeableDuckHouseHandler';
 
 import ActionButton from './ActionButton';
 

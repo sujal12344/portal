@@ -5,8 +5,8 @@ import { memo } from 'react';
 import { DATE, SHORT_DAY } from '$/constants';
 import { AdminHuntCaughtEggsStatsForCalendar, AdminHuntDailyCaughtEggsReward } from '$/types/duck';
 
-import styles from './HuntCaughtEggsCalendar.module.css';
 import CalendarCell from './CalendarCell';
+import styles from './HuntCaughtEggsCalendar.module.css';
 
 interface Props {
     currentMonth: Date;

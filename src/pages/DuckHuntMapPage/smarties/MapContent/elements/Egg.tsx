@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { MapMarker } from '$/components/Map';
 
 interface Props {

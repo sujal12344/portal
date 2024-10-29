@@ -1,9 +1,9 @@
 import axios from 'axios';
 
-import type { BlockHeader } from '../types';
 import { configService } from '../config/ConfigService';
-import { BackendException } from '../structures/exceptions';
 import CacheMap from '../structures/CacheMap';
+import { BackendException } from '../structures/exceptions';
+import type { BlockHeader } from '../types';
 import { log, measureTimeSpent } from '../utils';
 
 const NODE_URL = configService.getValue('NODE_URL');

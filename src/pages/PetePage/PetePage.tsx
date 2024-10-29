@@ -1,16 +1,16 @@
 import { useEffect } from 'react';
 
-import ContentWrapper from '$/components/layout/ContentWrapper';
 import Preloader from '$/components/common/Preloader';
+import ContentWrapper from '$/components/layout/ContentWrapper';
 import peteService from '$/services/api/pete';
 
+import Footer from './Footer';
+import SidePanel from './SidePanel';
+import Tags from './components/Tags';
 import useAuctionHandlers from './hooks/useAuctionHandlers';
 import usePageData from './hooks/usePageData';
 import usePageParams from './hooks/usePageParams';
 import usePlaceBidHandlers from './hooks/usePlaceBidHandlers';
-import Tags from './components/Tags';
-import SidePanel from './SidePanel';
-import Footer from './Footer';
 
 const PetePage = (): JSX.Element => {
     const {

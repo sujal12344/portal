@@ -1,12 +1,11 @@
-import * as uws from 'uWebSockets.js';
 import { IncomingMessage } from 'http';
+import * as uws from 'uWebSockets.js';
 
-import { Context, ParamContext, RouteParameters, RouteHandler, RouteMiddleware } from '../types';
 import { ONE_SECOND } from '../constants';
 import RequestContext from '../structures/RequestContext';
 import { AbortException, RequestException } from '../structures/exceptions';
+import { Context, ParamContext, RouteHandler, RouteMiddleware, RouteParameters } from '../types';
 import { log } from '../utils';
-import { UserData } from 'aws-sdk/clients/ec2';
 
 type UwsHandler = (res: uws.HttpResponse, req: uws.HttpRequest) => void;
 

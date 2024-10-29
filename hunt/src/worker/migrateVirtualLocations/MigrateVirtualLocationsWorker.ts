@@ -1,7 +1,7 @@
-import { MigrateVirtualLocationsQueue } from './MigrateVirtualLocationsWorkerQueue';
-import { mongoService } from '../../database';
 import { LocationTypesEnum } from '../../config/types';
+import { mongoService } from '../../database';
 import goldenEggModel from '../../database/models/golden-eggs';
+import { MigrateVirtualLocationsQueue } from './MigrateVirtualLocationsWorkerQueue';
 
 export default async function MigrateVirtualLocationsWorker(): Promise<void> {
     MigrateVirtualLocationsQueue.process(1, async (_, done) => {

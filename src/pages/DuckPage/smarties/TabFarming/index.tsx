@@ -5,23 +5,23 @@ import { useParams } from 'react-router';
 import { toEggs } from '$shared/domain/amounts';
 import { DuckLinks } from '$shared/utils/links';
 
-import Title from '$/components/common/Title';
+import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
 import Text from '$/components/common/Text';
-import Button from '$/components/common/Button';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import Title from '$/components/common/Title';
 import { PerchContext, usePerches, usePerchPrice } from '$/hooks/items/UsePerches';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
-import ContentBlock from '../../components/ContentBlock';
 import BulletList from '../../components/BulletList';
-import st from './TabFarming.module.scss';
-import GUIDE_TEXT from './config';
+import ContentBlock from '../../components/ContentBlock';
 import Header from '../../components/Header';
-import { useOwnedByCurrentAddress } from '../../hooks';
-import useFarmingHandlers from './hooks';
 import LockedIfBusy from '../../components/LockedIfBusy';
-import ListPerches from '../PerchBlock/ListPerches/listPerches';
 import { TRANSACTION_FEE } from '../../config';
+import { useOwnedByCurrentAddress } from '../../hooks';
+import ListPerches from '../PerchBlock/ListPerches/listPerches';
+import GUIDE_TEXT from './config';
+import useFarmingHandlers from './hooks';
+import st from './TabFarming.module.scss';
 
 const TabFarming: FC<{ owner: string }> = ({ owner }) => {
     const { nftId } = useParams<{ nftId: string }>();

@@ -1,5 +1,5 @@
-import React, { ReactNode } from 'react';
 import cn from 'classnames';
+import { ReactNode } from 'react';
 
 import st from './WelcomeView.module.scss';
 

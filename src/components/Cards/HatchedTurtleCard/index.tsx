@@ -1,9 +1,9 @@
-import React, { FC } from 'react';
-import { Trans } from 'react-i18next';
 import cn from 'classnames';
+import { FC } from 'react';
+import { Trans } from 'react-i18next';
 
-import Swal from '$/components/Swal';
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
+import Swal from '$/components/Swal';
 
 import { Card } from '../Card';
 import st from './HatchedTurtleCard.module.scss';

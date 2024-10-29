@@ -1,15 +1,14 @@
 import { binary, schemas } from '@waves/marshall';
 import { address, concat, stringToBytes, verifySignature } from '@waves/ts-lib-crypto';
 
-import type { IAuthorization } from '../config/types';
-import { AuthorizationException, RequestException } from '../structures/exceptions';
-import { isAddress } from '../domain/guards';
-import { getAuthParams } from '../domain/auth';
-import { middleware } from '../domain/server-helpers';
 import adminService from '../AdminService';
-import cheatsDetectionService from '../CheatsDetectionService';
-import { isProdEnv } from '../utils';
 import apiService from '../ApiService';
+import cheatsDetectionService from '../CheatsDetectionService';
+import type { IAuthorization } from '../config/types';
+import { getAuthParams } from '../domain/auth';
+import { isAddress } from '../domain/guards';
+import { middleware } from '../domain/server-helpers';
+import { AuthorizationException, RequestException } from '../structures/exceptions';
 const serializerFromSchema = binary.serializerFromSchema(schemas.txFields.data[1]);
 
 export const validateAuthorization = (userAddress: string, authorization: IAuthorization) => {

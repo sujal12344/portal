@@ -1,17 +1,17 @@
-import type { IDuck, TUserLocation, TSocketMessage, TLocation } from '../config/types';
-import { RopeStatusEnum, SocketMessageTypesEnum } from '../config/types';
-import ducksRepository from '../repository/ducks';
-import cheatsDetectionService from '../CheatsDetectionService';
-import userLocationsService from '../services/user-locations';
-import ropeService from '../services/rope';
+import axios from 'axios';
 import appConfigService from '../AppConfigService';
+import cheatsDetectionService from '../CheatsDetectionService';
 import huntService from '../HuntService';
 import userSettingsService from '../UserSettingsService';
-import goldenEggsServices from '../services/golden-eggs';
+import type { IDuck, TLocation, TSocketMessage, TUserLocation } from '../config/types';
+import { RopeStatusEnum, SocketMessageTypesEnum } from '../config/types';
+import { IFarm } from '../database/models/farms';
 import ducksStorage from '../local-storages/ducks';
 import farmsStorage from '../local-storages/farms';
-import { IFarm } from '../database/models/farms';
-import axios from 'axios';
+import ducksRepository from '../repository/ducks';
+import goldenEggsServices from '../services/golden-eggs';
+import ropeService from '../services/rope';
+import userLocationsService from '../services/user-locations';
 
 type Egg = {
     id: string;

@@ -1,11 +1,11 @@
 import { FC, ReactElement, useEffect, useState } from 'react';
 
-import type { Gameplay, GameplayAction, GameplayPlayer, GameplayTurnState } from '$shared/types';
-import { GameplayActionTarget, GameplayActionType } from '$shared/enums';
 import { calculateDefencePointsCount } from '$shared/domain/gameplay';
+import { GameplayActionTarget, GameplayActionType } from '$shared/enums';
+import type { Gameplay, GameplayAction, GameplayPlayer, GameplayTurnState } from '$shared/types';
 
-import classes from './TargetPoints.module.sass';
 import RoundFeedback, { RoundFeedbackItem } from '../../Gameplay/RoundFeedback';
+import classes from './TargetPoints.module.sass';
 
 const attackTargets: GameplayActionTarget[] = [
     GameplayActionTarget.Up,

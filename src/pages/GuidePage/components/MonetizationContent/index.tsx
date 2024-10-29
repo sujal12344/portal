@@ -2,11 +2,11 @@ import { FC } from 'react';
 
 import { use100RarityEggProduction } from '$/hooks/balances';
 
+import st from './MonetizationContent.module.scss';
 import MonetizationItem from './MonetizationItem';
 import farmingImg from './assets/farming.svg';
 import metaverseImg from './assets/metaverseImg.svg';
 import tradeImg from './assets/trade.svg';
-import st from './MonetizationContent.module.scss';
 
 const MonetizationContent: FC = () => {
     const eggProduction = use100RarityEggProduction();

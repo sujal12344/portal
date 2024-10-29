@@ -3,13 +3,13 @@ import React, { useEffect, useState } from 'react';
 import { RebirthProps } from '$shared/types';
 import { AnimalType } from '$shared/types/animals';
 
+import arGlasses from '$/assets/svg/optic-glasses.svg';
 import Title from '$/components/common/Title';
 import artefactService from '$/services/api/artefact';
-import arGlasses from '$/assets/svg/optic-glasses.svg';
-import staticsService from '$/services/statics';
 import ducksService from '$/services/api/ducks';
-import { showErrorMessage } from '$/services/utils';
 import turtlesService from '$/services/api/turtles';
+import staticsService from '$/services/statics';
+import { showErrorMessage } from '$/services/utils';
 import { getBeachUrl, getDockingUrl, getPerchUrl, getStakingItemUrl } from '$/utils/cards';
 
 import st from './RebirthPreview.module.scss';

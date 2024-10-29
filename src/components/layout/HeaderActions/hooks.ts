@@ -1,14 +1,14 @@
 import { FormEventHandler, SyntheticEvent, useState } from 'react';
+import { Return } from 'react-cool-onclickoutside';
 import { useHistory } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { Return } from 'react-cool-onclickoutside';
 
 import { isAddress } from '$shared/domain/guards';
 
-import { useToggleOpen } from '$/hooks/useToggleOpen';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import getUrl from '$/utils/getUrl';
 import ROUTES from '$/constants/routes';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { useToggleOpen } from '$/hooks/useToggleOpen';
+import getUrl from '$/utils/getUrl';
 
 type TUseSearch = {
     isShowSearch: boolean;

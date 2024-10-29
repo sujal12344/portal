@@ -6,9 +6,9 @@ import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '../constants';
 import assetsService from './AssetsService';
 import auctionService from './AuctionService';
 import cacheService from './CacheService';
+import helperService from './HelperService';
 import mutantsBreedingService from './MutantsBreedingService';
 import mutantsFarmingService from './MutantsFarmingService';
-import helperService from './HelperService';
 import productionService from './ProductionService';
 import scanService from './ScanService';
 

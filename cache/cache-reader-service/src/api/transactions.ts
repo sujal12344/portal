@@ -1,7 +1,7 @@
 import express from 'express';
 
-import transactionsServices from '../services/transactions-services';
 import { apiEntityResolver } from '../domain/api';
+import transactionsServices from '../services/transactions-services';
 
 const transactionsRouter = express.Router();
 

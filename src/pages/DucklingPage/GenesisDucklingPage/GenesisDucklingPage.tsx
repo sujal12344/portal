@@ -1,23 +1,22 @@
-import React from 'react';
+import { Trans } from 'react-i18next';
 import { generatePath } from 'react-router';
 import { Redirect } from 'react-router-dom';
-import { Trans } from 'react-i18next';
 
-import { ROUTES } from '$/constants';
-import useAuth from '$/hooks/useAuth';
-import { useRouteParams } from '$/hooks/react-router';
-import useBabyDuckDetails from '$/hooks/baby-ducks/useBabyDuckDetails';
 import Preloader from '$/components/common/Preloader';
 import Tag from '$/components/common/Tag';
+import { ROUTES } from '$/constants';
+import useBabyDuckDetails from '$/hooks/baby-ducks/useBabyDuckDetails';
+import { useRouteParams } from '$/hooks/react-router';
+import useAuth from '$/hooks/useAuth';
 
+import FeedLimitBlock from '../components/FeedLimitBlock';
+import FeedingRules, { FeedingRule } from '../components/FeedingRules';
+import Header from '../components/Header';
+import Image from '../components/Image';
+import LevelBlock from '../components/LevelBlock';
+import Probabilities from '../components/Probabilities';
 import { useFeedLimit } from './hooks';
 import Feed from './smarties/Feed';
-import Image from '../components/Image';
-import Header from '../components/Header';
-import LevelBlock from '../components/LevelBlock';
-import FeedLimitBlock from '../components/FeedLimitBlock';
-import Probabilities from '../components/Probabilities';
-import FeedingRules, { FeedingRule } from '../components/FeedingRules';
 import TurnIntoDuck from './smarties/TurnIntoDuck';
 
 import './GenesisDucklingPage.scss';

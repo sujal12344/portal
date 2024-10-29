@@ -3,10 +3,10 @@ import axios from 'axios';
 import { getAddress, getAssetID } from '$shared/domain/constants';
 import { urlString } from '$shared/utils';
 
-import type { ITransactions } from '$/types';
 import { DATA_SERVICE_URL } from '$/constants';
 import collectiveFarmService from '$/services/api/collective-farm';
 import transactionService from '$/services/api/transaction';
+import type { ITransactions } from '$/types';
 
 import type { IUserPageHistory } from './types';
 

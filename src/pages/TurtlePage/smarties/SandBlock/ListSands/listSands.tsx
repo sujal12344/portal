@@ -1,19 +1,19 @@
-import React, { FC, useContext, useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC, useContext, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 
-import { isJackpot } from '$shared/domain/ducks';
 import { TURTLE_COLORS } from '$shared/constants';
+import { isJackpot } from '$shared/domain/ducks';
 
 import Title from '$/components/common/Title';
-import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 import { SandContext, useSand, useSandPrice } from '$/hooks/items/UseSand';
 import { useTurtleDetailsV2 } from '$/hooks/turtle';
+import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 
-import st from './listSands.module.scss';
 import SelectedButton from '../SelectButton/SelectButton';
 import ShowSand from '../ShowSand';
+import st from './listSands.module.scss';
 
 const ListSands: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();

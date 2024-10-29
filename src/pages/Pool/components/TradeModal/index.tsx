@@ -1,25 +1,25 @@
 import { FC, useContext, useEffect, useMemo, useState } from 'react';
 import { Trans } from 'react-i18next';
 
-import { noop } from '$shared/utils';
 import { getAssetID } from '$shared/domain/constants';
 import DECIMALS from '$shared/domain/decimals';
+import { noop } from '$shared/utils';
 
+import Button from '$/components/common/Button';
 import Modal from '$/components/common/Modal';
 import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
-import { useOnEscapePress } from '$/hooks/useToggleOpen';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import AMMPoolService from '$/services/api/AMM-pool';
+import { useOnEscapePress } from '$/hooks/useToggleOpen';
 import useTrade from '$/pages/Pool/hooks/useTrade';
+import AMMPoolService from '$/services/api/AMM-pool';
 
-import classes from './TradeModal.module.css';
-import Converter from '../Converter';
-import { TradeData } from '../../types';
-import useBuyWithCrypto from '../../hooks';
-import Footer from './Footer';
-import { useTradeOptions } from '../../hooks/useTradeOptions';
 import { BuyWithCryptoContext } from '../../context';
+import useBuyWithCrypto from '../../hooks';
+import { useTradeOptions } from '../../hooks/useTradeOptions';
+import { TradeData } from '../../types';
+import Converter from '../Converter';
+import Footer from './Footer';
+import classes from './TradeModal.module.css';
 
 type Props = { isOpen: boolean; setIsOpen: (boolean) => void };
 

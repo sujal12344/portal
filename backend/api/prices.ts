@@ -1,11 +1,11 @@
 import express from 'express';
 
 import DECIMALS from '$shared/domain/decimals';
-import { logError } from '$shared/services/log';
 import { httpClientErrorHandler } from '$shared/domain/exceptions';
+import { logError } from '$shared/services/log';
 
-import exchangersService from '../services/ExchangersService';
 import BadRequestException from '../exceptions/BadRequestException';
+import exchangersService from '../services/ExchangersService';
 
 const pricesRouter = express.Router();
 

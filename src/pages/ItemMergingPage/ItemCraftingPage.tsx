@@ -6,12 +6,12 @@ import useArtefactUser from '$/hooks/items/useArtefactUser';
 import useAuth from '$/hooks/useAuth';
 import artefactService from '$/services/api/artefact';
 
-import arrowRight from './assets/arrowRight.svg';
 import st from './ItemCraftingPage.module.scss';
-import TransactionButton from './components/TransactionButton/TransactionButton';
-import MobilePopOver from './components/MobilePopOver/MobilePopOver';
-import useFetchMergingItemsByDataTx from './assets/useFetchMergingItemsByDataTx';
+import arrowRight from './assets/arrowRight.svg';
 import { MergeableProps } from './assets/types';
+import useFetchMergingItemsByDataTx from './assets/useFetchMergingItemsByDataTx';
+import MobilePopOver from './components/MobilePopOver/MobilePopOver';
+import TransactionButton from './components/TransactionButton/TransactionButton';
 
 const ItemCraftPage = (): JSX.Element => {
     const { userAddress } = useAuth();

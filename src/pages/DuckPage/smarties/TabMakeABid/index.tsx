@@ -1,23 +1,23 @@
 import { FC } from 'react';
-import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 
 import { AnimalType } from '$shared/types/animals';
 
-import { useDuckDetails } from '$/hooks/duck';
-import { useEggBalance, useWavesBalance } from '$/hooks/balances';
-import Input from '$/components/common/Input';
 import Button from '$/components/common/Button';
-import useTurtleDetailsV2 from '$/hooks/turtle/useTurtleDetailsV2';
+import Input from '$/components/common/Input';
 import { useAnimalDetailsV2 } from '$/hooks/animals';
+import { useEggBalance, useWavesBalance } from '$/hooks/balances';
+import { useDuckDetails } from '$/hooks/duck';
+import useTurtleDetailsV2 from '$/hooks/turtle/useTurtleDetailsV2';
 
+import ContentBlock from '../../components/ContentBlock';
 import Header from '../../components/Header';
 import Statistics from '../../components/Statistics';
-import ContentBlock from '../../components/ContentBlock';
 import { useBids } from '../../hooks';
-import { useMakeABidHandlers, useMakeBid } from './hooks';
-import getStatisticsItems from './config';
 import st from './TabMakeABid.module.scss';
+import getStatisticsItems from './config';
+import { useMakeABidHandlers, useMakeBid } from './hooks';
 
 interface PropsTabMakeABid {
     animal?: AnimalType;

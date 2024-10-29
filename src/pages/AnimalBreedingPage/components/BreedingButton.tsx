@@ -3,30 +3,30 @@ import { useTranslation } from 'react-i18next';
 import { Spinner } from 'reactstrap';
 
 import { toEggs } from '$shared/domain/amounts';
-import { singularize } from '$shared/utils';
 import { AnimalType } from '$shared/types/animals';
+import { singularize } from '$shared/utils';
 
 import Button from '$/components/common/Button';
+import { userEGGBalanceQueryKey } from '$/hooks/balances';
+import { couponsQueryKey } from '$/hooks/balances/useCoupons';
+import { ducksForBreedingQueryKey } from '$/hooks/duck/useDucksForBreeding';
+import useBreedingPriceMutants from '$/hooks/mutant/useBreedingPriceMutants';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useAllBreedingDiscountedPrices from '$/hooks/prices/useAllBreedingDiscountedPrices';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import babyDuckService from '$/services/api/baby-duck';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { userEGGBalanceQueryKey } from '$/hooks/balances';
-import { couponsQueryKey } from '$/hooks/balances/useCoupons';
-import { ducksForBreedingQueryKey } from '$/hooks/duck/useDucksForBreeding';
-import useAllBreedingDiscountedPrices from '$/hooks/prices/useAllBreedingDiscountedPrices';
 import { fixFloatRoundUp } from '$/utils/formatNumber';
-import useBreedingPriceMutants from '$/hooks/mutant/useBreedingPriceMutants';
 
 import st from '../AnimalBreedingPage.module.scss';
 import { breedingContext } from '../context';
-import useFetchAnimalsToBreeding from '../utils/useFetchAnimalsToBreeding';
 import getDucklingSpiceNeededByGeneration from '../utils/getDucklingSpiceNeededByGeneration';
 import selectButtonText from '../utils/selectButtonText';
+import useFetchAnimalsToBreeding from '../utils/useFetchAnimalsToBreeding';
 
 const BreedingButton = ({ path }: { path: string }): JSX.Element => {
     const { t } = useTranslation();

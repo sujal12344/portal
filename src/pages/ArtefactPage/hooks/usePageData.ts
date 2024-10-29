@@ -3,13 +3,13 @@ import { useDispatch } from 'react-redux';
 import type { IArtefact, IAuctionBidForAsset } from '$shared/types';
 import { int } from '$shared/utils';
 
-import { updateBalances } from '$/store/actions/auth.actions';
-import { useEggPrice, useWavesPrice } from '$/hooks/exchangers/prices';
-import { useEggBalance, useWavesBalance } from '$/hooks/balances';
 import useBidsForAsset from '$/hooks/auctions/useBidsForAsset';
+import { useEggBalance, useWavesBalance } from '$/hooks/balances';
+import { useEggPrice, useWavesPrice } from '$/hooks/exchangers/prices';
+import useArtefact from '$/hooks/items/useArtefact';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useArtefact from '$/hooks/items/useArtefact';
+import { updateBalances } from '$/store/actions/auth.actions';
 
 import usePageParams from './usePageParams';
 

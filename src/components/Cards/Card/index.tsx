@@ -1,11 +1,11 @@
-import { FC, ReactNode, SyntheticEvent } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { useSelector } from 'react-redux';
 import cn from 'classnames';
+import { FC, ReactNode, SyntheticEvent } from 'react';
+import { useSelector } from 'react-redux';
+import { Link, useParams } from 'react-router-dom';
 
+import { CardFooter } from '$/components/Cards';
 import { authAddressSelector } from '$/store/selectors';
 import { TDuckCardFooter } from '$/types/duck';
-import { CardFooter } from '$/components/Cards';
 
 import st from './Card.module.scss';
 

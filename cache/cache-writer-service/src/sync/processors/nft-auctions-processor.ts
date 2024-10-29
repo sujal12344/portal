@@ -1,12 +1,12 @@
 import { configService } from '../../../../cache-common/ConfigService';
 
-import type { ParsedTransaction } from '../../types';
 import { getNumberValue } from '../../domain/converters';
 import { findDataEntryByKey } from '../../domain/filters';
 import { getInvocation } from '../../domain/updates';
 import auctionsRepository from '../../repositories/auctions';
 import DucksAchievementsProcessor from '../../services/achievements/DucksAchievementsProcessor';
 import { log } from '../../services/logger';
+import type { ParsedTransaction } from '../../types';
 
 const EGG_ASSET_ID = configService.getValue('EGG_ASSET_ID');
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');

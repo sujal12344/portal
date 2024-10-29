@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import pic from '$/assets/img/hidden-beauty.jpeg';
 

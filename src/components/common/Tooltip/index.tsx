@@ -1,7 +1,7 @@
-import React, { FC, ReactNode, useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import domAlign from 'dom-align';
 import cn from 'classnames';
+import domAlign from 'dom-align';
+import { FC, ReactNode, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 import { ARROW_POSITION_CONFIG, TOOLTIP_POSITION_CONFIG } from './config';
 import st from './Tooltip.module.scss';

@@ -1,26 +1,26 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { DuckLinks } from '$shared/utils/links';
 
-import { useMantles } from '$/hooks/items';
-import Text from '$/components/common/Text';
-import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
+import Text from '$/components/common/Text';
+import Title from '$/components/common/Title';
+import { useMantles } from '$/hooks/items';
 
-import Header from '../../components/Header';
 import BulletList from '../../components/BulletList';
 import ContentBlock from '../../components/ContentBlock';
+import Header from '../../components/Header';
 import LockedIfBusy from '../../components/LockedIfBusy';
-import ChooseCollectiveFarm from '../ChooseCollectiveFarm';
-import { useOwnedByCurrentAddress } from '../../hooks';
 import { TRANSACTION_FEE } from '../../config';
-import NoMantle from '../NoMantle';
+import { useOwnedByCurrentAddress } from '../../hooks';
+import ChooseCollectiveFarm from '../ChooseCollectiveFarm';
 import ChooseMantle from '../ChooseMantle';
-import useWars from './hooks';
-import RULES from './config';
+import NoMantle from '../NoMantle';
 import st from './TabWars.module.scss';
+import RULES from './config';
+import useWars from './hooks';
 
 const TabWars: FC<{ owner: string }> = ({ owner }) => {
     const { t } = useTranslation();

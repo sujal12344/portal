@@ -1,10 +1,10 @@
 import { configService } from '../../../../cache-common/ConfigService';
 
-import type { ParsedTransaction } from '../../types';
-import { checkScriptInvocation } from '../../domain/updates';
 import { hasAssetBurn, hasNewAsset } from '../../domain/nfts';
-import { burnNft, createNewNft, removeNft } from '../../services/nft-services';
+import { checkScriptInvocation } from '../../domain/updates';
 import localCache from '../../services/local-cache';
+import { burnNft, createNewNft, removeNft } from '../../services/nft-services';
+import type { ParsedTransaction } from '../../types';
 
 const DUCK_REBIRTH_DAPP_ADDRESS = configService.getValue('DUCK_REBIRTH_DAPP_ADDRESS');
 const TURTLE_REBIRTH_DAPP_ADDRESS = configService.getValue('TURTLE_REBIRTH_DAPP_ADDRESS');

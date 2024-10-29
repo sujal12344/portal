@@ -1,11 +1,11 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 
-import useWindowSize from '$/hooks/useWindowSize';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
+import useWindowSize from '$/hooks/useWindowSize';
 
-import SidebarNav from '../SidebarNav';
-import MetaVerseBtn from '../MetaVerseBtn';
 import HeaderActions from '../HeaderActions';
+import MetaVerseBtn from '../MetaVerseBtn';
+import SidebarNav from '../SidebarNav';
 import SidebarTechLinks from '../SidebarTechLinks';
 import st from './Sidebar.module.scss';
 

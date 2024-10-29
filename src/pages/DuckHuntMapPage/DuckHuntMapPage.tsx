@@ -1,5 +1,3 @@
-import React from 'react';
-
 import GeolocationProvider from '$/providers/GeolocationProvider';
 import HuntServiceProvider from '$/providers/HuntServiceProvider';
 

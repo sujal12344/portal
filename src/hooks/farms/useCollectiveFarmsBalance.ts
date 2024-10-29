@@ -1,5 +1,5 @@
-import { useSelector } from 'react-redux';
 import { useQuery, UseQueryResult } from 'react-query';
+import { useSelector } from 'react-redux';
 
 import { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
 

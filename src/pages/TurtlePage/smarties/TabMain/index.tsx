@@ -1,23 +1,23 @@
-import React, { FC } from 'react';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
-import { ROUTES } from '$/constants';
+import Button from '$/components/common/Button';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
+import { ROUTES } from '$/constants';
 import { useRouteParams } from '$/hooks/react-router';
 import { useTurtleParams } from '$/hooks/turtle';
+import useTurtleDetailsV2 from '$/hooks/turtle/useTurtleDetailsV2';
 import Statistics from '$/pages/DuckPage/components/Statistics';
 import BidsHistory from '$/pages/DuckPage/smarties/BidsHistory';
 import OnSale from '$/pages/DuckPage/smarties/OnSale';
-import useTurtleDetailsV2 from '$/hooks/turtle/useTurtleDetailsV2';
 
 import Header from '../../../DuckPage/components/Header';
-import OnFarming from '../OnFarming';
 import { useMarketPrice, useOwnedByCurrentAddress } from '../../hooks';
-import { getActions, getStatistics } from './config';
+import OnFarming from '../OnFarming';
 import st from './TabMain.module.scss';
+import { getActions, getStatistics } from './config';
 
 const TabMain: FC = () => {
     const { nftId } = useRouteParams(ROUTES.TURTLE);

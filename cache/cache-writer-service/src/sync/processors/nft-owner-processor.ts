@@ -1,9 +1,7 @@
 import axios from 'axios';
 import { configService } from '../../../../cache-common/ConfigService';
-import nftsRepository from '../../repositories/nfts';
 import { AnimalPrefixes } from '../../../../cache-common/types';
-import flagsRepository from '../../repositories/flags';
-import { time } from 'console';
+import nftsRepository from '../../repositories/nfts';
 
 const NODE_URL = configService.getValue('SYNC_NODE_URL');
 const NODE2_URL = configService.getValue('NODE_URL');

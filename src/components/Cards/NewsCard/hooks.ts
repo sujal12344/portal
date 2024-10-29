@@ -1,4 +1,4 @@
-import { useRef, RefObject, useEffect } from 'react';
+import { RefObject, useEffect, useRef } from 'react';
 
 import { createObserver } from '$/browser/intersectionObserver';
 import { useChangeUserAnnouncement } from '$/hooks/announcements';

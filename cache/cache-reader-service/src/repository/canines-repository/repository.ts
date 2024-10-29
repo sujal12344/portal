@@ -1,11 +1,12 @@
 import {
+    CanineConnectionModel,
+    CaninePropsModel,
     LockedNftsModel,
     NftOwnershipModel,
     NftsModel,
-    CanineConnectionModel,
-    CaninePropsModel,
 } from '../../../../cache-common/models';
 
+import { configService } from '../../../../cache-common/ConfigService';
 import type { Internal, Pagination, Sort, UserAnimalsFilters } from '../../types';
 import { join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
 import { exists, isAddress } from '../../utils/guards';
@@ -13,12 +14,11 @@ import {
     countCaninesWithSameProp,
     joinActiveAuction,
     joinCanineConnections,
-    projectConnection,
     projectCanine,
+    projectConnection,
     rebaseNftWithLocks,
     userCaninesFilters,
 } from './utils';
-import { configService } from '../../../../cache-common/ConfigService';
 
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 

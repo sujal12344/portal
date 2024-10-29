@@ -1,17 +1,17 @@
 import { useTranslation } from 'react-i18next';
 
 import { ROUTES } from '$/constants';
-import useAuth from '$/hooks/useAuth';
-import { useRouteParams } from '$/hooks/react-router';
 import { duckDetailsQueryKey, useDuckDetails } from '$/hooks/duck';
+import { ducksForDuckhouseQueryKey } from '$/hooks/duck/useDucksForDuckhouse';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { useRouteParams } from '$/hooks/react-router';
+import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { ducksForDuckhouseQueryKey } from '$/hooks/duck/useDucksForDuckhouse';
-import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
 import { showSuccessMessage } from '$/services/utils';
 import showError from '$/utils/showError';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import { useImageCacheReset } from '../../../hooks';
 

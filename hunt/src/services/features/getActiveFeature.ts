@@ -1,5 +1,5 @@
-import type { Feature, FeatureKey } from '../../types';
 import { FEATURE } from '../../constants';
+import type { Feature, FeatureKey } from '../../types';
 import getActiveFeatures from './getActiveFeatures';
 
 const getActiveFeature = async (featureKey: FeatureKey): Promise<Feature> => {

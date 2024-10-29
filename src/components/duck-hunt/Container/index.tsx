@@ -1,5 +1,5 @@
-import { FC } from 'react';
 import cn from 'classnames';
+import { FC } from 'react';
 
 import st from './Container.module.scss';
 

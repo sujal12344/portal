@@ -1,29 +1,29 @@
 import { FC } from 'react';
-import { useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useLocation, useParams } from 'react-router-dom';
 
 import { AnimalType } from '$shared/types/animals';
 
-import getUrl from '$/utils/getUrl';
-import ROUTES from '$/constants/routes';
-import { EDuckTabs } from '$/types/duck';
-import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
-import { ETurtleTabs } from '$/types/turtle';
+import Title from '$/components/common/Title';
+import ROUTES from '$/constants/routes';
+import { useAnimalDetailsV2 } from '$/hooks/animals';
+import useFetchAnimalOnRental from '$/hooks/animals/useFetchAnimalOnRental';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
+import { useTurtleDetailsV2 } from '$/hooks/turtle';
 import useAuth from '$/hooks/useAuth';
 import { EAnimalTabs } from '$/types/animal';
-import { useTurtleDetailsV2 } from '$/hooks/turtle';
-import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
-import useFetchAnimalOnRental from '$/hooks/animals/useFetchAnimalOnRental';
-import { useAnimalDetailsV2 } from '$/hooks/animals';
+import { EDuckTabs } from '$/types/duck';
+import { ETurtleTabs } from '$/types/turtle';
+import getUrl from '$/utils/getUrl';
 
-import Bids from '../Bids';
-import Statistics from '../../components/Statistics';
 import ContentBlock from '../../components/ContentBlock';
+import Statistics from '../../components/Statistics';
 import { useBids } from '../../hooks';
-import { useOnSaleHandlers } from './hooks';
-import { getStatistics } from './config';
+import Bids from '../Bids';
 import st from './OnSale.module.scss';
+import { getStatistics } from './config';
+import { useOnSaleHandlers } from './hooks';
 
 const OnSale: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();

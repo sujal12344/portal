@@ -1,22 +1,22 @@
 import DECIMALS from '$shared/domain/decimals';
 import { AccountBoosterType } from '$shared/types/artefacts';
 
+import feedIcon from '$/assets/svg/FEED.svg';
+import duckIcon from '$/assets/svg/duck.svg';
+import eggWithInfoIcon from '$/assets/svg/egg-with-info.svg';
 import eggIcon from '$/assets/svg/egg.svg';
+import capitalizationIcon from '$/assets/svg/farm-capitalization.svg';
+import mutantIcon from '$/assets/svg/mutantBreedingIcon.svg';
+import spiceIcon from '$/assets/svg/spice.svg';
+import turtleIcon from '$/assets/svg/turtles/turtle-icon.svg';
+import turtleSpiceIcon from '$/assets/svg/turtles/turtle-spice.svg';
+import veggWithInfoIcon from '$/assets/svg/vegg-with-info.svg';
 import veggIcon from '$/assets/svg/vegg.svg';
 import icoWaves from '$/assets/svg/waves.svg';
-import spiceIcon from '$/assets/svg/spice.svg';
-import turtleSpiceIcon from '$/assets/svg/turtles/turtle-spice.svg';
-import duckIcon from '$/assets/svg/duck.svg';
-import turtleIcon from '$/assets/svg/turtles/turtle-icon.svg';
-import veggWithInfoIcon from '$/assets/svg/vegg-with-info.svg';
-import eggWithInfoIcon from '$/assets/svg/egg-with-info.svg';
-import feedIcon from '$/assets/svg/FEED.svg';
-import capitalizationIcon from '$/assets/svg/farm-capitalization.svg';
 import { Tabs } from '$/components/old-pages/Portfolio/misc';
-import { separateThousands } from '$/utils/formatNumber';
-import mutantIcon from '$/assets/svg/mutantBreedingIcon.svg';
 import artefactService from '$/services/api/artefact';
 import peteService from '$/services/api/pete';
+import { separateThousands } from '$/utils/formatNumber';
 
 const getDuckPrice = ({ loaded, ducksPrice, items }) => {
     if (ducksPrice !== '...') {

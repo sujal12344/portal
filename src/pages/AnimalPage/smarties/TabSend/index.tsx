@@ -1,25 +1,25 @@
 import { FC, useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
 import { Redirect, useHistory, useParams } from 'react-router-dom';
-import { useQueryClient } from 'react-query';
-import { useTranslation } from 'react-i18next';
 
-import { AnimalType } from '$shared/types/animals';
 import { isAddress } from '$shared/domain/guards';
+import { AnimalType } from '$shared/types/animals';
 
+import Button from '$/components/common/Button';
+import Input from '$/components/common/Input';
+import Text from '$/components/common/Text';
+import { ROUTES } from '$/constants';
+import { useAnimalDetailsV2 } from '$/hooks/animals';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
+import { ETurtleTabs } from '$/types/turtle';
 import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
-import { ROUTES } from '$/constants';
-import Text from '$/components/common/Text';
-import Input from '$/components/common/Input';
-import Button from '$/components/common/Button';
-import { ETurtleTabs } from '$/types/turtle';
-import { useAnimalDetailsV2 } from '$/hooks/animals';
 
 import Header from '../../../DuckPage/components/Header';
 import LockedIfBusy from '../../../DuckPage/components/LockedIfBusy';

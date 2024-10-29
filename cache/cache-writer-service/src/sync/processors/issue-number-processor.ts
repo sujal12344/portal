@@ -1,4 +1,4 @@
-import { DuckPropsModel, NftsModel, TurtlePropsModel, MutantPropsModel } from '../../../../cache-common/models';
+import { DuckPropsModel, MutantPropsModel, NftsModel, TurtlePropsModel } from '../../../../cache-common/models';
 import CaninePropsModel from '../../../../cache-common/models/canine-props';
 import FelinePropsModel from '../../../../cache-common/models/feline-props';
 

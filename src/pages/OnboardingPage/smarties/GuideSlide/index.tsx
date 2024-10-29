@@ -1,18 +1,18 @@
 import { SyntheticEvent, useMemo, useState } from 'react';
 
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import AccordionContainer from '$/components/common/AccordionContainer';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import PassiveIncomeItem from './components/PassiveIncomeItem';
-import PassiveIncomeContent from './components/PassiveIncomeContent';
-import PlayAndEarnItem from './components/PlayAndEarnItem';
-import PlayAndEarnContent from './components/PlayAndEarnContent';
-import MoveAndEarnItem from './components/MoveAndEarnItem';
-import MoveAndEarnContent from './components/MoveAndEarnContent';
-import BuildCollectionItem from './components/BuildCollectionItem';
-import BuildCollectionContent from './components/BuildCollectionContent';
-import GuideEnum from './config';
 import st from './GuideSlide.module.scss';
+import BuildCollectionContent from './components/BuildCollectionContent';
+import BuildCollectionItem from './components/BuildCollectionItem';
+import MoveAndEarnContent from './components/MoveAndEarnContent';
+import MoveAndEarnItem from './components/MoveAndEarnItem';
+import PassiveIncomeContent from './components/PassiveIncomeContent';
+import PassiveIncomeItem from './components/PassiveIncomeItem';
+import PlayAndEarnContent from './components/PlayAndEarnContent';
+import PlayAndEarnItem from './components/PlayAndEarnItem';
+import GuideEnum from './config';
 
 const content = {
     [GuideEnum.PASSIVE_INCOME]: <PassiveIncomeContent />,

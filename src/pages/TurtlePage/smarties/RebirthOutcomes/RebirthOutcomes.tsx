@@ -1,10 +1,9 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import perchImg from '$/assets/svg/perch.svg';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import artefactService from '$/services/api/artefact';
 import staticsService from '$/services/statics';
-import perchImg from '$/assets/svg/perch.svg';
 
 import RebirthOutcome from '../../components/RebirthOutcome';
 import RebirthOutcomeWrapper from '../../components/RebirthOutcomeWrapper';

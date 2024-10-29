@@ -3,10 +3,7 @@ import { getAddress } from '$shared/domain/constants';
 import { basicLog } from '$shared/services/log/logging';
 import { IDuckType } from '$shared/types';
 import { urlString } from '$shared/utils';
-import DuckModel from '../../models/duck';
-import GameModel from '../../models/game';
-import PlayerModel from '../../models/player';
-import { IPlayerType } from '../../models/player/IPlayerType';
+import { Job, QueueEvents, Worker } from 'bullmq';
 import FarmModel from '../../../models/mongo/farm';
 import assetsService from '../../../services/AssetsService';
 import ducksService from '../../../services/DucksService';
@@ -14,7 +11,10 @@ import helperService from '../../../services/HelperService';
 import mantleService from '../../../services/MantleService';
 import productionService from '../../../services/ProductionService';
 import warsService from '../../../services/WarsService';
-import { Job, QueueEvents, Worker } from 'bullmq';
+import DuckModel from '../../models/duck';
+import GameModel from '../../models/game';
+import PlayerModel from '../../models/player';
+import { IPlayerType } from '../../models/player/IPlayerType';
 import BullQueues from '../BullQueues';
 import { DuckAction } from '../QueueActions';
 import { redisOptsFromUrl } from '../utils/redisOptions';
@@ -107,11 +107,14 @@ export default class DuckWorker {
             return;
         }
         const farms = await FarmModel.find({}, { contract: true }).lean().exec();
-        const farmsMap = farms.reduce((acc, farm) => {
-            const account = acc;
-            account[farm.contract] = undefined;
-            return account;
-        }, {} as { [key: string]: undefined });
+        const farmsMap = farms.reduce(
+            (acc, farm) => {
+                const account = acc;
+                account[farm.contract] = undefined;
+                return account;
+            },
+            {} as { [key: string]: undefined },
+        );
         const dAppResponse = await helperService
             .fetchData(
                 urlString(`addresses/data/${this.GAME_DAPP_ADDRESS}`, {
@@ -135,11 +138,14 @@ export default class DuckWorker {
                 }
             })
             .filter((item) => !!item);
-        const duckIdMantleIdMap = contractItems.reduce((acc, item) => {
-            const account = acc;
-            account[item.duckId] = item.mantleArtefactId;
-            return account;
-        }, {} as { [key: string]: string });
+        const duckIdMantleIdMap = contractItems.reduce(
+            (acc, item) => {
+                const account = acc;
+                account[item.duckId] = item.mantleArtefactId;
+                return account;
+            },
+            {} as { [key: string]: string },
+        );
         const mantleDetailsMap = await warsService.getArtefactLevels(
             contractItems.map(({ mantleArtefactId }) => mantleArtefactId),
         );

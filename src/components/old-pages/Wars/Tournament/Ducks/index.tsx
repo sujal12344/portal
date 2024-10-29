@@ -1,13 +1,13 @@
-import React, { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { Trans } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import { shallowEqual, useSelector } from 'react-redux';
+import { Link } from 'react-router-dom';
 
 import type { IDucksStatsItem } from '$shared/types';
 
-import type { RootState } from '$/store';
-import GameApiService from '$/services/Wars/GameApiService';
 import Preloader from '$/components/common/Preloader';
+import GameApiService from '$/services/Wars/GameApiService';
+import type { RootState } from '$/store';
 
 import DuckWithStats from './DuckWithStats';
 import classes from './Ducks.module.sass';

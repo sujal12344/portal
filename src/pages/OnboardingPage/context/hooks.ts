@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 
-import { OnboardingContext, Context } from './context';
+import { Context, OnboardingContext } from './context';
 
 const useOnboarding = (): Context => {
     const context = useContext(OnboardingContext);

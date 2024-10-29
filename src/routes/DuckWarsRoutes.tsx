@@ -1,8 +1,8 @@
-import React, { lazy, Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { Route, Switch } from 'react-router-dom';
 
-import DuckWarsBase from '$/components/layout/DuckWarsBase';
 import PageLoader from '$/components/common/PageLoader';
+import DuckWarsBase from '$/components/layout/DuckWarsBase';
 
 const ChooseCollectiveFarmPage = lazy(
     () => import('../components/old-pages/Wars2/ChooseCollectiveFarmNew/ChooseCollectiveFarm'),

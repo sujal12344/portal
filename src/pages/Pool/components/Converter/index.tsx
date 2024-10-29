@@ -1,15 +1,15 @@
-import { ChangeEvent, MouseEvent, useCallback, useEffect, useState } from 'react';
 import cn from 'classnames';
+import { ChangeEvent, MouseEvent, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Assets } from '$shared/constants/assets';
 
-import CryptoInput from '$/pages/BuyEggPage/features/components/Converter/CryptoInput';
 import CryptoDropdown from '$/pages/BuyEggPage/features/components/Converter/CryptoDropdown';
+import CryptoInput from '$/pages/BuyEggPage/features/components/Converter/CryptoInput';
 
-import st from './Converter.module.scss';
 import { TradeData } from '../../types';
 import getExchangeRate from '../../utils';
+import st from './Converter.module.scss';
 
 export type Option = {
     type: keyof Assets;

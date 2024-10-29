@@ -1,6 +1,6 @@
+import cn from 'classnames';
 import { FC, useContext } from 'react';
 import { useTranslation } from 'react-i18next';
-import cn from 'classnames';
 
 import Title from '$/components/common/Title';
 import { MutariumContext } from '$/hooks/items/useMutariums';

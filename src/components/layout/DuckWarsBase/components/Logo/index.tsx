@@ -1,9 +1,9 @@
-import React, { FC } from 'react';
-import { Link } from 'react-router-dom';
 import cn from 'classnames';
+import { FC } from 'react';
+import { Link } from 'react-router-dom';
 
-import { ROUTES } from '$/constants';
 import logo from '$/assets/img/duckWarsLogo.svg';
+import { ROUTES } from '$/constants';
 
 import st from './Logo.module.scss';
 

@@ -1,6 +1,6 @@
-import './Lost.scss';
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
+import './Lost.scss';
 
 interface LostProps {
     closeGame: () => void;

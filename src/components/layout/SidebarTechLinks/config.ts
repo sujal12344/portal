@@ -1,10 +1,10 @@
-import icoLogout from '$/assets/sprite/logout.svg';
 import icoHistory from '$/assets/sprite/history.svg';
-import icoSettings from '$/assets/sprite/settings.svg';
+import icoLogout from '$/assets/sprite/logout.svg';
 import icoReferrals from '$/assets/sprite/referrals.svg';
-import getUrl from '$/utils/getUrl';
+import icoSettings from '$/assets/sprite/settings.svg';
 import ROUTES from '$/constants/routes';
 import { TSVG } from '$/types/svg';
+import getUrl from '$/utils/getUrl';
 
 interface IGetAdditionalItems {
     address: string;

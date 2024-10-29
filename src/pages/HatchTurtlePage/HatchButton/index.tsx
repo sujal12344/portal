@@ -1,20 +1,20 @@
-import React, { FC, useMemo } from 'react';
+import { FC, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { toEggs } from '$shared/domain/amounts';
 
-import { showErrorMessage } from '$/services/utils';
-import { authService } from '$/services/authentication';
-import transactionService from '$/services/api/transaction';
-import useAuth from '$/hooks/useAuth';
+import Button from '$/components/common/Button';
 import { couponsQueryKey } from '$/hooks/balances/useCoupons';
+import useTurtleHatchPrice, { turtleHatchPriceQueryKey } from '$/hooks/prices/useTurtleHatchPrice';
+import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import Button from '$/components/common/Button';
-import useTurtleHatchPrice, { turtleHatchPriceQueryKey } from '$/hooks/prices/useTurtleHatchPrice';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showErrorMessage } from '$/services/utils';
 
-import { getConfirmHatchingModalOptions } from './config';
 import st from '../HatchTurtlePage.module.scss';
+import { getConfirmHatchingModalOptions } from './config';
 
 interface Props {
     updatePageData: () => void;

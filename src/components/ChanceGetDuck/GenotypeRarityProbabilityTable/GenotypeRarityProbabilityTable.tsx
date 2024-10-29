@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { TFunction } from 'react-i18next';
 
 import type { WithRarityParams } from '$shared/types';
-import './GenotypeRarityProbabilityTable.scss';
 import { PossibleAnimal } from '$shared/types/animals';
+import './GenotypeRarityProbabilityTable.scss';
 
 import Pagination from './Pagination';
 

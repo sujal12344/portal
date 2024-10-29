@@ -1,11 +1,11 @@
 import * as geolib from 'geolib';
 
-import { UNKNOWN_ADDRESS } from '../constants';
-import { CheatReasonsEnum, TLocation, TUserLocation } from '../config/types';
-import userLocationsRepository from '../repository/user-locations';
-import cheatsRepository from '../repository/cheats';
-import ActiveUsers from '../structures/ActiveUsers';
 import sentryLoggerService from '../LoggerService';
+import { CheatReasonsEnum, TLocation, TUserLocation } from '../config/types';
+import { UNKNOWN_ADDRESS } from '../constants';
+import cheatsRepository from '../repository/cheats';
+import userLocationsRepository from '../repository/user-locations';
+import ActiveUsers from '../structures/ActiveUsers';
 import { measureTimeSpent } from '../utils';
 
 class UserLocationsService {

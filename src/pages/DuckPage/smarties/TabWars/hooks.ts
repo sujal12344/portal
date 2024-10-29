@@ -1,22 +1,22 @@
 import { Dispatch, SetStateAction } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 
 import { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
 
+import { ROUTES } from '$/constants';
 import { useDuckDetails } from '$/hooks/duck';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { TUseUpgradeMantle, useUpgradeMantle } from '$/hooks/items';
-import { showSuccessMessage } from '$/services/utils';
-import { authService } from '$/services/authentication';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showSuccessMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
+import { EDuckTabs } from '$/types/duck';
 import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
-import { ROUTES } from '$/constants';
-import { EDuckTabs } from '$/types/duck';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import { useCollectiveFarm, useImageCacheReset } from '../../hooks';
 

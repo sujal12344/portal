@@ -1,5 +1,5 @@
-import type { NextFunction, Request, Response } from 'express';
 import cors from 'cors';
+import type { NextFunction, Request, Response } from 'express';
 
 import { isDevEnv } from '$shared/utils';
 

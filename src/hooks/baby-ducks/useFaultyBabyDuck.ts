@@ -1,7 +1,7 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import { FaultyDuckling } from '$shared/types/ducklings';
 import { ONE_SECOND } from '$shared/constants';
+import { FaultyDuckling } from '$shared/types/ducklings';
 
 import babyDuckService from '$/services/api/baby-duck';
 

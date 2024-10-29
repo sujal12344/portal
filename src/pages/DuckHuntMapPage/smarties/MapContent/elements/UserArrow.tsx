@@ -1,9 +1,8 @@
-import React from 'react';
 import { useRecoilValue } from 'recoil';
 
 import { MapMarker } from '$/components/Map';
-import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
+import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
 import { selectedDuckAtom } from '$/pages/DuckHuntMapPage/state';
 
 import Halo from './Halo';

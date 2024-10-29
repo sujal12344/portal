@@ -1,7 +1,7 @@
 import { configService } from '../config/ConfigService';
-import { log, measureTimeSpent } from '../utils';
 import rentalDucksServices from '../services/rental-ducks';
 import { ContractDataUpdate } from '../types';
+import { log, measureTimeSpent } from '../utils';
 
 class RentalDucksContractDataStorage {
     protected ADDRESS = configService.getValue('RENT_DAPP_ADDRESS');

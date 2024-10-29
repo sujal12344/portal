@@ -1,6 +1,6 @@
-import type { ContractDataUpdate, HuntEntry, HuntUnlockTime } from '../types';
 import { configService } from '../config/ConfigService';
 import ContractDataStorage from '../structures/ContractDataStorage';
+import type { ContractDataUpdate, HuntEntry, HuntUnlockTime } from '../types';
 
 const isUnlockTime = (
     entry: ContractDataUpdate<HuntEntry['key']>,

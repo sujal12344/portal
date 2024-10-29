@@ -1,11 +1,11 @@
-import React, { ChangeEvent } from 'react';
+import { ChangeEvent } from 'react';
 
 import Text from '$/components/common/Text';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { debounce } from '$/services/utils';
 
-import Search from './Search';
 import st from './HuntCaughtEggsSearch.module.css';
+import Search from './Search';
 
 interface Props {
     onSearch: (searchField: string) => void;

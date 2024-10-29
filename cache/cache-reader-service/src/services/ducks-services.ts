@@ -1,9 +1,9 @@
-import type { External, Internal, Paged, Pagination, Sort, UserDucksFilters } from '../types';
-import ducksRepository from '../repository/ducks-repository';
-import { calculateRarity } from '../domain/ducks';
 import { withFallbackPaging } from '../domain/api';
+import { calculateRarity } from '../domain/ducks';
 import NotFoundException from '../exceptions/NotFoundException';
+import ducksRepository from '../repository/ducks-repository';
 import { getMyRentedDucks } from '../services/rental-ducks-services';
+import type { External, Internal, Paged, Pagination, Sort, UserDucksFilters } from '../types';
 
 const convertDuckProps = (duckProps: Internal.DuckProps): External.DuckProps => ({
     assetId: duckProps.assetId,

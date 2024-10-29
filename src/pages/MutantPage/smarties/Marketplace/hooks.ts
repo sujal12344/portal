@@ -1,11 +1,11 @@
-import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
 import { toEggsInt } from '$shared/domain/amounts';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
 import { MAX_SUM, showErrorMessage, showSuccessMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
 

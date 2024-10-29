@@ -1,10 +1,10 @@
 import { useRecoilValue } from 'recoil';
 
-import { duckListModalTypeAtom } from '../../state/modals';
-import SelectDuckForDuckhouseModal from './SelectDuckForDuckhouseModal';
 import { ARTEFACT_LIST_MODAL_TYPE, DUCK_LIST_MODAL_TYPE } from '../../constants';
-import SelectDuckModal from './SelectDuckModal';
+import { duckListModalTypeAtom } from '../../state/modals';
 import SelectArtefactToCopyModal from './SelectArtefactToCopyModal';
+import SelectDuckForDuckhouseModal from './SelectDuckForDuckhouseModal';
+import SelectDuckModal from './SelectDuckModal';
 
 const DuckListModal = (): JSX.Element | null => {
     const currentModelType = useRecoilValue(duckListModalTypeAtom);

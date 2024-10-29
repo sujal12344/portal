@@ -1,18 +1,18 @@
+import cn from 'classnames';
 import { FC, useEffect, useRef, useState } from 'react';
 import { Trans } from 'react-i18next';
-import cn from 'classnames';
 
-import { noop } from '$shared/utils';
 import { Balance } from '$shared/services/AMM-pool';
+import { noop } from '$shared/utils';
 
-import Modal from '$/components/common/Modal';
-import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
-import { useOnEscapePress } from '$/hooks/useToggleOpen';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import Modal from '$/components/common/Modal';
 import Range from '$/components/common/Range';
-import pricesBalanceService from '$/services/api/prices-and-balance';
+import Title from '$/components/common/Title';
 import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { useOnEscapePress } from '$/hooks/useToggleOpen';
+import pricesBalanceService from '$/services/api/prices-and-balance';
 
 import classes from './DepositModal.module.css';
 

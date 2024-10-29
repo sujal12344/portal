@@ -1,11 +1,11 @@
+import axios from 'axios';
 import { configService } from '../../../../cache-common/ConfigService';
-import AchievementsLocalCache from './AchievementsLocalCache';
-import type { AchievementsPermissions, AnimalsRepository, LocalCacheAnimal, ParsedStateUpdate } from '../../types';
 import { getGenesisGene, haveSimilarGenes, isGenesis, isJackpot } from '../../domain/ducks';
 import { findDataEntryByKey } from '../../domain/filters';
-import AchievementsUpdater from './AchievementsUpdater';
+import type { AchievementsPermissions, AnimalsRepository, LocalCacheAnimal, ParsedStateUpdate } from '../../types';
 import { blockchainCursor, nftsBlockchainCursor } from '../locator';
-import axios from 'axios';
+import AchievementsLocalCache from './AchievementsLocalCache';
+import AchievementsUpdater from './AchievementsUpdater';
 
 const EGG_ASSET_ID = configService.getValue('EGG_ASSET_ID');
 const NODE_URL = configService.getValue('SYNC_NODE_URL');

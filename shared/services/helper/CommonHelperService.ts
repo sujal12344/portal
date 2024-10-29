@@ -1,8 +1,8 @@
-import type { AssetDetails, ContractData, HttpClient, ILastBlockHeader } from '../../types';
 import { headersJson, possibleGenes } from '../../constants';
-import CacheMap from '../../structures/CacheMap';
-import { isAddress } from '../../domain/guards';
 import { getAddress } from '../../domain/constants';
+import { isAddress } from '../../domain/guards';
+import CacheMap from '../../structures/CacheMap';
+import type { AssetDetails, ContractData, HttpClient, ILastBlockHeader } from '../../types';
 import { chunkUpBy, int, urlString, withCache } from '../../utils';
 
 const COUPONS_DAPP_ADDRESS = getAddress('COUPONS_DAPP');
@@ -12,6 +12,7 @@ abstract class CommonHelperService {
     abstract API_URL: string;
     abstract BACKEND_URL: string;
     abstract NODE_URL: string;
+    abstract CACHE_READER_URL: string;
 
     private nftsCache = new CacheMap<addressId, Promise<AssetDetails[]>>({ ttl: 10_000 });
 
@@ -76,10 +77,14 @@ abstract class CommonHelperService {
     fetchContractDataByKeys = async <D extends ContractData = ContractData>(
         address: addressId,
         keys: string | string[],
-        options?: { avoidCache?: boolean; sequentially?: boolean },
+        options?: { avoidCache?: boolean; sequentially?: boolean; useCache?: boolean },
     ): Promise<D[]> => {
-        const { avoidCache = false, sequentially = false } = options ?? { avoidCache: false, sequentially: false };
-        const serviceUrl = avoidCache ? this.NODE_URL : this.BACKEND_URL;
+        const {
+            avoidCache = false,
+            sequentially = false,
+            useCache = false,
+        } = options ?? { avoidCache: false, sequentially: false, useCache: false };
+        const serviceUrl = avoidCache ? this.NODE_URL : useCache ? this.CACHE_READER_URL : this.BACKEND_URL;
         const DUMB_KEY = '__dumb';
         const omitDumb = <T extends { key: string }>(list: T[]): T[] => list.filter(({ key }) => key !== DUMB_KEY);
 

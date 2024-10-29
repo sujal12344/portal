@@ -1,17 +1,17 @@
-import CommonPricesBalanceService from '$shared/services/prices-and-balance';
 import { EGG_DECIMALS } from '$shared/constants';
+import CommonPricesBalanceService from '$shared/services/prices-and-balance';
 import { int } from '$shared/utils';
 
-import { reachGoalOnce } from '$/utils/reachGoal';
 import { API_URL, BACKEND_SWOPFI_URL, DUXPLORER_URL, ROUTING_SWOPFI_URL } from '$/constants';
+import { reachGoalOnce } from '$/utils/reachGoal';
 
-import type { IBalances } from './types';
-import helperService from '../helper';
-import collectiveFarmService from '../collective-farm';
-import artefactService from '../artefact';
-import couponsService from '../coupons';
 import accountBoosterService from '../account-boosters';
+import artefactService from '../artefact';
+import collectiveFarmService from '../collective-farm';
+import couponsService from '../coupons';
+import helperService from '../helper';
 import incubatorService from '../incubator';
+import type { IBalances } from './types';
 
 class FrontendPricesBalanceService extends CommonPricesBalanceService {
     protected helperService = helperService;

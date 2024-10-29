@@ -1,23 +1,23 @@
 import { AccountsApi } from 'waves-grpc-services-client';
 
+import { configService } from '../../cache-common/ConfigService';
 import { FIRST_DUCKS_BLOCK, FIRST_EGG_BLOCK } from './constants';
+import CaninesAchievementsProcessor from './services/achievements/CaninesAchievementsProcessor';
+import DucksAchievementsProcessor from './services/achievements/DucksAchievementsProcessor';
+import FelinesAchievementsProcessor from './services/achievements/FelinesAchievementsProcessor';
+import MutantsAchievementsProcessor from './services/achievements/MutantsAchievementsProcessor';
+import TurtlesAchievementsProcessor from './services/achievements/TurtleAchievementsProcessor';
+import DucklingsProcessor from './services/ducklings/DucklingsProcessor';
+import localCache from './services/local-cache';
+import { blockchainCursor, nftsBlockchainCursor, txsBlockchainCursor } from './services/locator';
+import { log, withDate } from './services/logger';
+import { setupLocks } from './services/nft-services';
+import { fetchBlockchainHeight } from './services/node-services';
 import startCollectiveFarmsSync from './sync/collective-farms-sync';
 import startDataStateSync from './sync/data-state-sync';
 import startMainCacheSync from './sync/main-sync';
 import { startNftsSync } from './sync/nfts-sync';
 import startTransactionsSync from './sync/transactions-sync';
-import { log, withDate } from './services/logger';
-import localCache from './services/local-cache';
-import DucksAchievementsProcessor from './services/achievements/DucksAchievementsProcessor';
-import DucklingsProcessor from './services/ducklings/DucklingsProcessor';
-import { blockchainCursor, nftsBlockchainCursor, txsBlockchainCursor } from './services/locator';
-import { fetchBlockchainHeight } from './services/node-services';
-import { setupLocks } from './services/nft-services';
-import TurtlesAchievementsProcessor from './services/achievements/TurtleAchievementsProcessor';
-import CaninesAchievementsProcessor from './services/achievements/CaninesAchievementsProcessor';
-import MutantsAchievementsProcessor from './services/achievements/MutantsAchievementsProcessor';
-import FelinesAchievementsProcessor from './services/achievements/FelinesAchievementsProcessor';
-import { configService } from '../../cache-common/ConfigService';
 
 const ducksAchievementsProcessor = DucksAchievementsProcessor.getInstance();
 const turtlesAchievementsProcessor = TurtlesAchievementsProcessor.getInstance();

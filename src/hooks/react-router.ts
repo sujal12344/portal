@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useMemo, useRef } from 'react';
-import { type ExtractRouteParams, generatePath } from 'react-router';
+import { generatePath, type ExtractRouteParams } from 'react-router';
 import { useHistory, useLocation, useParams } from 'react-router-dom';
 
 import type { ROUTES } from '$/constants';

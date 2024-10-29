@@ -1,10 +1,10 @@
 import express from 'express';
-import GameModel from '../models/game';
-import PlayerModel from '../models/player';
 import { getAddress } from '../../../shared/domain/constants';
 import { urlString } from '../../../shared/utils';
-import helperService from '../../services/HelperService';
 import featuresService from '../../services/FeaturesService';
+import helperService from '../../services/HelperService';
+import GameModel from '../models/game';
+import PlayerModel from '../models/player';
 
 const LapsRouter = express.Router();
 const ACCBOOSTER_DAPP_ADDRESS = getAddress('ACCOUNT_BOOSTER_DAPP');

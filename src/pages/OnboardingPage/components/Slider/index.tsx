@@ -1,18 +1,18 @@
 import { ReactNode, useCallback } from 'react';
-import { EffectFade } from 'swiper';
 import { useSetRecoilState } from 'recoil';
+import { EffectFade } from 'swiper';
 
-import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/effect-fade';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
 import useWindowSize from '$/hooks/useWindowSize';
 
 import SlidesEnum from '../../constants';
-import st from './Slider.module.scss';
-import SliderControls from '../SliderControls';
 import useOnboarding from '../../context/hooks';
 import onboardingSliderActiveIndex from '../../state';
+import SliderControls from '../SliderControls';
+import st from './Slider.module.scss';
 
 interface Props {
     slides: Partial<Record<SlidesEnum, ReactNode>>;

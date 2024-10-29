@@ -1,24 +1,24 @@
-import React, { useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
-import useAuth from '$/hooks/useAuth';
+import { AbstractArtefact, CardsContainer } from '$/components/Cards';
+import PeteCard from '$/components/Cards/PeteCard/PeteCard';
+import CollapsablePagination from '$/components/common/CollapsablePagination';
+import Spinner from '$/components/common/Spinner';
+import { ROUTES } from '$/constants';
 import usePrice from '$/hooks/exchangers/usePrice';
 import { useMarketplaceOffers } from '$/hooks/marketplace';
+import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import artefactService from '$/services/api/artefact';
-import { ROUTES } from '$/constants';
-import Spinner from '$/components/common/Spinner';
-import { AbstractArtefact, CardsContainer } from '$/components/Cards';
-import CollapsablePagination from '$/components/common/CollapsablePagination';
-import PeteCard from '$/components/Cards/PeteCard/PeteCard';
 import peteService from '$/services/api/pete';
 
-import EmptyIssue from '../EmptyIssue';
 import { useFilteredArtefacts, useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
-import { enrichAssetData } from '../../utils';
 import { EDealTypes } from '../../types';
-import getFooterConfig from './config';
+import { enrichAssetData } from '../../utils';
+import EmptyIssue from '../EmptyIssue';
 import st from './TabOffers.module.scss';
+import getFooterConfig from './config';
 
 const ArtefactOffers = (): JSX.Element => {
     const { userAddress } = useAuth();

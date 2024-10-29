@@ -1,5 +1,5 @@
-import { VFC } from 'react';
 import cn from 'classnames';
+import { VFC } from 'react';
 
 import useImagesCarousel from './hooks';
 

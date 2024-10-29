@@ -1,13 +1,13 @@
-import { FC } from 'react';
-import { NavLink } from 'react-router-dom';
-import { useSelector } from 'react-redux';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
+import { NavLink } from 'react-router-dom';
 
-import { authAddressSelector } from '$/store/selectors';
 import Icon from '$/components/common/Icon';
 import Tooltip from '$/components/common/Tooltip';
 import useLogout from '$/hooks/useLogout';
+import { authAddressSelector } from '$/store/selectors';
 
 import getAdditionalItems from './config';
 import st from './SidebarTechLinks.module.scss';

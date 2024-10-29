@@ -8,7 +8,7 @@ const mapLoader = (libraries: Libraries = []): Promise<typeof google> => {
     }
 
     const loader = new Loader({
-        apiKey: process.env.GMAPS_API_KEY ?? isDevEnv() ? 'AIzaSyAYv4-dHUFqAU8RrAVKzYG6rZQQzGyebnM' : '',
+        apiKey: (process.env.GMAPS_API_KEY ?? isDevEnv()) ? 'AIzaSyAYv4-dHUFqAU8RrAVKzYG6rZQQzGyebnM' : '',
         version: 'weekly',
         libraries,
     });

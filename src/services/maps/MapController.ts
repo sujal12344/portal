@@ -1,7 +1,7 @@
 import type { IEventEmitter } from '$shared/types';
 
-import type { IMapController, IMarkerController, IObjectController } from '$/services/maps/types';
 import { getLocation } from '$/browser/geolocation';
+import type { IMapController, IMarkerController, IObjectController } from '$/services/maps/types';
 import { LongLat } from '$/types';
 
 interface MapOptions {

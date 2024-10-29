@@ -1,7 +1,7 @@
 import { Trans } from 'react-i18next';
 
-import Text from '$/components/common/Text';
 import duckling from '$/assets/svg/ducks/duckling.svg';
+import Text from '$/components/common/Text';
 
 import TextBlock from '../../components/TextBlock';
 import TwoPartsTemplate from '../../components/TwoPartsTemplate';

@@ -1,9 +1,9 @@
+import { ADDRESS } from '$shared/constants';
+import { IDappAddress } from '$shared/types/burnedEggs';
+import { getEnv } from '$shared/utils';
 import { getAddress } from '../../domain/constants';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import { BurnedEgg } from './data-types';
-import { ADDRESS } from '$shared/constants';
-import { getEnv } from '$shared/utils';
-import { IDappAddress } from '$shared/types/burnedEggs';
 
 const BURN_DAPP_ADDRESS = getAddress('BURN_DAPP');
 

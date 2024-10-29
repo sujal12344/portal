@@ -1,8 +1,8 @@
 import { model, Schema } from 'mongoose';
 
 import { IGoldenEgg, RewardTypesEnum, TReward } from '../../config/types';
-import pointSchema from '../schemas/point';
 import multiPointSchema from '../schemas/multi-point';
+import pointSchema from '../schemas/point';
 
 export const rewardSchema = new Schema<TReward>({
     type: {

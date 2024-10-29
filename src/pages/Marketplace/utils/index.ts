@@ -2,8 +2,8 @@ import { AssetDetails } from '$shared/types';
 
 import caninesService from '$/services/api/canines';
 import ducksService from '$/services/api/ducks';
-import mutantsService from '$/services/api/mutants';
 import felinesService from '$/services/api/felines';
+import mutantsService from '$/services/api/mutants';
 import turtlesService from '$/services/api/turtles';
 
 import { EDealTypes, EMarketplaceSorting, IWithDuckParams, WithUsdAuctionData } from '../types';

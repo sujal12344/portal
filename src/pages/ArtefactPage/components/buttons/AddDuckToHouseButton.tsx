@@ -1,16 +1,15 @@
-import React from 'react';
 import { Trans } from 'react-i18next';
 import { useSetRecoilState } from 'recoil';
 
 import type { IArtefact } from '$shared/types';
 
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useDuckHouseDucks from '$/hooks/items/useDuckHouseDucks';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import { duckListModalTypeAtom } from '../../state/modals';
 import { DUCK_LIST_MODAL_TYPE } from '../../constants';
-import ActionButton from './ActionButton';
+import { duckListModalTypeAtom } from '../../state/modals';
 import maxAmountHouse from '../../utils/maxAmountHouse';
+import ActionButton from './ActionButton';
 
 interface Props {
     artefact: IArtefact;

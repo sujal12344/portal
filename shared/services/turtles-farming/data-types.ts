@@ -2,7 +2,7 @@ import type { ContractBooleanData, ContractIntegerData, ContractStringData } fro
 
 export type TotalLastCheckInterest = ContractIntegerData<'total_lastCheckInterest'>;
 export type TotalFarmingPower = ContractIntegerData<'total_farmingPower'>;
-export type TotalLastCheckInterestHeight = ContractIntegerData<'total_lastCheckInterestHeight'>;
+//export type TotalLastCheckInterestHeight = ContractIntegerData<'total_lastCheckInterestHeight'>;
 
 export type Owner = ContractStringData<`asset_${animalId}_owner`, addressId>;
 
@@ -12,7 +12,7 @@ export type LastCheckInterest = ContractIntegerData<`address_${addressId}_asset_
 export type WithdrawnAmount = ContractIntegerData<`address_${addressId}_asset_${animalId}_withdrawnAmount`>;
 export type WithoutPerch = ContractBooleanData<`address_${addressId}_asset_${animalId}_without_perch`>;
 export type PerchColor = ContractStringData<`address_${addressId}_asset_${animalId}_perchColor`>;
-export type Claimed = ContractIntegerData<`${addressId}_asset_${duckId}_claimed`>;
+//export type Claimed = ContractIntegerData<`${addressId}_asset_${duckId}_claimed`>;
 
 export type FarmingEntries =
     | FarmingPower

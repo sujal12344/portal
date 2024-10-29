@@ -1,21 +1,21 @@
 /* eslint-disable react/no-array-index-key */
-import { VFC } from 'react';
 import cn from 'classnames';
+import { VFC } from 'react';
 import { generatePath } from 'react-router';
 
 import { IBonusses, IDucksDetails, IPets } from '$shared/types/ducks';
 
+import HuntDuck from '$/components/Cards/HuntDuck';
+import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
+import { IMAGES_SERVICE_URL, ROUTES } from '$/constants';
 import useGetPets from '$/hooks/hunt/useGetPets';
 import useLockedDucks from '$/hooks/hunt/useLockedDucks';
-import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
-import HuntDuck from '$/components/Cards/HuntDuck';
-import { IMAGES_SERVICE_URL, ROUTES } from '$/constants';
 import { PETS_NAMES, Season } from '$/types/pets';
 import IS_IN_SEASON from '$/utils/pets';
 
 import ProfileBlock from '../DuckHuntProfile/components/ProfileBlock';
-import st from './DuckHuntProfilePets.module.scss';
 import ContentBlock from '../DuckPage/components/ContentBlock';
+import st from './DuckHuntProfilePets.module.scss';
 
 interface IDucksWithPets extends IDucksDetails {
     pets: IBonusses;

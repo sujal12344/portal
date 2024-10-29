@@ -4,18 +4,18 @@ import { useTranslation } from 'react-i18next';
 import { WithHuntParams } from '$shared/types';
 import { WithRentalParams } from '$shared/types/hunt';
 
-import { checkTooLittleToClaim, getToClaim } from '$/utils/ducks';
-import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
+import Title from '$/components/common/Title';
+import { checkTooLittleToClaim, getToClaim } from '$/utils/ducks';
 
-import Statistics from '../../components/Statistics';
+import { IDuckDetailsLocked, IDuckDetailsV2 } from '../../../../../shared/types/ducks';
 import ContentBlock from '../../components/ContentBlock';
+import Statistics from '../../components/Statistics';
 import { useOwnedByCurrentAddress } from '../../hooks';
-import useClaimHandler from './hooks/useClaimHandlers';
 import st from './OnFarming.module.scss';
 import { getStatistics } from './config';
+import useClaimHandler from './hooks/useClaimHandlers';
 import useUnstakeHandler from './hooks/useUnstakeHandler';
-import { IDuckDetailsLocked, IDuckDetailsV2 } from '../../../../../shared/types/ducks';
 
 export interface IProps {
     data?: IDuckDetailsV2 & WithHuntParams & WithRentalParams & IDuckDetailsLocked;

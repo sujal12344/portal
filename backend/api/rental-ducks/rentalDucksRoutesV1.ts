@@ -1,10 +1,10 @@
 import express from 'express';
 
-import { logError } from '$shared/services/log';
 import { httpClientErrorHandler } from '$shared/domain/exceptions';
-import cacheService from '../../services/CacheService';
+import { logError } from '$shared/services/log';
 import { Sort } from '$shared/types';
 import { RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
+import cacheService from '../../services/CacheService';
 
 const rentalDucksRoutes = express.Router();
 

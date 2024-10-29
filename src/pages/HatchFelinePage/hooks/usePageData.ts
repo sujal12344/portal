@@ -1,21 +1,21 @@
 import { useTranslation } from 'react-i18next';
 
+import { ANIMAL_PREFIXES } from '$shared/enums';
 import { ILastBlockHeader } from '$shared/types';
 import { HatchingAnimalsParams } from '$shared/types/animals';
-import { ANIMAL_PREFIXES } from '$shared/enums';
 
+import { breedingFelinesQueryKey, useBreedingFelines } from '$/hooks/animals/useBreeding';
 import { hatchingFelinesQueryKey, useHatchingFelines } from '$/hooks/animals/useHatching';
 import { userEGGBalanceQueryKey, userWavesBalanceQueryKey } from '$/hooks/balances';
 import useLastBlock, { lastBlockQueryKey } from '$/hooks/blockchain/useLastBlock';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useFelineHatchPrice from '$/hooks/prices/useFelineHatchPrice';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import { breedingFelinesQueryKey, useBreedingFelines } from '$/hooks/animals/useBreeding';
-import useFelineHatchPrice from '$/hooks/prices/useFelineHatchPrice';
 
 interface PageData {
     hatchingFelines: HatchingAnimalsParams[] | undefined;

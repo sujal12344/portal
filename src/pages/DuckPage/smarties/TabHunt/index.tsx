@@ -4,29 +4,29 @@ import { useParams } from 'react-router-dom';
 
 import { DECIMAL } from '$shared/constants';
 
-import Text from '$/components/common/Text';
-import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
-import useGlasses from '$/hooks/items/useGlasses';
+import Text from '$/components/common/Text';
+import Title from '$/components/common/Title';
+import DuckEggCapacityModal from '$/components/modals/DuckEggCapacityModal/DuckEggCapacityModal';
 import useDappStatic from '$/hooks/dapp/useDappStatic';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
-import duckHuntService from '$/services/api/duck-hunt';
-import DuckEggCapacityModal from '$/components/modals/DuckEggCapacityModal/DuckEggCapacityModal';
+import useGlasses from '$/hooks/items/useGlasses';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import duckHuntService from '$/services/api/duck-hunt';
 
-import Header from '../../components/Header';
 import BulletList from '../../components/BulletList';
 import ContentBlock from '../../components/ContentBlock';
+import Header from '../../components/Header';
 import LockedIfBusy from '../../components/LockedIfBusy';
-import { useOwnedByCurrentAddress } from '../../hooks';
-import { DuckTabsProps, TRANSACTION_FEE } from '../../config';
-import GlassesBlock from '../GlassesBlock';
-import DuckPowerBlock from '../DuckPowerBlock';
-import useHuntHandlers from './hooks';
-import RULES from './config';
-import st from './TabHunt.module.scss';
 import StatisticItem from '../../components/StatisticItem/StatisticItem';
+import { DuckTabsProps, TRANSACTION_FEE } from '../../config';
+import { useOwnedByCurrentAddress } from '../../hooks';
+import DuckPowerBlock from '../DuckPowerBlock';
+import GlassesBlock from '../GlassesBlock';
+import st from './TabHunt.module.scss';
+import RULES from './config';
+import useHuntHandlers from './hooks';
 
 const TabHunt: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const { t } = useTranslation();

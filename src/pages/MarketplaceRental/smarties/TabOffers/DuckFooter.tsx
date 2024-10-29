@@ -1,13 +1,13 @@
-import { Trans } from 'react-i18next';
 import dayjs from 'dayjs';
+import { Trans } from 'react-i18next';
 
-import { ICachedMarketplaceDuck } from '$shared/types';
 import { ONE_DAY } from '$shared/constants';
+import { ICachedMarketplaceDuck } from '$shared/types';
 import { RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
 
+import { DATE_EUROPE, ROUTES } from '$/constants';
 import CardFooterButton from '$/pages/Marketplace/components/CardFooterButton';
 import { EDuckTabs, TDuckCardFooter } from '$/types/duck';
-import { DATE_EUROPE, ROUTES } from '$/constants';
 import getUrl from '$/utils/getUrl';
 
 import st from './TabOffers.module.scss';

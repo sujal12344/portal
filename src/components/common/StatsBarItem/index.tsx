@@ -1,6 +1,6 @@
-import React, { FC } from 'react';
-import { Trans } from 'react-i18next';
 import cn from 'classnames';
+import { FC } from 'react';
+import { Trans } from 'react-i18next';
 
 import st from './StatsBarItem.module.scss';
 

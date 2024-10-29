@@ -1,7 +1,7 @@
+import { httpClientErrorHandler } from '$shared/domain/exceptions';
+import { logError } from '$shared/services/log';
 import express from 'express';
 import cacheService from '../../../services/CacheService';
-import { logError } from '$shared/services/log';
-import { httpClientErrorHandler } from '$shared/domain/exceptions';
 
 const itemDetailsRouter = express.Router();
 

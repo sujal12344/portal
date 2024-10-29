@@ -1,5 +1,5 @@
-import { CacheApi, Sort } from '$shared/types';
 import { isAddress } from '$shared/domain/guards';
+import { CacheApi, Sort } from '$shared/types';
 
 import BadRequestException from '../../exceptions/BadRequestException';
 import { get, getPaginated } from './common';

@@ -1,30 +1,30 @@
 import { FC, useCallback, useEffect, useState } from 'react';
-import { CardColumns } from 'reactstrap';
-import withReactContent from 'sweetalert2-react-content';
-import Swal from 'sweetalert2';
 import { useTranslation } from 'react-i18next';
+import { CardColumns } from 'reactstrap';
+import Swal from 'sweetalert2';
+import withReactContent from 'sweetalert2-react-content';
 
 import { waitForTx } from '@waves/waves-transactions';
 
-import { getAssetID } from '$shared/domain/constants';
 import { ASSET, Assets } from '$shared/constants';
+import { getAssetID } from '$shared/domain/constants';
 import DECIMALS from '$shared/domain/decimals';
 
-import collectiveFarmService from '$/services/api/collective-farm';
-import { authService } from '$/services/authentication';
 import { NODE_URL } from '$/constants';
-import pricesAndBalanceService from '$/services/api/prices-and-balance';
-import { shuffle } from '$/services/utils';
-import ducksService from '$/services/api/ducks';
 import AMMPoolService from '$/services/api/AMM-pool';
+import collectiveFarmService from '$/services/api/collective-farm';
+import ducksService from '$/services/api/ducks';
+import pricesAndBalanceService from '$/services/api/prices-and-balance';
+import { authService } from '$/services/authentication';
+import { shuffle } from '$/services/utils';
 
-import CollectiveFarmCard, { ICollectiveFarmType } from './components/CollectiveFarmCard';
-import InvestAmount from './components/InvestAmount';
+import useBuyWithCrypto from '../Pool/hooks';
 import useAMMTokens from '../Pool/hooks/useAMMTokens';
 import useTrade from '../Pool/hooks/useTrade';
-import getExchangeRate from '../Pool/utils';
 import { TradeData } from '../Pool/types';
-import useBuyWithCrypto from '../Pool/hooks';
+import getExchangeRate from '../Pool/utils';
+import CollectiveFarmCard, { ICollectiveFarmType } from './components/CollectiveFarmCard';
+import InvestAmount from './components/InvestAmount';
 
 interface IProps {
     loaded: boolean | undefined;

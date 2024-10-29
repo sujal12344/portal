@@ -1,6 +1,6 @@
-import type { Argument } from './invoke-scripts/arguments';
-import type { Amount } from './invoke-scripts/amounts';
 import type { StateChange } from './invoke-scripts';
+import type { Amount } from './invoke-scripts/amounts';
+import type { Argument } from './invoke-scripts/arguments';
 
 type ICommonTransaction = {
     id: txId;

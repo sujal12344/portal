@@ -6,15 +6,15 @@ import { Nav, NavItem } from 'reactstrap';
 import useAssetsRichlist from '$/hooks/richlist/useAssetQuantity';
 import useMaxEggsSupply from '$/hooks/richlist/useMaxEggsSupply';
 
-import Header from './components/Header';
-import Statistics from './components/Statistics';
-import MarketplaceStatistics from './components/MarketplaceStatistics';
-import BurnedEggsStatistics from './components/BurnedEggsStatistics';
 import st from './Statistics.module.css';
-import TotalItem from './components/MarketplaceStatistics/TotalItem';
-import HuntStatistics from './components/HuntStatistics';
+import BurnedEggsStatistics from './components/BurnedEggsStatistics';
 import DuckWarsStatistics from './components/DuckWarsStatistics';
 import FarmStatistics from './components/FarmStatsistics';
+import Header from './components/Header';
+import HuntStatistics from './components/HuntStatistics';
+import MarketplaceStatistics from './components/MarketplaceStatistics';
+import TotalItem from './components/MarketplaceStatistics/TotalItem';
+import Statistics from './components/Statistics';
 
 interface IParams {
     option: string;

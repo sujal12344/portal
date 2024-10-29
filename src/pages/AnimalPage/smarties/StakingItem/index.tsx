@@ -1,9 +1,9 @@
+import cn from 'classnames';
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
-import cn from 'classnames';
 
-import { AnimalType } from '$shared/types/animals';
 import { ANIMAL_PROPERTIES } from '$shared/constants';
+import { AnimalType } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
 import Title from '$/components/common/Title';

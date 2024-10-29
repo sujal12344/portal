@@ -1,13 +1,13 @@
 import React, { FC, useEffect } from 'react';
 import { Trans } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
+import { Link } from 'react-router-dom';
 
 import type { WarsState } from '$shared/types';
 
+import FarmsStatsService from '$/services/Wars/FarmsStatsService';
 import type { RootState } from '$/store';
 import { loadFarms } from '$/store/actions/wars.actions';
-import FarmsStatsService from '$/services/Wars/FarmsStatsService';
 
 import PageLoader from '../../../common/PageLoader';
 import FarmCard, { FormCardRowsFn } from '../components/FarmCard';

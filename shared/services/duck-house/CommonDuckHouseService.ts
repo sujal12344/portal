@@ -1,10 +1,10 @@
+import { getAddress } from '$shared/domain/constants';
 import { getDataKeyPart } from '../../domain/contract-data';
 import type CommonAssetsService from '../../services/assets';
 import type CommonProductionService from '../../services/production';
-import AbstractDataFetcher from '../AbstractDataFetcher';
 import type { ArtefactType, AssetDetails } from '../../types';
+import AbstractDataFetcher from '../AbstractDataFetcher';
 import type { ArtefactOwner, StakedDuck } from './data-types';
-import { getAddress } from '$shared/domain/constants';
 
 const MAX_DUCKS = {
     'ART-HOUSE': 4,

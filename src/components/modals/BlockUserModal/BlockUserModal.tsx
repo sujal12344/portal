@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { FormGroup, Label } from 'reactstrap';
 
-import { noop } from '$shared/utils';
 import { CheatReasonsEnum } from '$shared/types/hunt';
+import { noop } from '$shared/utils';
 
+import Dropdown from '$/components/Dropdown';
+import Button from '$/components/common/Button';
 import Modal from '$/components/common/Modal';
 import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
-import { useOnEscapePress } from '$/hooks/useToggleOpen';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import Dropdown from '$/components/Dropdown';
+import { useOnEscapePress } from '$/hooks/useToggleOpen';
 import { AdminUserWithEggs } from '$/types/duck';
 
 import classes from './BlockUserModal.module.scss';

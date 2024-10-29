@@ -1,7 +1,7 @@
 import { FC } from 'react';
 
-import Title from '$/components/common/Title';
 import Tooltip from '$/assets/sprite/tooltip.svg';
+import Title from '$/components/common/Title';
 
 import st from './AnimalPreview.module.scss';
 

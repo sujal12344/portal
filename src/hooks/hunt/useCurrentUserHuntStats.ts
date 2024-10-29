@@ -2,8 +2,8 @@ import { useQuery, UseQueryResult } from 'react-query';
 
 import type { HuntUserStats } from '$shared/types';
 
-import duckHuntService from '$/services/api/duck-hunt';
 import useAuth from '$/hooks/useAuth';
+import duckHuntService from '$/services/api/duck-hunt';
 
 export const currentUserHuntStats = (): string[] => ['hunt-stats', 'current-user'];
 

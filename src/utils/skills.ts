@@ -1,4 +1,4 @@
-import type { SkillNode, SkillItem, SkillId } from '$/types/hunt';
+import type { SkillId, SkillItem, SkillNode } from '$/types/hunt';
 
 export function isDownDirection(positionA: [number, number], positionB: [number, number]): boolean {
     return positionA[0] + 1 === positionB[0] && positionA[1] === positionB[1];

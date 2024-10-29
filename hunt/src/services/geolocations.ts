@@ -1,7 +1,7 @@
-import { LocationTypesEnum, type TLocation, WithLastUpdated } from '../config/types';
+import { LocationTypesEnum, WithLastUpdated, type TLocation } from '../config/types';
 import { move } from '../domain/locations';
-import blockchainService from './blockchain';
 import { getRandomInteger, randomFromSeed } from '../utils';
+import blockchainService from './blockchain';
 
 class GeolocationsServices {
     async getNextLocation(

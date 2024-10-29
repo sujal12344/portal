@@ -1,11 +1,9 @@
-import React from 'react';
-
 import { isBredDuckling } from '$shared/domain/ducklings';
 
+import PageLoader from '$/components/common/PageLoader';
 import { ROUTES } from '$/constants';
 import useBabyDuckDetails from '$/hooks/baby-ducks/useBabyDuckDetails';
 import { useRouteParams } from '$/hooks/react-router';
-import PageLoader from '$/components/common/PageLoader';
 import BredDucklingPage from '$/pages/DucklingPage/BredDucklingPage';
 import GenesisDucklingPage from '$/pages/DucklingPage/GenesisDucklingPage';
 

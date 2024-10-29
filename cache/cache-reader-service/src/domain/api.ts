@@ -1,6 +1,6 @@
-import type { ParsedQs } from 'qs';
 import type { Response } from 'express';
 import type { Model, PipelineStage } from 'mongoose';
+import type { ParsedQs } from 'qs';
 
 import type { Pagination, PaginationInfo, Sort } from '../types';
 

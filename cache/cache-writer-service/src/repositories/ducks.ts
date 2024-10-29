@@ -1,9 +1,9 @@
 import {
-    type DuckConnection,
     DuckConnectionModel,
-    type DuckProps,
     DuckPropsModel,
     NftsModel,
+    type DuckConnection,
+    type DuckProps,
 } from '../../../cache-common/models';
 import type { LocalCacheAnimal } from '../types';
 

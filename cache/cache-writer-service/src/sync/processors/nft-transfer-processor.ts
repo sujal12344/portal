@@ -1,7 +1,7 @@
-import type { ParsedTransaction } from '../../types';
+import boosterRepository from '../../repositories/boosters';
 import nftsRepository from '../../repositories/nfts';
 import localCache from '../../services/local-cache';
-import boosterRepository from '../../repositories/boosters';
+import type { ParsedTransaction } from '../../types';
 
 const processNftTransfers = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {

@@ -1,31 +1,31 @@
-import React, { FC, useMemo, useState } from 'react';
-import { generatePath, Redirect, Route, Switch } from 'react-router-dom';
 import cn from 'classnames';
+import { FC, useMemo, useState } from 'react';
+import { Redirect, Route, Switch, generatePath } from 'react-router-dom';
 
 import { TURTLE_COLORS } from '$shared/constants';
 import { AnimalType } from '$shared/types/animals';
 
-import { ROUTES } from '$/constants';
-import { useTurtleParams } from '$/hooks/turtle';
-import { useRouteParams } from '$/hooks/react-router';
-import Title from '$/components/common/Title';
-import Preloader from '$/components/common/Preloader';
-import TurtleTags from '$/components/turtle/TurtleTags';
 import BackLink from '$/components/common/BackLink';
-import { isAssetId } from '$/utils/assets';
-import { SandProvider } from '$/hooks/items/UseSand';
+import Preloader from '$/components/common/Preloader';
+import Title from '$/components/common/Title';
 import Achievements from '$/components/duck/Achievements';
+import TurtleTags from '$/components/turtle/TurtleTags';
+import { ROUTES } from '$/constants';
+import { SandProvider } from '$/hooks/items/UseSand';
+import { useRouteParams } from '$/hooks/react-router';
+import { useTurtleParams } from '$/hooks/turtle';
 import useTurtleDetailsV2 from '$/hooks/turtle/useTurtleDetailsV2';
+import { isAssetId } from '$/utils/assets';
 
-import ImageCacheContext from './contexts/ImageCacheContext';
-import TabMain from './smarties/TabMain';
-import TabSend from './smarties/TabSend';
-import TabFarming from './smarties/TabFarming';
-import { getTagsParams } from './config';
-import st from './TurtlePage.module.scss';
 import TabMakeABid from '../DuckPage/smarties/TabMakeABid';
-import TabTrade from './smarties/TabTrade';
+import st from './TurtlePage.module.scss';
+import { getTagsParams } from './config';
+import ImageCacheContext from './contexts/ImageCacheContext';
+import TabFarming from './smarties/TabFarming';
+import TabMain from './smarties/TabMain';
 import TabRebirth from './smarties/TabRebirth';
+import TabSend from './smarties/TabSend';
+import TabTrade from './smarties/TabTrade';
 
 interface Props {
     withoutHeader: boolean;

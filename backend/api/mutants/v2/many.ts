@@ -1,10 +1,10 @@
 import express from 'express';
 
-import { logError } from '$shared/services/log';
 import { httpClientErrorHandler } from '$shared/domain/exceptions';
+import { logError } from '$shared/services/log';
 
-import { parseSort } from '../../../utils';
 import cacheService from '../../../services/CacheService';
+import { parseSort } from '../../../utils';
 
 const manyMutantsRouter = express.Router();
 

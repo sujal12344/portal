@@ -1,12 +1,12 @@
 import CommonArtefactService from '$shared/services/artefact';
 
 import { APP_URL } from '../constants';
-import helperService from './HelperService';
-import auctionService from './AuctionService';
 import accountBoosterService from './AccountBoosterService';
 import assetsService from './AssetsService';
-import wearablesService from './WearablesService';
+import auctionService from './AuctionService';
 import { duckHouseService, megaDuckHouseService, xmasStbleService } from './DuckHouseService';
+import helperService from './HelperService';
+import wearablesService from './WearablesService';
 
 class BackendArtefactService extends CommonArtefactService {
     APP_URL = APP_URL;

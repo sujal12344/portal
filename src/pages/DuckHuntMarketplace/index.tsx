@@ -1,8 +1,8 @@
 import { VFC } from 'react';
 
+import EggBalance from '$/components/duck-hunt/EggBalance';
 import Layout from '$/components/duck-hunt/Layout';
 import Marketplace from '$/components/duck-hunt/Marketplace';
-import EggBalance from '$/components/duck-hunt/EggBalance';
 
 import st from './DuckHuntMarketplace.module.scss';
 

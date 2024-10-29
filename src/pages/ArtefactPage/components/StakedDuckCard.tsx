@@ -1,18 +1,17 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { IArtefact, IDuckDetails } from '$shared/types';
 
 import { Duck } from '$/components/Cards';
+import { ducksForDuckhouseQueryKey } from '$/hooks/duck/useDucksForDuckhouse';
+import { duckHouseQueryCacheKey } from '$/hooks/items/useDuckHouseDucks';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useAuth from '$/hooks/useAuth';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { duckHouseQueryCacheKey } from '$/hooks/items/useDuckHouseDucks';
-import { ducksForDuckhouseQueryKey } from '$/hooks/duck/useDucksForDuckhouse';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 interface Props {
     duckHouse: IArtefact;

@@ -2,38 +2,38 @@ import { base58Encode, stringToBytes } from '@waves/ts-lib-crypto';
 import {
     BlockchainUpdates,
     type BlockchainUpdated,
-    type _waves_events_BlockchainUpdated_Append,
     type IUpdatesListener,
     type LogLevel,
+    type _waves_events_BlockchainUpdated_Append,
 } from 'waves-grpc-services-client';
 
-import { BlockHeader, ContractDataUpdate } from './types';
-import { IDuck, LocationTypesEnum } from './config/types';
-import { configService } from './config/ConfigService';
-import sentryLoggerService, { SentryLoggingTags } from './LoggerService';
-import { AuthorizationException, RequestException } from './structures/exceptions';
-import { getRandomValue, randomFromSeed, getRandomInteger, log, getTimeDiffInHours, measureTimeSpent } from './utils';
-import { move, getMaxRadius } from './domain/locations';
-import { transformDataEntryUpdates } from './domain/blockchain';
-import userLocationsService from './services/user-locations';
-import rewardsService from './RewardsService';
-import goldenEggRepository from './repository/golden-eggs';
-import appConfigService from './AppConfigService';
-import cheatsRepository from './repository/cheats';
 import apiService from './ApiService';
-import huntDucksRepository from './repository/hunt-ducks';
+import appConfigService from './AppConfigService';
+import sentryLoggerService, { SentryLoggingTags } from './LoggerService';
+import rewardsService from './RewardsService';
 import userService from './UserService';
-import blockchainService from './services/blockchain';
-import ducksInGameService from './services/ducks-in-game';
-import duckCapacityStorage from './contracts-storages/duck-capacity';
-import ropeStorage from './contracts-storages/rope';
-import babyDucksStorage from './contracts-storages/baby-ducks';
-import huntStorage from './contracts-storages/hunt';
+import { configService } from './config/ConfigService';
+import { IDuck, LocationTypesEnum } from './config/types';
 import accountBoostersStorage from './contracts-storages/account-boosters';
+import babyDucksStorage from './contracts-storages/baby-ducks';
+import duckCapacityStorage from './contracts-storages/duck-capacity';
+import huntStorage from './contracts-storages/hunt';
 import multipliersContractDataStorage from './contracts-storages/multipliers';
-import gameParamsServices from './services/game-params';
+import ropeStorage from './contracts-storages/rope';
+import { transformDataEntryUpdates } from './domain/blockchain';
+import { getMaxRadius, move } from './domain/locations';
 import ducksStorage from './local-storages/ducks';
 import rentalDucksStorage from './local-storages/rental-ducks';
+import cheatsRepository from './repository/cheats';
+import goldenEggRepository from './repository/golden-eggs';
+import huntDucksRepository from './repository/hunt-ducks';
+import blockchainService from './services/blockchain';
+import ducksInGameService from './services/ducks-in-game';
+import gameParamsServices from './services/game-params';
+import userLocationsService from './services/user-locations';
+import { AuthorizationException, RequestException } from './structures/exceptions';
+import { BlockHeader, ContractDataUpdate } from './types';
+import { getRandomInteger, getRandomValue, getTimeDiffInHours, log, measureTimeSpent, randomFromSeed } from './utils';
 
 const HUNT_DAPP_ADDRESS = configService.getValue('HUNT_DAPP');
 

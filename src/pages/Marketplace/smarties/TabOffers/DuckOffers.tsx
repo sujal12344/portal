@@ -1,23 +1,23 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
-import useAuth from '$/hooks/useAuth';
-import usePrice from '$/hooks/exchangers/usePrice';
-import { useMarketplaceOffers } from '$/hooks/marketplace';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { ROUTES } from '$/constants';
-import Spinner from '$/components/common/Spinner';
 import { CardsContainer, Duck } from '$/components/Cards';
 import CollapsablePagination from '$/components/common/CollapsablePagination';
+import Spinner from '$/components/common/Spinner';
+import { ROUTES } from '$/constants';
+import usePrice from '$/hooks/exchangers/usePrice';
+import { useMarketplaceOffers } from '$/hooks/marketplace';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import EmptyIssue from '../EmptyIssue';
-import CardContent from '../CardContent';
-import UnusedItemTooltip from '../UnusedItemTooltip';
 import { useFilteredOffers, useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
-import { enrichOfferData } from '../../utils';
-import getFooterConfig from './config';
-import st from './TabOffers.module.scss';
 import useFilteredGenes from '../../hooks/useFilteredGenes';
+import { enrichOfferData } from '../../utils';
+import CardContent from '../CardContent';
+import EmptyIssue from '../EmptyIssue';
+import UnusedItemTooltip from '../UnusedItemTooltip';
+import st from './TabOffers.module.scss';
+import getFooterConfig from './config';
 
 const DuckOffers = (): JSX.Element => {
     const { userAddress } = useAuth();

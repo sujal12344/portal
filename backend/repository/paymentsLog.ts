@@ -1,5 +1,5 @@
-import { IPaymentLog, PaymentLogModel } from '../api/payment-log/PaymentLogRoutes';
 import { Document } from 'mongoose';
+import { IPaymentLog, PaymentLogModel } from '../api/payment-log/PaymentLogRoutes';
 
 export const paymentsLogRepository = {
     getByReservation: async (reservation: string): Promise<IPaymentLog> =>

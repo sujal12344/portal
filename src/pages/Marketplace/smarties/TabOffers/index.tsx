@@ -2,11 +2,11 @@ import { FC } from 'react';
 
 import { useFilters } from '../../hooks';
 import { EItemTypes } from '../../types';
-import DuckOffers from './DuckOffers';
-import ArtefactOffers from './ArtefactOffers';
-import StoreOffers from './StoreOffers';
-import MutantsOffers from './MutantsOffers';
 import AnimalOffers from './AnimalOffers';
+import ArtefactOffers from './ArtefactOffers';
+import DuckOffers from './DuckOffers';
+import MutantsOffers from './MutantsOffers';
+import StoreOffers from './StoreOffers';
 import TurtleOffers from './TurtleOffers';
 
 const TabOffers: FC = () => {

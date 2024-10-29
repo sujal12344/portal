@@ -1,23 +1,23 @@
+import { useTranslation } from 'react-i18next';
+import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
 import { useHistory, useLocation, useParams } from 'react-router-dom';
-import { useQueryClient } from 'react-query';
-import { useTranslation } from 'react-i18next';
 
 import swal from '@sweetalert/with-react';
 
+import { ROUTES } from '$/constants';
+import useMutantDetails from '$/hooks/mutant/useMutantDetails';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { authService } from '$/services/authentication';
+import useBids from '$/pages/MutantPage/hooks/useBids';
 import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
 import { showSuccessMessage } from '$/services/utils';
+import { authTypeSelector } from '$/store/selectors';
+import { EDuckTabs } from '$/types/duck';
+import { EMutantTabs } from '$/types/mutant';
+import { ETurtleTabs } from '$/types/turtle';
 import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
-import { authTypeSelector } from '$/store/selectors';
-import { ROUTES } from '$/constants';
-import { EDuckTabs } from '$/types/duck';
-import { ETurtleTabs } from '$/types/turtle';
-import useMutantDetails from '$/hooks/mutant/useMutantDetails';
-import { EMutantTabs } from '$/types/mutant';
-import useBids from '$/pages/MutantPage/hooks/useBids';
 
 import { getCanceledOptions, getCancelOptions } from '../config';
 

@@ -2,7 +2,6 @@ import express from 'express';
 
 import { apiEntityResolver, apiListResolver, isSort } from '../domain/api';
 
-import getQueryParams from '../utils/getQueryParams';
 import {
     getAllMutants,
     getMutants,
@@ -11,6 +10,7 @@ import {
     getMutantsProps,
     getOneMutant,
 } from '../services/mutants-service';
+import getQueryParams from '../utils/getQueryParams';
 
 const mutantsRouter = express.Router();
 

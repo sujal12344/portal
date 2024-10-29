@@ -1,5 +1,5 @@
-import { ChangeEvent, FC } from 'react';
 import cn from 'classnames';
+import { ChangeEvent, FC } from 'react';
 
 import st from './Checkbox.module.scss';
 

@@ -1,7 +1,7 @@
 import 'dotenv-flow/config';
-import PaySubmittedRewardsWorker from './PaySubmittedRewardsWorker';
 import { mongoService } from '../../database';
 import { log } from '../../utils';
+import PaySubmittedRewardsWorker from './PaySubmittedRewardsWorker';
 
 mongoService
     .connectMongoose()

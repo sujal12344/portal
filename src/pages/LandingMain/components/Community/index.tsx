@@ -1,7 +1,7 @@
 import cn from 'classnames';
-import { Mousewheel } from 'swiper';
 import { forwardRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Mousewheel } from 'swiper';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -9,8 +9,8 @@ import { COMMUNITY_LINK } from '$shared/constants';
 
 import Button from '$/components/common/Button';
 
-import st from './Community.module.scss';
 import commonSt from '../../Landing.module.scss';
+import st from './Community.module.scss';
 import data from './config';
 
 interface Props {

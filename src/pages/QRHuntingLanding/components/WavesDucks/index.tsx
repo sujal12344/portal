@@ -1,15 +1,15 @@
 import cn from 'classnames';
 
-import Title from '$/components/common/Title';
-import Text from '$/components/common/Text';
 import ExternalLink from '$/components/common/ExternalLink';
+import Text from '$/components/common/Text';
+import Title from '$/components/common/Title';
 import { ROUTES } from '$/constants';
 import { useCommonCollectiveFarms } from '$/hooks/farms';
 
-import Breeding from './Breeding';
-import { useInGameNumberData } from './hooks';
 import commonSt from '../../LandingQrHunt.module.scss';
+import Breeding from './Breeding';
 import st from './WavesDucks.module.scss';
+import { useInGameNumberData } from './hooks';
 
 const formatNumber = (number: number) => {
     const floored = Math.floor(number);

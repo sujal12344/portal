@@ -1,5 +1,5 @@
-import { useQuery, type UseQueryResult } from 'react-query';
 import { uniqBy } from 'ramda';
+import { useQuery, type UseQueryResult } from 'react-query';
 
 import type { WithRarityParams } from '$shared/types';
 import { PossibleMutant } from '$shared/types/mutants';

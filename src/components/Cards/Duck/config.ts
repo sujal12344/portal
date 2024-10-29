@@ -1,8 +1,8 @@
-import { SyntheticEvent, ReactNode } from 'react';
+import { ReactNode, SyntheticEvent } from 'react';
 import { TFunction } from 'react-i18next';
 
-import { RentalDuckStatus } from '$shared/types/marketplaces';
 import { AnimalCalls, AnimalType } from '$shared/types/animals';
+import { RentalDuckStatus } from '$shared/types/marketplaces';
 
 import { checkTooLittleToClaim } from '$/utils/ducks';
 

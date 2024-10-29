@@ -1,10 +1,10 @@
-import { FC } from 'react';
 import cn from 'classnames';
+import { FC } from 'react';
 
-import PageHeader from './PageHeader';
-import st from './Layout.module.scss';
-import Header from '../Header';
 import Container from '../Container';
+import Header from '../Header';
+import st from './Layout.module.scss';
+import PageHeader from './PageHeader';
 
 interface Props {
     title?: string;

@@ -1,4 +1,4 @@
-import type { InvokeScriptTransaction, InvokeScriptCallArgument } from '@waves/ts-types';
+import type { InvokeScriptCallArgument, InvokeScriptTransaction } from '@waves/ts-types';
 import { invokeScript, type WithId, type WithProofs } from '@waves/waves-transactions';
 
 type TransactionParams = {

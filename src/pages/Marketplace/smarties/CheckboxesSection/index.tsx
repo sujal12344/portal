@@ -1,12 +1,12 @@
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Title from '$/components/common/Title';
 import Checkbox from '$/components/common/Checkbox';
+import Title from '$/components/common/Title';
 
 import { useFilters } from '../../hooks';
-import getCheckAll from './config';
 import st from './CheckboxesSection.module.scss';
+import getCheckAll from './config';
 
 interface IProps {
     className?: string;

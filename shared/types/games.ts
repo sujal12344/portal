@@ -1,5 +1,5 @@
-import type { IFarmType } from './farms';
 import type { WarsStage } from '../enums';
+import type { IFarmType } from './farms';
 import type { GameplayPlayerDuck } from './gameplays';
 
 export interface IInGameNumbersData {

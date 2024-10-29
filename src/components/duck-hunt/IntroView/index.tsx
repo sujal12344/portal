@@ -1,9 +1,9 @@
+import cn from 'classnames';
 import { FC } from 'react';
 import { Trans } from 'react-i18next';
-import cn from 'classnames';
 
-import Text from '$/components/common/Text';
 import ImagesLoop from '$/components/common/ImagesLoop';
+import Text from '$/components/common/Text';
 import HuntText from '$/components/duck-hunt/HuntText';
 
 import eggPreview from './assets/egg.png';

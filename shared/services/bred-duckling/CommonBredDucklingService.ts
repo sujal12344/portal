@@ -1,5 +1,5 @@
-import type { DucklingParams, IDuckling, IWithLevel } from '../../types';
 import { getAddress } from '../../domain/constants';
+import type { DucklingParams, IDuckling, IWithLevel } from '../../types';
 import { split } from '../../utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import type { AllData, DucklingBlacklisted, DucklingLevel, DucklingStartPercentage } from './data-types';

@@ -1,15 +1,15 @@
 import { Dispatch, SetStateAction, useCallback, useContext, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { singularize } from '$shared/utils';
 import { AnimalType } from '$shared/types/animals';
+import { singularize } from '$shared/utils';
 
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
 import { CardTemplate } from '$/components/Cards/Card';
 
-import AnimalCard from './AnimalCard';
 import st from '../AnimalBreedingPage.module.scss';
 import { breedingContext } from '../context';
+import AnimalCard from './AnimalCard';
 
 type AnimalBreedingCardProps = {
     path: string;

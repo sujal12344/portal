@@ -1,21 +1,21 @@
 import { useCallback, useState } from 'react';
-import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
 import { sleep } from '$shared/utils';
 
-import { SkillStats } from '$/types/hunt';
 import transactionService from '$/services/api/transaction';
-import { authService } from '$/services/authentication';
 import userService from '$/services/api/user';
+import { authService } from '$/services/authentication';
 import { showSuccessMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
+import { SkillStats } from '$/types/hunt';
 import showError from '$/utils/showError';
 
+import useOracleStaticValue from '../oracle/useOracleStaticValue';
 import useConfig from './useConfig';
 import useUserInfo from './useUserInfo';
 import useUserSkills from './useUserSkills';
-import useOracleStaticValue from '../oracle/useOracleStaticValue';
 
 type LevelInfo = {
     currentLevel?: number;

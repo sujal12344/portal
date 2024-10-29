@@ -1,11 +1,9 @@
-import React from 'react';
-
 import type { IArtefact } from '$shared/types';
 
-import artefactService from '$/services/api/artefact';
-import useDuckHouseDucks from '$/hooks/items/useDuckHouseDucks';
-import Preloader from '$/components/common/Preloader';
 import { CardsContainer } from '$/components/Cards';
+import Preloader from '$/components/common/Preloader';
+import useDuckHouseDucks from '$/hooks/items/useDuckHouseDucks';
+import artefactService from '$/services/api/artefact';
 
 import StakedDuckCard from './StakedDuckCard';
 import st from './artefacts.module.css';

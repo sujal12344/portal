@@ -1,30 +1,30 @@
 /* eslint-disable react/display-name */
+import cn from 'classnames';
 import { FC, useMemo, useState } from 'react';
 import { Redirect, Route, Switch } from 'react-router-dom';
-import cn from 'classnames';
 
+import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { AnimalColorsProps, AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
 import { capitalize } from '$shared/utils';
-import { ANIMAL_PROPERTIES } from '$shared/constants';
 
-import { ROUTES } from '$/constants';
-import { useAnimalParams } from '$/hooks/animals';
-import { useRouteParams } from '$/hooks/react-router';
-import Title from '$/components/common/Title';
-import Preloader from '$/components/common/Preloader';
 import AnimalTags from '$/components/animal/AnimalTags';
 import BackLink from '$/components/common/BackLink';
-import { isAssetId } from '$/utils/assets';
-import { StakingItemProvider } from '$/hooks/items/UseStakingItem';
-import useAnimalDetailsV2 from '$/hooks/animals/useAnimalDetailsV2';
+import Preloader from '$/components/common/Preloader';
+import Title from '$/components/common/Title';
 import Achievements from '$/components/duck/Achievements';
+import { ROUTES } from '$/constants';
+import { useAnimalParams } from '$/hooks/animals';
+import useAnimalDetailsV2 from '$/hooks/animals/useAnimalDetailsV2';
+import { StakingItemProvider } from '$/hooks/items/UseStakingItem';
+import { useRouteParams } from '$/hooks/react-router';
+import { isAssetId } from '$/utils/assets';
 
+import st from './AnimalPage.module.scss';
+import { getTagsParams } from './config';
 import ImageCacheContext from './contexts/ImageCacheContext';
+import TabFarming from './smarties/TabFarming';
 import TabMain from './smarties/TabMain';
 import TabSend from './smarties/TabSend';
-import TabFarming from './smarties/TabFarming';
-import { getTagsParams } from './config';
-import st from './AnimalPage.module.scss';
 import TabTrade from './smarties/TabTrade';
 // import TabRebirth from './smarties/TabRebirth';
 import TabMakeABid from '../DuckPage/smarties/TabMakeABid';

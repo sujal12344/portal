@@ -1,5 +1,5 @@
-import React, { useContext } from 'react';
 import cn from 'classnames';
+import React, { useContext } from 'react';
 
 import { StakingItemContext } from '$/hooks/items/UseStakingItem';
 

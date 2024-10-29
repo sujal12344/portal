@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
 import { useSetRecoilState } from 'recoil';
 
-import ActionButton from './ActionButton';
 import { isPeteStakeAtom, isPeteStakeModalOpenAtom } from '../state';
+import ActionButton from './ActionButton';
 
 interface Props {
     isStake: boolean;

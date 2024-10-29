@@ -4,23 +4,23 @@ import { useTranslation } from 'react-i18next';
 import { DECIMAL } from '$shared/constants';
 import { DuckLinks } from '$shared/utils/links';
 
-import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
-import useGlasses from '$/hooks/items/useGlasses';
-import useDappStatic from '$/hooks/dapp/useDappStatic';
-import duckHuntService from '$/services/api/duck-hunt';
 import ExternalLink from '$/components/common/ExternalLink';
+import Title from '$/components/common/Title';
+import useDappStatic from '$/hooks/dapp/useDappStatic';
+import useGlasses from '$/hooks/items/useGlasses';
+import duckHuntService from '$/services/api/duck-hunt';
 
-import Header from '../../components/Header';
 import BulletList from '../../components/BulletList';
 import ContentBlock from '../../components/ContentBlock';
+import Header from '../../components/Header';
 import { useOwnedByCurrentAddress } from '../../hooks';
-import useDuckRentHandlers from './hooks/useDuckRentHandlers';
-import GUIDE_TEXT from './config';
-import st from './TabDuckRent.module.css';
 import GlassesBlock from '../GlassesBlock';
-import RewardRatio from './RewardRatio';
 import LockTime from './LockTime';
+import RewardRatio from './RewardRatio';
+import st from './TabDuckRent.module.css';
+import GUIDE_TEXT from './config';
+import useDuckRentHandlers from './hooks/useDuckRentHandlers';
 
 const TabDuckRent: FC<{ owner: string }> = ({ owner }) => {
     const { t } = useTranslation();

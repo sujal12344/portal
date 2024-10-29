@@ -1,3 +1,8 @@
+import collectiveFarmsRepository from '../repositories/collectiveFarms';
+import { getShareTokensForCF } from '../services/collective-farm-services';
+import localCache from '../services/local-cache';
+import { blockchainCursor } from '../services/locator';
+import sentryLoggerService, { SentryLoggingTags } from '../services/logger';
 import {
     fetchCollectiveFarmAddresses,
     fetchCollectiveFarmLocked,
@@ -5,11 +10,6 @@ import {
     getEggsBalance,
     getWavesBalance,
 } from '../services/node-services';
-import { getShareTokensForCF } from '../services/collective-farm-services';
-import sentryLoggerService, { SentryLoggingTags } from '../services/logger';
-import localCache from '../services/local-cache';
-import collectiveFarmsRepository from '../repositories/collectiveFarms';
-import { blockchainCursor } from '../services/locator';
 
 const syncAssetDistribution = async (currentHeight: number): Promise<void> => {
     try {

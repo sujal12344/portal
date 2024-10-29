@@ -1,11 +1,11 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 
-import useWindowSize from '$/hooks/useWindowSize';
 import Title from '$/components/common/Title';
+import useWindowSize from '$/hooks/useWindowSize';
 
-import { useReplaceURL, usePageTitle } from './hooks';
 import HeaderActions from '../HeaderActions';
 import st from './Header.module.scss';
+import { usePageTitle, useReplaceURL } from './hooks';
 
 interface IProps {
     isLoginPage?: boolean;

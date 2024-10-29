@@ -1,7 +1,7 @@
 import type { IDataStateApi } from 'waves-grpc-services-client';
 
-import type { ContractData, ContractDataUpdate } from '../types';
 import { ONE_SECOND } from '../constants';
+import type { ContractData, ContractDataUpdate } from '../types';
 import { log, sleep } from '../utils';
 
 type DataMap<Data extends ContractData> = { [T in Data as T['key']]: T['value'] };

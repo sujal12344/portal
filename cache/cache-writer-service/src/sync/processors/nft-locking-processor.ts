@@ -1,20 +1,20 @@
 import { configService } from '../../../../cache-common/ConfigService';
 import type { NftName } from '../../../../cache-common/types';
 
-import type { ParsedTransaction } from '../../types';
 import { REGEXP } from '../../constants';
+import { getNumberValue } from '../../domain/converters';
 import { findDataEntryByKey, findDataEntryByMatch } from '../../domain/filters';
 import { checkScriptInvocation, getInvocation } from '../../domain/updates';
-import { lockNft, unlockNft } from '../../services/nft-services';
-import localCache from '../../services/local-cache';
-import { getNumberValue } from '../../domain/converters';
-import { log } from '../../services/logger';
-import { nftsBlockchainCursor } from '../../services/locator';
-import ducksRepository from '../../repositories/ducks';
 import caninesRepository from '../../repositories/canine';
+import ducksRepository from '../../repositories/ducks';
 import felinesRepository from '../../repositories/feline';
-import turtlesRepository from '../../repositories/turtles';
 import mutantsRepository from '../../repositories/mutants';
+import turtlesRepository from '../../repositories/turtles';
+import localCache from '../../services/local-cache';
+import { nftsBlockchainCursor } from '../../services/locator';
+import { log } from '../../services/logger';
+import { lockNft, unlockNft } from '../../services/nft-services';
+import type { ParsedTransaction } from '../../types';
 
 const NEW_HUNT_DAPP_ADDRESS = configService.getValue('NEW_HUNT_DAPP_ADDRESS');
 const RENT_DAPP_ADDRESS = configService.getValue('RENT_DAPP_ADDRESS');
@@ -293,7 +293,6 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
 
                 for (const { asset } of nftsTransfers.all()) {
                     await unlockNft({ assetId: asset });
-
 
                     if ('removeFarmingPower' in animalRepository) await animalRepository.removeFarmingPower(asset);
                 }

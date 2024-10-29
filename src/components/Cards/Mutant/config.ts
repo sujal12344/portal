@@ -1,4 +1,4 @@
-import { SyntheticEvent, ReactNode } from 'react';
+import { ReactNode, SyntheticEvent } from 'react';
 import { TFunction } from 'react-i18next';
 
 import { IMutantDetailsLocked } from '$shared/types/mutants';

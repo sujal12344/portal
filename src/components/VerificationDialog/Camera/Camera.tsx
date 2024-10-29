@@ -1,10 +1,10 @@
-import { useRef, useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { attempt, sleep } from '$shared/utils';
 
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import Button from '$/components/common/Button';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { showErrorMessage } from '$/services/utils';
 
 import classes from './Camera.module.css';

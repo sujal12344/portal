@@ -5,9 +5,9 @@ import { useQuery } from 'react-query';
 import { Balance } from '$shared/services/AMM-pool';
 import { AssetDetails } from '$shared/types';
 
-import AMMPoolService from '$/services/api/AMM-pool';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import AMMPoolService from '$/services/api/AMM-pool';
 
 import { TokenList } from '../types';
 

@@ -1,24 +1,24 @@
-import path from 'path';
 import fs from 'fs';
-import puppeteer from 'puppeteer';
 import imageToBase64 from 'image-to-base64';
+import path from 'path';
+import puppeteer from 'puppeteer';
 
 import { ACHIEVEMENT_TYPES, DUCK_COLORS } from '$shared/constants';
 import { getProperty, isDevEnv } from '$shared/utils';
 
-import { escapeHtml } from '../common';
-import scanService from '../../services/ScanService';
-import auctionService from '../../services/AuctionService';
-import ducksService from '../../services/DucksService';
-import ducksHuntService from '../../services/DuckHuntService';
-import helperService from '../../services/HelperService';
-import { IMAGES_SERVICE_URL } from '../../constants';
 import { toEggs } from '$shared/domain/amounts';
-import artefactService from '../../services/ArtefactService';
 import { RewardTypesEnum, TRewardPreview } from '$shared/types/hunt';
-import { getEggPrice, getWavesPrice } from './utils/tokenPrice';
-import { engLanguageFile, filesContent } from './utils/importFiles';
+import { IMAGES_SERVICE_URL } from '../../constants';
+import artefactService from '../../services/ArtefactService';
+import auctionService from '../../services/AuctionService';
+import ducksHuntService from '../../services/DuckHuntService';
+import ducksService from '../../services/DucksService';
+import helperService from '../../services/HelperService';
+import scanService from '../../services/ScanService';
+import { escapeHtml } from '../common';
 import { getDuckPreviewColorSubstrate } from './utils/colorSubstrate';
+import { engLanguageFile, filesContent } from './utils/importFiles';
+import { getEggPrice, getWavesPrice } from './utils/tokenPrice';
 
 const __dirname = path.resolve();
 
@@ -266,7 +266,7 @@ export const getFarmPreviewImage = async (address) => {
     );
     const farmCapitalization = (totalPriceInWaves / 100000000) * wavesPrice;
     const eggToClaim = ducks.reduce((accumulator, duck) => {
-        const toClaim = typeof duck.toClaim === 'string' ? parseFloat(duck.toClaim) : duck.toClaim ?? 0;
+        const toClaim = typeof duck.toClaim === 'string' ? parseFloat(duck.toClaim) : (duck.toClaim ?? 0);
         return duck.onFarming ? parseFloat(`${accumulator}`) + toClaim : parseFloat(`${accumulator}`);
     }, 0);
 

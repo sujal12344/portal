@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useToggleOpen } from '$/hooks/useToggleOpen';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import duckHuntService from '$/services/api/duck-hunt';
-import useAuth from '$/hooks/useAuth';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { checkLivenessQueryKey } from '$/hooks/hunt/useCheckLiveness';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import { useToggleOpen } from '$/hooks/useToggleOpen';
+import duckHuntService from '$/services/api/duck-hunt';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
-import classes from './VerificationDialog.module.css';
 import Camera from './Camera';
+import classes from './VerificationDialog.module.css';
 
 interface Props {
     onClose?: () => void;

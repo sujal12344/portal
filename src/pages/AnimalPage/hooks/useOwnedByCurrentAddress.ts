@@ -3,8 +3,8 @@ import { useParams } from 'react-router-dom';
 
 import { AnimalType } from '$shared/types/animals';
 
-import { authAddressSelector } from '$/store/selectors';
 import { useAnimalDetailsV2 } from '$/hooks/animals';
+import { authAddressSelector } from '$/store/selectors';
 
 const useOwnedByCurrentAddress = (animalType: AnimalType): boolean => {
     const { nftId } = useParams<{ nftId: string }>();

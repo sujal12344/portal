@@ -1,8 +1,8 @@
 import express from 'express';
 import FarmModel from '../../models/mongo/farm';
-import PlayerModel from '../models/player';
-import GameModel from '../models/game';
 import DuckModel from '../models/duck';
+import GameModel from '../models/game';
+import PlayerModel from '../models/player';
 
 const FarmsRouter = express.Router();
 

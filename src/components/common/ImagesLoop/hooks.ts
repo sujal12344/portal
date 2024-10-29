@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useRef, useState } from 'react';
 
 import { useAnimationFrame } from '$/hooks/animation-frame';
 

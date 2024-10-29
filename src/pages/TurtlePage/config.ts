@@ -1,8 +1,8 @@
 import { IAnimalsParamsFromGenotype } from '$shared/types/animals';
 import { ITurtleDetailsV2 } from '$shared/types/turtles';
 
-import { TTagsTurtleData } from '$/types/ui/tags';
 import { getFPColor } from '$/components/old-pages/Portfolio/misc';
+import { TTagsTurtleData } from '$/types/ui/tags';
 
 export const TRANSACTION_FEE = 0.0075;
 

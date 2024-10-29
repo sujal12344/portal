@@ -1,10 +1,10 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import type { IMutantDetails } from '$shared/types';
 import { ONE_SECOND } from '$shared/constants';
+import type { IMutantDetails } from '$shared/types';
 
-import { isAssetId } from '$/utils/assets';
 import mutantsService from '$/services/api/mutants';
+import { isAssetId } from '$/utils/assets';
 
 export const mutantDetailsQueryKey = (nftId: string): string[] => ['mutant-details', nftId];
 

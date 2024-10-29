@@ -1,5 +1,5 @@
-import { useRecoilState } from 'recoil';
 import { useMemo } from 'react';
+import { useRecoilState } from 'recoil';
 
 import { HuntEgg } from '$shared/types';
 
@@ -12,7 +12,7 @@ const useSelectedEgg = (): [HuntEgg | null, any] => {
     const [selectedEggId, setSelectedEggId] = useRecoilState(selectedEggIdAtom);
     const { eggs } = useWebSocketHuntService();
     const selectedEgg = useMemo(
-        () => (selectedEggId ? eggs.find(({ id }) => id === selectedEggId) ?? null : null),
+        () => (selectedEggId ? (eggs.find(({ id }) => id === selectedEggId) ?? null) : null),
         [selectedEggId, eggs],
     );
 

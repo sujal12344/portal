@@ -1,7 +1,7 @@
 import { FC, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, generatePath } from 'react-router-dom';
 import { Dropdown, DropdownItem, DropdownMenu, DropdownToggle } from 'reactstrap';
-import { useTranslation } from 'react-i18next';
 
 import { ROUTES } from '$/constants';
 

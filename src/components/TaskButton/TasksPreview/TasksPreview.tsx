@@ -1,11 +1,11 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Text from '$/components/common/Text';
 import CircularProgressBar from '$/components/common/CircularProgressBar/CircularProgressBar';
+import Text from '$/components/common/Text';
 
-import st from './TasksPreview.module.scss';
 import { TextSize } from '../Task/textSize';
+import st from './TasksPreview.module.scss';
 
 interface ITaskPreview {
     actions: Array<{ name: string; value: number }>;

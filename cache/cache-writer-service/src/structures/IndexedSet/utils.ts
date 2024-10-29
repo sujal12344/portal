@@ -1,5 +1,5 @@
-import type { FlatObject, IndexedDataValue, IndexedRecord } from './types';
 import { createHash } from 'node:crypto';
+import type { FlatObject, IndexedDataValue, IndexedRecord } from './types';
 
 export const hash = (val: string): string => {
     return createHash('SHA512').update(val).digest('hex');

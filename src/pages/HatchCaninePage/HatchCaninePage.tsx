@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next';
 import Button from '$/components/common/Button';
 import useCanineHatchPrice from '$/hooks/prices/useCanineHatchPrice';
 
-import st from '../HatchPage/HatchPage.module.scss';
 import HatchPage from '../HatchPage';
-import usePageData from './hooks/usePageData';
+import st from '../HatchPage/HatchPage.module.scss';
 import HatchingAnimal from './HatchingCanine';
 import { cardsData } from './config';
+import usePageData from './hooks/usePageData';
 
 const HatchCaninePage = (): JSX.Element => {
     const { t } = useTranslation();

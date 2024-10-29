@@ -6,9 +6,11 @@ import {
     NftsModel,
 } from '../../../../cache-common/models';
 
+import { configService } from '../../../../cache-common/ConfigService';
 import type { Internal, Pagination, Sort } from '../../types';
+import { MutantProps } from '../../types/internal-entities';
+import { UserMutantsFilters } from '../../types/mutants-api';
 import { join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
-import { totalSizeOf } from '../../domain/api';
 import { exists, isAddress } from '../../utils/guards';
 import {
     countMutantsWithSameProp,
@@ -19,9 +21,6 @@ import {
     rebaseNftWithLocks,
     userMutantsFilters,
 } from './utils';
-import { configService } from '../../../../cache-common/ConfigService';
-import { UserMutantsFilters } from '../../types/mutants-api';
-import { MutantProps } from '../../types/internal-entities';
 
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 

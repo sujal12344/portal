@@ -1,8 +1,8 @@
 import { toast } from 'react-toastify';
 
-import getUrl from '$/utils/getUrl';
-import { copyToClipboard } from '$/services/utils';
 import ROUTES from '$/constants/routes';
+import { copyToClipboard } from '$/services/utils';
+import getUrl from '$/utils/getUrl';
 
 export const SETTINGS = {
     points: ['tr', 'br'],

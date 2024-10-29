@@ -23,7 +23,10 @@ export default class WebcamRenderer {
         height: 0,
     };
 
-    constructor(private readonly renderer: WebGLRenderer, private readonly videoElement: HTMLVideoElement) {
+    constructor(
+        private readonly renderer: WebGLRenderer,
+        private readonly videoElement: HTMLVideoElement,
+    ) {
         this.renderer = renderer;
         this.renderer.autoClear = false;
         this.sceneWebcam = new THREE.Scene();

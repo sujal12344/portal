@@ -1,17 +1,17 @@
-import React, { ReactNode } from 'react';
-import { Alert, Button, Modal, ModalBody, ModalFooter, ModalHeader } from 'reactstrap';
+import { ReactNode } from 'react';
 import { Trans } from 'react-i18next';
+import { Alert, Button, Modal, ModalBody, ModalFooter, ModalHeader } from 'reactstrap';
 import { useRecoilState } from 'recoil';
 
 import type { IDuckDetails } from '$shared/types';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 
-import Preloader from '$/components/common/Preloader';
 import { CardsContainer } from '$/components/Cards';
+import Preloader from '$/components/common/Preloader';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import { duckListModalTypeAtom } from '../../state/modals';
 import { DUCK_LIST_MODAL_TYPE } from '../../constants';
+import { duckListModalTypeAtom } from '../../state/modals';
 
 interface Props {
     type: DUCK_LIST_MODAL_TYPE;

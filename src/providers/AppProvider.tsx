@@ -1,12 +1,12 @@
 import { ReactNode, useEffect, useState } from 'react';
-import type { Store } from 'redux';
 import { QueryClient } from 'react-query';
+import type { Store } from 'redux';
 
-import { default as loggerService, ErrorBoundary } from '$/services/LoggerService';
+import { ErrorBoundary } from '$/services/LoggerService';
 import appConfigsService from '$/services/api/app-configs';
 
-import ReactReduxProvider from './ReactReduxProvider';
 import ReactQueryProvider from './ReactQueryProvider';
+import ReactReduxProvider from './ReactReduxProvider';
 import RecoilProvider from './RecoilProvider';
 
 interface Props {
@@ -14,8 +14,6 @@ interface Props {
     queryClient: QueryClient;
     children: ReactNode;
 }
-
-loggerService.init();
 
 const configsPromise = appConfigsService.fetchConfigs();
 

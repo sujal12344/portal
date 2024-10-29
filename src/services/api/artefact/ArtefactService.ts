@@ -1,15 +1,15 @@
-import type { AssetDetails, DuckConnectionType, IArtefact } from '$shared/types';
 import { getWearableItemGroupByType, isWearable } from '$shared/domain/items';
 import CommonArtefactService from '$shared/services/artefact';
+import type { AssetDetails, DuckConnectionType, IArtefact } from '$shared/types';
 
 import { APP_URL } from '$/constants';
 
-import helperService from '../helper';
-import auctionService from '../auctions';
 import accountBoosterService from '../account-boosters';
 import assetsService from '../assets';
-import wearablesService from '../wearables';
+import auctionService from '../auctions';
 import { duckHouseService, megaDuckHouseService, xmasStbleService } from '../duck-houses';
+import helperService from '../helper';
+import wearablesService from '../wearables';
 
 class FrontendArtefactService extends CommonArtefactService {
     APP_URL = APP_URL;
@@ -35,24 +35,27 @@ class FrontendArtefactService extends CommonArtefactService {
     ): Promise<Record<DuckConnectionType, AssetDetails[]>> => {
         const nfts = await helperService.getNftsOnAddress(addressId);
 
-        return nfts.reduce((res, nft) => {
-            const isCosmetic = isWearable(nft);
+        return nfts.reduce(
+            (res, nft) => {
+                const isCosmetic = isWearable(nft);
 
-            if (!isCosmetic) {
-                return res;
-            }
-            const group = getWearableItemGroupByType(nft.name);
-            if (res[group] == null) {
+                if (!isCosmetic) {
+                    return res;
+                }
+                const group = getWearableItemGroupByType(nft.name);
+                if (res[group] == null) {
+                    return {
+                        ...res,
+                        [group]: [nft],
+                    };
+                }
                 return {
                     ...res,
-                    [group]: [nft],
+                    [group]: [...res[group], nft],
                 };
-            }
-            return {
-                ...res,
-                [group]: [...res[group], nft],
-            };
-        }, {} as Record<DuckConnectionType, AssetDetails[]>);
+            },
+            {} as Record<DuckConnectionType, AssetDetails[]>,
+        );
     };
 
     getArtefactTags = (artefact: IArtefact | undefined | null): string[] => {

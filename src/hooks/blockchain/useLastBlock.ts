@@ -1,7 +1,7 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import type { ILastBlockHeader } from '$shared/types';
 import { ONE_SECOND } from '$shared/constants';
+import type { ILastBlockHeader } from '$shared/types';
 
 import helperService from '$/services/api/helper';
 

@@ -1,9 +1,9 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { TFunction } from 'react-i18next';
 
 import { IProps as TagProps } from '$/components/common/Tag';
-import { TTagsAnimalData } from '$/types/ui/tags';
 import { getRarityName } from '$/components/old-pages/Portfolio/misc';
+import { TTagsAnimalData } from '$/types/ui/tags';
 /*
 const isBreedLater = (generationName) => {
     const sortedAnimal = Object.keys(ANIMAL_GENERATION_NAMES).sort();

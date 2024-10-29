@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import type { SetterOrUpdater } from 'recoil';
 import { useHistory, useLocation } from 'react-router-dom';
+import type { SetterOrUpdater } from 'recoil';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 

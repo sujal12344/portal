@@ -1,12 +1,12 @@
-import { FC } from 'react';
 import cn from 'classnames';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import Tag, { IProps as TagProps } from '$/components/common/Tag';
 import { TTagsAnimalData } from '$/types/ui/tags';
 
-import getTags from './config';
 import st from './AnimalTags.module.scss';
+import getTags from './config';
 
 interface IProps {
     className?: string;

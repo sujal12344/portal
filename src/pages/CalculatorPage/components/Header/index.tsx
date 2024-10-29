@@ -1,8 +1,8 @@
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { singularize } from '$shared/utils';
 import { AnimalType } from '$shared/types/animals';
+import { singularize } from '$shared/utils';
 
 import { breedingContext } from '../../context';
 import styles from './styles.module.scss';

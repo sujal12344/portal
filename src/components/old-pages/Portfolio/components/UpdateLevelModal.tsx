@@ -1,19 +1,19 @@
 /* eslint-disable */
-import withReactContent from 'sweetalert2-react-content';
-import Swal from 'sweetalert2';
-import React, { FC, useState } from 'react';
 import Slider from 'rc-slider';
+import { FC, useState } from 'react';
+import Swal from 'sweetalert2';
+import withReactContent from 'sweetalert2-react-content';
 
 import { int } from '$shared/utils';
 
 import mantleService from '$/services/MantleService';
+import couponsService from '$/services/api/coupons';
 import { apiService } from '$/services/apiService';
 import { authService } from '$/services/authentication';
-import couponsService from '$/services/api/coupons';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
-import { IWithTranslation } from '../../common.types';
 import 'rc-slider/assets/index.css';
+import { IWithTranslation } from '../../common.types';
 
 const SwalWithReact = withReactContent(Swal);
 

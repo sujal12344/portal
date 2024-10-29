@@ -13,6 +13,7 @@ import type {
 } from 'waves-grpc-services-client';
 
 import type { NftName } from '../../../cache-common/types';
+import NftTransfers from '../structures/NftTransfers';
 import type {
     AssetDetails,
     BalanceUpdate,
@@ -24,7 +25,6 @@ import type {
     SubCall,
     Token,
 } from '../types';
-import NftTransfers from '../structures/NftTransfers';
 
 export const valueFromDataEntry = (
     kv: _waves_DataTransactionData_DataEntry,

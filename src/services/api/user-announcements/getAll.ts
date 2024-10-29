@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-import type { UserAnnouncement } from '$shared/types';
 import { isAddress } from '$shared/domain/guards';
+import type { UserAnnouncement } from '$shared/types';
 
 import { API_URL } from '$/constants';
 

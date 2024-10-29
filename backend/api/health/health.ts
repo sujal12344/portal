@@ -1,6 +1,6 @@
+import express from 'express';
 import { checkDBConnection } from '../../utils/checkDBConnection';
 import { checkServiceHealth } from '../../utils/checkServiceHealth';
-import express from 'express';
 
 const healthRouter = express.Router();
 

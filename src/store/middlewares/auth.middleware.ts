@@ -1,8 +1,8 @@
 import type { Middleware } from 'redux';
 
-import { authService } from '$/services/authentication';
-import { apiService } from '$/services/apiService';
 import { removePublicKey, setPublicKey } from '$/browser/localStorage/public-key';
+import { apiService } from '$/services/apiService';
+import { authService } from '$/services/authentication';
 
 import {
     CHANGE_USER_PUBLIC_KEY,

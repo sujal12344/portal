@@ -1,7 +1,7 @@
 import React, { ReactNode, useEffect, useMemo } from 'react';
 
-import { CircleController } from '$/services/maps';
 import { useMapContext } from '$/components/Map/MapProvider';
+import { CircleController } from '$/services/maps';
 
 interface Props {
     latitude: number;

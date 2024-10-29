@@ -1,14 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import CommonAnimalsBreedingService from '$shared/services/animals-breeding/CommonAnimalsBreedingService';
-import { ANIMAL_PREFIXES } from '$shared/enums';
-import { getAddress } from '$shared/domain/constants';
 import { CANINE_GENERATION_NAMES } from '$shared/constants/canines';
+import { getAddress } from '$shared/domain/constants';
+import { ANIMAL_PREFIXES } from '$shared/enums';
+import CommonAnimalsBreedingService from '$shared/services/animals-breeding/CommonAnimalsBreedingService';
 import { AnimalBreedingDataMatch } from '$shared/types/animals';
 
 import { DUXPLORER_URL } from '$/constants';
 
-import helperService from '../helper';
 import assetsService from '../assets';
+import helperService from '../helper';
 import transactionService from '../transaction';
 
 const CANINES_INCUBATOR_DAPP = getAddress('CANINES_INCUBATOR_DAPP');

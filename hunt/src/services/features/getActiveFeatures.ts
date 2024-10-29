@@ -1,10 +1,10 @@
 import axios from 'axios';
 
-import type { Feature } from '../../types';
+import sentryLoggerService, { SentryLoggingTags } from '../../LoggerService';
 import { configService } from '../../config/ConfigService';
 import withCache from '../../domain/withCache';
+import type { Feature } from '../../types';
 import { log } from '../../utils';
-import sentryLoggerService, { SentryLoggingTags } from '../../LoggerService';
 
 const BACKEND_URL = configService.getValue('BACKEND_URL');
 

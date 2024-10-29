@@ -1,5 +1,3 @@
-import React from 'react';
-
 import Text from '$/components/common/Text';
 
 import classes from './RebirthOutcome.module.css';

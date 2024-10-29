@@ -2,11 +2,11 @@ import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 
 import { useDuckDetails } from '$/hooks/duck';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { authService } from '$/services/authentication';
-import transactionService from '$/services/api/transaction';
-import { authTypeSelector } from '$/store/selectors';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { authTypeSelector } from '$/store/selectors';
 
 import { useImageCacheReset } from '../../../hooks';
 

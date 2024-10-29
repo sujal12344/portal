@@ -1,12 +1,12 @@
-import { useSelector } from 'react-redux';
-import { useQuery, UseQueryResult } from 'react-query';
 import React, { FC, useCallback, useEffect, useMemo, useState } from 'react';
+import { useQuery, UseQueryResult } from 'react-query';
+import { useSelector } from 'react-redux';
 
 import { TURTLE_COLORS } from '$shared/constants';
 
-import { authAddressSelector } from '$/store/selectors';
-import farmingTurtlesService from '$/services/api/turtles-farming';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
+import farmingTurtlesService from '$/services/api/turtles-farming';
+import { authAddressSelector } from '$/store/selectors';
 
 import { useTurtleDetailsV2, useTurtleParams } from '../turtle';
 
@@ -24,7 +24,7 @@ export const useSandPrice = (price = 2e8): UseQueryResult<eggint> => {
     });
 };
 
-export type TUserSands = {
+type TUserSands = {
     nftId: string;
     changeNftId: (value: string) => void;
     userHasSands: boolean;
@@ -152,4 +152,4 @@ const SandProvider: FC<PerchProviderProps> = (props) => {
 
     return <SandContext.Provider value={contextValue}>{props.children}</SandContext.Provider>;
 };
-export { SandProvider, SandContext };
+export { SandContext, SandProvider };

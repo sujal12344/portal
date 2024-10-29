@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, RefObject } from 'react';
+import { RefObject, useCallback, useEffect, useRef, useState } from 'react';
 
 const CARD_WIDTH = 360;
 const GAP = 20;

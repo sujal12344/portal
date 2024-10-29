@@ -3,12 +3,12 @@ import express from 'express';
 
 import { urlString } from '$shared/utils';
 
-import { getRewardPreviewImage, getDuckPreviewImage, getFarmPreviewImage } from './getDuckPreviewImage';
-import { IMAGES_SERVICE_URL } from '../../constants';
-import { getTurtlePreviewImage } from './getTurtlePreviewImage';
 import { log } from 'console';
+import { IMAGES_SERVICE_URL } from '../../constants';
+import { getDuckPreviewImage, getFarmPreviewImage, getRewardPreviewImage } from './getDuckPreviewImage';
 import { getItemPreviewImage } from './getItemPreviewImage';
 import { getMutantPreviewImage } from './getMutantPreviewImage';
+import { getTurtlePreviewImage } from './getTurtlePreviewImage';
 
 const previewsCache = {};
 const getCacheKey = (id, cacheId) => `${id}-${cacheId}`;

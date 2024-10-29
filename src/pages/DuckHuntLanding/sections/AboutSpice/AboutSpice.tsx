@@ -1,10 +1,9 @@
-import React from 'react';
 import { Trans } from 'react-i18next';
 
-import { ROUTES } from '$/constants';
-import HuntText from '$/components/duck-hunt/HuntText';
-import Text from '$/components/common/Text';
 import ExternalLink from '$/components/common/ExternalLink';
+import Text from '$/components/common/Text';
+import HuntText from '$/components/duck-hunt/HuntText';
+import { ROUTES } from '$/constants';
 
 import st from './AboutSpice.module.css';
 

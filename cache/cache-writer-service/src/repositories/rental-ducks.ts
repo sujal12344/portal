@@ -1,4 +1,4 @@
-import { type RentalDucks, RentalDucksModel } from '../../../cache-common/models';
+import { RentalDucksModel, type RentalDucks } from '../../../cache-common/models';
 import { RentalDuckStatus } from '../../../cache-common/models/rental-ducks';
 
 const rentalDucksRepository = {

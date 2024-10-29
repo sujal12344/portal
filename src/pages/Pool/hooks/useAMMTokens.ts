@@ -2,8 +2,8 @@ import { useQuery, UseQueryResult } from 'react-query';
 
 import { getAddress } from '$shared/domain/constants';
 
-import helperService from '$/services/api/helper';
 import { NODE_URL } from '$/constants';
+import helperService from '$/services/api/helper';
 
 import { AMMDetails } from '../types';
 

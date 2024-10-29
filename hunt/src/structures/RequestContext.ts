@@ -1,6 +1,6 @@
 import * as uws from 'uWebSockets.js';
 
-import type { RouteParameters, QueryMap } from '../types';
+import type { QueryMap, RouteParameters } from '../types';
 
 const getParams = <R extends string = string>(route: R, req: uws.HttpRequest): RouteParameters<R> => {
     const params = {} as RouteParameters<R>;

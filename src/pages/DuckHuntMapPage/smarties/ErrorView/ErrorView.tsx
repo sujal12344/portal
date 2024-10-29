@@ -1,8 +1,7 @@
-import React from 'react';
 import { useRecoilValue } from 'recoil';
 
-import { rewardErrorAtom } from '../../state';
 import SplashView from '../../components/SplashView';
+import { rewardErrorAtom } from '../../state';
 import ErrorFooter from './ErrorFooter';
 
 const ErrorView = (): JSX.Element => {

@@ -1,13 +1,13 @@
 import { base58Encode } from '@waves/ts-lib-crypto';
 import type { _waves_events_StateUpdate_DataEntryUpdate, StateUpdate } from 'waves-grpc-services-client';
 
+import { OneContractStateKeyModel } from '../../../../cache-common/models';
 import type { IOneContractStateKey } from '../../../../cache-common/types';
 import { getSuffixesForKey } from '../../../../cache-common/utils';
-import { OneContractStateKeyModel } from '../../../../cache-common/models';
 
 import { valueFromDataEntry } from '../../domain/converters';
-import { rollbarLoggerService } from '../../services/logger';
 import localCache from '../../services/local-cache';
+import { rollbarLoggerService } from '../../services/logger';
 
 const processDataEntries = async (stateUpdates: StateUpdate[]): Promise<void> => {
     const allDataEntries = stateUpdates.reduce(

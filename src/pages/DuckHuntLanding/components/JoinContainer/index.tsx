@@ -1,8 +1,8 @@
 import { FC } from 'react';
 import { useRecoilValue } from 'recoil';
 
-import { ROUTES } from '$/constants';
 import Button from '$/components/common/Button';
+import { ROUTES } from '$/constants';
 
 import { timerIsFinishedAtom } from '../../states';
 import st from './JoinContainer.module.scss';

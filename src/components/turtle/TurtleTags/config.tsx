@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { TFunction } from 'react-i18next';
 
 import { IProps as TagProps } from '$/components/common/Tag';

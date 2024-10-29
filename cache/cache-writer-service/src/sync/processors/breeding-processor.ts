@@ -1,8 +1,8 @@
 import { configService } from '../../../../cache-common/ConfigService';
 
-import type { ParsedTransaction } from '../../types';
 import { getInvocation } from '../../domain/updates';
 import { saveBreeding } from '../../services/breeding';
+import type { ParsedTransaction } from '../../types';
 
 const DUCK_BREEDER_DAPP_ADDRESS = configService.getValue('DUCK_BREEDER_DAPP_ADDRESS');
 const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');

@@ -5,13 +5,13 @@ import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import type { IFarmType, WarsState } from '$shared/types';
 import { shuffle } from '$shared/utils';
 
+import FarmsStatsService from '$/services/Wars/FarmsStatsService';
 import type { RootState } from '$/store';
 import { changeFarm, loadFarms } from '$/store/actions/wars.actions';
-import FarmsStatsService from '$/services/Wars/FarmsStatsService';
 
-import classes from './Farms.module.sass';
 import PageLoader from '../../../common/PageLoader';
 import FarmCard, { FormCardRowsFn } from '../components/FarmCard';
+import classes from './Farms.module.sass';
 
 const Farms: FC = () => {
     const dispatch = useDispatch();

@@ -1,10 +1,10 @@
-import { AnimalPaths } from '../types/animals';
-import { fileResolver, folderContents, isInWars, readFile } from '../utils';
-import { StakingItemProperties } from '../types';
 import { ANIMAL_PREFIXES, Worlds } from '$shared/enums';
 import { DuckConnections } from '$shared/types';
-import { JACKPOT_ALIAS, WORLD } from './imageGenerator/constants';
 import { unique } from '$shared/utils';
+import { StakingItemProperties } from '../types';
+import { AnimalPaths } from '../types/animals';
+import { fileResolver, folderContents, isInWars, readFile } from '../utils';
+import { JACKPOT_ALIAS, WORLD } from './imageGenerator/constants';
 
 const JACKPOTS = (animalPath: AnimalPaths) => folderContents(`/${animalPath}/complete`);
 const STYLES = folderContents('/styles');
@@ -74,7 +74,7 @@ abstract class AnimalImageGenerator {
         this.geneParts = genotype.split('').map((gene) => gene);
         this.isStaked = !isInWorld && !!options.perchColor;
         this.isVPerched = options.perchColor === 'P';
-        this.perchColor = this.isVPerched ? 'P' : options.perchColor ?? null;
+        this.perchColor = this.isVPerched ? 'P' : (options.perchColor ?? null);
         this.stakingItemProperties = !isInWorld ? options.stakingItemProperties : { styles: '', front: '', back: '' };
         this.world = options.world ?? Worlds.None;
         this.items = options.items ?? {};

@@ -1,7 +1,7 @@
-import { getEnv, urlString } from '$shared/utils';
-import { EggsRichlist, Richlist } from '$shared/types/cache-api';
-import CommonStatisticsService from '$shared/services/statistics';
 import { ASSET } from '$shared/constants';
+import CommonStatisticsService from '$shared/services/statistics';
+import { EggsRichlist, Richlist } from '$shared/types/cache-api';
+import { getEnv, urlString } from '$shared/utils';
 
 import { API_URL, NODE_URL } from '$/constants/urls';
 

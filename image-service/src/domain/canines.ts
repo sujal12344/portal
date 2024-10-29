@@ -1,5 +1,5 @@
-import type { CacheApi } from '$shared/types';
 import { getAddress } from '$shared/domain/constants';
+import type { CacheApi } from '$shared/types';
 
 import { assetIdAsFloat } from '../utils';
 

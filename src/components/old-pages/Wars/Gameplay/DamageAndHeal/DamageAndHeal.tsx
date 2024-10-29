@@ -3,8 +3,8 @@ import { FC, useEffect, useRef, useState } from 'react';
 
 import { Gameplay, GameplayPlayer } from '$shared/types';
 
-import classes from './DamageAndHeal.module.sass';
 import RoundFeedback, { RoundFeedbackItem } from '../RoundFeedback';
+import classes from './DamageAndHeal.module.sass';
 
 interface DamageAndHealProps {
     gameplay: Gameplay;

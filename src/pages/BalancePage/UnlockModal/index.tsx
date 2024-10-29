@@ -1,20 +1,20 @@
-import React, { FC, useCallback } from 'react';
-import { useRecoilState } from 'recoil';
+import { FC, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useRecoilState } from 'recoil';
 
 import type { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
 import { noop } from '$shared/utils';
 
-import Title from '$/components/common/Title';
-import Range from '$/components/common/Range';
 import Button from '$/components/common/Button';
 import Modal from '$/components/common/Modal';
+import Range from '$/components/common/Range';
+import Title from '$/components/common/Title';
 import { useOnEscapePress } from '$/hooks/useToggleOpen';
 
-import useUnlockFarmTokens from './hooks';
 import { useSliderHandler } from '../hooks';
 import { isUnlockModalOpenAtom } from '../state';
 import classes from './UnlockModal.module.scss';
+import useUnlockFarmTokens from './hooks';
 
 interface IProps {
     collectiveFarmBalance: CollectiveFarmBalance;

@@ -1,21 +1,19 @@
-import React from 'react';
-
-import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 import { WithHuntParams } from '$shared/types';
+import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 import { WithRentalParams } from '$shared/types/hunt';
 
 import { EDuckTabs } from '$/types/duck';
 
+import TabDuckRent from './smarties/TabDuckRent';
+import TabFarming from './smarties/TabFarming';
+import TabHunt from './smarties/TabHunt';
 import TabMain from './smarties/TabMain';
-import TabWars from './smarties/TabWars';
+import TabMakeABid from './smarties/TabMakeABid';
+import TabRebirth from './smarties/TabRebirth';
 import TabSend from './smarties/TabSend';
 import TabTrade from './smarties/TabTrade';
-import TabRebirth from './smarties/TabRebirth';
-import TabMakeABid from './smarties/TabMakeABid';
-import TabHunt from './smarties/TabHunt';
-import TabDuckRent from './smarties/TabDuckRent';
 import TabVeggFarming from './smarties/TabVeggFarming';
-import TabFarming from './smarties/TabFarming';
+import TabWars from './smarties/TabWars';
 
 type Prop = IDuckDetailsV2 & WithHuntParams & WithRentalParams & IDuckDetailsLocked;
 

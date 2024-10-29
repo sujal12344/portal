@@ -1,14 +1,12 @@
 import { getAddress } from '$shared/domain/constants';
 import {
     IFarmParamsMutant,
-    IFarmingDetailsV2,
     IFarmingEntriesMutants,
-    IFarmingEntriesV2,
     IFarmingGlobalsMutant,
     IFarmingGlobalsMutants,
-    IFarmingGlobalsV2,
     IFarmingParamsV2,
 } from '$shared/types/farms';
+import { int } from '$shared/utils';
 import Cache from '../../structures/Cache';
 import {
     Claimed,
@@ -19,17 +17,16 @@ import {
     Owner,
     TotalStaked,
 } from './data-types';
-import { int } from '$shared/utils';
 
-import AbstractDataFetcher from '../AbstractDataFetcher';
+import { EnrichedMutant, Mutant } from '$shared/types/cache-api';
+import { IMutantDetailsV2 } from '$shared/types/mutants';
 import {
-    calculateFarmPowerMutants,
     calculateFPWithMtntGenes,
+    calculateFarmPowerMutants,
     uniqueGenesFromMutants,
 } from '$shared/utils/calculateFarmPower';
-import { EnrichedMutant, Mutant } from '$shared/types/cache-api';
+import AbstractDataFetcher from '../AbstractDataFetcher';
 import { FarmingGlobalsV2 } from '../animals-farming/data-types';
-import { IMutantDetailsV2 } from '$shared/types/mutants';
 
 const MUTANT_FARMING_DAPP = getAddress('MUTANT_FARMING_DAPP');
 

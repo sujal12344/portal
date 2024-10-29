@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 
 import { getEnv } from '$shared/utils';
 
-import reachGoal from '$/utils/reachGoal';
 import localStorage from '$/utils/localStorage';
+import reachGoal from '$/utils/reachGoal';
 
 const useMetrics = (): void => {
     const [ga, setGA] = useState(false);

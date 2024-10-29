@@ -1,18 +1,18 @@
-import { FC } from 'react';
 import cn from 'classnames';
+import { FC } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import imgQrCode from '$/assets/img/hunt-qr-code.png';
 import imgGlasses from '$/assets/svg/optic-glasses.svg';
-import ExternalLink from '$/components/common/ExternalLink';
 import Button from '$/components/common/Button';
-import ROUTES from '$/constants/routes';
+import ExternalLink from '$/components/common/ExternalLink';
 import Text from '$/components/common/Text';
+import ROUTES from '$/constants/routes';
 import useWindowSize from '$/hooks/useWindowSize';
 
+import commonSt from '../../GuideSlide.module.scss';
 import GuideEnum from '../../config';
 import GuideAccordionSummary from '../GuideAccordionSummary';
-import commonSt from '../../GuideSlide.module.scss';
 import st from './MoveAndEarnItem.module.scss';
 
 interface Props {

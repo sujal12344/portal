@@ -1,6 +1,5 @@
 import { Nft } from '../../../../cache-common/models';
 import ducksRepository from '../../repositories/ducks';
-import mutantsRepository from '../../repositories/mutants';
 import nftsRepository from '../../repositories/nfts';
 import turtlesRepository from '../../repositories/turtles';
 

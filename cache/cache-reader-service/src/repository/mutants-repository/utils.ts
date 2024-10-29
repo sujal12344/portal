@@ -1,7 +1,7 @@
 import type { Expression, PipelineStage } from 'mongoose';
 
-import { joinSingle, joinSingleWith, joinWith, rebase } from '../../utils/aggregate-helpers';
 import { UserMutantsFilters } from '../../types/mutants-api';
+import { joinSingle, joinSingleWith, joinWith, rebase } from '../../utils/aggregate-helpers';
 
 export const projectConnection = (): [PipelineStage.Project] => [
     { $project: { _id: 0, assetId: 1, mutantId: 1, type: 1, item: 1, connectedAt: 1 } },

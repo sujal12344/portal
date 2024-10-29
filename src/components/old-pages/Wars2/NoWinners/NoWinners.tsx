@@ -1,6 +1,6 @@
-import './NoWinners.scss';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
-import React, { FC } from 'react';
+import './NoWinners.scss';
 
 interface NoWinnersProps {
     closeGame: () => void;

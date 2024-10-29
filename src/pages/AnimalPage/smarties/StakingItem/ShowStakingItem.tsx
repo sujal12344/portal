@@ -2,8 +2,8 @@ import { AnimalType } from '$shared/types/animals';
 
 import BlueDocking from '$/assets/svg/canine-docking/A.svg';
 import RedDocking from '$/assets/svg/canine-docking/B.svg';
-import GreenDocking from '$/assets/svg/canine-docking/D.svg';
 import PurpleDocking from '$/assets/svg/canine-docking/C.svg';
+import GreenDocking from '$/assets/svg/canine-docking/D.svg';
 import BattlegroundA from '$/assets/svg/feline-battleground/A.svg';
 import BattlegroundB from '$/assets/svg/feline-battleground/B.svg';
 import BattlegroundC from '$/assets/svg/feline-battleground/C.svg';

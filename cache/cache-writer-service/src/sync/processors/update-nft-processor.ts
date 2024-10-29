@@ -1,24 +1,22 @@
 import axios, { AxiosError } from 'axios';
-import nftsRepository from '../../repositories/nfts';
 import { configService } from '../../../../cache-common/ConfigService';
-import turtlesRepository from '../../repositories/turtles';
+import { Nft } from '../../../../cache-common/models';
 import {
     getDuckColor,
     getDuckGeneration,
     getGenesTemplate,
-    isAnimal,
     isCanine,
     isDuck,
     isFeline,
     isTurtle,
 } from '../../domain/ducks';
-import ducksRepository from '../../repositories/ducks';
 import { getNftType } from '../../domain/nfts';
-import { Nft } from '../../../../cache-common/models';
-import { sendMessage } from '../../services/telegram';
-import mutantsRepository from '../../repositories/mutants';
-import felinesRepository from '../../repositories/feline';
 import caninesRepository from '../../repositories/canine';
+import ducksRepository from '../../repositories/ducks';
+import felinesRepository from '../../repositories/feline';
+import nftsRepository from '../../repositories/nfts';
+import turtlesRepository from '../../repositories/turtles';
+import { sendMessage } from '../../services/telegram';
 
 const BATCH_SIZE = 100;
 

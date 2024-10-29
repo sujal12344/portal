@@ -1,15 +1,15 @@
 import { ReactNode } from 'react';
 
-import Header from './components/Header';
-import WavesDucks from './components/WavesDucks';
-import Rewards from './components/Rewards';
-import HowToUse from './components/HowToUse';
-import Footer from './components/Footer';
-import DuckHunting from './components/DuckHunting';
-import ConfidentialityModal from './components/ConfidentialityModal';
-import GradientBackground from './components/GradientBackground';
-import ClaimEntry from './components/ClaimEntry';
 import st from './LandingQrHunt.module.scss';
+import ClaimEntry from './components/ClaimEntry';
+import ConfidentialityModal from './components/ConfidentialityModal';
+import DuckHunting from './components/DuckHunting';
+import Footer from './components/Footer';
+import GradientBackground from './components/GradientBackground';
+import Header from './components/Header';
+import HowToUse from './components/HowToUse';
+import Rewards from './components/Rewards';
+import WavesDucks from './components/WavesDucks';
 
 type Props = {
     firstScreen: ReactNode;

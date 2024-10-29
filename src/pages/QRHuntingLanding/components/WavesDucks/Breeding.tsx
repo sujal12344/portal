@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
 import cn from 'classnames';
+import { useEffect, useState } from 'react';
 
 import { images, steps } from './config';
 import st from './WavesDucks.module.scss';

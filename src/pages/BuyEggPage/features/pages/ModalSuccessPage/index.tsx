@@ -4,8 +4,8 @@ import Button from '$/components/common/Button';
 import Text from '$/components/common/Text';
 import { usePageTitle } from '$/components/layout/Header/hooks';
 
-import { useBuyWithCrypto } from '../../context';
 import Page from '../../components/Page';
+import { useBuyWithCrypto } from '../../context';
 import st from './ModalSuccessPage.module.scss';
 
 interface Props {

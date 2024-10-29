@@ -1,4 +1,4 @@
-import React, { ForwardedRef, forwardRef, ReactNode, useCallback } from 'react';
+import { ForwardedRef, forwardRef, ReactNode, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 
 import RoundControl from './RoundControl';

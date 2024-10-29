@@ -1,19 +1,19 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 
-import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
-import { Trans } from 'react-i18next';
 import cn from 'classnames';
+import { useMemo } from 'react';
+import { Trans } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
-import { CheatReasonsEnum, ICheatAdmin } from '$shared/types/hunt';
 import { DECIMAL } from '$shared/constants';
+import { CheatReasonsEnum, ICheatAdmin } from '$shared/types/hunt';
 
 import Button from '$/components/common/Button';
 import { ROUTES } from '$/constants';
-import { AdminHuntDailyCaughtEggsReward, AdminUserWithEggs, EHuntEggRewardStatus } from '$/types/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useToggleAddressTrust from '$/hooks/users/useToggleAddressTrust';
 import useToggleReferrerAddressTrust from '$/hooks/users/useToggleReferrerAddressTrust';
+import { AdminHuntDailyCaughtEggsReward, AdminUserWithEggs, EHuntEggRewardStatus } from '$/types/duck';
 
 import st from './HuntDailyCaughtEggsTableRow.module.css';
 

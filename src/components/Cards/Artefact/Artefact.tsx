@@ -2,15 +2,15 @@ import type { IArtefact } from '$shared/types';
 
 import artefactService from '$/services/api/artefact';
 
-import StakableArtefact from './StakableArtefact';
-import UsableOnDuckArtefact from './UsableOnDuckArtefact';
-import UsableOnAccountArtefact from './UsableOnAccountArtefact';
-import BreedingArtefact from './BreedingArtefact';
-import NoUseArtefact from './NoUseArtefact';
 import ArtefactInCooldown from './ArtefactInCooldown';
-import WearableArtefact from './WearableArtefact';
-import UsableOnArtefactArtifact from './UsableOnArtefactArtifact';
+import BreedingArtefact from './BreedingArtefact';
 import MutariumArtefact from './MutariumArtefact';
+import NoUseArtefact from './NoUseArtefact';
+import StakableArtefact from './StakableArtefact';
+import UsableOnAccountArtefact from './UsableOnAccountArtefact';
+import UsableOnArtefactArtifact from './UsableOnArtefactArtifact';
+import UsableOnDuckArtefact from './UsableOnDuckArtefact';
+import WearableArtefact from './WearableArtefact';
 
 interface Props {
     artefact: IArtefact;

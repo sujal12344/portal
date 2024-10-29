@@ -1,4 +1,4 @@
-import { ContractBooleanData, ContractIntegerData, ContractStringData } from '$shared/types';
+import { ContractIntegerData, ContractStringData } from '$shared/types';
 
 export type GlobalStaked = ContractIntegerData<'total_staked'>;
 export type GlobalLastCheckInterest = ContractIntegerData<'global_lastCheck_interest'>;

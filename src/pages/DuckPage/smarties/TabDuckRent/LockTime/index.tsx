@@ -1,14 +1,14 @@
 import { FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Title from '$/components/common/Title';
 import ButtonGroup from '$/components/common/ButtonGroup';
+import Title from '$/components/common/Title';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import ContentBlock from '../../../components/ContentBlock';
+import useDuckRentHandlers from '../hooks/useDuckRentHandlers';
 import st from './LockTime.module.css';
 import lockButtons from './lockButtons';
-import useDuckRentHandlers from '../hooks/useDuckRentHandlers';
 
 const LockTime: FC = () => {
     const { t } = useTranslation();

@@ -1,30 +1,30 @@
-import type { WithRarityParams } from '../../types';
-import type CommonHelperService from '../helper/CommonHelperService';
+import type { ContractIntegerData, WithRarityParams } from '../../types';
 import type CommonBreedingService from '../breeding';
-import type CommonTurtlesBreedingService from '../turtles-breeding';
+import type CommonHelperService from '../helper/CommonHelperService';
 import type CommonIncubatorService from '../incubator';
-import type CommonTurtlesIncubatorService from '../turtles-incubator';
+import type CommonTurtlesBreedingService from '../turtles-breeding';
 import type CommonTurtlesFarmingService from '../turtles-farming';
+import type CommonTurtlesIncubatorService from '../turtles-incubator';
 
-import { isJackpot } from '../../domain/ducks';
 import { getKeyPart } from '../../domain/contract-data';
+import { isJackpot } from '../../domain/ducks';
 import { withCache } from '../../utils';
 import CommonFarmingService from '../farming/CommonFarmingService';
 
-import CommonMutantsBreedingService from '../mutants-breeding/CommonMutantsBreedingService';
-import { Duck, EnrichedDuck, veggEnrichedDuck } from '$shared/types/cache-api';
 import CommonVeggFarmingService from '$shared/services/vegg-farming';
+import { Duck, EnrichedDuck, veggEnrichedDuck } from '$shared/types/cache-api';
+import CommonMutantsBreedingService from '../mutants-breeding/CommonMutantsBreedingService';
 
-import { IDuckDetailsV2 } from '$shared/types/ducks';
-import CommonAnimalsBreedingService from '../animals-breeding/CommonAnimalsBreedingService';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import CommonCaninesIncubatorService from '$shared/services/canines-incubator/CommonCainnesIncubatorService';
 import CommonFelinesIncubatorService from '$shared/services/felines-incubator/CommonFelinesIncubatorService';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
+import CommonAnimalsBreedingService from '../animals-breeding/CommonAnimalsBreedingService';
 
-import CommonAnimalsIncubatorService from '../animals-incubator/CommonAnimalsIncubatorService';
 import { isFakeAnimal } from '$shared/domain/animals';
 import { getAddress } from '$shared/domain/constants';
 import { calculateFpWithBasePower } from '$shared/utils/calculateFarmPower';
+import CommonAnimalsIncubatorService from '../animals-incubator/CommonAnimalsIncubatorService';
 
 type GenotypeAmounts = {
     byGenotypeAndGeneration: Record<string, number>;
@@ -41,6 +41,7 @@ const calculateRarity = <T extends { issuer: addressId; name: string }>(amountOf
     return Number.isNaN(rarity) ? 100 : rarity;
 };
 
+const DUCK_FARMING_DAPP = getAddress('DUCK_FARMING_DAPP');
 const VEGG_FARMING_DAPP = getAddress('VEGG_FARMING_DAPP');
 
 abstract class CommonProductionService {
@@ -182,6 +183,55 @@ abstract class CommonProductionService {
         return this.calcEggProduction(farmingPower, globalStaked);
     };
 
+    addVEggProductionAlternate = async (ducks: Array<EnrichedDuck>): Promise<Array<veggEnrichedDuck>> => {
+        const globalData = await this.veggFarmingService.fetchGlobalData();
+        const keys: string[] = [];
+        ducks.forEach((duck) => {
+            if (duck.veggFarmingPower && duck.owner) {
+                keys.push(`address_${duck.owner}_asset_${duck.assetId}_lastCheckInterest`);
+                keys.push(`${duck.owner}_asset_${duck.assetId}_claimed`);
+
+                keys.push(duck.assetId);
+            }
+        });
+        const allKeys = await this.helperService.fetchContractDataByKeys<ContractIntegerData>(VEGG_FARMING_DAPP, keys, {
+            useCache: true,
+        });
+
+        const ducksWithEggProduction = ducks.map(async (duck) => {
+            if (duck.veggFarmingPower && duck.owner) {
+                const assetInterestKey = allKeys.find(
+                    (item) => item.key === `address_${duck.owner}_asset_${duck.assetId}_lastCheckInterest`,
+                )?.value;
+                const claimedKey = allKeys.find(
+                    (items) => items.key === `${duck.owner}_asset_${duck.assetId}_claimed`,
+                )?.value;
+
+                const { global, toClaim, globalInterest, assetInterest, claimed } =
+                    await this.veggFarmingService.calcFarmingPower(
+                        duck.veggFarmingPower || 0,
+                        globalData.globalStaked,
+                        globalData.globalLastCheck,
+                        assetInterestKey,
+                        claimedKey,
+                    );
+                return {
+                    ...duck,
+                    veggFarmingParams: {
+                        globalFarmingPower: global,
+                        stakedBefore: true,
+                        toClaim,
+                        globalInterest,
+                        assetInterest,
+                        claimed,
+                    },
+                };
+            }
+            return duck;
+        });
+        return Promise.all(ducksWithEggProduction);
+    };
+
     addVEggProduction = async (ducks: Array<EnrichedDuck>): Promise<Array<veggEnrichedDuck>> => {
         const globalData = await this.veggFarmingService.fetchGlobalData();
         const ducksWithEggProduction = ducks.map(async (duck) => {
@@ -235,14 +285,94 @@ abstract class CommonProductionService {
             },
         };
     };
+
+    addEggProductionAlternate = async <T extends { oldRarity: number; assetId: string; name: string }>(
+        ducks: Duck[],
+    ): Promise<Array<EnrichedDuck>> => {
+        console.log('alternate fetching');
+        const globalData = await this.farmingService.fetchGlobalData();
+        const height = await this.helperService.getBlockchainHeight();
+        const keys: string[] = [];
+
+        ducks.forEach((duck) => {
+            const owner = this.farmingService.getDuckOwnerForFarming(duck);
+            console.log(duck.farmingPower, owner, duck.oldRarity);
+            if (duck.farmingPower && owner && duck.oldRarity) {
+                keys.push(`address_${owner}_asset_${duck.assetId}_lastCheckInterest`);
+                keys.push(`${owner}_asset_${duck.assetId}_claimed`);
+
+                keys.push(duck.assetId);
+            }
+        });
+        const allKeys = await this.helperService.fetchContractDataByKeys<ContractIntegerData>(DUCK_FARMING_DAPP, keys, {
+            useCache: true,
+        });
+        const ducksWithEggProduction = ducks.map(async (duck) => {
+            const owner = this.farmingService.getDuckOwnerForFarming(duck);
+            const assetInterestKey = allKeys.find(
+                (item) => item.key === `address_${owner}_asset_${duck.assetId}_lastCheckInterest`,
+            )?.value;
+            const claimedKey = allKeys.find((items) => items.key === `${owner}_asset_${duck.assetId}_claimed`)?.value;
+            console.log('assetInterestKey', assetInterestKey);
+            console.log('claimedKey', claimedKey);
+            const { estimatedBasePower, global, toClaim, globalInterest, assetInterest, claimed } =
+                await this.farmingService.calcFarmingPower(
+                    duck.name,
+                    duck.basePower,
+                    duck.farmingPower,
+                    globalData.globalStaked,
+                    globalData.globalLastCheck,
+                    height,
+                    assetInterestKey,
+                    claimedKey,
+                );
+
+            if (!duck.farmingPower) {
+                const estimatedFarmingPower = calculateFpWithBasePower(estimatedBasePower as number, duck.oldRarity);
+                const eggProduction = this.calcEggProduction(estimatedFarmingPower, global);
+                return {
+                    ...duck,
+                    eggProduction,
+                    farmingParams: {
+                        estimatedFarmingPower,
+                        lastCheckFarmedAmount: globalInterest,
+                        globalFarmingPower: global,
+                        stakedBefore: !!duck.basePower,
+                        toClaim,
+                        claimed,
+                        globalInterest,
+                        assetInterest,
+                    },
+                };
+            } else {
+                const eggProduction = this.calcEggProduction(duck.farmingPower, global);
+                return {
+                    ...duck,
+                    eggProduction,
+                    farmingParams: {
+                        lastCheckFarmedAmount: globalInterest,
+                        globalFarmingPower: global,
+                        stakedBefore: !!duck.basePower,
+                        toClaim,
+                        claimed,
+                        globalInterest,
+                        assetInterest,
+                    },
+                };
+            }
+        });
+        return Promise.all(ducksWithEggProduction);
+    };
     //Do we really use egg production here? Maybe we should not query it
     addEggProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
         ducks: Duck[],
     ): Promise<Array<EnrichedDuck>> => {
+        console.log('normal fetching');
         const globalData = await this.farmingService.fetchGlobalData();
         const height = await this.helperService.getBlockchainHeight();
         const ducksWithEggProduction = ducks.map(async (duck) => {
-            const owner = duck.owner ? duck.owner : this.farmingService.getDuckOwnerForFarming(duck);
+            //TODO THIS NEEDS TO STAY BECAUSE THE STATS NEEDS TO BE QUERIES FROM THE STAKING OWNER, IN THIS CASE THE HOUSE
+            const owner = this.farmingService.getDuckOwnerForFarming(duck);
 
             const { estimatedBasePower, global, toClaim, globalInterest, assetInterest, claimed } =
                 await this.farmingService.fetchFarmingPower(

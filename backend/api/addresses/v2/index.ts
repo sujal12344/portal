@@ -1,11 +1,11 @@
 import express from 'express';
 
-import addressDucksRouter from './ducks';
-import addressDucklingsRouter from './ducklings';
 import addressCaninesRouter from './canines';
+import addressDucklingsRouter from './ducklings';
+import addressDucksRouter from './ducks';
 import addressFelinesRouter from './felines';
-import addressTurtlesRouter from './turtles';
 import addressMutantsRouter from './mutants';
+import addressTurtlesRouter from './turtles';
 
 const addressesV2Router = express.Router();
 

@@ -1,22 +1,22 @@
+import cn from 'classnames';
 import { FC, ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import cn from 'classnames';
 
 import { TURTLE_COLORS } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
-import { ITurtleDetailsLocked, ITurtleDetailsV2 } from '$shared/types/turtles';
 import { AnimalType } from '$shared/types/animals';
+import { ITurtleDetailsLocked, ITurtleDetailsV2 } from '$shared/types/turtles';
 
+import { Props as ButtonProps } from '$/components/common/Button';
+import Title from '$/components/common/Title';
+import Achievements from '$/components/duck/Achievements';
+import { getFPColor } from '$/components/old-pages/Portfolio/misc';
+import TurtleTags from '$/components/turtle/TurtleTags';
+import ROUTES from '$/constants/routes';
 import { useTurtleParams } from '$/hooks/turtle';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import getUrl from '$/utils/getUrl';
-import ROUTES from '$/constants/routes';
-import { getFPColor } from '$/components/old-pages/Portfolio/misc';
 import { ETurtleTabs, TTurtleCardFooter } from '$/types/turtle';
-import Title from '$/components/common/Title';
-import TurtleTags from '$/components/turtle/TurtleTags';
-import { Props as ButtonProps } from '$/components/common/Button';
-import Achievements from '$/components/duck/Achievements';
+import getUrl from '$/utils/getUrl';
 
 import { Card, CardTemplate } from '../Card';
 import { getButtonDisabled, getButtonText, getOnClick } from './config';

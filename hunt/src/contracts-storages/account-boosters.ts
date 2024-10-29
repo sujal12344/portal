@@ -1,6 +1,6 @@
-import type { AccountBoostersEntry, AdditionalFeedLimit, ContractDataUpdate } from '../types';
 import { configService } from '../config/ConfigService';
 import ContractDataStorage from '../structures/ContractDataStorage';
+import type { AccountBoostersEntry, AdditionalFeedLimit, ContractDataUpdate } from '../types';
 
 const isAdditionalFeedLimit = (
     update: ContractDataUpdate<AccountBoostersEntry['key']>,

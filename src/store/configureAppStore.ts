@@ -2,11 +2,11 @@ import { configureStore, Store } from '@reduxjs/toolkit';
 
 import { isTest } from '$/browser/localStorage';
 
-import reducers from './reducers/reducers';
-import settingsMiddleware from './middlewares/settings.middleware';
 import authMiddleware from './middlewares/auth.middleware';
+import settingsMiddleware from './middlewares/settings.middleware';
 import warsMiddleware from './middlewares/wars.middleware';
 import { persistedState, saveState } from './persisted.store';
+import reducers from './reducers/reducers';
 
 function configureAppStore(): Store {
     const store = configureStore({

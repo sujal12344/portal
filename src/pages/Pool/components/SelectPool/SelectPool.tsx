@@ -1,13 +1,13 @@
 import { FC, useContext } from 'react';
 
+import Button from '$/components/common/Button';
 import Modal from '$/components/common/Modal';
 import Title from '$/components/common/Title';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import Button from '$/components/common/Button';
 
-import classes from './SelectPool.module.css';
 import { BuyWithCryptoContext } from '../../context';
 import { AMMDetails } from '../../types';
+import classes from './SelectPool.module.css';
 
 type Props = {
     isOpen: boolean;

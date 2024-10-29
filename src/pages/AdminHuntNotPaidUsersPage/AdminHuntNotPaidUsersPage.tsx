@@ -2,9 +2,9 @@ import { useEffect } from 'react';
 
 import { noop } from '$shared/utils';
 
-import useAuth from '$/hooks/useAuth';
 import HuntDailyCaughtEggsTable from '$/components/admin/HuntDailyCaughtEggsTable';
 import useNotPaidUsers from '$/hooks/hunt/useNotPaidUsers';
+import useAuth from '$/hooks/useAuth';
 
 import st from './AdminHuntNotPaidUsersPage.module.css';
 

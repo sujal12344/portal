@@ -1,10 +1,10 @@
-import React, { FC } from 'react';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
-import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
 import Text from '$/components/common/Text';
+import Title from '$/components/common/Title';
 
 import st from './MetaverseCard.module.scss';
 

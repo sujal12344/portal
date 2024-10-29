@@ -1,6 +1,6 @@
-import React, { useCallback } from 'react';
-import { NavLink } from 'react-router-dom';
 import cn from 'classnames';
+import { useCallback } from 'react';
+import { NavLink } from 'react-router-dom';
 
 import type { Primitive } from '$shared/types';
 

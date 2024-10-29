@@ -3,20 +3,20 @@ import { useTranslation } from 'react-i18next';
 
 import { AnimalType } from '$shared/types/animals';
 
-import { ROUTES } from '$/constants';
-import { useRouteParams } from '$/hooks/react-router';
-import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
-import { checkTooLittleToClaim, getToClaim } from '$/utils/ducks';
+import Title from '$/components/common/Title';
+import { ROUTES } from '$/constants';
 import useAnimalDetailsV2 from '$/hooks/animals/useAnimalDetailsV2';
+import { useRouteParams } from '$/hooks/react-router';
+import { checkTooLittleToClaim, getToClaim } from '$/utils/ducks';
 
-import Statistics from '../../../DuckPage/components/Statistics';
 import ContentBlock from '../../../DuckPage/components/ContentBlock';
+import Statistics from '../../../DuckPage/components/Statistics';
 import { useOwnedByCurrentAddress } from '../../hooks';
-import useUnstakeHandler from './hooks/useUnstakeHandler';
-import { getStatistics } from './config';
 import st from './OnFarming.module.scss';
+import { getStatistics } from './config';
 import useClaimHandlers from './hooks/useClaimHandlers';
+import useUnstakeHandler from './hooks/useUnstakeHandler';
 
 interface PropsOnFarming {
     animal: AnimalType;

@@ -1,19 +1,19 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import Button from '$/components/common/Button';
+import Title from '$/components/common/Title';
 import { ROUTES } from '$/constants';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import { useRouteParams } from '$/hooks/react-router';
 import { checkTooLittleToClaim, getToClaim } from '$/utils/ducks';
-import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
-import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 
-import Statistics from '../../components/Statistics';
 import ContentBlock from '../../components/ContentBlock';
+import Statistics from '../../components/Statistics';
 import { useOwnedByCurrentAddress } from '../../hooks';
-import useClaimHandler from './hooks/useClaimHandlers';
 import st from './OnFarmingVegg.module.scss';
 import { getStatistics } from './config';
+import useClaimHandler from './hooks/useClaimHandlers';
 
 const OnFarmingVegg: FC<{ owner: string }> = ({ owner }) => {
     const { nftId } = useRouteParams(ROUTES.DUCK);

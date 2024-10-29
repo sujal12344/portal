@@ -1,8 +1,8 @@
 import { configService } from '../../../../cache-common/ConfigService';
 
-import type { ParsedTransaction } from '../../types';
 import { checkScriptInvocation } from '../../domain/updates';
 import ducksRepository from '../../repositories/ducks';
+import type { ParsedTransaction } from '../../types';
 
 const FARMING_DAPP_ADDRESS = configService.getValue('DUCK_FARMING_DAPP_ADDRESS');
 

@@ -69,3 +69,11 @@ export const parseDetails = (request: Request): boolean => {
     }
     return true;
 };
+
+export const parseNew = (request: Request): boolean => {
+    const details = request.query.newurl;
+    if (typeof details === 'string') {
+        return details.toLowerCase() == 'true';
+    }
+    return true;
+};

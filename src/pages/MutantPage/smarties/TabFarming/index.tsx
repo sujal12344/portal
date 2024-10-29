@@ -1,27 +1,27 @@
-import React, { FC, useContext, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { FC, useContext, useEffect } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 
 import { toEggs } from '$shared/domain/amounts';
 import { MutantLinks } from '$shared/utils/links';
 
-import Text from '$/components/common/Text';
-import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
+import Text from '$/components/common/Text';
+import Title from '$/components/common/Title';
 import { MutariumContext, useMutariumPrice } from '$/hooks/items/useMutariums';
 import useMutantDetails from '$/hooks/mutant/useMutantDetails';
 
-import Header from '../../../DuckPage/components/Header';
 import BulletList from '../../../DuckPage/components/BulletList';
 import ContentBlock from '../../../DuckPage/components/ContentBlock';
+import Header from '../../../DuckPage/components/Header';
 import LockedIfBusy from '../../../DuckPage/components/LockedIfBusy';
-import { useOwnedByCurrentAddress } from '../../hooks';
-import useFarmingHandlers from './hooks';
-import GUIDE_TEXT from './config';
-import st from './TabFarming.module.scss';
-import ListMutariums from '../MutariumBlock/ListMutariums/listMutariums';
 import { TRANSACTION_FEE } from '../../config';
+import { useOwnedByCurrentAddress } from '../../hooks';
+import ListMutariums from '../MutariumBlock/ListMutariums/listMutariums';
+import st from './TabFarming.module.scss';
+import GUIDE_TEXT from './config';
+import useFarmingHandlers from './hooks';
 
 const TabFarming: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();

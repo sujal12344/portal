@@ -1,4 +1,4 @@
-export const HUNT_ONBOARDING = 'hunt_onboarding';
+const HUNT_ONBOARDING = 'hunt_onboarding';
 
 export const getHuntOnboardingWasCompleted = (): boolean => Boolean(localStorage.getItem(HUNT_ONBOARDING));
 export const setHuntOnboardingWasCompleted = (): void => {

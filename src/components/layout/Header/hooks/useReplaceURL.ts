@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import { useHistory, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import { useHistory, useLocation } from 'react-router-dom';
 
-import getUrl from '$/utils/getUrl';
 import { ROUTES } from '$/constants';
 import { authSelector } from '$/store/selectors';
+import getUrl from '$/utils/getUrl';
 
 const useReplaceURL = (): void => {
     const history = useHistory();

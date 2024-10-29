@@ -1,4 +1,4 @@
-import { type Auction, AuctionModel, type Bid, BidModel } from '../../../cache-common/models';
+import { AuctionModel, BidModel, type Auction, type Bid } from '../../../cache-common/models';
 
 const auctionsRepository = {
     createAuction: async (auction: Auction): Promise<void> => {

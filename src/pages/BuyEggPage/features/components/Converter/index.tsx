@@ -1,15 +1,15 @@
-import { ChangeEvent, MouseEvent, useCallback, useState } from 'react';
 import cn from 'classnames';
+import { ChangeEvent, MouseEvent, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import eggIco from '$/assets/svg/egg.svg';
 
 import { ExchangeData } from '../../types';
-import CryptoInput from './CryptoInput';
-import CryptoDropdown, { Option } from './CryptoDropdown';
-import getExchangeRate from './utils';
 import st from './Converter.module.scss';
 import CryptoCurrency from './CryptoCurrency';
+import CryptoDropdown, { Option } from './CryptoDropdown';
+import CryptoInput from './CryptoInput';
+import getExchangeRate from './utils';
 
 interface Props {
     className?: string;

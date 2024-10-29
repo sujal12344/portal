@@ -1,11 +1,11 @@
 import { useDispatch } from 'react-redux';
 import { useRecoilState } from 'recoil';
 
-import { updateBalances } from '$/store/actions/auth.actions';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { userEGGBalanceQueryKey, userWavesBalanceQueryKey } from '$/hooks/balances/useBalance';
 import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import { updateBalances } from '$/store/actions/auth.actions';
 
 import { isPlaceBidPanelOpenedAtom } from '../state/view-states';
 

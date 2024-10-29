@@ -1,17 +1,16 @@
-import React from 'react';
-import { generatePath } from 'react-router';
 import { Trans } from 'react-i18next';
+import { generatePath } from 'react-router';
 
 import { BreedingLinks } from '$shared/utils/links';
 
-import { ROUTES } from '$/constants';
+import eggsIcon from '$/assets/svg/button-circles/eggs.svg';
 import guideIcon from '$/assets/svg/button-circles/guide.svg';
 import marketplaceIcon from '$/assets/svg/button-circles/marketplace.svg';
-import eggsIcon from '$/assets/svg/button-circles/eggs.svg';
+import { ROUTES } from '$/constants';
 import useAuth from '$/hooks/useAuth';
 // import useAppConfig from '$/hooks/useAppConfig';
-import useDucksForBreeding from '$/hooks/duck/useDucksForBreeding';
 import { WelcomeContent, WelcomeLink } from '$/components/WelcomeView';
+import useDucksForBreeding from '$/hooks/duck/useDucksForBreeding';
 
 const NoAnimals = (): JSX.Element => {
     const { userAddress: address } = useAuth();

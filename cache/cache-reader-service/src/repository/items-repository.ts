@@ -11,9 +11,9 @@ import {
     VPerchesModel,
 } from '../../../cache-common/models';
 
+import { totalSizeOf } from '../domain/api';
 import type { Internal, Pagination, Sort } from '../types';
 import { join, joinSingle, order, paginateNew, rebase } from '../utils/aggregate-helpers';
-import { totalSizeOf } from '../domain/api';
 
 const projectItem = () => ({
     $project: {

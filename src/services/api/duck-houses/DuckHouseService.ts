@@ -1,7 +1,7 @@
 import CommonDuckHouseService from '$shared/services/duck-house';
 
-import helperService from '../helper';
 import assetsService from '../assets';
+import helperService from '../helper';
 import productionService from '../production';
 
 class FrontendDuckHouseService extends CommonDuckHouseService {

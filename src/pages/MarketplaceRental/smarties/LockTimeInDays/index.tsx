@@ -1,13 +1,13 @@
 import { FC, useEffect, useState } from 'react';
 import { Trans } from 'react-i18next';
 
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import Title from '$/components/common/Title';
-import Text from '$/components/common/Text';
 import ButtonGroup from '$/components/common/ButtonGroup';
+import Text from '$/components/common/Text';
+import Title from '$/components/common/Title';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import lockButtons from './lockButtons';
 import { useFilters } from '../../hooks';
+import lockButtons from './lockButtons';
 
 interface IProps {
     className?: string;

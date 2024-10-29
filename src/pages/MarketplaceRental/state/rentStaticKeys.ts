@@ -1,7 +1,7 @@
 import { atom } from 'recoil';
 
-import { RentalSCStaticKeys } from '$shared/types/marketplaces';
 import { EGG_DECIMALS } from '$shared/constants';
+import { RentalSCStaticKeys } from '$shared/types/marketplaces';
 import { noop } from '$shared/utils';
 
 import rentalDucksService from '$/services/api/rental-ducks';

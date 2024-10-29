@@ -1,10 +1,10 @@
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import st from './Statistics.module.css';
 import TotalItem from '../../../Pool/components/Statistics/TotalItem';
-import Chart from '../Chart';
 import useNftStatistics from '../../hooks/useNftStatistics';
+import Chart from '../Chart';
+import st from './Statistics.module.css';
 
 const Statistics: FC = () => {
     const { t } = useTranslation();

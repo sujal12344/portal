@@ -1,4 +1,4 @@
-import React, { ForwardedRef, forwardRef, ReactNode, PointerEvent, useCallback } from 'react';
+import { ForwardedRef, PointerEvent, ReactNode, forwardRef, useCallback } from 'react';
 
 import { noop } from '$shared/utils';
 

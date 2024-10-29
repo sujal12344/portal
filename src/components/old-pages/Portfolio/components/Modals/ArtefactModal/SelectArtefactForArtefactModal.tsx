@@ -1,13 +1,13 @@
-import React, { useCallback, useMemo } from 'react';
-import { Alert, Modal, ModalBody, ModalHeader } from 'reactstrap';
+import { useCallback, useMemo } from 'react';
 import { Trans } from 'react-i18next';
+import { Alert, Modal, ModalBody, ModalHeader } from 'reactstrap';
 
 import type { IArtefact } from '$shared/types';
 
 import { CardsContainer } from '$/components/Cards';
 
-import classes from './styles.module.css';
 import ArtefactCard from './ArtefactCard';
+import classes from './styles.module.css';
 
 interface Props {
     isOpen: boolean;

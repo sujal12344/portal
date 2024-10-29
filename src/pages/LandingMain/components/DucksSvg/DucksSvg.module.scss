@@ -15,7 +15,9 @@
 }
 
 .duck {
-    transition: 0.4s opacity, 1s transform;
+    transition:
+        0.4s opacity,
+        1s transform;
     will-change: opacity, transform;
     object-fit: contain;
 }

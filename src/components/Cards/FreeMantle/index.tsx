@@ -1,16 +1,16 @@
-import React, { FC } from 'react';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { DUCK_COLORS } from '$shared/constants';
 
-import useAuth from '$/hooks/useAuth';
 import Title from '$/components/common/Title';
 import TooltipItem from '$/components/old-pages/Portfolio/TooltipItem';
 import UpdateLevelModal from '$/components/old-pages/Portfolio/components/UpdateLevelModal';
+import useAuth from '$/hooks/useAuth';
 
-import { Card } from '../Card';
 import st from '../Artefact/Artefact.module.scss';
+import { Card } from '../Card';
 
 interface IProps {
     artefact: {

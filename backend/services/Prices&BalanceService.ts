@@ -1,11 +1,11 @@
 import CommonPricesBalanceService from '$shared/services/prices-and-balance';
 
-import { BACKEND_SWOPFI_URL, DUXPLORER_URL, ROUTING_SWOPFI_URL, API_URL } from '../constants';
+import { API_URL, BACKEND_SWOPFI_URL, DUXPLORER_URL, ROUTING_SWOPFI_URL } from '../constants';
+import accountBoosterService from './AccountBoosterService';
+import artefactService from './ArtefactService';
 import collectiveFarmService from './CollectiveFarmService';
 import couponsService from './CouponsService';
 import helperService from './HelperService';
-import artefactService from './ArtefactService';
-import accountBoosterService from './AccountBoosterService';
 import incubatorService from './IncubatorService';
 
 class BackendPricesBalanceService extends CommonPricesBalanceService {

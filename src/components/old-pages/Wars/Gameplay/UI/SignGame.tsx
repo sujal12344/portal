@@ -1,16 +1,16 @@
-import React, { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { Trans } from 'react-i18next';
 import { shallowEqual, useSelector } from 'react-redux';
 
 import { SIGN_GAME_TIMEOUT } from '$shared/constants';
 
-import type { RootState } from '$/store';
-import GameplayService from '$/services/Wars/GameplayService';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import Button from '$/components/common/Button';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import GameplayService from '$/services/Wars/GameplayService';
+import type { RootState } from '$/store';
 
-import useTimer from './useTimer';
 import classes from './UI.module.sass';
+import useTimer from './useTimer';
 
 const SignGame: FC = () => {
     const timer = useTimer(SIGN_GAME_TIMEOUT * 0.001);

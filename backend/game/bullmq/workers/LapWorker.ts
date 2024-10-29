@@ -5,8 +5,10 @@ import { basicLog } from '$shared/services/log/logging';
 import { IDuckType } from '$shared/types';
 import { verifyAddress } from '@waves/ts-lib-crypto';
 import { InvokeScriptTransaction } from '@waves/ts-types';
-import { broadcast, invokeScript, waitForTx, WithId, WithProofs } from '@waves/waves-transactions';
+import { WithId, WithProofs, broadcast, invokeScript, waitForTx } from '@waves/waves-transactions';
 import axios from 'axios';
+import { Job, QueueEvents, Worker, delay } from 'bullmq';
+import { addDays } from 'date-fns';
 import { getCacheData, setCacheData } from '../../../cache';
 import { NODE_URL } from '../../../constants';
 import DuckModel from '../../../game/models/duck';
@@ -14,11 +16,9 @@ import GameModel, { IGameDocument } from '../../../game/models/game';
 import PlayerModel from '../../../game/models/player';
 import { IPlayerType } from '../../../game/models/player/IPlayerType';
 import FarmsMigrationMap from '../../../models/mongo/farm/FarmsMap';
-import { delay, Job, QueueEvents, Worker } from 'bullmq';
-import { addDays } from 'date-fns';
+import pricesAndBalanceService from '../../../services/Prices&BalanceService';
 import BullQueues from '../BullQueues';
 import { LapAction } from '../QueueActions';
-import pricesAndBalanceService from '../../../services/Prices&BalanceService';
 import { redisOptsFromUrl } from '../utils/redisOptions';
 
 interface Transfer {

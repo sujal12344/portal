@@ -1,7 +1,7 @@
 import { VFC } from 'react';
 
-import DECIMALS from '$shared/domain/decimals';
 import { roundAmount } from '$shared/domain/amounts';
+import DECIMALS from '$shared/domain/decimals';
 
 import { useSpiceBalance } from '$/hooks/balances';
 

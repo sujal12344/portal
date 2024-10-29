@@ -4,9 +4,9 @@ import { SetterOrUpdater } from 'recoil';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import { Sorts } from '../state/sorts';
 import { Filters } from '../state/filters';
 import { Pagination } from '../state/pagination';
+import { Sorts } from '../state/sorts';
 
 export interface TUseQueryParams<V> {
     currentParam: V;

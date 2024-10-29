@@ -1,11 +1,11 @@
 import { configService } from '../../../../cache-common/ConfigService';
 
-import type { ParsedTransaction } from '../../types';
 import { REGEXP } from '../../constants';
+import { findDataEntriesByValue } from '../../domain/filters';
 import { getConnectionTypeByName, getInvocation } from '../../domain/updates';
 import ducksRepository from '../../repositories/ducks';
-import { findDataEntriesByValue } from '../../domain/filters';
 import { log } from '../../services/logger';
+import type { ParsedTransaction } from '../../types';
 
 const DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('DUCK_HOUSE_DAPP_ADDRESS');
 const MEGA_DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('MEGA_DUCK_HOUSE_DAPP_ADDRESS');

@@ -1,9 +1,9 @@
 import React from 'react';
 import { Trans, withTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
-import { bindActionCreators } from 'redux';
-import { Alert, CardColumns } from 'reactstrap';
 import { Redirect } from 'react-router-dom';
+import { Alert, CardColumns } from 'reactstrap';
+import { bindActionCreators } from 'redux';
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
 
@@ -12,20 +12,20 @@ import { waitForTx } from '@waves/waves-transactions';
 import { COMMUNITY_LINK } from '$shared/constants';
 import { CollectiveFarmsLinks } from '$shared/utils/links';
 
+import { NODE_URL } from '$/constants';
 import ROUTES from '$/constants/routes';
 import collectiveFarmService from '$/services/api/collective-farm';
 import ducksService from '$/services/api/ducks';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, shuffle } from '$/services/utils';
-import { NODE_URL } from '$/constants';
 import * as actions from '$/store/actions/actions';
 
-import type { ICollectiveFarmsPageProps, ICollectiveFarmsPageState } from './types';
 import ContentWrapper from '../../components/layout/ContentWrapper';
-import './CollectiveFarmsPage.scss';
-import CollectiveFarmAux from './CollectiveFarmsAux';
 import BuyWithCryptoProvider from '../Pool/provider';
+import CollectiveFarmAux from './CollectiveFarmsAux';
+import './CollectiveFarmsPage.scss';
+import type { ICollectiveFarmsPageProps, ICollectiveFarmsPageState } from './types';
 // import CollectiveFarmCard from './components/CollectiveFarmCard';
 
 const SwalWithReact = withReactContent(Swal);

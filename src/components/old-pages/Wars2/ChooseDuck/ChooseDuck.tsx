@@ -1,27 +1,27 @@
-import './ChooseDuck.scss';
 import { useEffect, useRef, useState } from 'react';
 import { Trans } from 'react-i18next';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { Redirect } from 'react-router';
+import './ChooseDuck.scss';
 
-import type { IDuckType, WarsState, IPlayerState, IDuckTypeExtended } from '$shared/types';
-import { WarsResponseMessage, WarsStage } from '$shared/enums';
 import { DUCK_COLORS } from '$shared/constants';
+import { WarsResponseMessage, WarsStage } from '$shared/enums';
 import { calculateSuspensionTime } from '$shared/services/wars/utils/suspension';
+import type { IDuckType, IDuckTypeExtended, IPlayerState, WarsState } from '$shared/types';
 
-import { cleanupGameplay, loadGameData, UPDATE_DUCK } from '$/store/actions/wars.actions';
-import GameApiService from '$/services/Wars/GameApiService';
-import GameplayService from '$/services/Wars/GameplayService';
-import { debounce } from '$/services/utils';
 import ducksService from '$/services/api/ducks';
 import helperService from '$/services/api/helper';
 import history from '$/services/history';
+import { debounce } from '$/services/utils';
+import GameApiService from '$/services/Wars/GameApiService';
+import GameplayService from '$/services/Wars/GameplayService';
+import { cleanupGameplay, loadGameData, UPDATE_DUCK } from '$/store/actions/wars.actions';
 
-import TooltipItem from '../../Portfolio/components/TooltipItem';
-import useTimer from '../../Wars/Tournament/TournamentAside/useTimer';
-import Ducks from '../../Wars/Tournament/Ducks';
 import Preloader from '../../../common/Preloader';
+import TooltipItem from '../../Portfolio/components/TooltipItem';
+import Ducks from '../../Wars/Tournament/Ducks';
 import classes from '../../Wars/Tournament/Ducks/Ducks.module.sass';
+import useTimer from '../../Wars/Tournament/TournamentAside/useTimer';
 
 enum ChooseDuckTab {
     Farm,
@@ -34,11 +34,11 @@ const ducksOrderBy = (leftDuck: IDuckType, rightDuck: IDuckType) =>
     leftDuck.rentedBy?.length && rightDuck.rentedBy?.length
         ? 0
         : // eslint-disable-next-line no-nested-ternary
-        leftDuck.rentedBy?.length
-        ? 1
-        : rightDuck.rentedBy?.length
-        ? -1
-        : rightDuck.lvl - leftDuck.lvl;
+          leftDuck.rentedBy?.length
+          ? 1
+          : rightDuck.rentedBy?.length
+            ? -1
+            : rightDuck.lvl - leftDuck.lvl;
 
 const filterDucks = (ducks: IDuckTypeExtended[], tab: ChooseDuckTab, address: string) =>
     !ducks ? [] : ducks.filter(({ owner }) => (tab === ChooseDuckTab.Farm ? owner !== address : owner === address));

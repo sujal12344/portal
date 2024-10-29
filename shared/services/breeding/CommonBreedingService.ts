@@ -1,10 +1,10 @@
-import type CommonAssetsService from '../assets';
-import type CommonTransactionService from '../transaction';
-import { getAddress } from '../../domain/constants';
-import CommonAnimalsBreedingService from '../animals-breeding/CommonAnimalsBreedingService';
+import { DUCK_GENERATION_NAMES } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { AnimalBreedingDataMatch } from '$shared/types/animals';
-import { DUCK_GENERATION_NAMES } from '$shared/constants';
+import { getAddress } from '../../domain/constants';
+import CommonAnimalsBreedingService from '../animals-breeding/CommonAnimalsBreedingService';
+import type CommonAssetsService from '../assets';
+import type CommonTransactionService from '../transaction';
 
 const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
 const DUCK_BREEDER_DAPP_ADDRESS = getAddress('DUCK_BREEDER_DAPP');

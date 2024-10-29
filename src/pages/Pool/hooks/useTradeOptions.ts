@@ -4,12 +4,12 @@ import { useSelector } from 'react-redux';
 import { ASSETS_BIMAP } from '$shared/domain/constants';
 import { TOKEN_INFO } from '$shared/services/prices-and-balance/CommonPrices&BalanceService';
 
-import { authAddressSelector } from '$/store/selectors';
-import pricesBalanceService from '$/services/api/prices-and-balance';
-import AMMPoolService from '$/services/api/AMM-pool';
 import { useSwitch } from '$/hooks/react';
-import { Option } from '$/pages/BuyEggPage/features/components/Converter/CryptoDropdown';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { Option } from '$/pages/BuyEggPage/features/components/Converter/CryptoDropdown';
+import AMMPoolService from '$/services/api/AMM-pool';
+import pricesBalanceService from '$/services/api/prices-and-balance';
+import { authAddressSelector } from '$/store/selectors';
 
 interface TradeOptions {
     amm: string;

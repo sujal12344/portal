@@ -1,23 +1,22 @@
-import React from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 
-import { int } from '$shared/utils';
 import { toEggs, toEggsInt } from '$shared/domain/amounts';
+import { int } from '$shared/utils';
 
+import { bidsForAssetQueryKey } from '$/hooks/auctions/useBidsForAsset';
+import { userEGGBalanceQueryKey, userWavesBalanceQueryKey } from '$/hooks/balances/useBalance';
+import { peteQueryKey } from '$/hooks/pete/usePete';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { MAX_SUM, showErrorMessage, showSuccessMessage } from '$/services/utils';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useAuth from '$/hooks/useAuth';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { userEGGBalanceQueryKey, userWavesBalanceQueryKey } from '$/hooks/balances/useBalance';
-import { peteQueryKey } from '$/hooks/pete/usePete';
-import { bidsForAssetQueryKey } from '$/hooks/auctions/useBidsForAsset';
 
 import usePageData from '../../hooks/usePageData';
-import { disabledBidPriceAtom, isPlaceBidPanelOpenedAtom } from '../../state/view-states';
 import { bidPriceAtom, bidPriceInvalidAtom } from '../../state/form-elements';
+import { disabledBidPriceAtom, isPlaceBidPanelOpenedAtom } from '../../state/view-states';
 import ActionButton from './ActionButton';
 
 const MakeBidButton = (): JSX.Element => {

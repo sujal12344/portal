@@ -24,4 +24,4 @@ const LegacyPerchesModel = createPerchModel('LegacyPerch', 'legacy_perches');
 const VPerchesModel = createPerchModel('VPerch', 'vperches');
 const PerchesModel = createPerchModel('Perch', 'perches');
 
-export { LegacyPerchesModel, VPerchesModel, PerchesModel };
+export { LegacyPerchesModel, PerchesModel, VPerchesModel };

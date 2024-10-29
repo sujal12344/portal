@@ -1,25 +1,25 @@
-import { FC, useContext, useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC, useContext, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 
-import { isJackpot } from '$shared/domain/ducks';
-import { AnimalType } from '$shared/types/animals';
+import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { CANINE_COLORS } from '$shared/constants/canines';
 import { FELINE_COLORS } from '$shared/constants/felines';
-import { ANIMAL_PROPERTIES } from '$shared/constants';
+import { isJackpot } from '$shared/domain/ducks';
+import { AnimalType } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
 import Title from '$/components/common/Title';
-import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
+import { useAnimalDetailsV2 } from '$/hooks/animals';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
 import { StakingItemContext, useStakingItem, useStakingItemPrice } from '$/hooks/items/UseStakingItem';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
-import { useAnimalDetailsV2 } from '$/hooks/animals';
+import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 
-import st from './listStakingItem.module.scss';
 import SelectedButton from '../SelectButton/SelectButton';
 import ShowStakingItem from '../ShowStakingItem';
+import st from './listStakingItem.module.scss';
 
 type ListStakingItemsProps = {
     animalType: AnimalType;

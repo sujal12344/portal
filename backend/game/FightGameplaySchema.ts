@@ -19,8 +19,8 @@ import type {
 import { BASE_HP, CARDS_PER_ROUND } from '$shared/constants';
 import { GameplayActionTarget, GameplayActionType } from '$shared/enums';
 
-import { CycledCollection } from './CycledCollection';
 import { calculateBonusDamage, calculateBonusHp, calculateDamagePrevention } from '$shared/domain/gameplay';
+import { CycledCollection } from './CycledCollection';
 
 export class GameplayPlayerActionSchema extends Schema implements GameplayPlayerAction {
     @type('string')

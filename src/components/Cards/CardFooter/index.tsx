@@ -1,5 +1,5 @@
-import { FC } from 'react';
 import cn from 'classnames';
+import { FC } from 'react';
 
 import Button from '$/components/common/Button';
 import { TDuckCardFooter } from '$/types/duck';

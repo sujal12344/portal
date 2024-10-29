@@ -1,6 +1,6 @@
-import GoldenEggModel from '../../database/models/golden-eggs';
-import apiService from '../../ApiService';
 import type { Job } from 'bull';
+import apiService from '../../ApiService';
+import GoldenEggModel from '../../database/models/golden-eggs';
 
 export default async function migrateDuckGenotypeWorker(job: Job): Promise<{ total: number; modified: number }> {
     const total = await GoldenEggModel.find({ createdByDuckGenotype: { $exists: false } }).count();

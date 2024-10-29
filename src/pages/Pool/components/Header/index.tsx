@@ -2,17 +2,17 @@ import { FC, useContext, useEffect, useState } from 'react';
 import { Trans } from 'react-i18next';
 
 import pool from '$/assets/sprite/pool.svg';
-import Icon from '$/components/common/Icon';
 import Button from '$/components/common/Button';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import Icon from '$/components/common/Icon';
 import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
+import { BuyWithCryptoContext } from '../../context';
+import useAMMTokens from '../../hooks/useAMMTokens';
+import useAssetsDetails from '../../hooks/useAssetsDetails';
+import SelectPool from '../SelectPool/SelectPool';
 import TradeModal from '../TradeModal';
 import st from './Header.module.css';
-import useAMMTokens from '../../hooks/useAMMTokens';
-import { BuyWithCryptoContext } from '../../context';
-import SelectPool from '../SelectPool/SelectPool';
-import useAssetsDetails from '../../hooks/useAssetsDetails';
 
 const Header: FC = () => {
     const { isAuth } = useAuth();

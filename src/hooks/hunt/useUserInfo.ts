@@ -1,7 +1,7 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import useAuth from '$/hooks/useAuth';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
+import useAuth from '$/hooks/useAuth';
 import userService from '$/services/api/user';
 import type { UserInfo } from '$/types/hunt';
 

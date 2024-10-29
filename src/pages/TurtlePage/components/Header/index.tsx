@@ -1,7 +1,7 @@
 import { FC, ReactNode } from 'react';
 
-import Title from '$/components/common/Title';
 import BackLink from '$/components/common/BackLink';
+import Title from '$/components/common/Title';
 
 import st from './Header.module.scss';
 

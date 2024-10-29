@@ -2,25 +2,25 @@ import { FC, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
+import { FELINE_COLORS } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import type { HatchingAnimalsParams } from '$shared/types/animals';
-import { FELINE_COLORS } from '$shared/constants';
 
-import { authService } from '$/services/authentication';
-import transactionService from '$/services/api/transaction';
-import { showErrorMessage } from '$/services/utils';
-import { authTypeSelector } from '$/store/selectors';
-import { SwalType } from '$/components/common/SwalWrapper/interface';
-import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import felinesService from '$/services/api/felines/instance';
 import HatchedAnimalCard from '$/components/Cards/HatchedAnimalCard';
 import HatchingAnimalCard from '$/components/Cards/HatchingAnimalCard';
+import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import { SwalType } from '$/components/common/SwalWrapper/interface';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import AnimalPreview from '$/pages/HatchAnimalPage/AnimalPreview';
+import felinesService from '$/services/api/felines/instance';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showErrorMessage } from '$/services/utils';
+import { authTypeSelector } from '$/store/selectors';
 
-import st from './HatchingFeline.module.scss';
 import usePageData from '../hooks/usePageData';
+import st from './HatchingFeline.module.scss';
 
 interface State {
     animalClaimedSwalOptions: null;

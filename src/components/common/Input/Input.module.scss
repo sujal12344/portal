@@ -35,7 +35,9 @@
 
 .label {
     transform: translateY(-50%);
-    transition: margin 0.2s linear, font-size 0.2s linear;
+    transition:
+        margin 0.2s linear,
+        font-size 0.2s linear;
     font-size: $s-font-size;
     color: $color-white;
     line-height: 15px;

@@ -1,25 +1,25 @@
-import { FC, useState } from 'react';
 import cn from 'classnames';
+import { FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import { DUCK_COLORS } from '$shared/constants';
 
-import Title from '$/components/common/Title';
-import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 import imgPerch from '$/assets/svg/perch.svg';
 import Button from '$/components/common/Button';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import Title from '$/components/common/Title';
 import { usePerchPrice } from '$/hooks/items/UsePerches';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
-import { authTypeSelector } from '$/store/selectors';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { showSuccessMessage } from '$/services/utils';
+import { authTypeSelector } from '$/store/selectors';
 import showError from '$/utils/showError';
 
-import st from './perchList.module.scss';
 import SelectedButton from '../SelectedButton/SelectedButton';
+import st from './perchList.module.scss';
 
 const PerchList: FC = () => {
     const authType = useSelector(authTypeSelector);

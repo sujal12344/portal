@@ -1,18 +1,18 @@
-import '../../setEnv';
 import express from 'express';
-import PlayerModel from '../models/player';
-import GameModel from '../models/game';
+import authGuard, { optionalAuthGuard } from '../../middlewares/authGuard';
+import FarmModel from '../../models/mongo/farm';
+import '../../setEnv';
 import Matchmaking from '../Matchmaking';
 import MetaServerService from '../meta/MetaServerService';
 import PlayersOnline from '../meta/PlayersOnline';
-import FarmsRouter from './FarmsRouter';
-import FarmModel from '../../models/mongo/farm';
-import authGuard, { optionalAuthGuard } from '../../middlewares/authGuard';
-import OnlineRouter from './OnlineRouter';
+import GameModel from '../models/game';
+import PlayerModel from '../models/player';
 import DucksRouter from './DucksRouter';
-import PlayerRouter from './PlayerRouter';
+import FarmsRouter from './FarmsRouter';
 import HealthRouter from './HealthRouter';
 import LapsRouter from './LapsRouter';
+import OnlineRouter from './OnlineRouter';
+import PlayerRouter from './PlayerRouter';
 
 const ApiRouter = express.Router();
 

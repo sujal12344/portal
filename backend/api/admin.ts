@@ -1,7 +1,7 @@
 import express from 'express';
 
-import huntServiceGuard from '../middlewares/hunt-service-guard';
 import { adminHuntAuthGuard } from '../middlewares/authGuard';
+import huntServiceGuard from '../middlewares/hunt-service-guard';
 import adminService from '../services/AdminService';
 import ducklingsService from '../services/DucklingsService';
 import warsService from '../services/WarsService';

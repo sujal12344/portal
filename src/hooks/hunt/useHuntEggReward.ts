@@ -1,9 +1,9 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import type { AdminHuntDailyCaughtEggsReward } from '$/types/duck';
-import duckHuntService from '$/services/api/duck-hunt';
 import useAuth from '$/hooks/useAuth';
+import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
+import type { AdminHuntDailyCaughtEggsReward } from '$/types/duck';
 
 interface HuntEggRewardParams {
     date?: string;

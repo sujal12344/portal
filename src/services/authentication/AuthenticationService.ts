@@ -1,20 +1,21 @@
 /* eslint-disable */
-import axios from 'axios';
-import { Signer, UserData } from '@waves/signer';
-import { ProviderWeb as ExchangeWeb, ProviderWeb } from '@waves.exchange/provider-web';
 import { ProviderCloud as ExchangeCloud } from '@waves.exchange/provider-cloud';
+import { ProviderWeb as ExchangeWeb } from '@waves.exchange/provider-web';
 import { ProviderMetamask } from '@waves/provider-metamask';
+import { Signer, UserData } from '@waves/signer';
 import { base58Encode, base64Encode, stringToBytes } from '@waves/ts-lib-crypto';
+import axios from 'axios';
 import { ProviderKeeperMobile } from './provider-keeper-mobile';
 
-import type { ArtefactType } from '$shared/types';
+import { toEggs, toEggsInt } from '$shared/domain/amounts';
 import { getAddress, getAssetID } from '$shared/domain/constants';
 import { ANIMAL_PREFIXES, Worlds } from '$shared/enums';
-import { getEnv, int, isDevEnv, roundUp, stringifyFloat } from '$shared/utils';
-import { toEggs, toEggsInt } from '$shared/domain/amounts';
+import type { ArtefactType } from '$shared/types';
+import { int, stringifyFloat } from '$shared/utils';
 
+import { getReferrerAddress } from '$/browser/localStorage';
+import { getPublicKey } from '$/browser/localStorage/public-key';
 import { API_URL, NODE_URL, SCAN_URL } from '$/constants';
-import artefactService from '$/services/api/artefact';
 import collectiveFarmsService from '$/services/api/collective-farm';
 import {
     KEEPER_LOGIN,
@@ -24,16 +25,11 @@ import {
     WX_WEB_LOGIN,
 } from '$/store/actions/auth.actions';
 import reachGoal from '$/utils/reachGoal';
-import { getReferrerAddress } from '$/browser/localStorage';
-import { getPublicKey } from '$/browser/localStorage/public-key';
 
-import AuthDataSignStore from './AuthDataSignStore';
-import DECIMALS from '$shared/domain/decimals';
-import turtlesService from '$/services/api/turtles';
-import typeHouse from './utils/utils';
-import { ASSET } from '$shared/constants';
-import mutantsFarmingService from '../api/mutants-farming';
 import { AnimalType } from '$shared/types/animals';
+import mutantsFarmingService from '../api/mutants-farming';
+import AuthDataSignStore from './AuthDataSignStore';
+import typeHouse from './utils/utils';
 
 const PETE_ASSET_ID = getAssetID('PETE');
 const WAVES_ASSET_ID = null;

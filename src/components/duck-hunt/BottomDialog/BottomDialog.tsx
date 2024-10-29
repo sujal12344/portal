@@ -1,11 +1,11 @@
-import React, { ReactNode, useEffect } from 'react';
+import { ReactNode, useEffect } from 'react';
 
-import { useToggleOpen } from '$/hooks/useToggleOpen';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import Icon from '$/components/common/Icon';
-import Title from '$/components/common/Title';
-import Text from '$/components/common/Text';
 import close from '$/assets/sprite/close.svg';
+import Icon from '$/components/common/Icon';
+import Text from '$/components/common/Text';
+import Title from '$/components/common/Title';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { useToggleOpen } from '$/hooks/useToggleOpen';
 
 import classes from './BottomDialog.module.css';
 

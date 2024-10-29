@@ -3,8 +3,8 @@ import { Schema } from 'mongoose';
 import { QR_HUNT_EVENT } from '$shared/enums';
 import { camelCase, unique } from '$shared/utils';
 
-import type { QrHuntDevice, QrHuntDeviceModel } from './types';
 import { cacheMongoose } from '../index';
+import type { QrHuntDevice, QrHuntDeviceModel } from './types';
 
 const { Types } = Schema;
 

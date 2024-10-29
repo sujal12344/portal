@@ -1,11 +1,11 @@
-import type { DuckConnections } from '$shared/types';
-import { log } from '$shared/services/log';
 import { Worlds } from '$shared/enums';
+import { log } from '$shared/services/log';
+import type { DuckConnections } from '$shared/types';
 
-import PerchImageGenerator from '../StakeItemImageGenerator';
-import DuckImageGenerator from '../DuckImageGenerator';
-import VPerchImageGenerator from '../vPerchImageGenerator';
 import { AnimalPaths } from '../../types/animals';
+import DuckImageGenerator from '../DuckImageGenerator';
+import PerchImageGenerator from '../StakeItemImageGenerator';
+import VPerchImageGenerator from '../vPerchImageGenerator';
 
 const wrapper = ({
     contents = '',

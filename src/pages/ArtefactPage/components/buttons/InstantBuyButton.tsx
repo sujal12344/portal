@@ -1,9 +1,8 @@
-import React from 'react';
-import { useRecoilValue } from 'recoil';
 import { Trans } from 'react-i18next';
+import { useRecoilValue } from 'recoil';
 
-import { disabledInstantBuyBtnAtom } from '../../state/view-states';
 import useInstantBuy from '../../hooks/useInstantBuy';
+import { disabledInstantBuyBtnAtom } from '../../state/view-states';
 import ActionButton from './ActionButton';
 
 const InstantBuyButton = (): JSX.Element => {

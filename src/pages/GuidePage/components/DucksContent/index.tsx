@@ -1,12 +1,12 @@
-import { FC, FocusEvent, MouseEvent, useCallback, useMemo, useState } from 'react';
 import cn from 'classnames';
+import { FC, FocusEvent, MouseEvent, useCallback, useMemo, useState } from 'react';
 
 import ducksService from '$/services/api/ducks';
 
-import { bodyParts, INITIAL_GENOTYPE } from './constants';
-import getRandomGenotype from './utils';
 import reloadImg from './assets/reload.svg';
+import { bodyParts, INITIAL_GENOTYPE } from './constants';
 import st from './DucksContent.module.scss';
+import getRandomGenotype from './utils';
 
 const DucksContent: FC = () => {
     const [genotype, setGenotype] = useState(INITIAL_GENOTYPE);

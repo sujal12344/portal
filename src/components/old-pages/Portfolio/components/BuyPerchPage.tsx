@@ -1,14 +1,14 @@
 /* eslint-disable */
-import React, { FC, MouseEventHandler } from 'react';
-import { Alert, Button } from 'reactstrap';
+import { FC, MouseEventHandler } from 'react';
 import { Trans } from 'react-i18next';
+import { Alert, Button } from 'reactstrap';
 
 import { DUCK_COLORS } from '$shared/constants';
 
-import { getPerchUrl } from '$/utils/cards';
-import ContentWrapper from '$/components/layout/ContentWrapper';
 import { Duck } from '$/components/Cards';
+import ContentWrapper from '$/components/layout/ContentWrapper';
 import { ICommonPageProps } from '$/components/old-pages/common.types';
+import { getPerchUrl } from '$/utils/cards';
 
 import { PerchColor, Tabs } from '../misc';
 

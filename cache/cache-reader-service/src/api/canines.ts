@@ -2,11 +2,11 @@ import express from 'express';
 
 import { apiEntityResolver, apiListResolver, isSort } from '../domain/api';
 import {
-    getOneCanine,
     getCanines,
     getCaninesConnections,
     getCaninesOnSale,
     getCaninesProps,
+    getOneCanine,
 } from '../services/canines-services';
 import getQueryParams from '../utils/getQueryParams';
 

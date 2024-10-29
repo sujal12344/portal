@@ -1,13 +1,13 @@
-import type { CacheApi, Duckling, Sort } from '$shared/types';
 import { generateDucklingName, getDucklingDescription } from '$shared/domain/ducks';
+import type { CacheApi, Duckling, Sort } from '$shared/types';
 
-import { IMAGES_SERVICE_URL } from '../constants';
-import cacheService from './CacheService';
-import NftOwnershipModel from '../models/mongo/temp/nft-ownerships';
-import DucklingPropsModel from '../models/mongo/temp/ducklings-props';
-import NftsModel, { assetIdData } from '../models/mongo/temp/nfts';
-import { DeleteResult } from 'mongodb';
 import { getUrlToSVGWithTimeStamp } from '$shared/utils';
+import { DeleteResult } from 'mongodb';
+import { IMAGES_SERVICE_URL } from '../constants';
+import DucklingPropsModel from '../models/mongo/temp/ducklings-props';
+import NftOwnershipModel from '../models/mongo/temp/nft-ownerships';
+import NftsModel, { assetIdData } from '../models/mongo/temp/nfts';
+import cacheService from './CacheService';
 
 export class DucklingsService {
     protected injectNames = <T extends { assetId: ducklingId }>(

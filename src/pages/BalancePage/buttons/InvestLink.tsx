@@ -1,7 +1,7 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
-import getUrl from '$/utils/getUrl';
 import ROUTES from '$/constants/routes';
+import getUrl from '$/utils/getUrl';
 
 import MainActionButton from './MainActionButton';
 

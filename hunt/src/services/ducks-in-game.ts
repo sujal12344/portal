@@ -1,17 +1,17 @@
+import appConfigService from '../AppConfigService';
+import boosterService, { GingerbreadDucksRadius } from '../BoostersService';
+import userService from '../UserService';
 import type { IDuck, TLocation, WithLastUpdated } from '../config/types';
 import { LocationTypesEnum } from '../config/types';
-import userLocationsRepository from '../repository/user-locations';
-import duckLocationsRepository from '../repository/duck-locations';
-import { getBearing, getMaxRadius, MAX_LATITUDE, MAX_LONGITUDE } from '../domain/locations';
-import geolocationsServices from './geolocations';
-import blockchainService from './blockchain';
-import appConfigService from '../AppConfigService';
-import userService from '../UserService';
-import boosterService, { GingerbreadDucksRadius } from '../BoostersService';
+import { MAX_LATITUDE, MAX_LONGITUDE, getBearing, getMaxRadius } from '../domain/locations';
 import ducksStorage from '../local-storages/ducks';
-import rentalDucksStorage from '../local-storages/rental-ducks';
 import farmStorage from '../local-storages/farms';
+import rentalDucksStorage from '../local-storages/rental-ducks';
+import duckLocationsRepository from '../repository/duck-locations';
+import userLocationsRepository from '../repository/user-locations';
 import { getRandomInteger, randomFromSeed, toRecord } from '../utils';
+import blockchainService from './blockchain';
+import geolocationsServices from './geolocations';
 
 class DucksInGameService {
     private getRandomOwnerLocation = async (duck: IDuck): Promise<TLocation> => {

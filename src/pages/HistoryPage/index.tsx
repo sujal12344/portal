@@ -1,13 +1,13 @@
+import cn from 'classnames';
+import dayjs from 'dayjs';
 import { FC, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import dayjs from 'dayjs';
-import cn from 'classnames';
 
-import getWavesExplorerLink from '$/utils/links';
+import Preloader from '$/components/common/Preloader';
+import { IUserPageHistory } from '$/services/api/user-page';
 import { apiService } from '$/services/apiService';
 import { authService } from '$/services/authentication';
-import { IUserPageHistory } from '$/services/api/user-page';
-import Preloader from '$/components/common/Preloader';
+import getWavesExplorerLink from '$/utils/links';
 
 import HEADER_ITEMS from './config';
 import st from './HistoryPage.module.scss';

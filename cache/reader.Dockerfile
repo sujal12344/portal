@@ -11,7 +11,7 @@ RUN npm run build
 
 
 FROM node:18-slim
-ENV NODE_OPTIONS="--max-old-space-size=16000"
+ENV NODE_OPTIONS="--max-old-space-size=1000"
 COPY --from=build-stage /app/cache-reader-service/build/ /app/build
 COPY ./cache-reader-service/package*.json /app/
 COPY ./cache-reader-service/tsconfig.json /app/

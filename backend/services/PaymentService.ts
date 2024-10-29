@@ -1,13 +1,13 @@
 const sdk = require('api')('@wyre-hub/v4#41d27lb5edq3i');
-import { broadcast, transfer, waitForTx } from '@waves/waves-transactions';
-import paymentsLogRepository from '../repository/paymentsLog';
-import { v4 as uuid } from 'uuid';
-import axios from 'axios';
-import { IPaymentType, IPaymentLogStatus } from '../api/payment-log/PaymentLogRoutes';
 import { getAssetID } from '$shared/domain/constants';
 import { Estimated } from '$shared/services/prices-and-balance/types';
 import { urlString } from '$shared/utils';
+import { broadcast, transfer, waitForTx } from '@waves/waves-transactions';
+import axios from 'axios';
+import { v4 as uuid } from 'uuid';
+import { IPaymentLogStatus, IPaymentType } from '../api/payment-log/PaymentLogRoutes';
 import { APP_URL } from '../constants';
+import paymentsLogRepository from '../repository/paymentsLog';
 
 const USDT_ASSET_ID = getAssetID('USDT');
 const EGG_ASSET_ID = getAssetID('EGG');

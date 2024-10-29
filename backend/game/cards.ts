@@ -1,5 +1,5 @@
-import type { GameplayAction, GameplayMove, GameplayPlayerDuck } from '$shared/types';
 import { GameplayActionType } from '$shared/enums';
+import type { GameplayAction, GameplayMove, GameplayPlayerDuck } from '$shared/types';
 
 type DuckGeneType = {
     genes: { [key: string]: number };

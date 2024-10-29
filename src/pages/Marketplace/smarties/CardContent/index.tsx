@@ -1,12 +1,12 @@
-import { FC } from 'react';
 import cn from 'classnames';
+import { FC } from 'react';
 
 import { IDuckStrategy } from '$shared/types/marketplaces';
 
-import CardFarming from '../../components/CardFarming';
-import CardDuckWars from '../../components/CardDuckWars';
-import CardDuckHunt from '../../components/CardDuckHunt';
 import CardDuckH from '../../components/CardDuckH';
+import CardDuckHunt from '../../components/CardDuckHunt';
+import CardDuckWars from '../../components/CardDuckWars';
+import CardFarming from '../../components/CardFarming';
 import { useFilters } from '../../hooks';
 import { EStrategies } from '../../types';
 import st from './CardContent.module.scss';

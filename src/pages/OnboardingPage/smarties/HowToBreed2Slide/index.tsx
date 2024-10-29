@@ -1,7 +1,7 @@
 import cn from 'classnames';
 
-import duckElon from '$/assets/svg/ducks/elon.svg';
 import duckDramaQueen from '$/assets/svg/ducks/drama-queen.svg';
+import duckElon from '$/assets/svg/ducks/elon.svg';
 
 import DuckScheme from '../../components/DuckScheme';
 import DuckTag from '../../components/DuckTag';

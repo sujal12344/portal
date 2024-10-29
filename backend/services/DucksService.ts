@@ -1,24 +1,24 @@
-import type { Pagination, Sort } from '$shared/types';
 import CommonDucksService from '$shared/services/ducks';
+import type { Pagination, Sort } from '$shared/types';
 
+import { Duck, EnrichedDuck, veggEnrichedDuck } from '$shared/types/cache-api';
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '../constants';
-import helperService from './HelperService';
-import breedingService from './BreedingService';
-import farmingService from './FarmingService';
 import artefactService from './ArtefactService';
 import assetsService from './AssetsService';
 import auctionService from './AuctionService';
-import { megaDuckHouseService, duckHouseService, xmasStbleService } from './DuckHouseService';
+import breedingService from './BreedingService';
+import cacheService from './CacheService';
+import { duckHouseService, megaDuckHouseService, xmasStbleService } from './DuckHouseService';
+import duckHuntService from './DuckHuntService';
+import farmingService from './FarmingService';
+import helperService from './HelperService';
+import incubatorService from './IncubatorService';
 import productionService from './ProductionService';
+import rentalDucksService from './RentalDucksService';
+import scanService from './ScanService';
 import stakedDuckService from './StakedDuckService';
 import veggFarmingService from './VeggFarmingService';
-import duckHuntService from './DuckHuntService';
 import warsService from './WarsService';
-import incubatorService from './IncubatorService';
-import scanService from './ScanService';
-import cacheService from './CacheService';
-import rentalDucksService from './RentalDucksService';
-import { Duck, EnrichedDuck, veggEnrichedDuck } from '$shared/types/cache-api';
 
 class BackendDucksService extends CommonDucksService {
     helperService = helperService;
@@ -68,10 +68,11 @@ class BackendDucksService extends CommonDucksService {
             unlocked?: boolean;
             rentedByMe?: boolean;
             details?: boolean;
+            newurl?: boolean;
         },
         sort?: Sort,
     ): Promise<{ data: EnrichedDuck[] | Duck[] | veggEnrichedDuck[]; pagination: Pagination }> => {
-        const { unlocked, on, rentedByMe, size, page } = filters ?? {};
+        const { unlocked, on, rentedByMe, size, page, newurl } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersDucks(
             address,
             { on, unlocked, rentedByMe, page, size },
@@ -79,8 +80,13 @@ class BackendDucksService extends CommonDucksService {
         );
 
         if (filters.details && !rentedByMe) {
-            const eggPrdInfo = await this.productionService.addEggProduction(data);
-            const allInfo = await this.productionService.addVEggProduction(eggPrdInfo as EnrichedDuck[]);
+            const eggPrdInfo = newurl
+                ? await this.productionService.addEggProductionAlternate(data)
+                : await this.productionService.addEggProduction(data);
+
+            const allInfo = newurl
+                ? await this.productionService.addVEggProductionAlternate(eggPrdInfo as EnrichedDuck[])
+                : await this.productionService.addVEggProduction(eggPrdInfo as EnrichedDuck[]);
             return {
                 data: allInfo as veggEnrichedDuck[],
                 pagination,

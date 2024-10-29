@@ -1,34 +1,34 @@
-import React, { Dispatch, FC, SetStateAction } from 'react';
-import { useSelector } from 'react-redux';
-import { useTranslation } from 'react-i18next';
 import classNames from 'classnames';
+import { Dispatch, FC, SetStateAction } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { StateInterface } from '$/store/interface';
-import Sorting from '$/components/Sorting';
-import TabsMenu from '$/components/TabsMenu';
 import Dropdown from '$/components/Dropdown';
 import { Tabs } from '$/components/old-pages/Portfolio/misc';
+import Sorting from '$/components/Sorting';
+import TabsMenu from '$/components/TabsMenu';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { StateInterface } from '$/store/interface';
 
 import {
-    DUCK_TABS,
-    DUCKLING_TABS,
-    TURTLE_TABS,
-    DUCK_STATUS_ITEMS,
-    DUCKLING_STATUS_ITEMS,
-    getSortItems,
-    getTypesItems,
-    TURTLE_STATUS_ITEMS,
-    getSortItemsTurtles,
-    MUTANT_TABS,
-    MUTANT_STATUS_ITEMS,
-    getSortItemsMutants,
-    CANINE_TABS,
-    FELINES_TABS,
     CANINE_STATUS_ITEMS,
+    CANINE_TABS,
+    DUCK_STATUS_ITEMS,
+    DUCK_TABS,
+    DUCKLING_STATUS_ITEMS,
+    DUCKLING_TABS,
     FELINES_STATUS_ITEMS,
+    FELINES_TABS,
+    getSortItems,
+    getSortItemsMutants,
+    getSortItemsTurtles,
+    getTypesItems,
+    MUTANT_STATUS_ITEMS,
+    MUTANT_TABS,
     REBIRTH_TABS,
     REBIRTHS_ANIMAL_GATES,
+    TURTLE_STATUS_ITEMS,
+    TURTLE_TABS,
 } from './config';
 import st from './Filters.module.scss';
 

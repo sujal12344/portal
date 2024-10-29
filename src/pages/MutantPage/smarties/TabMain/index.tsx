@@ -1,24 +1,24 @@
-import React, { FC } from 'react';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
-import { ROUTES } from '$/constants';
+import Button from '$/components/common/Button';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
+import { ROUTES } from '$/constants';
+import useMutantDetailsV2 from '$/hooks/mutant/useMutantDetailsV2';
+import useMutantParams from '$/hooks/mutant/useMutantParams';
 import { useRouteParams } from '$/hooks/react-router';
 import BidsHistory from '$/pages/MutantPage/smarties/BidsHistory';
 import OnSale from '$/pages/MutantPage/smarties/OnSale';
-import useMutantParams from '$/hooks/mutant/useMutantParams';
-import useMutantDetailsV2 from '$/hooks/mutant/useMutantDetailsV2';
 
 import Header from '../../../DuckPage/components/Header';
-import { getActions, getStatistics } from './config';
-import st from './TabMain.module.scss';
-import useOwnedByCurrentAddress from '../../hooks/useOwnedByCurrentAddress';
-import { useMarketPrice } from '../OnSale/hooks';
 import Statistics from '../../components/Statistics';
+import useOwnedByCurrentAddress from '../../hooks/useOwnedByCurrentAddress';
 import OnFarming from '../OnFarming';
+import { useMarketPrice } from '../OnSale/hooks';
+import st from './TabMain.module.scss';
+import { getActions, getStatistics } from './config';
 
 const TabMain: FC = () => {
     const { nftId } = useRouteParams(ROUTES.MUTANT);

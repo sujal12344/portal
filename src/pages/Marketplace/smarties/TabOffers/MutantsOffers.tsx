@@ -1,28 +1,28 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
 import { ICachedMarketplaceDuck } from '$shared/types';
 import { IMutantDetailsV2 } from '$shared/types/mutants';
 
-import useAuth from '$/hooks/useAuth';
+import { CardsContainer } from '$/components/Cards';
+import Mutant from '$/components/Cards/Mutant';
+import CollapsablePagination from '$/components/common/CollapsablePagination';
+import Spinner from '$/components/common/Spinner';
+import { ROUTES } from '$/constants';
 import usePrice from '$/hooks/exchangers/usePrice';
 import { useMarketplaceOffers } from '$/hooks/marketplace';
+import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { ROUTES } from '$/constants';
-import Spinner from '$/components/common/Spinner';
-import { CardsContainer } from '$/components/Cards';
-import CollapsablePagination from '$/components/common/CollapsablePagination';
-import Mutant from '$/components/Cards/Mutant';
 
-import EmptyIssue from '../EmptyIssue';
-import CardContent from '../CardContent';
-import UnusedItemTooltip from '../UnusedItemTooltip';
 import { useFilteredOffers, useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
-import { enrichOfferData } from '../../utils';
-import getFooterConfig from './config';
-import st from './TabOffers.module.scss';
 import useFilteredGenes from '../../hooks/useFilteredGenes';
 import { IWithDuckParams, WithUsdAuctionData } from '../../types';
+import { enrichOfferData } from '../../utils';
+import CardContent from '../CardContent';
+import EmptyIssue from '../EmptyIssue';
+import UnusedItemTooltip from '../UnusedItemTooltip';
+import st from './TabOffers.module.scss';
+import getFooterConfig from './config';
 
 type TFilteredOffers = ICachedMarketplaceDuck & WithUsdAuctionData & IWithDuckParams;
 

@@ -1,23 +1,22 @@
 import { useTranslation } from 'react-i18next';
-import React from 'react';
 
 import { isJackpot } from '$shared/domain/ducks';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 
-import transactionService from '$/services/api/transaction';
-import { authService } from '$/services/authentication';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import DuckV2 from '$/components/Cards/DuckV2';
+import useDucksForDuckhouse, { ducksForDuckhouseQueryKey } from '$/hooks/duck/useDucksForDuckhouse';
+import { usePerches } from '$/hooks/items';
+import { duckHouseQueryCacheKey } from '$/hooks/items/useDuckHouseDucks';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { duckHouseQueryCacheKey } from '$/hooks/items/useDuckHouseDucks';
-import useDucksForDuckhouse, { ducksForDuckhouseQueryKey } from '$/hooks/duck/useDucksForDuckhouse';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import { usePerches } from '$/hooks/items';
-import DuckV2 from '$/components/Cards/DuckV2';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
-import usePageData from '../../hooks/usePageData';
 import { DUCK_LIST_MODAL_TYPE } from '../../constants';
+import usePageData from '../../hooks/usePageData';
 import DuckListModalTemplate from './DuckListModalTemplate';
 
 const DuckCard = ({ duck }: { duck: IDuckDetailsV2 }) => {
@@ -80,9 +79,7 @@ const SelectDuckForDuckhouseModal = (): JSX.Element => {
             ducks={ducks}
             isLoading={isLoading || isFetching}
         >
-            {ducks?.map((duck) => (
-                <DuckCard key={duck.assetId} duck={duck} />
-            ))}
+            {ducks?.map((duck) => <DuckCard key={duck.assetId} duck={duck} />)}
         </DuckListModalTemplate>
     );
 };

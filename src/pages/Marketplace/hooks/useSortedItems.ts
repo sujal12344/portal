@@ -1,5 +1,5 @@
-import { isDevEnv } from '$shared/utils';
 import { IDuckStrategy } from '$shared/types/marketplaces';
+import { isDevEnv } from '$shared/utils';
 
 import { ascend, descend, sort } from '$/utils/functional';
 

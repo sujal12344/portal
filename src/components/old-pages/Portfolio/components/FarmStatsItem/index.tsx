@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Tooltip from '$/components/common/Tooltip';
 import StatsBarItem from '$/components/common/StatsBarItem';
+import Tooltip from '$/components/common/Tooltip';
 
 import st from './FarmStatsItem.module.scss';
 

@@ -2,14 +2,14 @@ import cn from 'classnames';
 import dayjs from 'dayjs';
 import { Link, useLocation } from 'react-router-dom';
 
+import { DECIMAL } from '$shared/constants';
 import type { AdminEgg } from '$shared/types';
 import { urlString } from '$shared/utils';
-import { DECIMAL } from '$shared/constants';
 
-import { getMapLink, getStaticMap } from '$/utils/syntaxHighlight';
-import { HUMAN_READABLE_DATE_TIME, ROUTES } from '$/constants';
 import { calculateDistance } from '$/browser/geolocation';
 import Spinner from '$/components/common/Spinner';
+import { HUMAN_READABLE_DATE_TIME, ROUTES } from '$/constants';
+import { getMapLink, getStaticMap } from '$/utils/syntaxHighlight';
 
 import st from './HuntCaughtEggsTable.module.css';
 

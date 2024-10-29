@@ -1,13 +1,13 @@
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 import { Trans } from 'react-i18next';
 
-import Modal from '$/components/common/Modal';
 import { DucklingCard } from '$/components/Cards';
+import Modal from '$/components/common/Modal';
 import Title from '$/components/common/Title';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import st from './BornDucklingModal.module.css';
 import { breedingContext } from '../../context';
+import st from './BornDucklingModal.module.css';
 
 const BornDucklingModal = (): JSX.Element => {
     const { setSelectedFirstAnimal, setSelectedSecondAnimal, bornDuckling, setBornDuckling } =

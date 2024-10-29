@@ -7,11 +7,11 @@ import turtleIcon from '$/assets/svg/turtles/turtle-hatching.svg';
 import Button from '$/components/common/Button';
 import useTurtleHatchPrice from '$/hooks/prices/useTurtleHatchPrice';
 
-import HatchingTurtle from './HatchingTurtle';
-import { usePageData } from './hooks';
-import { cardsData } from './config';
-import st from './HatchTurtlePage.module.scss';
 import HatchPage from '../HatchPage';
+import st from './HatchTurtlePage.module.scss';
+import HatchingTurtle from './HatchingTurtle';
+import { cardsData } from './config';
+import { usePageData } from './hooks';
 
 const HatchTurtlePage: FC = () => {
     const { t } = useTranslation();

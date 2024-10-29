@@ -1,5 +1,5 @@
-import type { CryptoCurrencyType, IAuctionBidForAsset } from '$shared/types';
 import { toEggs } from '$shared/domain/amounts';
+import type { CryptoCurrencyType, IAuctionBidForAsset } from '$shared/types';
 
 import { formatCryptoCurrency } from '$/services/currencies';
 import { descend, prop } from '$/utils/functional';

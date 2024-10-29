@@ -4,7 +4,9 @@
     display: flex;
     background: $color-grey-800;
     color: $color-white;
-    transition: background 0.2s, color 0.2s;
+    transition:
+        background 0.2s,
+        color 0.2s;
 
     &.active {
         color: $color-dark;

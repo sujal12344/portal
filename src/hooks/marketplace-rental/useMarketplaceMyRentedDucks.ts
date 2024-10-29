@@ -1,7 +1,7 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import type { ICachedRentalMarketplace } from '$shared/types';
 import { ONE_MINUTE } from '$shared/constants';
+import type { ICachedRentalMarketplace } from '$shared/types';
 
 import auctionService from '$/services/api/auctions';
 

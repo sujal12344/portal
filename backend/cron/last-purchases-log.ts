@@ -3,8 +3,8 @@ import { Schema } from 'mongoose';
 
 import { log } from '$shared/services/log';
 
-import { cacheMongoose } from '../models/mongo';
 import { DUXPLORER_URL } from '../constants';
+import { cacheMongoose } from '../models/mongo';
 import pricesBalanceService from '../services/Prices&BalanceService';
 
 const collection = process.env.PAYMENTLOG_COLLECTION || 'last-purchases-log';

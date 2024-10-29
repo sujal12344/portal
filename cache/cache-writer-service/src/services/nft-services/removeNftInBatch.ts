@@ -1,8 +1,8 @@
-import ducksRepository from '../../repositories/ducks';
-import nftsRepository from '../../repositories/nfts';
 import ducklingsRepository from '../../repositories/ducklings';
-import turtlesRepository from '../../repositories/turtles';
+import ducksRepository from '../../repositories/ducks';
 import mutantsRepository from '../../repositories/mutants';
+import nftsRepository from '../../repositories/nfts';
+import turtlesRepository from '../../repositories/turtles';
 
 const removeNftInBatch = async (
     { ducksIds, nftsIds, ducklingsIds }: { ducksIds: string[]; nftsIds: string[]; ducklingsIds: string[] },

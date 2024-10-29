@@ -5,8 +5,8 @@ import { AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
 
 import caninesService from '$/services/api/canines';
 import felinesService from '$/services/api/felines';
-import { isAssetId } from '$/utils/assets';
 import turtlesService from '$/services/api/turtles';
+import { isAssetId } from '$/utils/assets';
 
 export const animalDetailsQueryKey = (nftId: animalId): string[] => ['animal-details', nftId];
 

@@ -1,7 +1,7 @@
 import { Types } from 'mongoose';
-import type { NftName } from '../../../cache-common/types';
-import { type LockedNft, LockedNftsModel, type Nft, NftOwnershipModel, NftsModel } from '../../../cache-common/models';
+import { LockedNftsModel, NftOwnershipModel, NftsModel, type LockedNft, type Nft } from '../../../cache-common/models';
 import BlacklistedNftsModel, { BlacklistedNft } from '../../../cache-common/models/blacklisted-nfts';
+import type { NftName } from '../../../cache-common/types';
 
 const nftsRepository = {
     getForCache: (): Promise<Array<{ assetId: nftId; owner: addressId; name: NftName }>> => {

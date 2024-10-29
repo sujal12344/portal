@@ -2,13 +2,13 @@ import { useTranslation } from 'react-i18next';
 
 import type { ArtefactType } from '$shared/types';
 
+import { maxToFeedWithSignatureQueryKey } from '$/hooks/baby-ducks/useMaxToFeedWithSignature';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { maxToFeedWithSignatureQueryKey } from '$/hooks/baby-ducks/useMaxToFeedWithSignature';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
 import useOracleStaticValue from '../oracle/useOracleStaticValue';
 

@@ -1,6 +1,6 @@
-import React, { FC } from 'react';
-import { generatePath } from 'react-router';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
+import { generatePath } from 'react-router';
 
 import { AnimalType } from '$shared/types/animals';
 import { singularize } from '$shared/utils';

@@ -1,8 +1,8 @@
 import { VFC } from 'react';
 
+import brilliantImg from '$/assets/img/brilliant.png';
 import Duck, { IProps as DuckProps } from '$/components/Cards/Duck';
 import Text from '$/components/common/Text';
-import brilliantImg from '$/assets/img/brilliant.png';
 
 import st from './HuntDuck.module.scss';
 

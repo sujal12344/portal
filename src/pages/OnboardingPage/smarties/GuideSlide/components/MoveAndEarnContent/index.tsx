@@ -1,5 +1,5 @@
-import imgHunt from './assets/hunt.png';
 import GuideContent from '../../../../components/GuideContent';
+import imgHunt from './assets/hunt.png';
 
 const MoveAndEarnContent = (): JSX.Element => (
     <GuideContent

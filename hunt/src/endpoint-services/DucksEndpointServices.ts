@@ -1,12 +1,12 @@
+import apiService from '../ApiService';
+import appConfigService from '../AppConfigService';
 import type { ApiDuck } from '../config/types';
-import type { DuckHuntParams, DuckHuntStats, WithPartialHuntParams, WithHuntStats } from '../types';
-import goldenEggRepository from '../repository/golden-eggs';
-import huntDucksRepository from '../repository/hunt-ducks';
 import huntStorage from '../contracts-storages/hunt';
 import { getMaxRadius } from '../domain/locations';
+import goldenEggRepository from '../repository/golden-eggs';
+import huntDucksRepository from '../repository/hunt-ducks';
 import gameParamsServices from '../services/game-params';
-import appConfigService from '../AppConfigService';
-import apiService from '../ApiService';
+import type { DuckHuntParams, DuckHuntStats, WithHuntStats, WithPartialHuntParams } from '../types';
 import { mapSequentially } from '../utils';
 
 export type DuckLike = {

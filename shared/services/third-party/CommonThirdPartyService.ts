@@ -1,6 +1,6 @@
 import { getDataKeyPart, getKeyPart } from '../../domain/contract-data';
-import AbstractDataFetcher from '../AbstractDataFetcher';
 import { toRecord } from '../../utils';
+import AbstractDataFetcher from '../AbstractDataFetcher';
 import type { AllData, BoughtItems, DuckOwner, LockedDuckStatus, UnlockTime, UsedItems } from './data-types';
 
 abstract class CommonThirdPartyService extends AbstractDataFetcher<AllData> {

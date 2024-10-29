@@ -1,5 +1,5 @@
-import { Worlds } from '$shared/enums';
 import { EGG_DECIMALS } from '$shared/constants';
+import { Worlds } from '$shared/enums';
 
 export const getSellAssetName = (eggSell: boolean | undefined): 'EGG' | 'WAVES' => (eggSell ? 'EGG' : 'WAVES');
 

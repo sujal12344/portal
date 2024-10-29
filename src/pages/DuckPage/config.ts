@@ -1,12 +1,12 @@
+import { getAddress } from '$shared/domain/constants';
 import { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
 import { IDuckParameters, IDuckType, type WithHuntParams } from '$shared/types';
 import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 import { WithRentalParams } from '$shared/types/hunt';
-import { getAddress } from '$shared/domain/constants';
 
+import { getRarityColor } from '$/components/old-pages/Portfolio/misc';
 import { TFarmsWithStats } from '$/hooks/farms';
 import { TTagsData } from '$/types/ui/tags';
-import { getRarityColor } from '$/components/old-pages/Portfolio/misc';
 
 export interface DuckTabsProps {
     data: IDuckDetailsV2 & WithHuntParams & WithRentalParams & IDuckDetailsLocked;

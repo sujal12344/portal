@@ -1,11 +1,11 @@
+import artefactService from './api/artefact';
+import breedingService from './api/breeding';
+import collectiveFarmsService from './api/collective-farm';
+import ducksService from './api/ducks';
+import helperService from './api/helper';
 import pricesBalanceService from './api/prices-and-balance';
 import transactionService from './api/transaction';
-import helperService from './api/helper';
-import collectiveFarmsService from './api/collective-farm';
 import userPageService from './api/user-page';
-import ducksService from './api/ducks';
-import breedingService from './api/breeding';
-import artefactService from './api/artefact';
 
 /**
  * @deprecated use concrete service import instead

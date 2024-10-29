@@ -1,11 +1,11 @@
-import type { DataTransactionEntry } from '@waves/ts-types';
 import { address } from '@waves/ts-lib-crypto';
+import type { DataTransactionEntry } from '@waves/ts-types';
 import * as wt from '@waves/waves-transactions';
 
+import { getAddress } from '$shared/domain/constants';
+import { getDataKeyPart } from '$shared/domain/contract-data';
 import type { ContractIntegerData } from '$shared/types';
 import { chunkUpBy, toRecord, urlString } from '$shared/utils';
-import { getDataKeyPart } from '$shared/domain/contract-data';
-import { getAddress } from '$shared/domain/constants';
 
 import { NODE_URL } from '../constants';
 import cacheService from './CacheService';

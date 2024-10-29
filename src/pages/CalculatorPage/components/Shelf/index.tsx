@@ -1,5 +1,5 @@
-import { useTranslation } from 'react-i18next';
 import { Dispatch, SetStateAction, useContext, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { IDuckParamsFromGenotype } from '$shared/types';
 import { AnimalCalls, AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';

@@ -1,7 +1,7 @@
 import express from 'express';
+import achievementRoutes from './achievements';
 import ducksDetailsRouter from './details';
 import manyDucksRouter from './many';
-import achievementRoutes from './achievements';
 
 const ducksV2Router = express.Router();
 

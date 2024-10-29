@@ -1,17 +1,17 @@
-import { Trans } from 'react-i18next';
 import { useMemo, useState } from 'react';
+import { Trans } from 'react-i18next';
 import { Modal } from 'reactstrap';
 
-import { AnimalType } from '$shared/types/animals';
 import { IArtefact } from '$shared/types';
+import { AnimalType } from '$shared/types/animals';
 
 import Button from '$/components/common/Button';
-import { useRouteParams } from '$/hooks/react-router';
+import Spinner from '$/components/common/Spinner';
 import { ROUTES } from '$/constants';
 import useActiveBreedingList from '$/hooks/baby-ducks/useActiveBreedingList';
 import useBabyDuckDetails from '$/hooks/baby-ducks/useBabyDuckDetails';
 import useTurningIntoAnimalTimer from '$/hooks/baby-ducks/useTurningIntoDuckTimer';
-import Spinner from '$/components/common/Spinner';
+import { useRouteParams } from '$/hooks/react-router';
 
 import st from './TurnIntoDuckFixGene.module.scss';
 import ApplyFixGeneModalContent from './hooks/ApplyFixGeneModalContent';

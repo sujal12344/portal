@@ -1,9 +1,9 @@
-import type { WarsArtefactDetails, WarsArtefactLevels } from '../../types';
-import type CommonAssetsService from '../assets';
 import { getAddress } from '../../domain/constants';
 import { getKeyPart } from '../../domain/contract-data';
+import type { WarsArtefactDetails, WarsArtefactLevels } from '../../types';
 import { split } from '../../utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
+import type CommonAssetsService from '../assets';
 import type { ItemByDuck, ItemInvested, ItemLevel, ItemOwner, UsersDuckItemWorn } from './data-types';
 
 const WAVS_DAPP_ADDRESS = getAddress('GAME_DAPP');

@@ -1,13 +1,13 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
 
-import Mantle from '../../components/Mantle';
 import CancelBtn from '../../components/CancelBtn';
 import ContentBlock from '../../components/ContentBlock';
-import useBuyMantle from './hooks';
+import Mantle from '../../components/Mantle';
 import st from './BuyMantle.module.scss';
+import useBuyMantle from './hooks';
 
 interface IProps {
     active?: boolean;

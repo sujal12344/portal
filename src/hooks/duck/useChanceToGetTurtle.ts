@@ -1,7 +1,7 @@
 import { useQuery, type UseQueryResult } from 'react-query';
 
-import type { WithFarmPowerParams } from '$shared/types/turtles';
 import { PossibleAnimal } from '$shared/types/animals';
+import type { WithFarmPowerParams } from '$shared/types/turtles';
 
 import productionService from '$/services/api/production';
 import turtlesBreedingService from '$/services/api/turtles-breeding';

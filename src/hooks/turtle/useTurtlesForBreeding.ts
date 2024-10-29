@@ -1,7 +1,7 @@
 import { useQuery, type UseQueryResult } from 'react-query';
 
-import type { ITurtlesDetails } from '$shared/types';
 import { ONE_MINUTE } from '$shared/constants';
+import type { ITurtlesDetails } from '$shared/types';
 
 import turtlesService from '$/services/api/turtles';
 

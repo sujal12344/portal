@@ -1,13 +1,13 @@
-import { Trans } from 'react-i18next';
 import cn from 'classnames';
+import { Trans } from 'react-i18next';
 
 import Text from '$/components/common/Text';
 import Tooltip from '$/components/common/Tooltip';
-import { BoosterType } from '$/types/hunt';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { BoosterType } from '$/types/hunt';
 
-import classes from './BoosterItem.module.css';
 import BoosterIcon from '../BoosterIcon';
+import classes from './BoosterItem.module.css';
 
 interface Props {
     type: BoosterType;

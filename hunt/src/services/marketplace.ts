@@ -1,7 +1,7 @@
 import apiService from '../ApiService';
-import gameParamsService from './game-params';
-import type { MarketplaceDuck } from '../types';
 import { configService } from '../config/ConfigService';
+import type { MarketplaceDuck } from '../types';
+import gameParamsService from './game-params';
 
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 

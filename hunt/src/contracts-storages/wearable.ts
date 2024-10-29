@@ -1,9 +1,9 @@
-import apiService from '../ApiService';
 import dayjs from 'dayjs';
-import { log } from '../utils';
+import apiService from '../ApiService';
 import { IDuck } from '../config/types';
-import { PET_BONUS_MAP, filterPets } from '../utils/pets';
 import { Season } from '../types/pet';
+import { log } from '../utils';
+import { PET_BONUS_MAP, filterPets } from '../utils/pets';
 
 const TTL_MINUTES = 60;
 const FIRE_ITEMS_FULL_COUNT = 5;

@@ -1,21 +1,21 @@
-import React, { FC, useCallback } from 'react';
-import { useRecoilState } from 'recoil';
+import { FC, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useRecoilState } from 'recoil';
 
 import type { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
 import { noop } from '$shared/utils';
 
-import Title from '$/components/common/Title';
-import Range from '$/components/common/Range';
-import Modal from '$/components/common/Modal';
 import Button from '$/components/common/Button';
-import { getUnstaked } from '$/services/collective-farms';
+import Modal from '$/components/common/Modal';
+import Range from '$/components/common/Range';
+import Title from '$/components/common/Title';
 import { useOnEscapePress } from '$/hooks/useToggleOpen';
+import { getUnstaked } from '$/services/collective-farms';
 
-import useStakeFarmTokens from './hooks';
 import { useSliderHandler } from '../hooks';
 import { isStakeModalOpenAtom } from '../state';
 import classes from './StakeModal.module.scss';
+import useStakeFarmTokens from './hooks';
 
 interface IProps {
     collectiveFarmBalance: CollectiveFarmBalance;

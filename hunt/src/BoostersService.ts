@@ -1,10 +1,9 @@
 import apiService from './ApiService';
 import huntService from './HuntService';
-import { RequestException } from './structures/exceptions';
 import boosterRepository from './repository/boosters';
 import goldenEggsRepository from './repository/golden-eggs';
-import { BoosterTypeEnum } from './types/boosters';
 import userLocationsRepository from './repository/user-locations';
+import { BoosterTypeEnum } from './types/boosters';
 
 export const GingerbreadDucksRadius = 1000;
 

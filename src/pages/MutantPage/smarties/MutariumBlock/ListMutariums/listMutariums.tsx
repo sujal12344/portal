@@ -1,19 +1,19 @@
-import React, { FC, useContext, useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC, useContext, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 
-import { isJackpot } from '$shared/domain/ducks';
 import { MUTANT_COLORS } from '$shared/constants/mutants';
+import { isJackpot } from '$shared/domain/ducks';
 
 import Title from '$/components/common/Title';
-import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
-import useMutantDetails from '$/hooks/mutant/useMutantDetails';
 import { MutariumContext, useMutarium } from '$/hooks/items/useMutariums';
+import useMutantDetails from '$/hooks/mutant/useMutantDetails';
+import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 
-import st from './listMutariums.module.scss';
 import SelectedButton from '../SelectButton/SelectButton';
 import ShowMutarium from '../ShowMutarium';
+import st from './listMutariums.module.scss';
 
 const ListMutariums: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();

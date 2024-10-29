@@ -1,22 +1,22 @@
-import { type BlockchainUpdated, BlockchainUpdates } from 'waves-grpc-services-client';
+import { BlockchainUpdates, type BlockchainUpdated } from 'waves-grpc-services-client';
 
+import { configService } from '../../../cache-common/ConfigService';
+import { convertTransactions } from '../domain/converters';
 import { nftsBlockchainCursor } from '../services/locator';
 import sentryLoggerService, { withDate } from '../services/logger';
-import { convertTransactions } from '../domain/converters';
-import processNfts from './processors/nft-processor';
-import processNftLocks from './processors/nft-locking-processor';
-import processNftTransfers from './processors/nft-transfer-processor';
-import processNftConnections from './processors/nft-connections-processor';
-import processTransactionData from './processors/transaction-data-processor';
-import processNftAuctions from './processors/nft-auctions-processor';
-import processRental from './processors/rental-processor';
-import { configService } from '../../../cache-common/ConfigService';
+import processBoosters from './processors/boosters-processor';
 import processBreeding from './processors/breeding-processor';
 import processHatches from './processors/hatches-processor';
-import processRebirths from './processors/rebirths-processor';
-import processBoosters from './processors/boosters-processor';
-import processShakeIt from './processors/shakeIt-processor';
+import processNftAuctions from './processors/nft-auctions-processor';
+import processNftConnections from './processors/nft-connections-processor';
+import processNftLocks from './processors/nft-locking-processor';
+import processNfts from './processors/nft-processor';
+import processNftTransfers from './processors/nft-transfer-processor';
 import processNftsUpdate from './processors/nft-update-processor';
+import processRebirths from './processors/rebirths-processor';
+import processRental from './processors/rental-processor';
+import processShakeIt from './processors/shakeIt-processor';
+import processTransactionData from './processors/transaction-data-processor';
 
 const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
     if (value.update === 'append') {

@@ -1,17 +1,17 @@
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
 import { toEggsInt } from '$shared/domain/amounts';
 
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
-import { showSuccessMessage } from '$/services/utils';
-import { authService } from '$/services/authentication';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showSuccessMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
-import showError from '$/utils/showError';
 import { getMantleUpgradePrice } from '$/utils/items';
+import showError from '$/utils/showError';
 
 type TUpgradeMantle = {
     selectedMantleId: string;

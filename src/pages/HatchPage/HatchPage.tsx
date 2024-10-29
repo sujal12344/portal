@@ -3,11 +3,11 @@ import { useLocation } from 'react-router';
 
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
 
-import st from './HatchPage.module.scss';
-import IntroductionText from './components/IntroductionText';
-import HatchGenesisRow from './components/HatchGenesisRow';
 import PreviewCard from '../HatchTurtlePage/PreviewCard';
+import st from './HatchPage.module.scss';
 import AnimalToHatch from './components/AnimalToHatch';
+import HatchGenesisRow from './components/HatchGenesisRow';
+import IntroductionText from './components/IntroductionText';
 
 interface HatchPageProps {
     Texts: () => JSX.Element;

@@ -1,16 +1,16 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Spinner from '$/components/common/Spinner';
-import CollapsablePagination from '$/components/common/CollapsablePagination';
-import Title from '$/components/common/Title';
 import { CardsContainer } from '$/components/Cards';
+import CollapsablePagination from '$/components/common/CollapsablePagination';
+import Spinner from '$/components/common/Spinner';
+import Title from '$/components/common/Title';
 import { useMyBids } from '$/hooks/marketplace';
 import usePagination from '$/hooks/url-params/usePagination';
 
-import paginationAtom from './state/pagination';
-import BidItem from './smarties/BidItem';
 import st from './MyBidsPage.module.scss';
+import BidItem from './smarties/BidItem';
+import paginationAtom from './state/pagination';
 
 const INITIAL_BIDS = [];
 

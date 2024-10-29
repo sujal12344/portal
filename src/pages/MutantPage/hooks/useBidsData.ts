@@ -1,15 +1,15 @@
+import { useTranslation } from 'react-i18next';
+import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
-import { useQueryClient } from 'react-query';
-import { useTranslation } from 'react-i18next';
 
 import { IAuctionBidForAsset } from '$shared/types';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
-import { authTypeSelector } from '$/store/selectors';
+import { authService } from '$/services/authentication';
 import { showSuccessMessage } from '$/services/utils';
+import { authTypeSelector } from '$/store/selectors';
 import showError from '$/utils/showError';
 
 import useBids from './useBids';

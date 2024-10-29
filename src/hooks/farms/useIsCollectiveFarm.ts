@@ -1,5 +1,5 @@
-import useAuth from '$/hooks/useAuth';
 import useCollectiveFarmList from '$/hooks/farms/useCollectiveFarmList';
+import useAuth from '$/hooks/useAuth';
 
 const useIsCollectiveFarm = (): { isCollectiveFarm: boolean; isFetching: boolean } => {
     const { userAddress } = useAuth();

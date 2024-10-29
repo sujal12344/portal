@@ -1,29 +1,29 @@
-import React, { FC, useContext, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { FC, useContext, useEffect } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 
 import { toEggs } from '$shared/domain/amounts';
-import { TurtleLinks } from '$shared/utils/links';
 import { AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
+import { TurtleLinks } from '$shared/utils/links';
 
+import Button from '$/components/common/Button';
+import ExternalLink from '$/components/common/ExternalLink';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
-import { StakingItemContext, useStakingItemPrice } from '$/hooks/items/UseStakingItem';
-import ExternalLink from '$/components/common/ExternalLink';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import { StakingItemContext, useStakingItemPrice } from '$/hooks/items/UseStakingItem';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
-import Header from '../../../DuckPage/components/Header';
 import BulletList from '../../../DuckPage/components/BulletList';
 import ContentBlock from '../../../DuckPage/components/ContentBlock';
+import Header from '../../../DuckPage/components/Header';
 import LockedIfBusy from '../../../DuckPage/components/LockedIfBusy';
-import { useOwnedByCurrentAddress } from '../../hooks';
 import { TRANSACTION_FEE } from '../../config';
-import useFarmingHandlers from './hooks';
-import GUIDE_TEXT from './config';
-import st from './TabFarming.module.scss';
+import { useOwnedByCurrentAddress } from '../../hooks';
 import ListStakingItems from '../StakingItem/ListStakingItem/listStakingItem';
+import st from './TabFarming.module.scss';
+import GUIDE_TEXT from './config';
+import useFarmingHandlers from './hooks';
 
 type TabFarmingProps = {
     animal: AnimalType;

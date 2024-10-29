@@ -1,9 +1,9 @@
-import React from 'react';
 import cn from 'classnames';
+import React from 'react';
 
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import SkillIcon from '$/pages/DuckHuntProfile/components/SkillIcon';
 import { SkillNode } from '$/types/hunt';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import styles from './SkillCell.module.scss';
 

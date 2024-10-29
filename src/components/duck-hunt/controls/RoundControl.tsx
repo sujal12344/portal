@@ -1,5 +1,5 @@
-import React, { ComponentType, ReactNode } from 'react';
 import cn from 'classnames';
+import { ComponentType, ReactNode } from 'react';
 
 import Text from '$/components/common/Text';
 

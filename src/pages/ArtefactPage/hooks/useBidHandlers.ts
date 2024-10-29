@@ -1,15 +1,15 @@
 import { useTranslation } from 'react-i18next';
 import { useRecoilState } from 'recoil';
 
+import { bidsForAssetQueryKey } from '$/hooks/auctions/useBidsForAsset';
+import { userEGGBalanceQueryKey, userWavesBalanceQueryKey } from '$/hooks/balances/useBalance';
+import { artefactQueryKey } from '$/hooks/items/useArtefact';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useAuth from '$/hooks/useAuth';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { artefactQueryKey } from '$/hooks/items/useArtefact';
-import { bidsForAssetQueryKey } from '$/hooks/auctions/useBidsForAsset';
-import { userEGGBalanceQueryKey, userWavesBalanceQueryKey } from '$/hooks/balances/useBalance';
 
 import { disabledCancelBidAtom } from '../state/view-states';
 import usePageData from './usePageData';

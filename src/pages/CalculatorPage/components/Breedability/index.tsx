@@ -1,7 +1,7 @@
 import ChanceGetDuck from '$/components/ChanceGetDuck';
-import useChanceToGetMutant from '$/hooks/mutant/useChanceToGetMutant';
 import ChanceGetMutant from '$/components/ChanceGetMutant';
 import useChanceToGetAnimal from '$/hooks/animals/useChanceToGetAnimal';
+import useChanceToGetMutant from '$/hooks/mutant/useChanceToGetMutant';
 
 import styles from './styles.module.scss';
 

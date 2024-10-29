@@ -1,14 +1,14 @@
-import React, { Component } from 'react';
+import { Component } from 'react';
+import { isMobile } from 'react-device-detect';
+import { withTranslation } from 'react-i18next';
+import { connect } from 'react-redux';
+import { Redirect } from 'react-router-dom';
 import { Card, CardBody, Row } from 'reactstrap';
 import { bindActionCreators } from 'redux';
-import { connect } from 'react-redux';
-import { withTranslation } from 'react-i18next';
-import { Redirect } from 'react-router-dom';
-import { isMobile } from 'react-device-detect';
 
-import * as actions from '$/store/actions/actions';
-import ContentWrapper from '$/components/layout/ContentWrapper';
 import { getReferrerAddressAndStore } from '$/browser/localStorage';
+import ContentWrapper from '$/components/layout/ContentWrapper';
+import * as actions from '$/store/actions/actions';
 
 import './LoginPage.scss';
 import LinkSection from './components/LinkSection/LinkSection';

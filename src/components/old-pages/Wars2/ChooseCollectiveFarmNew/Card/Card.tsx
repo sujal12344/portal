@@ -1,11 +1,11 @@
-import React, { FC, useState } from 'react';
-import { Link } from 'react-router-dom';
 import cn from 'classnames';
+import { FC, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 import { IFarmType } from '$shared/types';
 
-import stripHTMLTag from '$/utils/stripHTMLTag';
 import ExternalLink from '$/components/common/ExternalLink';
+import stripHTMLTag from '$/utils/stripHTMLTag';
 
 import st from './Card.module.scss';
 

@@ -1,13 +1,11 @@
-import React from 'react';
-
-import { RoundButton } from '$/components/duck-hunt/controls';
+import minusImg from '$/assets/sprite/minus.svg';
+import plusImg from '$/assets/sprite/plus.svg';
+import sendImg from '$/assets/sprite/send-one.svg';
 import { useMapContext } from '$/components/Map/MapProvider';
 import Icon from '$/components/common/Icon';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { RoundButton } from '$/components/duck-hunt/controls';
 import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
-import plusImg from '$/assets/sprite/plus.svg';
-import minusImg from '$/assets/sprite/minus.svg';
-import sendImg from '$/assets/sprite/send-one.svg';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import classes from './SideControls.module.css';
 

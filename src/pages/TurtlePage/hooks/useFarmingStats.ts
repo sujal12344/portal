@@ -2,10 +2,10 @@ import { UseQueryResult, useQuery } from 'react-query';
 
 import { ONE_MINUTE } from '$shared/constants';
 
-import TurtlesFarmingService from '$/services/api/turtles-farming';
 import useAuth from '$/hooks/useAuth';
+import TurtlesFarmingService from '$/services/api/turtles-farming';
 
-export const farmingStatsQueryKey = (address: addressId): string[] => ['farming-stats-turtle', address];
+const farmingStatsQueryKey = (address: addressId): string[] => ['farming-stats-turtle', address];
 
 const useTurtleFarmingStats = (): UseQueryResult<integer> => {
     const { userAddress } = useAuth();

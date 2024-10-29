@@ -1,10 +1,10 @@
 import { configService } from '../../../../cache-common/ConfigService';
 
-import type { LocalCacheDuckling, ParsedTransaction } from '../../types';
 import { REGEXP } from '../../constants';
-import ducklingsRepository from '../../repositories/ducklings';
-import { processUpdates } from '../../domain/updates';
 import { getKeyPart } from '../../domain/filters';
+import { processUpdates } from '../../domain/updates';
+import ducklingsRepository from '../../repositories/ducklings';
+import type { LocalCacheDuckling, ParsedTransaction } from '../../types';
 
 const BABY_DUCKS_DAPP_ADDRESS = configService.getValue('BABY_DUCKS_DAPP_ADDRESS');
 const BREEDING_BABY_DUCKS_DAPP_ADDRESS = configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS');

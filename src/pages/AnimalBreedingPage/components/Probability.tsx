@@ -1,13 +1,11 @@
-import React from 'react';
-
-import { IDuckDetailsV2 } from '$shared/types/ducks';
+import { ANIMAL_PREFIXES } from '$shared/enums';
 import { IMutantDetails, ITurtleDetailsV2 } from '$shared/types';
 import { IAnimalDetailsV2 } from '$shared/types/animals';
-import { ANIMAL_PREFIXES } from '$shared/enums';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
 
 import ChanceGetDuck from '$/components/ChanceGetDuck';
-import useChanceToGetAnimal from '$/hooks/animals/useChanceToGetAnimal';
 import ChanceGetMutant from '$/components/ChanceGetMutant';
+import useChanceToGetAnimal from '$/hooks/animals/useChanceToGetAnimal';
 import useChanceToGetMutant from '$/hooks/mutant/useChanceToGetMutant';
 
 interface Props {

@@ -3,16 +3,16 @@ import { useTranslation } from 'react-i18next';
 import { AnimalType } from '$shared/types/animals';
 
 import { ROUTES } from '$/constants';
-import useAuth from '$/hooks/useAuth';
+import useAnimalDetailsV2, { animalDetailsQueryKey } from '$/hooks/animals/useAnimalDetailsV2';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
+import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
 import { showSuccessMessage } from '$/services/utils';
 import showError from '$/utils/showError';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import useAnimalDetailsV2, { animalDetailsQueryKey } from '$/hooks/animals/useAnimalDetailsV2';
 
 import { useImageCacheReset } from '../../../hooks';
 

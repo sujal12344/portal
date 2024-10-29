@@ -1,16 +1,16 @@
-import React, { ReactNode, useEffect, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 
 import type { HuntDuck, HuntEgg, HuntObjects } from '$shared/types';
 import { RopeStatusEnum } from '$shared/types/hunt';
 
 import { getNearestLocation, getOffsetToNorth } from '$/browser/geolocation';
-import HuntWebSocketService from '$/services/HuntWebSocketService';
-import { HuntServiceContextProvider } from '$/hooks/useWebSocketHuntService';
+import { ROPED_EGG_DISTANCE } from '$/constants';
 import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { ROPED_EGG_DISTANCE } from '$/constants';
+import { HuntServiceContextProvider } from '$/hooks/useWebSocketHuntService';
 import { isAccountBlockedAtom, ropedEggAtom } from '$/pages/DuckHuntMapPage/state';
+import HuntWebSocketService from '$/services/HuntWebSocketService';
 
 interface Props {
     children: ReactNode | ReactNode[];

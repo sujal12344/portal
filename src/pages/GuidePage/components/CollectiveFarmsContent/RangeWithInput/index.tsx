@@ -1,10 +1,10 @@
 import { Dispatch, FC, SetStateAction, SyntheticEvent, useCallback, useMemo } from 'react';
 
-import { formatCurrency } from '$/services/utils';
-import useRangeWithInput from '$/hooks/useRangeWithInput';
-import Range from '$/components/common/Range';
-import InputWithIcon, { getComputedWidth } from '$/components/common/InputWithIcon';
 import eggIcon from '$/assets/svg/egg.svg';
+import InputWithIcon, { getComputedWidth } from '$/components/common/InputWithIcon';
+import Range from '$/components/common/Range';
+import useRangeWithInput from '$/hooks/useRangeWithInput';
+import { formatCurrency } from '$/services/utils';
 
 import st from './RangeWithInput.module.scss';
 

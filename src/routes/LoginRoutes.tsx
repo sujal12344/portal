@@ -1,9 +1,9 @@
-import React, { lazy, Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { Route, Switch } from 'react-router-dom';
 
-import { ROUTES } from '$/constants';
 import PageLoader from '$/components/common/PageLoader';
 import BasePage from '$/components/layout/BasePage';
+import { ROUTES } from '$/constants';
 
 const LoginPage = lazy(() => import('../pages/LoginPage'));
 

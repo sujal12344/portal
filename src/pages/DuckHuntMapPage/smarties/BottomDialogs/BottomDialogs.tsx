@@ -1,10 +1,9 @@
-import React from 'react';
 import { useRecoilValue } from 'recoil';
 
 import { currentBottomDialogAtom } from '../../state';
-import EggDialog from './EggDialog';
-import DuckDialog from './DuckDialog';
 import BoostersDialog from './BoostersDialog';
+import DuckDialog from './DuckDialog';
+import EggDialog from './EggDialog';
 
 const BottomDialogs = (): JSX.Element | null => {
     const currentBottomDialog = useRecoilValue(currentBottomDialogAtom);

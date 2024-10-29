@@ -1,8 +1,8 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
-import useAppConfig from '$/hooks/useAppConfig';
 import ToggleBlock from '$/components/ToggleBlock';
+import useAppConfig from '$/hooks/useAppConfig';
 
 interface Props {
     children: ReactNode | ReactNode[];

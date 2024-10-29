@@ -1,9 +1,9 @@
 import { SyntheticEvent, useCallback, useState, VFC } from 'react';
 
 import BudgetRange from './BudgetRange';
+import { options, SortedByEnum } from './config';
 import MarketDucks from './MarketDucks';
 import SortBy from './SortBy';
-import { options, SortedByEnum } from './config';
 
 interface Props {
     className?: string;

@@ -1,10 +1,10 @@
 import { FC } from 'react';
 import { Trans } from 'react-i18next';
 
+import { CardsContainer, MetaverseCard } from '$/components/Cards';
+import Text from '$/components/common/Text';
 import ROUTES from '$/constants/routes';
 import staticsService from '$/services/statics';
-import Text from '$/components/common/Text';
-import { CardsContainer, MetaverseCard } from '$/components/Cards';
 
 import st from './Metaverse.module.scss';
 

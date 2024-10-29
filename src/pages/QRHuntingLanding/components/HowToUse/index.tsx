@@ -1,7 +1,7 @@
 import cn from 'classnames';
 
-import Title from '$/components/common/Title';
 import ExternalLink from '$/components/common/ExternalLink';
+import Title from '$/components/common/Title';
 
 import commonSt from '../../LandingQrHunt.module.scss';
 import data from './config';

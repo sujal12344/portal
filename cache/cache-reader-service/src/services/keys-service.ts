@@ -1,5 +1,5 @@
-import { OneContractStateKeyModel } from '../../../cache-common/models';
 import { configService } from '../../../cache-common/ConfigService';
+import { OneContractStateKeyModel } from '../../../cache-common/models';
 
 import type { ContractData } from '../types';
 

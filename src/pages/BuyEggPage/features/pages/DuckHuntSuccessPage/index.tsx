@@ -1,8 +1,8 @@
 import { Trans } from 'react-i18next';
 import { useHistory } from 'react-router';
 
-import Text from '$/components/common/Text';
 import Button from '$/components/common/Button';
+import Text from '$/components/common/Text';
 
 import Page from '../../components/Page';
 import { useBuyWithCrypto } from '../../context';

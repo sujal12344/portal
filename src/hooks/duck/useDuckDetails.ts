@@ -1,7 +1,7 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import type { IDuckDetails, WithHuntParams } from '$shared/types';
 import { ONE_SECOND } from '$shared/constants';
+import type { IDuckDetails, WithHuntParams } from '$shared/types';
 import { WithRentalParams } from '$shared/types/hunt';
 
 import ducksService from '$/services/api/ducks';

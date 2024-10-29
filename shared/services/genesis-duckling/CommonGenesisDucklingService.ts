@@ -1,15 +1,15 @@
-import type { IDuckling, IWithLevel, DucklingParams } from '../../types';
 import { getAddress } from '../../domain/constants';
+import type { DucklingParams, IDuckling, IWithLevel } from '../../types';
 import { split } from '../../utils';
-import { log } from '../log';
 import AbstractDataFetcher from '../AbstractDataFetcher';
+import { log } from '../log';
 import type {
-    DucklingLevel,
     AddressNonce,
-    DucklingStartPercentage,
+    AllData,
     DucklingBlacklisted,
     DucklingIssuedByFeedCall,
-    AllData,
+    DucklingLevel,
+    DucklingStartPercentage,
 } from './data-types';
 
 const BABY_DUCKS_DAPP_ADDRESS = getAddress('BABY_DUCKS_DAPP');

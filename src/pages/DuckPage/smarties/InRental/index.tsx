@@ -1,7 +1,7 @@
+import dayjs from 'dayjs';
 import { FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
-import dayjs from 'dayjs';
 
 import { EGG_DECIMALS } from '$shared/constants';
 import { RentalDuckStatus } from '$shared/types/marketplaces';
@@ -9,14 +9,14 @@ import { RentalDuckStatus } from '$shared/types/marketplaces';
 import Button from '$/components/common/Button';
 import Title from '$/components/common/Title';
 import { duckDetailsQueryKey, useDuckDetails } from '$/hooks/duck';
-import useDuckRentHandlers from '$/pages/MarketplaceRental/hooks/useDuckRentHandlers';
+import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import useAuth from '$/hooks/useAuth';
 import useReactCountdown from '$/hooks/useReactCountdown';
+import useDuckRentHandlers from '$/pages/MarketplaceRental/hooks/useDuckRentHandlers';
 
-import StatisticItem from '../../components/StatisticItem';
 import ContentBlock from '../../components/ContentBlock';
+import StatisticItem from '../../components/StatisticItem';
 import st from './InRental.module.css';
 
 interface IProps {

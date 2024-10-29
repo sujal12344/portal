@@ -1,17 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import Preloader from '$/components/common/Preloader';
 
 import 'swiper/scss'; // core Swiper
+import './LandingMain.scss';
 import Economy from './components/Economy';
-import GradientSection from './components/GradientSection';
-import InGameNumbers from './components/InGameNumbers';
 import Footer from './components/Footer';
+import GradientSection from './components/GradientSection';
 import Header from './components/Header';
+import InGameNumbers from './components/InGameNumbers';
 import Intro from './components/Intro';
 import ProgressBar from './components/ProgressBar';
-import './LandingMain.scss';
 
 const LandingMain = (): JSX.Element => {
     const { i18n } = useTranslation();

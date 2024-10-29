@@ -1,16 +1,16 @@
 import { FC, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useQueryClient } from 'react-query';
 import { generatePath, useLocation } from 'react-router';
 import { useHistory, useParams } from 'react-router-dom';
-import { useQueryClient } from 'react-query';
-import { useTranslation } from 'react-i18next';
 
+import Button from '$/components/common/Button';
+import Input from '$/components/common/Input';
+import { ROUTES } from '$/constants';
 import { useDuckDetails } from '$/hooks/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { ROUTES } from '$/constants';
-import { EDuckTabs } from '$/types/duck';
-import Input from '$/components/common/Input';
-import Button from '$/components/common/Button';
 import { EAnimalTabs } from '$/types/animal';
+import { EDuckTabs } from '$/types/duck';
 
 import useInitAuction from './hooks';
 import st from './Marketplace.module.scss';

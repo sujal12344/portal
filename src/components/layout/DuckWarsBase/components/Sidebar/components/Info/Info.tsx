@@ -1,10 +1,10 @@
 import cn from 'classnames';
-import React, { ReactElement, useMemo } from 'react';
+import { ReactElement, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import useWindowSize from '$/hooks/useWindowSize';
 import Collapsible from '$/components/common/Collapse/Collapse';
 import GuideLink from '$/components/layout/DuckWarsBase/components/Sidebar/components/GuideLink/GuideLink';
+import useWindowSize from '$/hooks/useWindowSize';
 
 import { TIPS } from './config';
 import st from './Info.module.scss';

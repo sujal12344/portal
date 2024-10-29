@@ -1,13 +1,13 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { AuctionDetails, WithBids } from '$shared/types';
 
 import CardFooter from '$/components/Cards/CardFooter';
-import useAuth from '$/hooks/useAuth';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { myBidsQueryKey } from '$/hooks/marketplace';
+import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';

@@ -1,29 +1,29 @@
-import { useRecoilState } from 'recoil';
-import { Alert, Modal, ModalBody, ModalHeader } from 'reactstrap';
 import { Trans, useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router';
+import { Alert, Modal, ModalBody, ModalHeader } from 'reactstrap';
+import { useRecoilState } from 'recoil';
 
-import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
-import { IArtefact } from '$shared/types';
 import { WEARABLE_ITEM_GROUP } from '$shared/constants';
+import { IArtefact } from '$shared/types';
+import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 
-import useAuth from '$/hooks/useAuth';
-import DuckV2 from '$/components/Cards/DuckV2';
 import { CardsContainer } from '$/components/Cards';
-import { authService } from '$/services/authentication';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import transactionService from '$/services/api/transaction';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { duckConnectionsQueryKey } from '$/hooks/duck/useDuckСonnections';
-import { useRouteParams } from '$/hooks/react-router';
+import DuckV2 from '$/components/Cards/DuckV2';
 import { ROUTES } from '$/constants';
+import { duckConnectionsQueryKey } from '$/hooks/duck/useDuckСonnections';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { useRouteParams } from '$/hooks/react-router';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
-import usePageData from '../../hooks/usePageData';
-import { duckListModalTypeAtom } from '../../state/modals';
 import { DUCK_LIST_MODAL_TYPE } from '../../constants';
 import useGetAvailableDucks from '../../hooks/useGetAvailableDucks';
+import usePageData from '../../hooks/usePageData';
+import { duckListModalTypeAtom } from '../../state/modals';
 import st from '../artefacts.module.css';
 
 const DuckCard = ({ duck, artefact }: { duck: IDuckDetailsV2; artefact: IArtefact }): JSX.Element => {

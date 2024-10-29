@@ -1,4 +1,3 @@
-import ducksRepository from '../../repositories/ducks';
 import { AnimalsRepository } from '../../types';
 
 class AchievementsUpdater {

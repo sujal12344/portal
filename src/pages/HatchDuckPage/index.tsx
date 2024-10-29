@@ -4,16 +4,16 @@ import { useTranslation } from 'react-i18next';
 import { Duckling } from '$shared/types';
 import { HatchDuckLinks } from '$shared/utils/links';
 
-import babyDuckService from '$/services/api/baby-duck';
-import useAuth from '$/hooks/useAuth';
 import { DucklingCard } from '$/components/Cards';
+import useAuth from '$/hooks/useAuth';
+import babyDuckService from '$/services/api/baby-duck';
 
-import HatchingDuck from './components/HatchingDuck';
-import { usePageData } from './hooks';
-import { cardsData } from './config';
-import BuyDuckling from './BuyDuckling';
 import HatchPage from '../HatchPage';
 import st from '../HatchPage/HatchPage.module.scss';
+import BuyDuckling from './BuyDuckling';
+import HatchingDuck from './components/HatchingDuck';
+import { cardsData } from './config';
+import { usePageData } from './hooks';
 
 const HatchDuckPage: FC = () => {
     const { hatchingDucks = [], lastBlock = {}, updatePageData } = usePageData();

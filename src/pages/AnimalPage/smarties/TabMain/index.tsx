@@ -1,24 +1,24 @@
-import React, { FC, useEffect } from 'react';
+import { FC, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 // import cn from 'classnames';
 
 import { AnimalType } from '$shared/types/animals';
 
-import { ROUTES } from '$/constants';
+import Button from '$/components/common/Button';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
+import { ROUTES } from '$/constants';
+import { useAnimalParams } from '$/hooks/animals';
+import useAnimalDetailsV2 from '$/hooks/animals/useAnimalDetailsV2';
 import { useRouteParams } from '$/hooks/react-router';
 import Statistics from '$/pages/DuckPage/components/Statistics';
 import OnSale from '$/pages/DuckPage/smarties/OnSale';
-import { useAnimalParams } from '$/hooks/animals';
-import useAnimalDetailsV2 from '$/hooks/animals/useAnimalDetailsV2';
 
 import Header from '../../../DuckPage/components/Header';
-import OnFarming from '../OnFarming';
 import { useOwnedByCurrentAddress } from '../../hooks';
-import { getActions, getStatistics } from './config';
+import OnFarming from '../OnFarming';
 import st from './TabMain.module.scss';
+import { getActions, getStatistics } from './config';
 
 interface PropsTabMain {
     animal: AnimalType;

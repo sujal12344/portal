@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
-import useAuth from '$/hooks/useAuth';
 import useMaxToFeedWithSignature from '$/hooks/baby-ducks/useMaxToFeedWithSignature';
+import useAuth from '$/hooks/useAuth';
 
 // eslint-disable-next-line import/prefer-default-export
 export const useFeedLimit = (): number => {

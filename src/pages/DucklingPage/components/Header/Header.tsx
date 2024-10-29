@@ -1,5 +1,3 @@
-import React from 'react';
-
 import ToggleBlock from '$/components/ToggleBlock';
 import useBabyDuckDetails from '$/hooks/baby-ducks/useBabyDuckDetails';
 

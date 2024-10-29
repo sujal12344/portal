@@ -1,8 +1,8 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { Trans } from 'react-i18next';
 
-import type { IDuckParamsFromGenotype, IDucksStatsItem } from '$shared/types';
 import { DUCK_COLORS } from '$shared/constants';
+import type { IDuckParamsFromGenotype, IDucksStatsItem } from '$shared/types';
 
 import LapService from '$/services/Wars/LapService';
 import ducksService from '$/services/api/ducks';

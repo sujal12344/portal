@@ -1,6 +1,6 @@
-import React, { FC, SyntheticEvent } from 'react';
-import { Pagination, PaginationItem, PaginationLink } from 'reactstrap';
 import cn from 'classnames';
+import { FC, SyntheticEvent } from 'react';
+import { Pagination, PaginationItem, PaginationLink } from 'reactstrap';
 
 interface IProps {
     currentPage: number;

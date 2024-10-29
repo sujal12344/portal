@@ -1,6 +1,6 @@
 import type { AssetDetails } from '../../types';
-import type CommonHelperService from '../helper';
 import { chunkUpBy, urlString } from '../../utils';
+import type CommonHelperService from '../helper';
 
 abstract class CommonAssetsService {
     abstract helperService: CommonHelperService;

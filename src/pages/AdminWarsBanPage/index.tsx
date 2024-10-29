@@ -1,14 +1,13 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
 import Button from '$/components/common/Button';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useBannedUser, { IPlayerType } from '$/hooks/wars/useBannedUser';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import useWars from '$/hooks/wars/useWars';
 import useUnban from '$/hooks/wars/useUnban';
+import useWars from '$/hooks/wars/useWars';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
 import st from './AdminWarsBanPage.module.css';
 

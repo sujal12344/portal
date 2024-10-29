@@ -1,7 +1,7 @@
 import { useMutation, UseMutationResult } from 'react-query';
 
-import duckHuntService from '$/services/api/duck-hunt';
 import useAuth from '$/hooks/useAuth';
+import duckHuntService from '$/services/api/duck-hunt';
 import { AdminPlayerInfo } from '$/types/duck';
 
 const useHuntPlayerInfo = (): UseMutationResult<AdminPlayerInfo, unknown, addressId | string> => {

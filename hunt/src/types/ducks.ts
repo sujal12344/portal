@@ -1,5 +1,3 @@
-import type { ApiDuck } from '../config/types';
-
 export type DuckHuntParams = {
     dailyLimit: number;
     totalCapacity: number;

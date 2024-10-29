@@ -1,5 +1,5 @@
-import React, { createRef, FC, useState, MouseEvent } from 'react';
 import cn from 'classnames';
+import { FC, MouseEvent, createRef, useState } from 'react';
 
 import st from './DuckSoundPlayer.module.scss';
 

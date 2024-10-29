@@ -1,16 +1,16 @@
 import { useMemo } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 
-import { IAuctionBidForAsset } from '$shared/types';
 import { WAVES_DECIMALS } from '$shared/constants';
+import { IAuctionBidForAsset } from '$shared/types';
 import { AnimalType } from '$shared/types/animals';
 
-import useBidsForAsset from '$/hooks/auctions/useBidsForAsset';
-import { getSellAssetName } from '$/utils/ducks';
-import { useTurtleDetailsV2 } from '$/hooks/turtle';
-import useFetchAnimalOnRental from '$/hooks/animals/useFetchAnimalOnRental';
-import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import { useAnimalDetailsV2 } from '$/hooks/animals';
+import useFetchAnimalOnRental from '$/hooks/animals/useFetchAnimalOnRental';
+import useBidsForAsset from '$/hooks/auctions/useBidsForAsset';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
+import { useTurtleDetailsV2 } from '$/hooks/turtle';
+import { getSellAssetName } from '$/utils/ducks';
 
 type TBid = {
     amount: number;

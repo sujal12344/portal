@@ -1,11 +1,11 @@
 import Queue from 'bull';
 
-import migrateDuckGenotypeWorker from './MigrateDuckGenotypesWorker';
 import { configService } from '../../config/ConfigService';
-import { mongoService } from '../../database';
 import { HUNT_WORKER_PREFIX } from '../../constants';
+import { mongoService } from '../../database';
 import { redisOptsFromUrl } from '../../domain/net';
 import { log } from '../../utils';
+import migrateDuckGenotypeWorker from './MigrateDuckGenotypesWorker';
 
 const REDIS_URL = configService.getValue('REDIS_URL');
 const THREADS = 1;

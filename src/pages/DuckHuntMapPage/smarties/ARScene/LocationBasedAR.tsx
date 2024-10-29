@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import * as THREEx from 'locar';
 import { MutableRefObject, RefObject, useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import * as THREEx from 'locar';
 
 import { useFrame, useThree } from '@react-three/fiber';
 

@@ -1,6 +1,6 @@
+import cn from 'classnames';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
-import cn from 'classnames';
 
 import { Balance } from '$shared/services/AMM-pool';
 

@@ -1,9 +1,9 @@
-import React, { ReactNode, SyntheticEvent } from 'react';
+import { ReactNode, SyntheticEvent } from 'react';
 import { Trans } from 'react-i18next';
 
-import { AVAILABLE_LANGUAGES } from '$/constants/lang';
-import Button from '$/components/common/Button';
 import Dropdown from '$/components/Dropdown';
+import Button from '$/components/common/Button';
+import { AVAILABLE_LANGUAGES } from '$/constants/lang';
 
 import st from './SettingsPage.module.scss';
 

@@ -1,5 +1,5 @@
-import type { CaptureContext } from '@sentry/types';
 import * as sentryLogger from '@sentry/node';
+import type { CaptureContext } from '@sentry/types';
 const { nodeProfilingIntegration } = require('@sentry/profiling-node');
 
 import { configService } from '../../../../cache-common/ConfigService';

@@ -1,17 +1,17 @@
-import type { Pagination, Sort } from '$shared/types';
 import CommonTurtlesService from '$shared/services/turtles';
+import type { Pagination, Sort } from '$shared/types';
 
-import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '../constants';
-import helperService from './HelperService';
-import assetsService from './AssetsService';
-import productionService from './ProductionService';
-import turtlesIncubatorService from './TurtlesIncubatorService';
-import turtleFarmingService from './TurtlesFarmingService';
-import auctionService from './AuctionService';
-import turtleBreedingService from './TurtlesBreedingService';
-import cacheService from './CacheService';
-import scanService from './ScanService';
 import { getAddress } from '$shared/domain/constants';
+import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '../constants';
+import assetsService from './AssetsService';
+import auctionService from './AuctionService';
+import cacheService from './CacheService';
+import helperService from './HelperService';
+import productionService from './ProductionService';
+import scanService from './ScanService';
+import turtleBreedingService from './TurtlesBreedingService';
+import turtleFarmingService from './TurtlesFarmingService';
+import turtlesIncubatorService from './TurtlesIncubatorService';
 
 class BackendTurtlesService extends CommonTurtlesService {
     breedingService = turtleBreedingService;

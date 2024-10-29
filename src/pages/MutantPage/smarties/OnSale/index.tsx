@@ -1,19 +1,19 @@
 import { FC } from 'react';
-import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 
-import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
+import Title from '$/components/common/Title';
 import useMutantDetails from '$/hooks/mutant/useMutantDetails';
 
-import Statistics from '../../components/Statistics';
+import Bids from '../../components/Bids';
 import ContentBlock from '../../components/ContentBlock';
-import { useOnSaleHandlers } from './hooks';
-import { getStatistics } from './config';
-import st from './OnSale.module.scss';
+import Statistics from '../../components/Statistics';
 import useBids from '../../hooks/useBids';
 import useOwnedByCurrentAddress from '../../hooks/useOwnedByCurrentAddress';
-import Bids from '../../components/Bids';
+import st from './OnSale.module.scss';
+import { getStatistics } from './config';
+import { useOnSaleHandlers } from './hooks';
 
 const OnSale: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();

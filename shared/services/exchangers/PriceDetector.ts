@@ -1,6 +1,6 @@
-import { Asset, ExchangeResponse, ExchangeSubscriber, PriceChangeHandler } from './types';
 import { DECIMAL } from '../../constants';
 import { int, isInt, noop } from '../../utils';
+import { Asset, ExchangeResponse, ExchangeSubscriber, PriceChangeHandler } from './types';
 import { getAssetId } from './utils';
 
 class PriceDetector {

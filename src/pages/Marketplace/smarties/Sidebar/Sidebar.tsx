@@ -1,30 +1,32 @@
-import { FC, useMemo, useState } from 'react';
-import { Link, Route } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link, Route } from 'react-router-dom';
 
-import { isDevEnv } from '$shared/utils';
 import { getItemGroups } from '$shared/domain/items';
+import { isDevEnv } from '$shared/utils';
 
-import icoSliders from '$/assets/sprite/sliders.svg';
 import icoClose from '$/assets/sprite/close.svg';
-import { ROUTES } from '$/constants';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import Icon from '$/components/common/Icon';
+import icoSliders from '$/assets/sprite/sliders.svg';
 import ExternalLink from '$/components/common/ExternalLink';
+import Icon from '$/components/common/Icon';
+import { ROUTES } from '$/constants';
 import { useMarketplaceOffers } from '$/hooks/marketplace';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import peteService from '$/services/api/pete';
 
-import Rarity from '../Rarity';
-import Budget from '../Budget';
-import OrderBy from '../OrderBy';
-import DealType from '../DealType';
-import Strategies from '../Strategies';
-import TypeButton from '../TypeButton';
 import AdvancedFilters from '../../components/AdvancedFilters';
-import CheckboxesSection from '../CheckboxesSection';
 import { useFilters } from '../../hooks';
 import { EItemTypes } from '../../types';
+import Budget from '../Budget';
+import CheckboxesSection from '../CheckboxesSection';
+import DealType from '../DealType';
+import FarmPower from '../FarmPower';
+import OrderBy from '../OrderBy';
+import Rarity from '../Rarity';
+import Strategies from '../Strategies';
+import TypeButton from '../TypeButton';
+import st from './Sidebar.module.scss';
 import {
     ACHIEVEMENTS_ITEMS,
     ANIMAL_COLORS_ITEMS,
@@ -40,8 +42,6 @@ import {
     TURTLE_COLORS_ITEMS,
     TURTLE_GENES_ITEMS,
 } from './config';
-import st from './Sidebar.module.scss';
-import FarmPower from '../FarmPower';
 
 interface IProps {
     className?: string;

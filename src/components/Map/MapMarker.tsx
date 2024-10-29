@@ -1,10 +1,10 @@
-import { type ReactElement, useEffect, useMemo } from 'react';
+import { useEffect, useMemo, type ReactElement } from 'react';
 
 import { renderToString } from 'react-dom/server';
 
-import type { MapIcon, MapMarkerShape, MapSymbol } from '$/types/maps';
-import { MarkerController } from '$/services/maps';
 import { useMapContext } from '$/components/Map/MapProvider';
+import { MarkerController } from '$/services/maps';
+import type { MapIcon, MapMarkerShape, MapSymbol } from '$/types/maps';
 
 type SymbolProps = {
     iconPath?: string;

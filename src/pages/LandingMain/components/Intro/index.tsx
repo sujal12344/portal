@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
 import { ROUTES } from '$/constants';

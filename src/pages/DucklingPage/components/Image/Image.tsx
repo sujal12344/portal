@@ -1,8 +1,8 @@
-import React, { type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { Trans } from 'react-i18next';
 
-import Tags from '$/components/common/Tags';
 import Tag from '$/components/common/Tag';
+import Tags from '$/components/common/Tags';
 
 import classes from './Image.module.css';
 

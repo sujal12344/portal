@@ -17,8 +17,8 @@ export const transformDataEntry = (
         return typeof dataEntry.int_value === 'string'
             ? parseInt(dataEntry.int_value)
             : Long.isLong(dataEntry.int_value)
-            ? BigInt(dataEntry.int_value.toString())
-            : dataEntry.int_value;
+              ? BigInt(dataEntry.int_value.toString())
+              : dataEntry.int_value;
     }
 
     if (dataEntry.value === 'bool_value') {

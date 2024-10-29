@@ -1,17 +1,17 @@
-import React, { useState } from 'react';
-import { useRecoilValue } from 'recoil';
 import cn from 'classnames';
+import { useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { useRecoilValue } from 'recoil';
 
 import DECIMALS from '$shared/domain/decimals';
 
+import Button from '$/components/common/Button';
 import Range from '$/components/common/Range';
 import Spinner from '$/components/common/Spinner';
-import Button from '$/components/common/Button';
-import useRangeWithInput from '$/hooks/useRangeWithInput';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { omitZeros } from '$/utils/formatNumber';
 import { useSpiceBalance } from '$/hooks/balances';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useRangeWithInput from '$/hooks/useRangeWithInput';
+import { omitZeros } from '$/utils/formatNumber';
 
 import { isFeedingAtom } from '../../state';
 import classes from './Feeding.module.css';

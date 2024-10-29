@@ -1,5 +1,5 @@
-import { ChangeEvent, ForwardedRef, forwardRef } from 'react';
 import cn from 'classnames';
+import { ChangeEvent, ForwardedRef, forwardRef } from 'react';
 
 import st from './Range.module.scss';
 

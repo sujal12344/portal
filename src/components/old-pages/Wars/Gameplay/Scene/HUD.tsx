@@ -1,18 +1,18 @@
 import { FC } from 'react';
 import { Trans } from 'react-i18next';
 
-import type { Gameplay, GameplayPlayer, GameplayTurnState, WarsState } from '$shared/types';
 import { BASE_HP, MAX_ROUND } from '$shared/constants';
-import { GameplayActionType, WarsStage } from '$shared/enums';
 import { calculateBonusHp } from '$shared/domain/gameplay';
+import { GameplayActionType, WarsStage } from '$shared/enums';
+import type { Gameplay, GameplayPlayer, GameplayTurnState, WarsState } from '$shared/types';
 
 import ducksService from '$/services/api/ducks';
 
-import useRoundTimer from './useRoundTimer';
 import TargetPoints from '../../components/TargetPoints';
-import classes from './HUD.module.sass';
-import DamageAndHeal from '../DamageAndHeal/DamageAndHeal';
 import Buffs from '../Buffs/Buffs';
+import DamageAndHeal from '../DamageAndHeal/DamageAndHeal';
+import classes from './HUD.module.sass';
+import useRoundTimer from './useRoundTimer';
 
 interface HUDProps {
     wars: WarsState;

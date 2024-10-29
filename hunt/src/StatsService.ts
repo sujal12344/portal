@@ -1,10 +1,9 @@
-import { RewardTypesEnum } from './config/types';
-import userService from './UserService';
 import appConfigService from './AppConfigService';
+import userService from './UserService';
+import { RewardTypesEnum } from './config/types';
+import ducksStorage from './local-storages/ducks';
 import goldenEggRepository from './repository/golden-eggs';
 import gameParamsServices from './services/game-params';
-import ducksStorage from './local-storages/ducks';
-import wearableContractDataStorage from './contracts-storages/wearable';
 
 class StatsService {
     getUsersMaxEggsPerDay = async (address: string): Promise<number> => {

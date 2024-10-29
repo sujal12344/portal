@@ -1,16 +1,16 @@
-import { useState } from 'react';
 import dayjs from 'dayjs';
+import { useState } from 'react';
 import { useHistory } from 'react-router';
 
-import { AdminHuntDailyCaughtEggsReward, AdminHuntCaughtEggsStatsForCalendar } from '$/types/duck';
 import { DATE } from '$/constants';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { AdminHuntCaughtEggsStatsForCalendar, AdminHuntDailyCaughtEggsReward } from '$/types/duck';
 
-import styles from './HuntCaughtEggsCalendar.module.css';
-import CalendarFooter from './CalendarFooter';
-import CalendarDays from './CalendarDays';
-import CalendarHeader from './CalendarHeader';
 import CalendarCells from './CalendarCells';
+import CalendarDays from './CalendarDays';
+import CalendarFooter from './CalendarFooter';
+import CalendarHeader from './CalendarHeader';
+import styles from './HuntCaughtEggsCalendar.module.css';
 
 interface Props {
     initialMonth: string;

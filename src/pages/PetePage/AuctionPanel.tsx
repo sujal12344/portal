@@ -1,13 +1,14 @@
-import React, { ChangeEvent, useCallback } from 'react';
-import { useRecoilState, useRecoilValue } from 'recoil';
-import { Alert } from 'reactstrap';
+import { ChangeEvent, useCallback } from 'react';
 import { Trans } from 'react-i18next';
+import { Alert } from 'reactstrap';
+import { useRecoilState, useRecoilValue } from 'recoil';
 
 import { convertMarketplaceFee } from '$shared/domain/marketplace';
 
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import Labeled from './components/Labeled';
+import usePageData from './hooks/usePageData';
 import {
     commentAtom,
     initialPriceAtom,
@@ -16,7 +17,6 @@ import {
     instantPriceInvalidAtom,
 } from './state/form-elements';
 import { disabledFormAtom, sellForEggAtom } from './state/view-states';
-import usePageData from './hooks/usePageData';
 import { fixedCurrency } from './utils';
 
 const AuctionPanel = (): JSX.Element | null => {

@@ -1,7 +1,7 @@
-import type { ParsedTransaction } from '../../types';
 import { getIssuedAssets } from '../../domain/nfts';
-import localCache from '../local-cache';
 import dataStateRepository from '../../repositories/data-state';
+import type { ParsedTransaction } from '../../types';
+import localCache from '../local-cache';
 
 const getAnimalsParents = async (
     transaction: ParsedTransaction,

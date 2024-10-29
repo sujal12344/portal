@@ -2,17 +2,17 @@ import fs from 'fs';
 
 import { isDevEnv } from '$shared/utils';
 
-import { escapeHtml } from '../common';
 import auctionService from '../../services/AuctionService';
+import { escapeHtml } from '../common';
 
 import { API_URL } from '../../constants';
 
-import { getEggPrice, getWavesPrice } from './utils/tokenPrice';
-import { filesContent } from './utils/importFiles';
 import { getDuckPreviewColorSubstrate } from './utils/colorSubstrate';
+import { filesContent } from './utils/importFiles';
+import { getEggPrice, getWavesPrice } from './utils/tokenPrice';
 
-import { formatCurrency, renderImage } from './getDuckPreviewImage';
 import artefactService from '../../services/ArtefactService';
+import { formatCurrency, renderImage } from './getDuckPreviewImage';
 
 export const getItemPreviewImage = async (id: string, auctionId?: string): Promise<string | void | Buffer> => {
     const item = await artefactService.getArtefactDetails(id);

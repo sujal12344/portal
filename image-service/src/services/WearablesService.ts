@@ -1,5 +1,5 @@
-import type { DuckConnections, ArtefactType } from '$shared/types';
 import { getItemGroupByType } from '$shared/domain/items';
+import type { ArtefactType, DuckConnections } from '$shared/types';
 import { toRecord } from '$shared/utils';
 
 class WearablesService {

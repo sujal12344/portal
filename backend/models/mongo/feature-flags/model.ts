@@ -1,7 +1,7 @@
 import { Schema } from 'mongoose';
 
-import type { FeatureFlag } from './types';
 import { cacheMongoose } from '../index';
+import type { FeatureFlag } from './types';
 
 const { Types } = Schema;
 

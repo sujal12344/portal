@@ -1,17 +1,17 @@
-import React, { useMemo } from 'react';
 import cn from 'classnames';
+import { useMemo } from 'react';
 
-import type { AssetDetails, DuckConnection, DuckConnectionType } from '$shared/types';
-import { Worlds } from '$shared/enums';
-import { getWearableItemGroups } from '$shared/domain/items';
 import { isJackpot } from '$shared/domain/ducks';
+import { getWearableItemGroups } from '$shared/domain/items';
+import { Worlds } from '$shared/enums';
+import type { AssetDetails, DuckConnection, DuckConnectionType } from '$shared/types';
 
 import { ROUTES } from '$/constants';
-import useAuth from '$/hooks/useAuth';
 import { useDuckDetails } from '$/hooks/duck';
-import { useRouteParams } from '$/hooks/react-router';
 import useDuckConnections from '$/hooks/duck/useDuckСonnections';
 import useCosmeticItemsByGroup from '$/hooks/items/useCosmeticItemsByGroup';
+import { useRouteParams } from '$/hooks/react-router';
+import useAuth from '$/hooks/useAuth';
 import { toLower } from '$/utils/functional';
 
 import st from './CosmeticItems.module.scss';

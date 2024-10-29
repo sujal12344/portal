@@ -4,32 +4,32 @@ import { noop } from '$shared/utils';
 
 import icoClose from '$/assets/sprite/close.svg';
 import Overlay from '$/components/Overlay';
-import Logo from '$/components/layout/Logo';
-import Icon from '$/components/common/Icon';
 import ExternalLink from '$/components/common/ExternalLink';
+import Icon from '$/components/common/Icon';
+import Logo from '$/components/layout/Logo';
 import { ROUTES } from '$/constants';
 
 import Slider from '../../components/Slider';
 import SlidesEnum from '../../constants';
 import { useOnboarding } from '../../context';
-import WelcomeSlide from '../WelcomeSlide';
-import EggSlide from '../EggSlide';
+import BreedabilitySlide from '../BreedabilitySlide';
+import ColorSlide from '../ColorSlide';
 import CoreTeam1Slide from '../CoreTeam1Slide';
 import CoreTeam2Slide from '../CoreTeam2Slide';
 import DuckSlide from '../DuckSlide';
-import GenotypeSlide from '../GenotypeSlide';
+import DucklingSlide from '../DucklingSlide';
+import EggSlide from '../EggSlide';
 import GenerationSlide from '../GenerationSlide';
-import ColorSlide from '../ColorSlide';
-import RaritySlide from '../RaritySlide';
-import BreedabilitySlide from '../BreedabilitySlide';
+import GenotypeSlide from '../GenotypeSlide';
+import GuideSlide from '../GuideSlide';
 import HowToBreed1Slide from '../HowToBreed1Slide';
 import HowToBreed2Slide from '../HowToBreed2Slide';
 import HowToBreed3Slide from '../HowToBreed3Slide';
-import DucklingSlide from '../DucklingSlide';
-import NewDuckSlide from '../NewDuckSlide';
 import HowToUseDuck1Slide from '../HowToUseDuck1Slide';
 import HowToUseDuck2Slide from '../HowToUseDuck2Slide';
-import GuideSlide from '../GuideSlide';
+import NewDuckSlide from '../NewDuckSlide';
+import RaritySlide from '../RaritySlide';
+import WelcomeSlide from '../WelcomeSlide';
 import st from './OnboardingPageContent.module.scss';
 
 const slides = {

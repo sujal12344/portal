@@ -1,14 +1,14 @@
-import { FC } from 'react';
 import cn from 'classnames';
+import { FC } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
-import ExternalLink from '$/components/common/ExternalLink';
 import Button from '$/components/common/Button';
+import ExternalLink from '$/components/common/ExternalLink';
 import Text from '$/components/common/Text';
 
+import st from '../../GuideSlide.module.scss';
 import GuideEnum from '../../config';
 import GuideAccordionSummary from '../GuideAccordionSummary';
-import st from '../../GuideSlide.module.scss';
 
 interface Props {
     activeId: GuideEnum;

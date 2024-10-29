@@ -1,5 +1,5 @@
-import type { IOneContractStateKey } from '../../../cache-common/types';
 import { CollectiveFarmsModel, OneContractStateKeyModel } from '../../../cache-common/models';
+import type { IOneContractStateKey } from '../../../cache-common/types';
 
 const collectiveFarmsRepository = {
     getShareTokens: async (collectiveFarmAddresses: string[]): Promise<IOneContractStateKey[]> => {

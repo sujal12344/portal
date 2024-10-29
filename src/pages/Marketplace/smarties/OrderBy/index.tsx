@@ -1,15 +1,15 @@
+import cn from 'classnames';
 import { FC, useEffect, useMemo } from 'react';
 import { useSetRecoilState } from 'recoil';
-import cn from 'classnames';
 
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import Sorting from '$/components/Sorting';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { useFilters, useSorts } from '../../hooks';
-import { getOrderBy } from '../../utils';
 import sortsAtom from '../../state/sorts';
-import getSortingItems from './config';
+import { getOrderBy } from '../../utils';
 import st from './OrderBy.module.scss';
+import getSortingItems from './config';
 
 interface IProps {
     className?: string;

@@ -1,12 +1,12 @@
 import axios from 'axios';
+import { StateData } from 'waves-grpc-services-client';
 import { configService } from '../../../../cache-common/ConfigService';
 import caninesRepository from '../../repositories/canine';
 import ducksRepository from '../../repositories/ducks';
 import felinesRepository from '../../repositories/feline';
 import mutantsRepository from '../../repositories/mutants';
-import { AnimalsRepository } from '../../types';
-import { StateData } from 'waves-grpc-services-client';
 import turtlesRepository from '../../repositories/turtles';
+import { AnimalsRepository } from '../../types';
 
 const DUCKS_FARMING_DAPP_ADDRESS = configService.getValue('DUCK_FARMING_DAPP_ADDRESS');
 const VEGG_FARMING_DAPP_ADDRESS = configService.getValue('VEGG_FARMING_DAPP_ADDRESS');

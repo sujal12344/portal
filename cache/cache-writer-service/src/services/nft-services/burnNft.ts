@@ -1,5 +1,5 @@
-import type { AssetStateUpdate } from '../../types';
 import { getChangedAsset } from '../../domain/nfts';
+import type { AssetStateUpdate } from '../../types';
 import removeNft from './removeNft';
 
 const burnNft = async (assetStateUpdate: AssetStateUpdate) => {

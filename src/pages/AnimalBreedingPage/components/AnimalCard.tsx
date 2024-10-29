@@ -1,17 +1,17 @@
-import { DUCK_COLORS, TURTLE_COLORS, ANIMAL_PROPERTIES } from '$shared/constants';
+import { ANIMAL_PROPERTIES, DUCK_COLORS, TURTLE_COLORS } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
 import { AnimalColorsProps, AnimalType } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
 import { Card } from '$/components/Cards/Card';
-import useAnimalParams from '$/hooks/animals/useAnimalParams';
+import AnimalTags from '$/components/animal/AnimalTags';
 import Title from '$/components/common/Title';
 import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
-import AnimalTags from '$/components/animal/AnimalTags';
+import useAnimalParams from '$/hooks/animals/useAnimalParams';
 
 import st from '../AnimalBreedingPage.module.scss';
-import useFetchOneAnimalDetails from '../utils/useFetchOneAnimalDetails';
 import useDucksHouseTags from '../utils/useDucksHouseTags';
+import useFetchOneAnimalDetails from '../utils/useFetchOneAnimalDetails';
 
 type AnimalCardProps = {
     animal;

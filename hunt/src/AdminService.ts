@@ -1,25 +1,25 @@
+import apiService from './ApiService';
 import {
     CheatReasonsEnum,
     EHuntEggRewardStatus,
-    RewardTypesEnum,
     ICheat,
     IDateParams,
     IDeletedEgg,
     IGetOpenedEggsProps,
     IGoldenEgg,
+    RewardTypesEnum,
 } from './config/types';
+import { paymentsService } from './payments/PaymentsService';
 import cheatsRepository from './repository/cheats';
 import goldenEggRepository from './repository/golden-eggs';
-import huntEggRewardsRepository from './repository/hunt-egg-rewards';
 import huntAdminRepository from './repository/hunt-admin';
-import { PayDailySubmittedRewards } from './worker/paySubmittedRewards/PaySubmittedRewardsWorkerQueue';
-import apiService from './ApiService';
-import { batchEntries, log } from './utils';
-import { paymentsService } from './payments/PaymentsService';
-import { groupByReceiverAddress } from './worker/paySubmittedRewards/utils';
+import huntEggRewardsRepository from './repository/hunt-egg-rewards';
+import referralRepository from './repository/referral';
 import { RequestException } from './structures/exceptions';
 import { KnownAddress } from './types';
-import referralRepository from './repository/referral';
+import { batchEntries, log } from './utils';
+import { PayDailySubmittedRewards } from './worker/paySubmittedRewards/PaySubmittedRewardsWorkerQueue';
+import { groupByReceiverAddress } from './worker/paySubmittedRewards/utils';
 
 const BATCH_SIZE = 100;
 

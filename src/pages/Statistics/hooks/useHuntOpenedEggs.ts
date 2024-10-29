@@ -1,11 +1,11 @@
-import { UseQueryResult, useQuery } from 'react-query';
 import dayjs from 'dayjs';
+import { UseQueryResult, useQuery } from 'react-query';
 
 import { ONE_HOUR } from '$shared/constants';
 
+import { DATE } from '$/constants';
 import duckHuntService from '$/services/api/duck-hunt';
 import { AdminHuntCaughtEggsStatsForCalendar } from '$/types/duck';
-import { DATE } from '$/constants';
 
 export const huntOpenedEggsKey = ['hunt-opened-eggs'];
 

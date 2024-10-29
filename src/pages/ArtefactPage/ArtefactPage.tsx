@@ -1,23 +1,23 @@
-import React, { useEffect, useMemo } from 'react';
-import { generatePath, Redirect } from 'react-router';
+import { useEffect, useMemo } from 'react';
+import { Redirect, generatePath } from 'react-router';
 
 import { DUCK_COLORS } from '$shared/constants';
 
-import artefactService from '$/services/api/artefact';
-import ContentWrapper from '$/components/layout/ContentWrapper';
 import Preloader from '$/components/common/Preloader';
-import peteService from '$/services/api/pete';
+import ContentWrapper from '$/components/layout/ContentWrapper';
 import { ROUTES } from '$/constants';
+import artefactService from '$/services/api/artefact';
+import peteService from '$/services/api/pete';
 
-import usePageParams from './hooks/usePageParams';
-import useAuctionHandlers from './hooks/useAuctionHandlers';
-import usePlaceBidHandlers from './hooks/usePlaceBidHandlers';
-import usePageData from './hooks/usePageData';
+import Footer from './Footer';
+import SidePanel from './SidePanel';
 import Tags from './components/Tags';
 import DuckListModal from './components/modals/DuckListModal';
-import SidePanel from './SidePanel';
-import Footer from './Footer';
 import PerchListModal from './components/modals/PerchListModal';
+import useAuctionHandlers from './hooks/useAuctionHandlers';
+import usePageData from './hooks/usePageData';
+import usePageParams from './hooks/usePageParams';
+import usePlaceBidHandlers from './hooks/usePlaceBidHandlers';
 
 const ArtefactPage = (): JSX.Element => {
     const {

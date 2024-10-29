@@ -2,12 +2,6 @@ import { useTranslation } from 'react-i18next';
 
 import { sleep } from '$shared/utils';
 
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useAuth from '$/hooks/useAuth';
-import transactionService from '$/services/api/transaction';
-import { authService } from '$/services/authentication';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import {
     userDUXPLORERBalanceQueryKey,
     userEGGBalanceQueryKey,
@@ -20,6 +14,12 @@ import {
     userTURTLEBalanceQueryKey,
     userWavesBalanceQueryKey,
 } from '$/hooks/balances/useBalance';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
 import { AMMStatsQueryKey } from './useAMMStats';
 

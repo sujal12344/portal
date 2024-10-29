@@ -1,7 +1,7 @@
 import type { IAuthorization, IUserSettings } from './config/types';
+import { checkAuthorization } from './middlewares/auth';
 import userSettingsRepository from './repository/user-settings';
 import { RequestException } from './structures/exceptions';
-import { checkAuthorization } from './middlewares/auth';
 
 type AnyUser = { address?: string; deviceId?: string; auth?: IAuthorization };
 type AuthUser = { address: string; deviceId?: string; auth: IAuthorization };

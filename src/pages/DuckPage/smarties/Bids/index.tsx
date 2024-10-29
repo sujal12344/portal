@@ -1,12 +1,12 @@
 import { FC } from 'react';
-import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
+import Button from '$/components/common/Button';
+import Title from '$/components/common/Title';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { authAddressSelector } from '$/store/selectors';
 import { getPrice } from '$/utils/ducks';
-import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
 
 import ContentBlock from '../../components/ContentBlock';
 import { useBidsData } from '../../hooks';

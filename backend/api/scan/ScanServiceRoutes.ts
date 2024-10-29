@@ -3,8 +3,8 @@ import express from 'express';
 
 import { logError } from '$shared/services/log';
 
-import { PYTHON_MICROSERVICE_URL } from '../../constants';
 import { httpClientErrorHandler } from '$shared/domain/exceptions';
+import { PYTHON_MICROSERVICE_URL } from '../../constants';
 
 const ScanServiceRoutes = express.Router();
 

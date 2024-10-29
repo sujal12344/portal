@@ -1,7 +1,7 @@
 import type { IDataStateApi } from 'waves-grpc-services-client';
 
-import { getSuffixesForKey } from '../../../cache-common/utils';
 import { OneContractStateKeyModel } from '../../../cache-common/models';
+import { getSuffixesForKey } from '../../../cache-common/utils';
 import sentryLoggerService, { log, rollbarLoggerService, SentryLoggingTags } from '../services/logger';
 
 const syncStateFromScratch = async (address: string, dataEntriesApi: IDataStateApi): Promise<void> => {

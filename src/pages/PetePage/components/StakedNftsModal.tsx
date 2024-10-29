@@ -1,15 +1,15 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { noop } from '$shared/utils';
 
-import Title from '$/components/common/Title';
-import Modal from '$/components/common/Modal';
 import Button from '$/components/common/Button';
-import { useOnEscapePress } from '$/hooks/useToggleOpen';
-import useAuth from '$/hooks/useAuth';
-import { usePetesHandler } from '$/pages/BalancePage/hooks';
+import Modal from '$/components/common/Modal';
+import Title from '$/components/common/Title';
 import { usePeteStakedNft } from '$/hooks/pete/usePete';
+import useAuth from '$/hooks/useAuth';
+import { useOnEscapePress } from '$/hooks/useToggleOpen';
+import { usePetesHandler } from '$/pages/BalancePage/hooks';
 
 import classes from './PeteStakeModal.module.scss';
 

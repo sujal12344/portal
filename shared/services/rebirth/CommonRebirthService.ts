@@ -1,9 +1,8 @@
-import { getKeyPart } from '../../domain/contract-data';
-import { getAddress } from '../../domain/constants';
 import { toEggsInt } from '../../domain/amounts';
-import AbstractDataFetcher from '../AbstractDataFetcher';
-import { maybe, split } from '../../utils';
+import { getKeyPart } from '../../domain/contract-data';
 import type { RebirthProps } from '../../types';
+import { maybe, split } from '../../utils';
+import AbstractDataFetcher from '../AbstractDataFetcher';
 import type { AssetId, CurrentPrice, RebirthTxParams } from './data-types';
 abstract class CommonRebirthService extends AbstractDataFetcher {
     protected abstract DAPP_ADDRESS: string;

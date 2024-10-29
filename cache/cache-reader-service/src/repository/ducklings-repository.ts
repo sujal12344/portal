@@ -2,9 +2,9 @@ import type { PipelineStage } from 'mongoose';
 
 import { DucklingPropsModel, NftOwnershipModel, NftsModel } from '../../../cache-common/models';
 
+import { totalSizeOf } from '../domain/api';
 import type { DucklingsFilters, Internal, Pagination, Sort } from '../types';
 import { joinSingle, order, paginate, paginateNew, rebase, when } from '../utils/aggregate-helpers';
-import { totalSizeOf } from '../domain/api';
 import { isAddress } from '../utils/guards';
 
 const projectDuckling = (): PipelineStage => ({

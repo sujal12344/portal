@@ -1,5 +1,5 @@
-import React, { FC } from 'react';
 import cn from 'classnames';
+import { FC } from 'react';
 
 import Spinner from '$/components/common/Spinner';
 

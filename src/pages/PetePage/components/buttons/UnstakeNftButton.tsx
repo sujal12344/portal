@@ -1,11 +1,11 @@
 import { Trans } from 'react-i18next';
 
-import { usePetesHandler } from '$/pages/BalancePage/hooks';
 import { usePeteClaimNFTAvailable } from '$/hooks/pete/usePete';
 import useAuth from '$/hooks/useAuth';
+import { usePetesHandler } from '$/pages/BalancePage/hooks';
 
-import ActionButton from './ActionButton';
 import usePageParams from '../../hooks/usePageParams';
+import ActionButton from './ActionButton';
 
 const UnstakeNftButton = (): JSX.Element => {
     const { nftId } = usePageParams();

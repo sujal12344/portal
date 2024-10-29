@@ -1,11 +1,11 @@
 import { configService } from '../../../cache-common/ConfigService';
 
-import type { ContractIntegerData, External, Internal, Paged, Pagination, Sort } from '../types';
-import ducklingsRepository from '../repository/ducklings-repository';
-import ducksRepository from '../repository/ducks-repository';
+import { convertProps } from '../converters/ducklings';
 import { withFallbackPaging } from '../domain/api';
 import NotFoundException from '../exceptions/NotFoundException';
-import { convertProps } from '../converters/ducklings';
+import ducklingsRepository from '../repository/ducklings-repository';
+import ducksRepository from '../repository/ducks-repository';
+import type { ContractIntegerData, External, Internal, Paged, Pagination, Sort } from '../types';
 import keysService from './keys-service';
 
 const BABY_DUCKS_DAPP_ADDRESS = configService.getValue('BABY_DUCKS_DAPP_ADDRESS');

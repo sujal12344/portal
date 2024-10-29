@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
-import Text from '$/components/common/Text';
 import Modal from '$/components/common/Modal';
+import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { SkillNode, SkillType } from '$/types/hunt';

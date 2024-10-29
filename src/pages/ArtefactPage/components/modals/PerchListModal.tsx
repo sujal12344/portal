@@ -2,9 +2,9 @@ import { useRecoilValue } from 'recoil';
 
 import PerchList from '$/components/PerchBlock/PerchList/PerchList';
 
+import { PERCH_LIST_MODAL_TYPE } from '../../constants';
 import { perchListModalTypeAtom } from '../../state/modals';
 import PerchListModalTemplate from './PerchListModalTemplate';
-import { PERCH_LIST_MODAL_TYPE } from '../../constants';
 
 const PerchListModal = (): JSX.Element | null => {
     const currentModelType = useRecoilValue(perchListModalTypeAtom);

@@ -1,16 +1,16 @@
+import React, { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { UseQueryResult, useQuery } from 'react-query';
 import { useSelector } from 'react-redux';
-import React, { FC, useCallback, useEffect, useMemo, useState } from 'react';
 
 import { MUTANT_COLORS } from '$shared/constants/mutants';
 
-import { authAddressSelector } from '$/store/selectors';
 import mutantsFarmingService from '$/services/api/mutants-farming';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
+import { authAddressSelector } from '$/store/selectors';
 
-import useOracleStaticValue from '../oracle/useOracleStaticValue';
-import useMutantParams from '../mutant/useMutantParams';
 import useMutantDetailsV2 from '../mutant/useMutantDetailsV2';
+import useMutantParams from '../mutant/useMutantParams';
+import useOracleStaticValue from '../oracle/useOracleStaticValue';
 
 export const useMutarium = (): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
@@ -169,4 +169,4 @@ const MutariumProvider: FC<MutariumProviderProps> = (props) => {
 
     return <MutariumContext.Provider value={contextValue}>{props.children}</MutariumContext.Provider>;
 };
-export { MutariumProvider, MutariumContext };
+export { MutariumContext, MutariumProvider };

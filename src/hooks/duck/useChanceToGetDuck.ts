@@ -3,8 +3,8 @@ import { useQuery, type UseQueryResult } from 'react-query';
 import type { WithRarityParams } from '$shared/types';
 import { PossibleAnimal } from '$shared/types/animals';
 
-import productionService from '$/services/api/production';
 import breedingService from '$/services/api/breeding';
+import productionService from '$/services/api/production';
 import { uniqBy } from '$/utils/functional';
 
 export const chanceToGetDuckQueryKey = (firstDuckName: string, secondDuckName: string): string[] => [

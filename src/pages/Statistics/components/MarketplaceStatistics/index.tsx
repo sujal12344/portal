@@ -1,15 +1,15 @@
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AuctionEntity } from '$shared/types/auctions';
 import { ANIMAL_PREFIXES } from '$shared/enums';
+import { AuctionEntity } from '$shared/types/auctions';
 
-import helperService from '$/services/api/helper';
 import useAuctions from '$/hooks/marketplace/useAuctions';
+import helperService from '$/services/api/helper';
 
+import Chart from './Chart';
 import st from './MarketplaceStatistics.module.css';
 import TotalItem from './TotalItem';
-import Chart from './Chart';
 
 const Statistics: FC = () => {
     const { t } = useTranslation();

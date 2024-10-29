@@ -3,9 +3,9 @@ import { ForwardedRef, forwardRef, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router-dom';
 
-import Title from '$/components/common/Title';
-import Text from '$/components/common/Text';
 import Button from '$/components/common/Button';
+import Text from '$/components/common/Text';
+import Title from '$/components/common/Title';
 import { ROUTES } from '$/constants';
 import { use100RarityEggProduction } from '$/hooks/balances';
 import useAuth from '$/hooks/useAuth';

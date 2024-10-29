@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
 import axios from 'axios';
 import dayjs from 'dayjs';
+import { useEffect, useState } from 'react';
 
 import { API_URL } from '$/constants';
-import { formatCurrency } from '$/services/utils';
 import ducksService from '$/services/api/ducks';
+import { formatCurrency } from '$/services/utils';
 
 interface IEconomyItem {
     name: string;

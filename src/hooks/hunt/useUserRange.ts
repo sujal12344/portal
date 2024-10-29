@@ -1,7 +1,7 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import { RangeInfo } from '$shared/types/hunt';
 import { ONE_MINUTE } from '$shared/constants';
+import { RangeInfo } from '$shared/types/hunt';
 
 import duckHuntService from '$/services/api/duck-hunt';
 

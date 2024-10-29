@@ -1,6 +1,6 @@
-import React, { FC } from 'react';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { ACHIEVEMENT_TYPES } from '$shared/constants';
 import { AnimalType } from '$shared/types/animals';

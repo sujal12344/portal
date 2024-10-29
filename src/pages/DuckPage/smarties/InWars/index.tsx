@@ -1,25 +1,25 @@
 import { FC, useState } from 'react';
-import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 
+import Button from '$/components/common/Button';
+import Text from '$/components/common/Text';
+import Title from '$/components/common/Title';
+import { ROUTES } from '$/constants';
 import { useDuckAtWarsDetails, useDuckAtWarsStats, useDuckDetails } from '$/hooks/duck';
 import { useCollectiveFarmsBalance } from '$/hooks/farms';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { ROUTES } from '$/constants';
-import Text from '$/components/common/Text';
-import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
 
-import Mantle from '../../components/Mantle';
-import Statistics from '../../components/Statistics';
 import CancelBtn from '../../components/CancelBtn';
 import ContentBlock from '../../components/ContentBlock';
-import { useCollectiveFarm } from '../../hooks';
+import Mantle from '../../components/Mantle';
+import Statistics from '../../components/Statistics';
 import { getCurrentFarmData } from '../../config';
+import { useCollectiveFarm } from '../../hooks';
 import ChooseCollectiveFarm from '../ChooseCollectiveFarm';
-import { useMantle, useWarsTabHandlers } from './hooks';
-import getStatistics from './config';
 import st from './InWars.module.scss';
+import getStatistics from './config';
+import { useMantle, useWarsTabHandlers } from './hooks';
 
 const InWars: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();

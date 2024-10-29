@@ -2,27 +2,27 @@ import { useRecoilValue } from 'recoil';
 
 import artefactService from '$/services/api/artefact';
 
-import usePageData from './hooks/usePageData';
-import { isPlaceBidPanelOpenedAtom } from './state/view-states';
-import useAuctionHandlers from './hooks/useAuctionHandlers';
-import useItemOwnership from './hooks/useItemOwnership';
-import CloseBidPanelButton from './components/buttons/CloseBidPanelButton';
-import MakeBidButton from './components/buttons/MakeBidButton';
-import CloseAuctionPanelButton from './components/buttons/CloseAuctionPanelButton';
-import StartAuctionButton from './components/buttons/StartAuctionButton';
+import useFetchMergingItemsByDataTx from '../ItemMergingPage/assets/useFetchMergingItemsByDataTx';
 import HighestBid from './components/HighestBid';
 import AcceptHighestBidButton from './components/buttons/AcceptHighestBidButton';
-import OpenBidPanelButton from './components/buttons/OpenBidPanelButton';
-import OpenAuctionPanelButton from './components/buttons/OpenAuctionPanelButton';
-import StakeDuckHouseButton from './components/buttons/StakeDuckHouseButton';
 import AddDuckToHouseButton from './components/buttons/AddDuckToHouseButton';
-import SelectDuckButton from './components/buttons/SelectDuckButton';
-import SelectArtefactToUseButton from './components/buttons/SelectArtefactToUseButton';
-import { DUCK_LIST_MODAL_TYPE } from './constants';
 import BuyPerchButton from './components/buttons/BuyPerchButton';
-import UseButton from './components/buttons/UseButton';
+import CloseAuctionPanelButton from './components/buttons/CloseAuctionPanelButton';
+import CloseBidPanelButton from './components/buttons/CloseBidPanelButton';
 import CraftButton from './components/buttons/CraftButton';
-import useFetchMergingItemsByDataTx from '../ItemMergingPage/assets/useFetchMergingItemsByDataTx';
+import MakeBidButton from './components/buttons/MakeBidButton';
+import OpenAuctionPanelButton from './components/buttons/OpenAuctionPanelButton';
+import OpenBidPanelButton from './components/buttons/OpenBidPanelButton';
+import SelectArtefactToUseButton from './components/buttons/SelectArtefactToUseButton';
+import SelectDuckButton from './components/buttons/SelectDuckButton';
+import StakeDuckHouseButton from './components/buttons/StakeDuckHouseButton';
+import StartAuctionButton from './components/buttons/StartAuctionButton';
+import UseButton from './components/buttons/UseButton';
+import { DUCK_LIST_MODAL_TYPE } from './constants';
+import useAuctionHandlers from './hooks/useAuctionHandlers';
+import useItemOwnership from './hooks/useItemOwnership';
+import usePageData from './hooks/usePageData';
+import { isPlaceBidPanelOpenedAtom } from './state/view-states';
 
 const Footer = (): JSX.Element | null => {
     const { artefact: item } = usePageData();

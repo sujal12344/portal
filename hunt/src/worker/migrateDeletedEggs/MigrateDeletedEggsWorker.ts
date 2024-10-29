@@ -1,10 +1,10 @@
-import { MigrateDeletedEggsQueue } from './MigrateDeletedEggsWorkerQueue';
-import { mongoService } from '../../database';
 import { model, Schema } from 'mongoose';
 import { IGoldenEgg } from '../../config/types';
-import pointSchema from '../../database/schemas/point';
-import multiPointSchema from '../../database/schemas/multi-point';
+import { mongoService } from '../../database';
 import goldenEggModel, { rewardSchema } from '../../database/models/golden-eggs';
+import multiPointSchema from '../../database/schemas/multi-point';
+import pointSchema from '../../database/schemas/point';
+import { MigrateDeletedEggsQueue } from './MigrateDeletedEggsWorkerQueue';
 
 export default async function MigrateDeletedEggsWorker(): Promise<void> {
     MigrateDeletedEggsQueue.process(1, async (_, done) => {

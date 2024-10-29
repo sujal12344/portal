@@ -1,9 +1,9 @@
-import type { IAsset, Nft } from './assets';
-import type { ArtefactType } from './artefacts';
-import type { AuctionDetails, WithBids } from './auctions';
-import type { DuckAchievements } from './scan';
-import type { RopeStatusEnum } from './hunt';
 import { IFarmingParamsV3 } from '$shared/types/farms';
+import type { ArtefactType } from './artefacts';
+import type { IAsset, Nft } from './assets';
+import type { AuctionDetails, WithBids } from './auctions';
+import type { RopeStatusEnum } from './hunt';
+import type { DuckAchievements } from './scan';
 
 export interface WithAchievements {
     achievements: DuckAchievements;

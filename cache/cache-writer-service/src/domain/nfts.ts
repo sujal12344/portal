@@ -1,5 +1,5 @@
-import type { AssetDetails, AssetStateUpdate, ParsedTransaction } from '../types';
 import { configService } from '../../../cache-common/ConfigService';
+import type { AssetDetails, AssetStateUpdate, ParsedTransaction } from '../types';
 
 export const getNftType = (name: string, issuer: string) => {
     if (name.startsWith('DUCK-MANTLE')) {

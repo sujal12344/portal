@@ -74,3 +74,6 @@ scanOld/app/__pycache__/prices_handler.cpython-39.pyc
 
 Assets Id error
 errorIds.json
+
+.history/
+.idea/

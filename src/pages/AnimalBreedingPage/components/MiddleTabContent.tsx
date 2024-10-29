@@ -1,15 +1,15 @@
-import { useLocation } from 'react-router';
 import { useContext } from 'react';
+import { useLocation } from 'react-router';
 
 import UniqueGenesTable from '$/pages/CalculatorPage/components/UniqueGenesTable';
 
-import AnimalBreedingCard from './AnimalBreedingCard';
 import st from '../AnimalBreedingPage.module.scss';
-import SelectAnimalModal from './SelectAnimalModal';
-import BreedingButton from './BreedingButton';
-import BornDucklingModal from './BornDucklingModal';
 import { breedingContext } from '../context';
+import AnimalBreedingCard from './AnimalBreedingCard';
+import BornDucklingModal from './BornDucklingModal';
+import BreedingButton from './BreedingButton';
 import Probability from './Probability';
+import SelectAnimalModal from './SelectAnimalModal';
 
 const MiddleTabContent = (): JSX.Element => {
     const fullPath = useLocation().pathname.split('/');

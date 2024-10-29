@@ -1,22 +1,21 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { Assets } from '$shared/constants';
 import { getAssetID } from '$shared/domain/constants';
 
-import { toFixed8 } from '$/utils/formatNumber';
 import { usePeteClaimStakedToken, usePeteStakedToken } from '$/hooks/pete/usePete';
 import useAuth from '$/hooks/useAuth';
 import peteService from '$/services/api/pete';
+import { toFixed8 } from '$/utils/formatNumber';
 
 import BalanceItemTemplate from './BalanceItemTemplate';
-import TokenBalanceItemControls from './TokenBalanceItemControls';
-import { useBalance, useIsMobile } from './hooks';
 import classes from './BalancePage.module.scss';
 import Detail from './Detail';
-import PeteStakeButton from './buttons/PeteStakeButton';
 import PeteStakeModal from './PeteStakeModal';
+import TokenBalanceItemControls from './TokenBalanceItemControls';
 import ClaimPeteButton from './buttons/ClaimPeteButton';
+import PeteStakeButton from './buttons/PeteStakeButton';
+import { useBalance, useIsMobile } from './hooks';
 
 interface Props {
     assetName: keyof Assets;

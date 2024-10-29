@@ -1,7 +1,7 @@
-import './Victory.scss';
+import { FC, useEffect } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import React, { FC, useEffect } from 'react';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
+import './Victory.scss';
 
 import type { WarsState } from '$shared/types';
 
@@ -70,8 +70,8 @@ const Victory: FC<VictoryProps> = (props) => {
                                 {wars.playersStats.winsFactor <= 0
                                     ? 0
                                     : wars.poolWinsFactor < 20_000
-                                    ? 'N/A'
-                                    : estReward}
+                                      ? 'N/A'
+                                      : estReward}
                             </div>
                         </div>
                     </TooltipItem>

@@ -1,6 +1,6 @@
 import { CheatReasonsEnum } from '../config/types';
-import userLocationsRepository from '../repository/user-locations';
 import cheatsRepository from '../repository/cheats';
+import userLocationsRepository from '../repository/user-locations';
 
 class CheatsService {
     async detectCheaters() {

@@ -1,6 +1,6 @@
 import type { Pagination } from '../api';
-import type { CommonNft, Connection, Lock } from './common';
 import type { Auction } from './auctions';
+import type { CommonNft, Connection, Lock } from './common';
 
 export interface Canine extends CommonNft {
     rarity: number;

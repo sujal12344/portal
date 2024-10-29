@@ -1,15 +1,15 @@
-import { Label } from 'reactstrap';
 import dayjs from 'dayjs';
+import { Label } from 'reactstrap';
 
 import { noop } from '$shared/utils';
 
+import Button from '$/components/common/Button';
 import Modal from '$/components/common/Modal';
 import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
-import { useOnEscapePress } from '$/hooks/useToggleOpen';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { AdminHuntDailyCaughtEggsReward } from '$/types/duck';
 import { DATE } from '$/constants';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { useOnEscapePress } from '$/hooks/useToggleOpen';
+import { AdminHuntDailyCaughtEggsReward } from '$/types/duck';
 
 import classes from './SubmitRewardModal.module.css';
 

@@ -54,7 +54,10 @@
             content: url('./../../../assets/svg/arrow.svg');
             line-height: 0;
             opacity: 0.3;
-            transition: opacity 0.2s, filter 0.2s, transform 0.2s;
+            transition:
+                opacity 0.2s,
+                filter 0.2s,
+                transform 0.2s;
 
             .isOpen & {
                 opacity: 1;

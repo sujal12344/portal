@@ -1,21 +1,21 @@
+import { useTranslation } from 'react-i18next';
+import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
 import { useHistory, useLocation, useParams } from 'react-router-dom';
-import { useQueryClient } from 'react-query';
-import { useTranslation } from 'react-i18next';
 
 import { WAVES_DECIMALS } from '$shared/constants';
 
+import { ROUTES } from '$/constants';
 import { useDuckDetails } from '$/hooks/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
 import { showSuccessMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
-import getUrl from '$/utils/getUrl';
-import showError from '$/utils/showError';
-import { ROUTES } from '$/constants';
 import { EDuckTabs } from '$/types/duck';
 import { ETurtleTabs } from '$/types/turtle';
+import getUrl from '$/utils/getUrl';
+import showError from '$/utils/showError';
 
 const useMakeABidHandlers = ({ bid }: { bid: string }): { handleMakeBid: () => void } => {
     const history = useHistory();

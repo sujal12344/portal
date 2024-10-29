@@ -1,8 +1,8 @@
 import { getAddress } from '$shared/domain/constants';
 import CommonDuckHouseService from '$shared/services/duck-house';
 
-import helperService from './HelperService';
 import assetsService from './AssetsService';
+import helperService from './HelperService';
 import productionService from './ProductionService';
 
 class BackendDuckHouseService extends CommonDuckHouseService {

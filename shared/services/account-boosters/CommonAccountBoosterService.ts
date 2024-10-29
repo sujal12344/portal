@@ -1,6 +1,6 @@
-import type { ArtefactType, ArtefactCooldown } from '../../types';
 import { getAddress } from '../../domain/constants';
 import { getDataKeyPart, getKeyPart } from '../../domain/contract-data';
+import type { ArtefactCooldown, ArtefactType } from '../../types';
 import { int, maybe } from '../../utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import type { ArtefactOwner, LastUnstakeHeight } from './data-types';
@@ -66,21 +66,24 @@ abstract class CommonAccountBoosterService extends AbstractDataFetcher {
             ),
         ]);
 
-        return unstakeHeights.reduce((result: Record<assetId, ArtefactCooldown>, unstakeHeight) => {
-            const assetId = getKeyPart(unstakeHeight.key, 1);
-            const lastUnstakeHeight = unstakeHeight.value;
-            const cooldownEnd = lastUnstakeHeight + COOLDOWN_PERIOD;
-            const isInCooldown = currentHeight < cooldownEnd;
+        return unstakeHeights.reduce(
+            (result: Record<assetId, ArtefactCooldown>, unstakeHeight) => {
+                const assetId = getKeyPart(unstakeHeight.key, 1);
+                const lastUnstakeHeight = unstakeHeight.value;
+                const cooldownEnd = lastUnstakeHeight + COOLDOWN_PERIOD;
+                const isInCooldown = currentHeight < cooldownEnd;
 
-            result[assetId] = {
-                isInCooldown,
-                lastUnstakeHeight,
-                currentHeight,
-                estimatedCooldownTime: int(isInCooldown ? cooldownEnd - currentHeight : 0),
-            };
+                result[assetId] = {
+                    isInCooldown,
+                    lastUnstakeHeight,
+                    currentHeight,
+                    estimatedCooldownTime: int(isInCooldown ? cooldownEnd - currentHeight : 0),
+                };
 
-            return result;
-        }, {} as Record<assetId, ArtefactCooldown>);
+                return result;
+            },
+            {} as Record<assetId, ArtefactCooldown>,
+        );
     };
 }
 

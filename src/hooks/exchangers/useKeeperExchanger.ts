@@ -8,11 +8,11 @@ import {
 } from '@keeper-wallet/swap-client';
 
 import { ASSET, type Assets } from '$shared/constants';
-import { int, isDevEnv, noop } from '$shared/utils';
 import { ASSETS_BIMAP } from '$shared/domain/constants';
+import { int, isDevEnv, noop } from '$shared/utils';
 
-import { whereEq } from '$/utils/functional';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { whereEq } from '$/utils/functional';
 
 interface ExchangeOptions {
     fromAmountCoins: integer;

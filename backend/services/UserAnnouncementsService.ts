@@ -1,5 +1,5 @@
-import { randomUUID } from 'crypto';
 import type { UserAnnouncement } from '$shared/types';
+import { randomUUID } from 'crypto';
 
 import UserAnnouncementsModel from '../models/mongo/user-announcements';
 import announcementsService from './AnnouncementsService';

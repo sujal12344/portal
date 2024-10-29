@@ -4,20 +4,20 @@ import { useSelector } from 'react-redux';
 
 import type { HatchingTurtlesParams } from '$shared/types';
 
-import { authService } from '$/services/authentication';
+import { HatchedTurtleCard, HatchingTurtleCard } from '$/components/Cards';
+import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import { SwalType } from '$/components/common/SwalWrapper/interface';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
 import turtlesService from '$/services/api/turtles';
+import { authService } from '$/services/authentication';
 import { showErrorMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
-import { SwalType } from '$/components/common/SwalWrapper/interface';
-import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
-import { HatchedTurtleCard, HatchingTurtleCard } from '$/components/Cards';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import TurtlePreview from '../TurtlePreview';
-import st from './HatchingTurtle.module.scss';
 import { usePageData } from '../hooks';
+import st from './HatchingTurtle.module.scss';
 
 interface State {
     turtleClaimedSwalOptions: null;

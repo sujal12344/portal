@@ -1,8 +1,8 @@
-import 'jest';
 import { Announcement } from '$shared/types';
-import { connect, clearDatabase, closeDatabase } from '../../testing/db';
-import userAnnouncementsService from '../UserAnnouncementsService';
+import 'jest';
+import { clearDatabase, closeDatabase, connect } from '../../testing/db';
 import announcementsService from '../AnnouncementsService';
+import userAnnouncementsService from '../UserAnnouncementsService';
 
 jest.mock('../../models/mongo');
 

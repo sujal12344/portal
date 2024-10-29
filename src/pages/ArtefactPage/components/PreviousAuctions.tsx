@@ -1,8 +1,7 @@
-import React from 'react';
 import { Trans } from 'react-i18next';
 
-import useAuth from '$/hooks/useAuth';
 import { useEggPrice, useWavesPrice } from '$/hooks/exchangers/prices';
+import useAuth from '$/hooks/useAuth';
 
 import useBidHandlers from '../hooks/useBidHandlers';
 import useItemOwnership from '../hooks/useItemOwnership';

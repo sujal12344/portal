@@ -1,7 +1,7 @@
 import { FC, useCallback, useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { generatePath, useLocation } from 'react-router';
 import { useHistory } from 'react-router-dom';
-import { useSelector } from 'react-redux';
 
 import Wrap from '$/components/common/Wrap';
 import { ROUTES } from '$/constants';

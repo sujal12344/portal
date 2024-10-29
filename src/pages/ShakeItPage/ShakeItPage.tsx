@@ -7,21 +7,21 @@ import swal from '@sweetalert/with-react';
 import { IArtefact, ILastBlockHeader } from '$shared/types';
 import { ShakesItProps } from '$shared/types/shakesIt';
 
-import ContentWrapper from '$/components/layout/ContentWrapper';
-import { SwalType } from '$/components/common/SwalWrapper/interface';
-import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
-import artefactService from '$/services/api/artefact';
+import Timer from '$/components/Timer/Timer';
 import Button from '$/components/common/Button';
-import useAuth from '$/hooks/useAuth';
+import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import { SwalType } from '$/components/common/SwalWrapper/interface';
+import ContentWrapper from '$/components/layout/ContentWrapper';
 import { ROUTES } from '$/constants';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
-import shakeItService from '$/services/api/shakeIt';
+import useAuth from '$/hooks/useAuth';
+import artefactService from '$/services/api/artefact';
 import helperService from '$/services/api/helper';
+import shakeItService from '$/services/api/shakeIt';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import Timer from '$/components/Timer/Timer';
 
 import ShakeItPreview from './ShakeItPreview/ShakeItPreview';
 

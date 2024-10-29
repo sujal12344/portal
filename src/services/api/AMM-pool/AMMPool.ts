@@ -1,5 +1,5 @@
-import CommonAMMPoolService from '$shared/services/AMM-pool';
 import { headersJson } from '$shared/constants';
+import CommonAMMPoolService from '$shared/services/AMM-pool';
 
 import { API_URL, NODE_URL } from '$/constants';
 

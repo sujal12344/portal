@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom';
-import React from 'react';
 import { Trans } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
 import { EGG_DECIMALS, TELEGRAM_LINK } from '$shared/constants';
 

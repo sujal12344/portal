@@ -1,10 +1,10 @@
 import { useMemo, VFC } from 'react';
 import { Trans } from 'react-i18next';
 
-import HuntText from '$/components/duck-hunt/HuntText';
 import Text from '$/components/common/Text';
-import useMarketplaceDucks from '$/hooks/hunt/useMarketplaceDucks';
+import HuntText from '$/components/duck-hunt/HuntText';
 import HuntDuckOnSale from '$/components/duck-hunt/Marketplace/MarketDucks/HuntDuckOnSale';
+import useMarketplaceDucks from '$/hooks/hunt/useMarketplaceDucks';
 
 import StepDescription from '../../components/StepDescription';
 import st from './ThirdStep.module.scss';

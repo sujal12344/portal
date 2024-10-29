@@ -1,10 +1,10 @@
 import aaaaaaaaImg from './assets/aaaaaaaa.svg';
-import bbbbbbbbImg from './assets/bbbbbbbb.svg';
 import aaaabbbbImg from './assets/aaaabbbb.svg';
+import bbbbbbbbImg from './assets/bbbbbbbb.svg';
 import iiiiiiiiImg from './assets/iiiiiiii.svg';
-import kkkkkkkkImg from './assets/kkkkkkkk.svg';
-import kkkkiiiiImg from './assets/kkkkiiii.svg';
 import kaaabibiImg from './assets/kaaabibi.svg';
+import kkkkiiiiImg from './assets/kkkkiiii.svg';
+import kkkkkkkkImg from './assets/kkkkkkkk.svg';
 import plusImg from './assets/plus.svg';
 
 export const images = {

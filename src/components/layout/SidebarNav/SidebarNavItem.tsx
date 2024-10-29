@@ -1,7 +1,6 @@
-import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { useTranslation } from 'react-i18next';
+import { Link, useLocation } from 'react-router-dom';
 
 import Tooltip from '$/components/common/Tooltip';
 import useWindowSize from '$/hooks/useWindowSize';

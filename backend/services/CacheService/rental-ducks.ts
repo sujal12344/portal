@@ -1,6 +1,6 @@
 import type { CacheApi, Sort } from '$shared/types';
 
-import { getPaginated, get } from './common';
+import { get, getPaginated } from './common';
 
 export const fetchRentalDucks = async (
     filters: CacheApi.RentalDucksFilters = {},

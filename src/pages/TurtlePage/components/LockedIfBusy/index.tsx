@@ -1,12 +1,12 @@
-import { FC } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link, useLocation, useParams } from 'react-router-dom';
 
-import getUrl from '$/utils/getUrl';
 import ROUTES from '$/constants/routes';
 import { EDuckTabs } from '$/types/duck';
 import { ETurtleTabs } from '$/types/turtle';
+import getUrl from '$/utils/getUrl';
 
 import { useCheckLock } from '../../hooks';
 import st from './LockedIfBusy.module.scss';

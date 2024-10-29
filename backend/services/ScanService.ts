@@ -1,13 +1,13 @@
-import type { AssetDetails, DuckAchievements } from '$shared/types';
 import { ONE_HOUR } from '$shared/constants';
-import { chunkUpBy, divide, urlString } from '$shared/utils';
-import CacheMap from '$shared/structures/CacheMap';
 import CommonScanService from '$shared/services/scan';
+import CacheMap from '$shared/structures/CacheMap';
+import type { AssetDetails, DuckAchievements } from '$shared/types';
+import { chunkUpBy, divide, urlString } from '$shared/utils';
 
-import { SCAN_URL } from '../constants';
-import helperService from './HelperService';
 import { log, logError } from '$shared/services/log';
 import { MutantAchievements, TurtleAchievements } from '$shared/types/scan';
+import { SCAN_URL } from '../constants';
+import helperService from './HelperService';
 
 class BackendScanService extends CommonScanService {
     protected duckAchievementsCacheMap = new CacheMap<duckId, DuckAchievements>({ ttl: ONE_HOUR });
@@ -68,9 +68,9 @@ class BackendScanService extends CommonScanService {
 
             for (const chunk of chunks) {
                 const chunkResult = await this.helperService.http
-                    .get<Record<duckId, DuckAchievements>>(
-                        urlString(`${this.SCAN_URL}/trtl/achievements`, { ids: chunk.join(',') }),
-                    )
+                    .get<
+                        Record<duckId, DuckAchievements>
+                    >(urlString(`${this.SCAN_URL}/trtl/achievements`, { ids: chunk.join(',') }))
                     .then(
                         ({ data }) => data ?? {},
                         (e) => {
@@ -104,9 +104,9 @@ class BackendScanService extends CommonScanService {
 
             for (const chunk of chunks) {
                 const chunkResult = await this.helperService.http
-                    .get<Record<string, MutantAchievements>>(
-                        urlString(`${this.SCAN_URL}/mtnt/achievements`, { ids: chunk.join(',') }),
-                    )
+                    .get<
+                        Record<string, MutantAchievements>
+                    >(urlString(`${this.SCAN_URL}/mtnt/achievements`, { ids: chunk.join(',') }))
                     .then(
                         ({ data }) => data ?? {},
                         (e) => {
@@ -140,9 +140,9 @@ class BackendScanService extends CommonScanService {
 
             for (const chunk of chunks) {
                 const chunkResult = await this.helperService.http
-                    .get<Record<duckId, DuckAchievements>>(
-                        urlString(`${this.SCAN_URL}/achievements`, { ids: chunk.join(',') }),
-                    )
+                    .get<
+                        Record<duckId, DuckAchievements>
+                    >(urlString(`${this.SCAN_URL}/achievements`, { ids: chunk.join(',') }))
                     .then(
                         ({ data }) => data ?? {},
                         (e) => {

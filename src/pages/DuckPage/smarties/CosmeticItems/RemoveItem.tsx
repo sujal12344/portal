@@ -1,16 +1,16 @@
 import { useTranslation } from 'react-i18next';
 
+import Button from '$/components/common/Button';
+import { ROUTES } from '$/constants';
+import { duckConnectionsQueryKey } from '$/hooks/duck/useDuckСonnections';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import transactionService from '$/services/api/transaction';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import { ROUTES } from '$/constants';
-import { duckConnectionsQueryKey } from '$/hooks/duck/useDuckСonnections';
 import { authService } from '$/services/authentication';
-import Button from '$/components/common/Button';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
 import st from './CosmeticItems.module.scss';
 

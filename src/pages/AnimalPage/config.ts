@@ -1,7 +1,7 @@
 import { IAnimalDetailsV2, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
-import { TTagsAnimalData } from '$/types/ui/tags';
 import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
+import { TTagsAnimalData } from '$/types/ui/tags';
 
 export const TRANSACTION_FEE = 0.0075;
 

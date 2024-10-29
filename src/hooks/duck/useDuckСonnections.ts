@@ -1,7 +1,7 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import type { DuckConnection } from '$shared/types';
 import { ONE_SECOND } from '$shared/constants';
+import type { DuckConnection } from '$shared/types';
 
 import ducksService from '$/services/api/ducks';
 

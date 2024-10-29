@@ -1,19 +1,19 @@
-import React, { FC } from 'react';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
-import { useToggleOpen } from '$/hooks/useToggleOpen';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { separateThousands } from '$/utils/formatNumber';
+import Range from '$/components/common/Range';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import Range from '$/components/common/Range';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { useToggleOpen } from '$/hooks/useToggleOpen';
+import { separateThousands } from '$/utils/formatNumber';
 
-import Statistics from '../Statistics';
-import MantleImage from '../MantleImage';
 import { MANTLE_MAX_LEVEL } from '../../config';
-import getStatistics from './config';
+import MantleImage from '../MantleImage';
+import Statistics from '../Statistics';
 import st from './Mantle.module.scss';
+import getStatistics from './config';
 
 interface IProps {
     active?: boolean;

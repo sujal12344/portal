@@ -1,7 +1,7 @@
 import 'dotenv-flow/config';
-import SyncRopedEggsWorker from './MigrateDeletedEggsWorker';
 import { mongoService } from '../../database';
 import { log } from '../../utils';
+import SyncRopedEggsWorker from './MigrateDeletedEggsWorker';
 
 mongoService
     .connectMongoose()

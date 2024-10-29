@@ -1,26 +1,26 @@
-import './ChooseCollectiveFarm.scss';
-import React, { useEffect, useState } from 'react';
-import { shallowEqual, useDispatch, useSelector } from 'react-redux';
+import { useEffect, useState } from 'react';
 import { Trans } from 'react-i18next';
+import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { Redirect } from 'react-router';
+import './ChooseCollectiveFarm.scss';
 
-import type { IFarmType, IPlayerState } from '$shared/types';
 import { WarsStage } from '$shared/enums';
+import type { IFarmType, IPlayerState } from '$shared/types';
 import { DuckWarsLinks } from '$shared/utils/links';
 
-import type { RootState } from '$/store';
-import { changeFarm, cleanupGameplay, loadFarms, loadGameData } from '$/store/actions/wars.actions';
-import GameplayService from '$/services/Wars/GameplayService';
-import GameApiService from '$/services/Wars/GameApiService';
+import ExternalLink from '$/components/common/ExternalLink';
 import FarmsStatsService from '$/services/Wars/FarmsStatsService';
+import GameApiService from '$/services/Wars/GameApiService';
+import GameplayService from '$/services/Wars/GameplayService';
 import LapService from '$/services/Wars/LapService';
 import { apiService } from '$/services/apiService';
-import ExternalLink from '$/components/common/ExternalLink';
+import type { RootState } from '$/store';
+import { changeFarm, cleanupGameplay, loadFarms, loadGameData } from '$/store/actions/wars.actions';
 
-import type { FormCardRowsFn } from '../../Wars/components/FarmCard';
 import PageLoader from '../../../common/PageLoader';
 import TooltipItem from '../../Portfolio/components/TooltipItem';
 import useTimer from '../../Wars/Tournament/TournamentAside/useTimer';
+import type { FormCardRowsFn } from '../../Wars/components/FarmCard';
 
 const ChooseCollectiveFarm = (): JSX.Element => {
     const [playerState, setPlayerState] = useState<IPlayerState | null>(null);

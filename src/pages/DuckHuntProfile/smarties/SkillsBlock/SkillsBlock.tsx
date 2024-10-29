@@ -2,15 +2,15 @@ import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
 import HuntText from '$/components/duck-hunt/HuntText';
-import { SkillType } from '$/pages/DuckHuntProfile/types';
 import { ROUTES } from '$/constants';
-import useLevelInfo from '$/hooks/hunt/useLevelInfo';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
+import useLevelInfo from '$/hooks/hunt/useLevelInfo';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
+import { SkillType } from '$/pages/DuckHuntProfile/types';
 import { formatPercent } from '$/utils/formatNumber';
 
-import SkillRow from '../../components/SkillRow';
 import ProgressBar from '../../components/ProgressBar/ProgressBar';
+import SkillRow from '../../components/SkillRow';
 import classes from './SkillsBlock.module.css';
 
 const NO_VALUE = '-';

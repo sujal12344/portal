@@ -1,16 +1,16 @@
-import { useSelector } from 'react-redux';
-import { useQuery, UseQueryResult } from 'react-query';
 import React, { FC, useCallback, useEffect, useMemo, useState } from 'react';
+import { useQuery, UseQueryResult } from 'react-query';
+import { useSelector } from 'react-redux';
 import { useLocation } from 'react-router';
 
 import { TURTLE_COLORS } from '$shared/constants';
 import { AnimalType } from '$shared/types/animals';
 
-import { authAddressSelector } from '$/store/selectors';
-import pricesAndBalanceService from '$/services/api/prices-and-balance';
-import helperService from '$/services/api/helper/instance';
 import caninesFarmingService from '$/services/api/canines-farming/instance';
 import felinesFarmingService from '$/services/api/felines-farming/instance';
+import helperService from '$/services/api/helper/instance';
+import pricesAndBalanceService from '$/services/api/prices-and-balance';
+import { authAddressSelector } from '$/store/selectors';
 
 import { useAnimalDetailsV2, useAnimalParams } from '../animals';
 
@@ -158,4 +158,4 @@ const PlataformProvider: FC<PerchProviderProps> = (props) => {
 
     return <PlataformContext.Provider value={contextValue}>{props.children}</PlataformContext.Provider>;
 };
-export { PlataformProvider, PlataformContext };
+export { PlataformContext, PlataformProvider };

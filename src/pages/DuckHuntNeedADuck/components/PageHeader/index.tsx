@@ -1,9 +1,9 @@
 import { useMemo, VFC } from 'react';
 import { useLocation } from 'react-router';
 
-import ROUTES from '$/constants/routes';
 import HuntText from '$/components/duck-hunt/HuntText';
 import TabsMenu from '$/components/TabsMenu';
+import ROUTES from '$/constants/routes';
 
 import { routeToTabMap, Tabs } from './config';
 import st from './PageHeader.module.scss';

@@ -1,7 +1,7 @@
-import type { Internal, ItemsFilters, Paged, Pagination, Sort } from '../types';
-import itemsRepository from '../repository/items-repository';
 import { withFallbackPaging } from '../domain/api';
 import NotFoundException from '../exceptions/NotFoundException';
+import itemsRepository from '../repository/items-repository';
+import type { Internal, ItemsFilters, Paged, Pagination, Sort } from '../types';
 
 export const getEmptyPerches = async (address: string): Promise<Record<string, number>> => {
     const perches = await itemsRepository.getUserPerches(address);

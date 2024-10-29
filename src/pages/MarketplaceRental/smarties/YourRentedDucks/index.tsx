@@ -1,16 +1,16 @@
 import { FC } from 'react';
 import { Trans } from 'react-i18next';
 
-import Title from '$/components/common/Title';
-import Text from '$/components/common/Text';
-import Icon from '$/components/common/Icon';
-import plusIcon from '$/assets/sprite/plus.svg';
 import duckIcon from '$/assets/sprite/duck-rent.svg';
+import plusIcon from '$/assets/sprite/plus.svg';
+import Icon from '$/components/common/Icon';
+import Text from '$/components/common/Text';
+import Title from '$/components/common/Title';
 import useMarketplaceMyRentedDucks from '$/hooks/marketplace-rental/useMarketplaceMyRentedDucks';
 import useRentalStaticKeys from '$/hooks/marketplace-rental/useRentalStaticKeys';
 
-import st from './YourRentedDucks.module.css';
 import Duck from './Duck';
+import st from './YourRentedDucks.module.css';
 
 interface IProps {
     className?: string;

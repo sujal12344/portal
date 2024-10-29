@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 
 import { ReferralRanking, UserReference } from '$shared/services/referrals/data-types';
 
+import egg from '$/assets/svg/egg.svg';
 import referralService from '$/services/api/referral';
 import { showSuccessMessage } from '$/services/utils';
-import egg from '$/assets/svg/egg.svg';
 
 // eslint-disable-next-line import/prefer-default-export
 export const usePageData = (): Array<{ title: string; icon?: string; value: string }> => {

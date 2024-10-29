@@ -1,10 +1,10 @@
-import ducksRepository from '../../repositories/ducks';
-import nftsRepository from '../../repositories/nfts';
-import ducklingsRepository from '../../repositories/ducklings';
-import turtlesRepository from '../../repositories/turtles';
-import mutantsRepository from '../../repositories/mutants';
 import caninesRepository from '../../repositories/canine';
+import ducklingsRepository from '../../repositories/ducklings';
+import ducksRepository from '../../repositories/ducks';
 import felinesRepository from '../../repositories/feline';
+import mutantsRepository from '../../repositories/mutants';
+import nftsRepository from '../../repositories/nfts';
+import turtlesRepository from '../../repositories/turtles';
 
 const batchUpdateNft = async (assetsIds: string[]): Promise<void> => {
     await ducksRepository.addCleaningCheck(assetsIds);

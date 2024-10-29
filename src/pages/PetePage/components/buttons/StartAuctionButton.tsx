@@ -1,19 +1,20 @@
-import React from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 
 import { toWavesInt } from '$shared/domain/amounts';
 
-import { MAX_SUM, showErrorMessage, showSuccessMessage } from '$/services/utils';
-import transactionService from '$/services/api/transaction';
-import { authService } from '$/services/authentication';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useAuth from '$/hooks/useAuth';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import { bidsForAssetQueryKey } from '$/hooks/auctions/useBidsForAsset';
 import { userEGGBalanceQueryKey, userWavesBalanceQueryKey } from '$/hooks/balances/useBalance';
 import { peteQueryKey } from '$/hooks/pete/usePete';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { MAX_SUM, showErrorMessage, showSuccessMessage } from '$/services/utils';
 
+import useAuctionHandlers from '../../hooks/useAuctionHandlers';
+import usePageData from '../../hooks/usePageData';
 import {
     commentAtom,
     initialPriceAtom,
@@ -22,8 +23,6 @@ import {
     instantPriceInvalidAtom,
 } from '../../state/form-elements';
 import { disabledFormAtom } from '../../state/view-states';
-import usePageData from '../../hooks/usePageData';
-import useAuctionHandlers from '../../hooks/useAuctionHandlers';
 import ActionButton from './ActionButton';
 
 const StartAuctionButton = (): JSX.Element => {

@@ -1,24 +1,24 @@
 import { FC, useState } from 'react';
-import { Redirect, useParams } from 'react-router-dom';
-import { generatePath, useLocation } from 'react-router';
 import { Trans, useTranslation } from 'react-i18next';
+import { generatePath, useLocation } from 'react-router';
+import { Redirect, useParams } from 'react-router-dom';
 
 import { convertMarketplaceFee } from '$shared/domain/marketplace';
 
-import { ROUTES } from '$/constants';
-import { EDuckTabs } from '$/types/duck';
 import TabsMenu from '$/components/TabsMenu';
+import { ROUTES } from '$/constants';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { EDuckTabs } from '$/types/duck';
 import { ETurtleTabs } from '$/types/turtle';
 
-import Header from '../../components/Header';
 import { BulletListItem } from '../../components/BulletList';
+import Header from '../../components/Header';
 import LockedIfBusy from '../../components/LockedIfBusy';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import Marketplace from '../Marketplace';
+import st from './TabTrade.module.scss';
 import { TABS } from './config';
 import ETabs from './types';
-import st from './TabTrade.module.scss';
 
 const TabTrade: FC<{ owner: string }> = ({ owner }) => {
     const { nftId } = useParams<{ nftId: string }>();

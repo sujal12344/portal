@@ -1,5 +1,5 @@
-import type { Asset, ExchangeSubscriber, Pair, PriceChangeHandler } from './types';
 import PriceDetector from './PriceDetector';
+import type { Asset, ExchangeSubscriber, Pair, PriceChangeHandler } from './types';
 
 abstract class CommonExchangersService {
     static readonly ASSETS = ['EGG', 'WAVES', 'USDT', 'XTN', 'SPICE', 'PETE'];

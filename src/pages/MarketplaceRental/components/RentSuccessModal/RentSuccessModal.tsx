@@ -1,14 +1,14 @@
 import { useTranslation } from 'react-i18next';
 
-import { noop } from '$shared/utils';
 import { ICachedMarketplaceDuck } from '$shared/types';
+import { noop } from '$shared/utils';
 
+import DuckCoverContent from '$/components/Cards/Duck/DuckCoverContent';
+import Button from '$/components/common/Button';
 import Modal from '$/components/common/Modal';
 import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
-import { useOnEscapePress } from '$/hooks/useToggleOpen';
 import { useDuckParams } from '$/hooks/duck';
-import DuckCoverContent from '$/components/Cards/Duck/DuckCoverContent';
+import { useOnEscapePress } from '$/hooks/useToggleOpen';
 
 import classes from './RentSuccessModal.module.css';
 

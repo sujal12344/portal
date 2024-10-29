@@ -1,22 +1,22 @@
+import { useTranslation } from 'react-i18next';
+import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
 import { useHistory, useLocation, useParams } from 'react-router-dom';
-import { useQueryClient } from 'react-query';
-import { useTranslation } from 'react-i18next';
 
 import swal from '@sweetalert/with-react';
 
-import { useDuckDetails } from '$/hooks/duck';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { authService } from '$/services/authentication';
-import transactionService from '$/services/api/transaction';
-import { showSuccessMessage } from '$/services/utils';
-import getUrl from '$/utils/getUrl';
-import showError from '$/utils/showError';
-import { authTypeSelector } from '$/store/selectors';
 import { ROUTES } from '$/constants';
+import { useDuckDetails } from '$/hooks/duck';
+import useTurtleDetails from '$/hooks/turtle/useTurtleDetails';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showSuccessMessage } from '$/services/utils';
+import { authTypeSelector } from '$/store/selectors';
 import { EDuckTabs } from '$/types/duck';
 import { ETurtleTabs } from '$/types/turtle';
-import useTurtleDetails from '$/hooks/turtle/useTurtleDetails';
+import getUrl from '$/utils/getUrl';
+import showError from '$/utils/showError';
 
 import { useBids } from '../../../hooks';
 import { getCanceledOptions, getCancelOptions } from '../config';

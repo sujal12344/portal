@@ -1,8 +1,8 @@
 import { useQuery } from 'react-query';
 
-import type { HuntBooster } from '$/types';
 import useAuth from '$/hooks/useAuth';
 import duckHuntService from '$/services/api/duck-hunt';
+import type { HuntBooster } from '$/types';
 
 export const huntBoostersQueryKey = (address: string): string[] => ['hunt-boosters', address];
 

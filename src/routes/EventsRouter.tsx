@@ -1,12 +1,12 @@
-import React, { lazy, Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { Route, Switch } from 'react-router-dom';
 
 import { QR_HUNT_EVENT } from '$shared/enums';
 
-import ROUTES from '$/constants/routes';
 import PageLoader from '$/components/common/PageLoader';
-import { QrHuntContextProvider } from '$/pages/QRHuntingLanding/QrHuntContext';
+import ROUTES from '$/constants/routes';
 import CONFIG from '$/pages/QRHuntingLanding/configs';
+import { QrHuntContextProvider } from '$/pages/QRHuntingLanding/QrHuntContext';
 
 const DuckHuntLanding = lazy(() => import('../pages/DuckHuntLanding'));
 const MainPage = lazy(() => import('../pages/QRHuntingLanding/MainPage'));

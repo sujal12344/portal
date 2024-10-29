@@ -1,7 +1,7 @@
 import express from 'express';
 
-import type { ITurtlesDetails } from '$shared/types';
 import { logError } from '$shared/services/log';
+import type { ITurtlesDetails } from '$shared/types';
 
 import turtlesService from '../../../services/TurtlesService';
 

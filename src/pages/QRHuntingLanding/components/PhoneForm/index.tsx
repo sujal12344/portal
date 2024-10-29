@@ -1,17 +1,17 @@
+import cn from 'classnames';
 import { useState } from 'react';
 import { useSetRecoilState } from 'recoil';
-import cn from 'classnames';
 
 import Button from '$/components/common/Button';
 import PageLoader from '$/components/common/PageLoader';
-import useAuth from '$/hooks/useAuth';
-import useLockBodyScroll from '$/hooks/useLockBodyScroll';
 import { useInputState, useSubmitOnEnterPress } from '$/hooks/form-elements';
+import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useLockBodyScroll from '$/hooks/useLockBodyScroll';
 
 import commonSt from '../../LandingQrHunt.module.scss';
-import { isVerifiedAtom, prizeAtom } from '../../state/participants';
 import { useQrHuntContext } from '../../QrHuntContext';
+import { isVerifiedAtom, prizeAtom } from '../../state/participants';
 import Header from '../Header';
 import st from './PhoneForm.module.scss';
 

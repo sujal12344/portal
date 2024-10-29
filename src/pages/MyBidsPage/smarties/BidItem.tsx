@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 import type {
     AssetDetails,
@@ -9,8 +9,8 @@ import type {
 } from '$shared/types';
 
 import { AbstractArtefact, Duck } from '$/components/Cards';
-import artefactService from '$/services/api/artefact';
 import useAuth from '$/hooks/useAuth';
+import artefactService from '$/services/api/artefact';
 
 import BidItemButton from './BidItemButton';
 

@@ -1,5 +1,5 @@
-import { FC, SyntheticEvent, ReactNode } from 'react';
 import cn from 'classnames';
+import { FC, ReactNode, SyntheticEvent } from 'react';
 
 import st from './AccordionSummary.module.scss';
 

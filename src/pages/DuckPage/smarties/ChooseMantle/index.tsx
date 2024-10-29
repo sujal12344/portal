@@ -1,12 +1,12 @@
-import React, { Dispatch, FC, SetStateAction } from 'react';
+import { Dispatch, FC, SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import Button from '$/components/common/Button';
+import Title from '$/components/common/Title';
 import { TUseUpgradeMantle, useMantles } from '$/hooks/items';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
-import BuyMantle from '$/pages/DuckPage/smarties/BuyMantle';
 import { useToggleOpen } from '$/hooks/useToggleOpen';
+import BuyMantle from '$/pages/DuckPage/smarties/BuyMantle';
 
 import Mantle from '../../components/Mantle';
 import st from './ChooseMantle.module.scss';

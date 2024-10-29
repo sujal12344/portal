@@ -1,14 +1,14 @@
 import {
+    FelineConnectionModel,
+    FelinePropsModel,
     LockedNftsModel,
     NftOwnershipModel,
     NftsModel,
-    FelineConnectionModel,
-    FelinePropsModel,
 } from '../../../../cache-common/models';
 
+import { configService } from '../../../../cache-common/ConfigService';
 import type { Internal, Pagination, Sort, UserAnimalsFilters } from '../../types';
 import { join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
-import { totalSizeOf } from '../../domain/api';
 import { exists, isAddress } from '../../utils/guards';
 import {
     countFelinesWithSameProp,
@@ -19,7 +19,6 @@ import {
     rebaseNftWithLocks,
     userFelinesFilters,
 } from './utils';
-import { configService } from '../../../../cache-common/ConfigService';
 
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 

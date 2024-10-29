@@ -1,4 +1,4 @@
-import type { IDateParams, IAuthorization } from '../config/types';
+import type { IAuthorization, IDateParams } from '../config/types';
 import type { ParamContext } from '../types';
 
 export const getDateParams = (context: ParamContext): IDateParams => ({

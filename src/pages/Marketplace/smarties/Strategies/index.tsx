@@ -1,16 +1,16 @@
 import { FC, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
-import getUrl from '$/utils/getUrl';
-import { ROUTES } from '$/constants';
-import GuideEnum from '$/pages/GuidePage/config';
+import ExternalLink from '$/components/common/ExternalLink';
+import Switcher from '$/components/common/Switcher';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import Switcher from '$/components/common/Switcher';
-import ExternalLink from '$/components/common/ExternalLink';
+import { ROUTES } from '$/constants';
+import GuideEnum from '$/pages/GuidePage/config';
+import getUrl from '$/utils/getUrl';
 
-import StrategyItem from '../StrategyItem';
 import { EStrategies } from '../../types';
+import StrategyItem from '../StrategyItem';
 import st from './Strategies.module.scss';
 
 interface IProps {

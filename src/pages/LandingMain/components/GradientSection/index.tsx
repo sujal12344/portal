@@ -1,13 +1,13 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 
+import CollectiveFarms from '../CollectiveFarms';
+import Community from '../Community';
 import DuckEmpire from '../DuckEmpire';
 import PlayAndEarn from '../PlayAndEarn';
 import RaiseDuckling from '../RaiseDuckling';
-import CollectiveFarms from '../CollectiveFarms';
-import Community from '../Community';
 import GradientBackground from './GradientBackground';
-import GradientSectionEnum from './config';
 import st from './GradientSection.module.scss';
+import GradientSectionEnum from './config';
 
 const GradientSection = (): JSX.Element => {
     const farmsRef = useRef<HTMLDivElement>(null);

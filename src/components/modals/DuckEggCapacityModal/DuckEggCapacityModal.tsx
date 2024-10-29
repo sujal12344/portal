@@ -1,17 +1,17 @@
 import { Trans, useTranslation } from 'react-i18next';
 
-import { noop, stringifyFloat } from '$shared/utils';
 import { DUCK_INCREASE_CAPACITY_LIMIT, EGG_DECIMALS } from '$shared/constants';
+import { noop, stringifyFloat } from '$shared/utils';
 
-import Modal from '$/components/common/Modal';
-import Title from '$/components/common/Title';
-import Text from '$/components/common/Text';
-import Input from '$/components/common/Input';
 import Button from '$/components/common/Button';
-import { useOnEscapePress } from '$/hooks/useToggleOpen';
+import Input from '$/components/common/Input';
+import Modal from '$/components/common/Modal';
+import Range from '$/components/common/Range';
+import Text from '$/components/common/Text';
+import Title from '$/components/common/Title';
 import { useSubmitOnEnterPress } from '$/hooks/form-elements';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import Range from '$/components/common/Range';
+import { useOnEscapePress } from '$/hooks/useToggleOpen';
 import useDuckIncreaseCapacity from '$/pages/DuckPage/smarties/InDuckHunt/hooks/useDuckIncreaseCapacity';
 
 import classes from './DuckEggCapacityModal.module.css';

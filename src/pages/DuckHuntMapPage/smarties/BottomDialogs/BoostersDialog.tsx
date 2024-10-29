@@ -1,15 +1,15 @@
 import { useRecoilState, useSetRecoilState } from 'recoil';
 
 import BottomDialog from '$/components/duck-hunt/BottomDialog';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useHuntBoosters from '$/hooks/hunt/useHuntBoosters';
-import { BoosterType } from '$/types/hunt';
 import BottomDialogButton from '$/components/duck-hunt/BottomDialogButton';
 import useActivateBooster from '$/hooks/hunt/useActivateBooster';
+import useHuntBoosters from '$/hooks/hunt/useHuntBoosters';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { BoosterType } from '$/types/hunt';
 
-import styles from './BoostersDialog.module.css';
-import { activeBoosterSelectedAtom, currentBottomDialogAtom } from '../../state';
 import BoosterItem from '../../components/BoosterItem';
+import { activeBoosterSelectedAtom, currentBottomDialogAtom } from '../../state';
+import styles from './BoostersDialog.module.css';
 
 const BoostersDialogContent = () => {
     const [activeBooster, setActiveBooster] = useRecoilState(activeBoosterSelectedAtom);

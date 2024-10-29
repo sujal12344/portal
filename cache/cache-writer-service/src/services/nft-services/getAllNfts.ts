@@ -1,13 +1,13 @@
-import ducksRepository from '../../repositories/ducks';
-import nftsRepository from '../../repositories/nfts';
-import ducklingsRepository from '../../repositories/ducklings';
-import turtlesRepository from '../../repositories/turtles';
 import { CanineProps, DucklingsProps, DuckProps, FelineProps, Nft, TurtleProps } from '../../../../cache-common/models';
-import calculateNFTCleaningDate from '../../utils/calculateCleaningDate';
-import mutantsRepository from '../../repositories/mutants';
 import { MutantProps } from '../../../../cache-common/models/mutant-props';
-import felinesRepository from '../../repositories/feline';
 import caninesRepository from '../../repositories/canine';
+import ducklingsRepository from '../../repositories/ducklings';
+import ducksRepository from '../../repositories/ducks';
+import felinesRepository from '../../repositories/feline';
+import mutantsRepository from '../../repositories/mutants';
+import nftsRepository from '../../repositories/nfts';
+import turtlesRepository from '../../repositories/turtles';
+import calculateNFTCleaningDate from '../../utils/calculateCleaningDate';
 
 const getAllNfts = async (): Promise<{
     ducks: DuckProps[];

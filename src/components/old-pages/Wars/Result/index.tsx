@@ -4,15 +4,15 @@ import { useDispatch } from 'react-redux';
 import type { WarsState } from '$shared/types';
 
 import { ROUTES } from '$/constants';
-import history from '$/services/history';
 import GameplayService from '$/services/Wars/GameplayService';
-import { reachGoalOnce } from '$/utils/reachGoal';
+import history from '$/services/history';
 import { cleanupGameplay } from '$/store/actions/wars.actions';
+import { reachGoalOnce } from '$/utils/reachGoal';
 
-import classes from './Result.module.sass';
 import Lost from '../../Wars2/Lost/Lost';
-import Victory from '../../Wars2/Victory/Victory';
 import NoWinners from '../../Wars2/NoWinners/NoWinners';
+import Victory from '../../Wars2/Victory/Victory';
+import classes from './Result.module.sass';
 
 interface ResultProps {
     wars: WarsState;

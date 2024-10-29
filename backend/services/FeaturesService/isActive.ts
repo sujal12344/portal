@@ -1,4 +1,4 @@
-import { FEATURE, type FeatureKey, type FeatureID } from '$shared/constants';
+import { FEATURE, type FeatureID, type FeatureKey } from '$shared/constants';
 
 import FeatureFlagModel from '../../models/mongo/feature-flags';
 import { isFeatureActive } from './utils';

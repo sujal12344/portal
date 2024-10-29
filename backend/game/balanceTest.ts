@@ -1,5 +1,5 @@
-import { GameplayActionTarget, GameplayActionType } from '$shared/enums';
 import { MAX_ROUND } from '$shared/constants';
+import { GameplayActionTarget, GameplayActionType } from '$shared/enums';
 import { shuffle } from '$shared/utils';
 
 import FightRoom from './FightRoom';

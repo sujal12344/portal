@@ -1,25 +1,25 @@
 import { FC, SyntheticEvent, useMemo } from 'react';
-import { useHistory, useParams } from 'react-router-dom';
 import { WithTranslation } from 'react-i18next';
+import { useHistory, useParams } from 'react-router-dom';
 
-import { ROUTES } from '$/constants';
-import getUrl from '$/utils/getUrl';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import AccordionContainer from '$/components/common/AccordionContainer';
+import { ROUTES } from '$/constants';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import getUrl from '$/utils/getUrl';
 
-import GuideEnum from './config';
-import PlayAndEarnItem from './components/PlayAndEarnItem';
-import TokensItem from './components/TokensItem';
-import DucksItem from './components/DucksItem';
-import MonetizationItem from './components/MonetizationItem';
-import DucklingsItem from './components/DucklingsItem';
-import CollectiveFarmsItem from './components/CollectiveFarmsItem';
 import CollectiveFarmsContent from './components/CollectiveFarmsContent';
-import PlayAndEarnContent from './components/PlayAndEarnContent';
-import TokensContent from './components/TokensContent';
-import DucksContent from './components/DucksContent';
+import CollectiveFarmsItem from './components/CollectiveFarmsItem';
 import DucklingsContent from './components/DucklingsContent';
+import DucklingsItem from './components/DucklingsItem';
+import DucksContent from './components/DucksContent';
+import DucksItem from './components/DucksItem';
 import MonetizationContent from './components/MonetizationContent';
+import MonetizationItem from './components/MonetizationItem';
+import PlayAndEarnContent from './components/PlayAndEarnContent';
+import PlayAndEarnItem from './components/PlayAndEarnItem';
+import TokensContent from './components/TokensContent';
+import TokensItem from './components/TokensItem';
+import GuideEnum from './config';
 
 const content = {
     [GuideEnum.PLAY_AND_EARN]: <PlayAndEarnContent />,

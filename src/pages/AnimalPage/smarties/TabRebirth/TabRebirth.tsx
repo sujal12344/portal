@@ -1,26 +1,26 @@
 import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
 import { useHistory, useParams } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 
 import swal from '@sweetalert/with-react';
 
 import { AnimalType } from '$shared/types/animals';
 
+import Button from '$/components/common/Button';
+import { ROUTES } from '$/constants';
+import { useAnimalDetailsV2 } from '$/hooks/animals';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { ROUTES } from '$/constants';
-import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
-import Button from '$/components/common/Button';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { authService } from '$/services/authentication';
 import { showErrorMessage } from '$/services/utils';
-import { useAnimalDetailsV2 } from '$/hooks/animals';
 
 import Header from '../../components/Header';
 import LockedIfBusy from '../../components/LockedIfBusy';
-import RebirthOutcomes from '../RebirthOutcomes/RebirthOutcomes';
 import { useOwnedByCurrentAddress } from '../../hooks';
+import RebirthOutcomes from '../RebirthOutcomes/RebirthOutcomes';
 import st from './TabRebirth.module.scss';
 
 type TabRebirthProps = {

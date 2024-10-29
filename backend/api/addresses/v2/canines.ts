@@ -5,9 +5,9 @@ import { httpClientErrorHandler } from '$shared/domain/exceptions';
 import { logError } from '$shared/services/log';
 
 import addressGuard from '../../../middlewares/address-guard';
-import { parseStringArray, parseSort, parsePagination } from '../../../utils';
 import cacheService from '../../../services/CacheService';
 import caninesService from '../../../services/CaninesService';
+import { parseNew, parsePagination, parseSort, parseStringArray } from '../../../utils';
 
 const addressCaninesRouter = express.Router();
 
@@ -27,9 +27,10 @@ addressCaninesRouter.get('/:address/canines/locked', addressGuard, async (req, r
     const { on } = parseFilters(req);
     const { page, size } = parsePagination(req);
     // const details: boolean = parseDetails(req);
+    const newurl: boolean = parseNew(req);
     const sort = parseSort(req);
     try {
-        const canines = await caninesService.fetchCaninesOnAddress(address, { on, page, size }, sort);
+        const canines = await caninesService.fetchCaninesOnAddress(address, { on, page, size, newurl }, sort);
 
         return res.status(200).json({ data: canines, error: null });
     } catch (error) {

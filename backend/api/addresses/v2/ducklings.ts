@@ -1,7 +1,7 @@
 import express from 'express';
 
-import { logError } from '$shared/services/log';
 import { httpClientErrorHandler } from '$shared/domain/exceptions';
+import { logError } from '$shared/services/log';
 
 import addressGuard from '../../../middlewares/address-guard';
 import ducklingsService from '../../../services/DucklingsService';

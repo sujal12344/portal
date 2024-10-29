@@ -1,6 +1,6 @@
 import { isDevEnv } from '../../utils';
-import NullGestureDetectionService from './NullGestureDetectionService';
 import DetectionService from './DetectionService';
+import NullGestureDetectionService from './NullGestureDetectionService';
 
 const detectionService = !isDevEnv() ? new DetectionService() : new NullGestureDetectionService();
 

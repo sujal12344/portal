@@ -1,22 +1,22 @@
-import { Link, Redirect, useLocation } from 'react-router-dom';
-import { Trans, useTranslation } from 'react-i18next';
 import { useContext } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
+import { Link, Redirect, useLocation } from 'react-router-dom';
 import { Modal, ModalBody } from 'reactstrap';
 
-import { AnimalType } from '$shared/types/animals';
-import { BreedingLinks } from '$shared/utils/links';
-import { singularize } from '$shared/utils';
 import { IArtefact } from '$shared/types';
+import { AnimalType } from '$shared/types/animals';
+import { singularize } from '$shared/utils';
+import { BreedingLinks } from '$shared/utils/links';
 
 import ExternalLink from '$/components/common/ExternalLink';
 import { ROUTES } from '$/constants';
-import ApplyFixGeneModalContent from '$/pages/DucklingPage/BredDucklingPage/smarties/TurnIntoDuckFixGene/hooks/ApplyFixGeneModalContent';
-import useAuth from '$/hooks/useAuth';
 import useArtefactUser from '$/hooks/items/useArtefactUser';
+import useAuth from '$/hooks/useAuth';
+import ApplyFixGeneModalContent from '$/pages/DucklingPage/BredDucklingPage/smarties/TurnIntoDuckFixGene/hooks/ApplyFixGeneModalContent';
 
 import st from '../AnimalBreedingPage.module.scss';
-import AnimalHatchingCard from './AnimalHatchingCard';
 import { claimContext } from '../context';
+import AnimalHatchingCard from './AnimalHatchingCard';
 
 type LeftTabContentProps = {
     url: string;

@@ -1,6 +1,6 @@
-import express from 'express';
-import axios from 'axios';
 import { getAssetID } from '$shared/domain/constants';
+import axios from 'axios';
+import express from 'express';
 
 const EGG_ASSET_ID = getAssetID('EGG');
 

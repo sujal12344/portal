@@ -1,17 +1,17 @@
+import { getAddress } from '$shared/domain/constants';
 import CommonCaninesService from '$shared/services/canines';
-import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '../constants';
-import auctionService from './AuctionService';
-import canineBreedingService from './CanineBreedingService';
-import CaninesIncubatorService from './CaninesIncubatorService';
-import scanService from './ScanService';
-import productionService from './ProductionService';
-import assetsService from './AssetsService';
-import helperService from './HelperService';
-import caninesFarmingService from './CaninesFarmingService';
 import { Pagination, Sort } from '$shared/types';
 import { Canine, EnrichedCanine } from '$shared/types/cache-api';
+import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '../constants';
+import assetsService from './AssetsService';
+import auctionService from './AuctionService';
 import cacheService from './CacheService';
-import { getAddress } from '$shared/domain/constants';
+import canineBreedingService from './CanineBreedingService';
+import caninesFarmingService from './CaninesFarmingService';
+import CaninesIncubatorService from './CaninesIncubatorService';
+import helperService from './HelperService';
+import productionService from './ProductionService';
+import scanService from './ScanService';
 
 class BackendCaninesService extends CommonCaninesService {
     breedingService = canineBreedingService;
@@ -49,10 +49,11 @@ class BackendCaninesService extends CommonCaninesService {
             unlocked?: boolean;
             rentedByMe?: boolean;
             details?: boolean;
+            newurl?: boolean;
         },
         sort?: Sort,
     ): Promise<{ data: EnrichedCanine[] | Canine[]; pagination: Pagination }> => {
-        const { unlocked, on, rentedByMe, size, page } = filters ?? {};
+        const { unlocked, on, rentedByMe, size, page, newurl } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersCanines(
             address,
             { on, unlocked, rentedByMe, page, size },
@@ -60,7 +61,9 @@ class BackendCaninesService extends CommonCaninesService {
         );
 
         if (!rentedByMe) {
-            const eggPrdInfo = await this.farmingService.addFarmingProduction(data);
+            const eggPrdInfo = newurl
+                ? await this.farmingService.addFarmingProductionAlternate(data)
+                : await this.farmingService.addFarmingProduction(data);
             return {
                 data: eggPrdInfo as EnrichedCanine[],
                 pagination,

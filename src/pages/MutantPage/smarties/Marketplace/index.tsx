@@ -1,15 +1,15 @@
 import { FC, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useQueryClient } from 'react-query';
 import { generatePath, useLocation } from 'react-router';
 import { useHistory, useParams } from 'react-router-dom';
-import { useQueryClient } from 'react-query';
-import { useTranslation } from 'react-i18next';
 
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { ROUTES } from '$/constants';
-import Input from '$/components/common/Input';
 import Button from '$/components/common/Button';
-import { EMutantTabs } from '$/types/mutant';
+import Input from '$/components/common/Input';
+import { ROUTES } from '$/constants';
 import useMutantDetails from '$/hooks/mutant/useMutantDetails';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { EMutantTabs } from '$/types/mutant';
 
 import useInitAuction from './hooks';
 import st from './Marketplace.module.scss';

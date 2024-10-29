@@ -1,9 +1,9 @@
 import { Trans } from 'react-i18next';
 import { useRecoilState } from 'recoil';
 
-import ActionButton from './ActionButton';
 import { ARTEFACT_LIST_MODAL_TYPE } from '../../constants';
 import { duckListModalTypeAtom } from '../../state/modals';
+import ActionButton from './ActionButton';
 
 const SelectArtefactToUseButton = (): JSX.Element => {
     const [, setCurrentModelType] = useRecoilState(duckListModalTypeAtom);

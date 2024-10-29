@@ -1,10 +1,10 @@
 import { VFC, useEffect } from 'react';
-import { useSetRecoilState } from 'recoil';
 import { useLocation } from 'react-router';
+import { useSetRecoilState } from 'recoil';
 
-import cryptoTabInitialValueAtom from '$/pages/BuyEggPage/state';
-import BuyEggPage from '$/pages/BuyEggPage';
 import Layout from '$/components/duck-hunt/Layout';
+import BuyEggPage from '$/pages/BuyEggPage';
+import cryptoTabInitialValueAtom from '$/pages/BuyEggPage/state';
 
 import PageHeader from './components/PageHeader';
 

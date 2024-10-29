@@ -1,7 +1,5 @@
-import React from 'react';
-
-import { useCollectiveFarmsBalance } from '$/hooks/farms';
 import Preloader from '$/components/common/Preloader';
+import { useCollectiveFarmsBalance } from '$/hooks/farms';
 
 import CollectiveFarmBalanceItem from './CollectiveFarmBalanceItem';
 

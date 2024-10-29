@@ -1,9 +1,9 @@
 import { Trans } from 'react-i18next';
 
+import DuckListItem from '../../components/DuckListItem';
 import DucksList from '../../components/DucksList';
 import TextBlock from '../../components/TextBlock';
 import TwoPartsTemplate from '../../components/TwoPartsTemplate';
-import DuckListItem from '../../components/DuckListItem';
 import st from './CoreTeam2Slide.module.scss';
 
 const CoreTeam2Slide = (): JSX.Element => (

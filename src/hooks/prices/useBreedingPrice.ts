@@ -1,5 +1,5 @@
-import useOracleStaticValue from '../oracle/useOracleStaticValue';
 import useDiscountedPrice from '../balances/useDiscountedPrice';
+import useOracleStaticValue from '../oracle/useOracleStaticValue';
 
 const useBreedingPrice = (): integer | undefined => {
     const { data: ducklingPrice } = useOracleStaticValue('ducklingPrice');

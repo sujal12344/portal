@@ -1,18 +1,18 @@
 import CommonProductionService from '$shared/services/production';
 
-import helperService from './HelperService';
 import breedingService from './BreedingService';
+import helperService from './HelperService';
 import incubatorService from './IncubatorService';
 
+import farmingService from './FarmingService';
+import mutantsBreedingService from './MutantsBreedingService';
 import breedingTurtlesService from './TurtlesBreedingService';
 import farmingTurtlesService from './TurtlesFarmingService';
 import incubatorTurtlesService from './TurtlesIncubatorService';
-import farmingService from './FarmingService';
 import veggFarmingService from './VeggFarmingService';
-import mutantsBreedingService from './MutantsBreedingService';
 
-import FelinesIncubatorService from './FelinesIncubatorService';
 import CaninesIncubatorService from './CaninesIncubatorService';
+import FelinesIncubatorService from './FelinesIncubatorService';
 
 import canineBreedingService from './CanineBreedingService';
 import felineBreedingService from './FelineBreedingService';

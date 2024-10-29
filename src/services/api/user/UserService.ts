@@ -1,13 +1,13 @@
 import axios from 'axios';
 
-import type { AuthSignature } from '$shared/types';
-import { getAddress } from '$shared/domain/constants';
-import { authParams } from '$shared/domain/auth';
 import { headersJson } from '$shared/constants';
+import { authParams } from '$shared/domain/auth';
+import { getAddress } from '$shared/domain/constants';
+import type { AuthSignature } from '$shared/types';
 import { urlString } from '$shared/utils';
 
-import type { ActivatedSkill, ActivatedSkills, SkillId, UserInfo } from '$/types/hunt';
 import { API_URL, NODE_URL } from '$/constants';
+import type { ActivatedSkill, ActivatedSkills, SkillId, UserInfo } from '$/types/hunt';
 
 import helperService from '../helper';
 

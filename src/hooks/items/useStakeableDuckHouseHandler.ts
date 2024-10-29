@@ -3,17 +3,17 @@ import { useTranslation } from 'react-i18next';
 
 import type { IArtefact } from '$shared/types';
 
-import transactionService from '$/services/api/transaction';
 import artefactService from '$/services/api/artefact';
+import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
+import { userWavesBalanceQueryKey } from '../balances/useBalance';
+import useOracleStaticValue from '../oracle/useOracleStaticValue';
+import useAuth from '../useAuth';
 import useEffectiveCallback from '../useEffectiveCallback';
 import useInvalidateQueryCache from '../useInvalidateQueryCache';
 import { artefactQueryKey } from './useArtefact';
-import { userWavesBalanceQueryKey } from '../balances/useBalance';
-import useAuth from '../useAuth';
-import useOracleStaticValue from '../oracle/useOracleStaticValue';
 
 const useStakeableDuckHouseHandler = ({ assetId, type, isStaked }: IArtefact): (() => Promise<void>) => {
     const { t } = useTranslation();

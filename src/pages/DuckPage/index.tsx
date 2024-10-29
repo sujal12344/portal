@@ -1,39 +1,39 @@
-import React, { FC, useMemo, useState } from 'react';
-import { generatePath, Redirect, Route, Switch } from 'react-router-dom';
 import cn from 'classnames';
+import { FC, useMemo, useState } from 'react';
+import { Redirect, Route, Switch, generatePath } from 'react-router-dom';
 
 import { DUCK_COLORS } from '$shared/constants';
 import { isJackpot } from '$shared/domain/ducks';
 import { AnimalType } from '$shared/types/animals';
 
-import { PerchProvider } from '$/hooks/items/UsePerches';
-import { ROUTES } from '$/constants';
-import { useDuckParams } from '$/hooks/duck';
-import { useRouteParams } from '$/hooks/react-router';
-import Title from '$/components/common/Title';
+import BackLink from '$/components/common/BackLink';
 import Preloader from '$/components/common/Preloader';
+import Title from '$/components/common/Title';
+import Achievements from '$/components/duck/Achievements';
 import DuckSoundPlayer from '$/components/duck/DuckSoundPlayer';
 import DuckTags from '$/components/duck/DuckTags';
-import Achievements from '$/components/duck/Achievements';
-import BackLink from '$/components/common/BackLink';
-import { isAssetId } from '$/utils/assets';
-import { VPerchProvider } from '$/hooks/items/useVPerches';
+import { ROUTES } from '$/constants';
+import { useDuckParams } from '$/hooks/duck';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
+import { PerchProvider } from '$/hooks/items/UsePerches';
+import { VPerchProvider } from '$/hooks/items/useVPerches';
+import { useRouteParams } from '$/hooks/react-router';
+import { isAssetId } from '$/utils/assets';
 
+import st from './DuckPage.module.scss';
+import { getTagsParams } from './config';
 import ImageCacheContext from './contexts/ImageCacheContext';
 import CosmeticItems from './smarties/CosmeticItems/CosmeticItems';
+import TabDuckRent from './smarties/TabDuckRent';
+import TabFarming from './smarties/TabFarming';
+import TabHunt from './smarties/TabHunt';
 import TabMain from './smarties/TabMain';
-import TabWars from './smarties/TabWars';
+import TabMakeABid from './smarties/TabMakeABid';
+import TabRebirth from './smarties/TabRebirth';
 import TabSend from './smarties/TabSend';
 import TabTrade from './smarties/TabTrade';
-import TabRebirth from './smarties/TabRebirth';
-import TabMakeABid from './smarties/TabMakeABid';
-import TabHunt from './smarties/TabHunt';
-import { getTagsParams } from './config';
-import st from './DuckPage.module.scss';
-import TabDuckRent from './smarties/TabDuckRent';
 import TabVeggFarming from './smarties/TabVeggFarming';
-import TabFarming from './smarties/TabFarming';
+import TabWars from './smarties/TabWars';
 
 interface Props {
     withoutHeader: boolean;

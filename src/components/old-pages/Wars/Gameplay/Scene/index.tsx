@@ -1,9 +1,9 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 
 import type { Gameplay, GameplayTurnState, WarsState } from '$shared/types';
 
-import classes from './Scene.module.sass';
 import HUD from './HUD';
+import classes from './Scene.module.sass';
 
 interface SceneProps {
     wars: WarsState;

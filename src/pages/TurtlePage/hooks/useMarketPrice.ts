@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom';
 
-import { getGenes } from '$/utils/ducks';
 import { useTurtleDetailsV2 } from '$/hooks/turtle';
+import { getGenes } from '$/utils/ducks';
 
 import useTurtleMarketPrice from './useTurtleMarketPrice';
 

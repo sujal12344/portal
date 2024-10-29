@@ -1,5 +1,7 @@
-import http from 'http';
-import { Client, Delayed, Room } from '@colyseus/core';
+import { MAX_ROUND, ROUND_DURATION, SIGN_GAME_TIMEOUT } from '$shared/constants';
+import { calculateDamage, calculateDefencePointsCount, calculateHeal } from '$shared/domain/gameplay';
+import { isAddress } from '$shared/domain/guards';
+import { GameplayActionType, GameplayEvents, WarsSignError } from '$shared/enums';
 import type {
     Gameplay,
     GameplayAction,
@@ -9,12 +11,13 @@ import type {
     GameplayTransactionType,
     GameplayTurnState,
 } from '$shared/types';
-import { isAddress } from '$shared/domain/guards';
-import { calculateDamage, calculateDefencePointsCount, calculateHeal } from '$shared/domain/gameplay';
-import { MAX_ROUND, ROUND_DURATION, SIGN_GAME_TIMEOUT } from '$shared/constants';
-import { GameplayActionType, GameplayEvents, WarsSignError } from '$shared/enums';
 import { shuffle } from '$shared/utils';
-import { getCardsByGene, MOVE_DUMMY } from './cards';
+import { Client, Delayed, Room } from '@colyseus/core';
+import http from 'http';
+import { setCacheData } from '../../backend/cache';
+import { verifyAuthentication } from '../middlewares/authGuard';
+import lapService from '../services/LapService';
+import { CycledCollection } from './CycledCollection';
 import FightGameplaySchema, {
     AvailableMovesSchema,
     GameplayMoveSchema,
@@ -24,16 +27,13 @@ import FightGameplaySchema, {
     GameplayRoundSchema,
     Poison,
 } from './FightGameplaySchema';
-import { CycledCollection } from './CycledCollection';
-import PlayerModel, { IPlayerDocument } from './models/player';
-import GameModel, { IGameDocument } from './models/game';
-import MatchModel from './models/match';
 import SignGameService from './SignGameService';
+import { MOVE_DUMMY, getCardsByGene } from './cards';
 import PlayersOnline from './meta/PlayersOnline';
 import DuckModel, { IDuckDocument } from './models/duck';
-import { verifyAuthentication } from '../middlewares/authGuard';
-import lapService from '../services/LapService';
-import { setCacheData } from '../../backend/cache';
+import GameModel, { IGameDocument } from './models/game';
+import MatchModel from './models/match';
+import PlayerModel, { IPlayerDocument } from './models/player';
 // import { basicLog } from '$shared/services/log/logging';
 
 interface Player {

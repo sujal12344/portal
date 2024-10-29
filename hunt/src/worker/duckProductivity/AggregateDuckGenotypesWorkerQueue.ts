@@ -1,10 +1,10 @@
 import Queue from 'bull';
 
-import aggregateDuckProductivityWorker from './AggregateDuckProductivityWorker';
 import { configService } from '../../config/ConfigService';
 import { HUNT_WORKER_PREFIX } from '../../constants';
 import { redisOptsFromUrl } from '../../domain/net';
 import { log } from '../../utils';
+import aggregateDuckProductivityWorker from './AggregateDuckProductivityWorker';
 
 const REDIS_URL = configService.getValue('REDIS_URL');
 const THREADS = 1;

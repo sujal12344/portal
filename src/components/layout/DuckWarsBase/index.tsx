@@ -1,11 +1,11 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 
-import useWindowSize from '$/hooks/useWindowSize';
 import Wrap from '$/components/common/Wrap';
+import useWindowSize from '$/hooks/useWindowSize';
 
-import Sidebar from './components/Sidebar';
-import Header from './components/Header';
 import styles from './Base.module.scss';
+import Header from './components/Header';
+import Sidebar from './components/Sidebar';
 
 const DuckWarsBase: FC = ({ children }) => {
     const { width } = useWindowSize();

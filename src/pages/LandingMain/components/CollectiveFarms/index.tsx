@@ -2,12 +2,12 @@ import cn from 'classnames';
 import { forwardRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ROUTES } from '$/constants';
 import Button from '$/components/common/Button';
+import { ROUTES } from '$/constants';
 
 import commonSt from '../../Landing.module.scss';
-import useData from './hooks';
 import st from './CollectiveFarms.module.scss';
+import useData from './hooks';
 
 interface Props {
     id: string;

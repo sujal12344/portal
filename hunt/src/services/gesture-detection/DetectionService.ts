@@ -1,12 +1,12 @@
-import * as fp from 'fingerpose';
 import dayjs from 'dayjs';
+import * as fp from 'fingerpose';
 
+import * as handPoseDetection from '@tensorflow-models/hand-pose-detection';
 import * as tf from '@tensorflow/tfjs';
 import * as tfn from '@tensorflow/tfjs-node';
-import * as handPoseDetection from '@tensorflow-models/hand-pose-detection';
 
-import userRepository from '../../repository/user';
 import appConfigService from '../../AppConfigService';
+import userRepository from '../../repository/user';
 import type IGestureDetectionService from './inteface';
 
 const gestures = [

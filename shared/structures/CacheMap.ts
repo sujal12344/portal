@@ -27,12 +27,15 @@ class CacheMap<K extends keyof any = string, D = any> {
     }
 
     getRecords(keys: K[]): Record<K, D> {
-        return keys.reduce((res, key) => {
-            if (this.has(key)) {
-                res[key] = this.get(key) as D;
-            }
-            return res;
-        }, {} as Record<K, D>);
+        return keys.reduce(
+            (res, key) => {
+                if (this.has(key)) {
+                    res[key] = this.get(key) as D;
+                }
+                return res;
+            },
+            {} as Record<K, D>,
+        );
     }
 
     set(key: K, data: D) {

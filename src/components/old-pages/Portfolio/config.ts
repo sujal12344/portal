@@ -3,8 +3,8 @@ import { TFunction } from 'react-i18next';
 
 import { IArtefact } from '$shared/types';
 
-import ducksService from '$/services/api/ducks';
 import { getOrderByTypes, Tabs } from '$/components/old-pages/Portfolio/misc';
+import ducksService from '$/services/api/ducks';
 
 export const ITEMS_PER_PAGE = 12;
 

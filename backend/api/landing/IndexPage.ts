@@ -1,12 +1,12 @@
+import express from 'express';
 import fs from 'fs';
 import path from 'path';
-import express from 'express';
 
-import { escapeHtml } from '../common';
-import ducksService from '../../services/DucksService';
-import turtlesService from '../../services/TurtlesService';
 import artefactService from '../../services/ArtefactService';
+import ducksService from '../../services/DucksService';
 import mutantsService from '../../services/MutantsService';
+import turtlesService from '../../services/TurtlesService';
+import { escapeHtml } from '../common';
 
 const indexPath = path.resolve(__dirname, '../build/index.html');
 const indexFileContent = fs.readFileSync(indexPath, { encoding: 'utf8' });

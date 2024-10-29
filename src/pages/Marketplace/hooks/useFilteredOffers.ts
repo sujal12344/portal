@@ -6,8 +6,8 @@ import { ICachedMarketplaceDuck } from '$shared/types';
 import usePrice from '$/hooks/exchangers/usePrice';
 
 import filtersAtom from '../state/filters';
-import getDefaultFilters from '../utils/filters';
 import { EDealTypes, EStrategies, IWithDuckParams, WithUsdAuctionData } from '../types';
+import getDefaultFilters from '../utils/filters';
 import useFilters from './useFilters';
 
 const { FARMING, COLLECTION, DUCK_HUNT } = EStrategies;

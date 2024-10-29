@@ -1,8 +1,8 @@
 import React from 'react';
 import { Trans } from 'react-i18next';
 
-import { IDuckDetailsV2 } from '$shared/types/ducks';
 import { IAnimalDetailsV2 } from '$shared/types/animals';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
 import { ITurtleDetailsV2 } from '$shared/types/turtles';
 
 import AnimalCard from './AnimalCard';

@@ -1,17 +1,17 @@
+import dayjs from 'dayjs';
+import i18n from 'i18next';
 import { ReactNode } from 'react';
 import { TFunction, Trans } from 'react-i18next';
-import i18n from 'i18next';
-import dayjs from 'dayjs';
 import { generatePath } from 'react-router-dom';
 
 import { AnimalType, IAnimalDetailsLocked, IAnimalDetailsV2 } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
-import getUrl from '$/utils/getUrl';
-import ROUTES from '$/constants/routes';
 import { Props as ButtonProps } from '$/components/common/Button';
-import Text from '$/components/common/Text';
 import ExternalLink from '$/components/common/ExternalLink';
+import Text from '$/components/common/Text';
+import ROUTES from '$/constants/routes';
+import getUrl from '$/utils/getUrl';
 // import { getPrice } from '$/utils/ducks';
 import iconFarming from '$/assets/svg/turtles/turtle-farming.svg';
 import iconRebirth from '$/assets/svg/turtles/turtle-rebirth.svg';

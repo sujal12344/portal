@@ -1,7 +1,7 @@
-import { ICollectiveFarmReward, ICollectiveFarms } from '$shared/types';
-import { headersJson, ONE_HOUR } from '$shared/constants';
+import { ONE_HOUR, headersJson } from '$shared/constants';
 import CommonCollectiveFarmService from '$shared/services/collective-farm';
 import { logError } from '$shared/services/log';
+import { ICollectiveFarmReward, ICollectiveFarms } from '$shared/types';
 import { withCache } from '$shared/utils';
 
 import helperService from '../helper';

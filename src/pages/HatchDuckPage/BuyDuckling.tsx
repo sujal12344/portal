@@ -1,20 +1,19 @@
-import React from 'react';
-import { generatePath } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { generatePath } from 'react-router';
 import { useHistory } from 'react-router-dom';
 
 import { toEggs } from '$shared/domain/amounts';
 
-import { ROUTES } from '$/constants';
+import ducklingIcon from '$/assets/svg/duckling.svg';
 import Button from '$/components/common/Button';
+import { ROUTES } from '$/constants';
+import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import useAuth from '$/hooks/useAuth';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
-import ducklingIcon from '$/assets/svg/duckling.svg';
 import { fixFloatRoundUp } from '$/utils/formatNumber';
 
 import st from './HatchDuckPage.module.scss';

@@ -1,17 +1,17 @@
-import React, { VFC } from 'react';
-import { useRecoilState } from 'recoil';
-import { Trans } from 'react-i18next';
 import cn from 'classnames';
+import { VFC } from 'react';
+import { Trans } from 'react-i18next';
+import { useRecoilState } from 'recoil';
 
-import { ROUTES } from '$/constants';
 import Button from '$/components/common/Button';
-import IntroView from '$/components/duck-hunt/IntroView';
-import Timer, { TimeFormatsEnum } from '$/components/common/Timer';
 import Text from '$/components/common/Text';
+import Timer, { TimeFormatsEnum } from '$/components/common/Timer';
+import HuntText from '$/components/duck-hunt/HuntText';
+import IntroView from '$/components/duck-hunt/IntroView';
+import { ROUTES } from '$/constants';
+import useAppConfig from '$/hooks/useAppConfig';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import HuntText from '$/components/duck-hunt/HuntText';
-import useAppConfig from '$/hooks/useAppConfig';
 
 import { timerIsFinishedAtom } from '../../states';
 import st from './Intro.module.scss';

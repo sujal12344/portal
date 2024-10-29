@@ -2,7 +2,7 @@ import { SkillType } from '$/types/hunt';
 
 import useUserSkills from './useUserSkills';
 
-export const BASE_STEALING_CHANCE = 30;
+const BASE_STEALING_CHANCE = 30;
 
 function useUserStealingChance(): number {
     const { data: skills } = useUserSkills();

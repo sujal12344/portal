@@ -1,29 +1,29 @@
-import React, { FC, useCallback, useState } from 'react';
+import { FC, useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
 import { Redirect, useHistory, useParams } from 'react-router-dom';
-import { useQueryClient } from 'react-query';
-import { useTranslation } from 'react-i18next';
 
 import { isAddress } from '$shared/domain/guards';
 
+import Button from '$/components/common/Button';
+import Input from '$/components/common/Input';
+import Text from '$/components/common/Text';
+import { ROUTES } from '$/constants';
+import useMutantDetails from '$/hooks/mutant/useMutantDetails';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
+import { EMutantTabs } from '$/types/mutant';
 import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
-import { ROUTES } from '$/constants';
-import Text from '$/components/common/Text';
-import Input from '$/components/common/Input';
-import Button from '$/components/common/Button';
-import useMutantDetails from '$/hooks/mutant/useMutantDetails';
-import { EMutantTabs } from '$/types/mutant';
 
+import Header from '../../components/Header';
 import LockedIfBusy from '../../components/LockedIfBusy';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import st from './TabSend.module.scss';
-import Header from '../../components/Header';
 
 const TabSend: FC = () => {
     const history = useHistory();

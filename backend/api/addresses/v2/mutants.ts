@@ -5,9 +5,9 @@ import { httpClientErrorHandler } from '$shared/domain/exceptions';
 import { logError } from '$shared/services/log';
 
 import addressGuard from '../../../middlewares/address-guard';
-import { parseStringArray, parseSort, parsePagination } from '../../../utils';
 import cacheService from '../../../services/CacheService';
 import mutantsService from '../../../services/MutantsService';
+import { parsePagination, parseSort, parseStringArray } from '../../../utils';
 
 const addressMutantsRouter = express.Router();
 

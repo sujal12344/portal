@@ -1,16 +1,16 @@
-import { useQuery, UseQueryResult } from 'react-query';
 import { uniqBy } from 'ramda';
+import { useQuery, UseQueryResult } from 'react-query';
 
 import { ANIMAL_PREFIXES } from '$shared/enums';
-import { PossibleAnimal } from '$shared/types/animals';
 import { WithRarityParams } from '$shared/types';
+import { PossibleAnimal } from '$shared/types/animals';
 
 import breedingService from '$/services/api/breeding';
 import caninesBreedingService from '$/services/api/canines-breeding/instance';
 import felineBreedingService from '$/services/api/feline-breeding';
-import turtlesBreedingService from '$/services/api/turtles-breeding';
-import productionService from '$/services/api/production';
 import mutantsBreedingService from '$/services/api/mutants-breeding';
+import productionService from '$/services/api/production';
+import turtlesBreedingService from '$/services/api/turtles-breeding';
 
 export const chanceToGetAnimalQueryKey = (firstAnimalName: string, secondAnimalName: string): string[] => [
     'chances-to-get-animal-from',

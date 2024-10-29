@@ -1,42 +1,42 @@
 import { configService } from '../../../../cache-common/ConfigService';
-import type { AssetStateUpdate, ParsedTransaction } from '../../types';
-import { getChangedAsset, getNftType } from '../../domain/nfts';
-import { findDataEntryByKey, getNewOwnerOfAsset } from '../../domain/filters';
 import {
     getDuckColor,
     getDuckGeneration,
     getGenesTemplate,
+    isAnimal,
     isDuck,
     isDuckling,
     isMutant,
-    isAnimal,
     isTurtle,
 } from '../../domain/ducks';
+import { findDataEntryByKey, getNewOwnerOfAsset } from '../../domain/filters';
+import { getChangedAsset, getNftType } from '../../domain/nfts';
 import { getInvocation } from '../../domain/updates';
-import nftsRepository from '../../repositories/nfts';
 import ducksRepository from '../../repositories/ducks';
+import nftsRepository from '../../repositories/nfts';
+import turtlesRepository from '../../repositories/turtles';
+import type { AssetStateUpdate, ParsedTransaction } from '../../types';
 import DucksAchievementsProcessor from '../achievements/DucksAchievementsProcessor';
 import DucklingsProcessor from '../ducklings/DucklingsProcessor';
 import localCache from '../local-cache';
-import setDucksParentingRelations from './setDucksParentingRelations';
-import setDucklingsParentingRelations from './setDucklingsParentingRelations';
 import getDucksParents from './getDucksParents';
-import turtlesRepository from '../../repositories/turtles';
+import setDucklingsParentingRelations from './setDucklingsParentingRelations';
+import setDucksParentingRelations from './setDucksParentingRelations';
 
-import setTurtlesParentingRelations from './setTurtlesParentingRelations';
-import getTurtlesParents from './getTurtlesParents';
-import { sendMessage } from '../telegram';
 import { getGenesMutantTemplate } from '../../domain/mutants';
-import getMutantsParents from './getMutantsParents';
 import mutantsRepository from '../../repositories/mutants';
+import { adaptAnimalRepository } from '../../utils/adaptAnimalRepository';
+import calculateTurtleBasePower from '../../utils/calculateTurtleBasePower';
+import MutantsAchievementsProcessor from '../achievements/MutantsAchievementsProcessor';
+import TurtlesAchievementsProcessor from '../achievements/TurtleAchievementsProcessor';
+import { sendMessage } from '../telegram';
+import getAnimalsParents from './getAnimalsParents';
+import getMutantsParents from './getMutantsParents';
+import getTurtlesParents from './getTurtlesParents';
+import setAnimalParentingRelations from './setAnimalParentingRelations';
 import setMutantsParentingRelations from './setMutantsParentingRelations';
 import { updateParentsAnimals } from './setOffsprigRelations';
-import { adaptAnimalRepository } from '../../utils/adaptAnimalRepository';
-import getAnimalsParents from './getAnimalsParents';
-import setAnimalParentingRelations from './setAnimalParentingRelations';
-import calculateTurtleBasePower from '../../utils/calculateTurtleBasePower';
-import TurtlesAchievementsProcessor from '../achievements/TurtleAchievementsProcessor';
-import MutantsAchievementsProcessor from '../achievements/MutantsAchievementsProcessor';
+import setTurtlesParentingRelations from './setTurtlesParentingRelations';
 
 const DUCK_INCUBATOR_DAPP_ADDRESS = configService.getValue('DUCK_INCUBATOR_DAPP_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS');

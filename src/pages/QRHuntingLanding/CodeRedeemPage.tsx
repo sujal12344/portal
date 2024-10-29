@@ -1,20 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import { useSetRecoilState } from 'recoil';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { useSetRecoilState } from 'recoil';
 
 import { QR_HUNT_ERROR_CODE } from '$shared/enums';
 
+import PageLoader from '$/components/common/PageLoader';
 import { APP_URL } from '$/constants';
 import useAuth from '$/hooks/useAuth';
-import PageLoader from '$/components/common/PageLoader';
 
+import FinishedPage from './FinishedPage';
+import LandingTemplate from './LandingTemplate';
+import { useQrHuntContext } from './QrHuntContext';
 import { AlreadyRedeemed, IncorrectLink } from './components/FailedScreen';
 import Intro from './components/Intro';
-import { collectAtom } from './state/participants';
 import { useIsFinished } from './hooks';
-import { useQrHuntContext } from './QrHuntContext';
-import LandingTemplate from './LandingTemplate';
-import FinishedPage from './FinishedPage';
+import { collectAtom } from './state/participants';
 
 const CodeRedeemPage = (): JSX.Element => {
     const { userAddress } = useAuth();

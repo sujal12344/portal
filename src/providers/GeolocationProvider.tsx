@@ -1,8 +1,8 @@
-import React, { ReactNode, useEffect, useMemo, useState } from 'react';
+import { ReactNode, useEffect, useMemo, useState } from 'react';
 
-import type { UserGeolocation } from '$/types';
 import { subscribeToGeolocation } from '$/browser/geolocation';
 import { CurrentGeolocationProvider } from '$/hooks/useCurrentGeolocation';
+import type { UserGeolocation } from '$/types';
 
 interface Props {
     children: ReactNode | ReactNode[];

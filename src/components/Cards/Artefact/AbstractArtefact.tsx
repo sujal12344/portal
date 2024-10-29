@@ -1,18 +1,18 @@
-import React, { FC, ReactNode, useMemo } from 'react';
-import { generatePath } from 'react-router';
+import { FC, ReactNode, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { generatePath } from 'react-router';
 
 import type { IArtefact } from '$shared/types';
 
-import artefactService from '$/services/api/artefact';
-import { ROUTES } from '$/constants';
-import { TDuckCardFooter } from '$/types/duck';
-import Title from '$/components/common/Title';
 import Tag from '$/components/common/Tag';
+import Title from '$/components/common/Title';
+import { ROUTES } from '$/constants';
+import artefactService from '$/services/api/artefact';
+import { TDuckCardFooter } from '$/types/duck';
 
 import { Card } from '../Card';
-import st from './Artefact.module.scss';
 import { getButtonDisabled } from '../Duck/config';
+import st from './Artefact.module.scss';
 
 interface IProps {
     isAuth?: boolean;

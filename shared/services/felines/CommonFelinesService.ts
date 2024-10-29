@@ -1,6 +1,5 @@
 import { FELINE_COLORS, FELINE_GENERATION_NAMES, FelineColorNames, Felines } from '$shared/constants/felines';
 import { getAddress } from '$shared/domain/constants';
-import { EnrichedFeline, Feline } from '$shared/types/cache-api';
 import CommonAnimalsService from '../animals/CommonAnimalsService';
 
 const FELINES_INCUBATOR_DAPP = getAddress('FELINES_INCUBATOR_DAPP');

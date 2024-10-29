@@ -1,5 +1,5 @@
-import { ComponentProps, FC, useCallback } from 'react';
 import cn from 'classnames';
+import { ComponentProps, FC, useCallback } from 'react';
 import { NavLink } from 'react-router-dom';
 
 import AccordionSummary, { TitleProps } from '$/components/common/AccordionSummary';

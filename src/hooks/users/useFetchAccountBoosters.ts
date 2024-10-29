@@ -1,7 +1,7 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import { AccountBoosterType } from '$shared/types/artefacts';
 import { ONE_MINUTE } from '$shared/constants';
+import { AccountBoosterType } from '$shared/types/artefacts';
 
 import accountBoosterService from '$/services/api/account-boosters';
 

@@ -1,6 +1,6 @@
-import React, { ReactNode } from 'react';
-import { Button } from 'reactstrap';
 import cn from 'classnames';
+import { ReactNode } from 'react';
+import { Button } from 'reactstrap';
 
 import { noop } from '$shared/utils';
 

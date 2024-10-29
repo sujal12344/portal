@@ -1,9 +1,9 @@
 import { configService } from '../../../../cache-common/ConfigService';
 
-import type { ParsedTransaction } from '../../types';
 import { getIssuedAssets } from '../../domain/nfts';
-import localCache from '../local-cache';
 import dataStateRepository from '../../repositories/data-state';
+import type { ParsedTransaction } from '../../types';
+import localCache from '../local-cache';
 
 const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
 

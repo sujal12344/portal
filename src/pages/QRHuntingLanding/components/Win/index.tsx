@@ -3,10 +3,10 @@ import { useRecoilValue } from 'recoil';
 
 import { QR_HUNT_WIN_TYPE } from '$shared/enums';
 
-import { ROUTES } from '$/constants';
+import Button from '$/components/common/Button';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
+import { ROUTES } from '$/constants';
 import useAuth from '$/hooks/useAuth';
 import getUrl from '$/utils/getUrl';
 

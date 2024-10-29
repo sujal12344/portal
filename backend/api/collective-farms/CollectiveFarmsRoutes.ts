@@ -1,7 +1,7 @@
 import express from 'express';
 
-import { log, logError } from '$shared/services/log';
 import { httpClientErrorHandler } from '$shared/domain/exceptions';
+import { log, logError } from '$shared/services/log';
 
 import collectRewards from '../../cron/collect-rewards';
 import { collectFarmingReward } from '../../cron/collective-farms-oracle';

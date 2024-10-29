@@ -3,10 +3,10 @@ import { Route, Switch } from 'react-router-dom';
 
 import { AnimalType } from '$shared/types/animals';
 
-import ROUTES from '$/constants/routes';
-import Base from '$/components/layout/Base';
-import PageLoader from '$/components/common/PageLoader';
 import { ONBOARDING } from '$/browser/localStorage';
+import PageLoader from '$/components/common/PageLoader';
+import Base from '$/components/layout/Base';
+import ROUTES from '$/constants/routes';
 import useLocalStorage from '$/hooks/local-storage';
 import StatisticsStatsDetails from '$/pages/StatisticsStatsDetails';
 import StatsPlayerDetails from '$/pages/StatsPlayersDetails';

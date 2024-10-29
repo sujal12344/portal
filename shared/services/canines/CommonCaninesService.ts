@@ -1,6 +1,5 @@
 import { CANINE_COLORS, CANINE_GENERATION_NAMES, CanineColorNames, Canines } from '$shared/constants/canines';
 import { getAddress } from '$shared/domain/constants';
-import { Canine, EnrichedCanine } from '$shared/types/cache-api';
 import CommonAnimalsService from '../animals';
 
 const CANINES_BREEDER_DAPP_ADDRESS = getAddress('CANINES_BREEDER_DAPP');

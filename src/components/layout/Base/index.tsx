@@ -1,11 +1,11 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 
-import Sidebar from '$/components/layout/Sidebar';
-import Header from '$/components/layout/Header';
 import GameHeader from '$/components/layout/GameHeader';
+import Header from '$/components/layout/Header';
+import Sidebar from '$/components/layout/Sidebar';
 
-import useBaseData from './hooks';
 import st from './Base.module.scss';
+import useBaseData from './hooks';
 
 const Base: FC = ({ children }) => {
     const isFullscreen = useBaseData();

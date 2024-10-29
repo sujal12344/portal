@@ -2,10 +2,10 @@ import { useQuery, UseQueryResult } from 'react-query';
 
 import { HatchingAnimalsParams } from '$shared/types/animals';
 
-import canineBreedingService from '$/services/api/canines-breeding';
-import turtlesBreedingService from '$/services/api/turtles-breeding';
-import felineBreedingService from '$/services/api/feline-breeding';
 import breedingService from '$/services/api/breeding';
+import canineBreedingService from '$/services/api/canines-breeding';
+import felineBreedingService from '$/services/api/feline-breeding';
+import turtlesBreedingService from '$/services/api/turtles-breeding';
 
 export const breedingCaninesQueryKey = (address: addressId): string[] => ['breeding-canines', address];
 

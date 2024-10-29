@@ -1,9 +1,9 @@
-import React, { RefObject } from 'react';
 import cn from 'classnames';
+import { RefObject } from 'react';
 
+import st from './GradientSection.module.scss';
 import GradientSectionEnum from './config';
 import useGradientObserver from './hooks';
-import st from './GradientSection.module.scss';
 
 interface Props {
     farmsRef: RefObject<HTMLDivElement>;

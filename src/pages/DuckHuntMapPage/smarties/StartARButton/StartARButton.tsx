@@ -1,11 +1,10 @@
-import React from 'react';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 
-import Icon from '$/components/common/Icon';
-import Button from '$/components/common/Button';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { requestDeviceOrientation } from '$/browser/permissions';
 import arCube from '$/assets/sprite/ar-cube.svg';
+import { requestDeviceOrientation } from '$/browser/permissions';
+import Button from '$/components/common/Button';
+import Icon from '$/components/common/Icon';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { arSceneOpenedAtom, eggIsNearAtom } from '../../state';
 import st from './StartARButton.module.css';

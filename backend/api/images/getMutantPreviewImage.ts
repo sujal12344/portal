@@ -1,17 +1,17 @@
-import fs from 'fs';
 import { isDevEnv } from '$shared/utils';
+import fs from 'fs';
 
-import { escapeHtml } from '../common';
-import scanService from '../../services/ScanService';
 import auctionService from '../../services/AuctionService';
+import scanService from '../../services/ScanService';
+import { escapeHtml } from '../common';
 
 import { IMAGES_SERVICE_URL } from '../../constants';
 
-import { getEggPrice, getWavesPrice } from './utils/tokenPrice';
-import { filesContent } from './utils/importFiles';
-import { getMutantPreviewColorSubstrate } from './utils/colorSubstrate';
 import mutantsService from '../../services/MutantsService';
 import { formatCurrency, renderImage } from './getDuckPreviewImage';
+import { getMutantPreviewColorSubstrate } from './utils/colorSubstrate';
+import { filesContent } from './utils/importFiles';
+import { getEggPrice, getWavesPrice } from './utils/tokenPrice';
 
 export const getMutantPreviewImage = async (id: string, auctionId?: string): Promise<string | void | Buffer> => {
     const mutant = await mutantsService.getOneMutantDetailsV2(id);

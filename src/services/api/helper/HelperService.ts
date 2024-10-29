@@ -2,12 +2,13 @@ import axios, { AxiosInstance } from 'axios';
 
 import CommonHelperService from '$shared/services/helper';
 
-import { API_URL, BLOCKCHAIN_URL, DOMAIN_HOST, NODE_URL, SCAN_URL } from '$/constants';
 import { getDeviceId } from '$/browser/localStorage';
+import { API_URL, BLOCKCHAIN_URL, CACHE_READER_URL, DOMAIN_HOST, NODE_URL, SCAN_URL } from '$/constants';
 
 import packageJson from '../../../../package.json';
 
 class FrontendHelperService extends CommonHelperService {
+    CACHE_READER_URL = CACHE_READER_URL;
     http: AxiosInstance;
 
     API_URL = API_URL;

@@ -1,7 +1,7 @@
 import cn from 'classnames';
 
-import shortenString from '$/utils/shortenString';
 import { LeaderboardRow } from '$/types/hunt';
+import shortenString from '$/utils/shortenString';
 
 import goldenEgg from '../../assets/golden-egg.png';
 import st from './LeaderboardTable.module.scss';

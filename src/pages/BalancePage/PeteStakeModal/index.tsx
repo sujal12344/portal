@@ -1,16 +1,16 @@
-import React, { FC, useCallback, useState } from 'react';
-import { useRecoilState } from 'recoil';
+import { FC, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useRecoilState } from 'recoil';
 
 import { noop } from '$shared/utils';
 
-import Title from '$/components/common/Title';
-import Range from '$/components/common/Range';
-import Modal from '$/components/common/Modal';
 import Button from '$/components/common/Button';
-import { useOnEscapePress } from '$/hooks/useToggleOpen';
-import useAuth from '$/hooks/useAuth';
+import Modal from '$/components/common/Modal';
+import Range from '$/components/common/Range';
+import Title from '$/components/common/Title';
 import { usePeteStakedToken } from '$/hooks/pete/usePete';
+import useAuth from '$/hooks/useAuth';
+import { useOnEscapePress } from '$/hooks/useToggleOpen';
 import peteService from '$/services/api/pete';
 
 import { useBalance, usePetesHandler, useSliderHandler } from '../hooks';

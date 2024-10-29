@@ -4,14 +4,14 @@ import { Trans, useTranslation, withTranslation } from 'react-i18next';
 import type { WithRarityParams } from '$shared/types';
 import { PossibleMutant } from '$shared/types/mutants';
 
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import ButtonGroup from '$/components/common/ButtonGroup';
-import { FarmPowerProbabilityDiagramData } from '$/types/browser/farmPowerProbabilityDiagramData';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import breedingService from '$/services/api/breeding';
+import { FarmPowerProbabilityDiagramData } from '$/types/browser/farmPowerProbabilityDiagramData';
 
 import GenotypeRarityProbabilityTable from './GenotypeRarityProbabilityTable';
-import RarityProbabilityTable from './RarityProbabilityTable';
 import RarityProbabilityDiagram from './RarityProbabilityDiagram';
+import RarityProbabilityTable from './RarityProbabilityTable';
 
 import './ChanceGetMutant.scss';
 

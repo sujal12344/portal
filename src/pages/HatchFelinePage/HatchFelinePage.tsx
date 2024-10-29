@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next';
 import Button from '$/components/common/Button';
 import useFelineHatchPrice from '$/hooks/prices/useFelineHatchPrice';
 
-import st from '../HatchPage/HatchPage.module.scss';
-import { cardsData } from './config';
 import HatchPage from '../HatchPage';
-import usePageData from './hooks/usePageData';
+import st from '../HatchPage/HatchPage.module.scss';
 import HatchingFeline from './HatchingFeline';
+import { cardsData } from './config';
+import usePageData from './hooks/usePageData';
 
 const HatchFelinePage = (): JSX.Element => {
     const { t } = useTranslation();

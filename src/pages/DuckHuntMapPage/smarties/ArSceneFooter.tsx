@@ -4,8 +4,8 @@ import { useRecoilValue } from 'recoil';
 import Button from '$/components/common/Button';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import arSceneEventBus from './ARScene/ARSceneEventBus';
 import { arSceneCanCaptureAtom } from '../state';
+import arSceneEventBus from './ARScene/ARSceneEventBus';
 
 const ArSceneFooter = (): JSX.Element | null => {
     const [eggHasBeenCaptured, setEggHasBeenCaptured] = useState(false);

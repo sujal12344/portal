@@ -1,6 +1,6 @@
 import { AccountsApi, type StateData } from 'waves-grpc-services-client';
-import { measureTimeSpent } from '../utils';
 import { configService } from '../config/ConfigService';
+import { measureTimeSpent } from '../utils';
 
 class QueuedAccountsApi extends AccountsApi {
     protected queue: Array<() => Promise<StateData[]>> = [];

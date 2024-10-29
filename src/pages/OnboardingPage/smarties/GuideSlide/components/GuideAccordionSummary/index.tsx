@@ -1,4 +1,4 @@
-import { FC, ComponentProps } from 'react';
+import { ComponentProps, FC } from 'react';
 
 import AccordionSummary from '$/components/common/AccordionSummary';
 

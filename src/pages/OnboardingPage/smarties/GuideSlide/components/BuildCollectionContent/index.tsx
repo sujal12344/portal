@@ -1,5 +1,5 @@
-import imgDucks from './assets/ducks.svg';
 import GuideContent from '../../../../components/GuideContent';
+import imgDucks from './assets/ducks.svg';
 
 const BuildCollectionContent = (): JSX.Element => (
     <GuideContent

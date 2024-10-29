@@ -1,18 +1,18 @@
 import CommonProductionService from '$shared/services/production';
 
-import helperService from '../helper';
 import breedingService from '../breeding';
+import canineBreedingService from '../canines-breeding';
+import caninesIncubatorService from '../canines-incubator';
+import farmingService from '../farming';
+import felineBreedingService from '../feline-breeding';
+import felinesIncubatorService from '../felines-incubator';
+import helperService from '../helper';
 import incubatorService from '../incubator';
+import mutantsBreedingService from '../mutants-breeding';
 import breedingTurtlesService from '../turtles-breeding';
 import farmingTurtlesService from '../turtles-farming';
 import incubatorTurtlesService from '../turtles-incubator';
-import farmingService from '../farming';
-import mutantsBreedingService from '../mutants-breeding';
 import veggFarmingService from '../vegg-farming';
-import canineBreedingService from '../canines-breeding';
-import felineBreedingService from '../feline-breeding';
-import felinesIncubatorService from '../felines-incubator';
-import caninesIncubatorService from '../canines-incubator';
 
 class FrontendProductionService extends CommonProductionService {
     helperService = helperService;

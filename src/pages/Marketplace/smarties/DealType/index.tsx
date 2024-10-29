@@ -1,6 +1,6 @@
+import cn from 'classnames';
 import { FC, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import cn from 'classnames';
 
 import Title from '$/components/common/Title';
 

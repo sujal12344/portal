@@ -1,22 +1,22 @@
 import express from 'express';
 
-import collectionFarmsRouter from './collective-farms';
-import transactionsRouter from './transactions';
 import addressesRouter from './addresses';
-import ducklingsRouter from './ducklings';
-import itemsRouter from './items';
-import ducksRouter from './ducks';
-import turtlesRouter from './turtles';
 import auctionsRouter from './auctions';
-import rentalDucksRouter from './rental-ducks';
-import healthRouter from './health';
-import statisticsRouter from './statistics';
 import boostersRouter from './boosters';
-import richlistRouter from './richlist';
+import caninesRouter from './canines';
+import collectionFarmsRouter from './collective-farms';
+import ducklingsRouter from './ducklings';
+import ducksRouter from './ducks';
+import felinesRouter from './felines';
+import healthRouter from './health';
+import itemsRouter from './items';
 import mutantsRouter from './mutants';
 import nftsRouter from './nfts';
-import caninesRouter from './canines';
-import felinesRouter from './felines';
+import rentalDucksRouter from './rental-ducks';
+import richlistRouter from './richlist';
+import statisticsRouter from './statistics';
+import transactionsRouter from './transactions';
+import turtlesRouter from './turtles';
 
 const apiRouter = express.Router();
 

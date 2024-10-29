@@ -3,10 +3,10 @@ import { useQuery } from 'react-query';
 import { int } from '$shared/utils';
 
 import useCoupons from '$/hooks/balances/useCoupons';
-import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import felinesIncubatorService from '$/services/api/felines-incubator';
+import pricesAndBalanceService from '$/services/api/prices-and-balance';
 
-export const felineHatchPriceQueryKey = (): string[] => ['last-feline-hatch-price'];
+const felineHatchPriceQueryKey = (): string[] => ['last-feline-hatch-price'];
 
 const useFelineHatchPrice = (): eggint => {
     const { data: coupons } = useCoupons();

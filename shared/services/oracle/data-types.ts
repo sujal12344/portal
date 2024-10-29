@@ -21,7 +21,7 @@ export type MarketPlaceFeeArtefacts = ContractIntegerData<'static_marketPlaceFee
 export type RebirthAddress = ContractStringData<'static_rebirthAddress', addressId>;
 export type RefContractAddress = ContractStringData<'static_refContractAddress', addressId>;
 export type SeaGateway = ContractStringData<'static_seaGateway', addressId>;
-export type SwopPromoAddress = ContractStringData<'static_swopPromoAddress', addressId>;
+//export type SwopPromoAddress = ContractStringData<'static_swopPromoAddress', addressId>;
 export type TrustedContracts = ContractStringData<'static_trustedContracts'>;
 export type WearablesAddress = ContractStringData<'static_wearablesAddress', addressId>;
 export type DucklingPrice = ContractIntegerData<'static_ducklingPrice'>;
@@ -64,7 +64,7 @@ export type AllData =
     | RebirthAddress
     | RefContractAddress
     | SeaGateway
-    | SwopPromoAddress
+    //    | SwopPromoAddress
     | TrustedContracts
     | WearablesAddress
     | DucklingPrice

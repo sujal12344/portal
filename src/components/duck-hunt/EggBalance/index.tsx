@@ -1,12 +1,12 @@
-import { VFC } from 'react';
 import cn from 'classnames';
+import { VFC } from 'react';
 import { Link } from 'react-router-dom';
 
 import { roundAmount } from '$shared/domain/amounts';
 import DECIMALS from '$shared/domain/decimals';
 
-import { useSpiceBalance } from '$/hooks/balances';
 import ROUTES from '$/constants/routes';
+import { useSpiceBalance } from '$/hooks/balances';
 
 import st from './EggBalance.module.scss';
 

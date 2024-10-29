@@ -1,8 +1,8 @@
-import type { AssetDetails, DuckAchievements, IMarketPrice, TurtleAchievements } from '../../types';
-import type CommonHelperService from '../helper';
-import { chunkUpBy, urlString } from '../../utils';
-import { mutantId } from '../mutants-farming/data-types';
 import { MutantAchievements } from '$shared/types/scan';
+import type { AssetDetails, DuckAchievements, IMarketPrice, TurtleAchievements } from '../../types';
+import { chunkUpBy, urlString } from '../../utils';
+import type CommonHelperService from '../helper';
+import { mutantId } from '../mutants-farming/data-types';
 
 abstract class CommonScanService {
     protected abstract SCAN_URL: string;

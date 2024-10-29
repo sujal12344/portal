@@ -29,7 +29,9 @@
         @include circle(16);
         @include transitions(transform);
         background-color: $color-white;
-        box-shadow: 0 0 2px transparentize($color-black, 0.92), 0 2px 24px transparentize($color-black, 0.92);
+        box-shadow:
+            0 0 2px transparentize($color-black, 0.92),
+            0 2px 24px transparentize($color-black, 0.92);
         content: '';
         display: block;
     }

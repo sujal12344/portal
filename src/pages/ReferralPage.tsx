@@ -1,10 +1,10 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 
 import { isAddress } from '$shared/domain/guards';
 
-import referralService from '$/services/api/referral';
 import { setReferrerAddress } from '$/browser/localStorage';
+import referralService from '$/services/api/referral';
 
 import LandingMain from './LandingMain';
 

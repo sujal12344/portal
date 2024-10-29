@@ -1,24 +1,24 @@
-import { useSelector } from 'react-redux';
-import { useHistory, useParams } from 'react-router-dom';
-import { generatePath } from 'react-router';
-import { useQueryClient } from 'react-query';
-import { useTranslation } from 'react-i18next';
-import { useRecoilState } from 'recoil';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useQueryClient } from 'react-query';
+import { useSelector } from 'react-redux';
+import { generatePath } from 'react-router';
+import { useHistory, useParams } from 'react-router-dom';
+import { useRecoilState } from 'recoil';
 
 import { ONE_DAY } from '$shared/constants';
 
+import { ROUTES } from '$/constants';
+import useDappStatic from '$/hooks/dapp/useDappStatic';
 import { useDuckDetails } from '$/hooks/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { authService } from '$/services/authentication';
-import transactionService from '$/services/api/transaction';
 import duckHuntService from '$/services/api/duck-hunt';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
 import { showSuccessMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
-import showError from '$/utils/showError';
-import { ROUTES } from '$/constants';
 import { EDuckTabs } from '$/types/duck';
-import useDappStatic from '$/hooks/dapp/useDappStatic';
+import showError from '$/utils/showError';
 
 import { useImageCacheReset } from '../../../hooks';
 import { rentDurationAtom, rentRatioAtom } from '../state';

@@ -1,10 +1,10 @@
 import { useMutation, UseMutationResult, useQuery, UseQueryResult } from 'react-query';
 
-import type { HuntUserSettings } from '$/types';
 import useAuth from '$/hooks/useAuth';
-import duckHuntService from '$/services/api/duck-hunt';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import duckHuntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
+import type { HuntUserSettings } from '$/types';
 
 const huntUserSettingsQueryKey = (address: string): string[] => ['hunt-user-settings', address];
 

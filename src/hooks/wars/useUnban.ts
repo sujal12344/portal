@@ -1,7 +1,7 @@
 import { useMutation, UseMutationResult } from 'react-query';
 
-import adminService from '$/services/api/admin/AdminService';
 import useAuth from '$/hooks/useAuth';
+import adminService from '$/services/api/admin/AdminService';
 import { showErrorMessage } from '$/services/utils';
 
 const useUnban = (): UseMutationResult<void, unknown, { userAddress: string; gameId: string }> => {

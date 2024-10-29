@@ -1,11 +1,11 @@
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router';
 import { useSelector } from 'react-redux';
+import { useLocation } from 'react-router';
 
-import { ROUTES } from '$/constants';
 import { getAcceptedTerms } from '$/browser/localStorage';
-import { authAddressSelector } from '$/store/selectors';
+import { ROUTES } from '$/constants';
 import { useUnseenAnnouncements } from '$/hooks/announcements';
+import { authAddressSelector } from '$/store/selectors';
 
 import { TERMS_ID } from './config';
 

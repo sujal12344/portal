@@ -1,8 +1,8 @@
 import { ChangeEventHandler, useState } from 'react';
 
+import useRentalStaticKeys from '$/hooks/marketplace-rental/useRentalStaticKeys';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { MAX_REWARD_RATIO, MIN_REWARD_RATIO } from '$/pages/MarketplaceRental/constants';
-import useRentalStaticKeys from '$/hooks/marketplace-rental/useRentalStaticKeys';
 
 const DEFAULT = '50';
 

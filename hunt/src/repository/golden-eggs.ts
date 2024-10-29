@@ -1,23 +1,23 @@
-import type { FilterQuery } from 'mongoose';
 import * as geolib from 'geolib';
+import type { FilterQuery } from 'mongoose';
 
+import dayjs from 'dayjs';
 import {
     IDateParams,
     IDeletedEgg,
     IGoldenEgg,
     ILeaderboardItem,
+    ILeaderboardParams,
     IOpenedEggsInfoByAddress,
     IOpenedEggsStatsByDate,
     LocationTypesEnum,
     RewardTypesEnum,
     TLocation,
     TReward,
-    ILeaderboardParams,
 } from '../config/types';
 import { ONE_DAY, UNKNOWN_ADDRESS } from '../constants';
 import { goldenEggModel, mongoService, userLocationModel } from '../database';
 import { isReadonly, log } from '../utils';
-import dayjs from 'dayjs';
 
 const getEggsFilterQuery = ({ from, to }: IDateParams): FilterQuery<IGoldenEgg> => {
     const query: FilterQuery<IGoldenEgg> = {};

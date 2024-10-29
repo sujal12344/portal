@@ -1,9 +1,9 @@
 import { VFC } from 'react';
 
-import DuckHuntSuccessPage from '../features/pages/DuckHuntSuccessPage';
-import { BuyCryptoStepsEnum } from '../features/types';
 import { BuyWithCryptoProvider, ProviderProps } from '../features/context';
 import useBuyWithCrypto from '../features/context/hooks';
+import DuckHuntSuccessPage from '../features/pages/DuckHuntSuccessPage';
+import { BuyCryptoStepsEnum } from '../features/types';
 import ExchangesListView from '../features/views/ExchangesListView';
 import et from '../features/views/ExchangesListView/ExchangesListView.module.scss';
 import st from './BuyWithCryptoContent.module.scss';

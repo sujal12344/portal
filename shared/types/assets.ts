@@ -1,5 +1,4 @@
 import type { Worlds } from '../enums';
-import { AuctionDetails } from './auctions';
 
 export type NftName =
     | `DUCK-${string}-${string}`

@@ -1,14 +1,14 @@
 import cn from 'classnames';
-import React, { useMemo } from 'react';
 import iterare from 'iterare';
+import { useMemo } from 'react';
 
 import { type IteratorWithOperators } from 'iterare/lib/iterate';
 
-import { AdminHuntDailyCaughtEggsReward, AdminUserWithEggs } from '$/types/duck';
 import Checkbox from '$/components/common/Checkbox';
-import { useCheckboxState } from '$/hooks/form-elements';
-import Text from '$/components/common/Text';
 import Spinner from '$/components/common/Spinner';
+import Text from '$/components/common/Text';
+import { useCheckboxState } from '$/hooks/form-elements';
+import { AdminHuntDailyCaughtEggsReward, AdminUserWithEggs } from '$/types/duck';
 import { pipe, when } from '$/utils/functional';
 
 import HuntDailyCaughtEggsTableRow from '../HuntDailyCaughtEggsTableRow';

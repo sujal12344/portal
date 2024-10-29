@@ -406,7 +406,9 @@ button.swal-button.swal-button--confirm.bg-success {
 
 .swal2-modal,
 .swal-modal {
-    box-shadow: 0 0 2px rgba(0, 0, 0, 0.4), 0 0 24px rgba(0, 0, 0, 0.56);
+    box-shadow:
+        0 0 2px rgba(0, 0, 0, 0.4),
+        0 0 24px rgba(0, 0, 0, 0.56);
     border-radius: 20px !important;
 }
 

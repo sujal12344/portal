@@ -1,12 +1,12 @@
+import cn from 'classnames';
+import dayjs from 'dayjs';
 import { FC, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import dayjs from 'dayjs';
-import cn from 'classnames';
 
-import { SHORT_DATE_MONTH, SHORT_DATE_MONTH_YEAR } from '$/constants';
 import Button from '$/components/common/Button';
-import Title from '$/components/common/Title';
 import Text from '$/components/common/Text';
+import Title from '$/components/common/Title';
+import { SHORT_DATE_MONTH, SHORT_DATE_MONTH_YEAR } from '$/constants';
 
 import st from './NewsCard.module.scss';
 import { useObserve } from './hooks';

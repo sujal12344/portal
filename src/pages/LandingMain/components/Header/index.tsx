@@ -1,6 +1,6 @@
-import React, { MouseEvent, useCallback, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { MouseEvent, useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { COMMUNITY_LINK, TELEGRAM_LINK, TWITTER_LINK } from '$shared/constants/socials';
 

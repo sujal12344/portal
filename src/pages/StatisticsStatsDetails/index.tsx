@@ -8,11 +8,11 @@ import { LapItem, ObjLapItem } from '$shared/types/warsStats';
 import Button from '$/components/common/Button';
 
 import st from './StatisticsStatsDetails.module.css';
-import useStatsDetails from './hook/useStatsDetails';
 import TableDesktop from './components/TableDesktop';
 import TableMobile from './components/TableMobile';
 import TotalItemsDesktop from './components/TotalItemsDesktop';
 import TotalItemsMobile from './components/TotalItemsMobile';
+import useStatsDetails from './hook/useStatsDetails';
 
 interface Props {
     lapid: string;

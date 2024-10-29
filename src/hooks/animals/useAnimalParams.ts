@@ -3,10 +3,10 @@ import { useMemo } from 'react';
 import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 import caninesService from '$/services/api/canines/instance';
-import felinesService from '$/services/api/felines/instance';
-import turtlesService from '$/services/api/turtles';
 import ducksService from '$/services/api/ducks';
+import felinesService from '$/services/api/felines/instance';
 import mutantsService from '$/services/api/mutants';
+import turtlesService from '$/services/api/turtles';
 
 interface IUseAnimalParams {
     assetId: string;

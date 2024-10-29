@@ -1,8 +1,8 @@
-import type { AddressAssetBalance, ContractData, AddressWavesBalance } from '../types';
 import { ONE_SECOND } from '../constants';
-import type CommonHelperService from './helper';
-import { urlString } from '../utils';
 import CacheMap from '../structures/CacheMap';
+import type { AddressAssetBalance, AddressWavesBalance, ContractData } from '../types';
+import { urlString } from '../utils';
+import type CommonHelperService from './helper';
 import { ReferralRanking, UserReference } from './referrals/data-types';
 
 type DataMap<Data extends ContractData> = { [T in Data as T['key']]: T['value'] };
@@ -50,7 +50,7 @@ abstract class AbstractDataFetcher<AllData extends ContractData = ContractData> 
 
     fetchDataByKeys = async <D extends ContractData>(
         keys: string[],
-        options: { avoidCache?: boolean; sequentially?: boolean } = {},
+        options: { avoidCache?: boolean; sequentially?: boolean; useCache?: boolean } = {},
     ): Promise<D[]> => {
         try {
             return this.helperService.fetchContractDataByKeys<D>(this.DAPP_ADDRESS, keys, options);

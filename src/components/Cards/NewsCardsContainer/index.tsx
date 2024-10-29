@@ -1,5 +1,5 @@
-import { Children } from 'react';
 import cn from 'classnames';
+import { Children } from 'react';
 
 import FlipButton from './FlipButton';
 import { useHorizontalScrollable } from './hooks';

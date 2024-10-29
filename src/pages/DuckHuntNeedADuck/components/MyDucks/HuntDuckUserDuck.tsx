@@ -1,22 +1,22 @@
-import React, { useMemo } from 'react';
-import { useHistory } from 'react-router-dom';
-import { generatePath } from 'react-router';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { generatePath } from 'react-router';
+import { useHistory } from 'react-router-dom';
 
-import type { AssetDetails, WithHuntParams } from '$shared/types';
 import { DECIMAL } from '$shared/constants';
+import type { AssetDetails, WithHuntParams } from '$shared/types';
 
-import { ROUTES } from '$/constants';
-import Text from '$/components/common/Text';
 import HuntDuck from '$/components/Cards/HuntDuck';
-import { showErrorMessage } from '$/services/utils';
-import transactionService from '$/services/api/transaction';
-import duckHuntService from '$/services/api/duck-hunt';
-import { authService } from '$/services/authentication';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import Text from '$/components/common/Text';
+import { ROUTES } from '$/constants';
 import useDappStatic from '$/hooks/dapp/useDappStatic';
-import useAuth from '$/hooks/useAuth';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import duckHuntService from '$/services/api/duck-hunt';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showErrorMessage } from '$/services/utils';
 
 import st from './MyDucks.module.scss';
 

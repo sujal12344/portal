@@ -1,5 +1,5 @@
-import type { WarsState } from '$shared/types';
 import { WarsStage } from '$shared/enums';
+import type { WarsState } from '$shared/types';
 import { shuffle } from '$shared/utils';
 
 import {

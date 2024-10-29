@@ -3,14 +3,14 @@ import { useEffect, useState } from 'react';
 import { type HatchingDuckParams, type ILastBlockHeader } from '$shared/types';
 import { HatchingAnimalsParams } from '$shared/types/animals';
 
-import useAuth from '$/hooks/useAuth';
+import { useBreedingDucks } from '$/hooks/animals/useBreeding';
+import { userEGGBalanceQueryKey, userWavesBalanceQueryKey } from '$/hooks/balances';
 import useLastBlock, { lastBlockQueryKey } from '$/hooks/blockchain/useLastBlock';
+import { ducksForBreedingQueryKey } from '$/hooks/duck/useDucksForBreeding';
 import useHatchingDucks, { hatchingDucksQueryKey } from '$/hooks/duck/useHatchingDucks';
+import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { ducksForBreedingQueryKey } from '$/hooks/duck/useDucksForBreeding';
-import { userEGGBalanceQueryKey, userWavesBalanceQueryKey } from '$/hooks/balances';
-import { useBreedingDucks } from '$/hooks/animals/useBreeding';
 import babyDuckService from '$/services/api/baby-duck';
 
 interface PageData {

@@ -1,22 +1,22 @@
-import React, { FC, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useSelector } from 'react-redux';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
+import { Link } from 'react-router-dom';
 
 import { isDevEnv } from '$shared/utils';
 
 import icoClose from '$/assets/svg/close.svg';
 import icoSearch from '$/assets/svg/search.svg';
-import { authSelector } from '$/store/selectors';
-import ROUTES from '$/constants/routes';
 import Input from '$/components/common/Input';
-import Notifier from '$/components/layout/Notifier';
 import BalanceWidget from '$/components/layout/BalanceWidget';
+import Notifier from '$/components/layout/Notifier';
+import ROUTES from '$/constants/routes';
 import { useEventBackgroundHasAnimations } from '$/hooks/features/useEventStyles';
+import { authSelector } from '$/store/selectors';
 
-import useSearch from './hooks';
 import st from './HeaderActions.module.scss';
+import useSearch from './hooks';
 
 interface IProps {
     className?: string;

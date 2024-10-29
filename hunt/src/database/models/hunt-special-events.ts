@@ -1,5 +1,5 @@
 import { model, Schema } from 'mongoose';
-import { RewardTypesEnum, IHuntSpecialEvent } from '../../config/types';
+import { IHuntSpecialEvent, RewardTypesEnum } from '../../config/types';
 
 const huntSpecialEvent = new Schema<IHuntSpecialEvent>({
     name: { type: Schema.Types.String },

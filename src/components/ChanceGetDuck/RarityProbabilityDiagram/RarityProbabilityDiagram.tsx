@@ -3,8 +3,8 @@ import HighchartsReact from 'highcharts-react-official';
 import Highcharts from 'highcharts/highstock';
 import variablePie from 'highcharts/modules/variable-pie';
 
-import './RarityProbabilityDiagram.scss';
 import { FarmPowerProbabilityDiagramData } from '$/types/browser/farmPowerProbabilityDiagramData';
+import './RarityProbabilityDiagram.scss';
 
 variablePie(Highcharts);
 

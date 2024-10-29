@@ -1,23 +1,23 @@
-import { useSelector } from 'react-redux';
-import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 import { useHistory } from 'react-router';
 
 import { ICachedMarketplaceDuck } from '$shared/types';
 
+import { ROUTES } from '$/constants';
+import { marketplaceOffersQueryKey } from '$/hooks/marketplace-rental';
+import useRentalStaticKeys from '$/hooks/marketplace-rental/useRentalStaticKeys';
+import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { authService } from '$/services/authentication';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import duckHuntService from '$/services/api/duck-hunt';
+import rentalDucksService from '$/services/api/rental-ducks';
 import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
 import { showSuccessMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
 import showError from '$/utils/showError';
-import useAuth from '$/hooks/useAuth';
-import { ROUTES } from '$/constants';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { marketplaceOffersQueryKey } from '$/hooks/marketplace-rental';
-import useRentalStaticKeys from '$/hooks/marketplace-rental/useRentalStaticKeys';
-import rentalDucksService from '$/services/api/rental-ducks';
-import duckHuntService from '$/services/api/duck-hunt';
 
 import { getDuckRentFee } from '../utils';
 

@@ -1,8 +1,8 @@
-import type { AuctionsFilters, Internal, NftsAuctionsFilters, Paged, Pagination, Sort } from '../types';
-import auctionsRepository from '../repository/auctions-repository';
 import { withFallbackPaging } from '../domain/api';
-import NotFoundException from '../exceptions/NotFoundException';
 import BadRequestException from '../exceptions/BadRequestException';
+import NotFoundException from '../exceptions/NotFoundException';
+import auctionsRepository from '../repository/auctions-repository';
+import type { AuctionsFilters, Internal, NftsAuctionsFilters, Paged, Pagination, Sort } from '../types';
 
 export const getAuction = async (auctionId: string) => {
     const [auction] = await auctionsRepository.getAuctions({ auctionIds: [auctionId] });

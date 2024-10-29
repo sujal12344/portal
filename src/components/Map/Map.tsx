@@ -1,11 +1,11 @@
-import React, { ReactNode, useEffect, useMemo, useState } from 'react';
+import { ReactNode, useEffect, useMemo, useState } from 'react';
 
-import { MapController, mapLoader } from '$/services/maps';
-import useHuntTheme from '$/hooks/themes/useHuntTheme';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
+import useHuntTheme from '$/hooks/themes/useHuntTheme';
+import { MapController, mapLoader } from '$/services/maps';
 
-import { MapProvider } from './MapProvider';
 import './Map.css';
+import { MapProvider } from './MapProvider';
 
 interface Props {
     height?: number | string;

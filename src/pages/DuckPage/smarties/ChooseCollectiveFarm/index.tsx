@@ -1,17 +1,17 @@
-import React, { FC, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import IsolatedScroll from 'react-isolated-scroll';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import IsolatedScroll from 'react-isolated-scroll';
+import { useParams } from 'react-router-dom';
 
 import icoArrow from '$/assets/svg/arrow.svg';
-import { TFarmsWithStats, useCollectiveFarmsWithStats } from '$/hooks/farms';
-import { useDuckAtWarsDetails, useDuckDetails } from '$/hooks/duck';
-import { useToggleOpen } from '$/hooks/useToggleOpen';
-import { separateThousands } from '$/utils/formatNumber';
+import Spinner from '$/components/common/Spinner';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import Spinner from '$/components/common/Spinner';
+import { useDuckAtWarsDetails, useDuckDetails } from '$/hooks/duck';
+import { TFarmsWithStats, useCollectiveFarmsWithStats } from '$/hooks/farms';
+import { useToggleOpen } from '$/hooks/useToggleOpen';
+import { separateThousands } from '$/utils/formatNumber';
 
 import { getCurrentFarmData } from '../../config';
 import st from './ChooseCollectiveFarm.module.scss';

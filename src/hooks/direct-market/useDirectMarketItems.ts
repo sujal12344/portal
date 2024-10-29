@@ -1,7 +1,7 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import type { ArtefactType, DirectMarketItemData } from '$shared/types';
 import { ONE_MINUTE } from '$shared/constants';
+import type { ArtefactType, DirectMarketItemData } from '$shared/types';
 
 import marketService from '$/services/api/market';
 

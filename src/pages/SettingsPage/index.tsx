@@ -1,7 +1,7 @@
-import React, { FC, useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { Trans, withTranslation } from 'react-i18next';
 import { i18n as Ti18n } from 'i18next';
+import { FC, useEffect, useState } from 'react';
+import { Trans, withTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 
 import { AVAILABLE_LANGUAGES } from '$/constants/lang';
 

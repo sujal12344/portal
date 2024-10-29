@@ -2,8 +2,8 @@ import { useRecoilState, useSetRecoilState } from 'recoil';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import sortsAtom, { Sorts } from '../state/sorts';
 import paginationAtom from '../state/pagination';
+import sortsAtom, { Sorts } from '../state/sorts';
 import useQueryParam, { TUseQueryParams } from './useQueryParam';
 
 function useSorts<K extends keyof Sorts>(paramName: K): TUseQueryParams<Sorts[K]> {

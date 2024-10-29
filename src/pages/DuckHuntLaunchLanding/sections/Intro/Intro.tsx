@@ -1,5 +1,5 @@
-import introImg from '../../assets/intro.svg';
 import introEmojiImg from '../../assets/intro-emoji.png';
+import introImg from '../../assets/intro.svg';
 import st from './Intro.module.css';
 
 const Intro = (): JSX.Element => (

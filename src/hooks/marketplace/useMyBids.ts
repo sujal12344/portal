@@ -1,6 +1,7 @@
 import { useQuery, UseQueryResult } from 'react-query';
 import { useSelector } from 'react-redux';
 
+import { ONE_MINUTE } from '$shared/constants';
 import type {
     AssetDetails,
     WithAchievements,
@@ -8,15 +9,14 @@ import type {
     WithFertility,
     WithRarityParams,
 } from '$shared/types';
-import { ONE_MINUTE } from '$shared/constants';
 import { chunkUpBy } from '$shared/utils';
 
-import { authSelector } from '$/store/selectors';
-import ducksService from '$/services/api/ducks';
-import auctionService from '$/services/api/auctions';
 import assetsService from '$/services/api/assets';
-import productionService from '$/services/api/production';
+import auctionService from '$/services/api/auctions';
 import breedingService from '$/services/api/breeding';
+import ducksService from '$/services/api/ducks';
+import productionService from '$/services/api/production';
+import { authSelector } from '$/store/selectors';
 
 export const myBidsQueryKey = (address: addressId): string[] => ['my-bids', address];
 

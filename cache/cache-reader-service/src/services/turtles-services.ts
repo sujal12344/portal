@@ -1,8 +1,7 @@
-import type { External, Internal, Paged, Pagination, Sort, UserAnimalsFilters } from '../types';
-import turtlesRepository from '../repository/turtles-repository';
-import { calculateRarity } from '../domain/ducks'; // TODO: turtles
 import { withFallbackPaging } from '../domain/api';
 import NotFoundException from '../exceptions/NotFoundException';
+import turtlesRepository from '../repository/turtles-repository';
+import type { External, Internal, Paged, Pagination, Sort, UserAnimalsFilters } from '../types';
 
 const convertTurtleProps = (turtleProps: Internal.TurtleProps): External.TurtleProps => ({
     assetId: turtleProps.assetId,

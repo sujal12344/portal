@@ -1,17 +1,17 @@
-import { FC } from 'react';
 import cn from 'classnames';
+import { FC } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
-import imgHatch from '$/assets/svg/button-circles/eggs.svg';
 import imgDollar from '$/assets/svg/button-circles/dollar.svg';
-import ExternalLink from '$/components/common/ExternalLink';
+import imgHatch from '$/assets/svg/button-circles/eggs.svg';
 import Button from '$/components/common/Button';
-import ROUTES from '$/constants/routes';
+import ExternalLink from '$/components/common/ExternalLink';
 import Text from '$/components/common/Text';
+import ROUTES from '$/constants/routes';
 
+import st from '../../GuideSlide.module.scss';
 import GuideEnum from '../../config';
 import GuideAccordionSummary from '../GuideAccordionSummary';
-import st from '../../GuideSlide.module.scss';
 
 interface Props {
     activeId: GuideEnum;

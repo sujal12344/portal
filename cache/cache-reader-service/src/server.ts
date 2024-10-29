@@ -1,10 +1,10 @@
-import './sentry';
-import express from 'express';
-import cors from 'cors';
-import axios from 'axios';
 import * as Sentry from '@sentry/node';
+import axios from 'axios';
+import cors from 'cors';
+import express from 'express';
 import { configService } from '../../cache-common/ConfigService';
 import apiRouter from './api';
+import './sentry';
 
 const port = process.env.PORT || configService.getValue('READER_PORT') || 8002;
 

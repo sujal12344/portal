@@ -1,14 +1,13 @@
-import React from 'react';
 import { useSetRecoilState } from 'recoil';
 
-import Text from '$/components/common/Text';
 import Button from '$/components/common/Button';
+import Text from '$/components/common/Text';
 import { ROUTES } from '$/constants';
-import useAuth from '$/hooks/useAuth';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { currentUserHuntStats } from '$/hooks/hunt/useCurrentUserHuntStats';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
+import { currentUserHuntStats } from '$/hooks/hunt/useCurrentUserHuntStats';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 
 import { arSceneOpenedAtom, nearestEggAtom, rewardAtom, rewardErrorAtom } from '../../state';
 import classes from './Reward.module.css';

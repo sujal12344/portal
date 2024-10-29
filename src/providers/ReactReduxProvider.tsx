@@ -1,6 +1,6 @@
-import React, { type ReactNode } from 'react';
-import type { Store } from 'redux';
+import { type ReactNode } from 'react';
 import { Provider } from 'react-redux';
+import type { Store } from 'redux';
 
 interface Props {
     store: Store;

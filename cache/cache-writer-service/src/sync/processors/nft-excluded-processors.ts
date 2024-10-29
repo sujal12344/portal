@@ -1,9 +1,9 @@
 import axios from 'axios';
 import { configService } from '../../../../cache-common/ConfigService';
-import ducksRepository from '../../repositories/ducks';
-import turtlesRepository from '../../repositories/turtles';
 import caninesRepository from '../../repositories/canine';
+import ducksRepository from '../../repositories/ducks';
 import felinesRepository from '../../repositories/feline';
+import turtlesRepository from '../../repositories/turtles';
 
 const NODE_URL = configService.getValue('NODE_URL');
 const DUCK_REBIRTH_DAPP_ADDRESS = configService.getValue('DUCK_REBIRTH_DAPP_ADDRESS');

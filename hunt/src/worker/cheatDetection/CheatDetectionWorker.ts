@@ -1,10 +1,10 @@
-import { ONE_MINUTE } from '../../constants';
 import cheatsDetectionService from '../../CheatsDetectionService';
+import { ONE_MINUTE } from '../../constants';
 import userLocationsRepository from '../../repository/user-locations';
 import cheatsService from '../../services/cheats';
 import {
-    CheatDetectionWorkerQueue,
     CheatDetectionWorkerMaintainQueue,
+    CheatDetectionWorkerQueue,
     GetCheatsWorkerQueue,
 } from './CheatDetectionWorkerQueue';
 

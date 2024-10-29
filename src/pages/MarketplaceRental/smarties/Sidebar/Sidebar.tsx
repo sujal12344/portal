@@ -1,23 +1,23 @@
+import cn from 'classnames';
 import { FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import cn from 'classnames';
 
 import { MarketplaceLinks } from '$shared/utils/links';
 
-import icoSliders from '$/assets/sprite/sliders.svg';
 import icoClose from '$/assets/sprite/close.svg';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import icoSliders from '$/assets/sprite/sliders.svg';
+import ExternalLink from '$/components/common/ExternalLink';
 import Icon from '$/components/common/Icon';
 import useAuth from '$/hooks/useAuth';
-import ExternalLink from '$/components/common/ExternalLink';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import Productivity from '../Productivity';
-import RewardRatio from '../RewardRatio';
-import OrderBy from '../OrderBy';
-import st from './Sidebar.module.scss';
 import Capacity from '../Capacity';
 import LockTimeInDays from '../LockTimeInDays';
+import OrderBy from '../OrderBy';
+import Productivity from '../Productivity';
+import RewardRatio from '../RewardRatio';
 import YourRentedDucks from '../YourRentedDucks';
+import st from './Sidebar.module.scss';
 
 interface IProps {
     className?: string;

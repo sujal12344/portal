@@ -1,5 +1,3 @@
-import React from 'react';
-
 import type { IArtefact } from '$shared/types';
 
 import AbstractArtefact from './AbstractArtefact';

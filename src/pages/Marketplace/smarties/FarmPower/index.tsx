@@ -1,14 +1,14 @@
 import { FC } from 'react';
 import { Trans } from 'react-i18next';
 
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { separateThousands } from '$/utils/formatNumber';
+import RangeDouble from '$/components/common/RangeDouble';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import RangeDouble from '$/components/common/RangeDouble';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { separateThousands } from '$/utils/formatNumber';
 
-import { useFilters } from '../../hooks';
 import { MAX_FARM_POWER_TO } from '../../constants';
+import { useFilters } from '../../hooks';
 import st from './FarmPower.module.scss';
 
 interface IProps {

@@ -1,7 +1,7 @@
 import { Schema } from 'mongoose';
 
-import type { Announcement, AnnouncementModelType } from './types';
 import { cacheMongoose } from '../index';
+import type { Announcement, AnnouncementModelType } from './types';
 
 const { Types } = Schema;
 

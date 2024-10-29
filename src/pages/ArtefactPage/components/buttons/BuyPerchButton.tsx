@@ -1,11 +1,10 @@
-import React from 'react';
 import { Trans } from 'react-i18next';
 import { useSetRecoilState } from 'recoil';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import { perchListModalTypeAtom } from '../../state/modals';
 import { PERCH_LIST_MODAL_TYPE } from '../../constants';
+import { perchListModalTypeAtom } from '../../state/modals';
 import ActionButton from './ActionButton';
 
 const BuyPerchButton = (): JSX.Element => {

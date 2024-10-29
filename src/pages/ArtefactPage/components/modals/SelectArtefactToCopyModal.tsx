@@ -1,26 +1,26 @@
-import { useRecoilState } from 'recoil';
 import { useEffect, useState } from 'react';
-import { useHistory } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { useHistory } from 'react-router';
+import { useRecoilState } from 'recoil';
 
 import { IArtefact } from '$shared/types';
 
-import artefactService from '$/services/api/artefact';
 import SelectArtefactForArtefactModal from '$/components/old-pages/Portfolio/components/Modals/ArtefactModal/SelectArtefactForArtefactModal';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import transactionService from '$/services/api/transaction';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import useAuth from '$/hooks/useAuth';
-import { authService } from '$/services/authentication';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import { artefactQueryKey } from '$/hooks/items/useArtefact';
 import { ROUTES } from '$/constants';
+import { artefactQueryKey } from '$/hooks/items/useArtefact';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
+import artefactService from '$/services/api/artefact';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
 import { ARTEFACT_LIST_MODAL_TYPE } from '../../constants';
-import { duckListModalTypeAtom } from '../../state/modals';
 import usePageData from '../../hooks/usePageData';
+import { duckListModalTypeAtom } from '../../state/modals';
 
 const SelectArtefactToCopyModal = (): JSX.Element => {
     const { artefact } = usePageData();

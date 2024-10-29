@@ -1,7 +1,7 @@
 import 'dotenv-flow/config';
-import CheatDetectionWorker from './CheatDetectionWorker';
 import { mongoService } from '../../database';
 import { log } from '../../utils';
+import CheatDetectionWorker from './CheatDetectionWorker';
 
 mongoService
     .connectMongoose()

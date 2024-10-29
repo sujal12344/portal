@@ -7,7 +7,9 @@ import { sleep } from '$shared/utils';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
+import { BuyWithCryptoContext } from '../../context';
 import { useAMMStats } from '../../hooks/useAMMStats';
+import useClaim from '../../hooks/useClaim';
 import useDeposit from '../../hooks/useDeposit';
 import useWithdraw from '../../hooks/useWithdraw';
 import Chart from './Chart';
@@ -16,8 +18,6 @@ import MyPoolBalance from './MyPoolBalance';
 import PoolComposition from './PoolComposition';
 import st from './Statistics.module.css';
 import TotalItem from './TotalItem';
-import useClaim from '../../hooks/useClaim';
-import { BuyWithCryptoContext } from '../../context';
 
 const Statistics: FC = () => {
     const { selectedPool, detailsAssets } = useContext(BuyWithCryptoContext);

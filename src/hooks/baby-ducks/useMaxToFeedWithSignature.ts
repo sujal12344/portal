@@ -1,7 +1,7 @@
 import { useQuery, type UseQueryResult } from 'react-query';
 
-import type { IMaxToFeedWithSignature } from '$shared/types';
 import { ONE_MINUTE } from '$shared/constants';
+import type { IMaxToFeedWithSignature } from '$shared/types';
 
 import babyDuckService from '$/services/api/baby-duck';
 

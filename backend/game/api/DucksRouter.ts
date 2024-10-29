@@ -2,15 +2,15 @@ import express from 'express';
 
 import type { IDuckType, IDucksStatsItem } from '$shared/types';
 
+import { WarsResponseMessage } from '$shared/enums/wars';
+import { basicLog } from '$shared/services/log/logging';
+import { calculateSuspensionTime } from '$shared/services/wars/utils/suspension';
+import { getCacheData } from '../../../backend/cache';
 import authGuard from '../../middlewares/authGuard';
+import PlayerFighterLimiter from '../meta/PlayerFighterLimiter';
 import DuckModel from '../models/duck';
 import GameModel from '../models/game';
 import PlayerModel from '../models/player';
-import PlayerFighterLimiter from '../meta/PlayerFighterLimiter';
-import { WarsResponseMessage } from '$shared/enums/wars';
-import { getCacheData } from '../../../backend/cache';
-import { basicLog } from '$shared/services/log/logging';
-import { calculateSuspensionTime } from '$shared/services/wars/utils/suspension';
 
 const DucksRouter = express.Router();
 

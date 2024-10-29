@@ -1,11 +1,11 @@
+import { isAddress } from '$shared/domain/guards';
+import { log } from '$shared/services/log';
 import type { CacheApi, DuckConnection, DuckProps, Sort } from '$shared/types';
 import { toRecord } from '$shared/utils';
-import { log } from '$shared/services/log';
-import { isAddress } from '$shared/domain/guards';
 
-import { get, getMany, getPaginated } from './common';
-import BadRequestException from '../../exceptions/BadRequestException';
 import { Paged } from '$shared/types/cache-api';
+import BadRequestException from '../../exceptions/BadRequestException';
+import { get, getMany, getPaginated } from './common';
 
 export const fetchDucksProps = async (filters: {
     assetId?: duckId | duckId[];

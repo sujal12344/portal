@@ -1,5 +1,5 @@
-import { Model } from 'mongoose';
 import { QR_HUNT_EVENT } from '$shared/enums';
+import { Model } from 'mongoose';
 
 export type QrHuntDevice = {
     deviceId: string;

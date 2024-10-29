@@ -1,22 +1,22 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { getAddress } from '$shared/domain/constants';
+import { isAddress } from '$shared/domain/guards';
 import CommonTurtlesService from '$shared/services/turtles';
 import { ITurtlesDetails } from '$shared/types';
-import { urlString } from '$shared/utils';
-import { isAddress } from '$shared/domain/guards';
-import { getAddress } from '$shared/domain/constants';
 import { IAnimalDetailsV2 } from '$shared/types/animals';
-import { ITurtleDetailsV2, ITurtleDetailsLocked } from '$shared/types/turtles';
+import { ITurtleDetailsLocked, ITurtleDetailsV2 } from '$shared/types/turtles';
+import { urlString } from '$shared/utils';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
 
-import helperService from '../helper';
 import assetsService from '../assets';
-import turtlesIncubatorService from '../turtles-incubator';
-import productionService from '../production';
 import auctionService from '../auctions';
+import helperService from '../helper';
+import productionService from '../production';
+import scanService from '../scan';
 import turtlesBreedingService from '../turtles-breeding';
 import turtleFarmingService from '../turtles-farming';
-import scanService from '../scan';
+import turtlesIncubatorService from '../turtles-incubator';
 
 class FrontendTurtleService extends CommonTurtlesService {
     breedingService = turtlesBreedingService;

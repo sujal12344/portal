@@ -1,16 +1,16 @@
 /* eslint-disable no-underscore-dangle */
-import http from 'http';
 import { Client, matchMaker, Room } from '@colyseus/core';
+import http from 'http';
 
-import { MatchmakingMessage } from '$shared/enums';
 import { isAddress } from '$shared/domain/guards';
+import { MatchmakingMessage } from '$shared/enums';
 
-import MatchmakingRoomSchema from './MatchmakingRoomSchema';
+import { basicLog } from '$shared/services/log';
 import { verifyAuthentication } from '../middlewares/authGuard';
+import MatchmakingRoomSchema from './MatchmakingRoomSchema';
 import DuckModel from './models/duck';
 import GameModel from './models/game';
 import PlayerModel from './models/player';
-import { basicLog } from '$shared/services/log';
 
 export default class MatchmakingRoom extends Room<MatchmakingRoomSchema> {
     private readonly _playersQueue = new Map<string, IPlayerQueueItem>();

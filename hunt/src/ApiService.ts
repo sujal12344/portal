@@ -1,14 +1,14 @@
-import axios, { AxiosResponse } from 'axios';
+import axios from 'axios';
 
-import type { ApiDuck } from './config/types';
-import type { CachedMarketplace, DuckDetails, DuckProps, KnownAddress } from './types';
-import { ONE_MINUTE } from './constants';
+import { KnownReferrers } from '../../backend/models/mongo/known-referrer';
 import { configService } from './config/ConfigService';
+import type { ApiDuck } from './config/types';
+import { ONE_MINUTE } from './constants';
 import { isPortTaken } from './domain/net';
 import CacheMap from './structures/CacheMap';
-import { RequestException, BackendException } from './structures/exceptions';
-import { isDevEnv, log, toRecord, singleton } from './utils';
-import { KnownReferrers } from '../../backend/models/mongo/known-referrer';
+import { BackendException, RequestException } from './structures/exceptions';
+import type { CachedMarketplace, DuckDetails, DuckProps, KnownAddress } from './types';
+import { isDevEnv, log, singleton, toRecord } from './utils';
 
 const BACKEND_URL = configService.getValue('BACKEND_URL');
 const CACHE_READER_URL = configService.getValue('CACHE_READER_URL');

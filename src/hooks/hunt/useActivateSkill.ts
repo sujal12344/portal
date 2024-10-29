@@ -1,11 +1,11 @@
 import { useMutation, UseMutationResult } from 'react-query';
 
-import type { ActivatedSkill } from '$/types/hunt';
-import userService from '$/services/api/user';
-import { showErrorMessage } from '$/services/utils';
+import { activatedSkillsQueryKey } from '$/hooks/hunt/useUserSkills';
 import useAuth from '$/hooks/useAuth';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { activatedSkillsQueryKey } from '$/hooks/hunt/useUserSkills';
+import userService from '$/services/api/user';
+import { showErrorMessage } from '$/services/utils';
+import type { ActivatedSkill } from '$/types/hunt';
 
 const useActivateSkill = (): UseMutationResult<ActivatedSkill[], unknown, string> => {
     const { userAddress, requireSignature, publicKey } = useAuth();

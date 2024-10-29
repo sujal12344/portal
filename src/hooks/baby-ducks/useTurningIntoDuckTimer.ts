@@ -1,11 +1,11 @@
-import type { Duckling } from '$shared/types';
 import { ONE_MINUTE } from '$shared/constants';
 import { getAddress } from '$shared/domain/constants';
+import type { Duckling } from '$shared/types';
 
 import useDappStatic from '$/hooks/dapp/useDappStatic';
 import useReactCountdown from '$/hooks/useReactCountdown';
-import genesisDucklingService from '$/services/api/genesis-duckling';
 import bredDucklingService from '$/services/api/bred-duckling';
+import genesisDucklingService from '$/services/api/genesis-duckling';
 
 import useBabyDuckDetails from './useBabyDuckDetails';
 

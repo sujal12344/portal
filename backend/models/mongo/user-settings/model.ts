@@ -1,7 +1,7 @@
 import { Schema } from 'mongoose';
 
-import type { UserSetting } from './types';
 import { cacheMongoose } from '../index';
+import type { UserSetting } from './types';
 
 const { Types } = Schema;
 

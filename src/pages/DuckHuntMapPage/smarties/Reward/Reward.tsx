@@ -1,17 +1,16 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useRecoilValue } from 'recoil';
 
 import { toEggs } from '$shared/domain/amounts';
 
-import ducksService from '$/services/api/ducks';
-import artefactService from '$/services/api/artefact';
 import useUserStealingChance from '$/hooks/hunt/useUserSteailingChance';
+import artefactService from '$/services/api/artefact';
+import ducksService from '$/services/api/ducks';
 
-import { rewardAtom } from '../../state';
 import SplashView from '../../components/SplashView';
-import RewardFooter from './RewardFooter';
+import { rewardAtom } from '../../state';
 import classes from './Reward.module.css';
+import RewardFooter from './RewardFooter';
 
 const Reward = (): JSX.Element | null => {
     const { t } = useTranslation();

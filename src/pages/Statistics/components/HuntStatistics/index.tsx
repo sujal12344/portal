@@ -2,10 +2,10 @@ import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 // import dayjs from 'dayjs';
 
-import st from './Statistics.module.css';
 import TotalItem from '../../../Pool/components/Statistics/TotalItem';
 import useHuntOpenedEggs from '../../hooks/useHuntOpenedEggs';
 import Chart from './Chart';
+import st from './Statistics.module.css';
 
 const HuntStatistics: FC = () => {
     const { t } = useTranslation();

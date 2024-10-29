@@ -1,14 +1,14 @@
-import { FC, useMemo } from 'react';
 import cn from 'classnames';
+import { FC, useMemo } from 'react';
 
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import Sorting from '$/components/Sorting';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { useSorts } from '../../hooks';
-import getSortingItems from './config';
-import st from './OrderBy.module.scss';
-import { EMarketplaceSorting } from '../../types';
 import { OrderDirection } from '../../state/sorts';
+import { EMarketplaceSorting } from '../../types';
+import st from './OrderBy.module.scss';
+import getSortingItems from './config';
 
 interface IProps {
     className?: string;

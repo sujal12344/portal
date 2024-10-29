@@ -1,5 +1,5 @@
-import { ChangeEvent, useState, useCallback } from 'react';
 import cn from 'classnames';
+import { ChangeEvent, useCallback, useState } from 'react';
 
 import st from './Search.module.scss';
 

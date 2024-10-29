@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { TELEGRAM_LINK, TWITTER_LINK } from '$shared/constants';
 
 import HiddenBeautyView from '$/components/HiddenBeautyView';

@@ -1,9 +1,9 @@
 import type { FilterQuery } from 'mongoose';
 
 import type { IGoldenEgg } from '../config/types';
+import ducksStorage from '../local-storages/ducks';
 import goldenEggRepository from '../repository/golden-eggs';
 import userLocationsRepository from '../repository/user-locations';
-import ducksStorage from '../local-storages/ducks';
 import { filterLast24h } from '../utils';
 
 class GoldenEggsServices {

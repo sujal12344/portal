@@ -1,7 +1,7 @@
 import { VFC } from 'react';
 
-import demoVideoMp4 from '../../assets/demo.mp4';
 import demoPoster from '../../assets/demo-poster.jpg';
+import demoVideoMp4 from '../../assets/demo.mp4';
 import StepDescription from '../../components/StepDescription';
 import st from './FirstStep.module.scss';
 

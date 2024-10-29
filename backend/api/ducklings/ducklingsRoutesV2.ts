@@ -1,13 +1,13 @@
 import { privateKey, signBytes, stringToBytes } from '@waves/ts-lib-crypto';
-import express from 'express';
 import axios from 'axios';
+import express from 'express';
 
-import { logError } from '$shared/services/log';
 import { httpClientErrorHandler } from '$shared/domain/exceptions';
+import { logError } from '$shared/services/log';
 
 import babyDuckService from '../../services/BabyDuckService';
-import ducklingsService from '../../services/DucklingsService';
 import duckHuntService from '../../services/DuckHuntService';
+import ducklingsService from '../../services/DucklingsService';
 
 const ducklingsRoutes = express.Router();
 

@@ -1,11 +1,11 @@
 import { customData } from '@waves/waves-transactions';
 
-import type { Gameplay, GameplayTransactionType } from '$shared/types';
 import { GAME_SIGN_PUBLIC_KEY } from '$shared/constants';
+import type { Gameplay, GameplayTransactionType } from '$shared/types';
 
+import { sha256 } from '@waves/ts-lib-crypto';
 import GameTxModel from './models/gameTx';
 import { GameTxVariant } from './models/gameTx/gameTxType';
-import { sha256 } from '@waves/ts-lib-crypto';
 
 export default class SignGameService {
     public static checkTransactionIsValid(gameplay: Gameplay, transaction: GameplayTransactionType): boolean {

@@ -2,33 +2,33 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ANIMAL_PREFIXES } from '$shared/enums';
 import { IArtefact } from '$shared/types';
 import { AnimalType } from '$shared/types/animals';
-import { ANIMAL_PREFIXES } from '$shared/enums';
 
-import transactionService from '$/services/api/transaction';
 import { activeBreedingListQueryKey } from '$/hooks/baby-ducks/useActiveBreedingList';
 import { babyDuckQueryKey } from '$/hooks/baby-ducks/useBabyDuckDetails';
-import { showErrorMessage } from '$/services/utils';
 import bredDucklingService from '$/services/api/bred-duckling';
-import { authService } from '$/services/authentication';
+import breedingService from '$/services/api/breeding';
 import caninesService from '$/services/api/canines';
 import caninesBreedingService from '$/services/api/canines-breeding';
-import felinesService from '$/services/api/felines';
-import turtlesService from '$/services/api/turtles';
-import turtlesBreedingService from '$/services/api/turtles-breeding';
-import felineBreedingService from '$/services/api/feline-breeding';
 import ducksService from '$/services/api/ducks';
-import breedingService from '$/services/api/breeding';
+import felineBreedingService from '$/services/api/feline-breeding';
+import felinesService from '$/services/api/felines';
 import mutantsService from '$/services/api/mutants';
 import mutantsBreedingService from '$/services/api/mutants-breeding';
+import transactionService from '$/services/api/transaction';
+import turtlesService from '$/services/api/turtles';
+import turtlesBreedingService from '$/services/api/turtles-breeding';
+import { authService } from '$/services/authentication';
+import { showErrorMessage } from '$/services/utils';
 
-import useInvalidateQueryCache from './useInvalidateQueryCache';
-import { ducksForBreedingQueryKey } from './duck/useDucksForBreeding';
 import { dappStaticQueryKey } from './dapp/useDappStatic';
-import useAuth from './useAuth';
+import { ducksForBreedingQueryKey } from './duck/useDucksForBreeding';
 import useOracleStaticValue from './oracle/useOracleStaticValue';
+import useAuth from './useAuth';
 import useEffectiveCallback from './useEffectiveCallback';
+import useInvalidateQueryCache from './useInvalidateQueryCache';
 
 type Props = {
     turnAnimalIntoAnimalFreeGene: () => Promise<

@@ -1,5 +1,5 @@
-import { MouseEvent, useCallback, useEffect, useState } from 'react';
 import cn from 'classnames';
+import { MouseEvent, useCallback, useEffect, useState } from 'react';
 import useOnclickOutside from 'react-cool-onclickoutside';
 
 import { Assets } from '$shared/constants';

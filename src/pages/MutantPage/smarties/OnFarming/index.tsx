@@ -3,17 +3,17 @@ import { useTranslation } from 'react-i18next';
 
 import { MutantAssetsFarmingParams } from '$shared/types/cache-api';
 
-import { ROUTES } from '$/constants';
-import { useRouteParams } from '$/hooks/react-router';
-import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
+import Title from '$/components/common/Title';
+import { ROUTES } from '$/constants';
 import useMutantDetailsV2 from '$/hooks/mutant/useMutantDetailsV2';
+import { useRouteParams } from '$/hooks/react-router';
 
 import ContentBlock from '../../../DuckPage/components/ContentBlock';
 import { useOwnedByCurrentAddress } from '../../hooks';
-import useUnstakeHandler from './hooks/useUnstakeHandler';
 import st from './OnFarming.module.scss';
 import useClaimHandlers from './hooks/useClaimHandlers';
+import useUnstakeHandler from './hooks/useUnstakeHandler';
 
 const farmingData = (typeReward: string, claimed: number, toClaim: number) => {
     const typeRewardData = `Reward Type: ${typeReward}`;

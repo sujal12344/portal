@@ -1,8 +1,7 @@
-import React from 'react';
 import { Trans } from 'react-i18next';
 
-import { getHighestBidAmount } from '../utils';
 import useCurrentAuctionBids from '../hooks/useCurrentAuctionBids';
+import { getHighestBidAmount } from '../utils';
 import PriceLabel from './PriceLabel';
 
 const HighestBid = (): JSX.Element => {

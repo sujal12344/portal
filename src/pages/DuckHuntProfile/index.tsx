@@ -3,24 +3,24 @@ import { useCallback, VFC } from 'react';
 import { generatePath, useHistory } from 'react-router';
 import { Link } from 'react-router-dom';
 
-import { ROUTES } from '$/constants';
-import Overlay from '$/components/Overlay';
-import ExternalLink from '$/components/common/ExternalLink';
-import Text from '$/components/common/Text';
-import Button from '$/components/common/Button';
 import HuntDuck from '$/components/Cards/HuntDuck';
+import Button from '$/components/common/Button';
+import ExternalLink from '$/components/common/ExternalLink';
 import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
-import HuntText from '$/components/duck-hunt/HuntText';
+import Text from '$/components/common/Text';
 import EggBalance from '$/components/duck-hunt/EggBalance';
+import HuntText from '$/components/duck-hunt/HuntText';
+import Overlay from '$/components/Overlay';
+import { ROUTES } from '$/constants';
 import useLockedDucks from '$/hooks/hunt/useLockedDucks';
-import useLogout from '$/hooks/useLogout';
 import useAuth from '$/hooks/useAuth';
+import useLogout from '$/hooks/useLogout';
 import shortenString from '$/utils/shortenString';
 
-import getLinks from './config';
-import SkillsBlock from './smarties/SkillsBlock';
 import ProfileBlock from './components/ProfileBlock';
+import getLinks from './config';
 import st from './Profile.module.scss';
+import SkillsBlock from './smarties/SkillsBlock';
 
 const DuckHuntProfile: VFC = () => {
     const history = useHistory();

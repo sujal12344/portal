@@ -1,13 +1,29 @@
-import './LoggerService';
-import sentryLoggerService from './LoggerService';
+import { address as getAddressFromKey } from '@waves/ts-lib-crypto';
 import 'dotenv-flow/config';
 import * as https from 'https';
 import * as uws from 'uWebSockets.js';
-import { address as getAddressFromKey } from '@waves/ts-lib-crypto';
+import './LoggerService';
+import sentryLoggerService from './LoggerService';
 
+import adminService from './AdminService';
+import appConfigService from './AppConfigService';
+import boostersService from './BoostersService';
+import huntService from './HuntService';
+import petsService from './PetsService';
+import rewardsService from './RewardsService';
+import shotsService from './ShotsService';
+import statsService from './StatsService';
+import userService from './UserService';
+import userSettingsService from './UserSettingsService';
 import { IAuthorization, ICheat, ISocialNetwork, IUserSettings, TOpenEggRequest } from './config/types';
-import { parseIntParam, log, isDevEnv, isStageEnv, checkDBConnection, checkServiceHealth } from './utils';
-import { jsonBodyParser } from './middlewares/parsers';
+import accountBoostersStorage from './contracts-storages/account-boosters';
+import babyDucksStorage from './contracts-storages/baby-ducks';
+import { getAuthParams, getDateParams } from './domain/auth';
+import { createServer, errorResponse, imageResponse, imageStreamResponse, jsonResponse } from './domain/server-helpers';
+import { getAppVersion } from './domain/versions';
+import ducksEndpointServices, { DuckLike } from './endpoint-services/DucksEndpointServices';
+import statsEndpointServices from './endpoint-services/StatsEndpointServices';
+import websocketsHandlers from './endpoint-services/WebsocketsHandlers';
 import {
     addressGuardMiddleware,
     adminAuthGuardMiddleware,
@@ -15,29 +31,12 @@ import {
     authGuardMiddleware,
     playAbilityMiddleware,
 } from './middlewares/auth';
-import { getAuthParams, getDateParams } from './domain/auth';
-import { getAppVersion } from './domain/versions';
-import { jsonResponse, errorResponse, imageStreamResponse, imageResponse, createServer } from './domain/server-helpers';
-import babyDucksStorage from './contracts-storages/baby-ducks';
-import accountBoostersStorage from './contracts-storages/account-boosters';
-import huntConfigsService from './services/hunt-configs';
+import { jsonBodyParser } from './middlewares/parsers';
 import detectionService from './services/gesture-detection';
+import huntConfigsService from './services/hunt-configs';
 import marketplaceService from './services/marketplace';
 import ropeService from './services/rope';
-import huntService from './HuntService';
-import rewardsService from './RewardsService';
-import boostersService from './BoostersService';
-import shotsService from './ShotsService';
-import petsService from './PetsService';
-import userSettingsService from './UserSettingsService';
-import appConfigService from './AppConfigService';
-import statsService from './StatsService';
-import userService from './UserService';
-import adminService from './AdminService';
-import ducksEndpointServices, { DuckLike } from './endpoint-services/DucksEndpointServices';
-import statsEndpointServices from './endpoint-services/StatsEndpointServices';
-import websocketsHandlers from './endpoint-services/WebsocketsHandlers';
-import SyncRopedEggsWorker from './worker/paySubmittedRewards/PaySubmittedRewardsWorker';
+import { checkDBConnection, checkServiceHealth, isDevEnv, isStageEnv, log, parseIntParam } from './utils';
 
 const server = createServer();
 

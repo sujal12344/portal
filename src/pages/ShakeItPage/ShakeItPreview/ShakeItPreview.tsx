@@ -1,7 +1,7 @@
 import { ShakesItProps } from '$shared/types/shakesIt';
 
-import artefactService from '$/services/api/artefact';
 import Title from '$/components/common/Title';
+import artefactService from '$/services/api/artefact';
 
 import st from './ShakeItPreview.module.scss';
 

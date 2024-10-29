@@ -1,5 +1,5 @@
-import React, { type ReactNode } from 'react';
 import cn from 'classnames';
+import { type ReactNode } from 'react';
 
 import classes from './RebirthOutcomeWrapper.module.css';
 

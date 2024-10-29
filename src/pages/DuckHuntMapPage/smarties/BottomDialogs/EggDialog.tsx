@@ -1,24 +1,23 @@
-import React from 'react';
 import { useSetRecoilState } from 'recoil';
 
-import { RopeStatusEnum } from '$shared/types/hunt';
 import { toEggs, toEggsInt } from '$shared/domain/amounts';
+import { RopeStatusEnum } from '$shared/types/hunt';
 
-import Timer, { TimeFormatsEnum } from '$/components/common/Timer';
-import BottomDialog from '$/components/duck-hunt/BottomDialog';
-import BottomDialogRow from '$/components/duck-hunt/BottomDialogRow';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useDistanceFromUser from '$/hooks/geolocations/useDistanceFromUser';
-import BottomDialogButton from '$/components/duck-hunt/BottomDialogButton';
-import useRopeEgg from '$/hooks/hunt/useRopeEgg';
-import useSelectedEgg from '$/hooks/hunt/useSelectedEgg';
-import Icon from '$/components/common/Icon';
 import icoEgg from '$/assets/sprite/egg.svg';
 import icoWaves from '$/assets/sprite/waves.svg';
+import Icon from '$/components/common/Icon';
+import Timer, { TimeFormatsEnum } from '$/components/common/Timer';
+import BottomDialog from '$/components/duck-hunt/BottomDialog';
+import BottomDialogButton from '$/components/duck-hunt/BottomDialogButton';
+import BottomDialogRow from '$/components/duck-hunt/BottomDialogRow';
 import useDiscountedPrice from '$/hooks/balances/useDiscountedPrice';
+import useDistanceFromUser from '$/hooks/geolocations/useDistanceFromUser';
+import useRopeEgg from '$/hooks/hunt/useRopeEgg';
+import useSelectedEgg from '$/hooks/hunt/useSelectedEgg';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
-import styles from './BottomDialogs.module.css';
 import { currentBottomDialogAtom } from '../../state';
+import styles from './BottomDialogs.module.css';
 
 const getRopePrice = ({ discountedPrice, ropePrice, spentCoupons }) => {
     if (discountedPrice === 0) {

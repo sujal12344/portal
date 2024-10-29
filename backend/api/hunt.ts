@@ -1,17 +1,17 @@
-import express from 'express';
-import bodyParser from 'body-parser';
-import axios from 'axios';
 import { signBytes, stringToBytes } from '@waves/ts-lib-crypto';
+import axios from 'axios';
+import bodyParser from 'body-parser';
+import express from 'express';
 
-import { RopeStatusEnum } from '$shared/types/hunt';
 import { headersJson } from '$shared/constants';
-import { logError } from '$shared/services/log';
 import { decodeHuntShot } from '$shared/domain/hunt';
+import { logError } from '$shared/services/log';
+import { RopeStatusEnum } from '$shared/types/hunt';
 
-import ropeService from '../services/RopeService';
-import duckHuntService from '../services/DuckHuntService';
 import { httpClientErrorHandler } from '$shared/domain/exceptions';
 import cacheService from '../services/CacheService';
+import duckHuntService from '../services/DuckHuntService';
+import ropeService from '../services/RopeService';
 
 const removeCommonHeaders = (headers) => {
     const newHeaders = { ...headers };

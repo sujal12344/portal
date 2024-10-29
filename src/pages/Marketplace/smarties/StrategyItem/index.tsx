@@ -1,6 +1,6 @@
+import cn from 'classnames';
 import { FC, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import cn from 'classnames';
 
 import { useFilters } from '../../hooks';
 import { EStrategies } from '../../types';

@@ -2,10 +2,10 @@ import * as wt from '@waves/waves-transactions';
 
 import CommonTransactionService from '$shared/services/transaction';
 
-import { NODE_URL, API_URL } from '../constants';
-import helperService from './HelperService';
 import { InvokeScriptTransaction } from '@waves/ts-types';
 import { WithId, WithProofs } from '@waves/waves-transactions';
+import { API_URL, NODE_URL } from '../constants';
+import helperService from './HelperService';
 
 class BackendTransactionService extends CommonTransactionService {
     NODE_URL = NODE_URL;

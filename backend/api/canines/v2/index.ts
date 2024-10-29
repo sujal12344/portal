@@ -1,7 +1,7 @@
 import express from 'express';
+import achievementRoutes from './achievements';
 import caninesDetailsRouter from './details';
 import manyCaninesRouter from './many';
-import achievementRoutes from './achievements';
 
 const caninesV2Router = express.Router();
 

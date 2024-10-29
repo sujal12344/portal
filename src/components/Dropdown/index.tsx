@@ -1,12 +1,12 @@
-import React, { FC, SyntheticEvent } from 'react';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
 import { isArray } from 'highcharts';
+import { FC, SyntheticEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import icoArrowDown from '$/assets/sprite/arrow-down.svg';
-import { useToggleOpen } from '$/hooks/useToggleOpen';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import Icon from '$/components/common/Icon';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { useToggleOpen } from '$/hooks/useToggleOpen';
 
 import st from './Dropdown.module.scss';
 

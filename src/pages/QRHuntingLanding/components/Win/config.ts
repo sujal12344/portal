@@ -8,7 +8,7 @@ const jackpot = (imgSrc: string, title: string) =>
         subtitle: '',
         cards: [{ imgSrc, title }],
         type: 'jackpot',
-    } as const);
+    }) as const;
 
 const breedableData = {
     title: 'One of the Breedable Duck',

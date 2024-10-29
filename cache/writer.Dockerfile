@@ -21,7 +21,7 @@ COPY ./cache-writer-service/tsconfig.production.json /app/
 COPY ./cache-writer-service/yarn.lock /app/
 COPY ./cache-writer-service/ecosystem.config.js /app
 WORKDIR /app/
-ENV NODE_OPTIONS="--max-old-space-size=16000"
+ENV NODE_OPTIONS="--max-old-space-size=12000"
 RUN yarn --prod && yarn global add pm2
 EXPOSE 8005
 

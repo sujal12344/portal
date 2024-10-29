@@ -1,5 +1,5 @@
-import { FC } from 'react';
 import cn from 'classnames';
+import { FC } from 'react';
 
 import Title, { IProps as TitleProps } from '$/components/common/Title';
 

@@ -1,9 +1,9 @@
 import axios from 'axios';
 import { configService } from '../../../../cache-common/ConfigService';
+import { MutantProps } from '../../../../cache-common/models';
 import mutantsRepository from '../../repositories/mutants';
 import turtlesRepository from '../../repositories/turtles';
 import calculateTurtleBasePower from '../../utils/calculateTurtleBasePower';
-import { MutantProps } from '../../../../cache-common/models';
 
 const NODE_URL = configService.getValue('NODE_URL');
 const MUTANTS_FARMING_DAPP_ADDRESS = configService.getValue('MUTANT_FARMING_DAPP_ADDRESS');

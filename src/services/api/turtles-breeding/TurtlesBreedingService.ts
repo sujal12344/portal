@@ -3,8 +3,8 @@ import CommonTurtlesBreedingService from '$shared/services/turtles-breeding';
 
 import { DUXPLORER_URL } from '$/constants';
 
-import helperService from '../helper';
 import assetsService from '../assets';
+import helperService from '../helper';
 import transactionService from '../transaction';
 
 class FrontendTurtlesBreedingService extends CommonTurtlesBreedingService {

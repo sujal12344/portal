@@ -1,17 +1,27 @@
-import type { ArtefactDetails, ArtefactType, AssetDetails, AuctionDetails, IArtefact, ILootBox } from '../../types';
+import { ItemMap, ItemName } from '$shared/types/stakingItems';
 import { BOXES_COUNT, WEARABLE_ITEM_GROUP } from '../../constants';
 import { getAddress } from '../../domain/constants';
-import { isAddress } from '../../domain/guards';
 import { getDataKeyPart, getKeyPart } from '../../domain/contract-data';
+import { isAddress } from '../../domain/guards';
 import CacheMap from '../../structures/CacheMap';
+import type { ArtefactDetails, ArtefactType, AssetDetails, AuctionDetails, IArtefact, ILootBox } from '../../types';
 import { dedupe, getUrlToSVGWithTimeStamp, split } from '../../utils';
-import type CommonHelperService from '../helper';
-import type CommonAuctionService from '../auction';
+import AbstractDataFetcher from '../AbstractDataFetcher';
 import type CommonAccountBoosterService from '../account-boosters';
 import type CommonAssetsService from '../assets';
+import type CommonAuctionService from '../auction';
 import type CommonDuckHouseService from '../duck-house';
+import type CommonHelperService from '../helper';
 import type CommonWearablesService from '../wearables';
-import AbstractDataFetcher from '../AbstractDataFetcher';
+import {
+    BREEDING_ITEMS,
+    CONTAINABLE_ITEMS,
+    MUTARIUM_ITEMS,
+    STAKEABLE_ITEMS,
+    USABLE_ON_ACCOUNT_ITEMS,
+    USABLE_ON_ARTEFACT_ITEMS,
+    USABLE_ON_DUCK_ITEMS,
+} from './constants';
 import type {
     ArtefactAmount,
     ArtefactId,
@@ -22,17 +32,6 @@ import type {
     LootboxStatus,
     UserBoost,
 } from './data-types';
-import {
-    BREEDING_ITEMS,
-    CONTAINABLE_ITEMS,
-    STAKEABLE_ITEMS,
-    USABLE_ON_ACCOUNT_ITEMS,
-    USABLE_ON_ARTEFACT_ITEMS,
-    USABLE_ON_DUCK_ITEMS,
-    WEARABLE_ITEMS,
-    MUTARIUM_ITEMS,
-} from './constants';
-import { ItemMap, ItemName } from '$shared/types/stakingItems';
 
 const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
 

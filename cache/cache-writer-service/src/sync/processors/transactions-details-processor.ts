@@ -1,8 +1,8 @@
 import { configService } from '../../../../cache-common/ConfigService';
 
-import type { ParsedTransaction } from '../../types';
 import transactionsRepository from '../../repositories/transactions';
 import localCache from '../../services/local-cache';
+import type { ParsedTransaction } from '../../types';
 
 const OLD_EGG_ASSET_ID = configService.getValue('OLD_EGG_ASSET_ID');
 const EGG_ASSET_ID = configService.getValue('EGG_ASSET_ID');

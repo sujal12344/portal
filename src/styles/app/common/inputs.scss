@@ -294,7 +294,8 @@ $switch-sm-hg: $switch-sm-wd/2;
     border: none;
     $margin-color: $warning;
     &.note-editor-margin {
-        background-image: -webkit-linear-gradient(
+        background-image:
+            -webkit-linear-gradient(
                 0deg,
                 transparent 49px,
                 lighten($margin-color, 30%) 49px,

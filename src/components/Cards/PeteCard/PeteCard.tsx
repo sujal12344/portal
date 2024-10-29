@@ -1,17 +1,17 @@
-import React, { FC, ReactNode, useMemo } from 'react';
-import { generatePath } from 'react-router';
+import { FC, ReactNode, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { generatePath } from 'react-router';
 
 import { IPete } from '$shared/types/cache-api/pete';
 
-import { ROUTES } from '$/constants';
-import { TDuckCardFooter } from '$/types/duck';
-import Title from '$/components/common/Title';
 import Tag from '$/components/common/Tag';
+import Title from '$/components/common/Title';
+import { ROUTES } from '$/constants';
 import peteService from '$/services/api/pete';
+import { TDuckCardFooter } from '$/types/duck';
 
-import st from './pete.module.scss';
 import { Card } from '../Card';
+import st from './pete.module.scss';
 
 interface IProps {
     isAuth?: boolean;

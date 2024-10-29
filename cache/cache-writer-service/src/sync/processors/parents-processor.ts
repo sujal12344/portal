@@ -1,8 +1,8 @@
 import axios from 'axios';
 import { configService } from '../../../../cache-common/ConfigService';
-import ducksRepository from '../../repositories/ducks';
 import { CanineProps, DuckProps, FelineProps } from '../../../../cache-common/models';
 import caninesRepository from '../../repositories/canine';
+import ducksRepository from '../../repositories/ducks';
 import felinesRepository from '../../repositories/feline';
 import turtlesRepository from '../../repositories/turtles';
 

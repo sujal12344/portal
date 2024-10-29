@@ -4,16 +4,16 @@ import { Trans } from 'react-i18next';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 
-import { shuffle } from '$shared/utils';
 import type { IDuckType } from '$shared/types';
+import { shuffle } from '$shared/utils';
 
+import Preloader from '$/components/common/Preloader';
+import GameApiService from '$/services/Wars/GameApiService';
 import type { RootState } from '$/store';
 import { UPDATE_DUCK } from '$/store/actions/wars.actions';
-import GameApiService from '$/services/Wars/GameApiService';
-import Preloader from '$/components/common/Preloader';
 
-import DuckList from './DuckList';
 import classes from './ChooseDuckModal.module.sass';
+import DuckList from './DuckList';
 
 enum ChooseDuckTab {
     All,
@@ -57,10 +57,10 @@ const ChooseDuckModal: FC<ChooseDuckModalProps> = ({ open, onClose }) => {
         !ducks
             ? []
             : tab === ChooseDuckTab.All
-            ? ducks
-            : tab === ChooseDuckTab.Available
-            ? ducks.filter(({ owner }) => owner !== auth.address)
-            : ducks.filter(({ owner }) => owner === auth.address);
+              ? ducks
+              : tab === ChooseDuckTab.Available
+                ? ducks.filter(({ owner }) => owner !== auth.address)
+                : ducks.filter(({ owner }) => owner === auth.address);
 
     const filteredDucks = filterTabs(activeTab);
 

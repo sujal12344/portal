@@ -1,5 +1,5 @@
 import type { IDuck, TLocation, WithUsedKey } from '../config/types';
-import { ducksCacheModel, NYCDucksDucksModel } from '../database';
+import { NYCDucksDucksModel, ducksCacheModel } from '../database';
 import { isReadonly } from '../utils';
 
 const ducksRepository = {

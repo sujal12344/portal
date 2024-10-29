@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
-// import { NumericFormat } from 'react-number-format';
 import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { authService } from '$/services/authentication';
-import transactionService from '$/services/api/transaction';
-import { authTypeSelector } from '$/store/selectors';
 import { NODE_URL } from '$/constants';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import helperService from '$/services/api/helper';
-import ILease from '$/types/leases';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import { authTypeSelector } from '$/store/selectors';
+import ILease from '$/types/leases';
 
 import styles from './LeaseTransaction.module.scss';
 

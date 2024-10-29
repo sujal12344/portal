@@ -1,9 +1,9 @@
 import { Trans } from 'react-i18next';
 
-import imgSpice from '$/assets/svg/spice.svg';
+import icoArrowRight from '$/assets/svg/colored-arrow-right.svg';
 import duckling from '$/assets/svg/ducks/duckling.svg';
 import duckElonQueen from '$/assets/svg/ducks/elon-queen.svg';
-import icoArrowRight from '$/assets/svg/colored-arrow-right.svg';
+import imgSpice from '$/assets/svg/spice.svg';
 import Text from '$/components/common/Text';
 
 import st from './NewDuckSlide.module.scss';

@@ -4,21 +4,21 @@ import { useTranslation } from 'react-i18next';
 
 import { int } from '$shared/utils';
 
-import StatsBar from '$/components/common/StatsBar';
-import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
-import { Tabs } from '$/components/old-pages/Portfolio/misc';
 import Button from '$/components/common/Button';
-import useTurtleFarmingStats from '$/pages/TurtlePage/hooks/useFarmingStats';
-import transactionService from '$/services/api/transaction';
-import { authService } from '$/services/authentication';
+import MobileScrollerContainer from '$/components/common/MobileScrollerContainer';
+import StatsBar from '$/components/common/StatsBar';
+import { Tabs } from '$/components/old-pages/Portfolio/misc';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useAuth from '$/hooks/useAuth';
 import useFetchAccountBoosters from '$/hooks/users/useFetchAccountBoosters';
+import useTurtleFarmingStats from '$/pages/TurtlePage/hooks/useFarmingStats';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
 
+import BoosterItem from '../BoosterItem';
+import FarmStatsItem from '../FarmStatsItem';
 import st from './FarmStats.module.scss';
 import { getBoosters, getItems } from './config';
-import FarmStatsItem from '../FarmStatsItem';
-import BoosterItem from '../BoosterItem';
 
 interface IFarmStats {
     loaded: boolean;

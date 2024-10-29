@@ -2,8 +2,8 @@ import cn from 'classnames';
 
 import ImagesLoop from '$/components/common/ImagesLoop';
 
-import generateImagesQueue from './utils';
 import st from './DucklingLifecycle.module.scss';
+import generateImagesQueue from './utils';
 
 interface Props {
     className?: string;

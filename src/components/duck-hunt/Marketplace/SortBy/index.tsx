@@ -1,4 +1,4 @@
-import { VFC, ComponentProps } from 'react';
+import { ComponentProps, VFC } from 'react';
 
 import Dropdown from '$/components/Dropdown';
 

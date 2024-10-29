@@ -1,7 +1,7 @@
-import type { IDuck } from '../config/types';
-import { configService } from '../config/ConfigService';
-import ducksRepository from '../repository/ducks';
 import apiService from '../ApiService';
+import { configService } from '../config/ConfigService';
+import type { IDuck } from '../config/types';
+import ducksRepository from '../repository/ducks';
 
 import { log, measureTimeSpent, unique } from '../utils';
 

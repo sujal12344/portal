@@ -3,23 +3,23 @@ import { Trans, useTranslation } from 'react-i18next';
 import { useRouteMatch } from 'react-router';
 import { Link } from 'react-router-dom';
 
-import formatDistance from 'date-fns/formatDistance';
 import { EventEmitter } from 'colyseus.js/lib/core/signal';
+import formatDistance from 'date-fns/formatDistance';
 
-import type { IPlayerState, IDuckType, WarsState } from '$shared/types';
-import { WarsStage } from '$shared/enums';
 import { MAX_ROUND, ROUND_DURATION } from '$shared/constants';
+import { WarsStage } from '$shared/enums';
+import type { IDuckType, IPlayerState, WarsState } from '$shared/types';
 import { DuckWarsLinks } from '$shared/utils/links';
 
+import DangerContent from '$/components/common/DangerContent';
 import LapService from '$/services/Wars/LapService';
 import history from '$/services/history';
-import DangerContent from '$/components/common/DangerContent';
 import { reachGoalOnce } from '$/utils/reachGoal';
 
-import useTimer from './useTimer';
 import PageLoader from '../../../../common/PageLoader';
 import ChooseDuckModal from '../../components/ChooseDuckModal';
 import classes from './TournamentAside.module.sass';
+import useTimer from './useTimer';
 
 const Stats: FC<{ className?: string; stats: StatsItem[] }> = ({ className, stats }) => (
     <div className={`${classes.stats} ${className || ''}`}>

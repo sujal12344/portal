@@ -2,8 +2,8 @@ import { Trans } from 'react-i18next';
 
 import { usePetesHandler } from '$/pages/BalancePage/hooks';
 
-import ActionButton from './ActionButton';
 import usePageParams from '../../hooks/usePageParams';
+import ActionButton from './ActionButton';
 
 const StakeNftButton = (): JSX.Element => {
     const { nftId } = usePageParams();

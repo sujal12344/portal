@@ -1,5 +1,5 @@
-import { FC, MouseEvent } from 'react';
 import cn from 'classnames';
+import { FC, MouseEvent } from 'react';
 
 import st from './ExternalLink.module.scss';
 

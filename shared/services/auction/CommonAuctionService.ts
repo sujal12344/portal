@@ -1,3 +1,6 @@
+import { getAddress } from '../../domain/constants';
+import { collectContractDataToObject, getDataKeyPart, getKeyPart } from '../../domain/contract-data';
+import CacheMap from '../../structures/CacheMap';
 import type {
     AuctionDetails,
     BidStatusType,
@@ -8,9 +11,6 @@ import type {
     WithBids,
 } from '../../types';
 import { dedupe, parseJSON, split, toInt, toRecord } from '../../utils';
-import { getAddress } from '../../domain/constants';
-import { collectContractDataToObject, getDataKeyPart, getKeyPart } from '../../domain/contract-data';
-import CacheMap from '../../structures/CacheMap';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import type { AssetBidData, AssetIdByBid, BidStatus, Details, EggSell, LockedNft, NftLastAuction } from './data-types';
 

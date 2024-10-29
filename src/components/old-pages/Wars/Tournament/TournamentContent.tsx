@@ -1,17 +1,17 @@
-import React, { FC, useState } from 'react';
+import { FC, useState } from 'react';
 import { Trans } from 'react-i18next';
 
 import type { IPlayerState, WarsState } from '$shared/types';
 
 import { ROUTES } from '$/constants';
-import history from '$/services/history';
-import GameApiService from '$/services/Wars/GameApiService';
 import FarmsStatsService from '$/services/Wars/FarmsStatsService';
+import GameApiService from '$/services/Wars/GameApiService';
+import history from '$/services/history';
 
-import classes from './Tournament.module.sass';
 import FarmCard, { FormCardRowsFn } from '../components/FarmCard';
-import Ducks from './Ducks';
 import AutoFarmSelectCheckbox from './AutoFarmSelectCheckbox';
+import Ducks from './Ducks';
+import classes from './Tournament.module.sass';
 
 enum TournamentContentTab {
     Farm,

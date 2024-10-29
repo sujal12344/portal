@@ -1,22 +1,22 @@
-import path from 'path';
 import fs from 'fs';
 import imageToBase64 from 'image-to-base64';
+import path from 'path';
 
 import { ACHIEVEMENT_TYPES } from '$shared/constants';
 import { isDevEnv } from '$shared/utils';
 
-import { escapeHtml } from '../common';
-import scanService from '../../services/ScanService';
 import auctionService from '../../services/AuctionService';
+import scanService from '../../services/ScanService';
+import { escapeHtml } from '../common';
 
 import { IMAGES_SERVICE_URL } from '../../constants';
 
-import { getEggPrice, getWavesPrice } from './utils/tokenPrice';
-import { engLanguageFile, filesContent } from './utils/importFiles';
-import { getDuckPreviewColorSubstrate } from './utils/colorSubstrate';
+import { log } from 'console';
 import turtlesService from '../../services/TurtlesService';
 import { formatCurrency, renderImage } from './getDuckPreviewImage';
-import { log } from 'console';
+import { getDuckPreviewColorSubstrate } from './utils/colorSubstrate';
+import { engLanguageFile, filesContent } from './utils/importFiles';
+import { getEggPrice, getWavesPrice } from './utils/tokenPrice';
 
 const achievementsBody = {};
 const imagesPromises = [];

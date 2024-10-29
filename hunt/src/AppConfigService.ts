@@ -1,13 +1,13 @@
-import type { IAppConfig } from './config/types';
-import type { AppConfig } from './types';
-import { AppConfigModel } from './database';
-import { ONE_DAY, ONE_MINUTE } from './constants';
-import { APP_CONFIGS } from './enums';
-import CacheMap from './structures/CacheMap';
 import sentryLoggerService, { SentryLoggingTags } from './LoggerService';
-import { attempt, log } from './utils';
-import ducksStorage from './local-storages/ducks';
+import type { IAppConfig } from './config/types';
+import { ONE_DAY, ONE_MINUTE } from './constants';
 import wearableContractDataStorage from './contracts-storages/wearable';
+import { AppConfigModel } from './database';
+import { APP_CONFIGS } from './enums';
+import ducksStorage from './local-storages/ducks';
+import CacheMap from './structures/CacheMap';
+import type { AppConfig } from './types';
+import { attempt, log } from './utils';
 
 class AppConfigService {
     protected cache = new CacheMap<keyof AppConfig, any>({ ttl: 2 * ONE_MINUTE });

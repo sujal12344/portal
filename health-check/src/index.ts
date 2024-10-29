@@ -1,9 +1,9 @@
 import axios from 'axios';
+import checkBlockchainHeight from './checkBlockchainHeight';
+import { INTERVAL_MS, SERVICES } from './constants';
 import logger from './logger';
 import { sendMessage } from './telegram';
 import { EServices, ServiceHealthResult } from './types';
-import { INTERVAL_MS, SERVICES } from './constants';
-import checkBlockchainHeight from './checkBlockchainHeight';
 
 async function checkServices() {
     for (const { url, name } of SERVICES) {

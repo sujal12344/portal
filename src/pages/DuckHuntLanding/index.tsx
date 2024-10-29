@@ -2,18 +2,18 @@ import { VFC } from 'react';
 
 import Container from '$/components/duck-hunt/Container';
 
-import JoinContainer from './components/JoinContainer';
+import st from './DuckHuntLanding.module.scss';
 import Gradient from './components/Gradient';
-import Intro from './sections/Intro';
+import JoinContainer from './components/JoinContainer';
+import AboutSpice from './sections/AboutSpice';
 import Description from './sections/Description';
 import FirstStep from './sections/FirstStep';
-import SecondStep from './sections/SecondStep';
-import AboutSpice from './sections/AboutSpice';
-import ThirdStep from './sections/ThirdStep';
-import Metaverse from './sections/Metaverse';
-import Socials from './sections/Socials';
 import Footer from './sections/Footer';
-import st from './DuckHuntLanding.module.scss';
+import Intro from './sections/Intro';
+import Metaverse from './sections/Metaverse';
+import SecondStep from './sections/SecondStep';
+import Socials from './sections/Socials';
+import ThirdStep from './sections/ThirdStep';
 
 const DuckHuntLanding: VFC = () => (
     <Container className={st.container}>

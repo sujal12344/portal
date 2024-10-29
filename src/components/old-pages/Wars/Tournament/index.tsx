@@ -2,18 +2,18 @@ import React, { FC, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 
-import type { WarsState, IPlayerState } from '$shared/types';
 import { WarsStage } from '$shared/enums';
+import type { IPlayerState, WarsState } from '$shared/types';
 
 import type { RootState } from '$/store';
 import { cleanupGameplay, loadGameData } from '$/store/actions/wars.actions';
 
-import TournamentAside from './TournamentAside';
-import ChooseFarm from '../components/ChooseFarm';
-import GameplayService from '../../../../services/Wars/GameplayService';
-import TournamentContent from './TournamentContent';
 import GameApiService from '../../../../services/Wars/GameApiService';
+import GameplayService from '../../../../services/Wars/GameplayService';
+import ChooseFarm from '../components/ChooseFarm';
 import classes from './Tournament.module.sass';
+import TournamentAside from './TournamentAside';
+import TournamentContent from './TournamentContent';
 
 const Tournament: FC = () => {
     useTranslation('translations');

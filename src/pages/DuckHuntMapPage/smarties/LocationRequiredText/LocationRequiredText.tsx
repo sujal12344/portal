@@ -1,5 +1,3 @@
-import React from 'react';
-
 import HuntText from '$/components/duck-hunt/HuntText';
 
 import classes from './LocationRequiredText.module.css';

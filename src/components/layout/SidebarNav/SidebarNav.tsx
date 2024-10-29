@@ -1,25 +1,25 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { generatePath } from 'react-router';
 
 import ROUTES from '$/constants/routes';
-import useWindowSize from '$/hooks/useWindowSize';
-import useAuth from '$/hooks/useAuth';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
+import useAuth from '$/hooks/useAuth';
+import useWindowSize from '$/hooks/useWindowSize';
 
-import SidebarNavItem from './SidebarNavItem';
 import MetaVerseBtn from '../MetaVerseBtn';
-import icoPortfolio from './img/portfolio-logo.svg';
-import icoMarketplace from './img/marketplace.svg';
-import icoRentalplace from './img/rentalplace.svg';
-import icoPool from './img/pool.svg';
-import icoMyBids from './img/my-bids.png';
-import icoIncubator from './img/incubator.svg';
+import st from './SidebarNav.module.scss';
+import SidebarNavItem from './SidebarNavItem';
 import icoBreeding from './img/breeding.svg';
+import icoBuyEgg from './img/buy-egg.svg';
 import icoCollectiveFarms from './img/collective-farms.svg';
 import icoGuide from './img/guide.svg';
-import icoBuyEgg from './img/buy-egg.svg';
+import icoIncubator from './img/incubator.svg';
+import icoMarketplace from './img/marketplace.svg';
+import icoMyBids from './img/my-bids.png';
+import icoPool from './img/pool.svg';
+import icoPortfolio from './img/portfolio-logo.svg';
+import icoRentalplace from './img/rentalplace.svg';
 import icoStore from './img/store.png';
-import st from './SidebarNav.module.scss';
 
 interface IProps {
     className?: string;

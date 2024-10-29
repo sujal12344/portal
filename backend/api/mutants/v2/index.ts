@@ -1,7 +1,7 @@
 import express from 'express';
+import achievementRoutes from './achievements';
 import mutantsDetailsRouter from './details';
 import manyMutantsRouter from './many';
-import achievementRoutes from './achievements';
 
 const mutantsV2Router = express.Router();
 

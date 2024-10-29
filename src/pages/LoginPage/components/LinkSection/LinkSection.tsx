@@ -1,13 +1,13 @@
-import { Trans, useTranslation } from 'react-i18next';
 import { useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 
-import metaMaskImg from '../../static/metamask.svg';
 import keeperImg from '../../static/keeper.svg';
-import notInstalledKeeperImg from '../../static/notinstalledkeeper.svg';
-import mobileKeeperNotInstalledImg from '../../static/mobilekeepernotinstalled.svg';
 import keepermobileImg from '../../static/keepermobile.svg';
-import './LinkSection.scss';
+import metaMaskImg from '../../static/metamask.svg';
+import mobileKeeperNotInstalledImg from '../../static/mobilekeepernotinstalled.svg';
+import notInstalledKeeperImg from '../../static/notinstalledkeeper.svg';
 import TextBox from '../TextBox/TextBox';
+import './LinkSection.scss';
 
 type Props = {
     path: string;

@@ -1,8 +1,8 @@
 import AWS, { S3 } from 'aws-sdk';
 
-import { RequestException } from './structures/exceptions';
 import { configService } from './config/ConfigService';
 import { goldenEggModel } from './database';
+import { RequestException } from './structures/exceptions';
 import { attempt, log } from './utils';
 
 const S3_ACCESS_KEY = configService.getValue('S3_ACCESS_KEY');

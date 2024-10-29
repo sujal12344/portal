@@ -1,8 +1,8 @@
-import React, { FC, ReactNode } from 'react';
 import cn from 'classnames';
+import { FC, ReactNode } from 'react';
 
-import Title from '$/components/common/Title';
 import Tag from '$/components/common/Tag';
+import Title from '$/components/common/Title';
 
 import st from './BuyCard.module.scss';
 

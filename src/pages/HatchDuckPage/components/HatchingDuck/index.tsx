@@ -1,22 +1,22 @@
-import { useState, FC, useEffect, useRef } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import type { HatchingDuckParams } from '$shared/types';
 
-import { authService } from '$/services/authentication';
-import transactionService from '$/services/api/transaction';
+import { HatchedCard, HatchingCard } from '$/components/Cards';
+import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import { SwalType } from '$/components/common/SwalWrapper/interface';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import ducksService from '$/services/api/ducks';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
 import { showErrorMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
-import { SwalType } from '$/components/common/SwalWrapper/interface';
-import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
-import { HatchedCard, HatchingCard } from '$/components/Cards';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
-import st from './HatchingDuck.module.scss';
 import DuckPreview from '../DuckPreview/DuckPreview';
+import st from './HatchingDuck.module.scss';
 
 interface State {
     duckClaimedSwalOptions: null;

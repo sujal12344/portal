@@ -1,6 +1,6 @@
-import type { BabyDucksEntry, ContractDataUpdate, UserFedAmount } from '../types';
 import { configService } from '../config/ConfigService';
 import ContractDataStorage from '../structures/ContractDataStorage';
+import type { BabyDucksEntry, ContractDataUpdate, UserFedAmount } from '../types';
 
 class BabyDucksContractDataStorage extends ContractDataStorage<BabyDucksEntry> {
     protected ADDRESS = configService.getValue('BABY_DUCKS_DAPP_ADDRESS');

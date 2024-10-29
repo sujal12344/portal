@@ -1,14 +1,14 @@
-import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
+import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
 
-import SwitchOnGeolocationLink from '../SwitchOnGeolocationLink';
+import BoosterButton from '../BoosterButton';
+import LeaderboardButton from '../LeaderboardButton';
+import RechargeButton from '../RechargeButton';
 import ShowDucksButton from '../ShowDucksButton';
 import StartARButton from '../StartARButton';
-import RechargeButton from '../RechargeButton';
-import LeaderboardButton from '../LeaderboardButton';
+import SwitchOnGeolocationLink from '../SwitchOnGeolocationLink';
 import TasksButton from '../TasksButton';
 import classes from './MapFooter.module.css';
-import BoosterButton from '../BoosterButton';
 
 const MapFooter = (): JSX.Element | null => {
     const { status } = useCurrentGeolocation();

@@ -1,15 +1,14 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { RoundButton } from '$/components/duck-hunt/controls';
+import duckCrosseOutImg from '$/assets/sprite/duck-crossed-out.svg';
+import duckImg from '$/assets/sprite/duck.svg';
 import Icon from '$/components/common/Icon';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { RoundButton } from '$/components/duck-hunt/controls';
+import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import { useChangeHuntUserSetting, useHuntUserSettings } from '$/hooks/hunt/hunt-user-settings';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { showSuccessMessage } from '$/services/utils';
-import useFeatureFlag from '$/hooks/features/useFeatureFlag';
-import duckImg from '$/assets/sprite/duck.svg';
-import duckCrosseOutImg from '$/assets/sprite/duck-crossed-out.svg';
 
 const ShowDucksButton = (): JSX.Element => {
     const { t } = useTranslation();

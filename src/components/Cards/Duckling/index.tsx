@@ -1,16 +1,16 @@
 import { FC, useMemo } from 'react';
-import { generatePath } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { generatePath } from 'react-router';
 
 import { DUCK_GENERATION_NAMES } from '$shared/constants';
 
-import type { TagTheme } from '$/types/ui/tags';
-import ROUTES from '$/constants/routes';
-import Title from '$/components/common/Title';
 import CardTags from '$/components/Cards/CardTags';
 import Tag from '$/components/common/Tag';
-import { omitZeros } from '$/utils/formatNumber';
+import Title from '$/components/common/Title';
+import ROUTES from '$/constants/routes';
 import useAuth from '$/hooks/useAuth';
+import type { TagTheme } from '$/types/ui/tags';
+import { omitZeros } from '$/utils/formatNumber';
 
 import { Card } from '../Card';
 import st from './Duckling.module.scss';

@@ -1,12 +1,12 @@
 import { useCallback, useState } from 'react';
 
-import Layout from '$/components/duck-hunt/Layout';
-import TabsMenu from '$/components/TabsMenu';
-import ProfileLink from '$/components/duck-hunt/ProfileLink';
 import BackLink from '$/components/common/BackLink';
 import HuntText from '$/components/duck-hunt/HuntText';
-import { LeaderboardEnum } from '$/types/hunt';
+import Layout from '$/components/duck-hunt/Layout';
+import ProfileLink from '$/components/duck-hunt/ProfileLink';
+import TabsMenu from '$/components/TabsMenu';
 import useLeaderboard from '$/hooks/hunt/useLeaderboard';
+import { LeaderboardEnum } from '$/types/hunt';
 
 import LeaderboardTable from './components/LeaderboardTable/index';
 import st from './DuckHuntLeaderboardPage.module.scss';

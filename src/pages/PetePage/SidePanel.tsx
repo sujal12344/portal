@@ -1,17 +1,16 @@
-import React from 'react';
 import { useRecoilValue } from 'recoil';
 
-import { isPlaceBidPanelOpenedAtom } from './state/view-states';
-import CancelAuctionButton from './components/buttons/CancelAuctionButton';
-import BuyoutPrice from './components/BuyoutPrice';
-import InstantBuyButton from './components/buttons/InstantBuyButton';
-import CurrentAuction from './components/CurrentAuction';
-import PreviousAuctions from './components/PreviousAuctions';
-import useAuctionHandlers from './hooks/useAuctionHandlers';
-import usePageData from './hooks/usePageData';
-import useItemOwnership from './hooks/useItemOwnership';
 import AuctionPanel from './AuctionPanel';
 import PlaceBidPanel from './PlaceBidPanel';
+import BuyoutPrice from './components/BuyoutPrice';
+import CurrentAuction from './components/CurrentAuction';
+import PreviousAuctions from './components/PreviousAuctions';
+import CancelAuctionButton from './components/buttons/CancelAuctionButton';
+import InstantBuyButton from './components/buttons/InstantBuyButton';
+import useAuctionHandlers from './hooks/useAuctionHandlers';
+import useItemOwnership from './hooks/useItemOwnership';
+import usePageData from './hooks/usePageData';
+import { isPlaceBidPanelOpenedAtom } from './state/view-states';
 
 const SidePanel = (): JSX.Element | null => {
     const { pete: item } = usePageData();

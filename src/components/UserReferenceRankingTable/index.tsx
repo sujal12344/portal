@@ -1,9 +1,9 @@
-import React, { FC } from 'react';
-import { Link } from 'react-router-dom';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
-import { ReferralRanking } from '$shared/services/referrals/data-types';
 import { DECIMAL } from '$shared/constants';
+import { ReferralRanking } from '$shared/services/referrals/data-types';
 
 import st from './UserReferenceRankingTable.module.scss';
 

@@ -1,16 +1,15 @@
-import React from 'react';
+import cn from 'classnames';
+import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
 import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import cn from 'classnames';
 
 import { FaultyDuckling } from '$shared/types/ducklings';
 
 import Button from '$/components/common/Button';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useFaultyBabyDuck from '$/hooks/baby-ducks/useFaultyBabyDuck';
-import useCleanBabyDuck from '$/hooks/baby-ducks/useCleanBabyDuck';
 import ROUTES from '$/constants/routes';
+import useCleanBabyDuck from '$/hooks/baby-ducks/useCleanBabyDuck';
+import useFaultyBabyDuck from '$/hooks/baby-ducks/useFaultyBabyDuck';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { showSuccessMessage } from '$/services/utils';
 
 import st from './AdminBabyDuckCleanPage.module.css';

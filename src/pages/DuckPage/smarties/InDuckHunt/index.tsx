@@ -4,23 +4,23 @@ import { useParams } from 'react-router-dom';
 
 import { isDevEnv } from '$shared/utils';
 
-import { ROUTES } from '$/constants';
-import Title from '$/components/common/Title';
 import Button from '$/components/common/Button';
-import useWindowSize from '$/hooks/useWindowSize';
 import Text from '$/components/common/Text';
+import Title from '$/components/common/Title';
 import DuckEggCapacityModal from '$/components/modals/DuckEggCapacityModal';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useDuckHuntDetails from '$/hooks/duck/useHuntDetails';
+import { ROUTES } from '$/constants';
 import useFetchDuckUnlockTime from '$/hooks/duck/useFetchDuckUnlockTime';
+import useDuckHuntDetails from '$/hooks/duck/useHuntDetails';
 import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useWindowSize from '$/hooks/useWindowSize';
 import { formatTimer } from '$/utils/formatTimer';
 
-import StatisticItem from '../../components/StatisticItem';
 import ContentBlock from '../../components/ContentBlock';
-import { useDuckHuntHandlers, useUnlockData } from './hooks';
-import qrCodeImg from './assets/qr-code.svg';
+import StatisticItem from '../../components/StatisticItem';
 import st from './InDuckHunt.module.scss';
+import qrCodeImg from './assets/qr-code.svg';
+import { useDuckHuntHandlers, useUnlockData } from './hooks';
 
 interface IProps {
     className?: string;

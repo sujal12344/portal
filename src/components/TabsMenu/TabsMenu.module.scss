@@ -15,7 +15,9 @@ $btn-height: 28px;
 .btn {
     @include radius($btn-height / 2);
     @include hover-color(transparentize($color-white, 0.7), $color-white);
-    transition: color 0.2s linear, background-color 0.2s linear;
+    transition:
+        color 0.2s linear,
+        background-color 0.2s linear;
     will-change: color, background-color;
     height: $btn-height;
     padding: 0 10px;

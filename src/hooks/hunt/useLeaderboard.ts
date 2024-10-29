@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import { useQuery, type UseQueryResult } from 'react-query';
 
-import huntService from '$/services/api/duck-hunt';
-import useAuth from '$/hooks/useAuth';
 import useUserInfo from '$/hooks/hunt/useUserInfo';
-import { LeaderboardEnum, LeaderboardRow } from '$/types/hunt';
+import useAuth from '$/hooks/useAuth';
+import huntService from '$/services/api/duck-hunt';
 import { showErrorMessage } from '$/services/utils';
+import { LeaderboardEnum, LeaderboardRow } from '$/types/hunt';
 
 const leaderboardQueryKey = (authAddress: addressId, level?: number): [string, string, number | undefined] => [
     'duck-hunt-leaderboard',

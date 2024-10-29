@@ -1,20 +1,20 @@
 import { useMemo } from 'react';
-import { generatePath, useHistory } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { generatePath, useHistory } from 'react-router';
 
-import type { ICachedMarketplaceDuck } from '$shared/types';
 import { roundAmount } from '$shared/domain/amounts';
 import DECIMALS from '$shared/domain/decimals';
+import type { ICachedMarketplaceDuck } from '$shared/types';
 
-import { ROUTES } from '$/constants';
-import { formatCurrency, showErrorMessage, showSuccessMessage } from '$/services/utils';
-import { authService } from '$/services/authentication';
-import transactionService from '$/services/api/transaction';
-import { useEggPrice } from '$/hooks/exchangers/prices';
-import { useEggBalance } from '$/hooks/balances/useBalance';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useAuth from '$/hooks/useAuth';
 import HuntDuck from '$/components/Cards/HuntDuck';
+import { ROUTES } from '$/constants';
+import { useEggBalance } from '$/hooks/balances/useBalance';
+import { useEggPrice } from '$/hooks/exchangers/prices';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import { formatCurrency, showErrorMessage, showSuccessMessage } from '$/services/utils';
 
 interface Props {
     duck: ICachedMarketplaceDuck;

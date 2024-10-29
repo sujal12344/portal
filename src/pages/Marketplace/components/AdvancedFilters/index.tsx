@@ -1,11 +1,11 @@
+import cn from 'classnames';
 import { FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import cn from 'classnames';
 
 import icoArrow from '$/assets/sprite/arrow-down.svg';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import Icon from '$/components/common/Icon';
 import Title from '$/components/common/Title';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import st from './AdvancedFilters.module.scss';
 

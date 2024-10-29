@@ -1,4 +1,3 @@
-import React from 'react';
 import cx from 'classnames';
 
 import { SkillType } from '$/pages/DuckHuntProfile/types';

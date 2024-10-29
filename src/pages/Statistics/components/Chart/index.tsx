@@ -1,7 +1,7 @@
-import React from 'react';
+import dayjs from 'dayjs';
 import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
-import dayjs from 'dayjs';
+import React from 'react';
 
 import gray from 'highcharts/themes/gray';
 

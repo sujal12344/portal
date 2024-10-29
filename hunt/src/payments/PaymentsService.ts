@@ -1,9 +1,9 @@
 import { broadcast, massTransfer, waitForTx } from '@waves/waves-transactions';
 
+import appConfigService from '../AppConfigService';
+import sentryLoggerService, { SentryLoggingTags } from '../LoggerService';
 import { configService } from '../config/ConfigService';
 import { log } from '../utils';
-import sentryLoggerService, { SentryLoggingTags } from '../LoggerService';
-import appConfigService from '../AppConfigService';
 
 const HUNT_TRANSFER_SEED = configService.getValue('HUNT_TRANSFER_SEED');
 

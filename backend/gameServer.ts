@@ -1,21 +1,21 @@
-import './sentry';
-import express from 'express';
-import cors from 'cors';
-import { createServer } from 'http';
 import { Server } from '@colyseus/core';
 import { WebSocketTransport } from '@colyseus/ws-transport';
+import * as Sentry from '@sentry/node';
 import axios from 'axios';
+import cors from 'cors';
+import express from 'express';
 import expressBasicAuth from 'express-basic-auth';
-import connectGameMongoose from './models/game-mongo';
+import { createServer } from 'http';
 import FightRoom from './game/FightRoom';
+import MatchmakingRoom from './game/MatchmakingRoom';
 import ApiRouter from './game/api';
+import BullQueues from './game/bullmq/BullQueues';
+import BullBoard from './game/bullmq/monitor/BullBoard';
 import MetaServerService, { AVAILABLE_HOSTS } from './game/meta/MetaServerService';
 import PlayersOnline from './game/meta/PlayersOnline';
 import DuckModel from './game/models/duck';
-import MatchmakingRoom from './game/MatchmakingRoom';
-import BullQueues from './game/bullmq/BullQueues';
-import BullBoard from './game/bullmq/monitor/BullBoard';
-import * as Sentry from '@sentry/node';
+import connectGameMongoose from './models/game-mongo';
+import './sentry';
 
 const PORT = MetaServerService.isMetaServer
     ? Number(process.env.PORT)

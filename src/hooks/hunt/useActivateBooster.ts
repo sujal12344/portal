@@ -1,15 +1,15 @@
 import { useTranslation } from 'react-i18next';
 
-import transactionService from '$/services/api/transaction';
-import type { HuntBooster } from '$/types';
 import useAuth from '$/hooks/useAuth';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import type { HuntBooster } from '$/types';
 
+import useOracleStaticValue from '../oracle/useOracleStaticValue';
+import useEffectiveCallback from '../useEffectiveCallback';
 import useInvalidateQueryCache from '../useInvalidateQueryCache';
 import { huntBoostersQueryKey } from './useHuntBoosters';
-import useEffectiveCallback from '../useEffectiveCallback';
-import useOracleStaticValue from '../oracle/useOracleStaticValue';
 
 export type TActivateBoosterArg = { boosterType: HuntBooster['name'] };
 

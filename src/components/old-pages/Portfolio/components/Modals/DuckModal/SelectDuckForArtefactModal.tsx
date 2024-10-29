@@ -1,15 +1,15 @@
-import React, { useCallback, useMemo } from 'react';
-import { Alert, Modal, ModalBody, ModalHeader } from 'reactstrap';
+import { useCallback, useMemo } from 'react';
 import { Trans } from 'react-i18next';
+import { Alert, Modal, ModalBody, ModalHeader } from 'reactstrap';
 
-import type { IArtefact } from '$shared/types';
-import { isBreedable, isGenesis, isJackpot } from '$shared/domain/ducks';
 import { WEARABLE_ITEM_GROUP } from '$shared/constants';
+import { isBreedable, isGenesis, isJackpot } from '$shared/domain/ducks';
+import type { IArtefact } from '$shared/types';
 import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 
-import { exclude, or } from '$/utils/functional';
 import { CardsContainer } from '$/components/Cards';
 import DuckCardV2 from '$/components/old-pages/Portfolio/components/Modals/DuckModal/DuckCardV2';
+import { exclude, or } from '$/utils/functional';
 
 import classes from './styles.module.css';
 

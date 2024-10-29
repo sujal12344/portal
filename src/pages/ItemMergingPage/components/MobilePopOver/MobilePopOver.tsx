@@ -1,11 +1,11 @@
-import { Popover, PopoverBody, PopoverHeader } from 'reactstrap';
 import { TFunction } from 'react-i18next';
+import { Popover, PopoverBody, PopoverHeader } from 'reactstrap';
 
 import { IArtefact } from '$shared/types';
 
-import st from './MobilePopOver.module.scss';
-import TransactionButton from '../TransactionButton/TransactionButton';
 import { MergeableItemProps, RecipeDataProps } from '../../assets/types';
+import TransactionButton from '../TransactionButton/TransactionButton';
+import st from './MobilePopOver.module.scss';
 
 interface Props {
     isOpen: boolean;

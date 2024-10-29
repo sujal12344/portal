@@ -1,8 +1,8 @@
+import { ContractIntegerData } from '$shared/types';
 import { getAddress } from '../../domain/constants';
 import { int, urlString } from '../../utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import type { Available } from './data-types';
-import { ContractIntegerData } from '$shared/types';
 
 const COUPONS_DAPP_ADDRESS = getAddress('COUPONS_DAPP');
 

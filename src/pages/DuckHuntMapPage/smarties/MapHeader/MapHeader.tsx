@@ -1,16 +1,16 @@
 import { RefObject, VFC } from 'react';
 
-import { int, stringifyFloat } from '$shared/utils';
 import { toEggs } from '$shared/domain/amounts';
+import { int, stringifyFloat } from '$shared/utils';
 
-import { ROUTES } from '$/constants';
 import Button from '$/components/common/Button';
-import HuntText from '$/components/duck-hunt/HuntText';
 import Text from '$/components/common/Text';
+import HuntText from '$/components/duck-hunt/HuntText';
 import ProfileLink from '$/components/duck-hunt/ProfileLink';
-import useAuth from '$/hooks/useAuth';
+import { ROUTES } from '$/constants';
 import useCurrentUserHuntStats from '$/hooks/hunt/useCurrentUserHuntStats';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
+import useAuth from '$/hooks/useAuth';
 
 import HalloweenSwitch from '../HalloweenSwitch';
 import st from './MapHeader.module.scss';

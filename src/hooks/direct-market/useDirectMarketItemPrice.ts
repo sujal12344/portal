@@ -1,6 +1,6 @@
-import type { ArtefactType } from '$shared/types';
 import type { Assets } from '$shared/constants';
 import { ASSETS_BIMAP, getAssetID } from '$shared/domain/constants';
+import type { ArtefactType } from '$shared/types';
 import { int } from '$shared/utils';
 
 import useDirectMarketItems from './useDirectMarketItems';

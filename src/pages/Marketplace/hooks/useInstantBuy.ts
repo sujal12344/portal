@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 
+import { marketplaceOffersQueryKey, myBidsQueryKey } from '$/hooks/marketplace';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { marketplaceOffersQueryKey, myBidsQueryKey } from '$/hooks/marketplace';
-import { authService } from '$/services/authentication';
 import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
 import showError from '$/utils/showError';
 
 type InstantBuyParams = {

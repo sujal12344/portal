@@ -2,9 +2,9 @@ import dayjs from 'dayjs';
 import { useMemo, useState, VFC } from 'react';
 import { Trans } from 'react-i18next';
 
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import Timer, { TimeFormatsEnum } from '$/components/common/Timer';
 import Text from '$/components/common/Text';
+import Timer, { TimeFormatsEnum } from '$/components/common/Timer';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 interface Props {
     depositTimeStart: number;

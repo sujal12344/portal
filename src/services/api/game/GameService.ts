@@ -1,8 +1,8 @@
-import type { IInGameNumbers, IInGameNumbersData } from '$shared/types';
 import CommonGameApiService from '$shared/services/game';
+import type { IInGameNumbers, IInGameNumbersData } from '$shared/types';
 
-import { AuthDataSignService } from '$/services/authentication';
 import { API_URL } from '$/constants';
+import { AuthDataSignService } from '$/services/authentication';
 
 import helperService from '../helper';
 

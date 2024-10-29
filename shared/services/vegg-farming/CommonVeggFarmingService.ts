@@ -1,11 +1,11 @@
 import { getAddress } from '$shared/domain/constants';
-import { IFarmingDetailsV2, IFarmingEntriesV2, IFarmingGlobalsV2, IFarmingParamsV2 } from '$shared/types/farms';
-import Cache from '../../structures/Cache';
-import { Claimed, FarmingEntries, FarmingGlobals, FarmingPower, LastCheckInterest, Owner } from './data-types';
-import { capitalize, int, split } from '$shared/utils';
 import { getKeyPart } from '$shared/domain/contract-data';
+import { IFarmingDetailsV2, IFarmingEntriesV2, IFarmingGlobalsV2, IFarmingParamsV2 } from '$shared/types/farms';
+import { capitalize, int, split } from '$shared/utils';
+import Cache from '../../structures/Cache';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import { FarmingGlobalsV2 } from '../farming/data-types';
+import { Claimed, FarmingEntries, FarmingGlobals, FarmingPower, LastCheckInterest, Owner } from './data-types';
 
 const VEGG_FARMING_DAPP_ADDRESS = getAddress('VEGG_FARMING_DAPP');
 
@@ -228,6 +228,35 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
         const toClaim = this.calculateToClaim({
             currentInterest: globalInterest || int(0),
             assetLastCheckInterest: assetInterest,
+            farmingPower,
+        });
+        return {
+            global: global || 0,
+            production: 0,
+            toClaim: toClaim,
+            globalInterest: globalInterest || 0,
+            assetInterest: assetInterest || 0,
+            claimed: claimed || 0,
+        };
+    };
+
+    calcFarmingPower = async (
+        farmingPower: number,
+        global: number | undefined,
+        globalInterest: number | undefined,
+        assetInterest: number | undefined,
+        claimed: number | undefined,
+    ): Promise<{
+        production: number;
+        global: number;
+        toClaim: number;
+        globalInterest: number;
+        assetInterest: number;
+        claimed: number;
+    }> => {
+        const toClaim = this.calculateToClaim({
+            currentInterest: globalInterest || int(0),
+            assetLastCheckInterest: int(assetInterest || 0),
             farmingPower,
         });
         return {

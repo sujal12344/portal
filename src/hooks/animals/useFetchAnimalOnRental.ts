@@ -3,8 +3,8 @@ import { useQuery, UseQueryResult } from 'react-query';
 import { ONE_SECOND } from '$shared/constants';
 import { AuctionDetails } from '$shared/types';
 
-import { isAssetId } from '$/utils/assets';
 import auctionService from '$/services/api/auctions';
+import { isAssetId } from '$/utils/assets';
 
 export const animalOnRentalQueryKey = (nftId: animalId): string[] => ['animal-rental', nftId];
 

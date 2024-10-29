@@ -1,15 +1,15 @@
 import * as geolib from 'geolib';
 
-import { IGoldenEgg, RopeStatusEnum, TLocation } from '../config/types';
-import huntDiscountsRepository from '../repository/hunt-discounts';
-import rewardsService from '../RewardsService';
+import apiService from '../ApiService';
 import appConfigService from '../AppConfigService';
 import huntService from '../HuntService';
-import userLocationsService from './user-locations';
+import PetsService from '../PetsService';
+import rewardsService from '../RewardsService';
+import { IGoldenEgg, RopeStatusEnum, TLocation } from '../config/types';
+import huntDiscountsRepository from '../repository/hunt-discounts';
 import { AuthorizationException } from '../structures/exceptions';
 import goldenEggsServices from './golden-eggs';
-import PetsService from '../PetsService';
-import apiService from '../ApiService';
+import userLocationsService from './user-locations';
 
 interface RopeOptions {
     ownerLastLocation: TLocation;

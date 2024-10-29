@@ -1,12 +1,12 @@
-import { useSelector } from 'react-redux';
 import { useQuery, UseQueryResult } from 'react-query';
+import { useSelector } from 'react-redux';
 
 import type { Assets } from '$shared/constants';
 import { ONE_MINUTE } from '$shared/constants';
 import { int } from '$shared/utils';
 
-import { authAddressSelector } from '$/store/selectors';
 import pricesBalanceService from '$/services/api/prices-and-balance';
+import { authAddressSelector } from '$/store/selectors';
 
 export const createUserBalanceQueryKey =
     (currency: keyof Assets) =>
@@ -14,7 +14,6 @@ export const createUserBalanceQueryKey =
 
 export const userWavesBalanceQueryKey = createUserBalanceQueryKey('WAVES');
 export const userEGGBalanceQueryKey = createUserBalanceQueryKey('EGG');
-export const userOldEGGBalanceQueryKey = createUserBalanceQueryKey('OLD_EGG');
 export const userSPICEBalanceQueryKey = createUserBalanceQueryKey('SPICE');
 export const userPETEBalanceQueryKey = createUserBalanceQueryKey('PETE');
 export const userSTREETBalanceQueryKey = createUserBalanceQueryKey('STREET');

@@ -1,8 +1,8 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { TFunction } from 'react-i18next';
 
-import { getRarityName } from '$/components/old-pages/Portfolio/misc';
 import { IProps as TagProps } from '$/components/common/Tag';
+import { getRarityName } from '$/components/old-pages/Portfolio/misc';
 import { TTagsData } from '$/types/ui/tags';
 
 interface IGetTags extends TTagsData {

@@ -1,12 +1,12 @@
 import React, { memo, useState } from 'react';
 
-import { SkillNode } from '$/types/hunt';
+import useActivateSkill from '$/hooks/hunt/useActivateSkill';
+import useLevelInfo from '$/hooks/hunt/useLevelInfo';
+import useSkillMatrix from '$/hooks/hunt/useSkillMatrix';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import SkillCell from '$/pages/DuckHuntProfileSkills/components/SkillCell';
 import UpgradeDialog from '$/pages/DuckHuntProfileSkills/smarties/UpgradeDialog';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import useSkillMatrix from '$/hooks/hunt/useSkillMatrix';
-import useLevelInfo from '$/hooks/hunt/useLevelInfo';
-import useActivateSkill from '$/hooks/hunt/useActivateSkill';
+import { SkillNode } from '$/types/hunt';
 
 import styles from './SkillTree.module.css';
 

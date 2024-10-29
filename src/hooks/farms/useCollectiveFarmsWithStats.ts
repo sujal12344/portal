@@ -2,8 +2,8 @@ import { useMemo, useRef } from 'react';
 
 import { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
 
-import useWars from '$/hooks/wars/useWars';
 import { useCollectiveFarmsBalance } from '$/hooks/farms';
+import useWars from '$/hooks/wars/useWars';
 import FarmsStatsService from '$/services/Wars/FarmsStatsService';
 
 export type TFarmsWithStats = CollectiveFarmBalance & {

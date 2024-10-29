@@ -1,7 +1,7 @@
 import 'dotenv-flow/config';
-import MigrateVirtualLocation from './MigrateVirtualLocationsWorker';
 import { mongoService } from '../../database';
 import { log } from '../../utils';
+import MigrateVirtualLocation from './MigrateVirtualLocationsWorker';
 
 mongoService
     .connectMongoose()

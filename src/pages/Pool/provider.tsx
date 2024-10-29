@@ -3,9 +3,9 @@ import { FC, useCallback, useMemo, useState } from 'react';
 import { roundAmount } from '$shared/domain/amounts';
 import { AssetDetails } from '$shared/types';
 
-import { AMMDetails, TokenList, TradeData } from './types';
-import { BuyWithCryptoContext, Context } from './context';
 import { BuyCryptoStepsEnum } from '../BuyEggPage/features/types';
+import { BuyWithCryptoContext, Context } from './context';
+import { AMMDetails, TokenList, TradeData } from './types';
 
 const defaultTradeData: TradeData = {
     balance: 0,

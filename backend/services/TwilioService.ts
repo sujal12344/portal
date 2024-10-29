@@ -1,8 +1,8 @@
 import twilio, { type Twilio } from 'twilio';
+import type { PhoneNumberInstance } from 'twilio/lib/rest/lookups/v1/phoneNumber';
 import type { ServiceContext } from 'twilio/lib/rest/verify/v2/service';
 import type { VerificationInstance } from 'twilio/lib/rest/verify/v2/service/verification';
 import type { VerificationCheckInstance } from 'twilio/lib/rest/verify/v2/service/verificationCheck';
-import type { PhoneNumberInstance } from 'twilio/lib/rest/lookups/v1/phoneNumber';
 
 class TwilioService {
     private static inst: Twilio;

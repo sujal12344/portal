@@ -1,17 +1,17 @@
-import type { AssetDetails, ContractStringData, ITransaction } from '../../types';
-import type CommonAssetsService from '../assets';
-import type CommonTransactionService from '../transaction';
-import Cache from '../../structures/Cache';
-import BiMap from '../../structures/BiMap';
+import { isAddress } from '$shared/domain/guards';
+import { ANIMAL_PREFIXES } from '$shared/enums';
+import { AnimalBreedingDataMatch, HatchingAnimalsParams, PossibleAnimal } from '$shared/types/animals';
 import { collectContractDataToObject, getDataKeyPart, getKeyPart } from '../../domain/contract-data';
 import { isJackpot } from '../../domain/ducks';
+import BiMap from '../../structures/BiMap';
+import Cache from '../../structures/Cache';
+import type { AssetDetails, ContractStringData, ITransaction } from '../../types';
 import { split, withCache } from '../../utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import type { BreedingAnimal, Children, GenotypeAmount } from '../animals-breeding/data-types';
-import { isAddress } from '$shared/domain/guards';
-import { ANIMAL_PREFIXES } from '$shared/enums';
 import { AnimalId } from '../animals-incubator/data-types';
-import { AnimalBreedingDataMatch, HatchingAnimalsParams, PossibleAnimal } from '$shared/types/animals';
+import type CommonAssetsService from '../assets';
+import type CommonTransactionService from '../transaction';
 
 const getNftChildrenKey = (nftId) => `asset_${nftId}_children`;
 

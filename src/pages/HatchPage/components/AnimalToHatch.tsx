@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
 import { ROUTES } from '$/constants';
 import { animalsEnum } from '$/hooks/animals/useAnimalParams';

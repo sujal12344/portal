@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next';
 
 import { MetaverseCard } from '$/components/Cards';
 
+import ROUTES from '../../../../constants/routes';
 import commonSt from '../../Landing.module.scss';
 import st from './PlayAndEarn.module.scss';
-import ROUTES from '../../../../constants/routes';
 
 interface Props {
     id: string;

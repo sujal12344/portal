@@ -1,18 +1,18 @@
+import cn from 'classnames';
+import domAlign from 'dom-align';
 import { FC, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Link } from 'react-router-dom';
-import { useSelector } from 'react-redux';
 import { Trans } from 'react-i18next';
-import domAlign from 'dom-align';
-import cn from 'classnames';
+import { useSelector } from 'react-redux';
+import { Link } from 'react-router-dom';
 
-import { useToggleOpen } from '$/hooks/useToggleOpen';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useLogout from '$/hooks/useLogout';
+import { useToggleOpen } from '$/hooks/useToggleOpen';
 import { authAddressSelector } from '$/store/selectors';
 
-import { getItems, SETTINGS } from './config';
 import BalanceWidget from '../BalanceWidget';
+import { getItems, SETTINGS } from './config';
 import st from './HeaderDropdownMenu.module.scss';
 
 interface IProps {

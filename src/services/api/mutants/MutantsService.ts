@@ -1,17 +1,17 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { getAddress } from '$shared/domain/constants';
+import { isAddress } from '$shared/domain/guards';
 import CommonMutantsService from '$shared/services/mutants/CommonMutantsService';
 import { IMutantDetails } from '$shared/types';
-import { isAddress } from '$shared/domain/guards';
-import { urlString } from '$shared/utils';
-import { getAddress } from '$shared/domain/constants';
 import { IMutantDetailsV2 } from '$shared/types/mutants';
+import { urlString } from '$shared/utils';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants/urls';
 
 import assetsService from '../assets';
+import auctionService from '../auctions';
 import helperService from '../helper';
 import mutantsBreeding from '../mutants-breeding';
-import auctionService from '../auctions';
 import mutantsFarmingService from '../mutants-farming';
 import scanService from '../scan';
 

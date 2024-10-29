@@ -1,4 +1,4 @@
-import { Lap, MonthlyLap, OracleName, Player } from '$shared/types/warsStats';
+import { Lap, OracleName, Player } from '$shared/types/warsStats';
 import CommonHelperService from '../helper/CommonHelperService';
 
 abstract class CommonGameStatsService {

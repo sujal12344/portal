@@ -8,9 +8,9 @@ import {
     NftsModel,
 } from '../../../../cache-common/models';
 
+import { totalSizeOf } from '../../domain/api';
 import type { Internal, Pagination, Sort, UserDucksFilters } from '../../types';
 import { groupBy, join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
-import { totalSizeOf } from '../../domain/api';
 import { exists, isAddress } from '../../utils/guards';
 import {
     countDucksWithSameProp,

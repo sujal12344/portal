@@ -1,8 +1,8 @@
 import Queue, { type Job } from 'bull';
 import { configService } from '../../config/ConfigService';
+import { TUserLocation } from '../../config/types';
 import { HUNT_WORKER_PREFIX } from '../../constants';
 import { redisOptsFromUrl } from '../../domain/net';
-import { TUserLocation } from '../../config/types';
 
 const prefix = HUNT_WORKER_PREFIX;
 const REDIS_URL = configService.getValue('REDIS_URL');
@@ -28,4 +28,4 @@ const GetCheatsWorkerQueue = new Queue('GetCheatsWorkerQueue', {
     redis,
 });
 
-export { CheatDetectionWorkerQueue, CheatDetectionWorkerMaintainQueue, GetCheatsWorkerQueue };
+export { CheatDetectionWorkerMaintainQueue, CheatDetectionWorkerQueue, GetCheatsWorkerQueue };

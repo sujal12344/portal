@@ -1,6 +1,6 @@
-import 'dayjs/locale/zh';
 import 'dayjs/locale/es';
 import 'dayjs/locale/ru';
+import 'dayjs/locale/zh';
 
 export const SHORT_DATE_MONTH = 'D MMMM';
 export const SHORT_DATE_MONTH_YEAR = 'D MMMM, YYYY';

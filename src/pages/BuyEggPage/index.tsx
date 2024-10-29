@@ -1,6 +1,6 @@
 import { SyntheticEvent, useCallback, useMemo, useState, VFC } from 'react';
-import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
 import { useRecoilState } from 'recoil';
 
 import AccordionContainer from '$/components/common/AccordionContainer';

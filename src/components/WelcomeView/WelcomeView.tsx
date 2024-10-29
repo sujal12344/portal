@@ -1,15 +1,15 @@
 import { FC, ReactNode } from 'react';
 import { generatePath } from 'react-router';
 
+import eggsIcon from '$/assets/svg/button-circles/eggs.svg';
 import guideIcon from '$/assets/svg/button-circles/guide.svg';
 import marketplaceIcon from '$/assets/svg/button-circles/marketplace.svg';
-import eggsIcon from '$/assets/svg/button-circles/eggs.svg';
 
-import WelcomeContent from './WelcomeContent';
-import WelcomeLink from './WelcomeLink';
 import ROUTES from '../../constants/routes';
 import TaskButton from '../TaskButton/TaskButton';
 import UserExperience from '../UserExperience/UserExperience';
+import WelcomeContent from './WelcomeContent';
+import WelcomeLink from './WelcomeLink';
 
 interface Props {
     title?: ReactNode;

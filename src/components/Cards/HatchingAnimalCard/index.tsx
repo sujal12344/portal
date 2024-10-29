@@ -1,6 +1,6 @@
+import cn from 'classnames';
 import { FC } from 'react';
 import { Trans } from 'react-i18next';
-import cn from 'classnames';
 
 import Swal from '$/components/Swal';
 import Title from '$/components/common/Title';

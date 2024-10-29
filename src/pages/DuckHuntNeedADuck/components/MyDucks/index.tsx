@@ -2,12 +2,12 @@ import { VFC } from 'react';
 import { useSelector } from 'react-redux';
 import { generatePath } from 'react-router';
 
-import { ROUTES } from '$/constants';
-import { authAddressSelector } from '$/store/selectors';
-import PageLoader from '$/components/common/PageLoader';
 import Button from '$/components/common/Button';
+import PageLoader from '$/components/common/PageLoader';
 import Text from '$/components/common/Text';
+import { ROUTES } from '$/constants';
 import useUserDucksOnHunt from '$/hooks/hunt/useUserDucksOnHunt';
+import { authAddressSelector } from '$/store/selectors';
 
 import HuntDuckUserDuck from './HuntDuckUserDuck';
 import st from './MyDucks.module.scss';

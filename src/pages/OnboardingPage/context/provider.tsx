@@ -1,8 +1,8 @@
-import { FC, useMemo, useState, useCallback } from 'react';
+import { FC, useCallback, useMemo, useState } from 'react';
 import { useHistory } from 'react-router';
 
-import { ROUTES } from '$/constants';
 import { ONBOARDING } from '$/browser/localStorage';
+import { ROUTES } from '$/constants';
 import useLocalStorage from '$/hooks/local-storage';
 
 import { Context, OnboardingContext } from './context';

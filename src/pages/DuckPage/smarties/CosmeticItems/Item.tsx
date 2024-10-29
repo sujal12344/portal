@@ -1,17 +1,17 @@
-import React, { FC } from 'react';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import type { AssetDetails, DuckConnectionType, NftName } from '$shared/types';
 
-import artefactService from '$/services/api/artefact';
-import { useToggleOpen } from '$/hooks/useToggleOpen';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { useSubmitOnEnterPress } from '$/hooks/form-elements';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import { useToggleOpen } from '$/hooks/useToggleOpen';
+import artefactService from '$/services/api/artefact';
 
-import Selection from './Selection';
 import st from './CosmeticItems.module.scss';
 import Remove from './Remove';
+import Selection from './Selection';
 
 interface IProps {
     group: Lowercase<DuckConnectionType>;

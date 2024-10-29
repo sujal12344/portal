@@ -1,13 +1,13 @@
 import { FC, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Title from '$/components/common/Title';
 import Input from '$/components/common/Input';
+import Title from '$/components/common/Title';
 
-import useRewardRatio from './useRewardRatio';
 import ContentBlock from '../../../components/ContentBlock';
 import useDuckRentHandlers from '../hooks/useDuckRentHandlers';
 import st from './RewardRatio.module.css';
+import useRewardRatio from './useRewardRatio';
 
 const RewardRatio: FC = () => {
     const { t } = useTranslation();

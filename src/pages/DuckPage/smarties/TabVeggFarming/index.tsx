@@ -4,25 +4,25 @@ import { Redirect, useParams } from 'react-router';
 
 import { toEggs } from '$shared/domain/amounts';
 
-import Title from '$/components/common/Title';
+import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
 import Text from '$/components/common/Text';
-import Button from '$/components/common/Button';
+import Title from '$/components/common/Title';
+import { ROUTES } from '$/constants';
 import { useVPerches, VPerchContext } from '$/hooks/items/useVPerches';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import { ROUTES } from '$/constants';
 import getUrl from '$/utils/getUrl';
 
-import ContentBlock from '../../components/ContentBlock';
 import BulletList from '../../components/BulletList';
-import st from './TabVeggFarming.module.scss';
-import GUIDE_TEXT from './config';
+import ContentBlock from '../../components/ContentBlock';
 import Header from '../../components/Header';
-import { useOwnedByCurrentAddress } from '../../hooks';
-import useVeggFarmingHandlers from './hooks';
 import LockedIfBusy from '../../components/LockedIfBusy';
-import ListPerches from '../PerchBlock/ListPerches/listPerches';
 import { DuckTabsProps, TRANSACTION_FEE } from '../../config';
+import { useOwnedByCurrentAddress } from '../../hooks';
+import ListPerches from '../PerchBlock/ListPerches/listPerches';
+import GUIDE_TEXT from './config';
+import useVeggFarmingHandlers from './hooks';
+import st from './TabVeggFarming.module.scss';
 
 const TabVeggFarming: FC<DuckTabsProps> = ({ data: duckDetails }: DuckTabsProps) => {
     const { nftId } = useParams<{ nftId: string }>();

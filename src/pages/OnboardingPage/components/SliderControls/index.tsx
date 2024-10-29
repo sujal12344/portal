@@ -1,5 +1,5 @@
 import cn from 'classnames';
-import { useEffect, useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { Trans } from 'react-i18next';
 import { useRecoilValue } from 'recoil';
 
@@ -9,8 +9,8 @@ import icoFullArrowLeft from '$/assets/sprite/full-arrow-left.svg';
 import Icon from '$/components/common/Icon';
 
 import SlidesEnum from '../../constants';
-import st from './SliderControls.module.scss';
 import onboardingSliderActiveIndex from '../../state';
+import st from './SliderControls.module.scss';
 
 const nextButtonTexts = {
     [SlidesEnum.HOW_TO_BREED_1]: 'onboarding.controls.find_out',

@@ -3,38 +3,38 @@ import { memo, useEffect, useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
 
-import { singularize, split } from '$shared/utils';
+import { ANIMAL_PROPERTIES } from '$shared/constants';
+import { ANIMAL_PREFIXES } from '$shared/enums';
 import { IArtefact } from '$shared/types';
 import { AnimalColorsProps, AnimalType } from '$shared/types/animals';
-import { ANIMAL_PREFIXES } from '$shared/enums';
-import { ANIMAL_PROPERTIES } from '$shared/constants';
+import { singularize, split } from '$shared/utils';
 
-import breedingService from '$/services/api/breeding';
+import Button from '$/components/common/Button';
+import Modal from '$/components/common/Modal';
+import Preloader from '$/components/common/Preloader';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
-import Preloader from '$/components/common/Preloader';
-import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import { showErrorMessage, showSuccessMessage } from '$/services/utils';
-import transactionService from '$/services/api/transaction';
 import { ROUTES } from '$/constants';
-import Modal from '$/components/common/Modal';
-import felinesService from '$/services/api/felines';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import useAuth from '$/hooks/useAuth';
+import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import AnimalPreview from '$/pages/HatchAnimalPage/AnimalPreview';
+import breedingService from '$/services/api/breeding';
 import caninesService from '$/services/api/canines';
-import turtlesService from '$/services/api/turtles';
-import turtlesBreedingService from '$/services/api/turtles-breeding';
 import caninesBreedingService from '$/services/api/canines-breeding/instance';
 import ducksService from '$/services/api/ducks';
-import { authService } from '$/services/authentication';
-import useAuth from '$/hooks/useAuth';
-import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import felineBreedingService from '$/services/api/feline-breeding';
-import AnimalPreview from '$/pages/HatchAnimalPage/AnimalPreview';
+import felinesService from '$/services/api/felines';
 import mutantsService from '$/services/api/mutants';
 import mutantsBreedingService from '$/services/api/mutants-breeding';
+import transactionService from '$/services/api/transaction';
+import turtlesService from '$/services/api/turtles';
+import turtlesBreedingService from '$/services/api/turtles-breeding';
+import { authService } from '$/services/authentication';
+import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
-import classes from './Modal.module.css';
 import Gene from './Gene';
+import classes from './Modal.module.css';
 
 interface Props {
     activeBreedingTx: txId;

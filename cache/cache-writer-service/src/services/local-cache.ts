@@ -1,17 +1,17 @@
-import type { NftName } from '../../../cache-common/types';
 import { configService } from '../../../cache-common/ConfigService';
+import type { NftName } from '../../../cache-common/types';
 
-import { fetchCollectiveFarmAddresses } from './node-services';
-import { getShareTokensForCF } from './collective-farm-services';
-import IndexedSet from '../structures/IndexedSet';
-import nftsRepository from '../repositories/nfts';
-import ducksRepository from '../repositories/ducks';
 import DappModel from '../../../cache-common/models/dapps';
-import { unique } from '../utils/lists';
-import turtlesRepository from '../repositories/turtles';
-import mutantsRepository from '../repositories/mutants';
-import felinesRepository from '../repositories/feline';
 import caninesRepository from '../repositories/canine';
+import ducksRepository from '../repositories/ducks';
+import felinesRepository from '../repositories/feline';
+import mutantsRepository from '../repositories/mutants';
+import nftsRepository from '../repositories/nfts';
+import turtlesRepository from '../repositories/turtles';
+import IndexedSet from '../structures/IndexedSet';
+import { unique } from '../utils/lists';
+import { getShareTokensForCF } from './collective-farm-services';
+import { fetchCollectiveFarmAddresses } from './node-services';
 
 class LocalCache {
     protected _knownAddresses: Record<addressId, addressId>;

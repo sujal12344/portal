@@ -1,27 +1,26 @@
-import React from 'react';
-import { Redirect } from 'react-router-dom';
 import { generatePath } from 'react-router';
+import { Redirect } from 'react-router-dom';
 
 import { DUCK_GENERATION_NAMES } from '$shared/constants';
 import { IArtefact } from '$shared/types';
 
-import { ROUTES } from '$/constants';
-import useAuth from '$/hooks/useAuth';
-import { useRouteParams } from '$/hooks/react-router';
-import useBabyDuckDetails from '$/hooks/baby-ducks/useBabyDuckDetails';
 import Preloader from '$/components/common/Preloader';
 import Tag from '$/components/common/Tag';
+import { ROUTES } from '$/constants';
+import useBabyDuckDetails from '$/hooks/baby-ducks/useBabyDuckDetails';
 import useArtefactUser from '$/hooks/items/useArtefactUser';
+import { useRouteParams } from '$/hooks/react-router';
+import useAuth from '$/hooks/useAuth';
 
-import Feed from './smarties/Feed';
-import Image from '../components/Image';
-import Header from '../components/Header';
-import LevelBlock from '../components/LevelBlock';
 import FeedingRules, { FeedingRule } from '../components/FeedingRules';
-import TurnIntoDuck from './smarties/TurnIntoDuck';
-import TurnIntoDuckFreeGene from './smarties/TurnIntoDuckFreeGene/TurnIntoDuckFreeGene';
+import Header from '../components/Header';
+import Image from '../components/Image';
+import LevelBlock from '../components/LevelBlock';
 import './BredDucklingPage.scss';
+import Feed from './smarties/Feed';
+import TurnIntoDuck from './smarties/TurnIntoDuck';
 import TurnIntoDuckFixGene from './smarties/TurnIntoDuckFixGene/TurnIntoDuckFixGene';
+import TurnIntoDuckFreeGene from './smarties/TurnIntoDuckFreeGene/TurnIntoDuckFreeGene';
 
 const BredDucklingPage = (): JSX.Element => {
     const { nftId } = useRouteParams(ROUTES.DUCKLING);

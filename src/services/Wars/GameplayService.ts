@@ -2,6 +2,9 @@ import { Client, Room } from 'colyseus.js';
 
 import { sha256 } from '@waves/ts-lib-crypto';
 
+import { calculateDefencePointsCount } from '$shared/domain/gameplay';
+import { GameplayActionType, GameplayEvents, MatchmakingMessage } from '$shared/enums';
+import { log } from '$shared/services/log';
 import type {
     Gameplay,
     GameplayPlayer,
@@ -9,9 +12,6 @@ import type {
     GameplayTransactionType,
     GameplayTurnState,
 } from '$shared/types';
-import { GameplayActionType, GameplayEvents, MatchmakingMessage } from '$shared/enums';
-import { calculateDefencePointsCount } from '$shared/domain/gameplay';
-import { log } from '$shared/services/log';
 
 import { AuthDataSignService, authService } from '../authentication';
 

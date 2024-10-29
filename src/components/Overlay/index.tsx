@@ -1,11 +1,11 @@
-import React, { FC, ReactNode } from 'react';
-import { createPortal } from 'react-dom';
 import cn from 'classnames';
+import { FC, ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 
-import useLockBodyScroll from '$/hooks/useLockBodyScroll';
-import Wrap from '$/components/common/Wrap';
 import Title from '$/components/common/Title';
+import Wrap from '$/components/common/Wrap';
 import Logo from '$/components/layout/Logo';
+import useLockBodyScroll from '$/hooks/useLockBodyScroll';
 
 import st from './Overlay.module.scss';
 

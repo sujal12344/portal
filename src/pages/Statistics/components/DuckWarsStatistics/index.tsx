@@ -7,8 +7,8 @@ import { Lap } from '$shared/types/warsStats';
 import Button from '$/components/common/Button';
 import filterBySimilarity from '$/utils/searchLaps';
 
-import st from './DuckWarsStatistics.module.css';
 import useDuckWarsStats from '../../hooks/useDuckWarsStats';
+import st from './DuckWarsStatistics.module.css';
 import DropdownButton from './components/DropdownButton';
 
 const DuckWarsStatistics: FC = () => {

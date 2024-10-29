@@ -1,17 +1,17 @@
-import { TFunction } from 'react-i18next';
 import { ReactNode } from 'react';
+import { TFunction } from 'react-i18next';
 
 import { DUCK_GENERATION_NAMES, TURTLE_GENERATION_NAMES } from '$shared/constants';
-import { IDuckParamsFromGenotype } from '$shared/types';
-import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 import { CANINE_GENERATION_NAMES } from '$shared/constants/canines';
 import { FELINE_GENERATION_NAMES } from '$shared/constants/felines';
+import { IDuckParamsFromGenotype } from '$shared/types';
+import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
 
 import 'src/styles/app/common/utils.scss';
-import titleShelf from './utils/TitleShelf';
 import imageShelf from './utils/ImageShelf';
+import titleShelf from './utils/TitleShelf';
 
 const parentType: Record<AnimalType, (t: TFunction<'translation', undefined>, shelf: number, animal) => ReactNode> = {
     [AnimalType.DUCKS]: (t, shelf, duck: IDuckParamsFromGenotype) => (

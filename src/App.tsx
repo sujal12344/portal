@@ -1,17 +1,17 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { Router } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 
 import 'react-toastify/dist/ReactToastify.css';
-import './styles/bootstrap.scss';
 import './styles/app.scss';
+import './styles/bootstrap.scss';
 
 import { isWebpSupported } from '$/browser/webp';
+import NewsModal from '$/components/modals/NewsModal';
 import useAppConfig from '$/hooks/useAppConfig';
 import useDynamicVh from '$/hooks/useDynamicVh';
-import NewsModal from '$/components/modals/NewsModal';
-import history from '$/services/history';
 import UnderConstructionPage from '$/pages/UnderConstructionPage';
+import history from '$/services/history';
 
 import '$/styles/global.css';
 import useEventStyles from './hooks/features/useEventStyles';

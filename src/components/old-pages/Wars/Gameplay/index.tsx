@@ -1,23 +1,23 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { Redirect } from 'react-router-dom';
 import React, { FC, ReactElement, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { Trans } from 'react-i18next';
+import { useDispatch, useSelector } from 'react-redux';
+import { Redirect } from 'react-router-dom';
 
-import type { GameplayTurnState, WarsState } from '$shared/types';
 import { GameplayEvents, WarsStage } from '$shared/enums';
+import type { GameplayTurnState, WarsState } from '$shared/types';
 
-import { endGame, initGameplay } from '$/store/actions/wars.actions';
 import GameplayService from '$/services/Wars/GameplayService';
+import { endGame, initGameplay } from '$/store/actions/wars.actions';
 import { authSelector } from '$/store/selectors';
 import warsSelector from '$/store/selectors/wars.selectors';
 
-import UI from './UI';
-import Scene from './Scene';
 import Result from '../Result';
-import useGameplayState from './useGameplayState';
 import classes from './Gameplay.module.sass';
 import { MOVE_DUMMY } from './RoundFeedback';
+import Scene from './Scene';
+import UI from './UI';
+import useGameplayState from './useGameplayState';
 
 type GameData = {
     winner: string | null;

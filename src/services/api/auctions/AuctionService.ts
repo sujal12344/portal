@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import Cache from '$shared/structures/Cache';
-import CommonAuctionService from '$shared/services/auction';
-import type { ICachedMarketplace } from '$shared/types';
 import { EGG_DECIMALS } from '$shared/constants';
+import CommonAuctionService from '$shared/services/auction';
+import Cache from '$shared/structures/Cache';
+import type { ICachedMarketplace } from '$shared/types';
 import {
     ICachedMyRentedDucksResponse,
     ICachedRentalMarketplace,
@@ -10,8 +10,8 @@ import {
 } from '$shared/types/marketplaces';
 import { urlString } from '$shared/utils';
 
-import { ascend, descend, sort } from '$/utils/functional';
 import { Filters } from '$/pages/MarketplaceRental/state/filters';
+import { ascend, descend, sort } from '$/utils/functional';
 
 import helperService from '../helper';
 

@@ -10,8 +10,8 @@ import {
 } from '$shared/types';
 import { WithFarmPowerParams } from '$shared/types/turtles';
 
-import { Filters } from '../state/filters';
 import { MAX_BUDGET_TO, MAX_FARM_POWER_TO } from '../constants';
+import { Filters } from '../state/filters';
 import { IWithDuckParams, WithUsdAuctionData } from '../types';
 
 type TFilteredOffers = ICachedMarketplaceDuck & WithUsdAuctionData & IWithDuckParams;

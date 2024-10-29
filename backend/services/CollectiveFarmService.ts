@@ -2,8 +2,8 @@ import { ONE_HOUR } from '$shared/constants';
 import CommonCollectiveFarmService from '$shared/services/collective-farm';
 import { withCache } from '$shared/utils';
 
-import helperService from './HelperService';
 import cacheService from './CacheService';
+import helperService from './HelperService';
 
 class BackendCollectiveFarmService extends CommonCollectiveFarmService {
     helperService = helperService;

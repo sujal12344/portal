@@ -1,8 +1,8 @@
 import cn from 'classnames';
 
+import Button from '$/components/common/Button';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
 import { ROUTES } from '$/constants';
 
 import commonSt from '../../LandingQrHunt.module.scss';

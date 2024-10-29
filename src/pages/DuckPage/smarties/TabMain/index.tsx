@@ -1,29 +1,29 @@
-import React, { FC } from 'react';
-import { useTranslation } from 'react-i18next';
 import cn from 'classnames';
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
-import { ROUTES } from '$/constants';
-import { useDuckParams } from '$/hooks/duck';
+import Button from '$/components/common/Button';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import Button from '$/components/common/Button';
+import { ROUTES } from '$/constants';
+import { useDuckParams } from '$/hooks/duck';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import { useRouteParams } from '$/hooks/react-router';
 
 import Header from '../../components/Header';
 import Statistics from '../../components/Statistics';
-import OnSale from '../OnSale';
-import InWars from '../InWars';
-import InDuckHunt from '../InDuckHunt';
-import BidsHistory from '../BidsHistory';
-import useMarketPrice from '../OnSale/hooks/useMarketPrice';
-import { useOwnedByCurrentAddress } from '../../hooks';
-import { getActions, getStatistics } from './config';
-import st from './TabMain.module.scss';
-import InRental from '../InRental';
-import OnFarmingVegg from '../OnFarmingVegg';
-import OnFarming from '../OnFarming';
 import { DuckTabsProps } from '../../config';
+import { useOwnedByCurrentAddress } from '../../hooks';
+import BidsHistory from '../BidsHistory';
+import InDuckHunt from '../InDuckHunt';
+import InRental from '../InRental';
+import InWars from '../InWars';
+import OnFarming from '../OnFarming';
+import OnFarmingVegg from '../OnFarmingVegg';
+import OnSale from '../OnSale';
+import useMarketPrice from '../OnSale/hooks/useMarketPrice';
+import st from './TabMain.module.scss';
+import { getActions, getStatistics } from './config';
 
 const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const { nftId } = useRouteParams(ROUTES.DUCK);

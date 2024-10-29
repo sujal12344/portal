@@ -1,20 +1,20 @@
+import dayjs from 'dayjs';
+import i18n from 'i18next';
 import { ReactNode } from 'react';
 import { TFunction, Trans } from 'react-i18next';
-import i18n from 'i18next';
-import dayjs from 'dayjs';
 import { generatePath } from 'react-router-dom';
 
 import { ITurtleDetailsLocked, ITurtleDetailsV2 } from '$shared/types/turtles';
 
-import getUrl from '$/utils/getUrl';
-import ROUTES from '$/constants/routes';
-import { Props as ButtonProps } from '$/components/common/Button';
-import Text from '$/components/common/Text';
-import ExternalLink from '$/components/common/ExternalLink';
-import { ETurtleTabs } from '$/types/turtle';
-import { getPrice } from '$/utils/ducks';
 import iconFarming from '$/assets/svg/turtles/turtle-farming.svg';
 import iconRebirth from '$/assets/svg/turtles/turtle-rebirth.svg';
+import { Props as ButtonProps } from '$/components/common/Button';
+import ExternalLink from '$/components/common/ExternalLink';
+import Text from '$/components/common/Text';
+import ROUTES from '$/constants/routes';
+import { ETurtleTabs } from '$/types/turtle';
+import { getPrice } from '$/utils/ducks';
+import getUrl from '$/utils/getUrl';
 
 import { IProps as StatisticsProps } from '../../../DuckPage/components/Statistics';
 import iconSend from '../../../DuckPage/smarties/TabMain/img/send.svg';
