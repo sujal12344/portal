@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
-import { ICachedMarketplaceDuck } from '$shared/types';
 import { IMutantDetailsV2 } from '$shared/types/mutants';
 
 import { CardsContainer } from '$/components/Cards';
@@ -16,15 +15,11 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { useFilteredOffers, useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
 import useFilteredGenes from '../../hooks/useFilteredGenes';
-import { IWithDuckParams, WithUsdAuctionData } from '../../types';
-import { enrichOfferData } from '../../utils';
 import CardContent from '../CardContent';
 import EmptyIssue from '../EmptyIssue';
 import UnusedItemTooltip from '../UnusedItemTooltip';
 import st from './TabOffers.module.scss';
 import getFooterConfig from './config';
-
-type TFilteredOffers = ICachedMarketplaceDuck & WithUsdAuctionData & IWithDuckParams;
 
 const MutantsOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
@@ -39,12 +34,8 @@ const MutantsOffers = (): JSX.Element => {
     const { instantBuy } = useInstantBuy();
     const searchParams = new URLSearchParams(location.search);
     const animalType = searchParams.get('itemType') as string;
-    const mutantsOnSale = useMemo(
-        () => mutants?.map((mutant) => enrichOfferData(wavesPrice, eggPrice, mutant)),
-        [mutants, eggPrice, wavesPrice],
-    );
 
-    const filteredOffers = useFilteredOffers(mutantsOnSale as TFilteredOffers[] | undefined);
+    const filteredOffers = useFilteredOffers(mutants);
     const filterGenes = useFilteredGenes(filteredOffers);
 
     const offers = useSortedItems(filterGenes);
@@ -88,6 +79,7 @@ const MutantsOffers = (): JSX.Element => {
                     const footer = getFooterConfig({
                         isArtefact: false,
                         item,
+                        owner: item.owner,
                         address: userAddress,
                         dealType,
                         eggPrice,

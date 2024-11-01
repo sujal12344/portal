@@ -1,8 +1,9 @@
-import { AnyObject } from 'mongoose';
+import { AnyObject, PipelineStage } from 'mongoose';
 
 import {
     LegacyPerch,
     LegacyPerchesModel,
+    LockedNftsModel,
     NftOwnershipModel,
     NftsModel,
     Perch,
@@ -14,6 +15,10 @@ import {
 import { totalSizeOf } from '../domain/api';
 import type { Internal, Pagination, Sort } from '../types';
 import { join, joinSingle, order, paginateNew, rebase } from '../utils/aggregate-helpers';
+import { joinActiveAuction } from './canines-repository/utils';
+import { configService } from '../../../cache-common/ConfigService';
+
+const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 
 const projectItem = () => ({
     $project: {
@@ -34,12 +39,32 @@ const projectItem = () => ({
     },
 });
 
+export const projectMarketItem = (): PipelineStage => ({
+    $project: {
+        _id: 0,
+        assetId: 1,
+        name: '$nft.name',
+        issuer: '$nft.issuer',
+        owner: '$ownership.owner',
+        auction: {
+            auctionId: '$auction.auctionId',
+            currency: '$auction.currency',
+            description: '$auction.description',
+            instantPrice: '$auction.instantPrice',
+            startPrice: '$auction.startPrice',
+            startedAt: '$auction.startedAt',
+            status: '$auction.status',
+            bids: '$auction.bids',
+        },
+    },
+});
+
 const getTotalSizeOfItemsForUser = (userAddress: string, $match: AnyObject = {}): Promise<number> => {
     return totalSizeOf(NftOwnershipModel, [
         { $match: { owner: userAddress } },
         ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
         { $match: { 'nft.type': { $in: ['MANTLE', 'ARTEFACT', 'ACCESS'] } } },
-        ...joinSingle({ from: 'duck-connections', on: '$assetId=duck-connections.assetId', to: 'connection' }),
+        ...joinSingle({ from: 'item-connections', on: '$assetId=item-connections.assetId', to: 'connection' }),
         ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
         { $match },
     ]);
@@ -55,7 +80,7 @@ const getItemsForUser = (
         { $match: { owner: userAddress } },
         ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
         { $match: { 'nft.type': { $in: ['MANTLE', 'ARTEFACT', 'ACCESS'] } } },
-        ...joinSingle({ from: 'duck-connections', on: '$assetId=duck-connections.assetId', to: 'connection' }),
+        ...joinSingle({ from: 'item-connections', on: '$assetId=item-connections.assetId', to: 'connection' }),
         ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
         { $match },
         rebase('$nft', { ownership: { owner: '$owner' } }),
@@ -100,7 +125,7 @@ const itemsRepository = {
     },
 
     getUserMantlesTotalSize: async (userAddress: string): Promise<number> => {
-        return getTotalSizeOfItemsForUser(userAddress, { 'nft.name': 'DUCK-MANTLE-0' });
+        return getTotalSizeOfItemsForUser(userAddress, { 'nft.name': 'ITEM-MANTLE-0' });
     },
 
     getUserMantles: async (
@@ -108,7 +133,7 @@ const itemsRepository = {
         pagination?: Pagination,
         sort?: Sort,
     ): Promise<Internal.MantleEntity[]> => {
-        return getItemsForUser(userAddress, { 'nft.name': 'DUCK-MANTLE-0' }, pagination, sort)[0].data;
+        return getItemsForUser(userAddress, { 'nft.name': 'ITEM-MANTLE-0' }, pagination, sort)[0].data;
     },
 
     getUserArGlassesTotalSize: async (userAddress: string): Promise<number> => {
@@ -132,7 +157,7 @@ const itemsRepository = {
     },
 
     getAvailableUserMantlesTotalSize: async (userAddress: string): Promise<number> => {
-        return getTotalSizeOfAvailableItemsForUser(userAddress, { 'nft.name': 'DUCK-MANTLE-0' });
+        return getTotalSizeOfAvailableItemsForUser(userAddress, { 'nft.name': 'ITEM-MANTLE-0' });
     },
 
     getAvailableUserMantles: async (
@@ -140,7 +165,7 @@ const itemsRepository = {
         pagination?: Pagination,
         sort?: Sort,
     ): Promise<Internal.MantleEntity[]> => {
-        return getAvailableItemsForUser(userAddress, { 'nft.name': 'DUCK-MANTLE-0' }, pagination, sort)[0].data;
+        return getAvailableItemsForUser(userAddress, { 'nft.name': 'ITEM-MANTLE-0' }, pagination, sort)[0].data;
     },
 
     getAvailableUserArGlassesTotalSize: async (userAddress: string): Promise<number> => {
@@ -188,10 +213,27 @@ const itemsRepository = {
             ...joinSingle({ from: 'auctions', on: '$assetId=auctions.assetId', to: 'auction' }),
             ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
-            ...joinSingle({ from: 'duck-connections', on: '$assetId=duck-connections.assetId', to: 'connection' }),
+            ...joinSingle({ from: 'item-connections', on: '$assetId=item-connections.assetId', to: 'connection' }),
             projectItem(),
             ...order(sort),
             ...paginateNew(pagination),
+        ]).exec();
+    },
+
+    getItemsOnSale: async (sort?: Sort, pagination?: Pagination): Promise<Internal.ItemEntityProperPagination[]> => {
+        const { page, size } = pagination ?? {};
+
+        return LockedNftsModel.aggregate([
+            { $match: { dApp: AUCTION_DAPP_ADDRESS } },
+            ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
+            { $match: { 'nft.type': 'ARTEFACT' } },
+            ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
+            { $match: { 'ownership.owner': { $ne: '' } } },
+            ...joinActiveAuction({ assetIdField: '$assetId', to: 'auction' }),
+            ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
+            projectMarketItem(),
+            ...order(sort),
+            ...paginateNew({ page, size }),
         ]).exec();
     },
 };

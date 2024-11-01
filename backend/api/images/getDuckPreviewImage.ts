@@ -24,7 +24,7 @@ const __dirname = path.resolve();
 
 const achievementsBody = {};
 
-export const formatCurrency = (number) =>
+export const formatCurrency = (number: number): string =>
     new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(number);
 
 const imagesPromises = [];
@@ -36,14 +36,9 @@ for (const filename of Object.keys(ACHIEVEMENT_TYPES)) {
     );
 }
 
-const puppeteerOptions =
-    //process.env.NODE_ENV !== 'development'
-    //  ? {
-    { args: ['--no-sandbox', '--disable-setuid-sandbox'] };
-//  }
-//: {};
+const puppeteerOptions = { args: ['--no-sandbox', '--disable-setuid-sandbox'] };
 
-export const renderImage = async (html = '', width = 1600, height = 836) => {
+export const renderImage = async (html = '', width = 1600, height = 836): Promise<string | void | Buffer> => {
     const browser = await puppeteer.launch(puppeteerOptions);
     const page = await browser.newPage();
     await page.setViewport({
@@ -252,12 +247,8 @@ function getDuckProperty(duck) {
     };
 }
 
-export const getFarmPreviewImage = async (address) => {
-    const ducks = await ducksService.getReadyDucks(address, {
-        getOnSale: true,
-        getCanBreedStatus: true,
-        getFarmingRewards: true,
-    });
+export const getFarmPreviewImage = async (address: string): Promise<string | void | Buffer> => {
+    const { data: ducks } = await ducksService.fetchDucksOnAddress(address);
     const duckPrices = await scanService.getDucksMarketPrice(ducks);
     const wavesPrice = await getWavesPrice();
     const totalPriceInWaves = duckPrices.reduce(
@@ -265,18 +256,13 @@ export const getFarmPreviewImage = async (address) => {
         0,
     );
     const farmCapitalization = (totalPriceInWaves / 100000000) * wavesPrice;
-    const eggToClaim = ducks.reduce((accumulator, duck) => {
-        const toClaim = typeof duck.toClaim === 'string' ? parseFloat(duck.toClaim) : (duck.toClaim ?? 0);
-        return duck.onFarming ? parseFloat(`${accumulator}`) + toClaim : parseFloat(`${accumulator}`);
-    }, 0);
+    const eggToClaim = ducks
+        .map((duck) => duck.farmingParams.toClaim ?? 0)
+        .reduce((accumulator, toClaim) => accumulator + toClaim, 0);
 
-    const eggProduction = ducks.reduce(
-        (accumulator, duck) =>
-            duck.onFarming
-                ? parseFloat(`${accumulator}`) + parseFloat(duck.eggProduction)
-                : parseFloat(`${accumulator}`),
-        0,
-    );
+    const eggProduction: number = ducks
+        .map((duck) => Number(duck.eggProduction) ?? 0)
+        .reduce((acc, eggPrd) => acc + eggPrd, 0);
 
     const renderParams = {
         farmCapitalization: new Intl.NumberFormat('en-US', {

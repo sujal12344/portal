@@ -70,6 +70,13 @@ class BackendMutantsService extends CommonMutantsService {
             pagination,
         };
     };
+
+    fetchMutantsOnSale = async (filters?: Pagination) => {
+        const { page, size } = filters;
+        const { data } = await cacheService.fetchMutantsOnSale({ page, size });
+        const eggPrdInfo = await this.mutantsFarmingService.addFarmingProduction(data);
+        return eggPrdInfo;
+    };
 }
 
 const mutantsService = new BackendMutantsService();

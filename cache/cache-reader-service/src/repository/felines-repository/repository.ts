@@ -16,6 +16,7 @@ import {
     joinFelineConnections,
     projectConnection,
     projectFeline,
+    projectMarketFeline,
     rebaseNftWithLocks,
     userFelinesFilters,
 } from './utils';
@@ -97,13 +98,11 @@ const felinesRepository = {
         return LockedNftsModel.aggregate([
             { $match: { dApp: AUCTION_DAPP_ADDRESS } },
             ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            rebaseNftWithLocks(),
-            { $match: { type: 'FELI' } },
+            { $match: { 'nft.type': 'FELI' } },
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             { $match: { 'ownership.owner': { $ne: '' } } },
             ...joinActiveAuction({ assetIdField: '$assetId', to: 'auction' }),
             ...joinSingle({ from: 'feline-props', on: '$assetId=feline-props.assetId', to: 'props' }),
-            { $match: { 'props.excluded': { $ne: true as any } } },
             ...countFelinesWithSameProp({ to: 'felinesWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countFelinesWithSameProp({
                 to: 'felinesWithSameGenesTemplate',
@@ -112,9 +111,9 @@ const felinesRepository = {
             }),
             ...joinFelineConnections({ assetIdField: '$assetId' }),
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
+            projectMarketFeline(),
             ...order(sort),
             ...paginateNew({ page, size }),
-            projectFeline(),
         ]).exec();
     },
 

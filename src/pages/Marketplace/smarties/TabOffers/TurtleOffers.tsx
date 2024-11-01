@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
-import { ICachedMarketplaceDuck } from '$shared/types';
 import { ITurtleDetailsV2 } from '$shared/types/turtles';
 
 import { CardsContainer, Turtle } from '$/components/Cards';
@@ -15,15 +14,11 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { useFilteredOffers, useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
 import useFilteredGenes from '../../hooks/useFilteredGenes';
-import { IWithDuckParams, WithUsdAuctionData } from '../../types';
-import { enrichOfferData } from '../../utils';
 import CardContent from '../CardContent';
 import EmptyIssue from '../EmptyIssue';
 import UnusedItemTooltip from '../UnusedItemTooltip';
 import st from './TabOffers.module.scss';
 import getFooterConfig from './config';
-
-type TFilteredOffers = ICachedMarketplaceDuck & WithUsdAuctionData & IWithDuckParams;
 
 const TurtleOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
@@ -40,11 +35,7 @@ const TurtleOffers = (): JSX.Element => {
     const { isLoading: isOffersLoading, data: { turtles } = {} } = useMarketplaceOffers();
     const { instantBuy } = useInstantBuy();
 
-    const turtlesOnSale = useMemo(
-        () => turtles?.map((turtle) => enrichOfferData(wavesPrice, eggPrice, turtle)),
-        [turtles, eggPrice, wavesPrice],
-    );
-    const filteredOffers = useFilteredOffers(turtlesOnSale as TFilteredOffers[] | undefined);
+    const filteredOffers = useFilteredOffers(turtles);
     const filterGenes = useFilteredGenes(filteredOffers);
     const offers = useSortedItems(filterGenes);
 
@@ -87,6 +78,7 @@ const TurtleOffers = (): JSX.Element => {
                     const footer = getFooterConfig({
                         isArtefact: false,
                         item,
+                        owner: item.owner,
                         address: userAddress,
                         dealType,
                         eggPrice,

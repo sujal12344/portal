@@ -11,4 +11,12 @@ AuctionsRoutes.get('/auctions', async (req, res) => {
     res.json(data);
 });
 
+AuctionsRoutes.get('/auctions/:nftId', async (req, res) => {
+    const { nftId } = req.params;
+
+    const data = await cacheService.fetchAuctionByNftId(nftId);
+
+    res.json(data);
+});
+
 export default AuctionsRoutes;

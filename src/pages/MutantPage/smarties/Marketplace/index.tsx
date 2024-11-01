@@ -7,7 +7,6 @@ import { useHistory, useParams } from 'react-router-dom';
 import Button from '$/components/common/Button';
 import Input from '$/components/common/Input';
 import { ROUTES } from '$/constants';
-import useMutantDetails from '$/hooks/mutant/useMutantDetails';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { EMutantTabs } from '$/types/mutant';
 
@@ -21,9 +20,8 @@ const Marketplace: FC = () => {
     const { t } = useTranslation();
     const { pathname } = useLocation();
 
+    const [, , assetId] = pathname.split('/');
     const isMutant = pathname.includes('mutant');
-
-    const { data } = useMutantDetails(nftId);
 
     const [initialPriceInvalid, setInitialPriceInvalid] = useState(false);
     const [buyoutPriceInvalid, setBuyoutPriceInvalid] = useState(false);
@@ -33,12 +31,12 @@ const Marketplace: FC = () => {
         buyoutPrice: '',
         optionalComment: '',
     });
-    const mutantId = data?.assetDetails.assetId;
+
     const handleInitAuction = useInitAuction({
         initialPrice: Number(initialPrice),
         instantPrice: Number(buyoutPrice),
         comment: optionalComment,
-        assetId: mutantId || '',
+        assetId,
         disabled,
         onTradeSendStart: () => setDisabled(true),
         onTradeSendSuccess: async () => {

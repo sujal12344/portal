@@ -5,12 +5,12 @@ import { Alert, Button } from 'reactstrap';
 
 import { DUCK_COLORS } from '$shared/constants';
 
-import { Duck } from '$/components/Cards';
 import ContentWrapper from '$/components/layout/ContentWrapper';
 import { ICommonPageProps } from '$/components/old-pages/common.types';
 import { getPerchUrl } from '$/utils/cards';
 
 import { PerchColor, Tabs } from '../misc';
+import DuckV2 from '$/components/Cards/DuckV2';
 
 interface IProps extends ICommonPageProps {
     selectedPerchColor: string;
@@ -139,7 +139,7 @@ export const BuyPerchPage: FC<IProps> = (props: IProps) => (
                                     })
                                     .sort((a, b) => (a.rarity > b.rarity ? -1 : 1))
                                     .map((duck) => (
-                                        <Duck withoutLink key={duck.assetId} params={duck} />
+                                        <DuckV2 withoutLink key={duck.assetId} params={duck} />
                                     ))}
                             </div>
                         </div>

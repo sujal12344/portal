@@ -1,12 +1,16 @@
 import { useMemo } from 'react';
 import { useRecoilState } from 'recoil';
 
-import { ICachedMarketplaceDuck } from '$shared/types';
+import {
+    ICachedMarketplaceAnimalV2,
+    ICachedMarketplaceDuckV2,
+    ICachedMarketplaceTurtleV2,
+} from '$shared/types/marketplaces';
+import { ANIMAL_GENERATION_NAMES } from '$shared/constants';
 
 import filtersAtom from '../state/filters';
-import { IWithDuckParams, WithUsdAuctionData } from '../types';
 
-type TFilteredOffers = ICachedMarketplaceDuck & WithUsdAuctionData & IWithDuckParams;
+type TFilteredOffers = ICachedMarketplaceAnimalV2 | ICachedMarketplaceDuckV2 | ICachedMarketplaceTurtleV2;
 
 function removeClassFromAnimalGene(str: string): string {
     const result: string[] = [];
@@ -26,26 +30,27 @@ const useFilteredGenes = (items: TFilteredOffers[] | undefined): TFilteredOffers
 
     const filteredGenotypes = useMemo(() => {
         if (filters.uniqueGenes.includes('0')) return items;
-        function selectWhichGenotypIsMutant(item) {
-            const typeAnimal = item.name.split('-')[0];
-            const genoType = item.parameters.genoType;
+        function selectWhichGenotypIsMutant(name) {
+            const typeAnimal = name.split('-')[0];
+            const genoType = name.split('-')[1];
             if (typeAnimal === 'MTNT') {
                 return removeClassFromAnimalGene(genoType);
             }
             return genoType;
         }
-        function filterGenotypes(genotypes) {
+        function filterGenotypes(items: TFilteredOffers[] | undefined): TFilteredOffers[] | undefined {
             const allowedUniqueGenes = new Set(filters.uniqueGenes.map((item) => parseInt(item, 10)));
             const filteredGenotypes: TFilteredOffers[] = [];
-            genotypes.forEach((genotype) => {
-                const genotypeString = selectWhichGenotypIsMutant(genotype);
-                const generationName = genotype.parameters.generationName as string;
+            items?.forEach((item) => {
+                const genotypeString = selectWhichGenotypIsMutant(item.name);
+                const generation = item.name.split('-')[2][0];
+                const generationName = ANIMAL_GENERATION_NAMES[generation].name;
                 if (generationName?.toLowerCase() === 'jackpot' && allowedUniqueGenes.has(8)) {
-                    filteredGenotypes.push(genotype);
+                    filteredGenotypes.push(item);
                 }
                 const uniqueGenesCount = countUniqueGenes(genotypeString);
                 if (allowedUniqueGenes.has(uniqueGenesCount) && generationName?.toLowerCase() !== 'jackpot') {
-                    filteredGenotypes.push(genotype);
+                    filteredGenotypes.push(item);
                 }
             });
             return filteredGenotypes;

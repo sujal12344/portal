@@ -15,7 +15,7 @@ const getTimeToDeadline = (deadline: string | Date, showDays?: boolean): Time =>
     return { days, hours, minutes, seconds, timestampDiff };
 };
 
-export const getTime = ({
+const getTime = ({
     format,
     finishText,
     deadline,
@@ -45,3 +45,5 @@ export const getTime = ({
 
     return formatsMap[format]({ days, hours, minutes, seconds, timestampDiff });
 };
+
+export default getTime;

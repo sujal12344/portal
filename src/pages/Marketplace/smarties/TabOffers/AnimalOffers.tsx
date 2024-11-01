@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
-import { ICachedMarketplaceDuck } from '$shared/types';
 import { AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
 import { ITurtleDetailsLocked } from '$shared/types/turtles';
 import { singularize } from '$shared/utils';
@@ -17,15 +16,12 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { useFilteredOffers, useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
 import useFilteredGenes from '../../hooks/useFilteredGenes';
-import { IWithDuckParams, WithUsdAuctionData } from '../../types';
 import { enrichOfferData } from '../../utils';
 import CardContent from '../CardContent';
 import EmptyIssue from '../EmptyIssue';
 import UnusedItemTooltip from '../UnusedItemTooltip';
 import st from './TabOffers.module.scss';
 import getFooterConfig from './config';
-
-type TFilteredOffers = ICachedMarketplaceDuck & WithUsdAuctionData & IWithDuckParams;
 
 const AnimalOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
@@ -44,7 +40,7 @@ const AnimalOffers = (): JSX.Element => {
         [animalType, data, eggPrice, wavesPrice],
     );
     const { instantBuy } = useInstantBuy();
-    const filteredOffers = useFilteredOffers(animalsOnSale as TFilteredOffers[] | undefined);
+    const filteredOffers = useFilteredOffers(animalsOnSale);
     const filterGenes = useFilteredGenes(filteredOffers);
     const offers = useSortedItems(filterGenes);
 
@@ -87,6 +83,7 @@ const AnimalOffers = (): JSX.Element => {
                     const footer = getFooterConfig({
                         isArtefact: false,
                         item,
+                        owner: item.owner,
                         address: userAddress,
                         dealType,
                         eggPrice,

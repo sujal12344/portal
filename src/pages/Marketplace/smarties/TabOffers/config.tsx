@@ -3,8 +3,9 @@ import { Trans } from 'react-i18next';
 import { generatePath } from 'react-router';
 
 import { WAVES_DECIMALS } from '$shared/constants';
-import type { ICachedMarketplaceAuction, ICachedMarketplaceDuck, IDuckStrategy } from '$shared/types';
+import type { ICachedMarketplaceDuck, IDuckStrategy } from '$shared/types';
 import { urlString } from '$shared/utils';
+import { IMarketPlaceAuctionV2 } from '$shared/types/marketplaces';
 
 import { ROUTES } from '$/constants';
 import { formatCurrency } from '$/services/utils';
@@ -19,10 +20,10 @@ import st from './TabOffers.module.scss';
 
 interface IGetFooterConfig {
     isArtefact: boolean;
+    owner: string;
     item: {
         assetId: string;
-        auction: ICachedMarketplaceAuction;
-        auctionId: string;
+        auction: IMarketPlaceAuctionV2;
         strategy?: IDuckStrategy;
     };
     address: string;
@@ -32,10 +33,10 @@ interface IGetFooterConfig {
     strategy?: EStrategies;
     wavesPrice: number | undefined;
     handleInstantBuy: (params: {
+        eggSell: boolean;
         auctionId: auctionId;
         assetId: assetId;
         instantPrice: number;
-        eggSell: boolean;
     }) => void;
 }
 
@@ -66,6 +67,7 @@ const getFarmingBottomText = ({
 const getFooterConfig = ({
     isArtefact,
     item,
+    owner,
     address,
     dealType,
     eggPrice = 0,
@@ -76,13 +78,12 @@ const getFooterConfig = ({
 }: IGetFooterConfig): TDuckCardFooter => {
     const {
         assetId,
-        auction: { owner, eggSell, startPrice, instantPrice },
-        auctionId,
+        auction: { currency, startPrice, instantPrice, auctionId },
         strategy: { farming, buyback, duckHunt, estReward, estBuyback = 0 } = {},
     } = item;
 
     const { userHasCurrentColorPerch, price: farmingPrice, priceWithPerch } = farming || {};
-
+    const eggSell = currency !== 'WAVES';
     const disabled = owner === address;
     const assetPriceInUsd = eggSell ? eggPrice : wavesPrice;
     const startPriceReal = startPrice / WAVES_DECIMALS;

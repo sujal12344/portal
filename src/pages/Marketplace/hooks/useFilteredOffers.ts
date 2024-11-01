@@ -1,22 +1,24 @@
 import { useMemo } from 'react';
 import { useRecoilState } from 'recoil';
 
-import { ICachedMarketplaceDuck } from '$shared/types';
+import {
+    ICachedMarketplaceAnimalV2,
+    ICachedMarketplaceDuckV2,
+    ICachedMarketplaceTurtleV2,
+} from '$shared/types/marketplaces';
 
 import usePrice from '$/hooks/exchangers/usePrice';
 
 import filtersAtom from '../state/filters';
-import { EDealTypes, EStrategies, IWithDuckParams, WithUsdAuctionData } from '../types';
+import { EDealTypes, EStrategies } from '../types';
 import getDefaultFilters from '../utils/filters';
 import useFilters from './useFilters';
 
 const { FARMING, COLLECTION, DUCK_HUNT } = EStrategies;
 
-type TFilteredOffers = ICachedMarketplaceDuck & WithUsdAuctionData & IWithDuckParams;
+type TFilteredOffers = ICachedMarketplaceAnimalV2 | ICachedMarketplaceDuckV2 | ICachedMarketplaceTurtleV2;
 
-const useFilteredOffers = (
-    items: TFilteredOffers[] | undefined,
-): Array<ICachedMarketplaceDuck & WithUsdAuctionData & IWithDuckParams> => {
+const useFilteredOffers = (items: TFilteredOffers[] | undefined): TFilteredOffers[] => {
     const [filters] = useRecoilState(filtersAtom);
     const { currentParam: currentStrategy } = useFilters('strategy');
     const { currentParam: dealType } = useFilters('dealType');

@@ -18,6 +18,7 @@ import {
     joinDuckConnections,
     projectConnection,
     projectDuck,
+    projectMarketDuck,
     rebaseNftWithLocks,
     userDucksFilters,
 } from './utils';
@@ -104,20 +105,18 @@ const ducksRepository = {
         return LockedNftsModel.aggregate([
             { $match: { dApp: AUCTION_DAPP_ADDRESS } },
             ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            rebaseNftWithLocks(),
-            { $match: { type: 'DUCK' } },
+            { $match: { 'nft.type': 'DUCK' } },
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             { $match: { 'ownership.owner': { $ne: '' } } },
             ...joinActiveAuction({ assetIdField: '$assetId', to: 'auction' }),
             ...joinSingle({ from: 'duck-props', on: '$assetId=duck-props.assetId', to: 'props' }),
-            { $match: { 'props.excluded': { $ne: true as any } } },
             ...countDucksWithSameProp({ to: 'ducksWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countDucksWithSameProp({ to: 'ducksWithSameGenesTemplate', path: 'props', propField: 'genesTemplate' }),
             ...joinDuckConnections({ assetIdField: '$assetId' }),
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
+            projectMarketDuck(),
             ...order(sort),
             ...paginateNew({ page, size }),
-            projectDuck(),
         ]).exec();
     },
 

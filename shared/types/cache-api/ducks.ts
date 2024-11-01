@@ -39,7 +39,7 @@ export interface EnrichedDuck extends Duck {
     };
 }
 
-export interface veggEnrichedDuck extends Duck {
+export interface veggEnrichedDuck extends EnrichedDuck {
     veggFarmingParams?: {
         globalFarmingPower: number;
         stakedBefore: boolean;

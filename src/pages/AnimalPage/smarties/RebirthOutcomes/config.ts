@@ -482,7 +482,7 @@ const rebirthOutcomesFelines = (thanskgivingEnabled = false): OutcomesProps[] =>
     },
 ];
 
-export const rebirthOutcomes: (thanksgivingEnabled: boolean) => Record<AnimalType, OutcomesProps[]> = (
+const rebirthOutcomes: (thanksgivingEnabled: boolean) => Record<AnimalType, OutcomesProps[]> = (
     thanksgivingEnabled = false,
 ) => ({
     [AnimalType.DUCKS]: rebirthOutcomesDucks(thanksgivingEnabled),
@@ -491,3 +491,5 @@ export const rebirthOutcomes: (thanksgivingEnabled: boolean) => Record<AnimalTyp
     [AnimalType.FELINES]: rebirthOutcomesFelines(thanksgivingEnabled),
     [AnimalType.MUTANTS]: [],
 });
+
+export default rebirthOutcomes;

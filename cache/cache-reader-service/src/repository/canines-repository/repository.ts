@@ -18,6 +18,7 @@ import {
     projectConnection,
     rebaseNftWithLocks,
     userCaninesFilters,
+    projectMarketCanine,
 } from './utils';
 
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
@@ -97,13 +98,11 @@ const caninesRepository = {
         return LockedNftsModel.aggregate([
             { $match: { dApp: AUCTION_DAPP_ADDRESS } },
             ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            rebaseNftWithLocks(),
-            { $match: { type: 'CANI' } },
+            { $match: { 'nft.type': 'CANI' } },
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             { $match: { 'ownership.owner': { $ne: '' } } },
             ...joinActiveAuction({ assetIdField: '$assetId', to: 'auction' }),
             ...joinSingle({ from: 'canine-props', on: '$assetId=canine-props.assetId', to: 'props' }),
-            { $match: { 'props.excluded': { $ne: true as any } } },
             ...countCaninesWithSameProp({ to: 'caninesWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countCaninesWithSameProp({
                 to: 'caninesWithSameGenesTemplate',
@@ -112,9 +111,9 @@ const caninesRepository = {
             }),
             ...joinCanineConnections({ assetIdField: '$assetId' }),
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
+            projectMarketCanine(),
             ...order(sort),
             ...paginateNew({ page, size }),
-            projectCanine(),
         ]).exec();
     },
 

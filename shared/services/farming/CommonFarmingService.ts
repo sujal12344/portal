@@ -56,12 +56,18 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
 
     getDuckOwnerForFarming = (duck: IDuckDetailsV2 | Duck): string | undefined => {
         let owner: string | undefined = undefined;
-        for (const lock of duck.locks) {
-            if (lock.dApp === XMAS_STBLE_DAPP || lock.dApp === DUCK_HOUSE_DAPP || lock.dApp === MEGA_DUCK_HOUSE_DAPP) {
-                owner = lock.dApp;
-                break;
-            } else if (lock.dApp === DUCK_FARMING_DAPP) {
-                owner = duck.owner;
+        if (duck.locks) {
+            for (const lock of duck.locks) {
+                if (
+                    lock.dApp === XMAS_STBLE_DAPP ||
+                    lock.dApp === DUCK_HOUSE_DAPP ||
+                    lock.dApp === MEGA_DUCK_HOUSE_DAPP
+                ) {
+                    owner = lock.dApp;
+                    break;
+                } else if (lock.dApp === DUCK_FARMING_DAPP) {
+                    owner = duck.owner;
+                }
             }
         }
         return owner;

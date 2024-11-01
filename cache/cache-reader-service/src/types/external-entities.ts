@@ -20,6 +20,12 @@ export interface AuctionEntity {
     status: string;
 }
 
+export interface ArtefactEntity extends NftEntity {
+    auction?: AuctionEntity;
+    connection?: ConnectionEntity;
+    locks: NftLockEntity[];
+}
+
 export interface ConnectionEntity {
     duckId: string;
     assetId: string;

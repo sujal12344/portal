@@ -1,6 +1,6 @@
 import express from 'express';
 
-import { apiEntityResolver, apiListResolver, isSort } from '../domain/api';
+import { apiEntityResolver, apiListResolver, apiResolver, isSort } from '../domain/api';
 import { getAuction, getAuctions, getNftsAuctions } from '../services/auctions-services';
 import getQueryParams from '../utils/getQueryParams';
 
@@ -19,13 +19,13 @@ auctionsRouter.get('/auctions/:auctionId', async (req, res) => {
 auctionsRouter.get('/auctions/nfts/:assetId', async (req, res) => {
     const { assetId } = req.params;
 
-    return apiListResolver(() => {
+    return apiEntityResolver(async () => {
         const { sort, status } = getQueryParams(req.query, {
             status: { type: 'string[]' },
             sort: { type: isSort },
         });
-
-        return getNftsAuctions(assetId, { statuses: status }, sort);
+        const auction = await getNftsAuctions(assetId, { statuses: status }, sort);
+        return { entity: auction };
     }, res);
 });
 

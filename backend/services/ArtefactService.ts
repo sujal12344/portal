@@ -1,9 +1,11 @@
 import CommonArtefactService from '$shared/services/artefact';
+import { Pagination } from '$shared/types';
 
 import { APP_URL } from '../constants';
 import accountBoosterService from './AccountBoosterService';
 import assetsService from './AssetsService';
 import auctionService from './AuctionService';
+import cacheService from './CacheService';
 import { duckHouseService, megaDuckHouseService, xmasStbleService } from './DuckHouseService';
 import helperService from './HelperService';
 import wearablesService from './WearablesService';
@@ -26,6 +28,12 @@ class BackendArtefactService extends CommonArtefactService {
     wearablesService = wearablesService;
 
     megaDuckHouseService = megaDuckHouseService;
+
+    fetchArtefactsOnSale = async (filters?: Pagination) => {
+        const { page, size } = filters;
+        const { data } = await cacheService.fetchArtefactsOnSale({ page, size });
+        return data;
+    };
 }
 
 const artefactService = new BackendArtefactService();

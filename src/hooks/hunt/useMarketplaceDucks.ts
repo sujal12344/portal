@@ -10,7 +10,7 @@ const useMarketplaceDucks = (): UseQueryResult<ICachedMarketplaceDuck[]> =>
         () =>
             auctionService
                 .fetchCachedMarketplace()
-                .then(({ ducks }) => ducks?.filter(({ auction }) => auction.eggSell) ?? []),
+                .then(({ ducks }) => ducks?.filter(({ auction }) => auction.currency !== 'WAVES') ?? []),
         { cacheTime: 0 },
     );
 

@@ -8,7 +8,6 @@ import GameModel from '../game/models/game';
 import MarketplaceModel from '../game/models/marketplace';
 import PlayerModel from '../game/models/player';
 import artefactService from '../services/ArtefactService';
-import auctionService from '../services/AuctionService';
 import caninesService from '../services/CaninesService';
 import collectiveFarmService from '../services/CollectiveFarmService';
 import ducksService from '../services/DucksService';
@@ -50,43 +49,19 @@ const updateCollectiveFarmRewardsJob = new CronJob('30 2 * * *', () => {
         });
 });
 
-const updateMarketplaceJob = new CronJob('*/2 * * * *', async () => {
+const updateMarketplaceJob = new CronJob('*/20 * * * * *', async () => {
     try {
         if (marketplaceUpdateInProgress && Date.now() - marketplaceUpdateStartedTs < 120000) return;
         marketplaceUpdateStartedTs = Date.now();
         log(`(UMJ) Marketplace update started ${marketplaceUpdateStartedTs} - ${process.env.pm_id}`);
         marketplaceUpdateInProgress = true;
-        const readyDucks = await ducksService.getReadyDucks(AUCTION_DAPP_ADDRESS, {
-            getOnSale: true,
-            getCanBreedStatus: true,
-        });
-        let readyTurtles = await turtlesService.getReadyAnimals(AUCTION_DAPP_ADDRESS, {
-            getOnSale: true,
-            getCanBreedStatus: true,
-        });
-        readyTurtles = readyTurtles.map((turtle) => ({ ...turtle, onSale: true }));
-        const readyMutants = await mutantsService.getReadyMutants(AUCTION_DAPP_ADDRESS, {
-            getOnSale: true,
-            getCanBreedStatus: true,
-        });
-        const readyCanines = await caninesService.getReadyAnimals(AUCTION_DAPP_ADDRESS, {
-            getOnSale: true,
-            getCanBreedStatus: true,
-        });
-        const readyFelines = await felinesService.getReadyAnimals(AUCTION_DAPP_ADDRESS, {
-            getOnSale: true,
-            getCanBreedStatus: true,
-        });
-        const artefacts = await artefactService.fetchArtefactDetailsForAddress(AUCTION_DAPP_ADDRESS).then((artefacts) =>
-            artefacts.map((artefact) =>
-                artefactService.formatArtefactData({
-                    assetDetails: artefact,
-                    owner: AUCTION_DAPP_ADDRESS,
-                    onSale: true,
-                }),
-            ),
-        );
-        const petes = await peteService.fetchPeteDetailsForAddress(AUCTION_DAPP_ADDRESS).then((petes) =>
+        const ducks = await ducksService.fetchDucksOnSale({ size: 200_000 });
+        const turtles = await turtlesService.fetchTurtlesOnSale({ size: 200_000 });
+        const mutants = await mutantsService.fetchMutantsOnSale({ size: 200_000 });
+        const canines = await caninesService.fetchCaninesOnSale({ size: 200_000 });
+        const felines = await felinesService.fetchFelinesOnSale({ size: 200_000 });
+        const items = await artefactService.fetchArtefactsOnSale({ size: 200_000 });
+        const petesDetails = await peteService.fetchPeteDetailsForAddress(AUCTION_DAPP_ADDRESS).then((petes) =>
             petes.map((pete) => {
                 const originalName = pete.name;
                 const manipulateAssetDetails = { ...pete, name: 'ART-PETE' };
@@ -100,66 +75,14 @@ const updateMarketplaceJob = new CronJob('*/2 * * * *', async () => {
             }),
         );
 
-        const batches = [];
-        const allNfts = [
-            ...artefacts,
-            ...readyDucks,
-            ...readyTurtles,
-            ...readyCanines,
-            ...readyFelines,
-            ...petes,
-            ...readyMutants,
-        ];
+        const allNfts = [...items, ...ducks, ...turtles, ...canines, ...felines, ...petesDetails, ...mutants];
+        log(`\x1b[32m$${`(UMJ) Marketplace update, got ${allNfts.length} auctions`}\x1b[0m`);
 
-        let i;
-        let j;
-        const chunk = 30;
-        log('(UMJ) Marketplace update, got ducks', allNfts.length);
-        for (i = 0, j = allNfts.length; i < j; i += chunk) {
-            batches.push(allNfts.slice(i, i + chunk));
-        }
-
-        const allData = new Promise((resolve) => {
-            Promise.all(
-                batches.map((batch) => auctionService.fetchMarketplaceNftDetails(batch, { avoidCache: true })),
-            ).then((results) => {
-                let aggregatedResults = [];
-                results.forEach((res) => {
-                    aggregatedResults = aggregatedResults.concat(res);
-                });
-
-                resolve(aggregatedResults);
-            });
-        });
-
-        allData
-            .then((res: any) => {
-                log(
-                    `(UMJ) Marketplace successfully updated ${marketplaceUpdateStartedTs} – took ${
-                        Date.now() - marketplaceUpdateStartedTs
-                    }`,
-                );
-                marketplaceUpdateInProgress = false;
-                const ducks = res.filter((item) => !item.isArtefact && item.name.startsWith('DUCK-'));
-                const items = res.filter((item) => item.isArtefact);
-                const turtles = res.filter((item) => item.name.startsWith('TRTL-'));
-                const canines = res.filter((item) => item.name.startsWith('CANI-'));
-                const felines = res.filter((item) => item.name.startsWith('FELI-'));
-                const petes = res.filter((item) => item.issuer === PETE_DAPP_ADDRESS);
-                const mutants = res.filter((item) => item.name.startsWith('MTNT'));
-                return MarketplaceModel.set({ ducks, items, turtles, petes, canines, felines, mutants } as any);
-            })
-            .catch((e) => {
-                log(
-                    `(UMJ) [ERROR] Marketplace update error ${Date.now()} – took ${
-                        Date.now() - marketplaceUpdateStartedTs
-                    }`,
-                    e,
-                );
-                marketplaceUpdateInProgress = false;
-            });
+        const petes = petesDetails.filter((item) => item.issuer === PETE_DAPP_ADDRESS);
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        return MarketplaceModel.set({ ducks, items, turtles, petes, canines, felines, mutants } as any);
     } catch (e) {
-        log('(UMJ) [ERROR] updateMarketplaceJob', e);
+        log(`\x1b[31m$${'(UMJ) [ERROR] updateMarketplaceJob'}\x1b[0m`);
         marketplaceUpdateInProgress = false;
     }
 });

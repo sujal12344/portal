@@ -75,6 +75,13 @@ class BackendCaninesService extends CommonCaninesService {
             pagination,
         };
     };
+
+    fetchCaninesOnSale = async (filters?: Pagination) => {
+        const { page, size } = filters;
+        const { data } = await cacheService.fetchCaninesOnSale({ page, size });
+        const eggPrdInfo = await this.farmingService.addFarmingProduction(data);
+        return eggPrdInfo;
+    };
 }
 
 const caninesService = new BackendCaninesService();

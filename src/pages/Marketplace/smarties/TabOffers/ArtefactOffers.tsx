@@ -13,7 +13,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import artefactService from '$/services/api/artefact';
 import peteService from '$/services/api/pete';
 
-import { useFilteredArtefacts, useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
+import { useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
 import { EDealTypes } from '../../types';
 import { enrichAssetData } from '../../utils';
 import EmptyIssue from '../EmptyIssue';
@@ -27,7 +27,6 @@ const ArtefactOffers = (): JSX.Element => {
     const searchParams = new URLSearchParams(location.search);
     const animalType = searchParams.get('itemType') as string;
     const { currentParam: dealType } = useFilters('dealType');
-
     const eggPrice = usePrice('EGG/USDT');
     const wavesPrice = usePrice('WAVES/USDT');
     const { isLoading: isOffersLoading, data: { items } = {}, data: { petes } = {} } = useMarketplaceOffers();
@@ -38,9 +37,7 @@ const ArtefactOffers = (): JSX.Element => {
         [allItems, eggPrice, wavesPrice],
     );
 
-    const filteredArtefacts = useFilteredArtefacts(artefactsOnSale);
-
-    const artefacts = useSortedItems(filteredArtefacts);
+    const artefacts = useSortedItems(artefactsOnSale);
 
     const {
         currentPage,
@@ -87,11 +84,13 @@ const ArtefactOffers = (): JSX.Element => {
             <CardsContainer className={st.cardsContainer}>
                 {artefactsOnPage.map((item) => {
                     const { assetId, auction, auctionId } = item;
-                    const { eggSell, instantPrice } = auction || {};
+                    const { currency, instantPrice } = auction || {};
+                    const eggSell = currency !== 'WAVES';
 
                     const footer = getFooterConfig({
                         isArtefact: true,
                         item,
+                        owner: item.owner,
                         address: userAddress,
                         dealType,
                         eggPrice,

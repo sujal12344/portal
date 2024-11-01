@@ -64,6 +64,12 @@ class BackendTurtlesService extends CommonTurtlesService {
                 pagination,
             }));
     };
+
+    fetchTurtlesOnSale = async (filters?: Pagination) => {
+        const { page, size } = filters;
+        const { data } = await cacheService.fetchTurtlesOnSale({ page, size });
+        return data;
+    };
 }
 
 const turtlesService = new BackendTurtlesService();

@@ -1,6 +1,6 @@
 import { isAddress } from '$shared/domain/guards';
 import { log } from '$shared/services/log';
-import type { CacheApi, DuckConnection, DuckProps, Sort } from '$shared/types';
+import type { CacheApi, DuckConnection, DuckProps, Pagination, Sort } from '$shared/types';
 import { toRecord } from '$shared/utils';
 
 import { Paged } from '$shared/types/cache-api';
@@ -70,6 +70,13 @@ export const fetchLockedOnAddressesDucks = async (
     }
 
     return getPaginated<CacheApi.Duck>('/v1/ducks', { ...filters, lockedOn: addresses, sort: sorts });
+};
+
+export const fetchDucksOnSale = async (filters: Pagination = {}): Promise<Paged<CacheApi.Duck>> => {
+    const ducksOnSale = await getPaginated<CacheApi.Duck>(`/v1/ducks/on-sale`, {
+        ...filters,
+    });
+    return ducksOnSale;
 };
 
 export const fetchDuck = async (duckId: duckId): Promise<CacheApi.Duck> => get<CacheApi.Duck>(`/v1/ducks/${duckId}`);

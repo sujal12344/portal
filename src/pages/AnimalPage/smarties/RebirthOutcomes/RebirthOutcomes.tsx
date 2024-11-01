@@ -7,7 +7,7 @@ import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import RebirthOutcome from '../../components/RebirthOutcome';
 import RebirthOutcomeWrapper from '../../components/RebirthOutcomeWrapper';
 import classes from './RebirthOutcomes.module.css';
-import { rebirthOutcomes } from './config';
+import rebirthOutcomes from './config';
 
 const RebirthOutcomes = ({ animal }: { animal: AnimalType }): JSX.Element => {
     const { t } = useTranslation();

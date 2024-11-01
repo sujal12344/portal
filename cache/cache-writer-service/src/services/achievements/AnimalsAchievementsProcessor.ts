@@ -359,7 +359,8 @@ abstract class AnimalsAchievementsProcessor {
             }
 
             if (this.createdOnHalloween(animal) && this.achievementsPermissison.hween) {
-                achievementsUpdater.add(animal.assetId, 'hween23');
+                const eventYear = String(animal.createdAt.getUTCFullYear()).slice(-2);
+                achievementsUpdater.add(animal.assetId, `hween${eventYear}`);
             }
 
             if (this.grownFromDuckling(animal) && this.achievementsPermissison.grownup) {

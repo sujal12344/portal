@@ -1,7 +1,16 @@
 import { withFallbackPaging } from '../domain/api';
 import NotFoundException from '../exceptions/NotFoundException';
 import itemsRepository from '../repository/items-repository';
-import type { Internal, ItemsFilters, Paged, Pagination, Sort } from '../types';
+import type { Internal, External, ItemsFilters, Paged, Pagination, Sort } from '../types';
+
+const convertItem = (artefact: Internal.ArtefactEntity): External.ArtefactEntity => ({
+    ...artefact,
+    assetId: artefact.assetId,
+    issuer: artefact.issuer,
+    name: artefact.name,
+    owner: artefact.owner,
+    auction: artefact.auction,
+});
 
 export const getEmptyPerches = async (address: string): Promise<Record<string, number>> => {
     const perches = await itemsRepository.getUserPerches(address);
@@ -47,6 +56,16 @@ export const getItem = async (assetId: string): Promise<Internal.ItemEntity | un
     }
 
     return item as unknown as Internal.ItemEntity;
+};
+
+export const getItemsOnSale = async (pagination?: Pagination, sort?: Sort): Promise<Paged<External.ArtefactEntity>> => {
+    const { page, size } = withFallbackPaging(pagination);
+    const [items] = await Promise.all([itemsRepository.getItemsOnSale(sort, { page, size })]);
+
+    return {
+        data: items[0].data.map(convertItem),
+        pagination: { totalSize: items[0].metadata[0]?.totalCount ?? 0, page, pageSize: size },
+    };
 };
 
 export const getUserArGlasses = async (

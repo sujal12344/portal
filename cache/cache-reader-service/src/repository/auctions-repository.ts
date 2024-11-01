@@ -7,8 +7,8 @@ const auctionsRepository = {
     getAuctions: async (
         filters?: AuctionsFilters,
         sort?: Sort,
-        pagination?: Pagination,
-    ): Promise<Internal.AuctionEntityProperPagination[]> => {
+        // pagination?: Pagination,
+    ): Promise<Internal.AuctionEntity[]> => {
         const { auctionIds = [], statuses = [], assetIds = [] } = filters ?? {};
 
         return AuctionModel.aggregate([
@@ -17,7 +17,7 @@ const auctionsRepository = {
             ...when(statuses.length > 0, { $match: { status: { $in: statuses as any } } }),
             ...join({ from: 'bids', to: 'bids', on: '$auctionId=bids.auctionId' }),
             ...order(sort),
-            ...paginateNew(pagination),
+            // ...paginateNew(pagination),
             {
                 $lookup: {
                     from: 'nfts',

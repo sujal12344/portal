@@ -18,20 +18,13 @@ export const getNftsAuctions = async (
     assetId: string,
     filters?: NftsAuctionsFilters,
     sort?: Sort,
-): Promise<Paged<Internal.AuctionEntity>> => {
+): Promise<Internal.AuctionEntity> => {
     if (!assetId) {
         throw new BadRequestException(`[GET NFTS AUCTION] Requires assetId to be defined, got ${assetId} instead`);
     }
     const auctions = await auctionsRepository.getAuctions({ assetIds: [assetId], ...filters }, sort);
 
-    return {
-        data: auctions[0].data,
-        pagination: {
-            page: 1,
-            pageSize: auctions.length,
-            totalSize: auctions.length,
-        },
-    };
+    return auctions[0];
 };
 
 export const getAuctions = async (
@@ -41,14 +34,14 @@ export const getAuctions = async (
 ): Promise<Paged<Internal.AuctionEntity>> => {
     const { page, size } = withFallbackPaging(pagination);
 
-    const [auctions] = await Promise.all([auctionsRepository.getAuctions(filters, sort, { page, size })]);
+    const [auctions] = await Promise.all([auctionsRepository.getAuctions(filters, sort)]);
 
     return {
-        data: auctions[0].data,
+        data: auctions,
         pagination: {
             page,
             pageSize: size,
-            totalSize: auctions[0].metadata[0]?.totalCount ?? 0,
+            totalSize: auctions.length,
         },
     };
 };

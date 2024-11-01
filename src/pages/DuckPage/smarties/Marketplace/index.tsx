@@ -7,7 +7,6 @@ import { useHistory, useParams } from 'react-router-dom';
 import Button from '$/components/common/Button';
 import Input from '$/components/common/Input';
 import { ROUTES } from '$/constants';
-import { useDuckDetails } from '$/hooks/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { EAnimalTabs } from '$/types/animal';
 import { EDuckTabs } from '$/types/duck';
@@ -22,9 +21,7 @@ const Marketplace: FC = () => {
     const { t } = useTranslation();
     const { pathname } = useLocation();
 
-    const animalType = pathname.split('/')[1];
-
-    const { data: { assetId = '' } = {} } = useDuckDetails(nftId);
+    const [, animalType, assetId] = pathname.split('/');
 
     const [initialPriceInvalid, setInitialPriceInvalid] = useState(false);
     const [buyoutPriceInvalid, setBuyoutPriceInvalid] = useState(false);

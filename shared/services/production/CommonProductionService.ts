@@ -289,14 +289,13 @@ abstract class CommonProductionService {
     addEggProductionAlternate = async <T extends { oldRarity: number; assetId: string; name: string }>(
         ducks: Duck[],
     ): Promise<Array<EnrichedDuck>> => {
-        console.log('alternate fetching');
         const globalData = await this.farmingService.fetchGlobalData();
         const height = await this.helperService.getBlockchainHeight();
         const keys: string[] = [];
 
         ducks.forEach((duck) => {
             const owner = this.farmingService.getDuckOwnerForFarming(duck);
-            console.log(duck.farmingPower, owner, duck.oldRarity);
+
             if (duck.farmingPower && owner && duck.oldRarity) {
                 keys.push(`address_${owner}_asset_${duck.assetId}_lastCheckInterest`);
                 keys.push(`${owner}_asset_${duck.assetId}_claimed`);
@@ -313,8 +312,7 @@ abstract class CommonProductionService {
                 (item) => item.key === `address_${owner}_asset_${duck.assetId}_lastCheckInterest`,
             )?.value;
             const claimedKey = allKeys.find((items) => items.key === `${owner}_asset_${duck.assetId}_claimed`)?.value;
-            console.log('assetInterestKey', assetInterestKey);
-            console.log('claimedKey', claimedKey);
+
             const { estimatedBasePower, global, toClaim, globalInterest, assetInterest, claimed } =
                 await this.farmingService.calcFarmingPower(
                     duck.name,
@@ -367,7 +365,6 @@ abstract class CommonProductionService {
     addEggProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
         ducks: Duck[],
     ): Promise<Array<EnrichedDuck>> => {
-        console.log('normal fetching');
         const globalData = await this.farmingService.fetchGlobalData();
         const height = await this.helperService.getBlockchainHeight();
         const ducksWithEggProduction = ducks.map(async (duck) => {

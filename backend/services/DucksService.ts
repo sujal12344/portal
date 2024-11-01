@@ -88,7 +88,7 @@ class BackendDucksService extends CommonDucksService {
                 ? await this.productionService.addVEggProductionAlternate(eggPrdInfo as EnrichedDuck[])
                 : await this.productionService.addVEggProduction(eggPrdInfo as EnrichedDuck[]);
             return {
-                data: allInfo as veggEnrichedDuck[],
+                data: allInfo,
                 pagination,
             };
         }
@@ -97,6 +97,13 @@ class BackendDucksService extends CommonDucksService {
             data,
             pagination,
         };
+    };
+
+    fetchDucksOnSale = async (filters?: Pagination) => {
+        const { page, size } = filters;
+        const { data } = await cacheService.fetchDucksOnSale({ page, size });
+        const eggPrdInfo = await this.productionService.addEggProductionAlternate(data);
+        return eggPrdInfo;
     };
 }
 

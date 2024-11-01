@@ -1,7 +1,10 @@
 import { useMemo } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
-import { CardsContainer, Duck } from '$/components/Cards';
+import { ICachedMarketplaceDuckV2 } from '$shared/types/marketplaces';
+
+import { CardsContainer } from '$/components/Cards';
+import MarketplaceDuck from '$/components/Cards/DuckMarketplace/DuckMarketplace';
 import CollapsablePagination from '$/components/common/CollapsablePagination';
 import Spinner from '$/components/common/Spinner';
 import { ROUTES } from '$/constants';
@@ -12,7 +15,6 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { useFilteredOffers, useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
 import useFilteredGenes from '../../hooks/useFilteredGenes';
-import { enrichOfferData } from '../../utils';
 import CardContent from '../CardContent';
 import EmptyIssue from '../EmptyIssue';
 import UnusedItemTooltip from '../UnusedItemTooltip';
@@ -35,12 +37,7 @@ const DuckOffers = (): JSX.Element => {
 
     const { instantBuy } = useInstantBuy();
 
-    const ducksOnSale = useMemo(
-        () => ducks?.map((duck) => enrichOfferData(wavesPrice, eggPrice, duck)),
-        [ducks, eggPrice, wavesPrice],
-    );
-
-    const filteredOffers = useFilteredOffers(ducksOnSale);
+    const filteredOffers = useFilteredOffers(ducks);
 
     const filterGenes = useFilteredGenes(filteredOffers);
 
@@ -86,6 +83,7 @@ const DuckOffers = (): JSX.Element => {
                     const footer = getFooterConfig({
                         isArtefact: false,
                         item,
+                        owner: item.owner,
                         address: userAddress,
                         dealType,
                         eggPrice,
@@ -96,15 +94,15 @@ const DuckOffers = (): JSX.Element => {
                     });
 
                     return (
-                        <Duck
+                        <MarketplaceDuck
                             isAuth
                             key={assetId}
-                            params={item}
+                            params={item as ICachedMarketplaceDuckV2}
                             footer={footer}
                             overlay={<UnusedItemTooltip {...itemStrategy} />}
                         >
                             <CardContent data={itemStrategy} />
-                        </Duck>
+                        </MarketplaceDuck>
                     );
                 })}
             </CardsContainer>

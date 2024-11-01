@@ -17,6 +17,7 @@ import {
     joinActiveAuction,
     joinMutantConnections,
     projectConnection,
+    projectMarketMutant,
     projectMutant,
     rebaseNftWithLocks,
     userMutantsFilters,
@@ -110,13 +111,11 @@ const mutantsRepository = {
         return LockedNftsModel.aggregate([
             { $match: { dApp: AUCTION_DAPP_ADDRESS } },
             ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
-            rebaseNftWithLocks(),
-            { $match: { type: 'MTNT' } },
+            { $match: { 'nft.type': 'MTNT' } },
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             { $match: { 'ownership.owner': { $ne: '' } } },
             ...joinActiveAuction({ assetIdField: '$assetId', to: 'auction' }),
             ...joinSingle({ from: 'mutant-props', on: '$assetId=mutant-props.assetId', to: 'props' }),
-            { $match: { 'props.excluded': { $ne: true as any } } },
             ...countMutantsWithSameProp({ to: 'mutantsWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countMutantsWithSameProp({
                 to: 'mutantsWithSameGenesTemplate',
@@ -125,9 +124,9 @@ const mutantsRepository = {
             }),
             ...joinMutantConnections({ assetIdField: '$assetId' }),
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
+            projectMarketMutant(),
             ...order(sort),
             ...paginateNew({ page, size }),
-            projectMutant(),
         ]).exec();
     },
 

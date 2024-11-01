@@ -75,6 +75,141 @@ abstract class CommonDucksService {
         xmasStble: getAddress('XMAS_STBLE_DAPP'),
     };
 
+    /** TODO: SHOULD BE ERASED ASAP. JUST REMAINS REFACTOR HUNT TO ERASE THIS
+     *
+     * @deprecated
+     */
+    // 3PQf8xUsCEfKtvpRNX9PZN3jK961gapuJNz true false false true false
+    // async getReadyDucks(address, getOnSaleStatus = true, getCanBreedStatus = false, getFarmingRewards = false, getAchievements = true, getInWarsDucks = false): Promise<INft[]> {
+    getReadyDucks = async (
+        address,
+        options: {
+            getFreeDucks?: boolean;
+            getOnSale?: boolean;
+            getCanBreedStatus?: boolean;
+            getOnFarming?: boolean;
+            getOnVeggFarming?: boolean;
+            getFarmingRewards?: boolean;
+            getAchievements?: boolean;
+            getInWarsDucks?: boolean;
+            getOnHunt?: boolean;
+            getOnRental?: boolean;
+            getOnXmasStble?: boolean;
+            getAllRentedDucks?: boolean;
+            getRented?: boolean;
+        },
+    ): Promise<IDuckDetails[]> => {
+        if (!isAddress(address)) {
+            return [];
+        }
+        const {
+            getFreeDucks = true,
+            getOnSale = true,
+            getOnFarming = false,
+            getOnVeggFarming = false,
+            getCanBreedStatus = false,
+            getFarmingRewards = false,
+            getAchievements = true,
+            getInWarsDucks = false,
+            getOnHunt = false,
+            getOnRental = false,
+            getOnXmasStble = false,
+            getAllRentedDucks = false,
+            getRented = false,
+        } = options;
+        const [
+            freeDucks,
+            ducksOnSale,
+            ducksOnWars,
+            ducksOnHunt,
+            ducksOnFarming,
+            ducksOnVeggFarming,
+            ducksOnRental,
+            ducksOnXmasStble,
+            rentedDucks,
+            allRentedDucks,
+        ] = await Promise.all([
+            getFreeDucks ? this.helperService.getNftsOnAddress(address) : [],
+            getOnSale ? this.getUsersDucksOnSale(address) : [],
+            getInWarsDucks ? this.getUsersDucksOnWars(address) : [],
+            getOnHunt ? this.getUsersDucksOnGame(address, Worlds.Hunt, this.duckHuntService) : [],
+            getOnFarming ? this.getDucksOnFarming(address, { withRewards: getFarmingRewards }) : [],
+            getOnVeggFarming ? this.getDucksOnFarmingVegg(address, { withRewards: getFarmingRewards }) : [],
+            getOnRental ? this.getUsersDucksOnRental(address) : [], // Ducks locked in rentalplace
+            getOnXmasStble ? this.getUsersDucksOnXmasStable(address) : [],
+            getRented ? this.getUserRentedDucks(address) : [], // Rented ducks
+            getAllRentedDucks ? this.getAllRentedDucks() : [], // For Duck Hunt, cause request is come with HUNT_DAPP_ADDRESS
+        ]);
+        let allNfts = [
+            ...freeDucks,
+            ...ducksOnSale,
+            ...ducksOnWars,
+            ...ducksOnHunt,
+            ...ducksOnFarming,
+            ...ducksOnVeggFarming,
+            ...rentedDucks,
+            ...ducksOnXmasStble,
+        ];
+        // NFT list deduplication
+        // May occur due to slow cache invalidation
+        // Should be removed when cache data normalization is ready
+        {
+            const set = new Set();
+            allNfts = allNfts.filter((nft) => {
+                if (nft.issuer !== DUCK_INCUBATOR_DAPP_ADDRESS && nft.issuer !== DUCK_BREEDER_DAPP_ADDRESS) {
+                    return false;
+                }
+                if (set.has(nft.assetId)) {
+                    return false;
+                }
+                set.add(nft.assetId);
+
+                return true;
+            });
+        }
+
+        // Add is in rental
+        if (ducksOnRental?.length) {
+            allNfts = allNfts.map((nft) => {
+                const inRental = ducksOnRental.some(({ assetId }) => assetId === nft.assetId);
+                return {
+                    ...nft,
+                    inRental,
+                };
+            });
+        }
+
+        // Add rental duck info for Hunt
+        if (allRentedDucks?.length) {
+            allNfts = allNfts.map((nft) => {
+                const rentalDuck = allRentedDucks.find(({ assetId }) => assetId === nft.assetId);
+                return {
+                    ...nft,
+                    rentalDuck,
+                };
+            });
+        }
+
+        if (getCanBreedStatus) {
+            allNfts = await this.breedingService.addCanBreed(allNfts);
+        }
+        let fullTokenDetails = await this.productionService.addRarity(
+            allNfts.sort((a, b) => (a.issueTimestamp > b.issueTimestamp ? -1 : 1)),
+        );
+
+        if (getAchievements) {
+            return this.addAchievements(fullTokenDetails);
+        }
+
+        return fullTokenDetails.map((nft) => ({
+            ...nft,
+            achievements: {
+                a: [],
+                n: null,
+            },
+        }));
+    };
+
     isDuck = <T extends { name: string }>({ name }: T) => name.indexOf('DUCK-') === 0;
 
     addAchievements = async <T extends { assetId: assetId }>(nfts: T[]): Promise<Array<T & WithAchievements>> => {
@@ -270,141 +405,6 @@ abstract class CommonDucksService {
 
     getUsersDucksOnXmasStable = async (address: addressId) => {
         return this.xmasStbleService.fetchUserAllDucksFromXmasStable(address);
-    };
-
-    /**
-     *
-     * @deprecated
-     */
-    // 3PQf8xUsCEfKtvpRNX9PZN3jK961gapuJNz true false false true false
-    // async getReadyDucks(address, getOnSaleStatus = true, getCanBreedStatus = false, getFarmingRewards = false, getAchievements = true, getInWarsDucks = false): Promise<INft[]> {
-    getReadyDucks = async (
-        address,
-        options: {
-            getFreeDucks?: boolean;
-            getOnSale?: boolean;
-            getCanBreedStatus?: boolean;
-            getOnFarming?: boolean;
-            getOnVeggFarming?: boolean;
-            getFarmingRewards?: boolean;
-            getAchievements?: boolean;
-            getInWarsDucks?: boolean;
-            getOnHunt?: boolean;
-            getOnRental?: boolean;
-            getOnXmasStble?: boolean;
-            getAllRentedDucks?: boolean;
-            getRented?: boolean;
-        },
-    ): Promise<IDuckDetails[]> => {
-        if (!isAddress(address)) {
-            return [];
-        }
-        const {
-            getFreeDucks = true,
-            getOnSale = true,
-            getOnFarming = false,
-            getOnVeggFarming = false,
-            getCanBreedStatus = false,
-            getFarmingRewards = false,
-            getAchievements = true,
-            getInWarsDucks = false,
-            getOnHunt = false,
-            getOnRental = false,
-            getOnXmasStble = false,
-            getAllRentedDucks = false,
-            getRented = false,
-        } = options;
-        const [
-            freeDucks,
-            ducksOnSale,
-            ducksOnWars,
-            ducksOnHunt,
-            ducksOnFarming,
-            ducksOnVeggFarming,
-            ducksOnRental,
-            ducksOnXmasStble,
-            rentedDucks,
-            allRentedDucks,
-        ] = await Promise.all([
-            getFreeDucks ? this.helperService.getNftsOnAddress(address) : [],
-            getOnSale ? this.getUsersDucksOnSale(address) : [],
-            getInWarsDucks ? this.getUsersDucksOnWars(address) : [],
-            getOnHunt ? this.getUsersDucksOnGame(address, Worlds.Hunt, this.duckHuntService) : [],
-            getOnFarming ? this.getDucksOnFarming(address, { withRewards: getFarmingRewards }) : [],
-            getOnVeggFarming ? this.getDucksOnFarmingVegg(address, { withRewards: getFarmingRewards }) : [],
-            getOnRental ? this.getUsersDucksOnRental(address) : [], // Ducks locked in rentalplace
-            getOnXmasStble ? this.getUsersDucksOnXmasStable(address) : [],
-            getRented ? this.getUserRentedDucks(address) : [], // Rented ducks
-            getAllRentedDucks ? this.getAllRentedDucks() : [], // For Duck Hunt, cause request is come with HUNT_DAPP_ADDRESS
-        ]);
-        let allNfts = [
-            ...freeDucks,
-            ...ducksOnSale,
-            ...ducksOnWars,
-            ...ducksOnHunt,
-            ...ducksOnFarming,
-            ...ducksOnVeggFarming,
-            ...rentedDucks,
-            ...ducksOnXmasStble,
-        ];
-        // NFT list deduplication
-        // May occur due to slow cache invalidation
-        // Should be removed when cache data normalization is ready
-        {
-            const set = new Set();
-            allNfts = allNfts.filter((nft) => {
-                if (nft.issuer !== DUCK_INCUBATOR_DAPP_ADDRESS && nft.issuer !== DUCK_BREEDER_DAPP_ADDRESS) {
-                    return false;
-                }
-                if (set.has(nft.assetId)) {
-                    return false;
-                }
-                set.add(nft.assetId);
-
-                return true;
-            });
-        }
-
-        // Add is in rental
-        if (ducksOnRental?.length) {
-            allNfts = allNfts.map((nft) => {
-                const inRental = ducksOnRental.some(({ assetId }) => assetId === nft.assetId);
-                return {
-                    ...nft,
-                    inRental,
-                };
-            });
-        }
-
-        // Add rental duck info for Hunt
-        if (allRentedDucks?.length) {
-            allNfts = allNfts.map((nft) => {
-                const rentalDuck = allRentedDucks.find(({ assetId }) => assetId === nft.assetId);
-                return {
-                    ...nft,
-                    rentalDuck,
-                };
-            });
-        }
-
-        if (getCanBreedStatus) {
-            allNfts = await this.breedingService.addCanBreed(allNfts);
-        }
-        let fullTokenDetails = await this.productionService.addRarity(
-            allNfts.sort((a, b) => (a.issueTimestamp > b.issueTimestamp ? -1 : 1)),
-        );
-
-        if (getAchievements) {
-            return this.addAchievements(fullTokenDetails);
-        }
-
-        return fullTokenDetails.map((nft) => ({
-            ...nft,
-            achievements: {
-                a: [],
-                n: null,
-            },
-        }));
     };
 
     /**

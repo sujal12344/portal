@@ -1,7 +1,10 @@
 import { CacheApi } from '$shared/types';
-import { getMany } from './common';
+import { get, getMany } from './common';
 
 export const fetchAuctions = async (auctionIds: string[]): Promise<CacheApi.AuctionEntity[]> => {
     const size = 200_000;
     return getMany<CacheApi.AuctionEntity>(`/v1/auctions`, { auctionIds, size });
 };
+
+export const fetchAuctionByNftId = async (nftId: string): Promise<CacheApi.AuctionEntity> =>
+    get<CacheApi.AuctionEntity>(`/v1/auctions/nfts/${nftId}`);

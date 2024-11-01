@@ -6,8 +6,6 @@ import { useHistory, useLocation, useParams } from 'react-router-dom';
 import swal from '@sweetalert/with-react';
 
 import { ROUTES } from '$/constants';
-import { useDuckDetails } from '$/hooks/duck';
-import useTurtleDetails from '$/hooks/turtle/useTurtleDetails';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
@@ -15,6 +13,7 @@ import { showSuccessMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
 import { EDuckTabs } from '$/types/duck';
 import { ETurtleTabs } from '$/types/turtle';
+import useAuctionData from '$/hooks/animals/useAuctionData';
 import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
 
@@ -35,13 +34,9 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
     const { pathname } = useLocation();
 
     const isDuck = pathname.includes('duck');
-
-    const { data: duckData } = useDuckDetails(isDuck ? nftId : '');
-    const { data: turtleData } = useTurtleDetails(isDuck ? '' : nftId);
-    const data = isDuck ? duckData : turtleData;
-    const { auctionId, instantPrice, eggSell } = data ?? {};
+    const { data: auctionData } = useAuctionData(nftId);
+    const { auctionId, instantPrice, eggSell } = auctionData ?? {};
     const { highestBid: { auctionId: bidAuctionId, bidId } = {} } = useBids();
-
     const authType = useSelector(authTypeSelector);
 
     const cancelAuction = useEffectiveCallback(async () => {

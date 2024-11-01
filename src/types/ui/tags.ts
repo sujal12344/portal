@@ -16,7 +16,7 @@ export type TTagsData = {
     farmingPower: number;
     veggFarmingPower?: number;
     stakedBefore: boolean;
-    houseType: { title: string; value: number } | null;
+    houseType?: { title: string; value: number } | null;
 };
 
 export type TTagsTurtleData = {

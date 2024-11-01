@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { useAnimationFrame } from '$/hooks/animation-frame';
 
 import { TimeFormatsEnum } from './types';
-import { getTime } from './utils';
+import getTime from './utils';
 
 const TIMEOUT = 1000;
 

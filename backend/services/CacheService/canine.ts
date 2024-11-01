@@ -1,6 +1,6 @@
 import { isAddress } from '$shared/domain/guards';
 import { log } from '$shared/services/log';
-import type { CacheApi, Sort } from '$shared/types';
+import type { CacheApi, Pagination, Sort } from '$shared/types';
 import { toRecord } from '$shared/utils';
 
 import { AnimalConnection, AnimalProps } from '$shared/types/animals';
@@ -75,3 +75,10 @@ export const fetchLockedOnAddressesCanines = async (
 
 export const fetchCanine = async (animalId: animalId): Promise<CacheApi.Canine> =>
     get<CacheApi.Canine>(`/v1/canines/${animalId}`);
+
+export const fetchCaninesOnSale = async (filters: Pagination = {}): Promise<Paged<CacheApi.Canine>> => {
+    const caninesOnSale = await getPaginated<CacheApi.Canine>(`/v1/canines/on-sale`, {
+        ...filters,
+    });
+    return caninesOnSale;
+};

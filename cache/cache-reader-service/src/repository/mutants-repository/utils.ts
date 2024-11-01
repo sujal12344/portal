@@ -60,6 +60,37 @@ export const projectMutant = (): PipelineStage => ({
     },
 });
 
+export const projectMarketMutant = (): PipelineStage => ({
+    $project: {
+        _id: 0,
+        assetId: 1,
+        name: '$nft.name',
+        owner: '$ownership.owner',
+        genotype: '$props.genotype',
+        generation: '$props.generation',
+        color: '$props.color',
+        offspring: '$props.offspring',
+        parents: '$props.parents',
+        issueNumber: '$props.issueNumber',
+        achievements: '$props.achievements',
+        basePower: '$props.basePower',
+        farmingPower: '$props.farmingPower',
+        mutantsWithSameGenotype: 1,
+        mutantsWithSameGenesTemplate: 1,
+        connections: 1,
+        auction: {
+            auctionId: '$auction.auctionId',
+            currency: '$auction.currency',
+            description: '$auction.description',
+            instantPrice: '$auction.instantPrice',
+            startPrice: '$auction.startPrice',
+            startedAt: '$auction.startedAt',
+            status: '$auction.status',
+            bids: '$auction.bids',
+        },
+    },
+});
+
 export const userMutantsFilters = (filters: UserMutantsFilters): Expression | Record<string, Expression> => {
     const byLocks = { $or: [] };
     const byExistence = filters.includeExtinct

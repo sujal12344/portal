@@ -66,7 +66,17 @@ MarketplaceSchema.statics.set = async (data: {
         document.updatedAt = Date.now();
         await document.save();
     } else {
-        await MarketplaceModel.create({ ducks: data, updatedAt: Date.now() } as any);
+        const { ducks, turtles, canines, felines, items, mutants, petes } = data;
+        await MarketplaceModel.create({
+            ducks,
+            turtles,
+            canines,
+            felines,
+            mutants,
+            items,
+            petes,
+            updatedAt: Date.now(),
+        } as any);
     }
 };
 

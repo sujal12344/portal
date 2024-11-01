@@ -1,4 +1,5 @@
 import { MutantAchievements } from '$shared/types/scan';
+import { Duck, EnrichedDuck, veggEnrichedDuck } from '$shared/types/cache-api';
 import type { AssetDetails, DuckAchievements, IMarketPrice, TurtleAchievements } from '../../types';
 import { chunkUpBy, urlString } from '../../utils';
 import type CommonHelperService from '../helper';
@@ -47,10 +48,8 @@ abstract class CommonScanService {
         }
     };
 
-    getDucksMarketPrice = async <
-        T extends { rarity?: number; canBreed?: boolean; achievements?: DuckAchievements; name: string },
-    >(
-        ducks: T[],
+    getDucksMarketPrice = async (
+        ducks: EnrichedDuck[] | Duck[] | veggEnrichedDuck[],
     ): Promise<Array<{ marketPrice: number }>> => {
         if (ducks.length === 0) {
             return [];
@@ -65,9 +64,9 @@ abstract class CommonScanService {
                 const genes: string[] = [];
 
                 ducksBatch.forEach((duck) => {
-                    rarities.push(Math.round(duck.rarity ?? 0));
+                    rarities.push(Math.round(duck.oldRarity ?? 0));
                     canBreed.push(duck.canBreed ? duck.canBreed : false);
-                    hasAchievement.push((duck.achievements?.a?.length ?? 0) > 0);
+                    hasAchievement.push(duck.achievements.length > 0);
                     genes.push(duck.name.split('-')[1]);
                 });
 

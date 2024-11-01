@@ -1,12 +1,12 @@
 import express from 'express';
 
-import { getAddress } from '$shared/domain/constants';
-import { logError } from '$shared/services/log';
 import type { IDuckDetails } from '$shared/types';
+import { logError } from '$shared/services/log';
+import { getAddress } from '$shared/domain/constants';
 
+import ducksService from '../../../services/DucksService';
 import cacheService from '../../../services/CacheService';
 import duckHuntService from '../../../services/DuckHuntService';
-import ducksService from '../../../services/DucksService';
 import { parseStringArray } from '../../../utils';
 
 const HUNT_DAPP_ADDRESS = getAddress('HUNT_DAPP');

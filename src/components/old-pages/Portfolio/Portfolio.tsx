@@ -962,8 +962,8 @@ class Portfolio extends React.Component<IProps, IState> {
                 ? 0
                 : ((farmingPower.felines / globalFarmingPower.felines) * 100).toFixed(2);
 
-        //TODO: commented this out as it is not used (I believe, leaving it here in case i am wrong)
-        /***referralService
+        // TODO: commented this out as it is not used (I believe, leaving it here in case i am wrong)
+        /*** referralService
             .getReferrerReward(address)
             .then((res) => {
                 this.setState(({ stats: oldStats }) => ({

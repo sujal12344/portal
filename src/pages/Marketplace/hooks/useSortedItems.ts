@@ -1,4 +1,4 @@
-import { IDuckStrategy } from '$shared/types/marketplaces';
+import { IDuckStrategy, IMarketPlaceAuctionV2 } from '$shared/types/marketplaces';
 import { isDevEnv } from '$shared/utils';
 
 import { ascend, descend, sort } from '$/utils/functional';
@@ -7,11 +7,7 @@ import useSorts from './useSorts';
 
 type SomeAsset = {
     strategy?: IDuckStrategy;
-    auction: {
-        instantPriceUsd: number;
-        startPriceUsd: number;
-        highestBidUsd: number;
-    };
+    auction: IMarketPlaceAuctionV2;
 };
 
 type SomeDuck = SomeAsset & {
@@ -20,9 +16,9 @@ type SomeDuck = SomeAsset & {
 
 const sortCases: Record<string, (offer: SomeAsset | SomeDuck) => string | number | boolean> = {
     rarity: (asset) => ('rarity' in asset ? asset.rarity : 0),
-    buyoutPrice: ({ auction }) => auction.instantPriceUsd,
-    initialPrice: ({ auction }) => auction.startPriceUsd,
-    highestBid: ({ auction }) => auction.highestBidUsd,
+    buyoutPrice: ({ auction }) => auction.instantPrice,
+    initialPrice: ({ auction }) => auction.startPrice,
+    highestBid: ({ auction }) => auction.highestBid,
     estBuyback: ({ strategy }) => strategy?.estBuyback || 0,
     estReward: ({ strategy }) => strategy?.estReward || 0,
     eggsPerDay: ({ strategy }) => (strategy?.duckHunt ? strategy.duckHunt.eggsPerDay : 0),

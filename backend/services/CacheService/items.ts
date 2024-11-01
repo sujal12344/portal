@@ -1,5 +1,6 @@
 import { isAddress } from '$shared/domain/guards';
-import type { CacheApi, Sort } from '$shared/types';
+import type { CacheApi, Pagination, Sort } from '$shared/types';
+import { Paged } from '$shared/types/cache-api';
 
 import BadRequestException from '../../exceptions/BadRequestException';
 import { get, getPaginated } from './common';
@@ -33,3 +34,10 @@ export const fetchUserAvailablePerches = async (address: addressId): Promise<Cac
 };
 
 export const fetchItem = async (itemId: itemId): Promise<CacheApi.Item> => get<CacheApi.Item>(`/v1/items/${itemId}`);
+
+export const fetchArtefactsOnSale = async (filters: Pagination = {}): Promise<Paged<CacheApi.Item>> => {
+    const itemsOnSale = await getPaginated<CacheApi.Item>(`/v1/items/on-sale`, {
+        ...filters,
+    });
+    return itemsOnSale;
+};

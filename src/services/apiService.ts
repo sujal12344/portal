@@ -29,7 +29,6 @@ export const apiService = {
     getInvokesWithDucks: userPageService.getInvokesWithDucks,
     getMassTransfer: transactionService.getMassTransfer,
     getBreededDuck: breedingService.getBreededAnimal,
-    getReadyDucks: ducksService.getReadyDucks,
     getTransactionInfo: transactionService.getTransactionInfo,
     waitForTx: transactionService.waitForTx,
     getActiveBreedings: breedingService.getActiveBreedings,

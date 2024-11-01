@@ -15,7 +15,7 @@ export const getOrderBy = (dealType: EDealTypes): EMarketplaceSorting =>
 
 interface WithAuctionData {
     auction: {
-        eggSell: boolean;
+        currency: string;
         instantPrice: number;
         startPrice: number;
         highestBid: number;
@@ -29,9 +29,10 @@ export const enrichAssetData = <T extends WithAuctionData>(
 ): T & WithUsdAuctionData => {
     const {
         auction,
-        auction: { eggSell, instantPrice, startPrice, highestBid },
+        auction: { currency, instantPrice, startPrice, highestBid },
     } = item;
 
+    const eggSell = currency !== 'WAVES';
     const currencyPrice = (eggSell ? eggPrice : wavesPrice) || 0;
 
     return {

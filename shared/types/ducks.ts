@@ -165,6 +165,31 @@ export interface IDuckDetailsLocked extends IDuckDetailsV2 {
     inHunt?: boolean;
 }
 
+export interface IDuckMarketplaceDetails {
+    assetId: string;
+    rarity: number;
+    canBreed: boolean;
+    offspring: string | null;
+    issueNumber: number;
+    achievements: string[];
+    genotype: string;
+    name: string;
+    owner: string;
+    connections: DuckConnection[];
+    farmingParams?: {
+        withdrawnAmount?: number;
+        estimatedFarmingPower?: number;
+        lastCheckFarmedAmount?: number;
+        globalFarmingPower?: number;
+        stakedBefore?: boolean;
+        toClaim?: number;
+        claimed?: number;
+    };
+    farmingPower?: number;
+    eggProduction?: string;
+    basePower?: number;
+}
+
 export interface HatchingDuckParams {
     txId: txId;
     address: addressId;

@@ -75,6 +75,13 @@ class BackendFelinesService extends CommonFelinesService {
             pagination,
         };
     };
+
+    fetchFelinesOnSale = async (filters?: Pagination) => {
+        const { page, size } = filters;
+        const { data } = await cacheService.fetchFelinesOnSale({ page, size });
+        const eggPrdInfo = await this.farmingService.addFarmingProduction(data);
+        return eggPrdInfo;
+    };
 }
 
 const felinesService = new BackendFelinesService();

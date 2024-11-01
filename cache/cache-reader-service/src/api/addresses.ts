@@ -5,7 +5,7 @@ import { getUsersCanines } from '../services/canines-services';
 import { getUsersDucklings } from '../services/ducklings-services';
 import { getUsersDucks } from '../services/ducks-services';
 import { getUsersFelines } from '../services/felines-services';
-import { getEmptyPerches, getUserArGlasses, getUserItems, getUserMantles } from '../services/items-serices';
+import { getEmptyPerches, getUserArGlasses, getUserItems, getUserMantles } from '../services/items-services';
 import keysService from '../services/keys-service';
 import { getUsersMutants } from '../services/mutants-service';
 import { getUsersTurtles } from '../services/turtles-services';
