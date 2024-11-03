@@ -7,7 +7,7 @@ const caninesAchievementsPermission: AchievementsPermissions = {
     total100: true,
     xmasrage: false,
     valentine: false,
-    hween: false,
+    hween: true,
     grownup: false,
     onestep: true,
     color100: true,

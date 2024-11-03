@@ -4,6 +4,7 @@ import {
     LegacyPerch,
     LegacyPerchesModel,
     LockedNftsModel,
+    Nft,
     NftOwnershipModel,
     NftsModel,
     Perch,
@@ -219,6 +220,9 @@ const itemsRepository = {
             ...paginateNew(pagination),
         ]).exec();
     },
+
+    getOneItemData: async (assetId: string): Promise<Nft> =>
+        NftsModel.findOne({ assetId, type: { $in: ['MANTLE', 'ARTEFACT', 'ACCESS', 'PETE'] } }).exec(),
 
     getItemsOnSale: async (sort?: Sort, pagination?: Pagination): Promise<Internal.ItemEntityProperPagination[]> => {
         const { page, size } = pagination ?? {};

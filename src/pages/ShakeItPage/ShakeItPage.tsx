@@ -25,8 +25,6 @@ import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
 import ShakeItPreview from './ShakeItPreview/ShakeItPreview';
 
-const snowGlobeImg = artefactService.getItemImage('ART-SNW_GLBES');
-
 interface ShakeItPageState {
     loaded: boolean;
     item: IArtefact | null;
@@ -50,6 +48,7 @@ const ShakeItPage: FC = () => {
     });
     const { authType, userAddress } = useAuth();
     const { nftId } = useRouteParams(ROUTES.SHAKEIT);
+    const shakeableItemImg = artefactService.getItemImageByAssetId(nftId);
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { t } = useTranslation();
     useEffect(() => {
@@ -171,7 +170,7 @@ const ShakeItPage: FC = () => {
             <ContentWrapper noRightMargin>
                 <div className="duck-page__row">
                     <div className="duck-page__card-col">
-                        <img className="duck-page__image" src={snowGlobeImg} alt="ART-SNW_GLBES" />
+                        <img className="duck-page__image" src={shakeableItemImg} alt="ART-SNW_GLBES" />
                     </div>
                     <div className="col rebirth-right-col">
                         <div className="rebirth-right-col__inner">

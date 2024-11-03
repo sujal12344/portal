@@ -1,5 +1,6 @@
 import { withFallbackPaging } from '../domain/api';
 import NotFoundException from '../exceptions/NotFoundException';
+import { Nft } from '../../../cache-common/models';
 import itemsRepository from '../repository/items-repository';
 import type { Internal, External, ItemsFilters, Paged, Pagination, Sort } from '../types';
 
@@ -56,6 +57,16 @@ export const getItem = async (assetId: string): Promise<Internal.ItemEntity | un
     }
 
     return item as unknown as Internal.ItemEntity;
+};
+
+export const getOneItemData = async (assetId: string): Promise<Nft> => {
+    const item = await itemsRepository.getOneItemData(assetId);
+
+    if (!item) {
+        throw new NotFoundException(`Cannot find item with assetId ${assetId}`);
+    }
+
+    return item;
 };
 
 export const getItemsOnSale = async (pagination?: Pagination, sort?: Sort): Promise<Paged<External.ArtefactEntity>> => {

@@ -1,0 +1,9 @@
+.selectDuckModal {
+    .modalBody {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, 320px);
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+    }
+}

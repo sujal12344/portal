@@ -56,7 +56,11 @@ abstract class CommonDuckHouseService extends AbstractDataFetcher {
     };
 
     getUserDuckOwner = async (assetId: string) => {
+        //TODO: THIS SHIT NEEDS TO GO, BUT TO PREVENT 3 UNNEEDED CALLS FOR EVERY NFT WE ADD IT FOR NOW.
         const itemHouseStaked = await this.fetchDucksHouse(assetId);
+        if (!itemHouseStaked) {
+            return undefined;
+        }
         const itemOwner = await this.stakedItemOwner(itemHouseStaked || '');
         return itemOwner;
     };

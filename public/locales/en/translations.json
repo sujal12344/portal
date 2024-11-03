@@ -323,6 +323,7 @@
         "no_proper_duck": "You have no proper duck for the item.",
         "no_proper_artefact": "You have no proper artefact for the item.",
         "claim_reward": "Claim Reward",
+        "check_ducks": "Please check if the selection of the ducks is correct.",
         "tooltips": {
             "spice_farming_power": "The total farming power from all your turtles on a beach combined. The global turtle farm power is {{globalTurtleFarmPower}}. And your share is {{share}}% .",
             "waves_farming_power": "The total farming power from all your canines on a docking combined. The global canine farm power is {{globalCanineFarmPower}}. And your share is {{share}}% .",
@@ -1817,7 +1818,7 @@
             "bulldog": "A (Bulldog Encryptor)",
             "shepherd": "B (Shepherd Prototype)",
             "shiba": "C (Shiba Machina)",
-            "chihuahua": "D (Chihuahua Cyclotron)",          
+            "chihuahua": "D (Chihuahua Cyclotron)",
             "beaglebyte": "E (Beaglebyte Prime)"
         },
         "has_achievements": {
@@ -1966,6 +1967,7 @@
         "can_breed": "Can breed",
         "sterile": "Sterile",
         "cancel": "Cancel",
+        "total": "Total",
         "close": "Close",
         "start": "Start",
         "hide": "Hide",
@@ -2489,6 +2491,22 @@
                 "title": "Free Gene",
                 "description": "When breeding, add a random gene of a genesis duck that can no longer be hatched. Single-use."
             },
+            "art_bone": {
+                "title": "Bone",
+                "description": "Used in many Halloween recipes."
+            },
+            "art_skelhead": {
+                "title": "Skull Head",
+                "description": "Fuse it together to bring the dead to life."
+            },
+            "art_hwerase": {
+                "title": "Witchcraft Rebirth",
+                "description": "Remove a possible reward from rebirth."
+            },
+            "art_hwrescue": {
+                "title": "Witchcraft Protection",
+                "description": "Gain 50% chance to not lose your rebirthed NFT."
+            },
             "art_mirror": {
                 "title": "Splitting Mirror",
                 "description": "Single-use\n\nCreate an exact copy of any duck older than the Genesis generation. It gets a new number, refreshed achievements and drops the initial rarity. Cannot be used on Genesis ducks or Jackpots."
@@ -2695,6 +2713,18 @@
             },
             "art_fredysweater": {
                 "title": "Freddy Sweater",
+                "description": ""
+            },
+            "art_bone": {
+                "title": "Bone",
+                "description": ""
+            },
+            "art_skelhead": {
+                "title": "Skull Head",
+                "description": ""
+            },
+            "art_skeleton": {
+                "title": "Skeleton Dog",
                 "description": ""
             },
             "art_guardsuit": {
@@ -2984,7 +3014,11 @@
         "you_need": "You need",
         "craft_btn": "Craft Item",
         "popover_header": "You need to have:",
-        "modal_success_text": "You got an {{ item }} and 1 exp!"
+        "modal_success_text": "You got an {{ item }} and 1 exp!",
+        "check_ducks": "Please check if the selection of the ducks is correct.",
+        "select_ducklings": "Select Ducklings",
+        "select_duck": "Select Duck",
+        "select_duck_decription": "Select a non genesis duck"
     },
     "vmodals": {
         "buy_eggs": {
@@ -4207,6 +4241,7 @@
         "turtles": "Turtles",
         "mutants": "Mutants",
         "canines": "Canines",
-        "felines": "Felines"
+        "felines": "Felines",
+        "ducklings": "Ducklings"
     }
 }

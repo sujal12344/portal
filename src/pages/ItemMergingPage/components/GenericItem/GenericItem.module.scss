@@ -1,0 +1,95 @@
+.itemContainer {
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    place-items: center;
+}
+
+.paramsContainer {
+    background: var(--color-purple);
+    display: flex;
+    width: 180px;
+    height: 180px;
+    align-items: center;
+    border-radius: 20px;
+    position: relative;
+    color: black;
+    font-size: 22px;
+    border-radius: 50%;
+
+    .amount {
+        background: var(--color-red);
+        width: 46px;
+        height: 28px;
+        text-align: center;
+        border-radius: 50%;
+        position: absolute;
+        top: 65%;
+        left: 60%;
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        font-weight: 400;
+        user-select: none;
+    }
+
+    .amountPercent {
+        height: 28px;
+        padding: 0 8px;
+        text-align: center;
+        border-radius: 10px;
+        position: absolute;
+        top: 15%;
+        left: 20%;
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        font-weight: 400;
+        user-select: none;
+    }
+
+    .image {
+        width: 180px;
+        height: 180px;
+    }
+
+    .imageDuck {
+        margin: auto;
+        width: 100px;
+        height: 100px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .itemContainer:not(.itemContainerMobile):has(span.amount, span.amountPercent) {
+        display: none;
+    }
+
+    .itemContainer:not(.isPrizeMobile) {
+        .paramsContainer {
+            width: 120px;
+            height: 120px;
+        }
+
+        .amount {
+            width: 38px;
+            height: 22px;
+            top: 60%;
+            left: 60%;
+            font-size: 14px;
+        }
+
+        .amountPercent {
+            font-size: 14px;
+            top: 10%;
+            left: 16%;
+            padding: 0 4px;
+            height: 20px;
+        }
+
+        .itemName {
+            color: black;
+            font-size: 16px;
+        }
+    }
+}

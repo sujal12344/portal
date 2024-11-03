@@ -54,6 +54,8 @@ class CacheService {
 
     fetchMutant = async (mutantId: string): Promise<CacheApi.Mutant> =>
         this.get<CacheApi.Mutant>(`/v1/mutants/${mutantId}`);
+
+    fetchItem = async (itemId: string): Promise<CacheApi.Nft> => this.get<CacheApi.Item>(`/v1/items/nft/${itemId}`);
 }
 
 const cacheService = new CacheService();

@@ -1008,6 +1008,22 @@
                 "title": "Splitting Mirror",
                 "description": "Single-use\n\nCreate an exact copy of any duck older than the Genesis generation. It gets a new number, refreshed achievements and drops the initial rarity. Cannot be used on Genesis ducks or Jackpots."
             },
+            "art_bone": {
+                "title": "骨头",
+                "description": "用于许多万圣节配方。"
+            },
+            "art_skelhead": {
+                "title": "骷髅头",
+                "description": "融合它以使死者复活。"
+            },
+            "art_hwerase": {
+                "title": "巫术重生",
+                "description": "移除重生中的可能奖励。"
+            },
+            "art_hwrescue": {
+                "title": "巫术保护",
+                "description": "获得50%的概率不失去重生的NFT。"
+            },
             "art_customduck": {
                 "title": "Custom Jackpot Duck",
                 "description": "We will design a duck according to your portrait or other provided references. Your custom duck will have a status of jackpot and a 100% rarity."

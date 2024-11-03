@@ -8,6 +8,7 @@ import { isAssetId } from '$/utils/assets';
 
 const duckHuntDetailsQueryKey = (nftId: duckId): string[] => ['duck-hunt-details', nftId];
 
+/** @deprecated */
 const useDuckHuntDetails = (nftId: string): UseQueryResult<WithHuntParams> =>
     useQuery(duckHuntDetailsQueryKey(nftId), () => ducksService.fetchOneDuckHuntDetails(nftId), {
         enabled: isAssetId(nftId),

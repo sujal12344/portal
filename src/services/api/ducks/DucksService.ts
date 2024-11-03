@@ -76,6 +76,7 @@ class FrontendDucksService extends CommonDucksService {
         xmasStble: getAddress('XMAS_STBLE_DAPP'),
     };
 
+    /** @deprecated */
     fetchOneDuckHuntDetails = async (nftId: string): Promise<WithHuntParams> => {
         const data = await this.duckHuntService.fetchStatsOnDuck(nftId);
         return {
@@ -94,6 +95,7 @@ class FrontendDucksService extends CommonDucksService {
 
     /** @deprecated */
     fetchOneDuckDetailsWithoutExtra = async (nftId: string): Promise<IDuckDetails> => {
+        console.log('fetchOneDuckDetailsWithoutExtra', nftId);
         const [duck] = await Promise.all([this.getOneDuckDetails(nftId)]);
 
         return {
@@ -192,8 +194,7 @@ class FrontendDucksService extends CommonDucksService {
         return result.data;
     };
 
-    fetchUserPageDucksV2 = async (address: addressId): Promise<any> => {
-        const allDucksFromUser: Array<{ [key: string]: any }> = [];
+    fetchUserPageDucksV2 = async (address: addressId): Promise<IDuckDetailsLocked[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -206,12 +207,9 @@ class FrontendDucksService extends CommonDucksService {
             );
             const { data: result } = data;
 
-            const AddAchievementsPromises = result.data.map((duck) => duck);
-            // TODO: check if rental is correct
-            AddAchievementsPromises.forEach((duck) => {
-                const duckDetails = {
+            const allDucksFromUser: IDuckDetailsLocked[] = result.data.map((duck: IDuckDetailsV2) => {
+                const duckDetails: IDuckDetailsLocked = {
                     ...duck,
-
                     onFarming: duck.locks.some(
                         (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
                     ),
@@ -221,20 +219,18 @@ class FrontendDucksService extends CommonDucksService {
                     onSale: duck.locks.some(
                         (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
                     ),
-                    // TODO: check if rental is correct
                     inRental: duck.locks.some(
                         (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.rental,
                     ),
                     inWars: duck.locks.some(
                         (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.wars,
                     ),
-                    // TODO: hunt does not appear to be correct in locks?
                     inHunt: duck.locks.some(
                         (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.hunt,
                     ),
                 };
 
-                allDucksFromUser.push(duckDetails);
+                return duckDetails;
             });
 
             return allDucksFromUser;

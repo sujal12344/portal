@@ -84,12 +84,7 @@ export const getTypesItems = ({ isCurrentUserPage, items, t }: IGetTypesItems): 
             title: t('portfolio.tabs.turtles'),
         });
     }
-    if (items[Tabs.ShakeIt].length) {
-        tabs.push({
-            slug: Tabs.ShakeIt,
-            title: t('portfolio.tabs.shake_it'),
-        });
-    }
+
     if (items[Tabs.Mutants].length) {
         tabs.push({
             slug: Tabs.Mutants,

@@ -101,14 +101,23 @@ export const WEARABLE_ITEM_GROUP: Record<`ART-${string}`, DuckConnectionType> = 
     'ART-CRACKER': 'PET',
     'ART-LAMB': 'PET',
     'ART-BUNNY': 'PET',
+    'ART-SKELETON': 'PET',
     'ART-PEACOCKTAIL': 'TAIL',
     'ART-FIRE_TAIL': 'TAIL',
 };
 
+export const SHAKEABLE_ITEMS_GROUP: Record<`ART-${string}`, 'CONSUMABLE'> = {
+    'ART-SKELETON': 'CONSUMABLE',
+    'ART-SNW_GLBES': 'CONSUMABLE',
+};
+
 export const ITEM_GROUP: Record<`ART-${string}`, ItemGroupType> = {
     ...WEARABLE_ITEM_GROUP,
+    ...SHAKEABLE_ITEMS_GROUP,
     'ART-CURE': 'CONSUMABLE',
     'ART-CUST-COSM': 'CONSUMABLE',
+    'ART-BONE': 'CONSUMABLE',
+    'ART-SKELHEAD': 'CONSUMABLE',
     'ART-TINSEL': 'CONSUMABLE',
     'ART-XTINSEL': 'CONSUMABLE',
     'ART-STINSEL': 'CONSUMABLE',

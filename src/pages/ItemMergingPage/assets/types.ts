@@ -18,8 +18,16 @@ export type MergeablePrizeProps = {
 
 export type MergeableItemProps = {
     name: string;
+    secondaryItem?: string;
+    genValue?: number;
+    secondaryItemAmount?: number;
+    ducklingsPercent?: number;
+    quantityOwnedDucklings?: number;
+    secondUrl?: string;
     url: string;
+    secondItemImage?: string;
     quantityOwned: number;
+    quantityOwnedSecondary: number;
     itemUsed: string;
     amountNeeded: number;
 };
@@ -28,6 +36,11 @@ export type RecipeDataProps = {
     name: string;
     amount: number;
     assetId: string;
+    baseItem: string;
+    genValue?: number;
     assetValue: number;
     prize: string;
+    secondaryItem?: string;
+    secondaryItemAmount?: number;
+    ducklingsPercent: number;
 };

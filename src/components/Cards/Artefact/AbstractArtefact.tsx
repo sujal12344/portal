@@ -42,7 +42,7 @@ const AbstractArtefact: FC<IProps> = ({
     const { assetId, description, onSale, title, type } = artefact ?? {};
     const { t } = useTranslation();
     const tags = useMemo(() => artefactService.getArtefactTags(artefact), [artefact]);
-
+    let imgName: string | undefined = type;
     const defaultFooter = useMemo(() => {
         if (onSale) {
             return { text: t('artefact.on_sale') };
@@ -54,8 +54,20 @@ const AbstractArtefact: FC<IProps> = ({
         return { text: footerButtonText ?? t('artefact.more') };
     }, [onSale, disabled, footerButtonText, t]);
 
-    if (assetId == null || type == null || title == null) {
+    if (assetId == null || type == null || title == null || imgName == null) {
         return null;
+    }
+
+    if (imgName === 'ART-BONE') {
+        // eslint-disable-next-line prefer-const
+        let imgIndex = Math.abs(
+            assetId
+                .split('')
+                .map((item) => item.charCodeAt(0) - 97)
+                .reduce((acc, actual) => acc + actual, 0) % 8,
+        );
+
+        imgName = imgIndex === 0 ? imgName : imgName + imgIndex;
     }
 
     return (
@@ -65,7 +77,7 @@ const AbstractArtefact: FC<IProps> = ({
             to={withoutLink ? undefined : generatePath(ROUTES.ITEM, { nftId: assetId })}
             cover={
                 <>
-                    <img src={artefactService.getItemImage(type)} alt={t('artefact.closed_loot_box')} />
+                    <img src={artefactService.getItemImage(imgName)} alt={t('artefact.closed_loot_box')} />
 
                     <div className={st.tagsWrapper}>
                         {tags.map((tag) => (

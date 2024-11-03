@@ -2,7 +2,7 @@ import { getWearableItemGroupByType, isWearable } from '$shared/domain/items';
 import CommonArtefactService from '$shared/services/artefact';
 import type { AssetDetails, DuckConnectionType, IArtefact } from '$shared/types';
 
-import { APP_URL } from '$/constants';
+import { APP_URL, IMAGES_SERVICE_URL } from '$/constants';
 
 import accountBoosterService from '../account-boosters';
 import assetsService from '../assets';
@@ -29,6 +29,8 @@ class FrontendArtefactService extends CommonArtefactService {
     xmasStbleService = xmasStbleService;
 
     wearablesService = wearablesService;
+
+    IMAGES_SERVICE_URL = IMAGES_SERVICE_URL;
 
     fetchCosmeticsOnAddressByGroup = async (
         addressId: addressId,

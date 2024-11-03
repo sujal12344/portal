@@ -20,7 +20,7 @@ import { getRarityColor } from '$/components/old-pages/Portfolio/misc';
 import ROUTES from '$/constants/routes';
 import { useDuckDetails, useDuckParams } from '$/hooks/duck';
 import useDuckDetailsWithoutExtra from '$/hooks/duck/useDuckDetailsWithoutExtra';
-import useDuckHuntDetails from '$/hooks/duck/useHuntDetails';
+import useDuckHuntDetailsV2 from '$/hooks/duck/useHuntDetailsV2';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { EDuckTabs, TDuckCardFooter } from '$/types/duck';
 import { getToClaim } from '$/utils/ducks';
@@ -124,7 +124,7 @@ const Duck: FC<IProps> = (props) => {
     } else if (!withoutExtra) {
         // TODO: TYPES NEEDS FIXING
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        huntData = (useDuckHuntDetails(assetId).data as any)?.hunt;
+        huntData = (useDuckHuntDetailsV2(assetId).data as any)?.hunt;
     } else {
         // console.log(`Duck without extra`);
     }

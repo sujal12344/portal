@@ -1,6 +1,8 @@
 import { Trans } from 'react-i18next';
 import { generatePath, Link } from 'react-router-dom';
 
+import { SHAKEABLE_ITEMS_GROUP } from '$shared/constants';
+
 import { ROUTES } from '$/constants';
 import useAuth from '$/hooks/useAuth';
 import artefactService from '$/services/api/artefact';
@@ -44,7 +46,7 @@ const UseButton = (): JSX.Element | null => {
         case artefactService.isUsableOnAccount(item.type):
             return <UseItemOnAccountButton artefact={item} />;
 
-        case item.type === 'ART-SNW_GLBES':
+        case Object.keys(SHAKEABLE_ITEMS_GROUP).includes(item.type):
             return <UseShakeItButton />;
     }
 

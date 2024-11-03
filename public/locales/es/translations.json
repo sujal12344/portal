@@ -1745,6 +1745,7 @@
         "esterile": "Estéril",
         "cancel": "Cancelar",
         "close": "Cerrar",
+        "total": "Total",
         "start": "Inicio",
         "hide": "Ocultar",
         "send": "Enviar",
@@ -2277,6 +2278,22 @@
                 "title": "Calcetín de Navidad",
                 "description": "El límite de alimento ganado para patitos aumenta en un 200%. Se puede activar o desactivar."
             },
+            "art_bone": {
+                "title": "Hueso",
+                "description": "Utilizado en muchas recetas de Halloween."
+            },
+            "art_skelhead": {
+                "title": "Cabeza esquelética",
+                "description": "Fusiónalo para traer a los muertos de vuelta a la vida."
+            },
+            "art_hwerase": {
+                "title": "Renacimiento de la Brujería",
+                "description": "Elimina una posible recompensa del renacimiento."
+            },
+            "art_hwrescue": {
+                "title": "Protección de la Brujería",
+                "description": "Obtén un 50% de probabilidad de no perder tu NFT renacido."
+            },
             "art_xtree": {
                 "title": "Arbol de Navidad",
                 "description": "+3% a la productividad de todos los patos de la farm. Se puede activar o desactivar."
@@ -2596,7 +2613,11 @@
         "you_need": "Necesitas",
         "craft_btn": "Crear ítem",
         "popover_header": "Necesitas tener:",
-        "modal_success_text": "Has recibido un {{ item }} y 1 exp!"
+        "modal_success_text": "Has recibido un {{ item }} y 1 exp!",
+        "check_ducks": "Por favor, verifica si la selección de los patos es correcta.",
+        "select_ducklings": "Seleccionar patitos",
+        "select_duck": "Seleccionar pato",
+        "select_duck_decription": "Selecciona un pato que no sea de génesis"
     },
     "vmodals": {
         "buy_eggs": {
@@ -3797,6 +3818,7 @@
         "turtles": "Tortugas",
         "mutants": "Mutantes",
         "canines": "Caninos",
-        "felines": "Felinos"
+        "felines": "Felinos",
+        "ducklings": "Patitos"
     }
 }

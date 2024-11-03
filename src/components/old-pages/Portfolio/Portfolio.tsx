@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import cn from 'classnames';
 import React from 'react';
-import { Trans, withTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
-import { Redirect, useParams } from 'react-router-dom';
+import { generatePath, Redirect, useParams } from 'react-router-dom';
+import { Trans, withTranslation } from 'react-i18next';
 import { Alert, Button, Modal, ModalBody, ModalFooter, ModalHeader } from 'reactstrap';
 import { bindActionCreators } from 'redux';
 
@@ -783,6 +783,8 @@ class Portfolio extends React.Component<IProps, IState> {
     }
 
     injectHuntParams = async () => {
+        //TODO, can we not clean this up fully since we already have the hunt params with seperate calls?
+        return '';
         const { activeTab, orderBy, orderByAsc, currentPage, items } = this.state;
         if (
             ![Tabs.AllDucks, Tabs.InWars, Tabs.InGames, Tabs.OnFarming, Tabs.OnSale, Tabs.CanBreed].includes(activeTab)
@@ -1618,6 +1620,23 @@ class Portfolio extends React.Component<IProps, IState> {
         }
     };
 
+    useShakeItItem = async (itemId: string) => {
+        const { auth } = this.props;
+        try {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.startShakeIt,
+                auth.type,
+                itemId,
+                this.props.extraFee,
+            );
+            showSuccessMessage(this.props.t, 'common.loading');
+            await waitForTransaction();
+            window.history.replaceState(null, '', generatePath(ROUTES.SHAKEIT, { nftId: itemId }));
+        } catch (e) {
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
+        }
+    };
+
     commonSelectArtefactForArtefact =
         (
             authServiceMethod: (
@@ -1790,6 +1809,10 @@ class Portfolio extends React.Component<IProps, IState> {
 
         if (artefactService.isStakeable(artefact.type)) {
             return this.updateOneArtefact(artefact.assetId);
+        }
+
+        if (artefactService.isShakeable(artefact.name)) {
+            return this.useShakeItItem(artefact.assetId);
         }
     };
 
@@ -2825,8 +2848,12 @@ class Portfolio extends React.Component<IProps, IState> {
                                         />
                                     ))}
                                 {activeTab === Tabs.ShakeIt &&
-                                    itemsOnPage.map((shakeIt: { assetId: string }) => (
-                                        <ShakeItGates key={shakeIt.assetId} assetId={shakeIt.assetId} />
+                                    itemsOnPage.map((shakeIt: { assetId: string; type: string }) => (
+                                        <ShakeItGates
+                                            key={shakeIt.assetId}
+                                            assetId={shakeIt.assetId}
+                                            type={shakeIt.type}
+                                        />
                                     ))}
                                 {(activeTab === Tabs.BabyDucks ||
                                     activeTab === Tabs.GenesisDuckling ||

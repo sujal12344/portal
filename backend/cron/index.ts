@@ -49,7 +49,7 @@ const updateCollectiveFarmRewardsJob = new CronJob('30 2 * * *', () => {
         });
 });
 
-const updateMarketplaceJob = new CronJob('*/20 * * * * *', async () => {
+const updateMarketplaceJob = new CronJob('*/2 * * * *', async () => {
     try {
         if (marketplaceUpdateInProgress && Date.now() - marketplaceUpdateStartedTs < 120000) return;
         marketplaceUpdateStartedTs = Date.now();

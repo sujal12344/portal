@@ -26,6 +26,7 @@ const ArtefactOffers = (): JSX.Element => {
     const location = useLocation();
     const searchParams = new URLSearchParams(location.search);
     const animalType = searchParams.get('itemType') as string;
+    const artefactTypes = searchParams.getAll('artefactTypes') as string[];
     const { currentParam: dealType } = useFilters('dealType');
     const eggPrice = usePrice('EGG/USDT');
     const wavesPrice = usePrice('WAVES/USDT');
@@ -50,8 +51,8 @@ const ArtefactOffers = (): JSX.Element => {
     } = usePaginationData(artefacts.length);
 
     const artefactsOnPage = useMemo(
-        () => artefacts.slice(startPosition, endPosition),
-        [artefacts, endPosition, startPosition],
+        () => artefacts.filter((artefact) => artefactTypes.includes(artefact.name)).slice(startPosition, endPosition),
+        [artefacts, endPosition, startPosition, artefactTypes],
     );
     const handleClick = useCallback(
         ({ auctionId, assetId, instantPrice, eggSell }) => {

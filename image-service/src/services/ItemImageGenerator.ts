@@ -26,6 +26,15 @@ class ItemImageGenerator {
         'ART-XSOCK',
         'ART-XTREE',
         'ART-CUST-COSM',
+        'ART-BONE',
+        'ART-BONE1',
+        'ART-BONE2',
+        'ART-BONE3',
+        'ART-BONE4',
+        'ART-BONE5',
+        'ART-BONE6',
+        'ART-BONE7',
+        'ART-SKELHEAD',
     ];
 
     private static getType(name: string): ItemType {

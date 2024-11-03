@@ -1,7 +1,7 @@
 import CommonArtefactService from '$shared/services/artefact';
 import { Pagination } from '$shared/types';
 
-import { APP_URL } from '../constants';
+import { APP_URL, IMAGES_SERVICE_URI } from '../constants';
 import accountBoosterService from './AccountBoosterService';
 import assetsService from './AssetsService';
 import auctionService from './AuctionService';
@@ -28,6 +28,8 @@ class BackendArtefactService extends CommonArtefactService {
     wearablesService = wearablesService;
 
     megaDuckHouseService = megaDuckHouseService;
+
+    IMAGES_SERVICE_URL = IMAGES_SERVICE_URI;
 
     fetchArtefactsOnSale = async (filters?: Pagination) => {
         const { page, size } = filters;

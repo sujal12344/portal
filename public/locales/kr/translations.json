@@ -1387,11 +1387,39 @@
                 "title": "X-mas 양말",
                 "description": "얻은 새끼오리 먹이 제한이 200% 증가합니다. 켜거나 끌 수 있습니다."
             },
+            "art_bone": {
+                "title": "뼈",
+                "description": "많은 할로윈 레시피에 사용됩니다."
+            },
+            "art_skelhead": {
+                "title": "해골 머리",
+                "description": "죽은 자를 되살리기 위해 함께 융합하세요."
+            },
+            "art_hwerase": {
+                "title": "마법의 재탄생",
+                "description": "재탄생에서 가능한 보상을 제거합니다."
+            },
+            "art_hwrescue": {
+                "title": "마법의 보호",
+                "description": "재탄생된 NFT를 잃지 않을 확률 50%를 얻습니다."
+            },
             "art_xtree": {
                 "title": "X-mas Tree",
                 "description": "농장에 있는 모든 오리의 생산성이 3% 증가합니다. 켜거나 끌 수 있습니다."
             }
         }
+    },
+    "item_crafting": {
+        "subtitle": "제작할 아이템을 선택하세요",
+        "how_crafting_text": "충분한 아이템을 모으면 새로운 강력한 아이템을 제작할 수 있습니다!",
+        "how_crafting_text_mobile": "원하는 아이템을 클릭하여 필요한 수량을 확인하세요",
+        "you_craft": "당신은 제작합니다",
+        "you_craft_mobile": "제작할 아이템을 선택하세요",
+        "you_need": "당신이 필요한 것은",
+        "craft_btn": "아이템 제작",
+        "popover_header": "다음이 필요합니다:",
+        "modal_success_text": "{{ item }}와 1 경험치를 획득했습니다!",
+        "check_ducks": "오리 선택이 정확한지 확인해주세요."
     },
     "vmodals": {
         "buy_eggs": {

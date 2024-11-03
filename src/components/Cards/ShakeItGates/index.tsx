@@ -10,17 +10,30 @@ import st from './ShakeItGates.module.scss';
 
 interface IProps {
     assetId: string;
+    type: string;
 }
 
-const ShakeItGates: FC<IProps> = ({ assetId }) => {
+const ShakeItGates: FC<IProps> = ({ assetId, type }) => {
     const { t } = useTranslation();
-    const snowGlobleImg = artefactService.getItemImage('ART-SNW_GLBES');
+    const shakeableItemImg = artefactService.getItemImageByAssetId(assetId);
+    let background = st.defaultBackground;
+
+    switch (type) {
+        case 'ART-SKELETON':
+            background = st.skeletonContainer;
+            break;
+        case 'ART-SNW_GLBES':
+            background = st.snowGlbeContainer;
+            break;
+    }
+
     return (
         <Card
-            cover={<img src={snowGlobleImg} alt={t('shakeIt.globe')} />}
+            cover={<img src={shakeableItemImg} alt={t('shakeIt.globe')} />}
             coverClassName={st.imageContainer}
+            className={background}
             to={generatePath(ROUTES.SHAKEIT, { nftId: assetId })}
-            footer={{ text: t('shakeIt.progress') }}
+            footer={{ text: t('shakeIt.progress'), className: st.footerContainer }}
         />
     );
 };

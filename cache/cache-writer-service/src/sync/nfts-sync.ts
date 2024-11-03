@@ -13,6 +13,7 @@ import processNftLocks from './processors/nft-locking-processor';
 import processNfts from './processors/nft-processor';
 import processNftTransfers from './processors/nft-transfer-processor';
 import processNftsUpdate from './processors/nft-update-processor';
+import processCraftNft from './processors/crafting-items-processors';
 import processRebirths from './processors/rebirths-processor';
 import processRental from './processors/rental-processor';
 import processShakeIt from './processors/shakeIt-processor';
@@ -37,6 +38,7 @@ const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
                 processShakeIt(transactions),
                 processBoosters(transactions),
                 processNftsUpdate(transactions),
+                processCraftNft(transactions),
             ]);
             await nftsBlockchainCursor.setHeight(value.height);
             console.log('nft height process update', value.height);

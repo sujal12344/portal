@@ -74,16 +74,16 @@ const Sidebar: FC<IProps> = ({ className }) => {
 
     const allItems = useMemo(() => [...(items ?? []), ...(petes ?? [])], [items, petes]);
     const artefactTypes = useMemo(() => {
-        const uniqueItemsMap = new Map((allItems ?? []).map((item) => [item.type, item]));
-
+        const uniqueItemsMap = new Map((allItems ?? []).map((item) => [item.name, item]));
         const uniqueItems = [...uniqueItemsMap.values()];
 
         return uniqueItems.map((item) => ({
             name: peteService.isPete(item.issuer) ? item.type : item.name,
-            title: peteService.isPete(item.issuer) ? t(item.type) : t(item.title),
+            title: peteService.isPete(item.issuer)
+                ? t(item.type)
+                : t(`artefacts.types.${item.name.replace('-', '_').toLocaleLowerCase()}.title`),
         }));
     }, [allItems, t]);
-
     const isItems = [EItemTypes.ITEMS, EItemTypes.STORE].includes(currentParam);
     const itemsGroups = useMemo(
         () =>

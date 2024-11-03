@@ -1,0 +1,96 @@
+@import 'src/styles/mixins';
+
+.duck {
+    background-color: #222936;
+    color: $color-white;
+}
+
+.secondSection {
+    position: relative;
+    padding: 0;
+}
+
+.selected {
+    cursor: pointer !important;
+    background-color: #15b92b;
+}
+.notSelected {
+    cursor: pointer !important;
+}
+
+.row {
+    display: flex;
+}
+
+.col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    height: 60px;
+    padding: 0 20px;
+}
+
+.smallText {
+    font-size: $s-font-size;
+}
+
+.value {
+    margin-top: 3px;
+}
+
+.line {
+    background-color: $color-green;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+}
+
+.btnSelected {
+    border-top: 1px solid transparentize($color-black, 0.8);
+    background-color: #15b92b !important;
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    height: auto;
+    min-height: 60px;
+
+    &:not(:disabled):hover {
+        opacity: 1;
+        background-color: $color-blue;
+
+        &.asLink {
+            background-color: transparent;
+            color: inherit;
+        }
+    }
+
+    & + & {
+        border-left: 1px solid transparentize($color-black, 0.8);
+    }
+}
+.btn {
+    border-top: 1px solid transparentize($color-black, 0.8);
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    height: auto;
+    min-height: 60px;
+
+    &:not(:disabled):hover {
+        opacity: 1;
+        background-color: $color-blue;
+
+        &.asLink {
+            background-color: transparent;
+            color: inherit;
+        }
+    }
+
+    & + & {
+        border-left: 1px solid transparentize($color-black, 0.8);
+    }
+}

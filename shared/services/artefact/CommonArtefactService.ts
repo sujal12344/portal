@@ -1,5 +1,5 @@
 import { ItemMap, ItemName } from '$shared/types/stakingItems';
-import { BOXES_COUNT, WEARABLE_ITEM_GROUP } from '../../constants';
+import { BOXES_COUNT, SHAKEABLE_ITEMS_GROUP, WEARABLE_ITEM_GROUP } from '../../constants';
 import { getAddress } from '../../domain/constants';
 import { getDataKeyPart, getKeyPart } from '../../domain/contract-data';
 import { isAddress } from '../../domain/guards';
@@ -45,6 +45,7 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
     abstract megaDuckHouseService: CommonDuckHouseService;
     abstract xmasStbleService: CommonDuckHouseService;
     abstract wearablesService: CommonWearablesService;
+    abstract IMAGES_SERVICE_URL: string;
 
     abstract APP_URL: string;
 
@@ -101,6 +102,10 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
 
     isXmasScarf = (type: ArtefactType) => {
         return type === 'ART-XSCARF';
+    };
+
+    isShakeable = (type: ArtefactType) => {
+        return Object.keys(SHAKEABLE_ITEMS_GROUP).includes(type);
     };
 
     isInCooldown = ({ cooldown = 0 }: { cooldown?: minute }) => {
@@ -342,6 +347,8 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
     getArtefactImageUrl = (type: string): string => `${this.APP_URL}/ducks/artefacts/${getUrlToSVGWithTimeStamp(type)}`;
 
     getItemImage = (name: string): string => `${this.helperService.API_URL}/v1/images/${name}.svg`;
+
+    getItemImageByAssetId = (assetId: string): string => `${this.IMAGES_SERVICE_URL}/api/items/${assetId}.svg`;
 
     getStakingItemImage = <T extends keyof ItemMap>(item: T, name: ItemName<T>): string =>
         `${this.helperService.API_URL}/v1/${item}/${getUrlToSVGWithTimeStamp(name)}`;

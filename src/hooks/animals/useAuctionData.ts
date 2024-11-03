@@ -13,7 +13,7 @@ const auctionDataQueryKey = (nftId: animalId): string[] => ['auction-data', nftI
 const useAuctionData = (nftId: string): UseQueryResult<AuctionDetails> =>
     useQuery(
         auctionDataQueryKey(nftId),
-        () => helperService.http.get<AuctionDetails>(urlString(`${API_URL}/v1/auctions/${nftId}`)),
+        () => helperService.http.get<AuctionDetails>(urlString(`${API_URL}/v1/auctions/${nftId}?status=open`)),
         {
             enabled: isAssetId(nftId),
             staleTime: 20 * ONE_SECOND,

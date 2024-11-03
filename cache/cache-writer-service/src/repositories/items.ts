@@ -1,4 +1,5 @@
 import { ItemPropsModel, ItemsProps, PerchesModel, VPerchesModel } from '../../../cache-common/models';
+import MergedItemsModel from '../../../cache-common/models/mergedItems';
 
 const itemsRepository = {
     upsertMantleProps: async (assetId: string, data: { level: number }): Promise<void> => {
@@ -19,6 +20,20 @@ const itemsRepository = {
             { $set: data },
             { upsert: true },
         ).exec();
+    },
+
+    saveMergedItems: async (
+        burned: Array<{ assetId: string; name: string }>,
+        created: { assetId: string; name: string },
+        mergedAt: Date,
+        createdBy: string,
+    ): Promise<void> => {
+        const existingItem = await MergedItemsModel.findOne({ createdBy, mergedAt }).exec();
+
+        if (!existingItem) {
+            const newItem = new MergedItemsModel({ burned, created, createdBy, mergedAt });
+            await newItem.save();
+        }
     },
 
     removeOne: async (assetId: string): Promise<void> => {

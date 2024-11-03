@@ -6,5 +6,5 @@ export const fetchAuctions = async (auctionIds: string[]): Promise<CacheApi.Auct
     return getMany<CacheApi.AuctionEntity>(`/v1/auctions`, { auctionIds, size });
 };
 
-export const fetchAuctionByNftId = async (nftId: string): Promise<CacheApi.AuctionEntity> =>
-    get<CacheApi.AuctionEntity>(`/v1/auctions/nfts/${nftId}`);
+export const fetchAuctionByNftId = async (nftId: string, status?: string[]): Promise<CacheApi.AuctionEntity> =>
+    get<CacheApi.AuctionEntity>(`/v1/auctions/nfts/${nftId}`, { status });

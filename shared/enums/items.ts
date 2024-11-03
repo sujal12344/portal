@@ -34,6 +34,8 @@ export enum ARTEFACT_TYPE {
     'MUTARIUM-D' = 'ART-MUTARIUM-D',
     'MUTARIUM-G' = 'ART-MUTARIUM-G',
     'POTION' = 'ART-POTION',
+    'SKELHEAD' = 'ART-SKELHEAD',
+    'BONE' = 'ART-BONE',
 }
 
 export enum ITEM_GROUP_TYPE {

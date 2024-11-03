@@ -1,6 +1,7 @@
 import { TFunction } from 'react-i18next';
 
-import { IArtefact } from '$shared/types';
+import { Duckling, IArtefact } from '$shared/types';
+import { IDuckDetailsV2 } from '$shared/types/ducks';
 
 import { maxToFeedWithSignatureQueryKey } from '$/hooks/baby-ducks/useMaxToFeedWithSignature';
 import useAuth from '$/hooks/useAuth';
@@ -15,34 +16,75 @@ import st from './TransactionButton.module.scss';
 
 type TransactionButtonProps = {
     item: RecipeDataProps;
+    ducksSelectedRecipe: RecipeDataProps | undefined;
     artefacts: IArtefact[] | undefined;
+    ducklings: Duckling[] | undefined;
+    ducks: IDuckDetailsV2[] | undefined;
     prize: string;
     assetId: string;
     assetValue: number;
+    summedSelectedBabyDucksValue: number;
+    ducklingPercentage: number | undefined;
+    onResetSummedValue: () => void;
     refetch;
     t: TFunction<'translation'>;
+    disabled;
 };
 
 const TransactionButton = ({
     item,
     artefacts,
+    ducklings,
+    ducksSelectedRecipe,
+    ducks,
     prize,
     assetId,
     assetValue,
     refetch,
+    summedSelectedBabyDucksValue,
+    ducklingPercentage,
+    onResetSummedValue,
     t,
+    disabled,
 }: TransactionButtonProps): JSX.Element => {
     const { userAddress, authType } = useAuth();
     // const { data: extraFee } = useOracleStaticValue('extraFee');
     const invalidateQueryCache = useInvalidateQueryCache(maxToFeedWithSignatureQueryKey(userAddress));
 
-    const artefactsAssetIdArr = artefacts
-        ?.filter(({ name }) => name === item.name)
-        .map((artefact) => artefact.assetId)
-        .slice(0, item.amount);
+    const isSelectedDuckRecipe = JSON.stringify(ducksSelectedRecipe || {}) === JSON.stringify(item);
+
+    const firstArtefactsAssetIdArr =
+        artefacts
+            ?.filter(({ name }) => name === item.baseItem)
+            .map((artefact) => artefact.assetId)
+            .slice(0, item.amount) || [];
+
+    const secondArtefactsAssetIdArr =
+        artefacts
+            ?.filter(({ name }) => name === item.secondaryItem)
+            .map((artefact) => artefact.assetId)
+            .slice(0, item.secondaryItemAmount) || [];
+
+    const selectedBabyDucks = isSelectedDuckRecipe ? ducklings?.map((ducklings) => ducklings.assetId) || [] : [];
+    const selectedDucks = isSelectedDuckRecipe ? ducks?.map((duck) => duck.assetId) || [] : [];
+
+    const artefactsAssetIdArr = Array.from(
+        new Set([...firstArtefactsAssetIdArr, ...secondArtefactsAssetIdArr, ...selectedBabyDucks, ...selectedDucks]),
+    );
 
     const onCraftItem = useEffectiveCallback(async () => {
-        if (!artefactsAssetIdArr) return;
+        if (
+            (ducklingPercentage !== undefined && summedSelectedBabyDucksValue === 0) ||
+            (ducklingPercentage !== undefined && ducklingPercentage > summedSelectedBabyDucksValue) ||
+            // eslint-disable-next-line no-extra-boolean-cast
+            (!!item.genValue && (ducks?.length || 0) < 1)
+        ) {
+            showErrorMessage(t, 'item_crafting.check_ducks');
+            onResetSummedValue();
+            return;
+        }
+
+        if (artefactsAssetIdArr.length === 0) return;
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.mergeItem,
@@ -62,7 +104,7 @@ const TransactionButton = ({
         }
     });
 
-    const isDisabled = !artefactsAssetIdArr || item.amount > artefactsAssetIdArr.length;
+    const isDisabled = disabled;
 
     return (
         <button type="button" className={st.button} onClick={onCraftItem} disabled={isDisabled}>

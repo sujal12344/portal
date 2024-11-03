@@ -119,7 +119,7 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
     ): Promise<Array<EnrichedFeline | EnrichedCanine>> => {
         const globalData = await this.fetchGlobalData();
         const animalWithEggProduction = animal.map(async (animal) => {
-            const owner = animal.locks.some((lock) => lock.dApp === this.DAPP_ADDRESS) ? animal.owner : undefined;
+            const owner = animal.locks?.some((lock) => lock.dApp === this.DAPP_ADDRESS) ? animal.owner : undefined;
             const { estimatedBasePower, global, toClaim, globalInterest, claimed } = await this.fetchFarmingPower(
                 animal.assetId,
                 animal.name,

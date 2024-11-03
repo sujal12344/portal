@@ -99,9 +99,10 @@ abstract class AnimalsAchievementsProcessor {
         const startYear = 2023; // First haloween event with achievement (not sure).
         const animalIssueDate = new Date(animal.createdAt);
         const isHalloweenDay = animalIssueDate.getUTCMonth() === 9 && animalIssueDate.getUTCDate() === 31;
+        const isHallowen24Exception = animalIssueDate.getUTCMonth() === 10 && animalIssueDate.getUTCDate() === 1;
         const isAfterStartYear = animalIssueDate.getUTCFullYear() >= startYear;
 
-        if (isHalloweenDay && isAfterStartYear) {
+        if ((isHalloweenDay && isAfterStartYear) || (animalIssueDate.getFullYear() === 2024 && isHallowen24Exception)) {
             const start = new Date(animalIssueDate);
             const end = new Date(animalIssueDate);
             start.setUTCHours(0, 0, 0, 0);
@@ -116,6 +117,10 @@ abstract class AnimalsAchievementsProcessor {
 
     protected isRarityDestroyer = (animal: LocalCacheAnimal): boolean => {
         return this.getAssetsByGenotype(animal).length === 1;
+    };
+
+    protected isRarityDestroyerForExisting = (animal: LocalCacheAnimal): boolean => {
+        return this.getAssetsByGenotype(animal).length === 2;
     };
 
     protected satisfiesMultiGen = (animal: LocalCacheAnimal): boolean => {
@@ -227,7 +232,7 @@ abstract class AnimalsAchievementsProcessor {
             achievementsUpdater.add(animal.assetId, `hween${eventYear}`);
         }
 
-        if (this.grownFromDuckling(animal) && this.achievementsPermissison.grownup) {
+        if (isGenesis(animal) && this.grownFromDuckling(animal) && this.achievementsPermissison.grownup) {
             achievementsUpdater.add(animal.assetId, 'grownup');
         }
 
@@ -363,7 +368,7 @@ abstract class AnimalsAchievementsProcessor {
                 achievementsUpdater.add(animal.assetId, `hween${eventYear}`);
             }
 
-            if (this.grownFromDuckling(animal) && this.achievementsPermissison.grownup) {
+            if (isGenesis(animal) && this.grownFromDuckling(animal) && this.achievementsPermissison.grownup) {
                 achievementsUpdater.add(animal.assetId, 'grownup');
             }
 
@@ -395,7 +400,7 @@ abstract class AnimalsAchievementsProcessor {
                 if (!this.metGenerations.has(animal.generation) && this.achievementsPermissison.generation1) {
                     achievementsUpdater.add(animal.assetId, 'generation1');
                 }
-                if (this.isRarityDestroyer(animal) && this.achievementsPermissison.destroyer) {
+                if (this.isRarityDestroyerForExisting(animal) && this.achievementsPermissison.destroyer) {
                     achievementsUpdater.add(animal.assetId, 'destroyer');
                 }
 

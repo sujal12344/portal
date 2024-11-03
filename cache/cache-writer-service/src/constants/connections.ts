@@ -94,6 +94,7 @@ export const CONNECTION_BY_TYPE = {
     'ART-PUG': 'PET',
     'ART-SNAKE': 'PET',
     'ART-ROBODUCK': 'PET',
+    'ART-SKELETON': 'PET',
     'ART-TURTLE': 'PET',
     'ART-CRACKER': 'PET',
     'ART-SNOWMAN': 'PET',

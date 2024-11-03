@@ -13,6 +13,7 @@ export const PetsName = [
     'ART-PLR_BEAR',
     'ART-SNAKE',
     'ART-ROBODUCK',
+    'ART-SKELETON',
     'ART-TURTLE',
     'ART-SNOWMAN',
     'ART-CUPID',
@@ -96,6 +97,7 @@ export const PET_BONUS_MAP = {
     'ART-ROBODUCK': createPetBonusPattern({}),
     'ART-TURTLE': createPetBonusPattern({}),
     'ART-SNOWMAN': createPetBonusPattern({}),
+    'ART-SKELETON': createPetBonusPattern({}),
     'ART-CUPID': createPetBonusPattern({}),
     'ART-LAMB': createPetBonusPattern({}),
 };

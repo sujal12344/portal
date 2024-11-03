@@ -73,38 +73,52 @@ const DuckOffers = (): JSX.Element => {
     if (!offers.length) {
         return <EmptyIssue animalType={animalType} />;
     }
+    const offersOnPageWithUsdPrice = offersOnPage.map((item) => {
+        const { owner } = item;
+
+        const footer = getFooterConfig({
+            isArtefact: false,
+            item,
+            owner,
+            address: userAddress,
+            dealType,
+            eggPrice,
+            history,
+            strategy,
+            wavesPrice,
+            handleInstantBuy,
+        });
+
+        const footerProps = footer.text as { props: { bottomText: string } };
+        const usdPrice = parseFloat(footerProps.props.bottomText.replace('$', ''));
+
+        return {
+            item,
+            footer,
+            usdPrice,
+        };
+    });
 
     return (
         <>
             <CardsContainer className={st.cardsContainer}>
-                {offersOnPage.map((item) => {
-                    const { assetId, strategy: itemStrategy } = item;
+                {offersOnPageWithUsdPrice
+                    .sort((a, b) => a.usdPrice - b.usdPrice)
+                    .map(({ item, footer }) => {
+                        const { assetId, strategy: itemStrategy } = item;
 
-                    const footer = getFooterConfig({
-                        isArtefact: false,
-                        item,
-                        owner: item.owner,
-                        address: userAddress,
-                        dealType,
-                        eggPrice,
-                        history,
-                        strategy,
-                        wavesPrice,
-                        handleInstantBuy,
-                    });
-
-                    return (
-                        <MarketplaceDuck
-                            isAuth
-                            key={assetId}
-                            params={item as ICachedMarketplaceDuckV2}
-                            footer={footer}
-                            overlay={<UnusedItemTooltip {...itemStrategy} />}
-                        >
-                            <CardContent data={itemStrategy} />
-                        </MarketplaceDuck>
-                    );
-                })}
+                        return (
+                            <MarketplaceDuck
+                                isAuth
+                                key={assetId}
+                                params={item as ICachedMarketplaceDuckV2}
+                                footer={footer}
+                                overlay={<UnusedItemTooltip {...itemStrategy} />}
+                            >
+                                <CardContent data={itemStrategy} />
+                            </MarketplaceDuck>
+                        );
+                    })}
             </CardsContainer>
 
             <CollapsablePagination

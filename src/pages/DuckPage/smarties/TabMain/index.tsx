@@ -21,7 +21,7 @@ import InWars from '../InWars';
 import OnFarming from '../OnFarming';
 import OnFarmingVegg from '../OnFarmingVegg';
 import OnSale from '../OnSale';
-import useMarketPrice from '../OnSale/hooks/useMarketPrice';
+//import useMarketPrice from '../OnSale/hooks/useMarketPrice';
 import st from './TabMain.module.scss';
 import { getActions, getStatistics } from './config';
 
@@ -34,7 +34,9 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
 
-    const marketPrice = useMarketPrice();
+    //TODO: clean this up properly, for now just define as 0
+    //const marketPrice = useMarketPrice();
+    const marketPrice = 0;
 
     const isRentEnabled = useFeatureFlag('RENT_ENABLED');
     if (!data || !parameters) {
@@ -44,7 +46,6 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     return (
         <>
             <Header />
-
             {rental && <InRental />}
 
             {onFarming && <OnFarming data={data} toClaim={farmingParams?.toClaim} owner={owner} />}

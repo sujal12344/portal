@@ -524,11 +524,13 @@ abstract class CommonDucksService {
     };
     /** @deprecated */
     getOneDuckDetails = async (nftId: string): Promise<IDuckDetails> => {
+        //TODO: This method is still used in urls like /duck/:DUCKID:/main, this brings heavy load and should be killed
         let _result = await this.assetsService.fetchAssetDetails<IDuckDetails>(nftId);
         let duckOwner: string | undefined = undefined;
 
         _result = (await this.breedingService.addCanBreed([_result]))[0];
-        _result = (await this.addAchievements([_result]))[0];
+        //TODO: Removed this since we ar enot supposed to use this anymore from scan service, right?
+        //_result = (await this.addAchievements([_result]))[0];
         _result.description = '';
         const [
             warsDAppResponse,

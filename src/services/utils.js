@@ -3,10 +3,10 @@ import { toast } from 'react-toastify';
 export const shortAddress = (address) =>
     `${address.substring(0, 4)}...${address.substring(address.length - 4, address.length)}`;
 
-export const showErrorMessage = (_t, message, _e, options) => {
-    console.error(message, _e);
+export const showErrorMessage = (t, text, params, options) => {
+    console.error(text);
 
-    toast(message, {
+    toast(t(text, params), {
         type: 'error',
         position: 'top-right',
         ...options,

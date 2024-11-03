@@ -414,6 +414,19 @@ imageRoutes.get('/ducklings/:assetId.:type', async (req, res) => {
     }
 });
 
+imageRoutes.get('/items/:assetId.:type', async (req, res) => {
+    const { assetId, type } = req.params;
+
+    try {
+        const item = await cacheService.fetchItem(assetId);
+        const svgBody = generator.generateItem(item.name);
+
+        await render(svgBody, type, res);
+    } catch (e) {
+        return res.status(404).send(e.message);
+    }
+});
+
 imageRoutes.get('/perches/:color.:type', async (req, res) => {
     const { color, type } = req.params;
 
