@@ -1,5 +1,9 @@
 import { TFunction } from 'react-i18next';
 import { useLocation } from 'react-router';
+import { useEffect, useState } from 'react';
+
+import { HatchingDuckParams, HatchingTurtlesParams } from '$shared/types';
+import { HatchingAnimalsParams } from '$shared/types/animals';
 
 import HatchedCardPlaceholder from '$/components/Cards/HatchedCardPlaceHolder';
 
@@ -15,7 +19,7 @@ type HatchingElementProps = {
 };
 
 type HatchGenesisRowProps = {
-    hatchingAnimals;
+    hatchingAnimals: Array<HatchingDuckParams | HatchingTurtlesParams | HatchingAnimalsParams>;
     HatchingElement: (props: HatchingElementProps) => JSX.Element;
     updatePageData: () => void;
     lastBlock: object | null;
@@ -31,7 +35,13 @@ const HatchGenesisRow = ({
 }: HatchGenesisRowProps): JSX.Element => {
     const { pathname } = useLocation();
     const animalName = `${pathname.split('-')[1]}s`;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const [hatchingAnimalsSorted, setHatchingAnimalsSorted] = useState([]) as any[];
 
+    useEffect(() => {
+        setHatchingAnimalsSorted(hatchingAnimals.reverse().slice(0, 3));
+    }, [hatchingAnimals]);
+    // const hatchingAnimalsSorted = hatchingAnimals.reverse().slice(0, 3);
     return (
         <>
             {hatchingAnimals.length > 3 && (
@@ -41,19 +51,16 @@ const HatchGenesisRow = ({
             )}
             {hatchingAnimals.length ? (
                 <div className={`${st.block} ${st.hatchedDucksList}`}>
-                    {hatchingAnimals
-                        .reverse()
-                        .slice(0, 3)
-                        .map((params) => (
-                            <HatchingElement
-                                key={params.txId}
-                                updatePageData={updatePageData}
-                                lastBlock={lastBlock}
-                                duck={params}
-                                turtle={params}
-                                animal={params}
-                            />
-                        ))}
+                    {hatchingAnimalsSorted.map((params) => (
+                        <HatchingElement
+                            key={params.txId}
+                            updatePageData={updatePageData}
+                            lastBlock={lastBlock}
+                            duck={params}
+                            turtle={params}
+                            animal={params}
+                        />
+                    ))}
                 </div>
             ) : (
                 <div className={st.block}>

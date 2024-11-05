@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import { FC, useMemo, useState } from 'react';
-import { Redirect, Route, Switch, generatePath } from 'react-router-dom';
+import { Redirect, Route, Switch } from 'react-router-dom';
 
 import { DUCK_COLORS } from '$shared/constants';
 import { isJackpot } from '$shared/domain/ducks';
@@ -61,15 +61,7 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
     if (!data || !parameters) {
         return null;
     }
-    if (data?.name.includes('TRTL')) {
-        return (
-            <Redirect
-                to={generatePath(ROUTES.TURTLE_MAIN_TAB, {
-                    nftId,
-                })}
-            />
-        );
-    }
+
     const availableVeggFarming = data?.rarity ?? 0 > 69;
     return (
         <ImageCacheContext.Provider value={contextValue}>

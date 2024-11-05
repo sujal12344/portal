@@ -1584,29 +1584,41 @@
             "all_offers": "Todas las ofertas"
         },
         "no_ducks_by_filters": "No hay patos con propiedades de filtro seleccionadas",
-        "tiene_genes": {
-            "title": "Tiene genes",
+        "has_genes": {
+            "title": "Tiene Genes",
             "elon": "A (Elon)",
             "satoshi": "B (Satoshi)",
-            "dux": "C (Doge)",
+            "doge": "C (Doge)",
             "bogdanoff": "D (Bogdanoff)",
             "chad": "E (Chad)",
             "harold": "F (Harold)",
             "pepe": "G (Pepe)",
             "el_risitas": "H (El Risitas)",
-            "druck": "Yo (Druck)",
+            "druck": "I (Druck)",
             "drama_queen": "K (Reina del Drama)",
             "o_sensei": "L (Ō Sensei)",
-            "puking_cat": "M (Cough Duck)",
-            "vibing": "N (Duck Vibrante)",
-            "brokie": "O (Duck Brokie)",
-            "duxplorer": "Z (Duxplorer Nerd)",
-            "earth": "Protector de escudo terrestre",
-            "aqua": "Aquaflow Centinela",
-            "flame": "Guardián Corazón de Llama",
-            "wind": "Guardián del Susurro del Viento",
-            "wood": "Arbor Shell Defender",
-            "gold": "Escama de tortuga aureliana"
+            "puking_cat": "M (Pato Tosiendo)",
+            "vibing": "N (Pato Vibra)",
+            "brokie": "O (Pato Quebrado)",
+            "gym": "P (Pato Maromba)",
+            "duxplorer": "Z (Nerd Duxplorador)",
+            "earth": "Protector de Escudo Terrestre",
+            "aqua": "Centinela de Flujo Acuático",
+            "flame": "Guardián de Corazón de Llama",
+            "wind": "Custodio del Susurro del Viento",
+            "wood": "Defensor de Caparazón de Árbol",
+            "gold": "Escama de Tortuga Aureliana",
+            "ice": "Glacirradiantus",
+            "radiation": "Plutortuga",
+            "caracol": "A (Caballero Caracol)",
+            "lynx": "B (Escudero Lince)",
+            "cat": "C (Gato Campesino)",
+            "tiger": "D (Barón Tigre)",
+            "bulldog": "A (Bulldog Cifrador)",
+            "shepherd": "B (Prototipo Pastor)",
+            "shiba": "C (Shiba Máquina)",
+            "chihuahua": "D (Chihuahua Ciclótron)",
+            "beaglebyte": "E (Beaglebyte Prime)"
         },
         "has_achievements": {
             "title": "Tiene logros",
@@ -2286,6 +2298,10 @@
                 "title": "Cabeza esquelética",
                 "description": "Fusiónalo para traer a los muertos de vuelta a la vida."
             },
+            "art_skeleton": {
+                "title": "Perro Esqueleto",
+                "description": ""
+            },
             "art_hwerase": {
                 "title": "Renacimiento de la Brujería",
                 "description": "Elimina una posible recompensa del renacimiento."
@@ -2617,7 +2633,7 @@
         "check_ducks": "Por favor, verifica si la selección de los patos es correcta.",
         "select_ducklings": "Seleccionar patitos",
         "select_duck": "Seleccionar pato",
-        "select_duck_decription": "Selecciona un pato que no sea de génesis"
+        "select_duck_description": "Selecciona un pato que no sea de génesis"
     },
     "vmodals": {
         "buy_eggs": {

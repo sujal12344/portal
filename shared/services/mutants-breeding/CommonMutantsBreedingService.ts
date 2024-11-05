@@ -389,11 +389,20 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
             this.getAllMuntantsMinted(),
         ]);
 
+        if (mutantsMinted.length === 0) {
+            const eggPrice = EGG_BASE + EGG_BASE / 1000 / 2;
+            const spicePrice = SPICE_BASE + SPICE_BASE / 1000 / 2;
+            return {
+                eggPrice,
+                spicePrice,
+            };
+        }
+
         const eggPrice = EGG_BASE + (EGG_BASE * (mutantsMinted[0].value + 1)) / 1000 / 2;
         const spicePrice = SPICE_BASE + (SPICE_BASE * (mutantsMinted[0].value + 1)) / 1000 / 2;
         return {
-            eggPrice: eggPrice,
-            spicePrice: spicePrice,
+            eggPrice,
+            spicePrice,
         };
     };
 }

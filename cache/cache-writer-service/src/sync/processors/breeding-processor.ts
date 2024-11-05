@@ -1,6 +1,10 @@
 import { configService } from '../../../../cache-common/ConfigService';
 
 import { getInvocation } from '../../domain/updates';
+import caninesRepository from '../../repositories/canine';
+import ducksRepository from '../../repositories/ducks';
+import felinesRepository from '../../repositories/feline';
+import turtlesRepository from '../../repositories/turtles';
 import { saveBreeding } from '../../services/breeding';
 import type { ParsedTransaction } from '../../types';
 

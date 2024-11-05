@@ -35,28 +35,36 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded }: Props): JSX.Element =
     const isFeed = /^ART-FEED\d+$/;
     const userAllFeedLimits: IArtefact[] | undefined = data?.filter((item: IArtefact) => isFeed.test(item.type));
 
-    const userFeedLimits = userAllFeedLimits
-        ?.reduce<IArtefact[]>((acc, item) => {
-            if (!acc.some((existingItem) => existingItem.type === item.type)) {
-                acc.push(item);
-            }
-            return acc;
-        }, [])
-        .sort((a, b) => Number(a.type.split('ART-FEED')[1]) - Number(b.type.split('ART-FEED')[1]));
-
     const result = userAllFeedLimits?.reduce(
-        (acc, item) => ({
-            ...acc,
-            [item.type]: (acc[item.type] || 0) + 1,
-        }),
-        {} as { [key: string]: number },
+        (acc, item) => {
+            // eslint-disable-next-line no-param-reassign
+            acc.typeCountMap[item.type] = (acc.typeCountMap[item.type] || 0) + 1;
+
+            if (!acc.uniqueItemsMap.has(item.type)) {
+                acc.uniqueItemsMap.set(item.type, item);
+            }
+
+            return acc;
+        },
+        {
+            typeCountMap: {} as { [key: string]: number },
+            uniqueItemsMap: new Map<string, IArtefact>(),
+        },
     );
 
+    const userFeedLimits = result
+        ? Array.from(result.uniqueItemsMap.values()).sort(
+              (a, b) => Number(a.type.split('ART-FEED')[1]) - Number(b.type.split('ART-FEED')[1]),
+          )
+        : [];
+
     const amountOfEachFeed = result
-        ? Object.keys(result).map((key) => ({
-              type: key,
-              count: result[key],
-          }))
+        ? Object.keys(result.typeCountMap)
+              .map((key) => ({
+                  type: key,
+                  count: result.typeCountMap[key],
+              }))
+              .sort((a, b) => Number(a.type.split('ART-FEED')[1]) - Number(b.type.split('ART-FEED')[1]))
         : [];
 
     const useFeed = useEffectiveCallback(async () => {

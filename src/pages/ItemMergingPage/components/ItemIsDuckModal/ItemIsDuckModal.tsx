@@ -48,9 +48,9 @@ const ItemIsDuckModal = ({
     return (
         <Modal isOpen={isOpen} toggle={closeModal} className={st.selectDuckModal}>
             <ModalHeader>
-                <h3>{isBabyDuck ? t('item_crafting.select_ducklings') : t('item_crafting.select.duck')}</h3>
+                <h3>{isBabyDuck ? t('item_crafting.select_ducklings') : t('item_crafting.select_duck')}</h3>
             </ModalHeader>
-            {!isBabyDuck && <span>{t('item_crafting.select.duck_description')}</span>}
+            {!isBabyDuck && <span>{t('item_crafting.select_duck_description')}</span>}
             <ModalBody className={st.modalBody}>
                 {isBabyDuck ? (
                     <>

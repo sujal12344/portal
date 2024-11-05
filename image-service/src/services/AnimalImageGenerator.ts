@@ -207,7 +207,6 @@ abstract class AnimalImageGenerator {
             ${this.getOnHead()}
             ${this.getRightWing()}
             ${this.getEyebrows()}
-            ${getItem(this.items.PET) ?? ''}
             ${getItem(WORLD[this.world]) ?? ''}
             `;
     }
@@ -240,16 +239,19 @@ abstract class AnimalImageGenerator {
     getComputedAnimal(): string {
         return this.ANIMAL_PATH === AnimalPaths.DUCK
             ? `
-        ${this.getBackground()}
-        ${this.stakingItemProperties.back}
-        ${this.getBodyParts()}
-        ${this.stakingItemProperties.front}
-        ${this.getFirstLayer()}`
+            ${this.getBackground()}
+            ${this.stakingItemProperties.back}
+            ${this.getBodyParts()}
+            ${this.stakingItemProperties.front}
+            ${this.getFirstLayer()}
+            ${getItem(this.items.PET) ?? ''}
+            `
             : `
-        ${this.getBackground()}
-        ${this.stakingItemProperties.image}
-        ${this.getBodyParts()}
-        ${this.getFirstLayer()}
+            ${this.getBackground()}
+            ${this.stakingItemProperties.image}
+            ${this.getBodyParts()}
+            ${this.getFirstLayer()}
+            ${getItem(this.items.PET) ?? ''}
         `;
     }
 }

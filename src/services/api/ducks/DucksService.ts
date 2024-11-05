@@ -95,7 +95,6 @@ class FrontendDucksService extends CommonDucksService {
 
     /** @deprecated */
     fetchOneDuckDetailsWithoutExtra = async (nftId: string): Promise<IDuckDetails> => {
-        console.log('fetchOneDuckDetailsWithoutExtra', nftId);
         const [duck] = await Promise.all([this.getOneDuckDetails(nftId)]);
 
         return {

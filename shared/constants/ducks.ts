@@ -187,6 +187,9 @@ export const genesisDucks = {
     O: {
         languageTag: 'marketplace.has_genes.brokie',
     },
+    P: {
+        languageTag: 'marketplace.has_genes.gym',
+    },
     Z: {
         languageTag: 'marketplace.has_genes.duxplorer',
     },

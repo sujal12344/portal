@@ -106,7 +106,6 @@ interface IStats {
     referrals: string | number;
     earnedOnReferrals: string | number;
     ducksCount: string | number;
-    ducksPrice: string | number;
 }
 
 interface IProps extends ICommonPageProps {
@@ -357,7 +356,6 @@ class Portfolio extends React.Component<IProps, IState> {
             referrals: '...',
             earnedOnReferrals: '...',
             ducksCount: '...',
-            ducksPrice: '...',
         },
 
         orderBy: getOrderByTypes(this.props.t).hatchDate,
@@ -783,7 +781,7 @@ class Portfolio extends React.Component<IProps, IState> {
     }
 
     injectHuntParams = async () => {
-        //TODO, can we not clean this up fully since we already have the hunt params with seperate calls?
+        // TODO, can we not clean this up fully since we already have the hunt params with seperate calls?
         return '';
         const { activeTab, orderBy, orderByAsc, currentPage, items } = this.state;
         if (

@@ -267,10 +267,9 @@ abstract class AnimalsAchievementsProcessor {
             if (this.isRarityDestroyer(animal) && this.achievementsPermissison.destroyer) {
                 achievementsUpdater.add(animal.assetId, 'destroyer');
             }
-        }
-
-        if (this.satisfiesMultiGen(animal) && this.achievementsPermissison.multigen) {
-            achievementsUpdater.add(animal.assetId, 'multigen');
+            if (this.satisfiesMultiGen(animal) && this.achievementsPermissison.multigen) {
+                achievementsUpdater.add(animal.assetId, 'multigen');
+            }
         }
 
         if (this.achievementsPermissison.guard) {

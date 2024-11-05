@@ -5,7 +5,6 @@ import feedIcon from '$/assets/svg/FEED.svg';
 import duckIcon from '$/assets/svg/duck.svg';
 import eggWithInfoIcon from '$/assets/svg/egg-with-info.svg';
 import eggIcon from '$/assets/svg/egg.svg';
-import capitalizationIcon from '$/assets/svg/farm-capitalization.svg';
 import mutantIcon from '$/assets/svg/mutantBreedingIcon.svg';
 import spiceIcon from '$/assets/svg/spice.svg';
 import turtleIcon from '$/assets/svg/turtles/turtle-icon.svg';
@@ -17,19 +16,6 @@ import { Tabs } from '$/components/old-pages/Portfolio/misc';
 import artefactService from '$/services/api/artefact';
 import peteService from '$/services/api/pete';
 import { separateThousands } from '$/utils/formatNumber';
-
-const getDuckPrice = ({ loaded, ducksPrice, items }) => {
-    if (ducksPrice !== '...') {
-        return new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: 'USD',
-            maximumFractionDigits: 0,
-            minimumFractionDigits: 0,
-        }).format(ducksPrice);
-    }
-
-    return loaded && items[Tabs.AllDucks].length === 0 ? '...' : ducksPrice;
-};
 
 interface typeReward {
     SPICE: number;
@@ -48,7 +34,6 @@ interface IGetItems {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     items: { [index: number]: any[] };
     stats: {
-        ducksPrice: string;
         ducksEggProduction: string;
         ducksEggProductionActive: string;
         ducksToClaim: string;
@@ -121,7 +106,6 @@ const felineTabs = [Tabs.Felines, Tabs.FelinesIdle, Tabs.FelinesOnFarming, Tabs.
 
 export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: IGetItems): TGetItem[] => {
     const {
-        ducksPrice,
         ducksEggProductionActive,
         ducksEggProduction,
         ducksToClaim,
@@ -270,13 +254,6 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
             value: loaded ? `${items[Tabs.AllDucks].length}` : '...',
             tooltipText: 'portfolio.tooltips.ducks_count',
             title: 'portfolio.ducks_number',
-        },
-        {
-            isVisible: false,
-            icon: capitalizationIcon,
-            value: getDuckPrice({ loaded, ducksPrice, items }),
-            tooltipText: 'portfolio.tooltips.farm_capitalization',
-            title: 'portfolio.ducks_price',
         },
         {
             isVisible: showDefault && !duckVeggFarmingTab.includes(activeTab) && !mutantTabs.includes(activeTab),

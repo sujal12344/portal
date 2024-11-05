@@ -935,19 +935,40 @@
             "hatch_date": "Дата создания"
         },
         "has_genes": {
-            "title": "Имеет гены",
-            "elon": "A (Elon)",
-            "satoshi": "B (Satoshi)",
-            "doge": "C (Doge)",
-            "bogdanoff": "D (Bogdanoff)",
-            "chad": "E (Chad)",
-            "harold": "F (Harold)",
-            "pepe": "G (Pepe)",
-            "el_risitas": "H (El Risitas)",
-            "druck": "I (Druck)",
-            "drama_queen": "K (Drama Queen)",
-            "o_sensei": "L (Ō Sensei)",
-            "puking_cat": "M (Cough Duck)"
+            "title": "Имеет Гены",
+            "elon": "A (Илон)",
+            "satoshi": "B (Сатоши)",
+            "doge": "C (Доге)",
+            "bogdanoff": "D (Богданов)",
+            "chad": "E (Чад)",
+            "harold": "F (Гарольд)",
+            "pepe": "G (Пепе)",
+            "el_risitas": "H (Эль Риситас)",
+            "druck": "I (Друк)",
+            "drama_queen": "K (Драма Квин)",
+            "o_sensei": "L (О Сенсей)",
+            "puking_cat": "M (Кашляющий Утка)",
+            "vibing": "N (Танцующий Утка)",
+            "brokie": "O (Бедный Утка)",
+            "gym": "P (Спортивный Утка)",
+            "duxplorer": "Z (Дакс-путешественник)",
+            "earth": "Защитник Земного Щита",
+            "aqua": "Страж Водного Потока",
+            "flame": "Хранитель Пламенного Сердца",
+            "wind": "Страж Шёпота Ветра",
+            "wood": "Защитник Древесного Панциря",
+            "gold": "Золотая Черепашья Чешуя",
+            "ice": "Глацирадьянтус",
+            "radiation": "Плутокарий",
+            "caracol": "A (Рыцарь Улитка)",
+            "lynx": "B (Линкс Оруженосец)",
+            "cat": "C (Кот Крестьянин)",
+            "tiger": "D (Тигр Барон)",
+            "bulldog": "A (Бульдог Шифратор)",
+            "shepherd": "B (Пастуший Прототип)",
+            "shiba": "C (Шиба Машина)",
+            "chihuahua": "D (Чихуахуа Циклотрон)",
+            "beaglebyte": "E (Бигльбайт Прайм)"
         },
         "has_achievements": {
             "title": "Есть Достижения",
@@ -1503,6 +1524,10 @@
                 "title": "Череп",
                 "description": "Слейте их вместе, чтобы оживить мертвых."
             },
+            "art_skeleton": {
+                "title": "Скелет Собака",
+                "description": ""
+            },
             "art_hwerase": {
                 "title": "Перерождение Колдовства",
                 "description": "Удаляет возможную награду за перерождение."
@@ -1962,7 +1987,7 @@
         "check_ducks": "Пожалуйста, проверьте, правильно ли выбраны утки.",
         "select_ducklings": "Выбрать утят",
         "select_duck": "Выбрать утку",
-        "select_duck_decription": "Выберите утку, не являющуюся генезисной"
+        "select_duck_description": "Выберите утку, не являющуюся генезисной"
     },
     "vmodals": {
         "buy_eggs": {

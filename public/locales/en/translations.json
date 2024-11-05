@@ -1802,6 +1802,7 @@
             "puking_cat": "M (Cough Duck)",
             "vibing": "N (Vibing Duck)",
             "brokie": "O (Brokie Duck)",
+            "gym": "P (Gym Duck)",
             "duxplorer": "Z (Duxplorer Nerd)",
             "earth": "Earthshield Protector",
             "aqua": "Aquaflow Sentinel",
@@ -2499,6 +2500,10 @@
                 "title": "Skull Head",
                 "description": "Fuse it together to bring the dead to life."
             },
+            "art_skeleton": {
+                "title": "Skeleton Dog",
+                "description": ""
+            },
             "art_hwerase": {
                 "title": "Witchcraft Rebirth",
                 "description": "Remove a possible reward from rebirth."
@@ -2713,18 +2718,6 @@
             },
             "art_fredysweater": {
                 "title": "Freddy Sweater",
-                "description": ""
-            },
-            "art_bone": {
-                "title": "Bone",
-                "description": ""
-            },
-            "art_skelhead": {
-                "title": "Skull Head",
-                "description": ""
-            },
-            "art_skeleton": {
-                "title": "Skeleton Dog",
                 "description": ""
             },
             "art_guardsuit": {
@@ -3018,7 +3011,7 @@
         "check_ducks": "Please check if the selection of the ducks is correct.",
         "select_ducklings": "Select Ducklings",
         "select_duck": "Select Duck",
-        "select_duck_decription": "Select a non genesis duck"
+        "select_duck_description": "Select a non genesis duck"
     },
     "vmodals": {
         "buy_eggs": {
