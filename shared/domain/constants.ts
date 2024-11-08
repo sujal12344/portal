@@ -11,3 +11,9 @@ export const getEthVariable = <N extends keyof EthereumVars>(name: N): EthereumV
     ETHEREUM_VARS[getEnv().toUpperCase()][name];
 
 export const ASSETS_BIMAP = new BiMap<keyof Assets, string>(ASSET[getEnv().toUpperCase()]);
+
+export const getAssetNameById = (assetId: string): keyof Assets | '' => {
+    const assets = Object.entries(ASSET[getEnv().toUpperCase()]);
+    const asset = assets.find((asset) => asset[1] === assetId);
+    return asset ? (asset[0] as keyof Assets) : '';
+};

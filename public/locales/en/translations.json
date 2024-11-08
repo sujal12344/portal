@@ -1973,6 +1973,7 @@
         "start": "Start",
         "hide": "Hide",
         "send": "Send",
+        "cost": "Cost",
         "loading": "Loading",
         "show": "Show",
         "all": "All",
@@ -3011,7 +3012,7 @@
         "check_ducks": "Please check if the selection of the ducks is correct.",
         "select_ducklings": "Select Ducklings",
         "select_duck": "Select Duck",
-        "select_duck_description": "Select a non genesis duck"
+        "select_duck_description": "Select a non-genesis duck. The sum of the generations of your ducks needs to be at least 12"
     },
     "vmodals": {
         "buy_eggs": {

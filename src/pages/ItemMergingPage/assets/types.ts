@@ -35,12 +35,12 @@ export type MergeableItemProps = {
 export type RecipeDataProps = {
     name: string;
     amount: number;
-    assetId: string;
     baseItem: string;
-    genValue?: number;
-    assetValue: number;
     prize: string;
+    assetId: string;
+    assetValue: number;
     secondaryItem?: string;
     secondaryItemAmount?: number;
-    ducklingsPercent: number;
+    genValue?: number;
+    ducklingsPercent?: number;
 };

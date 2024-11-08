@@ -5,6 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { Duckling } from '$shared/types';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 import { isGenesis, isJackpot } from '$shared/domain/ducks';
+import { Assets } from '$shared/constants';
+import { toAsset } from '$shared/domain/amounts';
+import { getAssetNameById } from '$shared/domain/constants';
 
 import useArtefactUser from '$/hooks/items/useArtefactUser';
 import useAuth from '$/hooks/useAuth';
@@ -43,7 +46,6 @@ const ItemCraftPage = (): JSX.Element => {
         () => selectedBabyDucks.reduce((acc, duck) => acc + (duck?.growth || 0), 0),
         [selectedBabyDucks],
     );
-
     const handleResetSummedValue = () => {
         setSelectedBabyDucks([]);
     };
@@ -240,6 +242,12 @@ const ItemCraftPage = (): JSX.Element => {
                                 ducklingPercentage={item.ducklingsPercent}
                                 onResetSummedValue={handleResetSummedValue}
                             />
+                            {assetValue > 0 && (
+                                <span>
+                                    {t('common.cost')} {toAsset(assetValue, getAssetNameById(assetId) as keyof Assets)}{' '}
+                                    {getAssetNameById(assetId)}{' '}
+                                </span>
+                            )}
                         </div>
                         <div className={st.itemsContainer}>
                             {item.secondaryItem && (
@@ -267,7 +275,7 @@ const ItemCraftPage = (): JSX.Element => {
                                     ) : (
                                         <GenericItem
                                             itemImage={DuckImage}
-                                            amountNeeded={1}
+                                            amountNeeded={item.genValue}
                                             amountOwned={selectedDucks.length}
                                             classNames={st.imageDuck}
                                             customAlt="duck"

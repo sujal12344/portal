@@ -38,31 +38,37 @@ const useFetchMergingItemsByDataTx = (): { data: RecipeDataProps[] | [] } => {
     });
 
     const recipeData = Object.keys(newData).map((name) => {
-        const defaultData = {
+        const props = newData[name];
+        const defaultData: RecipeDataProps = {
             name,
-            baseItem: newData[name].baseItem,
-            amount: newData[name].amount,
-            assetId: newData[name].asset,
-            genValue: newData[name].genValue,
-            ducklingsPercent: newData[name].ducklingsPercent,
-            assetValue: newData[name].price,
-            prize: newData[name].endItem,
+            baseItem: props.baseItem,
+            amount: props.amount,
+            prize: props.endItem,
+            assetId: props.asset,
+            assetValue: props.price,
         };
-        if (newData[name].secondaryItem && newData[name].secondaryItemAmount) {
+        let finalData = defaultData;
+
+        if (props.secondaryItem && props.secondaryItemAmount) {
             const secondItemData = {
-                secondaryItem: newData[name]?.secondaryItem,
-                secondaryItemAmount: newData[name]?.secondaryItemAmount,
+                secondaryItem: props?.secondaryItem,
+                secondaryItemAmount: props?.secondaryItemAmount,
             };
-            return { ...defaultData, ...secondItemData };
-        }
-        if (newData[name].ducklingsPercent) {
-            const ducklingsPercentData = {
-                ducklingsPercent: newData[name]?.ducklingsPercent,
-            };
-            return { ...defaultData, ...ducklingsPercentData };
+            finalData = { ...finalData, ...secondItemData };
         }
 
-        return defaultData;
+        if (props.ducklingsPercent) {
+            finalData = { ...finalData, ducklingsPercent: props.ducklingsPercent };
+        }
+
+        if (props.genValue) {
+            finalData = { ...finalData, genValue: props.genValue };
+        }
+        if (props.ducklingsPercent) {
+            finalData = { ...finalData, ducklingsPercent: props.ducklingsPercent };
+        }
+
+        return finalData;
     }) as RecipeDataProps[];
 
     return { data: recipeData };

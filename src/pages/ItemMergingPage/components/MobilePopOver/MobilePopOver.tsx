@@ -3,6 +3,9 @@ import { Popover, PopoverBody, PopoverHeader } from 'reactstrap';
 
 import { Duckling, IArtefact } from '$shared/types';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
+import { toAsset } from '$shared/domain/amounts';
+import { getAssetNameById } from '$shared/domain/constants';
+import { Assets } from '$shared/constants';
 
 import DucklingImage from '../../assets/duckling.svg';
 import DuckImage from '../../assets/duck.svg';
@@ -101,22 +104,30 @@ const MobilePopOver = ({
             )}
 
             {!disabled && (
-                <TransactionButton
-                    item={buttonData}
-                    prize={prize}
-                    ducksSelectedRecipe={ducksSelectedRecipe}
-                    ducks={ducks}
-                    artefacts={artefacts}
-                    assetId={assetId}
-                    assetValue={assetValue}
-                    refetch={refetch}
-                    t={t}
-                    disabled={disabled}
-                    ducklings={ducklings}
-                    summedSelectedBabyDucksValue={summedSelectedBabyDucksValue}
-                    ducklingPercentage={item.ducklingsPercent}
-                    onResetSummedValue={onResetSummedValue}
-                />
+                <>
+                    <TransactionButton
+                        item={buttonData}
+                        prize={prize}
+                        ducksSelectedRecipe={ducksSelectedRecipe}
+                        ducks={ducks}
+                        artefacts={artefacts}
+                        assetId={assetId}
+                        assetValue={assetValue}
+                        refetch={refetch}
+                        t={t}
+                        disabled={disabled}
+                        ducklings={ducklings}
+                        summedSelectedBabyDucksValue={summedSelectedBabyDucksValue}
+                        ducklingPercentage={item.ducklingsPercent}
+                        onResetSummedValue={onResetSummedValue}
+                    />
+                    {assetValue > 0 && (
+                        <span>
+                            {t('common.cost')} {toAsset(assetValue, getAssetNameById(assetId) as keyof Assets)}{' '}
+                            {getAssetNameById(assetId)}{' '}
+                        </span>
+                    )}
+                </>
             )}
         </PopoverBody>
     </Popover>

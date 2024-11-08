@@ -26,6 +26,7 @@ const getDefaultFilters = <T extends TFilteredOffers>(
         rarityFrom = 0,
         rarityTo = 100,
         selectedGenes,
+        generations,
         colors,
     } = filters;
 
@@ -95,6 +96,7 @@ const getDefaultFilters = <T extends TFilteredOffers>(
 
             return selectedGenes.some((selectedGene) => genes.includes(selectedGene));
         })
+        .filter(({ genotype }) => generations.includes(genotype.split('-')[1]))
         .filter((parameters) => {
             const selectedColor = parameters.name.split('-')[2][1];
             return colors.some((color) => color === selectedColor);

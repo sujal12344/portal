@@ -148,6 +148,7 @@ export interface ICachedMarketplaceTurtleV2 {
     owner: string;
     lockDuration: number;
     generation: string;
+    genotype: string;
     status: RentalDuckStatus;
     lockedAt: Date;
     issueNumber: number;

@@ -1761,6 +1761,7 @@
         "start": "Inicio",
         "hide": "Ocultar",
         "send": "Enviar",
+        "cost": "Coste",
         "loading": "Cargando",
         "show": "Mostrar",
         "all": "Todo",
@@ -2633,7 +2634,7 @@
         "check_ducks": "Por favor, verifica si la selección de los patos es correcta.",
         "select_ducklings": "Seleccionar patitos",
         "select_duck": "Seleccionar pato",
-        "select_duck_description": "Selecciona un pato que no sea de génesis"
+        "select_duck_description": "Seleccione un pato que no sea génesis. La suma de las generaciones de sus patos debe ser al menos 12"
     },
     "vmodals": {
         "buy_eggs": {

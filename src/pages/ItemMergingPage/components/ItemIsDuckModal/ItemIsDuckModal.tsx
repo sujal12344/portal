@@ -64,7 +64,9 @@ const ItemIsDuckModal = ({
                                 }
                                 onClick={() => handleDucks(duckling)}
                                 summedSelectedBabyDucksValue={summedSelectedBabyDucksValue as number}
-                                ducklingsPercent={selectedRecipe ? selectedRecipe.ducklingsPercent : 0}
+                                ducklingsPercent={
+                                    selectedRecipe?.ducklingsPercent ? selectedRecipe.ducklingsPercent : 0
+                                }
                             />
                         ))}
                     </>

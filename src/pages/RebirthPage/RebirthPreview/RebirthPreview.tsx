@@ -11,6 +11,8 @@ import turtlesService from '$/services/api/turtles';
 import staticsService from '$/services/statics';
 import { showErrorMessage } from '$/services/utils';
 import { getBeachUrl, getDockingUrl, getPerchUrl, getStakingItemUrl } from '$/utils/cards';
+import caninesService from '$/services/api/canines';
+import felinesService from '$/services/api/felines';
 
 import st from './RebirthPreview.module.scss';
 
@@ -122,12 +124,12 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
             }
         };
 
-        const prizeGenesisTurtle = async (prize, result) => {
-            if ((rebirthType === 'rebirth-turtle' && prize === 'incubator') || prize === 'trtl_incubator') {
+        const prizeGenesisTurtle = async (prize: string, result) => {
+            if (prize.toLowerCase() === 'trtl_incubator') {
                 try {
                     const newTurtleId = result;
                     if (newTurtleId !== undefined) {
-                        const oneTurtleDetails = await turtlesService.getOneAnimalDetails(newTurtleId);
+                        const oneTurtleDetails = await turtlesService.getOneAnimalDetailsV2(newTurtleId);
                         const { animalDetails } = turtlesService.getAnimalParametersFromGenotype(oneTurtleDetails.name);
                         const itemName = oneTurtleDetails.name;
                         const itemImg = animalDetails.image;
@@ -174,9 +176,39 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
             return null;
         };
 
-        const prizeGenesisDuck = async (prize, result) => {
+        const prizeGenesisAnimal = async (prize: string, result) => {
+            let animalService: typeof turtlesService | typeof caninesService | typeof felinesService;
+            if (rebirthType !== 'rebirth-duck' && prize === 'incubator') {
+                switch (rebirthType) {
+                    case 'rebirth-turtle':
+                        animalService = turtlesService;
+                        break;
+                    case 'rebirth-canine':
+                        animalService = caninesService;
+                        break;
+                    case 'rebirth-feline':
+                        animalService = felinesService;
+                        break;
+                    default:
+                        animalService = turtlesService;
+                }
+
+                try {
+                    const oneAnimalDetails = await animalService.getOneAnimalDetailsV2(result);
+                    const { animalDetails } = animalService.getAnimalParametersFromGenotype(oneAnimalDetails.name);
+                    const itemName = oneAnimalDetails.name;
+                    const itemImg = animalDetails.image;
+                    return { itemName, itemImg };
+                } catch (err) {
+                    showErrorMessage(err);
+                }
+            }
+            return null;
+        };
+
+        const prizeGenesisDuck = async (prize: string, result) => {
             try {
-                if (rebirthType !== 'rebirth-turtle' && prize === 'incubator') {
+                if (rebirthType === 'rebirth-duck' && prize.toLowerCase() === 'incubator') {
                     const newDuckId = result;
                     if (newDuckId !== undefined) {
                         try {
@@ -230,6 +262,7 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
         const getPrize = async (prize, resultWin, giftDouble) => {
             const functionsList = [
                 async (prize) => prizeGenesisDuck(prize, resultWin),
+                (prize) => prizeGenesisAnimal(prize, resultWin),
                 (prize) => prizeGenesisTurtle(prize, resultWin),
                 (prize) => prizeDucklingRebirth(prize, giftDouble),
                 (prize) => prizeARRebirth(prize),
@@ -242,7 +275,6 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
             ];
 
             const results = await Promise.all(functionsList.map(async (foo) => foo(prize)));
-
             const result = results.find((resultObject) => resultObject);
 
             if (result) {

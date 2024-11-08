@@ -14,3 +14,5 @@ export const unitAmount = (amount: number, assetKey: keyof Assets): integer => r
 
 export const roundAmount = (amount: number, assetId: keyof Assets): number =>
     unitAmount(amount, assetId) / DECIMALS[assetId];
+
+export const toAsset = (amount: number | integer, assetKey: keyof Assets): number => amount / DECIMALS[assetKey];
