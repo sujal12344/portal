@@ -133,8 +133,12 @@ export const getItemsOnPage = (data: IGetItemsOnPage): any[] => {
             }
 
             case getOrderByTypes(t).farmPower: {
-                const aFarmPower = a.farmingPower;
-                const bFarmPower = b.farmingPower;
+                let aFarmPower = a.farmingPower;
+                let bFarmPower = b.farmingPower;
+                if (a.type === 'TRTL') {
+                    aFarmPower = a.basePower;
+                    bFarmPower = b.basePower;
+                }
                 if (aFarmPower > bFarmPower) {
                     return orderDirectionValues[0];
                 }

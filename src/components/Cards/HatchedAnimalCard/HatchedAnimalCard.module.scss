@@ -29,10 +29,16 @@
     margin-top: 20px;
     width: 5rem;
 }
+
 .img,
 .footer {
     position: relative;
     z-index: 1;
+}
+
+.tooltipImg {
+    filter: invert(1);
+    scale: 1.4;
 }
 
 .btn {

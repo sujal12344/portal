@@ -28,6 +28,11 @@ abstract class CommonCouponsService extends AbstractDataFetcher {
         return Math.min(price, availableCoupons) as integer;
     };
 
+    calculateSpentCouponsTurtles = (price: integer, availableCoupons: integer): integer => {
+        const halfPrice = price / 2;
+        return (halfPrice + Math.max(halfPrice - availableCoupons, 0)) as integer;
+    };
+
     getActionsCheckDay = async (userAddress: addressId) => {
         const { data } = await this.helperService.fetchData<Array<ContractIntegerData<`.*_actions_check_day`>>>(
             urlString(`addresses/data/${this.DAPP_ADDRESS}`, { matches: `.*_${userAddress}_actions_check_day` }),

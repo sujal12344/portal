@@ -25,7 +25,7 @@ function useDiscountedPrice(price: integer | undefined | null, calculateHalf?: b
     if (calculateHalf) {
         return {
             discountedPrice: couponsService.calculateDiscountedPriceTurtles(price, coupons),
-            spentCoupons: couponsService.calculateSpentCoupons(price, coupons) as integer,
+            spentCoupons: couponsService.calculateSpentCouponsTurtles(price, coupons) as integer,
             originalPrice: price,
         };
     }

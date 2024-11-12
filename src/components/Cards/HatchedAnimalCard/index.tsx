@@ -8,9 +8,9 @@ import { IArtefact } from '$shared/types';
 import { AnimalColorsProps, AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
-import icoTooltip from '$/assets/sprite/tooltip.svg';
+import questionMark from '$/assets/svg/tooltip.svg';
+import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
 import Swal from '$/components/Swal';
-import Icon from '$/components/common/Icon';
 import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
 import { ROUTES } from '$/constants';
@@ -117,12 +117,35 @@ const HatchedAnimalCard: FC<IProps> = ({
         setAnimal(animal);
     };
 
+    const ImageCover = {
+        [AnimalType.DUCKS]: (
+            <img
+                src="/ducks/hatched.svg"
+                alt="Duck Cover"
+                className={cn(st.img, imgClassName)}
+                style={{ scale: '2' }}
+            />
+        ),
+        [AnimalType.TURTLES]: (
+            <img src={turtleShadow} alt="Turtle Cover" className={cn(st.img, imgClassName)} style={{ scale: '3' }} />
+        ),
+        [AnimalType.MUTANTS]: (
+            <img src={questionMark} alt="Mutant Cover" className={cn(st.img, st.tooltipImg, imgClassName)} />
+        ),
+        [AnimalType.CANINES]: (
+            <img src={questionMark} alt="Canine Cover" className={cn(st.img, st.tooltipImg, imgClassName)} />
+        ),
+        [AnimalType.FELINES]: (
+            <img src={questionMark} alt="Feline Cover" className={cn(st.img, st.tooltipImg, imgClassName)} />
+        ),
+    };
+
     return (
         <>
             <Card
                 isAuth
                 className={cn(st.card, className)}
-                cover={<Icon className={cn(st.img, imgClassName)} item={icoTooltip} />}
+                cover={ImageCover[animalTypeUpper]}
                 footer={{
                     text: <Trans i18nKey={`${animalType}_incubator.claim.claim_btn_ready`} />,
                     className: st.footer,
