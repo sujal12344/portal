@@ -4,7 +4,7 @@ COPY ./src /app/src
 COPY ./backend /app/backend
 COPY ./shared /app/shared
 WORKDIR /app/backend
-RUN npm install pm2 -g
+RUN npm install pm2 -g && pm2 install pm2-logrotate
 RUN npm install bull-repl -g
 ENV PUPPETEER_SKIP_DOWNLOAD true
 RUN npm install -f --production

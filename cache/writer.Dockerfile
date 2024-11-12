@@ -22,7 +22,7 @@ COPY ./cache-writer-service/yarn.lock /app/
 COPY ./cache-writer-service/ecosystem.config.js /app
 WORKDIR /app/
 ENV NODE_OPTIONS="--max-old-space-size=12000"
-RUN yarn --prod && yarn global add pm2
+RUN yarn --prod && yarn global add pm2 && pm2 install pm2-logrotate
 EXPOSE 8005
 
 ENTRYPOINT pwd && ls -lah && pm2-runtime start ecosystem.config.js

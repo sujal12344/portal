@@ -26,7 +26,7 @@ RUN apt-get update \
   --no-install-recommends \
   && rm -rf /var/lib/apt/lists/*
 COPY ./locar-1.0.0.tgz /app/
-RUN npm install pm2 -g
+RUN npm install pm2 -g && pm2 install pm2-logrotate
 COPY yarn.lock /app/
 COPY config-overrides.js /app/
 COPY --from=build-stage /app/build/ /app/build

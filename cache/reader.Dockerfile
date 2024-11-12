@@ -18,7 +18,7 @@ COPY ./cache-reader-service/tsconfig.json /app/
 COPY ./cache-reader-service/ecosystem.config.js /app
 WORKDIR /app/
 RUN npm install
-RUN npm install -g pm2
+RUN npm install -g pm2 && pm2 install pm2-logrotate
 EXPOSE 8005
 
 ENTRYPOINT pwd && ls -lah && pm2-runtime start ecosystem.config.js
