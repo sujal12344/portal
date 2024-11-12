@@ -29,6 +29,7 @@ import TabTrade from './smarties/TabTrade';
 // import TabRebirth from './smarties/TabRebirth';
 import TabMakeABid from '../DuckPage/smarties/TabMakeABid';
 import TabRebirth from './smarties/TabRebirth';
+import CosmeticItems from './smarties/CosmeticItems';
 
 interface Props {
     withoutHeader: boolean;
@@ -101,6 +102,8 @@ const AnimalPage: FC<Props> = ({ withoutHeader, animal }) => {
                                 animalType={animal}
                             />
                         </div>
+
+                        <CosmeticItems animalType={animal} />
                     </div>
 
                     <div className={st.content}>

@@ -4,6 +4,7 @@ import { isAddress } from '$shared/domain/guards';
 import CommonMutantsService from '$shared/services/mutants/CommonMutantsService';
 import { IMutantDetails } from '$shared/types';
 import { IMutantDetailsV2 } from '$shared/types/mutants';
+import { AnimalConnection } from '$shared/types/animals';
 import { urlString } from '$shared/utils';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants/urls';
@@ -93,6 +94,14 @@ class FrontendMutantService extends CommonMutantsService {
             console.error('[ERROR][FETCH USER PAGE MUTANTS]', error);
             return [];
         }
+    };
+
+    fetchAnimalConnections = async (assetId: animalId): Promise<AnimalConnection[]> => {
+        const { data: { data = [] } = {} } = await this.helperService.http.get<{ data: AnimalConnection[] }>(
+            `${API_URL}/v2/mutants/${assetId}/connections`,
+        );
+
+        return data;
     };
 }
 

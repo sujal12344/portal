@@ -3,6 +3,7 @@ import { FC, useMemo, useState } from 'react';
 import { Redirect, Route, Switch, generatePath } from 'react-router-dom';
 
 import { MUTANT_COLORS } from '$shared/constants/mutants';
+import { AnimalType } from '$shared/types/animals';
 
 import AnimalTags from '$/components/animal/AnimalTags';
 import BackLink from '$/components/common/BackLink';
@@ -22,6 +23,7 @@ import TabFarming from './smarties/TabFarming';
 import TabMain from './smarties/TabMain';
 import TabSend from './smarties/TabSend';
 import TabTrade from './smarties/TabTrade';
+import CosmeticItems from '../AnimalPage/smarties/CosmeticItems';
 
 interface Props {
     withoutHeader: boolean;
@@ -110,6 +112,8 @@ const MutantPage: FC<Props> = ({ withoutHeader }) => {
                         <div className={st.tagsContainer}>
                             <AnimalTags data={tagsParams} className={st.tags} tagClassName={st.tag} size="medium" />
                         </div>
+
+                        <CosmeticItems animalType={AnimalType.MUTANTS} />
                     </div>
 
                     <div className={st.content}>

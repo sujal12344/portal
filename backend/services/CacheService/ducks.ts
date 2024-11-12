@@ -1,11 +1,13 @@
 import { isAddress } from '$shared/domain/guards';
 import { log } from '$shared/services/log';
-import type { CacheApi, DuckConnection, DuckProps, Pagination, Sort } from '$shared/types';
+import type { CacheApi, DuckProps, Pagination, Sort } from '$shared/types';
 import { toRecord } from '$shared/utils';
 
 import { Paged } from '$shared/types/cache-api';
+import { AnimalConnection } from '$shared/types/animals';
 import BadRequestException from '../../exceptions/BadRequestException';
 import { get, getMany, getPaginated } from './common';
+import { DuckConnection } from '$shared/types/ducks';
 
 export const fetchDucksProps = async (filters: {
     assetId?: duckId | duckId[];
@@ -19,23 +21,24 @@ export const fetchDucksProps = async (filters: {
 export const fetchDucksConnections = async (filters: {
     assetId?: duckId | duckId[];
     lockedOn?: addressId;
-}): Promise<Record<duckId, DuckConnection[]>> => {
+}): Promise<Record<duckId, AnimalConnection[]>> => {
     try {
         const connections = await getMany<DuckConnection>('/v1/ducks-connections', filters);
+        return connections
+            .map((props) => ({ ...props, animalId: props.duckId }))
+            .reduce((res, connection) => {
+                if (connection.animalId in res) {
+                    return {
+                        ...res,
+                        [connection.animalId]: [...res[connection.animalId], connection],
+                    };
+                }
 
-        return connections.reduce((res, connection) => {
-            if (connection.duckId in res) {
                 return {
                     ...res,
-                    [connection.duckId]: [...res[connection.duckId], connection],
+                    [connection.animalId]: [connection],
                 };
-            }
-
-            return {
-                ...res,
-                [connection.duckId]: [connection],
-            };
-        }, {});
+            }, {});
     } catch (e) {
         log('[ERROR][FETCH DUCKS CONNECTIONS]', e);
 

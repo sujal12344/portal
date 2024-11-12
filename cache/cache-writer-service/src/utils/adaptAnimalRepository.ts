@@ -19,11 +19,13 @@ const CANINES_INCUBATOR_DAPP_ADDRESS = configService.getValue('CANINES_INCUBATOR
 const CANINES_BREEDER_DAPP_ADDRESS = configService.getValue('CANINES_BREEDER_DAPP_ADDRESS');
 const FELINES_INCUBATOR_DAPP_ADDRESS = configService.getValue('FELINES_INCUBATOR_DAPP_ADDRESS');
 const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAPP_ADDRESS');
+const MUTANT_BREEDER_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDER_DAPP_ADDRESS');
+const MUTANT_INCUBATOR_DAPP_ADDRESS = configService.getValue('MUTANT_INCUBATOR_DAPP_ADDRESS');
 
 const responseAnimalRepository = (
     incubator: string,
     breeder: string,
-    repository: Exclude<AnimalsRepository, typeof mutantsRepository>,
+    repository: AnimalsRepository,
     animal: string,
     achievementsProcessor:
         | DucksAchievementsProcessor
@@ -65,6 +67,12 @@ const animalConfig = {
         breederDappAddress: FELINES_BREEDER_DAPP_ADDRESS,
         repository: felinesRepository,
         achievementsProcessor: FelinesAchievementsProcessor.getInstance(),
+    },
+    MTNT: {
+        incubatorDappAddress: MUTANT_INCUBATOR_DAPP_ADDRESS,
+        breederDappAddress: MUTANT_BREEDER_DAPP_ADDRESS,
+        repository: mutantsRepository,
+        achievementsProcessor: MutantsAchievementsProcessor.getInstance(),
     },
 };
 

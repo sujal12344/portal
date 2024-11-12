@@ -187,7 +187,7 @@ const mutantsRepository = {
             : assetIds;
 
         return MutantConnectionModel.aggregate([
-            ...when(assetIdsFilter.length > 0, { $match: { mutantId: { $in: assetIdsFilter as any } } }),
+            ...when(assetIdsFilter.length > 0, { $match: { animalId: { $in: assetIdsFilter as any } } }),
             ...joinSingle({ from: 'nfts', to: 'item', on: `$assetId=nfts.assetId` }),
             ...projectConnection(),
         ]);

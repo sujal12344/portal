@@ -4,7 +4,7 @@ import type { UserAnimalsFilters } from '../../types';
 import { joinSingle, joinSingleWith, joinWith, rebase } from '../../utils/aggregate-helpers';
 
 export const projectConnection = (): [PipelineStage.Project] => [
-    { $project: { _id: 0, assetId: 1, turtleId: 1, type: 1, item: 1, connectedAt: 1 } },
+    { $project: { _id: 0, assetId: 1, animalId: 1, type: 1, item: 1, connectedAt: 1 } },
 ];
 
 export const joinTurtleConnections = ({
@@ -21,7 +21,7 @@ export const joinTurtleConnections = ({
         where: [
             {
                 $match: {
-                    $expr: { $eq: ['$turtleId', '$$assetId'] },
+                    $expr: { $eq: ['$animalId', '$$assetId'] },
                 },
             },
             ...joinSingle({ from: 'nfts', to: 'item', on: `$assetId=nfts.assetId` }),

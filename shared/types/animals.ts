@@ -241,3 +241,10 @@ export interface AnimalColorsProps {
         [key: string]: string;
     };
 }
+
+export interface AnimalConnection {
+    animalId: string;
+    assetId: string;
+    type: string;
+    item: Nft;
+}

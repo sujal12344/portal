@@ -2,10 +2,11 @@
 import { getAddress } from '$shared/domain/constants';
 import { isAddress } from '$shared/domain/guards';
 import CommonDucksService from '$shared/services/ducks';
-import type { DuckConnection, IDuckDetails, WithHuntParams } from '$shared/types';
+import type { IDuckDetails, WithHuntParams } from '$shared/types';
 import { IDuckDetailsLocked, IDuckDetailsV2, IPets } from '$shared/types/ducks';
 import { WithRentalParams } from '$shared/types/hunt';
 import { urlString } from '$shared/utils';
+import { AnimalConnection } from '$shared/types/animals';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
 
@@ -259,8 +260,8 @@ class FrontendDucksService extends CommonDucksService {
         return data?.data;
     };
 
-    fetchDuckConnections = async (assetId: duckId): Promise<DuckConnection[]> => {
-        const { data: { data = [] } = {} } = await this.helperService.http.get<{ data: DuckConnection[] }>(
+    fetchAnimalConnections = async (assetId: animalId): Promise<AnimalConnection[]> => {
+        const { data: { data = [] } = {} } = await this.helperService.http.get<{ data: AnimalConnection[] }>(
             `${API_URL}/v2/ducks/${assetId}/connections`,
         );
 

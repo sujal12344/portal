@@ -31,6 +31,13 @@ export type TArtefacts = {
     };
 };
 
+export interface DuckConnection {
+    duckId: string;
+    assetId: string;
+    type: string;
+    item: Nft;
+}
+
 /**
  * @deprecated
  */
@@ -244,13 +251,6 @@ export interface DuckProps {
     offspring?: duckId | ducklingId;
     parents?: duckId[];
     grownFrom?: ducklingId;
-}
-
-export interface DuckConnection {
-    duckId: string;
-    assetId: string;
-    type: string;
-    item: Nft;
 }
 
 export enum Season {

@@ -21,3 +21,5 @@ const arrayDapp = [
 ];
 
 export const isFakeAnimal = ({ issuer }: { issuer: string }) => arrayDapp.every((item) => item !== issuer);
+
+export const isJackpot = (name: string) => !!name.split('-')[2] && name.endsWith('JU');

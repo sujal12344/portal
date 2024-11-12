@@ -67,14 +67,14 @@ const ducksRepository = {
         await DuckPropsModel.updateMany({}, { $set: { achievements: [] } }).exec();
     },
 
-    upsertDuckConnection: async (connection: {
-        duckId: string;
+    upsertConnection: async (connection: {
+        animalId: string;
         assetId: string;
         type: string;
         connectedAt: Date;
     }): Promise<void> => {
         await DuckConnectionModel.updateOne(
-            { duckId: connection.duckId, assetId: connection.assetId },
+            { duckId: connection.animalId, assetId: connection.assetId },
             { $set: connection },
             { upsert: true },
         ).exec();
@@ -179,8 +179,8 @@ const ducksRepository = {
         }
     },
 
-    removeConnection: async (connection: Partial<DuckConnection>) => {
-        return DuckConnectionModel.deleteMany(connection).exec();
+    removeConnection: async ({ animalId, type }: { animalId: string; type: string }) => {
+        return DuckConnectionModel.deleteMany({ duckId: animalId, type }).exec();
     },
 
     updateProductivity: async (data: Array<{ genotype: string; productivity: number }> = []) => {

@@ -71,14 +71,14 @@ const turtlesRepository = {
         await TurtlePropsModel.updateMany({}, { $set: { achievements: [] } }).exec();
     },
 
-    upsertTurtleConnection: async (connection: {
-        turtleId: string;
+    upsertConnection: async (connection: {
+        animalId: string;
         assetId: string;
         type: string;
         connectedAt: Date;
     }): Promise<void> => {
         await TurtleConnectionModel.updateOne(
-            { turtleId: connection.turtleId, assetId: connection.assetId },
+            { turtleId: connection.animalId, assetId: connection.assetId },
             { $set: connection },
             { upsert: true },
         ).exec();
@@ -150,8 +150,8 @@ const turtlesRepository = {
         await TurtlePropsModel.updateOne({ assetId }, { $set: { excluded: true } }).exec();
     },
 
-    removeConnection: async (connection: Partial<TurtleConnection>) => {
-        return TurtleConnectionModel.deleteMany(connection).exec();
+    removeConnection: async ({ animalId, type }: { animalId: string; type: string }) => {
+        return TurtleConnectionModel.deleteMany({ turtleId: animalId, type }).exec();
     },
 
     updateMutantOffspring: async (offspring: string, parent: string): Promise<void> => {

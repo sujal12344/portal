@@ -24,6 +24,7 @@ import ImageCacheContext from './contexts/ImageCacheContext';
 import TabFarming from './smarties/TabFarming';
 import TabMain from './smarties/TabMain';
 import TabRebirth from './smarties/TabRebirth';
+import CosmeticItems from '../AnimalPage/smarties/CosmeticItems';
 import TabSend from './smarties/TabSend';
 import TabTrade from './smarties/TabTrade';
 
@@ -98,6 +99,8 @@ const TurtlePage: FC<Props> = ({ withoutHeader }) => {
                                 animalType={AnimalType.TURTLES}
                             />
                         </div>
+
+                        <CosmeticItems animalType={AnimalType.TURTLES} />
                     </div>
 
                     <div className={st.content}>

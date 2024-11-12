@@ -3,7 +3,6 @@ import { FC, useMemo, useState } from 'react';
 import { Redirect, Route, Switch } from 'react-router-dom';
 
 import { DUCK_COLORS } from '$shared/constants';
-import { isJackpot } from '$shared/domain/ducks';
 import { AnimalType } from '$shared/types/animals';
 
 import BackLink from '$/components/common/BackLink';
@@ -111,7 +110,7 @@ const DuckPage: FC<Props> = ({ withoutHeader }) => {
                                 />
                             </div>
 
-                            {!isJackpot(data) && <CosmeticItems />}
+                            <CosmeticItems />
                         </div>
 
                         <div className={st.content}>

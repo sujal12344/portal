@@ -5,6 +5,8 @@ import { findDataEntriesByValue } from '../../domain/filters';
 import { getConnectionTypeByName, getInvocation } from '../../domain/updates';
 import ducksRepository from '../../repositories/ducks';
 import { log } from '../../services/logger';
+import nftsRepository from '../../repositories/nfts';
+import { adaptAnimalRepository } from '../../utils/adaptAnimalRepository';
 import type { ParsedTransaction } from '../../types';
 
 const DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('DUCK_HOUSE_DAPP_ADDRESS');
@@ -27,11 +29,11 @@ const processNftConnections = async (transactions: ParsedTransaction[]) => {
                 .methods('stakeDuck')
                 .then(async ({ args, payments }) => {
                     const [assetId] = args as [string];
-                    const [{ assetId: duckId }] = payments;
+                    const [{ assetId: animalId }] = payments;
 
-                    await ducksRepository.upsertDuckConnection({
+                    await ducksRepository.upsertConnection({
                         assetId,
-                        duckId,
+                        animalId,
                         type: 'HOUSE',
                         connectedAt: transaction.timestamp,
                     });
@@ -42,17 +44,17 @@ const processNftConnections = async (transactions: ParsedTransaction[]) => {
                 .then(async ({ args }) => {
                     const [duckId] = args as [string];
 
-                    await ducksRepository.removeConnection({ duckId, type: 'HOUSE' });
+                    await ducksRepository.removeConnection({ animalId: duckId, type: 'HOUSE' });
                 });
             await ifInvokedBy(LEGACY_DUCK_HOUSE_DAPP_ADDRESS, LEGACY_MEGA_DUCK_HOUSE_DAPP_ADDRESS)
                 .methods('stakeDuck')
                 .then(async ({ args, payments }) => {
                     const [assetId] = args as [string];
-                    const [{ assetId: duckId }] = payments;
+                    const [{ assetId: animalId }] = payments;
 
-                    await ducksRepository.upsertDuckConnection({
+                    await ducksRepository.upsertConnection({
                         assetId,
-                        duckId,
+                        animalId,
                         type: 'HOUSE',
                         connectedAt: transaction.timestamp,
                     });
@@ -63,19 +65,21 @@ const processNftConnections = async (transactions: ParsedTransaction[]) => {
                 .then(async ({ args }) => {
                     const [duckId] = args as [string];
 
-                    await ducksRepository.removeConnection({ duckId, type: 'HOUSE' });
+                    await ducksRepository.removeConnection({ animalId: duckId, type: 'HOUSE' });
                 });
 
             await ifInvokedBy(WEARABLES_DAPP_ADDRESS)
                 .methods('wearItemToDuck')
                 .then(async ({ payments }) => {
-                    const [{ assetId: duckId }, { assetId }] = payments;
+                    const [{ assetId: animalId }, { assetId }] = payments;
                     const { key } = findDataEntriesByValue(assetId, transaction.stateUpdates.dataEntries);
                     const [, , artefactName] = key.match(REGEXP.ITEM.WORN);
+                    const type = (await nftsRepository.getNftByAssetId(animalId)).type;
+                    const { repository } = adaptAnimalRepository(type);
 
-                    await ducksRepository.upsertDuckConnection({
+                    await repository.upsertConnection({
                         assetId,
-                        duckId,
+                        animalId,
                         type: getConnectionTypeByName(artefactName),
                         connectedAt: transaction.timestamp,
                     });
@@ -84,14 +88,16 @@ const processNftConnections = async (transactions: ParsedTransaction[]) => {
             await ifInvokedBy(WEARABLES_DAPP_ADDRESS)
                 .methods('wearXItemsToDuck')
                 .then(async ({ payments }) => {
-                    const [{ assetId: duckId }, ...items] = payments;
-
+                    const [{ assetId: animalId }, ...items] = payments;
                     for (const { assetId } of items) {
                         const { key } = findDataEntriesByValue(assetId, transaction.stateUpdates.dataEntries);
                         const [, , artefactName] = key.match(REGEXP.ITEM.WORN);
-                        await ducksRepository.upsertDuckConnection({
+                        const type = (await nftsRepository.getNftByAssetId(animalId)).type;
+                        const { repository } = adaptAnimalRepository(type);
+
+                        await repository.upsertConnection({
                             assetId,
-                            duckId,
+                            animalId,
                             type: getConnectionTypeByName(artefactName),
                             connectedAt: transaction.timestamp,
                         });
@@ -102,10 +108,12 @@ const processNftConnections = async (transactions: ParsedTransaction[]) => {
                 .methods('removeItemFromDuck')
                 .then(async ({ args, payments }) => {
                     const [burnItem, artefactName] = args;
-                    const [{ assetId: duckId }] = payments;
+                    const [{ assetId: animalId }] = payments;
+                    const type = (await nftsRepository.getNftByAssetId(animalId)).type;
+                    const { repository } = adaptAnimalRepository(type);
 
-                    await ducksRepository.removeConnection({
-                        duckId,
+                    await repository.removeConnection({
+                        animalId,
                         type: getConnectionTypeByName(artefactName.toString()),
                     });
                 });

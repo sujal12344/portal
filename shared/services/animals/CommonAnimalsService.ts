@@ -6,6 +6,7 @@ import {
     IAnimalDetailsLocked,
     IAnimalDetailsV2,
     IAnimalsParamsFromGenotype,
+    AnimalConnection,
 } from '$shared/types/animals';
 import {
     attempt,
@@ -366,6 +367,14 @@ abstract class CommonAnimalsService {
             return await this.farmingService.addFarmingProductionOne(animalDetails);
         }
         return animalDetails;
+    };
+
+    fetchAnimalConnections = async (assetId: animalId): Promise<AnimalConnection[]> => {
+        const { data: { data = [] } = {} } = await this.helperService.http.get<{ data: AnimalConnection[] }>(
+            `${this.API_URL}/v2/${this.ANIMAL_PATH}/${assetId}/connections`,
+        );
+
+        return data;
     };
 }
 

@@ -67,14 +67,14 @@ const caninesRepository = {
         await CaninePropsModel.updateMany({}, { $set: { achievements: [] } }).exec();
     },
 
-    upsertCanineConnection: async (connection: {
-        canineId: string;
+    upsertConnection: async (connection: {
+        animalId: string;
         assetId: string;
         type: string;
         connectedAt: Date;
     }): Promise<void> => {
         await CanineConnectionModel.updateOne(
-            { canineId: connection.canineId, assetId: connection.assetId },
+            { canineId: connection.animalId, assetId: connection.assetId },
             { $set: connection },
             { upsert: true },
         ).exec();
@@ -144,8 +144,8 @@ const caninesRepository = {
         await CaninePropsModel.updateOne({ assetId }, { $set: { excluded: true } }).exec();
     },
 
-    removeConnection: async (connection: Partial<CanineConnection>) => {
-        return CanineConnectionModel.deleteMany(connection).exec();
+    removeConnection: async ({ animalId, type }: { animalId: string; type: string }) => {
+        return CanineConnectionModel.deleteMany({ canineId: animalId, type }).exec();
     },
 
     updateProductivity: async (data: Array<{ genotype: string; productivity: number }> = []) => {

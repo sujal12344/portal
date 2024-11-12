@@ -1,0 +1,205 @@
+@import 'src/styles/mixins';
+@import 'src/styles/colors';
+
+.cosmeticItemsList {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+.locked {
+    opacity: 0.4;
+}
+.jackpotLocked {
+    opacity: 0.9;
+}
+
+.itemContainer {
+    position: relative;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.cosmeticItem {
+    @include square(74);
+    @include radius(8);
+    border: 2px solid $color-dark-gray;
+    background: rgba(12, 12, 12, 0.25);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2px;
+
+    .selectText {
+        opacity: 0.3;
+        display: none;
+    }
+    .removeText {
+        opacity: 0.3;
+        display: none;
+    }
+    .cancel {
+        display: none;
+        color: $color-red;
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        height: auto;
+        width: auto;
+        padding: 0;
+    }
+
+    &:not(.inactive):hover .selectText,
+    .selectText.isOpen {
+        display: block;
+    }
+
+    &:not(.inactive):hover .removeText,
+    .selectText.isOpen {
+        display: block;
+        position: absolute;
+        top: 1px;
+        height: auto;
+        width: auto;
+        padding: 0;
+        color: $color-red;
+    }
+
+    &:not(.inactive):hover .cancel {
+        display: inline-flex;
+    }
+
+    &.inactive {
+        cursor: default;
+    }
+}
+
+.itemName {
+    text-align: center;
+    padding-top: 7px;
+}
+
+.emptySelection {
+    padding: 15px;
+    text-align: center;
+    color: $color-dark;
+    font-weight: 500;
+    line-height: 25px;
+}
+
+.selectionItem {
+    @include radius(12);
+    width: 94px;
+    padding: 4px 10px;
+    cursor: pointer;
+    text-align: center;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+}
+
+.marketplaceLink {
+    color: var(--color-yellow);
+    text-decoration: underline;
+    transition: opacity 0.2s linear;
+
+    &:hover {
+        color: var(--color-yellow);
+        opacity: 0.8;
+    }
+}
+
+.selectionTooltip {
+    @include radius(15);
+    max-width: 320px;
+    width: max-content;
+    position: absolute;
+    background: rgba(12, 12, 12, 0.25);
+    border: 2px solid $color-dark-gray;
+    backdrop-filter: blur(24px);
+    bottom: 100%;
+    margin-bottom: 14px;
+    animation: scale 0.2s ease-in-out forwards;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        margin-left: -5px;
+        border-width: 9px;
+        border-style: solid;
+        border-color: $color-dark-gray transparent transparent transparent;
+    }
+}
+
+.removeTooltip {
+    @include radius(15);
+    max-width: 320px;
+    width: max-content;
+    position: absolute;
+    background: rgba(12, 12, 12, 0.25);
+    border: 2px solid $color-dark-gray;
+    backdrop-filter: blur(24px);
+    bottom: 100%;
+    margin-bottom: 14px;
+    animation: scale 0.2s ease-in-out forwards;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        margin-left: -5px;
+        border-width: 9px;
+        border-style: solid;
+        border-color: $color-dark-gray transparent transparent transparent;
+    }
+}
+
+.selection {
+    @include scroll-touch(y);
+    @include hide-scroll();
+    display: flex;
+    flex-wrap: wrap;
+    max-height: 230px;
+    width: max-content;
+    max-width: 320px;
+    padding: 21px 11px 19px;
+    gap: 8px;
+
+    @include media_768 {
+        max-height: 330px;
+        max-width: 120px;
+    }
+}
+
+.selectionImage {
+    height: 80px;
+}
+
+.removeTitle {
+    color: $color-dark;
+}
+
+@keyframes scale {
+    0% {
+        transform: scale(0);
+    }
+
+    80% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.removeButtonText {
+    font-size: 12px;
+}

@@ -175,7 +175,7 @@ const turtlesRepository = {
             : assetIds;
 
         return TurtleConnectionModel.aggregate([
-            ...when(assetIdsFilter.length > 0, { $match: { turtleId: { $in: assetIdsFilter as any } } }),
+            ...when(assetIdsFilter.length > 0, { $match: { animalId: { $in: assetIdsFilter as any } } }),
             ...joinSingle({ from: 'nfts', to: 'item', on: `$assetId=nfts.assetId` }),
             ...projectConnection(),
         ]);

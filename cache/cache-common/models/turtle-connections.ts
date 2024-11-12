@@ -1,7 +1,7 @@
 import { model, Schema } from 'mongoose';
 
 export interface TurtleConnection {
-    turtleId: string;
+    animalId: string;
     assetId: string;
     type:
         | 'BACK'
@@ -19,12 +19,12 @@ export interface TurtleConnection {
 }
 
 const turtleConnectionSchema = new Schema<TurtleConnection>({
-    turtleId: { type: Schema.Types.String, index: true },
+    animalId: { type: Schema.Types.String, index: true },
     assetId: { type: Schema.Types.String, index: true },
     type: { type: Schema.Types.String, index: true },
     connectedAt: { type: Schema.Types.Date },
 });
-turtleConnectionSchema.index({ turtleId: 1, assetId: 1 }, { unique: true });
+turtleConnectionSchema.index({ animalId: 1, assetId: 1 }, { unique: true });
 
 const TurtleConnectionModel = model<TurtleConnection>('TurtleConnection', turtleConnectionSchema, 'turtle-connections');
 

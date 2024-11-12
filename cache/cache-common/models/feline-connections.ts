@@ -1,7 +1,7 @@
 import { model, Schema } from 'mongoose';
 
 export interface FelineConnection {
-    felineId: string;
+    animalId: string;
     assetId: string;
     type:
         | 'BACK'
@@ -19,12 +19,12 @@ export interface FelineConnection {
 }
 
 const felineConnectionSchema = new Schema<FelineConnection>({
-    felineId: { type: Schema.Types.String, index: true },
+    animalId: { type: Schema.Types.String, index: true },
     assetId: { type: Schema.Types.String, index: true },
     type: { type: Schema.Types.String, index: true },
     connectedAt: { type: Schema.Types.Date },
 });
-felineConnectionSchema.index({ felineId: 1, assetId: 1 }, { unique: true });
+felineConnectionSchema.index({ animalId: 1, assetId: 1 }, { unique: true });
 
 const FelineConnectionModel = model<FelineConnection>('FelineConnection', felineConnectionSchema, 'feline-connections');
 

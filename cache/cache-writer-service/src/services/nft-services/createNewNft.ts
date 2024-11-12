@@ -252,7 +252,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         const genotype = `${genesTemplate}-${generation}`;
         const { breederDappAddress, incubatorDappAddress, repository, animal, achievementsProcessor } =
             adaptAnimalRepository(name);
-        const animalResponse = await repository.getOneAnimal(assetId);
+        const animalResponse = 'getOneAnimal' in repository && (await repository.getOneAnimal(assetId));
         let issueNumber: number;
 
         if (!animalResponse) {

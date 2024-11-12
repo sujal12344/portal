@@ -3,8 +3,8 @@ import { getAddress } from '$shared/domain/constants';
 import { isAddress } from '$shared/domain/guards';
 import CommonTurtlesService from '$shared/services/turtles';
 import { ITurtlesDetails } from '$shared/types';
-import { IAnimalDetailsV2 } from '$shared/types/animals';
-import { ITurtleDetailsLocked, ITurtleDetailsV2 } from '$shared/types/turtles';
+import { AnimalConnection, IAnimalDetailsV2 } from '$shared/types/animals';
+import { ITurtleDetailsV2, ITurtleDetailsLocked } from '$shared/types/turtles';
 import { urlString } from '$shared/utils';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
@@ -143,6 +143,14 @@ class FrontendTurtleService extends CommonTurtlesService {
                 turtle.canBreed &&
                 (forMutants ? this.isLastGeneration(turtle.name) : !this.isLastGeneration(turtle.name)),
         );
+    };
+
+    fetchAnimalConnections = async (assetId: turtleId): Promise<AnimalConnection[]> => {
+        const { data: { data = [] } = {} } = await this.helperService.http.get<{ data: AnimalConnection[] }>(
+            `${API_URL}/v2/turtles/${assetId}/connections`,
+        );
+
+        return data;
     };
 }
 

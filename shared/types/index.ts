@@ -32,7 +32,6 @@ export type {
     WithFertility,
     WithRarityParams,
     DuckProps,
-    DuckConnection,
 } from './ducks';
 export type { IDuckling, IWithLevel, DucklingParams, Duckling } from './ducklings';
 export type { ISocialProviderUserData } from './social-provider';

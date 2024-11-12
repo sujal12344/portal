@@ -4,7 +4,7 @@ import { UserMutantsFilters } from '../../types/mutants-api';
 import { joinSingle, joinSingleWith, joinWith, rebase } from '../../utils/aggregate-helpers';
 
 export const projectConnection = (): [PipelineStage.Project] => [
-    { $project: { _id: 0, assetId: 1, mutantId: 1, type: 1, item: 1, connectedAt: 1 } },
+    { $project: { _id: 0, assetId: 1, animalId: 1, type: 1, item: 1, connectedAt: 1 } },
 ];
 
 export const joinMutantConnections = ({
@@ -21,7 +21,7 @@ export const joinMutantConnections = ({
         where: [
             {
                 $match: {
-                    $expr: { $eq: ['$mutantId', '$$assetId'] },
+                    $expr: { $eq: ['$animalId', '$$assetId'] },
                 },
             },
             ...joinSingle({ from: 'nfts', to: 'item', on: `$assetId=nfts.assetId` }),

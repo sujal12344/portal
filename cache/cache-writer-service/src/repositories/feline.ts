@@ -67,14 +67,14 @@ const felinesRepository = {
         await FelinePropsModel.updateMany({}, { $set: { achievements: [] } }).exec();
     },
 
-    upsertFelineConnection: async (connection: {
-        felineId: string;
+    upsertConnection: async (connection: {
+        animalId: string;
         assetId: string;
         type: string;
         connectedAt: Date;
     }): Promise<void> => {
         await FelineConnectionModel.updateOne(
-            { felineId: connection.felineId, assetId: connection.assetId },
+            { felineId: connection.animalId, assetId: connection.assetId },
             { $set: connection },
             { upsert: true },
         ).exec();
@@ -144,8 +144,8 @@ const felinesRepository = {
         await FelinePropsModel.updateOne({ assetId }, { $set: { excluded: true } }).exec();
     },
 
-    removeConnection: async (connection: Partial<FelineConnection>) => {
-        return FelineConnectionModel.deleteMany(connection).exec();
+    removeConnection: async ({ animalId, type }: { animalId: string; type: string }) => {
+        return FelineConnectionModel.deleteMany({ felineId: animalId, type }).exec();
     },
 
     updateProductivity: async (data: Array<{ genotype: string; productivity: number }> = []) => {

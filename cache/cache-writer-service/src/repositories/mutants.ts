@@ -1,4 +1,4 @@
-import { NftsModel } from '../../../cache-common/models';
+import { MutantConnectionModel, NftsModel } from '../../../cache-common/models';
 import MutantPropsModel, { MutantProps } from '../../../cache-common/models/mutant-props';
 import { LocalCacheAnimal } from '../types';
 
@@ -121,6 +121,23 @@ const mutantsRepository = {
                 },
             },
         ]).exec();
+    },
+
+    upsertConnection: async (connection: {
+        animalId: string;
+        assetId: string;
+        type: string;
+        connectedAt: Date;
+    }): Promise<void> => {
+        await MutantConnectionModel.updateOne(
+            { felineId: connection.animalId, assetId: connection.assetId },
+            { $set: connection },
+            { upsert: true },
+        ).exec();
+    },
+
+    removeConnection: async ({ animalId, type }: { animalId: string; type: string }) => {
+        return MutantConnectionModel.deleteMany({ felineId: animalId, type }).exec();
     },
 
     addCleaningCheck: async (assetIds: string[]): Promise<void> => {
