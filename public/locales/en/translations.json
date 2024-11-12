@@ -1882,10 +1882,6 @@
                 "content": "<blue>Tactical card game</blue>. Duck’s <magenta>rarity, generation, achievements</magenta> and <magenta>genes</magenta> give player different cards and damage amplification. Ducks can be automaticly rented to other players.<br /><guide>Guide</guide>",
                 "maximize_reward": "Maximize reward/mo"
             },
-            "metarace": {
-                "title": "Metarace",
-                "content": "<blue>3D racing game</blue> combining cybersport and NFT. Race cool trucks and compete with others for rewards in $RACE in multiple game modes. Your truck stats, <magenta>such as speed, control, and weight</magenta>, directly depends on the <magenta>rarity of the duck</magenta>.<br /><guide>Guide</guide>"
-            },
             "collection": {
                 "title": "Collection",
                 "content": "<blue>Strategy in building a collection</blue> of rare and unique ducks made in collaboration with the most popular WavesDucks players and artists."
@@ -1912,11 +1908,6 @@
             "farming": {
                 "title": "Farming power",
                 "value": "{{value}} EGG/mo"
-            },
-            "metarace": {
-                "speed": "Speed",
-                "weight": "Weight",
-                "control": "Control"
             },
             "duckhunt": {
                 "per_day": "Per day"
@@ -3351,10 +3342,6 @@
                 "wars": {
                     "title": "Duck Wars",
                     "description": "Card battle game"
-                },
-                "metarace": {
-                    "title": "Metarace",
-                    "description": "3D crypto races"
                 }
             }
         },
@@ -3661,10 +3648,6 @@
                 "share_token": {
                     "title": "Collective farm share tokens",
                     "text": "Special kind of tokens that entitles you to regular payouts in EGG. You get them as a reward for winning in Duck Wars or when investing directly in one of the collective farms."
-                },
-                "game_token": {
-                    "title": "Third-party game tokens",
-                    "text": "Custom tokens introduced by the game mode developers within the Metaverse. One of such tokens is RACE, specifically designed to award the winners in MetaRace."
                 }
             },
             "monetization": {
@@ -3935,12 +3918,7 @@
                 "play_and_earn": {
                     "item": {
                         "title": "2. Play and Earn",
-                        "text": "Metarace is a 3D play-to-earn game that combines esports and NFTs. You have to collect eggs while driving a truck. The more unique your duck driver, the better the performance of your vehicle.",
                         "buttons": {
-                            "metarace": {
-                                "title": "Metarace <span>Earn $RACE</span>",
-                                "description": "3D crypto races"
-                            },
                             "duck_wars": {
                                 "title": "Duck Wars <span>Earn $vEGG</span>",
                                 "description": "Tactical card battles"
@@ -3952,10 +3930,6 @@
                                 "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
                             }
                         }
-                    },
-                    "content": {
-                        "pros": "Extreme fun! Racing against friends or other rival players can be a great way to break up your daily routine. Metarace has regular tournaments where you can win valuable prizes.",
-                        "cons": "Income is brought only through winnings in tournaments, outside of them, the game is a fun pastime."
                     }
                 },
                 "move_and_earn": {
