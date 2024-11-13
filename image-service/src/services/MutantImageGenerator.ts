@@ -2,9 +2,12 @@ import { Worlds } from '$shared/enums';
 import type { DuckConnections } from '$shared/types';
 
 import type { MutariumProperties, StakingItemProperties } from '../types';
-import { fileResolver, folderContents, readFile } from '../utils';
-import { COMMON_DUCK_STYLE, DUCK_PARAMETER, WORLD } from './imageGenerator/constants';
 import { COMMON_TURTLE_STYLE, TURTLE_PARAMETER } from './imageGenerator/constantsTurtle';
+import { COMMON_DUCK_STYLE, DUCK_PARAMETER } from './imageGenerator/constants';
+import { fileResolver, folderContents, readFile } from '../utils';
+import { CANINE_PARAMETER, COMMON_CANINE_STYLE } from './imageGenerator/constantsCanine';
+import { COMMON_FELINE_STYLE, FELINE_PARAMETER } from './imageGenerator/constantsFeline';
+
 
 const STYLES = folderContents('/styles');
 const ITEMS = folderContents('/items');
@@ -83,6 +86,12 @@ class MutantImageGenerator {
         if (geneClass == 'D') {
             return DUCK_PARAMETER.leftWing[gene.toUpperCase()];
         }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.leftWing[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.leftWing[gene.toUpperCase()];
+        }
         return TURTLE_PARAMETER.leftWing[gene];
     }
 
@@ -91,6 +100,12 @@ class MutantImageGenerator {
         const gene = this.geneParts[15];
         if (geneClass == 'D') {
             return DUCK_PARAMETER.tail[gene.toUpperCase()];
+        }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.tail[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.tail[gene.toUpperCase()];
         }
         return TURTLE_PARAMETER.tail[gene];
     }
@@ -101,6 +116,12 @@ class MutantImageGenerator {
         if (geneClass == 'D') {
             return DUCK_PARAMETER.rightWing[gene.toUpperCase()];
         }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.rightWing[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.rightWing[gene.toUpperCase()];
+        }
         return TURTLE_PARAMETER.rightWing[gene];
     }
 
@@ -109,6 +130,12 @@ class MutantImageGenerator {
         const gene = this.geneParts[5];
         if (geneClass == 'D') {
             return DUCK_PARAMETER.eyes[gene.toUpperCase()];
+        }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.eyes[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.eyes[gene.toUpperCase()];
         }
         return TURTLE_PARAMETER.eyes[gene];
     }
@@ -119,6 +146,12 @@ class MutantImageGenerator {
         if (geneClass == 'D') {
             return DUCK_PARAMETER.beak[gene.toUpperCase()];
         }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.beak[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.beak[gene.toUpperCase()];
+        }
         return TURTLE_PARAMETER.beak[gene];
     }
 
@@ -127,6 +160,12 @@ class MutantImageGenerator {
         const gene = this.geneParts[3];
         if (geneClass == 'D') {
             return DUCK_PARAMETER.eyebrows[gene.toUpperCase()];
+        }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.eyebrows[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.eyebrows[gene.toUpperCase()];
         }
         return TURTLE_PARAMETER.eyebrows[gene];
     }
@@ -137,6 +176,12 @@ class MutantImageGenerator {
         if (geneClass == 'D') {
             return DUCK_PARAMETER.body[gene.toUpperCase()];
         }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.body[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.body[gene.toUpperCase()];
+        }
         return TURTLE_PARAMETER.body[gene];
     }
 
@@ -145,6 +190,12 @@ class MutantImageGenerator {
         const gene = this.geneParts[9];
         if (geneClass == 'D') {
             return DUCK_PARAMETER.head[gene.toUpperCase()];
+        }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.head[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.head[gene.toUpperCase()];
         }
         return TURTLE_PARAMETER.head[gene];
     }
@@ -155,6 +206,12 @@ class MutantImageGenerator {
         if (geneClass == 'D') {
             return DUCK_PARAMETER.accessories[gene.toUpperCase()];
         }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.accessories[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.accessories[gene.toUpperCase()];
+        }
         return TURTLE_PARAMETER.accessories[gene];
     }
 
@@ -163,6 +220,12 @@ class MutantImageGenerator {
         const gene = this.geneParts[1];
         if (geneClass == 'D') {
             return DUCK_PARAMETER.onHead[gene.toUpperCase()];
+        }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.onHead[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.onHead[gene.toUpperCase()];
         }
         return TURTLE_PARAMETER.onHead[gene];
     }
@@ -191,6 +254,12 @@ class MutantImageGenerator {
 
                 if (geneClass == 'D') {
                     return COMMON_DUCK_STYLE[gene.toUpperCase()] || [];
+                }
+                if (geneClass == 'C') {
+                    return COMMON_CANINE_STYLE[gene.toUpperCase()] || [];
+                }
+                if (geneClass == 'F') {
+                    return COMMON_FELINE_STYLE[gene.toUpperCase()] || [];
                 }
                 return COMMON_TURTLE_STYLE[gene.toUpperCase()] || [];
             };
@@ -226,14 +295,14 @@ ${this.getOnHead()}
 ${this.getRightWing()}
 ${this.getEyebrows()}
 ${getItem(this.items.PET) ?? ''}
-${getItem(WORLD[this.world]) ?? ''}`;
+`;
     }
 
     getComputedStyles(): string {
         return `
 ${this.getMutantStyles()}
 ${this.mutariumProperties.styles}
-${getStyles(WORLD[this.world]) ?? ''}`;
+`;
     }
 
     getBodyParts(): string {
