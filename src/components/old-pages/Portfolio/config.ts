@@ -58,8 +58,8 @@ export const getItemsOnPage = (data: IGetItemsOnPage): any[] => {
             }
 
             case getOrderByTypes(t).eggProduction: {
-                const aEggProduction = parseFloat(a.farmingParams.farmingPower);
-                const bEggProduction = parseFloat(b.farmingParams.farmingPower);
+                const aEggProduction = parseFloat(a.farmingPower || a.farmingParams.estimatedFarmingPower);
+                const bEggProduction = parseFloat(b.farmingPower || b.farmingParams.estimatedFarmingPower);
 
                 if (aEggProduction > bEggProduction) {
                     return orderDirectionValues[0];
