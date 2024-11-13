@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import cn from 'classnames';
-import React from 'react';
+import React, { ComponentType } from 'react';
 import { connect } from 'react-redux';
 import { generatePath, Redirect, useParams } from 'react-router-dom';
 import { Trans, withTranslation } from 'react-i18next';
@@ -2985,7 +2985,9 @@ const mapStateToProps = (state) => ({
 // @ts-expect-error auto-switched from ts-ignore
 const mapDispatchToProps = (dispatch) => ({ actions: bindActionCreators(actions, dispatch) });
 
-const WrappedPortfolio = withTranslation('translations')(connect(mapStateToProps, mapDispatchToProps)(Portfolio));
+const WrappedPortfolio = withTranslation('translations')(
+    connect(mapStateToProps, mapDispatchToProps)(Portfolio) as ComponentType,
+);
 
 // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
 const PortfolioWrapper = (props) => {

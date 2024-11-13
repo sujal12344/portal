@@ -1,4 +1,4 @@
-import { Component } from 'react';
+import { Component, ComponentType } from 'react';
 import { isMobile } from 'react-device-detect';
 import { withTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
@@ -196,4 +196,6 @@ const mapDispatchToProps = (dispatch) => ({
     actions: bindActionCreators(actions, dispatch),
 });
 
-export default withTranslation('translations')(connect(mapStateToProps, mapDispatchToProps)(LoginPage));
+export default withTranslation('translations')(
+    connect(mapStateToProps, mapDispatchToProps)(LoginPage) as ComponentType,
+);

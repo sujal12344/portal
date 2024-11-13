@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ComponentType } from 'react';
 import { Trans, withTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 import { Redirect } from 'react-router-dom';
@@ -328,4 +328,6 @@ const mapStateToProps = (state) => ({ settings: state.settings, auth: state.auth
 // @ts-expect-error auto-switched from ts-ignore
 const mapDispatchToProps = (dispatch) => ({ actions: bindActionCreators(actions, dispatch) });
 
-export default withTranslation('translations')(connect(mapStateToProps, mapDispatchToProps)(CollectiveFarmsPage));
+export default withTranslation('translations')(
+    connect(mapStateToProps, mapDispatchToProps)(CollectiveFarmsPage) as ComponentType,
+);

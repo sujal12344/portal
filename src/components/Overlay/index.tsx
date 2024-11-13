@@ -1,5 +1,5 @@
 import cn from 'classnames';
-import { FC, ReactNode } from 'react';
+import { FC, ReactNode, ReactPortal } from 'react';
 import { createPortal } from 'react-dom';
 
 import Title from '$/components/common/Title';
@@ -63,7 +63,7 @@ const Overlay: FC<IProps> = (props) => {
         );
     };
 
-    return createPortal(renderOverlayBody(), document.body);
+    return createPortal(renderOverlayBody(), document.body) as ReactPortal;
 };
 
 export default Overlay;
