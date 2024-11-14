@@ -16,9 +16,17 @@ const issueNumberAnimalProcessor = async (type: string, model) => {
         let issueNumber = 1;
 
         for (const document of nftsCollection) {
-            const update = await model.updateOne({ assetId: document.assetId }, { $set: { issueNumber: issueNumber } });
-            if (update.acknowledged && update.matchedCount) {
-                issueNumber++;
+            if (type !== 'MTNT') {
+                const update = await model.updateOne(
+                    { assetId: document.assetId },
+                    { $set: { issueNumber: issueNumber } },
+                );
+                if (update.acknowledged && update.matchedCount) {
+                    issueNumber++;
+                }
+            } else {
+                const mutantNumber = document.name.split('-')[1];
+                await model.updateOne({ assetId: document.assetId }, { $set: { issueNumber: mutantNumber } });
             }
         }
 
