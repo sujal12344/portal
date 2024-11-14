@@ -20,6 +20,7 @@ import icoPool from './img/pool.svg';
 import icoPortfolio from './img/portfolio-logo.svg';
 import icoRentalplace from './img/rentalplace.svg';
 import icoStore from './img/store.png';
+import icoQuestion from './img/question-mark.svg';
 
 interface IProps {
     className?: string;
@@ -68,6 +69,13 @@ const SidebarNav: FC<IProps> = ({ className }) => {
             {isStatisticsEnabled && (
                 <SidebarNavItem path={ROUTES.STATISTICS} textKey="sidebar.nav.statistics" icon={icoPool} isBeta />
             )}
+            <SidebarNavItem
+                path={ROUTES.ITEM_CRAFTING}
+                textKey="header.item_crafting"
+                icon={icoQuestion}
+                isNew
+                imageClassName={st.questionIcon}
+            />
             <SidebarNavItem
                 path={ROUTES.COLLECTIVE_FARMS}
                 textKey="header.collective_farms"

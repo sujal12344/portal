@@ -44,6 +44,7 @@
     color: #ffffff;
     top: -27px;
     right: -45px;
+    z-index: 100;
 
     background: #d64422;
     padding: 3px 4px;
@@ -65,4 +66,10 @@
 .mutantsBreedingImage {
     width: 40px;
     height: 40px;
+}
+
+.questionIcon {
+    width: 30px;
+    height: 30px;
+    filter: invert(1);
 }
