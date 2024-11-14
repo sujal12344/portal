@@ -1639,6 +1639,23 @@ class Portfolio extends React.Component<IProps, IState> {
         }
     };
 
+    useMutariumArtefactHandler = async (itemId: string) => {
+        const { auth } = this.props;
+
+        try {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.redeemMutuarium,
+                auth.type,
+                itemId,
+                this.props.extraFee,
+            );
+            await waitForTransaction();
+            showSuccessMessage(this.props.t, 'Mutarium Activated!');
+        } catch (e) {
+            transactionService.handleException(e, ({ message }) => showErrorMessage(this.props.t, message, e));
+        }
+    };
+
     commonSelectArtefactForArtefact =
         (
             authServiceMethod: (
@@ -1815,6 +1832,10 @@ class Portfolio extends React.Component<IProps, IState> {
 
         if (artefactService.isShakeable(artefact.name)) {
             return this.useShakeItItem(artefact.assetId);
+        }
+
+        if (artefactService.isMutarium(artefact.name)) {
+            return this.useMutariumArtefactHandler(artefact.assetId);
         }
     };
 
