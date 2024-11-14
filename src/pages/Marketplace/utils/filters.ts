@@ -81,11 +81,7 @@ const getDefaultFilters = <T extends TFilteredOffers>(
         .filter((parameters) => {
             const genotype = parameters.name.split('-')[1];
             if (genotype.length === 16) {
-                const genesMutant = genotype
-                    ?.split('-')[1]
-                    .split('')
-                    .filter((_, ind) => ind % 2 === 1)
-                    .join('');
+                const genesMutant = (genotype.match(/.{1,2}/g) as string[]) || [];
                 return selectedGenes.some((selectedGene) => genesMutant?.includes(selectedGene));
             }
 

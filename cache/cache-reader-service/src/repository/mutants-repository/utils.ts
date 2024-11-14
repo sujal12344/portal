@@ -64,7 +64,6 @@ export const projectMarketMutant = (): PipelineStage => ({
     $project: {
         _id: 0,
         assetId: 1,
-        name: '$nft.name',
         owner: '$ownership.owner',
         genotype: '$props.genotype',
         generation: '$props.generation',
@@ -75,6 +74,7 @@ export const projectMarketMutant = (): PipelineStage => ({
         achievements: '$props.achievements',
         basePower: '$props.basePower',
         farmingPower: '$props.farmingPower',
+        description: '$props.description',
         mutantsWithSameGenotype: 1,
         mutantsWithSameGenesTemplate: 1,
         connections: 1,

@@ -1,6 +1,6 @@
 import { TFunction } from 'react-i18next';
 
-import { IMutantDetails } from '$shared/types';
+import { AuctionDetails } from '$shared/types';
 
 import { TSwalOptions } from '$/types/swal';
 import { getPrice } from '$/utils/ducks';
@@ -10,26 +10,22 @@ import { IProps as StatisticsProps } from '../../components/Statistics';
 interface IGetStatistics {
     isOwnedByCurrentAddress: boolean;
     bidsCount: number;
-    data: IMutantDetails;
+    data: AuctionDetails;
     highestBidValue: string;
     t: TFunction;
 }
 
 export const getStatistics = (params: IGetStatistics): StatisticsProps['items'] => {
-    const {
-        data: { auction },
-        highestBidValue,
-        t,
-    } = params;
+    const { data, highestBidValue, t } = params;
 
     return [
         {
             title: t('duckpage.main_tab.on_sale.statistics.initial_price'),
-            value: getPrice(auction?.startPrice, auction?.eggSell),
+            value: getPrice(data?.startPrice, data?.eggSell),
         },
         {
             title: t('duckpage.main_tab.on_sale.statistics.buyout_price'),
-            value: getPrice(auction?.instantPrice, auction?.eggSell),
+            value: getPrice(data?.instantPrice, data?.eggSell),
         },
         {
             title: t('duckpage.main_tab.on_sale.statistics.highest_bid'),

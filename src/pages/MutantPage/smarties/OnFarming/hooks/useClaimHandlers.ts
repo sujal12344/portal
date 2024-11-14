@@ -5,7 +5,7 @@ import { useParams } from 'react-router-dom';
 import swal from '@sweetalert/with-react';
 
 import { duckDetailsQueryKey } from '$/hooks/duck/useDuckDetails';
-import useMutantDetails from '$/hooks/mutant/useMutantDetails';
+import useMutantDetails from '$/hooks/mutant/useMutantDetailsV2';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
@@ -32,7 +32,7 @@ const useClaimHandlers = (): (() => void) => {
             const { transaction, waitForTransaction } = await transactionService.invokeAuthService(
                 authService.farmingMutantClaim,
                 authType,
-                data?.assetDetails.assetId,
+                data?.assetId,
                 extraFee,
             );
 

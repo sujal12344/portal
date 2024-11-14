@@ -6,7 +6,7 @@ import { IMutantDetailsLocked } from '$shared/types/mutants';
 import mutantsService from '$/services/api/mutants';
 import { isAssetId } from '$/utils/assets';
 
-const mutantDetailsV2QueryKey = (nftId: string): string[] => ['mutant-details-v2', nftId];
+export const mutantDetailsV2QueryKey = (nftId: string): string[] => ['mutant-details-v2', nftId];
 
 const useMutantDetailsV2 = (nftId: string): UseQueryResult<IMutantDetailsLocked> =>
     useQuery(

@@ -6,7 +6,7 @@ import { useHistory, useParams } from 'react-router-dom';
 
 import { ROUTES } from '$/constants';
 import { MutariumContext, useMutariumPrice } from '$/hooks/items/useMutariums';
-import useMutantDetails from '$/hooks/mutant/useMutantDetails';
+import useMutantDetails from '$/hooks/mutant/useMutantDetailsV2';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
@@ -43,7 +43,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.stakeMutantNFT,
                 authType,
-                data?.assetDetails?.assetId,
+                data?.assetId,
                 extraFee,
             );
 

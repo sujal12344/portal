@@ -96,7 +96,7 @@ const Mutant: FC<IProps> = (props) => {
     const tagsParams = {
         assetId,
         bgColor,
-        mutantNumber: issueNumber,
+        animalNumber: issueNumber,
         generationName,
         generationNumber,
         name,
@@ -106,6 +106,7 @@ const Mutant: FC<IProps> = (props) => {
         rarity: oldRarity,
         rarityColor: getRarityColor(oldRarity),
         stakedBefore: onFarming || farmingParams?.stakedBefore || !!farmingPower,
+        isMutant: true,
     };
 
     const claim = claimHandler(onFarming, farmingParams);
@@ -129,6 +130,7 @@ const Mutant: FC<IProps> = (props) => {
             buttonText,
             t,
         }),
+        className: st.whiteButton,
     };
 
     return (

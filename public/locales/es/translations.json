@@ -303,6 +303,7 @@
         "tooltips": {
             "spice_farming_power": "El poder agrícola total de todas tus tortugas en una playa combinadas. El poder agrícola global de tortugas es {{globalTurtleFarmPower}}. Y tu participación es {{share}}%.",
             "waves_farming_power": "El poder agrícola total de todos tus caninos en un muelle combinados. El poder agrícola global de caninos es {{globalCanineFarmPower}}. Y tu participación es {{share}}%.",
+            "mutants_farming_power": "El poder total de cultivo de todos tus mutantes en un mutarium combinado. El poder global de cultivo de mutantes es {{globalMutantFarmPower}}. Y tu participación es {{share}}%.",
             "pete_farming_power": "El poder agrícola total de todos tus felinos en un campo de batalla combinados. El poder agrícola global de felinos es {{globalFelineFarmPower}}. Y tu participación es {{share}}%.",
             "farming_power": "El número de EGG que pueden ser cultivados por tus patos en perchas (por mes). Total posible de EGG a cultivar por mes: {{perMonthProduction}}. Y tu participación es {{share}}%.",
             "farming_power_vegg": "El poder agrícola total de todos tus patos en una vpercha combinados. El poder agrícola global de patos es {{globalDuckFarmPowerVegg}}. Y tu participación es {{share}}%.",
@@ -1230,6 +1231,49 @@
         "locked": {
             "text": "La tortuga está bloqueada en otro contrato inteligente. ¡Para continuar, desbloquéalo primero!",
             "link": "Volver a la pestaña principal"
+        }
+    },
+    "mutantpage": {
+        "full_guide_link": "Guía Completa",
+        "farming": {
+            "removed_from_farming": "Has retirado el mutante de la granja.",
+            "successfully_claimed_egg": "¡Has reclamado EGGs con éxito!",
+            "successfully_claimed_vegg": "¡Has reclamado vEGGs con éxito!",
+            "successfully_claimed_spice": "¡Has reclamado SPICEs con éxito!",
+            "successfully_claimed_feed": "¡Has reclamado FEEDs con éxito!",
+            "successfully_claimed_rewards": "¡Has reclamado tus Recompensas con éxito!"
+        },
+        "farming_tab": {
+            "legacy_title": "Enviar a la granja <span>{{value}} EGG/mes</span>",
+            "title": "Enviar a la granja y obtener <span>recompensas</span>",
+            "button_free_text": "Enviar a la granja",
+            "button_text": "Enviar a la granja por {{value}} EGG, guardado {{spentValue}} EGG",
+            "rules": {
+                "title": "Reglas",
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/mutants#mutants-farming",
+                "text_1": "Para generar recompensas, <span>necesitas un mutarium del mismo color que el fondo del mutante que cuesta 4 EGG</span>. El mutarium no se puede vender, pero se puede usar con otro mutante.",
+                "text_2": "La fórmula de FarmPower del mutante es la misma que en Ducks Farms V2.",
+                "text_3": "Los mutantes granjean <span>$EGG/$SPICE</span> del pool AMM sin quema basado en su FarmPower.",
+                "text_4": "<span>10% del $SPICE </span> alimentado a los patitos Génesis va a los mutantes.",
+                "text_5": "<span>15% de vEGG</span> gastado por todos los usuarios va a los mutantes granjeando.",
+                "text_6": "<span>50% del límite de Feed aumentado</span> de cualquier usuario se asigna a los mutantes."
+            },
+            "automatically_purchase": "El mutarium se comprará automáticamente.",
+            "transaction_fee": "Tarifa de transacción {{value}} EGG.",
+            "mutarium": {
+                "with_mutarium_select": "Selecciona el color del mutarium:",
+                "with_mutarium_title": "Tienes un mutarium disponible.",
+                "without_mutarium_title": "No tienes mutarium.",
+                "without_mutarium_text": "El costo del mutarium es 4 EGG. El mutarium no se puede vender, pero se puede usar en otro mutante."
+            }
+        },
+        "main_tab": {
+            "actions": {
+                "farming": "Recompensas de Granja"
+            },
+            "on_farming": {
+                "claim_btn": "Reclamar Recompensas"
+            }
         }
     },
     "canine_page": {

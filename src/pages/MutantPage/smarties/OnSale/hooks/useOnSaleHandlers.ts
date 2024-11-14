@@ -6,7 +6,6 @@ import { useHistory, useLocation, useParams } from 'react-router-dom';
 import swal from '@sweetalert/with-react';
 
 import { ROUTES } from '$/constants';
-import useMutantDetails from '$/hooks/mutant/useMutantDetails';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useBids from '$/pages/MutantPage/hooks/useBids';
 import transactionService from '$/services/api/transaction';
@@ -18,6 +17,7 @@ import { EMutantTabs } from '$/types/mutant';
 import { ETurtleTabs } from '$/types/turtle';
 import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
+import useAuctionData from '$/hooks/animals/useAuctionData';
 
 import { getCanceledOptions, getCancelOptions } from '../config';
 
@@ -45,8 +45,8 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
     const isDuck = pathname.includes('duck');
     const isTurtle = pathname.includes('turtle');
     const isMutant = pathname.includes('mutant');
-    const { data: mutantData } = useMutantDetails(nftId);
-    const { auctionId, instantPrice, eggSell } = mutantData?.auction ?? {};
+    const { data: auctionData } = useAuctionData(nftId);
+    const { auctionId, instantPrice, eggSell } = auctionData ?? {};
     const { highestBid: { auctionId: bidAuctionId, bidId } = {} } = useBids();
 
     const authType = useSelector(authTypeSelector);

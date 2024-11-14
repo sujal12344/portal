@@ -28,7 +28,7 @@ export const getSuccessClaimMessage = ({ transaction, t }: IGetSuccessClaimMessa
     title: `Hooray!`,
     content: (
         <div>
-            {t('turtlepage.farming.successfully_claimed_spice')}
+            {t('mutantpage.farming.successfully_claimed_rewards')}
             <br />
             <a href={getWavesExplorerLink(transaction.id)} target="_blank" rel="noreferrer">
                 {t('portfolio.transaction_link')}

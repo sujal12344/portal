@@ -171,6 +171,7 @@
             "spice_farming_power": "Общая мощность фермы всех ваших черепах на пляже. Глобальная мощность фермы черепах составляет {{globalTurtleFarmPower}}. А ваша доля составляет {{share}}%.",
             "waves_farming_power": "Общая мощность фермы всех ваших собак на причале. Глобальная мощность фермы собак составляет {{globalCanineFarmPower}}. А ваша доля составляет {{share}}%.",
             "pete_farming_power": "Общая мощность фермы всех ваших кошек на поле битвы. Глобальная мощность фермы кошек составляет {{globalFelineFarmPower}}. А ваша доля составляет {{share}}%.",
+            "mutants_farming_power": "Общая сила фермерства от всех ваших мутантов в мутариуме. Глобальная сила фермерства мутантов составляет {{globalMutantFarmPower}}. Ваша доля составляет {{share}}%.",
             "farming_power": "Количество EGG, которое может быть собрано вашими утками на насестах (в месяц). Общее количество EGG для сбора в месяц: {{perMonthProduction}}. А ваша доля составляет {{share}}%.",
             "farming_power_vegg": "Общая мощность фермы всех ваших уток на vнасесте. Глобальная мощность фермы уток составляет {{globalDuckFarmPowerVegg}}. А ваша доля составляет {{share}}%.",
             "spice_to_claim": "Общее количество SPICE, доступное для получения сейчас от ваших черепах",
@@ -755,6 +756,49 @@
             "link": "Вернуться на главную вкладку"
         },
         "full_guide_link": "Полное руководство"
+    },
+    "mutantpage": {
+        "full_guide_link": "Полное руководство",
+        "farming": {
+            "removed_from_farming": "Вы удалили мутанта с фермы.",
+            "successfully_claimed_egg": "Вы успешно получили EGGs!",
+            "successfully_claimed_vegg": "Вы успешно получили vEGGs!",
+            "successfully_claimed_spice": "Вы успешно получили SPICEs!",
+            "successfully_claimed_feed": "Вы успешно получили FEEDs!",
+            "successfully_claimed_rewards": "Вы успешно получили свои награды!"
+        },
+        "farming_tab": {
+            "legacy_title": "Отправить на ферму <span>{{value}} EGG/мес</span>",
+            "title": "Отправить на ферму и получить <span>награды</span>",
+            "button_free_text": "Отправить на ферму",
+            "button_text": "Отправить на ферму за {{value}} EGG, сэкономлено {{spentValue}} EGG",
+            "rules": {
+                "title": "Правила",
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/mutants#mutants-farming",
+                "text_1": "Чтобы генерировать награды, <span>вам нужен мутариум того же цвета, что и фон мутанта, который стоит 4 EGG</span>. Мутариум нельзя продать, но можно использовать с другим мутантом.",
+                "text_2": "Формула FarmPower мутанта такая же, как и в Ducks Farms V2.",
+                "text_3": "Мутанты фармят <span>$EGG/$SPICE</span> из непылающего AMM пула на основе их FarmPower.",
+                "text_4": "<span>10% от $SPICE </span> кормленных патят Genesis идет мутантам.",
+                "text_5": "<span>15% vEGG</span> потраченных всеми пользователями идет мутантам на ферме.",
+                "text_6": "<span>50% увеличенного предела корма</span> любого пользователя идет мутантам."
+            },
+            "automatically_purchase": "Мутариум будет куплен автоматически.",
+            "transaction_fee": "Комиссия за транзакцию {{value}} EGG.",
+            "mutarium": {
+                "with_mutarium_select": "Выберите цвет мутариума:",
+                "with_mutarium_title": "У вас есть доступный мутариум.",
+                "without_mutarium_title": "У вас нет мутариума.",
+                "without_mutarium_text": "Стоимость мутариума составляет 4 EGG. Мутариум нельзя продать, но можно использовать для другого мутанта."
+            }
+        },
+        "main_tab": {
+            "actions": {
+                "farming": "Фармить Награды"
+            },
+            "on_farming": {
+                "claim_btn": "Получить Награды"
+            }
+        }
     },
     "canine_page": {
         "full_guide_link": "Полное руководство",

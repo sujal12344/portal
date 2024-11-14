@@ -1,6 +1,8 @@
 import { DUCK_GENERATION_NAMES, genesisCanines, genesisDucks, genesisFelines, genesisTurtles } from '$shared/constants';
 import { ARTEFACT_TYPE } from '$shared/enums';
 
+import { EItemTypes } from '../../types';
+
 export const COLORS_ITEMS = [
     {
         name: 'Y',
@@ -115,8 +117,8 @@ export const TURTLE_GENES_ITEMS = Object.entries(genesisTurtles).map(([name, { l
     title,
 }));
 export const MUTANT_GENES_ITEMS = [
-    ...GENES_ITEMS.map((item) => ({ name: `D${item.name}`, title: item.title })),
-    ...TURTLE_GENES_ITEMS.map((item) => ({ name: `T${item.name}`, title: item.title })),
+    ...GENES_ITEMS.map((item) => ({ name: `D${item.name}`, title: item.title, type: EItemTypes.DUCKS })),
+    ...TURTLE_GENES_ITEMS.map((item) => ({ name: `T${item.name}`, title: item.title, type: EItemTypes.TURTLES })),
 ];
 export const FELINE_GENES_ITEMS = Object.entries(genesisFelines).map(([name, { languageTag: title }]) => ({
     name,

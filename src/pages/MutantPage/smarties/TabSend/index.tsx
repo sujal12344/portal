@@ -10,7 +10,7 @@ import Button from '$/components/common/Button';
 import Input from '$/components/common/Input';
 import Text from '$/components/common/Text';
 import { ROUTES } from '$/constants';
-import useMutantDetails from '$/hooks/mutant/useMutantDetails';
+import useMutantDetails from '$/hooks/mutant/useMutantDetailsV2';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
@@ -47,7 +47,7 @@ const TabSend: FC = () => {
                     authService.transferNft,
                     authType,
                     recipient,
-                    data?.assetDetails.assetId,
+                    data?.assetId,
                 );
 
                 await waitForTransaction();

@@ -32,6 +32,7 @@ const spiceIntegrationTime = new Date('2022-10-12T10:08:19.000Z');
  * xmasrage: Duck born on xmas 2021
  * grownup: Duck raised from baby duck
  * valentine: Duck born on valentine 2022
+ * millesimal: Every 1000th duck (1000th, 2000th, ...)
  */
 
 abstract class AnimalsAchievementsProcessor {

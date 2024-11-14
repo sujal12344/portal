@@ -187,43 +187,35 @@ export const getOrderByTypes = (t) => ({
 });
 
 export const allMutantFarmData = (mutants) => {
-    const data = {
+    const mutantsToClaim = {
+        EGG: 0,
+        VEGG: 0,
         SPICE: 0,
         FEED: 0,
-        VEGG: 0,
-        EGG: 0,
     };
-    const globalFarmingData = {
-        SPICE: 0,
-        FEED: 0,
-        VEGG: 0,
-        EGG: 0,
-    };
-    const userFarmingData = {
-        SPICE: 0,
-        FEED: 0,
-        VEGG: 0,
-        EGG: 0,
-    };
+    let userMutantsFarmingPower = 0;
+    let globalMutantsFarmingPower = 0;
+
     mutants.forEach((mutant) => {
-        if (mutant.farmingData) {
-            Object.values(mutant.farmingData).forEach((farm) => {
-                if (farm.typeReward && data.hasOwnProperty(farm.typeReward)) {
-                    data[farm.typeReward] += farm.toClaim;
-                }
-                if (farm.typeReward && userFarmingData.hasOwnProperty(farm.typeReward)) {
-                    userFarmingData[farm.typeReward] += farm.farmingParams.farmingPower;
-                }
-                if (farm.typeReward && globalFarmingData.hasOwnProperty(farm.typeReward)) {
-                    globalFarmingData[farm.typeReward] = farm.farmingParams.globalFarmingPower;
+        if (mutant.farmingParams) {
+            Object.entries(mutant.farmingParams).forEach(([key, value]) => {
+                if (value && typeof value === 'object' && 'toClaim' in value) {
+                    mutantsToClaim[key] += value.toClaim;
                 }
             });
+
+            globalMutantsFarmingPower = mutant.farmingParams.EGG.global;
+        }
+
+        if (mutant.farmingPower) {
+            userMutantsFarmingPower += mutant.farmingPower;
         }
     });
 
     return {
-        totalToClaim: data,
-        userFarminPower: userFarmingData,
-        totalGlobalFarmingData: globalFarmingData,
+        totalToClaim: mutantsToClaim,
+        userMutantsFarmingPower,
+        userShareMutantsFarmingPower: ((userMutantsFarmingPower / globalMutantsFarmingPower) * 100).toFixed(2),
+        globalMutantsFarmingPower,
     };
 };

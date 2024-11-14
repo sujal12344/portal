@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
 
-import useMutantDetails from '$/hooks/mutant/useMutantDetails';
+import useMutantDetails from '$/hooks/mutant/useMutantDetailsV2';
 import { getGenes } from '$/utils/ducks';
 
 import useMutantMarketPrice from './useMutantMarketPrice';

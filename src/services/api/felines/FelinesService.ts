@@ -2,7 +2,7 @@
 import { getAddress } from '$shared/domain/constants';
 import { isAddress } from '$shared/domain/guards';
 import CommonFelinesService from '$shared/services/felines';
-import { IAnimalDetails, IAnimalDetailsV2 } from '$shared/types/animals';
+import { IAnimalDetails, IAnimalDetailsLocked, IAnimalDetailsV2 } from '$shared/types/animals';
 import { urlString } from '$shared/utils';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
@@ -60,13 +60,12 @@ class FrontendFelinesService extends CommonFelinesService {
         return data;
     };
 
-    fetchOneAnimalDetailsV2 = async (nftId: string): Promise<any> => {
+    fetchOneAnimalDetailsV2 = async (nftId: string): Promise<IAnimalDetailsLocked> => {
         const [feline] = await Promise.all([this.getOneAnimalDetailsV2(nftId, true)]);
         return feline;
     };
 
-    fetchUserPageFelinesV2 = async (address: addressId): Promise<any> => {
-        const allFelineFromUser: Array<{ [key: string]: any }> = [];
+    fetchUserPageFelinesV2 = async (address: addressId): Promise<IAnimalDetailsLocked[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -80,23 +79,16 @@ class FrontendFelinesService extends CommonFelinesService {
 
             const { data: result } = data;
 
-            result.data.forEach((feline: IAnimalDetailsV2) => {
-                const felineDetails = {
-                    ...feline,
-                    issueNumber: feline.issueNumber,
+            const allFelineFromUser: IAnimalDetailsLocked[] = result.data.map((feline: IAnimalDetailsV2) => ({
+                ...feline,
 
-                    onFarming: !feline?.locks
-                        ? false
-                        : feline.locks?.some(
-                              (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
-                          ),
-                    onSale: feline.locks?.some(
-                        (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
-                    ),
-                };
-
-                allFelineFromUser.push(felineDetails);
-            });
+                onFarming: feline.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+                ),
+                onSale: feline.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                ),
+            }));
 
             return allFelineFromUser;
         } catch (error) {

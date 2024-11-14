@@ -36,10 +36,13 @@ const OnFarming: FC = () => {
     const handleUnstake = useUnstakeHandler();
     const handleClaim = useClaimHandlers();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
-
     if (!data) {
         return null;
     }
+    const disabled =
+        Object.values(data.farmingParams).filter(
+            (item) => typeof item === 'object' && 'toClaim' in item && item.toClaim > 0,
+        ).length === 0;
 
     return (
         <div className={st.content}>
@@ -56,7 +59,7 @@ const OnFarming: FC = () => {
 
             {isOwnedByCurrentAddress && (
                 <>
-                    <Button fluid className={st.btn} size="big" onClick={handleClaim}>
+                    <Button fluid className={st.btn} size="big" onClick={handleClaim} disabled={disabled}>
                         {t('mutantpage.main_tab.on_farming.claim_btn')}
                     </Button>
                     <Button fluid className={st.btn} color="darkGray" size="big" onClick={handleUnstake}>

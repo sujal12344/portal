@@ -207,31 +207,27 @@ class FrontendDucksService extends CommonDucksService {
             );
             const { data: result } = data;
 
-            const allDucksFromUser: IDuckDetailsLocked[] = result.data.map((duck: IDuckDetailsV2) => {
-                const duckDetails: IDuckDetailsLocked = {
-                    ...duck,
-                    onFarming: duck.locks.some(
-                        (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
-                    ),
-                    onFarmingVegg: duck.locks.some(
-                        (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.veggFarming,
-                    ),
-                    onSale: duck.locks.some(
-                        (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
-                    ),
-                    inRental: duck.locks.some(
-                        (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.rental,
-                    ),
-                    inWars: duck.locks.some(
-                        (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.wars,
-                    ),
-                    inHunt: duck.locks.some(
-                        (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.hunt,
-                    ),
-                };
-
-                return duckDetails;
-            });
+            const allDucksFromUser: IDuckDetailsLocked[] = result.data.map((duck: IDuckDetailsV2) => ({
+                ...duck,
+                onFarming: duck.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+                ),
+                onFarmingVegg: duck.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.veggFarming,
+                ),
+                onSale: duck.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                ),
+                inRental: duck.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.rental,
+                ),
+                inWars: duck.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.wars,
+                ),
+                inHunt: duck.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.hunt,
+                ),
+            }));
 
             return allDucksFromUser;
         } catch (error) {

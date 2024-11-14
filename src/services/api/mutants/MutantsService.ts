@@ -3,7 +3,7 @@ import { getAddress } from '$shared/domain/constants';
 import { isAddress } from '$shared/domain/guards';
 import CommonMutantsService from '$shared/services/mutants/CommonMutantsService';
 import { IMutantDetails } from '$shared/types';
-import { IMutantDetailsV2 } from '$shared/types/mutants';
+import { IMutantDetailsLocked, IMutantDetailsV2 } from '$shared/types/mutants';
 import { AnimalConnection } from '$shared/types/animals';
 import { urlString } from '$shared/utils';
 
@@ -57,7 +57,6 @@ class FrontendMutantService extends CommonMutantsService {
     };
 
     fetchUserPageMutantsV2 = async (address: addressId): Promise<any> => {
-        const allMutantsFromUser: Array<{ [key: string]: any }> = [];
         if (!isAddress(address)) {
             return [];
         }
@@ -71,23 +70,16 @@ class FrontendMutantService extends CommonMutantsService {
 
             const { data: result } = data;
 
-            result.data.forEach((mutant: IMutantDetailsV2) => {
-                const mutantDetails = {
-                    ...mutant,
-                    issueNumber: mutant.issueNumber,
+            const allMutantsFromUser: IMutantDetailsLocked[] = result.data.map((mutant: IMutantDetailsV2) => ({
+                ...mutant,
 
-                    onFarming: !mutant?.locks
-                        ? false
-                        : mutant.locks?.some(
-                              (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
-                          ),
-                    onSale: mutant.locks?.some(
-                        (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
-                    ),
-                };
-
-                allMutantsFromUser.push(mutantDetails);
-            });
+                onFarming: mutant.locks?.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+                ),
+                onSale: mutant.locks?.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                ),
+            }));
 
             return allMutantsFromUser;
         } catch (error) {

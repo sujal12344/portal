@@ -34,10 +34,6 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
     protected DAPP_ADDRESS = MUTANT_FARMING_DAPP;
     private farmingGlobalsCache = new Cache<IFarmingGlobalsMutants>({ ttl: 5_000 });
 
-    fetchMutantOwnerForFarming = async (mutantId: string) => {
-        return await this.fetchDataByKey<Owner>(`${mutantId}_owner`);
-    };
-
     fetchMutantByAddress: (address: addressId) => Promise<IFarmParamsMutant[]> = async (address: addressId) => {
         const mutantsUserOnFarming = await this.fetchDataMatch<MutantOnFarmingOwner>(
             `address_${address}_asset_.*?_perchColor`,
@@ -94,6 +90,7 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
     ): Promise<IMutantDetailsV2> => {
         const { estimatedBasePower, EGG, VEGG, SPICE, FEED } = await this.fetchFarmingPower(
             animal.assetId,
+            animal.owner,
             animal.name,
             animal.basePower,
             animal.farmingPower,
@@ -133,6 +130,7 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
         const MutantWithProduction = mutants.map(async (mutant) => {
             const { farmingPower, estimatedBasePower, EGG, VEGG, SPICE, FEED } = await this.fetchFarmingPower(
                 mutant.assetId,
+                mutant.owner,
                 mutant.name,
                 mutant.basePower,
                 mutant.farmingPower,
@@ -202,6 +200,7 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
 
     fetchFarmingPower = async (
         animalId: string,
+        owner: string,
         name: string,
         basePower: number | undefined,
         farmingPower: number | undefined,
@@ -226,8 +225,6 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
                 (entry) => entry.key === `global_lastCheck_interest_${category}`,
             )?.value;
 
-            const data = await this.fetchMutantOwnerForFarming(animalId);
-            const owner = data?.value;
             if (farmingPower && owner) {
                 const assetInfo = await this.fetchDataByKeys<LastCheckInterest | FarmingPower | Claimed>([
                     `address_${owner}_asset_${animalId}_lastCheckInterest_${category}`,

@@ -61,7 +61,7 @@ const getTags = (params: IGetTags): TGetTags[] => {
             tooltipText: t('animal.genotype'),
         },
         {
-            isRender: !withoutGeneration,
+            isRender: !withoutGeneration && !isMutant,
             content: generationName,
             id: `generation_${assetId}`,
             mod: bgColor,

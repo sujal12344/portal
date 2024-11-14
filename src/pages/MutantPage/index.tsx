@@ -36,7 +36,6 @@ const MutantPage: FC<Props> = ({ withoutHeader }) => {
     const mutantData = useMutantParams(data, { cacheTs });
     const { color = '', mutantInfo, genoType } = mutantData || {};
     const contextValue = useMemo(() => ({ resetImageCache: () => setCacheTs(Date.now()) }), [setCacheTs]);
-
     if (!isAssetId(nftId)) {
         return (
             <Title size="h2" className={st.title}>
@@ -56,7 +55,7 @@ const MutantPage: FC<Props> = ({ withoutHeader }) => {
     const tagsParams = {
         assetId: nftId,
         bgColor: mutantData?.bgColor,
-        mutantNumber: data.issueNumber,
+        animalNumber: data.issueNumber,
         generationName: mutantData?.generationName,
         generationNumber: mutantData?.generationNumber,
         name: data.name,
@@ -107,7 +106,7 @@ const MutantPage: FC<Props> = ({ withoutHeader }) => {
                         />
 
                         <Title size="h2" className={st.title}>
-                            {data?.name}
+                            {mutantData?.mutantInfo.name}
                         </Title>
                         <div className={st.tagsContainer}>
                             <AnimalTags data={tagsParams} className={st.tags} tagClassName={st.tag} size="medium" />

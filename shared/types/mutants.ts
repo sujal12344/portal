@@ -70,11 +70,9 @@ export interface IMutantDetailsV2 {
     assetId: string;
     oldRarity: number;
     canBreed: boolean;
-    offspring: string | null;
     parents: string[];
     issueNumber: number;
     achievements: string[];
-    grownFrom: string | null;
     genotype: string;
     issueHeight: number;
     createdAt: string;

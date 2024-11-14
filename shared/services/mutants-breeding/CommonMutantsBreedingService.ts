@@ -347,7 +347,7 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
         return genFamily;
     };
 
-    addRarityMutants = async (listMutants) => {
+    addRarityMutants = async (listMutants: any[]): Promise<Array<AssetDetails & { rarity: number }>> => {
         const [allMutantsAmount] = await Promise.all([this.getRarityAmounts()]);
         const countFunc = (list, value) => {
             let count = 1;
@@ -371,14 +371,19 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
                 name: obj,
             };
         });
-        listMutants.forEach((obj) => {
+        const updatedMutants = listMutants.map((obj) => {
             const mutantName = obj.name.length < 16 ? obj.name : obj.name;
             const newCalMutant = newAmountMutant.find((mutant) => {
-                mutant.name === mutantName;
+                return mutant.name === mutantName;
             });
-            obj.rarity = calculateRarityMutant(newCalMutant?.amount || 1);
+            return {
+                ...obj,
+                name: obj.description, // mutants on transaction get their name with description property
+                rarity: calculateRarityMutant(newCalMutant?.amount || 1),
+            };
         });
-        return listMutants;
+
+        return updatedMutants;
     };
 
     getAllMuntantsMinted = withCache(() => this.fetchDataMatch<MutantsMinted>('stats_amount'), 60_000);

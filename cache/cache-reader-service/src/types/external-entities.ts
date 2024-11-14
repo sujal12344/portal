@@ -90,8 +90,6 @@ export interface MutantProps {
     achievements: string[];
     parents: string[];
     genotype: string;
-    offspring?: string;
-    grownFrom?: string;
     productivity?: number;
     basePower?: number;
     farmingPower?: number;

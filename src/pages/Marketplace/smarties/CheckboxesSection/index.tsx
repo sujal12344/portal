@@ -1,6 +1,8 @@
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { capitalize, singularize } from '$shared/utils';
+
 import Checkbox from '$/components/common/Checkbox';
 import Title from '$/components/common/Title';
 
@@ -10,7 +12,7 @@ import getCheckAll from './config';
 
 interface IProps {
     className?: string;
-    items: Array<{ name: string; title: string }>;
+    items: Array<{ name: string; title: string; type?: string }>;
     title: string;
     paramName:
         | 'colors'
@@ -95,7 +97,7 @@ const CheckboxesSection: FC<IProps> = ({ className, items = [], paramName, title
             </div>
 
             {isCheckboxVisible ? (
-                items.map(({ title, name }) => (
+                items.map(({ title, name, type }) => (
                     <Checkbox
                         key={name}
                         checked={currentParam.includes(name)}
@@ -103,7 +105,7 @@ const CheckboxesSection: FC<IProps> = ({ className, items = [], paramName, title
                         name={name}
                         onChange={handleChange}
                     >
-                        {t(title)}
+                        {type && `${singularize(capitalize(type))}:`} {t(title)}
                     </Checkbox>
                 ))
             ) : (

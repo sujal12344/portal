@@ -98,7 +98,6 @@ export interface MutantProps {
     issueNumber: number;
     achievements: string[];
     parents: string[];
-    offspring?: string;
     mutantsWithSameGenotype: number;
     mutantsWithSameGenesTemplate: number;
     excluded: boolean;

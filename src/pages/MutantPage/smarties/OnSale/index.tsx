@@ -4,7 +4,8 @@ import { useParams } from 'react-router-dom';
 
 import Button from '$/components/common/Button';
 import Title from '$/components/common/Title';
-import useMutantDetails from '$/hooks/mutant/useMutantDetails';
+import useMutantDetails from '$/hooks/mutant/useMutantDetailsV2';
+import useAuctionData from '$/hooks/animals/useAuctionData';
 
 import Bids from '../../components/Bids';
 import ContentBlock from '../../components/ContentBlock';
@@ -20,13 +21,13 @@ const OnSale: FC = () => {
     const { t } = useTranslation();
 
     const { data: mutantData } = useMutantDetails(nftId);
-
+    const { data: auctionDetails } = useAuctionData(nftId);
     const { isBids, bidsCount, highestBidValue } = useBids();
     const { handleRemove, handleAcceptHighestBid, handleInstantBuy } = useOnSaleHandlers();
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
 
-    if (!mutantData) {
+    if (!mutantData || !auctionDetails) {
         return null;
     }
 
@@ -38,12 +39,16 @@ const OnSale: FC = () => {
 
             <ContentBlock>
                 <Statistics
-                    items={getStatistics({ isOwnedByCurrentAddress, bidsCount, highestBidValue, data: mutantData, t })}
+                    items={getStatistics({
+                        isOwnedByCurrentAddress,
+                        bidsCount,
+                        highestBidValue,
+                        data: auctionDetails,
+                        t,
+                    })}
                 />
 
-                {mutantData.assetDetails.description && (
-                    <p className={st.description}>{mutantData.assetDetails.description}</p>
-                )}
+                {mutantData.name && <p className={st.description}>{mutantData.name}</p>}
             </ContentBlock>
 
             {isOwnedByCurrentAddress && (

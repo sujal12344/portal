@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
-import { useLocation, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 
 import { WAVES_DECIMALS } from '$shared/constants';
 import { IAuctionBidForAsset } from '$shared/types';
 
 import useBidsForAsset from '$/hooks/auctions/useBidsForAsset';
-import useMutantDetails from '$/hooks/mutant/useMutantDetails';
 import { getSellAssetName } from '$/utils/ducks';
+import useAuctionData from '$/hooks/animals/useAuctionData';
 
 type TBid = {
     amount: number;
@@ -39,15 +39,12 @@ type TUseBids = {
 
 const useBids = (): TUseBids => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { pathname } = useLocation();
 
-    const isMutant = pathname.includes('mutants');
-
-    const { data: mutantData } = useMutantDetails(isMutant ? nftId : '');
+    const { data: auctionDetails } = useAuctionData(nftId);
     const { data: newBids = [] } = useBidsForAsset(nftId);
 
-    const auctionId = mutantData?.auction?.auctionId;
-    const eggSell = mutantData?.auction?.eggSell;
+    const auctionId = auctionDetails?.auctionId;
+    const eggSell = auctionDetails?.eggSell;
 
     const bids = useMemo(
         () => newBids.filter(({ auctionId: bidAuctionId, status }) => bidAuctionId === auctionId && status === 'open'),

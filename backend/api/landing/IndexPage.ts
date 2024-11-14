@@ -180,9 +180,9 @@ const sendIndex = async (req, res) => {
                             sendFile(defaultPageParams);
                         }
                     }, 7000);
-                    const mutant = await mutantsService.getOneMutantDetails(parameter);
+                    const mutant = await mutantsService.getOneMutantDetailsV2(parameter);
                     _pageParams = {
-                        title: `${mutant.assetDetails.description}`,
+                        title: `${mutant.name}`,
                         description: `${mutant.name} mutant with farm power ${mutant.farmingPower.toFixed(
                             0,
                         )} – Waves Ducks`,

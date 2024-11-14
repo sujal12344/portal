@@ -2,7 +2,7 @@
 import { getAddress } from '$shared/domain/constants';
 import { isAddress } from '$shared/domain/guards';
 import CommonCaninesService from '$shared/services/canines';
-import { IAnimalDetails, IAnimalDetailsV2 } from '$shared/types/animals';
+import { IAnimalDetails, IAnimalDetailsLocked, IAnimalDetailsV2 } from '$shared/types/animals';
 import { urlString } from '$shared/utils';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
@@ -65,8 +65,7 @@ class FrontendCaninesService extends CommonCaninesService {
         return canines;
     };
 
-    fetchUserPageCanineV2 = async (address: addressId): Promise<any> => {
-        const allCaninesFromUser: Array<{ [key: string]: any }> = [];
+    fetchUserPageCanineV2 = async (address: addressId): Promise<IAnimalDetailsLocked[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -80,23 +79,18 @@ class FrontendCaninesService extends CommonCaninesService {
 
             const { data: result } = data;
 
-            result.data.forEach((canine: IAnimalDetailsV2) => {
-                const canineDetails = {
-                    ...canine,
-                    issueNumber: canine.issueNumber,
+            const allCaninesFromUser: IAnimalDetailsLocked[] = result.data.map((canine: IAnimalDetailsV2) => ({
+                ...canine,
 
-                    onFarming: !canine?.locks
-                        ? false
-                        : canine.locks?.some(
-                              (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
-                          ),
-                    onSale: canine.locks?.some(
-                        (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
-                    ),
-                };
-
-                allCaninesFromUser.push(canineDetails);
-            });
+                onFarming: !canine?.locks
+                    ? false
+                    : canine.locks?.some(
+                          (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+                      ),
+                onSale: canine.locks?.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                ),
+            }));
 
             return allCaninesFromUser;
         } catch (error) {

@@ -83,8 +83,7 @@ class FrontendTurtleService extends CommonTurtlesService {
         return turtles;
     };
 
-    fetchUserPageTurtleV2 = async (address: addressId): Promise<any> => {
-        const allTurtlesFromUser: Array<{ [key: string]: any }> = [];
+    fetchUserPageTurtleV2 = async (address: addressId): Promise<ITurtleDetailsLocked[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -98,23 +97,15 @@ class FrontendTurtleService extends CommonTurtlesService {
 
             const { data: result } = data;
 
-            result.data.forEach((turtle: IAnimalDetailsV2) => {
-                const turtleDetails = {
-                    ...turtle,
-                    issueNumber: turtle.issueNumber,
-
-                    onFarming: !turtle?.locks
-                        ? false
-                        : turtle.locks?.some(
-                              (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
-                          ),
-                    onSale: turtle.locks?.some(
-                        (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
-                    ),
-                };
-
-                allTurtlesFromUser.push(turtleDetails);
-            });
+            const allTurtlesFromUser: ITurtleDetailsLocked[] = result.data.map((turtle: IAnimalDetailsV2) => ({
+                ...turtle,
+                onFarming: turtle.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+                ),
+                onSale: turtle.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                ),
+            }));
 
             return allTurtlesFromUser;
         } catch (error) {

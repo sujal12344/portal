@@ -327,7 +327,8 @@
         "tooltips": {
             "spice_farming_power": "The total farming power from all your turtles on a beach combined. The global turtle farm power is {{globalTurtleFarmPower}}. And your share is {{share}}% .",
             "waves_farming_power": "The total farming power from all your canines on a docking combined. The global canine farm power is {{globalCanineFarmPower}}. And your share is {{share}}% .",
-            "pete_farming_power": "The total farming power from all your feline on a battleground combined. The global feline farm power is {{globalFelineFarmPower}}. And your share is {{share}}% .",
+            "pete_farming_power": "The total farming power from all your felines on a battleground combined. The global feline farm power is {{globalFelineFarmPower}}. And your share is {{share}}% .",
+            "mutants_farming_power": "The total farming power from all your mutants on a mutarium combined. The global mutant farm power is {{globalMutantFarmPower}}. And your share is {{share}}% .",
             "farming_power": "The number of EGG that can be farmed by your ducks on perches (per month). Total possible EGG to farm per month: {{perMonthProduction}}. And your share is {{share}}% ",
             "farming_power_vegg": "The total farming power from all your ducks on a vperch combined. The global duck farm power is {{globalDuckFarmPowerVegg}}. And your share is {{share}}% .",
             "spice_to_claim": "Total number of SPICE that can be claimed now from your turtles",
@@ -878,7 +879,7 @@
     },
     "mutarium": {
         "mutarium": "Mutarium",
-        "put_mutant": "Put a muntant in it to farm tokens",
+        "put_mutant": "Put a mutant in it to farm tokens",
         "select_mutant": "Select a Mutant",
         "select_mutant_alt": "Empty mutarium with a color"
     },
@@ -907,7 +908,8 @@
             "successfully_claimed_egg": "You have successfully claimed EGGs!",
             "successfully_claimed_vegg": "You have successfully claimed vEGGs!",
             "successfully_claimed_spice": "You have successfully claimed SPICEs!",
-            "successfully_claimed_feed": "You have successfully claimed FEEDs!"
+            "successfully_claimed_feed": "You have successfully claimed FEEDs!",
+            "successfully_claimed_rewards": "You have successfully claimed your Rewards!"
         },
         "farming_tab": {
             "legacy_title": "Send to farming <span>{{value}} EGG/mo</span>",

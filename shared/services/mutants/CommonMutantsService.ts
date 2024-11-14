@@ -257,71 +257,6 @@ abstract class CommonMutantsService {
         }));
     };
 
-    getOneMutantDetails = async (assetId: string) => {
-        try {
-            let [_result, mutantOnAuctionBalance, farmingOwner] = await Promise.all([
-                this.assetsService.fetchAssetDetails<AssetDetails>(assetId),
-                this.auctionService.fetchAssetBalance(assetId),
-                this.mutantsFarmingService.fetchMutantOwnerForFarming(assetId),
-            ]);
-            let mutantOwner: string | undefined = undefined;
-
-            let mutant: IMutantDetails = {
-                assetId: assetId,
-                assetDetails: _result,
-                name: this.getMutantNameFromGene(_result.description.split('-')[1]),
-                status: {
-                    onFarming: false,
-                    onSale: false,
-                    onXmasStable: false,
-                    stakedOnDuckHouse: false,
-                },
-            };
-
-            const rarityResponse = await this.mutantsBreedingService.addRarityMutants([mutant]);
-
-            const canBreedResponse = await this.mutantsBreedingService.addCanBreed([mutant]);
-
-            mutant = canBreedResponse[0];
-            mutant.status.onSale = mutantOnAuctionBalance > 0;
-
-            if (mutant.status.onSale) {
-                const auctionDetails = await this.auctionService.fetchLastAuctionDetails(assetId);
-
-                mutant.auction = auctionDetails;
-                mutant.assetDetails.owner = auctionDetails.owner;
-            }
-
-            if (mutant.assetDetails.description) {
-                const farmingPower = await this.mutantsFarmingService.addMutantsFarmPower(
-                    mutant.assetDetails.description,
-                );
-
-                mutant.farmingPower = farmingPower;
-            }
-
-            if (farmingOwner) {
-                const farmingInfo = await this.mutantsFarmingService.fetchFarmingDetails(assetId, farmingOwner.value);
-
-                mutant.status.onFarming = true;
-                mutant.farmingData = farmingInfo;
-                const resultGenotype = _result.description.split('-')[2];
-                mutant.mutariumColor = resultGenotype.split('')[1];
-                mutant.assetDetails.owner = farmingOwner.value;
-            }
-
-            if (!mutant.assetDetails.owner) {
-                mutantOwner = await this.helperService.getNftOwner(assetId);
-
-                mutant.assetDetails.owner = mutantOwner;
-            }
-            return mutant;
-        } catch (error) {
-            console.error('Error fetching mutant details:', error);
-            return undefined;
-        }
-    };
-
     getOneMutantDetailsV2 = async (nftId: string, details?: boolean): Promise<IMutantDetailsLocked> => {
         const { data } = await this.helperService.http.get<any>(urlString(`${this.API_URL}/v2/mutants/${nftId}`), {});
 
@@ -353,7 +288,7 @@ abstract class CommonMutantsService {
     getOneBreedingAnimal = async (
         callerAddress: addressId,
         hatchTxId: txId,
-    ): Promise<AssetDetails & WithRarityParams> => {
+    ): Promise<AssetDetails & { rarity: number }> => {
         const mutantId = await attempt(
             () => this.mutantsBreedingService.fetchMutantIdByHatchTx(callerAddress, hatchTxId),
             {

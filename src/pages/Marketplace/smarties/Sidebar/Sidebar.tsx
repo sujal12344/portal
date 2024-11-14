@@ -192,19 +192,23 @@ const Sidebar: FC<IProps> = ({ className }) => {
                                 items={COLORS_ITEMS_BACKGROUND()}
                             />
 
-                            <CheckboxesSection
-                                className={st.section}
-                                paramName="generations"
-                                title={t('marketplace.generations')}
-                                items={GENERATIONS_ITEMS}
-                            />
+                            {currentParam !== EItemTypes.MUTANTS && (
+                                <>
+                                    <CheckboxesSection
+                                        className={st.section}
+                                        paramName="generations"
+                                        title={t('marketplace.generations')}
+                                        items={GENERATIONS_ITEMS}
+                                    />
 
-                            <CheckboxesSection
-                                className={st.section}
-                                paramName="breeding"
-                                title={t('marketplace.breeding')}
-                                items={BREEDING_ITEMS}
-                            />
+                                    <CheckboxesSection
+                                        className={st.section}
+                                        paramName="breeding"
+                                        title={t('marketplace.breeding')}
+                                        items={BREEDING_ITEMS}
+                                    />
+                                </>
+                            )}
 
                             <CheckboxesSection
                                 className={st.section}

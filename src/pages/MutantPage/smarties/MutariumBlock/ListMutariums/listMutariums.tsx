@@ -8,7 +8,7 @@ import { isJackpot } from '$shared/domain/ducks';
 
 import Title from '$/components/common/Title';
 import { MutariumContext, useMutarium } from '$/hooks/items/useMutariums';
-import useMutantDetails from '$/hooks/mutant/useMutantDetails';
+import useMutantDetails from '$/hooks/mutant/useMutantDetailsV2';
 import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 
 import SelectedButton from '../SelectButton/SelectButton';
@@ -34,11 +34,11 @@ const ListMutariums: FC = () => {
         if (mutarium) {
             const listMutarium = Object.keys(mutarium).filter((key) => mutarium[key] > 0);
             setAvailableMutarium(listMutarium);
-            if (listMutarium.length === 0 && isJackpot({ name: data?.assetDetails?.description || '' })) {
+            if (listMutarium.length === 0 && isJackpot({ name: data.name || '' })) {
                 setAvailableMutarium(['A', 'B', 'C', 'D', 'G']);
             }
         }
-    }, [mutarium, data?.assetDetails?.description]);
+    }, [mutarium, data.name]);
 
     const handleButtonClick = (value: string) => {
         setSelectedValue(value);
@@ -57,7 +57,7 @@ const ListMutariums: FC = () => {
                 </div>
             );
         });
-    if (isJackpot({ name: data.assetDetails?.description || '' })) {
+    if (isJackpot({ name: data.name || '' })) {
         return (
             <ContentBlock className={st.perches}>
                 <Title as="p" size="h2" className={cn(st.perchTitle)}>

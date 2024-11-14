@@ -9,7 +9,6 @@ const convertMutantProps = (mutantProps: Internal.MutantProps): External.MutantP
     assetId: mutantProps.assetId,
     oldRarity: mutantProps.generation === 'J' ? 100 : calculateRarity(mutantProps.mutantsWithSameGenotype),
     rarity: mutantProps.generation === 'J' ? 100 : calculateRarity(mutantProps.mutantsWithSameGenesTemplate),
-    offspring: mutantProps.offspring,
     parents: mutantProps.parents,
     issueNumber: mutantProps.issueNumber,
     achievements: mutantProps.achievements,

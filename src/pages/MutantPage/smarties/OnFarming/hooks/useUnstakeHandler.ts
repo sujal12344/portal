@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { ROUTES } from '$/constants';
-import useMutantDetails, { mutantDetailsQueryKey } from '$/hooks/mutant/useMutantDetails';
+import useMutantDetails, { mutantDetailsV2QueryKey } from '$/hooks/mutant/useMutantDetailsV2';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { useRouteParams } from '$/hooks/react-router';
 import useAuth from '$/hooks/useAuth';
@@ -17,7 +17,7 @@ import { useImageCacheReset } from '../../../hooks';
 const useInvokeUnstake = (mutantId: string) => {
     const { authType } = useAuth();
     const { data: mutant } = useMutantDetails(mutantId);
-    const invalidateQueryCache = useInvalidateQueryCache(mutantDetailsQueryKey(mutantId));
+    const invalidateQueryCache = useInvalidateQueryCache(mutantDetailsV2QueryKey(mutantId));
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     return useEffectiveCallback(async () => {
@@ -28,7 +28,7 @@ const useInvokeUnstake = (mutantId: string) => {
         const { waitForTransaction } = await transactionService.invokeAuthService(
             authService.unstakeMutantNFT,
             authType,
-            mutant?.assetDetails?.assetId,
+            mutant?.assetId,
             extraFee,
         );
 

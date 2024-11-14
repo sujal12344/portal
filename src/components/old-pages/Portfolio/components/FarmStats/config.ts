@@ -24,9 +24,10 @@ interface typeReward {
     VEGG: number;
 }
 interface mutantsFarmingData {
-    totalGlobalFarmingData: typeReward;
     totalToClaim: typeReward;
-    userFarminPower: typeReward;
+    globalMutantsFarmingPower: number;
+    userShareMutantsFarmingPower: number;
+    userMutantsFarmingPower: number;
 }
 
 interface IGetItems {
@@ -172,6 +173,13 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
         },
         {
             isVisible: turtleTabs.includes(activeTab),
+            icon: spiceIcon,
+            value: separateThousands(Number((availableToClaim / DECIMALS.SPICE).toFixed(2))),
+            tooltipText: 'portfolio.tooltips.spice_to_claim',
+            title: 'portfolio.spice_to_claim',
+        },
+        {
+            isVisible: turtleTabs.includes(activeTab),
             value:
                 spiceTurtleProductionActive === '...'
                     ? spiceTurtleProductionActive
@@ -180,13 +188,6 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
             tooltipValues: { share: shareUserTurtleFarmPower, globalTurtleFarmPower: globalTurtleFarmingPower },
             icon: turtleSpiceIcon,
             title: 'portfolio.farming_power',
-        },
-        {
-            isVisible: turtleTabs.includes(activeTab),
-            icon: spiceIcon,
-            value: separateThousands(Number((availableToClaim / DECIMALS.SPICE).toFixed(2))),
-            tooltipText: 'portfolio.tooltips.spice_to_claim',
-            title: 'portfolio.spice_to_claim',
         },
         {
             isVisible:
@@ -340,6 +341,17 @@ export const getItems = ({ loaded, items, stats, activeTab, availableToClaim }: 
                     : Number(allMutantsDataFarming.totalToClaim.FEED.toFixed(2)),
             tooltipText: 'portfolio.tooltips.feed_to_claim_mutant',
             title: 'portfolio.feed_to_claim',
+        },
+        {
+            isVisible: mutantTabs.includes(activeTab),
+            value: allMutantsDataFarming.userMutantsFarmingPower,
+            tooltipText: 'portfolio.tooltips.mutants_farming_power',
+            tooltipValues: {
+                share: allMutantsDataFarming.userShareMutantsFarmingPower,
+                globalTurtleFarmPower: allMutantsDataFarming.globalMutantsFarmingPower,
+            },
+            icon: mutantIcon,
+            title: 'portfolio.farming_power',
         },
     ];
 };

@@ -10,7 +10,7 @@ import ExternalLink from '$/components/common/ExternalLink';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import { MutariumContext, useMutariumPrice } from '$/hooks/items/useMutariums';
-import useMutantDetails from '$/hooks/mutant/useMutantDetails';
+import useMutantDetails from '$/hooks/mutant/useMutantDetailsV2';
 
 import BulletList from '../../../DuckPage/components/BulletList';
 import ContentBlock from '../../../DuckPage/components/ContentBlock';
