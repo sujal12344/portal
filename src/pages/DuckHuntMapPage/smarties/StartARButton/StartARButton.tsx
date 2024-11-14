@@ -1,9 +1,8 @@
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 
-import arCube from '$/assets/sprite/ar-cube.svg';
+import arCube from '$/assets/svg/ar-cube.svg';
 import { requestDeviceOrientation } from '$/browser/permissions';
 import Button from '$/components/common/Button';
-import Icon from '$/components/common/Icon';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 
 import { arSceneOpenedAtom, eggIsNearAtom } from '../../state';
@@ -23,7 +22,7 @@ const StartARButton = (): JSX.Element => {
 
     return (
         <Button color="yellow" shape="round" className={st.root} disabled={!isEggNear} onClick={clickHandler}>
-            <Icon item={arCube} size="large" />
+            <img src={arCube} alt="AR Cube" />
         </Button>
     );
 };

@@ -1,5 +1,4 @@
-import ranking from '$/assets/sprite/ranking.svg';
-import Icon from '$/components/common/Icon';
+import ranking from '$/assets/svg/ranking.svg';
 import { RoundLink } from '$/components/duck-hunt/controls';
 import { ROUTES } from '$/constants';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
@@ -11,7 +10,7 @@ const LeaderboardButton = (): JSX.Element => {
 
     return (
         <RoundLink
-            icon={theme === 'halloween' ? '🧟️' : <Icon item={ranking} />}
+            icon={theme === 'halloween' ? '🧟️' : <img src={ranking} alt="Ranking" />}
             to={ROUTES.HUNT_LEADERBOARD}
             title="Leaderboard"
             disabled={!isLeaderboardEnabled}

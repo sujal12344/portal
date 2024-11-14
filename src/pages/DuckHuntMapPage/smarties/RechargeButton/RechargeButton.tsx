@@ -1,7 +1,6 @@
 import { noop } from '$shared/utils';
 
-import energySocket from '$/assets/sprite/energy-socket.svg';
-import Icon from '$/components/common/Icon';
+import energySocket from '$/assets/svg/energy-socket.svg';
 import { RoundButton } from '$/components/duck-hunt/controls';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
 
@@ -10,7 +9,7 @@ const RechargeButton = (): JSX.Element => {
 
     return (
         <RoundButton
-            icon={theme === 'halloween' ? '🕯️' : <Icon item={energySocket} />}
+            icon={theme === 'halloween' ? '🕯️' : <img src={energySocket} alt="Energy Socket" />}
             onClick={noop}
             title="Recharge"
             disabled

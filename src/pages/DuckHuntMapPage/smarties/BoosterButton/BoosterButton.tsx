@@ -1,7 +1,6 @@
 import { useSetRecoilState } from 'recoil';
 
-import energySocket from '$/assets/sprite/energy-socket.svg';
-import Icon from '$/components/common/Icon';
+import energySocket from '$/assets/svg/energy-socket.svg';
 import { RoundButton } from '$/components/duck-hunt/controls';
 import useHuntBoosters from '$/hooks/hunt/useHuntBoosters';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
@@ -22,7 +21,7 @@ const BoosterButton = (): JSX.Element => {
 
     return (
         <RoundButton
-            icon={theme === 'halloween' ? '🕯️' : <Icon item={energySocket} />}
+            icon={theme === 'halloween' ? '🕯️' : <img src={energySocket} alt="Energy Socket" />}
             onClick={onClick}
             title="Boosters"
             disabled={!totalCount}

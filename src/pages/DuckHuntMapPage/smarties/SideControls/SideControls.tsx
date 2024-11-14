@@ -1,8 +1,7 @@
-import minusImg from '$/assets/sprite/minus.svg';
-import plusImg from '$/assets/sprite/plus.svg';
-import sendImg from '$/assets/sprite/send-one.svg';
+import minusImg from '$/assets/svg/minus.svg';
+import plusImg from '$/assets/svg/plus.svg';
+import sendImg from '$/assets/svg/send-one.svg';
 import { useMapContext } from '$/components/Map/MapProvider';
-import Icon from '$/components/common/Icon';
 import { RoundButton } from '$/components/duck-hunt/controls';
 import useCurrentGeolocation from '$/hooks/useCurrentGeolocation';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -20,9 +19,9 @@ const SideControls = (): JSX.Element => {
 
     return (
         <div className={classes.root}>
-            <RoundButton icon={<Icon item={plusImg} />} onClick={zoomIn} />
-            <RoundButton icon={<Icon item={minusImg} />} onClick={zoomOut} />
-            <RoundButton icon={<Icon item={sendImg} />} onClick={center} />
+            <RoundButton icon={<img src={plusImg} alt="plus" />} onClick={zoomIn} />
+            <RoundButton icon={<img src={minusImg} alt="minus" />} onClick={zoomOut} />
+            <RoundButton icon={<img src={sendImg} alt="send" />} onClick={center} />
         </div>
     );
 };

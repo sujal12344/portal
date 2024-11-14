@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { NavLink } from 'react-router-dom';
 
-import Icon from '$/components/common/Icon';
 import Tooltip from '$/components/common/Tooltip';
 import useLogout from '$/hooks/useLogout';
 import { authAddressSelector } from '$/store/selectors';
@@ -32,7 +31,7 @@ const SidebarTechLinks: FC<IProps> = ({ className }) => {
                     theme="silver"
                     target={
                         <NavLink to={to} className={cn(st.link)} activeClassName={st.active} onClick={onClick}>
-                            <Icon item={icon} />
+                            <img src={icon} alt={t(i18nKey)} className={st.imageButton} />
                         </NavLink>
                     }
                 >

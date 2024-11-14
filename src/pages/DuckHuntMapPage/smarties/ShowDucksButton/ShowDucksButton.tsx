@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
-import duckCrosseOutImg from '$/assets/sprite/duck-crossed-out.svg';
-import duckImg from '$/assets/sprite/duck.svg';
-import Icon from '$/components/common/Icon';
+import duckCrosseOutImg from '$/assets/svg/duck-crossed-out.svg';
+import duckImg from '$/assets/svg/duck.svg';
 import { RoundButton } from '$/components/duck-hunt/controls';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import { useChangeHuntUserSetting, useHuntUserSettings } from '$/hooks/hunt/hunt-user-settings';
@@ -28,7 +27,7 @@ const ShowDucksButton = (): JSX.Element => {
     return (
         <RoundButton
             title={showMyDucks ? 'Hide\u00A0ducks' : 'Show\u00A0ducks'}
-            icon={theme === 'halloween' ? vampire : <Icon item={showMyDucks ? duckCrosseOutImg : duckImg} />}
+            icon={theme === 'halloween' ? vampire : <img src={showMyDucks ? duckCrosseOutImg : duckImg} alt="Duck" />}
             disabled={!isFeatureEnabled || isMutating || isFetching}
             onClick={toggle}
         />

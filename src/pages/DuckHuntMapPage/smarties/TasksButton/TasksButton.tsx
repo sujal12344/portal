@@ -1,7 +1,6 @@
 import { noop } from '$shared/utils';
 
-import goldMedal from '$/assets/sprite/gold-medal.svg';
-import Icon from '$/components/common/Icon';
+import goldMedal from '$/assets/svg/gold-medal.svg';
 import { RoundButton } from '$/components/duck-hunt/controls';
 import useHuntTheme from '$/hooks/themes/useHuntTheme';
 
@@ -10,7 +9,7 @@ const TasksButton = (): JSX.Element => {
 
     return (
         <RoundButton
-            icon={theme === 'halloween' ? '🔮' : <Icon item={goldMedal} />}
+            icon={theme === 'halloween' ? '🔮' : <img src={goldMedal} alt="Gold Medal" />}
             onClick={noop}
             title="Tasks"
             disabled

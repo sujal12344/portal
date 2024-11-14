@@ -1,9 +1,8 @@
-import icoHistory from '$/assets/sprite/history.svg';
-import icoLogout from '$/assets/sprite/logout.svg';
-import icoReferrals from '$/assets/sprite/referrals.svg';
-import icoSettings from '$/assets/sprite/settings.svg';
+import icoHistory from '$/assets/svg/history.svg';
+import icoLogout from '$/assets/svg/logout.svg';
+import icoReferrals from '$/assets/svg/referrals.svg';
+import icoSettings from '$/assets/svg/settings.svg';
 import ROUTES from '$/constants/routes';
-import { TSVG } from '$/types/svg';
 import getUrl from '$/utils/getUrl';
 
 interface IGetAdditionalItems {
@@ -14,7 +13,7 @@ interface IGetAdditionalItems {
 type TGetAdditionalItems = Array<{
     i18nKey: string;
     to: string;
-    icon: TSVG;
+    icon: string;
     onClick?: () => void;
 }>;
 
