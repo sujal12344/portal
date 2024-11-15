@@ -59,13 +59,13 @@ const getSentryLoggerService = () => {
             debug: process.env.NODE_ENV !== 'production',
             environment: process.env.NODE_ENV,
             attachStacktrace: true,
-            tracesSampleRate: 1.0,
+            tracesSampleRate: 0.2,
             initialScope: {
                 tags: {
                     service: 'hunt',
                 },
             },
-            profilesSampleRate: 1.0,
+            profilesSampleRate: 0.2,
         });
         log('Sentry is enabled');
         return sentryLoggerService;

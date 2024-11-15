@@ -21,7 +21,7 @@ if ((process.env.NODE_ENV === 'production' && !process.env.LOCAL_PROD) || proces
         debug: process.env.NODE_ENV !== 'production',
         environment: process.env.NODE_ENV,
         attachStacktrace: true,
-        tracesSampleRate: 1.0,
+        tracesSampleRate: 0.2,
         initialScope: {
             tags: {
                 service: 'cache-writer',
@@ -29,7 +29,7 @@ if ((process.env.NODE_ENV === 'production' && !process.env.LOCAL_PROD) || proces
         },
         // Set sampling rate for profiling
         // This is relative to tracesSampleRate
-        profilesSampleRate: 1.0,
+        profilesSampleRate: 0.2,
     });
 }
 
@@ -50,7 +50,7 @@ const getSentryLoggerService = () => {
             debug: false,
             environment: process.env.NODE_ENV,
             attachStacktrace: true,
-            tracesSampleRate: 1.0,
+            tracesSampleRate: 0.2,
             initialScope: {
                 tags: {
                     service: 'cache-writer-service',
