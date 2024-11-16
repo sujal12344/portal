@@ -155,6 +155,7 @@ const loadLastPurchasesLogJob = new CronJob('*/10 * * * *', async () => {
 });
 
 const startCronJobs = (): void => {
+    console.log('Starting CRON jobs');
     if (!isMasterProcess) {
         console.log(
             `Won't start CRON jobs, because this is not master worker (id = ${process.env.pm_id}), ${parseInt(process.env.pm_id, 10)}`,
