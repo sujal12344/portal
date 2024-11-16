@@ -133,7 +133,7 @@ export class HuntService {
     }
 
     private subscribeToGRPC(): Promise<IUpdatesListener> {
-        const isMasterProcess = process.env.pm_id ? parseInt(process.env.pm_id, 10) === 0 : true;
+        const isMasterProcess = process.env.pm_id ? parseInt(process.env.pm_id, 10) === 1 : true;
 
         if (!isMasterProcess) {
             return;

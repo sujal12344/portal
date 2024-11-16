@@ -13,7 +13,6 @@
         "build": " react-app-rewired --max_old_space_size=8000 build",
         "build:staging": "DISABLE_ESLINT_PLUGIN=true ENV_TYPE=test react-app-rewired --max_old_space_size=8000 build",
         "test": "react-app-rewired test",
-        "eject": "react-app-rewired eject",
         "postinstall": "patch-package",
         "postinstall-heroku": "npm run build",
         "kill-mongod": "pkill -f mongod",

@@ -372,7 +372,7 @@ jobs:
         build-images-kaniko,
       ]
     if: |
-      ${{ success() && !cancelled() && (
+      ${{(
         needs.check-changes.outputs.web-has-changes == 'true' ||
         needs.check-changes.outputs.scan-has-changes == 'true' ||
         needs.check-changes.outputs.cache-writer-has-changes == 'true' ||

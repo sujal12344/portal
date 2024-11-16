@@ -1,3 +1,4 @@
+import './sentry';
 import 'dotenv-flow/config';
 import startApp from './app';
 import startCronJobs from './cron';

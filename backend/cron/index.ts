@@ -24,7 +24,7 @@ import { loadLastPurchasesLog } from './last-purchases-log';
 // TODO: Maybe find a solution to this cron?
 let marketplaceUpdateInProgress = false;
 let marketplaceUpdateStartedTs = 0;
-const isMasterProcess = process.env.pm_id ? parseInt(process.env.pm_id, 10) === 0 : true;
+const isMasterProcess = process.env.pm_id ? parseInt(process.env.pm_id, 10) === 1 : true;
 
 const AUCTION_DAPP_ADDRESS = getAddress('AUCTION_DAPP');
 const PETE_DAPP_ADDRESS = getAddress('PETE_DAPP_ADDRESS');
@@ -83,6 +83,7 @@ const updateMarketplaceJob = new CronJob('*/2 * * * *', async () => {
         return MarketplaceModel.set({ ducks, items, turtles, petes, canines, felines, mutants } as any);
     } catch (e) {
         log(`\x1b[31m$${'(UMJ) [ERROR] updateMarketplaceJob'}\x1b[0m`);
+        console.error(e);
         marketplaceUpdateInProgress = false;
     }
 });
@@ -155,6 +156,9 @@ const loadLastPurchasesLogJob = new CronJob('*/10 * * * *', async () => {
 
 const startCronJobs = (): void => {
     if (!isMasterProcess) {
+        console.log(
+            `Won't start CRON jobs, because this is not master worker (id = ${process.env.pm_id}), ${parseInt(process.env.pm_id, 10)}`,
+        );
         return;
     }
     try {

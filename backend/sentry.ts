@@ -15,7 +15,7 @@ if ((process.env.NODE_ENV === 'production' && !process.env.LOCAL_PROD) || proces
             Sentry.extraErrorDataIntegration(),
             Sentry.sessionTimingIntegration(),
         ],
-        debug: process.env.NODE_ENV !== 'production',
+        debug: false,
         environment: process.env.NODE_ENV,
         attachStacktrace: true,
         tracesSampleRate: 0.2,

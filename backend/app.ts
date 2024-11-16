@@ -1,7 +1,6 @@
 import cors from 'cors';
 import express from 'express';
 import * as path from 'path';
-import './sentry';
 
 import { Canines, Ducks, Felines, Turtles } from '$shared/constants';
 
