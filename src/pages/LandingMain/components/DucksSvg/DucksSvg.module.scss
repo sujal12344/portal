@@ -3,7 +3,7 @@
 
 .ducksSvg {
     width: 100%;
-    max-width: 1440px;
+    max-width: 2440x;
     height: 100%;
     position: relative;
     left: 50%;
@@ -42,8 +42,8 @@
     @include abs-center();
     border-radius: 50%;
     box-shadow: 0 -10px 15vh 10vh var(--color-yellow);
-    height: 15%;
-    width: 5%;
+    height: 0%;
+    width: 0%;
     transform: scale(1);
     transition: transform 1s;
     will-change: transform;

@@ -60,7 +60,7 @@ export const ducks: DucksConfig = {
         threshold: 0.35,
         items: [
             { imgSrc: Duck20, width: '20%' },
-            { imgSrc: Duck21, width: '23%' },
+            { imgSrc: Duck21, width: '50%' },
             { imgSrc: Duck22, width: '26%' },
         ],
     },

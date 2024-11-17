@@ -44,7 +44,6 @@ const Intro = (): JSX.Element => {
                                 [st.visible]: percent < TEXT_CHANGE_THRESHOLD,
                             })}
                         >
-                            <div className={st.textBlockTitle}>{t('landing_main.intro.intro__title')}</div>
                             <div className={st.textBlockText}>{t('landing_main.intro.intro__textBlock--first')}</div>
                         </div>
 

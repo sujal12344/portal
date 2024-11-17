@@ -3306,9 +3306,8 @@
             "round": "round"
         },
         "intro": {
-            "intro__title": "Arkimals",
             "intro__textBlock--first": "Secret NFT society, granting you access to unique experiences",
-            "intro__textBlock--second": "Each duck is a collectible, a source of rewards, and a mighty character in the sprawling network of online and offline games",
+            "intro__textBlock--second": "Each animal is a collectible, a source of rewards, and a mighty character in the sprawling network of online and offline games",
             "btn": {
                 "start": "Join",
                 "watch": "Watch video"
