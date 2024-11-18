@@ -819,8 +819,9 @@ class AuthenticationService {
 
         if (await this.getIsCollectiveFarm()) {
             //TODO
+            console.log('triggering sign data');
             const marketSignData = await this.getMarketSignData(nftId, isTurtle, isMutant);
-
+            console.log('sign data', marketSignData);
             dappAddress = MARKETPLACE_PROXY_ADDRESS;
             dappArgs = [
                 { type: 'string', value: functionToCall },
@@ -3600,6 +3601,7 @@ class AuthenticationService {
         return this.signer[authType].cancelLease(txOptions).broadcast();
     };
 
+    //TODO; horrible piece of code, assuming if its not a turtle or mutant that it is a duck.
     private getMarketSignData = async (assetId: string, isTurtle?: boolean, isMutant?: boolean) => {
         let assetData;
 
@@ -3611,7 +3613,6 @@ class AuthenticationService {
         } else {
             assetData = (await axios.get(`${API_URL}/v1/ducks/nft/${assetId}`)).data;
         }
-
         let signData;
         if (this.isDuck(assetData.name)) {
             const achievements = assetData.achievements.a.length > 0;
@@ -3631,7 +3632,7 @@ class AuthenticationService {
             ).data;
             signData = { ...marketData.signData, achievement: false, genes: '' };
             signData.signature = marketData.signature;
-        } else if (this.isMutant(assetData.assetDetails.description)) {
+        } else if (this.isMutant(assetData?.assetDetails?.description)) {
             const marketData = (
                 await axios.get(
                     `${SCAN_URL}/market/mutant/signature?rarities=${mutantsFarmingService.addMutantsFarmPower(
