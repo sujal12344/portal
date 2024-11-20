@@ -19,6 +19,7 @@ const GUIDE_TEXT = [
     <Trans key="4" i18nKey="mutantpage.farming_tab.rules.text_4" components={{ span: <Text color="magenta" /> }} />,
     <Trans key="5" i18nKey="mutantpage.farming_tab.rules.text_5" components={{ span: <Text color="yellow" /> }} />,
     <Trans key="6" i18nKey="mutantpage.farming_tab.rules.text_6" components={{ span: <Text color="magenta" /> }} />,
+    <Trans key="6" i18nKey="mutantpage.farming_tab.rules.text_7" components={{ span: <Text color="red" /> }} />,
 ];
 
 export default GUIDE_TEXT;

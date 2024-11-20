@@ -27,7 +27,7 @@ const TabFarming: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const { data } = useMutantDetails(nftId);
-    const { userHasMutariums, changeNftId } = useContext(MutariumContext);
+    const { userHasMutariums, changeNftId, mutariumColorLetter } = useContext(MutariumContext);
 
     useEffect(() => {
         changeNftId(nftId);
@@ -35,7 +35,6 @@ const TabFarming: FC = () => {
     const { data: mutariumPrice } = useMutariumPrice();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
     const { handleSend, handleBuyAndSend } = useFarmingHandlers();
-
     return (
         <>
             <Header
@@ -65,12 +64,13 @@ const TabFarming: FC = () => {
                 <LockedIfBusy>
                     <ListMutariums />
 
-                    {mutariumPrice != null && (
+                    {!(!userHasMutariums && ['D', 'G'].includes(mutariumColorLetter)) && mutariumPrice != null && (
                         <Button
                             fluid
                             size="big"
                             className={st.btn}
                             onClick={userHasMutariums ? handleSend : handleBuyAndSend}
+                            disabled={!userHasMutariums && ['D', 'G'].includes(mutariumColorLetter)}
                         >
                             {userHasMutariums || mutariumPrice === 0
                                 ? t('mutantpage.farming_tab.button_free_text')
