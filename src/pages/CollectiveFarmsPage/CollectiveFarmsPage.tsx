@@ -311,10 +311,9 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
                         <CollectiveFarmAux
                             loaded={this.state.loaded}
                             collectiveFarms={this.state.collectiveFarms}
-                            auth={this.props.auth}
                             errorInAmount={this.state.errorInAmount}
                             setReturnUrlPath={this.setState}
-                            setAmountToInvest={this.setAmountToInvest}
+                            // setAmountToInvest={this.setAmountToInvest}
                             setUpdatePageData={this.updateCallback}
                         />
                     </BuyWithCryptoProvider>

@@ -1,0 +1,56 @@
+.investContainer {
+    display: grid;
+    place-items: center;
+    height: 50%;
+    & > div {
+        border-radius: 20px;
+    }
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.input {
+    width: 80%;
+    border-radius: 20px;
+    border: none;
+    padding: 8px 16px;
+    font-size: 24px;
+    background: #232a37;
+    color: white;
+}
+
+.tradeRate {
+    color: #aaaeb4;
+    align-self: flex-start;
+    transition: 0.6s linear;
+    opacity: 0;
+}
+
+.visible {
+    opacity: 1;
+    transform: 0.6s linear;
+}
+
+.button {
+    font-size: 18px;
+    border-radius: 10px;
+    background: #0055ff;
+    border: none;
+    color: white;
+    font-weight: 500;
+    transition: 0.3s;
+    padding: 8px 80px;
+
+    &:hover {
+        background: #0055ffaa;
+        color: white;
+        filter: brightness(0.95);
+        transition: 0.3;
+    }
+}

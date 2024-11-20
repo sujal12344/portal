@@ -62,7 +62,7 @@ const Footer: FC<Props> = ({
                         </span>
                     </TooltipItem>
                 </div>
-                <div className={classes.footerItemValue}>{priceImpact.toFixed(2)}%</div>
+                <div className={classes.footerItemValue}>{priceImpact ? priceImpact.toFixed(2) : 0}%</div>
             </div>
 
             <div className={classes.footerItem}>
@@ -110,7 +110,7 @@ const Footer: FC<Props> = ({
                     />
                 </div>
                 <div className={classes.footerItemValue}>
-                    ~{minimumToReceive.toFixed(5)} {receiveCurrency}
+                    ~{minimumToReceive ? minimumToReceive.toFixed(5) : 0} {receiveCurrency}
                 </div>
             </div>
         </div>
