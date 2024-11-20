@@ -2031,7 +2031,7 @@
         "1000waves": "Billionaire Boys Club",
         "total100": "Anniversary {{animalType}}",
         "color100": "Colored anniversary",
-        "millesimal":"The Lucky One",
+        "millesimal": "The Lucky One",
         "multigen": "High five!",
         "destroyer": "Rarity destroyer",
         "onestep": "One step from Jackpot",
@@ -3297,7 +3297,8 @@
             "add_69_farming_power_to_a_duck": {
                 "title": "Adds 69% farming power to a duck",
                 "empty": "No duck available"
-            }
+            },
+            "start_shake": "Shake"
         }
     },
     "landing_main": {

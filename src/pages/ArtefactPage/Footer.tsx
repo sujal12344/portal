@@ -23,6 +23,7 @@ import useAuctionHandlers from './hooks/useAuctionHandlers';
 import useItemOwnership from './hooks/useItemOwnership';
 import usePageData from './hooks/usePageData';
 import { isPlaceBidPanelOpenedAtom } from './state/view-states';
+import StartShakeButton from './components/buttons/StartShakeButton';
 
 const Footer = (): JSX.Element | null => {
     const { artefact: item } = usePageData();
@@ -41,6 +42,7 @@ const Footer = (): JSX.Element | null => {
     const isScarf = artefactService.isXmasScarf(item.name);
     const isRecipe = recipe.some((recipe) => recipe.name === item.name);
     const isUsableOnDuck = artefactService.isUsableOnDuck(item.name);
+    const isShakeable = artefactService.isShakeable(item.name);
     const { onSale } = item;
     const craftButton = isRecipe ? <CraftButton itemName={item.name} /> : null;
 
@@ -94,6 +96,22 @@ const Footer = (): JSX.Element | null => {
                 <div className="price-card">
                     <StakeDuckHouseButton artefact={item} />
                     <OpenAuctionPanelButton />
+                </div>
+            );
+        }
+
+        if (isShakeable) {
+            return (
+                <div className="price-card">
+                    {isWearable && (
+                        <SelectDuckButton
+                            transKey="artefact.modal.select_duck_to_dress.title"
+                            modelType={DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_DRESS}
+                        />
+                    )}
+                    <StartShakeButton transKey="artefact.modal.start_shake" artefactId={item.assetId} />
+                    <OpenAuctionPanelButton />
+                    {craftButton}
                 </div>
             );
         }

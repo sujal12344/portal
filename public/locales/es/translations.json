@@ -2972,7 +2972,8 @@
             "add_69_farming_power_to_a_duck": {
                 "title": "Agrega un 69% de poder de cultivo a un pato",
                 "empty": "No hay pato disponible"
-            }
+            },
+            "start_shake": "Agitar"
         }
     },
     "landing_main": {
