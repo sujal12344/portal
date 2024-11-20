@@ -29,10 +29,10 @@ const HuntDuckOnSale = ({ duck, disabled, className }: Props): JSX.Element => {
     const { data: eggPrice = 0 } = useEggPrice();
     const { authType } = useAuth();
 
-    const { assetId, instantPrice, auctionId } = duck.auction;
+    const { instantPrice, auctionId } = duck.auction;
 
     const amount = useMemo(() => roundAmount(instantPrice / DECIMALS['EGG'], 'EGG'), [instantPrice]);
-    const path = useMemo(() => generatePath(ROUTES.HUNT_DUCK, { nftId: assetId }), [assetId]);
+    const path = useMemo(() => generatePath(ROUTES.HUNT_DUCK, { nftId: duck.assetId }), [duck.assetId]);
     const price = useMemo(
         () => ({
             amount,
@@ -48,7 +48,7 @@ const HuntDuckOnSale = ({ duck, disabled, className }: Props): JSX.Element => {
                 authService.instantBuy,
                 authType,
                 auctionId,
-                assetId,
+                duck.assetId,
                 instantPrice,
                 true,
             );
@@ -78,7 +78,7 @@ const HuntDuckOnSale = ({ duck, disabled, className }: Props): JSX.Element => {
             withoutAuth
             withoutGeneration
             className={className}
-            key={assetId}
+            key={duck.assetId}
             disabled={disabled}
             params={duck}
             to={path}
