@@ -1569,6 +1569,7 @@
         "claim_the_result": "Click on the button below to see rebirth result",
         "claim_btn_text": "Claim",
         "claim_double_btn_text": "Claim using ART-GIFT-DOUBL",
+        "claim_using": "Claim using ",
         "congratulations": "Congratulations!",
         "sorry": "We are sorry...",
         "sorry_text": "Your duck flew away and left you only its immense gratitude",
@@ -1579,7 +1580,11 @@
         "perch": "Free {{color}} Perch",
         "go_to_my_farm": "Go to my farm",
         "close": "Close",
-        "loading": "Loading..."
+        "loading": "Loading...",
+        "hwerase_modal": {
+            "select_prize": "Select Reward",
+            "choose_prize_to_hwerase": "The chosen reward will not be possible to win"
+        }
     },
     "my_bids": {
         "empty_issue": "You don't have opened bids"
@@ -2994,6 +2999,13 @@
                 "description": "Use this on an idle duck to reset their Farm Power"
             }
         }
+    },
+    "farmingItems": {
+        "perch": "Perch",
+        "beach": "Beach",
+        "mutarium": "Mutarium",
+        "docking": "Docking",
+        "battleground": "Battleground"
     },
     "item_crafting": {
         "subtitle": "Select a item to be crafted",

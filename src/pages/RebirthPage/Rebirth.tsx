@@ -36,8 +36,8 @@ import getUrl from '$/utils/getUrl';
 
 import RebirthPreloader from './RebirthPreloader';
 import RebirthPreview from './RebirthPreview/RebirthPreview';
-
 import './Rebirth.scss';
+import HweraseModal from './HweraseModal/HweraseModal';
 
 type RebirthPaths = 'rebirth-duck' | 'rebirth-turtle' | 'rebirth-canine' | 'rebirth-feline' | 'rebirth-mutant';
 
@@ -50,12 +50,15 @@ const RebirthPage = (): JSX.Element => {
     const [secondsRemaining, setSecondsRemaining] = useState(180);
     const [canBeClaimed, setCanBeClaimed] = useState(false);
     const [rebirth, setRebirth] = useState<RebirthProps | undefined>();
-    const [artefact, setArtefact] = useState<IArtefact | null>(null);
+    const [artDouble, setArtDouble] = useState<IArtefact | null>(null);
+    const [artHwerase, setArtHwerase] = useState<IArtefact | null>(null);
+    const [artHwrescue, setArtHwescue] = useState<IArtefact | null>(null);
     const [claimedResult, setClaimedResult] = useState(false);
-    const [hasItemDouble, setHasItemDouble] = useState(false);
+    const [hasItem, setHasItem] = useState({ double: false, hwerase: false, hwescue: false });
     const [lastBlock, setLastBlock] = useState<ILastBlockHeader | null>(null);
     const [animalType, setAnimalType] = useState<AnimalType | null>(null);
     const { nftId }: { nftId: string } = useParams();
+    const [openHweraseModal, setOpenHweraseModal] = useState(false);
 
     const location = useLocation();
     const path = location.pathname;
@@ -63,6 +66,10 @@ const RebirthPage = (): JSX.Element => {
 
     const { t } = useTranslation();
     const { userAddress, authType } = useAuth();
+
+    const onCloseHweraseModal = () => {
+        setOpenHweraseModal(false);
+    };
 
     const getSecondsRemaining = (finishBlock) => {
         if (!lastBlock) {
@@ -73,7 +80,7 @@ const RebirthPage = (): JSX.Element => {
         return (finishBlock + 1 - lastBlock.height) * 60 - timeDiff;
     };
 
-    const finishRebirth = async () => {
+    const finishRebirth = async (artefactId?: string, code?: string) => {
         if (!rebirth || !animal || !animalType) return;
 
         try {
@@ -84,6 +91,8 @@ const RebirthPage = (): JSX.Element => {
                 rebirth.initTx,
                 extraFee,
                 animalType,
+                artefactId,
+                code,
             );
             OpenSwalWrapper(SwalType.ClaimLoader);
             setClaimedResult(true);
@@ -91,17 +100,17 @@ const RebirthPage = (): JSX.Element => {
             await waitForTransaction();
 
             let rebirthData: RebirthProps | undefined;
-            switch (true) {
-                case basePath === 'rebirth-duck':
+            switch (basePath) {
+                case 'rebirth-duck':
                     rebirthData = await rebirthService.getRebirthByAssetOnAddress(userAddress, nftId);
                     break;
-                case basePath === 'rebirth-turtle':
+                case 'rebirth-turtle':
                     rebirthData = await rebirthTurtleService.getRebirthByAssetOnAddress(userAddress, nftId);
                     break;
-                case basePath === 'rebirth-canine':
+                case 'rebirth-canine':
                     rebirthData = await rebirthCanineService.getRebirthByAssetOnAddress(userAddress, nftId);
                     break;
-                case basePath === 'rebirth-feline':
+                case 'rebirth-feline':
                     rebirthData = await rebirthFelineService.getRebirthByAssetOnAddress(userAddress, nftId);
                     break;
             }
@@ -135,7 +144,7 @@ const RebirthPage = (): JSX.Element => {
     };
 
     const finishRebirthGiftDouble = async () => {
-        if (!rebirth || !artefact || !animal || !animalType) return;
+        if (!rebirth || !artDouble || !animal || !animalType) return;
 
         try {
             const extraFee = await oracleService.getStatic('extraFee');
@@ -143,7 +152,7 @@ const RebirthPage = (): JSX.Element => {
                 authService.finishRebirthDouble,
                 authType,
                 rebirth.initTx,
-                artefact.assetId,
+                artDouble.assetId,
                 extraFee,
                 animalType,
             );
@@ -153,17 +162,17 @@ const RebirthPage = (): JSX.Element => {
             await waitForTransaction();
 
             let rebirthData: RebirthProps | undefined;
-            switch (true) {
-                case basePath === 'rebirth-duck':
+            switch (basePath) {
+                case 'rebirth-duck':
                     rebirthData = await rebirthService.getRebirthByAssetOnAddress(userAddress, nftId);
                     break;
-                case basePath === 'rebirth-turtle':
+                case 'rebirth-turtle':
                     rebirthData = await rebirthTurtleService.getRebirthByAssetOnAddress(userAddress, nftId);
                     break;
-                case basePath === 'rebirth-canine':
+                case 'rebirth-canine':
                     rebirthData = await rebirthCanineService.getRebirthByAssetOnAddress(userAddress, nftId);
                     break;
-                case basePath === 'rebirth-feline':
+                case 'rebirth-feline':
                     rebirthData = await rebirthFelineService.getRebirthByAssetOnAddress(userAddress, nftId);
                     break;
             }
@@ -204,23 +213,23 @@ const RebirthPage = (): JSX.Element => {
         let animalData;
         let rebirthData: RebirthProps | undefined;
 
-        switch (true) {
-            case basePath === 'rebirth-duck':
+        switch (basePath) {
+            case 'rebirth-duck':
                 setAnimalType(AnimalType.DUCKS);
                 animalData = (await ducksService.getOneDuckDetailsV2(nftId)) as IDuckDetailsV2;
                 rebirthData = await rebirthService.getRebirthByAssetOnAddress(userAddress, nftId);
                 break;
-            case basePath === 'rebirth-turtle':
+            case 'rebirth-turtle':
                 setAnimalType(AnimalType.TURTLES);
                 animalData = await turtlesService.getOneAnimalDetailsV2(nftId);
                 rebirthData = await rebirthTurtleService.getRebirthByAssetOnAddress(userAddress, nftId);
                 break;
-            case basePath === 'rebirth-canine':
+            case 'rebirth-canine':
                 setAnimalType(AnimalType.CANINES);
                 animalData = await caninesService.getOneAnimalDetailsV2(nftId);
                 rebirthData = await rebirthCanineService.getRebirthByAssetOnAddress(userAddress, nftId);
                 break;
-            case basePath === 'rebirth-feline':
+            case 'rebirth-feline':
                 setAnimalType(AnimalType.FELINES);
                 animalData = await felinesService.getOneAnimalDetailsV2(nftId);
                 rebirthData = await rebirthFelineService.getRebirthByAssetOnAddress(userAddress, nftId);
@@ -248,9 +257,19 @@ const RebirthPage = (): JSX.Element => {
             const canBeClaimedStatus = rebirth.finishBlock ? lastBlockData.height >= rebirth.finishBlock : false;
             const items = await artefactService.fetchAllArtefactsForUser(userAddress);
             const artDouble = items.filter((item) => item.type === 'ART-GIFT_DOUBL' && !item.onSale);
+            const artHwerase = items.filter((item) => item.type === 'ART-HWERASE' && !item.onSale);
+            const artHwrescue = items.filter((item) => item.type === 'ART-HWRESCUE' && !item.onSale);
             if (artDouble.length > 0) {
-                setHasItemDouble(true);
-                setArtefact(artDouble[0]);
+                setHasItem((prev) => ({ ...prev, double: true }));
+                setArtDouble(artDouble[0]);
+            }
+            if (artHwerase.length > 0) {
+                setHasItem((prev) => ({ ...prev, hwerase: true }));
+                setArtHwerase(artHwerase[0]);
+            }
+            if (artHwrescue.length > 0) {
+                setHasItem((prev) => ({ ...prev, hwescue: true }));
+                setArtHwescue(artHwrescue[0]);
             }
 
             setLoaded(true);
@@ -390,22 +409,61 @@ const RebirthPage = (): JSX.Element => {
                                         )}
                                         {canBeClaimed && !claimedResult && (
                                             <div className="price-card__button-container mt-4">
-                                                <Button className="price-card__button mt-5" onClick={finishRebirth}>
+                                                <Button
+                                                    className="price-card__button mt-5"
+                                                    onClick={() => finishRebirth()}
+                                                >
                                                     <Trans i18nKey="rebirth.claim_btn_text" />
                                                 </Button>
                                             </div>
                                         )}
-                                        {hasItemDouble && canBeClaimed && !claimedResult && (
+                                        {hasItem.hwerase && canBeClaimed && !claimedResult && (
                                             <div className="price-card__button-container mt-4">
                                                 <Button
                                                     className="price-card__button mt-5"
-                                                    onClick={finishRebirthGiftDouble}
+                                                    onClick={() =>
+                                                        basePath === 'rebirth-canine'
+                                                            ? setOpenHweraseModal(true)
+                                                            : // ? finishRebirth(artHwerase?.assetId)
+                                                              finishRebirthGiftDouble
+                                                    }
                                                 >
-                                                    <Trans i18nKey="rebirth.claim_double_btn_text" />
+                                                    <Trans i18nKey="rebirth.claim_using" />
+                                                    <Trans i18nKey={artHwerase?.title} />
                                                 </Button>
                                             </div>
                                         )}
-                                        {hasItemDouble && canBeClaimed && (
+                                        {hasItem.hwescue && canBeClaimed && !claimedResult && (
+                                            <div className="price-card__button-container mt-4">
+                                                <Button
+                                                    className="price-card__button mt-5"
+                                                    onClick={() =>
+                                                        basePath === 'rebirth-canine'
+                                                            ? finishRebirth(artHwrescue?.assetId)
+                                                            : finishRebirthGiftDouble
+                                                    }
+                                                >
+                                                    <Trans i18nKey="rebirth.claim_using" />
+                                                    <Trans i18nKey={artHwrescue?.title} />
+                                                </Button>
+                                            </div>
+                                        )}
+                                        {hasItem.double && canBeClaimed && !claimedResult && (
+                                            <div className="price-card__button-container mt-4">
+                                                <Button
+                                                    className="price-card__button mt-5"
+                                                    onClick={() =>
+                                                        basePath === 'rebirth-canine'
+                                                            ? finishRebirth(artDouble?.assetId)
+                                                            : finishRebirthGiftDouble
+                                                    }
+                                                >
+                                                    <Trans i18nKey="rebirth.claim_using" />
+                                                    <Trans i18nKey={artDouble?.title} />
+                                                </Button>
+                                            </div>
+                                        )}
+                                        {hasItem.double && canBeClaimed && (
                                             <div className="mt-5 text-center">
                                                 <Trans i18nKey="rebirth.item_double_text" />
                                             </div>
@@ -416,6 +474,15 @@ const RebirthPage = (): JSX.Element => {
                         </div>
                     </div>
                 </div>
+                {artHwerase && (
+                    <HweraseModal
+                        isOpen={openHweraseModal}
+                        onClose={onCloseHweraseModal}
+                        hweraseId={artHwerase.assetId}
+                        animalType={AnimalType.CANINES}
+                        finishRebirth={finishRebirth}
+                    />
+                )}
             </ContentWrapper>
         </div>
     );

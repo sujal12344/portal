@@ -2031,25 +2031,40 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    finishRebirth = async (authType, initTxId, feeAmount, animalType: AnimalType) => {
+    finishRebirth = async (authType, initTxId, feeAmount, animalType: AnimalType, artefactId?, code?: string) => {
+        let payment = [
+            {
+                assetId: WAVES_ASSET_ID,
+                amount: feeAmount,
+            },
+        ];
+
+        if (this.dappAnimalRebirth[animalType].dapp === CANINE_REBIRTH_DAPP_ADDRESS && artefactId) {
+            payment.unshift({
+                assetId: artefactId,
+                amount: 1,
+            });
+        }
         const txOptions = {
             dApp: this.dappAnimalRebirth[animalType].dapp,
-            // fee: await this.getTotalFee(500000),
+
             call: {
-                function: 'finishRebirth',
+                function:
+                    this.dappAnimalRebirth[animalType].dapp === CANINE_REBIRTH_DAPP_ADDRESS
+                        ? 'finishRebirthItem'
+                        : 'finishRebirth',
                 args: [
                     {
                         type: 'string',
                         value: initTxId,
                     },
+                    {
+                        type: 'string',
+                        value: code || '',
+                    },
                 ],
             },
-            payment: [
-                {
-                    assetId: WAVES_ASSET_ID,
-                    amount: feeAmount,
-                },
-            ],
+            payment,
         };
 
         return this.doSign(authType, txOptions);
@@ -2058,7 +2073,7 @@ class AuthenticationService {
     finishRebirthDouble = async (authType, initTxId, artefactId, feeAmount, animalType: AnimalType) => {
         const txOptions = {
             dApp: this.dappAnimalRebirth[animalType].dapp,
-            // fee: await this.getTotalFee(500000),
+
             call: {
                 function: 'finishRebirthDouble',
                 args: [

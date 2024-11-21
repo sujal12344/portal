@@ -1,0 +1,30 @@
+.description {
+    display: block;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 22px;
+    text-align: center;
+    margin: 10px 0 30px;
+}
+
+.choseTheDuck {
+    display: block;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 32px;
+
+    text-align: center;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.cardContainer {
+    background-color: #9868ff;
+}
+
+.cardTitle {
+    font-size: x-large;
+    font-weight: bolder;
+}

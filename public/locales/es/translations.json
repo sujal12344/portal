@@ -1416,6 +1416,7 @@
         "claim_the_result": "Haga clic en el botón de abajo para ver el resultado del renacimiento",
         "claim_btn_text": "Reclamar",
         "claim_double_btn_text": "Reclamar usando ART-GIFT-DOUBL",
+        "claim_using": "Reclamar usando ",
         "congratulations": "¡Felicidades!",
         "sorry": "Lo sentimos...",
         "sorry_text": "Tu pato se fue volando y solo te dejó su inmensa gratitud",
@@ -1426,7 +1427,11 @@
         "perch": "Nido {{color}} gratis",
         "go_to_my_farm": "Ir a mi granja",
         "close": "Cerrar",
-        "loading": "Cargando..."
+        "loading": "Cargando...",
+        "hwerase_modal": {
+            "select_prize": "Seleccionar Recompensa",
+            "choose_prize_to_hwerase": "La recompensa elegida no será posible ganarla"
+        }
     },
     "my_bids": {
         "empty_issue": "No tienes ofertas abiertas"
@@ -2671,6 +2676,13 @@
                 "description": "Úsala en un pato ocioso para reiniciar su Poder de Granja"
             }
         }
+    },
+    "farmingItems": {
+        "perch": "Posadero",
+        "beach": "Playa",
+        "mutarium": "Mutarium",
+        "docking": "Acoplamiento",
+        "battleground": "Campo de batalla"
     },
     "item_crafting": {
         "subtitle": "Selecciona un ítem para crear",
