@@ -2923,7 +2923,7 @@ class Portfolio extends React.Component<IProps, IState> {
                                                           this.claimRewardFunction(
                                                               animal,
                                                               false,
-                                                              false,
+                                                              true,
                                                               AnimalType.CANINES,
                                                           )
                                                     : undefined
