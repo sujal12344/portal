@@ -379,7 +379,8 @@ jobs:
         needs.check-changes.outputs.cache-reader-has-changes == 'true' ||
         needs.check-changes.outputs.hunt-has-changes == 'true' ||
         needs.check-changes.outputs.images-has-changes == 'true'
-      )}}: waves
+      )}}
+    runs-on: waves
     container:
       image: tkhoa2711/debian-curl
     permissions:
