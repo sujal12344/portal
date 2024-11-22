@@ -372,15 +372,14 @@ jobs:
         build-images-kaniko,
       ]
     if: |
-      ${{(
+      ${{ success() && !cancelled() && (
         needs.check-changes.outputs.web-has-changes == 'true' ||
         needs.check-changes.outputs.scan-has-changes == 'true' ||
         needs.check-changes.outputs.cache-writer-has-changes == 'true' ||
         needs.check-changes.outputs.cache-reader-has-changes == 'true' ||
         needs.check-changes.outputs.hunt-has-changes == 'true' ||
         needs.check-changes.outputs.images-has-changes == 'true'
-      )}}
-    runs-on: waves
+      )}}: waves
     container:
       image: tkhoa2711/debian-curl
     permissions:
