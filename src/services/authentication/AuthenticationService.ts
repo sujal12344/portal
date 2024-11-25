@@ -2039,12 +2039,26 @@ class AuthenticationService {
             },
         ];
 
-        if (this.dappAnimalRebirth[animalType].dapp === CANINE_REBIRTH_DAPP_ADDRESS && artefactId) {
-            payment.unshift({
-                assetId: artefactId,
-                amount: 1,
+        let args = [
+            {
+                type: 'string',
+                value: initTxId,
+            },
+        ];
+
+        if (this.dappAnimalRebirth[animalType].dapp === CANINE_REBIRTH_DAPP_ADDRESS) {
+            if (artefactId) {
+                payment.unshift({
+                    assetId: artefactId,
+                    amount: 1,
+                });
+            }
+            args.push({
+                type: 'string',
+                value: code || '',
             });
         }
+
         const txOptions = {
             dApp: this.dappAnimalRebirth[animalType].dapp,
 
@@ -2053,16 +2067,7 @@ class AuthenticationService {
                     this.dappAnimalRebirth[animalType].dapp === CANINE_REBIRTH_DAPP_ADDRESS
                         ? 'finishRebirthItem'
                         : 'finishRebirth',
-                args: [
-                    {
-                        type: 'string',
-                        value: initTxId,
-                    },
-                    {
-                        type: 'string',
-                        value: code || '',
-                    },
-                ],
+                args,
             },
             payment,
         };
