@@ -1,16 +1,15 @@
 import { model, Schema } from 'mongoose';
-const { Types } = Schema;
 
-export interface RichList {
+export interface RichlistProps {
     address: string;
     excluded: boolean;
 }
 
-const richListSchema = new Schema<RichList>({
-    address: { type: Types.String, index: true, unique: true },
-    excluded: { type: Types.Boolean, default: false },
+const richlistSchema = new Schema<RichlistProps>({
+    address: { type: Schema.Types.String, require: true },
+    excluded: { type: Schema.Types.Boolean, required: true },
 });
 
-const RichListModel = model<RichList>('RichList', richListSchema, 'richlist');
+const RichlistModel = model<RichlistProps>('Richlist', richlistSchema, 'richlist');
 
-export default RichListModel;
+export default RichlistModel;

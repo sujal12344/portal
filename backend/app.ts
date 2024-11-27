@@ -35,7 +35,6 @@ import pricesRouter from './api/prices';
 import eventsRouter from './api/qr-hunt';
 import referralRouter from './api/referral';
 import rentalDucksRouter from './api/rental-ducks';
-import richlistRoutes from './api/richlist';
 import ScanServiceRoutes from './api/scan/ScanServiceRoutes';
 import statisticsRouter from './api/statistics';
 import transactionsRouter from './api/transactions';
@@ -94,7 +93,6 @@ const startApp = async (): Promise<void> => {
     app.use('/api', duxplorerProxyRouter);
     app.use('/api/v1', statisticsRouter);
     app.use('/api/v1', auctionsRoutes);
-    app.use('/api/v1', richlistRoutes);
     app.use(healthRouter);
 
     if (process.env.NODE_ENV === 'development') {

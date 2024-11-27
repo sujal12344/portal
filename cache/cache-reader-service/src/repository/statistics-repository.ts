@@ -1,5 +1,14 @@
 import { PipelineStage } from 'mongoose';
-import { BreedingsModel, HatchesModel, RebirthsModel } from '../../../cache-common/models';
+import {
+    BreedingsModel,
+    HatchesModel,
+    NftOwnership,
+    NftOwnershipModel,
+    RebirthsModel,
+    RichlistModel,
+} from '../../../cache-common/models';
+import { RichlistProps } from '../../../cache-common/models/richlist';
+import MergedItemsModel, { MergedItems } from '../../../cache-common/models/mergedItems';
 
 const statisticsRepository = {
     async getTotalValuesInternal(
@@ -119,6 +128,19 @@ const statisticsRepository = {
     },
     async getTimeSeriesCANI(from: Date, to: Date): Promise<any> {
         return this.getTimeSeriesInternal(from, to, 'CANI');
+    },
+
+    async fetchRichlist(): Promise<RichlistProps[]> {
+        return RichlistModel.find().exec();
+    },
+
+    async fetchMergedItems(): Promise<MergedItems[]> {
+        return MergedItemsModel.find().exec();
+    },
+
+    async fetchUniqueOwners(): Promise<number> {
+        const uniqueOwners = await NftOwnershipModel.distinct('owner').exec();
+        return uniqueOwners.length;
     },
 };
 

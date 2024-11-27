@@ -30,3 +30,4 @@ export { default as HatchesModel } from './hatches';
 export { default as RebirthsModel } from './rebirths';
 export { default as shakeItModel } from './shakeIt';
 export { default as BoostersModel, type Booster } from './boosters';
+export { default as RichlistModel } from './richlist';

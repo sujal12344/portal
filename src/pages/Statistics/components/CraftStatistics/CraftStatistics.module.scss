@@ -1,0 +1,39 @@
+.mainContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 20px;
+
+    .dataContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .totalContainer {
+        display: flex;
+        gap: 10px;
+    }
+
+    .nftDataContainer {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mainContainer {
+        .nftDataContainer {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+}
+
+@media (max-width: 1280px) and (min-width: 769px) {
+    .mainContainer {
+        .nftDataContainer {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+}

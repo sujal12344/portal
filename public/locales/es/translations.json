@@ -1437,9 +1437,12 @@
         "empty_issue": "No tienes ofertas abiertas"
     },
     "statistics": {
+        "all_time": "Todo el tiempo",
+        "last_month": "El mes pasado",
+        "last_24_hours": "Últimas 24 horas",
         "total_item": {
             "rebirths": "Renacimientos",
-            "hatches": "Incubaciones",
+            "hatches": "Eclosiones",
             "breeding": "Crianza",
             "circulating_eggs": "Huevos en circulación",
             "total_circulating_eggs": "Total de huevos en circulación",
@@ -1449,14 +1452,16 @@
         "marketplace": {
             "all_time": "Todo el tiempo",
             "last_month": "El mes pasado",
-            "items": "Ítems - Creados",
-            "petes": "Petes - Creados",
-            "ducks": "Patos - Creados",
-            "turtles": "Tortugas - Creadas",
-            "canines": "Caninos - Creados",
+            "items": "Ítems - Creado",
+            "petes": "Mascotas - Creado",
+            "ducks": "Patos - Creado",
+            "turtles": "Tortugas - Creado",
+            "canines": "Caninos - Creado",
+            "felines": "Felinos - Creado",
+            "mutants": "Mutantes - Creado",
             "total": "Total",
             "total_open": "Total - Abierto",
-            "total_finished": "Total - Terminado"
+            "total_finished": "Total - Finalizado"
         },
         "wars": {
             "start_date": "Fecha de inicio",
@@ -1466,7 +1471,7 @@
             "wins": "Victorias",
             "details": {
                 "farm": "Granja",
-                "ducks_count": "Cantidad de patos",
+                "ducks_count": "Conteo de patos",
                 "earned": "Ganado",
                 "players": "Jugadores",
                 "position": "Posición",
@@ -1481,8 +1486,7 @@
                 "calculated_reward": "Recompensa calculada",
                 "win_rate": "Tasa de victorias",
                 "wins": "Victorias",
-                "loses": "Derrotas",
-                "month-date": "Mes"
+                "loses": "Derrotas"
             },
             "actionsButton": {
                 "details": "Detalles",
@@ -1490,7 +1494,20 @@
             }
         },
         "farm-stats": {
-            "title": "NFTs bloqueados en contratos inteligentes"
+            "title": "NFT bloqueados en contratos inteligentes"
+        },
+        "craft": {
+            "total_crafted": "Total Creado",
+            "total_burned": "Total Quemado",
+            "last_month_crafted": "Creado el mes pasado",
+            "last_month_burned": "Quemado el mes pasado",
+            "last_24_crafted": "Creado en las últimas 24 horas",
+            "last_24_burned": "Quemado en las últimas 24 horas",
+            "items_crafted": "NFTs Creados",
+            "items_burned": "NFTs Quemados"
+        },
+        "wallets": {
+            "users_with_nft": "Número de usuarios que poseen NFT"
         }
     },
     "pool": {

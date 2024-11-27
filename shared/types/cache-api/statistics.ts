@@ -39,3 +39,20 @@ export interface NftStatistic {
     totalValuesLastMonth: StatisticsTotalValuesResult;
     timeSeries: StatisticsTimeSeriesResult;
 }
+
+export interface BlacklistedWallets {
+    address: string;
+    excluded: boolean;
+}
+
+export type CraftData = {
+    burned: Array<{ assetId: string; name: string }>;
+    created: { assetId: string; name: string };
+    createdBy: string;
+    mergedAt: Date;
+};
+
+export type NftOwners = {
+    assetId: string;
+    owner: string;
+};

@@ -9,7 +9,7 @@ interface Item {
 export interface MergedItems {
     burned: Item[];
     created: Item;
-    createdBy: addressId;
+    createdBy: string;
     mergedAt: Date;
 }
 

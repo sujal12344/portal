@@ -31,7 +31,7 @@ const getEggsFilterQuery = ({ from, to }: IDateParams): FilterQuery<IGoldenEgg> 
             userAddressAttachedAtQuery.userAddressAttachedAt['$gte'] = new Date(from);
         }
         if (to) {
-            openedAtQuery.openedAt['$lt'] = new Date(to);
+            openedAtQuery.openedAt['$lte'] = new Date(to);
             userAddressAttachedAtQuery.userAddressAttachedAt['$lt'] = new Date(to);
         }
     }

@@ -138,6 +138,7 @@ export type {
     PossibleTurtle,
     ITurtleParameters,
 } from './turtles';
+export type { EggsData, CraftData } from './statistics';
 
 export * as CacheApi from './cache-api';
 

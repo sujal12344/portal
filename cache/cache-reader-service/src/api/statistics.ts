@@ -3,6 +3,7 @@ import express from 'express';
 import { apiEntityResolver } from '../domain/api';
 import statisticsService from '../services/statistic-services';
 import getQueryParams from '../utils/getQueryParams';
+import statisticsRepository from '../repository/statistics-repository';
 
 const statisticsRouter = express.Router();
 
@@ -38,6 +39,30 @@ statisticsRouter.get('/statistics/time-series', async (req, res) => {
         });
 
         const data = await statisticsService.getTimeSeries(new Date(from), new Date(to));
+
+        return { entity: data };
+    }, res);
+});
+
+statisticsRouter.get('/statistics/richlist', async (req, res) => {
+    return apiEntityResolver(async () => {
+        const data = await statisticsRepository.fetchRichlist();
+
+        return { entity: data };
+    }, res);
+});
+
+statisticsRouter.get('/statistics/craft', async (req, res) => {
+    return apiEntityResolver(async () => {
+        const data = await statisticsRepository.fetchMergedItems();
+
+        return { entity: data };
+    }, res);
+});
+
+statisticsRouter.get('/statistics/owners', async (req, res) => {
+    return apiEntityResolver(async () => {
+        const data = await statisticsRepository.fetchUniqueOwners();
 
         return { entity: data };
     }, res);

@@ -1,4 +1,4 @@
-import type { CacheApi } from '$shared/types';
+import { CacheApi } from '$shared/types';
 
 import { get } from './common';
 
@@ -22,3 +22,11 @@ export const fetchStatisticsTimeSeries = async (
         to: new Date().getTime().toString(),
     },
 ): Promise<CacheApi.TotalValues> => get<CacheApi.TotalValues>(`/v1/statistics/time-series`, { ...filters });
+
+export const fetchRichlist = async (): Promise<CacheApi.BlacklistedWallets[]> =>
+    get<CacheApi.BlacklistedWallets[]>(`/v1/statistics/richlist`);
+
+export const fetchMergedItems = async (): Promise<CacheApi.CraftData[]> =>
+    get<CacheApi.CraftData[]>(`/v1/statistics/craft`);
+
+export const fetchOwners = async (): Promise<number> => get<number>(`/v1/statistics/owners`);

@@ -1032,23 +1032,28 @@
         "trading_chat_link": "https://t.me/ducks_market?ref=wavesducks.com"
     },
     "statistics": {
+        "all_time": "За всё время",
+        "last_month": "Последний месяц",
+        "last_24_hours": "Последние 24 часа",
         "total_item": {
             "rebirths": "Возрождения",
-            "hatches": "Выводы",
+            "hatches": "Вылупления",
             "breeding": "Разведение",
-            "circulating_eggs": "Циркулирующие яйца",
-            "total_circulating_eggs": "Общее количество циркулирующих яиц",
-            "max_eggs_supply": "Максимальное количество яиц",
+            "circulating_eggs": "Обращающиеся яйца",
+            "total_circulating_eggs": "Общее количество обращающихся яиц",
+            "max_eggs_supply": "Максимальный запас яиц",
             "hunt_opened_eggs": "Открытые яйца"
         },
         "marketplace": {
-            "all_time": "Все время",
-            "last_month": "Прошлый месяц",
+            "all_time": "За всё время",
+            "last_month": "Последний месяц",
             "items": "Предметы - Создано",
             "petes": "Петы - Создано",
             "ducks": "Утки - Создано",
             "turtles": "Черепахи - Создано",
             "canines": "Собаки - Создано",
+            "felines": "Кошки - Создано",
+            "mutants": "Мутанты - Создано",
             "total": "Всего",
             "total_open": "Всего - Открыто",
             "total_finished": "Всего - Завершено"
@@ -1066,7 +1071,7 @@
                 "players": "Игроки",
                 "position": "Позиция",
                 "name": "Имя",
-                "no_data_available": "Данные недоступны"
+                "no_data_available": "Данные отсутствуют"
             },
             "players": {
                 "title": "Детали игрока",
@@ -1077,10 +1082,27 @@
                 "win_rate": "Процент побед",
                 "wins": "Победы",
                 "loses": "Поражения"
+            },
+            "actionsButton": {
+                "details": "Детали",
+                "players": "Игроки"
             }
         },
         "farm-stats": {
-            "title": "NFT, заблокированные в смарт-контрактах"
+            "title": "NFT заблокированы в смарт-контрактах"
+        },
+        "craft": {
+            "total_crafted": "Всего создано",
+            "total_burned": "Всего сожжено",
+            "last_month_crafted": "Создано за последний месяц",
+            "last_month_burned": "Сожжено за последний месяц",
+            "last_24_crafted": "Создано за последние 24 часа",
+            "last_24_burned": "Сожжено за последние 24 часа",
+            "items_crafted": "Созданные NFT",
+            "items_burned": "Сожженные NFT"
+        },
+        "wallets": {
+            "users_with_nft": "Количество пользователей, владеющих NFT"
         }
     },
     "settings": {
