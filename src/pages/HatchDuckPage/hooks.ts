@@ -72,7 +72,7 @@ export const usePageData = (): PageData => {
             })();
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [isBreedingDucksLoading, isRefetching]);
 
     return {
         hatchingDucks,

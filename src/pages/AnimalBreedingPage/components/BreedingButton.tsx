@@ -34,7 +34,7 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
     const animalName = singularize(path).toUpperCase() as AnimalType;
     const [isLoading, setIsLoading] = useState(false);
     const { authType, userAddress } = useAuth();
-    const { fetchData: fetchAnimalsCanBreed } = useFetchAnimalsToBreeding(animalName, userAddress, selectedShelf);
+    const { refetch: fetchAnimalsCanBreed } = useFetchAnimalsToBreeding(animalName, userAddress, selectedShelf);
     const { data: mutantIncubationPrice } = useBreedingPriceMutants();
     const discountedPriceObject = useAllBreedingDiscountedPrices();
     const animalPrices = discountedPriceObject[singularize(path)];
