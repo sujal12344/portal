@@ -35,7 +35,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
 
     const isDuck = pathname.includes('duck');
     const { data: auctionData } = useAuctionData(nftId);
-    const { auctionId, instantPrice, eggSell } = auctionData ?? {};
+    const { auctionId, instantPrice, currency } = auctionData ?? {};
     const { highestBid: { auctionId: bidAuctionId, bidId } = {} } = useBids();
     const authType = useSelector(authTypeSelector);
 
@@ -90,7 +90,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
     });
 
     const handleInstantBuy = async () => {
-        if (auctionId == null || instantPrice == null || eggSell == null) {
+        if (auctionId == null || instantPrice == null) {
             return;
         }
         try {
@@ -100,7 +100,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
                 auctionId,
                 nftId,
                 instantPrice,
-                eggSell,
+                currency !== 'WAVES',
                 !isDuck,
             );
 

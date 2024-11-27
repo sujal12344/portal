@@ -12,6 +12,17 @@ export interface AuctionDetails {
     status: AuctionStatusType;
     eggSell: boolean;
 }
+export interface AuctionData {
+    assetId: string;
+    auctionId: auctionId;
+    bids: IAssetAuctionBidDataValue[];
+    instantPrice: eggint | wavesint;
+    startPrice: eggint | wavesint;
+    finalPrice?: eggint | wavesint;
+    startedAt: timestamp;
+    status: AuctionStatusType;
+    currency: string;
+}
 
 export interface AuctionEntity {
     auctionId: string;

@@ -44,7 +44,7 @@ const useBids = (): TUseBids => {
     const { data: newBids = [] } = useBidsForAsset(nftId);
 
     const auctionId = auctionDetails?.auctionId;
-    const eggSell = auctionDetails?.eggSell;
+    const eggSell = auctionDetails?.currency !== 'WAVES';
 
     const bids = useMemo(
         () => newBids.filter(({ auctionId: bidAuctionId, status }) => bidAuctionId === auctionId && status === 'open'),
