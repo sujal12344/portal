@@ -2,8 +2,8 @@ import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
-import useDuckHuntDetails from '$/hooks/duck/useHuntDetails';
 import { useInterval } from '$/hooks/timers';
+import useDuckHuntDetailsV2 from '$/hooks/duck/useHuntDetailsV2';
 
 const HOUR = 3600000;
 
@@ -27,7 +27,13 @@ const getUnlockTimerText = (timeLeft: number): string => {
 };
 
 const useUnlockData = (
-    { canBeUnstakenAt }: { canBeUnstakenAt: integer | null } = { canBeUnstakenAt: null },
+    {
+        canBeUnstakenAt,
+        canRequestToUnstake,
+    }: {
+        canBeUnstakenAt: integer | null;
+        canRequestToUnstake: integer | undefined;
+    } = { canBeUnstakenAt: null, canRequestToUnstake: undefined },
 ): {
     canBeUnstaked: boolean;
     unlockTimer: string;
@@ -36,7 +42,7 @@ const useUnlockData = (
     showRequestUnstakeButton: boolean;
 } => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { data } = useDuckHuntDetails(nftId);
+    const { data } = useDuckHuntDetailsV2(nftId);
 
     const endTime = canBeUnstakenAt || data?.hunt.canBeUnstakenAt || 0;
     const [timeLeft, setTimeLeft] = useState<number>(() => endTime - Date.now());
@@ -55,7 +61,7 @@ const useUnlockData = (
         unlockTimer: getUnlockTimerText(timeLeft),
         canBeRequestedForUnstake: !canBeUnstakenAt && isFinished,
         showUnstakeButton: !!canBeUnstakenAt,
-        showRequestUnstakeButton: !canBeUnstakenAt,
+        showRequestUnstakeButton: !!canRequestToUnstake,
     };
 };
 

@@ -374,7 +374,7 @@ export class HuntService {
     }
 
     async unlockRequest(duckId: string, address: string) {
-        const duck = await apiService.getOneDuckDetails(duckId);
+        const duck = await apiService.getOneDuckDetailsV2(duckId);
         if (!duck || duck.owner !== address) {
             throw new AuthorizationException('Forbidden', 'You cannot request unlock');
         }

@@ -274,7 +274,7 @@ export const createServer = () => {
         //@ts-ignore
         app = app.del(route, handleRoute(route, ...handlers));
     }
-
+    // this generic breaks the local code
     function ws<T>(route: string, resolver: uws.WebSocketBehavior<T>) {
         app = app.ws(route, resolver);
     }

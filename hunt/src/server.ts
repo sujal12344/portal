@@ -1,4 +1,4 @@
-import { address as getAddressFromKey } from '@waves/ts-lib-crypto';
+import { address as getAddressFromKey, MAIN_NET_CHAIN_ID, TEST_NET_CHAIN_ID } from '@waves/ts-lib-crypto';
 import 'dotenv-flow/config';
 import * as https from 'https';
 import * as uws from 'uWebSockets.js';
@@ -427,13 +427,15 @@ server.get('/api/v1/ducks/:duckId/unlock-requests', async (context, res, resolve
 server.post('/api/v1/ducks/:duckId/unlock-requests', antiCheatGuardMiddleware, async (context, res, resolve) => {
     const auth = getAuthParams(context);
     const { duckId } = context.params;
+    const chain =
+        process.env.NODE_ENV === 'production' || process.env.LOCAL_PROD ? MAIN_NET_CHAIN_ID : TEST_NET_CHAIN_ID;
 
     try {
         if (!auth.publicKey) {
             console.error('Public key is not defined');
             return resolve(errorResponse({ status: '400 Bad Request', message: 'Public key is not defined' }));
         }
-        const address = getAddressFromKey({ publicKey: auth.publicKey });
+        const address = getAddressFromKey({ publicKey: auth.publicKey }, chain);
         await huntService.unlockRequest(duckId, address);
 
         resolve(jsonResponse('200 OK', { status: 'Success' }));

@@ -7,6 +7,6 @@ export const huntDucksSchema = new Schema<IDuck>({
     unlockRequestAt: { type: Schema.Types.Date, required: false },
 });
 
-const huntDucksModel = model<IDuck>('Hunt-Ducks', huntDucksSchema);
+const huntDucksModel = model<IDuck>('Hunt-Ducks', huntDucksSchema, 'hunt-ducks');
 
 export default huntDucksModel;

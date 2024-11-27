@@ -10,11 +10,11 @@ import Title from '$/components/common/Title';
 import DuckEggCapacityModal from '$/components/modals/DuckEggCapacityModal';
 import { ROUTES } from '$/constants';
 import useFetchDuckUnlockTime from '$/hooks/duck/useFetchDuckUnlockTime';
-import useDuckHuntDetails from '$/hooks/duck/useHuntDetails';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useWindowSize from '$/hooks/useWindowSize';
 import { formatTimer } from '$/utils/formatTimer';
+import useDuckHuntDetailsV2 from '$/hooks/duck/useHuntDetailsV2';
 
 import ContentBlock from '../../components/ContentBlock';
 import StatisticItem from '../../components/StatisticItem';
@@ -31,7 +31,7 @@ const InDuckHunt: FC<IProps> = () => {
     const { nftId } = useParams<{ nftId: duckId }>();
     const { userAddress } = useAuth();
     const { isDesktop } = useWindowSize();
-    const { data } = useDuckHuntDetails(nftId);
+    const { data } = useDuckHuntDetailsV2(nftId);
     const {
         hunt: {
             dailyLimit = 0,
@@ -46,7 +46,7 @@ const InDuckHunt: FC<IProps> = () => {
     } = data ?? {};
     const unlockTime = useFetchDuckUnlockTime(nftId, userAddress);
     const { canBeRequestedForUnstake, canBeUnstaked, unlockTimer, showUnstakeButton, showRequestUnstakeButton } =
-        useUnlockData({ canBeUnstakenAt: unlockTime || canBeUnstakenAt });
+        useUnlockData({ canBeUnstakenAt, canRequestToUnstake: unlockTime });
     const { handleUnlock, handleRequestUnlock, loading } = useDuckHuntHandlers();
     const [isOpen, setIsOpen] = useState(false);
     const openModal = useEffectiveCallback(() => setIsOpen(true));
