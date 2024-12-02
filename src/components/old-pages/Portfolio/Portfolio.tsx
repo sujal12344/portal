@@ -843,6 +843,7 @@ class Portfolio extends React.Component<IProps, IState> {
             felinesService.fetchUserPageFelinesV2(address),
             mutantsService.fetchUserPageMutantsV2(address),
         ]);
+
         const ducksOnVeggFarming = readyDucks.filter((duck) => duck.onFarmingVegg);
         const ducksOnFarming = readyDucks.filter((duck) => duck.onFarming);
         const ducksOnSale = readyDucks.filter((duck) => duck.onSale);
@@ -1022,6 +1023,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     [Tabs.Felines]: felines,
                     [Tabs.FelinesIdle]: felinesIdle,
                     [Tabs.FelinesCanBreed]: fertileFelines,
+                    [Tabs.FelinesOnFarming]: felinesOnFarming,
                     [Tabs.FelinesOnSale]: felinesOnSale,
                 },
                 pagesNumber: {
@@ -1046,6 +1048,7 @@ class Portfolio extends React.Component<IProps, IState> {
                     [Tabs.CaninesIdle]: Math.ceil(caninesIdle.length / ITEMS_PER_PAGE),
                     [Tabs.Felines]: Math.ceil(felines.length / ITEMS_PER_PAGE),
                     [Tabs.FelinesCanBreed]: Math.ceil(fertileFelines.length / ITEMS_PER_PAGE),
+                    [Tabs.FelinesOnFarming]: Math.ceil(felinesOnFarming.length / ITEMS_PER_PAGE),
                     [Tabs.FelinesOnSale]: Math.ceil(felinesOnSale.length / ITEMS_PER_PAGE),
                     [Tabs.FelinesIdle]: Math.ceil(felinesIdle.length / ITEMS_PER_PAGE),
                     [Tabs.Mutants]: Math.ceil(mutants.length / ITEMS_PER_PAGE),
