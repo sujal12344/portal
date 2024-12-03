@@ -66,7 +66,7 @@ export default class LapWorker {
         startDate: '',
         endDate: '',
         base: 0.999999,
-        budget: 9,
+        budget: 3,
         coefficient: 1.14,
         subSum: 174894,
         wins: 0,
