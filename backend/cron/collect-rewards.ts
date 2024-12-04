@@ -21,7 +21,7 @@ const getInvokeCalls = async (dApp: string): Promise<any[]> => {
     let step = 0;
     do {
         console.log(`[${dApp}][INVOKE] Starting step: ${step}`);
-        let url = `https://api.wavesplatform.com/v0/transactions/invoke-script?sender=3PDktsxDVEcoobpEBJcausnKo4enhcWUDEF&dapp=${dApp}&function=distributeRewards&sort=desc&limit=100`;
+        let url = `https://api.wavesplatform.com/v0/transactions/invoke-script?sender=3P6DvvYD1qP3fPPXXzHhqifUJQL7sTRXjjW&dapp=${dApp}&function=distributeRewards&sort=desc&limit=100`;
         if (after) {
             url += `&after=${after}`;
         }
