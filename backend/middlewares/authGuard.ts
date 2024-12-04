@@ -1,10 +1,19 @@
-import { address, concat, address as decodeAddress, stringToBytes, verifySignature } from '@waves/ts-lib-crypto';
+import {
+    address,
+    concat,
+    address as decodeAddress,
+    stringToBytes,
+    verifySignature,
+    MAIN_NET_CHAIN_ID,
+    TEST_NET_CHAIN_ID,
+} from '@waves/ts-lib-crypto';
 import { verifyCustomData } from '@waves/waves-transactions';
 import type { Handler, NextFunction, Request, Response } from 'express';
 
 import { SESSION_TTL } from '$shared/constants';
 
 import adminService from '../services/AdminService';
+import { chain } from 'ramda';
 
 const authGuard = <T>(req: Request<T>, res: Response, next: NextFunction): any => {
     const { s: signature, k: publicKey, t } = req.query as any;
@@ -61,7 +70,9 @@ export default authGuard;
 export function verifyAuthentication(signature: string, publicKey: string, ts: string): string | null {
     const timestamp = Number(ts);
     if (timestamp + SESSION_TTL < Date.now()) return null;
-    const address = decodeAddress({ publicKey });
+    const char =
+        process.env.NODE_ENV === 'production' || process.env.LOCAL_PROD ? MAIN_NET_CHAIN_ID : TEST_NET_CHAIN_ID;
+    const address = decodeAddress({ publicKey }, char);
     const data = [
         { type: 'string', key: 'address', value: address },
         { type: 'integer', key: 'ts', value: timestamp },
