@@ -23,10 +23,17 @@ const DuckWarsStatistics: FC = () => {
     const filterData = () => {
         const lapids = duckWarsRowData.map((row) => row.getId());
         const filteredLaps = filterBySimilarity(lapids, lapid);
-        const objectLapsFiltered = duckWarsRowData.filter((row) => filteredLaps.some((id) => id === row.getId()));
+        const objectLapsFiltered = duckWarsRowData
+            .filter((row) => filteredLaps.some((id) => id === row.getId()))
+            .sort((a, b) => {
+                return a.startDate < b.startDate ? 1 : -1;
+            });
         setRows(objectLapsFiltered);
     };
-    const getRows = (): Lap[] => rows || duckWarsRowData;
+    const getRows = (): Lap[] =>
+        (rows || duckWarsRowData).sort((a, b) => {
+            return a.startDate < b.startDate ? 1 : -1;
+        });
 
     const formatDateToUTC = (date: Date): string => {
         const pad = (num: number): string => (num < 10 ? '0' : '') + num;
