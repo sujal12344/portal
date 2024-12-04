@@ -13,7 +13,6 @@ import type { Handler, NextFunction, Request, Response } from 'express';
 import { SESSION_TTL } from '$shared/constants';
 
 import adminService from '../services/AdminService';
-import { chain } from 'ramda';
 
 const authGuard = <T>(req: Request<T>, res: Response, next: NextFunction): any => {
     const { s: signature, k: publicKey, t } = req.query as any;
