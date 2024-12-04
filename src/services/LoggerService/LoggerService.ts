@@ -28,10 +28,6 @@ const loggerService = {
                 Sentry.browserTracingIntegration(),
                 Sentry.browserProfilingIntegration(),
                 Sentry.captureConsoleIntegration({ levels: ['error'] }),
-                Sentry.feedbackIntegration({
-                    // Additional SDK configuration goes in here, for example:
-                    colorScheme: 'system',
-                }),
                 Sentry.replayIntegration({
                     // Additional SDK configuration goes in here, for example:
                     maskAllText: true,
