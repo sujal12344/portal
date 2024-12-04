@@ -78,6 +78,7 @@ export function verifyAuthentication(signature: string, publicKey: string, ts: s
     ];
     const messageBytes = stringToBytes(JSON.stringify(data));
     const authDataString = concat([255, 255, 255, 1], messageBytes);
+    console.log('authDataString', authDataString, messageBytes, address, publicKey);
     if (
         verifyCustomData({
             // KEEPERHUIPER
