@@ -34,7 +34,6 @@ export type Addresses = {
     SWAP_DAPP?: string;
     SWOP_FI_EGG_WAVES_DAPP?: string;
     SWOP_DAPP?: string;
-    SPENCER_PROXY_DAPP?: string;
     PUZZLE_POOLS: string[];
     SDUCK_DAPP?: string;
     ROPE_EGG_DAPP: string;
@@ -154,7 +153,6 @@ const ADDRESS: RecordByEnv<Addresses> = {
         SWAP_DAPP: '3PJQUUiJdvz9etUKED9ju7o7VrcNMtnkXBU',
         SWOP_FI_EGG_WAVES_DAPP: '3PNVFWopwCD9CgGXkpYWEY94oQ5XCAEXBmQ',
         SWOP_DAPP: '3PCUJBpMXtqYKxMiDtKcTeEQcKukfMeoctR',
-        SPENCER_PROXY_DAPP: '3PBroEophsemuK1NEEBYAGVM8Q8JaKUCytH',
         PUZZLE_POOLS: ['3PPRHHF9JKvDLkAc3aHD3Kd5tRZp1CoqAJa', '3PKYPKJPHZENAAwH9e7TF5edDgukNxxBt3M'],
         SDUCK_DAPP: '3P3pDosq4GCwfJkvq4yqKvvoTwmoqc9qPmo',
         ROPE_EGG_DAPP: '3P6dr3R6kKCsiRd1ebPx8XM4r1qdmUyHAN8',

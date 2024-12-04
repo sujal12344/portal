@@ -56,22 +56,17 @@ const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
 const WEARABLES_DAPP_ADDRESS = getAddress('WEARABLES_DAPP');
 const ACCOUNT_BOOSTER_DAPP_ADDRESS = getAddress('ACCOUNT_BOOSTER_DAPP');
 const MUTANT_FARMING_DAPP = getAddress('MUTANT_FARMING_DAPP');
-const DUCK_HOUSE_DAPP_ADDRESS = getAddress('DUCK_HOUSE_DAPP');
-const MEGA_DUCK_HOUSE_DAPP_ADDRESS = getAddress('MEGA_DUCK_HOUSE_DAPP');
-const XMAS_STBLE_DAPP_ADDRESS = getAddress('XMAS_STBLE_DAPP');
 const MARKETPLACE_PROXY_ADDRESS = getAddress('MARKETPLACE_PROXY');
 const DUCK_REBIRTH_DAPP_ADDRESS = getAddress('DUCK_REBIRTH_DAPP');
 const TURTLE_REBIRTH_DAPP_ADDRESS = getAddress('TURTLE_REBIRTH_DAPP');
 const CANINE_REBIRTH_DAPP_ADDRESS = getAddress('CANINE_REBIRTH_DAPP');
 const FELINE_REBIRTH_DAPP_ADDRESS = getAddress('FELINE_REBIRTH_DAPP');
-const SPENCER_PROXY_DAPP_ADDRESS = getAddress('SPENCER_PROXY_DAPP');
 const SWAP_DAPP_ADDRESS = getAddress('SWAP_DAPP');
 const ROPE_EGG_ADDRESS = getAddress('ROPE_EGG_DAPP');
 const RECHARGE_TOTAL_CAPACITY_ADDRESS = getAddress('DUCK_CAPACITY_DAPP');
 const SKILL_TREE_DAPP = getAddress('SKILL_TREE_DAPP');
 const SWOP_DAPP_ADDRESS = getAddress('SWOP_DAPP');
 const RENT_ADDRESS = getAddress('RENT_DAPP_ADDRESS');
-const USDT_ASSET_ID = getAssetID('USDT');
 const AMM_DAPP_LAYER_2_ADDRESS = getAddress('AMM_DAPP_LAYER_2_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
 const CANINES_INCUBATOR_DAPP_ADDRESS = getAddress('CANINES_INCUBATOR_DAPP');
@@ -2183,34 +2178,6 @@ class AuthenticationService {
                     amount: feeAmount,
                 },
             ],
-        };
-
-        return this.doSign(authType, txOptions);
-    };
-
-    makeBidForSpencer = async (authType, auctionId, assetId, amount, buyout) => {
-        const txOptions = {
-            dApp: SPENCER_PROXY_DAPP_ADDRESS,
-            // fee: await this.getTotalFee(500000),
-            call: {
-                function: 'buyWaves',
-                args: [
-                    {
-                        type: 'string',
-                        value: auctionId,
-                    },
-                    {
-                        type: 'boolean',
-                        value: buyout,
-                    },
-                ],
-            },
-            payment: payment([
-                {
-                    assetId,
-                    amount,
-                },
-            ]),
         };
 
         return this.doSign(authType, txOptions);
