@@ -322,7 +322,7 @@
         "no_animals_with_same_color": "There are no {{animalType}} in your farm with the same color as selected {{stakingItem}}.",
         "no_proper_duck": "You have no proper duck for the item.",
         "no_proper_artefact": "You have no proper artefact for the item.",
-        "claim_reward": "Claim Reward",
+        "claim_reward": "Claim Reward (Max 7)",
         "check_ducks": "Please check if the selection of the ducks is correct.",
         "tooltips": {
             "spice_farming_power": "The total farming power from all your turtles on a beach combined. The global turtle farm power is {{globalTurtleFarmPower}}. And your share is {{share}}% .",

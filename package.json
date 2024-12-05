@@ -50,7 +50,6 @@
         }
     },
     "dependencies": {
-        "locar": "file:locar-1.0.0.tgz",
         "@babel/cli": "^7.25.9",
         "@babel/core": "^7.26.0",
         "@babel/preset-env": "^7.26.0",
@@ -72,6 +71,7 @@
         "@walletconnect/sign-client": "^2.10.1",
         "@waves.exchange/provider-cloud": "^1.2.0",
         "@waves.exchange/provider-web": "^1.4.0",
+        "@waves/provider-keeper": "^2.0.9",
         "@waves/provider-metamask": "^1.1.6",
         "@waves/signer": "^1.1.0",
         "@waves/ts-lib-crypto": "^1.4.4-beta.1",
@@ -100,6 +100,7 @@
         "include-media": "^1.4.10",
         "iterare": "^1.2.1",
         "jdenticon": "^3.3.0",
+        "locar": "file:locar-1.0.0.tgz",
         "mitt": "1.1.2",
         "patch-package": "^8.0.0",
         "ramda": "^0.28.0",

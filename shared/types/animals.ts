@@ -63,7 +63,7 @@ export const AnimalCalls: Record<AnimalType, AnimalTypeProps> = {
         acronym: 'MTNT',
         dapp: getAddress('MUTANTS_BREEDER_DAPP'),
         sc_call: 'mutant',
-        farmingAsset: 'EGG',
+        farmingAsset: 'Rewards',
     },
     [AnimalType.CANINES]: {
         acronym: 'CANI',

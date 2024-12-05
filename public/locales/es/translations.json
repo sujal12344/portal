@@ -299,7 +299,7 @@
         "no_animals_with_same_color": "No hay {{animalType}} en tu granja del mismo color que la {{stakingItem}} seleccionada.",
         "no_proper_duck": "No tienes el pato adecuado para el artículo.",
         "no_proper_artefact": "No tienes ningún artefacto adecuado para el artículo.",
-        "claim_reward": "Reclamar Recompensa",
+        "claim_reward": "Reclamar Recompensa (Máx 7)",
         "tooltips": {
             "spice_farming_power": "El poder agrícola total de todas tus tortugas en una playa combinadas. El poder agrícola global de tortugas es {{globalTurtleFarmPower}}. Y tu participación es {{share}}%.",
             "waves_farming_power": "El poder agrícola total de todos tus caninos en un muelle combinados. El poder agrícola global de caninos es {{globalCanineFarmPower}}. Y tu participación es {{share}}%.",

@@ -19,6 +19,7 @@ import BoosterItem from '../BoosterItem';
 import FarmStatsItem from '../FarmStatsItem';
 import st from './FarmStats.module.scss';
 import { getBoosters, getItems } from './config';
+import ClaimRewardsButton from './ClaimRewardsButton';
 
 interface IFarmStats {
     loaded: boolean;
@@ -66,6 +67,13 @@ const FarmStats: FC<IFarmStats> = ({ loaded, className, items, stats, activeTab,
                         {t('portfolio.claim_reward')}
                     </Button>
                 )}
+                <ClaimRewardsButton
+                    items={items}
+                    activeTab={activeTab}
+                    authType={authType}
+                    extraFee={extraFee}
+                    className={st.button}
+                />
             </StatsBar>
             <StatsBar className={st.boosterBar}>
                 {accountBoosters &&

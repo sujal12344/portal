@@ -1338,7 +1338,7 @@ class Portfolio extends React.Component<IProps, IState> {
                 claimTx = JSON.parse(claimTx);
             }
 
-            await apiService.waitForTx(claimTx.id);
+            await transactionService.waitForTx(claimTx.id);
             this.updateDucks(this.state.address);
             this.props.actions.updateBalances(this.props.auth.address);
             showSuccessMessage(

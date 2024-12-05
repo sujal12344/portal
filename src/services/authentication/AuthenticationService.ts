@@ -2,7 +2,7 @@
 import { ProviderCloud as ExchangeCloud } from '@waves.exchange/provider-cloud';
 import { ProviderWeb as ExchangeWeb } from '@waves.exchange/provider-web';
 import { ProviderMetamask } from '@waves/provider-metamask';
-import { Signer, UserData } from '@waves/signer';
+import { Signer, SignerTx, UserData } from '@waves/signer';
 import { base58Encode, base64Encode, stringToBytes } from '@waves/ts-lib-crypto';
 import axios from 'axios';
 import { ProviderKeeperMobile } from './provider-keeper-mobile';
@@ -26,10 +26,14 @@ import {
 } from '$/store/actions/auth.actions';
 import reachGoal from '$/utils/reachGoal';
 
-import { AnimalType } from '$shared/types/animals';
+import { AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
 import mutantsFarmingService from '../api/mutants-farming';
 import AuthDataSignStore from './AuthDataSignStore';
 import typeHouse from './utils/utils';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
+import { ProviderKeeper } from '@waves/provider-keeper';
+import { ITurtleDetailsLocked } from '$shared/types/turtles';
+import { IMutantDetailsLocked } from '$shared/types/mutants';
 
 const PETE_ASSET_ID = getAssetID('PETE');
 const WAVES_ASSET_ID = null;
@@ -122,12 +126,24 @@ class AuthenticationService {
         },
     };
     dappAnimalFarming: DappAnimalMap = {
+        [AnimalType.DUCKS]: {
+            dapp: DUCK_FARMING_DAPP_ADDRESS,
+            asset: WAVES_ASSET_ID,
+        },
+        [AnimalType.TURTLES]: {
+            dapp: TURTLES_FARMING_DAPP_ADDRESS,
+            asset: WAVES_ASSET_ID,
+        },
         [AnimalType.CANINES]: {
             dapp: CANINES_FARMING_DAPP_ADDRESS,
             asset: WAVES_ASSET_ID,
         },
         [AnimalType.FELINES]: {
             dapp: FELINES_FARMING_DAPP_ADDRESS,
+            asset: PETE_ASSET_ID,
+        },
+        [AnimalType.MUTANTS]: {
+            dapp: MUTANT_FARMING_DAPP,
             asset: PETE_ASSET_ID,
         },
     };
@@ -264,7 +280,7 @@ class AuthenticationService {
                     assetId: 'WAVES',
                 },
             },
-        });
+        }) as any;
     };
 
     signAndPublishViaOther = async (authType: string, txOptions) => {
@@ -572,7 +588,7 @@ class AuthenticationService {
                         assetId: 'WAVES',
                     },
                 },
-            });
+            }) as any;
         }
         return this.signer[authType].transfer(txOptions).broadcast();
     };
@@ -744,7 +760,7 @@ class AuthenticationService {
                         assetId: 'WAVES',
                     },
                 },
-            });
+            }) as any;
         }
         return this.signer[authType].transfer(txOptions).broadcast();
     };
@@ -1600,6 +1616,44 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
+    massClaimRewards = async (
+        authType,
+        extraFee,
+        animals: Array<IDuckDetailsLocked | ITurtleDetailsLocked | IAnimalDetailsLocked | IMutantDetailsLocked>,
+        animalType: AnimalType | undefined,
+    ) => {
+        if (authType === KEEPER_LOGIN && !(KEEPER_LOGIN in this.signer)) {
+            this.signer[KEEPER_LOGIN] = new Signer({ NODE_URL });
+            await this.signer[KEEPER_LOGIN].setProvider(new ProviderKeeper());
+        } else {
+            await this.init(authType);
+        }
+        const dappAnimalMap =
+            animalType === undefined ? VEGG_FARMING_DAPP_ADDRESS : this.dappAnimalFarming[animalType].dapp;
+        const txOptions = animals.map((duck) => ({
+            type: 16,
+            dApp: dappAnimalMap,
+
+            call: {
+                function: 'claimReward',
+                args: [
+                    {
+                        type: 'string',
+                        value: duck.assetId,
+                    },
+                ],
+            },
+            payment: [
+                {
+                    assetId: WAVES_ASSET_ID,
+                    amount: extraFee,
+                },
+            ],
+        })) as any;
+
+        return this.signer[authType].batch(txOptions).broadcast();
+    };
+
     turtleFarmingClaim = async (authType, extraFee) => {
         const txOptions = {
             dApp: TURTLES_FARMING_DAPP_ADDRESS,
@@ -2382,7 +2436,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    buyEggs = async (authType: string, amount: number, assetId: assetId | null): Promise<void> => {
+    buyEggs = async (authType: string, amount: number, assetId: assetId | null) => {
         const txOptions = {
             dApp: SWOP_DAPP_ADDRESS,
             call: { function: 'buyEgg', args: [] },
@@ -3561,7 +3615,7 @@ class AuthenticationService {
             },
         };
         if (authType === KEEPER_LOGIN) {
-            return window.WavesKeeper.signAndPublishTransaction(authedTxOptions);
+            return window.WavesKeeper.signAndPublishTransaction(authedTxOptions as any) as any;
         }
 
         return this.signer[authType].lease(txOptions).broadcast();
@@ -3583,7 +3637,7 @@ class AuthenticationService {
                         assetId: 'WAVES',
                     },
                 },
-            });
+            }) as any;
         }
         return this.signer[authType].cancelLease(txOptions).broadcast();
     };
