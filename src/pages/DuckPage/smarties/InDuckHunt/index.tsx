@@ -23,10 +23,10 @@ import qrCodeImg from './assets/qr-code.svg';
 import { useDuckHuntHandlers, useUnlockData } from './hooks';
 
 interface IProps {
-    className?: string;
+    onlyInHunt: boolean;
 }
 
-const InDuckHunt: FC<IProps> = () => {
+const InDuckHunt: FC<IProps> = ({ onlyInHunt }) => {
     const { t } = useTranslation();
     const { nftId } = useParams<{ nftId: duckId }>();
     const { userAddress } = useAuth();
@@ -112,10 +112,11 @@ const InDuckHunt: FC<IProps> = () => {
                     <Button fluid size="big" className={st.btn} color="darkGray" onClick={() => null}>
                         {t('duckpage.main_tab.in_duck_hunt.daily_limit_btn')}
                     </Button>
-
-                    <Button fluid size="big" className={st.btn} color="darkGray" onClick={openModal}>
-                        {t('duckpage.main_tab.in_duck_hunt.total_capacity_btn')}
-                    </Button>
+                    {onlyInHunt && (
+                        <Button fluid size="big" className={st.btn} color="darkGray" onClick={openModal}>
+                            {t('duckpage.main_tab.in_duck_hunt.total_capacity_btn')}
+                        </Button>
+                    )}
                 </>
             ) : (
                 <Button fluid size="big" className={st.btn} color="darkGray" onClick={openModal}>

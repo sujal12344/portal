@@ -21,7 +21,7 @@ import InWars from '../InWars';
 import OnFarming from '../OnFarming';
 import OnFarmingVegg from '../OnFarmingVegg';
 import OnSale from '../OnSale';
-//import useMarketPrice from '../OnSale/hooks/useMarketPrice';
+// import useMarketPrice from '../OnSale/hooks/useMarketPrice';
 import st from './TabMain.module.scss';
 import { getActions, getStatistics } from './config';
 
@@ -34,8 +34,8 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
 
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
 
-    //TODO: clean this up properly, for now just define as 0
-    //const marketPrice = useMarketPrice();
+    // TODO: clean this up properly, for now just define as 0
+    // const marketPrice = useMarketPrice();
     const marketPrice = 0;
 
     const isRentEnabled = useFeatureFlag('RENT_ENABLED');
@@ -56,7 +56,7 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
 
             {inWars && <InWars />}
 
-            {!rental && inHunt && <InDuckHunt />}
+            {!rental && inHunt && <InDuckHunt onlyInHunt={data.locks.length === 1} />}
             {!rental && !onFarming && !onFarmingVegg && !onSale && !inWars && !inHunt && (
                 <div className={st.buttonsContainer}>
                     <Title as="h2" size="h3" className={st.title}>
