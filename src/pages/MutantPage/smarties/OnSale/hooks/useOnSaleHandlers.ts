@@ -5,6 +5,8 @@ import { useHistory, useLocation, useParams } from 'react-router-dom';
 
 import swal from '@sweetalert/with-react';
 
+import { AnimalType } from '$shared/types/animals';
+
 import { ROUTES } from '$/constants';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useBids from '$/pages/MutantPage/hooks/useBids';
@@ -44,7 +46,6 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
 
     const isDuck = pathname.includes('duck');
     const isTurtle = pathname.includes('turtle');
-    const isMutant = pathname.includes('mutant');
     const { data: auctionData } = useAuctionData(nftId);
     const { auctionId, instantPrice, currency } = auctionData ?? {};
     const { highestBid: { auctionId: bidAuctionId, bidId } = {} } = useBids();
@@ -113,8 +114,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
                 nftId,
                 instantPrice,
                 currency !== 'WAVES',
-                !isDuck,
-                isMutant,
+                AnimalType.MUTANTS,
             );
 
             await waitForTransaction();

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import { toEggsInt } from '$shared/domain/amounts';
+import { AnimalType } from '$shared/types/animals';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
@@ -39,7 +40,6 @@ const useInitAuction = ({
     onTradeSendStart,
     onTradeSendSuccess,
     onTradeSendEnd,
-    isTurtle,
 }: Props): (() => Promise<void>) => {
     const { t } = useTranslation();
     const authType = useSelector(authTypeSelector);
@@ -68,7 +68,7 @@ const useInitAuction = ({
                     initialPrice: toEggsInt(initialPrice),
                     instantPrice: toEggsInt(instantPrice),
                     comment,
-                    isTurtle,
+                    animalType: AnimalType.DUCKS,
                 },
             );
 

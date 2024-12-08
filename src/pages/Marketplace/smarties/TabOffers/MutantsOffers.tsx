@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
 import { IMutantDetailsV2 } from '$shared/types/mutants';
+import { AnimalType } from '$shared/types/animals';
 
 import { CardsContainer } from '$/components/Cards';
 import Mutant from '$/components/Cards/Mutant';
@@ -53,12 +54,18 @@ const MutantsOffers = (): JSX.Element => {
     const offersOnPage = useMemo(() => offers.slice(startPosition, endPosition), [endPosition, offers, startPosition]);
 
     const handleInstantBuy = useEffectiveCallback(
-        (data: { auctionId: auctionId; assetId: assetId; instantPrice: number; eggSell: boolean }) => {
+        (data: {
+            auctionId: auctionId;
+            assetId: assetId;
+            instantPrice: number;
+            eggSell: boolean;
+            animalType?: AnimalType;
+        }) => {
             if (!userAddress) {
                 history.push(ROUTES.LOGIN);
                 return;
             }
-            instantBuy({ ...data, isTurtle: true });
+            instantBuy({ ...data });
         },
     );
 
@@ -86,6 +93,7 @@ const MutantsOffers = (): JSX.Element => {
                         history,
                         strategy,
                         wavesPrice,
+                        animalType: AnimalType.MUTANTS,
                         handleInstantBuy,
                     });
 

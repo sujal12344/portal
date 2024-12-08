@@ -57,12 +57,18 @@ const AnimalOffers = (): JSX.Element => {
     const offersOnPage = useMemo(() => offers.slice(startPosition, endPosition), [endPosition, offers, startPosition]);
 
     const handleInstantBuy = useEffectiveCallback(
-        (data: { auctionId: auctionId; assetId: assetId; instantPrice: number; eggSell: boolean }) => {
+        (data: {
+            auctionId: auctionId;
+            assetId: assetId;
+            instantPrice: number;
+            eggSell: boolean;
+            animalType?: AnimalType;
+        }) => {
             if (!userAddress) {
                 history.push(ROUTES.LOGIN);
                 return;
             }
-            instantBuy({ ...data, isTurtle: true });
+            instantBuy({ ...data });
         },
     );
 
@@ -90,6 +96,7 @@ const AnimalOffers = (): JSX.Element => {
                         history,
                         strategy,
                         wavesPrice,
+                        animalType: singularize(animalType).toUpperCase() as AnimalType,
                         handleInstantBuy,
                     });
 

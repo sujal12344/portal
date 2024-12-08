@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
 import { ICachedMarketplaceDuckV2 } from '$shared/types/marketplaces';
+import { AnimalType } from '$shared/types/animals';
 
 import { CardsContainer } from '$/components/Cards';
 import MarketplaceDuck from '$/components/Cards/DuckMarketplace/DuckMarketplace';
@@ -56,7 +57,13 @@ const DuckOffers = (): JSX.Element => {
     const offersOnPage = useMemo(() => offers.slice(startPosition, endPosition), [endPosition, offers, startPosition]);
 
     const handleInstantBuy = useEffectiveCallback(
-        (data: { auctionId: auctionId; assetId: assetId; instantPrice: number; eggSell: boolean }) => {
+        (data: {
+            auctionId: auctionId;
+            assetId: assetId;
+            instantPrice: number;
+            eggSell: boolean;
+            animalType?: AnimalType;
+        }) => {
             if (!userAddress) {
                 history.push(ROUTES.LOGIN);
                 return;
@@ -86,16 +93,24 @@ const DuckOffers = (): JSX.Element => {
             history,
             strategy,
             wavesPrice,
+            animalType: AnimalType.DUCKS,
             handleInstantBuy,
         });
 
         const footerProps = footer.text as { props: { bottomText: string } };
-        const usdPrice = parseFloat(footerProps.props.bottomText.replace('$', ''));
+        // console.log(footerProps)
+        const usdPrice = parseFloat(footerProps.props?.bottomText?.replace('$', ''));
+        if (usdPrice) {
+            return {
+                item,
+                footer,
+                usdPrice,
+            };
+        }
 
         return {
             item,
             footer,
-            usdPrice,
         };
     });
 
@@ -103,7 +118,7 @@ const DuckOffers = (): JSX.Element => {
         <>
             <CardsContainer className={st.cardsContainer}>
                 {offersOnPageWithUsdPrice
-                    .sort((a, b) => a.usdPrice - b.usdPrice)
+                    .sort((a, b) => (a.usdPrice && b.usdPrice ? a.usdPrice - b.usdPrice : 1))
                     .map(({ item, footer }) => {
                         const { assetId, strategy: itemStrategy } = item;
 

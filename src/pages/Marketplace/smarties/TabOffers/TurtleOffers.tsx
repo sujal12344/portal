@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
 import { ITurtleDetailsV2 } from '$shared/types/turtles';
+import { AnimalType } from '$shared/types/animals';
 
 import { CardsContainer, Turtle } from '$/components/Cards';
 import CollapsablePagination from '$/components/common/CollapsablePagination';
@@ -52,12 +53,18 @@ const TurtleOffers = (): JSX.Element => {
     const offersOnPage = useMemo(() => offers.slice(startPosition, endPosition), [endPosition, offers, startPosition]);
 
     const handleInstantBuy = useEffectiveCallback(
-        (data: { auctionId: auctionId; assetId: assetId; instantPrice: number; eggSell: boolean }) => {
+        (data: {
+            auctionId: auctionId;
+            assetId: assetId;
+            instantPrice: number;
+            eggSell: boolean;
+            animalType?: AnimalType;
+        }) => {
             if (!userAddress) {
                 history.push(ROUTES.LOGIN);
                 return;
             }
-            instantBuy({ ...data, isTurtle: true });
+            instantBuy({ ...data });
         },
     );
 
@@ -85,6 +92,7 @@ const TurtleOffers = (): JSX.Element => {
                         history,
                         strategy,
                         wavesPrice,
+                        animalType: AnimalType.TURTLES,
                         handleInstantBuy,
                     });
 

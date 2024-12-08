@@ -768,7 +768,7 @@ class AuthenticationService {
     initAuction = async (
         authType,
         nftId: nftId,
-        params: { initialPrice: number; instantPrice: number; comment: string; isTurtle?: boolean },
+        params: { initialPrice: number; instantPrice: number; comment: string; animalType?: AnimalType },
     ) => {
         let dappArgs = [
             { type: 'integer', value: params.initialPrice },
@@ -780,7 +780,7 @@ class AuthenticationService {
         let functionToCall = 'initAuction';
 
         if (await this.getIsCollectiveFarm()) {
-            const marketSignData = await this.getMarketSignData(nftId, params.isTurtle);
+            const marketSignData = await this.getMarketSignData(nftId, params.animalType);
 
             dappAddress = MARKETPLACE_PROXY_ADDRESS;
             dappArgs = [
@@ -821,8 +821,7 @@ class AuthenticationService {
         nftId: nftId,
         instantPrice: number,
         eggSell: boolean,
-        isTurtle?: boolean,
-        isMutant?: boolean,
+        animalType?: AnimalType,
     ) => {
         let dappArgs = [{ type: 'string', value: auctionId }];
         let dappAddress = AUCTION_DAPP_ADDRESS;
@@ -831,7 +830,7 @@ class AuthenticationService {
         if (await this.getIsCollectiveFarm()) {
             //TODO
             console.log('triggering sign data');
-            const marketSignData = await this.getMarketSignData(nftId, isTurtle, isMutant);
+            const marketSignData = await this.getMarketSignData(nftId, animalType);
             console.log('sign data', marketSignData);
             dappAddress = MARKETPLACE_PROXY_ADDRESS;
             dappArgs = [
@@ -928,10 +927,10 @@ class AuthenticationService {
         auctionId: auctionId,
         nftId: nftId,
         bidPrice: number,
+        animalType?: AnimalType,
         eggSell?: boolean,
-        isTurtle?: boolean,
     ) => {
-        const marketSignData = await this.getMarketSignData(nftId, isTurtle);
+        const marketSignData = await this.getMarketSignData(nftId, animalType);
 
         const txOptions = {
             dApp: MARKETPLACE_PROXY_ADDRESS,
@@ -963,11 +962,18 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    placeBid = async (authType, auctionId: auctionId, nftId: nftId, bidPrice: number, eggSell?: boolean) => {
+    placeBid = async (
+        authType,
+        auctionId: auctionId,
+        nftId: nftId,
+        bidPrice: number,
+        eggSell?: boolean,
+        animalType?: AnimalType,
+    ) => {
         const isCollectiveFarm = await this.getIsCollectiveFarm();
 
         return isCollectiveFarm
-            ? this.placeBidCF(authType, auctionId, nftId, bidPrice, eggSell)
+            ? this.placeBidCF(authType, auctionId, nftId, bidPrice, animalType, eggSell)
             : this.placeBidCommon(authType, auctionId, bidPrice, eggSell);
     };
 
@@ -1010,7 +1016,7 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    acceptBid = async (authType, auctionId: auctionId, nftId: nftId, bidId: bidId, isTurtle?: boolean) => {
+    acceptBid = async (authType, auctionId: auctionId, nftId: nftId, bidId: bidId, animalType?: AnimalType) => {
         let dappArgs = [
             { type: 'string', value: auctionId },
             { type: 'string', value: bidId },
@@ -1019,7 +1025,7 @@ class AuthenticationService {
         let functionToCall = 'acceptBid';
 
         if (await this.getIsCollectiveFarm()) {
-            const marketSignData = await this.getMarketSignData(nftId, isTurtle);
+            const marketSignData = await this.getMarketSignData(nftId, animalType);
 
             dappAddress = MARKETPLACE_PROXY_ADDRESS;
             dappArgs = [
@@ -3643,20 +3649,37 @@ class AuthenticationService {
     };
 
     //TODO; horrible piece of code, assuming if its not a turtle or mutant that it is a duck.
-    private getMarketSignData = async (assetId: string, isTurtle?: boolean, isMutant?: boolean) => {
+    private getMarketSignData = async (assetId: string, animalType?: AnimalType) => {
         let assetData;
 
-        if (isTurtle) {
-            assetData = (await axios.get(`${API_URL}/v1/turtles/nft/${assetId}`)).data.turtleDetails;
+        switch (animalType) {
+            case AnimalType.DUCKS:
+                assetData = (await axios.get(`${API_URL}/v2/ducks/${assetId}`)).data.entity;
+                break;
+            case AnimalType.TURTLES:
+                assetData = (await axios.get(`${API_URL}/v2/turtles/${assetId}`)).data.entity;
+                break;
+            case AnimalType.MUTANTS:
+                assetData = (await axios.get(`${API_URL}/v2/mutants/${assetId}`)).data.entity;
+                break;
+            case AnimalType.CANINES:
+                assetData = (await axios.get(`${API_URL}/v2/canines/${assetId}`)).data.entity;
+                break;
+            case AnimalType.FELINES:
+                assetData = (await axios.get(`${API_URL}/v2/felines/${assetId}`)).data.entity;
+                break;
+            default:
+                assetData = null;
         }
-        if (isMutant) {
-            assetData = (await axios.get(`${API_URL}/v2/mutants/nft/${assetId}`)).data.assetDetails;
-        } else {
-            assetData = (await axios.get(`${API_URL}/v1/ducks/nft/${assetId}`)).data;
-        }
+
+        /* REFACTOR: there's 3 options to follow:
+        1 - change these scan calls to another thing more performant.
+        2 - add felines and canines to these signs.
+        3 - erase turtles and mutants if this should be needed only for strategy filters.
+    */
         let signData;
         if (this.isDuck(assetData.name)) {
-            const achievements = assetData.achievements.a.length > 0;
+            const achievements = assetData.achievements.length > 0;
             const genes = assetData.name.split('-')[1];
             const marketData = (
                 await axios.get(

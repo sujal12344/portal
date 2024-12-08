@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { Link, Route } from 'react-router-dom';
 
 import { getItemGroups } from '$shared/domain/items';
-import { isDevEnv } from '$shared/utils';
 
 import icoClose from '$/assets/sprite/close.svg';
 import icoSliders from '$/assets/sprite/sliders.svg';
@@ -148,7 +147,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
                     <>
                         {currentParam !== EItemTypes.STORE && <Budget className={st.section} />}
 
-                        {isDevEnv() && currentParam !== EItemTypes.TURTLES && (
+                        {currentParam === EItemTypes.DUCKS && (
                             <Route path={ROUTES.MARKETPLACE_OFFERS}>
                                 <Strategies className={st.section} />
                             </Route>

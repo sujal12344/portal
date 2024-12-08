@@ -6,6 +6,7 @@ import { WAVES_DECIMALS } from '$shared/constants';
 import type { ICachedMarketplaceDuck, IDuckStrategy } from '$shared/types';
 import { urlString } from '$shared/utils';
 import { IMarketPlaceAuctionV2 } from '$shared/types/marketplaces';
+import { AnimalType } from '$shared/types/animals';
 
 import { ROUTES } from '$/constants';
 import { formatCurrency } from '$/services/utils';
@@ -32,11 +33,13 @@ interface IGetFooterConfig {
     history: History;
     strategy?: EStrategies;
     wavesPrice: number | undefined;
+    animalType?: AnimalType;
     handleInstantBuy: (params: {
         eggSell: boolean;
         auctionId: auctionId;
         assetId: assetId;
         instantPrice: number;
+        animalType?: AnimalType;
     }) => void;
 }
 
@@ -74,6 +77,7 @@ const getFooterConfig = ({
     history,
     strategy,
     wavesPrice = 0,
+    animalType,
     handleInstantBuy,
 }: IGetFooterConfig): TDuckCardFooter => {
     const {
@@ -196,7 +200,7 @@ const getFooterConfig = ({
                 return {
                     disabled,
                     text: <CardFooterButton bottomText={instantPriceDollarsText}>{instantPriceText}</CardFooterButton>,
-                    onClick: () => handleInstantBuy({ auctionId, assetId, instantPrice, eggSell }),
+                    onClick: () => handleInstantBuy({ auctionId, assetId, instantPrice, eggSell, animalType }),
                 };
         }
     }
@@ -230,7 +234,7 @@ const getFooterConfig = ({
                     {instantPriceText}
                 </CardFooterButton>
             ),
-            onClick: () => handleInstantBuy({ auctionId, assetId, instantPrice, eggSell }),
+            onClick: () => handleInstantBuy({ auctionId, assetId, instantPrice, eggSell, animalType }),
         },
     };
 };

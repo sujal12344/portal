@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 
+import { AnimalType } from '$shared/types/animals';
+
 import { marketplaceOffersQueryKey, myBidsQueryKey } from '$/hooks/marketplace';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -14,7 +16,7 @@ type InstantBuyParams = {
     assetId: assetId;
     instantPrice: number;
     eggSell: boolean;
-    isTurtle?: boolean;
+    animalType?: AnimalType;
 };
 
 const useInstantBuy = (): { instantBuy: (params: InstantBuyParams) => void } => {
@@ -25,7 +27,7 @@ const useInstantBuy = (): { instantBuy: (params: InstantBuyParams) => void } => 
     const invalidateQueryCache = useInvalidateQueryCache(myBidsQueryKey(userAddress), marketplaceOffersQueryKey);
 
     const instantBuy = useEffectiveCallback(
-        async ({ auctionId, assetId, instantPrice, eggSell, isTurtle }: InstantBuyParams) => {
+        async ({ auctionId, assetId, instantPrice, eggSell, animalType }: InstantBuyParams) => {
             if (needAuth()) {
                 return;
             }
@@ -38,7 +40,7 @@ const useInstantBuy = (): { instantBuy: (params: InstantBuyParams) => void } => 
                     assetId,
                     instantPrice,
                     eggSell,
-                    isTurtle,
+                    animalType,
                 );
 
                 await waitForTransaction();

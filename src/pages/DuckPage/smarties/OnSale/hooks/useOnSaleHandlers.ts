@@ -5,6 +5,8 @@ import { useHistory, useLocation, useParams } from 'react-router-dom';
 
 import swal from '@sweetalert/with-react';
 
+import { AnimalType } from '$shared/types/animals';
+
 import { ROUTES } from '$/constants';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
@@ -101,7 +103,7 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
                 nftId,
                 instantPrice,
                 currency !== 'WAVES',
-                !isDuck,
+                AnimalType.DUCKS,
             );
 
             await waitForTransaction();

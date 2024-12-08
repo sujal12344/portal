@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import { useHistory, useLocation, useParams } from 'react-router-dom';
 
 import { WAVES_DECIMALS } from '$shared/constants';
+import { AnimalType } from '$shared/types/animals';
 
 import { ROUTES } from '$/constants';
 import { useDuckDetails } from '$/hooks/duck';
@@ -42,6 +43,7 @@ const useMakeABidHandlers = ({ bid }: { bid: string }): { handleMakeBid: () => v
                 nftId,
                 Number(bid) * WAVES_DECIMALS,
                 eggSell,
+                AnimalType.DUCKS,
             );
 
             await waitForTransaction();

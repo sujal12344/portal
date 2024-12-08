@@ -5,6 +5,7 @@ import { generatePath, useHistory } from 'react-router';
 import { roundAmount } from '$shared/domain/amounts';
 import DECIMALS from '$shared/domain/decimals';
 import type { ICachedMarketplaceDuck } from '$shared/types';
+import { AnimalType } from '$shared/types/animals';
 
 import HuntDuck from '$/components/Cards/HuntDuck';
 import { ROUTES } from '$/constants';
@@ -51,6 +52,7 @@ const HuntDuckOnSale = ({ duck, disabled, className }: Props): JSX.Element => {
                 duck.assetId,
                 instantPrice,
                 true,
+                AnimalType.DUCKS,
             );
             await waitForTransaction();
             showSuccessMessage(t, 'duckpage.auction.bought_instantly');
