@@ -32,7 +32,7 @@
         "@waves/ts-lib-crypto": "^1.4.4-beta.1",
         "axios": "^0.21.1",
         "body-parser": "^1.20.2",
-        "bs58": "^5.0.0",
+        "bs58": "^6.0.0",
         "cors": "^2.8.5",
         "express": "^4.18.2",
         "mongoose": "^6.0.5",
