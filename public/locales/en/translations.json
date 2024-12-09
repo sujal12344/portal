@@ -480,7 +480,8 @@
         },
         "buttons": {
             "hatch": "Hatch a canine for ",
-            "buy": "Buy a Canine for {{wavesValue}} WAVES"
+            "buy": "Buy a Canine for {{wavesValue}} WAVES",
+            "buy_with_cpn": "Buy a Canine using a coupon for {{wavesValue}} WAVES"
         }
     },
     "hatch_feline": {
@@ -496,7 +497,8 @@
         },
         "buttons": {
             "hatch": "Hatch a felines for ",
-            "buy": "Buy a Feline for {{peteValue}} PETE"
+            "buy": "Buy a Feline for {{peteValue}} PETE",
+            "buy_with_cpn": "Buy a Feline using a coupon for {{peteValue}} PETE"
         }
     },
     "hatch_duckling": {
@@ -1581,6 +1583,67 @@
         "go_to_my_farm": "Go to my farm",
         "close": "Close",
         "loading": "Loading...",
+        "rebirth_tab": {
+            "chances": {
+                "phoenix": "Phoenix Jackpot duck",
+                "genesis": "Genesis duck",
+                "gene_artefact": "Free Gene Artefact",
+                "feed_5": "+5 Feed limit Artefact",
+                "feed_10": "+10 Feed limit Artefact",
+                "feed_15": "+15 Feed limit Artefact",
+                "feed_20": "+20 Feed limit Artefact",
+                "feed_25": "+25 Feed limit Artefact",
+                "feed_50": "+50 Feed limit Artefact",
+                "feed_100": "+100 Feed limit Artefact",
+                "feed_500": "+500 Feed limit Artefact",
+                "art_snake": "Snake pet",
+                "art_roboduck": "Roboduck pet",
+                "art_crown": "Crown",
+                "art_katana": "Katana",
+                "art_scepter": "Scepter",
+                "art_builtbody": "Built body",
+                "glasses": "AR Glasses",
+                "duckling": "{{ level }} $SPICE Duckling",
+                "duckling_one": "20% Duckling",
+                "duckling_two": "40% Duckling",
+                "duckling_three": "80% Duckling",
+                "perch": "Perch",
+                "art_fire_armour": "Fire Suit Armour",
+                "art_sledge": "Sledge",
+                "art_item_dupli": "Item Duplicator",
+                "art_gngr_bread": "Gingerbread",
+                "art_snowball": "Snowball",
+                "art_xmas_stble": "XMAS Stable",
+                "xmas_duck_23": "XMAS Duck 2023",
+                "art_fire_shield": "Fire Suit Shield",
+                "art_fire_tail": "Fire Suit Tail",
+                "beach_d": "Beach D",
+                "beach_s": "Beach S",
+                "beach_r": "Beach R",
+                "beach_g": "Beach G",
+                "turtle_genesis": "Turtle Genesis",
+                "art_cracker": "Nutcracker",
+                "xmas_turtle_23": "XMAS Turtle 2023",
+                "art_mutarium_d": "Mutarium D",
+                "art_mutarium_g": "Mutarium G",
+                "docking_a": "Docking A",
+                "docking_b": "Docking B",
+                "docking_c": "Docking C",
+                "docking_d": "Docking D",
+                "genesis_duck": "Genesis Duck",
+                "genesis_turtle": "Genesis Turtle",
+                "art_free_gene": "Free Gene Artefact",
+                "art_fix_gene": "Fix Gene Artefact",
+                "art_potion": "Potion",
+                "battleground_a": "Battleground A",
+                "battleground_b": "Battleground B",
+                "battleground_c": "Battleground C",
+                "battleground_d": "Battleground D",
+                "art_cndy": "Candy",
+                "art_snw_glbes": "Snow Globe",
+                "art_xtree": "X-mas Tree"
+            }
+        },
         "hwerase_modal": {
             "select_prize": "Select Reward",
             "choose_prize_to_hwerase": "The chosen reward will not be possible to win"
@@ -3015,6 +3078,34 @@
             "art_potion": {
                 "title": "Potion",
                 "description": "Use this on an idle duck to reset their Farm Power"
+            },
+            "art_cndy": {
+                "title": "Candy",
+                "description": ""
+            },
+            "art_gftw": {
+                "title": "White Gift",
+                "description": ""
+            },
+            "art_gftr": {
+                "title": "Red Gift",
+                "description": ""
+            },
+            "art_xmaskrmps": {
+                "title": "Krampus",
+                "description": ""
+            },
+            "art_xmasfox": {
+                "title": "Arctic Fox",
+                "description": ""
+            },
+            "art_felcpn": {
+                "title": "Feline Hatch Coupon",
+                "description": ""
+            },
+            "art_cancpn": {
+                "title": "Canine Hatch Coupon",
+                "description": ""
             }
         }
     },

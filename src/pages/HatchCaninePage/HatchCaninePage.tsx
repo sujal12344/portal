@@ -2,6 +2,11 @@ import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
 import useCanineHatchPrice from '$/hooks/prices/useCanineHatchPrice';
+import artefactService from '$/services/api/artefact';
+import useAuth from '$/hooks/useAuth';
+import useArtefactUser from '$/hooks/items/useArtefactUser';
+import { fixFloatRoundUp } from '$/utils/formatNumber';
+import babyCanine from '$/assets/svg/baby-canine.svg';
 
 import HatchPage from '../HatchPage';
 import st from '../HatchPage/HatchPage.module.scss';
@@ -13,18 +18,42 @@ const HatchCaninePage = (): JSX.Element => {
     const { t } = useTranslation();
     const { hatchingCanines = [], lastBlock = {}, updatePageData, buyCanine } = usePageData();
     const canineHatchPrice = useCanineHatchPrice();
+    const canineHatchCouponImage = artefactService.getItemImage('ART-CANCPN');
+    const { userAddress } = useAuth();
+    const { data: artefacts } = useArtefactUser(userAddress);
+    const canineCoupon = artefacts?.find((item) => item.type === 'ART-CANCPN');
 
     const buyCanineButton = (): JSX.Element => (
-        <Button
-            fluid
-            className={st.button}
-            color="pink"
-            type="icon-rounded"
-            onClick={buyCanine}
-            startIcon={<img src="/img/svgIcons/question-mark.svg" alt="" className={st.icon} />}
-        >
-            {t('hatch_canine.buttons.buy', { wavesValue: (canineHatchPrice * 1500000 + 1500000) / 1e8 })}
-        </Button>
+        <div className={st.buttonsContainer}>
+            <Button
+                fluid
+                className={st.button}
+                color="light-brown"
+                type="icon-rounded"
+                onClick={() => buyCanine()}
+                startIcon={<img src={babyCanine} alt="" className={`${st.icon} ${st.biggerIcon}`} />}
+            >
+                {t('hatch_canine.buttons.buy', { wavesValue: (canineHatchPrice * 1500000 + 1500000) / 1e8 })}
+            </Button>
+            {canineCoupon && (
+                <Button
+                    fluid
+                    className={st.button}
+                    color="green"
+                    type="icon-rounded"
+                    onClick={() => buyCanine(canineCoupon?.assetId)}
+                    startIcon={<img src={canineHatchCouponImage} alt="" className={`${st.icon} ${st.bigIcon}`} />}
+                >
+                    <span className={st.textButton}>
+                        {t('hatch_canine.buttons.buy_with_cpn', {
+                            wavesValue: fixFloatRoundUp(((canineHatchPrice * 1500000 + 1500000) / 1e8) * 0.85, {
+                                maxDecimals: 4,
+                            }),
+                        })}
+                    </span>
+                </Button>
+            )}
+        </div>
     );
 
     const introductionTexts = () => (

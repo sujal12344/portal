@@ -8,8 +8,10 @@ import { IArtefact } from '$shared/types';
 import { AnimalColorsProps, AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
-import questionMark from '$/assets/svg/tooltip.svg';
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
+import canineShadow from '$/assets/svg/canine-shadow.svg';
+import felineShadow from '$/assets/svg/feline-shadow.svg';
+import mutantShadow from '$/assets/svg/mutant-shadow.svg';
 import Swal from '$/components/Swal';
 import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
@@ -130,13 +132,17 @@ const HatchedAnimalCard: FC<IProps> = ({
             <img src={turtleShadow} alt="Turtle Cover" className={cn(st.img, imgClassName)} style={{ scale: '3' }} />
         ),
         [AnimalType.MUTANTS]: (
-            <img src={questionMark} alt="Mutant Cover" className={cn(st.img, st.tooltipImg, imgClassName)} />
+            <img src={mutantShadow} alt="Mutant Cover" className={cn(st.img, st.imgBigger, imgClassName)} />
         ),
         [AnimalType.CANINES]: (
-            <img src={questionMark} alt="Canine Cover" className={cn(st.img, st.tooltipImg, imgClassName)} />
+            <img
+                src={canineShadow}
+                alt="Canine Cover"
+                className={cn(st.img, st.imgBigger, st.imgCanine, imgClassName)}
+            />
         ),
         [AnimalType.FELINES]: (
-            <img src={questionMark} alt="Feline Cover" className={cn(st.img, st.tooltipImg, imgClassName)} />
+            <img src={felineShadow} alt="Feline Cover" className={cn(st.img, st.imgBigger, imgClassName)} />
         ),
     };
 

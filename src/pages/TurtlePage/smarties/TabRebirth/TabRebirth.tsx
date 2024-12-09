@@ -6,6 +6,7 @@ import { useHistory, useParams } from 'react-router-dom';
 import swal from '@sweetalert/with-react';
 
 import { toEggs } from '$shared/domain/amounts';
+import { AnimalType } from '$shared/types/animals';
 
 import Button from '$/components/common/Button';
 import { ROUTES } from '$/constants';
@@ -18,11 +19,11 @@ import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage } from '$/services/utils';
 import { fixFloat } from '$/utils/formatNumber';
+import RebirthOutcomes from '$/pages/AnimalPage/smarties/RebirthOutcomes';
 
 import Header from '../../components/Header';
 import LockedIfBusy from '../../components/LockedIfBusy';
 import { useOwnedByCurrentAddress } from '../../hooks';
-import RebirthOutcomes from '../RebirthOutcomes/RebirthOutcomes';
 import st from './TabRebirth.module.scss';
 
 const TabRebirth: FC = () => {
@@ -109,7 +110,7 @@ const TabRebirth: FC = () => {
 
             <p className={st.text}>{t('turtlepage.rebirth_tab.text')}</p>
 
-            <RebirthOutcomes />
+            <RebirthOutcomes animal={AnimalType.TURTLES} />
             <div className={st.burnBtn}>
                 {isOwnedByCurrentAddress && (
                     <LockedIfBusy>

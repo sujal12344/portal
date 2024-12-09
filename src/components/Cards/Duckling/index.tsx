@@ -79,7 +79,7 @@ const DucklingCard: FC<IProps> = (props) => {
 
     return (
         <Card
-            className={st.duckling}
+            className={`${st.duckling} duckling-card-event`}
             cover={
                 <>
                     <img src={picture} alt={name} />

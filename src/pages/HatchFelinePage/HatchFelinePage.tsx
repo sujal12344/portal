@@ -2,6 +2,10 @@ import { useTranslation } from 'react-i18next';
 
 import Button from '$/components/common/Button';
 import useFelineHatchPrice from '$/hooks/prices/useFelineHatchPrice';
+import artefactService from '$/services/api/artefact';
+import useAuth from '$/hooks/useAuth';
+import useArtefactUser from '$/hooks/items/useArtefactUser';
+import babyFeline from '$/assets/svg/baby-feline.svg';
 
 import HatchPage from '../HatchPage';
 import st from '../HatchPage/HatchPage.module.scss';
@@ -13,18 +17,41 @@ const HatchFelinePage = (): JSX.Element => {
     const { t } = useTranslation();
     const { hatchingFelines = [], lastBlock = {}, updatePageData, buyFeline } = usePageData();
     const felineHatchPrice = useFelineHatchPrice();
+    const felineHatchCouponImage = artefactService.getItemImage('ART-FELCPN');
+    const { userAddress } = useAuth();
+    const { data: artefacts } = useArtefactUser(userAddress);
+    const felineCoupon = artefacts?.find((item) => item.type === 'ART-FELCPN');
 
     const buyFelinesButton = (): JSX.Element => (
-        <Button
-            fluid
-            className={st.button}
-            color="pink"
-            type="icon-rounded"
-            onClick={buyFeline}
-            startIcon={<img src="/img/svgIcons/question-mark.svg" alt="" className={st.icon} />}
-        >
-            {t('hatch_feline.buttons.buy', { peteValue: (felineHatchPrice * 1500000 + 1500000) / 1e8 })}
-        </Button>
+        <div className={st.buttonsContainer}>
+            <Button
+                fluid
+                className={st.button}
+                color="genotype"
+                type="icon-rounded"
+                onClick={() => buyFeline()}
+                startIcon={<img src={babyFeline} alt="" className={`${st.icon} ${st.biggerIcon}`} />}
+            >
+                {t('hatch_feline.buttons.buy', { peteValue: (felineHatchPrice * 1500000 + 1500000) / 1e8 })}
+            </Button>
+
+            {felineCoupon && (
+                <Button
+                    fluid
+                    className={st.button}
+                    color="green"
+                    type="icon-rounded"
+                    onClick={() => buyFeline(felineCoupon?.assetId)}
+                    startIcon={<img src={felineHatchCouponImage} alt="" className={`${st.icon} ${st.bigIcon}`} />}
+                >
+                    <span className={st.textButton}>
+                        {t('hatch_feline.buttons.buy_with_cpn', {
+                            peteValue: ((felineHatchPrice * 1500000 + 1500000) / 1e8) * 0.85,
+                        })}
+                    </span>
+                </Button>
+            )}
+        </div>
     );
 
     const introductionTexts = () => (

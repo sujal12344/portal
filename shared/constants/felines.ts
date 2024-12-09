@@ -1,4 +1,5 @@
 export const Felines = {
+    WWFSANTA: { name: 'Simba Claus', unique: true },
     AAAAAAAA: { name: 'Caracol Knight' },
     BBBBBBBB: { name: 'Lynx Squire' },
     CCCCCCCC: { name: 'Cat Peasant' },

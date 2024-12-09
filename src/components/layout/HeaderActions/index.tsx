@@ -12,7 +12,7 @@ import Input from '$/components/common/Input';
 import BalanceWidget from '$/components/layout/BalanceWidget';
 import Notifier from '$/components/layout/Notifier';
 import ROUTES from '$/constants/routes';
-import { useEventBackgroundHasAnimations } from '$/hooks/features/useEventStyles';
+import { useEventBackgroundHasAnimations, useHandleToggleFileAnimations } from '$/hooks/features/useEventStyles';
 import { authSelector } from '$/store/selectors';
 
 import st from './HeaderActions.module.scss';
@@ -33,6 +33,7 @@ const HeaderActions: FC<IProps> = ({ className, widgetClassName }) => {
     const isAuthenticated = Boolean(address);
 
     const eventIsEnabled = useEventBackgroundHasAnimations();
+    const { setAnimation } = useHandleToggleFileAnimations();
 
     const [animationIsDisabled, setAnimationIsDisabled] = useState(
         Boolean(localStorage.getItem('animationIsDisabled')),
@@ -43,9 +44,11 @@ const HeaderActions: FC<IProps> = ({ className, widgetClassName }) => {
         if (IsDisabled) {
             localStorage.removeItem('animationIsDisabled');
             setAnimationIsDisabled(true);
+            setAnimation(false);
         } else {
             localStorage.setItem('animationIsDisabled', 'true');
             setAnimationIsDisabled(Boolean(false));
+            setAnimation(true);
         }
     };
 

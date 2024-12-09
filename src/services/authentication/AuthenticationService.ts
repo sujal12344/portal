@@ -2611,8 +2611,9 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    buyGenesisAnimal = async (authType, animalPrice, extraFee, animal: ANIMAL_PREFIXES) => {
+    buyGenesisAnimal = async (authType, animalPrice, extraFee, animal: ANIMAL_PREFIXES, couponAssetId?: string) => {
         const dappAnimalMap = this.dappAnimalMap[animal];
+        const price = couponAssetId ? animalPrice * 0.85 : animalPrice;
         const txOptions = {
             dApp: dappAnimalMap.dapp,
             call: {
@@ -2631,10 +2632,17 @@ class AuthenticationService {
                 },
                 {
                     assetId: dappAnimalMap.asset,
-                    amount: animalPrice > 0 ? animalPrice : 100,
+                    amount: animalPrice > 0 ? price : 100,
                 },
             ]),
         };
+
+        if (couponAssetId) {
+            txOptions.payment.push({
+                assetId: couponAssetId,
+                amount: 1,
+            });
+        }
 
         return this.doSign(authType, txOptions);
     };

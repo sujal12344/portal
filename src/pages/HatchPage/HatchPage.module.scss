@@ -26,6 +26,7 @@ $default-padding: 20px;
     gap: 10px;
     align-items: center;
     justify-content: center;
+    padding-top: 20px;
     width: 100%;
 
     .hatchButtons {
@@ -37,6 +38,10 @@ $default-padding: 20px;
         &:active {
             opacity: 0.6;
         }
+    }
+
+    .textButton {
+        font-size: 14px;
     }
 }
 
@@ -131,14 +136,21 @@ h5.text {
 
 .button {
     display: flex;
-    max-width: 400px;
-    margin: 0 auto;
+    max-width: 440px;
+    margin: 0 20px;
 }
 
 .icon {
     width: 100px;
     height: 100px;
     padding: 15px;
+}
+
+.bigIcon {
+    scale: 2;
+}
+.biggerIcon {
+    scale: 3.4;
 }
 
 .hatchedCardsCount {

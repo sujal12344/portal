@@ -12,11 +12,13 @@ const beachR = artefactService.getStakingItemImage('beaches', 'R');
 const perchG = artefactService.getStakingItemImage('perches', 'G');
 const perchB = artefactService.getStakingItemImage('perches', 'B');
 const perchY = artefactService.getStakingItemImage('perches', 'Y');
-const feedLimit5Img = artefactService.getItemImage('ART-FEED5');
-const feedLimit10Img = artefactService.getItemImage('ART-FEED10');
+// const feedLimit5Img = artefactService.getItemImage('ART-FEED5');
+// const feedLimit10Img = artefactService.getItemImage('ART-FEED10');
+const feedLimit25Img = artefactService.getItemImage('ART-FEED25');
+const candy = artefactService.getItemImage('ART-CNDY');
 const feedLimit15Img = artefactService.getItemImage('ART-FEED15');
 const feedLimit500Img = artefactService.getItemImage('ART-FEED500');
-const potion = artefactService.getItemImage('ART-POTION');
+const xtree = artefactService.getItemImage('ART-XTREE');
 const fireTail = artefactService.getItemImage('ART-FIRE_TAIL');
 const fireSword = artefactService.getItemImage('ART-FIRE_SWORD');
 const freeGene = artefactService.getItemImage('ART-FREEGENE');
@@ -34,9 +36,9 @@ const ducksPreloaders = [
     perchB,
 ];
 
-const turtlesPreloaders = [beachD, beachG, beachR, fireTail, fireSword, feedLimit15Img, feedLimit10Img, feedLimit5Img];
+const turtlesPreloaders = [beachD, beachG, beachR, fireTail, fireSword, feedLimit15Img, candy, feedLimit25Img];
 
-const caninesPreloaders = [dockingA, dockingB, mutariumD, dockingD, potion, freeGene, fixGene, feedLimit15Img];
+const caninesPreloaders = [dockingA, dockingB, mutariumD, dockingD, xtree, freeGene, fixGene, feedLimit15Img];
 
 const felinesPreloaders = [
     battlegroundA,

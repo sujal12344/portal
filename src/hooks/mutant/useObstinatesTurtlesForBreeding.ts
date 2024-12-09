@@ -14,18 +14,9 @@ const useObstinateTurtlesForBreeding = (userAddress: addressId): UseQueryResult<
     useQuery(
         obstinateTurtlesForBreedingQueryKey(userAddress),
         async () => {
-            const turtles = await turtlesService.getReadyAnimals(userAddress, {
-                getOnSale: true,
-                getCanBreedStatus: true,
-                getFarmingRewards: true,
-                getAchievements: false,
-            });
+            const turtles = await turtlesService.fetchUserPageTurtleV2(userAddress);
 
-            const turtlesV2 = await Promise.all(
-                turtles.map((turtle) => turtlesService.fetchOneTurtleDetailsV2(turtle.assetId)),
-            );
-
-            const filterObstinateTurtles = turtlesV2.filter(
+            const filterObstinateTurtles = turtles.filter(
                 (turtle) =>
                     !turtle.onSale &&
                     !turtle.onFarming &&

@@ -1,5 +1,5 @@
-import { VFC } from 'react';
 import { TFunction } from 'react-i18next';
+import { FC } from 'react';
 
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 
@@ -11,23 +11,19 @@ import st from './DuckSelectItem.module.scss';
 interface Props {
     duck: IDuckDetailsV2;
     disableButton: boolean;
-    onSelect: (duck: IDuckDetailsV2) => void;
+    onSelect: () => void;
     isSelected: boolean;
     t: TFunction<'translation', undefined>;
 }
 
-const DuckCard: VFC<Props> = ({ duck, onSelect, isSelected, disableButton, t }) => (
+const DuckCard: FC<Props> = ({ duck, onSelect, isSelected, disableButton, t }) => (
     <DuckV2
         withoutLink
         withoutGeneration
         withoutExtra
         key={duck.assetId}
         footerEl={
-            <Button
-                disabled={disableButton}
-                className={isSelected ? st.btnSelected : st.btn}
-                onClick={() => onSelect(duck)}
-            >
+            <Button disabled={disableButton} className={isSelected ? st.btnSelected : st.btn} onClick={onSelect}>
                 {t('cosmetic.select')}
             </Button>
         }

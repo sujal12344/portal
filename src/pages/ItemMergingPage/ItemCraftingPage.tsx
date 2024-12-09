@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Duckling } from '$shared/types';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 import { isGenesis, isJackpot } from '$shared/domain/ducks';
-import { Assets } from '$shared/constants';
+import { Assets, DUCK_GENERATION_NAMES } from '$shared/constants';
 import { toAsset } from '$shared/domain/amounts';
 import { getAssetNameById } from '$shared/domain/constants';
 
@@ -26,6 +26,7 @@ import ItemIsDuckModal from './components/ItemIsDuckModal/ItemIsDuckModal';
 import useFetchMergingItemsByDataTx from './assets/useFetchMergingItemsByDataTx';
 import MobilePopOver from './components/MobilePopOver/MobilePopOver';
 import TransactionButton from './components/TransactionButton/TransactionButton';
+import ItemIsDucklingModal from './components/ItemIsDuckModal/ItemIsDucklingModal';
 
 const ItemCraftPage = (): JSX.Element => {
     const { userAddress } = useAuth();
@@ -41,11 +42,22 @@ const ItemCraftPage = (): JSX.Element => {
     const [selectedBabyDucks, setSelectedBabyDucks] = useState([] as Duckling[]);
     const [ducks, setDucks] = useState([] as IDuckDetailsV2[]);
     const [selectedDucks, setSelectedDucks] = useState([] as IDuckDetailsV2[]);
-    const [isModalBabyDuck, setIsModalBabyDuck] = useState<boolean>(false);
+    const [genValue, setGenValue] = useState<number | undefined>();
+
     const summedSelectedBabyDucksValue = useMemo(
-        () => selectedBabyDucks.reduce((acc, duck) => acc + (duck?.growth || 0), 0),
+        () => selectedBabyDucks.reduce((acc, duckling) => acc + (duckling?.growth || 0), 0),
         [selectedBabyDucks],
     );
+
+    const ducksGenerationSum = useMemo(
+        () =>
+            selectedDucks.reduce((acc, item): number => {
+                const generation = item.genotype.split('-')[1];
+                return acc + DUCK_GENERATION_NAMES[generation].number;
+            }, 0),
+        [selectedDucks],
+    );
+
     const handleResetSummedValue = () => {
         setSelectedBabyDucks([]);
     };
@@ -172,12 +184,12 @@ const ItemCraftPage = (): JSX.Element => {
         };
     }, []);
 
-    const selectDuckButton = (value, index): JSX.Element => (
+    const selectDuckButton = (value: number | undefined, index: number): JSX.Element => (
         <button
             type="button"
             className={st.button}
             onClick={() => {
-                setIsModalBabyDuck(!value);
+                setGenValue(value);
 
                 if (selectedModal !== index) {
                     setSelectedBabyDucks([]);
@@ -276,7 +288,7 @@ const ItemCraftPage = (): JSX.Element => {
                                         <GenericItem
                                             itemImage={DuckImage}
                                             amountNeeded={item.genValue}
-                                            amountOwned={selectedDucks.length}
+                                            amountOwned={ducksGenerationSum}
                                             classNames={st.imageDuck}
                                             customAlt="duck"
                                         >
@@ -327,14 +339,13 @@ const ItemCraftPage = (): JSX.Element => {
                     </div>
                 ))}
 
-                {isModalBabyDuck ? (
-                    <ItemIsDuckModal
+                {!genValue ? (
+                    <ItemIsDucklingModal
                         duckArray={babyDucks}
                         isOpen={isModalOpen}
                         closeModal={closeModal}
-                        selectedDucks={selectedBabyDucks}
-                        setSelectedDucks={setSelectedBabyDucks}
-                        isBabyDuck
+                        selectedDucklings={selectedBabyDucks}
+                        setSelectedDucklings={setSelectedBabyDucks}
                         summedSelectedBabyDucksValue={summedSelectedBabyDucksValue}
                         selectedRecipe={selectedRecipe}
                         key={`babyDuck-modal-${selectedRecipe?.ducklingsPercent}-${selectedRecipe?.prize}`}
@@ -346,6 +357,8 @@ const ItemCraftPage = (): JSX.Element => {
                         closeModal={closeModal}
                         selectedDucks={selectedDucks}
                         setSelectedDucks={setSelectedDucks}
+                        genValue={genValue}
+                        sumDucksGeneration={ducksGenerationSum}
                         key="duck-modal"
                     />
                 )}

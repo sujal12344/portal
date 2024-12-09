@@ -366,7 +366,7 @@ const RebirthPage = (): JSX.Element => {
                         </div>
                     </div>
                     <div className="col rebirth-right-col">
-                        <div className="rebirth-right-col__inner">
+                        <div className="rebirth-right-col__inner rebirth-page-right-col-event">
                             <div className="duck-page__info-col">
                                 <div className="duck-page__info-col-container">
                                     <div className="main-info pt-5 mb-5" style={{ paddingRight: 0 }}>

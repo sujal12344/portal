@@ -3,7 +3,7 @@ import { Router } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 
 import 'react-toastify/dist/ReactToastify.css';
-//TODO: DO NOT SWAP THOSE IT WILL KILL THE UI
+// TODO: DO NOT SWAP THOSE IT WILL KILL THE UI
 import './styles/bootstrap.scss';
 import './styles/app.scss';
 
@@ -18,6 +18,7 @@ import '$/styles/global.css';
 import useEventStyles from './hooks/features/useEventStyles';
 import Routes from './Routes';
 import './Vendor';
+import CustomAnimations from './customAnimations';
 
 const App = (): JSX.Element => {
     useDynamicVh();
@@ -35,6 +36,7 @@ const App = (): JSX.Element => {
 
     return (
         <Router history={history}>
+            <CustomAnimations />
             <Routes />
             <NewsModal />
             <ToastContainer position="top-right" />

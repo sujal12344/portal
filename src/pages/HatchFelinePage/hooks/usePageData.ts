@@ -23,7 +23,7 @@ interface PageData {
     lastBlock: ILastBlockHeader;
     loading: boolean;
     updatePageData: () => void;
-    buyFeline: () => void;
+    buyFeline: (couponAssetId?: string) => void;
     refetchHatching: () => void;
     refetchBreeding: () => void;
 }
@@ -60,7 +60,7 @@ const usePageData = (): PageData => {
     const { authType } = useAuth();
     const felineHatchPrice = useFelineHatchPrice();
 
-    const buyFeline = useEffectiveCallback(async () => {
+    const buyFeline = useEffectiveCallback(async (couponAssetId?: string) => {
         if (felineHatchPrice == null) {
             showErrorMessage(t, `Baby feline price doesn't found`);
             return;
@@ -72,6 +72,7 @@ const usePageData = (): PageData => {
                 felineHatchPrice * 1500000 + 1500000,
                 extraFee,
                 ANIMAL_PREFIXES.FELI,
+                couponAssetId,
             );
             await waitForTransaction();
             updatePageData();

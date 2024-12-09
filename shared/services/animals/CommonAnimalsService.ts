@@ -345,13 +345,9 @@ abstract class CommonAnimalsService {
         );
 
         const animal = data.entity;
-        // const achievements = (await this.addAchievements([animal]))[0]; TODO: Check if this line is needed
-        //rarity in api is actually huntpower, and olrarity is actually rarity
         const animalDetails: IAnimalDetailsLocked = {
             ...animal,
-            rarity: animal.rarity,
-            // achievements: achievements.achievements.a,
-            // issueNumber: achievements.achievements.n,
+
             onFarming: animal.locks.some(
                 (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
             ),

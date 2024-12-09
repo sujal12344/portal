@@ -1428,6 +1428,67 @@
         "go_to_my_farm": "Ir a mi granja",
         "close": "Cerrar",
         "loading": "Cargando...",
+        "rebirth_tab": {
+            "chances": {
+                "phoenix": "Pato Phoenix Jackpot",
+                "genesis": "Pato Genesis",
+                "gene_artefact": "Artefacto del Gene Gratis",
+                "feed_5": "Artefacto de Límite de Alimentación +5",
+                "feed_10": "Artefacto de Límite de Alimentación +10",
+                "feed_15": "Artefacto de Límite de Alimentación +15",
+                "feed_20": "Artefacto de Límite de Alimentación +20",
+                "feed_25": "Artefacto de Límite de Alimentación +25",
+                "feed_50": "Artefacto de Límite de Alimentación +50",
+                "feed_100": "Artefacto de Límite de Alimentación +100",
+                "feed_500": "Artefacto de Límite de Alimentación +500",
+                "art_snake": "Mascota Serpiente",
+                "art_roboduck": "Mascota Pato Robótico",
+                "art_crown": "Corona",
+                "art_katana": "Katana",
+                "art_scepter": "Cetro",
+                "art_builtbody": "Cuerpo musculoso",
+                "glasses": "Gafas AR",
+                "duckling": "{{ level }} Pato $SPICE",
+                "duckling_one": "Pato 20%",
+                "duckling_two": "Pato 40%",
+                "duckling_three": "Pato 80%",
+                "perch": "Percha",
+                "art_fire_armour": "Armadura Traje de Fuego",
+                "art_sledge": "Trineo",
+                "art_item_dupli": "Duplicador de Ítems",
+                "art_gngr_bread": "Galleta de Jengibre",
+                "art_snowball": "Bola de Nieve",
+                "art_xmas_stble": "Establo Navideño",
+                "xmas_duck_23": "Pato Navideño 2023",
+                "art_fire_shield": "Escudo Traje de Fuego",
+                "art_fire_tail": "Cola Traje de Fuego",
+                "beach_d": "Playa D",
+                "beach_s": "Playa S",
+                "beach_r": "Playa R",
+                "beach_g": "Playa G",
+                "turtle_genesis": "Tortuga Genesis",
+                "art_cracker": "Cascanueces",
+                "xmas_turtle_23": "Tortuga Navideña 2023",
+                "art_mutarium_d": "Mutarium D",
+                "art_mutarium_g": "Mutarium G",
+                "docking_a": "Atracadero A",
+                "docking_b": "Atracadero B",
+                "docking_c": "Atracadero C",
+                "docking_d": "Atracadero D",
+                "genesis_duck": "Pato Genesis",
+                "genesis_turtle": "Tortuga Genesis",
+                "art_free_gene": "Artefacto Genético Gratis",
+                "art_fix_gene": "Artefacto de Fijación Genética",
+                "art_potion": "Poción",
+                "battleground_a": "Campo de Batalla A",
+                "battleground_b": "Campo de Batalla B",
+                "battleground_c": "Campo de Batalla C",
+                "battleground_d": "Campo de Batalla D",
+                "art_cndy": "Dulce",
+                "art_snw_glbes": "Bola de Nieve",
+                "art_xtree": "Árbol de Navidad"
+            }
+        },
         "hwerase_modal": {
             "select_prize": "Seleccionar Recompensa",
             "choose_prize_to_hwerase": "La recompensa elegida no será posible ganarla"
@@ -2691,6 +2752,34 @@
             "art_potion": {
                 "title": "Poción",
                 "description": "Úsala en un pato ocioso para reiniciar su Poder de Granja"
+            },
+            "art_cndy": {
+                "title": "Dulce",
+                "description": ""
+            },
+            "art_gftw": {
+                "title": "Regalo Blanco",
+                "description": ""
+            },
+            "art_gftr": {
+                "title": "Regalo Rojo",
+                "description": ""
+            },
+            "art_xmaskrmps": {
+                "title": "Krampus",
+                "description": ""
+            },
+            "art_xmasfox": {
+                "title": "Zorro Ártico",
+                "description": ""
+            },
+            "art_felcpn": {
+                "title": "Cupón de Incubación Felina",
+                "description": ""
+            },
+            "art_cancpn": {
+                "title": "Cupón de Incubación Canina",
+                "description": ""
             }
         }
     },

@@ -21,6 +21,7 @@ const FEATURE = {
     BOOSTERS_ENABLED: '83e450aa-9206-11ee-b9d1-0242ac120002',
     CANINES_ENABLED: '680eae81-00f6-4d12-bd29-e7538a7d0390',
     FELINES_ENABLED: '6d8e5bc9-d621-4c9f-8ad5-c80a66d4566e',
+    XMAS_ENABLED: '3a607191-cd7d-4978-9b2d-46d211d4a6bf',
 };
 
 export type FeatureKey = keyof typeof FEATURE;

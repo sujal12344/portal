@@ -55,7 +55,6 @@ const generateCanineFromGenotype = (
         });
         const styles = canineImageGenerator.getComputedStyles();
         const contents = canineImageGenerator.getComputedAnimal();
-        console.log(contents);
 
         return wrapper({ styles, contents, grayscale });
     } catch (e) {

@@ -1,6 +1,7 @@
 export const Turtles = {
     WWWWXMAS: { name: 'XMAS TURTLE 2023', unique: true },
     WWEASTER: { name: 'EASTER TURTLE 2024', unique: true },
+    WTGINGER: { name: 'Gingerbread Turtle', unique: true },
     AAAAAAAA: { name: 'Earthshield Protector' },
     BBBBBBBB: { name: 'Aquaflow Sentinel' },
     CCCCCCCC: { name: 'Flameheart Guardian' },

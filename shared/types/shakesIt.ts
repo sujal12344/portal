@@ -11,4 +11,5 @@ export type ShakesItProps = {
     win3?: string;
     win4?: string;
     win5?: string;
+    win6?: string;
 };

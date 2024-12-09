@@ -13,6 +13,7 @@ const ShakeItPreview = (shakeItResult: ShakesItProps) => {
         shakeItResult.win3,
         shakeItResult.win4,
         shakeItResult.win5,
+        shakeItResult.win6,
     ].filter((win): win is string => win !== undefined);
 
     const Preview = winList.map((item) => {

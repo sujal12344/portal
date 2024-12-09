@@ -11,7 +11,7 @@ const EGG_ASSET_ID = configService.getValue('EGG_ASSET_ID');
 const NODE_URL = configService.getValue('SYNC_NODE_URL');
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 
-const xmasInterval = [new Date('2022-12-24T12:00:00Z'), new Date('2022-12-25T23:59:00Z')];
+// const xmasInterval = [new Date('2022-12-24T12:00:00Z'), new Date('2022-12-25T23:59:00Z')];
 const stValentineInterval = [new Date('2022-02-14T00:00:00Z'), new Date('2022-02-14T23:59:00Z')];
 // const halloweenInterval = [new Date('2024-10-31T00:00:00Z'), new Date('2024-10-31T23:59:00Z')];
 const spiceIntegrationTime = new Date('2022-10-12T10:08:19.000Z');
@@ -81,11 +81,21 @@ abstract class AnimalsAchievementsProcessor {
     };
 
     protected createdOnXmas = (animal: LocalCacheAnimal): boolean => {
-        const [start, end] = xmasInterval;
-        const animalIssueDate = new Date(animal.createdAt.getTime());
-        animalIssueDate.setFullYear(2022);
+        const startYear = 2022; // First haloween event with achievement (not sure).
+        const animalIssueDate = new Date(animal.createdAt);
+        const xmasStartDate = animalIssueDate.getUTCMonth() === 11 && animalIssueDate.getUTCDate() === 24;
+        const xmasEndDate = animalIssueDate.getUTCMonth() === 11 && animalIssueDate.getUTCDate() === 25;
+        const isAfterStartYear = animalIssueDate.getUTCFullYear() >= startYear;
 
-        return start < animalIssueDate && animalIssueDate <= end;
+        if ((xmasStartDate || xmasEndDate) && isAfterStartYear) {
+            const start = new Date(animalIssueDate);
+            const end = new Date(animalIssueDate);
+            start.setUTCHours(0, 0, 0, 0);
+            end.setUTCHours(23, 59, 59, 999);
+
+            return start <= animalIssueDate && animalIssueDate <= end;
+        }
+        return false;
     };
 
     protected createdOnStValentinesDay = (animal: LocalCacheAnimal): boolean => {

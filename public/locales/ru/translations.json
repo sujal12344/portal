@@ -927,6 +927,67 @@
         "go_to_my_farm": "Открыть мою ферму",
         "close": "Закрыть",
         "loading": "Загрузка...",
+        "rebirth_tab": {
+            "chances": {
+                "phoenix": "Джекпот-утка Феникс",
+                "genesis": "Утка Генезис",
+                "gene_artefact": "Бесплатный Генетический Артефакт",
+                "feed_5": "Артефакт Лимита Корма +5",
+                "feed_10": "Артефакт Лимита Корма +10",
+                "feed_15": "Артефакт Лимита Корма +15",
+                "feed_20": "Артефакт Лимита Корма +20",
+                "feed_25": "Артефакт Лимита Корма +25",
+                "feed_50": "Артефакт Лимита Корма +50",
+                "feed_100": "Артефакт Лимита Корма +100",
+                "feed_500": "Артефакт Лимита Корма +500",
+                "art_snake": "Питомец Змея",
+                "art_roboduck": "Питомец Робоутка",
+                "art_crown": "Корона",
+                "art_katana": "Катана",
+                "art_scepter": "Скипетр",
+                "art_builtbody": "Мускулистое тело",
+                "glasses": "AR Очки",
+                "duckling": "{{ level }} $SPICE Утенок",
+                "duckling_one": "20% Утенок",
+                "duckling_two": "40% Утенок",
+                "duckling_three": "80% Утенок",
+                "perch": "Насест",
+                "art_fire_armour": "Огненные Доспехи",
+                "art_sledge": "Сани",
+                "art_item_dupli": "Дубликатор Предметов",
+                "art_gngr_bread": "Имбирный Пряник",
+                "art_snowball": "Снежок",
+                "art_xmas_stble": "Рождественская Конюшня",
+                "xmas_duck_23": "Рождественская Утка 2023",
+                "art_fire_shield": "Огненный Щит",
+                "art_fire_tail": "Огненный Хвост",
+                "beach_d": "Пляж D",
+                "beach_s": "Пляж S",
+                "beach_r": "Пляж R",
+                "beach_g": "Пляж G",
+                "turtle_genesis": "Черепаха Генезис",
+                "art_cracker": "Щелкунчик",
+                "xmas_turtle_23": "Рождественская Черепаха 2023",
+                "art_mutarium_d": "Мутариум D",
+                "art_mutarium_g": "Мутариум G",
+                "docking_a": "Причал A",
+                "docking_b": "Причал B",
+                "docking_c": "Причал C",
+                "docking_d": "Причал D",
+                "genesis_duck": "Утка Генезис",
+                "genesis_turtle": "Черепаха Генезис",
+                "art_free_gene": "Бесплатный Генетический Артефакт",
+                "art_fix_gene": "Генетический Фиксатор",
+                "art_potion": "Зелье",
+                "battleground_a": "Поле Боя A",
+                "battleground_b": "Поле Боя B",
+                "battleground_c": "Поле Боя C",
+                "battleground_d": "Поле Боя D",
+                "art_cndy": "Конфета",
+                "art_snw_glbes": "Снежный Шар",
+                "art_xtree": "Рождественская Елка"
+            }
+        },
         "hwerase_modal": {
             "select_prize": "Выбрать награду",
             "choose_prize_to_hwerase": "Выбранную награду невозможно будет выиграть"
@@ -2057,6 +2118,34 @@
             "art_potion": {
                 "title": "Зелье",
                 "description": "Используйте его на Праздная утке, чтобы сбросить её силу на ферме"
+            },
+            "art_cndy": {
+                "title": "Конфета",
+                "description": ""
+            },
+            "art_gftw": {
+                "title": "Белый подарок",
+                "description": ""
+            },
+            "art_gftr": {
+                "title": "Красный подарок",
+                "description": ""
+            },
+            "art_xmaskrmps": {
+                "title": "Крампус",
+                "description": ""
+            },
+            "art_xmasfox": {
+                "title": "Арктическая лиса",
+                "description": ""
+            },
+            "art_felcpn": {
+                "title": "Купон на выведение кошек",
+                "description": ""
+            },
+            "art_cancpn": {
+                "title": "Купон на выведение собак",
+                "description": ""
             }
         }
     },

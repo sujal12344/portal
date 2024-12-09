@@ -398,40 +398,12 @@ abstract class CommonTurtlesService {
         return fullData;
     };
 
-    getOneTurtleDetailsV2 = async (nftId: string): Promise<ITurtleDetailsLocked> => {
-        const { data } = await this.helperService.http.get<any>(urlString(`${this.API_URL}/v2/turtles/${nftId}`), {});
-        const turtle = data.entity;
-        const achievements = (await this.addAchievements([turtle]))[0];
-        let turtleDetails: ITurtleDetailsLocked = {
-            ...turtle,
-            achievements: achievements.achievements.a,
-            issueNumber: achievements.achievements.n,
-            onFarming: turtle.locks.some(
-                (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
-            ),
-            onSale: turtle.locks.some(
-                (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
-            ),
-        };
-
-        let responseFarming = await this.turtleFarmingService.fetchFarmingDetails(turtle.assetId, turtle.owner);
-
-        turtleDetails = {
-            ...turtleDetails,
-            ...responseFarming,
-        };
-        return turtleDetails;
-    };
-
     getOneAnimalDetailsV2 = async (nftId: string, details?: boolean): Promise<ITurtleDetailsLocked> => {
         const { data } = await this.helperService.http.get<any>(urlString(`${this.API_URL}/v2/turtles/${nftId}`), {});
         const animal = data.entity;
-        // const achievements = (await this.addAchievements([animal]))[0]; TODO: Check if this line is needed
         //rarity in api is actually huntpower, and olrarity is actually rarity
         const animalDetails: ITurtleDetailsLocked = {
             ...animal,
-            // achievements: achievements.achievements.a,
-            // issueNumber: achievements.achievements.n,
             onFarming: animal.locks.some(
                 (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
             ),
@@ -443,9 +415,6 @@ abstract class CommonTurtlesService {
             ),
         };
 
-        // if (details) {
-        //     return await this.farmingService.addFarmingProductionOne(animalDetails);
-        // }
         return animalDetails;
     };
 }

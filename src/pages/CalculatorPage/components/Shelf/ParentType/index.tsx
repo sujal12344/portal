@@ -93,14 +93,12 @@ const parentType: Record<AnimalType, (t: TFunction<'translation', undefined>, sh
             )}
         </>
     ),
-    [AnimalType.MUTANTS]: (t, shelf, animal: IDuckParamsFromGenotype | IAnimalsParamsFromGenotype) => {
-        return (
-            <>
-                {titleShelf(t, shelf, animal)}
-                {imageShelf(t, shelf, animal)}
-            </>
-        );
-    },
+    [AnimalType.MUTANTS]: (t, shelf, animal: IDuckParamsFromGenotype | IAnimalsParamsFromGenotype) => (
+        <>
+            {titleShelf(t, shelf, animal)}
+            {imageShelf(t, shelf, animal)}
+        </>
+    ),
 };
 
 export default parentType;

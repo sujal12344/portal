@@ -271,7 +271,7 @@ const getSvg = async (name: string, queryParams: ParsedQs): Promise<string> => {
     throw new Error('Not supported NFT type');
 };
 
-imageRoutes.get('/ducks/:assetId.:type', async (req, res) => {
+imageRoutes.get('/ducks/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
 
     try {
@@ -300,21 +300,19 @@ imageRoutes.get('/ducks/:assetId.:type', async (req, res) => {
 });
 
 // TODO: turtles
-imageRoutes.get('/turtles/:assetId.:type', async (req, res) => {
+imageRoutes.get('/turtles/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
 
     try {
         const turtle = await cacheService.fetchTurtle(assetId);
-        const { name, connections, locks, exists } = turtle;
+        const { name, connections, exists } = turtle;
         const grayscale = exists === false || req.query.filter === 'grayscale';
         const genotype = name.split('-')[1];
         const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
         const beachColor = onFarmingTurtles(turtle) ? getTurtleColor(turtle) : null;
-        const world = getWorld(locks);
 
         const svgBody = generator.generateTurtleFromGenotype(genotype, {
             beachColor,
-            world,
             items,
             grayscale,
         });
@@ -325,20 +323,18 @@ imageRoutes.get('/turtles/:assetId.:type', async (req, res) => {
     }
 });
 
-imageRoutes.get('/mutants/:assetId.:type', async (req, res) => {
+imageRoutes.get('/mutants/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
     try {
         const mutant = await cacheService.fetchMutant(assetId);
-        const { connections, locks, name } = mutant;
+        const { connections, name } = mutant;
         // const grayscale = exists === false || req.query.filter === 'grayscale';
         const genotype = name.split('-')[1];
         const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
         const mutariumColor = onFarmingMutants(mutant) ? getMutantColor(mutant) : null;
-        const world = getWorld(locks);
 
         const svgBody = generator.generateMutantFromGenotype(genotype, {
             mutariumColor,
-            world,
             items,
             grayscale: false,
         });
@@ -349,20 +345,18 @@ imageRoutes.get('/mutants/:assetId.:type', async (req, res) => {
     }
 });
 
-imageRoutes.get('/felines/:assetId.:type', async (req, res) => {
+imageRoutes.get('/felines/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
 
     try {
         const felines = await cacheService.fetchFelines(assetId);
-        const { name, connections, locks, exists } = felines;
+        const { name, connections, exists } = felines;
         const grayscale = exists === false || req.query.filter === 'grayscale';
         const genotype = name.split('-')[1];
         const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
         const battlegroundColor = onFarmingFelines(felines) && getFelineColor(felines);
-        const world = getWorld(locks);
         const svgBody = generator.generateFelineFromGenotype(genotype, {
             battlegroundColor,
-            world,
             items,
             grayscale,
         });
@@ -373,22 +367,20 @@ imageRoutes.get('/felines/:assetId.:type', async (req, res) => {
     }
 });
 
-imageRoutes.get('/canines/:assetId.:type', async (req, res) => {
+imageRoutes.get('/canines/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
 
     try {
         const canines = await cacheService.fetchCanines(assetId);
-        const { name, connections, locks, exists } = canines;
+        const { name, connections, exists } = canines;
         const grayscale = exists === false || req.query.filter === 'grayscale';
         const genotype = name.split('-')[1];
         const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
         const isVeggFarming = onVeggFarming(canines) ? 'P' : null;
         const dockingColor = onFarmingCanines(canines) ? getCanineColor(canines) : isVeggFarming;
-        const world = getWorld(locks);
 
         const svgBody = generator.generateCanineFromGenotype(genotype, {
             dockingColor,
-            world,
             items,
             grayscale,
         });
@@ -399,7 +391,7 @@ imageRoutes.get('/canines/:assetId.:type', async (req, res) => {
     }
 });
 
-imageRoutes.get('/ducklings/:assetId.:type', async (req, res) => {
+imageRoutes.get('/ducklings/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
 
     try {
@@ -414,7 +406,7 @@ imageRoutes.get('/ducklings/:assetId.:type', async (req, res) => {
     }
 });
 
-imageRoutes.get('/items/:assetId.:type', async (req, res) => {
+imageRoutes.get('/items/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
     try {
         const item = await cacheService.fetchItem(assetId);
@@ -474,7 +466,7 @@ imageRoutes.get('/battlegrounds/:color.:type', async (req, res) => {
     await render(svgBody, type, res);
 });
 
-imageRoutes.get('/images/:name.:type', async (req, res) => {
+imageRoutes.get('/images/:name.:type', async (req: any, res: any) => {
     const { name, type } = req.params;
 
     let svgBody = '';

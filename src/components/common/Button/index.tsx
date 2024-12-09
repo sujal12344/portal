@@ -20,7 +20,8 @@ export type ButtonColor =
     | 'green'
     | 'white'
     | 'rose'
-    | 'genotype';
+    | 'genotype'
+    | 'light-brown';
 
 export interface Props {
     asSwal?: boolean;

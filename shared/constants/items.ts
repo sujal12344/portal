@@ -102,6 +102,8 @@ export const WEARABLE_ITEM_GROUP: Record<`ART-${string}`, DuckConnectionType> = 
     'ART-LAMB': 'PET',
     'ART-BUNNY': 'PET',
     'ART-SKELETON': 'PET',
+    'ART-XMASFOX': 'PET',
+    'ART-XMASKRMPS': 'PET',
     'ART-PEACOCKTAIL': 'TAIL',
     'ART-FIRE_TAIL': 'TAIL',
 };
@@ -135,4 +137,9 @@ export const ITEM_GROUP: Record<`ART-${string}`, ItemGroupType> = {
     'ART-POTION': 'CONSUMABLE',
     'ART-HWERASE': 'CONSUMABLE',
     'ART-HWRESCUE': 'CONSUMABLE',
+    'ART-CNDY': 'CONSUMABLE',
+    'ART-FELCPN': 'CONSUMABLE',
+    'ART-CANCPN': 'CONSUMABLE',
+    'ART-GFTW': 'CONSUMABLE',
+    'ART-GFTR': 'CONSUMABLE',
 };

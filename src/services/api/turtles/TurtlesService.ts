@@ -58,11 +58,6 @@ class FrontendTurtleService extends CommonTurtlesService {
         return turtle;
     };
 
-    fetchOneTurtleDetailsV2 = async (nftId: string): Promise<ITurtleDetailsLocked> => {
-        const [turtle] = await Promise.all([this.getOneTurtleDetailsV2(nftId)]);
-        return turtle;
-    };
-
     fetchUserPageTurtles = async (address: addressId): Promise<ITurtlesDetails[]> => {
         if (!isAddress(address)) {
             return [];

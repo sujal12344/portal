@@ -30,10 +30,18 @@ const THANKSGIVING_OUTCOME: OutcomeChances = {
     DUCKLING_10: '7%',
     DUCKLING_20: '2%',
 };
+// const perchB = artefactService.getStakingItemImage('perches', 'B');
+// const perchg = artefactService.getStakingItemImage('perches', 'G');
+// const perchR = artefactService.getStakingItemImage('perches', 'R');
+// const perchY = artefactService.getStakingItemImage('perches', 'Y');
 const dockingA = artefactService.getStakingItemImage('dockings', 'A');
 const dockingB = artefactService.getStakingItemImage('dockings', 'B');
 const dockingC = artefactService.getStakingItemImage('dockings', 'C');
 const dockingD = artefactService.getStakingItemImage('dockings', 'D');
+// const beachD = artefactService.getStakingItemImage('beaches', 'D');
+// const beachR = artefactService.getStakingItemImage('beaches', 'R');
+// const beachG = artefactService.getStakingItemImage('beaches', 'G');
+// const beachS = artefactService.getStakingItemImage('beaches', 'S');
 const battlegroundA = artefactService.getStakingItemImage('battlegrounds', 'A');
 const battlegroundB = artefactService.getStakingItemImage('battlegrounds', 'B');
 const battlegroundC = artefactService.getStakingItemImage('battlegrounds', 'C');
@@ -53,6 +61,9 @@ const fixGene = artefactService.getItemImage('ART-FIXGENE');
 const potion = artefactService.getItemImage('ART-POTION');
 const imgGenesis = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS');
 const imgGenesisTurtle = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS_TURTLE');
+const candy = artefactService.getItemImage('ART-CNDY');
+const snowGlobe = artefactService.getItemImage('ART-SNW_GLBES');
+const xtree = artefactService.getItemImage('ART-XTREE');
 
 const NEW_OUTCOMES = (thanskgivingEnabled: boolean): OutcomeChances =>
     thanskgivingEnabled ? THANKSGIVING_OUTCOME : {};
@@ -165,24 +176,9 @@ const rebirthOutcomesDucks = (thanskgivingEnabled = false): OutcomesProps[] => [
 ];
 const rebirthOutcomesTurtles = (thanskgivingEnabled = false): OutcomesProps[] => [
     {
-        title: 'docking_a',
-        img: dockingA,
-        chance: '10%',
-    },
-    {
-        title: 'docking_b',
-        img: dockingB,
-        chance: '10%',
-    },
-    {
-        title: 'docking_c',
-        img: dockingC,
-        chance: '10%',
-    },
-    {
-        title: 'docking_d',
-        img: dockingD,
-        chance: '10%',
+        title: 'art_cndy',
+        img: candy,
+        chance: '20%',
     },
     {
         title: 'genesis_duck',
@@ -311,14 +307,9 @@ const rebirthOutcomesCanines = (thanskgivingEnabled = false): OutcomesProps[] =>
         chance: '2%',
     },
     {
-        title: 'feed_5',
-        img: feedLimit5Img,
-        chance: '10%',
-    },
-    {
-        title: 'feed_10',
-        img: feedLimit10Img,
-        chance: '7%',
+        title: 'art_cndy',
+        img: candy,
+        chance: '17%',
     },
     {
         title: 'feed_15',
@@ -353,15 +344,13 @@ const rebirthOutcomesCanines = (thanskgivingEnabled = false): OutcomesProps[] =>
         newChance: NEW_OUTCOMES(thanskgivingEnabled).GENESIS,
     },
     {
-        title: 'duckling',
-        img: 'ducks/ducklings/duckling-3.svg',
+        title: 'art_snw_glbes',
+        img: snowGlobe,
         chance: '5%',
-        level: 40,
-        newChance: NEW_OUTCOMES(thanskgivingEnabled).GENESIS,
     },
     {
-        title: 'art_potion',
-        img: potion,
+        title: 'art_xtree',
+        img: xtree,
         chance: '2%',
     },
     {
@@ -417,14 +406,9 @@ const rebirthOutcomesFelines = (thanskgivingEnabled = false): OutcomesProps[] =>
         chance: '2%',
     },
     {
-        title: 'feed_5',
-        img: feedLimit5Img,
-        chance: '10%',
-    },
-    {
-        title: 'feed_10',
-        img: feedLimit10Img,
-        chance: '7%',
+        title: 'art_cndy',
+        img: candy,
+        chance: '17%',
     },
     {
         title: 'feed_15',

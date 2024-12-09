@@ -1,5 +1,6 @@
 import { Dispatch, SetStateAction, useCallback, useContext, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import cn from 'classnames';
 
 import { AnimalType } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
@@ -89,11 +90,10 @@ const AnimalBreedingCard = ({
                     background="#444955"
                     cover={<img src={cardTemplateImage} alt={`${singularize(path)}`} />}
                     footer={footerParam}
-                    className={`${path === 'ducks' || (path === 'mutants' && shelf === 1) ? null : st.scaledCard} ${
-                        st.card
-                    } ${
-                        path === 'felines' || path === 'canines' ? st.reducedCard : null // Someday redo it
-                    }`}
+                    className={cn(st.card, 'breeding-page-card-template-event', {
+                        [st.scaledCard]: !(path === 'ducks' || (path === 'mutants' && shelf === 1)),
+                        [st.reducedCard]: path === 'felines' || path === 'canines',
+                    })}
                 />
             )}
         </>

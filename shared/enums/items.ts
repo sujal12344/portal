@@ -38,6 +38,12 @@ export enum ARTEFACT_TYPE {
     'HWEEN-RESCUE' = 'ART-HWRESCUE',
     'SKELHEAD' = 'ART-SKELHEAD',
     'BONE' = 'ART-BONE',
+    'CANINE-HATCH-COUPON' = 'ART-CANCPN',
+    'FELINE-HATCH-COUPON' = 'ART-FELCPN',
+    'CNDY' = 'ART-CNDY',
+    'GINGER' = 'ART-GINGER',
+    'GFTW' = 'ART-GFTW',
+    'GFTR' = 'ART-GFTR',
 }
 
 export enum ITEM_GROUP_TYPE {

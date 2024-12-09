@@ -246,11 +246,34 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
             }
         };
 
-        const prizeJackpot = (win) => {
+        const prizeJackpot = async (win) => {
             try {
                 if (win === 'jackpot') {
-                    itemName = `Turtle XMAS JACKPOT`;
-                    itemImg = ducksService.getDuckImage('TRTL-WWWWXMAS-JU');
+                    let itemImg;
+                    let itemName;
+                    switch (rebirthType) {
+                        case 'rebirth-duck':
+                            itemImg = await ducksService.getAnimalImageByAssetId(rebirthDetails.result);
+                            itemName = (await ducksService.getOneDuckDetailsV2(rebirthDetails.result as string)).name;
+                            break;
+                        case 'rebirth-turtle':
+                            itemImg = await turtlesService.getAnimalImageByAssetId(rebirthDetails.result);
+                            itemName = (await turtlesService.getOneAnimalDetailsV2(rebirthDetails.result as string))
+                                .name;
+                            break;
+                        case 'rebirth-canine':
+                            itemImg = await caninesService.getAnimalImageByAssetId(rebirthDetails.result);
+                            itemName = (await caninesService.getOneAnimalDetailsV2(rebirthDetails.result as string))
+                                .name;
+                            break;
+                        case 'rebirth-feline':
+                            itemImg = await felinesService.getAnimalImageByAssetId(rebirthDetails.result);
+                            itemName = (await felinesService.getOneAnimalDetailsV2(rebirthDetails.result as string))
+                                .name;
+                            break;
+                        default:
+                            itemImg = await turtlesService.getAnimalImageByAssetId(rebirthDetails.result);
+                    }
                     return { itemName, itemImg };
                 }
                 return null;

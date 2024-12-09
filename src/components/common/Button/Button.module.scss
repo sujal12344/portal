@@ -96,6 +96,10 @@
     background-color: var(--color-pink);
 }
 
+.color-light-brown {
+    background-color: var(--color-light-brown);
+}
+
 .color-pink,
 .color-cyan,
 .color-secondary,
@@ -214,5 +218,9 @@
 
     .color-secondary & {
         background-color: var(--color-yellow);
+    }
+
+    .color-light-brown & {
+        background-color: var(--color-light-brown);
     }
 }
