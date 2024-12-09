@@ -417,34 +417,28 @@ const RebirthPage = (): JSX.Element => {
                                                 </Button>
                                             </div>
                                         )}
-                                        {hasItem.hwerase &&
-                                            canBeClaimed &&
-                                            !claimedResult &&
-                                            basePath === 'rebirth-canine' && (
-                                                <div className="price-card__button-container mt-4">
-                                                    <Button
-                                                        className="price-card__button mt-5"
-                                                        onClick={() => setOpenHweraseModal(true)}
-                                                    >
-                                                        <Trans i18nKey="rebirth.claim_using" />
-                                                        <Trans i18nKey={artHwerase?.title} />
-                                                    </Button>
-                                                </div>
-                                            )}
-                                        {hasItem.hwescue &&
-                                            canBeClaimed &&
-                                            !claimedResult &&
-                                            basePath === 'rebirth-canine' && (
-                                                <div className="price-card__button-container mt-4">
-                                                    <Button
-                                                        className="price-card__button mt-5"
-                                                        onClick={() => finishRebirth(artHwrescue?.assetId)}
-                                                    >
-                                                        <Trans i18nKey="rebirth.claim_using" />
-                                                        <Trans i18nKey={artHwrescue?.title} />
-                                                    </Button>
-                                                </div>
-                                            )}
+                                        {hasItem.hwerase && canBeClaimed && !claimedResult && (
+                                            <div className="price-card__button-container mt-4">
+                                                <Button
+                                                    className="price-card__button mt-5"
+                                                    onClick={() => setOpenHweraseModal(true)}
+                                                >
+                                                    <Trans i18nKey="rebirth.claim_using" />
+                                                    <Trans i18nKey={artHwerase?.title} />
+                                                </Button>
+                                            </div>
+                                        )}
+                                        {hasItem.hwescue && canBeClaimed && !claimedResult && (
+                                            <div className="price-card__button-container mt-4">
+                                                <Button
+                                                    className="price-card__button mt-5"
+                                                    onClick={() => finishRebirth(artHwrescue?.assetId)}
+                                                >
+                                                    <Trans i18nKey="rebirth.claim_using" />
+                                                    <Trans i18nKey={artHwrescue?.title} />
+                                                </Button>
+                                            </div>
+                                        )}
                                         {hasItem.double && canBeClaimed && !claimedResult && (
                                             <div className="price-card__button-container mt-4">
                                                 <Button

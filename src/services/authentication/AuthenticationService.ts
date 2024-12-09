@@ -2094,23 +2094,10 @@ class AuthenticationService {
             },
         ];
 
-        let args = [
-            {
-                type: 'string',
-                value: initTxId,
-            },
-        ];
-
-        if (this.dappAnimalRebirth[animalType].dapp === CANINE_REBIRTH_DAPP_ADDRESS) {
-            if (artefactId) {
-                payment.unshift({
-                    assetId: artefactId,
-                    amount: 1,
-                });
-            }
-            args.push({
-                type: 'string',
-                value: code || '',
+        if (artefactId) {
+            payment.unshift({
+                assetId: artefactId,
+                amount: 1,
             });
         }
 
@@ -2119,10 +2106,19 @@ class AuthenticationService {
 
             call: {
                 function:
-                    this.dappAnimalRebirth[animalType].dapp === CANINE_REBIRTH_DAPP_ADDRESS
+                    this.dappAnimalRebirth[animalType].dapp !== FELINE_REBIRTH_DAPP_ADDRESS
                         ? 'finishRebirthItem'
                         : 'finishRebirth',
-                args,
+                args: [
+                    {
+                        type: 'string',
+                        value: initTxId,
+                    },
+                    {
+                        type: 'string',
+                        value: code || '',
+                    },
+                ],
             },
             payment,
         };
