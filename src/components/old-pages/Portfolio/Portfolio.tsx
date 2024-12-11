@@ -2132,7 +2132,14 @@ class Portfolio extends React.Component<IProps, IState> {
 
                 {!showBuyPerch && (
                     <>
-                        <TopBar address={address} items={items} loaded={loaded} stats={stats} activeTab={activeTab} />
+                        <TopBar
+                            address={address}
+                            items={items}
+                            loaded={loaded}
+                            stats={stats}
+                            activeTab={activeTab}
+                            updateAnimals={(address: string) => this.updateDucks(address)}
+                        />
 
                         <ContentWrapper className="portfolio-content">
                             {(!params || !params.address || params.address === 'null') &&

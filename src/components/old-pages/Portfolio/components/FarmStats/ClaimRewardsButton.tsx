@@ -18,37 +18,48 @@ interface IButtonStats {
     activeTab: number;
     authType: string;
     extraFee: integer | undefined;
+    updateAnimals: (adddress: string) => void;
+    userAddress: string;
 }
 
-const ClaimRewardsButton = ({ items, activeTab, authType, extraFee, className }: IButtonStats): JSX.Element => {
+const ClaimRewardsButton = ({
+    items,
+    activeTab,
+    authType,
+    extraFee,
+    className,
+    updateAnimals,
+    userAddress,
+}: IButtonStats): JSX.Element => {
     const { t } = useTranslation();
 
     const farmingDucks: IDuckDetailsLocked[] = items[Tabs.OnFarming]
-        .filter((duck) => duck.farmingParams.toClaim > 0)
+        .filter((duck) => duck.farmingParams.toClaim >= 1e6)
         .slice(0, 7);
     // const farmingTurtles: ITurtleDetailsLocked[] = items[Tabs.TurtlesOnFarming]
     //     .filter((turtle) => turtle.farmingParams.toClaim > 0)
     //     .slice(0, 7);
     const farmingCanines: IAnimalDetailsLocked[] = items[Tabs.CaninesOnFarming]
-        .filter((canine) => canine.farmingParams.toClaim > 0)
+        .filter((canine) => canine.farmingParams.toClaim >= 1e6)
         .slice(0, 7);
     const farmingFelines: IAnimalDetailsLocked[] = items[Tabs.FelinesOnFarming]
-        .filter((feline) => feline.farmingParams.toClaim > 0)
+        .filter((feline) => feline.farmingParams.toClaim >= 1e6)
         .slice(0, 7);
     const farmingVegg: IDuckDetailsLocked[] = items[Tabs.OnVeggFarming]
-        .filter((duck) => duck.farmingParams.toClaim > 0)
+        .filter((duck) => duck.farmingParams.toClaim >= 1e6)
         .slice(0, 7);
     const farmingMutants: IMutantDetailsLocked[] = items[Tabs.MutantsOnFarming]
         .filter(
             (mutant) =>
                 mutant.farmingParams &&
-                Object.values(mutant.farmingParams).some(
-                    (item): item is { toClaim: number } =>
+                Object.entries(mutant.farmingParams).some(
+                    ([key, item]) =>
                         typeof item === 'object' &&
                         item !== null &&
                         'toClaim' in item &&
                         typeof (item as { toClaim: number }).toClaim === 'number' &&
-                        (item as { toClaim: number }).toClaim > 0,
+                        (((key === 'EGG' || key === 'SPICE') && (item as { toClaim: number }).toClaim > 1e6) ||
+                            ((key === 'VEGG' || key === 'FEED') && (item as { toClaim: number }).toClaim > 1e6)),
                 ),
         )
         .slice(0, 7);
@@ -98,6 +109,7 @@ const ClaimRewardsButton = ({ items, activeTab, authType, extraFee, className }:
             showSuccessMessage(t, 'portfolio.successfully_claimed_asset', {
                 asset: farmingType === undefined ? 'VEGG' : AnimalCalls[farmingType].farmingAsset,
             });
+            updateAnimals(userAddress);
         } catch (err) {
             transactionService.handleException(err, ({ message }) => showErrorMessage(t, message, err));
         }

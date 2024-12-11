@@ -28,12 +28,13 @@ interface IFarmStats {
     stats: any;
     activeTab: number;
     address: addressId | null;
+    updateAnimals: (address: string) => void;
 }
 
-const FarmStats: FC<IFarmStats> = ({ loaded, className, items, stats, activeTab, address }) => {
+const FarmStats: FC<IFarmStats> = ({ loaded, className, items, stats, activeTab, address, updateAnimals }) => {
     const { data: availableToClaim = int(0) } = useTurtleFarmingStats();
     const { data: extraFee } = useOracleStaticValue('extraFee');
-    const { authType } = useAuth();
+    const { authType, userAddress } = useAuth();
     const { t } = useTranslation();
     const { data: accountBoosters } = useFetchAccountBoosters(address || '');
 
@@ -64,7 +65,7 @@ const FarmStats: FC<IFarmStats> = ({ loaded, className, items, stats, activeTab,
                     ))}
                 {activeTab === Tabs.Turtles && (
                     <Button disabled={availableToClaim === 0} color="yellow" className={st.button} onClick={onClaim}>
-                        {t('portfolio.claim_reward')}
+                        {t('portfolio.claim_reward_turtle')}
                     </Button>
                 )}
                 <ClaimRewardsButton
@@ -73,6 +74,8 @@ const FarmStats: FC<IFarmStats> = ({ loaded, className, items, stats, activeTab,
                     authType={authType}
                     extraFee={extraFee}
                     className={st.button}
+                    updateAnimals={updateAnimals}
+                    userAddress={userAddress}
                 />
             </StatsBar>
             <StatsBar className={st.boosterBar}>

@@ -124,6 +124,7 @@
         "turtles_number": "Черепахи",
         "ducks_price": "Капитализация",
         "claim_reward": "Получите награду (макс 7)»",
+        "claim_reward_turtle": "Получите награду",
         "buy_perch": {
             "title": "Купить насест",
             "preview_ducks": "Утки с выбранным цветом фона",
