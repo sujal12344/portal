@@ -48,6 +48,7 @@ abstract class CommonShakeItService extends AbstractDataFetcher {
                     `address_${address}_initTx_${txId}_win3`,
                     `address_${address}_initTx_${txId}_win4`,
                     `address_${address}_initTx_${txId}_win5`,
+                    `address_${address}_initTx_${txId}_win6`,
                 ]);
 
                 const params: ShakesItProps = txParams.reduce((result: any, { key, value }) => {
