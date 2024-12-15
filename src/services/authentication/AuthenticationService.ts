@@ -2105,10 +2105,7 @@ class AuthenticationService {
             dApp: this.dappAnimalRebirth[animalType].dapp,
 
             call: {
-                function:
-                    this.dappAnimalRebirth[animalType].dapp !== FELINE_REBIRTH_DAPP_ADDRESS
-                        ? 'finishRebirthItem'
-                        : 'finishRebirth',
+                function: 'finishRebirthItem',
                 args: [
                     {
                         type: 'string',

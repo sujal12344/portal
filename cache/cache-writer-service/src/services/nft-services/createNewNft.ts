@@ -95,6 +95,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
                 'finishDuckHatchingItems',
                 'generateDuck',
                 'finishRebirth',
+                'finishRebirthItem',
             )
             .get();
         const startHatchingTxId = finishDuckHatching?.args[0]?.toString();
@@ -162,7 +163,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             issueNumber = animalResponse.issueNumber;
         }
         const finishDuckHatching = ifInvokedBy(TURTLES_INCUBATOR_DAPP_ADDRESS, TURTLES_BREEDER_DAPP_ADDRESS)
-            .methods('finishTRTLHatching', 'finishRebirth, fixedGene, freeGene')
+            .methods('finishTRTLHatching', 'finishRebirth', 'fixedGene', 'freeGene', 'finishRebirthItem')
             .get();
         const startHatchingTxId = finishDuckHatching?.args[0]?.toString();
 
@@ -269,7 +270,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         }
 
         const finishAnimalHatching = ifInvokedBy(incubatorDappAddress, breederDappAddress)
-            .methods('finishHatching', 'finishRebirth', 'fixedGene', 'freeGene')
+            .methods('finishHatching', 'finishRebirth', 'fixedGene', 'freeGene', 'finishRebirthItem')
             .get();
 
         const startHatchingTxId = finishAnimalHatching?.args[0]?.toString();
