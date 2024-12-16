@@ -32,7 +32,6 @@ import type CommonIncubatorService from '../incubator';
 import type CommonProductionService from '../production';
 import type CommonRentalDucksService from '../rental-ducks';
 import type CommonScanService from '../scan';
-import type CommonStakedDuckService from '../staked-duck';
 import type CommonThirdPartyService from '../third-party';
 import CommonVeggFarmingService from '../vegg-farming/CommonVeggFarmingService';
 import type CommonWarsService from '../wars';
@@ -53,7 +52,6 @@ abstract class CommonDucksService {
     abstract productionService: CommonProductionService;
     abstract warsService: CommonWarsService;
     abstract duckHuntService: CommonThirdPartyService;
-    abstract stakedDuckService: CommonStakedDuckService;
     abstract auctionService: CommonAuctionService;
     abstract duckHouseService: CommonDuckHouseService;
     abstract megaDuckHouseService: CommonDuckHouseService;

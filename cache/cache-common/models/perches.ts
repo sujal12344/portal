@@ -20,8 +20,7 @@ const createPerchModel = (modelName: string, collectionName: string): Model<Docu
     return model<Document & Perch>(modelName, perchSchema, collectionName);
 };
 
-const LegacyPerchesModel = createPerchModel('LegacyPerch', 'legacy_perches');
 const VPerchesModel = createPerchModel('VPerch', 'vperches');
 const PerchesModel = createPerchModel('Perch', 'perches');
 
-export { LegacyPerchesModel, PerchesModel, VPerchesModel };
+export { PerchesModel, VPerchesModel };

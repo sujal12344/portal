@@ -69,7 +69,6 @@ const SWAP_DAPP_ADDRESS = getAddress('SWAP_DAPP');
 const ROPE_EGG_ADDRESS = getAddress('ROPE_EGG_DAPP');
 const RECHARGE_TOTAL_CAPACITY_ADDRESS = getAddress('DUCK_CAPACITY_DAPP');
 const SKILL_TREE_DAPP = getAddress('SKILL_TREE_DAPP');
-const SWOP_DAPP_ADDRESS = getAddress('SWOP_DAPP');
 const RENT_ADDRESS = getAddress('RENT_DAPP_ADDRESS');
 const AMM_DAPP_LAYER_2_ADDRESS = getAddress('AMM_DAPP_LAYER_2_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
@@ -2430,16 +2429,6 @@ class AuthenticationService {
                     amount,
                 },
             ]),
-        };
-
-        return this.doSign(authType, txOptions);
-    };
-
-    buyEggs = async (authType: string, amount: number, assetId: assetId | null) => {
-        const txOptions = {
-            dApp: SWOP_DAPP_ADDRESS,
-            call: { function: 'buyEgg', args: [] },
-            payment: [{ assetId, amount }],
         };
 
         return this.doSign(authType, txOptions);

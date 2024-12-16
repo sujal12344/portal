@@ -1525,6 +1525,9 @@
             "total_open": "Total - Abierto",
             "total_finished": "Total - Finalizado"
         },
+        "hunt": {
+            "last_payment": "Último Pago"
+        },
         "wars": {
             "start_date": "Fecha de inicio",
             "end_date": "Fecha de finalización",
@@ -2805,85 +2808,6 @@
         "select_ducklings": "Seleccionar patitos",
         "select_duck": "Seleccionar pato",
         "select_duck_description": "Seleccione un pato que no sea génesis. La suma de las generaciones de sus patos debe ser al menos 12"
-    },
-    "vmodals": {
-        "buy_eggs": {
-            "log": {
-                "title": "Registro de pagos",
-                "time": "Tiempo",
-                "price": "Precio",
-                "currency": "Divisa",
-                "status": "Estado"
-            },
-            "step": {
-                "one": {
-                    "title": "Escoge la criptomoneda",
-                    "sub_title_cryptocurrencies": "Criptomonedas disponibles",
-                    "btn": {
-                        "continue": "Continuar",
-                        "buy_with_card": "O comprar con tarjeta"
-                    },
-                    "approximate_amount": "Cantidad aproximada",
-                    "show_log": "Ver registro"
-                },
-                "two": {
-                    "title": "Introduce la cantidad",
-                    "sub_title_amount": "Cantidad (min: {{min}}, max: {{max}})",
-                    "btn": {
-                        "confirm": "Confirmar"
-                    }
-                },
-                "three": {
-                    "title": "Transferir {{price}} {{currency}} a esta dirección",
-                    "sub_title_address_for_transaction": "Dirección para la transacción",
-                    "alert_time": "Tenga en cuenta que la transferencia de fondos puede tardar hasta media hora.",
-                    "btn": {
-                        "transferred": "Transferido"
-                    },
-                    "show_log": "Mostrar registro"
-                },
-                "four": {
-                    "title": "Sus fondos han sido añadidos a su cuenta",
-                    "alert_ready": "Felicidades, sus fondos han sido añadidos a su cuenta. Ahora puedes cambiarlos por eggs.",
-                    "btn": {
-                        "swop": "Intercambio"
-                    }
-                },
-                "status_successful": {
-                    "title": "La transacción fue exitosa",
-                    "alert_ok": "Los $EGGs han sido enviados a tu cuenta",
-                    "alert_get_egg": "Ahora puedes cambiar tus fondos por $EGGs",
-                    "sub_title_can_exchange": "Ahora puedes cambiar tus fondos a $EGGs",
-                    "sub_title_amount": "Cantidad",
-                    "alert_you_will_get_reason": "La cantidad de $EGG que recibirás es aproximada por algún motivo",
-                    "btn": {
-                        "confirm": "Confirmar"
-                    }
-                },
-                "status_unsuccessful": {
-                    "title": "Transacción fallida",
-                    "alert_error": "Se produjo un error, inténtelo más tarde.",
-                    "btn": {
-                        "confirm": "Confirmar"
-                    }
-                },
-                "exchange_was_successful": {
-                    "title": "El intercambio fue exitoso",
-                    "sub_title_funds_were_successfully": "Sus fondos fueron cambiados por $EGGs con exito",
-                    "sub_title_spend": "Gastas",
-                    "sub_title_date": "Fecha",
-                    "sub_title_you_received": "$EGGs que recibes",
-                    "btn": {
-                        "transaction_list": "Lista de transacciones"
-                    },
-                    "alert_funds_were_successfully": "Los fondos se intercambiaron con exito"
-                },
-                "loading": {
-                    "title": "Esperando la transacción",
-                    "confirmation": "Confirmación manual"
-                }
-            }
-        }
     },
     "super_rare": {
         "sold": "Vendido",

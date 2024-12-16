@@ -22,16 +22,12 @@ const PETE_DAPP_ADDRESS = configService.getValue('PETE_DAPP_ADDRESS');
 const GAME_DAPP_ADDRESS = configService.getValue('GAME_DAPP_ADDRESS');
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 const DUCK_FARMING_DAPP_ADDRESS = configService.getValue('DUCK_FARMING_DAPP_ADDRESS');
-const LEGACY_FARMING_DAPP_ADDRESS = configService.getValue('LEGACY_FARMING_DAPP_ADDRESS');
 const VEGG_FARMING_DAPP_ADDRESS = configService.getValue('VEGG_FARMING_DAPP_ADDRESS');
 const TURTLES_FARMING_DAPP_ADDRESS = configService.getValue('TURTLES_FARMING_DAPP_ADDRESS');
 const CANINES_FARMING_DAPP_ADDRESS = configService.getValue('CANINES_FARMING_DAPP_ADDRESS');
 const FELINES_FARMING_DAPP_ADDRESS = configService.getValue('FELINES_FARMING_DAPP_ADDRESS');
-//const SDUCK_DAPP_ADDRESS = configService.getValue('SDUCK_DAPP_ADDRESS');
 const DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('DUCK_HOUSE_DAPP_ADDRESS');
 const MEGA_DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('MEGA_DUCK_HOUSE_DAPP_ADDRESS');
-const LEGACY_DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('LEGACY_DUCK_HOUSE_DAPP_ADDRESS');
-const LEGACY_MEGA_DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('LEGACY_MEGA_DUCK_HOUSE_DAPP_ADDRESS');
 const XMAS_STBLE_DAPP_ADDRESS = configService.getValue('XMAS_STBLE_DAPP_ADDRESS');
 const ACCOUNT_BOOSTER_DAPP_ADDRESS = configService.getValue('ACCOUNT_BOOSTER_DAPP_ADDRESS');
 const WEARABLES_DAPP_ADDRESS = configService.getValue('WEARABLES_DAPP_ADDRESS');
@@ -74,10 +70,9 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
             return ifInvokeBy(dapp)
                 .methods('unstakeDuck')
                 .then(async ({ args }) => {
-                    const [duckId, address] = args;
+                    const [address] = args;
                     const assetId = localCache.getNftByName(accessItemName, address.toString());
                     await unlockNft({ assetId });
-                    await unlockNft({ assetId: duckId.toString(), dApps: [dapp, LEGACY_FARMING_DAPP_ADDRESS] });
                 });
         };
 
@@ -155,10 +150,7 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                 .methods('putOnArtefact')
                 .then(async ({ args }) => {
                     const [assetId] = args;
-                    const [duckId] = nftsTransfers.transferExists({ toAddress: LEGACY_FARMING_DAPP_ADDRESS })
-                        ? nftsTransfers.toAddress(LEGACY_FARMING_DAPP_ADDRESS)
-                        : nftsTransfers.toAddress(GAME_DAPP_ADDRESS);
-                    await lockNft({ intoDApp: GAME_DAPP_ADDRESS, assetId: duckId });
+                    nftsTransfers.toAddress(GAME_DAPP_ADDRESS);
                     await lockNft({ intoDApp: GAME_DAPP_ADDRESS, assetId: assetId.toString() });
                 });
 
@@ -170,14 +162,12 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                     const [duckId] = args;
                     await unlockNft({
                         assetId: duckId.toString(),
-                        dApps: [GAME_DAPP_ADDRESS, LEGACY_FARMING_DAPP_ADDRESS],
+                        dApps: [GAME_DAPP_ADDRESS],
                     });
                 });
 
             await duckHouseStake(DUCK_HOUSE_DAPP_ADDRESS);
             await duckHouseStake(MEGA_DUCK_HOUSE_DAPP_ADDRESS);
-            await duckHouseStake(LEGACY_DUCK_HOUSE_DAPP_ADDRESS);
-            await duckHouseStake(LEGACY_MEGA_DUCK_HOUSE_DAPP_ADDRESS);
             await duckHouseStake(XMAS_STBLE_DAPP_ADDRESS);
             await lockXmasStableDuck(XMAS_STBLE_DAPP_ADDRESS);
             await unlockHouses(XMAS_STBLE_DAPP_ADDRESS);
@@ -262,21 +252,11 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
             }
 
             if (
-                hasInvocationOf(
-                    DUCK_HOUSE_DAPP_ADDRESS,
-                    MEGA_DUCK_HOUSE_DAPP_ADDRESS,
-                    LEGACY_DUCK_HOUSE_DAPP_ADDRESS,
-                    LEGACY_MEGA_DUCK_HOUSE_DAPP_ADDRESS,
-                    XMAS_STBLE_DAPP_ADDRESS,
-                ).methods('unstakeDuckHouse') ||
+                hasInvocationOf(DUCK_HOUSE_DAPP_ADDRESS, MEGA_DUCK_HOUSE_DAPP_ADDRESS, XMAS_STBLE_DAPP_ADDRESS).methods(
+                    'unstakeDuckHouse',
+                ) ||
                 hasInvocationOf(NEW_HUNT_DAPP_ADDRESS).methods('unlockDuck', 'unlockDuckOther') ||
                 hasInvocationOf(AUCTION_DAPP_ADDRESS).methods('acceptBid', 'instantBuy', 'cancelAuction') ||
-                hasInvocationOf(LEGACY_FARMING_DAPP_ADDRESS).methods(
-                    'unstakeJackpot',
-                    'unstakeNFT',
-                    'unstakeJackpotWithoutClaimEgg',
-                    'unstakeNFTWithoutClaim',
-                ) ||
                 hasInvocationOf(PETE_DAPP_ADDRESS).methods('unstakeNFTPete')
             ) {
                 for (const { asset } of nftsTransfers.all()) {

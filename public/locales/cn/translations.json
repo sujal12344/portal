@@ -149,8 +149,6 @@
         "common_ways_to_get_egg": "常见的获取EGG代币方法：",
         "take_part_in_rounds": "参与社交轮游戏获得EGG",
         "take_part_in_rounds_description": "边玩边赚最有趣的方式：加入我们的电报群，第一时间获得我们正在进行中的游戏消息；完成任务社交任务，获得EGG代币奖励。",
-        "buy_egg_on_swop": "在Swop.fi上购买EGG",
-        "buy_egg_on_swop_description": "你可以试用WAVES或XTN在Swop.fi自动做市商上购买EGG代币。",
         "hatch_duck": "花费EGG最好的方式是孵化更多鸭子！",
         "hatch_duck_description": "鸭子越多 -> 哺育的选项越多 -> 稀有度越高 -> 挖矿奖励越高",
         "breed_ducks": "哺育鸭子，征服世界！",
@@ -1103,85 +1101,6 @@
             "art_mutarium-d": {
                 "title": "Mutarium D",
                 "description": "This nft can be redeemed into a mutarium"
-            }
-        }
-    },
-    "vmodals": {
-        "buy_eggs": {
-            "log": {
-                "title": "Payment log",
-                "time": "Time",
-                "price": "Price",
-                "currency": "Currency",
-                "status": "Status"
-            },
-            "step": {
-                "one": {
-                    "title": "Choose a cryptocurrency",
-                    "sub_title_cryptocurrencies": "Available cryptocurrencies",
-                    "btn": {
-                        "continue": "Continue",
-                        "buy_with_card": "Or buy with card"
-                    },
-                    "approximate_amount": "Approximate amount",
-                    "show_log": "Show log"
-                },
-                "two": {
-                    "title": "Enter the amount",
-                    "sub_title_amount": "Amount (min: {{min}}, max: {{max}})",
-                    "btn": {
-                        "confirm": "Confirm"
-                    }
-                },
-                "three": {
-                    "title": "Transfer {{price}} {{currency}} to this address",
-                    "sub_title_address_for_transaction": "Address for transaction",
-                    "alert_time": "Please keep in mind that the transfer of funds can take up to half an hour",
-                    "btn": {
-                        "transferred": "Transferred"
-                    },
-                    "show_log": "Show log"
-                },
-                "four": {
-                    "title": "Your funds have been credited to your account",
-                    "alert_ready": "Congratulations, your funds have been credited to your account. Now you can exchange them for eggs.",
-                    "btn": {
-                        "swop": "Swop"
-                    }
-                },
-                "status_successful": {
-                    "title": "Transaction was successful",
-                    "alert_ok": "$EGGs have been sent to your account",
-                    "alert_get_egg": "You can now exchange your funds for $EGGs",
-                    "sub_title_can_exchange": "Now you can exchange your funds to $EGGs",
-                    "sub_title_amount": "Amount",
-                    "alert_you_will_get_reason": "Amount of $EGG you will get is approximate for some reason",
-                    "btn": {
-                        "confirm": "Confirm"
-                    }
-                },
-                "status_unsuccessful": {
-                    "title": "Transaction failed",
-                    "alert_error": "An error occured, please try again later.",
-                    "btn": {
-                        "confirm": "Confirm"
-                    }
-                },
-                "exchange_was_successful": {
-                    "title": "Exchange was successful",
-                    "sub_title_funds_were_successfully": "Your funds were successfully exchanged for $EGGs",
-                    "sub_title_spend": "You spend",
-                    "sub_title_date": "Date",
-                    "sub_title_you_received": "$EGGs you received",
-                    "btn": {
-                        "transaction_list": "Transaction list"
-                    },
-                    "alert_funds_were_successfully": "Funds were successfully exchanged"
-                },
-                "loading": {
-                    "title": "We are waiting for the transfer",
-                    "confirmation": "Manual confirmation"
-                }
             }
         }
     },

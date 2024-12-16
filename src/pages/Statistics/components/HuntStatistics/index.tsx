@@ -28,7 +28,7 @@ const HuntStatistics: FC = () => {
 
     const allTimeCount = getCountByDate(huntOpenedEggs);
     const lastMonthCount = getCountByDate(huntOpenedEggs, thirtyDaysAgo);
-    const todayCount = getCountByDate(huntOpenedEggs, today);
+    const lastPayment = huntOpenedEggs[huntOpenedEggs.length - 1]?.count || 0;
 
     const dataForChart: Array<[number, number]> = [];
     huntOpenedEggs.forEach((hunt) => {
@@ -42,7 +42,7 @@ const HuntStatistics: FC = () => {
             <div className={st.totals}>
                 <TotalItem title={t('statistics.all_time')} value={allTimeCount.toFixed(0)} />
                 <TotalItem title={t('statistics.last_month')} value={lastMonthCount.toFixed(0)} />
-                <TotalItem title={t('statistics.last_24_hours')} value={todayCount.toFixed(0)} />
+                <TotalItem title={t('statistics.hunt.last_payment')} value={String(lastPayment)} />
             </div>
             <div className={st.main}>
                 <Chart huntOpenedEggs={dataForChart} />

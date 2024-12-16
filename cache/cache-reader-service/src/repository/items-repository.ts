@@ -1,8 +1,6 @@
 import { AnyObject, PipelineStage } from 'mongoose';
 
 import {
-    LegacyPerch,
-    LegacyPerchesModel,
     LockedNftsModel,
     Nft,
     NftOwnershipModel,
@@ -118,9 +116,6 @@ const itemsRepository = {
         return PerchesModel.find({ owner: userAddress }, { _id: false, __v: false });
     },
 
-    getUserLegacyPerches: async (userAddress: string): Promise<LegacyPerch[]> => {
-        return LegacyPerchesModel.find({ owner: userAddress }, { _id: false, __v: false });
-    },
     getUserVPerches: async (userAddress: string): Promise<VPerch[]> => {
         return VPerchesModel.find({ owner: userAddress }, { _id: false, __v: false });
     },

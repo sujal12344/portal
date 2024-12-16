@@ -9,7 +9,6 @@ export type Addresses = {
     DUCK_BREEDER_DAPP: string;
     TURTLES_BREEDER_DAPP: string;
     DUCK_FARMING_DAPP: string;
-    LEGACY_FARMING_DAPP?: string;
     VEGG_FARMING_DAPP: string;
     TURTLES_FARMING_DAPP: string;
     REFERRAL_DAPP: string;
@@ -25,17 +24,13 @@ export type Addresses = {
     ACCOUNT_BOOSTER_DAPP: string;
     MEGA_DUCK_HOUSE_DAPP: string;
     DUCK_HOUSE_DAPP: string;
-    LEGACY_MEGA_DUCK_HOUSE_DAPP?: string;
-    LEGACY_DUCK_HOUSE_DAPP?: string;
     XMAS_STBLE_DAPP: string;
     WEARABLES_DAPP: string;
     COLLECTIVE_FARMS_MASTER: string;
     MARKETPLACE_PROXY: string;
     SWAP_DAPP?: string;
     SWOP_FI_EGG_WAVES_DAPP?: string;
-    SWOP_DAPP?: string;
     PUZZLE_POOLS: string[];
-    SDUCK_DAPP?: string;
     ROPE_EGG_DAPP: string;
     DUCK_CAPACITY_DAPP: string;
     SKILL_TREE_DAPP: string;
@@ -45,9 +40,6 @@ export type Addresses = {
     AMM_DAPP_LAYER_2_ADDRESS: string;
     PETE_DAPP_ADDRESS: string;
     CF_AMM_DAPP: string;
-    PETE_POOL_DAPP: string;
-    NATIVE_POOL_DAPP: string;
-    CF_POOL_DAPP: string;
     MUTANTS_BREEDER_DAPP: string;
     MUTANT_FARMING_DAPP: string;
     LEASING_ADDRESS: string;
@@ -104,9 +96,6 @@ const ADDRESS: RecordByEnv<Addresses> = {
         RENT_DAPP_ADDRESS: '', // Erase this
         AMM_DAPP_LAYER_2_ADDRESS: '3MzT6Lr8UBLvCnz1rU1KeRc5xws5SSGiFpT',
         CF_AMM_DAPP: '',
-        PETE_POOL_DAPP: '3NAxFRdHPdjEy2RNC7Y6EmjuUXRhD2KXC9N',
-        NATIVE_POOL_DAPP: '3N28mjf56ZDzhGpFQVgFTuA6U6snixN1F4F',
-        CF_POOL_DAPP: '3MzHdX1Ph87dTGHUuucyGnaxoK2fZ9UJpUn',
         PETE_DAPP_ADDRESS: '3N2PjXqef29HexCE7PeGZa9eRjS2jVeaFe4',
         LEASING_ADDRESS: '3Mx9X6Dpj3thXL2So77C4DG9AmBM4WX8Mvw',
         COLLECTIVE_FARMS_MASTER: '3N6hCjxTRqj7PpGbaiUn8XjUoUMFVX8Coaz',
@@ -125,7 +114,6 @@ const ADDRESS: RecordByEnv<Addresses> = {
         DUCK_FARMING_DAPP: '3PEpQ4LaeZA6DVMyrgU3PTFBprAF4tRziBD',
         TURTLES_FARMING_DAPP: '3PG1QrkrsZaEpo8Bhe34geNNA1d9M8REGrv',
         MUTANT_FARMING_DAPP: '3PFDP2upzDE7Djhhey5yweAQqWsMcoAzaUc',
-        LEGACY_FARMING_DAPP: '3PAETTtuW7aSiyKtn9GuML3RgtV1xdq1mQW',
         VEGG_FARMING_DAPP: '3P7s9drVRL4Kw3edKv5RhNd5Qrwxu1cU3d3',
         CANINES_FARMING_DAPP: '3PCBQJP8XEK5sgziA9pu3AHKnegmBxxojaY',
         FELINES_FARMING_DAPP: '3P6KR6QtXmPH8onFKMe276bVKUNVRzmNGSR',
@@ -145,16 +133,12 @@ const ADDRESS: RecordByEnv<Addresses> = {
         ACCOUNT_BOOSTER_DAPP: '3PNbBGH1omxP5yMewxvDcuLrb4RAKgKt1uD',
         MEGA_DUCK_HOUSE_DAPP: '3PGwjnnoPreHxeRDxufGD8a2iqaeM5tQKno',
         DUCK_HOUSE_DAPP: '3P8JD7RpyGZeVGj58P2ox367iMwsM3hWosS',
-        LEGACY_MEGA_DUCK_HOUSE_DAPP: '3PFfetFUtrnxjv8Q66t9U5fqLFbyoFxzCQo',
-        LEGACY_DUCK_HOUSE_DAPP: '3PDbviVyp8vGmCnnjf2rHT4fpUMYe8XtgSL',
         XMAS_STBLE_DAPP: '3PAehH4ZP62QEj4swakf6FU9CLaVvY3qddh',
         COLLECTIVE_FARMS_MASTER: '3P6DvvYD1qP3fPPXXzHhqifUJQL7sTRXjjW',
         MARKETPLACE_PROXY: '3PL1tnAkQUP3jQNGUu2NvfAuWuz5kqrhctt',
         SWAP_DAPP: '3PJQUUiJdvz9etUKED9ju7o7VrcNMtnkXBU',
         SWOP_FI_EGG_WAVES_DAPP: '3PNVFWopwCD9CgGXkpYWEY94oQ5XCAEXBmQ',
-        SWOP_DAPP: '3PCUJBpMXtqYKxMiDtKcTeEQcKukfMeoctR',
         PUZZLE_POOLS: ['3PPRHHF9JKvDLkAc3aHD3Kd5tRZp1CoqAJa', '3PKYPKJPHZENAAwH9e7TF5edDgukNxxBt3M'],
-        SDUCK_DAPP: '3P3pDosq4GCwfJkvq4yqKvvoTwmoqc9qPmo',
         ROPE_EGG_DAPP: '3P6dr3R6kKCsiRd1ebPx8XM4r1qdmUyHAN8',
         DUCK_CAPACITY_DAPP: '3P472BzRvamyTwGWD2os6oQNzvy8FYt7uSG',
         SKILL_TREE_DAPP: '3P5gckRPNh1ve5mZS4SkFY3T8pYqaApjqCi',
@@ -164,9 +148,6 @@ const ADDRESS: RecordByEnv<Addresses> = {
         AMM_DAPP_LAYER_2_ADDRESS: '3P4me2DmXjXs15zkcUGKrG4KdyFxQbLxNZu',
         PETE_DAPP_ADDRESS: '3PBf2jd3ZEPX7NHQvVarscTjLQ8bk43uAfn',
         CF_AMM_DAPP: '3P2A54fWwUktfGVDpNdGaDPdgGbfA3LR1aV',
-        PETE_POOL_DAPP: '',
-        CF_POOL_DAPP: '',
-        NATIVE_POOL_DAPP: '',
         LEASING_ADDRESS: '3PA1KvFfq9VuJjg45p2ytGgaNjrgnLSgf4r',
     },
     TEST: {
@@ -213,9 +194,6 @@ const ADDRESS: RecordByEnv<Addresses> = {
         RENT_DAPP_ADDRESS: '', // Erase this
         AMM_DAPP_LAYER_2_ADDRESS: '3MzT6Lr8UBLvCnz1rU1KeRc5xws5SSGiFpT',
         CF_AMM_DAPP: '',
-        PETE_POOL_DAPP: '3NAxFRdHPdjEy2RNC7Y6EmjuUXRhD2KXC9N',
-        NATIVE_POOL_DAPP: '3N28mjf56ZDzhGpFQVgFTuA6U6snixN1F4F',
-        CF_POOL_DAPP: '3MzHdX1Ph87dTGHUuucyGnaxoK2fZ9UJpUn',
         LEASING_ADDRESS: '3Mx9X6Dpj3thXL2So77C4DG9AmBM4WX8Mvw',
         PETE_DAPP_ADDRESS: '3N2PjXqef29HexCE7PeGZa9eRjS2jVeaFe4',
         COLLECTIVE_FARMS_MASTER: '3N6hCjxTRqj7PpGbaiUn8XjUoUMFVX8Coaz',

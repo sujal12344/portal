@@ -20,7 +20,6 @@ const GAME_DAPP_ADDRESS = getAddress('GAME_DAPP');
 const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
 const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
 const DUCK_REBIRTH_DAPP_ADDRESS = getAddress('DUCK_REBIRTH_DAPP');
-const SWOP_DAPP_ADDRESS = getAddress('SWOP_DAPP');
 
 class UserPageService {
     getMethodsForHistory = (): { [key: string]: { [key2: string]: string } } => ({
@@ -48,10 +47,7 @@ class UserPageService {
             buyArtefact: 'Mantle buy',
             upgradeMantle: 'Mantle upgrade',
         },
-        // [BUY_EGG_DAPP_ADDRESS]: {
-        [SWOP_DAPP_ADDRESS]: {
-            buyEgg: 'Buy EGG',
-        },
+
         collectiveFarms: {
             provideLiquidity: ' liquidity providing',
         },

@@ -22,7 +22,6 @@ import incubatorService from '../incubator';
 import productionService from '../production';
 import rentalDucksService from '../rental-ducks';
 import scanService from '../scan';
-import stakedDuckService from '../staked-duck';
 import veggFarmingService from '../vegg-farming';
 import warsService from '../wars';
 
@@ -48,8 +47,6 @@ class FrontendDucksService extends CommonDucksService {
     xmasStbleService = xmasStbleService;
 
     auctionService = auctionsService;
-
-    stakedDuckService = stakedDuckService;
 
     duckHuntService = duckHuntService;
 

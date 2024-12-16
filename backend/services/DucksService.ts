@@ -16,7 +16,6 @@ import incubatorService from './IncubatorService';
 import productionService from './ProductionService';
 import rentalDucksService from './RentalDucksService';
 import scanService from './ScanService';
-import stakedDuckService from './StakedDuckService';
 import veggFarmingService from './VeggFarmingService';
 import warsService from './WarsService';
 
@@ -42,8 +41,6 @@ class BackendDucksService extends CommonDucksService {
     xmasStbleService = xmasStbleService;
 
     productionService = productionService;
-
-    stakedDuckService = stakedDuckService;
 
     duckHuntService = duckHuntService;
 

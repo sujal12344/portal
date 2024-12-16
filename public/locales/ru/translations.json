@@ -1121,6 +1121,9 @@
             "total_open": "Всего - Открыто",
             "total_finished": "Всего - Завершено"
         },
+        "hunt": {
+            "last_payment": "последний платеж"
+        },
         "wars": {
             "start_date": "Дата начала",
             "end_date": "Дата окончания",
@@ -2171,85 +2174,6 @@
         "select_ducklings": "Выбрать утят",
         "select_duck": "Выбрать утку",
         "select_duck_description": "Выберите утку не первого поколения. Сумма поколений ваших уток должна быть не менее 12"
-    },
-    "vmodals": {
-        "buy_eggs": {
-            "log": {
-                "title": "Лог платежей",
-                "time": "Время",
-                "price": "Цена",
-                "currency": "Валюта",
-                "status": "Статус"
-            },
-            "step": {
-                "one": {
-                    "title": "Выберите криптовалюту",
-                    "sub_title_cryptocurrencies": "Доступные криптовалюты",
-                    "btn": {
-                        "continue": "Продолжать",
-                        "buy_with_card": "Или купить с картой"
-                    },
-                    "approximate_amount": "Примерная сумма",
-                    "show_log": "Показать лог"
-                },
-                "two": {
-                    "title": "Введите сумму",
-                    "sub_title_amount": "Количество (min: {{min}}, max: {{max}})",
-                    "btn": {
-                        "confirm": "Подтверждать"
-                    }
-                },
-                "three": {
-                    "title": "Переведите {{price}} {{currency}} на этот адрес",
-                    "sub_title_address_for_transaction": "Адрес для транзакции",
-                    "alert_time": "Учтите, что перевод средств может занять до получаса.",
-                    "btn": {
-                        "transferred": "Перенесено"
-                    },
-                    "show_log": "Показать лог"
-                },
-                "four": {
-                    "title": "Ваши средства были зачислены на ваш счет",
-                    "alert_ready": "Поздравляем, ваши средства зачислены на ваш счет. Теперь их можно обменять на яйца.",
-                    "btn": {
-                        "swop": "Обменять"
-                    }
-                },
-                "status_successful": {
-                    "title": "Транзакция прошла успешно",
-                    "alert_ok": "На ваш счет отправлены $EGGs",
-                    "alert_get_egg": "Теперь вы можете обменять свои средства на $EGGs",
-                    "sub_title_can_exchange": "Теперь вы можете обменять свои средства на $EGG",
-                    "sub_title_amount": "Количество",
-                    "alert_you_will_get_reason": "Сумма $EGG, которую вы получите. Сумма является приблизительной.",
-                    "btn": {
-                        "confirm": "Подтверждать"
-                    }
-                },
-                "status_unsuccessful": {
-                    "title": "Транзакция не удалась",
-                    "alert_error": "Произошла ошибка, попробуйте позже.",
-                    "btn": {
-                        "confirm": "Подтверждать"
-                    }
-                },
-                "exchange_was_successful": {
-                    "title": "Обмен прошел успешно",
-                    "sub_title_funds_were_successfully": "Ваши средства были успешно обменены на $EGG",
-                    "sub_title_spend": "Ты тратишь",
-                    "sub_title_date": "Дата",
-                    "sub_title_you_received": "$EGGs вы получили",
-                    "btn": {
-                        "transaction_list": "Список транзакций"
-                    },
-                    "alert_funds_were_successfully": "Ваши средства были успешно обменены на $EGGs"
-                },
-                "loading": {
-                    "title": "Ожидаем поступление перевода",
-                    "confirmation": "Ручное подтверждение"
-                }
-            }
-        }
     },
     "super_rare": {
         "sold": "Продано",

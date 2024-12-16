@@ -11,8 +11,6 @@ const MAX_DUCKS = {
     'ART-BIGHOUSE': 10,
     'ART-XMAS_STBLE': 6,
 };
-const LEGACY_DUCK_HOUSE_DAPP = getAddress('LEGACY_DUCK_HOUSE_DAPP');
-const LEGACY_MEGA_DUCK_HOUSE_DAPP = getAddress('LEGACY_MEGA_DUCK_HOUSE_DAPP');
 
 abstract class CommonDuckHouseService extends AbstractDataFetcher {
     protected DAPP_ADDRESS;
