@@ -11,7 +11,6 @@ const EGG_ASSET_ID = configService.getValue('EGG_ASSET_ID');
 const NODE_URL = configService.getValue('SYNC_NODE_URL');
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 
-// const xmasInterval = [new Date('2022-12-24T12:00:00Z'), new Date('2022-12-25T23:59:00Z')];
 const stValentineInterval = [new Date('2022-02-14T00:00:00Z'), new Date('2022-02-14T23:59:00Z')];
 // const halloweenInterval = [new Date('2024-10-31T00:00:00Z'), new Date('2024-10-31T23:59:00Z')];
 const spiceIntegrationTime = new Date('2022-10-12T10:08:19.000Z');
@@ -33,6 +32,8 @@ const spiceIntegrationTime = new Date('2022-10-12T10:08:19.000Z');
  * grownup: Duck raised from baby duck
  * valentine: Duck born on valentine 2022
  * millesimal: Every 1000th duck (1000th, 2000th, ...)
+ * hween23: Duck born on hween 2023
+ * xmas23: Duck born on xmas 2023
  */
 
 abstract class AnimalsAchievementsProcessor {
@@ -81,13 +82,19 @@ abstract class AnimalsAchievementsProcessor {
     };
 
     protected createdOnXmas = (animal: LocalCacheAnimal): boolean => {
-        const startYear = 2022; // First haloween event with achievement (not sure).
+        const startYear = 2021; // First Christmas event with achievement.
         const animalIssueDate = new Date(animal.createdAt);
         const xmasStartDate = animalIssueDate.getUTCMonth() === 11 && animalIssueDate.getUTCDate() === 24;
         const xmasEndDate = animalIssueDate.getUTCMonth() === 11 && animalIssueDate.getUTCDate() === 25;
+        const OrthodoxXmasStartDate = animalIssueDate.getUTCMonth() === 0 && animalIssueDate.getUTCDate() === 5;
+        const OrthodoxXmasEndDate = animalIssueDate.getUTCMonth() === 0 && animalIssueDate.getUTCDate() === 7;
+        const isAfterOrthodoxStartYear = animalIssueDate.getUTCFullYear() >= 2024; // start of next year;
         const isAfterStartYear = animalIssueDate.getUTCFullYear() >= startYear;
 
-        if ((xmasStartDate || xmasEndDate) && isAfterStartYear) {
+        if (
+            ((xmasStartDate || xmasEndDate) && isAfterStartYear) ||
+            ((OrthodoxXmasStartDate || OrthodoxXmasEndDate) && isAfterOrthodoxStartYear)
+        ) {
             const start = new Date(animalIssueDate);
             const end = new Date(animalIssueDate);
             start.setUTCHours(0, 0, 0, 0);
@@ -231,7 +238,12 @@ abstract class AnimalsAchievementsProcessor {
         }
 
         if (this.createdOnXmas(animal) && this.achievementsPermissison.xmasrage) {
-            achievementsUpdater.add(animal.assetId, 'xmasrage');
+            const eventYear = String(animal.createdAt.getUTCFullYear()).slice(-2);
+            if (eventYear === '21') {
+                achievementsUpdater.add(animal.assetId, `xmasrage`);
+            } else if (eventYear !== '22') {
+                achievementsUpdater.add(animal.assetId, `xmas${eventYear}`);
+            }
         }
 
         if (this.createdOnStValentinesDay(animal) && this.achievementsPermissison.valentine) {
@@ -366,7 +378,12 @@ abstract class AnimalsAchievementsProcessor {
             }
 
             if (this.createdOnXmas(animal) && this.achievementsPermissison.xmasrage) {
-                achievementsUpdater.add(animal.assetId, 'xmasrage');
+                const eventYear = String(animal.createdAt.getUTCFullYear()).slice(-2);
+                if (eventYear === '21') {
+                    achievementsUpdater.add(animal.assetId, `xmasrage`);
+                } else if (eventYear !== '22') {
+                    achievementsUpdater.add(animal.assetId, `xmas${eventYear}`);
+                }
             }
 
             if (this.createdOnStValentinesDay(animal) && this.achievementsPermissison.valentine) {
