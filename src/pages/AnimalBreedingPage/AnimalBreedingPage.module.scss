@@ -149,6 +149,20 @@
         }
     }
 
+    .canineCard {
+        img {
+            filter: contrast(1.3) brightness(1.2);
+        }
+    }
+
+    .felineCard {
+        img {
+            position: relative;
+            top: 20px;
+            scale: 1.3;
+        }
+    }
+
     .animalCard {
         width: 340px;
         height: 420px;

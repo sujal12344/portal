@@ -12,11 +12,10 @@ import st from './HatchedCard.module.scss';
 
 interface IProps {
     className?: string;
-    imgClassName?: string;
     animalType?: string;
 }
 
-const HatchedCardPlaceholder: FC<IProps> = ({ className, imgClassName, animalType }) => {
+const HatchedCardPlaceholder: FC<IProps> = ({ className, animalType }) => {
     const getImage = () => {
         if (!animalType) return '';
         const imagePathByType = {
@@ -29,10 +28,15 @@ const HatchedCardPlaceholder: FC<IProps> = ({ className, imgClassName, animalTyp
         return imagePathByType[animalType];
     };
     const getClassNameImg = () => {
-        if (imgClassName) return imgClassName;
-        if (!animalType || ['felines', 'canines', 'mutants'].some((animal) => animal === animalType))
-            return st.question_mark;
-        return '';
+        if (!animalType) return st.question_mark;
+        const imagePathByType = {
+            ducks: st.imgDuck,
+            turtles: st.imgTurtle,
+            felines: st.imgFeli,
+            canines: st.imgCani,
+            mutants: st.imgMtnt,
+        };
+        return imagePathByType[animalType];
     };
 
     return (

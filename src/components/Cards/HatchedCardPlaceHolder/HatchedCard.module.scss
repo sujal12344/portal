@@ -39,3 +39,22 @@
 .btn {
     border-top: 1px solid transparentize($color-white, 0.8);
 }
+
+.imgDuck {
+    scale: 0.9;
+}
+.imgTurtle {
+    scale: 1.2;
+}
+.imgCani {
+    top: 20px;
+    filter: contrast(1.3) brightness(1.2);
+    scale: 0.8;
+}
+.imgFeli {
+    top: 40px;
+    scale: 1.1;
+}
+.imgMtnt {
+    scale: 0.7;
+}

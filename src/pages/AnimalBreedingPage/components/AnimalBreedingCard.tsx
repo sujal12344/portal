@@ -6,6 +6,8 @@ import { AnimalType } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
+import canineShadow from '$/assets/svg/canine-shadow.svg';
+import felineShadow from '$/assets/svg/feline-shadow.svg';
 import { CardTemplate } from '$/components/Cards/Card';
 
 import st from '../AnimalBreedingPage.module.scss';
@@ -36,21 +38,23 @@ const AnimalBreedingCard = ({
 
     let buttonText = t('breeding.select_animal_modal.card_button.title', { animalType: singularize(path) });
     let cardTemplateImage = '#';
+    let cardTemplateClassName = '';
     const questionMark = '/img/svgIcons/question-mark.svg';
-    switch (true) {
-        case path === 'ducks':
+    switch (path) {
+        case 'ducks':
             cardTemplateImage = '/ducks/hatched.svg';
             break;
-        case path === 'turtles':
+        case 'turtles':
             cardTemplateImage = turtleShadow;
+            cardTemplateClassName = st.scaledCard;
             break;
-        case path === 'canines':
-            cardTemplateImage = questionMark;
+        case 'canines':
+            cardTemplateImage = canineShadow;
             break;
-        case path === 'felines':
-            cardTemplateImage = questionMark;
+        case 'felines':
+            cardTemplateImage = felineShadow;
             break;
-        case path === 'mutants':
+        case 'mutants':
             cardTemplateImage = shelf === 1 ? '/ducks/hatched.svg' : turtleShadow;
             buttonText =
                 shelf === 1
@@ -62,6 +66,8 @@ const AnimalBreedingCard = ({
                       });
             break;
         default:
+            cardTemplateImage = questionMark;
+            cardTemplateClassName = st.reducedCard;
     }
 
     const footerParam = {
@@ -90,9 +96,10 @@ const AnimalBreedingCard = ({
                     background="#444955"
                     cover={<img src={cardTemplateImage} alt={`${singularize(path)}`} />}
                     footer={footerParam}
-                    className={cn(st.card, 'breeding-page-card-template-event', {
-                        [st.scaledCard]: !(path === 'ducks' || (path === 'mutants' && shelf === 1)),
-                        [st.reducedCard]: path === 'felines' || path === 'canines',
+                    className={cn(st.card, cardTemplateClassName, 'breeding-page-card-template-event', {
+                        [st.scaledCard]: path === 'mutants' && shelf === 2,
+                        [st.canineCard]: path === 'canines',
+                        [st.felineCard]: path === 'felines',
                     })}
                 />
             )}
