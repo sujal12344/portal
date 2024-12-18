@@ -28,12 +28,11 @@ const itemsRepository = {
         mergedAt: Date,
         createdBy: string,
     ): Promise<void> => {
-        const existingItem = await MergedItemsModel.findOne({ createdBy, mergedAt }).exec();
-
-        if (!existingItem) {
-            const newItem = new MergedItemsModel({ burned, created, createdBy, mergedAt });
-            await newItem.save();
-        }
+        await MergedItemsModel.updateOne(
+            { createdBy, mergedAt },
+            { burned, created, createdBy, mergedAt },
+            { upsert: true },
+        ).exec();
     },
 
     removeOne: async (assetId: string): Promise<void> => {
