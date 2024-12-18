@@ -18,59 +18,65 @@ const caninesAchievements = CaninesAchievementsProcessor.getInstance();
 const felinesAchievements = FelinesAchievementsProcessor.getInstance();
 const mutantsAchievements = MutantsAchievementsProcessor.getInstance();
 
-async function processDucksAchievements(currentHeight: number) {
+async function processDucksAchievements(currentHeight: number, forUpdate: boolean) {
     console.log('=== Starting Ducks Achievements Processor ===');
 
     const ducks = await ducksRepository.getUntilHeight(currentHeight);
 
+    await ducksAchievements.processUpdateExistingAnimals(ducks);
     await ducksAchievements
-        .processUpdateExistingAnimals(ducks)
+        .setup({ currentHeight }, forUpdate)
         .then(() => console.log('=== All ducks achievements have been given ==='));
 }
-async function processTurtlesAchievements(currentHeight: number) {
+async function processTurtlesAchievements(currentHeight: number, forUpdate: boolean) {
     console.log('=== Starting Turtles Achievements Processor ===');
 
     const turtles = await turtlesRepository.getUntilHeight(currentHeight);
 
+    await turtlesAchievements.processUpdateExistingAnimals(turtles);
     await turtlesAchievements
-        .processUpdateExistingAnimals(turtles)
+        .setup({ currentHeight }, forUpdate)
         .then(() => console.log('=== All turtles achievements have been given ==='));
 }
-async function processCaninesAchievements(currentHeight: number) {
+async function processCaninesAchievements(currentHeight: number, forUpdate: boolean) {
     console.log('=== Starting Canines Achievements Processor ===');
 
     const canines = await caninesRepository.getUntilHeight(currentHeight);
 
+    await caninesAchievements.processUpdateExistingAnimals(canines);
     await caninesAchievements
-        .processUpdateExistingAnimals(canines)
+        .setup({ currentHeight }, forUpdate)
         .then(() => console.log('=== All canines achievements have been given ==='));
 }
-async function proccessFelinesAchievements(currentHeight: number) {
+async function proccessFelinesAchievements(currentHeight: number, forUpdate: boolean) {
     console.log('=== Starting Felines Achievements Processor ===');
 
     const felines = await felinesRepository.getUntilHeight(currentHeight);
 
+    await felinesAchievements.processUpdateExistingAnimals(felines);
     await felinesAchievements
-        .processUpdateExistingAnimals(felines)
+        .setup({ currentHeight }, forUpdate)
         .then(() => console.log('=== All felines achievements have been given ==='));
 }
-async function proccessMutantsAchievements(currentHeight: number) {
+async function proccessMutantsAchievements(currentHeight: number, forUpdate: boolean) {
     console.log('=== Starting Mutants Achievements Processor ===');
 
     const mutants = await mutantsRepository.getUntilHeight(currentHeight);
 
+    await mutantsAchievements.processUpdateExistingAnimals(mutants);
     await mutantsAchievements
-        .processUpdateExistingAnimals(mutants)
+        .setup({ currentHeight }, forUpdate)
         .then(() => console.log('=== All mutants achievements have been given ==='));
 }
 async function processAchievements() {
     console.log('=== Starting Achievements Processor ===');
+
     const currentHeight = await blockchainCursor.setup({
         getDefaultHeight: async () => (await fetchBlockchainHeight()) - 3,
     });
     const refetchAchievementsIsEnabled = await flagsRepository.getFlagStatus('REFETCH_ACHIEVEMENTS');
 
-    if (refetchAchievementsIsEnabled) {
+    if (true) {
         console.log('Refetch flag is Enabled! Starting a full achievements update');
         await Promise.all([
             ducksRepository.removeAllAchievements(),
@@ -82,11 +88,11 @@ async function processAchievements() {
         ]);
     }
 
-    await processDucksAchievements(currentHeight);
-    await processTurtlesAchievements(currentHeight);
-    await processCaninesAchievements(currentHeight);
-    await proccessFelinesAchievements(currentHeight);
-    await proccessMutantsAchievements(currentHeight);
+    await processDucksAchievements(currentHeight, refetchAchievementsIsEnabled);
+    await processTurtlesAchievements(currentHeight, refetchAchievementsIsEnabled);
+    await processCaninesAchievements(currentHeight, refetchAchievementsIsEnabled);
+    await proccessFelinesAchievements(currentHeight, refetchAchievementsIsEnabled);
+    await proccessMutantsAchievements(currentHeight, refetchAchievementsIsEnabled);
 }
 
 export default processAchievements;

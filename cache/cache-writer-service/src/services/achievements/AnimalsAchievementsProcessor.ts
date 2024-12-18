@@ -160,7 +160,7 @@ abstract class AnimalsAchievementsProcessor {
     };
 
     protected processLastTrain = async (
-        finishedGenesisMap: Map<string, string[]>,
+        finishedGenesisMap: Map<string, Array<{ assetId: string; issueNumber: number }>>,
         forUpdate = false,
     ): Promise<void> => {
         if (
@@ -172,8 +172,11 @@ abstract class AnimalsAchievementsProcessor {
         const achievementsUpdater = new AchievementsUpdater(this.repository);
 
         for (const genesisAssets of finishedGenesisMap.values()) {
-            genesisAssets.slice(-10).forEach((assetId) => {
-                achievementsUpdater.add(assetId, 'lasttrain');
+            const sortedAssets = [...genesisAssets].sort((a, b) => b.issueNumber - a.issueNumber);
+            const lastTrainAssets = sortedAssets.slice(0, 10);
+
+            lastTrainAssets.forEach((animal) => {
+                achievementsUpdater.add(animal.assetId, 'lasttrain');
             });
         }
 
@@ -193,30 +196,32 @@ abstract class AnimalsAchievementsProcessor {
 
     setup = async (
         { currentHeight }: { currentHeight: number },
+        forUpdate?: boolean,
         ignoreFile?: { production: string[]; development: string[] },
     ): Promise<void> => {
         const animalsCache = await this.repository.getUntilHeight(currentHeight);
         const filteredAnimals = this.filterBrokenAnimals(animalsCache, ignoreFile);
-
         this.animalsCache.add(...filteredAnimals);
         const finishedGenesisMap = this.FINISHED_GENES.reduce(
             (map, gene) => map.set(gene, []),
-            new Map<string, string[]>(),
+            new Map<string, Array<{ assetId: string; issueNumber: number }>>(),
         );
-
         if (this.achievementsPermissison.lasttrain) {
             for (const animal of filteredAnimals) {
                 this.previousWasJackpot = isJackpot(animal);
                 if (isGenesis(animal)) {
                     const gene = getGenesisGene(animal);
                     if (finishedGenesisMap.has(gene)) {
-                        finishedGenesisMap.get(gene).push(animal.assetId);
+                        finishedGenesisMap.get(gene).push({
+                            assetId: animal.assetId,
+                            issueNumber: animal.issueNumber,
+                        });
                     }
                 }
                 this.updateProps(animal);
             }
 
-            await this.processLastTrain(finishedGenesisMap);
+            await this.processLastTrain(finishedGenesisMap, forUpdate);
         }
     };
 

@@ -18,6 +18,7 @@ import startDataStateSync from './sync/data-state-sync';
 import startMainCacheSync from './sync/main-sync';
 import { startNftsSync } from './sync/nfts-sync';
 import startTransactionsSync from './sync/transactions-sync';
+import flagsRepository from './repositories/flags';
 
 const ducksAchievementsProcessor = DucksAchievementsProcessor.getInstance();
 const turtlesAchievementsProcessor = TurtlesAchievementsProcessor.getInstance();
@@ -41,12 +42,18 @@ const startSync = async () => {
     ]);
 
     await localCache.setup({ currentNftHeight });
+    const refetchAchievementsIsEnabled = await flagsRepository.getFlagStatus('REFETCH_ACHIEVEMENTS');
+
+    if (!refetchAchievementsIsEnabled) {
+        await Promise.all([
+            ducksAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
+            turtlesAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
+            caninesAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
+            felinesAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
+            mutantsAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
+        ]);
+    }
     await Promise.all([
-        ducksAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
-        turtlesAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
-        caninesAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
-        felinesAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
-        mutantsAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
         ducklingsProcessor.setup({ currentHeight: currentNftHeight }),
         setupLocks({ currentHeight: currentNftHeight }),
     ]);

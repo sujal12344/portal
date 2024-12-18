@@ -27,19 +27,6 @@ export type LocalCacheDuckling = {
     grownByTx: string;
 };
 
-export type LocalCacheTurtle = {
-    assetId: string;
-    issueHeight: number;
-    issuer: string;
-    name: string;
-    createdAt: Date;
-    color: string;
-    generation: string;
-    genesTemplate: string;
-    issueNumber: number;
-    parents: string[];
-};
-
 export type AchievementsPermissions = {
     first: boolean;
     total100: boolean;

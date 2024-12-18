@@ -6,7 +6,7 @@ import {
     type TurtleConnection,
     type TurtleProps,
 } from '../../../cache-common/models';
-import type { LocalCacheTurtle } from '../types';
+import type { LocalCacheAnimal } from '../types';
 
 const turtlesRepository = {
     getLastIssuedNumber: async (assetId?: string) => {
@@ -33,7 +33,7 @@ const turtlesRepository = {
         return null;
     },
 
-    getUntilHeight: async (height: number): Promise<LocalCacheTurtle[]> => {
+    getUntilHeight: async (height: number): Promise<LocalCacheAnimal[]> => {
         return NftsModel.aggregate([
             { $match: { type: 'TRTL', issueHeight: { $lt: height } } },
             {
