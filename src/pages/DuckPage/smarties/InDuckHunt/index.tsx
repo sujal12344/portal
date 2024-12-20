@@ -9,8 +9,6 @@ import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import DuckEggCapacityModal from '$/components/modals/DuckEggCapacityModal';
 import { ROUTES } from '$/constants';
-import useFetchDuckUnlockTime from '$/hooks/duck/useFetchDuckUnlockTime';
-import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useWindowSize from '$/hooks/useWindowSize';
 import { formatTimer } from '$/utils/formatTimer';
@@ -29,7 +27,6 @@ interface IProps {
 const InDuckHunt: FC<IProps> = ({ onlyInHunt }) => {
     const { t } = useTranslation();
     const { nftId } = useParams<{ nftId: duckId }>();
-    const { userAddress } = useAuth();
     const { isDesktop } = useWindowSize();
     const { data } = useDuckHuntDetailsV2(nftId);
     const {
@@ -44,9 +41,14 @@ const InDuckHunt: FC<IProps> = ({ onlyInHunt }) => {
         } = {},
         huntPower,
     } = data ?? {};
-    const unlockTime = useFetchDuckUnlockTime(nftId, userAddress);
-    const { canBeRequestedForUnstake, canBeUnstaked, unlockTimer, showUnstakeButton, showRequestUnstakeButton } =
-        useUnlockData({ canBeUnstakenAt, canRequestToUnstake: unlockTime });
+    const {
+        canBeRequestedForUnstake,
+        canBeUnstaked,
+        unlockTimer,
+        showUnstakeButton,
+        showRequestUnstakeButton,
+        lockedTillDate,
+    } = useUnlockData({ canBeUnstakenAt });
     const { handleUnlock, handleRequestUnlock, loading } = useDuckHuntHandlers();
     const [isOpen, setIsOpen] = useState(false);
     const openModal = useEffectiveCallback(() => setIsOpen(true));
@@ -100,7 +102,7 @@ const InDuckHunt: FC<IProps> = ({ onlyInHunt }) => {
                         value={
                             canBeRequestedForUnstake
                                 ? t('duckpage.main_tab.in_duck_hunt.statistics.now')
-                                : formatTimer(unlockTimer)
+                                : formatTimer(lockedTillDate)
                         }
                     />
                 )}

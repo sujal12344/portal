@@ -2,8 +2,10 @@ import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
+import { getAddress } from '$shared/domain/constants';
+
 import { useInterval } from '$/hooks/timers';
-import useDuckHuntDetailsV2 from '$/hooks/duck/useHuntDetailsV2';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 
 const HOUR = 3600000;
 
@@ -29,24 +31,25 @@ const getUnlockTimerText = (timeLeft: number): string => {
 const useUnlockData = (
     {
         canBeUnstakenAt,
-        canRequestToUnstake,
     }: {
         canBeUnstakenAt: integer | null;
-        canRequestToUnstake: integer | undefined;
-    } = { canBeUnstakenAt: null, canRequestToUnstake: undefined },
+    } = { canBeUnstakenAt: null },
 ): {
     canBeUnstaked: boolean;
     unlockTimer: string;
     canBeRequestedForUnstake: boolean;
     showUnstakeButton: boolean;
     showRequestUnstakeButton: boolean;
+    lockedTillDate: string;
 } => {
     const { nftId } = useParams<{ nftId: string }>();
-    const { data } = useDuckHuntDetailsV2(nftId);
-
-    const endTime = canBeUnstakenAt || data?.hunt.canBeUnstakenAt || 0;
+    const { data: duckDetails } = useDuckDetailsV2(nftId);
+    const lockedTillDateTimestamp = duckDetails?.locks.find((lock) => lock.dApp === getAddress('HUNT_DAPP')).lockedTill;
+    const lockedTillDate = getUnlockTimerText(lockedTillDateTimestamp - Date.now());
+    const endTime = canBeUnstakenAt || lockedTillDateTimestamp || 0;
     const [timeLeft, setTimeLeft] = useState<number>(() => endTime - Date.now());
     const isFinished = timeLeft <= 1000;
+    const canBeRequestedForUnstake = new Date() >= new Date(lockedTillDate);
 
     useInterval(() => setTimeLeft(endTime - Date.now()), isFinished ? null : 1000);
 
@@ -59,9 +62,10 @@ const useUnlockData = (
     return {
         canBeUnstaked: !!canBeUnstakenAt && isFinished,
         unlockTimer: getUnlockTimerText(timeLeft),
-        canBeRequestedForUnstake: !canBeUnstakenAt && isFinished,
+        canBeRequestedForUnstake,
         showUnstakeButton: !!canBeUnstakenAt,
-        showRequestUnstakeButton: !!canRequestToUnstake,
+        showRequestUnstakeButton: !!lockedTillDateTimestamp && isFinished,
+        lockedTillDate,
     };
 };
 
