@@ -69,14 +69,15 @@ abstract class AnimalImageGenerator {
             grayscale?: boolean;
         } = {},
     ) {
-        const isInWorld = options.world !== Worlds.None;
+        this.world = options.world ?? Worlds.None;
+        const isInWorld = this.world !== Worlds.None;
         this.genotype = genotype;
         this.geneParts = genotype.split('').map((gene) => gene);
         this.isStaked = !isInWorld && !!options.perchColor;
         this.isVPerched = options.perchColor === 'P';
         this.perchColor = this.isVPerched ? 'P' : (options.perchColor ?? null);
         this.stakingItemProperties = !isInWorld ? options.stakingItemProperties : { styles: '', front: '', back: '' };
-        this.world = options.world ?? Worlds.None;
+
         this.items = options.items ?? {};
         this.grayscale = options.grayscale;
     }
