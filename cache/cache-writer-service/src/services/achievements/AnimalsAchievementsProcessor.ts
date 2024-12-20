@@ -243,11 +243,12 @@ abstract class AnimalsAchievementsProcessor {
         }
 
         if (this.createdOnXmas(animal) && this.achievementsPermissison.xmasrage) {
-            const eventYear = String(animal.createdAt.getUTCFullYear()).slice(-2);
-            if (eventYear === '21') {
+            let eventYear = animal.createdAt.getUTCFullYear();
+            if (eventYear === 2021) {
                 achievementsUpdater.add(animal.assetId, `xmasrage`);
-            } else if (eventYear !== '22') {
-                achievementsUpdater.add(animal.assetId, `xmas${eventYear}`);
+            } else if (eventYear !== 2022) {
+                if (animal.createdAt.getUTCMonth() == 0) eventYear = eventYear - 1;
+                achievementsUpdater.add(animal.assetId, `xmas${String(eventYear).slice(-2)}`);
             }
         }
 
