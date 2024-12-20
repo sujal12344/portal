@@ -59,6 +59,10 @@ const mutariumGImg = artefactService.getStakingItemImage('mutariums', 'G');
 const freeGene = artefactService.getItemImage('ART-FREEGENE');
 const fixGene = artefactService.getItemImage('ART-FIXGENE');
 const potion = artefactService.getItemImage('ART-POTION');
+const imgGenesisA = artefactService.getItemImage('FELI-AAAAAAAA-GG');
+const imgGenesisB = artefactService.getItemImage('FELI-BBBBBBBB-GG');
+const imgGenesisC = artefactService.getItemImage('FELI-CCCCCCCC-GG');
+const imgGenesisD = artefactService.getItemImage('FELI-DDDDDDDD-GG');
 const imgGenesis = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS');
 const imgGenesisTurtle = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS_TURTLE');
 const candy = artefactService.getItemImage('ART-CNDY');
@@ -386,9 +390,24 @@ const rebirthOutcomesFelines = (thanskgivingEnabled = false): OutcomesProps[] =>
         chance: '10%',
     },
     {
-        title: 'genesis_duck',
-        img: imgGenesis,
-        chance: '5%',
+        title: 'genesis_feline',
+        img: imgGenesisA,
+        chance: '1.25%',
+    },
+    {
+        title: 'genesis_feline',
+        img: imgGenesisB,
+        chance: '1.25%',
+    },
+    {
+        title: 'genesis_feline',
+        img: imgGenesisC,
+        chance: '1.25%',
+    },
+    {
+        title: 'genesis_feline',
+        img: imgGenesisD,
+        chance: '1.25%',
     },
     {
         title: 'genesis_turtle',
