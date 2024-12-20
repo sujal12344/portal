@@ -1,35 +1,42 @@
 import { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
 
-import { useDuckDetails } from '$/hooks/duck';
 import { TUseUpgradeMantle, useUpgradeMantle } from '$/hooks/items';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useAuth from '$/hooks/useAuth';
+import warsService from '$/services/api/wars';
 
 interface IUseUpgradeMantle {
     afterUpgradeMantle?: () => void;
 }
 
 const useMantle = ({ afterUpgradeMantle }: IUseUpgradeMantle = {}): TUseUpgradeMantle => {
-    const { nftId } = useParams<{ nftId: string }>();
-
-    const { data: { artefacts } = {} } = useDuckDetails(nftId);
-
-    const { mantle } = artefacts || {};
+    const { userAddress } = useAuth();
 
     const { selectedMantleId, currentLevel, selectedLevel, upgradePrice, handleUpgradeMantle, setUpgradeData } =
         useUpgradeMantle();
 
     useEffect(() => {
-        if (mantle) {
-            const { id, level } = mantle;
+        const fetchMantleParams = async () => {
+            try {
+                const wornMantlesParams = await warsService.fetchWornMantleParamsByUser(userAddress);
+                const mantle = wornMantlesParams.data;
 
-            setUpgradeData({
-                selectedMantleId: id,
-                currentLevel: level,
-                selectedLevel: level + 1,
-            });
-        }
-    }, [mantle, setUpgradeData]);
+                if (mantle) {
+                    const { id, level } = mantle;
+
+                    setUpgradeData({
+                        selectedMantleId: id,
+                        currentLevel: level,
+                        selectedLevel: level + 1,
+                    });
+                }
+            } catch (error) {
+                console.error('[USE MANTLE HOOK ERROR]:', error);
+            }
+        };
+
+        fetchMantleParams();
+    }, [userAddress, setUpgradeData]);
 
     const onUpgradeMantle = useEffectiveCallback(async () => {
         await handleUpgradeMantle();

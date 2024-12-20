@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 
-import { useDuckDetails } from '$/hooks/duck';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -23,13 +23,13 @@ const useDuckHuntHandlers = (): { handleUnlock: () => void; handleRequestUnlock:
     const [loading, setLoading] = useState(false);
     const imageCacheReset = useImageCacheReset();
 
-    const { data: { assetId, world } = {}, refetch } = useDuckDetails(nftId);
+    const { data: { assetId, inHunt } = {}, refetch } = useDuckDetailsV2(nftId);
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const authType = useSelector(authTypeSelector);
 
     const handleUnlock = useEffectiveCallback(async () => {
-        if (!assetId || !world) {
+        if (!assetId || !inHunt) {
             return;
         }
         setLoading(true);

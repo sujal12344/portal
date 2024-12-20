@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom';
 
 import swal from '@sweetalert/with-react';
 
-import { useDuckDetails } from '$/hooks/duck';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import { duckDetailsQueryKey } from '$/hooks/duck/useDuckDetails';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -20,7 +20,7 @@ const useOnFarmingVeggHandlers = (): (() => void) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
-    const { data: { assetId } = {} } = useDuckDetails(nftId);
+    const { data: { assetId } = {} } = useDuckDetailsV2(nftId);
     const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId));
 
     const authType = useSelector(authTypeSelector);

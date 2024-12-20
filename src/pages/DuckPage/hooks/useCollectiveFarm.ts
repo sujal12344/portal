@@ -4,13 +4,14 @@ import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 
 import { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 
-import { useDuckDetails } from '$/hooks/duck';
 import { TFarmsWithStats } from '$/hooks/farms';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import gameService from '$/services/api/game';
 import { authPublicKeySelector, authTypeSelector } from '$/store/selectors';
 import showError from '$/utils/showError';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 
 interface IUseCollectiveFarm {
     afterChangeCollectiveFarm?: () => void;
@@ -28,7 +29,8 @@ const useCollectiveFarm = ({ afterChangeCollectiveFarm }: IUseCollectiveFarm = {
 
     const [currentFarm, setCurrentFarm] = useState<CollectiveFarmBalance>();
 
-    const { data: { assetId = '' } = {}, refetch } = useDuckDetails(nftId);
+    const { data, refetch } = useDuckDetailsV2(nftId);
+    const { assetId } = data as IDuckDetailsLocked;
 
     const authType = useSelector(authTypeSelector);
     const publicKey = useSelector(authPublicKeySelector);

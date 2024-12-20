@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ROUTES } from '$/constants';
-import { useDuckDetails } from '$/hooks/duck';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import { useRouteParams } from '$/hooks/react-router';
 import artefactService from '$/services/api/artefact';
@@ -63,7 +63,7 @@ const calculateBasedOnRarity = ({ rarity, min, max }: { rarity: number; min: num
 const RebirthOutcomes = (): JSX.Element => {
     const { t } = useTranslation();
     const { nftId } = useRouteParams(ROUTES.DUCK);
-    const { data: { rarity = 0 } = {} } = useDuckDetails(nftId);
+    const { data: { rarity = 0 } = {} } = useDuckDetailsV2(nftId);
     const isThanksgivingEventEnabled = useFeatureFlag('THANKSGIVING_EVENT_ENABLED');
     const rarityBasedChance = useMemo(() => `${calculateBasedOnRarity({ rarity, min: 0.1, max: 0.2 })}%`, [rarity]);
     const NEW_OUTCOMES: OutcomeChances = isThanksgivingEventEnabled ? THANKSGIVING_OUTCOME : {};

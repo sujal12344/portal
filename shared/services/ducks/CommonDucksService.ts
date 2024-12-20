@@ -13,6 +13,7 @@ import { isJackpot } from '../../domain/ducks';
 import { isAddress } from '../../domain/guards';
 import { Worlds } from '../../enums';
 import type {
+    ArtefactType,
     AssetDetails,
     ContractStringData,
     IDuckDetails,
@@ -71,6 +72,8 @@ abstract class CommonDucksService {
         farming: getAddress('DUCK_FARMING_DAPP'),
         rental: getAddress('RENT_DAPP_ADDRESS'),
         xmasStble: getAddress('XMAS_STBLE_DAPP'),
+        megaHouse: getAddress('MEGA_DUCK_HOUSE_DAPP'),
+        duckHouse: getAddress('DUCK_HOUSE_DAPP'),
     };
 
     /** TODO: SHOULD BE ERASED ASAP. JUST REMAINS REFACTOR HUNT TO ERASE THIS
@@ -794,6 +797,24 @@ abstract class CommonDucksService {
 
     getDuckImage = (name: string): string =>
         `${this.helperService.API_URL}/v1/images/${getUrlToSVGWithTimeStamp(name)}`;
+
+    getDuckHouseByLock = (
+        locks: Array<{ dApp: string }>,
+    ): { title: string; value: number; type: ArtefactType } | null => {
+        let house: { title: string; value: number; type: ArtefactType } | null = null;
+
+        if (locks) {
+            for (const lock of locks)
+                if (lock.dApp === this.DAPPS_CONTRACTS.megaHouse) {
+                    house = { title: 'MEGA DUCK HOUSE', value: 15, type: 'ART-BIGHOUSE' };
+                } else if (lock.dApp === this.DAPPS_CONTRACTS.duckHouse) {
+                    house = { title: 'DUCK HOUSE', value: 30, type: 'ART-HOUSE' };
+                } else if (lock.dApp === this.DAPPS_CONTRACTS.xmasStble) {
+                    house = { title: 'XMAS STABLE', value: 5, type: 'ART-XMAS_STBLE' };
+                }
+        }
+        return house;
+    };
 }
 
 export default CommonDucksService;

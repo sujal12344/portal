@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import { useHistory, useLocation, useParams } from 'react-router-dom';
 
 import { ROUTES } from '$/constants';
-import { useDuckDetails } from '$/hooks/duck';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import { PerchContext, usePerchPrice } from '$/hooks/items/UsePerches';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -27,7 +27,7 @@ const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () =>
     const { t } = useTranslation();
     const imageCacheReset = useImageCacheReset();
 
-    const { data, data: { assetId, name } = {} } = useDuckDetails(nftId);
+    const { data, data: { assetId, name } = {} } = useDuckDetailsV2(nftId);
     const { data: perchPriceInfo } = usePerchPrice();
 
     const { pathname } = useLocation();

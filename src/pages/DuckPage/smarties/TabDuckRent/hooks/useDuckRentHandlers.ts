@@ -10,7 +10,7 @@ import { ONE_DAY } from '$shared/constants';
 
 import { ROUTES } from '$/constants';
 import useDappStatic from '$/hooks/dapp/useDappStatic';
-import { useDuckDetails } from '$/hooks/duck';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import duckHuntService from '$/services/api/duck-hunt';
 import transactionService from '$/services/api/transaction';
@@ -40,7 +40,7 @@ const useDuckRentHandlers = (): {
     const imageCacheReset = useImageCacheReset();
     const [loading, setLoading] = useState(false);
 
-    const { data: { assetId, name } = { assetId: '' } } = useDuckDetails(nftId);
+    const { data: { assetId, name } = { assetId: '' } } = useDuckDetailsV2(nftId);
 
     const authType = useSelector(authTypeSelector);
 

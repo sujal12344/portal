@@ -4,11 +4,12 @@ import { useSelector } from 'react-redux';
 
 import { DUCK_COLORS } from '$shared/constants';
 
-import { useDuckDetails, useDuckParams } from '$/hooks/duck';
+import { useDuckParams } from '$/hooks/duck';
 import veggFarmingService from '$/services/api/vegg-farming';
 import { authAddressSelector } from '$/store/selectors';
 
 import useOracleStaticValue from '../oracle/useOracleStaticValue';
+import useDuckDetailsV2 from '../duck/useDuckDetailsV2';
 
 export const useVPerches = (): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
@@ -53,7 +54,7 @@ const defaultState = {
 const VPerchContext = React.createContext<TUserPerches>(defaultState);
 const VPerchProvider: FC<PerchProviderProps> = (props) => {
     const [nftId, setNftId] = useState(defaultState.nftId);
-    const { data: duckDetails } = useDuckDetails(nftId);
+    const { data: duckDetails } = useDuckDetailsV2(nftId);
     const { color = '' } = useDuckParams(duckDetails) || {};
     const { data: perches } = useVPerches();
     const [userHasPerches, setUserHasPerches] = useState(defaultState.userHasPerches);

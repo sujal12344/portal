@@ -624,45 +624,124 @@
         },
         "no_bids": "Нет ставок",
         "farming": {
-            "removed_from_farming": "Вы успешно забрали утку из фарминга.",
-            "successfully_claimed_egg": "Вы успешно забрали токены EGG!"
+            "removed_from_farming": "Вы убрали утку с фермы.",
+            "successfully_claimed_egg": "Вы успешно собрали EGG!",
+            "successfully_claimed_vegg": "Вы успешно собрали VEGG!"
         },
         "start_auction": "Начать аукцион",
-        "loading_data": "Идет загрузка данных из блокчейна – может занять до 30 секунд",
+        "loading_data": "Загрузка данных из блокчейна — это может занять до 30 секунд",
         "rebirth": "Перерождение",
-        "chances": {
-            "phoenix": "Утка Феникс Джекпот",
-            "genesis": "Утка Генезис",
-            "gene_artefact": "Артефакт свободного гена",
-            "feed_5": "Артефакт лимита корма +5",
-            "feed_10": "Артефакт лимита корма +10",
-            "feed_15": "Артефакт лимита корма +15",
-            "feed_20": "Артефакт лимита корма +20",
-            "feed_25": "Артефакт лимита корма +25",
-            "feed_50": "Артефакт лимита корма +50",
-            "feed_100": "Артефакт лимита корма +100",
-            "feed_500": "Артефакт лимита корма +500",
-            "art_snake": "Питомец Змея",
-            "art_roboduck": "Питомец Робоутка",
-            "art_crown": "Корона",
-            "art_katana": "Катана",
-            "art_scepter": "Скипетр",
-            "art_builtbody": "Накачанное тело",
-            "glasses": "AR Очки",
-            "duckling": "{{ level }} $SPICE Утенок",
-            "duckling_one": "20% Утенок",
-            "duckling_two": "40% Утенок",
-            "duckling_three": "80% Утенок",
-            "perch": "Жердочка",
-            "art_fire_armour": "Огненная Броня",
-            "art_sledge": "Санки",
-            "art_item_dupli": "Дубликатор предметов",
-            "art_gngr_bread": "Имбирный пряник",
-            "art_snowball": "Снежок",
-            "art_xmas_stble": "Рождественская конюшня",
-            "xmas_duck_23": "Рождественская Утка 2023",
-            "art_mutarium_d": "Мутариум D",
-            "art_mutarium_g": "Мутариум G"
+        "main_tab": {
+            "on_farming": {
+                "title": "На ферме",
+                "claim_btn": "Собрать {{value}} EGG",
+                "claim_btn_vegg": "Собрать {{value}} VEGG",
+                "unstake_btn": "Отозвать",
+                "statistics": {
+                    "farming_power": "Сила фермерства",
+                    "total_claimed": "Всего собрано",
+                    "to_be_claimed": "Для сбора",
+                    "estimated_earning": "Прогнозируемый доход"
+                }
+            },
+            "on_sale": {
+                "title": "На продаже",
+                "remove_btn": "Удалить с рынка",
+                "accept_bid_btn": "Принять высшую ставку",
+                "make_a_bid_btn": "Сделать ставку",
+                "buy_now_btn": "Купить сейчас",
+                "statistics": {
+                    "initial_price": "Начальная цена",
+                    "buyout_price": "Цена выкупа",
+                    "highest_bid": "Высшая ставка"
+                },
+                "bids": {
+                    "title": "Ставки"
+                }
+            },
+            "in_wars": {
+                "title": "В утячьих войнах",
+                "statistics": {
+                    "collective_farm": "Коллективная ферма",
+                    "next_collective_farm": "Следующая коллективная ферма",
+                    "mantle": "Мантия",
+                    "winrate": "Процент побед",
+                    "last_round_reward": "Награда за последний раунд",
+                    "last_round_matches": "Матчи в последнем раунде",
+                    "total_reward": "Общая награда",
+                    "total_matches": "Общее количество матчей"
+                },
+                "change_farm": {
+                    "title": "Сменить коллективную ферму",
+                    "disclaimer": "Ферма будет изменена после 13:00 UTC следующего дня"
+                },
+                "upgrade_btn": "Улучшить мантию",
+                "change_cf_btn": "Сменить КФ",
+                "play_btn": "Играть",
+                "save_btn": "Сохранить",
+                "save_mantle_btn": "Улучшить за {{upgradePrice}} EGG",
+                "unstake_btn": "Отозвать"
+            },
+            "in_duck_hunt": {
+                "title": "В охоте на уток",
+                "statistics": {
+                    "eggs_per_day": "Золотые яйца / дневной лимит",
+                    "hunt_power": "Сила охоты",
+                    "eggs_capacity": "Золотые яйца / вместимость",
+                    "radius": "Радиус",
+                    "recharge_daily_limits": "Пополнить дневной лимит",
+                    "recharge_capacity_limit": "Пополнить лимит вместимости",
+                    "can_be_unlocked": "Можно разблокировать через",
+                    "can_be_requested_to_unlock": "Можно запросить разблокировку через",
+                    "now": "Сейчас",
+                    "earned": "Примерный заработок",
+                    "km": "{{value}} км"
+                },
+                "daily_limit_btn": "⚡️ дневной лимит за 0.1 EGG",
+                "total_capacity_btn": "⚡️ общая вместимость",
+                "play_btn": "Играть",
+                "unstake_btn": "Разблокировать",
+                "request_unstake_btn": "Запросить разблокировку",
+                "request_to_unstake_success": "Запрос на разблокировку успешно отправлен",
+                "open_on_mobile": "Для игры откройте ссылку на мобильном устройстве",
+                "modal": {
+                    "increase_capacity": "Увеличить вместимость",
+                    "eggs_capacity": "Вместимость яиц",
+                    "close": "Закрыть",
+                    "capacity_increased": "Вместимость успешно увеличена"
+                }
+            },
+            "in_rental": {
+                "title": "В аренде",
+                "statistics": {
+                    "rented_by": "Арендовано пользователем",
+                    "time_left": "Оставшееся время",
+                    "reward_ratio": "Доля награды",
+                    "duck_deposit": "Залог за утку"
+                },
+                "no_renter": "На данный момент эту утку никто не арендует",
+                "duck_hunt_stats": "Статистика охоты на уток",
+                "unstake_btn": "Вернуть утку",
+                "send_duck_back": "Отправить утку обратно"
+            },
+            "actions": {
+                "title": "Использовать",
+                "farming": "Сила фермерства <span>{{value}}</span> оценка: ~{{est}} EGG/мес",
+                "vegg_farming": "Фермерство $VEGG",
+                "duckWars": "Утячьи войны <span>Зарабатывайте $vEGG</span>",
+                "trade": "Торговля <span>оценка {{price}}</span>",
+                "rent": "Отправить <span>в аренду</span>",
+                "rent_subtitle": "Получайте награды, сдавая утку в аренду",
+                "rebirth": "Перерождение",
+                "send": "Отправить другому пользователю",
+                "hunt": "Охота на уток <span>Заработайте $SPICE и NFT</span>"
+            },
+            "stats": {
+                "owner": "Владелец",
+                "hatchDate": "Дата вылупления",
+                "genotype": "Генотип"
+            },
+            "bids_history": "История ставок"
         }
     },
     "turtlepage": {

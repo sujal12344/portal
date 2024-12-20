@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { getAddress } from '$shared/domain/constants';
 import { isAddress } from '$shared/domain/guards';
 import CommonDucksService from '$shared/services/ducks';
 import type { IDuckDetails, WithHuntParams } from '$shared/types';
@@ -63,16 +62,6 @@ class FrontendDucksService extends CommonDucksService {
     API_URL = API_URL;
 
     IMAGES_SERVICE_URL = IMAGES_SERVICE_URL;
-
-    DAPPS_CONTRACTS = {
-        auction: getAddress('AUCTION_DAPP'),
-        wars: getAddress('GAME_DAPP'),
-        hunt: getAddress('HUNT_DAPP'),
-        veggFarming: getAddress('VEGG_FARMING_DAPP'),
-        farming: getAddress('DUCK_FARMING_DAPP'),
-        rental: getAddress('RENT_DAPP_ADDRESS'),
-        xmasStble: getAddress('XMAS_STBLE_DAPP'),
-    };
 
     /** @deprecated */
     fetchOneDuckHuntDetails = async (nftId: string): Promise<WithHuntParams> => {

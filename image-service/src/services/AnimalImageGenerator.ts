@@ -4,7 +4,7 @@ import { unique } from '$shared/utils';
 import { StakingItemProperties } from '../types';
 import { AnimalPaths } from '../types/animals';
 import { fileResolver, folderContents, isInWars, readFile } from '../utils';
-import { JACKPOT_ALIAS, WORLD } from './imageGenerator/constants';
+import { ITEM_PARTS, JACKPOT_ALIAS, WORLD } from './imageGenerator/constants';
 
 const JACKPOTS = (animalPath: AnimalPaths) => folderContents(`/${animalPath}/complete`);
 const STYLES = folderContents('/styles');
@@ -195,18 +195,21 @@ abstract class AnimalImageGenerator {
     }
 
     getComputedBodyParts(): string {
+        const world = WORLD[this.world];
+        const worldPart = ITEM_PARTS[world];
+
         return `
-            ${this.getTail()}
-            ${this.getLeftWing()}
-            ${this.getBody()}
-            ${this.getHead()}
-            ${this.getAccessory()}
+            ${worldPart?.tail || this.getTail()}
+            ${worldPart?.leftWing || this.getLeftWing()}
+            ${worldPart?.body || this.getBody()}
+            ${worldPart?.head || this.getHead()}
+            ${worldPart?.accessories || this.getAccessory()}
             ${getItem(this.items.BACK) ?? ''}
             ${getItem(this.items.ACCESSORY) ?? ''}
             ${this.getEyes()}
             ${this.getBeak()}
-            ${this.getOnHead()}
-            ${this.getRightWing()}
+            ${worldPart?.onHead || this.getOnHead()}
+            ${worldPart?.rightWing || this.getRightWing()}
             ${this.getEyebrows()}
             ${getItem(WORLD[this.world]) ?? ''}
             `;

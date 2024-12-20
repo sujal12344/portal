@@ -1,35 +1,41 @@
 import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
-import { useDuckDetails } from '$/hooks/duck';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { authTypeSelector } from '$/store/selectors';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
+import showError from '$/utils/showError';
 
 import { useImageCacheReset } from '../../../hooks';
 
 const useWarsTabHandlers = (): { handleUnstake: () => void } => {
     const { nftId } = useParams<{ nftId: string }>();
-
-    const { data: { assetId } = {}, refetch } = useDuckDetails(nftId);
+    const { t } = useTranslation();
+    const { data: { assetId } = {}, refetch } = useDuckDetailsV2(nftId);
     const imageCacheReset = useImageCacheReset();
 
     const authType = useSelector(authTypeSelector);
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const handleUnstake = useEffectiveCallback(async () => {
-        const { waitForTransaction } = await transactionService.invokeAuthService(
-            authService.takeOffArtefact,
-            authType,
-            assetId,
-            extraFee,
-        );
+        try {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.takeOffArtefact,
+                authType,
+                assetId,
+                extraFee,
+            );
 
-        await waitForTransaction();
-        imageCacheReset();
-        await refetch();
+            await waitForTransaction();
+            imageCacheReset();
+            await refetch();
+        } catch (err) {
+            showError(err, t);
+        }
     });
 
     return { handleUnstake };

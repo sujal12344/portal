@@ -6,7 +6,7 @@ import { useHistory, useParams } from 'react-router-dom';
 import { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
 
 import { ROUTES } from '$/constants';
-import { useDuckDetails } from '$/hooks/duck';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import { TUseUpgradeMantle, useUpgradeMantle } from '$/hooks/items';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -35,7 +35,7 @@ const useWars = (): TUseWars => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
-    const { data: { assetId = '', name } = {} } = useDuckDetails(nftId);
+    const { data: { assetId = '', name } = {} } = useDuckDetailsV2(nftId);
 
     const authType = useSelector(authTypeSelector);
     const imageCacheReset = useImageCacheReset();

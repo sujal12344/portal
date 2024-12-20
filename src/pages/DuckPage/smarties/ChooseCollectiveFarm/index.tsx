@@ -8,10 +8,11 @@ import icoArrow from '$/assets/svg/arrow.svg';
 import Spinner from '$/components/common/Spinner';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
-import { useDuckAtWarsDetails, useDuckDetails } from '$/hooks/duck';
+import { useDuckAtWarsDetails } from '$/hooks/duck';
 import { TFarmsWithStats, useCollectiveFarmsWithStats } from '$/hooks/farms';
 import { useToggleOpen } from '$/hooks/useToggleOpen';
 import { separateThousands } from '$/utils/formatNumber';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 
 import { getCurrentFarmData } from '../../config';
 import st from './ChooseCollectiveFarm.module.scss';
@@ -31,8 +32,8 @@ const ChooseCollectiveFarm: FC<IProps> = ({ darkTheme, className, currentFarm, s
     const { isOpen, setOpen } = useToggleOpen();
 
     const { isLoading, farmsWithStats } = useCollectiveFarmsWithStats();
-    const { data: { assetId = '' } = {} } = useDuckDetails(nftId);
-    const { data: warsDetails } = useDuckAtWarsDetails(assetId);
+    const { data: duck } = useDuckDetailsV2(nftId);
+    const { data: warsDetails } = useDuckAtWarsDetails(duck?.assetId || '');
 
     const { farmContract = '' } = warsDetails || {};
 

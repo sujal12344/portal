@@ -1,14 +1,13 @@
 import { useParams } from 'react-router-dom';
 
-import { useDuckDetails } from '$/hooks/duck';
-import { checkDuckHunt } from '$/utils/ducks';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 
 const useCheckLock = (): boolean => {
     const { nftId } = useParams<{ nftId: string }>();
 
-    const { data: { inWars, onFarming, onSale, world } = {} } = useDuckDetails(nftId);
+    const { data: { inWars, onFarming, onSale, inHunt } = {} } = useDuckDetailsV2(nftId);
 
-    return inWars || onFarming || onSale || checkDuckHunt(world);
+    return Boolean(inWars || onFarming || onSale || inHunt);
 };
 
 export default useCheckLock;

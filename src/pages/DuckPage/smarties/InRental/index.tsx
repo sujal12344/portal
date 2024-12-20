@@ -8,12 +8,13 @@ import { RentalDuckStatus } from '$shared/types/marketplaces';
 
 import Button from '$/components/common/Button';
 import Title from '$/components/common/Title';
-import { duckDetailsQueryKey, useDuckDetails } from '$/hooks/duck';
+import { duckDetailsQueryKey } from '$/hooks/duck';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import useReactCountdown from '$/hooks/useReactCountdown';
 import useDuckRentHandlers from '$/pages/MarketplaceRental/hooks/useDuckRentHandlers';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 
 import ContentBlock from '../../components/ContentBlock';
 import StatisticItem from '../../components/StatisticItem';
@@ -26,7 +27,7 @@ interface IProps {
 const InRental: FC<IProps> = () => {
     const { t } = useTranslation();
     const { nftId } = useParams<{ nftId: duckId }>();
-    const { data } = useDuckDetails(nftId);
+    const { data } = useDuckDetailsV2(nftId);
     const { userAddress } = useAuth();
     const invalidateQueryCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId));
     const {

@@ -6,9 +6,10 @@ import Button from '$/components/common/Button';
 import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import { ROUTES } from '$/constants';
-import { useDuckAtWarsDetails, useDuckAtWarsStats, useDuckDetails } from '$/hooks/duck';
+import { useDuckAtWarsDetails, useDuckAtWarsStats } from '$/hooks/duck';
 import { useCollectiveFarmsBalance } from '$/hooks/farms';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 
 import CancelBtn from '../../components/CancelBtn';
 import ContentBlock from '../../components/ContentBlock';
@@ -29,7 +30,7 @@ const InWars: FC = () => {
     const [isShownUpgradeMantle, setShowUpgradeMantle] = useState(false);
 
     const { data: farms = [] } = useCollectiveFarmsBalance();
-    const { data: { assetId = '' } = {} } = useDuckDetails(nftId);
+    const { data: { assetId = '' } = {} } = useDuckDetailsV2(nftId);
     const { data } = useDuckAtWarsStats(assetId);
     const { data: warsDetails } = useDuckAtWarsDetails(assetId);
     const { handleUnstake } = useWarsTabHandlers();

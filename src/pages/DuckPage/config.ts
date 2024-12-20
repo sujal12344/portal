@@ -12,7 +12,7 @@ export interface DuckTabsProps {
     data: IDuckDetailsV2 & WithHuntParams & WithRentalParams & IDuckDetailsLocked;
 }
 
-export const MANTLE_MAX_LEVEL = 119;
+export const MANTLE_MAX_LEVEL = 340;
 export const TRANSACTION_FEE = 0.0075;
 
 export const getCurrentFarmData = (

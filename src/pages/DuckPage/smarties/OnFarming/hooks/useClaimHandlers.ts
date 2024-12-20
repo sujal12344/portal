@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom';
 
 import swal from '@sweetalert/with-react';
 
-import { useDuckDetails } from '$/hooks/duck';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import { duckDetailsQueryKey } from '$/hooks/duck/useDuckDetails';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -13,6 +13,7 @@ import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { authTypeSelector } from '$/store/selectors';
 import showError from '$/utils/showError';
+import ducksService from '$/services/api/ducks';
 
 import { getSuccessClaimMessage } from '../config';
 
@@ -20,7 +21,8 @@ const useOnFarmingHandlers = (): (() => void) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
-    const { data: { assetId, duckHouseType } = {} } = useDuckDetails(nftId);
+    const { data: { assetId, locks = [] } = {} } = useDuckDetailsV2(nftId);
+    const house = ducksService.getDuckHouseByLock(locks);
     const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId));
 
     const authType = useSelector(authTypeSelector);
@@ -29,11 +31,11 @@ const useOnFarmingHandlers = (): (() => void) => {
 
     return useEffectiveCallback(async () => {
         try {
-            if (duckHouseType) {
+            if (house) {
                 const { transaction, waitForTransaction } = await transactionService.invokeAuthService(
                     authService.claimRewardDuckIntoHouse,
                     authType,
-                    duckHouseType,
+                    house.type,
                     assetId || '',
                     extraFee,
                 );

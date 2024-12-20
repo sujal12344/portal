@@ -6,7 +6,7 @@ import { useHistory, useParams } from 'react-router-dom';
 
 import { ROUTES } from '$/constants';
 import useDappStatic from '$/hooks/dapp/useDappStatic';
-import { useDuckDetails } from '$/hooks/duck';
+import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import duckHuntService from '$/services/api/duck-hunt';
@@ -27,7 +27,7 @@ const useHuntHandlers = (): { handleSend: () => void; handleBuyAndSend: () => vo
     const { t } = useTranslation();
     const imageCacheReset = useImageCacheReset();
 
-    const { data: { assetId, name } = { assetId: '' } } = useDuckDetails(nftId);
+    const { data: { assetId, name } = { assetId: '' } } = useDuckDetailsV2(nftId);
 
     const authType = useSelector(authTypeSelector);
     const { data: extraFee } = useOracleStaticValue('extraFee');

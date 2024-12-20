@@ -3,9 +3,9 @@ import { useParams } from 'react-router-dom';
 
 import { WAVES_DECIMALS } from '$shared/constants';
 
-import { useDuckDetails } from '$/hooks/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { MAX_SUM } from '$/services/utils';
+import useAuctionData from '$/hooks/animals/useAuctionData';
 
 const validate = (startPrice: number, value: string) => {
     if (value === '') {
@@ -28,7 +28,7 @@ const useMakeBid = (): TUseMakeBid => {
     const [bid, setBid] = useState('');
     const [invalid, setInvalid] = useState(false);
 
-    const { data: { startPrice = 0 } = {} } = useDuckDetails(nftId);
+    const { data: { startPrice = 0 } = {} } = useAuctionData(nftId);
 
     const handleChange = useEffectiveCallback(({ currentTarget: { value } }) => {
         const isInvalid = !validate(startPrice, value);

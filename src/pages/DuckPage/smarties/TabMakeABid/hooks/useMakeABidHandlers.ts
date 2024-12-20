@@ -7,7 +7,6 @@ import { WAVES_DECIMALS } from '$shared/constants';
 import { AnimalType } from '$shared/types/animals';
 
 import { ROUTES } from '$/constants';
-import { useDuckDetails } from '$/hooks/duck';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
@@ -17,6 +16,7 @@ import { EDuckTabs } from '$/types/duck';
 import { ETurtleTabs } from '$/types/turtle';
 import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
+import useAuctionData from '$/hooks/animals/useAuctionData';
 
 const useMakeABidHandlers = ({ bid }: { bid: string }): { handleMakeBid: () => void } => {
     const history = useHistory();
@@ -26,23 +26,22 @@ const useMakeABidHandlers = ({ bid }: { bid: string }): { handleMakeBid: () => v
 
     const { pathname } = useLocation();
     const isDuck = pathname.includes('duck');
-
-    const { data: { auctionId, eggSell } = {} } = useDuckDetails(nftId);
+    const { data } = useAuctionData(nftId);
 
     const authType = useSelector(authTypeSelector);
 
     const handleMakeBid = useEffectiveCallback(async () => {
-        if (auctionId == null) {
+        if (!data || data.auctionId == null) {
             return;
         }
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.placeBid,
                 authType,
-                auctionId,
+                data.auctionId,
                 nftId,
                 Number(bid) * WAVES_DECIMALS,
-                eggSell,
+                data.currency !== 'WAVES',
                 AnimalType.DUCKS,
             );
 
