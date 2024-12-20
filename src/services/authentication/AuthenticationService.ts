@@ -3659,7 +3659,9 @@ class AuthenticationService {
                 assetData = (await axios.get(`${API_URL}/v2/felines/${assetId}`)).data.entity;
                 break;
             default:
-                assetData = null;
+                //TODO PUTTING BACK THIS URL AS IT WAS WRONGLY REFACTORED WITHOUT CARING ABOUT ITEMS
+                console.log('hitting default');
+                assetData = (await axios.get(`${API_URL}/v1/ducks/nft/${assetId}`)).data;
         }
 
         /* REFACTOR: there's 3 options to follow:
@@ -3667,6 +3669,7 @@ class AuthenticationService {
         2 - add felines and canines to these signs.
         3 - erase turtles and mutants if this should be needed only for strategy filters.
     */
+        console.log('assetData', assetData);
         let signData;
         if (this.isDuck(assetData.name)) {
             const achievements = assetData.achievements.length > 0;
