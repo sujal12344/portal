@@ -28,13 +28,15 @@ const TabFarming: FC = () => {
     const { t } = useTranslation();
     const { data } = useMutantDetails(nftId);
     const { userHasMutariums, changeNftId, mutariumColorLetter } = useContext(MutariumContext);
+    const rebirthMutariums = ['D', 'G'];
+    const { data: mutariumPrice } = useMutariumPrice();
+    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const { handleSend, handleBuyAndSend } = useFarmingHandlers();
 
     useEffect(() => {
         changeNftId(nftId);
     }, [changeNftId, nftId]);
-    const { data: mutariumPrice } = useMutariumPrice();
-    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
-    const { handleSend, handleBuyAndSend } = useFarmingHandlers();
+
     return (
         <>
             <Header
@@ -63,28 +65,33 @@ const TabFarming: FC = () => {
             {isOwnedByCurrentAddress && (
                 <LockedIfBusy>
                     <ListMutariums />
+                    {!rebirthMutariums.includes(mutariumColorLetter) && (
+                        <>
+                            {!userHasMutariums && mutariumPrice != null && (
+                                <Button
+                                    fluid
+                                    size="big"
+                                    className={st.btn}
+                                    onClick={userHasMutariums ? handleSend : handleBuyAndSend}
+                                    disabled={!userHasMutariums && rebirthMutariums.includes(mutariumColorLetter)}
+                                >
+                                    {userHasMutariums || mutariumPrice === 0
+                                        ? t('mutantpage.farming_tab.button_free_text')
+                                        : t('mutantpage.farming_tab.button_text', {
+                                              value: toEggs(mutariumPrice as integer).toFixed(),
+                                          })}
+                                </Button>
+                            )}
 
-                    {!(!userHasMutariums && ['D', 'G'].includes(mutariumColorLetter)) && mutariumPrice != null && (
-                        <Button
-                            fluid
-                            size="big"
-                            className={st.btn}
-                            onClick={userHasMutariums ? handleSend : handleBuyAndSend}
-                            disabled={!userHasMutariums && ['D', 'G'].includes(mutariumColorLetter)}
-                        >
-                            {userHasMutariums || mutariumPrice === 0
-                                ? t('mutantpage.farming_tab.button_free_text')
-                                : t('mutantpage.farming_tab.button_text', {
-                                      value: toEggs(mutariumPrice as integer).toFixed(),
-                                  })}
-                        </Button>
+                            <Text transparent as="p" align="center" size="small" className={st.warningText}>
+                                {!userHasMutariums && t('mutantpage.farming_tab.automatically_purchase')}
+
+                                <Text block>
+                                    {t('mutantpage.farming_tab.transaction_fee', { value: TRANSACTION_FEE })}
+                                </Text>
+                            </Text>
+                        </>
                     )}
-
-                    <Text transparent as="p" align="center" size="small" className={st.warningText}>
-                        {!userHasMutariums && t('mutantpage.farming_tab.automatically_purchase')}
-
-                        <Text block>{t('mutantpage.farming_tab.transaction_fee', { value: TRANSACTION_FEE })}</Text>
-                    </Text>
                 </LockedIfBusy>
             )}
         </>

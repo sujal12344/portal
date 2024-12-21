@@ -1258,7 +1258,7 @@
                 "text_4": "<span>10% del $SPICE </span> alimentado a los patitos Génesis va a los mutantes.",
                 "text_5": "<span>15% de vEGG</span> gastado por todos los usuarios va a los mutantes granjeando.",
                 "text_6": "<span>50% del límite de Feed aumentado</span> de cualquier usuario se asigna a los mutantes.",
-                "text_7": "<span>¡Mutariums D y G no se pueden comprar!</span> Solo puedes obtenerlos a través del renacimiento."
+                "text_7": "<span>¡Mutariums rojo y Dorado no se pueden comprar!</span> Solo puedes obtenerlos a través del renacimiento o comprándolos a través del mercado."
             },
             "automatically_purchase": "El mutarium se comprará automáticamente.",
             "transaction_fee": "Tarifa de transacción {{value}} EGG.",
