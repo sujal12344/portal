@@ -228,6 +228,7 @@ abstract class CommonAMMPoolService {
         const contractsData = await this.helperService.fetchContractDataByMatch<BurnedAmmPool>(
             getAddress('CF_AMM_DAPP'),
             `global_.*_burned`,
+            { avoidCache: true },
         );
         const burnedAmmPoolList = contractsData.map((contractData) => {
             const value = Number((contractData.value / 1e8).toFixed(2));
