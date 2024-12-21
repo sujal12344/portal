@@ -9,11 +9,11 @@ import { Assets, DUCK_GENERATION_NAMES } from '$shared/constants';
 import { toAsset } from '$shared/domain/amounts';
 import { getAssetNameById } from '$shared/domain/constants';
 
-import useArtefactUser from '$/hooks/items/useArtefactUser';
 import useAuth from '$/hooks/useAuth';
 import artefactService from '$/services/api/artefact';
 import babyDuckService from '$/services/api/baby-duck';
 import ducksService from '$/services/api/ducks';
+import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 
 import arrowRight from './assets/arrowRight.svg';
 import Plus from './assets/plus.svg';
@@ -30,7 +30,7 @@ import ItemIsDucklingModal from './components/ItemIsDuckModal/ItemIsDucklingModa
 
 const ItemCraftPage = (): JSX.Element => {
     const { userAddress } = useAuth();
-    const { data: items, refetch } = useArtefactUser(userAddress);
+    const { data: items, refetch } = useArtefactUserV2(userAddress, true);
     const { data: recipes } = useFetchMergingItemsByDataTx();
     const [mergeableItems, setMergeableItems] = useState<MergeableProps[] | undefined>();
     const [openPopOver, setOpenPopOver] = useState<string | null>(null);
@@ -109,21 +109,15 @@ const ItemCraftPage = (): JSX.Element => {
             genValue,
             ducklingsPercent,
         } of recipes) {
-            const prizeName = artefactService.getItemTitle(prize);
-            const itemName = artefactService.getItemTitle(baseItem);
-            const secondItemName = secondaryItem ? artefactService.getItemTitle(secondaryItem) : undefined;
-            const prizeImage = artefactService.getItemImage(prize);
-            const itemImage = artefactService.getItemImage(baseItem);
-            const secondItemImage = secondaryItem ? artefactService.getItemImage(secondaryItem) : undefined;
-            const quantityOwned =
-                items?.filter(
-                    ({ name: baseItemName, isStaked, onSale }) => baseItem === baseItemName && !isStaked && !onSale,
-                ).length || 0;
+            const prizeName = prize ? artefactService.getItemTitle(prize) : '';
+            const itemName = baseItem ? artefactService.getItemTitle(baseItem) : '';
+            const secondItemName = secondaryItem ? artefactService.getItemTitle(secondaryItem) : '';
+            const prizeImage = prize ? artefactService.getItemImage(prize) : '';
+            const itemImage = baseItem ? artefactService.getItemImage(baseItem) : '';
+            const secondItemImage = secondaryItem ? artefactService.getItemImage(secondaryItem) : '';
+            const quantityOwned = items?.filter(({ name: baseItemName }) => baseItem === baseItemName).length || 0;
             const quantityOwnedSecondItem =
-                items?.filter(
-                    ({ name: secondItemName, isStaked, onSale }) =>
-                        secondaryItem === secondItemName && !isStaked && !onSale,
-                ).length || 0;
+                items?.filter(({ name: secondItemName }) => secondaryItem === secondItemName).length || 0;
             const quantityOwnedDucklings = babyDucks?.filter((duckiling) => duckiling.assetId).length || 0;
 
             itemsToBeCrafted.push({

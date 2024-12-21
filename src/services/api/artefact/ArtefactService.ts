@@ -1,8 +1,11 @@
 import { getWearableItemGroupByType, isWearable } from '$shared/domain/items';
 import CommonArtefactService from '$shared/services/artefact';
 import type { AssetDetails, DuckConnectionType, IArtefact } from '$shared/types';
+import { isAddress } from '$shared/domain/guards';
+import { urlString } from '$shared/utils';
+import { IArtefactV2 } from '$shared/types/items';
 
-import { APP_URL, IMAGES_SERVICE_URL } from '$/constants';
+import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
 
 import accountBoosterService from '../account-boosters';
 import assetsService from '../assets';
@@ -81,6 +84,28 @@ class FrontendArtefactService extends CommonArtefactService {
         }
 
         return tags;
+    };
+
+    fetchUserArtefacts = async (userAddress: string, onlyAvailable = false): Promise<IArtefactV2[]> => {
+        if (!isAddress(userAddress)) {
+            return [];
+        }
+
+        try {
+            const { data } = await this.helperService.http.get<{ data: IArtefactV2[]; error: unknown }>(
+                urlString(`${API_URL}/v2/addresses/${userAddress}/artefacts`),
+                {
+                    params: { size: 200_000, onlyAvailable },
+                },
+            );
+
+            const { data: result } = data;
+
+            return result;
+        } catch (err) {
+            console.error('[FETCH USER ARTEFACTS][ERROR]', err);
+            return [];
+        }
     };
 }
 

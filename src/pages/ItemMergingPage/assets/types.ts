@@ -44,3 +44,15 @@ export type RecipeDataProps = {
     genValue?: number;
     ducklingsPercent?: number;
 };
+
+export interface PropsType {
+    baseItem: string;
+    price: number;
+    amount: number;
+    asset: string;
+    endItem: string;
+    ducklingsPercent?: number;
+    genValue?: number;
+    secondaryItem?: string;
+    secondaryItemAmount?: number;
+}

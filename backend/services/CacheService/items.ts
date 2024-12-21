@@ -14,7 +14,7 @@ const DEFAULT_PERCHES = {
 
 export const fetchUserItems = async (
     address: addressId,
-    filters: CacheApi.UserItemsFilters = {},
+    filters: CacheApi.UserItemsFilters = { onlyAvailable: false },
     sort: Sort = 'createdAt:DESC',
 ): Promise<CacheApi.Paged<CacheApi.Item>> => {
     if (!isAddress(address)) {

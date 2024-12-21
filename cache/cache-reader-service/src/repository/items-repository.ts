@@ -16,6 +16,7 @@ import type { Internal, Pagination, Sort } from '../types';
 import { join, joinSingle, order, paginateNew, rebase } from '../utils/aggregate-helpers';
 import { joinActiveAuction } from './canines-repository/utils';
 import { configService } from '../../../cache-common/ConfigService';
+import { ItemEntityProperPagination } from '../types/internal-entities';
 
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 
@@ -148,8 +149,12 @@ const itemsRepository = {
         return getTotalSizeOfItemsForUser(userAddress);
     },
 
-    getUserItems: async (userAddress: string, pagination?: Pagination, sort?: Sort): Promise<Internal.ItemEntity[]> => {
-        return getItemsForUser(userAddress, {}, pagination, sort)[0].data;
+    getUserItems: async (
+        userAddress: string,
+        pagination?: Pagination,
+        sort?: Sort,
+    ): Promise<Internal.ItemEntityProperPagination[]> => {
+        return getItemsForUser(userAddress, {}, pagination, sort);
     },
 
     getAvailableUserMantlesTotalSize: async (userAddress: string): Promise<number> => {
@@ -184,8 +189,8 @@ const itemsRepository = {
         userAddress: string,
         pagination?: Pagination,
         sort?: Sort,
-    ): Promise<Internal.ItemEntity[]> => {
-        return getAvailableItemsForUser(userAddress, {}, pagination, sort)[0].data;
+    ): Promise<ItemEntityProperPagination[]> => {
+        return getAvailableItemsForUser(userAddress, {}, pagination, sort);
     },
 
     getItems: async (

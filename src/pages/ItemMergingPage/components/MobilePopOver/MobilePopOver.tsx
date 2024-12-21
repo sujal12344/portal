@@ -1,11 +1,12 @@
 import { TFunction } from 'react-i18next';
 import { Popover, PopoverBody, PopoverHeader } from 'reactstrap';
 
-import { Duckling, IArtefact } from '$shared/types';
+import { Duckling } from '$shared/types';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 import { toAsset } from '$shared/domain/amounts';
 import { getAssetNameById } from '$shared/domain/constants';
 import { Assets } from '$shared/constants';
+import { IArtefactV2 } from '$shared/types/items';
 
 import DucklingImage from '../../assets/duckling.svg';
 import DuckImage from '../../assets/duck.svg';
@@ -21,7 +22,7 @@ interface Props {
     item: MergeableItemProps;
     prize: string;
     buttonData: RecipeDataProps;
-    artefacts: IArtefact[] | undefined;
+    artefacts: IArtefactV2[] | undefined;
     assetId: string;
     assetValue: number;
     refetch;

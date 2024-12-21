@@ -37,4 +37,5 @@ export type EmptyPerches = {
 
 export interface UserItemsFilters extends Pagination {
     type?: 'MANTLE' | 'ART' | 'ACCESS' | 'PETE';
+    onlyAvailable: boolean;
 }

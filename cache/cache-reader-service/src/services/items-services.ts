@@ -139,5 +139,5 @@ export const getUserItems = async (
               itemsRepository.getUserItemsTotalSize(address),
           ]);
 
-    return { data: items, pagination: { totalSize, page, pageSize: size } };
+    return { data: items[0].data, pagination: { totalSize, page, pageSize: size } };
 };

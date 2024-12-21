@@ -76,7 +76,7 @@ async function processAchievements() {
     });
     const refetchAchievementsIsEnabled = await flagsRepository.getFlagStatus('REFETCH_ACHIEVEMENTS');
 
-    if (true) {
+    if (refetchAchievementsIsEnabled) {
         console.log('Refetch flag is Enabled! Starting a full achievements update');
         await Promise.all([
             ducksRepository.removeAllAchievements(),

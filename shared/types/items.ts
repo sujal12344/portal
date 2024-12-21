@@ -25,6 +25,16 @@ export interface IArtefact extends ArtefactDetails {
     eggSell?: boolean;
 }
 
+export interface IArtefactV2 {
+    assetId: string;
+    createdAt: Date;
+    issueHeight: number;
+    issuer: string;
+    name: string;
+    originTransactionId: string;
+    owner: string;
+    type: string;
+}
 export interface DirectMarketItemData {
     itemType: ArtefactType;
     group: ItemGroupType;

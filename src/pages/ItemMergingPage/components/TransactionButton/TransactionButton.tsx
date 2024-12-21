@@ -1,7 +1,8 @@
 import { TFunction } from 'react-i18next';
 
-import { Duckling, IArtefact } from '$shared/types';
+import { Duckling } from '$shared/types';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
+import { IArtefactV2 } from '$shared/types/items';
 
 import { maxToFeedWithSignatureQueryKey } from '$/hooks/baby-ducks/useMaxToFeedWithSignature';
 import useAuth from '$/hooks/useAuth';
@@ -17,7 +18,7 @@ import st from './TransactionButton.module.scss';
 type TransactionButtonProps = {
     item: RecipeDataProps;
     ducksSelectedRecipe: RecipeDataProps | undefined;
-    artefacts: IArtefact[] | undefined;
+    artefacts: IArtefactV2[] | undefined;
     ducklings: Duckling[] | undefined;
     ducks: IDuckDetailsV2[] | undefined;
     prize: string;

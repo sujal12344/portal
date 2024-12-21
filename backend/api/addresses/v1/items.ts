@@ -24,8 +24,9 @@ addressItemsRouter.get('/:address/available-perches', addressGuard, async (req, 
 addressItemsRouter.get('/:address/items', addressGuard, async (req, res) => {
     const { address } = req.params;
     const sort = parseSort(req);
+    const onlyAvailable = Boolean(req.query.onlyAvailable);
 
-    return cacheService.fetchUserItems(address, {}, sort).then(
+    return cacheService.fetchUserItems(address, { onlyAvailable }, sort).then(
         (data) => res.status(200).json({ data }),
         (error) => {
             logError(error, '[ERROR][GET ITEMS]');

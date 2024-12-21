@@ -7,7 +7,7 @@ import artefactService from '$/services/api/artefact';
 const artefactUserQueryKey = (): string => 'UserOwnedItems';
 
 const useArtefactUser = (userAddress: string): UseQueryResult<IArtefact[]> =>
-    useQuery(artefactUserQueryKey(), () => artefactService.fetchAllArtefactsForUser(userAddress), {
+    useQuery(artefactUserQueryKey(), () => artefactService.fetchArtefactDetailsForAddress(userAddress), {
         staleTime: Infinity,
     });
 

@@ -103,7 +103,9 @@ addressesRouter.get('/addresses/:address/items', (req, res) => {
             page: { type: 'number' },
         });
 
-        return getUserItems(address, { onlyAvailable }, sort, { page, size });
+        const items = getUserItems(address, { onlyAvailable }, sort, { page, size });
+
+        return items;
     }, res);
 });
 

@@ -1,45 +1,47 @@
 import { useQuery } from 'react-query';
 
 import { getAddress } from '$shared/domain/constants';
-import { urlString } from '$shared/utils';
 
 import helperService from '$/services/api/helper';
+import { BLOCKCHAIN_URL } from '$/constants';
 
-import { RecipeDataProps, SmartContractDataProps } from './types';
+import { PropsType, RecipeDataProps, SmartContractDataProps } from './types';
 
 const useFetchMergingItemsByDataTx = (): { data: RecipeDataProps[] | [] } => {
     const { data } = useQuery(['merging-items', 'available'], () =>
-        helperService.fetchData(
-            urlString(`addresses/data/${getAddress('LOOT_BOXES_DAPP')}`, { matches: `.*(merge_).*` }),
-        ),
+        helperService.http.get(`${BLOCKCHAIN_URL}/addresses/data/${getAddress('LOOT_BOXES_DAPP')}`, {
+            params: { matches: '.*(merge_).*' },
+        }),
     );
     if (!data) return { data: [] };
+    const relevantKeys = new Set<keyof PropsType>([
+        'baseItem',
+        'price',
+        'amount',
+        'asset',
+        'endItem',
+        'ducklingsPercent',
+        'genValue',
+        'secondaryItem',
+        'secondaryItemAmount',
+    ]);
 
-    const newData = {};
-    const results: SmartContractDataProps[] = data.data.filter(
-        ({ key }) =>
-            key.endsWith('baseItem') ||
-            key.endsWith('price') ||
-            key.endsWith('amount') ||
-            key.endsWith('asset') ||
-            key.endsWith('endItem') ||
-            key.endsWith('ducklingsPercent') ||
-            key.endsWith('genValue') ||
-            key.endsWith('secondaryItem') ||
-            key.endsWith('secondaryItemAmount'),
-    );
+    const newData: Record<string, Partial<PropsType>> = {};
 
-    results.forEach((item) => {
-        const [, name, key] = item.key.split('_');
-        if (!newData[name]) {
-            newData[name] = {};
+    (data.data as SmartContractDataProps[]).forEach(({ key, value }) => {
+        const keySuffix = key.split('_').pop() as keyof PropsType;
+        if (relevantKeys.has(keySuffix)) {
+            const [, name, subKey] = key.split('_');
+            if (!newData[name]) {
+                newData[name] = {};
+            }
+            newData[name][subKey as string] = value;
         }
-        newData[name][key] = item?.value;
     });
 
-    const recipeData = Object.keys(newData).map((name) => {
-        const props = newData[name];
-        const defaultData: RecipeDataProps = {
+    // Criar `recipeData` com os dados transformados
+    const recipeData = Object.entries(newData).map(([name, props]) => {
+        const defaultData = {
             name,
             baseItem: props.baseItem,
             amount: props.amount,
@@ -47,31 +49,20 @@ const useFetchMergingItemsByDataTx = (): { data: RecipeDataProps[] | [] } => {
             assetId: props.asset,
             assetValue: props.price,
         };
-        let finalData = defaultData;
 
-        if (props.secondaryItem && props.secondaryItemAmount) {
-            const secondItemData = {
-                secondaryItem: props?.secondaryItem,
-                secondaryItemAmount: props?.secondaryItemAmount,
-            };
-            finalData = { ...finalData, ...secondItemData };
-        }
+        return {
+            ...defaultData,
+            ...(props.secondaryItem &&
+                props.secondaryItemAmount && {
+                    secondaryItem: props.secondaryItem,
+                    secondaryItemAmount: props.secondaryItemAmount,
+                }),
+            ...(props.ducklingsPercent && { ducklingsPercent: props.ducklingsPercent }),
+            ...(props.genValue && { genValue: props.genValue }),
+        };
+    });
 
-        if (props.ducklingsPercent) {
-            finalData = { ...finalData, ducklingsPercent: props.ducklingsPercent };
-        }
-
-        if (props.genValue) {
-            finalData = { ...finalData, genValue: props.genValue };
-        }
-        if (props.ducklingsPercent) {
-            finalData = { ...finalData, ducklingsPercent: props.ducklingsPercent };
-        }
-
-        return finalData;
-    }) as RecipeDataProps[];
-
-    return { data: recipeData };
+    return { data: recipeData as RecipeDataProps[] };
 };
 
 export default useFetchMergingItemsByDataTx;
