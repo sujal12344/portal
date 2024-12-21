@@ -1,5 +1,5 @@
 import Cache from './Cache';
-
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 class CacheMap<K extends keyof any = string, D = any> {
     private map = new Map<K, Cache<D>>();
     private readonly ttl: number;

@@ -10,6 +10,7 @@ const getParams = <R extends string = string>(route: R, req: uws.HttpRequest): R
         return params;
     }
 
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     return match.reduce((res: any, key, i) => {
         res[key.replace(':', '')] = req.getParameter(i);
         return res;

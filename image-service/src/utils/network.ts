@@ -3,7 +3,7 @@ import { createServer } from 'net';
 export const isPortTaken = (port: number): Promise<boolean> =>
     new Promise((resolve, reject) => {
         const tester = createServer()
-            .once('error', (err: any) => {
+            .once('error', (err: NodeJS.ErrnoException) => {
                 if (err.code != 'EADDRINUSE') return reject(err);
                 resolve(true);
             })

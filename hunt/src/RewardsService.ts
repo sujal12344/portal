@@ -333,6 +333,7 @@ export class RewardsService {
     protected async calculateReward(
         openEggRequest: TOpenEggRequest,
         goldenEggDetails: IGoldenEgg,
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any
         referrer: any,
         { minReward, maxReward }: { minReward: number; maxReward: number },
     ): Promise<{ amount: number; referrerPercentage: number }> {
@@ -413,6 +414,7 @@ export class RewardsService {
     protected async openMarketingEgg(
         openEggRequest: TOpenEggRequest,
         goldenEggDetails: IGoldenEgg,
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any
         referrer: any,
     ): Promise<TReward> {
         const blockchainEntropyHeader = await blockchainService.getEntropyBlockHeader();
@@ -476,6 +478,7 @@ export class RewardsService {
     protected async openFreeEgg(
         openEggRequest: TOpenEggRequest,
         goldenEggDetails: IGoldenEgg,
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any
         referrer: any,
     ): Promise<TReward> {
         if (!this.isMarketingEgg(openEggRequest)) {
@@ -502,6 +505,7 @@ export class RewardsService {
     protected async openPaidEgg(
         openEggRequest: TOpenEggRequest,
         goldenEggDetails: IGoldenEgg,
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any
         referrer: any,
     ): Promise<TReward> {
         const receiverAddress = openEggRequest.address;

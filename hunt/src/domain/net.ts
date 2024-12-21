@@ -7,6 +7,7 @@ import { log } from '../utils';
 export const isPortTaken = (port: number): Promise<boolean> =>
     new Promise((resolve, reject) => {
         const tester = createServer()
+            //eslint-disable-next-line @typescript-eslint/no-explicit-any
             .once('error', (err: any) => {
                 if (err.code != 'EADDRINUSE') return reject(err);
                 resolve(true);
@@ -17,7 +18,6 @@ export const isPortTaken = (port: number): Promise<boolean> =>
             .listen(port);
     });
 
-// eslint-disable-next-line import/prefer-default-export
 export function redisOptsFromUrl(urlString = 'redis://127.0.0.1:6379'): RedisOptions {
     const redisOpts: RedisOptions = {};
 

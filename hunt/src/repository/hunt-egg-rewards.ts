@@ -41,6 +41,7 @@ const huntEggRewardsRepository = {
     async getCheatIdsByDate({ address, date }: { address: string; date: string }): Promise<string[]> {
         return huntEggRewardsModel
             .aggregate([
+                //eslint-disable-next-line @typescript-eslint/no-explicit-any
                 { $match: { date: new Date(date) as any } },
                 {
                     $lookup: {

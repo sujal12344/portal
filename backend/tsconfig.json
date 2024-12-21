@@ -1,6 +1,6 @@
 {
     "compilerOptions": {
-        "module": "ES6",
+        "module": "es2022",
         "baseUrl": "../",
         "lib": [
             "ES2019",

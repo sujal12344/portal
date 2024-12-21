@@ -30,7 +30,6 @@ COPY ./locar-1.0.0.tgz /app/
 ENV NODE_OPTIONS="--max-old-space-size=4000"
 RUN npm install pm2 -g && pm2 install pm2-logrotate
 COPY yarn.lock /app/
-COPY config-overrides.js /app/
 COPY --from=build-stage /app/build/ /app/build
 COPY ./src /app/src
 COPY ./backend /app/backend

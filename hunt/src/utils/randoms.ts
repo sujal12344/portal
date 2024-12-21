@@ -4,17 +4,17 @@ import type { BlockHeader } from '../types';
 
 export const Uint8ToInteger = (Uint8Arr: Uint8Array, offset: number) => {
     // let length = Uint8Arr.length - offset;
-    let buffer = Buffer.from(Uint8Arr.slice(offset, Uint8Arr.length - 1));
+    const buffer = Buffer.from(Uint8Arr.slice(offset, Uint8Arr.length - 1));
     return buffer.readUIntBE(0, 6);
 };
 
 export const getRandomValue = (userEntropy: string, entropyBlockHeader: BlockHeader, offset: number) => {
-    let randomHash = sha256(userEntropy + entropyBlockHeader.VRF);
+    const randomHash = sha256(userEntropy + entropyBlockHeader.VRF);
     return parseFloat('0.' + Uint8ToInteger(randomHash, offset * 4));
 };
 
 export const getRandomInteger = (userEntropy: string, entropyBlockHeader: BlockHeader, offset: number) => {
-    let randomHash = sha256(userEntropy + entropyBlockHeader.VRF);
+    const randomHash = sha256(userEntropy + entropyBlockHeader.VRF);
 
     return Uint8ToInteger(randomHash, offset * 4);
 };

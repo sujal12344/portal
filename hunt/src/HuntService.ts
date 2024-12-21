@@ -237,7 +237,7 @@ export class HuntService {
                 coordinates,
             };
             const virtualLocations = [location];
-            const output = await goldenEggRepository
+            await goldenEggRepository
                 .create({
                     eggId: `${duck.owner}-${duck.assetId}-${blockchainEntropyHeader.height}-${
                         blockchainEntropyHeader.VRF
@@ -324,8 +324,8 @@ export class HuntService {
             return;
         }
         for (const egg of eggsWithoutVirtualLocations) {
-            let virtualLocationsCount = egg.virtualLocations.length;
-            let knownUserLocations = [];
+            const virtualLocationsCount = egg.virtualLocations.length;
+            const knownUserLocations = [];
             for (let locationIndex = virtualLocationsCount; locationIndex < 6; locationIndex++) {
                 let userLocationToAdd = lastActiveUsers.getNext({ avoidAddress: egg.createdByUserAddress });
                 //TODO: WE CAN PROBABLY OFFLOAD THIS LOGIC TO THE AGGREGATE?

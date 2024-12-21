@@ -4,7 +4,9 @@ import path from 'path';
 const ASSETS_FOLDER_PATH = './src/assets';
 
 export function readFile(path: string): string;
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function readFile<Args extends any[]>(getPath: (...args: Args) => string, ...args: Args): string;
+/*eslint-disable @typescript-eslint/no-explicit-any*/
 export function readFile<Args extends any[]>(
     pathOrGetter: string | ((...args: Args) => string),
     ...args: Args

@@ -1,4 +1,3 @@
-// eslint-disable-next-line node/no-unpublished-require
 const { createJestPreset } = require('ts-jest');
 
 module.exports = {

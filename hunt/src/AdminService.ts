@@ -245,7 +245,7 @@ class AdminService {
                         amount: egg.reward.duckOwnerRewardAmount,
                     });
                 }
-
+                //eslint-disable-next-line @typescript-eslint/no-explicit-any
                 eggIds.push((egg as any)._id);
                 return acc + (egg.reward?.amount ?? 0) * (egg.reward?.multiplier ?? 1);
             }, 0);
@@ -307,7 +307,7 @@ class AdminService {
                         amount: egg.reward.duckOwnerRewardAmount,
                     });
                 }
-
+                //eslint-disable-next-line @typescript-eslint/no-explicit-any
                 eggIds.push((egg as any)._id);
                 return acc + (egg.reward?.amount ?? 0) * (egg.reward?.multiplier ?? 1);
             }, 0);

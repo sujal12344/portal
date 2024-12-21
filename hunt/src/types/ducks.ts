@@ -51,13 +51,21 @@ interface Asset {
         a: string[];
         n: null | number;
     };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     eggProduction?: any;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     onFarming?: any;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     onSale?: any;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     inWars?: any;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     lockedInGame?: any;
+
     world?: Worlds;
     toClaim?: number;
+
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     rarity?: any;
 }
 

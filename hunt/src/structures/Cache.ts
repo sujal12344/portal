@@ -1,5 +1,7 @@
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 class Cache<D = any> {
     private readonly ttl: number;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     private timerId: any;
     private _updated: null | number = null;
     private _data: null | D = null;

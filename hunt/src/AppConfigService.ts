@@ -10,6 +10,7 @@ import type { AppConfig } from './types';
 import { attempt, log } from './utils';
 
 class AppConfigService {
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected cache = new CacheMap<keyof AppConfig, any>({ ttl: 2 * ONE_MINUTE });
 
     protected get<K extends keyof AppConfig>(name: K, defaultValue?: AppConfig[K]): AppConfig[K] {

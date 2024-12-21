@@ -19,7 +19,7 @@ export default async function MigrateDeletedEggsWorker(): Promise<void> {
                 (deletedEgg) => !goldenEggs.some((goldenEgg) => goldenEgg.eggId === deletedEgg.eggId),
             );
 
-            const result = await goldenEggModel.insertMany(
+            await goldenEggModel.insertMany(
                 filteredDeletedEggs.map(({ reason, ...rest }) => ({ ...rest, blockedAt: reason.detectedAt })),
             );
             done();

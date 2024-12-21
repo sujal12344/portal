@@ -1,4 +1,4 @@
-const log = (...args) => console.error('localStorage: ', ...args); // eslint-disable-line
+const log = (...args) => console.error('localStorage: ', ...args);
 
 const localStorage = {
     set: (key, value) => {

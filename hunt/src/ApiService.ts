@@ -14,12 +14,6 @@ const BACKEND_URL = configService.getValue('BACKEND_URL');
 const CACHE_READER_URL = configService.getValue('CACHE_READER_URL');
 const CACHE_WRITER_URL = configService.getValue('CACHE_WRITER_URL');
 
-interface Pagination {
-    page: number;
-    pageSize: number;
-    totalSize: number;
-}
-
 export class ApiService {
     protected ducksCache = new CacheMap<string, Promise<ApiDuck>>({ ttl: ONE_MINUTE });
 
@@ -129,10 +123,11 @@ export class ApiService {
             return null;
         }
     }
-
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     async getAllXmasStbleDucks(address: string): Promise<any> {
         try {
             const baseUrl = `${BACKEND_URL}/api/v2/ducks/locked-on/${address}`;
+            //eslint-disable-next-line @typescript-eslint/no-explicit-any
             const { data } = await axios.get<any>(baseUrl, {
                 params: {
                     size: 200_000,
@@ -255,9 +250,10 @@ export class ApiService {
             log('[ERROR][UPDATE DUCK PRODUCTIVITY]', e);
         }
     }
-
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     async getUserBoosters(userAddress: string): Promise<any[]> {
         try {
+            //eslint-disable-next-line @typescript-eslint/no-explicit-any
             const { data: { entity = [] } = {} } = await axios.get<{ entity: any[] }>(
                 `${CACHE_READER_URL}/api/v1/boosters/${userAddress}`,
             );

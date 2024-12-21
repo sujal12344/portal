@@ -48,6 +48,7 @@ export interface CachedMarketplaceDuck {
     reissuable: boolean;
     quantity: number;
     scripted: boolean;
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     minSponsoredAssetFee: any;
     originTransactionId: string;
     canBreed: boolean;
@@ -78,6 +79,8 @@ export interface CachedMarketplaceItem {
     reissuable: boolean;
     quantity: number;
     scripted: boolean;
+
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     minSponsoredAssetFee: any;
     originTransactionId: string;
     type: string;

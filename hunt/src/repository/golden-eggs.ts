@@ -21,7 +21,9 @@ import { isReadonly, log } from '../utils';
 
 const getEggsFilterQuery = ({ from, to }: IDateParams): FilterQuery<IGoldenEgg> => {
     const query: FilterQuery<IGoldenEgg> = {};
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     const openedAtQuery: any = {};
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     const userAddressAttachedAtQuery: any = {};
     if (from || to) {
         openedAtQuery.openedAt = {};
@@ -103,7 +105,7 @@ const goldenEggRepository = {
             .exec();
     },
 
-    async getUserEggs(address: string, filters: Object): Promise<IGoldenEgg[]> {
+    async getUserEggs(address: string, filters: object): Promise<IGoldenEgg[]> {
         return (
             goldenEggModel
                 .find({
@@ -212,6 +214,7 @@ const goldenEggRepository = {
             }
 
             if (egg.openedEggLocation == null) {
+                //eslint-disable-next-line no-unsafe-optional-chaining
                 const { coordinates } = egg.virtualLocationsMultiPoint?.coordinates.reduce(
                     (res: { minimalDistance: number; coordinates: readonly [number, number] }, coordinates) => {
                         const distance = geolib.getDistance(
@@ -546,6 +549,7 @@ const goldenEggRepository = {
                             $sum: { $multiply: ['$reward.amount', '$reward.multiplier'] },
                         },
                     },
+                    //eslint-disable-next-line @typescript-eslint/no-explicit-any
                 } as any,
 
                 {
@@ -610,6 +614,7 @@ const goldenEggRepository = {
     },
 
     async getAllOpenedForPayment(): Promise<IGoldenEgg[]> {
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any
         const query = {} as any;
         query.opened = true;
         query['reward.paid'] = false;
@@ -661,6 +666,7 @@ const goldenEggRepository = {
     },
 
     async getOpenedByAddressForPayment(address: string): Promise<IGoldenEgg[]> {
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any
         const query = {} as any;
         query.opened = true;
         query.openedByUserAddress = address;
@@ -905,7 +911,7 @@ const goldenEggRepository = {
         if (isReadonly()) {
             return;
         }
-        const update = await goldenEggModel.updateOne(
+        await goldenEggModel.updateOne(
             {
                 eggId,
                 //, freezedBy: null // DO not move freezed eggs => TODO: commenting out since it makes no sense. We dont update locations, we just add them
@@ -928,6 +934,7 @@ const goldenEggRepository = {
                 {
                     $match: {
                         opened: { $eq: true },
+                        //eslint-disable-next-line @typescript-eslint/no-explicit-any
                         blockedAt: null as any,
                     },
                 },

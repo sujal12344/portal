@@ -29,7 +29,7 @@ type Egg = {
 
 function arrayBufferToString(buffer: ArrayBuffer) {
     const arr = new Uint8Array(buffer);
-    // @ts-ignore
+    //eslint-disable-next-line prefer-spread
     const str = String.fromCharCode.apply(String, arr);
     if (/[\u0080-\uffff]/.test(str)) {
         throw new Error('this string seems to contain (still encoded) multibytes');

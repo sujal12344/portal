@@ -3,6 +3,5 @@ export enum MutariumTypeEnum {
     G = 'ART-MUTARIUM-G',
 }
 
+//TODO WHY IS MUTANT TYPES IN HUNT????
 export const ALL_MUTANTS = [MutariumTypeEnum.D, MutariumTypeEnum.G] as const;
-
-type MutariumTuple = typeof ALL_MUTANTS;

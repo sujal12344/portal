@@ -60,7 +60,7 @@ export class ShotsService {
             ContentType: 'image/jpeg',
             Bucket: S3_BUCKET,
         };
-
+        //eslint-disable-next-line no-async-promise-executor
         return new Promise<S3.PutObjectOutput>(async (resolve, reject) => {
             this.s3Bucket.putObject(data, function (err, response) {
                 if (err) {
@@ -89,15 +89,15 @@ export class ShotsService {
     }
 
     uploadLivenessShot(userAddress: string, imageBody: string) {
-        let buf = Buffer.from(imageBody.replace(/^data:image\/\w+;base64,/, ''), 'base64');
-        let data = {
+        const buf = Buffer.from(imageBody.replace(/^data:image\/\w+;base64,/, ''), 'base64');
+        const data = {
             Key: `liveness-check/${userAddress}`,
             Body: buf,
             ContentEncoding: 'base64',
             ContentType: 'image/jpeg',
             Bucket: S3_BUCKET,
         };
-
+        //eslint-disable-next-line no-async-promise-executor
         return new Promise(async (resolve, reject) => {
             this.s3Bucket.putObject(data, function (err, response) {
                 if (err) {

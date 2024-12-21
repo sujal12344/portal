@@ -6,7 +6,9 @@ export const getTimeDiffInHours = (start: Date, end: Date) => {
 };
 
 export const measureTimeSpent = (): {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     start: (...logText: any[]) => void;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     logTime: (formatLog: (spent: { total; fromLast }) => any | any[]) => void;
 } => {
     if (!process.env.TIME_MEASURMENTS) {
@@ -16,11 +18,13 @@ export const measureTimeSpent = (): {
     let previous = start;
 
     return {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         start: (...logText: any[]) => {
             start = Date.now();
             previous = start;
             log(...logText);
         },
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         logTime: (formatLog: (spent: { total; fromLast }) => any | any[]) => {
             const text = formatLog({ total: (Date.now() - start) / 1000, fromLast: (Date.now() - previous) / 1000 });
             previous = Date.now();

@@ -35,15 +35,18 @@ const generateDucksImage = async (duckName: string, params: ParsedQs): Promise<s
     if (genotype.length !== 8) {
         throw new Error('Filename is not 8 genes');
     }
-
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any, no-prototype-builtins
         if (params.color && DUCK_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            //eslint-disable-next-line @typescript-eslint/no-explicit-any
             perchColor = (params.color as any).toUpperCase();
         } else {
             throw new Error('Bad color type for perch');
         }
     }
 
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (params.onVPerch && (params.onVPerch as any).toLowerCase() === 'true') {
         // TODO: VPerches are ALWAYS pink for now, so we dont have to check if color exists in duck colors. We just say it is pink
         // example url http://localhost:8010/api/images/DUCK-LLLLLLLL-GG.svg?onVPerch=true
@@ -83,9 +86,11 @@ const generateTurtleImage = async (turtleName: string, params: ParsedQs): Promis
     if (genotype.length !== 8) {
         throw new Error('Filename is not 8 genes');
     }
-
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any, no-prototype-builtins
         if (params.color && TURTLE_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            //eslint-disable-next-line @typescript-eslint/no-explicit-any
             beachColor = (params.color as any).toUpperCase();
         } else {
             throw new Error('Bad color type for perch');
@@ -123,9 +128,11 @@ const generateCaninesImage = async (canineName: string, params: ParsedQs): Promi
     if (genotype.length !== 8) {
         throw new Error('Filename is not 8 genes');
     }
-
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any, no-prototype-builtins
         if (params.color && CANINE_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            //eslint-disable-next-line @typescript-eslint/no-explicit-any
             dockingColor = (params.color as any).toUpperCase();
         } else {
             throw new Error('Bad color type for perch');
@@ -164,9 +171,11 @@ const generateFelinesImage = async (felineName: string, params: ParsedQs): Promi
     if (genotype.length !== 8) {
         throw new Error('Filename is not 8 genes');
     }
-
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any, no-prototype-builtins
         if (params.color && FELINE_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            //eslint-disable-next-line @typescript-eslint/no-explicit-any
             battlegroundColor = (params.color as any).toUpperCase();
         } else {
             throw new Error('Bad color type for perch');
@@ -200,9 +209,11 @@ const generateMutantImage = async (mutantName: string, params: ParsedQs): Promis
 
     let mutariumColor = null;
     const genotype = mutantName.split('.')[0];
-
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (params.onFarming && (params.onFarming as any).toLowerCase() === 'true') {
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any, no-prototype-builtins
         if (params.color && MUTANT_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            //eslint-disable-next-line @typescript-eslint/no-explicit-any
             mutariumColor = (params.color as any).toUpperCase();
         } else {
             throw new Error(`Bad color type for Mutariums ${mutariumColor}`);
@@ -270,7 +281,7 @@ const getSvg = async (name: string, queryParams: ParsedQs): Promise<string> => {
 
     throw new Error('Not supported NFT type');
 };
-
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 imageRoutes.get('/ducks/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
 
@@ -299,7 +310,7 @@ imageRoutes.get('/ducks/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
-// TODO: turtles
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 imageRoutes.get('/turtles/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
 
@@ -323,6 +334,7 @@ imageRoutes.get('/turtles/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 imageRoutes.get('/mutants/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
     try {
@@ -345,6 +357,7 @@ imageRoutes.get('/mutants/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 imageRoutes.get('/felines/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
 
@@ -367,6 +380,7 @@ imageRoutes.get('/felines/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 imageRoutes.get('/canines/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
 
@@ -391,6 +405,7 @@ imageRoutes.get('/canines/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 imageRoutes.get('/ducklings/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
 
@@ -406,6 +421,7 @@ imageRoutes.get('/ducklings/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 imageRoutes.get('/items/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
     try {
@@ -465,7 +481,7 @@ imageRoutes.get('/battlegrounds/:color.:type', async (req, res) => {
     const svgBody = generator.getBattleground(color);
     await render(svgBody, type, res);
 });
-
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 imageRoutes.get('/images/:name.:type', async (req: any, res: any) => {
     const { name, type } = req.params;
 

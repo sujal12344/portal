@@ -62,12 +62,10 @@ export default async function SyncRopedEggsWorker(): Promise<void> {
 
             const paymentsAddress = [];
             const eggIds = [];
-            let totalAmount = 0;
 
             const payment = adaptData(Object.entries(groupedByUserAddress));
             paymentsAddress.push(...payment.payments);
             eggIds.push(...payment.eggIds);
-            totalAmount += payment.totalAmount;
 
             const payments = [...paymentsAddress, ...groupedByReferrerAddressWithValue.flat()];
 

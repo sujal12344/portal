@@ -2,6 +2,51 @@ import CommonUrlRecord from '$shared/structures/CommonUrlRecord';
 import { isDevOnlyEnv, isTestOnlyEnv } from '$shared/utils';
 
 class BackendUrlRecord extends CommonUrlRecord {
+    get ROUTING_SWOPFI_URL() {
+        return process.env.ROUTING_SWOPFI_URL || 'https://routing.swop.fi';
+    }
+
+    get DATA_SERVICE_URL() {
+        return process.env.DATA_SERVICE_URL || 'https://api.wavesplatform.com/v0';
+    }
+
+    get SWOP_EXCHANGE_URL() {
+        return process.env.SWOP_EXCHANGE_URL || 'https://swop.fi/exchange';
+    }
+
+    get DEPOSIT_WAVES_URL() {
+        return process.env.DEPOSIT_WAVES_URL || 'https://waves.exchange/deposit/WAVES';
+    }
+
+    get NODE_URL() {
+        if (!process.env.NODE_URL) {
+            if (process.env.NODE_ENV === 'production' || !process.env.NODE_ENV) {
+                return 'https://cluster.node.turtlenetwork.eu';
+            }
+            return 'https://testnet.node.blackturtle.eu';
+        }
+        return process.env.NODE_URL;
+    }
+
+    get IMAGES_SERVICE_URL() {
+        return (
+            process.env.IMAGES_SERVICE_URL ||
+            (isDevOnlyEnv() ? `http://${this.DOMAIN_HOST}:8010` : `https://images.${this.DOMAIN_HOST}`)
+        );
+    }
+
+    get DUXPLORER_URL() {
+        return process.env.DUXPLORER_URL || 'https://node2.duxplorer.com';
+    }
+
+    get RESERVE_DUXPLORER_URL() {
+        return process.env.RESERVE_DUXPLORER_URL || 'https://duxplorer.com';
+    }
+
+    get BACKEND_SWOPFI_URL() {
+        return process.env.BACKEND_SWOPFI_URL || 'https://backend.swop.fi';
+    }
+
     get DOMAIN_HOST() {
         if (process.env.DOMAIN_HOST) {
             return process.env.DOMAIN_HOST;
@@ -65,6 +110,9 @@ class BackendUrlRecord extends CommonUrlRecord {
     get IMAGES_SERVICE_URI() {
         if (process.env.IMAGES_SERVICE_URI) {
             return process.env.IMAGES_SERVICE_URI;
+        }
+        if (process.env.VITE_IMAGES_SERVICE_URI) {
+            return process.env.VITE_IMAGES_SERVICE_URI;
         }
         if (isDevOnlyEnv()) {
             return 'http://localhost:8010';

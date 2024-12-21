@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import type { IDataStateApi } from 'waves-grpc-services-client';
 
 import { ONE_SECOND } from '../constants';
@@ -11,6 +12,7 @@ abstract class ContractDataStorage<Data extends ContractData = ContractData> {
     private state: Partial<DataMap<Data>> = {};
     private listeners: Array<{
         clause: (update: ContractDataUpdate<Data['key']>) => boolean;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         handler: (update: ContractDataUpdate<Data['key']>) => any | Promise<any>;
     }> = [];
     private inited = false;
@@ -23,7 +25,7 @@ abstract class ContractDataStorage<Data extends ContractData = ContractData> {
         try {
             return (await this.dataStateApi.fetchState(this.ADDRESS)) as Data[];
         } catch (e) {
-            log(this.ADDRESS, 'contract data fetch failed. Retry after 5 seconds');
+            log(this.ADDRESS, 'contract data fetch failed. Retry after 5 seconds', e);
             await sleep(5 * ONE_SECOND);
             return this.fetchData();
         }
@@ -31,6 +33,8 @@ abstract class ContractDataStorage<Data extends ContractData = ContractData> {
 
     on(
         clause: (update: ContractDataUpdate<Data['key']>) => boolean,
+
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         handler: (update: ContractDataUpdate<Data['key']>) => any | Promise<any>,
     ) {
         this.listeners.push({ clause, handler });

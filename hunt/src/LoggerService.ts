@@ -1,7 +1,7 @@
 import * as sentryLoggerService from '@sentry/node';
 import '@sentry/tracing';
 import type { CaptureContext } from '@sentry/types';
-const { nodeProfilingIntegration } = require('@sentry/profiling-node');
+import { nodeProfilingIntegration } from '@sentry/profiling-node';
 
 import { configService } from './config/ConfigService';
 import { log } from './utils';
@@ -74,6 +74,7 @@ const getSentryLoggerService = () => {
     log('Sentry is disabled in development mode');
 
     return {
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any
         captureException: (exception: any, captureContext?: CaptureContext) => {
             log(exception, captureContext);
             return exception;

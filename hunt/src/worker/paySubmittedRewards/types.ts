@@ -7,7 +7,9 @@ export interface PayUserSubmittedRewardsData {
     huntEggRewardId: string;
     paymentsData: Array<[string, IGoldenEggWithId[]]>;
     totalEggsCount: number;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     eggIds: any;
     groupedByReferrerAddress: Array<IReferrerWithId>;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     payments: any;
 }

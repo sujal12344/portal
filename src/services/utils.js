@@ -67,7 +67,6 @@ export const copyToClipboard = (text) => {
         try {
             return document.execCommand('copy'); // Security exception may be thrown by some browsers.
         } catch (ex) {
-            // eslint-disable-next-line no-console
             console.warn('Copy to clipboard failed.', ex);
             return false;
         } finally {
@@ -87,7 +86,7 @@ export const shuffle = (array) => {
         currentIndex--;
 
         // And swap it with the current element.
-        // eslint-disable-next-line no-param-reassign
+
         [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
     }
 

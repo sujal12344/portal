@@ -32,6 +32,7 @@ const ducksRepository = {
                             as: 'settings',
                         },
                     },
+                    //eslint-disable-next-line @typescript-eslint/no-explicit-any
                     { $match: { $or: [{ settings: { $size: 0 } }, { 'settings.0.showMyDucks': true }] as any } },
                     { $sort: { currentDistance: 1 } },
                     { $limit: limit },

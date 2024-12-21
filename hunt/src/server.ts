@@ -183,6 +183,7 @@ server.patch(
         try {
             await userSettingsService.updateSettings(user, body);
             resolve(jsonResponse('200 OK', { status: 'Success' }));
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (e: any) {
             log('[ERROR][PATCH SETTINGS]', address, e);
             sentryLoggerService.captureException(e, {
@@ -207,6 +208,7 @@ server.patch(
         try {
             await userSettingsService.updateLoggedOutSettings(user, body);
             resolve(jsonResponse('200 OK', { status: 'Success' }));
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (e: any) {
             log('[ERROR][PATCH SETTINGS]', deviceId, e);
             sentryLoggerService.captureException(e, {
@@ -242,6 +244,7 @@ server.post(
         try {
             await userSettingsService.updateSettings(user, body);
             resolve(jsonResponse('200 OK', { status: 'Success' }));
+            //eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (e: any) {
             log('[ERROR][PATCH SETTINGS]', address, e);
             sentryLoggerService.captureException(e, {
@@ -267,6 +270,7 @@ server.post(
         try {
             await userSettingsService.updateLoggedOutSettings(user, body);
             resolve(jsonResponse('200 OK', { status: 'Success' }));
+            //eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (e: any) {
             log('[ERROR][PATCH SETTINGS]', deviceId, e);
             sentryLoggerService.captureException(e, {
@@ -341,6 +345,7 @@ server.post('/api/v1/open', playAbilityMiddleware, jsonBodyParser<TOpenEggReques
                 amount: result.amount * result.multiplier,
             }),
         );
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (e: any) {
         log('[ERROR][OPEN EGG]', e, body);
         sentryLoggerService.captureException(e, {
@@ -520,6 +525,7 @@ server.post(
             const result = await userService.activateSkill(address, skillId);
 
             resolve(jsonResponse('200 OK', result));
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (e: any) {
             log('[ERROR][ACTIVATE SKILL]', address, skillId, e);
             sentryLoggerService.captureException(e, {

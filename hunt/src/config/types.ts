@@ -1,4 +1,3 @@
-import { bool } from 'aws-sdk/clients/signer';
 import type { FeatureKey } from '../types';
 
 export interface LatLng {
@@ -52,6 +51,7 @@ export interface ApiDuckV2 {
     issueHeight: number;
     name: string;
     owner: string;
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     locks: any[];
     huntPower: number | undefined;
     issueTimestamp: number | undefined;
@@ -127,6 +127,7 @@ export type TDuckLocation = {
     createdAt: Date;
     blockchainHeight: number;
     direction: number;
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     meta: any;
 };
 
@@ -142,7 +143,7 @@ export type TReward = {
     amount: number;
     multiplier: number;
     referrerRewardAmount: number;
-    meta?: Object;
+    meta?: object;
     receiverAddress?: string;
     receiverDeviceId?: string;
     paid: boolean;
@@ -170,10 +171,10 @@ export interface IGoldenEgg {
     virtualLocationsMultiPoint: TMultiPointLocation;
     openedAt?: Date;
     reward?: TReward;
-    own?: Boolean;
-    catchable?: Boolean;
-    marketing?: Boolean;
-    imageHasNoSalt?: Boolean;
+    own?: boolean;
+    catchable?: boolean;
+    marketing?: boolean;
+    imageHasNoSalt?: boolean;
     ropeUsed?: boolean;
     ropedByUserAddress?: string;
     userAddressAttachedAt?: Date;
@@ -203,6 +204,7 @@ export type TOpenEggRequest = {
 export type IAppConfig = {
     id: string;
     name: string;
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     value: any;
     _lock: boolean;
 };
@@ -230,6 +232,7 @@ export interface ICheat {
     userAddress?: string;
     deviceId?: string;
     reason: CheatReasonsEnum;
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     meta: any;
     submitted?: boolean;
     onTrial?: boolean;

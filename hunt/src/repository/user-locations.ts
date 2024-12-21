@@ -79,6 +79,7 @@ const userLocationsRepository = {
                                     validTill: {
                                         $gt: new Date(),
                                     },
+                                    //eslint-disable-next-line @typescript-eslint/no-explicit-any
                                 } as any,
                             },
                             {
@@ -137,6 +138,7 @@ const userLocationsRepository = {
                     $match: {
                         'nearestResult.2': {
                             $exists: false,
+                            //eslint-disable-next-line @typescript-eslint/no-explicit-any
                         } as any,
                     },
                 },
@@ -222,6 +224,7 @@ const userLocationsRepository = {
 
     async getUsersLastLocationByAddresses(addresses: string[]): Promise<TUserLocation[]> {
         return UserCurrentLocationModel.aggregate([
+            //eslint-disable-next-line @typescript-eslint/no-explicit-any
             { $match: { address: { $in: addresses as any } } },
             { $sort: { createdAt: -1 } },
             {

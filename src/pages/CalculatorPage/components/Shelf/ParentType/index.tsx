@@ -9,7 +9,7 @@ import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
 
-import 'src/styles/app/common/utils.scss';
+import '@/styles/app/common/utils.scss';
 import imageShelf from './utils/ImageShelf';
 import titleShelf from './utils/TitleShelf';
 

@@ -1,5 +1,5 @@
 // Whirl
-import 'src/styles/whirl.css';
+import '@/styles/whirl.css';
 
 // Font Awesome
 import '@fortawesome/fontawesome-free/css/brands.css';

@@ -36,6 +36,7 @@ export const validateAuthorization = (userAddress: string, authorization: IAutho
     );
 };
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const checkAuthorization = <R>(userAddress: string, auth: IAuthorization): void => {
     if (!validateAuthorization(userAddress, auth)) {
         throw new AuthorizationException(

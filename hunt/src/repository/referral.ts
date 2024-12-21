@@ -37,6 +37,7 @@ const referralRepository = {
         await ReferralModel.bulkWrite(bulkOperations);
     },
 
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     groupedByReferrerAddressWithValue: async (eggs: IGoldenEgg[]): Promise<any[]> => {
         if (!eggs || !eggs.length) return [];
 

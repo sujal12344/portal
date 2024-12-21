@@ -4,7 +4,7 @@ import { bodyExtractor } from '../domain/server-helpers';
 import { RequestException } from '../structures/exceptions';
 import { ParamContext } from '../types';
 import { log } from '../utils';
-
+/* eslint-disable @typescript-eslint/no-explicit-any */
 export const jsonBodyParser =
     <T extends Record<string, any>>() =>
     async <C extends ParamContext>(context: C, res: uws.HttpResponse): Promise<C & { body: T }> => {

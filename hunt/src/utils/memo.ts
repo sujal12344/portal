@@ -1,3 +1,4 @@
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const singleton = <Args extends any[], R>(func: (...args: Args) => R): ((...args: Args) => R) => {
     const memo: { res: R | null } = { res: null };
 

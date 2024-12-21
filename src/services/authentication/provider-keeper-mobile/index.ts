@@ -17,7 +17,7 @@ import type {
 import { base58Decode, base58Encode, base64Encode } from '@waves/ts-lib-crypto';
 import { ExchangeTransactionOrder, SignedIExchangeTransactionOrder } from '@waves/ts-types';
 import { Web3Modal } from '@web3modal/standalone';
-import openAnotherWebsite from 'src/browser/links';
+import openAnotherWebsite from '../../../browser/links';
 
 import { NODE_URL } from '$/constants';
 

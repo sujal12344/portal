@@ -8,7 +8,7 @@ import { Context, ParamContext, RouteHandler, RouteMiddleware, RouteParameters }
 import { log } from '../utils';
 
 type UwsHandler = (res: uws.HttpResponse, req: uws.HttpRequest) => void;
-
+//eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const bodyExtractor = async <C extends ParamContext>(res: uws.HttpResponse): Promise<Buffer> => {
     if (res.extractedBody) {
         return res.extractedBody;
@@ -48,9 +48,11 @@ export const bodyExtractor = async <C extends ParamContext>(res: uws.HttpRespons
         });
     });
 };
-
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function jsonResponse(status: string, result: Record<string, any>): (response: uws.HttpResponse) => void;
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function jsonResponse(status: string, result: Record<string, any>, res: uws.HttpResponse): void;
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function jsonResponse(status: string, result: Record<string, any>, res?: uws.HttpResponse) {
     const createResponse = (response: uws.HttpResponse) => {
         if (!response.aborted) {
@@ -59,7 +61,7 @@ export function jsonResponse(status: string, result: Record<string, any>, res?: 
     };
     return res ? createResponse(res) : createResponse;
 }
-
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const errorResponse = (error: any) =>
     jsonResponse(error?.status ?? '500 Internal Server Error', {
         code: error?.status ? parseInt(error?.status) : 500,
@@ -167,7 +169,6 @@ export const createServer = () => {
         finalHandler: RouteHandler<R, C3, C4>,
     ): void;
     function get<R extends string>(route: R, ...handlers: Array<RouteMiddleware<R> | RouteHandler<R>>): void {
-        //@ts-ignore
         app = app.get(route, handleRoute(route, ...handlers));
     }
 
@@ -193,7 +194,6 @@ export const createServer = () => {
         finalHandler: RouteHandler<R, C3, C4>,
     ): void;
     function post<R extends string>(route: R, ...handlers: Array<RouteMiddleware<R> | RouteHandler<R>>): void {
-        //@ts-ignore
         app = app.post(route, handleRoute(route, ...handlers));
     }
 
@@ -219,7 +219,6 @@ export const createServer = () => {
         finalHandler: RouteHandler<R, C3, C4>,
     ): void;
     function patch<R extends string>(route: R, ...handlers: Array<RouteMiddleware<R> | RouteHandler<R>>): void {
-        //@ts-ignore
         app = app.patch(route, handleRoute(route, ...handlers));
     }
 
@@ -245,7 +244,6 @@ export const createServer = () => {
         finalHandler: RouteHandler<R, C3, C4>,
     ): void;
     function put<R extends string>(route: R, ...handlers: Array<RouteMiddleware<R> | RouteHandler<R>>): void {
-        //@ts-ignore
         app = app.put(route, handleRoute(route, ...handlers));
     }
 
@@ -271,7 +269,6 @@ export const createServer = () => {
         finalHandler: RouteHandler<R, C3, C4>,
     ): void;
     function del<R extends string>(route: R, ...handlers: Array<RouteMiddleware<R> | RouteHandler<R>>): void {
-        //@ts-ignore
         app = app.del(route, handleRoute(route, ...handlers));
     }
 

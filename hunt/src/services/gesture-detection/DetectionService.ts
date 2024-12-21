@@ -28,10 +28,13 @@ const generateGesture = async (address: string): Promise<{ gesture: string; emoj
 
 export class DetectionService implements IGestureDetectionService {
     private initializationPromise: Promise<void>;
+
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     detector: any;
 
     init = async (): Promise<void> => {
         if (!this.initializationPromise) {
+            //eslint-disable-next-line no-async-promise-executor
             this.initializationPromise = new Promise(async (resolve) => {
                 await tf.setBackend('cpu');
                 const model = handPoseDetection.SupportedModels.MediaPipeHands;
@@ -39,6 +42,7 @@ export class DetectionService implements IGestureDetectionService {
                     runtime: 'tfjs',
                     modelType: 'full',
                 };
+                //eslint-disable-next-line @typescript-eslint/no-explicit-any
                 this.detector = await handPoseDetection.createDetector(model, detectorConfig as any);
                 resolve();
             });
@@ -49,7 +53,7 @@ export class DetectionService implements IGestureDetectionService {
     async detectGesture(image): Promise<string> {
         await this.init();
         try {
-            let buf = Buffer.from(image.replace(/^data:image\/\w+;base64,/, ''), 'base64');
+            const buf = Buffer.from(image.replace(/^data:image\/\w+;base64,/, ''), 'base64');
 
             await tf.setBackend('tensorflow');
             const tfimage = tfn.node.decodeImage(buf);
