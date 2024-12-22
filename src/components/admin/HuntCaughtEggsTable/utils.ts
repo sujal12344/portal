@@ -40,7 +40,7 @@ export const syntaxHighlight = (
         });
 
 export const getStaticMap = ({ coordinates: [lng, lat] }: TLocation): string =>
-    `//maps.googleapis.com/maps/api/staticmap?&size=320x480&center=${lat},${lng}&zoom=15&style=visibility:&style=feature:water%7Celement:geometry%7Cvisibility:on&style=feature:landscape%7Celement:geometry%7Cvisibility:on&markers=anchor:center%7Cicon:https://wavesducks.com/static/img/hunt/mini-golden-egg.png%7C${lat},${lng}&key=${process.env.GMAPS_API_KEY}`;
+    `//maps.googleapis.com/maps/api/staticmap?&size=320x480&center=${lat},${lng}&zoom=15&style=visibility:&style=feature:water%7Celement:geometry%7Cvisibility:on&style=feature:landscape%7Celement:geometry%7Cvisibility:on&markers=anchor:center%7Cicon:https://wavesducks.com/static/img/hunt/mini-golden-egg.png%7C${lat},${lng}&key=${import.meta.env.GMAPS_API_KEY}`;
 
 export const getMapLink = ({ coordinates: [lng, lat] }: TLocation): string =>
     `//www.google.com/maps/place/${lat},${lng}`;
