@@ -11,6 +11,7 @@ COPY ./locar-1.0.0.tgz /app/
 RUN yarn --prod
 COPY ./public /app/public
 COPY ./src /app/src
+COPY ./backend /app/backend
 COPY ./shared /app/shared
 COPY ./*.js /app/
 COPY ./.env.production /app/
