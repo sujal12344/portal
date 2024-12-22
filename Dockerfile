@@ -2,12 +2,13 @@
 FROM node:18.20 AS build-stage-vite
 
 WORKDIR /app
+COPY ./locar-1.0.0.tgz /app/
 COPY package.json /app/
 COPY tsconfig.json /app/
 COPY vite.config.ts /app/
 COPY vite-env.d.ts /app/
 COPY yarn.lock /app/
-COPY ./locar-1.0.0.tgz /app/
+
 RUN yarn
 COPY ./public /app/public
 COPY ./src /app/src
