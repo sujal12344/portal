@@ -34,7 +34,7 @@ jobs:
         run: |
           if git show-ref --tags "refs/tags/web/current" >/dev/null 2>&1
             then
-                if git diff --shortstat web/current -- shared/ src/ backend/ public/ yarn.lock .github | grep ""; then
+                if git diff --shortstat web/current -- shared/ src/ backend/ public/ yarn.lock .github Dockerfile | grep ""; then
                         echo "::set-output name=has-changes::true";
                       else
                         echo "::set-output name=has-changes::false";

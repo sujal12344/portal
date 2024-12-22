@@ -1,5 +1,5 @@
 
-FROM node:18 AS build-stage-vite
+FROM node:18.20 AS build-stage-vite
 
 WORKDIR /app
 COPY package.json /app/
@@ -8,7 +8,7 @@ COPY vite.config.ts /app/
 COPY vite-env.d.ts /app/
 COPY yarn.lock /app/
 COPY ./locar-1.0.0.tgz /app/
-RUN yarn --prod
+RUN yarn
 COPY ./public /app/public
 COPY ./src /app/src
 COPY ./backend /app/backend
@@ -16,11 +16,12 @@ COPY ./shared /app/shared
 COPY ./*.js /app/
 COPY ./.env.production /app/
 #COPY ./.env.development /app/
+COPY index.html /app/
 RUN export NODE_OPTIONS="--max-old-space-size=12000"
 RUN yarn build
 
 
-FROM node:18-slim
+FROM node:18.20-slim
 RUN apt-get update \
     && apt-get install -y wget gnupg \
     && wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add - \
