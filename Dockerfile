@@ -1,9 +1,11 @@
 
-FROM node:18 AS build-stage
+FROM node:18 AS build-stage-vite
 
 WORKDIR /app
 COPY package.json /app/
 COPY tsconfig.json /app/
+COPY vite.config.ts /app/
+COPY vite-env.d.ts /app/
 COPY yarn.lock /app/
 COPY ./locar-1.0.0.tgz /app/
 RUN yarn --prod
@@ -12,7 +14,7 @@ COPY ./src /app/src
 COPY ./shared /app/shared
 COPY ./*.js /app/
 COPY ./.env.production /app/
-COPY ./.env.development /app/
+#COPY ./.env.development /app/
 RUN export NODE_OPTIONS="--max-old-space-size=12000"
 RUN yarn build
 
@@ -26,11 +28,11 @@ RUN apt-get update \
     && apt-get install -y google-chrome-stable fonts-ipafont-gothic fonts-wqy-zenhei fonts-thai-tlwg fonts-kacst fonts-freefont-ttf libxss1 libxshmfence1 libglu1 \
       --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
-COPY ./locar-1.0.0.tgz /app/
+#COPY ./locar-1.0.0.tgz /app/
 ENV NODE_OPTIONS="--max-old-space-size=4000"
 RUN npm install pm2 -g && pm2 install pm2-logrotate
 COPY yarn.lock /app/
-COPY --from=build-stage /app/build/ /app/build
+COPY --from=build-stage-vite /app/dist/ /app/build
 COPY ./src /app/src
 COPY ./backend /app/backend
 COPY ./shared /app/shared
