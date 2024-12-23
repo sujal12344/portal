@@ -2,12 +2,8 @@
 import { EGG_DECIMALS } from '$shared/constants';
 import CommonAuctionService from '$shared/services/auction';
 import Cache from '$shared/structures/Cache';
-import type { ICachedMarketplace } from '$shared/types';
-import {
-    ICachedMyRentedDucksResponse,
-    ICachedRentalMarketplace,
-    ICachedRentalMarketplaceResponse,
-} from '$shared/types/marketplaces';
+import type { ICachedMarketplace, ICachedRentalMarketplaceV2 } from '$shared/types';
+import { ICachedMyRentedDucksResponse, ICachedRentalMarketplaceResponse } from '$shared/types/marketplaces';
 import { urlString } from '$shared/utils';
 
 import { Filters } from '$/pages/MarketplaceRental/state/filters';
@@ -54,7 +50,7 @@ class FrontendAuctionService extends CommonAuctionService {
         sort: { orderBy: string; orderByAsc: boolean },
         page = 1,
         size = 10,
-    ): Promise<Partial<ICachedRentalMarketplace>> => {
+    ): Promise<Partial<ICachedRentalMarketplaceV2>> => {
         try {
             const {
                 data: { data: ducks, pagination },
@@ -90,7 +86,7 @@ class FrontendAuctionService extends CommonAuctionService {
         }
     };
 
-    fetchCachedMarketplaceRentalMyDucks = async (userAddress: string): Promise<Partial<ICachedRentalMarketplace>> => {
+    fetchCachedMarketplaceRentalMyDucks = async (userAddress: string): Promise<Partial<ICachedRentalMarketplaceV2>> => {
         try {
             const {
                 data: { data: { data: ducks, pagination } = { data: [] } },

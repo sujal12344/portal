@@ -53,7 +53,7 @@ export interface IProps {
     footerEl?: ReactNode;
 }
 
-const Duckv2: FC<IProps> = (props) => {
+const DuckV2: FC<IProps> = (props) => {
     const {
         isAuth,
         disabled,
@@ -260,4 +260,4 @@ const Duckv2: FC<IProps> = (props) => {
     );
 };
 
-export default Duckv2;
+export default DuckV2;

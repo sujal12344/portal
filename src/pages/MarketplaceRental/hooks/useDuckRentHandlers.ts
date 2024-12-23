@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import { useHistory } from 'react-router';
 
 import { ICachedMarketplaceDuck } from '$shared/types';
+import { ICachedMarketplaceDuckV2 } from '$shared/types/marketplaces';
 
 import { ROUTES } from '$/constants';
 import { marketplaceOffersQueryKey } from '$/hooks/marketplace-rental';
@@ -22,7 +23,7 @@ import showError from '$/utils/showError';
 import { getDuckRentFee } from '../utils';
 
 const useDuckRentHandlers = (): {
-    handleRent: (duck: ICachedMarketplaceDuck) => void;
+    handleRent: (duck: ICachedMarketplaceDuckV2) => void;
     handleSendBack: (duckId: string) => void;
     handleClaimBack: (duckId: string) => void;
     isModalOpened: boolean;

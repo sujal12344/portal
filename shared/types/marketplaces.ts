@@ -224,9 +224,8 @@ export interface ICachedMarketplace {
     items: ICachedMarketplaceItem[];
     petes: ICachedMarketplaceItem[];
 }
-
-export interface ICachedRentalMarketplace {
-    ducks: ICachedMarketplaceDuck[];
+export interface ICachedRentalMarketplaceV2 {
+    ducks: ICachedMarketplaceDuckV2[];
     pagination: { page: number; pageSize: number; totalSize: number };
 }
 

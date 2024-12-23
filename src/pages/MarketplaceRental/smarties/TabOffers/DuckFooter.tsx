@@ -2,8 +2,7 @@ import dayjs from 'dayjs';
 import { Trans } from 'react-i18next';
 
 import { ONE_DAY } from '$shared/constants';
-import { ICachedMarketplaceDuck } from '$shared/types';
-import { RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
+import { ICachedMarketplaceDuckV2, RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
 
 import { DATE_EUROPE, ROUTES } from '$/constants';
 import CardFooterButton from '$/pages/Marketplace/components/CardFooterButton';
@@ -13,14 +12,14 @@ import getUrl from '$/utils/getUrl';
 import st from './TabOffers.module.scss';
 
 interface DuckFooterProps {
-    item: ICachedMarketplaceDuck;
-    onRent: (duck: ICachedMarketplaceDuck) => void;
+    item: ICachedMarketplaceDuckV2;
+    onRent: (duck: ICachedMarketplaceDuckV2) => void;
     onClaimBack: (duckId: string) => void;
     activeTab: RentalplaceView;
 }
 
 const DuckFooter = ({ activeTab, item, onRent, onClaimBack }: DuckFooterProps): TDuckCardFooter => {
-    const { assetId, rewardRatio, lockDuration, status, rentedAt } = item as ICachedMarketplaceDuck;
+    const { assetId, rewardRatio, lockDuration, status, rentedAt } = item as ICachedMarketplaceDuckV2;
 
     const to = getUrl(ROUTES.DUCK, { nftId: assetId, tab: EDuckTabs.MAIN });
 

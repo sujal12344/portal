@@ -54,7 +54,7 @@ export type {
     ICachedMarketplaceMutant,
     ICachedMarketplaceBid,
     IDuckStrategy,
-    ICachedRentalMarketplace,
+    ICachedRentalMarketplaceV2,
 } from './marketplaces';
 export type { IMaxToFeedWithSignature } from './feeds';
 export type {

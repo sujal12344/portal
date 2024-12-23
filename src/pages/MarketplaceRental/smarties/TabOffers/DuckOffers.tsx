@@ -1,12 +1,13 @@
 import { RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
 
-import { CardsContainer, Duck } from '$/components/Cards';
+import { CardsContainer } from '$/components/Cards';
 import TabsMenu from '$/components/TabsMenu';
 import CollapsablePagination from '$/components/common/CollapsablePagination';
 import Spinner from '$/components/common/Spinner';
 import usePrice from '$/hooks/exchangers/usePrice';
 import { useMarketplaceRentalOffers } from '$/hooks/marketplace-rental';
 import useAuth from '$/hooks/useAuth';
+import MarketplaceDuck from '$/components/Cards/DuckMarketplace/DuckMarketplace';
 
 import CardDuckHunt from '../../components/CardDuckHunt';
 import GuaranteeModal from '../../components/GuaranteeModal';
@@ -39,6 +40,7 @@ const DuckOffers = (): JSX.Element => {
     const { currentPage, pagesNumber, handlePrevPageClick, handleNextPageClick, handleOnPageClick } = usePaginationData(
         pagination?.totalSize ?? 0,
     );
+
     const {
         handleRent,
         handleClaimBack,
@@ -92,8 +94,9 @@ const DuckOffers = (): JSX.Element => {
             <CardsContainer className={st.cardsContainer}>
                 {offersOnPage.map((item) => {
                     const { assetId, strategy: itemStrategy, status } = item;
+                    if (!assetId) return;
                     return (
-                        <Duck
+                        <MarketplaceDuck
                             isAuth
                             key={assetId}
                             params={item}
@@ -107,7 +110,7 @@ const DuckOffers = (): JSX.Element => {
                             overlay={status === RentalDuckStatus.RENTED && <RentedItemTooltip {...itemStrategy} />}
                         >
                             <CardDuckHunt itemStrategy={itemStrategy} />
-                        </Duck>
+                        </MarketplaceDuck>
                     );
                 })}
             </CardsContainer>
