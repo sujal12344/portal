@@ -2808,6 +2808,7 @@
         "popover_header": "Necesitas tener:",
         "modal_success_text": "Has recibido un {{ item }} y 1 exp!",
         "check_ducks": "Por favor, verifica si la selección de los patos es correcta.",
+        "non_sufficient_funds": "Fondos insuficientes. Por favor, asegúrese de tener suficiente saldo antes de proceder con la transacción.",
         "select_ducklings": "Seleccionar patitos",
         "select_duck": "Seleccionar pato",
         "select_duck_description": "Seleccione un pato que no sea génesis. La suma de las generaciones de sus patos debe ser al menos 12"

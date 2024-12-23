@@ -1419,7 +1419,8 @@
         "craft_btn": "아이템 제작",
         "popover_header": "다음이 필요합니다:",
         "modal_success_text": "{{ item }}와 1 경험치를 획득했습니다!",
-        "check_ducks": "오리 선택이 정확한지 확인해주세요."
+        "check_ducks": "오리 선택이 정확한지 확인해주세요.",
+        "non_sufficient_funds": "잔액 부족. 거래를 진행하기 전에 충분한 잔액이 있는지 확인하세요."
     },
     "super_rare": {
         "sold": "판매됨",

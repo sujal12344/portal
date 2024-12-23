@@ -11,6 +11,7 @@ import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import pricesAndBalanceService from '$/services/api/prices-and-balance';
 
 import { RecipeDataProps } from '../../assets/types';
 import st from './TransactionButton.module.scss';
@@ -74,6 +75,14 @@ const TransactionButton = ({
     );
 
     const onCraftItem = useEffectiveCallback(async () => {
+        const balance = await pricesAndBalanceService.getAssetBalance(assetId, userAddress);
+
+        if (balance < assetValue) {
+            showErrorMessage(t, 'item_crafting.non_sufficient_funds');
+            onResetSummedValue();
+            return;
+        }
+
         if (
             (ducklingPercentage !== undefined && summedSelectedBabyDucksValue === 0) ||
             (ducklingPercentage !== undefined && ducklingPercentage > summedSelectedBabyDucksValue) ||
