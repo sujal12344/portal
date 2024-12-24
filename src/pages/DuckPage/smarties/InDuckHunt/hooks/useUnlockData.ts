@@ -49,7 +49,7 @@ const useUnlockData = (
     const endTime = canBeUnstakenAt || lockedTillDateTimestamp || 0;
     const [timeLeft, setTimeLeft] = useState<number>(() => endTime - Date.now());
     const isFinished = timeLeft <= 1000;
-    const canBeRequestedForUnstake = new Date() >= new Date(lockedTillDate);
+    const canBeRequestedForUnstake = new Date() >= new Date(lockedTillDateTimestamp);
 
     useInterval(() => setTimeLeft(endTime - Date.now()), isFinished ? null : 1000);
 
