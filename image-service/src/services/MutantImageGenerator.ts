@@ -1,4 +1,3 @@
-import { Worlds } from '$shared/enums';
 import type { DuckConnections } from '$shared/types';
 
 import type { MutariumProperties, StakingItemProperties } from '../types';
@@ -7,7 +6,6 @@ import { COMMON_DUCK_STYLE, DUCK_PARAMETER } from './imageGenerator/constants';
 import { fileResolver, folderContents, readFile } from '../utils';
 import { CANINE_PARAMETER, COMMON_CANINE_STYLE } from './imageGenerator/constantsCanine';
 import { COMMON_FELINE_STYLE, FELINE_PARAMETER } from './imageGenerator/constantsFeline';
-
 
 const STYLES = folderContents('/styles');
 const ITEMS = folderContents('/items');
@@ -32,8 +30,6 @@ class MutantImageGenerator {
 
     protected mutariumProperties?: MutariumProperties;
 
-    protected world?: Worlds;
-
     protected druck?: string;
 
     protected items?: DuckConnections;
@@ -49,24 +45,19 @@ class MutantImageGenerator {
         options: {
             mutariumColor?: string;
             mutariumProperties?: StakingItemProperties;
-            world?: Worlds;
             druck?: string;
             items?: DuckConnections;
             grayscale?: boolean;
         } = {},
     ) {
         const druck = options.druck ?? '1';
-        const isInWorld = options.world !== Worlds.None;
         this.countStyle = 0;
         this.classStyle = '';
         this.genotype = genotype;
         this.geneParts = genotype.split('').map((gene) => (gene !== 'I' ? gene : `I_${druck}`));
-        this.isPerched = !isInWorld && !!options.mutariumColor;
+        this.isPerched = !!options.mutariumColor;
         this.mutariumColor = options.mutariumColor ?? null;
-        this.mutariumProperties = !isInWorld
-            ? (options.mutariumProperties as MutariumProperties)
-            : { styles: '', image: '' };
-        this.world = options.world ?? Worlds.None;
+        this.mutariumProperties = options.mutariumProperties as MutariumProperties;
         this.druck = druck;
         this.items = options.items ?? {};
         this.grayscale = options.grayscale;
