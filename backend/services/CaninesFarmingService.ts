@@ -9,6 +9,8 @@ class BackendCaninesFarmingService extends CommonAnimalsFarmingService {
 
     FARMING_ITEM_NAME = 'perch';
 
+    FARMING_CALCULATION_VALUE = Number(process.env.FARMING_CALCULATION_VALUE);
+
     protected helperService = helperService;
 }
 

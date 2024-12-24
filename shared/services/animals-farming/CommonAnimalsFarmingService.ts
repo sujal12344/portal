@@ -21,6 +21,7 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
     protected abstract DAPP_ADDRESS: addressId;
     abstract FARMING_ITEM_NAME: string;
     private farmingGlobalsCache = new Cache<IFarmingGlobalsV2>({ ttl: 5_000 });
+    abstract FARMING_CALCULATION_VALUE: number;
 
     private addEntry = (
         record: IFarmingEntriesV2,
@@ -287,7 +288,7 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
         }
 
         const height = await this.helperService.getBlockchainHeight();
-        const multplier = ((height - Number(process.env.FARMING_CALCULATION_VALUE)) * 100) / (60 * 24 * 30 * 3);
+        const multplier = ((height - this.FARMING_CALCULATION_VALUE) * 100) / (60 * 24 * 30 * 3);
         const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
         const estimatedBasePower = basePower || (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
         return {

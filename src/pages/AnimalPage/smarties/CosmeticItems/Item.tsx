@@ -25,7 +25,6 @@ interface IProps {
 const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableItems, disabled }) => {
     const { t } = useTranslation();
     const { isOpen, ref, setOpen } = useToggleOpen();
-    console.log(name, assetId);
     const handleSelectClick = useEffectiveCallback(() => {
         if (!assetId && (isLocked || disabled)) {
             return;
