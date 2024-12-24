@@ -31,7 +31,7 @@ const LeftTabContent = ({ url, isMutantEnabled }: LeftTabContentProps): JSX.Elem
     const { t } = useTranslation();
     const { openFixGeneModal, setOpenFixGeneModal } = useContext(claimContext);
     const { data: items } = useArtefactUserV2(userAddress);
-    const fixGeneItem = items === undefined ? ({} as IArtefactV2) : items.find((item) => item.type === 'ART-FIXGENE');
+    const fixGeneItem = items === undefined ? ({} as IArtefactV2) : items.find((item) => item.name === 'ART-FIXGENE');
     const { animal } = useContext(claimContext);
 
     const commonAnimalsDescription = (
