@@ -46,13 +46,13 @@ StatisticsRoutes.get('/statistics/owners', async (req, res) => {
 });
 
 StatisticsRoutes.get('/statistics/dapps', async (req, res) => {
-    const dapps = ADDRESS[process.env.NODE_ENV.toUpperCase()];
+    const dapps = ADDRESS[process.env.ENV_TYPE.toUpperCase()];
 
     res.json({ dapps });
 });
 
 StatisticsRoutes.get('/statistics/eggs', async (req, res) => {
-    const EGG_ASSET_ID = ASSET[process.env.NODE_ENV.toUpperCase()].EGG;
+    const EGG_ASSET_ID = ASSET[process.env.ENV_TYPE.toUpperCase()].EGG;
     const data = await cacheService.fetchRichlist();
     const wallets = data.filter((item) => item.excluded).map((item) => item.address);
     const eggData = await axios.get(`${NODE_URL}/assets/details/${EGG_ASSET_ID}`);
@@ -68,7 +68,7 @@ StatisticsRoutes.get('/statistics/eggs', async (req, res) => {
         }),
     ).then((balances) => balances.reduce((sum, balance) => sum + balance, 0));
 
-    res.json({ totalCirculatingEggs: eggsInGame - totalWalletsBalance, maxEggsSupply: 600_000 });
+    res.json({ totalCirculatingEggs: (eggsInGame - totalWalletsBalance) / 1e8, maxEggsSupply: eggsInGame / 1e8 });
 });
 
 StatisticsRoutes.get('/statistics/craft', async (req, res) => {

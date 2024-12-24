@@ -72,11 +72,11 @@ const Pool: FC = () => {
                 <div className={st.totalsCent}>
                     <TotalItem
                         title={t('statistics.total_item.total_circulating_eggs')}
-                        value={String(eggsData ? (eggsData.totalCirculatingEggs / EGG_DECIMALS).toFixed(4) : 0)}
+                        value={String(eggsData ? eggsData.totalCirculatingEggs.toFixed(4) : 0)}
                     />
                     <TotalItem
                         title={t('statistics.total_item.max_eggs_supply')}
-                        value={String(eggsData?.maxEggsSupply || 600_000)}
+                        value={String(eggsData?.maxEggsSupply.toFixed(4) || 600_000)}
                     />
                 </div>
             </div>

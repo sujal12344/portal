@@ -21,7 +21,7 @@ const Statistics: FC = () => {
     const timeSeries = nftsStatistics.map((nftStatistic) => ({ type: nftStatistic.type, ...nftStatistic.timeSeries }));
     return (
         <div className={st.container}>
-            <h2 className={st.label}>All Time</h2>
+            <h2 className={st.label}>{t('statistics.all_time')}</h2>
             <div className={st.totals}>
                 {totalItemsAllTime.map((totalItems) => (
                     <div key={totalItems.type}>
@@ -41,7 +41,7 @@ const Statistics: FC = () => {
                 ))}
             </div>
 
-            <h2 className={st.label}>Last Month</h2>
+            <h2 className={st.label}>{t('statistics.last_month')}</h2>
             <div className={st.totals}>
                 {totalItemsLastMonth.map((totalItems) => (
                     <div key={totalItems.type}>

@@ -88,7 +88,14 @@ class BackendUrlRecord extends CommonUrlRecord {
     }
 
     get CACHE_READER_URL() {
-        return process.env.CACHE_READER_URL || (isDevOnlyEnv() ? 'http://localhost:8005' : 'http://cache-reader:8005');
+        return (
+            process.env.CACHE_READER_URL ||
+            (isDevOnlyEnv()
+                ? 'http://localhost:8005'
+                : isTestOnlyEnv()
+                  ? 'https://cache.staging.wavesducks.com'
+                  : 'https://cache.wavesducks.com')
+        );
     }
 
     get CACHE_WRITER_URL() {
