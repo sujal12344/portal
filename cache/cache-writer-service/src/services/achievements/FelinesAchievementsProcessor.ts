@@ -6,6 +6,7 @@ const felinesAchievementsPermission: AchievementsPermissions = {
     first: true,
     total100: true,
     xmasrage: false,
+    xmas: true,
     valentine: false,
     hween: true,
     grownup: false,

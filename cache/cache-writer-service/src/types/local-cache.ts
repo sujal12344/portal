@@ -31,6 +31,7 @@ export type AchievementsPermissions = {
     first: boolean;
     total100: boolean;
     xmasrage: boolean;
+    xmas: boolean;
     valentine: boolean;
     hween: boolean;
     grownup: boolean;

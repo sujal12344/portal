@@ -242,11 +242,11 @@ abstract class AnimalsAchievementsProcessor {
             achievementsUpdater.add(animal.assetId, 'millesimal');
         }
 
-        if (this.createdOnXmas(animal) && this.achievementsPermissison.xmasrage) {
+        if (this.createdOnXmas(animal)) {
             let eventYear = animal.createdAt.getUTCFullYear();
-            if (eventYear === 2021) {
+            if (eventYear === 2021 && this.achievementsPermissison.xmasrage) {
                 achievementsUpdater.add(animal.assetId, `xmasrage`);
-            } else if (eventYear !== 2022) {
+            } else if (eventYear !== 2022 && this.achievementsPermissison.xmas) {
                 if (animal.createdAt.getUTCMonth() == 0) eventYear = eventYear - 1;
                 achievementsUpdater.add(animal.assetId, `xmas${String(eventYear).slice(-2)}`);
             }
@@ -383,12 +383,13 @@ abstract class AnimalsAchievementsProcessor {
                 achievementsUpdater.add(animal.assetId, 'millesimal');
             }
 
-            if (this.createdOnXmas(animal) && this.achievementsPermissison.xmasrage) {
-                const eventYear = String(animal.createdAt.getUTCFullYear()).slice(-2);
-                if (eventYear === '21') {
+            if (this.createdOnXmas(animal)) {
+                let eventYear = animal.createdAt.getUTCFullYear();
+                if (eventYear === 2021 && this.achievementsPermissison.xmasrage) {
                     achievementsUpdater.add(animal.assetId, `xmasrage`);
-                } else if (eventYear !== '22') {
-                    achievementsUpdater.add(animal.assetId, `xmas${eventYear}`);
+                } else if (eventYear !== 2022 && this.achievementsPermissison.xmas) {
+                    if (animal.createdAt.getUTCMonth() == 0) eventYear = eventYear - 1;
+                    achievementsUpdater.add(animal.assetId, `xmas${String(eventYear).slice(-2)}`);
                 }
             }
 

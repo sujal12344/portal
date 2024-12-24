@@ -6,6 +6,7 @@ const mutantsAchievementsPermission: AchievementsPermissions = {
     first: true,
     total100: true,
     xmasrage: true,
+    xmas: true,
     valentine: true,
     hween: true,
     grownup: false,
