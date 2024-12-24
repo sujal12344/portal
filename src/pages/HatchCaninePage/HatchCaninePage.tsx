@@ -4,7 +4,6 @@ import Button from '$/components/common/Button';
 import useCanineHatchPrice from '$/hooks/prices/useCanineHatchPrice';
 import artefactService from '$/services/api/artefact';
 import useAuth from '$/hooks/useAuth';
-import useArtefactUser from '$/hooks/items/useArtefactUser';
 import { fixFloatRoundUp } from '$/utils/formatNumber';
 import babyCanine from '$/assets/svg/baby-canine.svg';
 
@@ -13,6 +12,7 @@ import st from '../HatchPage/HatchPage.module.scss';
 import HatchingAnimal from './HatchingCanine';
 import { cardsData } from './config';
 import usePageData from './hooks/usePageData';
+import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 
 const HatchCaninePage = (): JSX.Element => {
     const { t } = useTranslation();
@@ -20,8 +20,8 @@ const HatchCaninePage = (): JSX.Element => {
     const canineHatchPrice = useCanineHatchPrice();
     const canineHatchCouponImage = artefactService.getItemImage('ART-CANCPN');
     const { userAddress } = useAuth();
-    const { data: artefacts } = useArtefactUser(userAddress);
-    const canineCoupon = artefacts?.find((item) => item.type === 'ART-CANCPN');
+    const { data: artefacts } = useArtefactUserV2(userAddress);
+    const canineCoupon = artefacts?.find((item) => item.name === 'ART-CANCPN');
 
     const buyCanineButton = (): JSX.Element => (
         <div className={st.buttonsContainer}>

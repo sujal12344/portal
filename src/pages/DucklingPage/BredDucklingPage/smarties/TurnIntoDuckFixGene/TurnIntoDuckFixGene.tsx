@@ -15,8 +15,9 @@ import { useRouteParams } from '$/hooks/react-router';
 
 import st from './TurnIntoDuckFixGene.module.scss';
 import ApplyFixGeneModalContent from './hooks/ApplyFixGeneModalContent';
+import { IArtefactV2 } from '$shared/types/items';
 
-const TurnIntoDuckFixGene = ({ fixGeneItem }: { fixGeneItem: IArtefact | undefined }): JSX.Element | null => {
+const TurnIntoDuckFixGene = ({ fixGeneItem }: { fixGeneItem: IArtefactV2 | undefined }): JSX.Element | null => {
     const [openModal, setOpenModal] = useState(false);
     const { nftId } = useRouteParams(ROUTES.DUCKLING);
     const { data: duckling } = useBabyDuckDetails(nftId);

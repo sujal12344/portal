@@ -2,13 +2,11 @@ import { generatePath } from 'react-router';
 import { Redirect } from 'react-router-dom';
 
 import { DUCK_GENERATION_NAMES } from '$shared/constants';
-import { IArtefact } from '$shared/types';
 
 import Preloader from '$/components/common/Preloader';
 import Tag from '$/components/common/Tag';
 import { ROUTES } from '$/constants';
 import useBabyDuckDetails from '$/hooks/baby-ducks/useBabyDuckDetails';
-import useArtefactUser from '$/hooks/items/useArtefactUser';
 import { useRouteParams } from '$/hooks/react-router';
 import useAuth from '$/hooks/useAuth';
 
@@ -21,6 +19,8 @@ import Feed from './smarties/Feed';
 import TurnIntoDuck from './smarties/TurnIntoDuck';
 import TurnIntoDuckFixGene from './smarties/TurnIntoDuckFixGene/TurnIntoDuckFixGene';
 import TurnIntoDuckFreeGene from './smarties/TurnIntoDuckFreeGene/TurnIntoDuckFreeGene';
+import { IArtefactV2 } from '$shared/types/items';
+import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 
 const BredDucklingPage = (): JSX.Element => {
     const { nftId } = useRouteParams(ROUTES.DUCKLING);
@@ -37,10 +37,10 @@ const BredDucklingPage = (): JSX.Element => {
         blacklisted,
     } = duckling ?? {};
     const isOwner = owner === userAddress;
-    const { data: items } = useArtefactUser(userAddress);
+    const { data: items } = useArtefactUserV2(userAddress);
 
-    const freeGeneItem = items === undefined ? ({} as IArtefact) : items.find((item) => item.type === 'ART-FREEGENE');
-    const fixGeneItem = items === undefined ? ({} as IArtefact) : items.find((item) => item.type === 'ART-FIXGENE');
+    const freeGeneItem = items === undefined ? ({} as IArtefactV2) : items.find((item) => item.type === 'ART-FREEGENE');
+    const fixGeneItem = items === undefined ? ({} as IArtefactV2) : items.find((item) => item.type === 'ART-FIXGENE');
     if (isLoading) {
         return <Preloader />;
     }

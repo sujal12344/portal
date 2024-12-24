@@ -4,7 +4,6 @@ import Button from '$/components/common/Button';
 import useFelineHatchPrice from '$/hooks/prices/useFelineHatchPrice';
 import artefactService from '$/services/api/artefact';
 import useAuth from '$/hooks/useAuth';
-import useArtefactUser from '$/hooks/items/useArtefactUser';
 import babyFeline from '$/assets/svg/baby-feline.svg';
 
 import HatchPage from '../HatchPage';
@@ -12,6 +11,7 @@ import st from '../HatchPage/HatchPage.module.scss';
 import HatchingFeline from './HatchingFeline';
 import { cardsData } from './config';
 import usePageData from './hooks/usePageData';
+import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 
 const HatchFelinePage = (): JSX.Element => {
     const { t } = useTranslation();
@@ -19,8 +19,8 @@ const HatchFelinePage = (): JSX.Element => {
     const felineHatchPrice = useFelineHatchPrice();
     const felineHatchCouponImage = artefactService.getItemImage('ART-FELCPN');
     const { userAddress } = useAuth();
-    const { data: artefacts } = useArtefactUser(userAddress);
-    const felineCoupon = artefacts?.find((item) => item.type === 'ART-FELCPN');
+    const { data: artefacts } = useArtefactUserV2(userAddress);
+    const felineCoupon = artefacts?.find((item) => item.name === 'ART-FELCPN');
 
     const buyFelinesButton = (): JSX.Element => (
         <div className={st.buttonsContainer}>

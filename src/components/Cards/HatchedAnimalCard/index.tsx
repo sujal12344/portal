@@ -26,6 +26,8 @@ import { showSuccessMessage } from '$/services/utils';
 
 import { Card } from '../Card';
 import st from './HatchedAnimalCard.module.scss';
+import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
+import { IArtefactV2 } from '$shared/types/items';
 
 interface IProps {
     animalClaimedSwalOptions;
@@ -49,10 +51,11 @@ const HatchedAnimalCard: FC<IProps> = ({
     const { userAddress } = useAuth();
     const { setAnimal } = useContext(claimContext);
     const { t } = useTranslation();
-    const { data: items } = useArtefactUser(userAddress);
+    const { data: items } = useArtefactUserV2(userAddress);
     const { setOpenFixGeneModal } = useContext(claimContext);
-    const freeGeneItem = items === undefined ? ({} as IArtefact) : items.find((item) => item.type === 'ART-FREEGENE');
-    const fixGeneItem = items === undefined ? ({} as IArtefact) : items.find((item) => item.type === 'ART-FIXGENE');
+    const freeGeneItem = items === undefined ? ({} as IArtefactV2) : items.find((item) => item.name === 'ART-FREEGENE');
+    const fixGeneItem = items === undefined ? ({} as IArtefactV2) : items.find((item) => item.name === 'ART-FIXGENE');
+
     const animalTypeUpper = animalType.toUpperCase() as AnimalType;
     const { isLoading: isLoadingFreeGene, turnAnimalIntoAnimalFreeGene } = useFreeGene(
         freeGeneItem,

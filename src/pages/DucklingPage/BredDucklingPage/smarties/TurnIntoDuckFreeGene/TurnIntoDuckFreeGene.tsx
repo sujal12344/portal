@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
 
-import { IArtefact } from '$shared/types';
 import { AnimalType } from '$shared/types/animals';
 
 import Button from '$/components/common/Button';
@@ -20,9 +19,10 @@ import DuckPreview from '$/pages/HatchDuckPage/components/DuckPreview/DuckPrevie
 import { showSuccessMessage } from '$/services/utils';
 
 import st from './TurnIntoDuckFreeGene.module.scss';
+import { IArtefactV2 } from '$shared/types/items';
 
 interface Props {
-    item: IArtefact;
+    item: IArtefactV2;
 }
 const TurnIntoDuckFreeGene = ({ item }: Props): JSX.Element | null => {
     const { t } = useTranslation();

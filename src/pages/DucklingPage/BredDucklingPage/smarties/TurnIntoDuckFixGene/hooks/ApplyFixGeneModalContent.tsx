@@ -5,7 +5,6 @@ import { generatePath } from 'react-router';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
-import { IArtefact } from '$shared/types';
 import { AnimalColorsProps, AnimalType } from '$shared/types/animals';
 import { singularize, split } from '$shared/utils';
 
@@ -35,10 +34,11 @@ import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
 import Gene from './Gene';
 import classes from './Modal.module.css';
+import { IArtefactV2 } from '$shared/types/items';
 
 interface Props {
     activeBreedingTx: txId;
-    fixGeneItem: IArtefact | undefined;
+    fixGeneItem: IArtefactV2 | undefined;
     animalType: AnimalType;
     animalHatchedId?: string;
 }

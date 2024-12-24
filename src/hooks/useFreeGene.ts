@@ -29,6 +29,7 @@ import useOracleStaticValue from './oracle/useOracleStaticValue';
 import useAuth from './useAuth';
 import useEffectiveCallback from './useEffectiveCallback';
 import useInvalidateQueryCache from './useInvalidateQueryCache';
+import { IArtefactV2 } from '$shared/types/items';
 
 type Props = {
     turnAnimalIntoAnimalFreeGene: () => Promise<
@@ -42,7 +43,7 @@ type Props = {
 };
 
 const useFreeGene = (
-    item: IArtefact | undefined,
+    item: IArtefactV2 | undefined,
     txId: string | undefined,
     animalType: AnimalType,
     animalHatchedId?: string,
