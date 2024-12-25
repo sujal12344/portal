@@ -68,7 +68,6 @@ const CheckboxesSection: FC<IProps> = ({ className, items = [], paramName, title
         handleChangeParam(allValues);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [allValues, items]);
-
     return (
         <div className={className}>
             <div className={st.header}>
@@ -97,17 +96,19 @@ const CheckboxesSection: FC<IProps> = ({ className, items = [], paramName, title
             </div>
 
             {isCheckboxVisible ? (
-                items.map(({ title, name, type }) => (
-                    <Checkbox
-                        key={name}
-                        checked={currentParam.includes(name)}
-                        className={st.checkbox}
-                        name={name}
-                        onChange={handleChange}
-                    >
-                        {type && `${singularize(capitalize(type))}:`} {t(title)}
-                    </Checkbox>
-                ))
+                items
+                    .sort((a, b) => t(a.title).localeCompare(t(b.title)))
+                    .map(({ title, name, type }) => (
+                        <Checkbox
+                            key={name}
+                            checked={currentParam.includes(name)}
+                            className={st.checkbox}
+                            name={name}
+                            onChange={handleChange}
+                        >
+                            {type && `${singularize(capitalize(type))}:`} {t(title)}
+                        </Checkbox>
+                    ))
             ) : (
                 <div />
             )}
