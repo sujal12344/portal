@@ -6,7 +6,7 @@ import { Button } from 'reactstrap';
 import swal from '@sweetalert/with-react';
 
 import { DUCK_COLORS } from '$shared/constants';
-import { IArtefact, ILastBlockHeader, RebirthProps } from '$shared/types';
+import { ILastBlockHeader, RebirthProps } from '$shared/types';
 import { AnimalType } from '$shared/types/animals';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 import { singularize } from '$shared/utils';
@@ -38,6 +38,7 @@ import RebirthPreloader from './RebirthPreloader';
 import RebirthPreview from './RebirthPreview/RebirthPreview';
 import './Rebirth.scss';
 import HweraseModal from './HweraseModal/HweraseModal';
+import { IArtefactV2 } from '$shared/types/items';
 
 type RebirthPaths = 'rebirth-duck' | 'rebirth-turtle' | 'rebirth-canine' | 'rebirth-feline' | 'rebirth-mutant';
 
@@ -50,9 +51,9 @@ const RebirthPage = (): JSX.Element => {
     const [secondsRemaining, setSecondsRemaining] = useState(180);
     const [canBeClaimed, setCanBeClaimed] = useState(false);
     const [rebirth, setRebirth] = useState<RebirthProps | undefined>();
-    const [artDouble, setArtDouble] = useState<IArtefact | null>(null);
-    const [artHwerase, setArtHwerase] = useState<IArtefact | null>(null);
-    const [artHwrescue, setArtHwescue] = useState<IArtefact | null>(null);
+    const [artDouble, setArtDouble] = useState<IArtefactV2 | null>(null);
+    const [artHwerase, setArtHwerase] = useState<IArtefactV2 | null>(null);
+    const [artHwrescue, setArtHwescue] = useState<IArtefactV2 | null>(null);
     const [claimedResult, setClaimedResult] = useState(false);
     const [hasItem, setHasItem] = useState({ double: false, hwerase: false, hwescue: false });
     const [lastBlock, setLastBlock] = useState<ILastBlockHeader | null>(null);
@@ -255,10 +256,10 @@ const RebirthPage = (): JSX.Element => {
 
             const lastBlockData = await helperService.getBlockchainLastBlockHeader();
             const canBeClaimedStatus = rebirth.finishBlock ? lastBlockData.height >= rebirth.finishBlock : false;
-            const items = await artefactService.fetchAllArtefactsForUser(userAddress);
-            const artDouble = items.filter((item) => item.type === 'ART-GIFT_DOUBL' && !item.onSale);
-            const artHwerase = items.filter((item) => item.type === 'ART-HWERASE' && !item.onSale);
-            const artHwrescue = items.filter((item) => item.type === 'ART-HWRESCUE' && !item.onSale);
+            const items = await artefactService.fetchUserArtefacts(userAddress, true);
+            const artDouble = items.filter((item) => item.name === 'ART-GIFT_DOUBL');
+            const artHwerase = items.filter((item) => item.name === 'ART-HWERASE');
+            const artHwrescue = items.filter((item) => item.name === 'ART-HWRESCUE');
             if (artDouble.length > 0) {
                 setHasItem((prev) => ({ ...prev, double: true }));
                 setArtDouble(artDouble[0]);
@@ -424,7 +425,9 @@ const RebirthPage = (): JSX.Element => {
                                                     onClick={() => setOpenHweraseModal(true)}
                                                 >
                                                     <Trans i18nKey="rebirth.claim_using" />
-                                                    <Trans i18nKey={artHwerase?.title} />
+                                                    <Trans
+                                                        i18nKey={`artefacts.types.${artHwerase?.name.replace('-', '_').toLowerCase()}.title`}
+                                                    />
                                                 </Button>
                                             </div>
                                         )}
@@ -435,7 +438,9 @@ const RebirthPage = (): JSX.Element => {
                                                     onClick={() => finishRebirth(artHwrescue?.assetId)}
                                                 >
                                                     <Trans i18nKey="rebirth.claim_using" />
-                                                    <Trans i18nKey={artHwrescue?.title} />
+                                                    <Trans
+                                                        i18nKey={`artefacts.types.${artHwrescue?.name.replace('-', '_').toLowerCase()}.title`}
+                                                    />
                                                 </Button>
                                             </div>
                                         )}
@@ -450,7 +455,9 @@ const RebirthPage = (): JSX.Element => {
                                                     }
                                                 >
                                                     <Trans i18nKey="rebirth.claim_using" />
-                                                    <Trans i18nKey={artDouble?.title} />
+                                                    <Trans
+                                                        i18nKey={`artefacts.types.${artDouble?.name.replace('-', '_').toLowerCase()}.title`}
+                                                    />
                                                 </Button>
                                             </div>
                                         )}
