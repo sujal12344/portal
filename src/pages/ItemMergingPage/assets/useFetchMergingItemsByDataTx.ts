@@ -7,13 +7,14 @@ import { BLOCKCHAIN_URL } from '$/constants';
 
 import { PropsType, RecipeDataProps, SmartContractDataProps } from './types';
 
-const useFetchMergingItemsByDataTx = (): { data: RecipeDataProps[] | [] } => {
-    const { data } = useQuery(['merging-items', 'available'], () =>
+const useFetchMergingItemsByDataTx = (): { data: RecipeDataProps[] | []; isFetched: boolean } => {
+    const { data, isFetched } = useQuery(['merging-items', 'available'], () =>
         helperService.http.get(`${BLOCKCHAIN_URL}/addresses/data/${getAddress('LOOT_BOXES_DAPP')}`, {
             params: { matches: '.*(merge_).*' },
         }),
     );
-    if (!data) return { data: [] };
+
+    if (!data) return { data: [], isFetched };
     const relevantKeys = new Set<keyof PropsType>([
         'baseItem',
         'price',
@@ -62,7 +63,7 @@ const useFetchMergingItemsByDataTx = (): { data: RecipeDataProps[] | [] } => {
         };
     });
 
-    return { data: recipeData as RecipeDataProps[] };
+    return { data: recipeData as RecipeDataProps[], isFetched };
 };
 
 export default useFetchMergingItemsByDataTx;

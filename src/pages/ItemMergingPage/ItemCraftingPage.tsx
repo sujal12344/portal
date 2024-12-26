@@ -31,7 +31,7 @@ import ItemIsDucklingModal from './components/ItemIsDuckModal/ItemIsDucklingModa
 const ItemCraftPage = (): JSX.Element => {
     const { userAddress } = useAuth();
     const { data: items, refetch } = useArtefactUserV2(userAddress, true);
-    const { data: recipes } = useFetchMergingItemsByDataTx();
+    const { data: recipes, isFetched } = useFetchMergingItemsByDataTx();
     const [mergeableItems, setMergeableItems] = useState<MergeableProps[] | undefined>();
     const [openPopOver, setOpenPopOver] = useState<string | null>(null);
     const [babyDucks, setBabyDucks] = useState([] as Duckling[]);
@@ -162,7 +162,7 @@ const ItemCraftPage = (): JSX.Element => {
         getDucklings();
         getDucks();
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [items]);
+    }, [items, isFetched]);
 
     useEffect(() => {
         setIsMobile(window.innerWidth < 1024);
