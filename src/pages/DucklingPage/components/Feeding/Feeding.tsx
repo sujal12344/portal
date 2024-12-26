@@ -79,7 +79,7 @@ const Feeding = (props: Props): JSX.Element => {
                 ref={rangeRef}
                 className="mt-3"
                 min={0}
-                step={0.01}
+                step={1e-5}
                 max={feedLimit}
                 defaultValue={paymentValue}
                 onChange={onRangeChange}
