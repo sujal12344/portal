@@ -4,6 +4,7 @@ import Tooltip from '$/assets/sprite/tooltip.svg';
 import Title from '$/components/common/Title';
 
 import st from './AnimalPreview.module.scss';
+import { NftName } from '$shared/types';
 
 type AnimalColors = {
     [key: string]: string;
@@ -15,10 +16,12 @@ interface Props {
     animalImg?: string;
     color: AnimalColors;
     description?: string;
+    diedParents?: (NftName | null)[];
 }
 
-const AnimalPreview: FC<Props> = ({ name, assetId, animalImg, color, description }) => {
+const AnimalPreview: FC<Props> = ({ name, assetId, animalImg, color, description, diedParents = [] }) => {
     const bgColor = `#${color[name[name.length - 1]]}`;
+    const isMutant = name.startsWith('MTNT');
     return (
         <div className={st.imageContainer}>
             <img
@@ -29,8 +32,21 @@ const AnimalPreview: FC<Props> = ({ name, assetId, animalImg, color, description
             />
 
             <Title size="h2" className={st.title}>
-                {name.startsWith('MTNT') ? description : name}
+                {isMutant ? description : name}
             </Title>
+            {isMutant && (
+                <Title size="h2" className={st.title}>
+                    Died parent:{' '}
+                    {diedParents.length
+                        ? diedParents.map((parent) => (
+                              <>
+                                  <br />
+                                  {parent}
+                              </>
+                          ))
+                        : 'None'}
+                </Title>
+            )}
         </div>
     );
 };

@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 
 import { CANINE_COLORS, DUCK_COLORS, FELINE_COLORS, MUTANT_COLORS, TURTLE_COLORS } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
-import type { AssetDetails, ILastBlockHeader, WithRarityParams } from '$shared/types';
+import type { AssetDetails, ILastBlockHeader, NftName, WithRarityParams } from '$shared/types';
 import { AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
@@ -105,13 +105,26 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
                 true,
             );
             OpenSwalWrapper(SwalType.ClaimLoader);
-            await waitForTransaction();
+            const { fetchDetails } = await waitForTransaction();
 
             animalData = await animalService.getOneBreedingAnimal(address, txId);
             animalImage = animalService.getAnimalImageByAssetId(animalData.assetId);
 
             updatePageData();
             showSuccessMessage(t, 'Bred successfully!');
+            let diedParents: (NftName | null)[] = [];
+            if (animalName === AnimalType.MUTANTS) {
+                const tr = await fetchDetails();
+                diedParents =
+                    tr?.assetUpdates
+                        .filter(({ after }) =>
+                            (tr?.balanceUpdates.filter(({ after }) => after === 0) ?? [])
+                                .map((au) => au.assetId)
+                                .includes(after?.assetId ?? ''),
+                        )
+                        ?.map(({ after }) => after?.name ?? null) ?? [];
+                animalData.description = animalData.description.replace(/(?<=MTNT-[A-Z]{16})(.*?)(?=$)/gm, '');
+            }
 
             if (animalData) {
                 OpenSwalWrapper(SwalType.Simple, {
@@ -124,6 +137,8 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
                             assetId={animalData.assetId}
                             animalImg={animalImage}
                             color={color}
+                            description={animalData.description}
+                            diedParents={diedParents}
                         />
                     ),
                 });
