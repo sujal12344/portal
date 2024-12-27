@@ -22,7 +22,7 @@ const LockedIfBusy: FC<IProps> = ({ className, children, animalType }) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
-    const isLocked = useCheckLock();
+    const isLocked = useCheckLock(animalType || AnimalType.DUCKS);
 
     const { pathname } = useLocation();
     const isDuck = pathname.includes('duck');

@@ -1,11 +1,12 @@
 import { useParams } from 'react-router-dom';
 
-import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
+import { useAnimalDetailsV2 } from '$/hooks/animals';
+import { AnimalType } from '$shared/types/animals';
 
-const useCheckLock = (): boolean => {
+const useCheckLock = (animalType: AnimalType): boolean => {
     const { nftId } = useParams<{ nftId: string }>();
 
-    const { data: { inWars, onFarming, onSale, inHunt } = {} } = useDuckDetailsV2(nftId);
+    const { data: { inWars, onFarming, onSale, inHunt } = {} } = useAnimalDetailsV2(nftId, animalType);
 
     return Boolean(inWars || onFarming || onSale || inHunt);
 };

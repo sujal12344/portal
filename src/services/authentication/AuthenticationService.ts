@@ -3669,7 +3669,7 @@ class AuthenticationService {
         2 - add felines and canines to these signs.
         3 - erase turtles and mutants if this should be needed only for strategy filters.
     */
-        console.log('assetData', assetData);
+
         let signData;
         if (this.isDuck(assetData.name)) {
             const achievements = assetData.achievements.length > 0;

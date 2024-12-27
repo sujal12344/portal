@@ -7,6 +7,8 @@ import caninesService from '$/services/api/canines';
 import felinesService from '$/services/api/felines';
 import turtlesService from '$/services/api/turtles';
 import { isAssetId } from '$/utils/assets';
+import ducksService from '$/services/api/ducks';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 
 export const animalDetailsQueryKey = (nftId: animalId): string[] => ['animal-details', nftId];
 
@@ -18,13 +20,18 @@ const changeServiceTypeAnimal = (animal: AnimalType) => {
             return felinesService;
         case AnimalType.TURTLES:
             return turtlesService;
+        case AnimalType.DUCKS:
+            return ducksService;
         default:
             return felinesService;
     }
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const useAnimalDetails = (nftId: string, animalType: AnimalType): UseQueryResult<IAnimalDetailsLocked> => {
+const useAnimalDetails = (
+    nftId: string,
+    animalType: AnimalType,
+): UseQueryResult<IAnimalDetailsLocked & Partial<IDuckDetailsLocked>> => {
     const animalService = changeServiceTypeAnimal(animalType);
     return useQuery(animalDetailsQueryKey(nftId), () => animalService.fetchOneAnimalDetailsV2(nftId), {
         enabled: isAssetId(nftId),

@@ -2,13 +2,13 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import { toEggsInt } from '$shared/domain/amounts';
-import { AnimalType } from '$shared/types/animals';
 
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { MAX_SUM, showErrorMessage, showSuccessMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
+import { AnimalType } from '$shared/types/animals';
 
 interface Props {
     assetId: assetId;
@@ -16,6 +16,7 @@ interface Props {
     initialPrice: number;
     instantPrice: number;
     comment: string;
+    animalType: AnimalType;
     setInitialPriceInvalidState: (state: boolean) => void;
     setInstantPriceInvalidState: (state: boolean) => void;
     onTradeSendStart?: () => void;
@@ -35,6 +36,7 @@ const useInitAuction = ({
     initialPrice,
     instantPrice,
     comment,
+    animalType,
     setInitialPriceInvalidState,
     setInstantPriceInvalidState,
     onTradeSendStart,
@@ -68,7 +70,7 @@ const useInitAuction = ({
                     initialPrice: toEggsInt(initialPrice),
                     instantPrice: toEggsInt(instantPrice),
                     comment,
-                    animalType: AnimalType.DUCKS,
+                    animalType,
                 },
             );
 

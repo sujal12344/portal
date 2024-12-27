@@ -38,9 +38,10 @@ const Marketplace: FC = () => {
         comment: optionalComment,
         assetId,
         disabled,
+        animalType: animalType.toUpperCase(),
         onTradeSendStart: () => setDisabled(true),
         onTradeSendSuccess: async () => {
-            await queryClient.invalidateQueries(['duck-details', nftId]);
+            await queryClient.invalidateQueries([`${animalType}-details`, nftId]);
             history.push(
                 animalType === 'duck'
                     ? generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN })
@@ -50,7 +51,6 @@ const Marketplace: FC = () => {
         onTradeSendEnd: () => setDisabled(false),
         setInitialPriceInvalidState: setInitialPriceInvalid,
         setInstantPriceInvalidState: setBuyoutPriceInvalid,
-        isTurtle: !(animalType === 'duck'),
     });
 
     const handleFieldChange = useEffectiveCallback(({ currentTarget: { name, value } }) => {
