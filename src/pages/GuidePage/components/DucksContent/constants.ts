@@ -1,2 +1,2 @@
-export const bodyParts = ['Hair', 'Eyes', 'Eyebrows', 'Face', 'Tail', 'Right\nWing', 'Left\nWing', 'Body'];
+export const bodyParts = ['Hair', 'Eyes', 'Eyebrows', 'Face', 'Body', 'Right\nWing', 'Left\nWing', 'Tail'];
 export const INITIAL_GENOTYPE = 'CBGCECCC';

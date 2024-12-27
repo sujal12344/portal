@@ -1,14 +1,9 @@
-import cn from 'classnames';
 import { FC } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { GuideLinks } from '$shared/utils/links';
 
-import duckIcon from '$/assets/svg/duck.svg';
-import eggsIcon from '$/assets/svg/eggs.svg';
-import Button from '$/components/common/Button';
 import ExternalLink from '$/components/common/ExternalLink';
-import ROUTES from '$/constants/routes';
 import GuideEnum from '$/pages/GuidePage/config';
 
 import st from '../../GuidePage.module.scss';
@@ -32,37 +27,18 @@ const DucksItem: FC<Props> = ({ activeId, onClick }) => {
         >
             <Trans i18nKey="guide_page.accordion.ducks.text" />
 
-            <Button
-                fluid
-                className={st.iconBtn}
-                size="big"
-                type="icon-rounded"
-                color="secondary"
-                startIcon={<img src={eggsIcon} alt="" className={cn(st.icon, st.iconBtnImg)} />}
-                href={ROUTES.HATCH_DUCK}
-            >
-                <Trans i18nKey="guide_page.accordion.ducks.buttons.hatch" />
-            </Button>
-
-            <Button
-                fluid
-                className={st.iconBtn}
-                size="big"
-                type="icon-rounded"
-                color="pink"
-                startIcon={<img src={duckIcon} alt="" className={cn(st.icon, st.iconBtnImg)} />}
-                href={ROUTES.MARKETPLACE_OFFERS}
-            >
-                <Trans i18nKey="guide_page.accordion.ducks.buttons.buy" />
-            </Button>
-
             <div className={st.links}>
                 <ExternalLink href={GuideLinks.EveryThingAboutDucks_1}>
                     <Trans i18nKey="guide_page.accordion.ducks.links.about_ducks.title" />
                 </ExternalLink>
-
-                <ExternalLink href={GuideLinks.HowGetStrongDuck_1}>
-                    <Trans i18nKey="guide_page.accordion.ducks.links.get_strong_duck.title" />
+                <ExternalLink href={GuideLinks.EveryThingAboutTurtles_1}>
+                    <Trans i18nKey="guide_page.accordion.ducks.links.about_turtles.title" />
+                </ExternalLink>
+                <ExternalLink href={GuideLinks.EveryThingAboutCanines_1}>
+                    <Trans i18nKey="guide_page.accordion.ducks.links.about_canines.title" />
+                </ExternalLink>
+                <ExternalLink href={GuideLinks.EveryThingAboutFelines_1}>
+                    <Trans i18nKey="guide_page.accordion.ducks.links.about_felines.title" />
                 </ExternalLink>
             </div>
         </GuideAccordionSummary>

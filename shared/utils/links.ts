@@ -16,6 +16,9 @@ export enum CollectiveFarmsLinks {
 
 export enum GuideLinks { //the number on final of enum is to show which tab is this link.
     EveryThingAboutDucks_1 = 'https://waves-ducks-1.gitbook.io/guides/everything-about-ducks',
+    EveryThingAboutTurtles_1 = 'https://waves-ducks-1.gitbook.io/guides/everything-about-turtles',
+    EveryThingAboutCanines_1 = 'https://waves-ducks-1.gitbook.io/guides/canines',
+    EveryThingAboutFelines_1 = 'https://waves-ducks-1.gitbook.io/guides/felines',
     HowGetStrongDuck_1 = 'https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/how-to-get-strong-duck',
     ExchangeTokens_2 = 'https://waves-ducks-1.gitbook.io/guides/buy-waves-ducks-egg-for-crypto',
     Farming_3 = 'https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs',
