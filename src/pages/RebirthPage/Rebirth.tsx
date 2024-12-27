@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Redirect, useLocation, useParams } from 'react-router-dom';
-import { Button } from 'reactstrap';
 
 import swal from '@sweetalert/with-react';
 
@@ -39,6 +38,8 @@ import RebirthPreview from './RebirthPreview/RebirthPreview';
 import './Rebirth.scss';
 import HweraseModal from './HweraseModal/HweraseModal';
 import { IArtefactV2 } from '$shared/types/items';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import Button from '$/components/common/Button';
 
 type RebirthPaths = 'rebirth-duck' | 'rebirth-turtle' | 'rebirth-canine' | 'rebirth-feline' | 'rebirth-mutant';
 
@@ -60,6 +61,7 @@ const RebirthPage = (): JSX.Element => {
     const [animalType, setAnimalType] = useState<AnimalType | null>(null);
     const { nftId }: { nftId: string } = useParams();
     const [openHweraseModal, setOpenHweraseModal] = useState(false);
+    const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const location = useLocation();
     const path = location.pathname;
@@ -85,7 +87,6 @@ const RebirthPage = (): JSX.Element => {
         if (!rebirth || !animal || !animalType) return;
 
         try {
-            const extraFee = await oracleService.getStatic('extraFee');
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.finishRebirth,
                 authType,
@@ -133,72 +134,6 @@ const RebirthPage = (): JSX.Element => {
                 }).then((value) => {
                     if (value === 'close') {
                         const pathToRedirect = getUrl(ROUTES.FARM, { address: userAddress, tab: 'rebirths' });
-                        window.location.replace(pathToRedirect);
-                    } else {
-                        swal('Congratulations');
-                    }
-                });
-            }
-        } catch (e) {
-            transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
-        }
-    };
-
-    const finishRebirthGiftDouble = async () => {
-        if (!rebirth || !artDouble || !animal || !animalType) return;
-
-        try {
-            const extraFee = await oracleService.getStatic('extraFee');
-            const { waitForTransaction } = await transactionService.invokeAuthService(
-                authService.finishRebirthDouble,
-                authType,
-                rebirth.initTx,
-                artDouble.assetId,
-                extraFee,
-                animalType,
-            );
-            OpenSwalWrapper(SwalType.ClaimLoader);
-            setClaimedResult(true);
-            showSuccessMessage(t, 'common.loading');
-            await waitForTransaction();
-
-            let rebirthData: RebirthProps | undefined;
-            switch (basePath) {
-                case 'rebirth-duck':
-                    rebirthData = await rebirthService.getRebirthByAssetOnAddress(userAddress, nftId);
-                    break;
-                case 'rebirth-turtle':
-                    rebirthData = await rebirthTurtleService.getRebirthByAssetOnAddress(userAddress, nftId);
-                    break;
-                case 'rebirth-canine':
-                    rebirthData = await rebirthCanineService.getRebirthByAssetOnAddress(userAddress, nftId);
-                    break;
-                case 'rebirth-feline':
-                    rebirthData = await rebirthFelineService.getRebirthByAssetOnAddress(userAddress, nftId);
-                    break;
-            }
-            if (rebirthData?.win) {
-                OpenSwalWrapper(SwalType.Simple, {
-                    title: 'Congratulations',
-                    content: (
-                        <RebirthPreview
-                            prize={rebirthData?.win}
-                            rebirthDetails={rebirthData}
-                            giftDouble
-                            rebirthType={basePath}
-                        />
-                    ),
-                    buttons: {
-                        cancel: {
-                            text: 'Close',
-                            value: 'close',
-                            visible: true,
-                            closeModal: true,
-                        },
-                    },
-                }).then((value) => {
-                    if (value === 'close') {
-                        const pathToRedirect = getUrl(ROUTES.FARM, { address: userAddress });
                         window.location.replace(pathToRedirect);
                     } else {
                         swal('Congratulations');
@@ -329,149 +264,117 @@ const RebirthPage = (): JSX.Element => {
     const { duckDetails, color } = ducksService.getDuckParametersFromGenotype(animal.name);
 
     return (
-        <div className="duck-page night-theme">
+        <div className="rebirth-page-main-container night-theme">
             <ContentWrapper noRightMargin>
                 <div className="duck-page__row">
-                    <div className="duck-page__card-col">
-                        <div
-                            className="duck-page__image-wrapper"
-                            style={{ alignItems: 'center', justifyContent: 'center', display: 'flex' }}
-                        >
+                    <div
+                        className="duck-page__image-wrapper"
+                        style={{ alignItems: 'center', justifyContent: 'center', display: 'flex' }}
+                    >
+                        <img
+                            hidden={hideDuck || canBeClaimed}
+                            className="duck-page__image duck-reborn"
+                            style={{ backgroundColor: `#${DUCK_COLORS[color]}` }}
+                            src={duckDetails.image}
+                            alt={`${animal.name} duck`}
+                            width="460px"
+                        />
+                        {!canBeClaimed && (
                             <img
-                                hidden={hideDuck || canBeClaimed}
-                                className="duck-page__image duck-reborn"
-                                style={{ backgroundColor: `#${DUCK_COLORS[color]}` }}
-                                src={duckDetails.image}
+                                className="duck-page__image"
+                                style={{ backgroundColor: '#363B46', padding: '30px' }}
+                                src="/static/img/rebirth/gate.svg"
                                 alt={`${animal.name} duck`}
                                 width="460px"
                             />
-                            {!canBeClaimed && (
-                                <img
-                                    className="duck-page__image"
-                                    style={{ backgroundColor: '#363B46', padding: '30px' }}
-                                    src="/static/img/rebirth/gate.svg"
-                                    alt={`${animal.name} duck`}
-                                    width="460px"
-                                />
-                            )}
-                            <RebirthPreloader rebirthType={basePath} />
-                            {canBeClaimed && (
-                                <img
-                                    className="duck-page__image"
-                                    style={{ backgroundColor: '#363B46' }}
-                                    src="/static/img/rebirth/gate_stoppped.svg"
-                                    alt={`${animal.name} duck`}
-                                    width="460px"
-                                />
-                            )}
-                        </div>
+                        )}
+                        <RebirthPreloader rebirthType={basePath} />
+                        {canBeClaimed && (
+                            <img
+                                className="duck-page__image"
+                                style={{ backgroundColor: '#363B46' }}
+                                src="/static/img/rebirth/gate_stoppped.svg"
+                                alt={`${animal.name} duck`}
+                                width="460px"
+                            />
+                        )}
                     </div>
-                    <div className="col rebirth-right-col">
-                        <div className="rebirth-right-col__inner rebirth-page-right-col-event">
-                            <div className="duck-page__info-col">
-                                <div className="duck-page__info-col-container">
-                                    <div className="main-info pt-5 mb-5" style={{ paddingRight: 0 }}>
-                                        <div className="main-info__header mt-5 mb-5">
-                                            <h2 className="main-info__title text-center mt-5 mb-5">
-                                                {!canBeClaimed && (
-                                                    <Trans
-                                                        i18nKey="rebirth.started"
-                                                        values={{
-                                                            animalType: singularize(
-                                                                t(`animals.${animalType?.toLocaleLowerCase()}s`),
-                                                            ),
-                                                        }}
-                                                        className="mt-5"
-                                                    />
-                                                )}
-                                                {canBeClaimed && (
-                                                    <Trans
-                                                        i18nKey="rebirth.finished"
-                                                        values={{
-                                                            animalType: singularize(
-                                                                t(`animals.${animalType?.toLocaleLowerCase()}s`),
-                                                            ),
-                                                        }}
-                                                        className="mt-5"
-                                                    />
-                                                )}
-                                            </h2>
-                                        </div>
-                                        {!canBeClaimed && (
-                                            <h1 className="mt-5 text-center" style={{ fontSize: '5rem' }}>
-                                                ~{Math.floor(secondsRemaining / 60)}:
-                                                {String(secondsRemaining % 60).padStart(2, '0')}
-                                            </h1>
-                                        )}
-                                        {canBeClaimed && !claimedResult && (
-                                            <div className="text-center">
-                                                <Trans i18nKey="rebirth.claim_the_result" className="mt-5" />
-                                            </div>
-                                        )}
-                                        {canBeClaimed && !claimedResult && (
-                                            <div className="price-card__button-container mt-4">
-                                                <Button
-                                                    className="price-card__button mt-5"
-                                                    onClick={() => finishRebirth()}
-                                                >
-                                                    <Trans i18nKey="rebirth.claim_btn_text" />
-                                                </Button>
-                                            </div>
-                                        )}
-                                        {hasItem.hwerase && canBeClaimed && !claimedResult && (
-                                            <div className="price-card__button-container mt-4">
-                                                <Button
-                                                    className="price-card__button mt-5"
-                                                    onClick={() => setOpenHweraseModal(true)}
-                                                >
-                                                    <Trans i18nKey="rebirth.claim_using" />
-                                                    <Trans
-                                                        i18nKey={`artefacts.types.${artHwerase?.name.replace('-', '_').toLowerCase()}.title`}
-                                                    />
-                                                </Button>
-                                            </div>
-                                        )}
-                                        {hasItem.hwescue && canBeClaimed && !claimedResult && (
-                                            <div className="price-card__button-container mt-4">
-                                                <Button
-                                                    className="price-card__button mt-5"
-                                                    onClick={() => finishRebirth(artHwrescue?.assetId)}
-                                                >
-                                                    <Trans i18nKey="rebirth.claim_using" />
-                                                    <Trans
-                                                        i18nKey={`artefacts.types.${artHwrescue?.name.replace('-', '_').toLowerCase()}.title`}
-                                                    />
-                                                </Button>
-                                            </div>
-                                        )}
-                                        {hasItem.double && canBeClaimed && !claimedResult && (
-                                            <div className="price-card__button-container mt-4">
-                                                <Button
-                                                    className="price-card__button mt-5"
-                                                    onClick={() =>
-                                                        basePath === 'rebirth-canine'
-                                                            ? finishRebirth(artDouble?.assetId)
-                                                            : finishRebirthGiftDouble
-                                                    }
-                                                >
-                                                    <Trans i18nKey="rebirth.claim_using" />
-                                                    <Trans
-                                                        i18nKey={`artefacts.types.${artDouble?.name.replace('-', '_').toLowerCase()}.title`}
-                                                    />
-                                                </Button>
-                                            </div>
-                                        )}
-                                        {hasItem.double && canBeClaimed && (
-                                            <div className="mt-5 text-center">
-                                                <Trans i18nKey="rebirth.item_double_text" />
-                                            </div>
-                                        )}
-                                    </div>
-                                </div>
+                    <div className="rebirth-page-right-column">
+                        <h1 className="main-info__title text-center mt-5 mb-5">
+                            {!canBeClaimed && (
+                                <Trans
+                                    i18nKey="rebirth.started"
+                                    values={{
+                                        animalType: singularize(t(`animals.${animalType?.toLocaleLowerCase()}s`)),
+                                    }}
+                                    className="mt-5"
+                                />
+                            )}
+                            {canBeClaimed && (
+                                <Trans
+                                    i18nKey="rebirth.finished"
+                                    values={{
+                                        animalType: singularize(t(`animals.${animalType?.toLocaleLowerCase()}s`)),
+                                    }}
+                                    className="mt-5"
+                                />
+                            )}
+                        </h1>
+                        {!canBeClaimed && (
+                            <h1 className="mt-5 text-center" style={{ fontSize: '5rem' }}>
+                                ~{Math.floor(secondsRemaining / 60)}:{String(secondsRemaining % 60).padStart(2, '0')}
+                            </h1>
+                        )}
+                        {canBeClaimed && !claimedResult && (
+                            <div className="text-center">
+                                <Trans i18nKey="rebirth.claim_the_result" className="mt-5" />
                             </div>
+                        )}
+                        <div className="rebirth-page-buttons-container">
+                            {canBeClaimed && !claimedResult && (
+                                <Button className="finish-rebirth-btn" onClick={() => finishRebirth()}>
+                                    <Trans i18nKey="rebirth.claim_btn_text" />
+                                </Button>
+                            )}
+                            {hasItem.hwerase && canBeClaimed && !claimedResult && (
+                                <Button className="finish-rebirth-btn" onClick={() => setOpenHweraseModal(true)}>
+                                    <Trans i18nKey="rebirth.claim_using" />
+                                    <Trans
+                                        i18nKey={`artefacts.types.${artHwerase?.name.replace('-', '_').toLowerCase()}.title`}
+                                    />
+                                </Button>
+                            )}
+                            {hasItem.hwescue && canBeClaimed && !claimedResult && (
+                                <Button
+                                    className="finish-rebirth-btn"
+                                    onClick={() => finishRebirth(artHwrescue?.assetId)}
+                                >
+                                    <Trans i18nKey="rebirth.claim_using" />
+                                    <Trans
+                                        i18nKey={`artefacts.types.${artHwrescue?.name.replace('-', '_').toLowerCase()}.title`}
+                                    />
+                                </Button>
+                            )}
+                            {hasItem.double && canBeClaimed && !claimedResult && (
+                                <Button
+                                    className="finish-rebirth-btn"
+                                    onClick={() => finishRebirth(artDouble?.assetId)}
+                                >
+                                    <Trans i18nKey="rebirth.claim_using" />
+                                    <Trans
+                                        i18nKey={`artefacts.types.${artDouble?.name.replace('-', '_').toLowerCase()}.title`}
+                                    />
+                                </Button>
+                            )}
                         </div>
+                        {hasItem.double && canBeClaimed && (
+                            <div className="mt-5 text-center">
+                                <Trans i18nKey="rebirth.item_double_text" />
+                            </div>
+                        )}
                     </div>
                 </div>
+
                 {artHwerase && (
                     <HweraseModal
                         isOpen={openHweraseModal}

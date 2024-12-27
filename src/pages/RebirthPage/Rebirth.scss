@@ -2,35 +2,101 @@
 @import 'src/styles/bootstrap/functions';
 @import 'src/styles/bootstrap/variables';
 @import 'src/styles/app/common/variables';
+@import 'src/styles/mixins';
 
-.rebirth-right-col {
-    position: relative;
-
-    &__inner {
-        position: absolute;
-        width: 100%;
-        top: 0;
-        left: 0;
-        height: calc(100vh - 81px);
-        display: block;
-        background: #19202e;
-    }
+.rebirth-page-main-container {
+    border-top: #19202e 1px solid;
+    display: flex;
+    height: max-content;
 }
 
 .duck-page__card-col {
     overflow: hidden;
 }
 
+.rebirth-page-right-column {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    background: #19202e;
+    z-index: 1;
+    color: white;
+}
+
+.rebirth-page-buttons-container {
+    display: flex;
+    flex-direction: column;
+    padding: 0 20px;
+    width: 100%;
+    gap: 30px;
+
+    .finish-rebirth-btn {
+        width: 100%;
+        height: 50px;
+        font-size: 18px;
+        color: white;
+        font-weight: 500;
+        border-radius: 20px;
+        background: $color-blue;
+        border: none;
+        transition: 0.3s linear;
+
+        &:hover,
+        &:active,
+        &:focus {
+            color: white;
+            background: $color-blue;
+            transition: 0.3s linear;
+            border: none;
+            outline: none;
+        }
+
+        &:hover {
+            filter: brightness(0.9);
+        }
+
+        &:focus,
+        &:active {
+            filter: brightness(0.7);
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+    .rebirth-page-main-container {
+        overflow: hidden;
+    }
+}
+
 @include media-breakpoint-down(md) {
+    .rebirth-page-main-container {
+        .duck-page__row {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .rebirth-page-right-column {
+            height: max-content;
+            padding-bottom: 20px;
+        }
+    }
+
     .duck-page__card-col {
         margin-bottom: 0;
     }
+
     .rebirth-right-col__inner {
         height: auto;
     }
-    .duck-page .content-wrapper {
+
+    .rebirth-page-main-container .content-wrapper {
         height: 1100px;
     }
+
     .main-info__header {
         margin-top: 0 !important;
     }
