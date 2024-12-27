@@ -1,17 +1,16 @@
-import { isValidElement, ReactNode, useMemo } from 'react';
+import { isValidElement, useMemo } from 'react';
 
-import { identity, toString } from '$/utils/functional';
+import { toString } from '$/utils/functional';
 
 import st from './BulletList.module.scss';
 
 interface IProps<I> {
     className?: string;
-    items: I[];
+    items: JSX.Element[];
     getItemKey?: (item: I) => string | number;
-    renderItem?: (item: I) => ReactNode;
 }
 
-const BulletList = <I,>({ className, items, getItemKey, renderItem = identity }: IProps<I>): JSX.Element | null => {
+const BulletList = <I,>({ className, items, getItemKey }: IProps<I>): JSX.Element | null => {
     const toKey = useMemo(() => {
         if (getItemKey) {
             return getItemKey;
@@ -31,8 +30,8 @@ const BulletList = <I,>({ className, items, getItemKey, renderItem = identity }:
     return (
         <ul className={className}>
             {items.map((item) => (
-                <li key={toKey(item)} className={st.item}>
-                    {renderItem(item)}
+                <li key={item.props.i18nKey} className={st.item}>
+                    {item}
                 </li>
             ))}
         </ul>

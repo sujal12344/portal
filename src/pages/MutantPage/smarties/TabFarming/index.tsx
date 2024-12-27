@@ -22,6 +22,7 @@ import ListMutariums from '../MutariumBlock/ListMutariums/listMutariums';
 import st from './TabFarming.module.scss';
 import GUIDE_TEXT from './config';
 import useFarmingHandlers from './hooks';
+import useAuth from '$/hooks/useAuth';
 
 const TabFarming: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
@@ -30,7 +31,8 @@ const TabFarming: FC = () => {
     const { userHasMutariums, changeNftId, mutariumColorLetter } = useContext(MutariumContext);
     const rebirthMutariums = ['D', 'G'];
     const { data: mutariumPrice } = useMutariumPrice();
-    const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
+    const { userAddress } = useAuth();
+    const isOwnedByCurrentAddress = userAddress === data?.owner;
     const { handleSend, handleBuyAndSend } = useFarmingHandlers();
 
     useEffect(() => {
@@ -65,9 +67,9 @@ const TabFarming: FC = () => {
             {isOwnedByCurrentAddress && (
                 <LockedIfBusy>
                     <ListMutariums />
-                    {!rebirthMutariums.includes(mutariumColorLetter) && (
+                    {((!userHasMutariums && !rebirthMutariums.includes(mutariumColorLetter)) || userHasMutariums) && (
                         <>
-                            {!userHasMutariums && mutariumPrice != null && (
+                            {mutariumPrice != null && (
                                 <Button
                                     fluid
                                     size="big"
