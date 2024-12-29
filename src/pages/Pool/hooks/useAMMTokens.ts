@@ -27,9 +27,15 @@ const AMMTokens = async () => {
         const parsedUrl = new URL(response.config.url);
         const address = String(parsedUrl.pathname.split('/').pop());
         const tokens = response.data.find((resp) => resp.key === 'static_tokenIds').value.split(',');
+        let name = response.data.find((resp) => resp.key === 'static_poolDomain').value;
+
+        if (name === 'Waves Ducks') {
+            name = 'ARKIMALS';
+        }
+
         const details: AMMDetails = {
             tokens,
-            name: response.data.find((resp) => resp.key === 'static_poolDomain').value,
+            name,
             address,
         };
         poolArray.push({ address, details });
