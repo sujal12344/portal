@@ -27,6 +27,7 @@ export interface LapItem {
     name?: string;
     shareTokensConverted: Boolean;
     shareTokensDistributed: Boolean;
+    position?: number;
 }
 
 export interface ObjLapItem {

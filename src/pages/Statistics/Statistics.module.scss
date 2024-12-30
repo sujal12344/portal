@@ -1,121 +1,158 @@
-.totals {
-    display: grid;
-    justify-content: space-between;
-    margin-top: 30px;
-    margin-left: 20px;
-    margin-right: 20px;
-    gap: 10px;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-}
+$primary-color: #1464a1;
+$secondary-color: #2376b5;
+$accent-color: #23a5dd;
+$text-color: #ffffff;
 
-.label {
-    margin-left: 30px;
-    font-size: 24px;
-    margin-top: 20px;
-    margin-bottom: 10px;
-}
-
-.main {
-    margin-left: 20px;
-    margin-right: 20px;
-    margin-top: 10px;
-    gap: 10px;
-    grid-template-columns: 1fr 564px;
+.pool {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: $primary-color;
+    color: $text-color;
 }
 
 .containerCent {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 1%;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.label {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: $text-color;
 }
 
 .totalsCent {
     display: flex;
-    gap: 20px;
-    width: 30%;
-}
-
-.totalsCent > * {
-    width: 250px;
+    justify-content: center;
+    gap: 30px;
 }
 
 .customNav {
-    margin-top: 10px;
-}
-
-.customNavItemSelected {
-    border: 1px solid #dee2e6;
-    border-radius: 2px 2px 0 0;
-    background-color: #dee2e6;
-    color: rgb(25, 25, 25);
+    display: flex;
+    background-color: $secondary-color;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 30px;
 }
 
 .customNavItem,
-.customNavItemLast,
 .customNavItemSelected {
-    width: 100%;
-    padding: 10px 5px;
+    flex: 1;
+    padding: 15px 10px;
+    text-align: center;
     cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    color: $text-color;
 }
 
 .customNavItem {
-    border-right: 1px solid #dee2e648;
-
     &:hover {
-        background-color: #dee2e6;
-        filter: brightness(0.7);
+        background-color: rgba(255, 255, 255, 0.1);
     }
+}
+
+.customNavItemSelected {
+    background-color: $accent-color;
 }
 
 .contentInfo {
-    margin-top: 20px;
+    background-color: $secondary-color;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.nftContent {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.animalGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.animalCard {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.animalTitle {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: $text-color;
+}
+
+.animalCode {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-left: 5px;
+}
+
+.statSection {
+    margin-bottom: 20px;
+}
+
+.statTitle {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.statGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.statItem {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    padding: 10px;
+    text-align: center;
+}
+
+.statLabel {
+    display: block;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 5px;
+}
+
+.statValue {
+    font-size: 18px;
+    font-weight: 600;
 }
 
 @media (max-width: 768px) {
-    .totals,
     .totalsCent {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 750px) {
-    .totals,
-    .totalsCent {
-        display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
     }
 
-    .totalsCent > * {
-        margin-top: 5px;
+    .customNav {
+        flex-wrap: wrap;
     }
 
-    .label {
-        margin-right: 6%;
+    .customNavItem,
+    .customNavItemSelected {
+        flex-basis: 50%;
+    }
+
+    .statGrid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media (max-width: 1250px) {
-    .main {
+@media (max-width: 480px) {
+    .statGrid {
         grid-template-columns: 1fr;
     }
-}
-
-.container {
-    margin-bottom: 200px;
-}
-
-.headerButton {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    padding: 5%;
-}
-
-.button {
-    width: 25%;
-    margin: 0 2%;
 }

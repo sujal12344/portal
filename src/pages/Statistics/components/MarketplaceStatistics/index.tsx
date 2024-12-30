@@ -106,68 +106,82 @@ const Statistics: FC = () => {
         <div className={st.container}>
             <h2 className={st.label}>{t('statistics.marketplace.all_time')}</h2>
             <div className={st.totals}>
-                <TotalItem title={t('statistics.marketplace.items')} value={String(byType.get('ARTEFACT') || 0)} />
-                <TotalItem title={t('statistics.marketplace.petes')} value={String(byType.get('PETE') || 0)} />
-                <TotalItem
-                    title={t('statistics.marketplace.ducks')}
-                    value={String(byType.get(ANIMAL_PREFIXES.DUCK) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.turtles')}
-                    value={String(byType.get(ANIMAL_PREFIXES.TURTLE) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.canines')}
-                    value={String(byType.get(ANIMAL_PREFIXES.CANI) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.felines')}
-                    value={String(byType.get(ANIMAL_PREFIXES.FELI) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.mutants')}
-                    value={String(byType.get(ANIMAL_PREFIXES.MTNT) || 0)}
-                />
-                <TotalItem title={t('statistics.marketplace.total_open')} value={String(byStatus.get('open') || 0)} />
-                <TotalItem
-                    title={t('statistics.marketplace.total_finished')}
-                    value={String(byStatus.get('finished') || 0)}
-                />
-                <TotalItem title={t('statistics.marketplace.total')} value={String(total)} />
+                <div className={st.group}>
+                    <TotalItem title={t('statistics.marketplace.items')} value={String(byType.get('ARTEFACT') || 0)} />
+                    <TotalItem title={t('statistics.marketplace.petes')} value={String(byType.get('PETE') || 0)} />
+                    <TotalItem
+                        title={t('statistics.marketplace.total_open')}
+                        value={String(byStatus.get('open') || 0)}
+                    />
+                    <TotalItem
+                        title={t('statistics.marketplace.total_finished')}
+                        value={String(byStatus.get('finished') || 0)}
+                    />
+                    <TotalItem title={t('statistics.marketplace.total')} value={String(total)} />
+                </div>
+                <div className={st.group}>
+                    <TotalItem
+                        title={t('statistics.marketplace.ducks')}
+                        value={String(byType.get(ANIMAL_PREFIXES.DUCK) || 0)}
+                    />
+                    <TotalItem
+                        title={t('statistics.marketplace.turtles')}
+                        value={String(byType.get(ANIMAL_PREFIXES.TURTLE) || 0)}
+                    />
+                    <TotalItem
+                        title={t('statistics.marketplace.canines')}
+                        value={String(byType.get(ANIMAL_PREFIXES.CANI) || 0)}
+                    />
+                    <TotalItem
+                        title={t('statistics.marketplace.felines')}
+                        value={String(byType.get(ANIMAL_PREFIXES.FELI) || 0)}
+                    />
+                    <TotalItem
+                        title={t('statistics.marketplace.mutants')}
+                        value={String(byType.get(ANIMAL_PREFIXES.MTNT) || 0)}
+                    />
+                </div>
             </div>
             <h2 className={st.label}>{t('statistics.marketplace.last_month')}</h2>
             <div className={st.totals}>
-                <TotalItem title={t('statistics.marketplace.items')} value={String(monthByType.get('ARTEFACT') || 0)} />
-                <TotalItem title={t('statistics.marketplace.petes')} value={String(monthByType.get('PETE') || 0)} />
-                <TotalItem
-                    title={t('statistics.marketplace.ducks')}
-                    value={String(monthByType.get(ANIMAL_PREFIXES.DUCK) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.turtles')}
-                    value={String(monthByType.get(ANIMAL_PREFIXES.TURTLE) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.canines')}
-                    value={String(monthByType.get(ANIMAL_PREFIXES.CANI) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.mutants')}
-                    value={String(monthByType.get(ANIMAL_PREFIXES.FELI) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.mutants')}
-                    value={String(monthByType.get(ANIMAL_PREFIXES.MTNT) || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.total_open')}
-                    value={String(monthByStatus.get('open') || 0)}
-                />
-                <TotalItem
-                    title={t('statistics.marketplace.total_finished')}
-                    value={String(monthByStatus.get('finished') || 0)}
-                />
-                <TotalItem title={t('statistics.marketplace.total')} value={String(monthTotal)} />
+                <div className={st.group}>
+                    <TotalItem
+                        title={t('statistics.marketplace.items')}
+                        value={String(monthByType.get('ARTEFACT') || 0)}
+                    />
+                    <TotalItem title={t('statistics.marketplace.petes')} value={String(monthByType.get('PETE') || 0)} />
+                    <TotalItem
+                        title={t('statistics.marketplace.total_open')}
+                        value={String(monthByStatus.get('open') || 0)}
+                    />
+                    <TotalItem
+                        title={t('statistics.marketplace.total_finished')}
+                        value={String(monthByStatus.get('finished') || 0)}
+                    />
+                    <TotalItem title={t('statistics.marketplace.total')} value={String(monthTotal)} />
+                </div>
+                <div className={st.group}>
+                    <TotalItem
+                        title={t('statistics.marketplace.ducks')}
+                        value={String(monthByType.get(ANIMAL_PREFIXES.DUCK) || 0)}
+                    />
+                    <TotalItem
+                        title={t('statistics.marketplace.turtles')}
+                        value={String(monthByType.get(ANIMAL_PREFIXES.TURTLE) || 0)}
+                    />
+                    <TotalItem
+                        title={t('statistics.marketplace.canines')}
+                        value={String(monthByType.get(ANIMAL_PREFIXES.CANI) || 0)}
+                    />
+                    <TotalItem
+                        title={t('statistics.marketplace.felines')}
+                        value={String(monthByType.get(ANIMAL_PREFIXES.FELI) || 0)}
+                    />
+                    <TotalItem
+                        title={t('statistics.marketplace.mutants')}
+                        value={String(monthByType.get(ANIMAL_PREFIXES.MTNT) || 0)}
+                    />
+                </div>
             </div>
             <div className={st.main}>
                 <Chart

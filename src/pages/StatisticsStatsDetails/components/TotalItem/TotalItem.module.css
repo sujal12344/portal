@@ -1,5 +1,5 @@
 .container {
-    background: #242c3d;
+    background: #23a5dd;
     border-radius: 12px;
     display: flex;
     flex-direction: column;
@@ -11,7 +11,7 @@
     font-size: 17px;
     line-height: 22px;
     color: #ffffff;
-    opacity: 0.5;
+    opacity: 1;
 }
 
 .value {
@@ -20,4 +20,8 @@
     line-height: 31px;
     color: #ffffff;
     margin-top: 10px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }

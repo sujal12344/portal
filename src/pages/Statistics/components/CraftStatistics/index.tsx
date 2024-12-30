@@ -21,10 +21,12 @@ const CraftStatistics: FC = () => {
                     <TotalItem
                         title={t('statistics.craft.total_crafted')}
                         value={String(craftData.allTime.totalCrafted)}
+                        className={st.container}
                     />
                     <TotalItem
                         title={t('statistics.craft.total_burned')}
                         value={String(craftData.allTime.totalBurned)}
+                        className={st.container}
                     />
                 </div>
                 <h5>{t('statistics.craft.items_crafted')}</h5>
@@ -34,6 +36,7 @@ const CraftStatistics: FC = () => {
                             key={key}
                             title={t(`artefacts.types.${key.replace('-', '_').toLowerCase()}.title`)}
                             value={String(value)}
+                            className={st.container}
                         />
                     ))}
                 </div>
@@ -44,6 +47,7 @@ const CraftStatistics: FC = () => {
                             key={key}
                             title={t(`artefacts.types.${key.replace('-', '_').toLowerCase()}.title`)}
                             value={String(value)}
+                            className={st.container}
                         />
                     ))}
                 </div>
@@ -54,10 +58,12 @@ const CraftStatistics: FC = () => {
                     <TotalItem
                         title={t('statistics.craft.last_month_crafted')}
                         value={String(craftData.lastMonth.totalCrafted)}
+                        className={st.container}
                     />
                     <TotalItem
                         title={t('statistics.craft.last_month_burned')}
                         value={String(craftData.lastMonth.totalBurned)}
+                        className={st.container}
                     />
                 </div>
                 <h5>{t('statistics.craft.items_crafted')}</h5>
@@ -67,6 +73,7 @@ const CraftStatistics: FC = () => {
                             key={key}
                             title={t(`artefacts.types.${key.replace('-', '_').toLowerCase()}.title`)}
                             value={String(value)}
+                            className={st.container}
                         />
                     ))}
                 </div>
@@ -77,6 +84,7 @@ const CraftStatistics: FC = () => {
                             key={key}
                             title={t(`artefacts.types.${key.replace('-', '_').toLowerCase()}.title`)}
                             value={String(value)}
+                            className={st.container}
                         />
                     ))}
                 </div>
@@ -87,10 +95,12 @@ const CraftStatistics: FC = () => {
                     <TotalItem
                         title={t('statistics.craft.last_month_crafted')}
                         value={String(craftData.today.totalCrafted)}
+                        className={st.container}
                     />
                     <TotalItem
                         title={t('statistics.craft.last_month_burned')}
                         value={String(craftData.today.totalBurned)}
+                        className={st.container}
                     />
                 </div>
                 <h5>{t('statistics.craft.items_crafted')}</h5>
@@ -100,6 +110,7 @@ const CraftStatistics: FC = () => {
                             key={key}
                             title={t(`artefacts.types.${key.replace('-', '_').toLowerCase()}.title`)}
                             value={String(value)}
+                            className={st.container}
                         />
                     ))}
                 </div>
@@ -110,6 +121,7 @@ const CraftStatistics: FC = () => {
                             key={key}
                             title={t(`artefacts.types.${key.replace('-', '_').toLowerCase()}.title`)}
                             value={String(value)}
+                            className={st.container}
                         />
                     ))}
                 </div>

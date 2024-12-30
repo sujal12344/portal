@@ -1,20 +1,19 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
-import { Nav, NavItem } from 'reactstrap';
-
-import { EGG_DECIMALS } from '$shared/constants';
 
 import st from './Statistics.module.scss';
+import Header from './components/Header';
+import TotalItem from './components/MarketplaceStatistics/TotalItem';
+import useEggsData from './hooks/useEggsData';
+
+// Import all statistics components
+import Statistics from './components/Statistics';
+import MarketplaceStatistics from './components/MarketplaceStatistics';
 import BurnedEggsStatistics from './components/BurnedEggsStatistics';
+import HuntStatistics from './components/HuntStatistics';
 import DuckWarsStatistics from './components/DuckWarsStatistics';
 import FarmStatistics from './components/FarmStatsistics';
-import Header from './components/Header';
-import HuntStatistics from './components/HuntStatistics';
-import MarketplaceStatistics from './components/MarketplaceStatistics';
-import TotalItem from './components/MarketplaceStatistics/TotalItem';
-import Statistics from './components/Statistics';
-import useEggsData from './hooks/useEggsData';
 import CraftStatistics from './components/CraftStatistics';
 import WalletsStatistics from './components/WalletsStatistics';
 import DappsList from './components/DappsList';
@@ -23,46 +22,31 @@ interface IParams {
     option: string;
 }
 
+const statisticsTabs = [
+    { key: 'NFT', label: 'NFT', component: Statistics },
+    { key: 'MARKETPLACE', label: 'Marketplace', component: MarketplaceStatistics },
+    { key: 'BURNED', label: 'Burned', component: BurnedEggsStatistics },
+    { key: 'HUNT', label: 'Hunt', component: HuntStatistics },
+    { key: 'DUCK_WARS', label: 'Wars', component: DuckWarsStatistics },
+    { key: 'FARM', label: 'Farms', component: FarmStatistics },
+    { key: 'CRAFT', label: 'Item Crafting', component: CraftStatistics },
+    { key: 'WALLETS', label: 'Wallets', component: WalletsStatistics },
+    { key: 'DAPPS_LIST', label: 'Dapps', component: DappsList },
+];
+
 const Pool: FC = () => {
     const { t } = useTranslation();
     const { option } = useParams<IParams>();
-    const [isNftStatisticOpen, setNft] = useState(false);
-    const [isMarketplaceStatisticOpen, setMarketplace] = useState(false);
-    const [isBurnedEggsStatisticOpen, setBurnedEggs] = useState(false);
-    const [isHuntStatisticOpen, setHunt] = useState(false);
-    const [isDuckWarsOpen, setDuckWars] = useState(false);
-    const [isFarmOpen, setFarm] = useState(false);
-    const [isCraftOpen, setCraft] = useState(false);
-    const [isWalletsOpen, setWalletsOpen] = useState(false);
-    const [isDappsListOpen, setDappsListOpen] = useState(false);
+    const [activeTab, setActiveTab] = useState(option || 'NFT');
     const { data: eggsData } = useEggsData();
-
-    const relationOpen = useMemo(
-        () => ({
-            NFT: (value: boolean) => setNft(value),
-            MARKETPLACE: (value: boolean) => setMarketplace(value),
-            BURNED: (value: boolean) => setBurnedEggs(value),
-            HUNT: (value: boolean) => setHunt(value),
-            DUCK_WARS: (value: boolean) => setDuckWars(value),
-            FARM: (value: boolean) => setFarm(value),
-            CRAFT: (value: boolean) => setCraft(value),
-            WALLETS: (value: boolean) => setWalletsOpen(value),
-            DAPPS_LIST: (value: boolean) => setDappsListOpen(value),
-        }),
-        [],
-    );
 
     useEffect(() => {
         if (option) {
-            relationOpen[option](true);
+            setActiveTab(option);
         }
-    }, [option, relationOpen]);
-    const openOneCloseOthers = (keyName: string) => {
-        for (const key of Object.keys(relationOpen)) {
-            if (key === keyName) relationOpen[key](true);
-            else relationOpen[key](false);
-        }
-    };
+    }, [option]);
+
+    const ActiveComponent = statisticsTabs.find((tab) => tab.key === activeTab)?.component || (() => null);
 
     return (
         <div className={st.pool}>
@@ -81,99 +65,20 @@ const Pool: FC = () => {
                 </div>
             </div>
 
-            <Nav tabs className={st.customNav} justified>
-                <NavItem
-                    className={isNftStatisticOpen ? st.customNavItemSelected : st.customNavItem}
-                    fluid
-                    color="default"
-                    onClick={() => openOneCloseOthers('NFT')}
-                    disabled={false}
-                >
-                    Nft
-                </NavItem>
-                <NavItem
-                    className={isMarketplaceStatisticOpen ? st.customNavItemSelected : st.customNavItem}
-                    fluid
-                    color="default"
-                    onClick={() => openOneCloseOthers('MARKETPLACE')}
-                    disabled={false}
-                >
-                    Marketplace
-                </NavItem>
-                <NavItem
-                    className={isBurnedEggsStatisticOpen ? st.customNavItemSelected : st.customNavItem}
-                    fluid
-                    color="default"
-                    onClick={() => openOneCloseOthers('BURNED')}
-                    disabled={false}
-                >
-                    Burned
-                </NavItem>
-                <NavItem
-                    className={isHuntStatisticOpen ? st.customNavItemSelected : st.customNavItem}
-                    fluid
-                    color="default"
-                    onClick={() => openOneCloseOthers('HUNT')}
-                    disabled={false}
-                >
-                    Hunt
-                </NavItem>
-                <NavItem
-                    className={isDuckWarsOpen ? st.customNavItemSelected : st.customNavItem}
-                    fluid
-                    color="default"
-                    onClick={() => openOneCloseOthers('DUCK_WARS')}
-                    disabled={false}
-                >
-                    Wars
-                </NavItem>
-                <NavItem
-                    className={isFarmOpen ? st.customNavItemSelected : st.customNavItemLast}
-                    fluid
-                    color="default"
-                    onClick={() => openOneCloseOthers('FARM')}
-                    disabled={false}
-                >
-                    Farms
-                </NavItem>
-                <NavItem
-                    className={isCraftOpen ? st.customNavItemSelected : st.customNavItemLast}
-                    fluid
-                    color="default"
-                    onClick={() => openOneCloseOthers('CRAFT')}
-                    disabled={false}
-                >
-                    Item Crafting
-                </NavItem>
-                <NavItem
-                    className={isWalletsOpen ? st.customNavItemSelected : st.customNavItemLast}
-                    fluid
-                    color="default"
-                    onClick={() => openOneCloseOthers('WALLETS')}
-                    disabled={false}
-                >
-                    Wallets
-                </NavItem>
-                <NavItem
-                    className={isDappsListOpen ? st.customNavItemSelected : st.customNavItemLast}
-                    fluid
-                    color="default"
-                    onClick={() => openOneCloseOthers('DAPPS_LIST')}
-                    disabled={false}
-                >
-                    Dapps
-                </NavItem>
-            </Nav>
+            <nav className={st.customNav}>
+                {statisticsTabs.map((tab) => (
+                    <div
+                        key={tab.key}
+                        className={activeTab === tab.key ? st.customNavItemSelected : st.customNavItem}
+                        onClick={() => setActiveTab(tab.key)}
+                    >
+                        {tab.label}
+                    </div>
+                ))}
+            </nav>
+
             <div className={st.contentInfo}>
-                {isNftStatisticOpen ? <Statistics /> : <div />}
-                {isMarketplaceStatisticOpen ? <MarketplaceStatistics /> : <div />}
-                {isBurnedEggsStatisticOpen ? <BurnedEggsStatistics /> : <div />}
-                {isHuntStatisticOpen ? <HuntStatistics /> : <div />}
-                {isDuckWarsOpen ? <DuckWarsStatistics /> : <div />}
-                {isFarmOpen ? <FarmStatistics /> : <div />}
-                {isCraftOpen ? <CraftStatistics /> : <div />}
-                {isWalletsOpen ? <WalletsStatistics /> : <div />}
-                {isDappsListOpen ? <DappsList /> : <div />}
+                <ActiveComponent />
             </div>
         </div>
     );

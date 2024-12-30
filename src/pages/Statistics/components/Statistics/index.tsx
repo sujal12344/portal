@@ -10,6 +10,14 @@ const Statistics: FC = () => {
     const { t } = useTranslation();
     const { data: nftsStatistics = [] } = useNftStatistics();
 
+    const typeMapping: { [key: string]: string } = {
+        TRTL: 'Turtle',
+        DUCK: 'Duck',
+        CANI: 'Canine',
+        FELI: 'Feline',
+        MTNT: 'Mutant',
+    };
+
     const totalItemsAllTime = nftsStatistics.map((nftStatistic) => ({
         type: nftStatistic.type,
         ...nftStatistic.totalValues,
@@ -19,22 +27,21 @@ const Statistics: FC = () => {
         ...nftStatistic.totalValuesLastMonth,
     }));
     const timeSeries = nftsStatistics.map((nftStatistic) => ({ type: nftStatistic.type, ...nftStatistic.timeSeries }));
+
     return (
         <div className={st.container}>
             <h2 className={st.label}>{t('statistics.all_time')}</h2>
-            <div className={st.totals}>
+            <div className={st.animalGrid}>
                 {totalItemsAllTime.map((totalItems) => (
-                    <div key={totalItems.type}>
+                    <div key={totalItems.type} className={st.animalCard}>
+                        <h3 className={st.animalTitle}>{typeMapping[totalItems.type]}</h3>
                         <TotalItem
-                            title={`${t('statistics.total_item.rebirths')} ${totalItems.type}`}
+                            title={t('statistics.total_item.rebirths')}
                             value={String(totalItems.rebirthsCount)}
                         />
+                        <TotalItem title={t('statistics.total_item.hatches')} value={String(totalItems.hatchesCount)} />
                         <TotalItem
-                            title={`${t('statistics.total_item.hatches')} ${totalItems.type}`}
-                            value={String(totalItems.hatchesCount)}
-                        />
-                        <TotalItem
-                            title={`${t('statistics.total_item.breeding')} ${totalItems.type}`}
+                            title={t('statistics.total_item.breeding')}
                             value={String(totalItems.breedingCount)}
                         />
                     </div>
@@ -42,19 +49,17 @@ const Statistics: FC = () => {
             </div>
 
             <h2 className={st.label}>{t('statistics.last_month')}</h2>
-            <div className={st.totals}>
+            <div className={st.animalGrid}>
                 {totalItemsLastMonth.map((totalItems) => (
-                    <div key={totalItems.type}>
+                    <div key={totalItems.type} className={st.animalCard}>
+                        <h3 className={st.animalTitle}>{typeMapping[totalItems.type]}</h3>
                         <TotalItem
-                            title={`${t('statistics.total_item.rebirths')} ${totalItems.type}`}
+                            title={t('statistics.total_item.rebirths')}
                             value={String(totalItems.rebirthsCount)}
                         />
+                        <TotalItem title={t('statistics.total_item.hatches')} value={String(totalItems.hatchesCount)} />
                         <TotalItem
-                            title={`${t('statistics.total_item.hatches')} ${totalItems.type}`}
-                            value={String(totalItems.hatchesCount)}
-                        />
-                        <TotalItem
-                            title={`${t('statistics.total_item.breeding')} ${totalItems.type}`}
+                            title={t('statistics.total_item.breeding')}
                             value={String(totalItems.breedingCount)}
                         />
                     </div>

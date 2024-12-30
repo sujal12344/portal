@@ -17,17 +17,19 @@ const DropdownButton: FC<Props> = ({ lapid }) => {
     const toggle = () => setDropdownOpen(!dropdownOpen);
     return (
         <Dropdown isOpen={dropdownOpen} toggle={toggle} direction="left">
-            <DropdownToggle caret color="dark">
-                <span className="material-symbols-outlined">{t('statistics.wars.actions')}</span>
+            <DropdownToggle caret className={st.dropdownButton}>
+                {t('statistics.wars.actions')}
             </DropdownToggle>
-            <DropdownMenu dark>
+            <DropdownMenu className={st.dropdownMenu}>
                 <Link
                     className={st.link}
                     to={generatePath(ROUTES.WARS_STATS_DETAILS, {
                         lapid,
                     })}
                 >
-                    <DropdownItem>{t('statistics.wars.actionsButton.details')}</DropdownItem>
+                    <DropdownItem className={st.dropdownItem}>
+                        {t('statistics.wars.actionsButton.details')}
+                    </DropdownItem>
                 </Link>
                 <Link
                     className={st.link}
@@ -35,7 +37,9 @@ const DropdownButton: FC<Props> = ({ lapid }) => {
                         lapid,
                     })}
                 >
-                    <DropdownItem>{t('statistics.wars.actionsButton.players')}</DropdownItem>
+                    <DropdownItem className={st.dropdownItem}>
+                        {t('statistics.wars.actionsButton.players')}
+                    </DropdownItem>
                 </Link>
             </DropdownMenu>
         </Dropdown>

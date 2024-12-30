@@ -16,6 +16,7 @@ const WalletsStatistics = (): JSX.Element => {
                 <TotalItem
                     title={t('statistics.wallets.users_with_nft')}
                     value={String(owners?.ownersAmount ? owners.ownersAmount : 0)}
+                    className={st.container}
                 />
             </div>
         </div>
