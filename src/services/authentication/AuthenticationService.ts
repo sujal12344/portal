@@ -3676,7 +3676,7 @@ class AuthenticationService {
             const genes = assetData.name.split('-')[1];
             const marketData = (
                 await axios.get(
-                    `${SCAN_URL}/market/signature?rarities=${assetData.rarity}&canbreed=${assetData.canBreed}&achievement=${achievements}&genes=${genes}`,
+                    `${SCAN_URL}/market/signature?rarities=${assetData.oldRarity}&canbreed=${assetData.canBreed}&achievement=${achievements}&genes=${genes}`,
                 )
             ).data;
             signData = marketData.signData;
