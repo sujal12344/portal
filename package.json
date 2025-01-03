@@ -142,7 +142,8 @@
         "uuid": "^8.3.2",
         "vite": "^5.4.11",
         "vite-tsconfig-paths": "^5.1.2",
-        "web3": "^1.7.1"
+        "web3": "^1.7.1",
+        "waves-provider-telegram": "^1.0.11"
     },
     "devDependencies": {
         "@types/gsap": "^3.0.0",
@@ -171,3 +172,4 @@
         "react-error-overlay": "6.0.9"
     }
 }
+

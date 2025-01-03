@@ -1,19 +1,25 @@
-import { Component, ComponentType } from 'react';
-import { isMobile } from 'react-device-detect';
-import { withTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
-import { Redirect } from 'react-router-dom';
-import { Card, CardBody, Row } from 'reactstrap';
 import { bindActionCreators } from 'redux';
+import { Redirect } from 'react-router-dom';
+import { isMobile } from 'react-device-detect';
+import { ComponentType, useEffect, useState } from 'react';
+import { useTranslation, withTranslation } from 'react-i18next';
 
 import { getReferrerAddressAndStore } from '$/browser/localStorage';
-import ContentWrapper from '$/components/layout/ContentWrapper';
 import * as actions from '$/store/actions/actions';
+import keeperImg from './static/keeper.svg';
+import telegramImg from './static/telegram.svg';
+import metaMaskImg from './static/metamask.svg';
+import TextBox from './components/TextBox/TextBox';
+import keepermobileImg from './static/keepermobile.svg';
+import notInstalledKeeperImg from './static/notinstalledkeeper.svg';
+import mobileKeeperNotInstalledImg from './static/mobilekeepernotinstalled.svg';
 
 import './LoginPage.scss';
-import LinkSection from './components/LinkSection/LinkSection';
 
-interface Props {
+const WAVES_SVG = '/img/svgIcons/waves.svg';
+
+function LoginPage(props: {
     actions;
     auth: {
         address: string;
@@ -23,95 +29,45 @@ interface Props {
     match: {
         path: string;
     };
-}
-
-interface State {
-    notAuthorized: boolean;
-    redirectToPortfolio: boolean;
-}
-
-class LoginPage extends Component<Props, State> {
-    state = {
-        notAuthorized: true,
-        redirectToPortfolio: false,
+}) {
+    const { actions, auth, match } = props;
+    const qs = new URLSearchParams(window.location.search);
+    const [redirectToPortfolio, setRedirectToPortfolio] = useState(false);
+    const returnUrl = qs.get('returnUrl');
+    const startWXEmailLogin = () => {
+        actions.startWxEmailLogin();
     };
 
-    componentDidMount() {
-        const qs = new URLSearchParams(window.location.search);
-        const returnUrl = qs.get('returnUrl');
-
-        if (this.props.auth && this.props.auth.address) {
-            getReferrerAddressAndStore(this.props.auth.type, this.props.auth.publicKey);
-            this.setState({
-                redirectToPortfolio: true,
-            });
-            return;
-        }
-        if (this.props.match.path === '/login/seed') {
-            this.doLogin();
-        } else {
-            this.startWXEmailLogin();
-        }
-
-        let intervalPointer;
-
-        setTimeout(() => {
-            const iframes = window.document.querySelectorAll('iframe');
-            let signerIframe;
-            for (let k = 0; k < iframes.length; k++) {
-                if (iframes.item(k).src && iframes.item(k).src.indexOf('wx.network/signer') !== -1) {
-                    signerIframe = iframes.item(k);
-                }
-            }
-
-            intervalPointer = setInterval(() => {
-                if (
-                    (!signerIframe || (signerIframe && signerIframe.style && signerIframe.style.display === 'none')) &&
-                    this.state.notAuthorized
-                ) {
-                    clearInterval(intervalPointer);
-                    window.location.href = returnUrl ?? '/';
-                }
-            }, 50);
-        }, 3000);
-    }
-
-    startWXEmailLogin = () => {
-        this.props.actions.startWxEmailLogin();
-    };
-
-    startWXWebLogin = (e = null) => {
-        if (!this.isSafariBrowser() && e) {
+    const startWXWebLogin = (e = null) => {
+        if (!isSafariBrowser() && e) {
             // @ts-expect-error auto-switched from ts-ignore
             e.preventDefault();
         }
-        this.props.actions.startWxWebLogin();
+        actions.startWxWebLogin();
     };
 
-    startMobileKeeperLogin = (e) => {
+    const startMobileKeeperLogin = (e) => {
         e.preventDefault();
-        this.props.actions.startMobileKeeperLogin();
+        actions.startMobileKeeperLogin();
     };
 
-    startKeeperLogin = (e) => {
+    const startKeeperLogin = (e) => {
         e.preventDefault();
-        this.props.actions.startKeeperLogin();
+        actions.startKeeperLogin();
     };
 
-    startMMLogin = (e) => {
+    const startMMLogin = (e) => {
         e.preventDefault();
-        this.props.actions.startMMLogin();
+        actions.startMMLogin();
+        console.log('here');
     };
 
-    // eslint-disable-next-line react/no-unused-class-component-methods
-    isIOS = () =>
-        ['iPad Simulator', 'iPhone Simulator', 'iPod Simulator', 'iPad', 'iPhone', 'iPod'].includes(
-            navigator.platform,
-        ) ||
-        // iPad on iOS 13 detection
-        (navigator.userAgent.includes('Mac') && 'ontouchend' in document);
+    const startTelegramLogin = (e) => {
+        e.preventDefault();
+        actions.startTelegramLogin();
+    };
 
-    isSafariBrowser() {
+    const isSafariBrowser = () => {
         if (
             navigator.userAgent.indexOf('Chrome') !== -1 ||
             navigator.userAgent.indexOf('Firefox') !== -1 ||
@@ -122,78 +78,119 @@ class LoginPage extends Component<Props, State> {
             return false;
         }
         return navigator.userAgent.indexOf('Safari') !== -1;
-    }
+    };
 
-    doLogin = () => {
-        if (!this.isSafariBrowser()) {
-            this.startWXWebLogin();
+    const doLogin = () => {
+        if (!isSafariBrowser()) {
+            startWXWebLogin();
         }
     };
 
-    render() {
-        const qs = new URLSearchParams(window.location.search);
-        const returnUrl = qs.get('returnUrl');
-        const wavesKeeper = window.WavesKeeper;
-        const mobileKeeper = isMobile;
-        return (
-            <ContentWrapper
+    const TEXT = 'login.when_register';
+    const LOGIN_ROUTE = '/login';
+    const wavesKeeper = window.WavesKeeper;
+    const mobileKeeper = isMobile;
+    const { t } = useTranslation();
+
+    useEffect(() => {
+        if (auth && auth.address) {
+            getReferrerAddressAndStore(auth.type, auth.publicKey);
+            setRedirectToPortfolio(true);
+            return;
+        }
+        if (match.path === '/login/seed') {
+            doLogin();
+        }
+    }, []);
+
+    if (redirectToPortfolio) {
+        return <Redirect to={returnUrl || `/portfolio/${auth.address}`} />;
+    }
+    return (
+        <div className="login-wrapper">
+            <div
                 style={{
-                    position: 'fixed',
-                    zIndex: 99999999999,
-                    bottom: '0px',
-                    background: 'transparent',
-                    border: 0,
-                    padding: 0,
-                    margin: 0,
-                    paddingRight: '0 !important',
+                    maxWidth: '32rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    borderRadius: '10px',
+                    backgroundColor: 'white',
+                    padding: '32px',
+                    position: 'relative',
                 }}
             >
-                {this.props.match.path === '/login/seed' && this.isSafariBrowser() && (
-                    <button
-                        type="button"
-                        className="btn btn-primary login-seed-btn"
-                        onClick={() => this.startWXWebLogin()}
-                    >
-                        Log in with Seed
+                <span style={{ top: '5px', right: '10px', position: 'absolute' }}>
+                    <a href="/portfolio">X</a>
+                </span>
+                <div className="wallet-buttons ">
+                    <button onClick={startWXEmailLogin}>
+                        <img src={WAVES_SVG} alt="waves" />
+                        <p>WX Network Email</p>
                     </button>
-                )}
-                {this.state.redirectToPortfolio && (
-                    <Redirect to={returnUrl || `/portfolio/${this.props.auth.address}`} />
-                )}
+                    <a href={`${LOGIN_ROUTE}/seed${returnUrl ? `?returnUrl=${returnUrl}` : ''}`} onClick={doLogin}>
+                        <img src={WAVES_SVG} alt="waves" />
+                        <p>WX Network Seed</p>
+                    </a>
 
-                <div className="container">
-                    <Row className="justify-content-md-center align-self-center">
-                        <div className="col col-xl-2" />
-                        <Card className="card-default col-12 col-xl-auto login-card">
-                            <CardBody>
-                                <LinkSection
-                                    path={this.props.match.path}
-                                    returnUrl={returnUrl}
-                                    mobileKeeper={mobileKeeper}
-                                    wavesKeeper={wavesKeeper}
-                                    doLogin={this.doLogin}
-                                    startKeeperLogin={this.startKeeperLogin}
-                                    startMMLogin={this.startMMLogin}
-                                    startMobileKeeperLogin={this.startMobileKeeperLogin}
+                    {isMobile &&
+                        (mobileKeeper ? (
+                            <button className="m-keeper" onClick={startMobileKeeperLogin}>
+                                <img
+                                    className="img-icon-svg"
+                                    src={keepermobileImg}
+                                    alt="Use_Metamask"
+                                    title={t('login.mobile_keeper_link')}
                                 />
-                            </CardBody>
-                        </Card>
-                        <div className="col col-xl-2" />
-                    </Row>
+                                <p> {t('login.mobile_keeper_link')}</p>
+                            </button>
+                        ) : (
+                            <a className="m-keeper" href="https://keeper-wallet.app/">
+                                <img
+                                    className="img-icon-svg"
+                                    src={mobileKeeperNotInstalledImg}
+                                    alt="keeper_link"
+                                    title="https://keeper-wallet.app/"
+                                />
+                            </a>
+                        ))}
+
+                    <button className="keeper" onClick={startKeeperLogin}>
+                        <img
+                            className="img-icon-svg"
+                            src={wavesKeeper ? keeperImg : notInstalledKeeperImg}
+                            alt="Use_Metamask"
+                            title={t('login.keeper_link')}
+                        />
+                        <p> {t('login.keeper_link')}</p>
+                    </button>
+                    <button className="meta-mask" onClick={startMMLogin}>
+                        <img className="img-icon-svg" src={metaMaskImg} alt="Use_Metamask" title={t('login.MM_link')} />
+                        {t('login.MM_link')}
+                    </button>
+                    <button className="telegram" onClick={startTelegramLogin}>
+                        <img className="img-icon-svg" src={telegramImg} alt="Use_Metamask" title={t('login.MM_link')} />
+                        {t('login.telegram_link')}
+                    </button>
                 </div>
-            </ContentWrapper>
-        );
-    }
+                <div>
+                    <div className="text-box-comp">
+                        <TextBox img={WAVES_SVG} text={TEXT} />
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
 }
+
+const mapDispatchToProps = (dispatch) => ({
+    // @ts-expect-error auto-switched from ts-ignore
+    actions: bindActionCreators(actions, dispatch),
+});
 
 const mapStateToProps = (state) => ({
     settings: state.settings,
     theme: state.theme,
     auth: state.auth,
-});
-const mapDispatchToProps = (dispatch) => ({
-    // @ts-expect-error auto-switched from ts-ignore
-    actions: bindActionCreators(actions, dispatch),
 });
 
 export default withTranslation('translations')(

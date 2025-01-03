@@ -13,6 +13,7 @@
         "wx_seed_description": "你在Waves Exchange的种子钱包账户",
         "keeper_not_installed": "未安装",
         "keeper_description": "在你的浏览器上添加",
+        "telegram_link": "Use Telegram",
         "keeper_link": "Use Waves Keeper",
         "MM_link": "Use Metamask",
         "when_register": "When you register on Arkimals you create the same account for Waves.Exchange",
