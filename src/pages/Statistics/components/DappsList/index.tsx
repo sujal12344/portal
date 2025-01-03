@@ -1,4 +1,4 @@
-import { FC, useState, ChangeEvent } from 'react';
+import { FC, useState, ChangeEvent, useEffect } from 'react';
 
 import { capitalize } from '$shared/utils';
 
@@ -12,6 +12,10 @@ const DappsList: FC = () => {
     const { data: dapps = {} } = useDappsList();
     const [currentPage, setCurrentPage] = useState(1);
     const [searchTerm, setSearchTerm] = useState('');
+
+    useEffect(() => {
+        console.log('Dapps:', dapps);
+    }, [dapps]);
 
     const formatDappTitle = (title: string) => {
         let newTitle = title.replaceAll('_', ' ').toLowerCase();
@@ -27,9 +31,12 @@ const DappsList: FC = () => {
         setCurrentPage(1); // Reset to first page after search
     };
 
-    const filteredDapps = Object.values(dapps).flatMap((item) =>
-        Object.entries(item).filter(([key]) => formatDappTitle(key).toLowerCase().includes(searchTerm.toLowerCase())),
-    );
+    const filteredDapps = Object.entries(dapps).filter(([key, value]) => {
+        const formattedKey = formatDappTitle(key).toLowerCase();
+        const formattedValue = typeof value === 'string' ? value.toLowerCase() : value.join(' ').toLowerCase();
+        const searchTermLower = searchTerm.toLowerCase();
+        return formattedKey.includes(searchTermLower) || formattedValue.includes(searchTermLower);
+    });
 
     const paginatedDapps = filteredDapps.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
 
