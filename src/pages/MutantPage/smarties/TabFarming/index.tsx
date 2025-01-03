@@ -1,4 +1,4 @@
-import { FC, useContext, useEffect } from 'react';
+import { FC, useContext, useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 
@@ -23,6 +23,7 @@ import st from './TabFarming.module.scss';
 import GUIDE_TEXT from './config';
 import useFarmingHandlers from './hooks';
 import useAuth from '$/hooks/useAuth';
+import pricesAndBalanceService from '$/services/api/prices-and-balance';
 
 const TabFarming: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
@@ -34,6 +35,19 @@ const TabFarming: FC = () => {
     const { userAddress } = useAuth();
     const isOwnedByCurrentAddress = userAddress === data?.owner;
     const { handleSend, handleBuyAndSend } = useFarmingHandlers();
+    const [diffrence, setDiffrence] = useState<undefined | string>();
+
+    useEffect(() => {
+        const calculateDiffrence = async (_perchPrice: number) => {
+            const balance = await pricesAndBalanceService.getEggsBalance(userAddress);
+            const diff = balance - _perchPrice;
+            if (diff < 0) setDiffrence(toEggs(diff as integer).toFixed(2));
+        };
+
+        if (!userHasMutariums && mutariumPrice) {
+            calculateDiffrence(mutariumPrice as integer);
+        }
+    }, [mutariumPrice, userHasMutariums]);
 
     useEffect(() => {
         changeNftId(nftId);
@@ -75,13 +89,23 @@ const TabFarming: FC = () => {
                                     size="big"
                                     className={st.btn}
                                     onClick={userHasMutariums ? handleSend : handleBuyAndSend}
-                                    disabled={!userHasMutariums && rebirthMutariums.includes(mutariumColorLetter)}
+                                    disabled={
+                                        (!userHasMutariums && rebirthMutariums.includes(mutariumColorLetter)) ||
+                                        diffrence !== undefined
+                                    }
                                 >
                                     {userHasMutariums || mutariumPrice === 0
                                         ? t('mutantpage.farming_tab.button_free_text')
                                         : t('mutantpage.farming_tab.button_text', {
                                               value: toEggs(mutariumPrice as integer).toFixed(),
                                           })}
+                                    {diffrence !== undefined && (
+                                        <span className={st.tooltip}>
+                                            {t('mutantpage.farming_tab.insufficient_funds_text', {
+                                                value: Math.abs(Number(diffrence)).toFixed(2),
+                                            })}
+                                        </span>
+                                    )}
                                 </Button>
                             )}
 

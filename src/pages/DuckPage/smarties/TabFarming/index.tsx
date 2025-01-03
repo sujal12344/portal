@@ -1,4 +1,4 @@
-import { FC, useContext, useEffect } from 'react';
+import { FC, useContext, useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
@@ -22,6 +22,13 @@ import ListPerches from '../PerchBlock/ListPerches/listPerches';
 import GUIDE_TEXT from './config';
 import useFarmingHandlers from './hooks';
 import st from './TabFarming.module.scss';
+import pricesAndBalanceService from '$/services/api/prices-and-balance';
+import useAuth from '$/hooks/useAuth';
+
+interface IAsset {
+    assetId: string;
+    assetValue: number;
+}
 
 const TabFarming: FC<{ owner: string }> = ({ owner }) => {
     const { nftId } = useParams<{ nftId: string }>();
@@ -30,8 +37,23 @@ const TabFarming: FC<{ owner: string }> = ({ owner }) => {
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
     const { data: perchPriceInfo } = usePerchPrice();
     const { data: perchPrice } = useOracleStaticValue('perchFee');
-
     const { handleSend, handleBuyAndSend } = useFarmingHandlers();
+
+    const { userAddress } = useAuth();
+    const [diffrence, setDiffrence] = useState<undefined | string>();
+
+    useEffect(() => {
+        const calculateDiffrence = async (_perchPrice: number) => {
+            const balance = await pricesAndBalanceService.getEggsBalance(userAddress);
+            const diff = balance - _perchPrice;
+            if (diff < 0) setDiffrence(toEggs(diff as integer).toFixed(2));
+        };
+
+        if (!userHasPerches && perchPriceInfo && 'perchPriceForUser' in perchPriceInfo) {
+            calculateDiffrence(perchPriceInfo['perchPriceForUser'] as integer);
+        }
+    }, [perchPriceInfo, userHasPerches]);
+
     useEffect(() => {
         changeNftId(nftId);
     }, [changeNftId, nftId]);
@@ -67,6 +89,7 @@ const TabFarming: FC<{ owner: string }> = ({ owner }) => {
                             fluid
                             size="big"
                             className={st.btn}
+                            disabled={diffrence !== undefined}
                             onClick={userHasPerches ? handleSend : handleBuyAndSend}
                         >
                             {userHasPerches || perchPriceInfo['price'] === 0
@@ -75,6 +98,13 @@ const TabFarming: FC<{ owner: string }> = ({ owner }) => {
                                       value: toEggs(perchPriceInfo['perchPriceForUser'] as integer).toFixed(2),
                                       spentValue: toEggs(perchPriceInfo['saved'] as integer).toFixed(2),
                                   })}
+                            {diffrence !== undefined && (
+                                <span className={st.tooltip}>
+                                    {t('duckpage.farming_tab.insufficient_funds_text', {
+                                        value: Math.abs(Number(diffrence)).toFixed(2),
+                                    })}
+                                </span>
+                            )}
                         </Button>
                     ) : null}
                     <Text transparent as="p" align="center" size="small" className={st.warningText}>

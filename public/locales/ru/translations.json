@@ -853,6 +853,7 @@
             "title": "Отправить на ферму и получить <span>награды</span>",
             "button_free_text": "Отправить на ферму",
             "button_text": "Отправить на ферму за {{value}} EGG, сэкономлено {{spentValue}} EGG",
+            "insufficient_funds_text":"Вам нужно {{value}} EGG.",
             "rules": {
                 "title": "Правила",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/mutants#mutants-farming",
@@ -930,8 +931,9 @@
                 "without_docking_title": "У вас нет платформы.",
                 "without_docking_text": "Стоимость платформы {{eggValue}} EGG и {{vEggsValue}} vEGG. Платформу нельзя продать, но можно использовать с другим каниным."
             },
-            "button_text": "Отправить на ферму",
-            "automatically_purchase": "Комиссия за транзакцию {{value}} EGG."
+            "button_text": "Отправить на ферму за {{value}} EGG, сэкономлено {{spentValue}} EGG",
+            "automatically_purchase": "Комиссия за транзакцию {{value}} EGG.",
+            "insufficient_funds_text":"Вам нужно {{value}} EGG."
         }
     },
     "feline_page": {
@@ -961,7 +963,8 @@
                 "without_battleground_text": "Стоимость арены составляет {eggValue}} EGG и {{vEggsValue}} vEGG. Арену нельзя продать, но её можно использовать для другого кота."
             },
             "button_text": "Отправить на ферму",
-            "automatically_purchase": "Комиссия за транзакцию {{value}} EGG."
+            "automatically_purchase": "Комиссия за транзакцию {{value}} EGG.",
+            "insufficient_funds_text":"Вам нужно {{value}} EGG."
         },
         "rebirth_tab": {
             "text": "Сожгите Собаку, чтобы получить шанс на один из следующих призов. Перерождение нельзя отменить.",

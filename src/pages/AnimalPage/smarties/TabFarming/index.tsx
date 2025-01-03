@@ -1,4 +1,4 @@
-import { FC, useContext, useEffect } from 'react';
+import { FC, useContext, useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 
@@ -24,6 +24,8 @@ import ListStakingItems from '../StakingItem/ListStakingItem/listStakingItem';
 import st from './TabFarming.module.scss';
 import GUIDE_TEXT from './config';
 import useFarmingHandlers from './hooks';
+import useAuth from '$/hooks/useAuth';
+import pricesAndBalanceService from '$/services/api/prices-and-balance';
 
 type TabFarmingProps = {
     animal: AnimalType;
@@ -45,6 +47,21 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
     const { handleSend, handleBuyAndSend } = useFarmingHandlers(animal);
     const stakingItemPriceFormatting = Number(stakingItemPrice) / 1e8;
     const priceWithCuppon = Number(discountedPrice.spentCoupons) / 1e8;
+
+    const { userAddress } = useAuth();
+    const [diffrence, setDiffrence] = useState<undefined | string>();
+
+    useEffect(() => {
+        const calculateDiffrence = async (_perchPrice: number) => {
+            const balance = await pricesAndBalanceService.getEggsBalance(userAddress);
+            const diff = balance - _perchPrice;
+            if (diff < 0) setDiffrence(toEggs(diff as integer).toFixed(2));
+        };
+
+        if (!userHasStakingItems && stakingItemPrice) {
+            calculateDiffrence(stakingItemPrice as integer);
+        }
+    }, [stakingItemPrice, userHasStakingItems]);
 
     return (
         <>
@@ -85,6 +102,7 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
                             fluid
                             size="big"
                             className={st.btn}
+                            disabled={diffrence !== undefined}
                             onClick={userHasStakingItems ? handleSend : handleBuyAndSend}
                         >
                             {userHasStakingItems || stakingItemPrice === 0
@@ -92,6 +110,13 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
                                 : t(`${animalName}_page.farming_tab.button_text`, {
                                       value: toEggs(stakingItemPrice).toFixed(),
                                   })}
+                            {diffrence !== undefined && (
+                                <span className={st.tooltip}>
+                                    {t('duckpage.farming_tab.insufficient_funds_text', {
+                                        value: Math.abs(Number(diffrence)).toFixed(2),
+                                    })}
+                                </span>
+                            )}
                         </Button>
                     )}
 

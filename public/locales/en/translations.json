@@ -917,6 +917,7 @@
             "title": "Send to farming and get <span>rewards</span>",
             "button_free_text": "Send to farming",
             "button_text": "Send to farming for {{value}} EGG, saved {{spentValue}} EGG",
+            "insufficient_funds_text":"You need {{value}} EGG.",
             "rules": {
                 "title": "Rules",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/mutants#mutants-farming",
@@ -1192,6 +1193,7 @@
             "title": "Send to farming <span>{{value}} EGG/mo</span>",
             "button_free_text": "Send to farming",
             "button_text": "Send to farming for {{value}} EGG, saved {{spentValue}} EGG",
+            "insufficient_funds_text":"You need {{value}} EGG.",
             "rules": {
                 "title": "Rules",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
@@ -1442,6 +1444,7 @@
         "farming_tab": {
             "title": "Send to farming: <span>{{value}} Farming Power</span>",
             "button_free_text": "Send to farming",
+            "insufficient_funds_text":"You need {{value}} EGG.",
             "rules": {
                 "title": "Rules",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
@@ -1522,7 +1525,8 @@
                 "without_battleground_text": "Cost of the battleground is {{eggValue}} EGG and {{vEggsValue}} vEGG. The battleground cannot be sold, but can be used on another feline."
             },
             "button_text": "Send to Farming",
-            "automatically_purchase": "Transaction fee {{value}} EGG."
+            "automatically_purchase": "Transaction fee {{value}} EGG.",
+            "insufficient_funds_text":"You need {{value}} EGG."
         },
         "rebirth_tab": {
             "text": "Burn the Feline for a chance to get one of the following rewards. The rebirth cannot be reversed.",

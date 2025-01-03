@@ -1011,6 +1011,7 @@
             "title": "Enviar para farming <span>{{value}} EGG/mo</span>",
             "button_free_text": "Enviar para farming",
             "button_text": "Enviar para farming por {{value}} EGG, ahorra {{spentValue}} EGG",
+            "insufficient_funds_text":"Necesitas {{value}} EGG.",
             "rules": {
                 "title": "Reglas",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
@@ -1249,6 +1250,7 @@
             "title": "Enviar a la granja y obtener <span>recompensas</span>",
             "button_free_text": "Enviar a la granja",
             "button_text": "Enviar a la granja por {{value}} EGG, guardado {{spentValue}} EGG",
+            "insufficient_funds_text":"Necesitas {{value}} EGG.",
             "rules": {
                 "title": "Reglas",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/mutants#mutants-farming",
@@ -1339,7 +1341,8 @@
             },
             "transaction_fee": "Tarifa de transacción {{value}} EGG.",
             "button_text": "Enviar a la Granja",
-            "automatically_purchase": "Tarifa de transacción {{value}} EGG."
+            "automatically_purchase": "Tarifa de transacción {{value}} EGG.",
+            "insufficient_funds_text":"Necesitas {{value}} EGG."
         }
     },
     "feline_page": {
@@ -1373,7 +1376,8 @@
                 "without_battleground_text": "El costo de la campo de batalla es de {{eggValue}} EGG y {{vEggsValue}} vEGG. El campo de batalla no se puede vender, pero se puede usar en otro felino."
             },
             "button_text": "Enviar a la Granja",
-            "automatically_purchase": "Tarifa de transacción {{value}} EGG."
+            "automatically_purchase": "Tarifa de transacción {{value}} EGG.",
+            "insufficient_funds_text":"Necesitas {{value}} EGG."
         },
         "rebirth_tab": {
             "text": "Quema el Canino para tener la oportunidad de obtener una de las siguientes recompensas. El renacimiento no se puede revertir.",

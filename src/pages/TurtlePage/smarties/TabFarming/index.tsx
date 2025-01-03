@@ -1,4 +1,4 @@
-import { FC, useContext, useEffect } from 'react';
+import { FC, useContext, useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 
@@ -21,6 +21,8 @@ import ListSands from '../SandBlock/ListSands/listSands';
 import st from './TabFarming.module.scss';
 import GUIDE_TEXT from './config';
 import useFarmingHandlers from './hooks';
+import pricesAndBalanceService from '$/services/api/prices-and-balance';
+import useAuth from '$/hooks/useAuth';
 
 const TabFarming: FC = () => {
     const { nftId } = useParams<{ nftId: string }>();
@@ -34,6 +36,21 @@ const TabFarming: FC = () => {
     const { data: perchPrice } = useSandPrice();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress();
     const { handleSend, handleBuyAndSend } = useFarmingHandlers();
+
+    const { userAddress } = useAuth();
+    const [diffrence, setDiffrence] = useState<undefined | string>();
+
+    useEffect(() => {
+        const calculateDiffrence = async (_perchPrice: number) => {
+            const balance = await pricesAndBalanceService.getEggsBalance(userAddress);
+            const diff = balance - _perchPrice;
+            if (diff < 0) setDiffrence(toEggs(diff as integer).toFixed(2));
+        };
+
+        if (!userHasSands && perchPrice) {
+            calculateDiffrence(perchPrice as integer);
+        }
+    }, [perchPrice, userHasSands]);
 
     return (
         <>
@@ -70,10 +87,18 @@ const TabFarming: FC = () => {
                             size="big"
                             className={st.btn}
                             onClick={userHasSands ? handleSend : handleBuyAndSend}
+                            disabled={diffrence !== undefined}
                         >
                             {userHasSands || perchPrice === 0
                                 ? t('duckpage.farming_tab.button_free_text')
                                 : t('duckpage.farming_tab.button_text', { value: toEggs(perchPrice).toFixed() })}
+                            {diffrence !== undefined && (
+                                <span className={st.tooltip}>
+                                    {t('duckpage.farming_tab.insufficient_funds_text', {
+                                        value: Math.abs(Number(diffrence)).toFixed(2),
+                                    })}
+                                </span>
+                            )}
                         </Button>
                     )}
 
