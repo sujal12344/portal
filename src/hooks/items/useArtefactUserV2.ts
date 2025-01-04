@@ -4,7 +4,7 @@ import { IArtefactV2 } from '$shared/types/items';
 
 import artefactService from '$/services/api/artefact';
 
-const artefactUserQueryKey = (): string => 'UserOwnedItems';
+const artefactUserQueryKey = (): string => 'UserOwnedItemsV2';
 
 const useArtefactUser = (userAddress: string, onlyAvailable = false): UseQueryResult<IArtefactV2[]> =>
     useQuery(artefactUserQueryKey(), () => artefactService.fetchUserArtefacts(userAddress, onlyAvailable), {

@@ -5,6 +5,7 @@ import type { AssetDetails } from '$shared/types';
 import { AnimalConnection, AnimalType } from '$shared/types/animals';
 import { AnimalsConnectionType } from '$shared/types/connections';
 import { isJackpot } from '$shared/domain/animals';
+import { getWearableItemGroups } from '$shared/domain/items';
 
 import { ROUTES } from '$/constants';
 import useAuth from '$/hooks/useAuth';
@@ -27,25 +28,35 @@ const CosmeticItems = ({ animalType }: { animalType: AnimalType }): JSX.Element 
 
     const { data: animalConnections = DEFAULT_CONNECTIONS } = useAnimalConnections(nftId, animalType);
     const { data: usersCosmetics = DEFAULT_USER_COSMETICS } = useCosmeticItemsByGroup(userAddress);
-    const connections = useMemo(() => {
-        const group = toLower('PET');
-        const connection = animalConnections.find(({ type }) => type === 'PET');
-        const availableItems = usersCosmetics['PET'] ?? [];
+    const incompatibleItems = ['ART-POMP', 'ART-XHAT'];
+    const allowedItems = ['PET', 'BACK', 'TAIL', 'ACCESSORY', 'HEAD', 'HELMET', 'MASK'];
+    usersCosmetics.HEAD = usersCosmetics.HEAD?.filter((item) => !incompatibleItems.includes(item.name));
 
-        if (connection) {
-            return {
-                group,
-                name: connection.item?.name,
-                assetId: connection.assetId,
-                availableItems,
-            };
-        }
+    const connections = useMemo(
+        () =>
+            getWearableItemGroups()
+                .filter((item) => allowedItems.includes(item))
+                .map((groupName) => {
+                    const group = toLower(groupName);
+                    const connection = animalConnections.find(({ type }) => type === groupName);
+                    const availableItems = usersCosmetics[groupName] ?? [];
 
-        return {
-            group,
-            availableItems,
-        };
-    }, [animalConnections, usersCosmetics]);
+                    if (connection) {
+                        return {
+                            group,
+                            name: connection.item?.name,
+                            assetId: connection.assetId,
+                            availableItems,
+                        };
+                    }
+
+                    return {
+                        group,
+                        availableItems,
+                    };
+                }),
+        [animalConnections, usersCosmetics],
+    );
     const isOwned = animalDetails?.owner === userAddress;
     const isLocked = animalDetails?.onSale || animalDetails?.onFarming;
     const animalTypesFromAnimalConnections = animalConnections.map(({ type }) => type);
@@ -64,22 +75,20 @@ const CosmeticItems = ({ animalType }: { animalType: AnimalType }): JSX.Element 
         return animalHasItemForbiddenCombination && itemIsForbiddenCombination;
     };
 
-    if (isJackpot(animalDetails.name) && connections.group !== 'pet') return null;
-
     return (
-        <div
-            className={cn(
-                st.cosmeticItemsList,
-                { [st.locked]: isLocked },
-                { [st.jackpotLocked]: isJackpot(animalDetails.name) },
-            )}
-        >
-            <Item
-                {...connections}
-                key={connections.group}
-                isLocked={isLocked}
-                disabled={hasForbiddenCombination(connections.group)}
-            />
+        <div className={cn(st.cosmeticItemsList, { [st.locked]: isLocked || isJackpot(animalDetails.name) })}>
+            {connections.map((item) => {
+                if (isJackpot(animalDetails.name) && item.group !== 'pet') return;
+
+                return (
+                    <Item
+                        {...item}
+                        key={item.group}
+                        isLocked={isLocked}
+                        disabled={hasForbiddenCombination(item.group)}
+                    />
+                );
+            })}
         </div>
     );
 };

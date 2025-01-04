@@ -1,16 +1,17 @@
-import React, { FC, useState } from 'react';
+import { FC, useState } from 'react';
 import { Link } from 'react-router-dom';
 import IsolatedScroll from 'react-isolated-scroll';
 import { useTranslation } from 'react-i18next';
 
-import { IArtefact, NftName } from '$shared/types';
+import { NftName } from '$shared/types';
 
 import ROUTES from '$/constants/routes';
 import useAuth from '$/hooks/useAuth';
-import useArtefactUser from '$/hooks/items/useArtefactUser';
 
 import st from './CosmeticItems.module.scss';
 import RemoveItem from './RemoveItem';
+import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
+import { IArtefactV2 } from '$shared/types/items';
 
 interface IProps {
     name: NftName;
@@ -19,7 +20,7 @@ interface IProps {
 const Remove: FC<IProps> = ({ name }) => {
     const { t } = useTranslation();
     const { userAddress } = useAuth();
-    const { data: items } = useArtefactUser(userAddress);
+    const { data: items } = useArtefactUserV2(userAddress);
     const [selectedValue, setSelectedValue] = useState<string>();
     const [closeButton, setCloseButton] = useState<boolean>(true);
 
@@ -30,10 +31,7 @@ const Remove: FC<IProps> = ({ name }) => {
         setCloseButton(false);
     };
 
-    const roboDuckItem =
-        items === undefined
-            ? ({} as IArtefact)
-            : items.find((item) => item.title === 'artefacts.types.art_roboduck.title');
+    const roboDuckItem = items === undefined ? ({} as IArtefactV2) : items.find((item) => item.name === 'ART-ROBODUCK');
 
     const roboDuckId = roboDuckItem?.assetId || '';
     const nameItem = name;

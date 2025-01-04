@@ -74,7 +74,7 @@ const caninesRepository = {
         connectedAt: Date;
     }): Promise<void> => {
         await CanineConnectionModel.updateOne(
-            { canineId: connection.animalId, assetId: connection.assetId },
+            { animalId: connection.animalId, assetId: connection.assetId },
             { $set: connection },
             { upsert: true },
         ).exec();

@@ -78,7 +78,7 @@ const turtlesRepository = {
         connectedAt: Date;
     }): Promise<void> => {
         await TurtleConnectionModel.updateOne(
-            { turtleId: connection.animalId, assetId: connection.assetId },
+            { animalId: connection.animalId, assetId: connection.assetId },
             { $set: connection },
             { upsert: true },
         ).exec();
@@ -260,6 +260,7 @@ const turtlesRepository = {
         await TurtlePropsModel.updateOne({ assetId }, { $set: { basePower } }).exec();
     },
 
+    //TODO: I believe this makes 0.0 sense to use assetId here
     replaceAssetId: async (blacklistedId: string, newAssetId: string): Promise<void> => {
         const blacklistedDocProps = await TurtlePropsModel.findOne({ assetId: blacklistedId }).exec();
         const newAssetDocProps = await TurtlePropsModel.findOne({ assetId: newAssetId }).exec();

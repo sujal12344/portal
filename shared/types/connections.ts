@@ -13,6 +13,6 @@ export type DuckConnectionType =
 
 export type DuckConnections = Partial<Record<DuckConnectionType, `ART-${string}`>>;
 
-export type AnimalsConnectionType = 'PET'; // Except Duck all other animals just accept Pets for now.
+export type AnimalsConnectionType = 'PET' | 'BACK' | 'TAIL' | 'ACCESSORY' | 'HEAD' | 'HELMET' | 'MASK'; // Except Duck all other animals just accept Pets for now.
 
 export type AnimalsConnections = Partial<Record<AnimalsConnectionType, `ART-${string}`>>;

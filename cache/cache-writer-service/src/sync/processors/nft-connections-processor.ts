@@ -53,7 +53,7 @@ const processNftConnections = async (transactions: ParsedTransaction[]) => {
                     const [, , artefactName] = key.match(REGEXP.ITEM.WORN);
                     const type = (await nftsRepository.getNftByAssetId(animalId)).type;
                     const { repository } = adaptAnimalRepository(type);
-
+                    console.log('repository', repository, type, artefactName, assetId);
                     await repository.upsertConnection({
                         assetId,
                         animalId,
