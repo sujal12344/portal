@@ -136,9 +136,9 @@ flask==2.3.3 ; python_version >= "3.10" and python_version < "4.0" \
 google-api-core==2.24.0; python_version >= "3.10" and python_version < "4.0" \
     --hash=sha256:10d82ac0fca69c82a25b3efdeefccf6f28e02ebb97925a8cce8edbfe379929d9 \
     --hash=sha256:e255640547a597a4da010876d333208ddac417d60add22b6851a0c66a831fcaf
-google-api-python-client==2.149.0 ; python_version >= "3.10" and python_version < "4.0" \
-    --hash=sha256:1a5232e9cfed8c201799d9327e4d44dc7ea7daa3c6e1627fca41aa201539c0da \
-    --hash=sha256:b9d68c6b14ec72580d66001bd33c5816b78e2134b93ccc5cf8f624516b561750
+google-api-python-client==2.157.0; python_version >= "3.10" and python_version < "4.0" \
+    --hash=sha256:0b0231db106324c659bf8b85f390391c00da57a60ebc4271e33def7aac198c75 \
+    --hash=sha256:2ee342d0967ad1cedec43ccd7699671d94bff151e1f06833ea81303f9a6d86fd
 google-auth-httplib2==0.2.0 ; python_version >= "3.10" and python_version < "4.0" \
     --hash=sha256:38aa7badf48f974f1eb9861794e9c0cb2a0511a4ec0679b1f886d108f5640e05 \
     --hash=sha256:b65a0a2123300dd71281a7bf6e64d65a0759287df52729bdd1ae2e47dc311a3d
