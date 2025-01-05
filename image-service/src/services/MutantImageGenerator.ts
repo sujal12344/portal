@@ -6,15 +6,6 @@ import { COMMON_DUCK_STYLE, DUCK_PARAMETER } from './imageGenerator/constants';
 import { fileResolver, folderContents, readFile } from '../utils';
 import { CANINE_PARAMETER, COMMON_CANINE_STYLE } from './imageGenerator/constantsCanine';
 import { COMMON_FELINE_STYLE, FELINE_PARAMETER } from './imageGenerator/constantsFeline';
-import { COMMON_EAGLE_STYLE, EAGLE_PARAMETER } from './imageGenerator/constantsEagle';
-
-enum GeneClass {
-    D = 'D',
-    T = 'T',
-    C = 'C',
-    F = 'F',
-    E = 'E',
-}
 
 const STYLES = folderContents('/styles');
 const ITEMS = folderContents('/items');
@@ -72,21 +63,6 @@ class MutantImageGenerator {
         this.grayscale = options.grayscale;
     }
 
-    protected selectGeneParameter(geneClass: GeneClass) {
-        switch (geneClass) {
-            case GeneClass.D:
-                return DUCK_PARAMETER;
-            case GeneClass.T:
-                return TURTLE_PARAMETER;
-            case GeneClass.C:
-                return CANINE_PARAMETER;
-            case GeneClass.F:
-                return FELINE_PARAMETER;
-            case GeneClass.E:
-                return EAGLE_PARAMETER;
-        }
-    }
-
     protected getBackground(): string {
         return '';
     }
@@ -96,122 +72,228 @@ class MutantImageGenerator {
     }
 
     protected getLeftWing(): string {
-        const geneClass = this.geneParts[10] as GeneClass;
+        const geneClass = this.geneParts[10];
         const gene = this.geneParts[11];
-        return this.selectGeneParameter(geneClass).leftWing[gene.toUpperCase()];
+        if (geneClass == 'D') {
+            return DUCK_PARAMETER.leftWing[gene.toUpperCase()];
+        }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.leftWing[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.leftWing[gene.toUpperCase()];
+        }
+        return TURTLE_PARAMETER.leftWing[gene];
     }
 
     protected getTail(): string {
-        const geneClass = this.geneParts[14] as GeneClass;
+        const geneClass = this.geneParts[14];
         const gene = this.geneParts[15];
-        return this.selectGeneParameter(geneClass).tail[gene.toUpperCase()];
+        if (geneClass == 'D') {
+            return DUCK_PARAMETER.tail[gene.toUpperCase()];
+        }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.tail[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.tail[gene.toUpperCase()];
+        }
+        return TURTLE_PARAMETER.tail[gene];
     }
 
     protected getRightWing(): string {
-        const geneClass = this.geneParts[12] as GeneClass;
+        const geneClass = this.geneParts[12];
         const gene = this.geneParts[13];
-        return this.selectGeneParameter(geneClass).rightWing[gene.toUpperCase()];
+        if (geneClass == 'D') {
+            return DUCK_PARAMETER.rightWing[gene.toUpperCase()];
+        }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.rightWing[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.rightWing[gene.toUpperCase()];
+        }
+        return TURTLE_PARAMETER.rightWing[gene];
     }
 
     protected getEyes(): string {
-        const geneClass = this.geneParts[4] as GeneClass;
+        const geneClass = this.geneParts[4];
         const gene = this.geneParts[5];
-        return this.selectGeneParameter(geneClass).eyes[gene.toUpperCase()];
+        if (geneClass == 'D') {
+            return DUCK_PARAMETER.eyes[gene.toUpperCase()];
+        }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.eyes[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.eyes[gene.toUpperCase()];
+        }
+        return TURTLE_PARAMETER.eyes[gene];
     }
 
     protected getBeak(): string {
-        const geneClass = this.geneParts[6] as GeneClass;
+        const geneClass = this.geneParts[6];
         const gene = this.geneParts[7];
-        return this.selectGeneParameter(geneClass).beak[gene.toUpperCase()];
+        if (geneClass == 'D') {
+            return DUCK_PARAMETER.beak[gene.toUpperCase()];
+        }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.beak[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.beak[gene.toUpperCase()];
+        }
+        return TURTLE_PARAMETER.beak[gene];
     }
 
     protected getEyebrows(): string {
-        const geneClass = this.geneParts[2] as GeneClass;
+        const geneClass = this.geneParts[2];
         const gene = this.geneParts[3];
-        return this.selectGeneParameter(geneClass).eyebrows[gene.toUpperCase()];
+        if (geneClass == 'D') {
+            return DUCK_PARAMETER.eyebrows[gene.toUpperCase()];
+        }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.eyebrows[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.eyebrows[gene.toUpperCase()];
+        }
+        return TURTLE_PARAMETER.eyebrows[gene];
     }
 
     protected getBody(): string {
-        const geneClass = this.geneParts[8] as GeneClass;
+        const geneClass = this.geneParts[8];
         const gene = this.geneParts[9];
-        return this.selectGeneParameter(geneClass).body[gene.toUpperCase()];
+        if (geneClass == 'D') {
+            return DUCK_PARAMETER.body[gene.toUpperCase()];
+        }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.body[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.body[gene.toUpperCase()];
+        }
+        return TURTLE_PARAMETER.body[gene];
     }
 
     protected getHead(): string {
-        const geneClass = this.geneParts[8] as GeneClass;
+        const geneClass = this.geneParts[8];
         const gene = this.geneParts[9];
-        return this.selectGeneParameter(geneClass).head[gene.toUpperCase()];
+        if (geneClass == 'D') {
+            return DUCK_PARAMETER.head[gene.toUpperCase()];
+        }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.head[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.head[gene.toUpperCase()];
+        }
+        return TURTLE_PARAMETER.head[gene];
     }
 
     protected getAccessory(): string {
-        const geneClass = this.geneParts[8] as GeneClass;
+        const geneClass = this.geneParts[8];
         const gene = this.geneParts[9];
-        return this.selectGeneParameter(geneClass).accessories[gene.toUpperCase()];
+        if (geneClass == 'D') {
+            return DUCK_PARAMETER.accessories[gene.toUpperCase()];
+        }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.accessories[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.accessories[gene.toUpperCase()];
+        }
+        return TURTLE_PARAMETER.accessories[gene];
     }
 
     protected getOnHead(): string {
-        const geneClass = this.geneParts[0] as GeneClass;
+        const geneClass = this.geneParts[0];
         const gene = this.geneParts[1];
-        return this.selectGeneParameter(geneClass).onHead[gene.toUpperCase()];
+        if (geneClass == 'D') {
+            return DUCK_PARAMETER.onHead[gene.toUpperCase()];
+        }
+        if (geneClass === 'C') {
+            return CANINE_PARAMETER.onHead[gene.toUpperCase()];
+        }
+        if (geneClass === 'F') {
+            return FELINE_PARAMETER.onHead[gene.toUpperCase()];
+        }
+        return TURTLE_PARAMETER.onHead[gene];
     }
 
     protected getMutantStyles(): string {
-        const geneStylesMap = {
-            [GeneClass.D]: COMMON_DUCK_STYLE,
-            [GeneClass.T]: COMMON_TURTLE_STYLE,
-            [GeneClass.C]: COMMON_CANINE_STYLE,
-            [GeneClass.F]: COMMON_FELINE_STYLE,
-            [GeneClass.E]: COMMON_EAGLE_STYLE,
-        };
-
-        const getPairStyles = (geneParts, index) => {
-            const geneClass = geneParts[index];
-            const gene = geneParts[index + 1]?.toUpperCase();
-
-            if (!gene) {
-                console.error(`Undefined gene at index ${index + 1}`);
-                return [];
-            }
-
-            const styleMap = geneStylesMap[geneClass] || geneStylesMap['T'];
-            return styleMap[gene] || [];
-        };
-        let styles = [];
-
-        for (let i = 0; i < this.geneParts.length; i += 2) {
-            styles = styles.concat(getPairStyles(this.geneParts, i));
+        if (this.isPerched && STYLES.includes(`${this.genotype}_PERCHED.css`)) {
+            return readFile(getStylesPath, `${this.genotype}_PERCHED`);
+        }
+        if (this.isPerched && STYLES.includes(`${this.genotype}_ON_PERCH.css`)) {
+            return readFile(getStylesPath, `${this.genotype}_ON_PERCH`);
         }
 
-        styles = styles.concat(Object.values(this.items).map(getStyles));
+        if (STYLES.includes(`${this.genotype}.css`)) {
+            return readFile(getStylesPath, this.genotype);
+        }
 
-        const result = styles.join('\n');
+        const getFinalStyle = () => {
+            const getPairStyles = (geneParts, index) => {
+                const geneClass = geneParts[index];
+                const gene = geneParts[index + 1];
 
-        return result;
+                if (!gene) {
+                    console.error(`Undefined gene at index ${index + 1}`);
+                    return [];
+                }
+
+                if (geneClass == 'D') {
+                    return COMMON_DUCK_STYLE[gene.toUpperCase()] || [];
+                }
+                if (geneClass == 'C') {
+                    return COMMON_CANINE_STYLE[gene.toUpperCase()] || [];
+                }
+                if (geneClass == 'F') {
+                    return COMMON_FELINE_STYLE[gene.toUpperCase()] || [];
+                }
+                return COMMON_TURTLE_STYLE[gene.toUpperCase()] || [];
+            };
+
+            let styles = [];
+
+            for (let i = 0; i < this.geneParts.length; i += 2) {
+                styles = styles.concat(getPairStyles(this.geneParts, i));
+            }
+
+            styles = styles.concat(Object.values(this.items).map(getStyles));
+
+            const result = styles.join('\n');
+
+            return result;
+        };
+
+        return getFinalStyle();
     }
 
     getComputedBodyParts(): string {
         return `
-            ${this.getTail()}
-            ${this.getLeftWing()}
-            ${this.getBody()}
-            ${this.getHead()}
-            ${this.getAccessory()}
-            ${getItem(this.items.BACK) ?? ''}
-            ${getItem(this.items.ACCESSORY) ?? ''}
-            ${this.getEyes()}
-            ${this.getBeak()}
-            ${this.getOnHead()}
-            ${this.getRightWing()}
-            ${this.getEyebrows()}
-            ${getItem(this.items.PET) ?? ''}
-        `;
+${this.getTail()}
+${this.getLeftWing()}
+${this.getBody()}
+${this.getHead()}
+${this.getAccessory()}
+${getItem(this.items.BACK) ?? ''}
+${getItem(this.items.ACCESSORY) ?? ''}
+${this.getEyes()}
+${this.getBeak()}
+${this.getOnHead()}
+${this.getRightWing()}
+${this.getEyebrows()}
+${getItem(this.items.PET) ?? ''}
+`;
     }
 
     getComputedStyles(): string {
         return `
-            ${this.getMutantStyles()}
-            ${this.mutariumProperties.styles}
-        `;
+${this.getMutantStyles()}
+${this.mutariumProperties.styles}
+`;
     }
 
     getBodyParts(): string {
@@ -220,11 +302,11 @@ class MutantImageGenerator {
 
     getComputedMutant(): string {
         return `
-            ${this.getBackground()}
-            ${this.mutariumProperties.image}
-            ${this.getBodyParts()}
-            ${this.getFirstLayer()}
-        `;
+${this.getBackground()}
+${this.mutariumProperties.image}
+${this.getBodyParts()}
+${this.getFirstLayer()}
+`;
     }
 
     isLowerCase(str: string): boolean {

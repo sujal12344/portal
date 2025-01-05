@@ -61,7 +61,7 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
         if (!userHasStakingItems && stakingItemPrice) {
             calculateDiffrence(stakingItemPrice as integer);
         }
-    }, [stakingItemPrice, userAddress, userHasStakingItems]);
+    }, [stakingItemPrice, userHasStakingItems]);
 
     return (
         <>

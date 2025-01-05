@@ -12,6 +12,7 @@ import { TERMS_ID } from './config';
 const TIMEOUT = 5000;
 const EXTERNAL_PAGES: string[] = [ROUTES.HOME, ROUTES.LOGIN, ROUTES.LOGIN_SEED, ROUTES.PERMISSIONLESS];
 
+// eslint-disable-next-line import/prefer-default-export
 export const useOpenNews = (): [boolean, Dispatch<SetStateAction<boolean>>] => {
     const isLoggedIn = useSelector(authAddressSelector);
     const { data: unseenNews } = useUnseenAnnouncements();

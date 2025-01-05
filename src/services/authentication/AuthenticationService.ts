@@ -96,7 +96,7 @@ interface DappAnimal {
 interface DappAnimalMap {
     [key: string]: DappAnimal;
 }
-// TODO: ADD EAGLE HERE
+
 class AuthenticationService {
     dappAnimalMap: DappAnimalMap = {
         [ANIMAL_PREFIXES.CANI]: {

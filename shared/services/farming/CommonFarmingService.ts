@@ -114,10 +114,8 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
     };
 
     fetchGlobalData = async (): Promise<{ globalStaked: number; globalLastCheck: number }> => {
-        const farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([
-            `total_staked`,
-            'global_lastCheck_interest',
-        ]);
+        let farmingPower: Array<FarmingGlobalsV2>;
+        farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([`total_staked`, 'global_lastCheck_interest']);
         //Optimialisation; query it 1 time outside the method, and then pass it to the method
         const global = farmingPower.find((entry) => entry.key === 'total_staked')?.value;
         const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;
@@ -253,15 +251,18 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
             this.fetchFarmingGlobals(),
         ]);
 
-        const farmingEntriesByKeys = farmingEntries.reduce((result: IFarmingEntriesV2, { key, value }) => {
-            const nameKey: 'farmingPower' | 'lastCheckInterest' | undefined | string =
-                getKeyPart(key, 4) || getKeyPart(key, 3);
+        const farmingEntriesByKeys = farmingEntries.reduce((result: IFarmingEntriesV2 | null, { key, value }) => {
+            let nameKey: 'farmingPower' | 'lastCheckInterest' | undefined | string = getKeyPart(key, 4);
 
-            const updatedResult = result ?? ({} as IFarmingEntriesV2);
+            if (nameKey === undefined) {
+                nameKey = getKeyPart(key, 3) as 'farmingPower' | 'lastCheckInterest' | undefined | string;
+            }
 
-            return this.addEntry(updatedResult, nameKey, value) ?? updatedResult;
+            if (result === null) {
+                result = {} as IFarmingEntriesV2;
+            }
+            return this.addEntry(result, nameKey, value) || result;
         }, {} as IFarmingEntriesV2);
-
         const { farmingParams, toClaim } = this.calculateFarmingDetails(
             farmingEntriesByKeys as unknown as IFarmingEntriesV2,
             totalValues,
@@ -355,7 +356,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
         const { data: farmStats = [] } = data;
         const updatedFarmStats = farmStats.map((farm) => ({
             ...farm,
-
+            // eslint-disable-next-line no-underscore-dangle
             getId: () => this.getNameAddressByValue(farm._id),
         }));
         return updatedFarmStats;

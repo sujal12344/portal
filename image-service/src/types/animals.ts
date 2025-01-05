@@ -4,7 +4,6 @@ export enum AnimalPaths {
     CANINE = 'canines',
     FELINE = 'felines',
     MUTANTS = 'mutants',
-    EAGLE = 'eagles',
 }
 
 export enum StakingItemName {
@@ -13,7 +12,6 @@ export enum StakingItemName {
     CANINE = 'dockings',
     FELINE = 'battlegrounds',
     MUTANTS = 'mutariums',
-    EAGLE = 'stakeItem',
 }
 
 export const AnimalSubPaths: Record<AnimalPaths, { stakingItemPath: `/${AnimalPaths}/${StakingItemName}` }> = {
@@ -31,9 +29,6 @@ export const AnimalSubPaths: Record<AnimalPaths, { stakingItemPath: `/${AnimalPa
     },
     [AnimalPaths.MUTANTS]: {
         stakingItemPath: `/${AnimalPaths.MUTANTS}/${StakingItemName.MUTANTS}`,
-    },
-    [AnimalPaths.EAGLE]: {
-        stakingItemPath: `/${AnimalPaths.EAGLE}/${StakingItemName.EAGLE}`,
     },
 };
 

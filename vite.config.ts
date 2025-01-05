@@ -2,14 +2,13 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import viteTsconfigPaths from 'vite-tsconfig-paths';
 import { config } from 'dotenv';
-import eslintPlugin from 'vite-plugin-eslint';
 
 config();
 
 export default defineConfig({
     // depending on your application, base can also be "/"
     base: '',
-    plugins: [react(), viteTsconfigPaths(), eslintPlugin()],
+    plugins: [react(), viteTsconfigPaths()],
     resolve: {
         alias: {
             '@': '/src',

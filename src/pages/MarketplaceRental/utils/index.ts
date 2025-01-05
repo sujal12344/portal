@@ -4,6 +4,7 @@ import { EMarketplaceSorting } from '../types';
 
 const { REWARD_RATIO } = EMarketplaceSorting;
 
+// eslint-disable-next-line import/prefer-default-export
 export const getOrderBy = (): EMarketplaceSorting => REWARD_RATIO;
 
 export const getDuckRentFee = (rentFee: number, generation = 'G'): number => {

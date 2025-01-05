@@ -30,8 +30,6 @@ const getService = (prefix: ANIMAL_PREFIXES) => {
             return felineBreedingService;
         case ANIMAL_PREFIXES.MTNT:
             return mutantsBreedingService;
-        case ANIMAL_PREFIXES.EAGL:
-            return breedingService; // TODO: should be changed to eagle breeding asap
     }
 };
 

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import express from 'express';
 import type { ParsedQs } from 'qs';
 
@@ -18,7 +17,6 @@ import cacheService from '../services/CacheService';
 import wearablesService from '../services/WearablesService';
 import * as generator from '../services/imageGenerator';
 import { render } from '../utils';
-import { EAGLE_COLORS } from '$shared/constants/eagles';
 
 const WORLD = {
     [getAddress('HUNT_DAPP')]: Worlds.Hunt,
@@ -37,15 +35,18 @@ const generateDucksImage = async (duckName: string, params: ParsedQs): Promise<s
     if (genotype.length !== 8) {
         throw new Error('Filename is not 8 genes');
     }
-
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
-        if (params.color && DUCK_COLORS[params.color as string].toUpperCase()) {
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any, no-prototype-builtins
+        if (params.color && DUCK_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            //eslint-disable-next-line @typescript-eslint/no-explicit-any
             perchColor = (params.color as any).toUpperCase();
         } else {
             throw new Error('Bad color type for perch');
         }
     }
 
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (params.onVPerch && (params.onVPerch as any).toLowerCase() === 'true') {
         // TODO: VPerches are ALWAYS pink for now, so we dont have to check if color exists in duck colors. We just say it is pink
         // example url http://localhost:8010/api/images/DUCK-LLLLLLLL-GG.svg?onVPerch=true
@@ -85,9 +86,11 @@ const generateTurtleImage = async (turtleName: string, params: ParsedQs): Promis
     if (genotype.length !== 8) {
         throw new Error('Filename is not 8 genes');
     }
-
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
-        if (params.color && TURTLE_COLORS[params.color as string].toUpperCase()) {
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any, no-prototype-builtins
+        if (params.color && TURTLE_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            //eslint-disable-next-line @typescript-eslint/no-explicit-any
             beachColor = (params.color as any).toUpperCase();
         } else {
             throw new Error('Bad color type for perch');
@@ -100,8 +103,16 @@ const generateTurtleImage = async (turtleName: string, params: ParsedQs): Promis
         }
     }
 
+    let world = Worlds.None;
+
+    if (params.jedi === 'true') {
+        world = Worlds.Wars;
+    } else if (params.world === 'hunt') {
+        world = Worlds.Hunt;
+    }
     return generator.generateTurtleFromGenotype(genotype, {
         beachColor,
+        world,
         items,
         grayscale,
     });
@@ -117,8 +128,11 @@ const generateCaninesImage = async (canineName: string, params: ParsedQs): Promi
     if (genotype.length !== 8) {
         throw new Error('Filename is not 8 genes');
     }
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
-        if (params.color && CANINE_COLORS[params.color as string].toUpperCase()) {
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any, no-prototype-builtins
+        if (params.color && CANINE_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            //eslint-disable-next-line @typescript-eslint/no-explicit-any
             dockingColor = (params.color as any).toUpperCase();
         } else {
             throw new Error('Bad color type for perch');
@@ -131,8 +145,17 @@ const generateCaninesImage = async (canineName: string, params: ParsedQs): Promi
         }
     }
 
+    let world = Worlds.None;
+
+    if (params.jedi === 'true') {
+        world = Worlds.Wars;
+    } else if (params.world === 'hunt') {
+        world = Worlds.Hunt;
+    }
+
     return generator.generateCanineFromGenotype(genotype, {
         dockingColor,
+        world,
         items,
         grayscale,
     });
@@ -148,8 +171,11 @@ const generateFelinesImage = async (felineName: string, params: ParsedQs): Promi
     if (genotype.length !== 8) {
         throw new Error('Filename is not 8 genes');
     }
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
-        if (params.color && FELINE_COLORS[params.color as string].toUpperCase()) {
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any, no-prototype-builtins
+        if (params.color && FELINE_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            //eslint-disable-next-line @typescript-eslint/no-explicit-any
             battlegroundColor = (params.color as any).toUpperCase();
         } else {
             throw new Error('Bad color type for perch');
@@ -162,8 +188,17 @@ const generateFelinesImage = async (felineName: string, params: ParsedQs): Promi
         }
     }
 
+    let world = Worlds.None;
+
+    if (params.jedi === 'true') {
+        world = Worlds.Wars;
+    } else if (params.world === 'hunt') {
+        world = Worlds.Hunt;
+    }
+
     return generator.generateFelineFromGenotype(genotype, {
         battlegroundColor,
+        world,
         items,
         grayscale,
     });
@@ -171,12 +206,14 @@ const generateFelinesImage = async (felineName: string, params: ParsedQs): Promi
 
 const generateMutantImage = async (mutantName: string, params: ParsedQs): Promise<string> => {
     const grayscale = params.grayscale?.toString().toLowerCase() === 'true';
-    const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
 
     let mutariumColor = null;
     const genotype = mutantName.split('.')[0];
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (params.onFarming && (params.onFarming as any).toLowerCase() === 'true') {
-        if (params.color && MUTANT_COLORS[params.color as string].toUpperCase()) {
+        //eslint-disable-next-line @typescript-eslint/no-explicit-any, no-prototype-builtins
+        if (params.color && MUTANT_COLORS.hasOwnProperty((params.color as any).toUpperCase())) {
+            //eslint-disable-next-line @typescript-eslint/no-explicit-any
             mutariumColor = (params.color as any).toUpperCase();
         } else {
             throw new Error(`Bad color type for Mutariums ${mutariumColor}`);
@@ -189,40 +226,17 @@ const generateMutantImage = async (mutantName: string, params: ParsedQs): Promis
         }
     }
 
+    let world = Worlds.None;
+
+    if (params.jedi === 'true') {
+        world = Worlds.Wars;
+    } else if (params.world === 'hunt') {
+        world = Worlds.Hunt;
+    }
     return generator.generateMutantFromGenotype(genotype, {
         mutariumColor,
-        items,
-        grayscale,
-    });
-};
-
-const generateEaglesImage = async (eagleName: string, params: ParsedQs): Promise<string> => {
-    const grayscale = params.grayscale?.toString().toLowerCase() === 'true';
-    const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
-
-    let stakeItemColor = null;
-    const genotype = eagleName.split('.')[0].toUpperCase();
-
-    if (genotype.length !== 8) {
-        throw new Error('Filename is not 8 genes');
-    }
-    if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
-        if (params.color && EAGLE_COLORS[params.color as string].toUpperCase()) {
-            stakeItemColor = (params.color as any).toUpperCase();
-        } else {
-            throw new Error('Bad color type for perch');
-        }
-    }
-
-    for (let k = 0; k < genotype.length; k++) {
-        if (possibleGenes.indexOf(genotype[k]) === -1) {
-            throw new Error('Not existing duck genome');
-        }
-    }
-
-    return generator.generateEagleFromGenotype(genotype, {
-        stakeItemColor,
-        items,
+        world,
+        // items,
         grayscale,
     });
 };
@@ -264,14 +278,10 @@ const getSvg = async (name: string, queryParams: ParsedQs): Promise<string> => {
         const [, genotype] = name.split('-');
         return generateFelinesImage(genotype, queryParams);
     }
-    if (name.startsWith('EAGL')) {
-        const [, genotype] = name.split('-');
-        return generateEaglesImage(genotype, queryParams);
-    }
 
     throw new Error('Not supported NFT type');
 };
-
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 imageRoutes.get('/ducks/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
 
@@ -300,6 +310,7 @@ imageRoutes.get('/ducks/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 imageRoutes.get('/turtles/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
 
@@ -323,6 +334,7 @@ imageRoutes.get('/turtles/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 imageRoutes.get('/mutants/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
     try {
@@ -345,6 +357,7 @@ imageRoutes.get('/mutants/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 imageRoutes.get('/felines/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
 
@@ -367,6 +380,7 @@ imageRoutes.get('/felines/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 imageRoutes.get('/canines/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
 
@@ -376,7 +390,8 @@ imageRoutes.get('/canines/:assetId.:type', async (req: any, res: any) => {
         const grayscale = exists === false || req.query.filter === 'grayscale';
         const genotype = name.split('-')[1];
         const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
-        const dockingColor = onFarmingCanines(canines) && getCanineColor(canines);
+        const isVeggFarming = onVeggFarming(canines) ? 'P' : null;
+        const dockingColor = onFarmingCanines(canines) ? getCanineColor(canines) : isVeggFarming;
 
         const svgBody = generator.generateCanineFromGenotype(genotype, {
             dockingColor,
@@ -390,29 +405,7 @@ imageRoutes.get('/canines/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
-imageRoutes.get('/eagles/:assetId.:type', async (req: any, res: any) => {
-    const { assetId, type } = req.params;
-
-    try {
-        const eagles = await cacheService.fetchEagle(assetId);
-        const { name, connections, exists } = eagles;
-        const grayscale = exists === false || req.query.filter === 'grayscale';
-        const genotype = name.split('-')[1];
-        const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
-        const stakeItemColor = onFarmingCanines(eagles) && getCanineColor(eagles);
-
-        const svgBody = generator.generateEagleFromGenotype(genotype, {
-            stakeItemColor,
-            items,
-            grayscale,
-        });
-
-        await render(svgBody, type, res);
-    } catch (e) {
-        return res.status(404).send(e.message);
-    }
-});
-
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 imageRoutes.get('/ducklings/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
 
@@ -428,6 +421,7 @@ imageRoutes.get('/ducklings/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 imageRoutes.get('/items/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
     try {
@@ -487,11 +481,11 @@ imageRoutes.get('/battlegrounds/:color.:type', async (req, res) => {
     const svgBody = generator.getBattleground(color);
     await render(svgBody, type, res);
 });
-
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
 imageRoutes.get('/images/:name.:type', async (req: any, res: any) => {
     const { name, type } = req.params;
-    let svgBody = '';
 
+    let svgBody = '';
     try {
         if (isMutarium(name)) {
             svgBody = generator.getMutarium(name.split('-').at(-1));

@@ -2,6 +2,7 @@ import 'src/styles/rebirth-gates.scss';
 
 /* eslint-disable react/style-prop-object */
 
+// eslint-disable-next-line import/prefer-default-export
 export const RebirthGates = () => (
     <svg
         version="1.1"

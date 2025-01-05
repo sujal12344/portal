@@ -21,7 +21,7 @@ export const calculateFPWithMtntGenes = (height: integer, name: string) => {
 };
 
 export const uniqueGenesFromMutants = (turtleGene, duckGene) => {
-    const combinedArray: string[] = [...new Set([...turtleGene, ...duckGene])];
+    let combinedArray: string[] = [...new Set([...turtleGene, ...duckGene])];
     return combinedArray.length;
 };
 

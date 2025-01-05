@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ContractIntegerData } from '$shared/types';
 import { getAddress } from '../../domain/constants';
 import { int, urlString } from '../../utils';
@@ -106,8 +105,8 @@ abstract class CommonCouponsService extends AbstractDataFetcher {
     getTimeForTasks = () => {
         const timestampMs: number = new Date().getTime();
         const startTimer = 1695427200000;
-        const diff = timestampMs - startTimer;
-        const daysPassed = Math.floor(diff / (86400 * 1000));
+        let diff = timestampMs - startTimer;
+        let daysPassed = Math.floor(diff / (86400 * 1000));
         return daysPassed;
     };
     getDailyTasks = async (userAddress: addressId) => {

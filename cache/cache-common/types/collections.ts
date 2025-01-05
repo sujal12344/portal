@@ -6,7 +6,6 @@ export interface IOneContractStateKey {
     fullKey: string;
     toDelete: boolean;
     type: 'string' | 'integer' | 'boolean';
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     value: any | boolean;
 }
 
@@ -45,7 +44,6 @@ export interface ICollectiveFarmReward {
 export type AppConfig = {
     id: string;
     name: string;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     value: any;
 };
 

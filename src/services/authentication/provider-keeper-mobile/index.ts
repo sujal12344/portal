@@ -32,6 +32,7 @@ enum RpcMethod {
     signTypedData = 'waves_signTypedData',
 }
 
+// eslint-disable-next-line import/prefer-default-export
 export class ProviderKeeperMobile implements Provider {
     user: UserData | null = null;
 
@@ -145,7 +146,12 @@ export class ProviderKeeperMobile implements Provider {
             this.session = await client.session.get(topic);
         }
 
-        if (!this.session.namespaces.waves.accounts.some(withSameChain(this.options!.NETWORK_BYTE)))
+        if (
+            !this.session.namespaces.waves.accounts.some(
+                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+                withSameChain(this.options!.NETWORK_BYTE),
+            )
+        )
             return this.clear();
 
         this.onSessionConnected(this.session);
@@ -185,13 +191,14 @@ export class ProviderKeeperMobile implements Provider {
                 this.ensureClient()
                     .then(async (client) => {
                         if (typeof this.session !== 'undefined' && this.user && useSession) {
+                            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                             return resolve(this.user!);
                         }
 
                         const web3Modal = new Web3Modal({
                             walletConnectVersion: 2,
                             projectId: 'a0420022b6c75736a3f7718c1c433ed3',
-
+                            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                             standaloneChains: [chainId(this.options!.NETWORK_BYTE)],
                         });
 
@@ -200,7 +207,7 @@ export class ProviderKeeperMobile implements Provider {
                                 requiredNamespaces: {
                                     waves: {
                                         methods: Object.values(RpcMethod),
-
+                                        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                                         chains: [chainId(this.options!.NETWORK_BYTE)],
                                         events: [],
                                     },
@@ -216,7 +223,7 @@ export class ProviderKeeperMobile implements Provider {
                                 } else {
                                     web3Modal.openModal({
                                         uri,
-
+                                        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                                         standaloneChains: [chainId(this.options!.NETWORK_BYTE)],
                                     });
                                 }
@@ -231,6 +238,7 @@ export class ProviderKeeperMobile implements Provider {
                                 }
                             }
 
+                            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                             resolve(this.user!);
                         } catch (err) {
                             loginReject(err); // catch rejection
@@ -246,8 +254,9 @@ export class ProviderKeeperMobile implements Provider {
     }
 
     private userDataFromSession(session: SessionTypes.Struct): UserData {
+        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         const [, networkCode, publicKey] = session.namespaces.waves.accounts
-
+            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
             .find(withSameChain(this.options!.NETWORK_BYTE))!
             .split(':');
 
@@ -265,6 +274,7 @@ export class ProviderKeeperMobile implements Provider {
         return this.ensureClient()
             .then((client) =>
                 client.disconnect({
+                    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                     topic: this.session!.topic,
                     reason: getSdkError('USER_DISCONNECTED'),
                 }),
@@ -288,8 +298,9 @@ export class ProviderKeeperMobile implements Provider {
     }
 
     private async prepareTx(tx: SignerTx & { chainId?: number }): Promise<SignerTx> {
+        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion, no-param-reassign
         tx.chainId = tx.chainId || this.options!.NETWORK_BYTE;
-
+        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion, no-param-reassign
         tx.senderPublicKey = tx.senderPublicKey || this.user!.publicKey;
 
         return tx;
@@ -324,8 +335,9 @@ export class ProviderKeeperMobile implements Provider {
     private async performRequest<T>(method: RpcMethod, ...params: unknown[]): Promise<T> {
         const client = await this.ensureClient();
         const request = client.request({
+            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
             topic: this.session!.topic,
-
+            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
             chainId: chainId(this.options!.NETWORK_BYTE),
             request: { method, params },
         });

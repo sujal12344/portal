@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/prefer-default-export
 export const formatTimer = (timer: string): string => {
     const [hours, minutes, seconds] = timer.split(':').map(Number);
     let days = Math.floor(hours / 24);

@@ -1,611 +1,787 @@
-.CANI-E-st0 {
+.caniE0 {
     fill: #283235;
 }
-.CANI-E-st1 {
+
+.caniE1 {
     fill: #718691;
 }
-.CANI-E-st2 {
+
+.caniE2 {
     fill: #b3e8ff;
 }
-.CANI-E-st3 {
+
+.caniE3 {
     fill: #9fb1bf;
 }
-.CANI-E-st4 {
+
+.caniE4 {
     fill: #d1642f;
 }
-.CANI-E-st5 {
+
+.caniE5 {
     fill: #b04141;
 }
-.CANI-E-st6 {
+
+.caniE6 {
     fill: #ce7345;
 }
-.CANI-E-st7 {
+
+.caniE7 {
     fill: #a5643e;
 }
-.CANI-E-st8 {
+
+.caniE8 {
     fill: #834c31;
 }
-.CANI-E-st9 {
+
+.caniE9 {
     fill: none;
     stroke: #000000;
     stroke-width: 3;
     stroke-miterlimit: 10;
 }
-.CANI-E-st10 {
+
+.caniE10 {
     opacity: 0.2;
     fill: #e0baa5;
 }
-.CANI-E-st11 {
+
+.caniE11 {
     fill: #76757b;
 }
-.CANI-E-st12 {
+
+.caniE12 {
     fill: #a59a95;
 }
-.CANI-E-st13 {
+
+.caniE13 {
     fill: #575759;
 }
-.CANI-E-st14 {
+
+.caniE14 {
     fill: #20262b;
 }
-.CANI-E-st15 {
+
+.caniE15 {
     fill: #555b60;
 }
-.CANI-E-st16 {
+
+.caniE16 {
     fill: #bd703a;
 }
-.CANI-E-st17 {
+
+.caniE17 {
     fill: #ad4f0e;
 }
-.CANI-E-st18 {
+
+.caniE18 {
     fill: #3a3836;
 }
-.CANI-E-st19 {
+
+.caniE19 {
     fill: #a38d7e;
 }
-.CANI-E-st20 {
+
+.caniE20 {
     fill: #97837c;
 }
-.CANI-E-st21 {
+
+.caniE21 {
     fill: #aa9994;
 }
-.CANI-E-st22 {
+
+.caniE22 {
     opacity: 0.3;
 }
-.CANI-E-st23 {
+
+.caniE23 {
     opacity: 0.4;
 }
-.CANI-E-st24 {
+
+.caniE24 {
     opacity: 0.3;
     fill: #ffffff;
 }
-.CANI-E-st25 {
+
+.caniE25 {
     fill: #2f3a3f;
 }
-.CANI-E-st26 {
+
+.caniE26 {
     fill: #7f8aa0;
 }
-.CANI-E-st27 {
+
+.caniE27 {
     fill: #575d6b;
 }
-.CANI-E-st28 {
+
+.caniE28 {
     fill: #3e5460;
 }
-.CANI-E-st29 {
+
+.caniE29 {
     fill: #8aa6b9;
 }
-.CANI-E-st30 {
+
+.caniE30 {
     fill: #687d87;
 }
-.CANI-E-st31 {
+
+.caniE31 {
     fill: #e10000;
 }
-.CANI-E-st32 {
+
+.caniE32 {
     opacity: 0.5;
     fill: #575d6b;
 }
-.CANI-E-st33 {
+
+.caniE33 {
     fill: #242528;
 }
-.CANI-E-st34 {
+
+.caniE34 {
     fill: #3f3f3f;
 }
-.CANI-E-st35 {
+
+.caniE35 {
     fill: #9aabb2;
 }
-.CANI-E-st36 {
+
+.caniE36 {
     fill: #49565b;
 }
-.CANI-E-st37 {
+
+.caniE37 {
     fill: #4f5b60;
 }
-.CANI-E-st38 {
+
+.caniE38 {
     opacity: 0.4;
     fill: #99cccc;
 }
-.CANI-E-st39 {
+
+.caniE39 {
     opacity: 0.8;
     fill: #99cccc;
 }
-.CANI-E-st40 {
+
+.caniE40 {
     fill: #99cccc;
 }
-.CANI-E-st41 {
+
+.caniE41 {
     fill: #bdfffd;
 }
-.CANI-E-st42 {
+
+.caniE42 {
     fill: #ffffff;
 }
-.CANI-E-st43 {
+
+.caniE43 {
     opacity: 0.7;
     fill: #a3efed;
 }
-.CANI-E-st44 {
+
+.caniE44 {
     opacity: 0.1;
     fill: #a3efed;
 }
-.CANI-E-st45 {
+
+.caniE45 {
     opacity: 0.6;
     fill: #3e5460;
 }
-.CANI-E-st46 {
+
+.caniE46 {
     opacity: 0.3;
     fill: #3e5460;
 }
-.CANI-E-st47 {
+
+.caniE47 {
     opacity: 0.5;
     fill: #99cccc;
 }
-.CANI-E-st48 {
+
+.caniE48 {
     fill: #a3efed;
 }
-.CANI-E-st49 {
+
+.caniE49 {
     opacity: 0.5;
     fill: #a3efed;
 }
-.CANI-E-st50 {
+
+.caniE50 {
     opacity: 0.7;
     fill: #ffffff;
 }
-.CANI-E-st51 {
+
+.caniE51 {
     opacity: 0.2;
     fill: #242528;
 }
-.CANI-E-st52 {
+
+.caniE52 {
     opacity: 0.3;
     fill: #242528;
 }
-.CANI-E-st53 {
+
+.caniE53 {
     opacity: 0.45;
     fill: #242528;
 }
-.CANI-E-st54 {
+
+.caniE54 {
     opacity: 0.7;
     fill: #99cccc;
 }
-.CANI-E-st55 {
+
+.caniE55 {
     opacity: 0.3;
     fill: #99cccc;
 }
-.CANI-E-st56 {
+
+.caniE56 {
     opacity: 0.3;
     fill: #575d6b;
 }
-.CANI-E-st57 {
+
+.caniE57 {
     opacity: 0.3;
     fill: #7e8799;
 }
-.CANI-E-st58 {
+
+.caniE58 {
     opacity: 0.6;
     fill: #384051;
 }
-.CANI-E-st59 {
+
+.caniE59 {
     opacity: 0.7;
     fill: #384051;
 }
-.CANI-E-st60 {
+
+.caniE60 {
     opacity: 0.6;
     fill: #a3efed;
 }
-.CANI-E-st61 {
+
+.caniE61 {
     fill: #43545b;
 }
-.CANI-E-st62 {
+
+.caniE62 {
     fill: #2b393f;
 }
-.CANI-E-st63 {
+
+.caniE63 {
     fill: #21252d;
 }
-.CANI-E-st64 {
+
+.caniE64 {
     fill: #84939a;
     stroke: #384c54;
     stroke-miterlimit: 10;
 }
-.CANI-E-st65 {
+
+.caniE65 {
     fill: #359fc8;
 }
-.CANI-E-st66 {
+
+.caniE66 {
     fill: #dc4b43;
     stroke: #384c54;
     stroke-miterlimit: 10;
 }
-.CANI-E-st67 {
+
+.caniE67 {
     fill: #dc8943;
 }
-.CANI-E-st68 {
+
+.caniE68 {
     fill: #dcdc7a;
 }
-.CANI-E-st69 {
+
+.caniE69 {
     opacity: 0.5;
     fill: #71cbea;
 }
-.CANI-E-st70 {
+
+.caniE70 {
     opacity: 0.2;
     fill: #71cbea;
 }
-.CANI-E-st71 {
+
+.caniE71 {
     fill: #b9edf9;
 }
-.CANI-E-st72 {
+
+.caniE72 {
     opacity: 0.8;
     fill: #ffffff;
 }
-.CANI-E-st73 {
+
+.caniE73 {
     opacity: 0.4;
     fill: #44515e;
 }
-.CANI-E-st74 {
+
+.caniE74 {
     fill: #44515e;
     stroke: #384c54;
     stroke-miterlimit: 10;
 }
-.CANI-E-st75 {
+
+.caniE75 {
     fill: #4f6168;
     stroke: #000000;
     stroke-miterlimit: 10;
 }
-.CANI-E-st76 {
+
+.caniE76 {
     fill: #359fc8;
     stroke: #384c54;
     stroke-miterlimit: 10;
 }
-.CANI-E-st77 {
+
+.caniE77 {
     fill: #71cbea;
 }
-.CANI-E-st78 {
+
+.caniE78 {
     opacity: 0.6;
     fill: #b9edf9;
 }
-.CANI-E-st79 {
+
+.caniE79 {
     opacity: 0.4;
     fill: #303a42;
 }
-.CANI-E-st80 {
+
+.caniE80 {
     fill: #773723;
 }
-.CANI-E-st81 {
+
+.caniE81 {
     fill: #ff8d4d;
 }
-.CANI-E-st82 {
+
+.caniE82 {
     fill: #384049;
 }
-.CANI-E-st83 {
+
+.caniE83 {
     fill: #99c1dd;
 }
-.CANI-E-st84 {
+
+.caniE84 {
     fill: #bad5e8;
 }
-.CANI-E-st85 {
+
+.caniE85 {
     fill: #566166;
 }
-.CANI-E-st86 {
+
+.caniE86 {
     opacity: 0.4;
     fill: #718691;
 }
-.CANI-E-st87 {
+
+.caniE87 {
     opacity: 0.3;
     fill: #718691;
 }
-.CANI-E-st88 {
+
+.caniE88 {
     opacity: 0.5;
     fill: #718691;
 }
-.CANI-E-st89 {
+
+.caniE89 {
     opacity: 0.2;
     fill: #718691;
 }
-.CANI-E-st90 {
+
+.caniE90 {
     opacity: 0.5;
     fill: #ffffff;
 }
-.CANI-E-st91 {
+
+.caniE91 {
     opacity: 0.4;
     fill: #24c2e8;
 }
-.CANI-E-st92 {
+
+.caniE92 {
     opacity: 0.3;
     fill: #24c2e8;
 }
-.CANI-E-st93 {
+
+.caniE93 {
     fill: #536066;
 }
-.CANI-E-st94 {
+
+.caniE94 {
     fill: #4a7faf;
 }
-.CANI-E-st95 {
+
+.caniE95 {
     fill: #82afe0;
 }
-.CANI-E-st96 {
+
+.caniE96 {
     fill: #6388aa;
 }
-.CANI-E-st97 {
+
+.caniE97 {
     fill: #634a6b;
 }
-.CANI-E-st98 {
+
+.caniE98 {
     fill: #445e72;
 }
-.CANI-E-st99 {
+
+.caniE99 {
     fill: #72abd6;
 }
-.CANI-E-st100 {
+
+.caniE100 {
     fill: #9fd1ff;
 }
-.CANI-E-st101 {
+
+.caniE101 {
     fill: #8e5e96;
 }
-.CANI-E-st102 {
+
+.caniE102 {
     fill: #e0baa5;
 }
-.CANI-E-st103 {
+
+.caniE103 {
     opacity: 0.4;
     fill: #20262b;
 }
-.CANI-E-st104 {
+
+.caniE104 {
     opacity: 0.3;
     fill: #20262b;
 }
-.CANI-E-st105 {
+
+.caniE105 {
     opacity: 0.4;
     fill: #2b393f;
 }
-.CANI-E-st106 {
+
+.caniE106 {
     fill: #8087aa;
 }
-.CANI-E-st107 {
+
+.caniE107 {
     fill: #8de2df;
 }
-.CANI-E-st108 {
+
+.caniE108 {
     opacity: 0.5;
 }
-.CANI-E-st109 {
+
+.caniE109 {
     fill: #1e2426;
     stroke: #1e2426;
     stroke-width: 3;
     stroke-miterlimit: 10;
 }
-.CANI-E-st110 {
+
+.caniE110 {
     opacity: 0.5;
     fill: #44515e;
 }
-.CANI-E-st111 {
+
+.caniE111 {
     opacity: 0.4;
     fill: #ffffff;
 }
-.CANI-E-st112 {
+
+.caniE112 {
     fill: #4f5f66;
 }
-.CANI-E-st113 {
+
+.caniE113 {
     fill: #86aab7;
 }
-.CANI-E-st114 {
+
+.caniE114 {
     fill: #24c2e8;
 }
-.CANI-E-st115 {
+
+.caniE115 {
     fill: none;
     stroke: #2d464f;
     stroke-miterlimit: 10;
 }
-.CANI-E-st116 {
+
+.caniE116 {
     fill: #c9578b;
     stroke: #8c0448;
     stroke-width: 3;
     stroke-miterlimit: 10;
 }
-.CANI-E-st117 {
+
+.caniE117 {
     fill: #ff52a9;
 }
-.CANI-E-st118 {
+
+.caniE118 {
     fill: #84939a;
     stroke: #000000;
     stroke-width: 4;
     stroke-miterlimit: 10;
 }
-.CANI-E-st119 {
+
+.caniE119 {
     fill: #71b3d8;
 }
-.CANI-E-st120 {
+
+.caniE120 {
     fill: #4c6068;
 }
-.CANI-E-st121 {
+
+.caniE121 {
     fill: #bce5f7;
 }
-.CANI-E-st122 {
+
+.caniE122 {
     fill: #755e96;
 }
-.CANI-E-st123 {
+
+.caniE123 {
     fill: #1d1d1d;
 }
-.CANI-E-st124 {
+
+.caniE124 {
     fill: #7f6e60;
 }
-.CANI-E-st125 {
+
+.caniE125 {
     fill: #c07e42;
 }
-.CANI-E-st126 {
+
+.caniE126 {
     fill: #8a6a47;
 }
-.CANI-E-st127 {
+
+.caniE127 {
     fill: #3d3b39;
 }
-.CANI-E-st128 {
+
+.caniE128 {
     fill: #6e7184;
 }
-.CANI-E-st129 {
+
+.caniE129 {
     opacity: 0.6;
     fill: #3a3b42;
 }
-.CANI-E-st130 {
+
+.caniE130 {
     fill: #525466;
 }
-.CANI-E-st131 {
+
+.caniE131 {
     fill: #44515e;
 }
-.CANI-E-st132 {
+
+.caniE132 {
     fill: #84939a;
     stroke: #384c54;
     stroke-linejoin: round;
     stroke-miterlimit: 10;
 }
-.CANI-E-st133 {
+
+.caniE133 {
     fill: #514948;
 }
-.CANI-E-st134 {
+
+.caniE134 {
     fill: #3d1e1b;
 }
-.CANI-E-st135 {
+
+.caniE135 {
     fill: #94a3af;
 }
-.CANI-E-st136 {
+
+.caniE136 {
     fill: #6e7e89;
 }
-.CANI-E-st137 {
+
+.caniE137 {
     fill: #4d010b;
 }
-.CANI-E-st138 {
+
+.caniE138 {
     fill: #610711;
 }
-.CANI-E-st139 {
+
+.caniE139 {
     fill: #3d261c;
 }
-.CANI-E-st140 {
+
+.caniE140 {
     fill: #281b16;
 }
-.CANI-E-st141 {
+
+.caniE141 {
     fill: #6f5638;
 }
-.CANI-E-st142 {
+
+.caniE142 {
     fill: #5f0c08;
 }
-.CANI-E-st143 {
+
+.caniE143 {
     opacity: 0.4;
     fill: #443525;
 }
-.CANI-E-st144 {
+
+.caniE144 {
     fill: #443525;
 }
-.CANI-E-st145 {
+
+.caniE145 {
     fill: #9a2211;
 }
-.CANI-E-st146 {
+
+.caniE146 {
     fill: #821207;
 }
-.CANI-E-st147 {
+
+.caniE147 {
     fill: #c84028;
 }
-.CANI-E-st148 {
+
+.caniE148 {
     fill: #28040a;
 }
-.CANI-E-st149 {
+
+.caniE149 {
     fill: #c60e2d;
 }
-.CANI-E-st150 {
+
+.caniE150 {
     fill: #7f192f;
 }
-.CANI-E-st151 {
+
+.caniE151 {
     fill: #af5002;
 }
-.CANI-E-st152 {
+
+.caniE152 {
     fill: #c9842b;
 }
-.CANI-E-st153 {
+
+.caniE153 {
     opacity: 0.6;
     fill: #28040a;
 }
-.CANI-E-st154 {
+
+.caniE154 {
     opacity: 0.3;
     fill: #28040a;
 }
-.CANI-E-st155 {
+
+.caniE155 {
     fill: #b2c3ce;
 }
-.CANI-E-st156 {
+
+.caniE156 {
     opacity: 0.3;
     fill: #b2c3ce;
 }
-.CANI-E-st157 {
+
+.caniE157 {
     fill: #95a2a5;
 }
-.CANI-E-st158 {
+
+.caniE158 {
     fill: #ddb294;
 }
-.CANI-E-st159 {
+
+.caniE159 {
     fill: #682d27;
 }
-.CANI-E-st160 {
+
+.caniE160 {
     fill: #708184;
 }
-.CANI-E-st161 {
+
+.caniE161 {
     opacity: 0.4;
     fill: #ddb294;
 }
-.CANI-E-st162 {
+
+.caniE162 {
     opacity: 0.1;
     fill: #ddb294;
 }
-.CANI-E-st163 {
+
+.caniE163 {
     fill: #a0776a;
 }
-.CANI-E-st164 {
+
+.caniE164 {
     fill: #c18963;
 }
-.CANI-E-st165 {
+
+.caniE165 {
     fill: #6a7577;
 }
-.CANI-E-st166 {
+
+.caniE166 {
     opacity: 0.4;
     fill: #231917;
 }
-.CANI-E-st167 {
+
+.caniE167 {
     fill: #903c32;
 }
-.CANI-E-st168 {
+
+.caniE168 {
     opacity: 0.4;
     fill: #e5cab7;
 }
-.CANI-E-st169 {
+
+.caniE169 {
     opacity: 0.2;
     fill: #ff6627;
 }
-.CANI-E-st170 {
+
+.caniE170 {
     fill: #5b6f70;
 }
-.CANI-E-st171 {
+
+.caniE171 {
     fill: #5a2c1f;
 }
-.CANI-E-st172 {
+
+.caniE172 {
     fill: #411306;
 }
-.CANI-E-st173 {
+
+.caniE173 {
     fill: #845145;
 }
-.CANI-E-st174 {
+
+.caniE174 {
     opacity: 0.3;
     fill: #845145;
 }
-.CANI-E-st175 {
+
+.caniE175 {
     opacity: 0.2;
     fill: #845145;
 }
-.CANI-E-st176 {
+
+.caniE176 {
     fill: none;
     stroke: #411306;
     stroke-width: 3;
@@ -613,1283 +789,1657 @@
     stroke-linejoin: round;
     stroke-miterlimit: 10;
 }
-.CANI-E-st177 {
+
+.caniE177 {
     fill: none;
     stroke: #5a2c1f;
     stroke-miterlimit: 10;
 }
-.CANI-E-st178 {
+
+.caniE178 {
     fill: #1e0a06;
 }
-.CANI-E-st179 {
+
+.caniE179 {
     opacity: 0.4;
     fill: #1e0a06;
 }
-.CANI-E-st180 {
+
+.caniE180 {
     fill: #618a9e;
 }
-.CANI-E-st181 {
+
+.caniE181 {
     fill: #79b9d3;
 }
-.CANI-E-st182 {
+
+.caniE182 {
     fill: #4e606c;
 }
-.CANI-E-st183 {
+
+.caniE183 {
     fill: #3a2a29;
 }
-.CANI-E-st184 {
+
+.caniE184 {
     fill: #35373a;
 }
-.CANI-E-st185 {
+
+.caniE185 {
     opacity: 0.4;
     fill: #8aa6b9;
 }
-.CANI-E-st186 {
+
+.caniE186 {
     opacity: 0.3;
     fill: #8aa6b9;
 }
-.CANI-E-st187 {
+
+.caniE187 {
     fill: #384c54;
     stroke: #384c54;
     stroke-linejoin: round;
     stroke-miterlimit: 10;
 }
-.CANI-E-st188 {
+
+.caniE188 {
     fill: #dc4b43;
 }
-.CANI-E-st189 {
+
+.caniE189 {
     fill: #84939a;
 }
-.CANI-E-st190 {
+
+.caniE190 {
     opacity: 0.8;
     fill: #44515e;
 }
-.CANI-E-st191 {
+
+.caniE191 {
     opacity: 0.3;
     fill: #44515e;
 }
-.CANI-E-st192 {
+
+.caniE192 {
     opacity: 0.4;
     fill: #dc8943;
 }
-.CANI-E-st193 {
+
+.caniE193 {
     opacity: 0.3;
     fill: #dc4b43;
 }
-.CANI-E-st194 {
+
+.caniE194 {
     opacity: 0.3;
     fill: #dcdc7a;
 }
-.CANI-E-st195 {
+
+.caniE195 {
     fill: #dcdcac;
 }
-.CANI-E-st196 {
+
+.caniE196 {
     opacity: 0.6;
     fill: #71cbea;
 }
-.CANI-E-st197 {
+
+.caniE197 {
     fill: #3c5159;
 }
-.CANI-E-st198 {
+
+.caniE198 {
     fill: #d7f2ff;
 }
-.CANI-E-st199 {
+
+.caniE199 {
     fill: #9ba4b2;
     stroke: #757c89;
     stroke-miterlimit: 10;
 }
-.CANI-E-st200 {
+
+.caniE200 {
     fill: #ffffff;
     stroke: #757c89;
     stroke-miterlimit: 10;
 }
-.CANI-E-st201 {
+
+.caniE201 {
     fill: #88b1ff;
     stroke: #000098;
     stroke-miterlimit: 10;
 }
-.CANI-E-st202 {
+
+.caniE202 {
     fill: #9ba4b2;
 }
-.CANI-E-st203 {
+
+.caniE203 {
     fill: #30383a;
 }
-.CANI-E-st204 {
+
+.caniE204 {
     fill: #3e88ff;
 }
-.CANI-E-st205 {
+
+.caniE205 {
     fill: #6daf6b;
 }
-.CANI-E-st206 {
+
+.caniE206 {
     fill: none;
     stroke: #000000;
     stroke-width: 3;
     stroke-linejoin: round;
     stroke-miterlimit: 10;
 }
-.CANI-E-st207 {
+
+.caniE207 {
     opacity: 0.6;
 }
-.CANI-E-st208 {
+
+.caniE208 {
     opacity: 0.8;
     fill: #313647;
 }
-.CANI-E-st209 {
+
+.caniE209 {
     opacity: 0.1;
 }
-.CANI-E-st210 {
+
+.caniE210 {
     fill: #787a90;
 }
-.CANI-E-st211 {
+
+.caniE211 {
     fill: #a2a6ce;
 }
-.CANI-E-st212 {
+
+.caniE212 {
     opacity: 0.2;
     fill: #3676b6;
 }
-.CANI-E-st213 {
+
+.caniE213 {
     fill: #b7b8c4;
 }
-.CANI-E-st214 {
+
+.caniE214 {
     opacity: 0.5;
     fill: #998e84;
 }
-.CANI-E-st215 {
+
+.caniE215 {
     fill: #a7406a;
 }
-.CANI-E-st216 {
+
+.caniE216 {
     fill: #c1c5e8;
 }
-.CANI-E-st217 {
+
+.caniE217 {
     fill: #67273c;
 }
-.CANI-E-st218 {
+
+.caniE218 {
     opacity: 0.4;
     fill: #525466;
 }
-.CANI-E-st219 {
+
+.caniE219 {
     opacity: 0.3;
     fill: #525466;
 }
-.CANI-E-st220 {
+
+.caniE220 {
     opacity: 0.2;
     fill: #525466;
 }
-.CANI-E-st221 {
+
+.caniE221 {
     opacity: 0.3;
     fill: #353947;
 }
-.CANI-E-st222 {
+
+.caniE222 {
     opacity: 0.6;
     fill: #525466;
 }
-.CANI-E-st223 {
+
+.caniE223 {
     opacity: 0.2;
     fill: #ffb627;
 }
-.CANI-E-st224 {
+
+.caniE224 {
     fill: #30363a;
 }
-.CANI-E-st225 {
+
+.caniE225 {
     fill: #859fb5;
 }
-.CANI-E-st226 {
+
+.caniE226 {
     opacity: 0.3;
     fill: #accce2;
 }
-.CANI-E-st227 {
+
+.caniE227 {
     opacity: 0.3;
     fill: #86c5ea;
 }
-.CANI-E-st228 {
+
+.caniE228 {
     opacity: 0.7;
     fill: #86c5ea;
 }
-.CANI-E-st229 {
+
+.caniE229 {
     fill: #b6def2;
 }
-.CANI-E-st230 {
+
+.caniE230 {
     fill: #86c5ea;
 }
-.CANI-E-st231 {
+
+.caniE231 {
     opacity: 0.5;
     fill: #b6def2;
 }
-.CANI-E-st232 {
+
+.caniE232 {
     opacity: 0.6;
     fill: #a2a6ce;
 }
-.CANI-E-st233 {
+
+.caniE233 {
     opacity: 0.2;
     fill: #86c5ea;
 }
-.CANI-E-st234 {
+
+.caniE234 {
     fill: #666666;
 }
-.CANI-E-st235 {
+
+.caniE235 {
     fill: #282421;
 }
-.CANI-E-st236 {
+
+.caniE236 {
     opacity: 0.3;
     fill: #666666;
 }
-.CANI-E-st237 {
+
+.caniE237 {
     opacity: 0.8;
     fill: #666666;
 }
-.CANI-E-st238 {
+
+.caniE238 {
     opacity: 0.4;
     fill: #666666;
 }
-.CANI-E-st239 {
+
+.caniE239 {
     fill: #898989;
 }
-.CANI-E-st240 {
+
+.caniE240 {
     opacity: 0.5;
     fill: #898989;
 }
-.CANI-E-st241 {
+
+.caniE241 {
     opacity: 0.15;
     fill: #d77c00;
 }
-.CANI-E-st242 {
+
+.caniE242 {
     opacity: 0.3;
     fill: #ffd199;
 }
-.CANI-E-st243 {
+
+.caniE243 {
     opacity: 0.5;
     fill: #525466;
 }
-.CANI-E-st244 {
+
+.caniE244 {
     fill: #634a7a;
 }
-.CANI-E-st245 {
+
+.caniE245 {
     fill: #3a4b51;
 }
-.CANI-E-st246 {
+
+.caniE246 {
     fill: #4eb6ea;
 }
-.CANI-E-st247 {
+
+.caniE247 {
     fill: #2a3335;
 }
-.CANI-E-st248 {
+
+.caniE248 {
     fill: #0090e7;
 }
-.CANI-E-st249 {
+
+.caniE249 {
     fill: #00ccff;
 }
-.CANI-E-st250 {
+
+.caniE250 {
     fill: #46374c;
 }
-.CANI-E-st251 {
+
+.caniE251 {
     opacity: 0.3;
     fill: #3a4b51;
 }
-.CANI-E-st252 {
+
+.caniE252 {
     opacity: 0.5;
     fill: #3a4b51;
 }
-.CANI-E-st253 {
+
+.caniE253 {
     fill: #74d2f7;
 }
-.CANI-E-st254 {
+
+.caniE254 {
     fill: none;
     stroke: #000000;
     stroke-width: 4;
     stroke-miterlimit: 10;
 }
-.CANI-E-st255 {
+
+.caniE255 {
     fill: #0093b1;
 }
-.CANI-E-st256 {
+
+.caniE256 {
     fill: #333333;
 }
-.CANI-E-st257 {
+
+.caniE257 {
     fill: #4c5860;
 }
-.CANI-E-st258 {
+
+.caniE258 {
     fill: #9fb1bf;
     stroke: #727384;
     stroke-miterlimit: 10;
 }
-.CANI-E-st259 {
+
+.caniE259 {
     fill: #384049;
     stroke: #000000;
     stroke-miterlimit: 10;
 }
-.CANI-E-st260 {
+
+.caniE260 {
     fill: #9fb1bf;
     stroke: #494d56;
     stroke-miterlimit: 10;
 }
-.CANI-E-st261 {
+
+.caniE261 {
     opacity: 0.3;
     fill: #b5b1b0;
 }
-.CANI-E-st262 {
+
+.caniE262 {
     fill: #723a15;
 }
-.CANI-E-st263 {
+
+.caniE263 {
     fill: #3f4b4f;
     stroke: #1e2426;
     stroke-miterlimit: 10;
 }
-.CANI-E-st264 {
+
+.caniE264 {
     opacity: 0.5;
     fill: #1e2426;
 }
-.CANI-E-st265 {
+
+.caniE265 {
     opacity: 0.2;
     fill: #1e2426;
 }
-.CANI-E-st266 {
+
+.caniE266 {
     fill: none;
     stroke: #1e2426;
     stroke-linecap: round;
     stroke-miterlimit: 10;
 }
-.CANI-E-st267 {
+
+.caniE267 {
     opacity: 0.2;
     fill: #b9edf9;
 }
-.CANI-E-st268 {
+
+.caniE268 {
     fill: #708593;
 }
-.CANI-E-st269 {
+
+.caniE269 {
     fill: #9fb1bf;
     stroke: #4b5359;
     stroke-miterlimit: 10;
 }
-.CANI-E-st270 {
+
+.caniE270 {
     fill: #4b5359;
 }
-.CANI-E-st271 {
+
+.caniE271 {
     opacity: 0.5;
     fill: #384049;
 }
-.CANI-E-st272 {
+
+.caniE272 {
     fill: none;
     stroke: #727384;
     stroke-miterlimit: 10;
 }
-.CANI-E-st273 {
+
+.caniE273 {
     fill: #212e3a;
 }
-.CANI-E-st274 {
+
+.caniE274 {
     opacity: 0.2;
     fill: #ffffff;
 }
-.CANI-E-st275 {
+
+.caniE275 {
     fill: #444d51;
 }
-.CANI-E-st276 {
+
+.caniE276 {
     opacity: 0.5;
     fill: #24c2e8;
 }
-.CANI-E-st277 {
+
+.caniE277 {
     fill: #80a1af;
 }
-.CANI-E-st278 {
+
+.caniE278 {
     opacity: 0.7;
     fill: #264249;
 }
-.CANI-E-st279 {
+
+.caniE279 {
     fill: #0bc6ff;
 }
-.CANI-E-st280 {
+
+.caniE280 {
     fill: #433349;
 }
-.CANI-E-st281 {
+
+.caniE281 {
     opacity: 0.3;
     fill: #5c402c;
 }
-.CANI-E-st282 {
+
+.caniE282 {
     fill: #a5503c;
 }
-.CANI-E-st283 {
+
+.caniE283 {
     fill: #4b2f3d;
 }
-.CANI-E-st284 {
+
+.caniE284 {
     fill: #bfb2af;
 }
-.CANI-E-st285 {
+
+.caniE285 {
     fill: #cfc3b3;
 }
-.CANI-E-st286 {
+
+.caniE286 {
     fill: #c89e00;
 }
-.CANI-E-st287 {
+
+.caniE287 {
     fill: #ffd44d;
 }
-.CANI-E-st288 {
+
+.caniE288 {
     fill: #dc7500;
 }
-.CANI-E-st289 {
+
+.caniE289 {
     fill: #383b3f;
 }
-.CANI-E-st290 {
+
+.caniE290 {
     fill: #93948c;
 }
-.CANI-E-st291 {
+
+.caniE291 {
     fill: #c1c1c1;
 }
-.CANI-E-st292 {
+
+.caniE292 {
     fill: #46b2a8;
 }
-.CANI-E-st293 {
+
+.caniE293 {
     fill: #5f6768;
 }
-.CANI-E-st294 {
+
+.caniE294 {
     fill: #8ea4a5;
 }
-.CANI-E-st295 {
+
+.caniE295 {
     fill: #53ead8;
 }
-.CANI-E-st296 {
+
+.caniE296 {
     fill: #217c71;
 }
-.CANI-E-st297 {
+
+.caniE297 {
     opacity: 0.6;
     fill: #ffffff;
 }
-.CANI-E-st298 {
+
+.caniE298 {
     fill: #d8a664;
 }
-.CANI-E-st299 {
+
+.caniE299 {
     fill: #e59a41;
 }
-.CANI-E-st300 {
+
+.caniE300 {
     fill: #4c4945;
 }
-.CANI-E-st301 {
+
+.caniE301 {
     opacity: 0.4;
     fill: #aa7950;
 }
-.CANI-E-st302 {
+
+.caniE302 {
     fill: #d6a85a;
 }
-.CANI-E-st303 {
+
+.caniE303 {
     fill: #a0bb40;
 }
-.CANI-E-st304 {
+
+.caniE304 {
     fill: #cc8e36;
 }
-.CANI-E-st305 {
+
+.caniE305 {
     fill: #57585b;
 }
-.CANI-E-st306 {
+
+.caniE306 {
     fill: #d6a3bb;
 }
-.CANI-E-st307 {
+
+.caniE307 {
     fill: #e8cfdb;
 }
-.CANI-E-st308 {
+
+.caniE308 {
     fill: #4e2212;
     stroke: #000000;
     stroke-width: 3;
     stroke-miterlimit: 10;
 }
-.CANI-E-st309 {
+
+.caniE309 {
     fill: #48423c;
 }
-.CANI-E-st310 {
+
+.caniE310 {
     fill: #ba6509;
 }
-.CANI-E-st311 {
+
+.caniE311 {
     fill: #9b4e27;
 }
-.CANI-E-st312 {
+
+.caniE312 {
     fill: #7c4209;
 }
-.CANI-E-st313 {
+
+.caniE313 {
     fill: #d88736;
 }
-.CANI-E-st314 {
+
+.caniE314 {
     fill: #565352;
 }
-.CANI-E-st315 {
+
+.caniE315 {
     fill: #966233;
 }
-.CANI-E-st316 {
+
+.caniE316 {
     fill: #ac7741;
 }
-.CANI-E-st317 {
+
+.caniE317 {
     fill: #debd90;
 }
-.CANI-E-st318 {
+
+.caniE318 {
     fill: #796f6e;
 }
-.CANI-E-st319 {
+
+.caniE319 {
     fill: #3a3a3a;
 }
-.CANI-E-st320 {
+
+.caniE320 {
     fill: #606362;
 }
-.CANI-E-st321 {
+
+.caniE321 {
     fill: #7a7a7a;
 }
-.CANI-E-st322 {
+
+.caniE322 {
     fill: #a36d4b;
 }
-.CANI-E-st323 {
+
+.caniE323 {
     fill: #7f5234;
 }
-.CANI-E-st324 {
+
+.caniE324 {
     fill: #50281b;
 }
-.CANI-E-st325 {
+
+.caniE325 {
     fill: #ffffff;
     stroke: #000000;
     stroke-width: 2;
     stroke-miterlimit: 10;
 }
-.CANI-E-st326 {
+
+.caniE326 {
     fill: #843c20;
     stroke: #000000;
     stroke-width: 2;
     stroke-miterlimit: 10;
 }
-.CANI-E-st327 {
+
+.caniE327 {
     fill: #7a523f;
 }
-.CANI-E-st328 {
+
+.caniE328 {
     fill: #513f38;
 }
-.CANI-E-st329 {
+
+.caniE329 {
     fill: #ffffff;
     stroke: #000000;
     stroke-width: 4;
     stroke-miterlimit: 10;
 }
-.CANI-E-st330 {
+
+.caniE330 {
     fill: #443631;
 }
-.CANI-E-st331 {
+
+.caniE331 {
     fill: #30201a;
 }
-.CANI-E-st332 {
+
+.caniE332 {
     fill: #a29b98;
 }
-.CANI-E-st333 {
+
+.caniE333 {
     fill: #98908d;
 }
-.CANI-E-st334 {
+
+.caniE334 {
     fill: #808080;
 }
-.CANI-E-st335 {
+
+.caniE335 {
     fill: #153577;
 }
-.CANI-E-st336 {
+
+.caniE336 {
     fill: #535356;
 }
-.CANI-E-st337 {
+
+.caniE337 {
     fill: #7c706c;
 }
-.CANI-E-st338 {
+
+.caniE338 {
     fill: #5b5655;
 }
-.CANI-E-st339 {
+
+.caniE339 {
     fill: #b58272;
 }
-.CANI-E-st340 {
+
+.caniE340 {
     fill: #1d1d1b;
 }
-.CANI-E-st341 {
+
+.caniE341 {
     fill: #44403f;
 }
-.CANI-E-st342 {
+
+.caniE342 {
     fill: #d8a598;
 }
-.CANI-E-st343 {
+
+.caniE343 {
     fill: #857365;
 }
-.CANI-E-st344 {
+
+.caniE344 {
     fill: #aa7950;
 }
-.CANI-E-st345 {
+
+.caniE345 {
     fill: #725a5a;
 }
-.CANI-E-st346 {
+
+.caniE346 {
     fill: #665f5d;
 }
-.CANI-E-st347 {
+
+.caniE347 {
     opacity: 0.3;
     fill: #aa7950;
 }
-.CANI-E-st348 {
+
+.caniE348 {
     fill: #897676;
 }
-.CANI-E-st349 {
+
+.caniE349 {
     fill: #9e9086;
 }
-.CANI-E-st350 {
+
+.caniE350 {
     fill: #b5b1b0;
 }
-.CANI-E-st351 {
+
+.caniE351 {
     fill: #4f5456;
 }
-.CANI-E-st352 {
+
+.caniE352 {
     opacity: 0.4;
     fill: #4f5456;
 }
-.CANI-E-st353 {
+
+.caniE353 {
     opacity: 0.3;
     fill: #4f5456;
 }
-.CANI-E-st354 {
+
+.caniE354 {
     opacity: 0.7;
     fill: #76757b;
 }
-.CANI-E-st355 {
+
+.caniE355 {
     opacity: 0.5;
     fill: #4f5456;
 }
-.CANI-E-st356 {
+
+.caniE356 {
     opacity: 0.5;
     fill: #aa7950;
 }
-.CANI-E-st357 {
+
+.caniE357 {
     opacity: 0.7;
     fill: #aa7950;
 }
-.CANI-E-st358 {
+
+.caniE358 {
     fill: #626268;
 }
-.CANI-E-st359 {
+
+.caniE359 {
     fill: #b28862;
 }
-.CANI-E-st360 {
+
+.caniE360 {
     fill: #9ba8bb;
 }
-.CANI-E-st361 {
+
+.caniE361 {
     fill: #aa571f;
 }
-.CANI-E-st362 {
+
+.caniE362 {
     fill: #363a42;
 }
-.CANI-E-st363 {
+
+.caniE363 {
     fill: #a06b60;
 }
-.CANI-E-st364 {
+
+.caniE364 {
     fill: #d29791;
 }
-.CANI-E-st365 {
+
+.caniE365 {
     opacity: 0.2;
 }
-.CANI-E-st366 {
+
+.caniE366 {
     fill: #a16944;
 }
-.CANI-E-st367 {
+
+.caniE367 {
     fill: #988d79;
 }
-.CANI-E-st368 {
+
+.caniE368 {
     fill: #f1fbfd;
 }
-.CANI-E-st369 {
+
+.caniE369 {
     fill: none;
 }
-.CANI-E-st370 {
+
+.caniE370 {
     fill: #a18570;
 }
-.CANI-E-st371 {
+
+.caniE371 {
     opacity: 0.5;
     fill: #d4baad;
 }
-.CANI-E-st372 {
+
+.caniE372 {
     fill: #cbb4ac;
 }
-.CANI-E-st373 {
+
+.caniE373 {
     fill: #585860;
 }
-.CANI-E-st374 {
+
+.caniE374 {
     fill: #d8cac5;
 }
-.CANI-E-st375 {
+
+.caniE375 {
     fill: #bf9f8a;
 }
-.CANI-E-st376 {
+
+.caniE376 {
     fill: #675660;
 }
-.CANI-E-st377 {
+
+.caniE377 {
     fill: #7e593f;
 }
-.CANI-E-st378 {
+
+.caniE378 {
     fill: #a14a40;
 }
-.CANI-E-st379 {
+
+.caniE379 {
     fill: #ac6b67;
 }
-.CANI-E-st380 {
+
+.caniE380 {
     opacity: 0.6;
     fill: #7a4b55;
 }
-.CANI-E-st381 {
+
+.caniE381 {
     fill: #ba8563;
 }
-.CANI-E-st382 {
+
+.caniE382 {
     fill: #321f18;
 }
-.CANI-E-st383 {
+
+.caniE383 {
     fill: #c28460;
 }
-.CANI-E-st384 {
+
+.caniE384 {
     fill: #b39da4;
 }
-.CANI-E-st385 {
+
+.caniE385 {
     fill: #c5acbf;
 }
-.CANI-E-st386 {
+
+.caniE386 {
     opacity: 0.7;
     fill: #5b5350;
 }
-.CANI-E-st387 {
+
+.caniE387 {
     opacity: 0.8;
     fill: #5b5350;
 }
-.CANI-E-st388 {
+
+.caniE388 {
     opacity: 0.6;
     fill: #5b5350;
 }
-.CANI-E-st389 {
+
+.caniE389 {
     opacity: 0.4;
     fill: #5b5350;
 }
-.CANI-E-st390 {
+
+.caniE390 {
     fill: #cec4cc;
 }
-.CANI-E-st391 {
+
+.caniE391 {
     fill: #443f3e;
 }
-.CANI-E-st392 {
+
+.caniE392 {
     fill: #5b5350;
 }
-.CANI-E-st393 {
+
+.caniE393 {
     fill: #d38497;
 }
-.CANI-E-st394 {
+
+.caniE394 {
     fill: #a86779;
 }
-.CANI-E-st395 {
+
+.caniE395 {
     fill: #30323a;
 }
-.CANI-E-st396 {
+
+.caniE396 {
     fill: #50535b;
 }
-.CANI-E-st397 {
+
+.caniE397 {
     opacity: 0.4;
     fill: #c5acbf;
 }
-.CANI-E-st398 {
+
+.caniE398 {
     opacity: 0.6;
     fill: #60535d;
 }
-.CANI-E-st399 {
+
+.caniE399 {
     fill: #b97245;
 }
-.CANI-E-st400 {
+
+.caniE400 {
     opacity: 0.4;
     fill: #e7c4ab;
 }
-.CANI-E-st401 {
+
+.caniE401 {
     fill: #a59598;
 }
-.CANI-E-st402 {
+
+.caniE402 {
     fill: #8e6c5c;
 }
-.CANI-E-st403 {
+
+.caniE403 {
     fill: #d5c7c7;
 }
-.CANI-E-st404 {
+
+.caniE404 {
     fill: #6c6263;
 }
-.CANI-E-st405 {
+
+.caniE405 {
     fill: #434247;
 }
-.CANI-E-st406 {
+
+.caniE406 {
     fill: #9d7078;
 }
-.CANI-E-st407 {
+
+.caniE407 {
     fill: #cfc3a7;
 }
-.CANI-E-st408 {
+
+.caniE408 {
     fill: #7c4d58;
 }
-.CANI-E-st409 {
+
+.caniE409 {
     fill: #27262b;
 }
-.CANI-E-st410 {
+
+.caniE410 {
     opacity: 0.7;
     fill: #96a1bb;
 }
-.CANI-E-st411 {
+
+.caniE411 {
     fill: #96a1bb;
 }
-.CANI-E-st412 {
+
+.caniE412 {
     fill: #f8cdbe;
 }
-.CANI-E-st413 {
+
+.caniE413 {
     fill: #deddd8;
 }
-.CANI-E-st414 {
+
+.caniE414 {
     fill: #bc7e4b;
 }
-.CANI-E-st415 {
+
+.caniE415 {
     opacity: 0.7;
     fill: #796f6e;
 }
-.CANI-E-st416 {
+
+.caniE416 {
     opacity: 0.4;
     fill: #956034;
 }
-.CANI-E-st417 {
+
+.caniE417 {
     opacity: 0.3;
     fill: #796f6e;
 }
-.CANI-E-st418 {
+
+.caniE418 {
     opacity: 0.6;
     fill: #956034;
 }
-.CANI-E-st419 {
+
+.caniE419 {
     fill: #574f4c;
 }
-.CANI-E-st420 {
+
+.caniE420 {
     fill: #2f2a30;
 }
-.CANI-E-st421 {
+
+.caniE421 {
     opacity: 0.3;
     fill: #deddd8;
 }
-.CANI-E-st422 {
+
+.caniE422 {
     opacity: 0.6;
     fill: #deddd8;
 }
-.CANI-E-st423 {
+
+.caniE423 {
     fill: #423636;
 }
-.CANI-E-st424 {
+
+.caniE424 {
     opacity: 0.5;
     fill: #796f6e;
 }
-.CANI-E-st425 {
+
+.caniE425 {
     opacity: 0.2;
     fill: #fc9e2d;
 }
-.CANI-E-st426 {
+
+.caniE426 {
     opacity: 0.4;
     fill: #844f23;
 }
-.CANI-E-st427 {
+
+.caniE427 {
     opacity: 0.8;
     fill: #844f23;
 }
-.CANI-E-st428 {
+
+.caniE428 {
     opacity: 0.7;
     fill: #844f23;
 }
-.CANI-E-st429 {
+
+.caniE429 {
     fill: #d39654;
 }
-.CANI-E-st430 {
+
+.caniE430 {
     fill: #af744b;
 }
-.CANI-E-st431 {
+
+.caniE431 {
     fill: #d6b9a5;
 }
-.CANI-E-st432 {
+
+.caniE432 {
     fill: #c4a48d;
 }
-.CANI-E-st433 {
+
+.caniE433 {
     opacity: 0.5;
     fill: #413f40;
 }
-.CANI-E-st434 {
+
+.caniE434 {
     fill: #3f3833;
 }
-.CANI-E-st435 {
+
+.caniE435 {
     fill: #5a3e41;
 }
-.CANI-E-st436 {
+
+.caniE436 {
     fill: #eb92a9;
 }
-.CANI-E-st437 {
+
+.caniE437 {
     fill: #987079;
 }
-.CANI-E-st438 {
+
+.caniE438 {
     fill: #99877f;
 }
-.CANI-E-st439 {
+
+.caniE439 {
     fill: #999999;
 }
-.CANI-E-st440 {
+
+.caniE440 {
     opacity: 0.3;
     fill: #413f40;
 }
-.CANI-E-st441 {
+
+.caniE441 {
     fill: #404140;
 }
-.CANI-E-st442 {
+
+.caniE442 {
     fill: #606060;
 }
-.CANI-E-st443 {
+
+.caniE443 {
     fill: #edbe8e;
 }
-.CANI-E-st444 {
+
+.caniE444 {
     fill: #493535;
 }
-.CANI-E-st445 {
+
+.caniE445 {
     fill: #7c6161;
 }
-.CANI-E-st446 {
+
+.caniE446 {
     fill: #997f7f;
 }
-.CANI-E-st447 {
+
+.caniE447 {
     opacity: 0.5;
     fill: #7a523f;
 }
-.CANI-E-st448 {
+
+.caniE448 {
     fill: #fce1ca;
 }
-.CANI-E-st449 {
+
+.caniE449 {
     fill: #664436;
 }
-.CANI-E-st450 {
+
+.caniE450 {
     fill: #704f39;
 }
-.CANI-E-st451 {
+
+.caniE451 {
     fill: #855037;
 }
-.CANI-E-st452 {
+
+.caniE452 {
     fill: #957869;
 }
-.CANI-E-st453 {
+
+.caniE453 {
     fill: #af978d;
 }
-.CANI-E-st454 {
+
+.caniE454 {
     fill: #5e6474;
 }
-.CANI-E-st455 {
+
+.caniE455 {
     fill: #8e9faf;
 }
-.CANI-E-st456 {
+
+.caniE456 {
     fill: #34353a;
 }
-.CANI-E-st457 {
+
+.caniE457 {
     fill: #632d17;
 }
-.CANI-E-st458 {
+
+.caniE458 {
     fill: #817468;
 }
-.CANI-E-st459 {
+
+.caniE459 {
     fill: #634b4e;
 }
-.CANI-E-st460 {
+
+.caniE460 {
     fill: #47484c;
 }
-.CANI-E-st461 {
+
+.caniE461 {
     fill: #4d4f54;
 }
-.CANI-E-st462 {
+
+.caniE462 {
     fill: #989b9a;
 }
-.CANI-E-st463 {
+
+.caniE463 {
     fill: #ccc8c3;
 }
-.CANI-E-st464 {
+
+.caniE464 {
     fill: #8a6652;
 }
-.CANI-E-st465 {
+
+.caniE465 {
     fill: #9b7e70;
 }
-.CANI-E-st466 {
+
+.caniE466 {
     opacity: 0.3;
     fill: #e36108;
 }
-.CANI-E-st467 {
+
+.caniE467 {
     opacity: 0.58;
     fill: #989b9a;
 }
-.CANI-E-st468 {
+
+.caniE468 {
     opacity: 0.5;
     fill: #b6b0aa;
 }
-.CANI-E-st469 {
+
+.caniE469 {
     opacity: 0.6;
     fill: #20262b;
 }
-.CANI-E-st470 {
+
+.caniE470 {
     fill: #b6b0aa;
 }
-.CANI-E-st471 {
+
+.caniE471 {
     fill: #a3a6ad;
 }
-.CANI-E-st472 {
+
+.caniE472 {
     opacity: 0.4;
     fill: #d5d4cf;
 }
-.CANI-E-st473 {
+
+.caniE473 {
     opacity: 0.5;
     fill: #d5d4cf;
 }
-.CANI-E-st474 {
+
+.caniE474 {
     opacity: 0.5;
     fill: #dcd5c3;
 }
-.CANI-E-st475 {
+
+.caniE475 {
     fill: #dcd5c3;
 }
-.CANI-E-st476 {
+
+.caniE476 {
     opacity: 0.4;
     fill: #dcd5c3;
 }
-.CANI-E-st477 {
+
+.caniE477 {
     fill: #715f55;
 }
-.CANI-E-st478 {
+
+.caniE478 {
     fill: #84635c;
 }
-.CANI-E-st479 {
+
+.caniE479 {
     fill: #362418;
 }
-.CANI-E-st480 {
+
+.caniE480 {
     opacity: 0.5;
     fill: #221f26;
 }
-.CANI-E-st481 {
+
+.caniE481 {
     opacity: 0.7;
     fill: #221f26;
 }
-.CANI-E-st482 {
+
+.caniE482 {
     fill: #965a64;
 }
-.CANI-E-st483 {
+
+.caniE483 {
     opacity: 0.5;
     fill: #c98377;
 }
-.CANI-E-st484 {
+
+.caniE484 {
     fill: #7a4b55;
 }
-.CANI-E-st485 {
+
+.caniE485 {
     opacity: 0.1;
     fill: #fffff8;
 }
-.CANI-E-st486 {
+
+.caniE486 {
     opacity: 0.2;
     fill: #fffff8;
 }
-.CANI-E-st487 {
+
+.caniE487 {
     opacity: 0.5;
     fill: #5e4c43;
 }
-.CANI-E-st488 {
+
+.caniE488 {
     opacity: 0.7;
     fill: #493630;
 }
-.CANI-E-st489 {
+
+.caniE489 {
     opacity: 0.5;
     fill: #7c4f3f;
 }
-.CANI-E-st490 {
+
+.caniE490 {
     fill: #b6886a;
 }
-.CANI-E-st491 {
+
+.caniE491 {
     opacity: 0.5;
     fill: #c67c4b;
 }
-.CANI-E-st492 {
+
+.caniE492 {
     fill: #5c402c;
 }
-.CANI-E-st493 {
+
+.caniE493 {
     opacity: 0.3;
     fill: #c67c4b;
 }
-.CANI-E-st494 {
+
+.caniE494 {
     fill: #d8c1a2;
 }
-.CANI-E-st495 {
+
+.caniE495 {
     fill: #844f23;
 }
-.CANI-E-st496 {
+
+.caniE496 {
     opacity: 0.7;
     fill: #6e4736;
 }
-.CANI-E-st497 {
+
+.caniE497 {
     fill: #c3995d;
 }
-.CANI-E-st498 {
+
+.caniE498 {
     opacity: 0.8;
     fill: #773723;
 }
-.CANI-E-st499 {
+
+.caniE499 {
     fill: #5b2b03;
 }
-.CANI-E-st500 {
+
+.caniE500 {
     fill: #cc9292;
 }
-.CANI-E-st501 {
+
+.caniE501 {
     opacity: 0.5;
     fill: #846969;
 }
-.CANI-E-st502 {
+
+.caniE502 {
     opacity: 0.5;
     fill: #efcaa0;
 }
-.CANI-E-st503 {
+
+.caniE503 {
     opacity: 0.7;
     fill: #efcaa0;
 }
-.CANI-E-st504 {
+
+.caniE504 {
     fill: #efcaa0;
 }
-.CANI-E-st505 {
+
+.caniE505 {
     opacity: 0.3;
     fill: #efcaa0;
 }
-.CANI-E-st506 {
+
+.caniE506 {
     fill: #895130;
 }
-.CANI-E-st507 {
+
+.caniE507 {
     fill: #53555e;
 }
-.CANI-E-st508 {
+
+.caniE508 {
     fill: #7c666c;
 }
-.CANI-E-st509 {
+
+.caniE509 {
     fill: #c66831;
 }
-.CANI-E-st510 {
+
+.caniE510 {
     fill: #893b14;
 }
-.CANI-E-st511 {
+
+.caniE511 {
     fill: #150707;
 }
-.CANI-E-st512 {
+
+.caniE512 {
     fill: #915233;
 }
-.CANI-E-st513 {
+
+.caniE513 {
     fill: #aa6644;
 }
-.CANI-E-st514 {
+
+.caniE514 {
     opacity: 0.4;
     fill: #150707;
 }
-.CANI-E-st515 {
+
+.caniE515 {
     fill: #a06e7d;
 }
-.CANI-E-st516 {
+
+.caniE516 {
     fill: #8189a5;
 }
-.CANI-E-st517 {
+
+.caniE517 {
     fill: #adb8d8;
 }
-.CANI-E-st518 {
+
+.caniE518 {
     opacity: 0.3;
     fill: #c07e42;
 }
-.CANI-E-st519 {
+
+.caniE519 {
     opacity: 0.4;
     fill: #c28460;
 }
-.CANI-E-st520 {
+
+.caniE520 {
     fill: #bdf1ff;
 }
-.CANI-E-st521 {
+
+.caniE521 {
     opacity: 0.3;
     fill: #bdf1ff;
 }
-.CANI-E-st522 {
+
+.caniE522 {
     opacity: 0.4;
     fill: #5fff48;
 }
-.CANI-E-st523 {
+
+.caniE523 {
     opacity: 0.4;
     fill: #eb7e00;
 }
-.CANI-E-st524 {
+
+.caniE524 {
     opacity: 0.3;
     fill: #384049;
 }
-.CANI-E-st525 {
+
+.caniE525 {
     opacity: 0.2;
     fill: #384049;
 }
-.CANI-E-st526 {
+
+.caniE526 {
     opacity: 0.4;
     fill: #895130;
 }
-.CANI-E-st527 {
+
+.caniE527 {
     fill: #b9d2fc;
 }
-.CANI-E-st528 {
+
+.caniE528 {
     fill: #a7406a;
     stroke: #414356;
     stroke-width: 3;
     stroke-miterlimit: 10;
 }
-.CANI-E-st529 {
+
+.caniE529 {
     fill: #6d3f45;
 }
-.CANI-E-st530 {
+
+.caniE530 {
     fill: #e5be98;
 }
-.CANI-E-st531 {
+
+.caniE531 {
     fill: #f9ddc5;
 }
-.CANI-E-st532 {
+
+.caniE532 {
     fill: #6b3f34;
 }
-.CANI-E-st533 {
+
+.caniE533 {
     fill: #442c27;
 }
-.CANI-E-st534 {
+
+.caniE534 {
     fill: #93562a;
 }
-.CANI-E-st535 {
+
+.caniE535 {
     fill: #fffbf8;
 }
-.CANI-E-st536 {
+
+.caniE536 {
     fill: #7b5241;
 }
-.CANI-E-st537 {
+
+.caniE537 {
     fill: #c8b6a0;
 }
-.CANI-E-st538 {
+
+.caniE538 {
     fill: #b78c61;
 }
-.CANI-E-st539 {
+
+.caniE539 {
     fill: #e6d5c5;
 }
-.CANI-E-st540 {
+
+.caniE540 {
     fill: #c0a288;
 }
-.CANI-E-st541 {
+
+.caniE541 {
     opacity: 0.6;
     fill: #ac988f;
 }
-.CANI-E-st542 {
+
+.caniE542 {
     opacity: 0.7;
     fill: #47352b;
 }
-.CANI-E-st543 {
+
+.caniE543 {
     fill: #8a684d;
 }
-.CANI-E-st544 {
+
+.caniE544 {
     fill: #2d2926;
 }
-.CANI-E-st545 {
+
+.caniE545 {
     fill: #efe3cd;
 }
-.CANI-E-st546 {
+
+.caniE546 {
     fill: #995b27;
 }
-.CANI-E-st547 {
+
+.caniE547 {
     fill: #704c30;
 }
-.CANI-E-st548 {
+
+.caniE548 {
     fill: #0967ce;
 }
-.CANI-E-st549 {
+
+.caniE549 {
     fill: #4197e5;
 }
-.CANI-E-st550 {
+
+.caniE550 {
     fill: #89bcce;
 }

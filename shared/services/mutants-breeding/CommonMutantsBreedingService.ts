@@ -223,7 +223,7 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
     getPossibleAnimals = async (firstDuckName: string, secondTurtleName: string): Promise<PossibleMutant[]> => {
         const possibleMutantNames = this.getPossibleMutantChildrenNames(firstDuckName, secondTurtleName);
 
-        const genoTypeList = {};
+        let genoTypeList = {};
         possibleMutantNames.forEach((mutant) => {
             if (mutant.genotype in genoTypeList) {
                 genoTypeList[mutant.genotype] = genoTypeList[mutant.genotype] + 1;
@@ -268,14 +268,14 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
     calculateRarityOdds = (buckets: any, rarity: number, probability: string): void => {
         if (rarity in buckets) {
             const totalProbability = buckets[rarity].totalProbability;
-
+            // eslint-disable-next-line no-param-reassign
             buckets[rarity].totalProbability = parseFloat(totalProbability) + parseFloat(probability);
         } else {
             const bucket = {
                 rarity,
                 totalProbability: parseFloat(probability),
             };
-
+            // eslint-disable-next-line no-param-reassign
             buckets[bucket.rarity] = bucket;
         }
     };

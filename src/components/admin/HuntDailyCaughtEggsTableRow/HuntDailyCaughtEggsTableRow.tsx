@@ -1,3 +1,5 @@
+/* eslint-disable jsx-a11y/no-static-element-interactions */
+
 import cn from 'classnames';
 import { useMemo } from 'react';
 import { Trans } from 'react-i18next';

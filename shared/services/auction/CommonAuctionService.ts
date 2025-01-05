@@ -87,7 +87,7 @@ abstract class CommonAuctionService extends AbstractDataFetcher {
     };
 
     fetchLastAuctionDetails = async (nftId: assetId): Promise<AuctionDetails> => {
-        const auctionDetails = {} as AuctionDetails;
+        let auctionDetails = {} as AuctionDetails;
 
         try {
             const lastAuction = await this.fetchDataByKey<NftLastAuction>(`auction_${nftId}_last`);

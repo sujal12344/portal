@@ -8,6 +8,7 @@ import egg from '$/assets/svg/egg.svg';
 import referralService from '$/services/api/referral';
 import { showSuccessMessage } from '$/services/utils';
 
+// eslint-disable-next-line import/prefer-default-export
 export const usePageData = (): Array<{ title: string; icon?: string; value: string }> => {
     const { address } = useParams<Record<string, string>>();
     const { t } = useTranslation();

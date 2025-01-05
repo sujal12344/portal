@@ -7,6 +7,7 @@ interface UseStrategiesObserver {
     (strategiesRef: RefObject<HTMLDivElement>): boolean;
 }
 
+// eslint-disable-next-line import/prefer-default-export
 export const useStrategiesObserver: UseStrategiesObserver = (strategiesRef) => {
     const [isIntoView, setIsIntoView] = useState(false);
     const { width } = useWindowSize();

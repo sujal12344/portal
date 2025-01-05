@@ -1,563 +1,724 @@
-.FELI-D-st0 {
+.st0 {
     fill: #718691;
 }
-.FELI-D-st1 {
+
+.st1 {
     fill: #b3e8ff;
 }
-.FELI-D-st2 {
+
+.st2 {
     fill: #9fb1bf;
 }
-.FELI-D-st3 {
+
+.st3 {
     fill: #d1642f;
 }
-.FELI-D-st4 {
+
+.st4 {
     fill: #b04141;
 }
-.FELI-D-st5 {
+
+.st5 {
     fill: #ce7345;
 }
-.FELI-D-st6 {
+
+.st6 {
     fill: #a5643e;
 }
-.FELI-D-st7 {
+
+.st7 {
     fill: #834c31;
 }
-.FELI-D-st8 {
+
+.st8 {
     fill: none;
     stroke: #000000;
     stroke-width: 3;
     stroke-miterlimit: 10;
 }
-.FELI-D-st9 {
+
+.st9 {
     opacity: 0.2;
     fill: #e0baa5;
 }
-.FELI-D-st10 {
+
+.st10 {
     fill: #76757b;
 }
-.FELI-D-st11 {
+
+.st11 {
     fill: #a59a95;
 }
-.FELI-D-st12 {
+
+.st12 {
     fill: #575759;
 }
-.FELI-D-st13 {
+
+.st13 {
     fill: #20262b;
 }
-.FELI-D-st14 {
+
+.st14 {
     fill: #555b60;
 }
-.FELI-D-st15 {
+
+.st15 {
     fill: #bd703a;
 }
-.FELI-D-st16 {
+
+.st16 {
     fill: #ad4f0e;
 }
-.FELI-D-st17 {
+
+.st17 {
     fill: #3a3836;
 }
-.FELI-D-st18 {
+
+.st18 {
     fill: #a38d7e;
 }
-.FELI-D-st19 {
+
+.st19 {
     fill: #97837c;
 }
-.FELI-D-st20 {
+
+.st20 {
     fill: #aa9994;
 }
-.FELI-D-st21 {
+
+.st21 {
     opacity: 0.3;
 }
-.FELI-D-st22 {
+
+.st22 {
     opacity: 0.4;
 }
-.FELI-D-st23 {
+
+.st23 {
     opacity: 0.3;
     fill: #ffffff;
 }
-.FELI-D-st24 {
+
+.st24 {
     fill: #2f3a3f;
 }
-.FELI-D-st25 {
+
+.st25 {
     fill: #7f8aa0;
 }
-.FELI-D-st26 {
+
+.st26 {
     fill: #575d6b;
 }
-.FELI-D-st27 {
+
+.st27 {
     fill: #3e5460;
 }
-.FELI-D-st28 {
+
+.st28 {
     fill: #8aa6b9;
 }
-.FELI-D-st29 {
+
+.st29 {
     fill: #687d87;
 }
-.FELI-D-st30 {
+
+.st30 {
     fill: #e10000;
 }
-.FELI-D-st31 {
+
+.st31 {
     opacity: 0.5;
     fill: #575d6b;
 }
-.FELI-D-st32 {
+
+.st32 {
     fill: #242528;
 }
-.FELI-D-st33 {
+
+.st33 {
     fill: #3f3f3f;
 }
-.FELI-D-st34 {
+
+.st34 {
     fill: #9aabb2;
 }
-.FELI-D-st35 {
+
+.st35 {
     fill: #49565b;
 }
-.FELI-D-st36 {
+
+.st36 {
     fill: #4f5b60;
 }
-.FELI-D-st37 {
+
+.st37 {
     opacity: 0.4;
     fill: #99cccc;
 }
-.FELI-D-st38 {
+
+.st38 {
     opacity: 0.8;
     fill: #99cccc;
 }
-.FELI-D-st39 {
+
+.st39 {
     fill: #99cccc;
 }
-.FELI-D-st40 {
+
+.st40 {
     fill: #bdfffd;
 }
-.FELI-D-st41 {
+
+.st41 {
     fill: #ffffff;
 }
-.FELI-D-st42 {
+
+.st42 {
     opacity: 0.7;
     fill: #a3efed;
 }
-.FELI-D-st43 {
+
+.st43 {
     opacity: 0.1;
     fill: #a3efed;
 }
-.FELI-D-st44 {
+
+.st44 {
     opacity: 0.6;
     fill: #3e5460;
 }
-.FELI-D-st45 {
+
+.st45 {
     opacity: 0.3;
     fill: #3e5460;
 }
-.FELI-D-st46 {
+
+.st46 {
     opacity: 0.5;
     fill: #99cccc;
 }
-.FELI-D-st47 {
+
+.st47 {
     fill: #a3efed;
 }
-.FELI-D-st48 {
+
+.st48 {
     opacity: 0.5;
     fill: #a3efed;
 }
-.FELI-D-st49 {
+
+.st49 {
     opacity: 0.7;
     fill: #ffffff;
 }
-.FELI-D-st50 {
+
+.st50 {
     opacity: 0.2;
     fill: #242528;
 }
-.FELI-D-st51 {
+
+.st51 {
     opacity: 0.3;
     fill: #242528;
 }
-.FELI-D-st52 {
+
+.st52 {
     opacity: 0.45;
     fill: #242528;
 }
-.FELI-D-st53 {
+
+.st53 {
     opacity: 0.7;
     fill: #99cccc;
 }
-.FELI-D-st54 {
+
+.st54 {
     opacity: 0.3;
     fill: #99cccc;
 }
-.FELI-D-st55 {
+
+.st55 {
     opacity: 0.3;
     fill: #575d6b;
 }
-.FELI-D-st56 {
+
+.st56 {
     opacity: 0.3;
     fill: #7e8799;
 }
-.FELI-D-st57 {
+
+.st57 {
     opacity: 0.6;
     fill: #384051;
 }
-.FELI-D-st58 {
+
+.st58 {
     opacity: 0.7;
     fill: #384051;
 }
-.FELI-D-st59 {
+
+.st59 {
     opacity: 0.6;
     fill: #a3efed;
 }
-.FELI-D-st60 {
+
+.st60 {
     fill: #43545b;
 }
-.FELI-D-st61 {
+
+.st61 {
     fill: #2b393f;
 }
-.FELI-D-st62 {
+
+.st62 {
     fill: #21252d;
 }
-.FELI-D-st63 {
+
+.st63 {
     fill: #84939a;
     stroke: #384c54;
     stroke-miterlimit: 10;
 }
-.FELI-D-st64 {
+
+.st64 {
     fill: #359fc8;
 }
-.FELI-D-st65 {
+
+.st65 {
     fill: #dc4b43;
     stroke: #384c54;
     stroke-miterlimit: 10;
 }
-.FELI-D-st66 {
+
+.st66 {
     fill: #dc8943;
 }
-.FELI-D-st67 {
+
+.st67 {
     fill: #dcdc7a;
 }
-.FELI-D-st68 {
+
+.st68 {
     opacity: 0.5;
     fill: #71cbea;
 }
-.FELI-D-st69 {
+
+.st69 {
     opacity: 0.2;
     fill: #71cbea;
 }
-.FELI-D-st70 {
+
+.st70 {
     fill: #b9edf9;
 }
-.FELI-D-st71 {
+
+.st71 {
     opacity: 0.8;
     fill: #ffffff;
 }
-.FELI-D-st72 {
+
+.st72 {
     opacity: 0.4;
     fill: #44515e;
 }
-.FELI-D-st73 {
+
+.st73 {
     fill: #44515e;
     stroke: #384c54;
     stroke-miterlimit: 10;
 }
-.FELI-D-st74 {
+
+.st74 {
     fill: #4f6168;
     stroke: #000000;
     stroke-miterlimit: 10;
 }
-.FELI-D-st75 {
+
+.st75 {
     fill: #359fc8;
     stroke: #384c54;
     stroke-miterlimit: 10;
 }
-.FELI-D-st76 {
+
+.st76 {
     fill: #71cbea;
 }
-.FELI-D-st77 {
+
+.st77 {
     opacity: 0.6;
     fill: #b9edf9;
 }
-.FELI-D-st78 {
+
+.st78 {
     opacity: 0.4;
     fill: #303a42;
 }
-.FELI-D-st79 {
+
+.st79 {
     fill: #773723;
 }
-.FELI-D-st80 {
+
+.st80 {
     fill: #ff8d4d;
 }
-.FELI-D-st81 {
+
+.st81 {
     fill: #384049;
 }
-.FELI-D-st82 {
+
+.st82 {
     fill: #99c1dd;
 }
-.FELI-D-st83 {
+
+.st83 {
     fill: #bad5e8;
 }
-.FELI-D-st84 {
+
+.st84 {
     fill: #566166;
 }
-.FELI-D-st85 {
+
+.st85 {
     opacity: 0.4;
     fill: #718691;
 }
-.FELI-D-st86 {
+
+.st86 {
     opacity: 0.3;
     fill: #718691;
 }
-.FELI-D-st87 {
+
+.st87 {
     opacity: 0.5;
     fill: #718691;
 }
-.FELI-D-st88 {
+
+.st88 {
     opacity: 0.2;
     fill: #718691;
 }
-.FELI-D-st89 {
+
+.st89 {
     opacity: 0.5;
     fill: #ffffff;
 }
-.FELI-D-st90 {
+
+.st90 {
     opacity: 0.4;
     fill: #24c2e8;
 }
-.FELI-D-st91 {
+
+.st91 {
     opacity: 0.3;
     fill: #24c2e8;
 }
-.FELI-D-st92 {
+
+.st92 {
     fill: #e0baa5;
 }
-.FELI-D-st93 {
+
+.st93 {
     opacity: 0.4;
     fill: #20262b;
 }
-.FELI-D-st94 {
+
+.st94 {
     opacity: 0.3;
     fill: #20262b;
 }
-.FELI-D-st95 {
+
+.st95 {
     opacity: 0.4;
     fill: #2b393f;
 }
-.FELI-D-st96 {
+
+.st96 {
     fill: #8087aa;
 }
-.FELI-D-st97 {
+
+.st97 {
     fill: #8de2df;
 }
-.FELI-D-st98 {
+
+.st98 {
     opacity: 0.5;
 }
-.FELI-D-st99 {
+
+.st99 {
     fill: #1e2426;
     stroke: #1e2426;
     stroke-width: 3;
     stroke-miterlimit: 10;
 }
-.FELI-D-st100 {
+
+.st100 {
     opacity: 0.5;
     fill: #44515e;
 }
-.FELI-D-st101 {
+
+.st101 {
     opacity: 0.4;
     fill: #ffffff;
 }
-.FELI-D-st102 {
+
+.st102 {
     fill: #4f5f66;
 }
-.FELI-D-st103 {
+
+.st103 {
     fill: #86aab7;
 }
-.FELI-D-st104 {
+
+.st104 {
     fill: #24c2e8;
 }
-.FELI-D-st105 {
+
+.st105 {
     fill: none;
     stroke: #2d464f;
     stroke-miterlimit: 10;
 }
-.FELI-D-st106 {
+
+.st106 {
     fill: #c9578b;
     stroke: #8c0448;
     stroke-width: 3;
     stroke-miterlimit: 10;
 }
-.FELI-D-st107 {
+
+.st107 {
     fill: #ff52a9;
 }
-.FELI-D-st108 {
+
+.st108 {
     fill: #1d1d1d;
 }
-.FELI-D-st109 {
+
+.st109 {
     fill: #7f6e60;
 }
-.FELI-D-st110 {
+
+.st110 {
     fill: #c07e42;
 }
-.FELI-D-st111 {
+
+.st111 {
     fill: #8a6a47;
 }
-.FELI-D-st112 {
+
+.st112 {
     fill: #3d3b39;
 }
-.FELI-D-st113 {
+
+.st113 {
     fill: #6e7184;
 }
-.FELI-D-st114 {
+
+.st114 {
     opacity: 0.6;
     fill: #3a3b42;
 }
-.FELI-D-st115 {
+
+.st115 {
     fill: #525466;
 }
-.FELI-D-st116 {
+
+.st116 {
     fill: #44515e;
 }
-.FELI-D-st117 {
+
+.st117 {
     fill: #84939a;
     stroke: #384c54;
     stroke-linejoin: round;
     stroke-miterlimit: 10;
 }
-.FELI-D-st118 {
+
+.st118 {
     fill: #514948;
 }
-.FELI-D-st119 {
+
+.st119 {
     fill: #3d1e1b;
 }
-.FELI-D-st120 {
+
+.st120 {
     fill: #94a3af;
 }
-.FELI-D-st121 {
+
+.st121 {
     fill: #6e7e89;
 }
-.FELI-D-st122 {
+
+.st122 {
     fill: #4d010b;
 }
-.FELI-D-st123 {
+
+.st123 {
     fill: #610711;
 }
-.FELI-D-st124 {
+
+.st124 {
     fill: #3d261c;
 }
-.FELI-D-st125 {
+
+.st125 {
     fill: #281b16;
 }
-.FELI-D-st126 {
+
+.st126 {
     fill: #6f5638;
 }
-.FELI-D-st127 {
+
+.st127 {
     fill: #5f0c08;
 }
-.FELI-D-st128 {
+
+.st128 {
     opacity: 0.4;
     fill: #443525;
 }
-.FELI-D-st129 {
+
+.st129 {
     fill: #443525;
 }
-.FELI-D-st130 {
+
+.st130 {
     fill: #9a2211;
 }
-.FELI-D-st131 {
+
+.st131 {
     fill: #821207;
 }
-.FELI-D-st132 {
+
+.st132 {
     fill: #c84028;
 }
-.FELI-D-st133 {
+
+.st133 {
     fill: #28040a;
 }
-.FELI-D-st134 {
+
+.st134 {
     fill: #c60e2d;
 }
-.FELI-D-st135 {
+
+.st135 {
     fill: #7f192f;
 }
-.FELI-D-st136 {
+
+.st136 {
     fill: #af5002;
 }
-.FELI-D-st137 {
+
+.st137 {
     fill: #c9842b;
 }
-.FELI-D-st138 {
+
+.st138 {
     opacity: 0.6;
     fill: #28040a;
 }
-.FELI-D-st139 {
+
+.st139 {
     opacity: 0.3;
     fill: #28040a;
 }
-.FELI-D-st140 {
+
+.st140 {
     fill: #b2c3ce;
 }
-.FELI-D-st141 {
+
+.st141 {
     opacity: 0.3;
     fill: #b2c3ce;
 }
-.FELI-D-st142 {
+
+.st142 {
     fill: #95a2a5;
 }
-.FELI-D-st143 {
+
+.st143 {
     fill: #ddb294;
 }
-.FELI-D-st144 {
+
+.st144 {
     fill: #682d27;
 }
-.FELI-D-st145 {
+
+.st145 {
     fill: #708184;
 }
-.FELI-D-st146 {
+
+.st146 {
     opacity: 0.4;
     fill: #ddb294;
 }
-.FELI-D-st147 {
+
+.st147 {
     opacity: 0.1;
     fill: #ddb294;
 }
-.FELI-D-st148 {
+
+.st148 {
     fill: #a0776a;
 }
-.FELI-D-st149 {
+
+.st149 {
     fill: #c18963;
 }
-.FELI-D-st150 {
+
+.st150 {
     fill: #6a7577;
 }
-.FELI-D-st151 {
+
+.st151 {
     opacity: 0.4;
     fill: #231917;
 }
-.FELI-D-st152 {
+
+.st152 {
     fill: #903c32;
 }
-.FELI-D-st153 {
+
+.st153 {
     opacity: 0.4;
     fill: #e5cab7;
 }
-.FELI-D-st154 {
+
+.st154 {
     opacity: 0.2;
     fill: #ff6627;
 }
-.FELI-D-st155 {
+
+.st155 {
     fill: #5b6f70;
 }
-.FELI-D-st156 {
+
+.st156 {
     fill: #5a2c1f;
 }
-.FELI-D-st157 {
+
+.st157 {
     fill: #411306;
 }
-.FELI-D-st158 {
+
+.st158 {
     fill: #845145;
 }
-.FELI-D-st159 {
+
+.st159 {
     opacity: 0.3;
     fill: #845145;
 }
-.FELI-D-st160 {
+
+.st160 {
     opacity: 0.2;
     fill: #845145;
 }
-.FELI-D-st161 {
+
+.st161 {
     fill: none;
     stroke: #411306;
     stroke-width: 3;
@@ -565,1157 +726,1492 @@
     stroke-linejoin: round;
     stroke-miterlimit: 10;
 }
-.FELI-D-st162 {
+
+.st162 {
     fill: none;
     stroke: #5a2c1f;
     stroke-miterlimit: 10;
 }
-.FELI-D-st163 {
+
+.st163 {
     fill: #1e0a06;
 }
-.FELI-D-st164 {
+
+.st164 {
     opacity: 0.4;
     fill: #1e0a06;
 }
-.FELI-D-st165 {
+
+.st165 {
     fill: #618a9e;
 }
-.FELI-D-st166 {
+
+.st166 {
     fill: #79b9d3;
 }
-.FELI-D-st167 {
+
+.st167 {
     fill: #4e606c;
 }
-.FELI-D-st168 {
+
+.st168 {
     fill: #3a2a29;
 }
-.FELI-D-st169 {
+
+.st169 {
     fill: #35373a;
 }
-.FELI-D-st170 {
+
+.st170 {
     opacity: 0.4;
     fill: #8aa6b9;
 }
-.FELI-D-st171 {
+
+.st171 {
     opacity: 0.3;
     fill: #8aa6b9;
 }
-.FELI-D-st172 {
+
+.st172 {
     fill: #384c54;
     stroke: #384c54;
     stroke-linejoin: round;
     stroke-miterlimit: 10;
 }
-.FELI-D-st173 {
+
+.st173 {
     fill: #dc4b43;
 }
-.FELI-D-st174 {
+
+.st174 {
     fill: #84939a;
 }
-.FELI-D-st175 {
+
+.st175 {
     opacity: 0.8;
     fill: #44515e;
 }
-.FELI-D-st176 {
+
+.st176 {
     opacity: 0.3;
     fill: #44515e;
 }
-.FELI-D-st177 {
+
+.st177 {
     opacity: 0.4;
     fill: #dc8943;
 }
-.FELI-D-st178 {
+
+.st178 {
     opacity: 0.3;
     fill: #dc4b43;
 }
-.FELI-D-st179 {
+
+.st179 {
     opacity: 0.3;
     fill: #dcdc7a;
 }
-.FELI-D-st180 {
+
+.st180 {
     fill: #dcdcac;
 }
-.FELI-D-st181 {
+
+.st181 {
     opacity: 0.6;
     fill: #71cbea;
 }
-.FELI-D-st182 {
+
+.st182 {
     fill: #3c5159;
 }
-.FELI-D-st183 {
+
+.st183 {
     fill: #d7f2ff;
 }
-.FELI-D-st184 {
+
+.st184 {
     fill: #9ba4b2;
     stroke: #757c89;
     stroke-miterlimit: 10;
 }
-.FELI-D-st185 {
+
+.st185 {
     fill: #ffffff;
     stroke: #757c89;
     stroke-miterlimit: 10;
 }
-.FELI-D-st186 {
+
+.st186 {
     fill: #88b1ff;
     stroke: #000098;
     stroke-miterlimit: 10;
 }
-.FELI-D-st187 {
+
+.st187 {
     fill: #9ba4b2;
 }
-.FELI-D-st188 {
+
+.st188 {
     fill: #30383a;
 }
-.FELI-D-st189 {
+
+.st189 {
     fill: #3e88ff;
 }
-.FELI-D-st190 {
+
+.st190 {
     fill: #6daf6b;
 }
-.FELI-D-st191 {
+
+.st191 {
     fill: none;
     stroke: #000000;
     stroke-width: 3;
     stroke-linejoin: round;
     stroke-miterlimit: 10;
 }
-.FELI-D-st192 {
+
+.st192 {
     opacity: 0.6;
 }
-.FELI-D-st193 {
+
+.st193 {
     opacity: 0.8;
     fill: #313647;
 }
-.FELI-D-st194 {
+
+.st194 {
     opacity: 0.1;
 }
-.FELI-D-st195 {
+
+.st195 {
     fill: #787a90;
 }
-.FELI-D-st196 {
+
+.st196 {
     fill: #a2a6ce;
 }
-.FELI-D-st197 {
+
+.st197 {
     opacity: 0.2;
     fill: #3676b6;
 }
-.FELI-D-st198 {
+
+.st198 {
     fill: #b7b8c4;
 }
-.FELI-D-st199 {
+
+.st199 {
     opacity: 0.5;
     fill: #998e84;
 }
-.FELI-D-st200 {
+
+.st200 {
     fill: #a7406a;
 }
-.FELI-D-st201 {
+
+.st201 {
     fill: #c1c5e8;
 }
-.FELI-D-st202 {
+
+.st202 {
     fill: #67273c;
 }
-.FELI-D-st203 {
+
+.st203 {
     opacity: 0.4;
     fill: #525466;
 }
-.FELI-D-st204 {
+
+.st204 {
     opacity: 0.3;
     fill: #525466;
 }
-.FELI-D-st205 {
+
+.st205 {
     opacity: 0.2;
     fill: #525466;
 }
-.FELI-D-st206 {
+
+.st206 {
     opacity: 0.3;
     fill: #353947;
 }
-.FELI-D-st207 {
+
+.st207 {
     opacity: 0.6;
     fill: #525466;
 }
-.FELI-D-st208 {
+
+.st208 {
     opacity: 0.2;
     fill: #ffb627;
 }
-.FELI-D-st209 {
+
+.st209 {
     fill: #30363a;
 }
-.FELI-D-st210 {
+
+.st210 {
     fill: #859fb5;
 }
-.FELI-D-st211 {
+
+.st211 {
     opacity: 0.3;
     fill: #accce2;
 }
-.FELI-D-st212 {
+
+.st212 {
     opacity: 0.3;
     fill: #86c5ea;
 }
-.FELI-D-st213 {
+
+.st213 {
     opacity: 0.7;
     fill: #86c5ea;
 }
-.FELI-D-st214 {
+
+.st214 {
     fill: #b6def2;
 }
-.FELI-D-st215 {
+
+.st215 {
     fill: #86c5ea;
 }
-.FELI-D-st216 {
+
+.st216 {
     opacity: 0.5;
     fill: #b6def2;
 }
-.FELI-D-st217 {
+
+.st217 {
     opacity: 0.6;
     fill: #a2a6ce;
 }
-.FELI-D-st218 {
+
+.st218 {
     opacity: 0.2;
     fill: #86c5ea;
 }
-.FELI-D-st219 {
+
+.st219 {
     fill: #666666;
 }
-.FELI-D-st220 {
+
+.st220 {
     fill: #282421;
 }
-.FELI-D-st221 {
+
+.st221 {
     opacity: 0.3;
     fill: #666666;
 }
-.FELI-D-st222 {
+
+.st222 {
     opacity: 0.8;
     fill: #666666;
 }
-.FELI-D-st223 {
+
+.st223 {
     opacity: 0.4;
     fill: #666666;
 }
-.FELI-D-st224 {
+
+.st224 {
     fill: #898989;
 }
-.FELI-D-st225 {
+
+.st225 {
     opacity: 0.5;
     fill: #898989;
 }
-.FELI-D-st226 {
+
+.st226 {
     opacity: 0.15;
     fill: #d77c00;
 }
-.FELI-D-st227 {
+
+.st227 {
     opacity: 0.3;
     fill: #ffd199;
 }
-.FELI-D-st228 {
+
+.st228 {
     opacity: 0.5;
     fill: #525466;
 }
-.FELI-D-st229 {
+
+.st229 {
     fill: #333333;
 }
-.FELI-D-st230 {
+
+.st230 {
     fill: #4c5860;
 }
-.FELI-D-st231 {
+
+.st231 {
     fill: #9fb1bf;
     stroke: #727384;
     stroke-miterlimit: 10;
 }
-.FELI-D-st232 {
+
+.st232 {
     fill: #384049;
     stroke: #000000;
     stroke-miterlimit: 10;
 }
-.FELI-D-st233 {
+
+.st233 {
     fill: #9fb1bf;
     stroke: #494d56;
     stroke-miterlimit: 10;
 }
-.FELI-D-st234 {
+
+.st234 {
     opacity: 0.3;
     fill: #b5b1b0;
 }
-.FELI-D-st235 {
+
+.st235 {
     fill: #723a15;
 }
-.FELI-D-st236 {
+
+.st236 {
     fill: #3f4b4f;
     stroke: #1e2426;
     stroke-miterlimit: 10;
 }
-.FELI-D-st237 {
+
+.st237 {
     opacity: 0.5;
     fill: #1e2426;
 }
-.FELI-D-st238 {
+
+.st238 {
     opacity: 0.2;
     fill: #1e2426;
 }
-.FELI-D-st239 {
+
+.st239 {
     fill: none;
     stroke: #1e2426;
     stroke-linecap: round;
     stroke-miterlimit: 10;
 }
-.FELI-D-st240 {
+
+.st240 {
     opacity: 0.2;
     fill: #b9edf9;
 }
-.FELI-D-st241 {
+
+.st241 {
     fill: #708593;
 }
-.FELI-D-st242 {
+
+.st242 {
     fill: #9fb1bf;
     stroke: #4b5359;
     stroke-miterlimit: 10;
 }
-.FELI-D-st243 {
+
+.st243 {
     fill: #4b5359;
 }
-.FELI-D-st244 {
+
+.st244 {
     opacity: 0.5;
     fill: #384049;
 }
-.FELI-D-st245 {
+
+.st245 {
     fill: none;
     stroke: #727384;
     stroke-miterlimit: 10;
 }
-.FELI-D-st246 {
+
+.st246 {
     fill: #212e3a;
 }
-.FELI-D-st247 {
+
+.st247 {
     opacity: 0.2;
     fill: #ffffff;
 }
-.FELI-D-st248 {
+
+.st248 {
     fill: #444d51;
 }
-.FELI-D-st249 {
+
+.st249 {
     opacity: 0.5;
     fill: #24c2e8;
 }
-.FELI-D-st250 {
+
+.st250 {
     fill: #80a1af;
 }
-.FELI-D-st251 {
+
+.st251 {
     opacity: 0.7;
     fill: #264249;
 }
-.FELI-D-st252 {
+
+.st252 {
     opacity: 0.3;
     fill: #5c402c;
 }
-.FELI-D-st253 {
+
+.st253 {
     fill: #a5503c;
 }
-.FELI-D-st254 {
+
+.st254 {
     fill: #4b2f3d;
 }
-.FELI-D-st255 {
+
+.st255 {
     fill: #bfb2af;
 }
-.FELI-D-st256 {
+
+.st256 {
     fill: #cfc3b3;
 }
-.FELI-D-st257 {
+
+.st257 {
     fill: #c89e00;
 }
-.FELI-D-st258 {
+
+.st258 {
     fill: #ffd44d;
 }
-.FELI-D-st259 {
+
+.st259 {
     fill: #dc7500;
 }
-.FELI-D-st260 {
+
+.st260 {
     fill: #383b3f;
 }
-.FELI-D-st261 {
+
+.st261 {
     fill: #93948c;
 }
-.FELI-D-st262 {
+
+.st262 {
     fill: #c1c1c1;
 }
-.FELI-D-st263 {
+
+.st263 {
     fill: #46b2a8;
 }
-.FELI-D-st264 {
+
+.st264 {
     fill: #5f6768;
 }
-.FELI-D-st265 {
+
+.st265 {
     fill: #8ea4a5;
 }
-.FELI-D-st266 {
+
+.st266 {
     fill: #53ead8;
 }
-.FELI-D-st267 {
+
+.st267 {
     fill: #217c71;
 }
-.FELI-D-st268 {
+
+.st268 {
     opacity: 0.6;
     fill: #ffffff;
 }
-.FELI-D-st269 {
+
+.st269 {
     fill: #d8a664;
 }
-.FELI-D-st270 {
+
+.st270 {
     fill: #e59a41;
 }
-.FELI-D-st271 {
+
+.st271 {
     fill: #4c4945;
 }
-.FELI-D-st272 {
+
+.st272 {
     opacity: 0.4;
     fill: #aa7950;
 }
-.FELI-D-st273 {
+
+.st273 {
     fill: #d6a85a;
 }
-.FELI-D-st274 {
+
+.st274 {
     fill: #a0bb40;
 }
-.FELI-D-st275 {
+
+.st275 {
     fill: #cc8e36;
 }
-.FELI-D-st276 {
+
+.st276 {
     fill: #57585b;
 }
-.FELI-D-st277 {
+
+.st277 {
     fill: #d6a3bb;
 }
-.FELI-D-st278 {
+
+.st278 {
     fill: #e8cfdb;
 }
-.FELI-D-st279 {
+
+.st279 {
     fill: #4e2212;
     stroke: #000000;
     stroke-width: 3;
     stroke-miterlimit: 10;
 }
-.FELI-D-st280 {
+
+.st280 {
     fill: #48423c;
 }
-.FELI-D-st281 {
+
+.st281 {
     fill: #ba6509;
 }
-.FELI-D-st282 {
+
+.st282 {
     fill: #9b4e27;
 }
-.FELI-D-st283 {
+
+.st283 {
     fill: #7c4209;
 }
-.FELI-D-st284 {
+
+.st284 {
     fill: #d88736;
 }
-.FELI-D-st285 {
+
+.st285 {
     fill: #565352;
 }
-.FELI-D-st286 {
+
+.st286 {
     fill: #966233;
 }
-.FELI-D-st287 {
+
+.st287 {
     fill: #ac7741;
 }
-.FELI-D-st288 {
+
+.st288 {
     fill: #debd90;
 }
-.FELI-D-st289 {
+
+.st289 {
     fill: #796f6e;
 }
-.FELI-D-st290 {
+
+.st290 {
     fill: #3a3a3a;
 }
-.FELI-D-st291 {
+
+.st291 {
     fill: #606362;
 }
-.FELI-D-st292 {
+
+.st292 {
     fill: #7a7a7a;
 }
-.FELI-D-st293 {
+
+.st293 {
     fill: #a36d4b;
 }
-.FELI-D-st294 {
+
+.st294 {
     fill: #7f5234;
 }
-.FELI-D-st295 {
+
+.st295 {
     fill: #50281b;
 }
-.FELI-D-st296 {
+
+.st296 {
     fill: #ffffff;
     stroke: #000000;
     stroke-width: 2;
     stroke-miterlimit: 10;
 }
-.FELI-D-st297 {
+
+.st297 {
     fill: #843c20;
     stroke: #000000;
     stroke-width: 2;
     stroke-miterlimit: 10;
 }
-.FELI-D-st298 {
+
+.st298 {
     fill: #535356;
 }
-.FELI-D-st299 {
+
+.st299 {
     fill: #7c706c;
 }
-.FELI-D-st300 {
+
+.st300 {
     fill: #5b5655;
 }
-.FELI-D-st301 {
+
+.st301 {
     fill: #b58272;
 }
-.FELI-D-st302 {
+
+.st302 {
     fill: #1d1d1b;
 }
-.FELI-D-st303 {
+
+.st303 {
     fill: #44403f;
 }
-.FELI-D-st304 {
+
+.st304 {
     fill: #d8a598;
 }
-.FELI-D-st305 {
+
+.st305 {
     fill: #857365;
 }
-.FELI-D-st306 {
+
+.st306 {
     fill: #aa7950;
 }
-.FELI-D-st307 {
+
+.st307 {
     fill: #725a5a;
 }
-.FELI-D-st308 {
+
+.st308 {
     fill: #665f5d;
 }
-.FELI-D-st309 {
+
+.st309 {
     opacity: 0.3;
     fill: #aa7950;
 }
-.FELI-D-st310 {
+
+.st310 {
     fill: #897676;
 }
-.FELI-D-st311 {
+
+.st311 {
     fill: #9e9086;
 }
-.FELI-D-st312 {
+
+.st312 {
     fill: #b5b1b0;
 }
-.FELI-D-st313 {
+
+.st313 {
     fill: #4f5456;
 }
-.FELI-D-st314 {
+
+.st314 {
     opacity: 0.4;
     fill: #4f5456;
 }
-.FELI-D-st315 {
+
+.st315 {
     opacity: 0.3;
     fill: #4f5456;
 }
-.FELI-D-st316 {
+
+.st316 {
     opacity: 0.7;
     fill: #76757b;
 }
-.FELI-D-st317 {
+
+.st317 {
     opacity: 0.5;
     fill: #4f5456;
 }
-.FELI-D-st318 {
+
+.st318 {
     opacity: 0.5;
     fill: #aa7950;
 }
-.FELI-D-st319 {
+
+.st319 {
     opacity: 0.7;
     fill: #aa7950;
 }
-.FELI-D-st320 {
+
+.st320 {
     fill: #626268;
 }
-.FELI-D-st321 {
+
+.st321 {
     fill: #b28862;
 }
-.FELI-D-st322 {
+
+.st322 {
     fill: #9ba8bb;
 }
-.FELI-D-st323 {
+
+.st323 {
     fill: #aa571f;
 }
-.FELI-D-st324 {
+
+.st324 {
     fill: #363a42;
 }
-.FELI-D-st325 {
+
+.st325 {
     fill: #a06b60;
 }
-.FELI-D-st326 {
+
+.st326 {
     fill: #d29791;
 }
-.FELI-D-st327 {
+
+.st327 {
     opacity: 0.2;
 }
-.FELI-D-st328 {
+
+.st328 {
     fill: #a16944;
 }
-.FELI-D-st329 {
+
+.st329 {
     fill: #988d79;
 }
-.FELI-D-st330 {
+
+.st330 {
     fill: #f1fbfd;
 }
-.FELI-D-st331 {
+
+.st331 {
     fill: none;
 }
-.FELI-D-st332 {
+
+.st332 {
     fill: #a18570;
 }
-.FELI-D-st333 {
+
+.st333 {
     opacity: 0.5;
     fill: #d4baad;
 }
-.FELI-D-st334 {
+
+.st334 {
     fill: #cbb4ac;
 }
-.FELI-D-st335 {
+
+.st335 {
     fill: #585860;
 }
-.FELI-D-st336 {
+
+.st336 {
     fill: #d8cac5;
 }
-.FELI-D-st337 {
+
+.st337 {
     fill: #bf9f8a;
 }
-.FELI-D-st338 {
+
+.st338 {
     fill: #675660;
 }
-.FELI-D-st339 {
+
+.st339 {
     fill: #7e593f;
 }
-.FELI-D-st340 {
+
+.st340 {
     fill: #a14a40;
 }
-.FELI-D-st341 {
+
+.st341 {
     fill: #ac6b67;
 }
-.FELI-D-st342 {
+
+.st342 {
     opacity: 0.6;
     fill: #7a4b55;
 }
-.FELI-D-st343 {
+
+.st343 {
     fill: #ba8563;
 }
-.FELI-D-st344 {
+
+.st344 {
     fill: #321f18;
 }
-.FELI-D-st345 {
+
+.st345 {
     fill: #c28460;
 }
-.FELI-D-st346 {
+
+.st346 {
     fill: #b39da4;
 }
-.FELI-D-st347 {
+
+.st347 {
     fill: #c5acbf;
 }
-.FELI-D-st348 {
+
+.st348 {
     opacity: 0.7;
     fill: #5b5350;
 }
-.FELI-D-st349 {
+
+.st349 {
     opacity: 0.8;
     fill: #5b5350;
 }
-.FELI-D-st350 {
+
+.st350 {
     opacity: 0.6;
     fill: #5b5350;
 }
-.FELI-D-st351 {
+
+.st351 {
     opacity: 0.4;
     fill: #5b5350;
 }
-.FELI-D-st352 {
+
+.st352 {
     fill: #cec4cc;
 }
-.FELI-D-st353 {
+
+.st353 {
     fill: #443f3e;
 }
-.FELI-D-st354 {
+
+.st354 {
     fill: #5b5350;
 }
-.FELI-D-st355 {
+
+.st355 {
     fill: #d38497;
 }
-.FELI-D-st356 {
+
+.st356 {
     fill: #a86779;
 }
-.FELI-D-st357 {
+
+.st357 {
     fill: #30323a;
 }
-.FELI-D-st358 {
+
+.st358 {
     fill: #50535b;
 }
-.FELI-D-st359 {
+
+.st359 {
     opacity: 0.4;
     fill: #c5acbf;
 }
-.FELI-D-st360 {
+
+.st360 {
     opacity: 0.6;
     fill: #60535d;
 }
-.FELI-D-st361 {
+
+.st361 {
     fill: #b97245;
 }
-.FELI-D-st362 {
+
+.st362 {
     opacity: 0.4;
     fill: #e7c4ab;
 }
-.FELI-D-st363 {
+
+.st363 {
     fill: #a59598;
 }
-.FELI-D-st364 {
+
+.st364 {
     fill: #8e6c5c;
 }
-.FELI-D-st365 {
+
+.st365 {
     fill: #d5c7c7;
 }
-.FELI-D-st366 {
+
+.st366 {
     fill: #6c6263;
 }
-.FELI-D-st367 {
+
+.st367 {
     fill: #434247;
 }
-.FELI-D-st368 {
+
+.st368 {
     fill: #9d7078;
 }
-.FELI-D-st369 {
+
+.st369 {
     fill: #cfc3a7;
 }
-.FELI-D-st370 {
+
+.st370 {
     fill: #7c4d58;
 }
-.FELI-D-st371 {
+
+.st371 {
     fill: #27262b;
 }
-.FELI-D-st372 {
+
+.st372 {
     opacity: 0.7;
     fill: #96a1bb;
 }
-.FELI-D-st373 {
+
+.st373 {
     fill: #96a1bb;
 }
-.FELI-D-st374 {
+
+.st374 {
     fill: #f8cdbe;
 }
-.FELI-D-st375 {
+
+.st375 {
     fill: #deddd8;
 }
-.FELI-D-st376 {
+
+.st376 {
     fill: #bc7e4b;
 }
-.FELI-D-st377 {
+
+.st377 {
     opacity: 0.7;
     fill: #796f6e;
 }
-.FELI-D-st378 {
+
+.st378 {
     opacity: 0.4;
     fill: #956034;
 }
-.FELI-D-st379 {
+
+.st379 {
     opacity: 0.3;
     fill: #796f6e;
 }
-.FELI-D-st380 {
+
+.st380 {
     opacity: 0.6;
     fill: #956034;
 }
-.FELI-D-st381 {
+
+.st381 {
     fill: #574f4c;
 }
-.FELI-D-st382 {
+
+.st382 {
     fill: #2f2a30;
 }
-.FELI-D-st383 {
+
+.st383 {
     opacity: 0.3;
     fill: #deddd8;
 }
-.FELI-D-st384 {
+
+.st384 {
     opacity: 0.6;
     fill: #deddd8;
 }
-.FELI-D-st385 {
+
+.st385 {
     fill: #423636;
 }
-.FELI-D-st386 {
+
+.st386 {
     opacity: 0.5;
     fill: #796f6e;
 }
-.FELI-D-st387 {
+
+.st387 {
     opacity: 0.2;
     fill: #fc9e2d;
 }
-.FELI-D-st388 {
+
+.st388 {
     opacity: 0.4;
     fill: #844f23;
 }
-.FELI-D-st389 {
+
+.st389 {
     opacity: 0.8;
     fill: #844f23;
 }
-.FELI-D-st390 {
+
+.st390 {
     opacity: 0.7;
     fill: #844f23;
 }
-.FELI-D-st391 {
+
+.st391 {
     fill: #d39654;
 }
-.FELI-D-st392 {
+
+.st392 {
     fill: #af744b;
 }
-.FELI-D-st393 {
+
+.st393 {
     fill: #d6b9a5;
 }
-.FELI-D-st394 {
+
+.st394 {
     fill: #c4a48d;
 }
-.FELI-D-st395 {
+
+.st395 {
     opacity: 0.5;
     fill: #413f40;
 }
-.FELI-D-st396 {
+
+.st396 {
     fill: #3f3833;
 }
-.FELI-D-st397 {
+
+.st397 {
     fill: #5a3e41;
 }
-.FELI-D-st398 {
+
+.st398 {
     fill: #eb92a9;
 }
-.FELI-D-st399 {
+
+.st399 {
     fill: #987079;
 }
-.FELI-D-st400 {
+
+.st400 {
     fill: #99877f;
 }
-.FELI-D-st401 {
+
+.st401 {
     fill: #999999;
 }
-.FELI-D-st402 {
+
+.st402 {
     opacity: 0.3;
     fill: #413f40;
 }
-.FELI-D-st403 {
+
+.st403 {
     fill: #404140;
 }
-.FELI-D-st404 {
+
+.st404 {
     fill: #606060;
 }
-.FELI-D-st405 {
+
+.st405 {
     fill: #704f39;
 }
-.FELI-D-st406 {
+
+.st406 {
     fill: #855037;
 }
-.FELI-D-st407 {
+
+.st407 {
     fill: #957869;
 }
-.FELI-D-st408 {
+
+.st408 {
     fill: #af978d;
 }
-.FELI-D-st409 {
+
+.st409 {
     fill: #5e6474;
 }
-.FELI-D-st410 {
+
+.st410 {
     fill: #8e9faf;
 }
-.FELI-D-st411 {
+
+.st411 {
     fill: #34353a;
 }
-.FELI-D-st412 {
+
+.st412 {
     fill: #632d17;
 }
-.FELI-D-st413 {
+
+.st413 {
     fill: #817468;
 }
-.FELI-D-st414 {
+
+.st414 {
     fill: #634b4e;
 }
-.FELI-D-st415 {
+
+.st415 {
     fill: #47484c;
 }
-.FELI-D-st416 {
+
+.st416 {
     fill: #4d4f54;
 }
-.FELI-D-st417 {
+
+.st417 {
     fill: #989b9a;
 }
-.FELI-D-st418 {
+
+.st418 {
     fill: #ccc8c3;
 }
-.FELI-D-st419 {
+
+.st419 {
     fill: #8a6652;
 }
-.FELI-D-st420 {
+
+.st420 {
     fill: #9b7e70;
 }
-.FELI-D-st421 {
+
+.st421 {
     opacity: 0.3;
     fill: #e36108;
 }
-.FELI-D-st422 {
+
+.st422 {
     opacity: 0.58;
     fill: #989b9a;
 }
-.FELI-D-st423 {
+
+.st423 {
     opacity: 0.5;
     fill: #b6b0aa;
 }
-.FELI-D-st424 {
+
+.st424 {
     opacity: 0.6;
     fill: #20262b;
 }
-.FELI-D-st425 {
+
+.st425 {
     fill: #b6b0aa;
 }
-.FELI-D-st426 {
+
+.st426 {
     fill: #a3a6ad;
 }
-.FELI-D-st427 {
+
+.st427 {
     opacity: 0.4;
     fill: #d5d4cf;
 }
-.FELI-D-st428 {
+
+.st428 {
     opacity: 0.5;
     fill: #d5d4cf;
 }
-.FELI-D-st429 {
+
+.st429 {
     opacity: 0.5;
     fill: #dcd5c3;
 }
-.FELI-D-st430 {
+
+.st430 {
     fill: #dcd5c3;
 }
-.FELI-D-st431 {
+
+.st431 {
     opacity: 0.4;
     fill: #dcd5c3;
 }
-.FELI-D-st432 {
+
+.st432 {
     fill: #715f55;
 }
-.FELI-D-st433 {
+
+.st433 {
     fill: #84635c;
 }
-.FELI-D-st434 {
+
+.st434 {
     fill: #362418;
 }
-.FELI-D-st435 {
+
+.st435 {
     opacity: 0.5;
     fill: #221f26;
 }
-.FELI-D-st436 {
+
+.st436 {
     opacity: 0.7;
     fill: #221f26;
 }
-.FELI-D-st437 {
+
+.st437 {
     fill: #965a64;
 }
-.FELI-D-st438 {
+
+.st438 {
     opacity: 0.5;
     fill: #c98377;
 }
-.FELI-D-st439 {
+
+.st439 {
     fill: #7a4b55;
 }
-.FELI-D-st440 {
+
+.st440 {
     opacity: 0.1;
     fill: #fffff8;
 }
-.FELI-D-st441 {
+
+.st441 {
     opacity: 0.2;
     fill: #fffff8;
 }
-.FELI-D-st442 {
+
+.st442 {
     opacity: 0.5;
     fill: #5e4c43;
 }
-.FELI-D-st443 {
+
+.st443 {
     opacity: 0.7;
     fill: #493630;
 }
-.FELI-D-st444 {
+
+.st444 {
     opacity: 0.5;
     fill: #7c4f3f;
 }
-.FELI-D-st445 {
+
+.st445 {
     fill: #b6886a;
 }
-.FELI-D-st446 {
+
+.st446 {
     opacity: 0.5;
     fill: #c67c4b;
 }
-.FELI-D-st447 {
+
+.st447 {
     fill: #5c402c;
 }
-.FELI-D-st448 {
+
+.st448 {
     opacity: 0.3;
     fill: #c67c4b;
 }
-.FELI-D-st449 {
+
+.st449 {
     fill: #d8c1a2;
 }
-.FELI-D-st450 {
+
+.st450 {
     fill: #844f23;
 }
-.FELI-D-st451 {
+
+.st451 {
     opacity: 0.7;
     fill: #6e4736;
 }
-.FELI-D-st452 {
+
+.st452 {
     fill: #c3995d;
 }
-.FELI-D-st453 {
+
+.st453 {
     opacity: 0.8;
     fill: #773723;
 }
-.FELI-D-st454 {
+
+.st454 {
     fill: #5b2b03;
 }
-.FELI-D-st455 {
+
+.st455 {
     fill: #cc9292;
 }
-.FELI-D-st456 {
+
+.st456 {
     opacity: 0.5;
     fill: #846969;
 }
-.FELI-D-st457 {
+
+.st457 {
     opacity: 0.5;
     fill: #efcaa0;
 }
-.FELI-D-st458 {
+
+.st458 {
     opacity: 0.7;
     fill: #efcaa0;
 }
-.FELI-D-st459 {
+
+.st459 {
     fill: #efcaa0;
 }
-.FELI-D-st460 {
+
+.st460 {
     opacity: 0.3;
     fill: #efcaa0;
 }
-.FELI-D-st461 {
+
+.st461 {
     fill: #895130;
 }
-.FELI-D-st462 {
+
+.st462 {
     fill: #53555e;
 }
-.FELI-D-st463 {
+
+.st463 {
     fill: #7c666c;
 }
-.FELI-D-st464 {
+
+.st464 {
     fill: #c66831;
 }
-.FELI-D-st465 {
+
+.st465 {
     fill: #893b14;
 }
-.FELI-D-st466 {
+
+.st466 {
     fill: #150707;
 }
-.FELI-D-st467 {
+
+.st467 {
     fill: #915233;
 }
-.FELI-D-st468 {
+
+.st468 {
     fill: #aa6644;
 }
-.FELI-D-st469 {
+
+.st469 {
     opacity: 0.4;
     fill: #150707;
 }
-.FELI-D-st470 {
+
+.st470 {
     fill: #a06e7d;
 }
-.FELI-D-st471 {
+
+.st471 {
     fill: #8189a5;
 }
-.FELI-D-st472 {
+
+.st472 {
     fill: #adb8d8;
 }
-.FELI-D-st473 {
+
+.st473 {
     opacity: 0.3;
     fill: #c07e42;
 }
-.FELI-D-st474 {
+
+.st474 {
     opacity: 0.4;
     fill: #c28460;
 }
-.FELI-D-st475 {
+
+.st475 {
     fill: #bdf1ff;
 }
-.FELI-D-st476 {
+
+.st476 {
     opacity: 0.3;
     fill: #bdf1ff;
 }
-.FELI-D-st477 {
+
+.st477 {
     opacity: 0.4;
     fill: #5fff48;
 }
-.FELI-D-st478 {
+
+.st478 {
     opacity: 0.4;
     fill: #eb7e00;
 }
-.FELI-D-st479 {
+
+.st479 {
     opacity: 0.3;
     fill: #384049;
 }
-.FELI-D-st480 {
+
+.st480 {
     opacity: 0.2;
     fill: #384049;
 }
-.FELI-D-st481 {
+
+.st481 {
     opacity: 0.4;
     fill: #895130;
 }
-.FELI-D-st482 {
+
+.st482 {
     fill: #b9d2fc;
 }
-.FELI-D-st483 {
+
+.st483 {
     fill: #a7406a;
     stroke: #414356;
     stroke-width: 3;
     stroke-miterlimit: 10;
 }
-.FELI-D-st484 {
+
+.st484 {
     fill: #6d3f45;
 }
-.FELI-D-st485 {
+
+.st485 {
     fill: #7b5241;
 }
-.FELI-D-st486 {
+
+.st486 {
     fill: #c8b6a0;
 }
-.FELI-D-st487 {
+
+.st487 {
     fill: #b78c61;
 }
-.FELI-D-st488 {
+
+.st488 {
     fill: #e6d5c5;
 }
-.FELI-D-st489 {
+
+.st489 {
     fill: #c0a288;
 }
-.FELI-D-st490 {
+
+.st490 {
     opacity: 0.6;
     fill: #ac988f;
 }
-.FELI-D-st491 {
+
+.st491 {
     opacity: 0.7;
     fill: #47352b;
 }
-.FELI-D-st492 {
+
+.st492 {
     fill: #8a684d;
 }
-.FELI-D-st493 {
+
+.st493 {
     fill: #2d2926;
 }
-.FELI-D-st494 {
+
+.st494 {
     fill: #efe3cd;
 }
-.FELI-D-st495 {
+
+.st495 {
     fill: #995b27;
 }
-.FELI-D-st496 {
+
+.st496 {
     fill: #704c30;
 }

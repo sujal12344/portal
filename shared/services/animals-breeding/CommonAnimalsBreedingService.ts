@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { isAddress } from '$shared/domain/guards';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { AnimalBreedingDataMatch, HatchingAnimalsParams, PossibleAnimal } from '$shared/types/animals';
@@ -205,7 +204,7 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
             issuer: this.INCUBATOR_DAPP_ADDRESS,
             genotype: getGenotypePattern(name),
         }));
-        const genoTypeList = {};
+        let genoTypeList = {};
         possibleAnimals.forEach((animal) => {
             if (animal.genotype in genoTypeList) {
                 genoTypeList[animal.genotype] = genoTypeList[animal.genotype] + 1;
@@ -245,12 +244,14 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
     calculateRarityOdds = (buckets: any, rarity: number, probability: string): void => {
         if (rarity in buckets) {
             const totalProbability = buckets[rarity].totalProbability;
+            // eslint-disable-next-line no-param-reassign
             buckets[rarity].totalProbability = parseFloat(totalProbability) + parseFloat(probability);
         } else {
             const bucket = {
                 rarity,
                 totalProbability: parseFloat(probability),
             };
+            // eslint-disable-next-line no-param-reassign
             buckets[bucket.rarity] = bucket;
         }
     };

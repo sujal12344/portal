@@ -1,4 +1,5 @@
 /* eslint-disable no-param-reassign */
+// eslint-disable-next-line import/prefer-default-export
 
 export class CycledCollection<T> {
     private cursor = 0;

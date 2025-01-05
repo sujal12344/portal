@@ -11,6 +11,7 @@ type Item = {
     type: 'jackpot' | 'breedable' | 'nonBreedable';
 };
 
+// eslint-disable-next-line import/prefer-default-export
 export const data: Record<QR_HUNT_EVENT, Item[]> = {
     [QR_HUNT_EVENT.PERMISSIONLESS]: [
         {

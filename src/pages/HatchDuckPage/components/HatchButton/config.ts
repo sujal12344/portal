@@ -19,6 +19,7 @@ interface ModalOptions {
     };
 }
 
+// eslint-disable-next-line import/prefer-default-export
 export const getConfirmHatchingModalOptions = (t: WithTranslation['t'], lastDuckPrice: eggint): ModalOptions => ({
     title: t('incubator.hatching.hatch_confirmation'),
     text: t('incubator.hatching.confirmation_text', {

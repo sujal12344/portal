@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ONE_SECOND } from '../constants';
 import CacheMap from '../structures/CacheMap';
 import type { AddressAssetBalance, AddressWavesBalance, ContractData } from '../types';

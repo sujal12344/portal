@@ -11,13 +11,13 @@ function basicLog(...args: any[]): void {
 }
 
 function log(...args: any[]): void {
-    const envId = checkForEnvId();
+    let envId = checkForEnvId();
     console.log(`${envId}[${new Date().toISOString()}]`, ...args);
 }
 
 // Can be used to measure running times
 function logTimer(label: string) {
-    const envId = checkForEnvId();
+    let envId = checkForEnvId();
     let startTime: number | null = null;
 
     return {

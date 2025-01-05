@@ -19,7 +19,6 @@ class FrontendBreedingService extends CommonBreedingService {
     assetsService = assetsService;
 
     groupByFarmPower = (possiblePatternsWithFarmPower: any[]): any[] => {
-        // eslint-disable-next-line new-cap
         const color = Color('#41a4ff');
         const groupedByFarmPower: Record<string, any> = {};
         possiblePatternsWithFarmPower.forEach((pattern) => {
@@ -50,7 +49,6 @@ class FrontendBreedingService extends CommonBreedingService {
 
     groupByRarity = (possiblePatternsWithRarity: any[]): any[] => {
         const groupedByRarity: Record<string, any> = {};
-        // eslint-disable-next-line new-cap
         const color = Color('#41a4ff');
 
         possiblePatternsWithRarity.forEach((pattern) => {
