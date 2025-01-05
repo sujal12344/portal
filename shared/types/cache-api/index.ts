@@ -12,3 +12,4 @@ export * from './statistics';
 export * from './nfts';
 export * from './canine';
 export * from './feline';
+export * from './eagles';

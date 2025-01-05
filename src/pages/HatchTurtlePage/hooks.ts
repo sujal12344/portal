@@ -26,7 +26,6 @@ interface PageData {
     refetchBreeding: () => void;
 }
 
-// eslint-disable-next-line import/prefer-default-export
 export const usePageData = (): PageData => {
     const { userAddress: address } = useAuth();
     const {

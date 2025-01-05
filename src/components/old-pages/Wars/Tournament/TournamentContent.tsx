@@ -52,7 +52,6 @@ const TournamentContent: FC<TournamentContentProps> = ({ wars, playerState, upda
         <div className={`tabs ${classes.inner}`}>
             <div className="tabs__tabs">
                 {tabs.map((tab) => (
-                    // eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions
                     <div
                         key={tab}
                         onClick={() => setActiveTab(tab)}

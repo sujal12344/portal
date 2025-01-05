@@ -101,7 +101,7 @@ const Statistics: FC = () => {
     const sincDucks = synchronizeArray(timeSeriesDucks);
     const sincTurtles = synchronizeArray(timeSeriesTurtles);
     const sincCanines = synchronizeArray(timeSeriesCanines);
-
+    // TODO: ADD EAGLE HERE
     return (
         <div className={st.container}>
             <h2 className={st.label}>{t('statistics.marketplace.all_time')}</h2>

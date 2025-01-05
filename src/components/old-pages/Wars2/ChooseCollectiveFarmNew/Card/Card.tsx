@@ -19,7 +19,6 @@ const CollectiveFarmCard: FC<IProps> = ({ farm }) => {
     const titleCls = cn(st.title, { [st.hovered]: isHovered });
 
     return (
-        // eslint-disable-next-line jsx-a11y/mouse-events-have-key-events
         <div className={st.root} onMouseOver={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
             <Link to={`/portfolio/${farm.contract}`}>
                 <div className={st.imageWrapper}>

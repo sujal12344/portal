@@ -232,8 +232,10 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
         this.fetchDataMatch<FarmingEntries>(`address_${address}_asset_.*?`, { avoidCache: true });
 
     fetchGlobalData = async (): Promise<{ globalStaked: number; globalLastCheck: number }> => {
-        let farmingPower: Array<FarmingGlobalsV2>;
-        farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([`total_staked`, 'global_lastCheck_interest']);
+        const farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([
+            `total_staked`,
+            'global_lastCheck_interest',
+        ]);
         //Optimialisation; query it 1 time outside the method, and then pass it to the method
         const global = farmingPower.find((entry) => entry.key === 'total_staked')?.value;
         const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;

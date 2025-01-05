@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Lap, OracleName, Player } from '$shared/types/warsStats';
 import CommonHelperService from '../helper/CommonHelperService';
 

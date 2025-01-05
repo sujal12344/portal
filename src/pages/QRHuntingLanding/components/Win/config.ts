@@ -42,7 +42,6 @@ const noneData = {
     type: '',
 } as const;
 
-// eslint-disable-next-line import/prefer-default-export
 export const dataMap = {
     [QR_HUNT_WIN_TYPE.WWGSIRER]: jackpot(ducksService.getImageByGenotype('WWGSIRER'), 'Emin Gün Sirer'),
     [QR_HUNT_WIN_TYPE.WWYAKVNK]: jackpot(ducksService.getImageByGenotype('WWYAKVNK'), 'Anatoly Yakovenko'),

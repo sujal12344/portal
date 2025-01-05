@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/prefer-default-export
 export const isWebpSupported = (): void => {
     const t = document.createElement('canvas');
     try {

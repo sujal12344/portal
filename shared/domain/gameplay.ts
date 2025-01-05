@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { BASE_POWER } from '../constants';
 
 export const calculateDamage = (

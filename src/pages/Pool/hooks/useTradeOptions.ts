@@ -14,7 +14,7 @@ import { authAddressSelector } from '$/store/selectors';
 interface TradeOptions {
     amm: string;
 }
-// eslint-disable-next-line import/prefer-default-export
+
 export const useTradeOptions = ({ amm }: TradeOptions): { pending: boolean; options: Option[]; refetch } => {
     const authAddress = useSelector(authAddressSelector);
     const [pending, turnPendingOn, turnPendingOff] = useSwitch(false);

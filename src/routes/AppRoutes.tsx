@@ -62,8 +62,7 @@ const ItemMergingPage = lazy(() => import('../pages/ItemMergingPage'));
 const MarketplaceStatistics = lazy(() => import('../pages/Statistics/components/MarketplaceStatistics'));
 const MutantPage = lazy(() => import('../pages/MutantPage'));
 
-// eslint-disable-next-line react/display-name
-export const WithProps = (Component, props) => (routeProps) => <Component {...routeProps} {...props} />;
+export const withProps = (Component, props) => (routeProps) => <Component {...routeProps} {...props} />;
 
 const AppRoutes = (): JSX.Element => {
     const [onboardingWasCompleted] = useLocalStorage(ONBOARDING, Boolean);
@@ -108,8 +107,8 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.DUCK} component={DuckPage} />
                     <Route path={ROUTES.TURTLE} component={TurtlePage} />
                     <Route path={ROUTES.MUTANT} component={MutantPage} />
-                    <Route path={ROUTES.CANINE} component={WithProps(AnimalPage, { animal: AnimalType.CANINES })} />
-                    <Route path={ROUTES.FELINE} component={WithProps(AnimalPage, { animal: AnimalType.FELINES })} />
+                    <Route path={ROUTES.CANINE} component={withProps(AnimalPage, { animal: AnimalType.CANINES })} />
+                    <Route path={ROUTES.FELINE} component={withProps(AnimalPage, { animal: AnimalType.FELINES })} />
                     <Route path={ROUTES.ITEM_CRAFTING} component={ItemMergingPage} />
                     <Route path={ROUTES.GUIDE} component={Guide} />
                     <Route path={ROUTES.ONBOARDING} component={Onboarding} />

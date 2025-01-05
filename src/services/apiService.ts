@@ -10,7 +10,7 @@ import userPageService from './api/user-page';
 /**
  * @deprecated use concrete service import instead
  */
-// eslint-disable-next-line import/prefer-default-export
+
 export const apiService = {
     getWavesPrice: pricesBalanceService.getWavesPrice,
     getEggPrice: pricesBalanceService.getEggPrice,

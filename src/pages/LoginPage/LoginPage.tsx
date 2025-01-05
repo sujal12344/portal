@@ -101,6 +101,7 @@ function LoginPage(props: {
         if (match.path === '/login/seed') {
             doLogin();
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     if (redirectToPortfolio) {

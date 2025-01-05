@@ -50,7 +50,7 @@ const TabFarming: FC = () => {
         if (!userHasSands && perchPrice) {
             calculateDiffrence(perchPrice as integer);
         }
-    }, [perchPrice, userHasSands]);
+    }, [perchPrice, userAddress, userHasSands]);
 
     return (
         <>

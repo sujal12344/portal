@@ -1,7 +1,6 @@
 import type { RedisOptions } from 'ioredis';
 import { URL } from 'url';
 
-// eslint-disable-next-line import/prefer-default-export
 export function redisOptsFromUrl(urlString = 'redis://127.0.0.1:6379'): RedisOptions {
     const redisOpts: RedisOptions = {};
 

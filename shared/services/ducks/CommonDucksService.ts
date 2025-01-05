@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { IDuckDetailsLocked } from '$shared/types/ducks';
 import { RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
 import {
@@ -194,7 +195,7 @@ abstract class CommonDucksService {
         if (getCanBreedStatus) {
             allNfts = await this.breedingService.addCanBreed(allNfts);
         }
-        let fullTokenDetails = await this.productionService.addRarity(
+        const fullTokenDetails = await this.productionService.addRarity(
             allNfts.sort((a, b) => (a.issueTimestamp > b.issueTimestamp ? -1 : 1)),
         );
 
@@ -699,11 +700,17 @@ abstract class CommonDucksService {
         } = options ?? {};
         const hasDruckGenes = genotype.includes('I');
         const nameDuck = `DUCK-${genotype}`;
+        let druck: string | null = null;
+        if (hasDruckGenes) {
+            const value = this.helperService.assetIdAsFloat(assetId ?? '_');
+            druck = value > 0.5 ? '1' : '2';
+        }
+
         return urlString(`${this.IMAGES_SERVICE_URL}/api/images/${getUrlToSVGWithTimeStamp(nameDuck)}`, {
             onPerch,
             color,
             jedi,
-            druck: hasDruckGenes ? (this.helperService.assetIdAsFloat(assetId ?? '_') > 0.5 ? '1' : '2') : null,
+            druck,
             world,
             assetId,
             direction,

@@ -8,6 +8,7 @@
 class CausedError extends Error {
     cause?: Error | string;
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     constructor(message: string, options: { cause: any }) {
         super(message);
         if (options !== null && typeof options === 'object' && 'cause' in options && !('cause' in this)) {

@@ -53,7 +53,6 @@ const DuckList: FC<DuckListProps> = ({ ducks, onDuckSelect, fetchDucks, children
                         const { achievements } = duck;
 
                         return (
-                            // eslint-disable-next-line jsx-a11y/click-events-have-key-events
                             <div
                                 role="button"
                                 tabIndex={-1}

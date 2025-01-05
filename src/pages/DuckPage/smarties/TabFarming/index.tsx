@@ -52,6 +52,7 @@ const TabFarming: FC<{ owner: string }> = ({ owner }) => {
         if (!userHasPerches && perchPriceInfo && 'perchPriceForUser' in perchPriceInfo) {
             calculateDiffrence(perchPriceInfo['perchPriceForUser'] as integer);
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [perchPriceInfo, userHasPerches]);
 
     useEffect(() => {

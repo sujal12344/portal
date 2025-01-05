@@ -2,7 +2,6 @@ import { Dispatch, SetStateAction, useState } from 'react';
 
 import useEffectiveCallback from './useEffectiveCallback';
 
-// eslint-disable-next-line import/prefer-default-export
 export const useToggleState = (
     initial: boolean,
 ): [boolean, () => void, () => void, Dispatch<SetStateAction<boolean>>] => {
