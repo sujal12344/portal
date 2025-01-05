@@ -46,13 +46,13 @@ StatisticsRoutes.get('/statistics/owners', async (req, res) => {
 });
 
 StatisticsRoutes.get('/statistics/dapps', async (req, res) => {
-    const dapps = ADDRESS[process.env.ENV_TYPE.toUpperCase()];
+    const dapps = ADDRESS[process.env.NODE_ENV.toUpperCase()];
 
     res.json({ dapps });
 });
 
 StatisticsRoutes.get('/statistics/eggs', async (req, res) => {
-    const EGG_ASSET_ID = ASSET[process.env.ENV_TYPE.toUpperCase()].EGG;
+    const EGG_ASSET_ID = ASSET[process.env.NODE_ENV.toUpperCase()].EGG;
     const data = await cacheService.fetchRichlist();
     const wallets = data.filter((item) => item.excluded).map((item) => item.address);
     const eggData = await axios.get(`${NODE_URL}/assets/details/${EGG_ASSET_ID}`);
