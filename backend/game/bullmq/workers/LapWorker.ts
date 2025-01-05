@@ -8,7 +8,6 @@ import { InvokeScriptTransaction } from '@waves/ts-types';
 import { WithId, WithProofs, broadcast, invokeScript, waitForTx } from '@waves/waves-transactions';
 import axios from 'axios';
 import { Job, QueueEvents, Worker, delay } from 'bullmq';
-import { addDays } from 'date-fns';
 import { getCacheData, setCacheData } from '../../../cache';
 import { NODE_URL } from '../../../constants';
 import DuckModel from '../../../game/models/duck';
@@ -55,7 +54,9 @@ export default class LapWorker {
     private WAIT_FOR_GAMES_END = ROUND_DURATION * (MAX_ROUND + 1) + 10e3;
 
     private COUPONS_DAPP_ADDRESS = getAddress('COUPONS_DAPP');
+
     private ITEMS_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
+
     private BURN_DAPP_ADDRESS = getAddress('BURN_DAPP');
 
     private EGG_ASSET_ID = getAssetID('EGG');
@@ -109,7 +110,7 @@ export default class LapWorker {
 
         await BullQueues.lapQueue.add(LapAction.CALCULATE_POOL_REWARDS, { autoRun: true } as any, {
             repeat: {
-                pattern: '20 13 * * *',
+                pattern: '30 2 * * *',
             },
             removeOnComplete: 1000,
             removeOnFail: 5000,
@@ -130,11 +131,10 @@ export default class LapWorker {
 
     private async activateLap(): Promise<void> {
         basicLog(`LAPWORKER: START ACTIVATE_LAP ${Date.now()}`);
-        let nextLap = await GameModel.findOne(
-            { isActive: false, startDate: { $gte: (Date.now() - this.LAP_MAX_GITTER) as any } },
-            {},
-            { sort: { startDate: 1 } },
-        ).exec();
+        const todayStartDate = new Date();
+        todayStartDate.setUTCHours(13, 0, 0, 0);
+
+        let nextLap = await GameModel.findOne({ startDate: todayStartDate }, {}, { sort: { startDate: 1 } }).exec();
 
         if (!nextLap) {
             basicLog('LAPWORKER: CREATE LAP');
@@ -143,13 +143,13 @@ export default class LapWorker {
             await GameModel.create(newLap);
             basicLog('LAPWORKER: CREATE FIND ONE');
             nextLap = await GameModel.findOne(
-                { isActive: false, startDate: { $gte: (Date.now() - this.LAP_MAX_GITTER) as any } },
+                { isActive: false, startDate: todayStartDate },
                 {},
                 { sort: { startDate: 1 } },
             ).exec();
             basicLog('LAPWORKER: CREATE FIND ONE DONE');
             if (!nextLap) {
-                throw new Error('No next lap found');
+                throw new Error(`\x1b[31m$${'No next lap found'}\x1b[0m`);
             }
         }
         basicLog('LAPWORKER: FARM PLAYERS SELECT');
@@ -223,15 +223,16 @@ export default class LapWorker {
         basicLog('LAPWORKER: START CALCULATE_POOL_REWARDS');
         try {
             const tillLapDate = job.data.tillLapDate ? new Date(job.data.tillLapDate) : new Date();
-            tillLapDate.setSeconds(0);
-            tillLapDate.setMinutes(0);
-            tillLapDate.setMilliseconds(0);
-            const fromLapDate = addDays(tillLapDate.getTime(), -1);
-            const prevLap = await GameModel.findOne(
-                { startDate: { $lt: tillLapDate, $gte: fromLapDate } as any },
-                undefined,
-                { limit: 1, sort: { endDate: -1 } },
-            ).exec();
+            tillLapDate.setUTCHours(2, 30, 0, 0);
+
+            const fromLapDate = new Date(tillLapDate);
+            fromLapDate.setUTCDate(fromLapDate.getUTCDate() - 1);
+            fromLapDate.setUTCHours(10, 0, 0, 0);
+
+            const prevLap = await GameModel.findOne({ startDate: { $lt: tillLapDate, $gte: fromLapDate } }, undefined, {
+                limit: 1,
+                sort: { endDate: -1 },
+            }).exec();
 
             if (!prevLap) {
                 throw new Error(`No game has been found between ${fromLapDate} and ${tillLapDate}`);
@@ -540,11 +541,11 @@ export default class LapWorker {
     }
 
     private async createNewGame(): Promise<IGameDocument> {
-        // a new game starts every day at 13:20:00, ends next day at 13:00:00
+        // a new game starts every day at 10:00:00, ends next day at 2:00:00
         const startDate = new Date();
-        startDate.setUTCHours(13, 20, 0, 0);
-        const endDate = new Date(startDate.getTime() + 86400000);
-        endDate.setUTCHours(13, 0, 0, 0);
+        startDate.setUTCHours(10, 0, 0, 0);
+
+        const endDate = new Date(startDate.getTime() + 16 * 60 * 60 * 1000);
 
         const game = this.baseGame;
         game.startDate = startDate.toISOString();

@@ -30,6 +30,6 @@ const GameSchema = new Schema<IGameDocument>(
     { minimize: false },
 );
 
-const GameModel = model<IGameDocument, IGameModel>('Game', GameSchema);
+const GameModel = model<IGameDocument, IGameModel>('Game', GameSchema, 'games');
 
 export default GameModel;
