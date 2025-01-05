@@ -2,6 +2,7 @@ import { IFarmingParamsV3 } from '$shared/types/farms';
 import type { ArtefactType } from './artefacts';
 import type { IAsset, Nft } from './assets';
 import type { AuctionDetails, WithBids } from './auctions';
+import { DuckConnectionType } from './connections';
 import type { RopeStatusEnum } from './hunt';
 import type { DuckAchievements } from './scan';
 
@@ -136,8 +137,18 @@ export interface IDuckDetailsV2 {
     type: string;
     owner: string;
     exists: boolean;
-    connections: any[];
-    locks: any[];
+    connections: {
+        assetId: string;
+        animalId: string;
+        connectedAt: string;
+        type: DuckConnectionType;
+        item: Nft;
+    }[];
+    locks: {
+        assetId: string;
+        dApp: string;
+        lockedTill: number | null;
+    }[];
     farmingParams?: {
         withdrawnAmount?: number;
         estimatedFarmingPower?: number;

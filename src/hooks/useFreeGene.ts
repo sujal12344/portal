@@ -89,12 +89,12 @@ const useFreeGene = (
                 animalService = felinesService;
                 break;
             case animalType === AnimalType.MUTANTS:
-                animalPrefix = ANIMAL_PREFIXES.FELI;
+                animalPrefix = ANIMAL_PREFIXES.MTNT;
                 animalBreedingService = mutantsBreedingService;
                 animalService = mutantsService;
                 break;
         }
-
+        // TODO: ADD EAGLE HERE
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.applyFreeGeneArtefact,

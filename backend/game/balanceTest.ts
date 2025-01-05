@@ -44,7 +44,7 @@ import MarketplaceModel from './models/marketplace';
 // ]
 
 const MATCHES_COUNT = 10000;
-// eslint-disable-next-line import/prefer-default-export
+
 export async function balanceTest() {
     console.time(`BALANCE_TEST_${MATCHES_COUNT}`);
     const gStats = { wins: 0, draw: 0, drawTimeout: 0 };

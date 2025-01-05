@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/prefer-default-export
 export const requestAnimationLoop = (
     cb: (deltaTime: number, cancel: () => void) => void,
     timeout = 0,

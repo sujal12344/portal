@@ -64,7 +64,7 @@ abstract class CommonDuckHouseService extends AbstractDataFetcher {
     };
 
     fetchUserAllDucksFromXmasStable = async (address) => {
-        let ducksInStables: AssetDetails[] = [];
+        const ducksInStables: AssetDetails[] = [];
         const AllXmasStable = await this.fetchStakedForUser(address);
         await Promise.all(
             AllXmasStable.map(async (stble) => {

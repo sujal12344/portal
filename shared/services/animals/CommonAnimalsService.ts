@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { isAddress } from '$shared/domain/guards';
 import { Worlds } from '$shared/enums';
 import { AssetDetails, WithRarityParams } from '$shared/types';

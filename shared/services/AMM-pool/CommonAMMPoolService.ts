@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ASSET } from '$shared/constants';
 import { ASSETS_BIMAP, getAddress, getAssetID } from '$shared/domain/constants';
 import { AssetDetails } from '$shared/types';

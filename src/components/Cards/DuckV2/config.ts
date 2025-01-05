@@ -5,7 +5,7 @@ import { RentalDuckStatus } from '$shared/types/marketplaces';
 
 import { checkTooLittleToClaim } from '$/utils/ducks';
 
-import { IDuckDetailsV2 } from '../../../../shared/types/ducks';
+import { IDuckDetailsV2, IDuckMarketplaceDetails } from '../../../../shared/types/ducks';
 
 interface IGetButtonText {
     onSale?: boolean;
@@ -92,7 +92,7 @@ interface IGetButtonDisabled {
     withoutLink?: boolean;
     toClaim?: number;
     veggClaim?: number;
-    onClick?: (...args: IDuckDetailsV2[]) => void;
+    onClick?: (...args: Array<IDuckMarketplaceDetails & IDuckDetailsV2>) => void;
 }
 
 export const getButtonDisabled = (data: IGetButtonDisabled): boolean => {

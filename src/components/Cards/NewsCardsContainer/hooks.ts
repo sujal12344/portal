@@ -13,7 +13,6 @@ type UseHorizontalScrollable = (
     scrollToNext: () => void;
 };
 
-// eslint-disable-next-line import/prefer-default-export
 export const useHorizontalScrollable: UseHorizontalScrollable = (elementsCount, isScrollable) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const [centeredElement, setCenteredElement] = useState(0);

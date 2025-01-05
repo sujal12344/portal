@@ -34,7 +34,6 @@ const DuckSoundPlayer: FC<DuckSoundPlayerProps> = ({ large, className, audioSrc 
 
     return (
         <div className={cn(st.player, { [st.playing]: isAudioPlaying, [st.large]: large }, className)}>
-            {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
             <audio loop className={st.audio} ref={audioRef} src={audioSrc} />
             <button type="button" onClick={togglePlayAudio} className={st.play} />
             <div className={st.track} />

@@ -34,6 +34,7 @@ export const formatHttpError = ({
     message: string;
     layer: string;
     stack?: string;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     origin?: any;
 }) => ({
     code: code ?? 500,
@@ -43,6 +44,7 @@ export const formatHttpError = ({
     origin,
 });
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const httpClientErrorHandler = (err: any, res: HttpServerResponse): HttpServerResponse => {
     const errorJSON = err?.toJSON?.();
     const data = err?.response?.data;

@@ -1,5 +1,3 @@
-// eslint-disable-next-line import/prefer-default-export
-
 import { GEOLOCATION_ERROR } from '$shared/enums/geolocation';
 import { isDevEnv } from '$shared/utils';
 

@@ -1,4 +1,3 @@
-/* eslint-disable react/display-name */
 import cn from 'classnames';
 import { FC, useMemo, useState } from 'react';
 import { Redirect, Route, Switch } from 'react-router-dom';

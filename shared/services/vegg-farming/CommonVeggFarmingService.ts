@@ -96,16 +96,12 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
         ]);
 
         const farmingEntriesByKeys = farmingEntries.reduce((result: IFarmingEntriesV2 | null, { key, value }) => {
-            let nameKey: 'farmingPower' | 'lastCheckInterest' | undefined | string = getKeyPart(key, 4);
+            const nameKey: 'farmingPower' | 'lastCheckInterest' | undefined | string =
+                getKeyPart(key, 4) || getKeyPart(key, 3);
 
-            if (nameKey === undefined) {
-                nameKey = getKeyPart(key, 3) as 'farmingPower' | 'lastCheckInterest' | undefined | string;
-            }
+            const updatedResult = result ?? ({} as IFarmingEntriesV2);
 
-            if (result === null) {
-                result = {} as IFarmingEntriesV2;
-            }
-            return this.addEntry(result, nameKey, value) || result;
+            return this.addEntry(updatedResult, nameKey, value) ?? updatedResult;
         }, {} as IFarmingEntriesV2);
         const { farmingParams, toClaim } = this.calculateVeggFarmingDetails(
             farmingEntriesByKeys as unknown as IFarmingEntriesV2,
@@ -192,8 +188,10 @@ abstract class CommonVeggFarmingService extends AbstractDataFetcher {
     };
 
     fetchGlobalData = async (): Promise<{ globalStaked: number; globalLastCheck: number }> => {
-        let farmingPower: Array<FarmingGlobalsV2>;
-        farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([`total_staked`, 'global_lastCheck_interest']);
+        const farmingPower = await this.fetchDataByKeys<FarmingGlobalsV2>([
+            `total_staked`,
+            'global_lastCheck_interest',
+        ]);
         const global = farmingPower.find((entry) => entry.key === 'total_staked')?.value;
         const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;
         return {

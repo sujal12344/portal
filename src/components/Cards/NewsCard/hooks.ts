@@ -7,7 +7,6 @@ interface UseObserve {
     ({ id, canObserve }): RefObject<HTMLElement>;
 }
 
-// eslint-disable-next-line import/prefer-default-export
 export const useObserve: UseObserve = ({ id, canObserve }) => {
     const ref = useRef<HTMLElement>(null);
     const { mutate } = useChangeUserAnnouncement();

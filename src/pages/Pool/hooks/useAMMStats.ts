@@ -17,7 +17,7 @@ type AMMStats = {
     pool?: TokenList | null;
     detailsAssets: AssetDetails[] | null;
 };
-// eslint-disable-next-line import/prefer-default-export
+
 export const useAMMStats = ({
     pool,
     detailsAssets,

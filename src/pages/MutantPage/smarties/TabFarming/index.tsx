@@ -47,7 +47,7 @@ const TabFarming: FC = () => {
         if (!userHasMutariums && mutariumPrice) {
             calculateDiffrence(mutariumPrice as integer);
         }
-    }, [mutariumPrice, userHasMutariums]);
+    }, [mutariumPrice, userAddress, userHasMutariums]);
 
     useEffect(() => {
         changeNftId(nftId);

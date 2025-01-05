@@ -1,5 +1,6 @@
 import { getAddress } from '$shared/domain/constants';
 import { Nft } from './assets';
+import { DuckConnectionType } from './connections';
 
 export type ContractAnimalType = 'duck' | 'turtle' | 'mutant' | 'cani' | 'felines';
 
@@ -100,7 +101,7 @@ export interface IAnimalDetails {
     reissuable: boolean;
     quantity: number;
     scripted: boolean;
-    minSponsoredAssetFee: any;
+    minSponsoredAssetFee;
     originTransactionId: string;
     type: string;
     id: string;
@@ -165,8 +166,18 @@ export interface IAnimalDetailsV2 {
     type: string;
     owner: string;
     exists: boolean;
-    connections: any[];
-    locks: any[];
+    connections: {
+        assetId: string;
+        animalId: string;
+        connectedAt: string;
+        type: DuckConnectionType;
+        item: Nft;
+    }[];
+    locks: {
+        assetId: string;
+        dApp: string;
+        lockedTill: number | null;
+    }[];
     farmingParams?: {
         withdrawnAmount?: number;
         estimatedFarmingPower?: number;

@@ -3,7 +3,6 @@ type CreateObserver = (args: {
     handleIntersect: IntersectionObserverCallback;
 }) => IntersectionObserver;
 
-// eslint-disable-next-line import/prefer-default-export
 export const createObserver: CreateObserver = ({ options, handleIntersect }) => {
     const observerOptions = {
         root: null,

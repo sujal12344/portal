@@ -11,7 +11,6 @@ type Item = {
     text: string;
 };
 
-// eslint-disable-next-line import/prefer-default-export
 export const getItems = (t: TFunction, eggProduction: string): Item[] => [
     {
         imgSrc: farmingImg,

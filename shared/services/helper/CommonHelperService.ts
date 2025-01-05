@@ -84,6 +84,7 @@ abstract class CommonHelperService {
             sequentially = false,
             useCache = false,
         } = options ?? { avoidCache: false, sequentially: false, useCache: false };
+        // eslint-disable-next-line no-nested-ternary
         const serviceUrl = avoidCache ? this.NODE_URL : useCache ? this.CACHE_READER_URL : this.BACKEND_URL;
         const DUMB_KEY = '__dumb';
         const omitDumb = <T extends { key: string }>(list: T[]): T[] => list.filter(({ key }) => key !== DUMB_KEY);
@@ -255,7 +256,7 @@ abstract class CommonHelperService {
             let nfts: AssetDetails[] = [];
             let after: null | string = null;
             do {
-                let url = urlString(`${this.NODE_URL}/assets/nft/${address}/limit/1000`, {
+                const url = urlString(`${this.NODE_URL}/assets/nft/${address}/limit/1000`, {
                     after: after || null,
                 });
                 nfts = (await this.http.get<AssetDetails[]>(url)).data;
@@ -289,8 +290,8 @@ abstract class CommonHelperService {
 
     getDaysPassed = (startTimer: number) => {
         const timestampMs: number = new Date().getTime();
-        let diff = timestampMs - startTimer;
-        let daysPassed = Math.floor(diff / (86400 * 1000));
+        const diff = timestampMs - startTimer;
+        const daysPassed = Math.floor(diff / (86400 * 1000));
         return daysPassed;
     };
     getConvertedDay = (startTimer: number, daysPassed: number) => {
