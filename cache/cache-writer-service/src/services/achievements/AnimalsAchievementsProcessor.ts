@@ -86,7 +86,7 @@ abstract class AnimalsAchievementsProcessor {
         const animalIssueDate = new Date(animal.createdAt);
         const xmasStartDate = animalIssueDate.getUTCMonth() === 11 && animalIssueDate.getUTCDate() === 24;
         const xmasEndDate = animalIssueDate.getUTCMonth() === 11 && animalIssueDate.getUTCDate() === 25;
-        const OrthodoxXmasStartDate = animalIssueDate.getUTCMonth() === 0 && animalIssueDate.getUTCDate() === 5;
+        const OrthodoxXmasStartDate = animalIssueDate.getUTCMonth() === 0 && animalIssueDate.getUTCDate() === 6;
         const OrthodoxXmasEndDate = animalIssueDate.getUTCMonth() === 0 && animalIssueDate.getUTCDate() === 7;
         const isAfterOrthodoxStartYear = animalIssueDate.getUTCFullYear() >= 2024; // start of next year;
         const isAfterStartYear = animalIssueDate.getUTCFullYear() >= startYear;
