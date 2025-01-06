@@ -78,7 +78,7 @@
         "@waves/signer": "^1.1.0",
         "@waves/ts-lib-crypto": "^1.4.4-beta.1",
         "@waves/waves-transactions": "^4.3.11",
-        "waves-provider-telegram": "^1.0.11",
+        "waves-provider-telegram": "^1.0.12",
         "@web3modal/standalone": "^2.4.3",
         "axios": "^0.28.1",
         "babel": "^6.23.0",
