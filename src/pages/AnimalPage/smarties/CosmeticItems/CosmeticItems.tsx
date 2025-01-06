@@ -29,34 +29,33 @@ const CosmeticItems = ({ animalType }: { animalType: AnimalType }): JSX.Element 
     const { data: animalConnections = DEFAULT_CONNECTIONS } = useAnimalConnections(nftId, animalType);
     const { data: usersCosmetics = DEFAULT_USER_COSMETICS } = useCosmeticItemsByGroup(userAddress);
     const incompatibleItems = ['ART-POMP', 'ART-XHAT'];
-    const allowedItems = ['PET', 'BACK', 'TAIL', 'ACCESSORY', 'HEAD', 'HELMET', 'MASK'];
     usersCosmetics.HEAD = usersCosmetics.HEAD?.filter((item) => !incompatibleItems.includes(item.name));
 
-    const connections = useMemo(
-        () =>
-            getWearableItemGroups()
-                .filter((item) => allowedItems.includes(item))
-                .map((groupName) => {
-                    const group = toLower(groupName);
-                    const connection = animalConnections.find(({ type }) => type === groupName);
-                    const availableItems = usersCosmetics[groupName] ?? [];
+    const connections = useMemo(() => {
+        const allowedItems = ['PET', 'BACK', 'TAIL', 'ACCESSORY', 'HEAD', 'HELMET', 'MASK'];
 
-                    if (connection) {
-                        return {
-                            group,
-                            name: connection.item?.name,
-                            assetId: connection.assetId,
-                            availableItems,
-                        };
-                    }
+        return getWearableItemGroups()
+            .filter((item) => allowedItems.includes(item))
+            .map((groupName) => {
+                const group = toLower(groupName);
+                const connection = animalConnections.find(({ type }) => type === groupName);
+                const availableItems = usersCosmetics[groupName] ?? [];
 
+                if (connection) {
                     return {
                         group,
+                        name: connection.item?.name,
+                        assetId: connection.assetId,
                         availableItems,
                     };
-                }),
-        [animalConnections, usersCosmetics, allowedItems],
-    );
+                }
+
+                return {
+                    group,
+                    availableItems,
+                };
+            });
+    }, [animalConnections, usersCosmetics]);
     const isOwned = animalDetails?.owner === userAddress;
     const isLocked = animalDetails?.onSale || animalDetails?.onFarming;
     const animalTypesFromAnimalConnections = animalConnections.map(({ type }) => type);
