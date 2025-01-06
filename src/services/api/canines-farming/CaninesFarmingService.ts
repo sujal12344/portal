@@ -10,7 +10,7 @@ class FrontendCaninesBreedingService extends CommonAnimalsFarmingService {
 
     FARMING_ITEM_NAME = 'perches';
 
-    FARMING_CALCULATION_VALUE = Number(import.meta.env.FARMING_CALCULATION_VALUE);
+    FARMING_CALCULATION_VALUE = Number(import.meta.env.VITE_FARMING_CALCULATION_VALUE);
 
     protected helperService = helperService;
 }

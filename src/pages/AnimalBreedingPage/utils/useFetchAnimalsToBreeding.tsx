@@ -13,7 +13,6 @@ const useFetchAnimalsToBreeding = (
     animalType: AnimalType,
     address: string,
     shelf: number | undefined,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): UseQueryResult<Array<IDuckDetailsV2 | ITurtleDetailsV2 | IAnimalDetailsV2> | null> => {
     let animals: Promise<Array<IDuckDetailsV2 | ITurtleDetailsV2 | IAnimalDetailsV2>> | null = null;
     switch (animalType) {

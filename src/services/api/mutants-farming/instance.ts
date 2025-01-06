@@ -4,6 +4,8 @@ import helperService from '../helper';
 
 class FrontendMutantsFarmingService extends CommonMutantsFarmingService {
     protected helperService = helperService;
+
+    FARMING_CALCULATION_VALUE = import.meta.env.VITE_FARMING_CALCULATION_VALUE;
 }
 
 const farmingMutantsService = new FrontendMutantsFarmingService();

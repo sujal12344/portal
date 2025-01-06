@@ -5,7 +5,7 @@ import helperService from '../helper';
 class FrontendFelinesFarmingService extends CommonFelinesFarmingService {
     protected helperService = helperService;
 
-    FARMING_CALCULATION_VALUE = Number(import.meta.env.FARMING_CALCULATION_VALUE);
+    FARMING_CALCULATION_VALUE = Number(import.meta.env.VITE_FARMING_CALCULATION_VALUE);
 }
 
 export default FrontendFelinesFarmingService;

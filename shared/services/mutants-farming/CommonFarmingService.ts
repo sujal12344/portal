@@ -33,6 +33,7 @@ const MUTANT_FARMING_DAPP = getAddress('MUTANT_FARMING_DAPP');
 abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
     protected DAPP_ADDRESS = MUTANT_FARMING_DAPP;
     private farmingGlobalsCache = new Cache<IFarmingGlobalsMutants>({ ttl: 5_000 });
+    abstract FARMING_CALCULATION_VALUE: number;
 
     fetchMutantByAddress: (address: addressId) => Promise<IFarmParamsMutant[]> = async (address: addressId) => {
         const mutantsUserOnFarming = await this.fetchDataMatch<MutantOnFarmingOwner>(
@@ -254,7 +255,8 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
                 };
             } else {
                 const height = await this.helperService.getBlockchainHeight();
-                estimatedBasePower = basePower || calculateFPWithMtntGenes(height, name);
+                estimatedBasePower =
+                    basePower || calculateFPWithMtntGenes(height, name, this.FARMING_CALCULATION_VALUE);
 
                 result[category] = {
                     global: global || 0,
@@ -406,7 +408,7 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
         const height = await this.helperService.getBlockchainHeight();
         const turtleAndDuckGenes = this.helperService.getGenotypeMutant(name);
         const countOfUniqueGenes = uniqueGenesFromMutants(turtleAndDuckGenes[0], turtleAndDuckGenes[1]);
-        return calculateFarmPowerMutants(height, countOfUniqueGenes);
+        return calculateFarmPowerMutants(height, countOfUniqueGenes, this.FARMING_CALCULATION_VALUE);
     };
 }
 

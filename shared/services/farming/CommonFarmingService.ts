@@ -25,6 +25,7 @@ const XMAS_STBLE_DAPP = getAddress('XMAS_STBLE_DAPP');
 abstract class CommonFarmingService extends AbstractDataFetcher {
     protected DAPP_ADDRESS = DUCK_FARMING_DAPP;
     private farmingGlobalsCache = new Cache<IFarmingGlobalsV2>({ ttl: 5_000 });
+    abstract FARMING_CALCULATION_VALUE: number;
 
     private addEntry = (
         record: IFarmingEntriesV2,
@@ -166,7 +167,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
         }
 
         const height = chainHeight ? chainHeight : await this.helperService.getBlockchainHeight();
-        const multplier = ((height - Number(process.env.FARMING_CALCULATION_VALUE)) * 100) / (60 * 24 * 30 * 3);
+        const multplier = ((height - Number(this.FARMING_CALCULATION_VALUE)) * 100) / (60 * 24 * 30 * 3);
         const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
         const estimatedBasePower = basePower || (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
         return {
@@ -232,7 +233,7 @@ abstract class CommonFarmingService extends AbstractDataFetcher {
         }
 
         const height = chainHeight ? chainHeight : await this.helperService.getBlockchainHeight();
-        const multplier = ((height - Number(process.env.FARMING_CALCULATION_VALUE)) * 100) / (60 * 24 * 30 * 3);
+        const multplier = ((height - Number(this.FARMING_CALCULATION_VALUE)) * 100) / (60 * 24 * 30 * 3);
         const uniqueGenes = name.slice(-1) == 'U' ? 8 : new Set(name.split('-')[1]).size;
         const estimatedBasePower = basePower || (((Math.pow(1.5, uniqueGenes) * 100 * multplier) / 100) * 99) / 100;
         return {
