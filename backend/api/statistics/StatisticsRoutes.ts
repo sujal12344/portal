@@ -71,6 +71,34 @@ StatisticsRoutes.get('/statistics/eggs', async (req, res) => {
     res.json({ totalCirculatingEggs: (eggsInGame - totalWalletsBalance) / 1e8, maxEggsSupply: eggsInGame / 1e8 });
 });
 
+StatisticsRoutes.get('/statistics/eggs-max', async (req, res) => {
+    const EGG_ASSET_ID = ASSET[process.env.NODE_ENV.toUpperCase()].EGG;
+    const eggData = await axios.get(`${NODE_URL}/assets/details/${EGG_ASSET_ID}`);
+    const eggsInGame = eggData.data.quantity;
+
+    res.json(eggsInGame / 1e8);
+});
+
+StatisticsRoutes.get('/statistics/eggs-circ', async (req, res) => {
+    const EGG_ASSET_ID = ASSET[process.env.NODE_ENV.toUpperCase()].EGG;
+    const data = await cacheService.fetchRichlist();
+    const wallets = data.filter((item) => item.excluded).map((item) => item.address);
+    const eggData = await axios.get(`${NODE_URL}/assets/details/${EGG_ASSET_ID}`);
+    const eggsInGame = eggData.data.quantity;
+    const totalWalletsBalance = await Promise.all(
+        wallets.map(async (address) => {
+            try {
+                const response = await axios.get(`${NODE_URL}/assets/balance/${address}/${EGG_ASSET_ID}`);
+                return response.data.balance || 0;
+            } catch (error) {
+                return 0;
+            }
+        }),
+    ).then((balances) => balances.reduce((sum, balance) => sum + balance, 0));
+
+    res.json((eggsInGame - totalWalletsBalance) / 1e8);
+});
+
 StatisticsRoutes.get('/statistics/craft', async (req, res) => {
     try {
         const THIRTY_DAYS_AGO = new Date();
