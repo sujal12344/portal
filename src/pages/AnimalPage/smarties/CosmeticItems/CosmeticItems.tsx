@@ -55,7 +55,7 @@ const CosmeticItems = ({ animalType }: { animalType: AnimalType }): JSX.Element 
                         availableItems,
                     };
                 }),
-        [animalConnections, usersCosmetics],
+        [animalConnections, usersCosmetics, allowedItems],
     );
     const isOwned = animalDetails?.owner === userAddress;
     const isLocked = animalDetails?.onSale || animalDetails?.onFarming;
