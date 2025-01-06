@@ -5,7 +5,6 @@ import { capitalize, singularize } from '$shared/utils';
 
 import Checkbox from '$/components/common/Checkbox';
 import Title from '$/components/common/Title';
-
 import { useFilters } from '../../hooks';
 import st from './CheckboxesSection.module.scss';
 import getCheckAll from './config';

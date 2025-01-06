@@ -2,8 +2,11 @@ import { IDuckStrategy, IMarketPlaceAuctionV2 } from '$shared/types/marketplaces
 import { isDevEnv } from '$shared/utils';
 
 import { ascend, descend, sort } from '$/utils/functional';
+import usePrice from '$/hooks/exchangers/usePrice';
 
 import useSorts from './useSorts';
+import { WAVES_DECIMALS } from '$shared/constants';
+import { EGG_DECIMALS } from '$shared/constants';
 
 type SomeAsset = {
     strategy?: IDuckStrategy;
@@ -30,12 +33,32 @@ const useSortedItems = <T extends SomeAsset | SomeDuck>(items: T[] | undefined =
     const { currentParam } = useSorts('orderBy');
     const { currentParam: orderByAsc } = useSorts('orderByAsc');
 
+    const eggPrice = usePrice('EGG/USDT');
+    const wavesPrice = usePrice('WAVES/USDT');
+
     const paramToSort = sortCases[currentParam];
 
     const byPriceWithPerch = sort(ascend(sortCases.priceWithPerch), items);
     const byCardsLength = sort(ascend(sortCases.cardsLength), byPriceWithPerch);
 
-    return sort(orderByAsc ? ascend(paramToSort) : descend(paramToSort), isDevEnv() ? byCardsLength : items);
+    const getUsdPrice = (item: T) => {
+        return item.auction.instantPrice
+            ? item.auction.currency !== 'WAVES'
+                ? (item.auction.instantPrice / EGG_DECIMALS) * eggPrice
+                : (item.auction.instantPrice / WAVES_DECIMALS) * wavesPrice
+            : 0;
+    };
+
+    if (isDevEnv()) return sort(orderByAsc ? ascend(paramToSort) : descend(paramToSort), byCardsLength);
+
+    const sortedItems = [...items].sort((a, b) => {
+        const priceA = currentParam === 'buyoutPrice' ? getUsdPrice(a) : paramToSort(a);
+        const priceB = currentParam === 'buyoutPrice' ? getUsdPrice(b) : paramToSort(b);
+
+        return priceA < priceB ? -1 : priceA > priceB ? 1 : 0;
+    });
+
+    return orderByAsc ? sortedItems : sortedItems.reverse();
 };
 
 export default useSortedItems;

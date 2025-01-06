@@ -117,23 +117,21 @@ const DuckOffers = (): JSX.Element => {
     return (
         <>
             <CardsContainer className={st.cardsContainer}>
-                {offersOnPageWithUsdPrice
-                    .sort((a, b) => (a.usdPrice && b.usdPrice ? a.usdPrice - b.usdPrice : 1))
-                    .map(({ item, footer }) => {
-                        const { assetId, strategy: itemStrategy } = item;
+                {offersOnPageWithUsdPrice.map(({ item, footer }) => {
+                    const { assetId, strategy: itemStrategy } = item;
 
-                        return (
-                            <MarketplaceDuck
-                                isAuth
-                                key={assetId}
-                                params={item as ICachedMarketplaceDuckV2}
-                                footer={footer}
-                                overlay={<UnusedItemTooltip {...itemStrategy} />}
-                            >
-                                <CardContent data={itemStrategy} />
-                            </MarketplaceDuck>
-                        );
-                    })}
+                    return (
+                        <MarketplaceDuck
+                            isAuth
+                            key={assetId}
+                            params={item as ICachedMarketplaceDuckV2}
+                            footer={footer}
+                            overlay={<UnusedItemTooltip {...itemStrategy} />}
+                        >
+                            <CardContent data={itemStrategy} />
+                        </MarketplaceDuck>
+                    );
+                })}
             </CardsContainer>
 
             <CollapsablePagination
