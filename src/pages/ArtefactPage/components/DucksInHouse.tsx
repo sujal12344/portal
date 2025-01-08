@@ -7,14 +7,16 @@ import artefactService from '$/services/api/artefact';
 
 import StakedDuckCard from './StakedDuckCard';
 import st from './artefacts.module.css';
+import useAuth from '$/hooks/useAuth';
 
 interface Props {
     item: IArtefact;
 }
 
 const DucksInHouse = ({ item }: Props): JSX.Element | null => {
+    const { userAddress } = useAuth();
     const { assetId, type } = item;
-    const { data: ducks, isLoading, isFetching } = useDuckHouseDucks(assetId, type);
+    const { data: ducks, isLoading, isFetching } = useDuckHouseDucks(assetId, type, userAddress);
 
     if (!artefactService.isContainable(type)) {
         return null;

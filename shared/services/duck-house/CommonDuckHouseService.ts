@@ -53,6 +53,10 @@ abstract class CommonDuckHouseService extends AbstractDataFetcher {
         return this.productionService.addRarity(ducks);
     };
 
+    fetchStakedDucksData = async (assetId: assetId): Promise<StakedDuck[]> => {
+        return this.fetchDataMatch<StakedDuck>('.*?_duck_house');
+    };
+
     getUserDuckOwner = async (assetId: string) => {
         //TODO: THIS SHIT NEEDS TO GO, BUT TO PREVENT 3 UNNEEDED CALLS FOR EVERY NFT WE ADD IT FOR NOW.
         const itemHouseStaked = await this.fetchDucksHouse(assetId);

@@ -4,20 +4,37 @@ import type { ArtefactType, AssetDetails } from '$shared/types';
 
 import artefactService from '$/services/api/artefact';
 import { duckHouseService, megaDuckHouseService, xmasStbleService } from '$/services/api/duck-houses';
+import ducksService from '$/services/api/ducks';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 
 export const duckHouseQueryCacheKey = (duckHouseId: assetId): string[] => ['duck-house-ducks', duckHouseId];
 
-const useDuckHouseDucks = (duckHouseId: assetId, type: ArtefactType): UseQueryResult<AssetDetails[]> =>
+const useDuckHouseDucks = (
+    duckHouseId: assetId,
+    type: ArtefactType,
+    userAddress: addressId,
+): UseQueryResult<IDuckDetailsLocked[]> =>
     useQuery(
         duckHouseQueryCacheKey(duckHouseId),
-        () => {
-            if (artefactService.isXmasStble(type)) {
-                return xmasStbleService.fetchStakedDucks(duckHouseId);
-            }
-            if (artefactService.isMegaDuckHouse(type)) {
-                return megaDuckHouseService.fetchStakedDucks(duckHouseId);
-            }
-            return duckHouseService.fetchStakedDucks(duckHouseId);
+        async () => {
+            const ducks = await ducksService.fetchUserPageDucksV2(userAddress);
+
+            const results = await Promise.all([
+                artefactService.isXmasStble(type)
+                    ? xmasStbleService.fetchStakedDucksData(duckHouseId)
+                    : Promise.resolve([]),
+                artefactService.isMegaDuckHouse(type)
+                    ? megaDuckHouseService.fetchStakedDucksData(duckHouseId)
+                    : Promise.resolve([]),
+                duckHouseService.fetchStakedDucksData(duckHouseId),
+            ]);
+            const allKeys = results.flat().map((item) => item.key);
+
+            const assetIds = new Set(allKeys.map((key) => key.split('_')[0]));
+
+            const filteredDucks = ducks.filter((duck) => assetIds.has(duck.assetId));
+
+            return filteredDucks;
         },
         { staleTime: Infinity },
     );

@@ -6,6 +6,7 @@ import useDuckHouseDucks from '$/hooks/items/useDuckHouseDucks';
 import useStakeableDuckHouseHandler from '$/hooks/items/useStakeableDuckHouseHandler';
 
 import ActionButton from './ActionButton';
+import useAuth from '$/hooks/useAuth';
 
 interface Props {
     artefact: IArtefact;
@@ -13,7 +14,8 @@ interface Props {
 
 const StakeDuckHouseButton = ({ artefact }: Props): JSX.Element => {
     const { isStaked } = artefact;
-    const { data: stakedDucks = [] } = useDuckHouseDucks(artefact.assetId, artefact.type);
+    const { userAddress } = useAuth();
+    const { data: stakedDucks = [] } = useDuckHouseDucks(artefact.assetId, artefact.type, userAddress);
     const handler = useStakeableDuckHouseHandler(artefact);
 
     return (

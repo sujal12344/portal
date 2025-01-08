@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
-import type { IArtefact, IDuckDetails } from '$shared/types';
+import type { IArtefact } from '$shared/types';
 
-import { Duck } from '$/components/Cards';
 import { ducksForDuckhouseQueryKey } from '$/hooks/duck/useDucksForDuckhouse';
 import { duckHouseQueryCacheKey } from '$/hooks/items/useDuckHouseDucks';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
@@ -12,10 +11,12 @@ import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 import transactionService from '$/services/api/transaction';
 import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
+import DuckV2 from '$/components/Cards/DuckV2';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 
 interface Props {
     duckHouse: IArtefact;
-    duck: IDuckDetails;
+    duck: IDuckDetailsLocked;
 }
 const StakedDuckCard = ({ duckHouse, duck }: Props): JSX.Element => {
     const { t } = useTranslation();
@@ -49,7 +50,7 @@ const StakedDuckCard = ({ duckHouse, duck }: Props): JSX.Element => {
     });
 
     return (
-        <Duck
+        <DuckV2
             key={duck.assetId}
             buttonText={t('artefact.duck.remove')}
             params={duck}
