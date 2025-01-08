@@ -89,12 +89,14 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
     addFarmingProductionOne = async <T extends { oldRarity: number; assetId: string; name: string }>(
         animal: IMutantDetailsV2,
     ): Promise<IMutantDetailsV2> => {
+        const fetchGlobalData = await this.fetchGlobalData();
         const { estimatedBasePower, EGG, VEGG, SPICE, FEED } = await this.fetchFarmingPower(
             animal.assetId,
             animal.owner,
             animal.name,
             animal.basePower,
             animal.farmingPower,
+            fetchGlobalData,
         );
         if (!animal.farmingPower) {
             const estimatedFarmingPower = Math.floor(
@@ -128,13 +130,15 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
     addFarmingProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
         mutants: Mutant[],
     ): Promise<EnrichedMutant[]> => {
+        const globalData = await this.fetchGlobalData();
         const MutantWithProduction = mutants.map(async (mutant) => {
-            const { farmingPower, estimatedBasePower, EGG, VEGG, SPICE, FEED } = await this.fetchFarmingPower(
+            const { estimatedBasePower, EGG, VEGG, SPICE, FEED } = await this.fetchFarmingPower(
                 mutant.assetId,
                 mutant.owner,
                 mutant.name,
                 mutant.basePower,
                 mutant.farmingPower,
+                globalData,
             );
 
             if (!mutant.farmingPower) {
@@ -168,6 +172,11 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
         return Promise.all(MutantWithProduction);
     };
 
+    //TODO: Implement this method
+    //addFarmingProductionAlternate = async <T extends { oldRarity: number; assetId: string; name: string }>(
+    //    mutant: Mutant[],
+    //): Promise<Array<EnrichedMutant[]>> => {};
+
     fetchFarmingEntriesOfMutants = async (mutantId: string, address: addressId) => {
         const farmingPower = await this.fetchDataMatch<FarmingPower>(
             `address_${address}_asset_${mutantId}_farmingPower`,
@@ -199,22 +208,27 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
         return farmingEntriesMutant;
     };
 
-    fetchFarmingPower = async (
-        animalId: string,
-        owner: string,
-        name: string,
-        basePower: number | undefined,
-        farmingPower: number | undefined,
-    ): Promise<{ [key: string]: any } | { estimatedBasePower: number; [key: string]: any }> => {
+    fetchGlobalData = async (): Promise<FarmingGlobalsV2[]> => {
         const assetsFarmed = ['EGG', 'VEGG', 'SPICE', 'FEED'];
         const farmingKeys = ['total_staked', 'global_lastCheck_interest'];
-
         const farmingDataKeys = farmingKeys.reduce((acc, key) => {
             const newKeys = assetsFarmed.map((asset) => `${key}_${asset}`);
             return acc.concat(newKeys);
         }, [] as string[]);
 
         const farmingPowerData: FarmingGlobalsV2[] = await this.fetchDataByKeys<FarmingGlobalsV2>(farmingDataKeys);
+        return farmingPowerData;
+    };
+
+    fetchFarmingPower = async (
+        animalId: string,
+        owner: string,
+        name: string,
+        basePower: number | undefined,
+        farmingPower: number | undefined,
+        farmingPowerData: FarmingGlobalsV2[],
+    ): Promise<{ [key: string]: any } | { estimatedBasePower: number; [key: string]: any }> => {
+        const assetsFarmed = ['EGG', 'VEGG', 'SPICE', 'FEED'];
 
         let estimatedBasePower: number | undefined;
 
