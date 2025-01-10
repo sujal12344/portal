@@ -1,5 +1,6 @@
-import React, { FC, useCallback, useState, useEffect, useMemo } from 'react';
+import React, { FC, useCallback, useState, useMemo } from 'react';
 import classNames from 'classnames';
+import { useTranslation } from 'react-i18next';
 
 import { Turtles } from '$shared/constants/turtles';
 
@@ -7,9 +8,10 @@ import getRandomTurtleGenotype from './utils';
 import reloadImg from './assets/reload.svg';
 import st from './DucksContent.module.scss';
 
-const TURTLE_PARTS = ['Hair', 'Eyes', 'Eyebrows', 'Face', 'Body', 'Right\nWing', 'Left\nWing', 'Tail'];
+const ANIMAL_PARTS = ['hair', 'eyes', 'eyebrows', 'face', 'body', 'right_wing', 'left_wing', 'tail'];
 
 const TurtleSearch: FC = () => {
+    const { t } = useTranslation();
     const [genotype, setGenotype] = useState(getRandomTurtleGenotype());
     const [hoveredPart, setHoveredPart] = useState<string | null>(null);
 
@@ -32,7 +34,7 @@ const TurtleSearch: FC = () => {
 
     const genToPartMap = useMemo(
         () =>
-            TURTLE_PARTS.reduce<Record<string, string>>(
+            ANIMAL_PARTS.reduce<Record<string, string>>(
                 (acc, part, i) => ({
                     ...acc,
                     [part]: genotype[i] || '_',
@@ -71,7 +73,7 @@ const TurtleSearch: FC = () => {
                         </div>
                     )}
                     <div className={st.bodyParts}>
-                        {TURTLE_PARTS.map((part) => (
+                        {ANIMAL_PARTS.map((part) => (
                             <button
                                 key={part}
                                 onMouseOver={() => handleMouseOver(part)}
@@ -84,7 +86,7 @@ const TurtleSearch: FC = () => {
                                 })}
                                 value={part}
                             >
-                                {part}
+                                {t(`animal_parts.${part}`)}
                             </button>
                         ))}
                     </div>

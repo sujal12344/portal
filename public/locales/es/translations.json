@@ -3271,25 +3271,39 @@
         "step_2": "paso 2",
         "step_3": "paso 3"
     },
-    "guide_page": {
-        "accordion": {
-            "ducks": {
-                "title": "1. patos",
-                "text": "Los patos son NFT únicos y los personajes principales del metaverso de Arkimals. Son objetos coleccionables y una fuente de recompensas. Cada pato tiene un conjunto de genes que determinan su rareza, poder de ferming y habilidades dentro de los mundos del Metaverso.",
-                "buttons": {
-                    "hatch": "Incubar un pato",
-                    "buy": "Comprar un pato"
+    "animal_parts": {
+            "hair": "pelo",
+            "eyes": "ojos",
+            "eyebrows": "cejas",
+            "face": "cara",
+            "body": "cuerpo",
+            "right_wing": "ala derecha",
+            "left_wing": "ala izquierda",
+            "tail": "cola"
+        },
+"guide_page": {
+    "accordion": {
+        "ducks": {
+            "title": "1. Animales",
+            "text": "La Metaverso de Arkimals presenta animales NFT únicos: Patos, Tortugas, Caninos y Felinos. Los patos son los personajes principales, valorados por su rareza, poder de cultivo y habilidades. Las tortugas son adorables mascotas que generan tokens SPICE. Los caninos y felinos sirven como coleccionables, ofreciendo ingresos pasivos y activos a través de su poder de cultivo.",
+            "links": {
+                "about_ducks": {
+                    "title": "Todo sobre los patos",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks"
                 },
-                "links": {
-                    "about_ducks": {
-                        "title": "Todo sobre los patos",
-                        "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks"
-                    },
-                    "get_strong_duck": {
-                        "title": "Cómo obtener un pato fuerte",
-                        "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/how-to-get-strong-duck"
-                    }
+                "about_turtles": {
+                    "title": "Todo sobre las tortugas",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles"
+                },
+                "about_canines": {
+                    "title": "Todo sobre los caninos",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/canines"
+                },
+                "about_felines": {
+                    "title": "Todo sobre los felinos",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/felines"
                 }
+            }
             },
             "tokens": {
                 "title": "2. Tokens",
@@ -3377,6 +3391,18 @@
                 "share_token": {
                     "title": "Tokens de participación en granjas colectivas",
                     "text": "Es un tipo especial de tokens que le dan derecho a pagos regulares en EGG. Los obtienes como recompensa por ganar en Duck Wars o al invertir directamente en una de las granjas colectivas."
+                },
+                "vEGG": {
+                    "title": "vEGG",
+                    "text": "vEGG es una versión en el juego de los tokens EGG. No es un activo comercializable, pero se puede usar para cubrir la mayoría de los gastos en el juego."
+                },
+                "SPICE": {
+                    "title": "SPICE",
+                    "text": "Las tortugas tienen la ventaja única de ganar SPICE. Este SPICE se puede usar para alimentar a los patitos o intercambiar en el mercado libre. SPICE también se puede ganar en la Caza AR."
+                },
+                "PETE": {
+                    "title": "PETE",
+                    "text": "PETE es un meme-token que impulsa nuestra agricultura felina a través del staking."
                 }
             },
             "monetization": {

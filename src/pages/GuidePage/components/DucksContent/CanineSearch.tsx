@@ -1,14 +1,16 @@
 import React, { FC, useCallback, useState, useMemo } from 'react';
 import classNames from 'classnames';
+import { useTranslation } from 'react-i18next';
 
 import { Canines, CANINE_CURRENT_GENESIS } from '$shared/constants/canines';
 
 import reloadImg from './assets/reload.svg';
 import st from './DucksContent.module.scss';
 
-const CANINE_PARTS = ['Hair', 'Eyes', 'Eyebrows', 'Face', 'Body', 'Right\nWing', 'Left\nWing', 'Tail'];
+const ANIMAL_PARTS = ['hair', 'eyes', 'eyebrows', 'face', 'body', 'right_wing', 'left_wing', 'tail'];
 
 const CanineSearch: FC = () => {
+    const { t } = useTranslation();
     const getRandomGenotype = () => {
         const letters = ['A', 'B', 'C', 'D', 'E'];
         let genotype = '';
@@ -41,7 +43,7 @@ const CanineSearch: FC = () => {
 
     const genToPartMap = useMemo(
         () =>
-            CANINE_PARTS.reduce<Record<string, string>>(
+            ANIMAL_PARTS.reduce<Record<string, string>>(
                 (acc, part, i) => ({
                     ...acc,
                     [part]: genotype[i] || '_',
@@ -80,7 +82,7 @@ const CanineSearch: FC = () => {
                         </div>
                     )}
                     <div className={st.bodyParts}>
-                        {CANINE_PARTS.map((part) => (
+                        {ANIMAL_PARTS.map((part) => (
                             <button
                                 key={part}
                                 onMouseOver={() => handleMouseOver(part)}
@@ -93,7 +95,7 @@ const CanineSearch: FC = () => {
                                 })}
                                 value={part}
                             >
-                                {part}
+                                {t(`animal_parts.${part}`)}
                             </button>
                         ))}
                     </div>

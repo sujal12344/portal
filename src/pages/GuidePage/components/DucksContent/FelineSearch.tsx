@@ -1,14 +1,16 @@
 import React, { FC, useCallback, useState, useMemo } from 'react';
 import classNames from 'classnames';
+import { useTranslation } from 'react-i18next';
 
 import { Felines, FELINE_CURRENT_GENESIS } from '$shared/constants/felines';
 
 import reloadImg from './assets/reload.svg';
 import st from './DucksContent.module.scss';
 
-const FELINE_PARTS = ['Hair', 'Eyes', 'Eyebrows', 'Face', 'Body', 'Right\nWing', 'Left\nWing', 'Tail'];
+const ANIMAL_PARTS = ['hair', 'eyes', 'eyebrows', 'face', 'body', 'right_wing', 'left_wing', 'tail'];
 
 const FelineSearch: FC = () => {
+    const { t } = useTranslation();
     const getRandomGenotype = () => {
         const letters = ['A', 'B', 'C', 'D'];
         let genotype = '';
@@ -41,7 +43,7 @@ const FelineSearch: FC = () => {
 
     const genToPartMap = useMemo(
         () =>
-            FELINE_PARTS.reduce<Record<string, string>>(
+            ANIMAL_PARTS.reduce<Record<string, string>>(
                 (acc, part, i) => ({
                     ...acc,
                     [part]: genotype[i] || '_',
@@ -80,7 +82,7 @@ const FelineSearch: FC = () => {
                         </div>
                     )}
                     <div className={st.bodyParts}>
-                        {FELINE_PARTS.map((part) => (
+                        {ANIMAL_PARTS.map((part) => (
                             <button
                                 key={part}
                                 onMouseOver={() => handleMouseOver(part)}
@@ -93,7 +95,7 @@ const FelineSearch: FC = () => {
                                 })}
                                 value={part}
                             >
-                                {part}
+                                {t(`animal_parts.${part}`)}
                             </button>
                         ))}
                     </div>

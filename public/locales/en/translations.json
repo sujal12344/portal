@@ -3597,6 +3597,16 @@
         "step_2": "Step 2",
         "step_3": "Step 3"
     },
+    "animal_parts": {
+        "hair": "hair",
+        "eyes": "eyes",
+        "eyebrows": "eyebrows",
+        "face": "face",
+        "body": "body",
+        "right_wing": "right wing",
+        "left_wing": "left wing",
+        "tail": "tail"
+    },
     "guide_page": {
         "accordion": {
             "ducks": {
@@ -3644,7 +3654,7 @@
                         "link": "https://help.wavesducks.com/en/articles/5824780-farming-how-to-produce-eggs"
                     },
                     "sell_duck": {
-                        "title": "Marketpalce: how to sell a duck",
+                        "title": "Marketplace: how to sell a duck",
                         "link": "https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves"
                     },
                     "duck_wars": {
@@ -3705,11 +3715,23 @@
                 },
                 "transaction_token": {
                     "title": "WAVES / Transaction token",
-                    "text": "Transaction fees can be paid either in WAVES or EGG. You can select the fee asset before signing a transaction."
+                    "text": "Transaction fees can be paid either in WAVES or EGG. You can select the fee asset before signing a transaction. WAVES can also be used to hatch a Canine."
                 },
                 "share_token": {
                     "title": "Collective farm share tokens",
                     "text": "Special kind of tokens that entitles you to regular payouts in EGG. You get them as a reward for winning in Duck Wars or when investing directly in one of the collective farms."
+                },
+                "vEGG": {
+                    "title": "vEGG",
+                    "text": "vEGG is an in-game version of EGG tokens. It's not a tradeable asset, but it can be used to cover most of the in-game expenses."
+                },
+                "SPICE": {
+                    "title": "SPICE",
+                    "text": "Turtles have the unique advantage of earning SPICE. This SPICE can be used to feed Ducklings or traded on the free market. SPICE can also be earned in the AR Hunt."
+                },
+                "PETE": {
+                    "title": "PETE",
+                    "text": "PETE is a meme-token which fuels our Feline-farming through staking."
                 }
             },
             "monetization": {

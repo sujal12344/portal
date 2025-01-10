@@ -2625,144 +2625,172 @@
             "new_lvl": "New level:"
         }
     },
-    "guide_page": {
-        "accordion": {
-            "ducks": {
-                "title": "1. Ducks",
-                "text": "Ducks are unique NFTs and the main characters of the Arkimals Metaverse. They are collectibles and a source of rewards. Each duck has a set of genes determining their rarity, farming power, and abilities within the Metaverse’s worlds.",
-                "buttons": {
-                    "hatch": "Hatch a duck",
-                    "buy": "Buy a duck"
+    "animal_parts": {
+            "hair": "волосы",
+            "eyes": "глаза",
+            "eyebrows": "брови",
+            "face": "лицо",
+            "body": "тело",
+            "right_wing": "правое крыло",
+            "left_wing": "левое крыло",
+            "tail": "хвост"
+        },
+"guide_page": {
+    "accordion": {
+        "ducks": {
+            "title": "1. Животные",
+            "text": "Метавселенная Arkimals представляет уникальных NFT животных: уток, черепах, собачьих и кошачьих. Утки являются главными персонажами, ценятся за свою редкость, фермерскую мощь и способности. Черепахи - это милые питомцы, которые генерируют токены SPICE. Собаки и кошки служат коллекционными предметами, предлагая как пассивный, так и активный доход благодаря своей фермерской мощи.",
+            "links": {
+                "about_ducks": {
+                    "title": "Все об утках",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks"
                 },
-                "links": {
-                    "about_ducks": {
-                        "title": "Everything about ducks"
-                    },
-                    "get_strong_duck": {
-                        "title": "How to get a strong duck"
-                    }
-                }
-            },
-            "tokens": {
-                "title": "2. Tokens",
-                "text": "Arkimals is a world with its own economy. We have several types of tokens here.",
-                "links": {
-                    "get_or_exchange_tokens": {
-                        "title": "How to get or exchange tokens"
-                    },
-                    "eggnomics": {
-                        "title": "EGGnomics",
-                        "link": "https://vk.com/@wavesprotocol-buduschee-tokena-egg"
-                    }
-                }
-            },
-            "monetization": {
-                "title": "3. Monetization Strategies",
-                "text": "Once you get yourself a strong duck, you will have several monetization strategies.",
-                "links": {
-                    "produce_eggs": {
-                        "title": "Farming: how to produce EGGs"
-                    },
-                    "sell_duck": {
-                        "title": "Marketpalce: how to sell a duck"
-                    },
-                    "duck_wars": {
-                        "title": "Duck Wars: How to send your duck into battles"
-                    }
-                }
-            },
-            "ducklings": {
-                "title": "4. Ducklings",
-                "text": "A duckling lets you raise a valuable NFT duck with less EGG than through direct purchase. You will also need the duckling to participate in some games. You get it for free, but once started, the duckling needs to be fed every 48 hours. You can buy feed only for tokens that you earned while playing.",
-                "buttons": {
-                    "hatch": "Hatch a Duckling"
+                "about_turtles": {
+                    "title": "Все о черепахах",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles"
                 },
-                "links": {
-                    "grow_duck": {
-                        "title": "How to grow a duck from a chick"
-                    }
-                }
-            },
-            "playAndEarn": {
-                "title": "5. Play and earn",
-                "text": "Arkimals Metaverse is a sprawling network of virtual worlds based on a unique NFT collection of funky Duck images. Acquire, develop and monetize your duck characters in different ways or get started absolutely free to receive real rewards in multiple play-to-earn modes.",
-                "links": {
-                    "duck_paper": {
-                        "title": "Duck Paper 2.0",
-                        "link": "https://medium.com/wavesprotocol/metaverse-duckpaper-f3e7fc9992b2"
-                    },
-                    "how_to_play_duck_wars": {
-                        "title": "How to play Duck Wars"
-                    }
-                }
-            },
-            "collective_farms": {
-                "title": "6. Collective Farms",
-                "text": "An additional strategy for those who do not want to dive deeply into the mechanics of the game. Invest in one of the collective farms and receive dividends.",
-                "buttons": {
-                    "invest": "Invest in Collective Farm"
+                "about_canines": {
+                    "title": "Все о собачьих",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/canines"
                 },
-                "links": {
-                    "invest": {
-                        "title": "How to invest"
+                "about_felines": {
+                    "title": "Все о кошачьих",
+                    "link": "https://waves-ducks-1.gitbook.io/guides/felines"
+                }
+            }
+            },
+                "tokens": {
+                    "title": "2. Токены",
+                    "text": "Arkimals - это мир со своей экономикой. У нас здесь несколько типов токенов.",
+                    "links": {
+                        "get_or_exchange_tokens": {
+                            "title": "Как получить или обменять токены"
+                        },
+                        "eggnomics": {
+                            "title": "EGGномика",
+                            "link": "https://vk.com/@wavesprotocol-buduschee-tokena-egg"
+                        }
                     }
+                },
+                "monetization": {
+                    "title": "3. Стратегии монетизации",
+                    "text": "Как только у вас появится сильная утка, у вас будет несколько стратегий монетизации.",
+                    "links": {
+                        "produce_eggs": {
+                            "title": "Фермерство: как производить EGG"
+                        },
+                        "sell_duck": {
+                            "title": "Маркетплейс: как продать утку"
+                        },
+                        "duck_wars": {
+                            "title": "Утиные войны: как отправить утку в битвы"
+                        }
+                    }
+                },
+                "ducklings": {
+                    "title": "4. Утенки",
+                    "text": "Утенок позволяет вырастить ценную NFT утку с меньшими затратами EGG, чем при прямой покупке. Вам также понадобится утенок для участия в некоторых играх. Вы получаете его бесплатно, но как только начнете, утенка нужно кормить каждые 48 часов. Корм можно купить только за токены, заработанные в игре.",
+                    "buttons": {
+                        "hatch": "Вывести утенка"
+                    },
+                    "links": {
+                        "grow_duck": {
+                            "title": "Как вырастить утку из утенка"
+                        }
+                    }
+                },
+                "playAndEarn": {
+                    "title": "5. Играй и зарабатывай",
+                    "text": "Метавселенная Arkimals - это разветвленная сеть виртуальных миров, основанная на уникальной коллекции NFT изображений забавных уток. Приобретайте, развивайте и монетизируйте своих уток различными способами или начните абсолютно бесплатно, чтобы получать реальные награды в нескольких режимах игры на заработок.",
+                    "links": {
+                        "duck_paper": {
+                            "title": "Duck Paper 2.0",
+                            "link": "https://medium.com/wavesprotocol/metaverse-duckpaper-f3e7fc9992b2"
+                        },
+                        "how_to_play_duck_wars": {
+                            "title": "Как играть в Утиные войны"
+                        }
+                    }
+                },
+                "collective_farms": {
+                    "title": "6. Коллективные фермы",
+                    "text": "Дополнительная стратегия для тех, кто не хочет глубоко погружаться в механику игры. Инвестируйте в одну из коллективных ферм и получайте дивиденды.",
+                    "buttons": {
+                        "invest": "Инвестировать в коллективную ферму"
+                    },
+                    "links": {
+                        "invest": {
+                            "title": "Как инвестировать"
+                        }
+                    }
+                }
+            },
+            "content": {
+                "metaverse": {
+                    "main_token": {
+                        "title": "EGG / Основной токен",
+                        "text": "Он нужен для выведения или покупки уток, предметов или инвестиций в коллективные фермы. Покупается с помощью банковской карты или криптовалюты, EGG также можно получить в качестве награды в Метавселенной или во время маркетинговых раундов."
+                    },
+                    "transaction_token": {
+                        "title": "WAVES / Транзакционный токен",
+                        "text": "Комиссии за транзакции можно оплачивать как в WAVES, так и в EGG. Вы можете выбрать актив для оплаты комиссии перед подписанием транзакции. WAVES также можно использовать для выведения Канины."
+                    },
+                    "share_token": {
+                        "title": "Токены доли коллективной фермы",
+                        "text": "Особый вид токенов, дающий право на регулярные выплаты в EGG. Вы получаете их в качестве награды за победу в Утиных войнах или при прямых инвестициях в одну из коллективных ферм."
+                    },
+                    "vEGG": {
+                        "title": "vEGG",
+                        "text": "vEGG - это внутриигровая версия токенов EGG. Это не торгуемый актив, но его можно использовать для покрытия большинства внутриигровых расходов."
+                    },
+                    "SPICE": {
+                        "title": "SPICE",
+                        "text": "Черепахи имеют уникальное преимущество в зарабатывании SPICE. Этот SPICE можно использовать для кормления утят или обменивать на свободном рынке. SPICE также можно заработать в AR Hunt."
+                    },
+                    "PETE": {
+                        "title": "PETE",
+                        "text": "PETE - это мем-токен, который поддерживает наше кошачье фермерство через стейкинг."
+                    }
+                },
+                "monetization": {
+                    "farming": {
+                        "title": "Фермерство",
+                        "value": "до {{price}} EGG/мес",
+                        "text": "Поместите утку на насест и получайте EGG. Стоимость насеста - 1 EGG. Сила фермерства зависит от редкости."
+                    },
+                    "metaverse": {
+                        "title": "Метавселенная",
+                        "value": "до {{price}} CF/мес",
+                        "text": "Сдавайте в аренду или играйте с уткой в качестве главного персонажа в одной из игр Метавселенной и получайте награды."
+                    },
+                    "trade": {
+                        "title": "Торговля",
+                        "value": "до 140 EGG",
+                        "text": "Цена и спрос на утку зависят от ее генов, редкости, способности к разведению и разблокированных достижений."
+                    }
+                },
+                "collective_farms": {
+                    "table": {
+                        "apy": "APY",
+                        "reward": "Награда",
+                        "farm": "Ферма"
+                    },
+                    "info": "APY фермы может изменяться со временем в обоих направлениях. Некоторые фермы могут иметь долгосрочную стратегию, которая может повлиять на их текущие показатели."
                 }
             }
         },
-        "content": {
-            "metaverse": {
-                "main_token": {
-                    "title": "EGG / Main token",
-                    "text": "You need it to hatch or buy ducks, items, or invest in collective farms. Purchasable with a bank card or crypto, EGG can also be acquired as rewards in Metaverse or during marketing rounds."
-                },
-                "transaction_token": {
-                    "title": "WAVES / Transaction token",
-                    "text": "Transaction fees can be paid either in WAVES or EGG. You can select the fee asset before signing a transaction."
-                },
-                "share_token": {
-                    "title": "Collective farm share tokens",
-                    "text": "Special kind of tokens that entitles you to regular payouts in EGG. You get them as a reward for winning in Duck Wars or when investing directly in one of the collective farms."
-                }
-            },
-            "monetization": {
-                "farming": {
-                    "title": "Farming",
-                    "value": "up to {{price}} EGG/mo",
-                    "text": "Place the duck on a perch and get EGGs. The cost of the perch is 1 EGG. The farming power depends on rarity."
-                },
-                "metaverse": {
-                    "title": "Metaverse",
-                    "value": "up to {{price}} CF/mo",
-                    "text": "Rent out or play with your duck as the main character in one of the Metaverse’s games and get rewards."
-                },
-                "trade": {
-                    "title": "Trade",
-                    "value": "up to 140 EGG",
-                    "text": "The price and demand for a duck depend on its genes, rarity, breeding ability, and unlocked achievements."
-                }
-            },
-            "collective_farms": {
-                "table": {
-                    "apy": "APY",
-                    "reward": "Reward",
-                    "farm": "Farm"
-                },
-                "info": "Farm APY can change trough time in both direction. Some farms can have longterm strategy that possibly affect they current numbers."
-            }
-        }
-    },
     "spencer": {
-        "game": "Arkimals is a game on the Waves blockchain. So, you need a Waves wallet to get started. ",
-        "create_account": "Create Arkimals account",
-        "details": "Details here",
-        "tokens": "You could place a bid in BTC, ETH, USDT or WAVES tokens. ",
-        "bid": "Place a bid",
-        "claim_nft": "Claim NFT",
-        "wallet": "The winning bid will receive the {{name}} Duck directly in their Waves wallet ",
-        "step_1": "Step 1",
-        "step_2": "Step 2",
-        "step_3": "Step 3"
-    },
+            "game": "Arkimals - это игра на блокчейне Waves. Поэтому вам нужен Waves-кошелек, чтобы начать.",
+            "create_account": "Создать аккаунт Arkimals",
+            "details": "Подробнее здесь",
+            "tokens": "Вы можете сделать ставку в токенах BTC, ETH, USDT или WAVES.",
+            "bid": "Сделать ставку",
+            "claim_nft": "Получить NFT",
+            "wallet": "Победившая ставка получит утку {{name}} прямо в свой Waves-кошелек",
+            "step_1": "Шаг 1",
+            "step_2": "Шаг 2",
+            "step_3": "Шаг 3"
+        },
     "buy_egg": {
         "balance": "Баланс: ",
         "buy_variants": {
