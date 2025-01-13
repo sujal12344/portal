@@ -4,7 +4,7 @@ import { isAddress } from '$shared/domain/guards';
 import CommonMutantsService from '$shared/services/mutants/CommonMutantsService';
 import { IMutantDetails } from '$shared/types';
 import { IMutantDetailsLocked, IMutantDetailsV2 } from '$shared/types/mutants';
-import { AnimalConnection } from '$shared/types/animals';
+import { AnimalConnection, IAnimalDetailsLocked } from '$shared/types/animals';
 import { urlString } from '$shared/utils';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants/urls';
@@ -86,6 +86,13 @@ class FrontendMutantService extends CommonMutantsService {
             console.error('[ERROR][FETCH USER PAGE MUTANTS]', error);
             return [];
         }
+    };
+
+    fetchOneAnimalDetailsV2 = async (nftId: string): Promise<IAnimalDetailsLocked> => {
+        const [mutant] = await Promise.all([this.getOneMutantDetailsV2(nftId, true)]);
+        //UGLY PARSING BECAUSE YET ANOTHER FAILED REFACTORING WAS DONE
+        const fixedFeline = { ...mutant, rarity: mutant.oldRarity, offspring: null, grownFrom: null };
+        return fixedFeline;
     };
 
     fetchAnimalConnections = async (assetId: animalId): Promise<AnimalConnection[]> => {

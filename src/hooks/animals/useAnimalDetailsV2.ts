@@ -9,6 +9,7 @@ import turtlesService from '$/services/api/turtles';
 import { isAssetId } from '$/utils/assets';
 import ducksService from '$/services/api/ducks';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
+import mutantsService from '$/services/api/mutants';
 
 export const animalDetailsQueryKey = (nftId: animalId): string[] => ['animal-details', nftId];
 
@@ -22,6 +23,8 @@ const changeServiceTypeAnimal = (animal: AnimalType) => {
             return turtlesService;
         case AnimalType.DUCKS:
             return ducksService;
+        case AnimalType.MUTANTS:
+            return mutantsService;
         default:
             return felinesService;
     }

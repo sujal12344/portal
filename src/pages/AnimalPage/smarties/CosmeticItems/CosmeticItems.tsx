@@ -73,7 +73,6 @@ const CosmeticItems = ({ animalType }: { animalType: AnimalType }): JSX.Element 
 
         return animalHasItemForbiddenCombination && itemIsForbiddenCombination;
     };
-
     return (
         <div className={cn(st.cosmeticItemsList, { [st.locked]: isLocked || isJackpot(animalDetails.name) })}>
             {connections.map((item) => {
