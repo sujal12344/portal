@@ -23,6 +23,23 @@ export default async function continuosProcesses() {
 
     await localCache.init();
     // Execute the processes immediately
+    await LogProcesses(processes);
+
+    // Then execute them every 12 hours
+    setInterval(async () => {
+        await LogProcesses(processes);
+    }, 43200000);
+}
+
+const LogProcesses = async (
+    processes: (
+        | (() => Promise<void>)
+        | (() => Promise<{
+              success: boolean;
+              error: any;
+          }>)
+    )[],
+) => {
     sendMessage({ text: `SYNCING DATA STARTED ${process.env.NODE_ENV}` });
     for (const p of processes) {
         sendMessage({ text: `SYNCING DATA STARTED ${process.env.NODE_ENV} ${p.name}` });
@@ -41,22 +58,4 @@ export default async function continuosProcesses() {
         sendMessage({ text: `SYNCING DATA FINISHED ${process.env.NODE_ENV} ${p.name}` });
     }
     await sendMessage({ text: `SYNCING DATA FINISHED ${process.env.NODE_ENV}` });
-
-    // Then execute them every 12 hours
-    setInterval(async () => {
-        sendMessage({ text: `SYNCING DATA STARTED INTERVAL ${process.env.NODE_ENV}` });
-        for (const p of processes) {
-            sendMessage({ text: `SYNCING DATA STARTED INTERVAL ${process.env.NODE_ENV} ${p.name}` });
-            try {
-                await p();
-            } catch (e) {
-                sentryLoggerService.captureException(e, {
-                    extra: { message: `SYNCING DATA ERROR INTERVAL ${process.env.NODE_ENV} ${p.name} ${e}` },
-                });
-                sendMessage({ text: `SYNCING DATA ERROR INTERVAL ${process.env.NODE_ENV} ${p.name} ${e}` });
-            }
-            sendMessage({ text: `SYNCING DATA FINISHED INTERVAL ${process.env.NODE_ENV} ${p.name}` });
-        }
-        await sendMessage({ text: `SYNCING DATA FINISHED INTERVAL ${process.env.NODE_ENV}` });
-    }, 43200000);
-}
+};

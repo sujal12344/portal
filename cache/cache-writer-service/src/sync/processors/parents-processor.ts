@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { configService } from '../../../../cache-common/ConfigService';
-import { CanineProps, DuckProps, FelineProps } from '../../../../cache-common/models';
+import { CanineProps, DuckProps, FelineProps, TurtleProps } from '../../../../cache-common/models';
 import caninesRepository from '../../repositories/canine';
 import ducksRepository from '../../repositories/ducks';
 import felinesRepository from '../../repositories/feline';
@@ -60,29 +60,25 @@ const processDuckling = async (duck: DuckProps, ducklingData: Array<{ key: strin
 };
 
 export async function proccessAnimal(
-    animal: DuckProps | CanineProps | FelineProps,
+    animal: DuckProps | TurtleProps | CanineProps | FelineProps,
     parentData,
     repository,
     isDuck = false,
 ) {
-    const suffix = '_di';
-
-    const child = parentData.find((item) => item?.value === animal.assetId && item.key.endsWith(suffix));
-
-    if (child) {
+    const parent = parentData.find((item) => item?.value === animal.assetId && item.key.includes('_parent')); // used to get the tx;
+    const tx = parent.key.split('_')[1];
+    if (tx) {
         try {
-            const tx = extractValue(child.key);
             const parent1 = parentData.find((item) => item.key.endsWith(`${tx}_parent1`));
             const parent2 = parentData.find((item) => item.key.endsWith(`${tx}_parent2`));
+            const child = parentData.find((item) => item.key.endsWith(`${tx}_di`));
+
             if (!parent1 || !parent2) {
                 throw new Error(`Error: Parent data not found for transaction ${JSON.stringify(tx)}`);
             }
 
             const parents = [parent1.value, parent2.value];
-
-            isDuck
-                ? repository.updateOffspring(parent1.value, parent2.value, child.value, parents, false)
-                : repository.updateOffspring(parent1.value, parent2.value, child.value, parents);
+            await repository.updateOffspring(parent1.value, parent2.value, child.value, parents, !isDuck);
         } catch (err) {
             console.error(err.message);
         }
@@ -123,7 +119,7 @@ async function parentsToTurtleProcessor() {
 
         await Promise.all(
             turtles.map((turtle) => {
-                return { ...proccessAnimal(turtle, parentData, turtlesRepository) };
+                return proccessAnimal(turtle, parentData, turtlesRepository);
             }),
         ).then(() => {
             console.log('=== All Turtles offspring updated ===');
@@ -174,13 +170,11 @@ async function parentsToFelineProcessor() {
 async function parentsProcessor() {
     console.log('=== Parents Processor ===');
     try {
-        await Promise.all([
-            parentsToDuckProcessor(),
-            parentsToTurtleProcessor(),
-            parentsToCanineProcessor(),
-            parentsToFelineProcessor(),
-        ]);
-        console.log('=== All species offspring updated ===');
+        await parentsToDuckProcessor(),
+            await parentsToTurtleProcessor(),
+            await parentsToCanineProcessor(),
+            await parentsToFelineProcessor(),
+            console.log('=== All species offspring updated ===');
     } catch (error) {
         console.error('ERROR updating all species offspring', error);
     }

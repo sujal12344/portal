@@ -17,13 +17,6 @@ interface Assets {
     [assetId: string]: AssetDetails;
 }
 
-const formatUpdates = (data: Assets) => {
-    return Object.entries(data).map(([assetId, { n: issueNumber }]) => ({
-        assetId,
-        issueNumber,
-    }));
-};
-
 const processNftClear = async (): Promise<void> => {
     try {
         console.log('=== Clearing nfts in batch ===');

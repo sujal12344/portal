@@ -1,6 +1,6 @@
 const calculateNFTCleaningDate = (): Date => {
     const threeDaysAgo = new Date();
-    threeDaysAgo.setDate(threeDaysAgo.getDate());
+    threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
     return threeDaysAgo;
 };
 
