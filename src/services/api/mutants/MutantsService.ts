@@ -3,7 +3,7 @@ import { getAddress } from '$shared/domain/constants';
 import { isAddress } from '$shared/domain/guards';
 import CommonMutantsService from '$shared/services/mutants/CommonMutantsService';
 import { IMutantDetails } from '$shared/types';
-import { IMutantDetailsLocked, IMutantDetailsV2 } from '$shared/types/mutants';
+import { IMutantDetailsLocked, IMutantDetailsV2, IMutantUserPageWithPagination } from '$shared/types/mutants';
 import { AnimalConnection, IAnimalDetailsLocked } from '$shared/types/animals';
 import { urlString } from '$shared/utils';
 
@@ -15,6 +15,7 @@ import helperService from '../helper';
 import mutantsBreeding from '../mutants-breeding';
 import mutantsFarmingService from '../mutants-farming';
 import scanService from '../scan';
+import { AxiosError } from 'axios';
 
 class FrontendMutantService extends CommonMutantsService {
     helperService = helperService;
@@ -36,7 +37,7 @@ class FrontendMutantService extends CommonMutantsService {
     API_URL = API_URL;
 
     DAPPS_CONTRACTS = {
-        farming: getAddress('MUTANT_FARMING_DAPP'),
+        farming: getAddress('MUTANTS_FARMING_DAPP'),
         auction: getAddress('AUCTION_DAPP'),
         rental: getAddress('RENT_DAPP_ADDRESS'),
     };
@@ -56,7 +57,7 @@ class FrontendMutantService extends CommonMutantsService {
         return data;
     };
 
-    fetchUserPageMutantsV2 = async (address: addressId): Promise<any> => {
+    fetchUserPageMutantsV2 = async (address: addressId, fetchNode = false, unlocked = false): Promise<any> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -64,7 +65,7 @@ class FrontendMutantService extends CommonMutantsService {
             const { data } = await this.helperService.http.get(
                 urlString(`${API_URL}/v2/addresses/${address}/mutants/locked`),
                 {
-                    params: { size: 200_000 },
+                    params: { size: 200_000, fetchNode, unlocked },
                 },
             );
 
@@ -82,9 +83,49 @@ class FrontendMutantService extends CommonMutantsService {
             }));
 
             return allMutantsFromUser;
+        } catch (error: unknown) {
+            if (error instanceof AxiosError) {
+                throw new Error(`[ERROR][FETCH USER PAGE MUTANTS]: ${error.message}`);
+            } else {
+                console.error(error);
+                throw new Error('[ERROR][FETCH USER PAGE MUTANTS]: unknown error');
+            }
+        }
+    };
+
+    fetchUserPageMutantsWithPagination = async (
+        address: addressId,
+        size = 200_000,
+        page = 1,
+    ): Promise<IMutantUserPageWithPagination> => {
+        if (!isAddress(address)) {
+            return { data: [], pagination: { page: 1, pageSize: 16, totalSize: 1 } };
+        }
+        try {
+            const { data } = await this.helperService.http.get(
+                urlString(`${API_URL}/v2/addresses/${address}/mutants/locked`),
+                {
+                    params: { size, page },
+                },
+            );
+
+            const { data: result } = data;
+
+            const allMutantsFromUser: IMutantDetailsLocked[] = result.data.map((mutant: IMutantDetailsV2) => ({
+                ...mutant,
+
+                onFarming: mutant.locks?.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+                ),
+                onSale: mutant.locks?.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                ),
+            }));
+
+            return { data: allMutantsFromUser, pagination: result.pagination };
         } catch (error) {
             console.error('[ERROR][FETCH USER PAGE MUTANTS]', error);
-            return [];
+            return { data: [], pagination: { page: 1, pageSize: 16, totalSize: 1 } };
         }
     };
 

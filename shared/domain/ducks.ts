@@ -8,8 +8,7 @@ const DUCK_BREEDER_DAPP_ADDRESS = getAddress('DUCK_BREEDER_DAPP');
 const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
 
 export const isGenesis = (duck: { name: string } & Partial<IDuckDetailsV2>): boolean => duck.name[14] === 'G';
-export const isJackpot = (duck: { name: string } & Partial<IDuckDetails | IDuckDetailsV2>): boolean =>
-    duck.name[14] === 'J';
+export const isJackpot = (duck: { name: string }): boolean => duck.name[14] === 'J';
 export const isBreedable = (duck: Partial<IDuckDetailsV2>): boolean => !!duck.canBreed;
 export const isFakeDuck = ({ issuer }: { issuer: string }) =>
     issuer !== DUCK_INCUBATOR_DAPP_ADDRESS && issuer !== DUCK_BREEDER_DAPP_ADDRESS;

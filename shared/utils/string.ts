@@ -34,21 +34,29 @@ export const singularize = (str: string, withE?: boolean): string => {
 export const pluralize = (str: string, withquotes: boolean = false): string => {
     const regex = /[!@#$%^&*(),.?":{}|<>]$/;
     let newString = str;
+
+    const addSWithCase = (base: string, suffix: string) => {
+        const lastChar = base.slice(-1);
+        return lastChar === lastChar.toUpperCase()
+            ? `${base}${suffix.toUpperCase()}`
+            : `${base}${suffix.toLowerCase()}`;
+    };
+
     if (regex.test(str)) {
         if (withquotes) {
-            newString = `${str.slice(0, -1)}'s${str.slice(-1)}`;
+            newString = `${str.slice(0, -1)}'` + addSWithCase('', 's') + str.slice(-1);
         } else {
-            newString = `${str.slice(0, -1)}s${str.slice(-1)}`;
+            newString = addSWithCase(str.slice(0, -1), 's') + str.slice(-1);
         }
     } else {
         if (!str.endsWith('s') && withquotes) {
-            newString = `${str}'s`;
+            newString = `${str}'` + addSWithCase('', 's');
         } else if (!str.endsWith('s')) {
-            newString = `${str}s`;
+            newString = addSWithCase(str, 's');
         } else {
             newString = str;
         }
     }
 
-    return camelCase(newString);
+    return newString;
 };

@@ -14,6 +14,7 @@ import felinesIncubatorService from '../felines-incubator';
 import helperService from '../helper';
 import productionService from '../production';
 import scanService from '../scan';
+import { AxiosError } from 'axios';
 
 class FrontendFelinesService extends CommonFelinesService {
     breedingService = felineBreedingService;
@@ -64,7 +65,11 @@ class FrontendFelinesService extends CommonFelinesService {
         return feline;
     };
 
-    fetchUserPageFelinesV2 = async (address: addressId): Promise<IAnimalDetailsLocked[]> => {
+    fetchUserPageFelinesV2 = async (
+        address: addressId,
+        fetchNode = false,
+        unlocked = false,
+    ): Promise<IAnimalDetailsLocked[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -72,7 +77,7 @@ class FrontendFelinesService extends CommonFelinesService {
             const { data } = await this.helperService.http.get(
                 urlString(`${API_URL}/v2/addresses/${address}/felines/locked`),
                 {
-                    params: { size: 200_000 },
+                    params: { size: 200_000, fetchNode, unlocked },
                 },
             );
 
@@ -90,9 +95,13 @@ class FrontendFelinesService extends CommonFelinesService {
             }));
 
             return allFelineFromUser;
-        } catch (error) {
-            console.error('[ERROR][FETCH USER PAGE FELINES]', error);
-            return [];
+        } catch (error: unknown) {
+            if (error instanceof AxiosError) {
+                throw new Error(`[ERROR][FETCH USER PAGE FELINES]: ${error.message}`);
+            } else {
+                console.error(error);
+                throw new Error('[ERROR][FETCH USER PAGE FELINES]: unknown error');
+            }
         }
     };
 }

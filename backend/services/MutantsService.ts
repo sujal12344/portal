@@ -34,7 +34,7 @@ class BackendMutantsService extends CommonMutantsService {
     API_URL = API_URL;
 
     DAPPS_CONTRACTS = {
-        farming: getAddress('MUTANT_FARMING_DAPP'),
+        farming: getAddress('MUTANTS_FARMING_DAPP'),
         auction: getAddress('AUCTION_DAPP'),
         rental: getAddress('RENT_DAPP_ADDRESS'),
     };

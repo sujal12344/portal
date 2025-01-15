@@ -28,10 +28,10 @@ import {
 import AbstractDataFetcher from '../AbstractDataFetcher';
 import { FarmingGlobalsV2 } from '../animals-farming/data-types';
 
-const MUTANT_FARMING_DAPP = getAddress('MUTANT_FARMING_DAPP');
+const MUTANTS_FARMING_DAPP = getAddress('MUTANTS_FARMING_DAPP');
 
 abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
-    protected DAPP_ADDRESS = MUTANT_FARMING_DAPP;
+    protected DAPP_ADDRESS = MUTANTS_FARMING_DAPP;
     private farmingGlobalsCache = new Cache<IFarmingGlobalsMutants>({ ttl: 5_000 });
     abstract FARMING_CALCULATION_VALUE: number;
 
@@ -261,7 +261,7 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
                 });
 
                 result[category] = {
-                    global: global || 0,
+                    globalFarmingPower: global || 0,
                     toClaim: toClaim || 0,
                     globalInterest: globalInterest || 0,
                     assetInterest: assetInterest || 0,
@@ -273,7 +273,7 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
                     basePower || calculateFPWithMtntGenes(height, name, this.FARMING_CALCULATION_VALUE);
 
                 result[category] = {
-                    global: global || 0,
+                    globalFarmingPower: global || 0,
                     toClaim: 0,
                     globalInterest: globalInterest || 0,
                     assetInterest: 0,

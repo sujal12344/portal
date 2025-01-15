@@ -8,7 +8,9 @@ import {
     IAnimalDetailsV2,
     IAnimalsParamsFromGenotype,
     AnimalConnection,
+    IAnimalUserPageWithPagination,
 } from '$shared/types/animals';
+import { NftLocks } from '$shared/types/assets';
 import {
     attempt,
     capitalize,
@@ -123,6 +125,25 @@ abstract class CommonAnimalsService {
         return `${this.APP_URL}/img/metaverse/${getUrlToPNGithTimeStamp('ducklization_img')}`;
     };
 
+    getAnimalImageByData = (
+        assetId: duckId | null | undefined,
+        name: string,
+        connections: Omit<AnimalConnection, 'animalId'>[],
+        locks: NftLocks[],
+        params: { filter?: 'grayscale'; cacheTs?: number } = {},
+    ) => {
+        return urlString(
+            `${this.IMAGES_SERVICE_URL}/api${params.cacheTs ? '/uncached' : ''}/${this.ANIMAL_PATH}/${assetId}.svg`,
+            {
+                filter: params.filter,
+                name,
+                connections: JSON.stringify(connections),
+                locks: JSON.stringify(locks),
+            },
+            params.cacheTs ? `t=${params.cacheTs}` : '',
+        );
+    };
+
     getOneAnimal = async (callerAddress: addressId, hatchTxId: txId): Promise<AssetDetails & WithRarityParams> => {
         const animalId = await attempt(() => this.incubatorService.fetchAnimalIdByHatchTx(callerAddress, hatchTxId), {
             interAttemptsSleepTime: 1000,
@@ -180,6 +201,44 @@ abstract class CommonAnimalsService {
             image: assetId
                 ? this.getAnimalImageByAssetId(assetId, { cacheTs }, ANIMAL_PATH)
                 : this.getImageByGenotype(`${genoType}-${generationColor}`),
+            name: this.getAnimalNameFromGene(genoType),
+        };
+        const fullColor = this.ANIMAL_COLORS[color];
+        const fullColorName = this.ANIMAL_COLORS_NAMES[color];
+
+        return {
+            genoType,
+            generation,
+            color,
+            animalDetails,
+            fullColor,
+            generationName,
+            bgColor,
+            fullColorName,
+            generationNumber: generationNumber ? generationNumber.toString() : '',
+        };
+    };
+
+    getAnimalParameters = (
+        name: string,
+        assetId: string,
+        connections: Omit<AnimalConnection, 'animalId'>[],
+        locks: NftLocks[],
+        { cacheTs }: { cacheTs?: number } = {},
+    ): IAnimalsParamsFromGenotype => {
+        const [, genoType, generationColor] = name.split('-');
+        const generation = generationColor[0];
+        const color = generationColor[1];
+        const {
+            name: generationName,
+            number: generationNumber,
+            color: bgColor,
+        } = this.ANIMAL_GENERATION_NAMES.hasOwnProperty(generation)
+            ? this.ANIMAL_GENERATION_NAMES[generation]
+            : { name: generation, number: 'N/A', color: 'bg-inverse' };
+
+        const animalDetails = {
+            image: this.getAnimalImageByData(assetId, name, connections, locks, { cacheTs }),
             name: this.getAnimalNameFromGene(genoType),
         };
         const fullColor = this.ANIMAL_COLORS[color];
@@ -372,6 +431,44 @@ abstract class CommonAnimalsService {
         );
 
         return data;
+    };
+
+    fetchUserPageAnimalWithPagination = async (
+        address: addressId,
+        size = 200_000,
+        page = 1,
+    ): Promise<IAnimalUserPageWithPagination> => {
+        if (!isAddress(address)) {
+            return { data: [], pagination: { page: 1, pageSize: 16, totalSize: 1 } };
+        }
+        try {
+            const { data } = await this.helperService.http.get(
+                urlString(`${this.API_URL}/v2/addresses/${address}/${this.ANIMAL_PATH}/locked`),
+                {
+                    params: { size, page },
+                },
+            );
+
+            const { data: result } = data;
+
+            const allAnimalsFromUser: IAnimalDetailsLocked[] = result.data.map((animals: IAnimalDetailsV2) => ({
+                ...animals,
+
+                onFarming: !animals?.locks
+                    ? false
+                    : animals.locks?.some(
+                          (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+                      ),
+                onSale: animals.locks?.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                ),
+            }));
+
+            return { data: allAnimalsFromUser, pagination: result.pagination };
+        } catch (error) {
+            console.error(`[ERROR][FETCH USER PAGE WITH PAGINATION ${this.ANIMAL_PATH.toUpperCase()}]`, error);
+            return { data: [], pagination: { page: 1, pageSize: 16, totalSize: 1 } };
+        }
     };
 }
 

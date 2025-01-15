@@ -1,0 +1,22 @@
+@import 'src/styles/mixins';
+
+.mainContainer {
+    padding-bottom: 60px;
+    overflow-x: hidden;
+}
+
+.cardsContainer {
+    padding: 20px 80px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    & > div {
+        width: 320px;
+    }
+
+    @include media_768() {
+        padding: 20px $mobile-padding;
+        justify-content: center;
+    }
+}

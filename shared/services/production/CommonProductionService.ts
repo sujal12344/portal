@@ -288,6 +288,7 @@ abstract class CommonProductionService {
 
     addEggProductionAlternate = async <T extends { oldRarity: number; assetId: string; name: string }>(
         ducks: Duck[],
+        fetchNode = false,
     ): Promise<Array<EnrichedDuck>> => {
         const globalData = await this.farmingService.fetchGlobalData();
         const height = await this.helperService.getBlockchainHeight();
@@ -305,6 +306,7 @@ abstract class CommonProductionService {
         });
         const allKeys = await this.helperService.fetchContractDataByKeys<ContractIntegerData>(DUCK_FARMING_DAPP, keys, {
             useCache: true,
+            avoidCache: fetchNode,
         });
         const ducksWithEggProduction = ducks.map(async (duck) => {
             const owner = this.farmingService.getDuckOwnerForFarming(duck);

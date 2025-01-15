@@ -1,0 +1,57 @@
+@import 'src/styles/mixins';
+
+.mainContainer {
+    padding: 10px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid $border-color;
+
+    .userAddress {
+        color: white;
+        font-size: 24px;
+    }
+
+    .userInfoActionsContainer {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .statsBar {
+        display: flex;
+        justify-content: space-between;
+        color: white;
+    }
+
+    .boosterBar {
+        display: grid;
+        gap: 10px 20px;
+        grid-template-columns: repeat(4, 1fr);
+        font-weight: 500;
+        color: green;
+        padding: 0;
+    }
+}
+
+.mainContainerMobile {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+    padding: 10px 0px;
+
+    & > *:first-child {
+        border-bottom: 1px solid $border-color;
+    }
+
+    .statsBar {
+        flex-wrap: wrap;
+    }
+
+    @include media_768 {
+        .userAddress {
+            word-break: break-word;
+            white-space: normal;
+            text-align: start;
+            margin-bottom: 20px;
+        }
+    }
+}

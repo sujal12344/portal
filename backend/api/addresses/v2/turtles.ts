@@ -7,7 +7,7 @@ import { logError } from '$shared/services/log';
 import addressGuard from '../../../middlewares/address-guard';
 import cacheService from '../../../services/CacheService';
 import turtlesService from '../../../services/TurtlesService';
-import { parsePagination, parseSort, parseStringArray } from '../../../utils';
+import { parsePagination, parseSort, parseStringArray, parseUnlocked } from '../../../utils';
 
 const addressTurtlesRouter = express.Router();
 
@@ -26,10 +26,11 @@ addressTurtlesRouter.get('/:address/turtles/locked', addressGuard, async (req, r
     const { address } = req.params;
     const { on } = parseFilters(req);
     const { page, size } = parsePagination(req);
+    const unlocked = parseUnlocked(req);
     // const details: boolean = parseDetails(req);
     const sort = parseSort(req);
     try {
-        const turtles = await turtlesService.fetchTurtlesOnAddress(address, { on, page, size }, sort);
+        const turtles = await turtlesService.fetchTurtlesOnAddress(address, { on, page, size, unlocked }, sort);
 
         return res.status(200).json({ data: turtles, error: null });
     } catch (error) {

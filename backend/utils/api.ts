@@ -77,3 +77,11 @@ export const parseNew = (request: Request): boolean => {
     }
     return true;
 };
+
+export const parseUnlocked = (request: Request): boolean => {
+    const unlocked = request.query.unlocked;
+    if (typeof unlocked === 'string') {
+        return unlocked.toLowerCase() === 'true';
+    }
+    return true;
+};

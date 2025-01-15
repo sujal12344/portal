@@ -35,4 +35,15 @@ export enum AnimalPrefixes {
     CANI = 'CANI',
     FELI = 'FELI',
     MTNT = 'MTNT',
+    EAGL = 'EAGL',
+}
+
+export enum PortfolioClassRoutesNames {
+    DUCKS = 'ducks',
+    DUCKLINGS = 'ducklings',
+    TURTLES = 'turtles',
+    CANINES = 'canines',
+    FELINES = 'felines',
+    MUTANTS = 'mutants',
+    EAGLES = 'eagles',
 }

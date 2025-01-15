@@ -1,13 +1,14 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
 import { ONE_SECOND } from '$shared/constants';
-import { AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
+import { AllAnimalProps, AnimalType } from '$shared/types/animals';
 
 import caninesService from '$/services/api/canines';
 import felinesService from '$/services/api/felines';
 import turtlesService from '$/services/api/turtles';
 import { isAssetId } from '$/utils/assets';
 import ducksService from '$/services/api/ducks';
+import { IMutantDetailsLocked } from '$shared/types/mutants';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
 import mutantsService from '$/services/api/mutants';
 
@@ -30,13 +31,13 @@ const changeServiceTypeAnimal = (animal: AnimalType) => {
     }
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const useAnimalDetails = (
     nftId: string,
     animalType: AnimalType,
-): UseQueryResult<IAnimalDetailsLocked & Partial<IDuckDetailsLocked>> => {
+): UseQueryResult<Exclude<AllAnimalProps, IMutantDetailsLocked | IDuckDetailsLocked>> => {
+    // we exclude this types here because this hook don't add these services.
     const animalService = changeServiceTypeAnimal(animalType);
-    return useQuery(animalDetailsQueryKey(nftId), () => animalService.fetchOneAnimalDetailsV2(nftId), {
+    return useQuery(animalDetailsQueryKey(nftId), async () => await animalService.fetchOneAnimalDetailsV2(nftId), {
         enabled: isAssetId(nftId),
         staleTime: 10 * ONE_SECOND,
     });

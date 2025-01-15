@@ -1,0 +1,122 @@
+@import 'src/styles/mixins';
+
+@function hex-to-rgba($hex, $alpha) {
+    $r: red($hex);
+    $g: green($hex);
+    $b: blue($hex);
+    @return rgba($r, $g, $b, $alpha);
+}
+
+.mainContainer {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 80px;
+    border-bottom: 1px solid $border-color;
+
+    a,
+    button:not(.isActiveYellow, .closeFiltersButton),
+    label {
+        color: white;
+        opacity: 0.4;
+        text-decoration: none;
+        transition: 0.3s ease-in;
+
+        &:hover {
+            opacity: 1;
+            transition: 0.3s ease-out;
+        }
+    }
+}
+
+.isActiveYellow {
+    color: $color-dark-yellow;
+}
+
+.typeFiltersContainer {
+    display: flex;
+    gap: 20px;
+    font-size: large;
+}
+
+.propsFiltersContainer {
+    position: fixed;
+    right: 0;
+    top: 80px;
+    width: 260px;
+    height: calc(100dvh - 80px);
+    background: $color-dark-2;
+    transition: 0.25s ease-in;
+    z-index: 1;
+    padding: 20px;
+    border-radius: 10px 0 0 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: white;
+
+    .closeFiltersButton {
+        width: 30px;
+        height: 30px;
+        align-self: flex-end;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        opacity: 1;
+
+        .icoClose {
+            width: 25px;
+        }
+    }
+
+    .sortByContainer,
+    .filterByContainer,
+    .lockedInContainer {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        gap: 4px;
+
+        & > div {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+
+            label {
+                padding: 0;
+                margin: 0;
+            }
+        }
+
+        .selectedFilter {
+            color: $color-dark-yellow;
+            opacity: 1;
+        }
+    }
+
+    .orderByLabel {
+        color: $color-dark-yellow;
+    }
+
+    .isHidden {
+        visibility: hidden;
+    }
+
+    .orderByLabel:checked {
+        opacity: 1;
+    }
+}
+
+.propsFiltersContainerHidden {
+    right: -260px;
+    transition: 0.25s ease-in;
+}
+
+.typeFiltersMobileContainer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.scrollEnabled {
+    overflow-y: auto;
+}

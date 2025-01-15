@@ -208,7 +208,6 @@
         }
     },
     "portfolio": {
-        "items": "Items",
         "error_during_hatch": "Se produjo un error durante la eclosión:",
         "no_ducks_yet": "Este usuario no tiene patos todavía...",
         "not_enough_egg": "No hay suficiente EGG para comprar una percha",
@@ -234,6 +233,54 @@
         "ducks_number": "Patos",
         "turtles_number": "Tortugas",
         "ducks_price": "Capitalización",
+        "you_shaked_it": "¡Sacudiste {{itemName}} con éxito!",
+        "mutarium_activated": "¡Mutarium Activado!",
+        "feed_used": "Límite de alimento usado con éxito",
+        "stake_sucessfully": "Has apostado el {{itemName}} con éxito",
+        "filters": {
+            "all": "Todos los",
+            "locked": "Bloqueado",
+            "sort_by": "Ordenar por",
+            "filter_by": "Filtrar por",
+            "ascending_order": "Orden ascendente",
+            "open_filters_btn": "Filtros",
+            "can_breed": "Puede reproducirse",
+            "achievements": "Logros",
+            "used_items": "Ítems usados",
+            "on_farming": "En la granja",
+            "on_vegg_farming": "En cultivo de VEGG",
+            "on_sale": "En venta",
+            "in_hunt": "En Caza de Patos",
+            "in_wars": "En Guerras de Patos",
+            "idle": "Inactivo",
+            "genes": "Genes",
+            "generation": "Generación",
+            "fp": "Poder de la granja",
+            "issue_number": "Número",
+            "rarity": "Rareza",
+            "bg": "Color de fondo",
+            "egg_production": "Producción de EGG",
+            "hunt_rarity": "Rareza de caza",
+            "hatch_date": "Fecha de eclosión",
+            "level": "Nivel"
+        },
+        "modals": {
+            "select": {
+                "put_on_farming": "Seleccione un {{item}} para poner a farmear",
+                "use_feed": "Seleccione un límite de alimentación",
+                "use_feed_description": "El límite de alimentación aumentará el límite disponible para alimentar a los patitos",
+                "select_duck": "Seleccione un pato",
+                "more_items": "Seleccione un {{item}}",
+                "wear_glasses_description": "Un pato con gafas AR está listo para jugar Hunt",
+                "use_mantle_description": "Un pato con el manto está listo para jugar Duck Wars",
+                "use_potion_description": "Elige un pato que haya estado en farming antes para reiniciar su poder de farming",
+                "select_shake": "Elija un {{item}} para agitar",
+                "select_shake_description": "¡Al agitar un {{item}}, puede ganar varias recompensas valiosas! Cuanta más experiencia, más artículos se pueden ganar",
+                "stake_item": "Seleccione un {{item}} para activar",
+                "select_to_wear": "Seleccione un {{item}} para vestir",
+                "select_to_wear_description": "Al usar ciertos artículos, su animal puede farmear más"
+            }
+        },
         "buy_perch": {
             "title": "Comprar una Percha",
             "preview_ducks": "Patos con el mismo color de fondo",
@@ -245,33 +292,34 @@
             "buy_btn": "Comprar"
         },
         "tabs": {
-            "all": "Patos",
-            "all_status": "Todos los Estados",
-            "on_farming": "En Farming",
-            "on_vegg_farming": "En Vegg Farming",
-            "idle": "Inactiva",
-            "on_sale": "En Venta",
-            "reborn": "Renacido",
-            "artefacts": "Artículos",
+            "ducks": "Patos",
+            "ducklings": "Patitos",
+            "turtles": "Tortugas",
+            "mutants": "Mutantes",
+            "canines": "Caninos",
+            "felines": "Felinos",
+            "eagles": "Águilas",
             "rebirths": "Renacimientos",
+            "shake_it": "¡Agítalo!",
+            "items": "Items",
+            "all_status": "Todos los estados",
+            "on_farming": "En la granja",
+            "on_vegg_farming": "En cultivo de vegetales",
+            "idle": "Inactivo",
+            "on_sale": "En venta",
+            "reborn": "Renacido",
+            "artefacts": "Ítems",
             "baby_ducks": "Patitos",
             "all_ducklings": "Todos los patitos",
-            "genesis_ducklings": "Patitos Genesis",
-            "non_genesis_ducklings": "No patitos genesis",
+            "genesis_ducklings": "Patitos génesis",
+            "non_genesis_ducklings": "Patitos no génesis",
             "free_mantles": "Mantos",
-            "ducks_in_wars": "En Duck Wars",
+            "ducks_in_wars": "En guerras de patos",
             "empty_perches": "Perchas vacías",
             "+reborn": "Renacido",
             "in_games": "En juegos",
             "can_breed": "Puede reproducirse",
-            "turtles": "Tortugas",
-            "turtle_on_sale": "En Venta",
-            "ducks_idle": "Inactiva",
-            "rebirths_turtles": "Tortugas Renacimientos",
-            "canines": "Caninos",
-            "felines": "Felinos",
-            "shake_it": "¡¡Sacudelo!!",
-            "animal_on_sale": "En Venta"
+            "rebirths_turtles": "Renacimientos de tortugas"
         },
         "no_empty_perches": "No hay perchas vacías...",
         "no_free_mantles": "No hay mantos vacíos...",
@@ -302,6 +350,7 @@
         "no_proper_artefact": "No tienes ningún artefacto adecuado para el artículo.",
         "claim_reward": "Reclamar Recompensa (Máx 7)",
         "claim_reward_turtle": "Reclamar Recompensa",
+        "no_tab_amount": "No tienes {{data}}",
         "tooltips": {
             "spice_farming_power": "El poder agrícola total de todas tus tortugas en una playa combinadas. El poder agrícola global de tortugas es {{globalTurtleFarmPower}}. Y tu participación es {{share}}%.",
             "waves_farming_power": "El poder agrícola total de todos tus caninos en un muelle combinados. El poder agrícola global de caninos es {{globalCanineFarmPower}}. Y tu participación es {{share}}%.",
@@ -314,9 +363,12 @@
             "waves_to_claim_canines": "Número total de WAVES que pueden ser reclamados ahora de tus caninos",
             "pete_to_claim_felines": "Número total de PETE que pueden ser reclamados ahora de tus felinos",
             "vegg_to_claim": "Número total de VEGG que pueden ser reclamados ahora de tus patos",
+            "total_feed_needed": "Total de alimento necesario",
+            "total_feed_needed_text": "Cantidad total de especia necesaria para evolucionar todos tus patitos",
             "number_of_referrals": "El número de referencias que se unieron a Arkimals usando tu enlace y eclosionaron un pato o compraron una percha",
             "referrals_rewards": "El número de EGG obtenidos de tus referencias (recompensa del 5% por eclosionar patos y comprar perchas)",
             "ducks_count": "Número total de patos en tu granja",
+            "ducklings_count": "Número total de patitos en tu granja",
             "turtles_count": "Número total de tortugas en tu granja",
             "canines_count": "Número total de caninos en tu granja",
             "felines_count": "Número total de felinos en tu granja",
@@ -376,11 +428,16 @@
         "start_farming_description": "Tienes patos con una rareza bastante buena que no se farmean, cómprales una percha y ponlos en farming para generar tokens EGG gratis.",
         "empty": {
             "title": "Aún no tienes patos",
-            "buy": "Comprar un pato",
-            "hatch": "Incubar un pato",
+            "buy": "Comprar un {{nft}}",
+            "hatch": "Incubar un {{nft}}",
             "raise": "Criar un patito",
             "metaverse": "Explora el Metaverso",
-            "guide": "Lea la guía"
+            "guide": "Lea la guía",
+            "buy_empty_tex": "Puedes obtener algunos artículos comprándolos en el mercado, al renacer algunos animales o al sacudir algunos artículos especiales"
+        },
+        "error": {
+            "title": "¡Vaya! No pudimos encontrar los datos.",
+            "description": "No te preocupes, estamos al tanto del problema y ya estamos trabajando para solucionarlo. Por favor, intenta nuevamente más tarde."
         },
         "referral_link_copied": "Link de referencia copiado",
         "number_of_referrals": "# de referidos",
@@ -1012,7 +1069,7 @@
             "title": "Enviar para farming <span>{{value}} EGG/mo</span>",
             "button_free_text": "Enviar para farming",
             "button_text": "Enviar para farming por {{value}} EGG, ahorra {{spentValue}} EGG",
-            "insufficient_funds_text":"Necesitas {{value}} EGG.",
+            "insufficient_funds_text": "Necesitas {{value}} EGG.",
             "rules": {
                 "title": "Reglas",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
@@ -1251,7 +1308,7 @@
             "title": "Enviar a la granja y obtener <span>recompensas</span>",
             "button_free_text": "Enviar a la granja",
             "button_text": "Enviar a la granja por {{value}} EGG, guardado {{spentValue}} EGG",
-            "insufficient_funds_text":"Necesitas {{value}} EGG.",
+            "insufficient_funds_text": "Necesitas {{value}} EGG.",
             "rules": {
                 "title": "Reglas",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/mutants#mutants-farming",
@@ -1343,7 +1400,7 @@
             "transaction_fee": "Tarifa de transacción {{value}} EGG.",
             "button_text": "Enviar a la Granja",
             "automatically_purchase": "Tarifa de transacción {{value}} EGG.",
-            "insufficient_funds_text":"Necesitas {{value}} EGG."
+            "insufficient_funds_text": "Necesitas {{value}} EGG."
         }
     },
     "feline_page": {
@@ -1378,7 +1435,7 @@
             },
             "button_text": "Enviar a la Granja",
             "automatically_purchase": "Tarifa de transacción {{value}} EGG.",
-            "insufficient_funds_text":"Necesitas {{value}} EGG."
+            "insufficient_funds_text": "Necesitas {{value}} EGG."
         },
         "rebirth_tab": {
             "text": "Quema el Canino para tener la oportunidad de obtener una de las siguientes recompensas. El renacimiento no se puede revertir.",
@@ -1905,6 +1962,7 @@
         "loading": "Cargando",
         "show": "Mostrar",
         "all": "Todo",
+        "select": "Seleccionar",
         "confirm": "Confirmar",
         "are_you_sure": "¿Estás seguro?",
         "smth_went_wrong": "Algo salió mal...",
@@ -2755,11 +2813,11 @@
                 "title": "Cola de Traje de Bombero",
                 "description": "Combina esto con otras 4 partes para darle a tu pato un bono de caza único."
             },
-            "art_mutarium-g": {
+            "art_mutarium_g": {
                 "title": "Mutarium G",
                 "description": "Este NFT se puede canjear por un mutarium"
             },
-            "art_mutarium-d": {
+            "art_mutarium_d": {
                 "title": "Mutarium D",
                 "description": "Este NFT se puede canjear por un mutarium"
             },
@@ -3271,39 +3329,25 @@
         "step_2": "paso 2",
         "step_3": "paso 3"
     },
-    "animal_parts": {
-            "hair": "pelo",
-            "eyes": "ojos",
-            "eyebrows": "cejas",
-            "face": "cara",
-            "body": "cuerpo",
-            "right_wing": "ala derecha",
-            "left_wing": "ala izquierda",
-            "tail": "cola"
-        },
-"guide_page": {
-    "accordion": {
-        "ducks": {
-            "title": "1. Animales",
-            "text": "La Metaverso de Arkimals presenta animales NFT únicos: Patos, Tortugas, Caninos y Felinos. Los patos son los personajes principales, valorados por su rareza, poder de cultivo y habilidades. Las tortugas son adorables mascotas que generan tokens SPICE. Los caninos y felinos sirven como coleccionables, ofreciendo ingresos pasivos y activos a través de su poder de cultivo.",
-            "links": {
-                "about_ducks": {
-                    "title": "Todo sobre los patos",
-                    "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks"
+    "guide_page": {
+        "accordion": {
+            "ducks": {
+                "title": "1. patos",
+                "text": "Los patos son NFT únicos y los personajes principales del metaverso de Arkimals. Son objetos coleccionables y una fuente de recompensas. Cada pato tiene un conjunto de genes que determinan su rareza, poder de ferming y habilidades dentro de los mundos del Metaverso.",
+                "buttons": {
+                    "hatch": "Incubar un pato",
+                    "buy": "Comprar un pato"
                 },
-                "about_turtles": {
-                    "title": "Todo sobre las tortugas",
-                    "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles"
-                },
-                "about_canines": {
-                    "title": "Todo sobre los caninos",
-                    "link": "https://waves-ducks-1.gitbook.io/guides/canines"
-                },
-                "about_felines": {
-                    "title": "Todo sobre los felinos",
-                    "link": "https://waves-ducks-1.gitbook.io/guides/felines"
+                "links": {
+                    "about_ducks": {
+                        "title": "Todo sobre los patos",
+                        "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks"
+                    },
+                    "get_strong_duck": {
+                        "title": "Cómo obtener un pato fuerte",
+                        "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/how-to-get-strong-duck"
+                    }
                 }
-            }
             },
             "tokens": {
                 "title": "2. Tokens",
@@ -3391,18 +3435,6 @@
                 "share_token": {
                     "title": "Tokens de participación en granjas colectivas",
                     "text": "Es un tipo especial de tokens que le dan derecho a pagos regulares en EGG. Los obtienes como recompensa por ganar en Duck Wars o al invertir directamente en una de las granjas colectivas."
-                },
-                "vEGG": {
-                    "title": "vEGG",
-                    "text": "vEGG es una versión en el juego de los tokens EGG. No es un activo comercializable, pero se puede usar para cubrir la mayoría de los gastos en el juego."
-                },
-                "SPICE": {
-                    "title": "SPICE",
-                    "text": "Las tortugas tienen la ventaja única de ganar SPICE. Este SPICE se puede usar para alimentar a los patitos o intercambiar en el mercado libre. SPICE también se puede ganar en la Caza AR."
-                },
-                "PETE": {
-                    "title": "PETE",
-                    "text": "PETE es un meme-token que impulsa nuestra agricultura felina a través del staking."
                 }
             },
             "monetization": {

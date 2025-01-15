@@ -105,7 +105,7 @@ function LoginPage(props: {
     }, []);
 
     if (redirectToPortfolio) {
-        return <Redirect to={returnUrl || `/portfolio/${auth.address}`} />;
+        return <Redirect to={returnUrl || `/portfolio/${auth.address}/ducks/1`} />;
     }
     return (
         <div className="login-wrapper">

@@ -16,6 +16,12 @@ export interface Nft {
     originTransactionId: string;
 }
 
+export interface NftLocks {
+    dApp: string;
+    assetId: string;
+    lockedTill: number | null;
+}
+
 export type AssetDetails = {
     owner: string;
     assetId: assetId;

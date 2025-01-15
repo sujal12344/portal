@@ -1,6 +1,11 @@
 import { ComponentProps, ReactElement, ReactNode, SyntheticEvent } from 'react';
 
 import Button from '$/components/common/Button';
+import caninesService from '$/services/api/canines';
+import ducksService from '$/services/api/ducks';
+import felinesService from '$/services/api/felines';
+import mutantsService from '$/services/api/mutants';
+import turtlesService from '$/services/api/turtles';
 
 export enum EAnimalTabs {
     MAIN = 'main',
@@ -35,3 +40,10 @@ export type TAnimalCardFooter = {
     to?: string;
     onClick?: (event: SyntheticEvent) => void;
 };
+
+export type AllAnimalServices =
+    | typeof ducksService
+    | typeof turtlesService
+    | typeof caninesService
+    | typeof felinesService
+    | typeof mutantsService;

@@ -51,7 +51,7 @@ const HatchDuckPage: FC = () => {
 
     const getBabies = async () => {
         try {
-            const { data: babyDucks } = await babyDuckService.fetchBabyDucksForAddress(userAddress);
+            const babyDucks = await babyDuckService.fetchBabyDucksForAddress(userAddress);
             const mostGrowthBabies = babyDucks
                 .filter((baby) => baby.feedNeeded === 100)
                 .sort((a, b) => b.level - a.level)

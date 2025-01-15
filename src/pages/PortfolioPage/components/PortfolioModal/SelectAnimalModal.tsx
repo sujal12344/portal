@@ -1,0 +1,130 @@
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import {
+    claimedNftsIdAtom,
+    portfolioAnimalModalConfigsAtom,
+    portfolioModalAtom,
+    portfolioMoreModalAtom,
+} from '../../utils/atoms';
+import { CardsContainer } from '$/components/Cards';
+import { Trans, useTranslation } from 'react-i18next';
+import { Modal, ModalHeader, ModalBody, Alert } from 'reactstrap';
+import st from './PortfolioModal.module.scss';
+import PortfolioCardComponent from '../PortfolioCardComponent';
+import useAuth from '$/hooks/useAuth';
+import useUserPageNfts from '../../hooks/useUserPageNfts';
+import { QueryClient } from 'react-query';
+import { WEARABLE_ITEM_GROUP } from '$shared/constants';
+import { selectTransactionByCode } from '../../utils/transactions';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { ModalConfigsFilterActions } from '../../utils/types';
+import { selectModalTexts } from '../../utils/functions';
+import { AllAnimalProps, AnimalConnection, AnimalType } from '$shared/types/animals';
+
+const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
+    const { userAddress, authType } = useAuth();
+    const { t } = useTranslation();
+    const [open, setOpen] = useRecoilState(portfolioModalAtom);
+    const setMoreModalOpen = useSetRecoilState(portfolioMoreModalAtom);
+    const setClaimedNftsId = useSetRecoilState(claimedNftsIdAtom);
+    const { queryBy, unlocked, itemProperties, filterAction, itemId } = useRecoilValue(portfolioAnimalModalConfigsAtom);
+    const { data, isFetched } = useUserPageNfts(queryBy, userAddress, queryClient, undefined, unlocked);
+    const { data: extraFee } = useOracleStaticValue('extraFee');
+    const { data: potionFee } = useOracleStaticValue('potionFee');
+    let fee = extraFee;
+    const nfts = data as AllAnimalProps[] | undefined; // useUserPageNfts return a unknown type, so it's needed here.
+
+    const filteredNfts = (() => {
+        if (!isFetched || !nfts) return;
+
+        if (filterAction === ModalConfigsFilterActions.MORE) return [];
+
+        const unlockedNfts = nfts?.filter((nft) => nft.locks.length === 0);
+
+        if (filterAction === ModalConfigsFilterActions.FARMING) {
+            const stakeItemLetter: string = itemProperties;
+            return unlockedNfts?.filter(
+                (nft) =>
+                    stakeItemLetter === 'P' ||
+                    nft.name.endsWith('-JU') ||
+                    nft.name[nft.name.length - 1] === stakeItemLetter,
+            );
+        }
+        if (filterAction === ModalConfigsFilterActions.WEAR) {
+            const forbiddenCombinationHeadTypes = ['HEAD', 'HELMET', 'MASK'];
+            // TODO: create a separate wearable const for each animal to blocks weird combinations.
+            const artefactType = WEARABLE_ITEM_GROUP[itemProperties.name];
+
+            return unlockedNfts?.filter(
+                (
+                    animal, // doesn't matter what connection have here since that we don't need the animal id or duck id
+                ) =>
+                    (animal.connections as AnimalConnection[])?.every(
+                        (con) =>
+                            artefactType !== con.type &&
+                            !(
+                                forbiddenCombinationHeadTypes.includes(con.type) &&
+                                forbiddenCombinationHeadTypes.includes(artefactType)
+                            ),
+                    ) &&
+                    (!animal.name.endsWith('-JU') || (animal.name.endsWith('-JU') && artefactType === 'PET')),
+            );
+        }
+        if (filterAction === ModalConfigsFilterActions.POTION) {
+            fee = potionFee;
+            return unlockedNfts?.filter((nft) => nft.basePower);
+        }
+
+        return unlockedNfts;
+    })();
+    const animalType = Object.values(AnimalType).find((item) => item === queryBy);
+    const { description, header } = selectModalTexts(filterAction as ModalConfigsFilterActions, t, animalType);
+    return (
+        <Modal isOpen={open} size="xl" toggle={() => setOpen(false)}>
+            <ModalHeader toggle={() => setOpen(false)}>
+                <span>{header}</span>
+            </ModalHeader>
+
+            <ModalBody>
+                <span className={st.description}>
+                    <span>{description}</span>
+                </span>
+                <CardsContainer>
+                    {filteredNfts?.map((animal) => (
+                        <PortfolioCardComponent
+                            key={animal.assetId}
+                            nftType={queryBy}
+                            params={animal}
+                            itemType={animal.type}
+                            withoutLink
+                            buttonText={t('common.select')}
+                            onClick={async () => {
+                                await selectTransactionByCode({
+                                    authType,
+                                    t,
+                                    extraFee: fee,
+                                    animalId: animal.assetId,
+                                    transactionCode: filterAction,
+                                    stakeItemColor: itemProperties,
+                                    nftType: animal.type,
+                                    artefactId: itemId,
+                                    itemName: animal.name,
+                                });
+                                setClaimedNftsId(`${animal.assetId}${itemId}${itemProperties}`);
+                                setMoreModalOpen(false);
+                                setOpen(false);
+                            }}
+                        />
+                    ))}
+                </CardsContainer>
+
+                {filteredNfts?.length === 0 && (
+                    <Alert color="warning text-center">
+                        <Trans i18nKey="portfolio.no_proper_duck" />
+                    </Alert>
+                )}
+            </ModalBody>
+        </Modal>
+    );
+};
+
+export default SelectAnimalModal;

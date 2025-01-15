@@ -19,6 +19,9 @@ export default defineConfig({
         'global': 'globalThis',
         'process.env': process.env,
     },
+    optimizeDeps: {
+        exclude: ['chunk-CZHYHOZ6'], // Exclude the problematic dependency
+    },
     server: {
         // this ensures that the browser opens upon server start
         open: true,

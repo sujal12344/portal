@@ -31,6 +31,7 @@ const Routes = ({ location }) => (
             <Route path={ROUTES.LOST} component={AppRoutes} />
             <Route path={ROUTES.NO_WINNER} component={AppRoutes} />
             <Route path={ROUTES.FARM} component={AppRoutes} />
+            <Route path={ROUTES.NEW_FARM} component={AppRoutes} />
             <Route path={ROUTES.DUCKLING} component={AppRoutes} />
             <Route path={ROUTES.REBIRTH} component={AppRoutes} />
             <Route path={ROUTES.REBIRTH_TURTLE} component={AppRoutes} />

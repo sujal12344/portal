@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { IDuckDetailsLocked } from '$shared/types/ducks';
+import { IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import { NftLocks } from '$shared/types/assets';
+import { DuckConnection, IDuckDetailsLocked } from '$shared/types/ducks';
 import { RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
 import {
     DUCKLINGS_FIRST_LAP_START_TS,
@@ -664,6 +666,25 @@ abstract class CommonDucksService {
         return `${this.APP_URL}/img/metaverse/ducklization_img.png`;
     };
 
+    getAnimalImageByData = (
+        assetId: duckId | null | undefined,
+        name: string,
+        connections: Omit<DuckConnection, 'duckId'>[],
+        locks: NftLocks[],
+        params: { filter?: 'grayscale'; cacheTs?: number } = {},
+    ) => {
+        return urlString(
+            `${this.IMAGES_SERVICE_URL}/api${params.cacheTs ? '/uncached' : ''}/ducks/${assetId}.svg`,
+            {
+                filter: params.filter,
+                name,
+                connections: JSON.stringify(connections),
+                locks: JSON.stringify(locks),
+            },
+            params.cacheTs ? `t=${params.cacheTs}` : '',
+        );
+    };
+
     /**
      * @description Returns a link to a duck image by genotype
      *
@@ -778,6 +799,44 @@ abstract class CommonDucksService {
             generation,
             color,
             duckDetails,
+            fullColor,
+            generationName,
+            bgColor,
+            fullColorName,
+            generationNumber: generationNumber ? generationNumber.toString() : '',
+        };
+    };
+
+    getAnimalParameters = (
+        name: string,
+        assetId: string,
+        connections: Omit<DuckConnection, 'duckId'>[],
+        locks: NftLocks[],
+        { cacheTs }: { cacheTs?: number } = {},
+    ): IAnimalsParamsFromGenotype => {
+        const [, genoType, generationColor] = name.split('-');
+        const generation = generationColor[0];
+        const color = generationColor[1];
+        const {
+            name: generationName,
+            number: generationNumber,
+            color: bgColor,
+        } = DUCK_GENERATION_NAMES.hasOwnProperty(generation)
+            ? DUCK_GENERATION_NAMES[generation]
+            : { name: generation, number: 'N/A', color: 'bg-inverse' };
+
+        const animalDetails = {
+            image: this.getAnimalImageByData(assetId, name, connections, locks, { cacheTs }),
+            name: this.getDuckNameFromGene(genoType),
+        };
+        const fullColor = DUCK_COLORS[color];
+        const fullColorName = DuckColorNames[color];
+
+        return {
+            genoType,
+            generation,
+            color,
+            animalDetails,
             fullColor,
             generationName,
             bgColor,

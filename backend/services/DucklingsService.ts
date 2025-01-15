@@ -1,7 +1,7 @@
 import { generateDucklingName, getDucklingDescription } from '$shared/domain/ducks';
 import type { CacheApi, Duckling, Sort } from '$shared/types';
 
-import { getUrlToSVGWithTimeStamp } from '$shared/utils';
+import { getUrlToSVGWithTimeStamp, urlString } from '$shared/utils';
 import { DeleteResult } from 'mongodb';
 import { IMAGES_SERVICE_URL } from '../constants';
 import DucklingPropsModel from '../models/mongo/temp/ducklings-props';
@@ -23,12 +23,19 @@ export class DucklingsService {
         };
     };
 
-    protected injectPicture = <T extends { assetId: string }>(duckling: T): T & { picture: string } => {
-        const { assetId } = duckling;
-
+    protected injectPicture = <T extends { assetId: string; name?: string; growth?: number; feedNeeded?: number }>(
+        duckling: T,
+    ): T & { picture: string } => {
+        const { assetId, name, growth, feedNeeded } = duckling;
+        const timestamp = getUrlToSVGWithTimeStamp(assetId);
         return {
             ...duckling,
-            picture: `${IMAGES_SERVICE_URL}/api/ducklings/${getUrlToSVGWithTimeStamp(assetId)}`,
+            picture: urlString(`${IMAGES_SERVICE_URL}/api/ducklings/${getUrlToSVGWithTimeStamp(assetId)}`, {
+                timestamp,
+                name,
+                growth,
+                feedNeeded,
+            }),
         };
     };
 

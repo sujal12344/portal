@@ -13,7 +13,6 @@ import Achievements from '$/components/duck/Achievements';
 import { getFPColor } from '$/components/old-pages/Portfolio/misc';
 import TurtleTags from '$/components/turtle/TurtleTags';
 import ROUTES from '$/constants/routes';
-import { useTurtleParams } from '$/hooks/turtle';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { ETurtleTabs, TTurtleCardFooter } from '$/types/turtle';
 import getUrl from '$/utils/getUrl';
@@ -22,6 +21,7 @@ import { Card, CardTemplate } from '../Card';
 import { getButtonDisabled, getButtonText, getOnClick } from './config';
 import st from './Turtle.module.scss';
 import TurtleCoverContent from './TurtleCoverContent';
+import useAnimalParamsV2 from '$/hooks/animals/useAnimalParamsV2';
 
 export interface IProps {
     isAuth?: boolean;
@@ -76,7 +76,7 @@ const Turtle: FC<IProps> = (props) => {
         animalDetails,
         generationName,
         generationNumber,
-    } = useTurtleParams(params, { cacheTs }) || {};
+    } = useAnimalParamsV2(params, AnimalType.TURTLES, undefined, { cacheTs }) || {};
 
     const href = to || getUrl(ROUTES.TURTLE, { nftId: assetId, tab: ETurtleTabs.MAIN });
     const { name: title, image } = animalDetails || {};

@@ -221,7 +221,6 @@
         }
     },
     "portfolio": {
-        "items": "Items",
         "pete_stake": "You have successfully staked the petes",
         "pete_unstake": "You have successfully unstaked the petes",
         "error_during_hatch": "An error occurred during hatch:",
@@ -253,6 +252,54 @@
         "turtles_number": "Turtles",
         "mutants_number": "Mutants",
         "ducks_price": "Capitalization",
+        "you_shaked_it": "You successfully shook {{itemName}}!",
+        "mutarium_activated": "Mutarium Activated!",
+        "feed_used": "Feed Limit used successfully",
+        "stake_sucessfully": "You have staked the {{itemName}}",
+        "filters": {
+            "all": "All",
+            "locked": "Locked",
+            "sort_by": "Sort by",
+            "filter_by": "Filter by",
+            "ascending_order": "Ascending Order",
+            "open_filters_btn": "Filters",
+            "can_breed": "Can breed",
+            "achievements": "Achievements",
+            "used_items": "Used Items",
+            "on_farming": "On Farming",
+            "on_vegg_farming": "On VEGG Farming",
+            "on_sale": "On Sale",
+            "in_hunt": "In Duck Hunt",
+            "in_wars": "In Duck Wars",
+            "idle": "Idle",
+            "genes": "Genes",
+            "generation": "Generation",
+            "fp": "Farm Power",
+            "issue_number": "Number",
+            "rarity": "Rarity",
+            "bg": "Background Color",
+            "egg_production": "EGG production",
+            "hunt_rarity": "Hunt Rarity",
+            "hatch_date": "Hatch date",
+            "level": "Level"
+        },
+        "modals": {
+            "select": {
+                "put_on_farming": "Select a {{item}} to put on farming",
+                "use_feed": "Select a feed limit",
+                "use_feed_description": "The feed limit will increase your available feeding limit for ducklings",
+                "more_items": "Select a {{item}}",
+                "select_duck": "Select a duck",
+                "wear_glasses_description": "A duck wearing AR glasses is ready to play Hunt",
+                "use_mantle_description": "A duck wearing the mantle is ready to play Duck Wars",
+                "use_potion_description": "Choose a duck that has been on farming before to reset its farming power",
+                "select_shake": "Choose a {{item}} to shake",
+                "select_shake_description": "By shaking a {{item}}, you can win various valuable rewards! The more experience, the more items can be gained",
+                "stake_item": "Select a {{item}} to activate",
+                "select_to_wear": "Select a {{item}} to wear",
+                "select_to_wear_description": "By wearing certain items, your animal can farm more"
+            }
+        },
         "buy_perch": {
             "title": "Buy a Perch",
             "preview_ducks": "Ducks with the same background color",
@@ -264,7 +311,16 @@
             "buy_btn": "Buy"
         },
         "tabs": {
-            "all": "Ducks",
+            "ducks": "Ducks",
+            "ducklings": "Ducklings",
+            "turtles": "Turtles",
+            "mutants": "Mutants",
+            "canines": "Canines",
+            "felines": "Felines",
+            "eagles": "Eagles",
+            "rebirths": "Rebirths",
+            "shake_it": "Shake It!!",
+            "items": "Items",
             "all_status": "All states",
             "on_farming": "On Farming",
             "on_vegg_farming": "On Vegg Farming",
@@ -272,7 +328,6 @@
             "on_sale": "On Sale",
             "reborn": "Reborn",
             "artefacts": "Items",
-            "rebirths": "Rebirths",
             "baby_ducks": "Ducklings",
             "all_ducklings": "All ducklings",
             "genesis_ducklings": "Genesis ducklings",
@@ -283,17 +338,7 @@
             "+reborn": "Reborn",
             "in_games": "In Games",
             "can_breed": "Can breed",
-            "turtles": "Turtles",
-            "turtle_on_sale": "On sale",
-            "ducks_idle": "Idle",
-            "rebirths_turtles": "Rebirths Turtles",
-            "mutant": "Mutants",
-            "mutant_on_farming": "On Farming",
-            "mutant_on_sale": "On Sale",
-            "canines": "Canines",
-            "felines": "Felines",
-            "shake_it": "Shake It!!",
-            "animal_on_sale": "On sale"
+            "rebirths_turtles": "Rebirths Turtles"
         },
         "no_empty_perches": "There are no empty perches...",
         "no_free_mantles": "There are no free mantles...",
@@ -326,6 +371,7 @@
         "claim_reward": "Claim Reward (Max 7)",
         "claim_reward_turtle": "Claim Reward",
         "check_ducks": "Please check if the selection of the ducks is correct.",
+        "no_tab_amount": "You have no {{data}}",
         "tooltips": {
             "spice_farming_power": "The total farming power from all your turtles on a beach combined. The global turtle farm power is {{globalTurtleFarmPower}}. And your share is {{share}}% .",
             "waves_farming_power": "The total farming power from all your canines on a docking combined. The global canine farm power is {{globalCanineFarmPower}}. And your share is {{share}}% .",
@@ -342,9 +388,12 @@
             "egg_to_claim_mutant": "Total number of EGG that can be claimed now from your mutants",
             "vegg_to_claim_mutant": "Total number of VEGG that can be claimed now from your mutants",
             "feed_to_claim_mutant": "Total number of FEED that can be claimed now from your mutants",
+            "total_feed_needed": "Total feed needed",
+            "total_feed_needed_text": "Total amount of spice needed to grow all your ducklings",
             "number_of_referrals": "The number of referrals joined Waves Ducks using your link and hatched a duck or bought a perch",
             "referrals_rewards": "The number of EGG was earned from your referrals (5% reward for duck hatching and perch buys)",
             "ducks_count": "Total number of ducks at your farm",
+            "ducklings_count": "Total number of ducklings at your farm",
             "turtles_count": "Total number of turtles at your farm",
             "mutants_count": "Total number of mutants at your farm",
             "canines_count": "Total number of canines at your farm",
@@ -403,11 +452,16 @@
         "start_farming_description": "You have ducks with a pretty good rarity not on farming, buy a perch for them and put on farming to generate free EGG tokens",
         "empty": {
             "title": "You have no ducks yet",
-            "buy": "Buy a duck",
-            "hatch": "Hatch a duck",
+            "buy": "Buy a {{nft}}",
+            "hatch": "Hatch a {{nft}}",
             "raise": "Raise a duckling",
             "metaverse": "Explore the Metaverse",
-            "guide": "Read the guide"
+            "guide": "Read the guide",
+            "buy_items_text": "You can get some itens by buying from the marketplace, on rebirth some animals or shaking some special items"
+        },
+        "error": {
+            "title": "Oops! We couldn't find the data.",
+            "description": "Don't worry, we're aware of the issue and already working to resolve it. Please try again later."
         },
         "referral_link_copied": "Referral link were copied",
         "number_of_referrals": "# of referrals",
@@ -880,7 +934,7 @@
         "select_turtle_alt": "Empty beach with a color"
     },
     "mutarium": {
-        "mutarium": "Mutarium",
+        "name": "Mutarium",
         "put_mutant": "Put a mutant in it to farm tokens",
         "select_mutant": "Select a Mutant",
         "select_mutant_alt": "Empty mutarium with a color"
@@ -918,7 +972,7 @@
             "title": "Send to farming and get <span>rewards</span>",
             "button_free_text": "Send to farming",
             "button_text": "Send to farming for {{value}} EGG, saved {{spentValue}} EGG",
-            "insufficient_funds_text":"You need {{value}} EGG.",
+            "insufficient_funds_text": "You need {{value}} EGG.",
             "rules": {
                 "title": "Rules",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/mutants#mutants-farming",
@@ -1194,7 +1248,7 @@
             "title": "Send to farming <span>{{value}} EGG/mo</span>",
             "button_free_text": "Send to farming",
             "button_text": "Send to farming for {{value}} EGG, saved {{spentValue}} EGG",
-            "insufficient_funds_text":"You need {{value}} EGG.",
+            "insufficient_funds_text": "You need {{value}} EGG.",
             "rules": {
                 "title": "Rules",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
@@ -1445,7 +1499,7 @@
         "farming_tab": {
             "title": "Send to farming: <span>{{value}} Farming Power</span>",
             "button_free_text": "Send to farming",
-            "insufficient_funds_text":"You need {{value}} EGG.",
+            "insufficient_funds_text": "You need {{value}} EGG.",
             "rules": {
                 "title": "Rules",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
@@ -1527,7 +1581,7 @@
             },
             "button_text": "Send to Farming",
             "automatically_purchase": "Transaction fee {{value}} EGG.",
-            "insufficient_funds_text":"You need {{value}} EGG."
+            "insufficient_funds_text": "You need {{value}} EGG."
         },
         "rebirth_tab": {
             "text": "Burn the Feline for a chance to get one of the following rewards. The rebirth cannot be reversed.",
@@ -2067,6 +2121,7 @@
         "loading": "Loading",
         "show": "Show",
         "all": "All",
+        "select": "Select",
         "confirm": "Confirm",
         "are_you_sure": "Are you sure?",
         "smth_went_wrong": "Something went wrong...",
@@ -3079,11 +3134,11 @@
                 "title": "Fire Suit Tail",
                 "description": "Combine this with 4 other parts to give your duck a unique hunt bonus"
             },
-            "art_mutarium-g": {
+            "art_mutarium_g": {
                 "title": "Mutarium G",
                 "description": "This nft can be redeemed into a mutarium"
             },
-            "art_mutarium-d": {
+            "art_mutarium_d": {
                 "title": "Mutarium D",
                 "description": "This nft can be redeemed into a mutarium"
             },
@@ -3597,16 +3652,6 @@
         "step_2": "Step 2",
         "step_3": "Step 3"
     },
-    "animal_parts": {
-        "hair": "hair",
-        "eyes": "eyes",
-        "eyebrows": "eyebrows",
-        "face": "face",
-        "body": "body",
-        "right_wing": "right wing",
-        "left_wing": "left wing",
-        "tail": "tail"
-    },
     "guide_page": {
         "accordion": {
             "ducks": {
@@ -3654,7 +3699,7 @@
                         "link": "https://help.wavesducks.com/en/articles/5824780-farming-how-to-produce-eggs"
                     },
                     "sell_duck": {
-                        "title": "Marketplace: how to sell a duck",
+                        "title": "Marketpalce: how to sell a duck",
                         "link": "https://waves-ducks-1.gitbook.io/guides/marketplace-how-to-trade-ducks-for-waves"
                     },
                     "duck_wars": {
@@ -3715,23 +3760,11 @@
                 },
                 "transaction_token": {
                     "title": "WAVES / Transaction token",
-                    "text": "Transaction fees can be paid either in WAVES or EGG. You can select the fee asset before signing a transaction. WAVES can also be used to hatch a Canine."
+                    "text": "Transaction fees can be paid either in WAVES or EGG. You can select the fee asset before signing a transaction."
                 },
                 "share_token": {
                     "title": "Collective farm share tokens",
                     "text": "Special kind of tokens that entitles you to regular payouts in EGG. You get them as a reward for winning in Duck Wars or when investing directly in one of the collective farms."
-                },
-                "vEGG": {
-                    "title": "vEGG",
-                    "text": "vEGG is an in-game version of EGG tokens. It's not a tradeable asset, but it can be used to cover most of the in-game expenses."
-                },
-                "SPICE": {
-                    "title": "SPICE",
-                    "text": "Turtles have the unique advantage of earning SPICE. This SPICE can be used to feed Ducklings or traded on the free market. SPICE can also be earned in the AR Hunt."
-                },
-                "PETE": {
-                    "title": "PETE",
-                    "text": "PETE is a meme-token which fuels our Feline-farming through staking."
                 }
             },
             "monetization": {

@@ -24,15 +24,15 @@ export const useEventBackgroundHasAnimations = (): boolean => {
     return isHalloweenEnabled || isXmasEnabled; // add new animation events here
 };
 
+const fileAnimationAtom = atom({
+    key: 'file-animation.toggle',
+    default: Boolean(!localStorage.getItem('animationIsDisabled')),
+});
+
 export const useHandleToggleFileAnimations = (): {
     animation: boolean;
     setAnimation: Dispatch<SetStateAction<boolean>>;
 } => {
-    const fileAnimationAtom = atom({
-        key: 'file-animation.toggle',
-        default: Boolean(!localStorage.getItem('animationIsDisabled')),
-    });
-
     const [animation, setAnimation] = useRecoilState(fileAnimationAtom);
 
     return { animation, setAnimation };

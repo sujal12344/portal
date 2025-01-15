@@ -1,6 +1,8 @@
 import { getAddress } from '$shared/domain/constants';
-import { Nft } from './assets';
-import { DuckConnectionType } from './connections';
+import { Nft, NftLocks } from './assets';
+import { IDuckDetailsLocked } from './ducks';
+import { IMutantDetailsLocked } from './mutants';
+import { ITurtleDetailsLocked } from './turtles';
 
 export type ContractAnimalType = 'duck' | 'turtle' | 'mutant' | 'cani' | 'felines';
 
@@ -166,18 +168,8 @@ export interface IAnimalDetailsV2 {
     type: string;
     owner: string;
     exists: boolean;
-    connections: {
-        assetId: string;
-        animalId: string;
-        connectedAt: string;
-        type: DuckConnectionType;
-        item: Nft;
-    }[];
-    locks: {
-        assetId: string;
-        dApp: string;
-        lockedTill: number | null;
-    }[];
+    connections: AnimalConnection[];
+    locks: NftLocks[];
     farmingParams?: {
         withdrawnAmount?: number;
         estimatedFarmingPower?: number;
@@ -198,6 +190,15 @@ export interface IAnimalDetailsLocked extends IAnimalDetailsV2 {
     onSale?: boolean;
     // TODO: check if rental is correct
     inRental?: boolean;
+}
+
+export interface IAnimalUserPageWithPagination {
+    data: IAnimalDetailsLocked[];
+    pagination: {
+        page: number;
+        pageSize: number;
+        totalSize: number;
+    };
 }
 
 export interface IAnimalsParamsFromGenotype {
@@ -259,3 +260,5 @@ export interface AnimalConnection {
     type: string;
     item: Nft;
 }
+
+export type AllAnimalProps = IAnimalDetailsLocked | IDuckDetailsLocked | ITurtleDetailsLocked | IMutantDetailsLocked;

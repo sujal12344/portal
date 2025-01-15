@@ -1,15 +1,20 @@
 import { TFunction } from 'react-i18next';
 
-import { AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
+import { AllAnimalProps, AnimalType } from '$shared/types/animals';
 
 import { ITransactions } from '$/types';
 import { TSwalOptions } from '$/types/swal';
 import getWavesExplorerLink from '$/utils/links';
 
 import { IProps as StatisticsProps } from '../../../DuckPage/components/Statistics';
+import { ANIMAL_PREFIXES } from '$shared/enums';
+import { ITurtleDetailsLocked } from '$shared/types/turtles';
 
-export const getStatistics = ({ data, t }: { data: IAnimalDetailsV2; t: TFunction }): StatisticsProps['items'] => {
-    const { farmingPower } = data;
+export const getStatistics = ({ data, t }: { data: AllAnimalProps; t: TFunction }): StatisticsProps['items'] => {
+    const farmingPower =
+        data.type === ANIMAL_PREFIXES.TURTLE
+            ? data.basePower
+            : (data as Exclude<AllAnimalProps, ITurtleDetailsLocked>).farmingPower;
 
     return [
         {

@@ -4,6 +4,7 @@ import { TFunction } from 'react-i18next';
 import { IProps as TagProps } from '$/components/common/Tag';
 import { getRarityName } from '$/components/old-pages/Portfolio/misc';
 import { TTagsAnimalData } from '$/types/ui/tags';
+import { ANIMAL_PREFIXES } from '$shared/enums';
 /*
 const isBreedLater = (generationName) => {
     const sortedAnimal = Object.keys(ANIMAL_GENERATION_NAMES).sort();
@@ -24,7 +25,6 @@ type TGetTags = {
     tooltipText?: string;
     stakedBefore?: boolean;
 };
-
 const getTags = (params: IGetTags): TGetTags[] => {
     const {
         assetId,
@@ -61,7 +61,7 @@ const getTags = (params: IGetTags): TGetTags[] => {
             tooltipText: t('animal.genotype'),
         },
         {
-            isRender: !withoutGeneration && !isMutant,
+            isRender: !withoutGeneration && !isMutant && !name.includes(ANIMAL_PREFIXES.MTNT),
             content: generationName,
             id: `generation_${assetId}`,
             mod: bgColor,
@@ -103,13 +103,13 @@ const getTags = (params: IGetTags): TGetTags[] => {
             tooltipText: getRarityName(rarity, t),
         },
         {
-            isRender: canBreed && !isMutant,
+            isRender: canBreed && !isMutant && !name.includes(ANIMAL_PREFIXES.MTNT),
             content: t('common.can_breed'),
             id: `can_breed_${assetId}`,
             theme: 'green',
         },
         {
-            isRender: !canBreed && !isMutant,
+            isRender: !canBreed && !isMutant && !name.includes(ANIMAL_PREFIXES.MTNT),
             content: t('common.sterile'),
             id: `sterile_${assetId}`,
             theme: 'red',

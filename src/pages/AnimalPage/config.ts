@@ -1,7 +1,9 @@
-import { IAnimalDetailsV2, IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import { AllAnimalProps, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
 import { TTagsAnimalData } from '$/types/ui/tags';
+import { hasEstimatedFarmingPower, hasFarmingPower } from '$/components/Cards/Animal/typeGuards';
+import { ITurtleDetailsLocked } from '$shared/types/turtles';
 
 export const TRANSACTION_FEE = 0.0075;
 
@@ -9,11 +11,21 @@ export const getTagsParams = ({
     data,
     parameters,
 }: {
-    data: IAnimalDetailsV2;
+    data: AllAnimalProps;
     parameters: IAnimalsParamsFromGenotype;
 }): TTagsAnimalData => {
-    const { assetId, issueNumber, canBreed, name, farmingPower, rarity } = data;
+    const { assetId, issueNumber, canBreed, name } = data;
     const { bgColor, generationName, generationNumber } = parameters;
+    const rarity = 'rarity' in data ? data.rarity : undefined;
+    let farmingPower = 0;
+
+    if (hasFarmingPower(data)) {
+        farmingPower = data.farmingPower;
+    } else if (hasEstimatedFarmingPower(data.farmingParams)) {
+        farmingPower = data.farmingParams?.estimatedFarmingPower;
+    } else {
+        farmingPower = (data as ITurtleDetailsLocked).basePower;
+    }
 
     return {
         assetId,
@@ -23,7 +35,7 @@ export const getTagsParams = ({
         generationName,
         generationNumber,
         name,
-        farmingPower: farmingPower || data.farmingParams?.estimatedFarmingPower || 0,
+        farmingPower,
         farmingColor: getFPColor(farmingPower),
         stakedBefore: !!data.basePower,
         rarity,

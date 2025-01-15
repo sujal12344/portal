@@ -1,3 +1,5 @@
+import { ANIMAL_PREFIXES } from '$shared/enums';
+import { AnimalType } from '$shared/types/animals';
 import { CANINE_COLORS } from './canines';
 import { DUCK_COLORS } from './ducks';
 import { FELINE_COLORS } from './felines';
@@ -81,7 +83,15 @@ export const ANIMAL_PROPERTIES = [
     },
     {
         colors: MUTANT_COLORS,
-        stakingItem: 'mutarium',
+        stakingItem: 'mutariums',
         animalType: 'MUTANT',
     },
 ];
+
+export const ANIMAL_TYPE_BY_PREFIX = {
+    [ANIMAL_PREFIXES.DUCK]: AnimalType.DUCKS,
+    [ANIMAL_PREFIXES.TURTLE]: AnimalType.TURTLES,
+    [ANIMAL_PREFIXES.CANI]: AnimalType.CANINES,
+    [ANIMAL_PREFIXES.FELI]: AnimalType.FELINES,
+    [ANIMAL_PREFIXES.MTNT]: AnimalType.MUTANTS,
+};

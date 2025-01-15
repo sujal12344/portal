@@ -10,6 +10,7 @@ import { getStakingItemUrl } from '$/utils/cards';
 
 import st from '../Artefact/Artefact.module.scss';
 import { Card } from '../Card';
+import { getTextColorForBackground } from './utils';
 
 interface IProps {
     hideFooter?: boolean;
@@ -24,21 +25,30 @@ const EmptyStakingItem: FC<IProps> = ({ hideFooter, color, onClick, num, animalT
     const animalName = animalType.toLowerCase();
     const animalProperties = ANIMAL_PROPERTIES.find((animal) => animal.animalType === animalType);
     const stakingItem = singularize(animalProperties?.stakingItem as string, true);
+
+    const bgColor = animalProperties?.colors[color];
+
     return (
         <Card
-            background={`#${animalProperties?.colors[color]}`}
+            background={`#${bgColor}`}
             cover={
                 <img src={getStakingItemUrl(color, animalType)} alt={t(`${stakingItem}.select_${animalName}_alt`)} />
             }
-            footer={{ hidden: hideFooter, text: t(`${stakingItem}.select_${animalName}`) }}
+            footer={{
+                hidden: hideFooter,
+                text: t(`${stakingItem}.select_${animalName}`),
+                buttonClassName: st[getTextColorForBackground(bgColor)],
+            }}
             onClick={onClick}
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
-                {t(`${singularize(animalProperties?.stakingItem as string, true)}.name`)}
+                <span style={{ color: getTextColorForBackground(bgColor) }}>
+                    {t(`${singularize(animalProperties?.stakingItem as string, true)}.name`)}
+                </span>
                 {num !== undefined && num > 1 && <p className={st.number}>{num}x</p>}
             </Title>
 
-            <p className={st.text}>
+            <p className={st.text} style={{ color: getTextColorForBackground(bgColor) }}>
                 {t(`${singularize(animalProperties?.stakingItem as string, true)}.put_${animalName}`)}
             </p>
         </Card>

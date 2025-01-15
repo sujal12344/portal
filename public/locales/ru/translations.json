@@ -49,6 +49,41 @@
         "keeper_description": "",
         "more_options": "больше вариантов"
     },
+    "tasks": {
+        "title": "Задачи",
+        "daily_tasks": {
+            "rebirth_1": "Сделайте возрождение утки и получите мгновенный кэшбэк в размере {{reward}} $SPICE",
+            "rebirthturtle_1": "Сделайте возрождение черепахи и получите мгновенный кэшбэк в размере {{reward}} $SPICE",
+            "rope_5": "Поймайте яйцо 5 раз и получите {{reward}} токенов $SPICE",
+            "rope_10": "Поймайте яйцо 10 раз и получите {{reward}} токенов $SPICE",
+            "rope_15": "Поймайте яйцо 15 раз и получите {{reward}} токенов $SPICE",
+            "rope_50": "Поймайте яйцо 50 раз и получите {{reward}} токенов $SPICE",
+            "feedduckling10_1": "Покормите вашего утенка Genesis 10 токенами $SPICE за один раз и получите мгновенный кэшбэк в размере {{reward}} $SPICE",
+            "levelup": "Повышайте уровень вашего дерева навыков и получайте {{reward}} $SPICE за каждый уровень!",
+            "buy_5": "Купите предмет/черепаху/утку стоимостью 5 $WAVES и получите {{reward}} $SPICE",
+            "buy_20": "Купите предмет/черепаху/утку стоимостью 20 $WAVES и получите {{reward}} $SPICE",
+            "buy_50": "Купите предмет/черепаху/утку стоимостью 50 $WAVES и получите {{reward}} $SPICE",
+            "VEGG500000": "Заработайте 0.005 $vEGG в войнах уток и получите {{reward}} токенов $SPICE",
+            "VEGG10000000": "Заработайте 0.1 $vEGG в войнах уток и получите {{reward}} токенов $SPICE",
+            "recharge": "Перезарядите утку на охоте и получите {{reward}} токенов $SPICE"
+        },
+        "weekly_tasks": {
+            "rebirth_1": "Сделайте возрождение утки 7 дней подряд и получите {{reward}} токенов $SPICE",
+            "rebirthturtle_1": "Сделайте возрождение черепахи 7 дней подряд и получите {{reward}} токенов $SPICE",
+            "rope_5": "Поймайте яйцо 5 раз в течение 7 дней подряд и получите {{reward}} токенов $SPICE",
+            "rope_10": "Поймайте яйцо 10 раз в течение 7 дней подряд и получите {{reward}} токенов $SPICE",
+            "rope_15": "Поймайте яйцо 15 раз в течение 7 дней подряд и получите {{reward}} токенов $SPICE",
+            "rope_50": "Поймайте яйцо 50 раз в течение 7 дней подряд и получите {{reward}} токенов $SPICE",
+            "feedduckling10_1": "Покормите вашего утенка Genesis 10 токенами $SPICE за один раз в течение 7 дней подряд и получите {{reward}} $SPICE",
+            "levelup": "Повышайте уровень вашего дерева навыков в течение 7 дней подряд и получайте {{reward}} $SPICE!",
+            "buy_5": "Купите предмет/черепаху/утку стоимостью 5 $WAVES в течение 7 дней подряд и получите {{reward}} $SPICE",
+            "buy_20": "Купите предмет/черепаху/утку стоимостью 20 $WAVES в течение 7 дней подряд и получите {{reward}} $SPICE",
+            "buy_50": "Купите предмет/черепаху/утку стоимостью 50 $WAVES в течение 7 дней подряд и получите {{reward}} $SPICE",
+            "VEGG500000": "Заработайте 0.005 $vEGG в войнах уток в течение 7 дней подряд и получите {{reward}} $SPICE",
+            "VEGG10000000": "Заработайте 0.1 $vEGG в войнах уток в течение 7 дней подряд и получите {{reward}} $SPICE",
+            "recharge": "Перезарядите утку на охоте в течение 7 дней подряд и получите {{reward}} $SPICE"
+        }
+    },
     "balance": {
         "buttons": {
             "buy_with_card": "Купить за фиат",
@@ -101,7 +136,6 @@
         }
     },
     "portfolio": {
-        "items": "Предметы",
         "error_during_hatch": "Произошла ошибка во время вылупления утки:",
         "no_ducks_yet": "У пользователя пока нет уток...",
         "not_enough_egg": "Недостаточно EGG для покупки насеста",
@@ -126,6 +160,54 @@
         "ducks_price": "Капитализация",
         "claim_reward": "Получите награду (макс 7)»",
         "claim_reward_turtle": "Получите награду",
+        "you_shaked_it": "Вы успешно встряхнули {{itemName}}!",
+        "mutarium_activated": "Мутариум Активирован!",
+        "feed_used": "Лимит корма успешно использован",
+        "stake_sucessfully": "Вы ставили {{itemName}}",
+        "filters": {
+            "all": "Все",
+            "locked": "Заблокировано",
+            "sort_by": "Сортировать по",
+            "filter_by": "Фильтровать по",
+            "ascending_order": "По возрастанию",
+            "open_filters_btn": "Фильтры",
+            "can_breed": "Может размножаться",
+            "achievements": "Достижения",
+            "used_items": "Использованные предметы",
+            "on_farming": "На ферме",
+            "on_vegg_farming": "На VEGG ферме",
+            "on_sale": "На продаже",
+            "in_hunt": "В охоте на уток",
+            "in_wars": "В утиных войнах",
+            "idle": "Без дела",
+            "genes": "Гены",
+            "generation": "Поколение",
+            "fp": "Сила фермы",
+            "issue_number": "Номер",
+            "rarity": "Редкость",
+            "bg": "Цвет фона",
+            "egg_production": "Производство EGG",
+            "hunt_rarity": "Редкость охоты",
+            "hatch_date": "Дата вылупления",
+            "level": "Уровень"
+        },
+        "modals": {
+            "select": {
+                "put_on_farming": "Выберите {{item}}, чтобы отправить на фарминг",
+                "use_feed": "Выберите лимит корма",
+                "use_feed_description": "Лимит корма увеличит ваш доступный лимит кормления для утят",
+                "select_duck": "Выберите утку",
+                "more_items": "Выберите {{item}}",
+                "wear_glasses_description": "Утка в AR-очках готова играть в Охоту",
+                "use_mantle_description": "Утка в мантии готова играть в Утиные Войны",
+                "use_potion_description": "Выберите утку, которая уже была на фарминге, чтобы сбросить её фарминг-силу",
+                "select_shake": "Выберите {{item}}, чтобы потрясти",
+                "select_shake_description": "Потрясая {{item}}, вы можете выиграть множество ценных наград! Чем больше опыта, тем больше предметов можно получить",
+                "stake_item": "Выберите {{item}}, чтобы активировать",
+                "select_to_wear": "Выберите {{item}}, чтобы надеть",
+                "select_to_wear_description": "Надев определённые предметы, ваше животное сможет фармить больше"
+            }
+        },
         "buy_perch": {
             "title": "Купить насест",
             "preview_ducks": "Утки с выбранным цветом фона",
@@ -137,18 +219,34 @@
             "buy_btn": "Купить"
         },
         "tabs": {
-            "all": "Утки",
-            "all_status": "Все статусы",
-            "on_farming": "В фарминге",
-            "on_sale": "На продаже",
-            "reborn": "Перерождения",
-            "artefacts": "Предметы",
+            "ducks": "Утки",
+            "ducklings": "Утята",
+            "turtles": "Черепахи",
+            "mutants": "Мутанты",
+            "canines": "Псы",
+            "felines": "Кошки",
+            "eagles": "Орлы",
             "rebirths": "Перерождения",
+            "shake_it": "Потряси!!",
+            "items": "Предметы",
+            "all_status": "Все состояния",
+            "on_farming": "На ферме",
+            "on_vegg_farming": "На овощной ферме",
+            "idle": "В ожидании",
+            "on_sale": "На продаже",
+            "reborn": "Перерождение",
+            "artefacts": "Предметы",
             "baby_ducks": "Утята",
+            "all_ducklings": "Все утята",
+            "genesis_ducklings": "Утята генезиса",
+            "non_genesis_ducklings": "Не генезис утята",
             "free_mantles": "Мантии",
-            "ducks_in_wars": "В Duck Wars",
+            "ducks_in_wars": "В Утиных войнах",
             "empty_perches": "Пустые насесты",
-            "+reborn": "Перерождения"
+            "+reborn": "Перерождение",
+            "in_games": "В играх",
+            "can_breed": "Может размножаться",
+            "rebirths_turtles": "Перерождения черепах"
         },
         "no_empty_perches": "Нет пустых насестов...",
         "no_free_mantles": "Нет свободных мантий",
@@ -170,6 +268,7 @@
         "no_duck_with_same_color": "На вашей ферме нет уток с подходящим цветом фона для выбранного насеста.",
         "no_animals_with_same_color": "На вашей ферме нет {{animalType}} такого же цвета, как выбранный {{stakingItem}}.",
         "no_proper_duck": "На вашей ферме нет подходящих уток.",
+        "no_tab_amount": "У тебя нет {{data}}",
         "tooltips": {
             "spice_farming_power": "Общая мощность фермы всех ваших черепах на пляже. Глобальная мощность фермы черепах составляет {{globalTurtleFarmPower}}. А ваша доля составляет {{share}}%.",
             "waves_farming_power": "Общая мощность фермы всех ваших собак на причале. Глобальная мощность фермы собак составляет {{globalCanineFarmPower}}. А ваша доля составляет {{share}}%.",
@@ -182,9 +281,12 @@
             "waves_to_claim_canines": "Общее количество WAVES, доступное для получения сейчас от ваших собак",
             "pete_to_claim_felines": "Общее количество PETE, доступное для получения сейчас от ваших кошек",
             "vegg_to_claim": "Общее количество VEGG, доступное для получения сейчас от ваших уток",
+            "total_feed_needed": "Необходимое количество корма",
+            "total_feed_needed_text": "Общее количество специй, необходимое для эволюции всех ваших утят",
             "number_of_referrals": "Количество рефералов, присоединившихся к Arkimals с использованием вашей ссылки и вылупивших утку или купивших насест",
             "referrals_rewards": "Количество EGG, заработанных от ваших рефералов (5% вознаграждения за вылупление уток и покупку насестов)",
             "ducks_count": "Общее количество уток на вашей ферме",
+            "ducklings_count": "Общее количество утят на вашей ферме",
             "turtles_count": "Общее количество черепах на вашей ферме",
             "canines_count": "Общее количество собак на вашей ферме",
             "felines_count": "Общее количество кошек на вашей ферме",
@@ -243,13 +345,18 @@
         "buy_egg_from_description": "Создайте аккаунт c Waves.Exchange, подтвердите свою личность у наших проверенных партнеров и оплатите покупку с помощью дебетовой или кредитной карты.",
         "start_farming_description": "У вас есть утки с высокой уникальностью не на фарминге, купите насест и посадите утку на фарминг, чтобы получать токены EGG",
         "empty": {
-            "title": "У вас еще нет уток",
+            "title": "У вас еще нет {{nft}}",
             "buy": "Купить утку",
-            "hatch": "Вылупить утку",
+            "hatch": "Вылупить {{nft}}",
             "raise": "Вырастить утенка",
             "metaverse": "Войти в Metaverse",
             "guide": "Смотреть инструкцию",
-            "guide_link": "https://help.wavesducks.com/en/articles/5876844-waves-ducks-overview"
+            "guide_link": "https://help.wavesducks.com/en/articles/5876844-waves-ducks-overview",
+            "buy_empty_text": "Вы можете получить некоторые предметы, купив их на рынке, при перерождении некоторых животных или потрясая некоторые специальные предметы"
+        },
+        "error": {
+            "title": "Упс! Мы не смогли найти данные.",
+            "description": "Не переживайте, мы знаем о проблеме и уже работаем над ее решением. Пожалуйста, попробуйте позже."
         },
         "referral_link_copied": "Ваша реферальная ссылка была успешно скопирована",
         "number_of_referrals": "# рефералов",
@@ -854,7 +961,7 @@
             "title": "Отправить на ферму и получить <span>награды</span>",
             "button_free_text": "Отправить на ферму",
             "button_text": "Отправить на ферму за {{value}} EGG, сэкономлено {{spentValue}} EGG",
-            "insufficient_funds_text":"Вам нужно {{value}} EGG.",
+            "insufficient_funds_text": "Вам нужно {{value}} EGG.",
             "rules": {
                 "title": "Правила",
                 "guide_link": "https://waves-ducks-1.gitbook.io/guides/mutants#mutants-farming",
@@ -934,7 +1041,7 @@
             },
             "button_text": "Отправить на ферму за {{value}} EGG, сэкономлено {{spentValue}} EGG",
             "automatically_purchase": "Комиссия за транзакцию {{value}} EGG.",
-            "insufficient_funds_text":"Вам нужно {{value}} EGG."
+            "insufficient_funds_text": "Вам нужно {{value}} EGG."
         }
     },
     "feline_page": {
@@ -965,7 +1072,7 @@
             },
             "button_text": "Отправить на ферму",
             "automatically_purchase": "Комиссия за транзакцию {{value}} EGG.",
-            "insufficient_funds_text":"Вам нужно {{value}} EGG."
+            "insufficient_funds_text": "Вам нужно {{value}} EGG."
         },
         "rebirth_tab": {
             "text": "Сожгите Собаку, чтобы получить шанс на один из следующих призов. Перерождение нельзя отменить.",
@@ -1277,6 +1384,7 @@
         "loading": "Загрузка",
         "show": "Показать",
         "all": "все",
+        "select": "Выбрать",
         "confirm": "Подтверждать",
         "are_you_sure": "Вы уверены?",
         "smth_went_wrong": "Что-то пошло не так...",
@@ -2199,11 +2307,11 @@
                 "title": "Огненный хвост",
                 "description": "Соедините это с 4 другими частями, чтобы дать вашей утке уникальный бонус на охоте"
             },
-            "art_mutarium-g": {
+            "art_mutarium_g": {
                 "title": "Мутариум G",
                 "description": "Этот NFT можно обменять на мутариум"
             },
-            "art_mutarium-d": {
+            "art_mutarium_d": {
                 "title": "Мутариум D",
                 "description": "Этот NFT можно обменять на мутариум"
             },
@@ -2625,172 +2733,144 @@
             "new_lvl": "New level:"
         }
     },
-    "animal_parts": {
-            "hair": "волосы",
-            "eyes": "глаза",
-            "eyebrows": "брови",
-            "face": "лицо",
-            "body": "тело",
-            "right_wing": "правое крыло",
-            "left_wing": "левое крыло",
-            "tail": "хвост"
-        },
-"guide_page": {
-    "accordion": {
-        "ducks": {
-            "title": "1. Животные",
-            "text": "Метавселенная Arkimals представляет уникальных NFT животных: уток, черепах, собачьих и кошачьих. Утки являются главными персонажами, ценятся за свою редкость, фермерскую мощь и способности. Черепахи - это милые питомцы, которые генерируют токены SPICE. Собаки и кошки служат коллекционными предметами, предлагая как пассивный, так и активный доход благодаря своей фермерской мощи.",
-            "links": {
-                "about_ducks": {
-                    "title": "Все об утках",
-                    "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks"
+    "guide_page": {
+        "accordion": {
+            "ducks": {
+                "title": "1. Ducks",
+                "text": "Ducks are unique NFTs and the main characters of the Arkimals Metaverse. They are collectibles and a source of rewards. Each duck has a set of genes determining their rarity, farming power, and abilities within the Metaverse’s worlds.",
+                "buttons": {
+                    "hatch": "Hatch a duck",
+                    "buy": "Buy a duck"
                 },
-                "about_turtles": {
-                    "title": "Все о черепахах",
-                    "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles"
+                "links": {
+                    "about_ducks": {
+                        "title": "Everything about ducks"
+                    },
+                    "get_strong_duck": {
+                        "title": "How to get a strong duck"
+                    }
+                }
+            },
+            "tokens": {
+                "title": "2. Tokens",
+                "text": "Arkimals is a world with its own economy. We have several types of tokens here.",
+                "links": {
+                    "get_or_exchange_tokens": {
+                        "title": "How to get or exchange tokens"
+                    },
+                    "eggnomics": {
+                        "title": "EGGnomics",
+                        "link": "https://vk.com/@wavesprotocol-buduschee-tokena-egg"
+                    }
+                }
+            },
+            "monetization": {
+                "title": "3. Monetization Strategies",
+                "text": "Once you get yourself a strong duck, you will have several monetization strategies.",
+                "links": {
+                    "produce_eggs": {
+                        "title": "Farming: how to produce EGGs"
+                    },
+                    "sell_duck": {
+                        "title": "Marketpalce: how to sell a duck"
+                    },
+                    "duck_wars": {
+                        "title": "Duck Wars: How to send your duck into battles"
+                    }
+                }
+            },
+            "ducklings": {
+                "title": "4. Ducklings",
+                "text": "A duckling lets you raise a valuable NFT duck with less EGG than through direct purchase. You will also need the duckling to participate in some games. You get it for free, but once started, the duckling needs to be fed every 48 hours. You can buy feed only for tokens that you earned while playing.",
+                "buttons": {
+                    "hatch": "Hatch a Duckling"
                 },
-                "about_canines": {
-                    "title": "Все о собачьих",
-                    "link": "https://waves-ducks-1.gitbook.io/guides/canines"
+                "links": {
+                    "grow_duck": {
+                        "title": "How to grow a duck from a chick"
+                    }
+                }
+            },
+            "playAndEarn": {
+                "title": "5. Play and earn",
+                "text": "Arkimals Metaverse is a sprawling network of virtual worlds based on a unique NFT collection of funky Duck images. Acquire, develop and monetize your duck characters in different ways or get started absolutely free to receive real rewards in multiple play-to-earn modes.",
+                "links": {
+                    "duck_paper": {
+                        "title": "Duck Paper 2.0",
+                        "link": "https://medium.com/wavesprotocol/metaverse-duckpaper-f3e7fc9992b2"
+                    },
+                    "how_to_play_duck_wars": {
+                        "title": "How to play Duck Wars"
+                    }
+                }
+            },
+            "collective_farms": {
+                "title": "6. Collective Farms",
+                "text": "An additional strategy for those who do not want to dive deeply into the mechanics of the game. Invest in one of the collective farms and receive dividends.",
+                "buttons": {
+                    "invest": "Invest in Collective Farm"
                 },
-                "about_felines": {
-                    "title": "Все о кошачьих",
-                    "link": "https://waves-ducks-1.gitbook.io/guides/felines"
+                "links": {
+                    "invest": {
+                        "title": "How to invest"
+                    }
                 }
             }
-            },
-                "tokens": {
-                    "title": "2. Токены",
-                    "text": "Arkimals - это мир со своей экономикой. У нас здесь несколько типов токенов.",
-                    "links": {
-                        "get_or_exchange_tokens": {
-                            "title": "Как получить или обменять токены"
-                        },
-                        "eggnomics": {
-                            "title": "EGGномика",
-                            "link": "https://vk.com/@wavesprotocol-buduschee-tokena-egg"
-                        }
-                    }
+        },
+        "content": {
+            "metaverse": {
+                "main_token": {
+                    "title": "EGG / Main token",
+                    "text": "You need it to hatch or buy ducks, items, or invest in collective farms. Purchasable with a bank card or crypto, EGG can also be acquired as rewards in Metaverse or during marketing rounds."
                 },
-                "monetization": {
-                    "title": "3. Стратегии монетизации",
-                    "text": "Как только у вас появится сильная утка, у вас будет несколько стратегий монетизации.",
-                    "links": {
-                        "produce_eggs": {
-                            "title": "Фермерство: как производить EGG"
-                        },
-                        "sell_duck": {
-                            "title": "Маркетплейс: как продать утку"
-                        },
-                        "duck_wars": {
-                            "title": "Утиные войны: как отправить утку в битвы"
-                        }
-                    }
+                "transaction_token": {
+                    "title": "WAVES / Transaction token",
+                    "text": "Transaction fees can be paid either in WAVES or EGG. You can select the fee asset before signing a transaction."
                 },
-                "ducklings": {
-                    "title": "4. Утенки",
-                    "text": "Утенок позволяет вырастить ценную NFT утку с меньшими затратами EGG, чем при прямой покупке. Вам также понадобится утенок для участия в некоторых играх. Вы получаете его бесплатно, но как только начнете, утенка нужно кормить каждые 48 часов. Корм можно купить только за токены, заработанные в игре.",
-                    "buttons": {
-                        "hatch": "Вывести утенка"
-                    },
-                    "links": {
-                        "grow_duck": {
-                            "title": "Как вырастить утку из утенка"
-                        }
-                    }
-                },
-                "playAndEarn": {
-                    "title": "5. Играй и зарабатывай",
-                    "text": "Метавселенная Arkimals - это разветвленная сеть виртуальных миров, основанная на уникальной коллекции NFT изображений забавных уток. Приобретайте, развивайте и монетизируйте своих уток различными способами или начните абсолютно бесплатно, чтобы получать реальные награды в нескольких режимах игры на заработок.",
-                    "links": {
-                        "duck_paper": {
-                            "title": "Duck Paper 2.0",
-                            "link": "https://medium.com/wavesprotocol/metaverse-duckpaper-f3e7fc9992b2"
-                        },
-                        "how_to_play_duck_wars": {
-                            "title": "Как играть в Утиные войны"
-                        }
-                    }
-                },
-                "collective_farms": {
-                    "title": "6. Коллективные фермы",
-                    "text": "Дополнительная стратегия для тех, кто не хочет глубоко погружаться в механику игры. Инвестируйте в одну из коллективных ферм и получайте дивиденды.",
-                    "buttons": {
-                        "invest": "Инвестировать в коллективную ферму"
-                    },
-                    "links": {
-                        "invest": {
-                            "title": "Как инвестировать"
-                        }
-                    }
+                "share_token": {
+                    "title": "Collective farm share tokens",
+                    "text": "Special kind of tokens that entitles you to regular payouts in EGG. You get them as a reward for winning in Duck Wars or when investing directly in one of the collective farms."
                 }
             },
-            "content": {
+            "monetization": {
+                "farming": {
+                    "title": "Farming",
+                    "value": "up to {{price}} EGG/mo",
+                    "text": "Place the duck on a perch and get EGGs. The cost of the perch is 1 EGG. The farming power depends on rarity."
+                },
                 "metaverse": {
-                    "main_token": {
-                        "title": "EGG / Основной токен",
-                        "text": "Он нужен для выведения или покупки уток, предметов или инвестиций в коллективные фермы. Покупается с помощью банковской карты или криптовалюты, EGG также можно получить в качестве награды в Метавселенной или во время маркетинговых раундов."
-                    },
-                    "transaction_token": {
-                        "title": "WAVES / Транзакционный токен",
-                        "text": "Комиссии за транзакции можно оплачивать как в WAVES, так и в EGG. Вы можете выбрать актив для оплаты комиссии перед подписанием транзакции. WAVES также можно использовать для выведения Канины."
-                    },
-                    "share_token": {
-                        "title": "Токены доли коллективной фермы",
-                        "text": "Особый вид токенов, дающий право на регулярные выплаты в EGG. Вы получаете их в качестве награды за победу в Утиных войнах или при прямых инвестициях в одну из коллективных ферм."
-                    },
-                    "vEGG": {
-                        "title": "vEGG",
-                        "text": "vEGG - это внутриигровая версия токенов EGG. Это не торгуемый актив, но его можно использовать для покрытия большинства внутриигровых расходов."
-                    },
-                    "SPICE": {
-                        "title": "SPICE",
-                        "text": "Черепахи имеют уникальное преимущество в зарабатывании SPICE. Этот SPICE можно использовать для кормления утят или обменивать на свободном рынке. SPICE также можно заработать в AR Hunt."
-                    },
-                    "PETE": {
-                        "title": "PETE",
-                        "text": "PETE - это мем-токен, который поддерживает наше кошачье фермерство через стейкинг."
-                    }
+                    "title": "Metaverse",
+                    "value": "up to {{price}} CF/mo",
+                    "text": "Rent out or play with your duck as the main character in one of the Metaverse’s games and get rewards."
                 },
-                "monetization": {
-                    "farming": {
-                        "title": "Фермерство",
-                        "value": "до {{price}} EGG/мес",
-                        "text": "Поместите утку на насест и получайте EGG. Стоимость насеста - 1 EGG. Сила фермерства зависит от редкости."
-                    },
-                    "metaverse": {
-                        "title": "Метавселенная",
-                        "value": "до {{price}} CF/мес",
-                        "text": "Сдавайте в аренду или играйте с уткой в качестве главного персонажа в одной из игр Метавселенной и получайте награды."
-                    },
-                    "trade": {
-                        "title": "Торговля",
-                        "value": "до 140 EGG",
-                        "text": "Цена и спрос на утку зависят от ее генов, редкости, способности к разведению и разблокированных достижений."
-                    }
-                },
-                "collective_farms": {
-                    "table": {
-                        "apy": "APY",
-                        "reward": "Награда",
-                        "farm": "Ферма"
-                    },
-                    "info": "APY фермы может изменяться со временем в обоих направлениях. Некоторые фермы могут иметь долгосрочную стратегию, которая может повлиять на их текущие показатели."
+                "trade": {
+                    "title": "Trade",
+                    "value": "up to 140 EGG",
+                    "text": "The price and demand for a duck depend on its genes, rarity, breeding ability, and unlocked achievements."
                 }
+            },
+            "collective_farms": {
+                "table": {
+                    "apy": "APY",
+                    "reward": "Reward",
+                    "farm": "Farm"
+                },
+                "info": "Farm APY can change trough time in both direction. Some farms can have longterm strategy that possibly affect they current numbers."
             }
-        },
+        }
+    },
     "spencer": {
-            "game": "Arkimals - это игра на блокчейне Waves. Поэтому вам нужен Waves-кошелек, чтобы начать.",
-            "create_account": "Создать аккаунт Arkimals",
-            "details": "Подробнее здесь",
-            "tokens": "Вы можете сделать ставку в токенах BTC, ETH, USDT или WAVES.",
-            "bid": "Сделать ставку",
-            "claim_nft": "Получить NFT",
-            "wallet": "Победившая ставка получит утку {{name}} прямо в свой Waves-кошелек",
-            "step_1": "Шаг 1",
-            "step_2": "Шаг 2",
-            "step_3": "Шаг 3"
-        },
+        "game": "Arkimals is a game on the Waves blockchain. So, you need a Waves wallet to get started. ",
+        "create_account": "Create Arkimals account",
+        "details": "Details here",
+        "tokens": "You could place a bid in BTC, ETH, USDT or WAVES tokens. ",
+        "bid": "Place a bid",
+        "claim_nft": "Claim NFT",
+        "wallet": "The winning bid will receive the {{name}} Duck directly in their Waves wallet ",
+        "step_1": "Step 1",
+        "step_2": "Step 2",
+        "step_3": "Step 3"
+    },
     "buy_egg": {
         "balance": "Баланс: ",
         "buy_variants": {

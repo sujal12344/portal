@@ -4,7 +4,7 @@ import { isAddress } from '$shared/domain/guards';
 import CommonTurtlesService from '$shared/services/turtles';
 import { ITurtlesDetails } from '$shared/types';
 import { AnimalConnection, IAnimalDetailsV2 } from '$shared/types/animals';
-import { ITurtleDetailsV2, ITurtleDetailsLocked } from '$shared/types/turtles';
+import { ITurtleDetailsV2, ITurtleDetailsLocked, ITurtleUserPageWithPagination } from '$shared/types/turtles';
 import { urlString } from '$shared/utils';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
@@ -17,6 +17,7 @@ import scanService from '../scan';
 import turtlesBreedingService from '../turtles-breeding';
 import turtleFarmingService from '../turtles-farming';
 import turtlesIncubatorService from '../turtles-incubator';
+import { AxiosError } from 'axios';
 
 class FrontendTurtleService extends CommonTurtlesService {
     breedingService = turtlesBreedingService;
@@ -73,12 +74,16 @@ class FrontendTurtleService extends CommonTurtlesService {
         return data;
     };
 
-    fetchOneAnimalDetailsV2 = async (nftId: string): Promise<ITurtleDetailsV2> => {
+    fetchOneAnimalDetailsV2 = async (nftId: string): Promise<ITurtleDetailsLocked> => {
         const [turtles] = await Promise.all([this.getOneAnimalDetailsV2(nftId, true)]);
         return turtles;
     };
 
-    fetchUserPageTurtleV2 = async (address: addressId): Promise<ITurtleDetailsLocked[]> => {
+    fetchUserPageTurtleV2 = async (
+        address: addressId,
+        fetchNode = false,
+        unlocked = false,
+    ): Promise<ITurtleDetailsLocked[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -86,7 +91,7 @@ class FrontendTurtleService extends CommonTurtlesService {
             const { data } = await this.helperService.http.get(
                 urlString(`${API_URL}/v2/addresses/${address}/turtles/locked`),
                 {
-                    params: { size: 200_000 },
+                    params: { size: 200_000, fetchNode, unlocked },
                 },
             );
 
@@ -103,9 +108,48 @@ class FrontendTurtleService extends CommonTurtlesService {
             }));
 
             return allTurtlesFromUser;
+        } catch (error: unknown) {
+            if (error instanceof AxiosError) {
+                throw new Error(`[ERROR][FETCH USER PAGE TURTLES]: ${error.message}`);
+            } else {
+                console.error(error);
+                throw new Error('[ERROR][FETCH USER PAGE TURTLES]: unknown error');
+            }
+        }
+    };
+
+    fetchUserPageTurtleWithPagination = async (
+        address: addressId,
+        size = 200_000,
+        page = 1,
+    ): Promise<ITurtleUserPageWithPagination> => {
+        if (!isAddress(address)) {
+            return { data: [], pagination: { page: 1, pageSize: 16, totalSize: 1 } };
+        }
+        try {
+            const { data } = await this.helperService.http.get(
+                urlString(`${API_URL}/v2/addresses/${address}/turtles/locked`),
+                {
+                    params: { size, page },
+                },
+            );
+
+            const { data: result } = data;
+
+            const allTurtlesFromUser: ITurtleDetailsLocked[] = result.data.map((turtle: IAnimalDetailsV2) => ({
+                ...turtle,
+                onFarming: turtle.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.farming,
+                ),
+                onSale: turtle.locks.some(
+                    (lock: { assetId: string; dApp: string }) => lock.dApp === this.DAPPS_CONTRACTS.auction,
+                ),
+            }));
+
+            return { data: allTurtlesFromUser, pagination: result.pagination };
         } catch (error) {
             console.error('[ERROR][FETCH USER PAGE TURTLES]', error);
-            return [];
+            return { data: [], pagination: { page: 1, pageSize: 16, totalSize: 1 } };
         }
     };
 

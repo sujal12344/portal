@@ -10,7 +10,7 @@ import { EDuckTabs } from '$/types/duck';
 import { ETurtleTabs } from '$/types/turtle';
 import getUrl from '$/utils/getUrl';
 
-import { useCheckLock } from '../../hooks';
+import { useCheckDuckLock } from '../../hooks';
 import st from './LockedIfBusy.module.scss';
 
 interface IProps {
@@ -22,7 +22,7 @@ const LockedIfBusy: FC<IProps> = ({ className, children, animalType }) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
 
-    const isLocked = useCheckLock(animalType || AnimalType.DUCKS);
+    const isLocked = useCheckDuckLock();
 
     const { pathname } = useLocation();
     const isDuck = pathname.includes('duck');

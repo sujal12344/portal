@@ -1,6 +1,7 @@
-import { useMemo } from 'react';
+import { useQuery } from 'react-query';
 
 import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import { ONE_HOUR } from '$shared/constants';
 
 import caninesService from '$/services/api/canines/instance';
 import ducksService from '$/services/api/ducks';
@@ -21,6 +22,48 @@ export enum animalsEnum {
     FELINE = 'felines',
 }
 
+const fetchAnimalParams = async (
+    animalsType: AnimalType,
+    assetId?: string,
+    cacheTs?: number,
+    name = '',
+): Promise<IAnimalsParamsFromGenotype | undefined> => {
+    if (name)
+        switch (animalsType) {
+            case AnimalType.DUCKS: {
+                const duckParameters = ducksService.getDuckParametersFromGenotype(name, { assetId, cacheTs });
+                const { duckDetails, ...rest } = duckParameters;
+                const animalParameters = {
+                    ...rest,
+                    animalDetails: duckDetails,
+                };
+                return animalParameters;
+            }
+            case AnimalType.TURTLES:
+                return turtlesService.getAnimalParametersFromGenotype(name, { assetId, cacheTs });
+            case AnimalType.CANINES:
+                return caninesService.getAnimalParametersFromGenotype(name, { assetId, cacheTs }, animalsEnum.CANINE);
+            case AnimalType.FELINES:
+                return felinesService.getAnimalParametersFromGenotype(name, { assetId, cacheTs }, animalsEnum.FELINE);
+            case AnimalType.MUTANTS: {
+                const mutantParameters = mutantsService.getMutantParametersFromGenotype(name, { assetId, cacheTs });
+                const { mutantInfo, ...rest } = mutantParameters;
+                const animalParameters = {
+                    ...rest,
+                    animalDetails: mutantInfo,
+                };
+                return animalParameters;
+            }
+            default:
+                throw new Error('Unknown animal type');
+        }
+};
+const animalParamsQueryKey = (cacheTs: number | undefined, assetId = '') => [
+    'animal-params',
+    assetId,
+    String(cacheTs || ''),
+];
+
 const useAnimalParams = (
     details: IUseAnimalParams | undefined | null,
     animalsType?: AnimalType,
@@ -36,45 +79,16 @@ const useAnimalParams = (
         else if (shelf === 2) animalTypeWithMtnt = AnimalType.TURTLES;
     } else animalTypeWithMtnt = animalsType;
 
-    return useMemo(() => {
-        if (name) {
-            switch (true) {
-                case animalTypeWithMtnt === AnimalType.DUCKS: {
-                    const duckParameters = ducksService.getDuckParametersFromGenotype(name, { assetId, cacheTs });
-                    const { duckDetails, ...rest } = duckParameters;
-                    const animalParameters = {
-                        ...rest,
-                        animalDetails: duckDetails,
-                    };
-                    return animalParameters;
-                }
-                case animalTypeWithMtnt === AnimalType.TURTLES:
-                    return turtlesService.getAnimalParametersFromGenotype(name, { assetId, cacheTs });
-                case animalTypeWithMtnt === AnimalType.CANINES:
-                    return caninesService.getAnimalParametersFromGenotype(
-                        name,
-                        { assetId, cacheTs },
-                        animalsEnum.CANINE,
-                    );
-                case animalTypeWithMtnt === AnimalType.FELINES:
-                    return felinesService.getAnimalParametersFromGenotype(
-                        name,
-                        { assetId, cacheTs },
-                        animalsEnum.FELINE,
-                    );
-                case animalTypeWithMtnt === AnimalType.MUTANTS && !shelf: {
-                    const mutantParameters = mutantsService.getMutantParametersFromGenotype(name, { assetId, cacheTs });
-                    const { mutantInfo, ...rest } = mutantParameters;
-                    const animalParameters = {
-                        ...rest,
-                        animalDetails: mutantInfo,
-                    };
-                    return animalParameters;
-                }
-            }
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [assetId, name, cacheTs, animalsType]);
+    const { data } = useQuery(
+        animalParamsQueryKey(cacheTs, assetId),
+        () => fetchAnimalParams(animalTypeWithMtnt, assetId, cacheTs, name),
+        {
+            enabled: (!!assetId || !!name) && !!animalsType,
+            staleTime: ONE_HOUR,
+        },
+    );
+
+    return data;
 };
 
 export default useAnimalParams;

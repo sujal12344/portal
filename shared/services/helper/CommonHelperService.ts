@@ -141,9 +141,12 @@ abstract class CommonHelperService {
                 headersJson,
             );
             return data;
-        } catch (e) {}
-
-        return [];
+        } catch (error: unknown) {
+            if (error instanceof Error) {
+                throw new Error(`[ERROR][FETCH CONTRACT DATA]: ${error.message}`);
+            }
+            throw new Error('[ERROR][FETCH CONTRACT DATA]: An unknown error occurred');
+        }
     };
 
     /**

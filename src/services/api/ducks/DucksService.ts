@@ -23,6 +23,7 @@ import rentalDucksService from '../rental-ducks';
 import scanService from '../scan';
 import veggFarmingService from '../vegg-farming';
 import warsService from '../wars';
+import { AxiosError } from 'axios';
 
 class FrontendDucksService extends CommonDucksService {
     helperService = helperService;
@@ -182,7 +183,11 @@ class FrontendDucksService extends CommonDucksService {
         return result.data;
     };
 
-    fetchUserPageDucksV2 = async (address: addressId): Promise<IDuckDetailsLocked[]> => {
+    fetchUserPageDucksV2 = async (
+        address: addressId,
+        fetchNode = false,
+        unlocked = false,
+    ): Promise<IDuckDetailsLocked[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -190,11 +195,10 @@ class FrontendDucksService extends CommonDucksService {
             const { data } = await this.helperService.http.get<any>(
                 urlString(`${API_URL}/v2/addresses/${address}/ducks/locked`),
                 {
-                    params: { size: 200_000 },
+                    params: { size: 200_000, fetchNode, unlocked },
                 },
             );
             const { data: result } = data;
-
             const allDucksFromUser: IDuckDetailsLocked[] = result.data.map((duck: IDuckDetailsV2) => ({
                 ...duck,
                 onFarming: duck.locks.some(
@@ -218,9 +222,13 @@ class FrontendDucksService extends CommonDucksService {
             }));
 
             return allDucksFromUser;
-        } catch (error) {
-            console.error('[ERROR][FETCH USER PAGE DUCKS]', error);
-            return [];
+        } catch (error: unknown) {
+            if (error instanceof AxiosError) {
+                throw new Error(`[ERROR][FETCH USER PAGE DUCKS]: ${error.message}`);
+            } else {
+                console.error(error);
+                throw new Error('[ERROR][FETCH USER PAGE DUCKS]: unknown error');
+            }
         }
     };
 

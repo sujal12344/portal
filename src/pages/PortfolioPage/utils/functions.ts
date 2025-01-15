@@ -1,0 +1,199 @@
+import artefactService from '$/services/api/artefact';
+import { ANIMAL_PROPERTIES, WEARABLE_ITEM_GROUP } from '$shared/constants';
+import { ANIMAL_PREFIXES } from '$shared/enums';
+import { STAKEABLE_ITEMS } from '$shared/services/artefact';
+import { AnimalType } from '$shared/types/animals';
+import { AccountBoosterType, ArtefactType } from '$shared/types/artefacts';
+import { IArtefactV2 } from '$shared/types/items';
+import { IMutantDetailsLocked } from '$shared/types/mutants';
+import { singularize } from '$shared/utils';
+import { ModalConfigsFilterActions } from './types';
+
+type ItemWarArray = {
+    artefactId: string;
+    invested: number;
+    level: string;
+    type: string;
+    count: number;
+    status: string;
+    artefact: { id: string; level: number };
+};
+
+export const reduceListItemsArtifacts = (
+    arrayItems: IArtefactV2[],
+    excludedNames: string[] = [],
+): Array<{
+    item: IArtefactV2;
+    count: number;
+}> => {
+    const groupedItems = arrayItems.reduce(
+        (acc, item) => {
+            const name = item.name;
+            if (!acc[name]) {
+                acc[name] = { item, count: 0 };
+            }
+            acc[name].count++;
+            return acc;
+        },
+        {} as Record<string, { item: IArtefactV2; count: number }>,
+    );
+
+    const filteredItems = Object.values(groupedItems).filter(({ item }) => !excludedNames.includes(item.name));
+
+    const excludedItems = excludedNames
+        .filter((name) => arrayItems.some((item) => item.name === name))
+        .map((name) => ({
+            item: arrayItems.find((item) => item.name === name)!,
+            count: 0,
+        }));
+
+    return [...filteredItems, ...excludedItems].sort((a, b) => b.item.name.localeCompare(a.item.name));
+};
+
+export const reduceListItemsWar = (arrayItems: ItemWarArray[]): ItemWarArray[] => {
+    const reducedItemsArray = Object.values(
+        arrayItems.reduce((obj, item) => {
+            const level = item.level;
+            const artefactId = item.artefactId;
+            const invested = item.invested;
+            const type = item.type;
+            const status = item.status;
+            const artefact = { id: item.artefactId, level: item.level };
+
+            obj[level] = obj[level] || { level, artefactId, invested, type, status, artefact, count: 0 };
+
+            obj[level].count++;
+            return obj;
+        }, {}),
+    ) as ItemWarArray[];
+
+    return reducedItemsArray;
+};
+
+export const getBoosters = ({ accountBoosters, tab }) => {
+    const defaultRoutes = ['turtles', 'canines', 'felines', 'mutants', 'eagles'];
+    const showDefault = !defaultRoutes.includes(tab);
+
+    const isMistletoed = tab === 'canines' || tab === 'felines';
+
+    const isActiveBooster = accountBoosters.filter((booster) => booster === 'ART-XMISTL') as AccountBoosterType[];
+    const boosters = accountBoosters
+        ? accountBoosters.map((booster) => ({
+              isVisible: (!!booster && isMistletoed && isActiveBooster.includes(booster)) || (!!booster && showDefault),
+              tooltipText: `portfolio.tooltips.boosters.${booster.toLowerCase().replace('-', '_')}.description`,
+              icon: artefactService.getItemImage(booster),
+              title: `artefacts.types.${booster.toLowerCase().replace('-', '_')}.title`,
+              tooltipValues: '',
+          }))
+        : [];
+
+    return [...boosters];
+};
+
+export const allMutantFarmData = (mutants: IMutantDetailsLocked[]) => {
+    const mutantsToClaim = {
+        EGG: 0,
+        VEGG: 0,
+        SPICE: 0,
+        FEED: 0,
+    };
+    let userMutantsFarmingPower = 0;
+    let globalMutantsFarmingPower = 0;
+
+    mutants.forEach((mutant) => {
+        if (mutant.type !== ANIMAL_PREFIXES.MTNT) return;
+
+        if (mutant.farmingParams) {
+            Object.entries(mutant.farmingParams).forEach(([key, value]) => {
+                if (value && typeof value === 'object' && 'toClaim' in value) {
+                    mutantsToClaim[key] += value.toClaim;
+                }
+            });
+
+            globalMutantsFarmingPower = mutant.farmingParams.EGG.globalFarmingPower;
+        }
+
+        if (mutant.farmingPower) {
+            userMutantsFarmingPower += mutant.farmingPower;
+        }
+    });
+
+    return {
+        totalToClaim: mutantsToClaim,
+        userMutantsFarmingPower,
+        userShareMutantsFarmingPower: ((userMutantsFarmingPower / globalMutantsFarmingPower) * 100).toFixed(2),
+        globalMutantsFarmingPower,
+    };
+};
+
+export const selectModalTexts = (
+    configAction: ModalConfigsFilterActions,
+    t,
+    animalType?: AnimalType,
+    artefact?: IArtefactV2,
+) => {
+    let header = '';
+    let description = '';
+    const stakingItem = ANIMAL_PROPERTIES.find(({ animalType: type }) => animalType === type)?.stakingItem || '';
+    const stakingItemName = singularize(stakingItem, true);
+    const artefactName = artefact?.name.toLowerCase().replaceAll('-', '_');
+    if (configAction === ModalConfigsFilterActions.FARMING) {
+        header = t(`portfolio.modals.select.put_on_farming`, { item: t(`farmingItems.${stakingItemName}`) });
+    }
+    if (configAction === ModalConfigsFilterActions.FEED) {
+        header = t(`portfolio.modals.select.use_feed`);
+        description = t(`portfolio.modals.select.use_feed_description`);
+    }
+    if (configAction === ModalConfigsFilterActions.GLASSES) {
+        header = t(`portfolio.modals.select.select_duck`);
+        description = t(`portfolio.modals.select.wear_glasses_description`);
+    }
+    if (configAction === ModalConfigsFilterActions.MANTLE) {
+        header = t(`portfolio.modals.select.select_duck`);
+        description = t(`portfolio.modals.select.use_mantle_description`);
+    }
+    if (configAction === ModalConfigsFilterActions.MORE) {
+        header = t(`portfolio.modals.select.more_items`, { item: t(`artefacts.types.${artefactName}.title`) });
+
+        if (artefact?.name === 'ART-POTION') {
+            header = t(`portfolio.modals.select.select_duck`);
+            description = t(`portfolio.modals.select.use_potion_description`);
+        }
+        if (artefact?.name === 'ART-SNW_GLBES') {
+            // If include dog here maybe this can break UI (not sure).
+            header = t(`portfolio.modals.select.select_shake`, { item: t(`artefacts.types.${artefactName}.title`) });
+            description = t(`portfolio.modals.select.select_shake_description`);
+        }
+        if (artefact && STAKEABLE_ITEMS.includes(artefact.name as ArtefactType)) {
+            header = t(`portfolio.modals.select.stake_item`, { item: t(`artefacts.types.${artefactName}.title`) });
+        }
+        if (artefact && WEARABLE_ITEM_GROUP[artefact.name]) {
+            header = t(`portfolio.modals.select.select_to_wear`, { item: t(`artefacts.types.${artefactName}.title`) });
+            description = t(`portfolio.modals.select.select_to_wear_description`, {
+                item: t(`artefacts.types.${artefactName}.title`),
+            });
+        }
+    }
+    return { header, description };
+};
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const itemsTabIsEmpty = (obj: { arGlasses: number; [key: string]: any }): boolean => {
+    if (obj.arGlasses !== 0) return false;
+
+    for (const key in obj) {
+        if (key === 'arGlasses') continue;
+
+        const value = obj[key];
+
+        if (Array.isArray(value) && value.length > 0) {
+            return false;
+        }
+
+        if (typeof value === 'object' && value !== null && Object.keys(value).length > 0) {
+            return false;
+        }
+    }
+
+    return true;
+};

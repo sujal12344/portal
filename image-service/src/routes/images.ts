@@ -19,6 +19,7 @@ import wearablesService from '../services/WearablesService';
 import * as generator from '../services/imageGenerator';
 import { render } from '../utils';
 import { EAGLE_COLORS } from '$shared/constants/eagles';
+import { getEagleColor, onFarmingEagles } from '../domain/eagles';
 
 const WORLD = {
     [getAddress('HUNT_DAPP')]: Worlds.Hunt,
@@ -272,19 +273,48 @@ const getSvg = async (name: string, queryParams: ParsedQs): Promise<string> => {
     throw new Error('Not supported NFT type');
 };
 
+const buildDuckItems = (connections) => {
+    return connections.reduce((res, { item, type }) => {
+        res[type] = item.name;
+        return res;
+    }, {});
+};
+
+const determinePerchColor = (animal) => {
+    const isVeggFarming = onVeggFarming(animal) ? 'P' : null;
+    return onFarming(animal) ? getDuckColor(animal) : isVeggFarming;
+};
+
 imageRoutes.get('/ducks/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
+    const { name, connections, locks } = req.query;
 
     try {
-        const duck = await cacheService.fetchDuck(assetId);
-        const { name, connections, locks, exists } = duck;
+        let duck;
+        if (name && connections && locks) {
+            duck = {
+                name,
+                connections: JSON.parse(connections),
+                locks: JSON.parse(locks),
+                exists: true,
+            };
+        } else {
+            duck = await cacheService.fetchDuck(assetId);
+            if (!duck) throw new Error('Duck not found.');
+        }
+
+        const { name: duckName, connections: duckConnections, locks: duckLocks, exists } = duck;
+
         const grayscale = exists === false || req.query.filter === 'grayscale';
-        const genotype = name.split('-')[1];
-        const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
-        const isVeggFarming = onVeggFarming(duck) ? 'P' : null;
-        const perchColor = onFarming(duck) ? getDuckColor(duck) : isVeggFarming;
+
+        const genotype = duckName.split('-')[1];
+
+        const items = buildDuckItems(duckConnections);
+
+        const perchColor = determinePerchColor(duck);
+
         const druck = getDruckParam(assetId);
-        const world = getWorld(locks);
+        const world = getWorld(duckLocks);
 
         const svgBody = generator.generateDuckFromGenotype(genotype, {
             perchColor,
@@ -293,7 +323,6 @@ imageRoutes.get('/ducks/:assetId.:type', async (req: any, res: any) => {
             items,
             grayscale,
         });
-
         await render(svgBody, type, res);
     } catch (e) {
         return res.status(404).send(e.message);
@@ -302,13 +331,27 @@ imageRoutes.get('/ducks/:assetId.:type', async (req: any, res: any) => {
 
 imageRoutes.get('/turtles/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
+    const { name, connections, locks } = req.query;
 
     try {
-        const turtle = await cacheService.fetchTurtle(assetId);
-        const { name, connections, exists } = turtle;
+        let turtle;
+
+        if (name && connections && locks) {
+            turtle = {
+                name,
+                connections: JSON.parse(connections),
+                locks: JSON.parse(locks),
+                exists: true,
+            };
+        } else {
+            turtle = await cacheService.fetchTurtle(assetId);
+            if (!turtle) throw new Error('Turtle not found.');
+        }
+
+        const { name: turtleName, connections: turtleConnections, exists } = turtle;
         const grayscale = exists === false || req.query.filter === 'grayscale';
-        const genotype = name.split('-')[1];
-        const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
+        const genotype = turtleName.split('-')[1];
+        const items = turtleConnections.reduce((res, { item, type }) => ({ ...res, [type]: item.name }), {});
         const beachColor = onFarmingTurtles(turtle) ? getTurtleColor(turtle) : null;
 
         const svgBody = generator.generateTurtleFromGenotype(genotype, {
@@ -325,12 +368,24 @@ imageRoutes.get('/turtles/:assetId.:type', async (req: any, res: any) => {
 
 imageRoutes.get('/mutants/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
+    const { name, connections, locks } = req.query;
+
     try {
-        const mutant = await cacheService.fetchMutant(assetId);
-        const { connections, name } = mutant;
-        // const grayscale = exists === false || req.query.filter === 'grayscale';
-        const genotype = name.split('-')[1];
-        const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
+        let mutant;
+        if (name && connections) {
+            mutant = {
+                name,
+                connections: JSON.parse(connections),
+                locks: JSON.parse(locks),
+            };
+        } else {
+            mutant = await cacheService.fetchMutant(assetId);
+            if (!mutant) throw new Error('Mutant not found.');
+        }
+
+        const { name: mutantName, connections: mutantConnections } = mutant;
+        const genotype = mutantName.split('-')[1];
+        const items = mutantConnections.reduce((res, { item, type }) => ({ ...res, [type]: item.name }), {});
         const mutariumColor = onFarmingMutants(mutant) ? getMutantColor(mutant) : null;
 
         const svgBody = generator.generateMutantFromGenotype(genotype, {
@@ -347,14 +402,29 @@ imageRoutes.get('/mutants/:assetId.:type', async (req: any, res: any) => {
 
 imageRoutes.get('/felines/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
+    const { name, connections, locks } = req.query;
 
     try {
-        const felines = await cacheService.fetchFelines(assetId);
-        const { name, connections, exists } = felines;
+        let felines;
+
+        if (name && connections && locks) {
+            felines = {
+                name,
+                connections: JSON.parse(connections),
+                locks: JSON.parse(locks),
+                exists: true,
+            };
+        } else {
+            felines = await cacheService.fetchFelines(assetId);
+            if (!felines) throw new Error('Felines not found.');
+        }
+
+        const { name: felineName, connections: felineConnections, exists } = felines;
         const grayscale = exists === false || req.query.filter === 'grayscale';
-        const genotype = name.split('-')[1];
-        const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
+        const genotype = felineName.split('-')[1];
+        const items = felineConnections.reduce((res, { item, type }) => ({ ...res, [type]: item.name }), {});
         const battlegroundColor = onFarmingFelines(felines) && getFelineColor(felines);
+
         const svgBody = generator.generateFelineFromGenotype(genotype, {
             battlegroundColor,
             items,
@@ -369,13 +439,27 @@ imageRoutes.get('/felines/:assetId.:type', async (req: any, res: any) => {
 
 imageRoutes.get('/canines/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
+    const { name, connections, locks } = req.query;
 
     try {
-        const canines = await cacheService.fetchCanines(assetId);
-        const { name, connections, exists } = canines;
+        let canines;
+
+        if (name && connections && locks) {
+            canines = {
+                name,
+                connections: JSON.parse(connections),
+                locks: JSON.parse(locks),
+                exists: true,
+            };
+        } else {
+            canines = await cacheService.fetchCanines(assetId);
+            if (!canines) throw new Error('Canines not found.');
+        }
+
+        const { name: canineName, connections: canineConnections, exists } = canines;
         const grayscale = exists === false || req.query.filter === 'grayscale';
-        const genotype = name.split('-')[1];
-        const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
+        const genotype = canineName.split('-')[1];
+        const items = canineConnections.reduce((res, { item, type }) => ({ ...res, [type]: item.name }), {});
         const dockingColor = onFarmingCanines(canines) && getCanineColor(canines);
 
         const svgBody = generator.generateCanineFromGenotype(genotype, {
@@ -392,14 +476,28 @@ imageRoutes.get('/canines/:assetId.:type', async (req: any, res: any) => {
 
 imageRoutes.get('/eagles/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
+    const { name, connections, locks } = req.query;
 
     try {
-        const eagles = await cacheService.fetchEagle(assetId);
-        const { name, connections, exists } = eagles;
+        let eagles;
+
+        if (name && connections && locks) {
+            eagles = {
+                name,
+                connections: JSON.parse(connections),
+                locks: JSON.parse(locks),
+                exists: true,
+            };
+        } else {
+            eagles = await cacheService.fetchEagle(assetId);
+            if (!eagles) throw new Error('Eagles not found.');
+        }
+
+        const { name: eagleName, connections: eagleConnections, exists } = eagles;
         const grayscale = exists === false || req.query.filter === 'grayscale';
-        const genotype = name.split('-')[1];
-        const items = connections.reduce((res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }), {});
-        const stakeItemColor = onFarmingCanines(eagles) && getCanineColor(eagles);
+        const genotype = eagleName.split('-')[1];
+        const items = eagleConnections.reduce((res, { item, type }) => ({ ...res, [type]: item.name }), {});
+        const stakeItemColor = onFarmingEagles(eagles) && getEagleColor(eagles);
 
         const svgBody = generator.generateEagleFromGenotype(genotype, {
             stakeItemColor,
@@ -415,11 +513,25 @@ imageRoutes.get('/eagles/:assetId.:type', async (req: any, res: any) => {
 
 imageRoutes.get('/ducklings/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
+    const { name, growth, feedNeeded } = req.query;
 
     try {
-        const duckling = await cacheService.fetchDuckling(assetId);
+        let duckling;
+
+        if (name && growth && feedNeeded) {
+            duckling = {
+                name,
+                growth: growth,
+                feedNeeded: feedNeeded,
+            };
+        } else {
+            duckling = await cacheService.fetchDuckling(assetId);
+            if (!duckling) throw new Error('Duckling not found.');
+        }
+
         const growPercentage = duckling.growth / duckling.feedNeeded;
         const stage = Math.trunc(growPercentage / 0.25) + 1;
+
         const svgBody = generator.generateDuckling(duckling.name, { stage: limit(1, 4, stage) });
 
         await render(svgBody, type, res);
@@ -430,8 +542,15 @@ imageRoutes.get('/ducklings/:assetId.:type', async (req: any, res: any) => {
 
 imageRoutes.get('/items/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
+    const { name } = req.query;
+    let item;
+
     try {
-        const item = await cacheService.fetchItem(assetId);
+        if (name) {
+            item = { name };
+        } else {
+            item = await cacheService.fetchItem(assetId);
+        }
         const svgBody = generator.generateItem(item.name);
         await render(svgBody, type, res);
     } catch (e) {

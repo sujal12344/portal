@@ -5,7 +5,8 @@ import { isAddress } from '$shared/domain/guards';
 import { Worlds } from '$shared/enums';
 import CommonScanService from '$shared/services/scan';
 import { AssetDetails, ITurtlesDetails, WithAchievements, WithRarityParams } from '$shared/types';
-import { IAnimalDetails, IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import { AnimalConnection, IAnimalDetails, IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import { NftLocks } from '$shared/types/assets';
 import { ITurtleDetailsLocked } from '$shared/types/turtles';
 import { attempt, capitalize, getUrlToPNGithTimeStamp, getUrlToSVGWithTimeStamp, split, urlString } from '../../utils';
 import CommonAssetsService from '../assets';
@@ -120,6 +121,25 @@ abstract class CommonTurtlesService {
         return `${this.APP_URL}/img/metaverse/${getUrlToPNGithTimeStamp('turtlelization_img')}`;
     };
 
+    getAnimalImageByData = (
+        assetId: duckId | null | undefined,
+        name: string,
+        connections: Omit<AnimalConnection, 'animalId'>[],
+        locks: NftLocks[],
+        params: { filter?: 'grayscale'; cacheTs?: number } = {},
+    ) => {
+        return urlString(
+            `${this.IMAGES_SERVICE_URL}/api${params.cacheTs ? '/uncached' : ''}/turtles/${assetId}.svg`,
+            {
+                filter: params.filter,
+                name,
+                connections: JSON.stringify(connections),
+                locks: JSON.stringify(locks),
+            },
+            params.cacheTs ? `t=${params.cacheTs}` : '',
+        );
+    };
+
     getOneAnimal = async (callerAddress: addressId, hatchTxId: txId): Promise<AssetDetails & WithRarityParams> => {
         const turtleId = await attempt(
             () => this.turtlesIncubatorService.fetchAnimalIdByHatchTx(callerAddress, hatchTxId),
@@ -182,6 +202,44 @@ abstract class CommonTurtlesService {
             image: assetId
                 ? this.getAnimalImageByAssetId(assetId, { cacheTs })
                 : this.getImageByGenotype(`${genoType}-${generationColor}`),
+            name: this.getAnimalNameFromGene(genoType),
+        };
+        const fullColor = TURTLE_COLORS[color];
+        const fullColorName = TurtleColorNames[color];
+
+        return {
+            genoType,
+            generation,
+            color,
+            animalDetails,
+            fullColor,
+            generationName,
+            bgColor,
+            fullColorName,
+            generationNumber: generationNumber ? generationNumber.toString() : '',
+        };
+    };
+
+    getAnimalParameters = (
+        name: string,
+        assetId: string,
+        connections: Omit<AnimalConnection, 'animalId'>[],
+        locks: NftLocks[],
+        { cacheTs }: { cacheTs?: number } = {},
+    ): IAnimalsParamsFromGenotype => {
+        const [, genoType, generationColor] = name.split('-');
+        const generation = generationColor[0];
+        const color = generationColor[1];
+        const {
+            name: generationName,
+            number: generationNumber,
+            color: bgColor,
+        } = TURTLE_GENERATION_NAMES.hasOwnProperty(generation)
+            ? TURTLE_GENERATION_NAMES[generation]
+            : { name: generation, number: 'N/A', color: 'bg-inverse' };
+
+        const animalDetails = {
+            image: this.getAnimalImageByData(assetId, name, connections, locks, { cacheTs }),
             name: this.getAnimalNameFromGene(genoType),
         };
         const fullColor = TURTLE_COLORS[color];

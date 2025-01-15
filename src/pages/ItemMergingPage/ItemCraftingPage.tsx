@@ -67,7 +67,7 @@ const ItemCraftPage = (): JSX.Element => {
 
     const getDucklings = async () => {
         try {
-            const { data: babyDucks } = await babyDuckService.fetchBabyDucksForAddress(userAddress);
+            const babyDucks = await babyDuckService.fetchBabyDucksForAddress(userAddress);
             const mostGrowthBabies = babyDucks.filter((baby) => baby.startPercentage !== undefined);
             const formatedDucklings = mostGrowthBabies.map((ducklings) => {
                 if (ducklings.growth <= 10) {

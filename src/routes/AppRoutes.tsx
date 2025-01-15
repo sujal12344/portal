@@ -14,7 +14,8 @@ import StatsPlayerDetails from '$/pages/StatsPlayersDetails';
 const Guide = lazy(() => import('../pages/GuidePage'));
 const Onboarding = lazy(() => import('../pages/OnboardingPage'));
 const PlayAndEarnModal = lazy(() => import('../pages/PlayAndEarnPage'));
-const Portfolio = lazy(() => import('../components/old-pages/Portfolio/Portfolio'));
+// const Portfolio = lazy(() => import('../components/old-pages/Portfolio/Portfolio'));
+const PortfolioV2 = lazy(() => import('../pages/PortfolioPage'));
 const DuckPage = lazy(() => import('../pages/DuckPage'));
 const TurtlePage = lazy(() => import('../pages/TurtlePage'));
 const AnimalPage = lazy(() => import('../pages/AnimalPage'));
@@ -84,7 +85,8 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.CHOOSE_DUCK} component={ChooseDuckPage} />
                     <Route path={ROUTES.LOST} component={LostPage} />
                     <Route path={ROUTES.NO_WINNER} component={NoWinnersPage} />
-                    <Route path={ROUTES.FARM} component={Portfolio} />
+                    {/* <Route path={ROUTES.FARM} component={Portfolio} /> */}
+                    <Route path={ROUTES.NEW_FARM} component={PortfolioV2} />
                     <Route path={ROUTES.DUCKLING} component={DucklingPage} />
                     <Route path={ROUTES.REBIRTH} component={Rebirth} />
                     <Route path={ROUTES.REBIRTH_TURTLE} component={Rebirth} />

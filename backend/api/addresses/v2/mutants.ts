@@ -7,12 +7,12 @@ import { logError } from '$shared/services/log';
 import addressGuard from '../../../middlewares/address-guard';
 import cacheService from '../../../services/CacheService';
 import mutantsService from '../../../services/MutantsService';
-import { parsePagination, parseSort, parseStringArray } from '../../../utils';
+import { parsePagination, parseSort, parseStringArray, parseUnlocked } from '../../../utils';
 
 const addressMutantsRouter = express.Router();
 
 const STAKING_CONTRACTS = {
-    farming: getAddress('MUTANT_FARMING_DAPP'),
+    farming: getAddress('MUTANTS_FARMING_DAPP'),
 };
 
 const parseFilters = (req: Request): { on: string[] } => {
@@ -28,8 +28,9 @@ addressMutantsRouter.get('/:address/mutants/locked', addressGuard, async (req, r
     const { page, size } = parsePagination(req);
     // const details: boolean = parseDetails(req);
     const sort = parseSort(req);
+    const unlocked = parseUnlocked(req);
     try {
-        const mutants = await mutantsService.fetchMutantsOnAddress(address, { on, page, size }, sort);
+        const mutants = await mutantsService.fetchMutantsOnAddress(address, { on, page, size, unlocked }, sort);
 
         return res.status(200).json({ data: mutants, error: null });
     } catch (error) {

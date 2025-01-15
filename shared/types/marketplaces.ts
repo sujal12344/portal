@@ -153,7 +153,7 @@ export interface ICachedMarketplaceTurtleV2 {
     lockedAt: Date;
     issueNumber: number;
     offspring: string;
-    connections: AnimalConnection;
+    connections: AnimalConnection[];
 }
 
 export interface ICachedMarketplaceMutant {

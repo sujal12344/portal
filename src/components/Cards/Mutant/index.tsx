@@ -22,6 +22,7 @@ import { Card, CardTemplate } from '../Card';
 import { getButtonDisabled, getButtonText, getOnClick } from './config';
 import st from './Mutant.module.scss';
 import MutantCoverContent from './MutantCoverContent';
+import useAnimalParamsV2 from '$/hooks/animals/useAnimalParamsV2';
 
 export interface IProps {
     isAuth?: boolean;
@@ -89,7 +90,7 @@ const Mutant: FC<IProps> = (props) => {
         animalDetails,
         generationName,
         generationNumber,
-    } = useAnimalParams(params, AnimalType.MUTANTS, undefined, { cacheTs }) || {};
+    } = useAnimalParamsV2(params, AnimalType.MUTANTS, undefined, { cacheTs }) || {};
     const href = to || getUrl(ROUTES.MUTANT, { nftId: assetId, tab: EMutantTabs.MAIN });
     const { name: title, image } = animalDetails || {};
     const farmData = farmingParams?.estimatedFarmingPower;

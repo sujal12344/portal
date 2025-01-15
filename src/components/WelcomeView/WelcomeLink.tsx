@@ -10,9 +10,10 @@ interface Props {
     icon: string;
     color?: ButtonColor;
     external?: boolean;
+    params?: { [key: string]: string | number };
 }
 
-const WelcomeLink = ({ title, color, icon, href, external }: Props): JSX.Element => {
+const WelcomeLink = ({ title, color, icon, href, external, params }: Props): JSX.Element => {
     const { t } = useTranslation();
 
     return (
@@ -26,7 +27,7 @@ const WelcomeLink = ({ title, color, icon, href, external }: Props): JSX.Element
             color={color}
             startIcon={<img src={icon} alt={t(title)} />}
         >
-            {t(title)}
+            {t(title, params)}
         </Button>
     );
 };

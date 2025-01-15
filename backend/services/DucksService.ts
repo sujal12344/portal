@@ -68,7 +68,9 @@ class BackendDucksService extends CommonDucksService {
             newurl?: boolean;
         },
         sort?: Sort,
+        fetchNode = false,
     ): Promise<{ data: EnrichedDuck[] | Duck[] | veggEnrichedDuck[]; pagination: Pagination }> => {
+        console.log(filters);
         const { unlocked, on, rentedByMe, size, page, newurl } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersDucks(
             address,
@@ -78,7 +80,7 @@ class BackendDucksService extends CommonDucksService {
 
         if (filters.details && !rentedByMe) {
             const eggPrdInfo = newurl
-                ? await this.productionService.addEggProductionAlternate(data)
+                ? await this.productionService.addEggProductionAlternate(data, fetchNode)
                 : await this.productionService.addEggProduction(data);
 
             const allInfo = newurl

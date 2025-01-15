@@ -1,0 +1,23 @@
+.mainContainer {
+    display: flex;
+    align-self: center;
+    justify-self: center;
+    align-items: center;
+    gap: 10px;
+
+    .button {
+        padding: 6px 14px;
+        border-radius: 10px;
+        background-color: #353b47;
+        border: 1px solid #353b47;
+        color: #fff;
+
+        &:disabled {
+            cursor: default;
+        }
+    }
+
+    .activeButton {
+        background-color: #3377ff;
+    }
+}

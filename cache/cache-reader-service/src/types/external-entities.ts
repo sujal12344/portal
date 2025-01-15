@@ -1,4 +1,5 @@
 import { Nft } from '../../../cache-common/models';
+import { PortfolioClassRoutesNames } from '../../../cache-common/types';
 
 export interface BidEntity {
     bidId: string;
@@ -156,3 +157,7 @@ export interface FarmStats {
     canBreed: boolean;
     exists: boolean;
 }
+
+export type HasAnimal = {
+    [Key in (typeof PortfolioClassRoutesNames)[keyof typeof PortfolioClassRoutesNames]]: boolean;
+};

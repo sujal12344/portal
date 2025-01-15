@@ -4,7 +4,7 @@ import { ReactNode } from 'react';
 import { TFunction, Trans } from 'react-i18next';
 import { generatePath } from 'react-router-dom';
 
-import { AnimalType, IAnimalDetailsLocked, IAnimalDetailsV2 } from '$shared/types/animals';
+import { AllAnimalProps, AnimalType, IAnimalDetailsLocked, IAnimalDetailsV2 } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
 import { Props as ButtonProps } from '$/components/common/Button';
@@ -24,7 +24,7 @@ import st from './TabMain.module.scss';
 
 interface IGetActions {
     isOwnedByCurrentAddress: boolean;
-    data: IAnimalDetailsV2 & IAnimalDetailsLocked;
+    data: AllAnimalProps;
     // marketPrice: number;
     nftId: string;
     t: TFunction;
@@ -104,7 +104,7 @@ export const getActions = ({
 };
 
 type IGetStatistics = {
-    data: IAnimalDetailsV2;
+    data: AllAnimalProps;
     t: TFunction;
     i18n: i18n;
 };

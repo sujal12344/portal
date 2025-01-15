@@ -1,3 +1,6 @@
+import { AnimalConnection } from './animals';
+import { NftLocks } from './assets';
+
 export interface HatchingTurtlesParams {
     txId: txId;
     address: addressId;
@@ -56,6 +59,15 @@ export interface ITurtleDetailsLocked extends ITurtleDetailsV2 {
     onSale?: boolean;
     // TODO: check if rental is correct
     inRental?: boolean;
+}
+
+export interface ITurtleUserPageWithPagination {
+    data: ITurtleDetailsLocked[];
+    pagination: {
+        page: number;
+        pageSize: number;
+        totalSize: number;
+    };
 }
 
 export interface ITurtleParameters {
@@ -118,8 +130,8 @@ export interface ITurtleDetailsV2 {
     type: string;
     owner: string;
     exists: boolean;
-    connections: any[];
-    locks: any[];
+    connections: AnimalConnection[];
+    locks: NftLocks[];
     farmingParams?: {
         withdrawnAmount?: number;
         lastCheckFarmedAmount?: number; // could have some props that turtles don't use here
@@ -129,5 +141,5 @@ export interface ITurtleDetailsV2 {
         claimed?: number;
     };
     eggProduction?: string;
-    basePower?: number;
+    basePower: number;
 }

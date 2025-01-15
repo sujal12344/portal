@@ -100,6 +100,10 @@ body {
     border-color: $lightBgColor !important;
 }
 
+.portfolio-filter-event {
+    background-color: $lightBgColor !important;
+}
+
 .component-button-event {
     &:not(.card-component-event .component-button-event) {
         background-color: $lightBgColor !important;

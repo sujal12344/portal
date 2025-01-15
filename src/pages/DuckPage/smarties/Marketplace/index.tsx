@@ -13,6 +13,8 @@ import { EDuckTabs } from '$/types/duck';
 
 import useInitAuction from './hooks';
 import st from './Marketplace.module.scss';
+import { singularize } from '$shared/utils';
+import { AnimalType } from '$shared/types/animals';
 
 const Marketplace: FC = () => {
     const history = useHistory();
@@ -38,7 +40,7 @@ const Marketplace: FC = () => {
         comment: optionalComment,
         assetId,
         disabled,
-        animalType: animalType.toUpperCase(),
+        animalType: singularize(animalType).toUpperCase() as AnimalType,
         onTradeSendStart: () => setDisabled(true),
         onTradeSendSuccess: async () => {
             await queryClient.invalidateQueries([`${animalType}-details`, nftId]);

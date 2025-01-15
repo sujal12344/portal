@@ -68,6 +68,7 @@ body {
 body {
     font-size: $font-size;
     font-family: 'Suisse Intl', 'Arial', sans-serif;
+    overflow-x: hidden; // We don't have pages that need vertical scrolling, the ones that do are because they are bugged in some screen dimension.
 
     &.body-lock {
         overflow: hidden;

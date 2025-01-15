@@ -1,4 +1,5 @@
-import { AssetDetails } from './assets';
+import { AnimalConnection } from './animals';
+import { AssetDetails, NftLocks } from './assets';
 import { AuctionDetails } from './auctions';
 import { IFarmParamsMutant } from './farms';
 import { MutantAchievements } from './scan';
@@ -82,8 +83,8 @@ export interface IMutantDetailsV2 {
     type: string;
     owner: string;
     exists: boolean;
-    connections: any[];
-    locks: any[];
+    connections: AnimalConnection[];
+    locks: NftLocks[];
     basePower?: number;
     farmingPower?: number;
     farmingParams: {
@@ -100,6 +101,15 @@ export interface IMutantDetailsV2 {
 export interface IMutantDetailsLocked extends IMutantDetailsV2 {
     onFarming?: boolean;
     onSale?: boolean;
+}
+
+export interface IMutantUserPageWithPagination {
+    data: IMutantDetailsLocked[];
+    pagination: {
+        page: number;
+        pageSize: number;
+        totalSize: number;
+    };
 }
 
 export interface MutantAssetsFarmingParams {

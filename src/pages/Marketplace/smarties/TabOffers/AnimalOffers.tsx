@@ -121,7 +121,7 @@ const AnimalOffers = (): JSX.Element => {
                             params={item as unknown as IAnimalDetailsV2}
                             footer={footer}
                             overlay={<UnusedItemTooltip {...itemStrategy} />}
-                            animal={singularize(animalType).toUpperCase() as AnimalType}
+                            animalType={singularize(animalType).toUpperCase() as AnimalType}
                         >
                             <CardContent data={itemStrategy} />
                         </Animal>

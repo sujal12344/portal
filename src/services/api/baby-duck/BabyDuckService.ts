@@ -22,12 +22,12 @@ class FrontendBabyDuckService extends CommonBabyDuckService {
      * @param {addressId} address
      * @return {Promise<IDuckling>}
      */
-    fetchBabyDucksForAddress = async (address: addressId): Promise<EntityListResponse<Duckling>> => {
+    fetchBabyDucksForAddress = async (address: addressId): Promise<Duckling[]> => {
         const { data } = await this.helperService.http.get<EntityListResponse<Duckling>>(
             urlString(`${API_URL}/v2/addresses/${address}/ducklings`, { size: 1000 }),
         );
 
-        return data;
+        return data.data;
     };
 
     fetchFaultyBabyDucks = async (): Promise<FaultyDuckling[]> => {

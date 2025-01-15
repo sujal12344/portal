@@ -16,6 +16,18 @@ const ROUTES = {
     LANDING_HUNT_LAUNCH: '/hunt/testimonials',
 
     FARM: '/portfolio/:address/:tab?',
+    NEW_FARM: '/portfolio/:address/:tab/:page?',
+    NEW_FARM_DUCKS: '/portfolio/:address/ducks/:tab/:page?',
+    NEW_FARM_TURTLES: '/portfolio/:address/turtles/:tab/:page?',
+    NEW_FARM_MUTANTS: '/portfolio/:address/mutants/:tab/:page?',
+    NEW_FARM_CANINES: '/portfolio/:address/canines/:tab/:page?',
+    NEW_FARM_FELINES: '/portfolio/:address/felines/:tab/:page?',
+    NEW_FARM_EAGLES: '/portfolio/:address/eagles/:tab/:page?',
+    NEW_FARM_DUCKLINGS: '/portfolio/:address/ducklings/:tab/:page?',
+    NEW_FARM_SHAKE_IT: '/portfolio/:address/shake-it/:page?',
+    NEW_FARM_REBIRTH: '/portfolio/:address/rebirths/:tab/:page?',
+    NEW_FARM_ITEMS: '/portfolio/:address/items',
+
     HATCH_DUCK: '/hatch-duck',
     HATCH_TURTLE: '/hatch-turtle',
     HATCH_CANINE: '/hatch-canine',

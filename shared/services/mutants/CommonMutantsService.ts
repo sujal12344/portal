@@ -4,6 +4,8 @@ import { getAddress } from '$shared/domain/constants';
 import { isAddress } from '$shared/domain/guards';
 import { Worlds } from '$shared/enums';
 import { AssetDetails, WithAchievements, WithRarityParams } from '$shared/types';
+import { AnimalConnection, IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import { NftLocks } from '$shared/types/assets';
 import { IMutantDetails, IMutantDetailsLocked, IMutantParamsFromGenotype } from '$shared/types/mutants';
 import {
     attempt,
@@ -45,7 +47,7 @@ abstract class CommonMutantsService {
 
     getMutantNameFromGene = (geneString: string) => {
         const gene = geneString.startsWith('MTNT-') ? split(geneString, '-')[1] : geneString;
-        let genePairs: string[] = [];
+        const genePairs: string[] = [];
         for (let i = 0; i < gene.length; i += 2) {
             genePairs.push(gene.slice(i, i + 2));
         }
@@ -325,6 +327,25 @@ abstract class CommonMutantsService {
         return `${this.APP_URL}/img/metaverse/${getUrlToPNGithTimeStamp('ducklization_img')}`;
     };
 
+    getAnimalImageByData = (
+        assetId: duckId | null | undefined,
+        name: string,
+        connections: Omit<AnimalConnection, 'animalId'>[],
+        locks: NftLocks[],
+        params: { filter?: 'grayscale'; cacheTs?: number } = {},
+    ) => {
+        return urlString(
+            `${this.IMAGES_SERVICE_URL}/api${params.cacheTs ? '/uncached' : ''}/mutants/${assetId}.svg`,
+            {
+                filter: params.filter,
+                name,
+                connections: JSON.stringify(connections),
+                locks: JSON.stringify(locks),
+            },
+            params.cacheTs ? `t=${params.cacheTs}` : '',
+        );
+    };
+
     getMutantParametersFromGenotype = (
         name: string,
         { assetId, cacheTs }: { assetId?: string; cacheTs?: number } = {},
@@ -354,6 +375,44 @@ abstract class CommonMutantsService {
             generation,
             color,
             mutantInfo,
+            fullColor,
+            generationName,
+            bgColor,
+            fullColorName,
+            generationNumber: generationNumber ? generationNumber.toString() : '',
+        };
+    };
+
+    getAnimalParameters = (
+        name: string,
+        assetId: string,
+        connections: Omit<AnimalConnection, 'animalId'>[],
+        locks: NftLocks[],
+        { cacheTs }: { cacheTs?: number } = {},
+    ): IAnimalsParamsFromGenotype => {
+        const [, genoType, generationColor] = name.split('-');
+        const generation = generationColor[0];
+        const color = generationColor[1];
+        const {
+            name: generationName,
+            number: generationNumber,
+            color: bgColor,
+        } = MUTANT_GENERATION_NAMES.hasOwnProperty(generation)
+            ? MUTANT_GENERATION_NAMES[generation]
+            : { name: generation, number: 'N/A', color: 'bg-inverse' };
+
+        const animalDetails = {
+            image: this.getAnimalImageByData(assetId, name, connections, locks, { cacheTs }),
+            name: this.getMutantNameFromGene(genoType),
+        };
+        const fullColor = MUTANT_COLORS[color];
+        const fullColorName = MutantColorNames[color];
+
+        return {
+            genoType,
+            generation,
+            color,
+            animalDetails,
             fullColor,
             generationName,
             bgColor,

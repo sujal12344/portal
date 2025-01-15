@@ -61,7 +61,7 @@ const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
 const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
 const WEARABLES_DAPP_ADDRESS = getAddress('WEARABLES_DAPP');
 const ACCOUNT_BOOSTER_DAPP_ADDRESS = getAddress('ACCOUNT_BOOSTER_DAPP');
-const MUTANT_FARMING_DAPP = getAddress('MUTANT_FARMING_DAPP');
+const MUTANTS_FARMING_DAPP = getAddress('MUTANTS_FARMING_DAPP');
 const MARKETPLACE_PROXY_ADDRESS = getAddress('MARKETPLACE_PROXY');
 const DUCK_REBIRTH_DAPP_ADDRESS = getAddress('DUCK_REBIRTH_DAPP');
 const TURTLE_REBIRTH_DAPP_ADDRESS = getAddress('TURTLE_REBIRTH_DAPP');
@@ -144,7 +144,7 @@ class AuthenticationService {
             asset: PETE_ASSET_ID,
         },
         [AnimalType.MUTANTS]: {
-            dapp: MUTANT_FARMING_DAPP,
+            dapp: MUTANTS_FARMING_DAPP,
             asset: PETE_ASSET_ID,
         },
     };
@@ -227,7 +227,7 @@ class AuthenticationService {
             // @ts-expect-error no type for wavesAuth
             return window.WavesKeeper.wavesAuth();
         }
-        // eslint-disable-next-line no-alert
+
         alert('Waves keeper is not installed.');
     };
 
@@ -1506,7 +1506,7 @@ class AuthenticationService {
 
     buyMutuarium = async (authType, color, mutariumPrice: number, extraFee) => {
         const txOptions = {
-            dApp: MUTANT_FARMING_DAPP,
+            dApp: MUTANTS_FARMING_DAPP,
             call: {
                 function: 'buyMutuarium',
                 args: [
@@ -1637,7 +1637,7 @@ class AuthenticationService {
     massClaimRewards = async (
         authType,
         extraFee,
-        animals: Array<IDuckDetailsLocked | ITurtleDetailsLocked | IAnimalDetailsLocked | IMutantDetailsLocked>,
+        animals: Array<{ assetId: string }>,
         animalType: AnimalType | undefined,
     ) => {
         if (authType === KEEPER_LOGIN && !(KEEPER_LOGIN in this.signer)) {
@@ -1741,7 +1741,7 @@ class AuthenticationService {
 
     farmingMutantClaim = async (authType, assetId, extraFee) => {
         const txOptions = {
-            dApp: MUTANT_FARMING_DAPP,
+            dApp: MUTANTS_FARMING_DAPP,
 
             call: {
                 function: 'claimReward',
@@ -1813,7 +1813,7 @@ class AuthenticationService {
 
     unstakeMutantNFT = async (authType, assetId, extraFee) => {
         let dappArgs = [{ type: 'string', value: assetId }];
-        let dappAddress = MUTANT_FARMING_DAPP;
+        let dappAddress = MUTANTS_FARMING_DAPP;
         let functionToCall = 'unstakeNFT';
         let payments = [
             {
@@ -1882,7 +1882,7 @@ class AuthenticationService {
 
     stakeMutantNFT = async (authType, assetId, extraFee) => {
         const txOptions = {
-            dApp: MUTANT_FARMING_DAPP,
+            dApp: MUTANTS_FARMING_DAPP,
             call: {
                 function: 'stakeNFT',
                 args: [],
@@ -1902,23 +1902,38 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    stakeAnimalNFT = async (authType, assetId, extraFee, animal, dockingColorLetter) => {
+    stakeAnimalNFT = async (authType, assetId, extraFee, animal, itemColorLetter) => {
         const dappAnimalMap = this.dappAnimalFarming[animal];
 
         if (!dappAnimalMap) {
             throw new Error(`Invalid animal type: ${animal}`);
         }
 
+        const args: { type; value }[] = [];
+        if (animal !== AnimalType.TURTLES) {
+            args.push({
+                type: 'string',
+                value: itemColorLetter,
+            });
+        }
+        if (animal === AnimalType.DUCKS) {
+            args.push(
+                {
+                    type: 'boolean',
+                    value: false,
+                },
+                {
+                    type: 'boolean',
+                    value: false,
+                },
+            );
+        }
+
         const txOptions = {
             dApp: dappAnimalMap.dapp,
             call: {
                 function: 'stakeNFT',
-                args: [
-                    {
-                        type: 'string',
-                        value: dockingColorLetter,
-                    },
-                ],
+                args,
             },
             payment: [
                 {
@@ -2881,7 +2896,7 @@ class AuthenticationService {
 
     redeemMutuarium = async (authType, artefactId: assetId, extraFee) => {
         const txOptions = {
-            dApp: MUTANT_FARMING_DAPP,
+            dApp: MUTANTS_FARMING_DAPP,
             call: {
                 function: 'redeemMutuarium',
                 args: [],

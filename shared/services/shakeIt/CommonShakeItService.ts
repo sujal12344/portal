@@ -27,7 +27,8 @@ abstract class CommonShakeItService extends AbstractDataFetcher {
             });
             return Object.values(shakes);
         } catch (e) {
-            return [];
+            console.error(e);
+            throw new Error(`[ERROR][GET SHAKES]`);
         }
     };
 

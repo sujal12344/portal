@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable react-hooks/rules-of-hooks */
+
 import cn from 'classnames';
 import { FC, ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,9 +18,7 @@ import DuckSoundPlayer from '$/components/duck/DuckSoundPlayer';
 import DuckTags from '$/components/duck/DuckTags';
 import { getRarityColor } from '$/components/old-pages/Portfolio/misc';
 import ROUTES from '$/constants/routes';
-import { useDuckParams } from '$/hooks/duck';
-import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
-import useDuckDetailsWithoutExtraV2 from '$/hooks/duck/useDuckDetailsWithoutExtraV2';
+
 import useDuckHuntDetailsV2 from '$/hooks/duck/useHuntDetailsV2';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { EDuckTabs, TDuckCardFooter } from '$/types/duck';
@@ -31,6 +29,7 @@ import { Card, CardTemplate } from '../Card';
 import { getButtonDisabled, getButtonText, getOnClick } from './config';
 import st from './Duck.module.scss';
 import DuckCoverContent from './DuckCoverContent';
+import useAnimalParamsV2 from '$/hooks/animals/useAnimalParamsV2';
 
 export interface IProps {
     isAuth?: boolean;
@@ -102,32 +101,19 @@ const DuckV2: FC<IProps> = (props) => {
     const {
         bgColor,
         color = '',
-        duckDetails,
+        animalDetails,
         generationName,
         generationNumber,
         genoType,
-    } = useDuckParams(params, { cacheTs }) || {};
+    } = useAnimalParamsV2(params, AnimalType.DUCKS, undefined, { cacheTs }) || {};
 
     const href = to || getUrl(ROUTES.DUCK, { nftId: assetId, tab: EDuckTabs.MAIN });
-    const { name: title, image } = duckDetails || {};
-    let achievementsData = achievements;
+    const { name: title, image } = animalDetails || {};
     let huntData;
-    let fp = farmingPower || farmingParams?.estimatedFarmingPower;
-    if (withoutExtra && (!achievements || !fp)) {
-        const { data: duckDetailsData } = useDuckDetailsWithoutExtraV2(assetId);
-        achievementsData = duckDetailsData?.achievements || [];
-        fp = farmingPower || duckDetailsData?.farmingParams?.estimatedFarmingPower;
-    } else if (!achievements || !fp) {
-        const { data: duckDetailsData } = useDuckDetailsV2(assetId);
-        achievementsData = duckDetailsData?.achievements || [];
-        huntData = duckDetailsData?.hunt;
-        fp = farmingPower || duckDetailsData?.farmingParams?.estimatedFarmingPower;
-    } else if (!withoutExtra) {
+    const fp = farmingPower || farmingParams?.estimatedFarmingPower;
+    if (!withoutExtra) {
         const { data } = useDuckHuntDetailsV2(assetId);
         huntData = data?.hunt;
-    } else {
-        // eslint-disable-next-line no-console
-        console.log(`Duck without extra`);
     }
     let house: { title: string; value: number } | null = null;
     const megaHouse = getAddress('MEGA_DUCK_HOUSE_DAPP');
@@ -250,7 +236,7 @@ const DuckV2: FC<IProps> = (props) => {
 
             <Achievements
                 className={st.achievements}
-                items={achievementsData}
+                items={achievements}
                 itemClassName={st.achievement}
                 animalType={AnimalType.DUCKS}
             />

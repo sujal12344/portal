@@ -47,7 +47,8 @@ abstract class CommonRebirthService extends AbstractDataFetcher {
             });
             return Object.values(rebirths);
         } catch (e) {
-            return [];
+            console.error(e);
+            throw new Error(`[ERROR][GET REBIRTHS][${this.DAPP_ADDRESS}]`);
         }
     };
 
