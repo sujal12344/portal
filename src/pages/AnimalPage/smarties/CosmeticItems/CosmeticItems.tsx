@@ -16,6 +16,7 @@ import { useAnimalConnections, useAnimalDetailsV2 } from '$/hooks/animals';
 
 import st from './CosmeticItems.module.scss';
 import Item from './Item';
+import useConnections from '../../hooks/useConnections';
 
 const DEFAULT_CONNECTIONS: AnimalConnection[] = [];
 const DEFAULT_USER_COSMETICS: Partial<Record<AnimalsConnectionType, AssetDetails[]>> = {};
@@ -31,31 +32,9 @@ const CosmeticItems = ({ animalType }: { animalType: AnimalType }): JSX.Element 
     const incompatibleItems = ['ART-POMP', 'ART-XHAT'];
     usersCosmetics.HEAD = usersCosmetics.HEAD?.filter((item) => !incompatibleItems.includes(item.name));
 
-    const connections = useMemo(() => {
-        const allowedItems = ['PET', 'BACK', 'TAIL', 'ACCESSORY', 'HEAD', 'HELMET', 'MASK'];
+    const allowedItems = ['PET', 'BACK', 'TAIL', 'ACCESSORY', 'HEAD', 'HELMET', 'MASK'];
+    const connections = useConnections(animalConnections, usersCosmetics, allowedItems);
 
-        return getWearableItemGroups()
-            .filter((item) => allowedItems.includes(item))
-            .map((groupName) => {
-                const group = toLower(groupName);
-                const connection = animalConnections.find(({ type }) => type === groupName);
-                const availableItems = usersCosmetics[groupName] ?? [];
-
-                if (connection) {
-                    return {
-                        group,
-                        name: connection.item?.name,
-                        assetId: connection.assetId,
-                        availableItems,
-                    };
-                }
-
-                return {
-                    group,
-                    availableItems,
-                };
-            });
-    }, [animalConnections, usersCosmetics]);
     const isOwned = animalDetails?.owner === userAddress;
     const isLocked = animalDetails?.onSale || animalDetails?.onFarming;
     const animalTypesFromAnimalConnections = animalConnections.map(({ type }) => type);

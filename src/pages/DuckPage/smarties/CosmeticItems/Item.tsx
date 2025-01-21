@@ -23,6 +23,7 @@ interface IProps {
 }
 
 const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableItems, disabled }) => {
+    if (group === 'helmet' || group === 'mask') return null;
     const { t } = useTranslation();
     const { isOpen, ref, setOpen } = useToggleOpen();
     const handleSelectClick = useEffectiveCallback(() => {
@@ -37,6 +38,7 @@ const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableIte
         setOpen(!isOpen);
     });
     const handleSelectOnEnterPress = useSubmitOnEnterPress(handleSelectClick);
+
     return (
         <div className={st.itemContainer}>
             <div

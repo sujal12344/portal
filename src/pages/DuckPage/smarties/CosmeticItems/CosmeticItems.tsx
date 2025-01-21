@@ -1,5 +1,4 @@
 import cn from 'classnames';
-import { useMemo } from 'react';
 
 import type { AssetDetails, DuckConnectionType } from '$shared/types';
 import { isJackpot } from '$shared/domain/animals';
@@ -9,9 +8,9 @@ import { getWearableItemGroups } from '$shared/domain/items';
 import { ROUTES } from '$/constants';
 import useDuckConnections from '$/hooks/duck/useDuckСonnections';
 import useCosmeticItemsByGroup from '$/hooks/items/useCosmeticItemsByGroup';
+import useConnections from '$/pages/AnimalPage/hooks/useConnections';
 import { useRouteParams } from '$/hooks/react-router';
 import useAuth from '$/hooks/useAuth';
-import { toLower } from '$/utils/functional';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 
 import st from './CosmeticItems.module.scss';
@@ -28,29 +27,8 @@ const CosmeticItems = (): JSX.Element | null => {
         useDuckDetailsV2(nftId);
     const { data: duckConnections = DEFAULT_CONNECTIONS } = useDuckConnections(nftId);
     const { data: usersCosmetics = DEFAULT_USER_COSMETICS } = useCosmeticItemsByGroup(userAddress);
-    const connections = useMemo(
-        () =>
-            getWearableItemGroups().map((groupName) => {
-                const group = toLower(groupName);
-                const connection = duckConnections.find(({ type }) => type === groupName);
-                const availableItems = usersCosmetics[groupName] ?? [];
+    const connections = useConnections(duckConnections, usersCosmetics, getWearableItemGroups());
 
-                if (connection) {
-                    return {
-                        group,
-                        name: connection.item?.name,
-                        assetId: connection.assetId,
-                        availableItems,
-                    };
-                }
-
-                return {
-                    group,
-                    availableItems,
-                };
-            }),
-        [duckConnections, usersCosmetics],
-    );
     const isOwned = owner === userAddress;
     const isLocked = onSale || onFarming || inHunt || inWars || inRental;
     const duckTypesFromDuckConnections = duckConnections.map(({ type }) => type);
