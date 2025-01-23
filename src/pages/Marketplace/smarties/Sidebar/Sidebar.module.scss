@@ -80,6 +80,14 @@
     @include media_768() {
         @include f-center();
     }
+
+    img {
+        width: 30px;
+    }
+
+    .icoSliders {
+        filter: invert(1);
+    }
 }
 
 .section {

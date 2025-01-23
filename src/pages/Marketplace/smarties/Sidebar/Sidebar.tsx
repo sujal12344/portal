@@ -5,10 +5,9 @@ import { Link, Route } from 'react-router-dom';
 
 import { getItemGroups } from '$shared/domain/items';
 
-import icoClose from '$/assets/sprite/close.svg';
-import icoSliders from '$/assets/sprite/sliders.svg';
+import icoClose from '$/assets/svg/close.svg';
+import icoSliders from '$/assets/svg/sliders.svg';
 import ExternalLink from '$/components/common/ExternalLink';
-import Icon from '$/components/common/Icon';
 import { ROUTES } from '$/constants';
 import { useMarketplaceOffers } from '$/hooks/marketplace';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -131,7 +130,11 @@ const Sidebar: FC<IProps> = ({ className }) => {
                     />
 
                     <button type="button" className={st.mobileFiltersBtn} onClick={handleClick}>
-                        <Icon item={isOpened ? icoClose : icoSliders} />
+                        <img
+                            src={isOpened ? icoClose : icoSliders}
+                            className={isOpened ? st.icoClose : st.icoSliders}
+                            alt={isOpened ? 'close filter' : 'open filter'}
+                        />
                     </button>
                 </div>
             )}
