@@ -177,9 +177,16 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
         };
 
         const prizeGenesisAnimal = async (prize: string, result) => {
-            let animalService: typeof turtlesService | typeof caninesService | typeof felinesService;
-            if (rebirthType !== 'rebirth-duck' && prize === 'incubator') {
+            let animalService:
+                | typeof turtlesService
+                | typeof caninesService
+                | typeof felinesService
+                | typeof ducksService;
+            if (prize === 'incubator') {
                 switch (rebirthType) {
+                    case 'rebirth-duck':
+                        animalService = ducksService;
+                        break;
                     case 'rebirth-turtle':
                         animalService = turtlesService;
                         break;
@@ -195,7 +202,9 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
 
                 try {
                     const oneAnimalDetails = await animalService.getOneAnimalDetailsV2(result);
-                    const { animalDetails } = animalService.getAnimalParametersFromGenotype(oneAnimalDetails.name);
+                    const { animalDetails } = await animalService.getAnimalParametersFromGenotype(
+                        oneAnimalDetails.name,
+                    );
                     const itemName = oneAnimalDetails.name;
                     const itemImg = animalDetails.image;
                     return { itemName, itemImg };
@@ -206,16 +215,31 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
             return null;
         };
 
-        const prizeGenesisDuck = async (prize: string, result) => {
+        const prizeGenesisFromOtherIncubator = async (prize: string, result) => {
+            const serviceMap = {
+                duck: ducksService,
+                turtle: turtlesService,
+                canine: caninesService,
+                feline: felinesService,
+            };
+            //TODO: soon will have a merge with a type for this typeof service, for now it's just a workaround
+            const service:
+                | typeof turtlesService
+                | typeof caninesService
+                | typeof felinesService
+                | typeof ducksService
+                | undefined = serviceMap[prize.split('_')[0]];
             try {
-                if (rebirthType === 'rebirth-duck' && prize.toLowerCase() === 'incubator') {
+                if (service) {
                     const newDuckId = result;
                     if (newDuckId !== undefined) {
                         try {
-                            const oneDuckDetails = await ducksService.getOneDuckDetailsV2(newDuckId);
-                            const { duckDetails } = ducksService.getDuckParametersFromGenotype(oneDuckDetails.name);
-                            const itemName = oneDuckDetails.name;
-                            const itemImg = duckDetails.image;
+                            const oneAnimalDetails = await service.getOneAnimalDetailsV2(newDuckId);
+                            const { animalDetails } = await service.getAnimalParametersFromGenotype(
+                                oneAnimalDetails.name,
+                            );
+                            const itemName = oneAnimalDetails.name;
+                            const itemImg = animalDetails.image;
                             return { itemName, itemImg };
                         } catch (error) {
                             showErrorMessage(error);
@@ -283,8 +307,9 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
         };
 
         const getPrize = async (prize, resultWin, giftDouble) => {
+            console.log(prize, resultWin);
             const functionsList = [
-                async (prize) => prizeGenesisDuck(prize, resultWin),
+                async (prize) => prizeGenesisFromOtherIncubator(prize, resultWin),
                 (prize) => prizeGenesisAnimal(prize, resultWin),
                 (prize) => prizeGenesisTurtle(prize, resultWin),
                 (prize) => prizeDucklingRebirth(prize, giftDouble),

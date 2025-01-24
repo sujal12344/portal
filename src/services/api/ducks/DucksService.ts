@@ -5,7 +5,7 @@ import type { IDuckDetails, WithHuntParams } from '$shared/types';
 import { IDuckDetailsLocked, IDuckDetailsV2, IPets } from '$shared/types/ducks';
 import { WithRentalParams } from '$shared/types/hunt';
 import { urlString } from '$shared/utils';
-import { AnimalConnection } from '$shared/types/animals';
+import { AnimalConnection, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '$/constants';
 
@@ -258,6 +258,21 @@ class FrontendDucksService extends CommonDucksService {
         );
 
         return data;
+    };
+
+    getAnimalParametersFromGenotype = async (assetId: animalId): Promise<IAnimalsParamsFromGenotype> => {
+        const duckParameters = await this.getDuckParametersFromGenotype(assetId);
+
+        const { duckDetails, ...rest } = duckParameters;
+
+        return {
+            ...rest,
+            animalDetails: duckDetails,
+        };
+    };
+
+    getOneAnimalDetailsV2 = async (nftId: string, details?: boolean): Promise<IDuckDetailsLocked> => {
+        return this.getOneDuckDetailsV2(nftId, details);
     };
 }
 
