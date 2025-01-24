@@ -38,10 +38,14 @@ const dockingA = artefactService.getStakingItemImage('dockings', 'A');
 const dockingB = artefactService.getStakingItemImage('dockings', 'B');
 const dockingC = artefactService.getStakingItemImage('dockings', 'C');
 const dockingD = artefactService.getStakingItemImage('dockings', 'D');
-const imgGenesisA = artefactService.getItemImage('FELI-AAAAAAAA-GG');
-const imgGenesisB = artefactService.getItemImage('FELI-BBBBBBBB-GG');
-const imgGenesisC = artefactService.getItemImage('FELI-CCCCCCCC-GG');
-const imgGenesisD = artefactService.getItemImage('FELI-DDDDDDDD-GG');
+const imgGenesisFeliA = artefactService.getItemImage('FELI-AAAAAAAA-GG');
+const imgGenesisFeliB = artefactService.getItemImage('FELI-BBBBBBBB-GG');
+const imgGenesisFeliC = artefactService.getItemImage('FELI-CCCCCCCC-GG');
+const imgGenesisFeliD = artefactService.getItemImage('FELI-DDDDDDDD-GG');
+const imgGenesisCaniA = artefactService.getItemImage('CANI-AAAAAAAA-GG');
+const imgGenesisCaniB = artefactService.getItemImage('CANI-BBBBBBBB-GG');
+const imgGenesisCaniC = artefactService.getItemImage('CANI-CCCCCCCC-GG');
+const imgGenesisCaniD = artefactService.getItemImage('CANI-DDDDDDDD-GG');
 const battlegroundA = artefactService.getStakingItemImage('battlegrounds', 'A');
 const battlegroundB = artefactService.getStakingItemImage('battlegrounds', 'B');
 const battlegroundC = artefactService.getStakingItemImage('battlegrounds', 'C');
@@ -298,9 +302,24 @@ const rebirthOutcomesCanines = (thanskgivingEnabled = false): OutcomesProps[] =>
         chance: '10%',
     },
     {
-        title: 'genesis_duck',
-        img: imgGenesis,
-        chance: '5%',
+        title: 'genesis_canine',
+        img: imgGenesisCaniA,
+        chance: '1.25%',
+    },
+    {
+        title: 'genesis_canine',
+        img: imgGenesisCaniB,
+        chance: '1.25%',
+    },
+    {
+        title: 'genesis_canine',
+        img: imgGenesisCaniC,
+        chance: '1.25%',
+    },
+    {
+        title: 'genesis_canine',
+        img: imgGenesisCaniD,
+        chance: '1.25%',
     },
     {
         title: 'genesis_turtle',
@@ -405,22 +424,22 @@ const rebirthOutcomesFelines = (thanskgivingEnabled = false): OutcomesProps[] =>
     },
     {
         title: 'genesis_feline',
-        img: imgGenesisA,
+        img: imgGenesisFeliA,
         chance: '1.25%',
     },
     {
         title: 'genesis_feline',
-        img: imgGenesisB,
+        img: imgGenesisFeliB,
         chance: '1.25%',
     },
     {
         title: 'genesis_feline',
-        img: imgGenesisC,
+        img: imgGenesisFeliC,
         chance: '1.25%',
     },
     {
         title: 'genesis_feline',
-        img: imgGenesisD,
+        img: imgGenesisFeliD,
         chance: '1.25%',
     },
     {
