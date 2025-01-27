@@ -52,8 +52,8 @@ const useRenderItem = (
     let totalItemsSorted = totalItems;
     const sortParams = searchParams.get('sortBy');
 
-    if (sortParams) {
-        totalItemsSorted = totalItems?.sort((a, b) => sortData(a, b, sortParams));
+    if (sortParams && Array.isArray(totalItems)) {
+        totalItemsSorted = [...totalItems]?.sort((a, b) => sortData(a, b, sortParams));
     }
 
     return {

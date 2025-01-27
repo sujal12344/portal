@@ -14,7 +14,7 @@ import st from './TabTemplate.module.scss';
 import Pagination from '../Pagination';
 import DynamicFilters from '../DynamicFilters';
 import UserData from '../UserData';
-import { claimedNftsIdAtom, nftsAtom, previousNftTypeAtom } from '../../utils/atoms';
+import { claimedNftsIdAtom, isPortfolioFetchedAtom, nftsAtom, previousNftTypeAtom } from '../../utils/atoms';
 import { getLockedByUrl } from '../DynamicFilters/PropsFilters/utils';
 import useRenderItem from '../../hooks/useRenderItem';
 import PortfolioCardComponent from '../PortfolioCardComponent';
@@ -34,6 +34,7 @@ const TabTemplate = ({ userAddress, nftType }: Props): JSX.Element => {
     const claimedNftsId = useRecoilValue(claimedNftsIdAtom);
     const previousNftType = useRecoilValue(previousNftTypeAtom);
     const [claimedPreviousIds, setClaimedPreviousIds] = useState('');
+    const setPortfolioIsFetched = useSetRecoilState(isPortfolioFetchedAtom);
     const { data, isLoading, isFetched, isPreviousData, isError } = useUserPageNfts(nftType, userAddress, queryClient, {
         claimedNftsId,
         claimedPreviousIds,
@@ -56,13 +57,16 @@ const TabTemplate = ({ userAddress, nftType }: Props): JSX.Element => {
         tab,
         page,
     );
+
     const handlePageChange = (newPage: number) => {
-        const newUrl = `/portfolio/${address}/${itemType}/${tab}/${newPage}`;
+        const newUrl = `/portfolio/${address}/${itemType}/${tab}/${newPage}${location.search}`;
 
         history.push(newUrl);
     };
 
     useEffect(() => {
+        setPortfolioIsFetched(isFetched);
+
         if (data) {
             setNfts(data);
         }

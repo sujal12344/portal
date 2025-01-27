@@ -63,6 +63,12 @@ class TransactionService extends CommonTransactionService {
             isResultSatisfies: (tx) => tx?.status === 'successful',
         });
 
+    waitForMultipleTxs = async (
+        txIds: string[],
+        timeout = 30000,
+    ): Promise<(CacheApi.TransactionStatus | undefined)[]> =>
+        Promise.all(txIds.map((txId) => this.waitForTx(txId, timeout)));
+
     /**
      * Get a list of mass-transfer transactions by applying filters
      * @param {string} sender - Address-sender of the transaction; has exclusive relation with senders

@@ -7,7 +7,7 @@ export enum PortfolioClassRoutesNames {
     CANINES = 'canines',
     FELINES = 'felines',
     MUTANTS = 'mutants',
-    EAGLES = 'eagles',
+    // EAGLES = 'eagles', Enable in eagles release
 }
 
 export enum PortfolioItemsRoutesNames {

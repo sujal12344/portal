@@ -121,7 +121,7 @@ const PortfolioItemCard = ({
                 authType,
                 t,
                 extraFee,
-                transactionCode: ModalConfigsFilterActions.SHAKE,
+                transactionCode: ModalConfigsFilterActions.STAKE_ITEM,
                 artefactId: itemId,
                 itemName,
             });
@@ -185,6 +185,8 @@ const PortfolioItemCard = ({
         return (
             <>
                 {Object.entries(params).map(([key, value]) => {
+                    if (value === 0) return null;
+
                     if (itemType === 'perches') {
                         return (
                             <EmptyStakingItem
@@ -261,44 +263,53 @@ const PortfolioItemCard = ({
         if (itemType === 'artefacts') {
             return (
                 <>
-                    {reduceListItemsArtifacts(params).map(({ item, count }) => (
-                        <AbstractArtefactV2
-                            key={item.assetId}
-                            artefact={item}
-                            num={count}
-                            onClick={() =>
-                                onClick
-                                    ? onClick()
-                                    : count === 1
-                                      ? handleSelectArtefact(item.name, item, item.assetId)
-                                      : handleOpenModalForMoreItems(item)
+                    {reduceListItemsArtifacts(params).map(({ item, count }) => {
+                        const handleClick = () => {
+                            if (onClick) {
+                                onClick();
+                            } else if (count === 1) {
+                                handleSelectArtefact(item.name, item, item.assetId);
+                            } else {
+                                handleOpenModalForMoreItems(item);
                             }
-                            footerButtonText={count === 1 ? t('artefact.use') : t('artefact.more')}
-                        />
-                    ))}
+                        };
+
+                        return (
+                            <AbstractArtefactV2
+                                key={item.assetId}
+                                artefact={item}
+                                num={count}
+                                onClick={handleClick}
+                                footerButtonText={count === 1 ? t('artefact.use') : t('artefact.more')}
+                            />
+                        );
+                    })}
                 </>
             );
         }
-        if (itemType === 'mantle') {
+        if (itemType === 'mantles') {
             return (
                 <>
-                    {reduceListItemsWar(params).map(({ artefactId, count, artefact }) => (
-                        <FreeMantle
-                            key={artefactId}
-                            artefact={artefact}
-                            num={count}
-                            onMantleUpgraded={() => console.log('SHOULD CREATE THIS LATER')}
-                            onClick={() =>
-                                onClick
-                                    ? onClick()
-                                    : handleOpenModalDefault(
-                                          AnimalType.DUCKS,
-                                          ModalConfigsFilterActions.MANTLE,
-                                          artefact.id,
-                                      )
-                            }
-                        />
-                    ))}
+                    {reduceListItemsWar(params).map(
+                        ({ artefactId, count, artefact }) =>
+                            count > 0 && (
+                                <FreeMantle
+                                    key={artefactId}
+                                    artefact={artefact}
+                                    num={count}
+                                    onMantleUpgraded={() => console.log('SHOULD CREATE THIS LATER')}
+                                    onClick={() =>
+                                        onClick
+                                            ? onClick()
+                                            : handleOpenModalDefault(
+                                                  AnimalType.DUCKS,
+                                                  ModalConfigsFilterActions.MANTLE,
+                                                  artefact.id,
+                                              )
+                                    }
+                                />
+                            ),
+                    )}
                 </>
             );
         }

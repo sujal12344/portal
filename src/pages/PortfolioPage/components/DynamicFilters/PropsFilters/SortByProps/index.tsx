@@ -4,7 +4,6 @@ import { useLocation } from 'react-router';
 import st from '../../DynamicFilters.module.scss';
 import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
-import Checkbox from '$/components/common/Checkbox';
 
 const SortByProps = ({ itemType, updateUrl }: { itemType: string; updateUrl: (params) => void }) => {
     const params = new URLSearchParams(window.location.search);
@@ -66,13 +65,15 @@ const SortByProps = ({ itemType, updateUrl }: { itemType: string; updateUrl: (pa
     return (
         <div className={st.sortByContainer}>
             <h5 className={st.filterHeaders}>{t('portfolio.filters.sort_by')}:</h5>
-            <Checkbox
-                id={st.sortOrderBy}
-                onChange={(e) => selectSortedBy(undefined, e)}
-                checked={checkedSortOrder}
-                children={t('portfolio.filters.ascending_order')}
-                className={cn(st.orderByLabel, { [st.isHidden]: !sortedBy })}
-            />
+            <label htmlFor={st.sortOrderBy} className={cn(st.orderByLabel, { [st.isHidden]: !sortedBy })}>
+                <input
+                    type="checkbox"
+                    id={st.sortOrderBy}
+                    onChange={(e) => selectSortedBy(undefined, e)}
+                    checked={checkedSortOrder}
+                />
+                {checkedSortOrder ? t('portfolio.filters.ascending_order') : t('portfolio.filters.descending_order')}
+            </label>
 
             {Object.entries(sortItems).map(([key, value]) => (
                 <button

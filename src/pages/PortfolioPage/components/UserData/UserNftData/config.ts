@@ -22,12 +22,6 @@ interface typeReward {
     FEED: number;
     VEGG: number;
 }
-interface mutantsFarmingData {
-    totalToClaim: typeReward;
-    globalMutantsFarmingPower: number;
-    userShareMutantsFarmingPower: number;
-    userMutantsFarmingPower: number;
-}
 
 interface IGetItems {
     nfts: any[];
@@ -37,6 +31,7 @@ interface IGetItems {
         globalFarmingPower: number;
         totalFarmingPower: number;
     };
+    availableToClaimTurtle: number;
 }
 
 type TGetItem = {
@@ -56,7 +51,7 @@ type TotalStatsProps = {
     assetProduction: 0;
 };
 
-export const getItems = ({ nfts, nftType, tab, turtleData }: IGetItems): TGetItem[] => {
+export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtle }: IGetItems): TGetItem[] => {
     const percentageTurtleUserFarm = fixFloat((turtleData.totalFarmingPower / turtleData.globalFarmingPower) * 100, {
         maxDecimals: 2,
     });
@@ -116,7 +111,6 @@ export const getItems = ({ nfts, nftType, tab, turtleData }: IGetItems): TGetIte
             assetProduction: 0,
         },
     );
-
     const eggProductionTotal = 40 * 30.4;
     const percentageUserFarm = fixFloat(stats.globalFarmingPower / stats.totalFarmingPower, { maxDecimals: 2 }) || 0;
     const ducksEggProduction = percentageUserFarm
@@ -148,7 +142,7 @@ export const getItems = ({ nfts, nftType, tab, turtleData }: IGetItems): TGetIte
         {
             isVisible: nftType === 'turtles',
             icon: spiceIcon,
-            value: separateThousands(Number((turtleData.totalFarmingPower / DECIMALS.SPICE).toFixed(2))),
+            value: separateThousands(Number((availableToClaimTurtle / DECIMALS.SPICE).toFixed(2))),
             tooltipText: 'portfolio.tooltips.spice_to_claim',
             title: 'portfolio.spice_to_claim',
         },
@@ -288,9 +282,7 @@ export const getItems = ({ nfts, nftType, tab, turtleData }: IGetItems): TGetIte
             isVisible: nftType === 'mutants',
             icon: feedIcon,
             value:
-                allMutantsDataFarming.totalToClaim.FEED <= 0
-                    ? 0
-                    : Number(allMutantsDataFarming.totalToClaim.FEED.toFixed(2)),
+                allMutantsDataFarming.totalToClaim.FEED <= 0 ? 0 : Math.floor(allMutantsDataFarming.totalToClaim.FEED),
             tooltipText: 'portfolio.tooltips.feed_to_claim_mutant',
             title: 'portfolio.feed_to_claim',
         },

@@ -221,6 +221,8 @@
         }
     },
     "portfolio": {
+        "claim_btn_warning": "Any reward above {{value}} will be eligible to claim.",
+        "claim_btn_warning_feed": "FEED can be claimed if the minimum amount is greater than 1",
         "pete_stake": "You have successfully staked the petes",
         "pete_unstake": "You have successfully unstaked the petes",
         "error_during_hatch": "An error occurred during hatch:",
@@ -262,6 +264,7 @@
             "sort_by": "Sort by",
             "filter_by": "Filter by",
             "ascending_order": "Ascending Order",
+            "descending_order": "Descending Order",
             "open_filters_btn": "Filters",
             "can_breed": "Can breed",
             "achievements": "Achievements",
@@ -368,8 +371,8 @@
         "no_animals_with_same_color": "There are no {{animalType}} in your farm with the same color as selected {{stakingItem}}.",
         "no_proper_duck": "You have no proper duck for the item.",
         "no_proper_artefact": "You have no proper artefact for the item.",
-        "claim_reward": "Claim Reward (Max 7)",
-        "claim_reward_turtle": "Claim Reward",
+        "claim_rewards": "Claim Rewards (Max 7)",
+        "claim_rewards_turtle": "Claim Rewards",
         "check_ducks": "Please check if the selection of the ducks is correct.",
         "no_tab_amount": "You have no {{data}}",
         "tooltips": {

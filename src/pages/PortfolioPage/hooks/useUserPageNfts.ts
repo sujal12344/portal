@@ -37,12 +37,13 @@ const useUserPageNfts = (
     nftType: PortfolioType | 'ALL-CLASSES',
     userAddress: string,
     queryClient: QueryClient,
-    options?: {
-        claimedNftsId: string;
-        claimedPreviousIds: string;
+    options: {
+        claimedNftsId?: string;
+        claimedPreviousIds?: string;
     },
     unlocked = false,
 ): UseQueryResult<unknown[]> => {
+    const { claimedNftsId = '', claimedPreviousIds = '' } = options || {};
     const fetchNfts = () => {
         switch (nftType) {
             case AnimalType.DUCKS:
@@ -135,7 +136,7 @@ const useUserPageNfts = (
 
     return useQuery(nftsUserPageQueryKey(nftType, userAddress, options?.claimedNftsId), fetchNfts, {
         staleTime: ONE_HOUR,
-        keepPreviousData: true,
+        keepPreviousData: !(claimedNftsId !== claimedPreviousIds && claimedNftsId && claimedPreviousIds),
         placeholderData: () => {
             const queryData = queryClient.getQueryData(
                 nftsUserPageQueryKey(nftType, userAddress, options?.claimedPreviousIds),

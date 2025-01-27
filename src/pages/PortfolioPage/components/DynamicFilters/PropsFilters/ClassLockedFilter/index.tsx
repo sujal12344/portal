@@ -1,9 +1,9 @@
 import cn from 'classnames';
 import { Link } from 'react-router-dom';
-import { useRecoilState, useRecoilValue } from 'recoil';
+import { useRecoilValue, useSetRecoilState } from 'recoil';
 
 import { AllAnimalProps, AnimalType } from '$shared/types/animals';
-import { pluralize, singularize } from '$shared/utils';
+import { singularize } from '$shared/utils';
 
 import { useRouteParams } from '$/hooks/react-router';
 import { ROUTES } from '$/constants';
@@ -17,12 +17,9 @@ const ClassLockedFilter = ({ itemType }: { itemType: string }): JSX.Element | nu
     const nfts = useRecoilValue(nftsAtom) as AllAnimalProps[];
     const { t } = useTranslation();
     const { address, tab } = useRouteParams(ROUTES.NEW_FARM);
-    const [, setLockedIn] = useRecoilState(lockedFilterAtom);
     const animal = singularize(itemType).toUpperCase() as AnimalType;
 
-    const handlePageChange = (newTab: string, param?: string | undefined) => {
-        setLockedIn(param);
-
+    const handlePageChange = (newTab: string) => {
         const newTabUrl = newTab.replace(/-Duck(s)?/i, '').toLowerCase();
         const newUrl = `/portfolio/${address}/${itemType}/${newTabUrl}/1`;
         return newUrl;
@@ -30,7 +27,9 @@ const ClassLockedFilter = ({ itemType }: { itemType: string }): JSX.Element | nu
 
     const canHideLocksFilter = (filterParam: string | undefined) => {
         if (filterParam === 'unlocked') {
-            if (!nfts.some((nft) => nft.locks?.length !== 0)) return false;
+            if (nfts.some((nft) => nft.locks?.length === 0)) return true;
+        } else if (!filterParam) {
+            return true;
         } else {
             return nfts.some((nft) => nft.locks?.some((lock) => lock.dApp === filterParam));
         }
@@ -43,13 +42,12 @@ const ClassLockedFilter = ({ itemType }: { itemType: string }): JSX.Element | nu
             <h5 className={st.filterHeaders}>Locked:</h5>
             {Object.entries(lockedInItems(animal)).map(([key, value]) => {
                 if (!value || !canHideLocksFilter(value.filterParam)) return;
-                const { filterParam, urlText } = value;
+                const { urlText } = value;
 
                 return (
                     <Link
-                        to={handlePageChange(urlText)}
+                        to={() => handlePageChange(urlText)}
                         key={key}
-                        onClick={() => handlePageChange(urlText, filterParam)}
                         className={cn({ [st.selectedFilter]: urlText === tab })}
                     >
                         {t(`portfolio.filters.${value.urlText.replaceAll('-', '_')}`) + ' '}

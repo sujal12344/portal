@@ -453,7 +453,7 @@ abstract class CommonProductionService {
         duck: IDuckDetailsV2,
     ): Promise<IDuckDetailsV2> => {
         const globalData = await this.farmingService.fetchGlobalData();
-        const owner = duck.owner ? duck.owner : this.farmingService.getDuckOwnerForFarming(duck);
+        const owner = this.farmingService.getDuckOwnerForFarming(duck);
 
         const { estimatedBasePower, global, toClaim, globalInterest, claimed } =
             await this.farmingService.fetchFarmingPower(

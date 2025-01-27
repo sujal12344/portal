@@ -12,6 +12,7 @@ import { getItems } from './config';
 import { useLocation } from 'react-router';
 import { PortfolioTabs } from '$/pages/PortfolioPage/utils/types';
 import useTurtleStatsData from '$/pages/PortfolioPage/hooks/useTurtleStatsData';
+import useTurtleFarmingStats from '$/pages/TurtlePage/hooks/useFarmingStats';
 
 type Props = {
     userAddress: string;
@@ -22,8 +23,10 @@ const UserNftData = ({ userAddress }: Props): JSX.Element | null => {
     const nftType = useLocation().pathname.split('/')[3];
     const { data: accountBoosters } = useFetchAccountBoosters(userAddress || '');
     const { data: turtleData } = useTurtleStatsData(userAddress);
+    const { data: availableToClaimTurtle = 0 } = useTurtleFarmingStats();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const nfts = useRecoilValue(nftsAtom) as any;
+
     if (
         !tab ||
         nftType === PortfolioTabs.REBIRTH ||
@@ -36,7 +39,7 @@ const UserNftData = ({ userAddress }: Props): JSX.Element | null => {
     return (
         <div>
             <StatsBar className={st.statsBar}>
-                {getItems({ nfts, nftType, tab, turtleData })
+                {getItems({ nfts, nftType, tab, turtleData, availableToClaimTurtle })
                     .filter(({ isVisible }) => isVisible)
                     .map(({ icon, value, tooltipText, title, tooltipValues }) => (
                         <FarmStatsItem

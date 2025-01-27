@@ -136,6 +136,8 @@
         }
     },
     "portfolio": {
+        "claim_btn_warning": "Любая награда выше {{value}} будет доступна для получения.",
+        "claim_btn_warning_feed": "FEED можно получить, если минимальная сумма превышает 1",
         "error_during_hatch": "Произошла ошибка во время вылупления утки:",
         "no_ducks_yet": "У пользователя пока нет уток...",
         "not_enough_egg": "Недостаточно EGG для покупки насеста",
@@ -158,8 +160,8 @@
         "ducks_number": "Утки",
         "turtles_number": "Черепахи",
         "ducks_price": "Капитализация",
-        "claim_reward": "Получите награду (макс 7)»",
-        "claim_reward_turtle": "Получите награду",
+        "claim_rewards": "Получите награды (макс 7)",
+        "claim_rewards_turtle": "Получите награды",
         "you_shaked_it": "Вы успешно встряхнули {{itemName}}!",
         "mutarium_activated": "Мутариум Активирован!",
         "feed_used": "Лимит корма успешно использован",
@@ -170,6 +172,7 @@
             "sort_by": "Сортировать по",
             "filter_by": "Фильтровать по",
             "ascending_order": "По возрастанию",
+            "descending_order": "По убыванию",
             "open_filters_btn": "Фильтры",
             "can_breed": "Может размножаться",
             "achievements": "Достижения",

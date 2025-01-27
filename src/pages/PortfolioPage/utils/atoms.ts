@@ -55,7 +55,8 @@ export const portfolioAnimalModalConfigsAtom = atom<PortfolioAnimalModalConfigsA
         itemName: undefined,
     },
 });
-export const portfolioArtefactsModalConfigsAtom = atom({
-    key: 'handle-portfolio-modal',
+
+export const isPortfolioFetchedAtom = atom({
+    key: 'portfolio-is-fetched-modal',
     default: false,
 });

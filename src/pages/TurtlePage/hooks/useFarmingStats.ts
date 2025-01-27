@@ -7,7 +7,7 @@ import TurtlesFarmingService from '$/services/api/turtles-farming';
 
 const farmingStatsQueryKey = (address: addressId): string[] => ['farming-stats-turtle', address];
 
-const useTurtleFarmingStats = (): UseQueryResult<integer> => {
+const useTurtleFarmingStats = (): UseQueryResult<number> => {
     const { userAddress } = useAuth();
 
     return useQuery(

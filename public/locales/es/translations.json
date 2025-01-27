@@ -208,6 +208,8 @@
         }
     },
     "portfolio": {
+        "claim_btn_warning": "Cualquier recompensa superior a {{value}} será elegible para reclamar.",
+        "claim_btn_warning_feed": "El FEED se puede reclamar si la cantidad mínima es superior a 1",
         "error_during_hatch": "Se produjo un error durante la eclosión:",
         "no_ducks_yet": "Este usuario no tiene patos todavía...",
         "not_enough_egg": "No hay suficiente EGG para comprar una percha",
@@ -243,6 +245,7 @@
             "sort_by": "Ordenar por",
             "filter_by": "Filtrar por",
             "ascending_order": "Orden ascendente",
+            "descending_order": "Orden descendente",
             "open_filters_btn": "Filtros",
             "can_breed": "Puede reproducirse",
             "achievements": "Logros",
@@ -348,8 +351,8 @@
         "no_animals_with_same_color": "No hay {{animalType}} en tu granja del mismo color que la {{stakingItem}} seleccionada.",
         "no_proper_duck": "No tienes el pato adecuado para el artículo.",
         "no_proper_artefact": "No tienes ningún artefacto adecuado para el artículo.",
-        "claim_reward": "Reclamar Recompensa (Máx 7)",
-        "claim_reward_turtle": "Reclamar Recompensa",
+        "claim_rewards": "Reclamar Recompensas (Máx 7)",
+        "claim_rewards_turtle": "Reclamar Recompensas",
         "no_tab_amount": "No tienes {{data}}",
         "tooltips": {
             "spice_farming_power": "El poder agrícola total de todas tus tortugas en una playa combinadas. El poder agrícola global de tortugas es {{globalTurtleFarmPower}}. Y tu participación es {{share}}%.",

@@ -21,7 +21,9 @@ export const camelCase = <T extends string>(str: T): ToCamelCase<T> =>
         })
         .join('') as any;
 
-export const singularize = (str: string, withE?: boolean): string => {
+export const singularize = (str: string | undefined, withE?: boolean): string => {
+    if (!str) return '';
+
     if (withE && str.endsWith('es')) {
         return str.slice(0, -2);
     } else if (str.endsWith("'s") || str.endsWith('s')) {

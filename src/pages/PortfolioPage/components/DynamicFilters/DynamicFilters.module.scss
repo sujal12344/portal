@@ -95,6 +95,11 @@
 
     .orderByLabel {
         color: $color-dark-yellow;
+        cursor: pointer;
+        opacity: 1;
+        input[type='checkbox'] {
+            display: none;
+        }
     }
 
     .isHidden {

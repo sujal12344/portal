@@ -36,6 +36,7 @@ import { IDuckDetailsLocked } from '$shared/types/ducks';
 import { ProviderKeeper } from '@waves/provider-keeper';
 import { ITurtleDetailsLocked } from '$shared/types/turtles';
 import { IMutantDetailsLocked } from '$shared/types/mutants';
+import ducksService from '../api/ducks';
 
 const PETE_ASSET_ID = getAssetID('PETE');
 const WAVES_ASSET_ID = null;
@@ -1637,7 +1638,7 @@ class AuthenticationService {
     massClaimRewards = async (
         authType,
         extraFee,
-        animals: Array<{ assetId: string }>,
+        animals: Array<{ assetId: string; locks: Array<{ dApp: string }> }>,
         animalType: AnimalType | undefined,
     ) => {
         if (authType === KEEPER_LOGIN && !(KEEPER_LOGIN in this.signer)) {
@@ -1648,26 +1649,32 @@ class AuthenticationService {
         }
         const dappAnimalMap =
             animalType === undefined ? VEGG_FARMING_DAPP_ADDRESS : this.dappAnimalFarming[animalType].dapp;
-        const txOptions = animals.map((duck) => ({
-            type: 16,
-            dApp: dappAnimalMap,
 
-            call: {
-                function: 'claimReward',
-                args: [
+        const txOptions = animals.map((animal) => {
+            const duckHouseType =
+                animalType === AnimalType.DUCKS ? ducksService.getDuckHouseByLock(animal.locks) : null;
+
+            return {
+                type: 16,
+                dApp: duckHouseType ? typeHouse(duckHouseType.type) : dappAnimalMap,
+
+                call: {
+                    function: duckHouseType ? 'claimDuckRewards' : 'claimReward',
+                    args: [
+                        {
+                            type: 'string',
+                            value: animal.assetId,
+                        },
+                    ],
+                },
+                payment: [
                     {
-                        type: 'string',
-                        value: duck.assetId,
+                        assetId: WAVES_ASSET_ID,
+                        amount: extraFee,
                     },
                 ],
-            },
-            payment: [
-                {
-                    assetId: WAVES_ASSET_ID,
-                    amount: extraFee,
-                },
-            ],
-        })) as any;
+            };
+        }) as any;
 
         return this.signer[authType].batch(txOptions).broadcast();
     };

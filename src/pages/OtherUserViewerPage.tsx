@@ -21,7 +21,7 @@ const OtherUserViewerPage = (): JSX.Element => {
         }
     }, [dispatch, publicKey]);
 
-    return <Redirect to={generatePath(ROUTES.FARM, { address })} />;
+    return <Redirect to={generatePath(ROUTES.NEW_FARM, { address, tab: 'all' })} />;
 };
 
 export default OtherUserViewerPage;

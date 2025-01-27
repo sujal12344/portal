@@ -17,7 +17,7 @@ export const sortItemsDefault = {
     generation: 'portfolio.filters.generation',
     fp: 'portfolio.filters.fp',
     issueNumber: 'portfolio.filters.issue_number',
-    createdAt: 'portfolio.filters.hatch_date',
+    // createdAt: 'portfolio.filters.hatch_date',
     rarity: 'portfolio.filters.rarity',
     bg: 'portfolio.filters.bg',
 };
@@ -32,7 +32,7 @@ export const sortItemsDuck = {
 export const sortItemsTurtle = (({ rarity, ...rest }) => rest)(sortItemsDefault);
 
 export const sortItemsDucklings = {
-    generation: 'portfolio.filters.generation',
+    // generation: 'portfolio.filters.generation',
     level: 'portfolio.filters.level',
 };
 

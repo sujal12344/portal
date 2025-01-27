@@ -40,17 +40,20 @@ const FilterByProps = ({
     return (
         <div className={st.filterByContainer}>
             <h5 className={st.filterHeaders}>{t('portfolio.filters.filter_by')}:</h5>
-            {Object.entries(filterItemsDefault).map(([key, value]) => (
-                <div key={key}>
-                    <Checkbox
-                        id={key}
-                        onChange={(e) => onHandleFilters(e, key)}
-                        checked={search.includes(key)}
-                        children={t(value)}
-                        className={cn({ [st.selectedFilter]: search.includes(key) })}
-                    />
-                </div>
-            ))}
+            {Object.entries(filterItemsDefault).map(([key, value]) => {
+                if (key === 'canBreed' && animal === AnimalType.MUTANTS) return null;
+                return (
+                    <div key={key}>
+                        <Checkbox
+                            id={key}
+                            onChange={(e) => onHandleFilters(e, key)}
+                            checked={search.includes(key)}
+                            children={t(value)}
+                            className={cn({ [st.selectedFilter]: search.includes(key) })}
+                        />
+                    </div>
+                );
+            })}
         </div>
     );
 };

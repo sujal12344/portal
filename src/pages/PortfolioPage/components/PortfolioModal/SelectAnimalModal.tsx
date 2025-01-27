@@ -27,7 +27,7 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
     const setMoreModalOpen = useSetRecoilState(portfolioMoreModalAtom);
     const setClaimedNftsId = useSetRecoilState(claimedNftsIdAtom);
     const { queryBy, unlocked, itemProperties, filterAction, itemId } = useRecoilValue(portfolioAnimalModalConfigsAtom);
-    const { data, isFetched } = useUserPageNfts(queryBy, userAddress, queryClient, undefined, unlocked);
+    const { data, isFetched } = useUserPageNfts(queryBy, userAddress, queryClient, {}, unlocked);
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { data: potionFee } = useOracleStaticValue('potionFee');
     let fee = extraFee;
