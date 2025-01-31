@@ -14,6 +14,7 @@ interface Props {
     onChange?: (e: ChangeEvent<HTMLInputElement>) => void;
     onBlur?: (e: ChangeEvent<HTMLInputElement>) => void;
     disabled?: boolean;
+    maxLength?: number;
 }
 
 const Range = (props: Props, ref: ForwardedRef<HTMLInputElement>): JSX.Element => {
@@ -28,6 +29,7 @@ const Range = (props: Props, ref: ForwardedRef<HTMLInputElement>): JSX.Element =
         onChange,
         onBlur,
         disabled,
+        maxLength,
     } = props;
 
     const currentValue = value ?? defaultValue;
@@ -48,6 +50,7 @@ const Range = (props: Props, ref: ForwardedRef<HTMLInputElement>): JSX.Element =
             onInput={onChange}
             onChange={onBlur}
             disabled={disabled}
+            maxLength={maxLength}
         />
     );
 };

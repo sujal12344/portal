@@ -69,7 +69,7 @@ const Feeding = (props: Props): JSX.Element => {
                         type="number"
                         placeholder="0.1"
                         step={1e-14}
-                        value={omitZeros(paymentValue, 14)}
+                        value={omitZeros(paymentValue, 8)}
                         onChange={onInputChange}
                     />
                 </div>
@@ -79,10 +79,11 @@ const Feeding = (props: Props): JSX.Element => {
                 ref={rangeRef}
                 className="mt-3"
                 min={0}
-                step={1e-5}
+                step={1e-8}
                 max={feedLimit}
                 defaultValue={paymentValue}
                 onChange={onRangeChange}
+                maxLength={8}
             />
 
             <Button
