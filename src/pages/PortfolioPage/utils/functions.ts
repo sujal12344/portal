@@ -1,7 +1,7 @@
 import artefactService from '$/services/api/artefact';
 import { ANIMAL_PROPERTIES, WEARABLE_ITEM_GROUP } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
-import { STAKEABLE_ITEMS } from '$shared/services/artefact';
+import { CONTAINABLE_ITEMS, STAKEABLE_ITEMS } from '$shared/services/artefact';
 import { AnimalType } from '$shared/types/animals';
 import { AccountBoosterType, ArtefactType } from '$shared/types/artefacts';
 import { IArtefactV2 } from '$shared/types/items';
@@ -155,10 +155,6 @@ export const selectModalTexts = (
     if (configAction === ModalConfigsFilterActions.MORE) {
         header = t(`portfolio.modals.select.more_items`, { item: t(`artefacts.types.${artefactName}.title`) });
 
-        if (artefact?.name === 'ART-POTION') {
-            header = t(`portfolio.modals.select.select_duck`);
-            description = t(`portfolio.modals.select.use_potion_description`);
-        }
         if (artefact?.name === 'ART-SNW_GLBES') {
             // If include dog here maybe this can break UI (not sure).
             header = t(`portfolio.modals.select.select_shake`, { item: t(`artefacts.types.${artefactName}.title`) });
@@ -174,7 +170,39 @@ export const selectModalTexts = (
             });
         }
     }
+    if (configAction === ModalConfigsFilterActions.POTION) {
+        header = t(`portfolio.modals.select.select_duck`);
+        description = t(`portfolio.modals.select.use_potion_description`);
+    }
+    if (configAction === ModalConfigsFilterActions.MIRROR) {
+        header = t(`artefact.modal.select_duck_to_copy.title`);
+    }
+
     return { header, description };
+};
+
+export const selectButtonText = (t, artefact: IArtefactV2, count?: number, animalType?: AnimalType) => {
+    if (count && count > 1) {
+        return t('artefact.more');
+    }
+
+    if (artefact && STAKEABLE_ITEMS.includes(artefact.name as ArtefactType)) {
+        if (artefact.lockedIn) {
+            return t('artefact.deactivate');
+        }
+
+        return t('artefact.activate');
+    }
+
+    if (artefact && CONTAINABLE_ITEMS.includes(artefact.name as ArtefactType) && !artefact.lockedIn) {
+        return t('artefact.activate');
+    }
+
+    if (artefact && Object.keys(WEARABLE_ITEM_GROUP).includes(artefact.name)) {
+        return t('artefact.equip');
+    }
+
+    return t('artefact.use');
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

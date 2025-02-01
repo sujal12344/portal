@@ -73,6 +73,12 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
             fee = potionFee;
             return unlockedNfts?.filter((nft) => nft.basePower);
         }
+        if (filterAction === ModalConfigsFilterActions.MIRROR) {
+            return unlockedNfts?.filter((nft) => {
+                const [, , suffix] = nft.name.split('-');
+                return suffix !== 'JU' && !suffix.startsWith('G');
+            });
+        }
 
         return unlockedNfts;
     })();
@@ -104,14 +110,15 @@ const SelectAnimalModal = ({ queryClient }: { queryClient: QueryClient }) => {
                                     extraFee: fee,
                                     animalId: animal.assetId,
                                     transactionCode: filterAction,
-                                    stakeItemColor: itemProperties,
+                                    stakeItemColor: itemProperties, // this just exist when the action is farming
                                     nftType: animal.type,
                                     artefactId: itemId,
                                     itemName: animal.name,
+                                    artefact: itemProperties,
                                 });
-                                setClaimedNftsId(`${animal.assetId}${itemId}${itemProperties}`);
                                 setMoreModalOpen(false);
                                 setOpen(false);
+                                setClaimedNftsId(`${animal.assetId}${itemId}${itemProperties}`);
                             }}
                         />
                     ))}

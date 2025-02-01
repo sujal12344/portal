@@ -19,22 +19,22 @@ import { configService } from '../../../cache-common/ConfigService';
 import { ItemEntityProperPagination } from '../types/internal-entities';
 
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
+const WEARABLES_DAPP_ADDRESS = configService.getValue('WEARABLES_DAPP_ADDRESS');
 
 const projectItem = () => ({
     $project: {
         _id: 0,
         assetId: 1,
-        issueHeight: 1,
-        createdAt: 1,
-        issuer: 1,
-        type: 1,
-        name: 1,
-        originTransactionId: 1,
-        owner: '$ownership.owner',
+        issueHeight: '$nft.issueHeight',
+        createdAt: '$nft.createdAt',
+        issuer: '$nft.issuer',
+        type: '$nft.type',
+        name: '$nft.name',
+        originTransactionId: '$nft.originTransactionId',
+        owner: 1,
         level: '$props.level',
         available: '$props.available',
-        locks: 1,
-        connection: 1,
+        lockedIn: '$lock.dApp',
         auction: 1,
     },
 });
@@ -64,7 +64,6 @@ const getTotalSizeOfItemsForUser = (userAddress: string, $match: AnyObject = {})
         { $match: { owner: userAddress } },
         ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
         { $match: { 'nft.type': { $in: ['MANTLE', 'ARTEFACT', 'ACCESS'] } } },
-        ...joinSingle({ from: 'item-connections', on: '$assetId=item-connections.assetId', to: 'connection' }),
         ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
         { $match },
     ]);
@@ -80,10 +79,18 @@ const getItemsForUser = (
         { $match: { owner: userAddress } },
         ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
         { $match: { 'nft.type': { $in: ['MANTLE', 'ARTEFACT', 'ACCESS'] } } },
-        ...joinSingle({ from: 'item-connections', on: '$assetId=item-connections.assetId', to: 'connection' }),
         ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
+        {
+            $addFields: {
+                lock: { $arrayElemAt: ['$locks', 0] },
+            },
+        },
+        {
+            $match: {
+                'lock.dApp': { $ne: WEARABLES_DAPP_ADDRESS },
+            },
+        },
         { $match },
-        rebase('$nft', { ownership: { owner: '$owner' } }),
         ...joinSingle({ from: 'items-props', on: '$assetId=items-props.assetId', to: 'props' }),
         projectItem(),
         ...order(sort),

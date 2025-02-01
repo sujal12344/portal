@@ -37,6 +37,7 @@ import setAnimalParentingRelations from './setAnimalParentingRelations';
 import setMutantsParentingRelations from './setMutantsParentingRelations';
 import { updateParentsAnimals } from './setOffsprigRelations';
 import setTurtlesParentingRelations from './setTurtlesParentingRelations';
+import { DuckProps } from '../../../../cache-common/models';
 
 const DUCK_INCUBATOR_DAPP_ADDRESS = configService.getValue('DUCK_INCUBATOR_DAPP_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS');
@@ -44,6 +45,7 @@ const DUCK_BREEDER_DAPP_ADDRESS = configService.getValue('DUCK_BREEDER_DAPP_ADDR
 const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
 const BREEDING_BABY_DUCKS_DAPP_ADDRESS = configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS');
 const MUTANT_BREEDING_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS');
+const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 
 const ducksAchievementsProcessor = DucksAchievementsProcessor.getInstance();
 const turtlesAchievementsProcessor = TurtlesAchievementsProcessor.getInstance();
@@ -118,7 +120,17 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
                   ? await getAnimalsParents(transaction, startHatchingTxId, breederDappAddress, animal)
                   : [];
 
-        await ducksRepository.upsertDuckProps({
+        const copyDuck = ifInvokedBy(LOOT_BOXES_DAPP_ADDRESS).methods('copyDuck').get();
+        let isMirroredBreedable;
+
+        if (copyDuck) {
+            const mirroredDuckHasChildren = transaction.stateUpdates.dataEntries.find((data) =>
+                data.key.endsWith('_children'),
+            );
+            isMirroredBreedable = Number(mirroredDuckHasChildren.value) === 0;
+        }
+
+        const duckProps: { assetId: string } & Partial<DuckProps> = {
             assetId,
             color,
             genotype,
@@ -126,7 +138,13 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             genesTemplate,
             issueNumber,
             grownFrom,
-        });
+        };
+
+        if (!isMirroredBreedable && parents.length === 0) {
+            duckProps.isMirroredBreedable = false;
+        }
+
+        await ducksRepository.upsertDuckProps(duckProps);
         await setDucksParentingRelations(parents, assetId);
 
         await ducksAchievementsProcessor

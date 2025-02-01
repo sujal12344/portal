@@ -34,6 +34,7 @@ export interface IArtefactV2 {
     originTransactionId: string;
     owner: string;
     type: string;
+    lockedIn?: string;
 }
 export interface DirectMarketItemData {
     itemType: ArtefactType;

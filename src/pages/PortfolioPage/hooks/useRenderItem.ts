@@ -40,11 +40,11 @@ const useRenderItem = (
         if (tab === 'all') return true;
     };
 
-    let totalItems = data;
+    let totalItems = Array.isArray(data) ? [...data].reverse() : data;
     if (Object.values(AnimalType).includes(nftType as AnimalType)) {
-        totalItems = data?.filter((item) => filterLocks(item?.locks) && filterProps(item));
+        totalItems = totalItems?.filter((item) => filterLocks(item?.locks) && filterProps(item));
     } else if (nftType === PortfolioTabs.REBIRTH) {
-        totalItems = data?.filter((item) => filterRebirthClass(item));
+        totalItems = totalItems?.filter((item) => filterRebirthClass(item));
     } else if (nftType === PortfolioTabs.ITEM) {
         return { data: totalItems, totalItems: totalItems ? Object.values(totalItems).flat().length : 0 };
     }

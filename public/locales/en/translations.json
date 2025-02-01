@@ -375,7 +375,9 @@
         "claim_rewards_turtle": "Claim Rewards",
         "check_ducks": "Please check if the selection of the ducks is correct.",
         "no_tab_amount": "You have no {{data}}",
+        "house_activated": "You have successfully activated the {{house}}!",
         "tooltips": {
+            "address_copied": "Address copied",
             "spice_farming_power": "The total farming power from all your turtles on a beach combined. The global turtle farm power is {{globalTurtleFarmPower}}. And your share is {{share}}% .",
             "waves_farming_power": "The total farming power from all your canines on a docking combined. The global canine farm power is {{globalCanineFarmPower}}. And your share is {{share}}% .",
             "pete_farming_power": "The total farming power from all your felines on a battleground combined. The global feline farm power is {{globalFelineFarmPower}}. And your share is {{share}}% .",
@@ -3384,6 +3386,7 @@
         "cooldown": "Cooldown (~{{ cooldown }} min)",
         "activate": "Activate",
         "deactivate": "Deactivate",
+        "equip": "Equip",
         "fee_warning": "{{ feeAmount }}% of a deal will be taken as a fee by the smart contract",
         "duck": {
             "remove": "Remove"

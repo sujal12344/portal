@@ -93,10 +93,10 @@ addressesRouter.get('/addresses/:address/mantles', (req, res) => {
     }, res);
 });
 
-addressesRouter.get('/addresses/:address/items', (req, res) => {
+addressesRouter.get('/addresses/:address/items', async (req, res) => {
     const { address } = req.params;
 
-    return apiListResolver(() => {
+    return apiListResolver(async () => {
         const { onlyAvailable, sort, page, size } = getQueryParams(req.query, {
             onlyAvailable: { type: 'boolean' },
             sort: { type: isSort },
@@ -104,7 +104,7 @@ addressesRouter.get('/addresses/:address/items', (req, res) => {
             page: { type: 'number' },
         });
 
-        const items = getUserItems(address, { onlyAvailable }, sort, { page, size });
+        const items = await getUserItems(address, { onlyAvailable }, sort, { page, size });
 
         return items;
     }, res);

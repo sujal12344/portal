@@ -2,7 +2,7 @@ import { ArGlasses, EmptyPerch, FreeMantle } from '$/components/Cards';
 import { AnimalType } from '$shared/types/animals';
 import PeteCard from '$/components/Cards/PeteCard/PeteCard';
 import EmptyStakingItem from '$/components/Cards/EmptyStakingItem';
-import { reduceListItemsArtifacts, reduceListItemsWar } from '../../../utils/functions';
+import { reduceListItemsArtifacts, reduceListItemsWar, selectButtonText } from '../../../utils/functions';
 import AbstractArtefactV2 from '$/components/Cards/Artefact/AbstractArtefactV2';
 import { useRecoilState, useSetRecoilState } from 'recoil';
 import {
@@ -19,7 +19,7 @@ import { ModalConfigsFilterActions, PortfolioTabs } from '$/pages/PortfolioPage/
 import { selectTransactionByCode } from '$/pages/PortfolioPage/utils/transactions';
 import useAuth from '$/hooks/useAuth';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
-import { STAKEABLE_ITEMS } from '$shared/services/artefact';
+import { CONTAINABLE_ITEMS, MATERIAL_ITEMS, STAKEABLE_ITEMS } from '$shared/services/artefact';
 import { ArtefactType } from '$shared/types';
 import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 
@@ -41,6 +41,7 @@ const PortfolioItemCard = ({
     const setMoreModalOpen = useSetRecoilState(portfolioMoreModalAtom);
     const setModalConfigs = useSetRecoilState(portfolioAnimalModalConfigsAtom);
     const setClaimedNftsId = useSetRecoilState(claimedNftsIdAtom);
+    const disabledItems = ['ART-FREEGENE', 'ART-FIXGENE', 'ART-SNOWBALL', ...MATERIAL_ITEMS];
 
     const handleOpenModalForStake = (animalType: AnimalType, stakeItemLetter: string) => {
         setOpenModal(true);
@@ -67,11 +68,12 @@ const PortfolioItemCard = ({
         }));
     };
 
-    const handleSelectArtefact = async (itemName: string, itemProperties: IArtefactV2, itemId: string) => {
-        if (itemName === 'ART-FREEGENE' || itemName === 'ART-FIXGENE') {
-            return;
-        }
-        if (itemName === 'ART-POTION') {
+    const handleSelectArtefact = async (itemProperties: IArtefactV2) => {
+        const { name, assetId } = itemProperties;
+
+        if (disabledItems.includes(name)) return;
+
+        if (name === 'ART-POTION') {
             setOpenModal(true);
             setModalConfigs((prev) => ({
                 ...prev,
@@ -79,10 +81,26 @@ const PortfolioItemCard = ({
                 unlocked: true,
                 filterAction: ModalConfigsFilterActions.POTION,
                 itemProperties,
-                itemId,
-                itemName,
+                itemId: assetId,
+                name,
             }));
-        } else if (Object.keys(WEARABLE_ITEM_GROUP).includes(itemName)) {
+            return;
+        }
+        if (name === 'ART-MIRROR') {
+            setOpenModal(true);
+            setModalConfigs((prev) => ({
+                ...prev,
+                queryBy: AnimalType.DUCKS,
+                unlocked: true,
+                filterAction: ModalConfigsFilterActions.MIRROR,
+                itemProperties,
+                itemId: assetId,
+                name,
+            }));
+            return;
+        }
+
+        if (Object.keys(WEARABLE_ITEM_GROUP).includes(name)) {
             setOpenModal(true);
             setModalConfigs((prev) => ({
                 ...prev,
@@ -90,58 +108,50 @@ const PortfolioItemCard = ({
                 unlocked: true,
                 filterAction: ModalConfigsFilterActions.WEAR,
                 itemProperties,
-                itemId,
-                itemName,
+                itemId: assetId,
+                name,
             }));
-        } else if (itemName.includes('ART-FEED')) {
-            await selectTransactionByCode({
-                authType,
-                t,
-                extraFee,
-                transactionCode: ModalConfigsFilterActions.FEED,
-                artefactId: itemId,
-                itemName,
-            });
-            setOpenModal(false);
-            setClaimedNftsId(`${itemId}${itemName}`);
-        } else if (itemName === 'ART-SNW_GLBES') {
-            // skelenton already have a button for wear him, if add here probably would bug UI.
-            await selectTransactionByCode({
-                authType,
-                t,
-                extraFee,
-                transactionCode: ModalConfigsFilterActions.SHAKE,
-                artefactId: itemId,
-                itemName,
-            });
-            setMoreModalOpen(false);
-            setClaimedNftsId(`${itemId}${itemName}`);
-        } else if (STAKEABLE_ITEMS.includes(itemName as ArtefactType)) {
-            await selectTransactionByCode({
-                authType,
-                t,
-                extraFee,
-                transactionCode: ModalConfigsFilterActions.STAKE_ITEM,
-                artefactId: itemId,
-                itemName,
-            });
-            setMoreModalOpen(false);
-            setClaimedNftsId(`${itemId}${itemName}`);
-        } else if (itemName.includes('ART-MUTARIUM')) {
-            await selectTransactionByCode({
-                authType,
-                t,
-                extraFee,
-                transactionCode: ModalConfigsFilterActions.REDEEM_MUTARIUM,
-                artefactId: itemId,
-                itemName,
-            });
-            setMoreModalOpen(false);
-            setClaimedNftsId(`${itemId}${itemName}`);
-        } else {
-            setOpenModal(true);
-            setModalConfigs((prev) => ({ ...prev, queryBy: PortfolioTabs.ITEM, unlocked: true, itemProperties }));
+            return;
         }
+
+        const TRANSACTION_MAP = [
+            { condition: name.includes('ART-FEED'), code: ModalConfigsFilterActions.FEED, closeModal: true },
+            { condition: name === 'ART-SNW_GLBES', code: ModalConfigsFilterActions.SHAKE, closeMoreModal: true },
+            {
+                condition: STAKEABLE_ITEMS.includes(name as ArtefactType),
+                code: ModalConfigsFilterActions.STAKE_ITEM,
+                closeMoreModal: true,
+            },
+            {
+                condition: CONTAINABLE_ITEMS.includes(name.toUpperCase() as ArtefactType),
+                code: ModalConfigsFilterActions.HOUSE,
+                closeMoreModal: true,
+            },
+            {
+                condition: name.includes('ART-MUTARIUM'),
+                code: ModalConfigsFilterActions.REDEEM_MUTARIUM,
+                closeMoreModal: true,
+            },
+        ];
+
+        for (const { condition, code, closeModal, closeMoreModal } of TRANSACTION_MAP) {
+            if (condition) {
+                await selectTransactionByCode({
+                    authType,
+                    t,
+                    extraFee,
+                    transactionCode: code,
+                    artefact: itemProperties,
+                });
+                if (closeModal) setOpenModal(false);
+                if (closeMoreModal) setMoreModalOpen(false);
+                setClaimedNftsId(`${assetId}${name}`);
+                return;
+            }
+        }
+
+        setOpenModal(true);
+        setModalConfigs((prev) => ({ ...prev, queryBy: PortfolioTabs.ITEM, unlocked: true, itemProperties }));
     };
 
     const handleOpenModalForMoreItems = (itemProperties: IArtefactV2) => {
@@ -173,10 +183,12 @@ const PortfolioItemCard = ({
                     <AbstractArtefactV2
                         key={params.assetId}
                         artefact={params}
-                        onClick={() =>
-                            onClick ? onClick() : handleSelectArtefact(params.name, params, params.assetId)
+                        onClick={() => (onClick ? onClick() : handleSelectArtefact(params))}
+                        footerButtonText={selectButtonText(t, params)}
+                        disabled={
+                            disabledItems.includes(params.name) ||
+                            (CONTAINABLE_ITEMS.includes(params.name) && !!params.lockedIn)
                         }
-                        footerButtonText={t('artefact.use')}
                     />
                 );
             }
@@ -268,7 +280,7 @@ const PortfolioItemCard = ({
                             if (onClick) {
                                 onClick();
                             } else if (count === 1) {
-                                handleSelectArtefact(item.name, item, item.assetId);
+                                handleSelectArtefact(item);
                             } else {
                                 handleOpenModalForMoreItems(item);
                             }
@@ -280,7 +292,12 @@ const PortfolioItemCard = ({
                                 artefact={item}
                                 num={count}
                                 onClick={handleClick}
-                                footerButtonText={count === 1 ? t('artefact.use') : t('artefact.more')}
+                                footerButtonText={selectButtonText(t, item, count)}
+                                disabled={
+                                    count === 1 &&
+                                    (disabledItems.includes(item.name) ||
+                                        (CONTAINABLE_ITEMS.includes(item.name as ArtefactType) && !!item.lockedIn))
+                                }
                             />
                         );
                     })}

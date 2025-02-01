@@ -10,6 +10,7 @@ const DUCK_BREEDER_DAPP_ADDRESS = configService.getValue('DUCK_BREEDER_DAPP_ADDR
 const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
 const CANINES_BREEDER_DAPP_ADDRESS = configService.getValue('CANINES_BREEDER_DAPP_ADDRESS');
 const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAPP_ADDRESS');
+const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 
 const NODE_URL = configService.getValue('NODE_URL');
 
@@ -29,6 +30,7 @@ async function fetchData(endpoint: string, breederDapp: string) {
 }
 
 export const fetchParentData = (breederDapp: string) => fetchData('parent%7C_di', breederDapp);
+export const fetchMirroredData = () => fetchData(`${LOOT_BOXES_DAPP_ADDRESS}%7C_children`, DUCK_BREEDER_DAPP_ADDRESS);
 export const fetchDucklingData = () => fetchData('parent%7C_duckling', DUCK_BREEDER_DAPP_ADDRESS);
 
 const processDuckling = async (duck: DuckProps, ducklingData: Array<{ key: string; value: string }>) => {
@@ -66,7 +68,7 @@ export async function proccessAnimal(
     isDuck = false,
 ) {
     const parent = parentData.find((item) => item?.value === animal.assetId && item.key.includes('_parent')); // used to get the tx;
-    const tx = parent.key.split('_')[1];
+    const tx = parent?.key?.split('_')[1];
     if (tx) {
         try {
             const parent1 = parentData.find((item) => item.key.endsWith(`${tx}_parent1`));
@@ -85,13 +87,34 @@ export async function proccessAnimal(
     }
 }
 
+export async function processMirroredAnimal(animal: DuckProps, parentData) {
+    try {
+        const mirroredData = parentData.find(
+            (data) => data.key.includes(LOOT_BOXES_DAPP_ADDRESS) && data.value === animal.assetId,
+        );
+        if (!['G', 'J'].includes(animal.generation) && animal.parents.length === 0) {
+            if (mirroredData) {
+                const childrenData = parentData.find((data) => data.key.includes(`${animal.assetId}_children`));
+                const mirroredIsSterile = childrenData.value === 1;
+                if (mirroredIsSterile) {
+                    await ducksRepository.setMirroredDuckAsSterile(animal.assetId);
+                }
+            }
+        }
+        return;
+    } catch (error) {
+        console.log(error);
+    }
+}
+
 async function parentsToDuckProcessor() {
     console.log('=== Parents To Ducks Processor ===');
     try {
-        const [ducks, parentData, ducklingData] = await Promise.all([
+        const [ducks, parentData, ducklingData, mirroredData] = await Promise.all([
             ducksRepository.getNoParents(),
             fetchParentData(DUCK_BREEDER_DAPP_ADDRESS),
             fetchDucklingData(),
+            fetchMirroredData(),
         ]);
 
         await Promise.all(
@@ -99,6 +122,7 @@ async function parentsToDuckProcessor() {
                 return {
                     ...processDuckling(duck, ducklingData),
                     ...proccessAnimal(duck, parentData, ducksRepository, true),
+                    ...processMirroredAnimal(duck, mirroredData),
                 };
             }),
         ).then(() => {

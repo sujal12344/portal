@@ -6,9 +6,10 @@
 }
 
 .cardsContainer {
-    padding: 20px 80px;
-    display: flex;
-    flex-wrap: wrap;
+    padding: 20px;
+    display: grid;
+    justify-content: center;
+    grid-template-columns: repeat(auto-fit, minmax(320px, max-content));
     gap: 10px;
 
     & > div {

@@ -272,7 +272,9 @@
         "no_animals_with_same_color": "На вашей ферме нет {{animalType}} такого же цвета, как выбранный {{stakingItem}}.",
         "no_proper_duck": "На вашей ферме нет подходящих уток.",
         "no_tab_amount": "У тебя нет {{data}}",
+        "house_activated": "Вы успешно активировали {{house}}!",
         "tooltips": {
+            "address_copied": "Адрес скопирован",
             "spice_farming_power": "Общая мощность фермы всех ваших черепах на пляже. Глобальная мощность фермы черепах составляет {{globalTurtleFarmPower}}. А ваша доля составляет {{share}}%.",
             "waves_farming_power": "Общая мощность фермы всех ваших собак на причале. Глобальная мощность фермы собак составляет {{globalCanineFarmPower}}. А ваша доля составляет {{share}}%.",
             "pete_farming_power": "Общая мощность фермы всех ваших кошек на поле битвы. Глобальная мощность фермы кошек составляет {{globalFelineFarmPower}}. А ваша доля составляет {{share}}%.",
@@ -2495,6 +2497,7 @@
         "add-duck-to-ART-HOUSE": "Добавить утку в дом",
         "add-duck-to-ART-BIGHOUSE": "Добавить утку в большой дом",
         "deactivate": "Деактивировать",
+        "equip": "Экипировать",
         "fee_warning": "{{ feeAmount }}% от сделки будет брать смарт-контракт в качестве комиссии",
         "modal": {
             "select_duck_for_duckhouse": {

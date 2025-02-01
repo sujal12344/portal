@@ -2,7 +2,7 @@ import { httpClientErrorHandler } from '$shared/domain/exceptions';
 import { logError } from '$shared/services/log';
 import addressGuard from '../../../middlewares/address-guard';
 import artefactService from '../../..//services/ArtefactService';
-import { parsePagination, parseSort } from '../../../utils';
+import { parseBoolean, parsePagination, parseSort } from '../../../utils';
 import Express from 'express';
 
 const addressArtefactsRouter = Express.Router();
@@ -10,7 +10,7 @@ const addressArtefactsRouter = Express.Router();
 addressArtefactsRouter.get('/:address/artefacts', addressGuard, async (req, res) => {
     const { address } = req.params;
     const { page, size } = parsePagination(req);
-    const onlyAvailable = Boolean(req.query.onlyAvailable);
+    const onlyAvailable = parseBoolean(req.query.onlyAvailable);
     const sort = parseSort(req);
 
     try {

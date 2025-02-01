@@ -354,7 +354,9 @@
         "claim_rewards": "Reclamar Recompensas (Máx 7)",
         "claim_rewards_turtle": "Reclamar Recompensas",
         "no_tab_amount": "No tienes {{data}}",
+        "house_activated": "¡Has activado con éxito la {{house}}!",
         "tooltips": {
+            "address_copied": "Dirección copiada",
             "spice_farming_power": "El poder agrícola total de todas tus tortugas en una playa combinadas. El poder agrícola global de tortugas es {{globalTurtleFarmPower}}. Y tu participación es {{share}}%.",
             "waves_farming_power": "El poder agrícola total de todos tus caninos en un muelle combinados. El poder agrícola global de caninos es {{globalCanineFarmPower}}. Y tu participación es {{share}}%.",
             "mutants_farming_power": "El poder total de cultivo de todos tus mutantes en un mutarium combinado. El poder global de cultivo de mutantes es {{globalMutantFarmPower}}. Y tu participación es {{share}}%.",
@@ -3062,6 +3064,7 @@
         "cooldown": "Tiempo de espera (~{{ cooldown }} min)",
         "activate": "Activar",
         "deactivate": "Desactivar",
+        "equip": "Equipar",
         "fee_warning": "{{ feeAmount }}% del precio será para la tarifa por el smart contract",
         "duck": {
             "remove": "Eliminar"

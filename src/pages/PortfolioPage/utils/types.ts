@@ -36,8 +36,10 @@ export enum ModalConfigsFilterActions {
     MORE = 'more',
     FEED = 'feed',
     SHAKE = 'shake',
-    STAKE_ITEM = 'shake',
+    STAKE_ITEM = 'stake',
     REDEEM_MUTARIUM = 'redeem',
+    HOUSE = 'house',
+    MIRROR = 'mirror',
 }
 
 export type UserHasAnimal = {

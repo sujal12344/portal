@@ -69,6 +69,7 @@ export interface DuckProps {
     veggBasePower?: number;
     farmingPower?: number;
     veggFarmingPower?: number;
+    isMirroredBreedable?: boolean;
 }
 
 export interface TurtleProps {

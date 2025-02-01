@@ -40,7 +40,7 @@ const AbstractArtefact: FC<IProps> = ({
 }) => {
     const { assetId, name } = artefact ?? {};
     const { t } = useTranslation();
-
+    const tags = useMemo(() => artefactService.getArtefactTagsV2(artefact), [artefact]);
     let imgName: string | undefined = name;
     const defaultFooter = useMemo(() => {
         if (disabled) {
@@ -76,7 +76,18 @@ const AbstractArtefact: FC<IProps> = ({
             isAuth={isAuth}
             className={st.artefact}
             to={withoutLink ? undefined : generatePath(ROUTES.ITEM, { nftId: assetId })}
-            cover={<img src={artefactService.getItemImage(imgName)} alt={t('artefact.closed_loot_box')} />}
+            cover={
+                <>
+                    <img src={artefactService.getItemImage(imgName)} alt={t('artefact.closed_loot_box')} />
+                    <div className={st.tagsWrapper}>
+                        {tags.map((tag) => (
+                            <Tag key={tag} theme="yellow" size="small">
+                                <Trans i18nKey={`artefact.${tag}`} />
+                            </Tag>
+                        ))}
+                    </div>
+                </>
+            }
             footer={footer || defaultFooter}
             footerEl={footerEl}
             onClick={onClick}
