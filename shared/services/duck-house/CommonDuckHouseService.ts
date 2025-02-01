@@ -54,7 +54,8 @@ abstract class CommonDuckHouseService extends AbstractDataFetcher {
     };
 
     fetchStakedDucksData = async (assetId: assetId): Promise<StakedDuck[]> => {
-        return this.fetchDataMatch<StakedDuck>('.*?_duck_house');
+        const stakedDucks = await this.fetchDataMatch<StakedDuck>('.*?_duck_house');
+        return stakedDucks.filter(({ value }) => value === assetId);
     };
 
     getUserDuckOwner = async (assetId: string) => {
