@@ -18,6 +18,7 @@ import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
 import classes from './FeedLimitBlock.module.scss';
+import { max } from 'date-fns';
 
 interface Props {
     maxToFeed: number;

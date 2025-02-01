@@ -17,8 +17,8 @@ import useUnstakeHandler from './hooks/useUnstakeHandler';
 
 const farmingData = (typeReward: string, claimed: number, toClaim: number) => {
     const typeRewardData = `Reward Type: ${typeReward}`;
-    const claimedData = `Claimed: ${(typeReward === 'FEED' ? claimed : claimed / 1e8).toFixed(2)}`;
-    const toClaimData = `To claim: ${(typeReward === 'FEED' ? toClaim : toClaim / 1e8).toFixed(2)}`;
+    const claimedData = `Claimed: ${typeReward === 'FEED' ? claimed.toFixed(0) : (claimed / 1e8).toFixed(2)}`;
+    const toClaimData = `To claim: ${typeReward === 'FEED' ? toClaim.toFixed(0) : (toClaim / 1e8).toFixed(2)}`;
     const join = `${claimedData} | ${toClaimData}`;
     return (
         <div className={st.farm_data}>
@@ -31,7 +31,6 @@ const farmingData = (typeReward: string, claimed: number, toClaim: number) => {
 const OnFarming: FC = () => {
     const { nftId } = useRouteParams(ROUTES.MUTANT);
     const { t } = useTranslation();
-
     const { data } = useMutantDetailsV2(nftId);
     const handleUnstake = useUnstakeHandler();
     const handleClaim = useClaimHandlers();
