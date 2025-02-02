@@ -11,11 +11,7 @@ const GUIDE_TEXT = (animal: string, dockingPrice: number, duckingPriceWithCuppon
         values={{ dockingValue: dockingPrice, vEggsValue: duckingPriceWithCuppon }}
         components={{ span: <Text color="lightBlue" /> }}
     />,
-    <Trans
-        key="2"
-        i18nKey={`${animal}_page.farming_tab.rules.text_2`}
-        components={{ span: <Text className={st.khakiText} /> }}
-    />,
+    <Trans key="2" i18nKey={`${animal}_page.farming_tab.rules.text_2`} components={{ span: <Text color="white" /> }} />,
     <Trans
         key="3"
         i18nKey={`${animal}_page.farming_tab.rules.text_3`}
