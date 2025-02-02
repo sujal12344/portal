@@ -32,19 +32,41 @@ const CosmeticItems = ({ animalType }: { animalType: AnimalType }): JSX.Element 
     const incompatibleItems = ['ART-POMP', 'ART-XHAT'];
     usersCosmetics.HEAD = usersCosmetics.HEAD?.filter((item) => !incompatibleItems.includes(item.name));
 
-    const allowedItems = ['PET', 'BACK', 'TAIL', 'ACCESSORY', 'HEAD', 'HELMET', 'MASK'];
-    const connections = useConnections(animalConnections, usersCosmetics, allowedItems);
+    const isMutant = animalType === AnimalType.MUTANTS;
 
-    const isOwned = animalDetails?.owner === userAddress;
-    const isLocked = animalDetails?.onSale || animalDetails?.onFarming;
+    const connections = useMemo(() => {
+        const allowedItems = ['PET', 'BACK', 'TAIL', 'ACCESSORY', 'HEAD', 'HELMET', 'MASK'];
+
+        return getWearableItemGroups()
+            .filter((item) => allowedItems.includes(item))
+            .map((groupName) => {
+                const group = toLower(groupName);
+                const connection = animalConnections.find(({ type }) => type === groupName);
+                const availableItems = usersCosmetics[groupName] ?? [];
+
+                if (connection) {
+                    return {
+                        group,
+                        name: connection.item?.name,
+                        assetId: connection.assetId,
+                        availableItems,
+                    };
+                }
+
+                return {
+                    group,
+                    availableItems,
+                };
+            });
+    }, [animalConnections, usersCosmetics]);
+
+    const isLocked = animalDetails?.onSale || (!isMutant && animalDetails?.onFarming);
+    const isMutantFarming = (isMutant && animalDetails?.onFarming) || false;
     const animalTypesFromAnimalConnections = animalConnections.map(({ type }) => type);
     const animalHasItemForbiddenCombination = animalTypesFromAnimalConnections.some((animalItemType) =>
         forbiddenCombinationHeadTypes.includes(animalItemType.toUpperCase()),
     );
 
-    if (!isOwned || isLoading) {
-        return null;
-    }
     const hasForbiddenCombination = (typeGroup: string) => {
         const itemIsForbiddenCombination = forbiddenCombinationHeadTypes.some(
             (typeItem) => typeItem === typeGroup.toUpperCase(),
@@ -52,20 +74,36 @@ const CosmeticItems = ({ animalType }: { animalType: AnimalType }): JSX.Element 
 
         return animalHasItemForbiddenCombination && itemIsForbiddenCombination;
     };
-    return (
-        <div className={cn(st.cosmeticItemsList, { [st.locked]: isLocked || isJackpot(animalDetails.name) })}>
-            {connections.map((item) => {
-                if (isJackpot(animalDetails.name) && item.group !== 'pet') return;
 
-                return (
-                    <Item
-                        {...item}
-                        key={item.group}
-                        isLocked={isLocked}
-                        disabled={hasForbiddenCombination(item.group)}
-                    />
-                );
+    const isOwner = animalDetails?.owner === userAddress;
+
+    if (isLoading || !animalDetails) {
+        return <></>;
+    }
+
+    return (
+        <div
+            className={cn(st.cosmeticItemsList, {
+                [st.locked]: isLocked || isJackpot(animalDetails.name),
             })}
+        >
+            {isOwner &&
+                connections.map((item) => {
+                    if (isJackpot(animalDetails.name) && item.group !== 'pet') return null;
+
+                    return (
+                        <Item
+                            {...item}
+                            key={item.group}
+                            isLocked={isLocked}
+                            disabled={hasForbiddenCombination(item.group)}
+                            className={isMutant ? st.mutantItemName : undefined}
+                            isOwner={isOwner}
+                            isMutant={isMutant}
+                            isMutantFarming={isMutantFarming}
+                        />
+                    );
+                })}
         </div>
     );
 };

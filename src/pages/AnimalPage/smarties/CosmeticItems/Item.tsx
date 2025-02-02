@@ -16,18 +16,33 @@ import Remove from './Remove';
 interface IProps {
     group: Lowercase<DuckConnectionType>;
     name?: NftName;
-    assetId?: assetId;
+    assetId?: string;
     availableItems: AssetDetails[];
     isLocked?: boolean;
     disabled?: boolean;
+    className?: string;
+    isOwner: boolean;
+    isMutant: boolean;
+    isMutantFarming: boolean;
 }
 
-const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableItems, disabled }) => {
-    if (group === 'helmet' || group === 'mask') return null;
+const CosmeticItem: FC<IProps> = ({
+    group,
+    name,
+    assetId,
+    isLocked,
+    availableItems,
+    disabled,
+    className,
+    isOwner,
+    isMutant,
+    isMutantFarming,
+}) => {
+
     const { t } = useTranslation();
     const { isOpen, ref, setOpen } = useToggleOpen();
     const handleSelectClick = useEffectiveCallback(() => {
-        if (!assetId && (isLocked || disabled)) {
+        if (!assetId && (isLocked || disabled || !isOwner)) {
             return;
         }
         if (assetId) {
@@ -38,19 +53,32 @@ const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableIte
         setOpen(!isOpen);
     });
     const handleSelectOnEnterPress = useSubmitOnEnterPress(handleSelectClick);
+
     return (
-        <div className={st.itemContainer}>
+        <div className={cn(st.itemContainer, className)}>
             <div
                 role="radiogroup"
                 tabIndex={-1}
-                className={cn(st.cosmeticItem)}
+                className={cn(st.cosmeticItem, {
+                    [st.mutantFarmingItem]: isMutantFarming,
+                    [st.mutantCosmeticItem]: isMutant && !isMutantFarming,
+                })}
                 onClick={handleSelectClick}
                 onKeyPress={handleSelectOnEnterPress}
                 ref={ref}
             >
                 {assetId && name ? (
                     <>
-                        <span className={cn(st.removeText, { [st.isOpen]: isOpen })}>{t('cosmetic.remove')}</span>
+                        {isOwner && (
+                            <span
+                                className={cn(st.removeText, {
+                                    [st.isOpen]: isOpen,
+                                    [st.mutantRemoveText]: isMutant,
+                                })}
+                            >
+                                {t('cosmetic.remove')}
+                            </span>
+                        )}
                         {isOpen && (
                             <div className={st.removeTooltip}>
                                 <Remove name={name} />
@@ -61,14 +89,18 @@ const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableIte
                 {assetId && name ? (
                     <>
                         <img src={artefactService.getItemImage(name)} alt={group} />
-                        {/* <Button size="small" className={st.cancel} color="white" disabled={isLocked}> */}
-                        {/*    <Icon item={icoCancel} /> */}
-                        {/* </Button> */}
                     </>
                 ) : (
-                    <span className={cn(st.selectText, { [st.isOpen]: isOpen })}>
-                        {disabled ? t('cosmetic.blocked') : t('cosmetic.select')}
-                    </span>
+                    isOwner && (
+                        <span
+                            className={cn(st.selectText, {
+                                [st.isOpen]: isOpen,
+                                [st.mutantSelectText]: isMutant,
+                            })}
+                        >
+                            {disabled ? t('cosmetic.blocked') : t('cosmetic.select')}
+                        </span>
+                    )
                 )}
                 {!assetId && isOpen && (
                     <div className={st.selectionTooltip}>
@@ -76,7 +108,14 @@ const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableIte
                     </div>
                 )}
             </div>
-            <p className={st.itemName}>{t(`cosmetic.${group}`)}</p>
+            <p
+                className={cn(st.itemName, {
+                    [st.mutantItemName]: isMutant,
+                    [st.mutantFarmingItemName]: isMutantFarming,
+                })}
+            >
+                {t(`cosmetic.${group}`)}
+            </p>
         </div>
     );
 };
