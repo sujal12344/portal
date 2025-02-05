@@ -299,7 +299,7 @@
             "boosters": {
                 "art_xsock": {
                     "title": "Рождественский носок",
-                    "description": "Ваш лимит корма для утят увеличен на 200%"
+                    "description": "Ваши лимиты кормления дают вам на 20% больше!"
                 },
                 "art_xmistl": {
                     "title": "Омела",
@@ -1741,6 +1741,7 @@
     "artefacts": {
         "upgrade_level": "Повысить уровень мантии",
         "mantle_upgraded": "Уровень мантии повышен",
+        "art_feed_with_boost_description": "Добавляет <span>+{{value}}</span> к вашему лимиту корма",
         "landing": {
             "intro_desc": "Get limited quantity artefacts for maximized returns",
             "how_it_works": "There are a total of 300 loot boxes available for purchase, each coming with 1 of 10 artefacts inside. The artefacts possess significant profit-boosting powers and being of limited supply, increase in value over time. All artefacts can be sold to other players.",
@@ -1868,7 +1869,7 @@
             },
             "art_xsock": {
                 "title": "Рождественский носок",
-                "description": "Лимит корма для утят увеличен на 200%. Можно включать и выключать."
+                "description": "Лимиты корма дают на 20% больше корма"
             },
             "art_bone": {
                 "title": "Кость",

@@ -12,6 +12,8 @@ import { Card } from '../Card';
 import { getButtonDisabled } from '../Duck/config';
 import st from './Artefact.module.scss';
 import { IArtefactV2 } from '$shared/types/items';
+import useFetchAccountBoosters from '$/hooks/users/useFetchAccountBoosters';
+import useAuth from '$/hooks/useAuth';
 
 interface IProps {
     isAuth?: boolean;
@@ -40,7 +42,10 @@ const AbstractArtefact: FC<IProps> = ({
 }) => {
     const { assetId, name } = artefact ?? {};
     const { t } = useTranslation();
+    const { userAddress } = useAuth();
+    const { data: accountBoosters } = useFetchAccountBoosters(userAddress || '');
     const tags = useMemo(() => artefactService.getArtefactTagsV2(artefact), [artefact]);
+
     let imgName: string | undefined = name;
     const defaultFooter = useMemo(() => {
         if (disabled) {
@@ -68,8 +73,25 @@ const AbstractArtefact: FC<IProps> = ({
 
     const itemTitleKey = `artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.title`;
     const itemTitle = t(itemTitleKey);
+    let itemDescription = (
+        <Trans i18nKey={`artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.description`} />
+    );
 
     if (itemTitle === itemTitleKey) return null;
+
+    if (artefact?.name.includes('ART-FEED') && accountBoosters?.some((boost) => boost === 'ART-XSOCK')) {
+        const feedNumber = Number(artefact.name.match(/\d+/)?.[0]);
+        if (feedNumber) {
+            const boosterBonus = feedNumber / 5; //20%
+            itemDescription = (
+                <Trans
+                    i18nKey="artefacts.art_feed_with_boost_description"
+                    values={{ value: `${feedNumber} (+${boosterBonus})` }}
+                    components={{ span: <span className={st.boosterValueText} /> }}
+                />
+            );
+        }
+    }
 
     return (
         <Card
@@ -98,7 +120,7 @@ const AbstractArtefact: FC<IProps> = ({
                 {num !== undefined && num > 1 && <p className={st.number}>{num}x</p>}
             </Title>
 
-            <p className={st.text}>{t(`artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.description`)}</p>
+            <p className={st.text}>{itemDescription}</p>
         </Card>
     );
 };

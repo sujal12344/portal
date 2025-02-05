@@ -381,7 +381,7 @@
             "boosters": {
                 "art_xsock": {
                     "title": "Calcetín de Navidad",
-                    "description": "Tu límite de alimentación de patitos se incrementa en un 200%"
+                    "description": "¡Tus límites de alimentación te dan un 20% más!"
                 },
                 "art_xmistl": {
                     "title": "Muérdago",
@@ -2375,6 +2375,7 @@
     "artefacts": {
         "upgrade_level": "Actualizar nivel de manto",
         "mantle_upgraded": "Nivel de manto mejorado",
+        "art_feed_with_boost_description": "Agrega <span>+{{value}}</span> a tu límite de alimentación",
         "landing": {
             "intro_desc": "Obtenga una cantidad limitada de artefactos para maximizar los retornos",
             "how_it_works": "Hay un total de 300 cajas de botín disponibles para su compra, cada una con 1 de 10 artefactos en su interior. Los artefactos poseen importantes poderes para aumentar las ganancias y, al ser de suministro limitado, su valor aumenta con el tiempo. Todos los artefactos pueden ser vendidos a otros jugadores.",
@@ -2502,7 +2503,7 @@
             },
             "art_xsock": {
                 "title": "Calcetín de Navidad",
-                "description": "El límite de alimento ganado para patitos aumenta en un 200%. Se puede activar o desactivar."
+                "description": "Feed limits give 20% more feed"
             },
             "art_bone": {
                 "title": "Hueso",

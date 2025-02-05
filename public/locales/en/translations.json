@@ -407,7 +407,7 @@
             "boosters": {
                 "art_xsock": {
                     "title": "X-mas Sock",
-                    "description": "Your duckling feed limit is increased by 200%"
+                    "description": "Your feed limits give you 20% more!"
                 },
                 "art_xmistl": {
                     "title": "Mistletoe",
@@ -419,7 +419,7 @@
                 },
                 "art_xtree": {
                     "title": "X-mas Tree",
-                    "description": "All ducks in farm have +3 of productivity"
+                    "description": "All ducks in farm have +3% of productivity"
                 }
             },
             "duck": {
@@ -2536,6 +2536,7 @@
     "artefacts": {
         "upgrade_level": "Upgrade mantle level",
         "mantle_upgraded": "Mantle level upgraded",
+        "art_feed_with_boost_description":"Adds <span>+{{value}}</span> to your feed limit" ,
         "landing": {
             "intro_desc": "Get limited quantity artefacts for maximized returns",
             "how_it_works": "There are a total of 300 loot boxes available for purchase, each coming with 1 of 10 artefacts inside. The artefacts possess significant profit-boosting powers and being of limited supply, increase in value over time. All artefacts can be sold to other players.",
@@ -2683,7 +2684,7 @@
             },
             "art_xsock": {
                 "title": "X-mas Sock",
-                "description": "Earned duckling feed limit is increased by 200%. Can be toggled on or off."
+                "description": "Feed limits give 20% more feed"
             },
             "art_xtree": {
                 "title": "X-mas Tree",

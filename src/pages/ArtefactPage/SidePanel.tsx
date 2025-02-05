@@ -13,12 +13,18 @@ import useAuctionHandlers from './hooks/useAuctionHandlers';
 import useItemOwnership from './hooks/useItemOwnership';
 import usePageData from './hooks/usePageData';
 import { isPlaceBidPanelOpenedAtom } from './state/view-states';
+import st from './ArtefactPage.module.scss';
+import useAuth from '$/hooks/useAuth';
+import useFetchAccountBoosters from '$/hooks/users/useFetchAccountBoosters';
+import Tooltip from '$/components/common/Tooltip';
 
 const SidePanel = (): JSX.Element | null => {
     const { artefact: item } = usePageData();
     const { showStartAuctionPanel } = useAuctionHandlers();
     const showPlaceBidPanel = useRecoilValue(isPlaceBidPanelOpenedAtom);
     const { isOwnedByCurrentAddress } = useItemOwnership();
+    const { userAddress } = useAuth();
+    const { data: accountBoosters } = useFetchAccountBoosters(userAddress || '');
 
     if (!item) {
         return null;
@@ -33,6 +39,21 @@ const SidePanel = (): JSX.Element | null => {
     }
 
     const { assetId, title, onSale, auctionDescription, description } = item;
+    let itemDescription = <Trans i18nKey={description} />;
+    if (item?.name.includes('ART-FEED') && accountBoosters?.some((boost) => boost === 'ART-XSOCK')) {
+        const feedNumber = Number(item.name.match(/\d+/)?.[0]);
+        if (feedNumber) {
+            const boosterBonus = feedNumber / 5; // 20%
+            itemDescription = (
+                <Trans
+                    i18nKey="artefacts.art_feed_with_boost_description"
+                    values={{ value: `${feedNumber} (+${boosterBonus})` }}
+                    components={{ span: <span className={st.boosterValueText} /> }}
+                />
+            );
+        }
+    }
+
     const getHyperLink = () => {
         const itemName = item.name.toLocaleLowerCase();
         const nameSplited = itemName.split('-');
@@ -56,7 +77,19 @@ const SidePanel = (): JSX.Element | null => {
                 <div className="main-info__address">{assetId}</div>
 
                 <div className="main-info__description">
-                    <Trans i18nKey={description} />
+                    <Tooltip
+                        target={itemDescription}
+                        position="top"
+                        isHideTooltip={!accountBoosters?.some((boost) => boost === 'ART-XSOCK')}
+                    >
+                        {
+                            <>
+                                <Trans i18nKey={'artefacts.types.art_xsock.title'} />
+                                {': '}
+                                <Trans i18nKey={'artefacts.types.art_xsock.description'} />
+                            </>
+                        }
+                    </Tooltip>
                     <br />
                     <a href={getHyperLink()} target="_blank" rel="noreferrer">
                         Guide description

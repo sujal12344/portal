@@ -1,7 +1,6 @@
 export { default as CardsContainer } from './CardsContainer';
 export { default as NewsCardsContainer } from './NewsCardsContainer';
 
-export { default as Artefact } from './Artefact';
 export { default as AbstractArtefact } from './Artefact/AbstractArtefact';
 export { default as DucklingCard } from './Duckling';
 export { default as BuyCard } from './BuyCard';

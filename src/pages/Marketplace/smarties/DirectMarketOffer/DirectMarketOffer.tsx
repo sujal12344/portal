@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { useRecoilValue } from 'recoil';
 
 import { DECIMAL } from '$shared/constants';
@@ -16,6 +16,9 @@ import useBatchBuy from '../../hooks/useBatchBuy';
 import useDirectBuy from '../../hooks/useDirectBuy';
 import { cosmeticItemsUpdatingAtom } from '../../state/updates';
 import st from './DirectMarketOffer.module.scss';
+import useAuth from '$/hooks/useAuth';
+import useFetchAccountBoosters from '$/hooks/users/useFetchAccountBoosters';
+import Tooltip from '$/components/common/Tooltip';
 
 interface Props {
     itemType: ArtefactType;
@@ -24,6 +27,8 @@ interface Props {
 const DirectMarketOffer = ({ itemType }: Props): JSX.Element => {
     const [selectedValue, setSelectedValue] = useState(1);
     const { t } = useTranslation();
+    const { userAddress } = useAuth();
+    const { data: accountBoosters } = useFetchAccountBoosters(userAddress || '');
     const isUpdating = useRecoilValue(cosmeticItemsUpdatingAtom);
     const { data: { maxQuantity = 0, soldQuantity = 0 } = {} } = useDirectMarketItem(itemType);
     const { price, assetName: priceAssetName, growPercentage } = useDirectMarketItemPrice(itemType);
@@ -31,7 +36,21 @@ const DirectMarketOffer = ({ itemType }: Props): JSX.Element => {
     const buyMultiple = useBatchBuy(itemType, selectedValue as integer);
     const type = useMemo(() => itemType.replace('-', '_').toLowerCase(), [itemType]);
     const title = useMemo(() => t(`artefacts.types.${type}.title`), [t, type]);
-    const description = useMemo(() => t(`artefacts.types.${type}.description`), [t, type]);
+    let description = <Trans i18nKey={`artefacts.types.${type}.description`} />;
+
+    if (itemType.includes('ART-FEED') && accountBoosters?.some((boost) => boost === 'ART-XSOCK')) {
+        const feedNumber = Number(itemType.match(/\d+/)?.[0]);
+        if (feedNumber) {
+            const boosterBonus = feedNumber / 5; //20%
+            description = (
+                <Trans
+                    i18nKey="artefacts.art_feed_with_boost_description"
+                    values={{ value: `${feedNumber} (+${boosterBonus})` }}
+                    components={{ span: <span className={st.boosterValueText} /> }}
+                />
+            );
+        }
+    }
 
     const footer = useMemo(() => {
         const dropdownOptions: JSX.Element[] = [];
@@ -78,7 +97,19 @@ const DirectMarketOffer = ({ itemType }: Props): JSX.Element => {
             <Title as="h3" size="h2" className={st.titleContainer}>
                 <span className={st.title}>{title}</span>
             </Title>
-            <Text size="small">{description}</Text>
+            <Tooltip
+                target={<Text size="small">{description}</Text>}
+                position="top"
+                isHideTooltip={!accountBoosters?.some((boost) => boost === 'ART-XSOCK')}
+            >
+                {
+                    <>
+                        <Trans i18nKey={'artefacts.types.art_xsock.title'} />
+                        {': '}
+                        <Trans i18nKey={'artefacts.types.art_xsock.description'} />
+                    </>
+                }
+            </Tooltip>
 
             <span className={st.stockLeft}>
                 {maxQuantity && soldQuantity >= maxQuantity ? t('artefact.out_of_stock') : soldText}
