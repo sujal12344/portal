@@ -6,9 +6,12 @@ import { ROUTES } from '$/constants';
 import useLocalStorage from '$/hooks/local-storage';
 
 import { Context, OnboardingContext } from './context';
+import getUrl from '$/utils/getUrl';
+import useAuth from '$/hooks/useAuth';
 
 const OnboardingProvider: FC = ({ children }) => {
     const history = useHistory();
+    const { userAddress } = useAuth();
     const [, setOnboardingWasCompleted] = useLocalStorage(ONBOARDING);
     const [isShowMobileNav, setShowMobileNav] = useState(false);
 
@@ -23,9 +26,9 @@ const OnboardingProvider: FC = ({ children }) => {
     const handleClose = useCallback(() => {
         setOnboardingWasCompleted('true');
         if (history.location.pathname === ROUTES.ONBOARDING) {
-            history.push(ROUTES.FARM);
+            history.push(getUrl(ROUTES.NEW_FARM, { address: userAddress, tab: 'all' }));
         }
-    }, [history, setOnboardingWasCompleted]);
+    }, [history, setOnboardingWasCompleted, userAddress]);
 
     const value = useMemo<Context>(
         () => ({

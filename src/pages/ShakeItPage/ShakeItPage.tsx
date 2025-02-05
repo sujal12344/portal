@@ -147,9 +147,8 @@ const ShakeItPage: FC = () => {
                 }).then((value) => {
                     switch (value) {
                         case 'close': {
-                            const pathToRedirect = generatePath(ROUTES.FARM, {
+                            const pathToRedirect = generatePath(ROUTES.NEW_FARM_ITEMS, {
                                 address: userAddress,
-                                tab: 'items',
                             });
                             window.location.replace(pathToRedirect);
                             break;

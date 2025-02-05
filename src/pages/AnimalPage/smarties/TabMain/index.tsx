@@ -80,7 +80,7 @@ const TabMain: FC<PropsTabMain> = ({ animal }) => {
                         ))}
             </div>
 
-            <Statistics rowClassName={st.statisticsRow} items={getStatistics({ data, t, i18n })} />
+            <Statistics rowClassName={st.statisticsRow} items={getStatistics({ data, t, i18n, animalType: animal })} />
         </>
     );
 };

@@ -85,7 +85,6 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.CHOOSE_DUCK} component={ChooseDuckPage} />
                     <Route path={ROUTES.LOST} component={LostPage} />
                     <Route path={ROUTES.NO_WINNER} component={NoWinnersPage} />
-                    {/* <Route path={ROUTES.FARM} component={Portfolio} /> */}
                     <Route path={ROUTES.NEW_FARM} component={PortfolioV2} />
                     <Route path={ROUTES.DUCKLING} component={DucklingPage} />
                     <Route path={ROUTES.REBIRTH} component={Rebirth} />

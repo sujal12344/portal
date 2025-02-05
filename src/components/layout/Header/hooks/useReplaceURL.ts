@@ -14,7 +14,7 @@ const useReplaceURL = (): void => {
 
     useEffect(() => {
         if (pathname === '/portfolio') {
-            history.replace(getUrl(ROUTES.FARM, { address }));
+            history.replace(getUrl(ROUTES.NEW_FARM, { address, tab: 'all' }));
         }
     }, [address, history, pathname]);
 };

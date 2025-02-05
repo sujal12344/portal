@@ -15,7 +15,6 @@ const ROUTES = {
     LANDING: '/landing',
     LANDING_HUNT_LAUNCH: '/hunt/testimonials',
 
-    FARM: '/portfolio/:address/:tab?',
     NEW_FARM: '/portfolio/:address/:tab/:page?',
     NEW_FARM_DUCKS: '/portfolio/:address/ducks/:tab/:page?',
     NEW_FARM_TURTLES: '/portfolio/:address/turtles/:tab/:page?',

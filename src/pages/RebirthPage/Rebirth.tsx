@@ -133,7 +133,7 @@ const RebirthPage = (): JSX.Element => {
                     },
                 }).then((value) => {
                     if (value === 'close') {
-                        const pathToRedirect = getUrl(ROUTES.FARM, { address: userAddress, tab: 'rebirths' });
+                        const pathToRedirect = getUrl(ROUTES.NEW_FARM_REBIRTH, { address: userAddress });
                         window.location.replace(pathToRedirect);
                     } else {
                         swal('Congratulations');

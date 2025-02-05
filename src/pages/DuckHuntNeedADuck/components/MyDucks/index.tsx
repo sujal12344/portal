@@ -32,7 +32,12 @@ const MyDucks: VFC = () => {
                 </Text>
             )}
 
-            <Button href={generatePath(ROUTES.FARM, { address })} color="yellow" size="big" className={st.btn}>
+            <Button
+                href={generatePath(ROUTES.NEW_FARM, { address, tab: 'all' })}
+                color="yellow"
+                size="big"
+                className={st.btn}
+            >
                 Manage your ducks
             </Button>
         </>

@@ -93,7 +93,7 @@ const NewsModal = (): JSX.Element => {
                 <div className={st.topLine}>
                     <Logo
                         isMinimalistic
-                        to={getUrl(ROUTES.FARM, { address })}
+                        to={getUrl(ROUTES.NEW_FARM, { address, tab: 'all' })}
                         className={cn(st.logo, { [st.linkDisabled]: !isAgreeWithTerms })}
                         onClick={handleClose}
                     />

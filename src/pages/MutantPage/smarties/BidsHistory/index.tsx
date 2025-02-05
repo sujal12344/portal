@@ -37,7 +37,7 @@ const BidsHistory: FC<IProps> = ({ className }) => {
 
             {previousAuctionBids.map(({ author, amount, auctionId, bidId, eggSell, status }) => (
                 <div className={st.row} key={bidId}>
-                    <Link to={getUrl(ROUTES.FARM, { address: author })} className={st.link}>
+                    <Link to={getUrl(ROUTES.NEW_FARM, { address: author, tab: 'all' })} className={st.link}>
                         {author}
                     </Link>
 

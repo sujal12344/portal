@@ -107,16 +107,32 @@ type IGetStatistics = {
     data: AllAnimalProps;
     t: TFunction;
     i18n: i18n;
+    animalType: AnimalType;
 };
 
-export const getStatistics = ({ data, t, i18n: { language } }: IGetStatistics): StatisticsProps['items'] => {
+export const getStatistics = ({
+    data,
+    t,
+    i18n: { language },
+    animalType,
+}: IGetStatistics): StatisticsProps['items'] => {
     const { createdAt, owner = '', name } = data;
+
+    const routeMap = {
+        [AnimalType.DUCKS]: ROUTES.NEW_FARM_DUCKS,
+        [AnimalType.TURTLES]: ROUTES.NEW_FARM_TURTLES,
+        [AnimalType.CANINES]: ROUTES.NEW_FARM_CANINES,
+        [AnimalType.FELINES]: ROUTES.NEW_FARM_FELINES,
+        [AnimalType.MUTANTS]: ROUTES.NEW_FARM_MUTANTS,
+        // [AnimalType.EAGLES]: ROUTES.NEW_FARM_EAGLES,
+    };
+    const route = routeMap[animalType] || ROUTES.NEW_FARM;
 
     return [
         {
             title: t('duckpage.main_tab.stats.owner'),
             value: (
-                <ExternalLink className={st.link} href={generatePath(ROUTES.FARM, { address: owner })}>
+                <ExternalLink className={st.link} href={generatePath(route, { address: owner, tab: 'all' })}>
                     {owner}
                 </ExternalLink>
             ),

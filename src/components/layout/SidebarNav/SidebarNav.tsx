@@ -37,7 +37,7 @@ const SidebarNav: FC<IProps> = ({ className }) => {
         <nav className={className}>
             {isAuth && (
                 <SidebarNavItem
-                    path={generatePath(ROUTES.FARM, { address: userAddress, tab: 'all' })}
+                    path={generatePath(ROUTES.NEW_FARM, { address: userAddress, tab: 'all' })}
                     textKey="sidebar.nav.portfolio"
                     icon={icoPortfolio}
                     internal

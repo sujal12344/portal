@@ -41,7 +41,7 @@ const ActionButton = (): JSX.Element | null => {
     return (
         <Button
             color="yellow"
-            href={getUrl(ROUTES.FARM, { address: userAddress })}
+            href={getUrl(ROUTES.NEW_FARM, { address: userAddress, tab: 'all' })}
             className={cn(st.button, { [st.wide]: isWide })}
         >
             Go to my portfolio

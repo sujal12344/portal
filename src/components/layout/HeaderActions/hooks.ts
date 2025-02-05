@@ -29,7 +29,7 @@ const useSearch = (): TUseSearch => {
     const handleSearchSubmit = useEffectiveCallback((event) => {
         if (isAddress(search)) {
             setOpen(false);
-            history.push(getUrl(ROUTES.FARM, { address: search }));
+            history.push(getUrl(ROUTES.NEW_FARM, { address: search, tab: 'all' }));
         } else {
             toast('Please paste a valid user address, which starts with 3P...', {
                 type: 'error',

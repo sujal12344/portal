@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { ROUTES } from '$/constants';
 
 const TITLES = {
-    [ROUTES.FARM]: 'header.farm',
+    [ROUTES.NEW_FARM]: 'header.farm',
     [ROUTES.MARKETPLACE_OFFERS]: 'header.marketplace',
     [ROUTES.MARKETPLACE_BIDS]: 'header.my_bids',
     [ROUTES.HATCH_DUCK]: 'header.hatch_duck',
