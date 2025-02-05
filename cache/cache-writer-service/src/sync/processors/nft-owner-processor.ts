@@ -20,6 +20,7 @@ const DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('DUCK_HOUSE_DAPP_ADDRESS'
 const MEGA_DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('MEGA_DUCK_HOUSE_DAPP_ADDRESS');
 const XSTBLE_DAPP_ADDRESS = configService.getValue('XMAS_STBLE_DAPP_ADDRESS');
 const ACCOUNT_BOOSTER_DAPP_ADDRESS = configService.getValue('ACCOUNT_BOOSTER_DAPP_ADDRESS');
+const WEARABLES_DAPP_ADDRESS = configService.getValue('WEARABLES_DAPP_ADDRESS');
 
 const FARMING_DAPPS = [
     VEGG_FARMING_DAPP_ADDRESS,
@@ -30,12 +31,23 @@ const FARMING_DAPPS = [
 ];
 
 const HOUSE_DAPPS = [DUCK_HOUSE_DAPP_ADDRESS, MEGA_DUCK_HOUSE_DAPP_ADDRESS, XSTBLE_DAPP_ADDRESS];
-
+const WRONG_OWNERS = [
+    DUCK_FARMING_DAPP_ADDRESS,
+    ...FARMING_DAPPS,
+    ...HOUSE_DAPPS,
+    HUNT_DAPP_ADDRESS,
+    GAME_DAPP_ADDRESS,
+    RENT_DAPP_ADDRESS,
+    AUCTION_DAPP_ADDRESS,
+    ACCOUNT_BOOSTER_DAPP_ADDRESS,
+    WEARABLES_DAPP_ADDRESS,
+    '',
+];
 // House steps:
 // FInd assetId -> assetId owner is the farmingDapp -> Checks all issuerDapps -> find the id in duckhouse dapp
 // the id have the _duck_house sufix linked -> gets their value -> then the key with the previous value is the owner.
 
-async function fetchAnimalOwnerData(nftId: string) {
+async function fetchNftOwnerData(nftId: string) {
     try {
         const distributionUrl = `${NODE_URL}/assets/${nftId}/distribution`;
         const animalOwnerData = await axios.get(distributionUrl);
@@ -119,11 +131,11 @@ async function fetchAnimalOwnerData(nftId: string) {
                 }
             }
             if (owner === ACCOUNT_BOOSTER_DAPP_ADDRESS) {
-                const url = `${NODE_URL}/addresses/data/${owner}?matches=.%2A(${nftId}_owner)$`;
+                const url = `${NODE_URL}/addresses/data/${owner}?matches=.%2A(_owner)$`;
                 const response = await axios.get(url);
                 const accountBoosterOwner = response.data[0];
                 if (accountBoosterOwner) {
-                    return accountBoosterOwner.value;
+                    return accountBoosterOwner.key.split('_')[1];
                 }
             }
 
@@ -138,7 +150,7 @@ async function fetchAnimalOwnerData(nftId: string) {
 
 async function proccessOwner(nftIdWithoutOwner: { assetId: string }) {
     const nftId = nftIdWithoutOwner.assetId;
-    const nftOwner = await fetchAnimalOwnerData(nftId);
+    const nftOwner = await fetchNftOwnerData(nftId);
 
     if (nftOwner) {
         try {
@@ -149,35 +161,29 @@ async function proccessOwner(nftIdWithoutOwner: { assetId: string }) {
     }
 }
 
-const animalNftsOwnerProcessor = async () => {
+const fetchNftsOwnerProcessor = async () => {
     console.log('Starting sync owner processor for all Animals');
 
     try {
-        const [animalsWithoutOwner] = await Promise.all([
-            nftsRepository.getNftsWithoutOwner([...Object.values(AnimalPrefixes), 'DUCKLING']),
-        ]);
-        const allAnimals = [...animalsWithoutOwner.map(({ assetId }) => ({ assetId }))];
+        const [nftsWithoutOwner] = await Promise.all([nftsRepository.getNftsWithWrongOwner(WRONG_OWNERS)]);
+        const allNfts = [...nftsWithoutOwner.map(({ assetId }) => ({ assetId }))];
 
-        for (const animal of allAnimals) {
+        for (const nft of allNfts) {
             try {
-                await proccessOwner(animal);
+                await proccessOwner(nft);
             } catch (err) {
-                console.error(`Error on fetch Owner for animal ${animal.assetId}`, err);
+                console.error(`Error on fetch Owner for nft ${nft.assetId}`, err);
             }
         }
-
-        //await Promise.all(allAnimals.map((animal) => proccessOwner(animal))).then(() =>
-        //    console.log('All Animals Owner are defined.'),
-        //);
     } catch (err) {
-        console.error('ERROR on fetch Owner for animal', err);
+        console.error('ERROR on fetch Owner for nft', err);
     }
 };
 
 const nftsOwnerProcessor = async () => {
     console.log('=== NFT Owner Processor ===');
     try {
-        await Promise.all([animalNftsOwnerProcessor()]);
+        await Promise.all([fetchNftsOwnerProcessor()]);
         console.log('=== All NFTS Owner are defined');
     } catch (err) {
         console.error('ERROR on fetch Owner for NFTS', err);
