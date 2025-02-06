@@ -50,7 +50,7 @@ export interface IProps {
     issueNumber?: number;
 }
 
-function mutantClaimHandler(onFarming: boolean, farmingData) {
+export function mutantClaimHandler(onFarming: boolean, farmingData) {
     if (onFarming && farmingData) {
         for (const key in farmingData) {
             if (farmingData.hasOwnProperty(key) && typeof farmingData[key] === 'object') {
@@ -147,11 +147,14 @@ const Animal: FC<IProps> = (props) => {
     };
 
     const claim = useMemo(() => {
+        if (animalType === AnimalType.MUTANTS && onFarming) {
+            return mutantClaimHandler(onFarming, params.farmingParams);
+        }
         if (onFarming) {
             return Number((getToClaim(toClaim) / 1e6).toFixed(4));
         }
         return Number((toClaim / 100).toFixed(4));
-    }, [toClaim, onFarming]);
+    }, [toClaim, onFarming, animalType, params.farmingParams]);
     const clickHandler = useEffectiveCallback(async () => {
         await onClick?.(params);
         setCacheTs(Date.now());
@@ -171,7 +174,7 @@ const Animal: FC<IProps> = (props) => {
         buttonSize,
         disabled: getButtonDisabled({ disabled, withoutLink, toClaim, onFarming, onClick }),
         text: getButtonText({
-            animalType: animalType,
+            animalType,
             onSale,
             onFarming,
             claim,

@@ -48,8 +48,7 @@ export const selectTransactionByCode = async ({
             showSuccessMessage(t, 'portfolio.sent_to_duck_hunt', {
                 duckName: itemName,
             });
-        }
-        if (transactionCode === ModalConfigsFilterActions.MANTLE) {
+        } else if (transactionCode === ModalConfigsFilterActions.MANTLE) {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.putOnArtefact,
                 authType,
@@ -62,8 +61,7 @@ export const selectTransactionByCode = async ({
             showSuccessMessage(t, 'portfolio.sent_to_wars', {
                 duckName: itemName,
             });
-        }
-        if (transactionCode === ModalConfigsFilterActions.FARMING && animalId) {
+        } else if (transactionCode === ModalConfigsFilterActions.FARMING && animalId) {
             if (stakeItemColor === 'P') {
                 const { waitForTransaction } = await transactionService.invokeAuthService(
                     authService.stakeNftVFarming,

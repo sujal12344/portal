@@ -4,7 +4,7 @@ import { useLocation, useParams } from 'react-router-dom';
 
 import swal from '@sweetalert/with-react';
 
-import { AnimalType } from '$shared/types/animals';
+import { AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
 
 import { useAnimalDetailsV2 } from '$/hooks/animals';
 import { duckDetailsQueryKey } from '$/hooks/duck/useDuckDetails';
@@ -23,7 +23,6 @@ const useOnFarmingHandlers = (refetch?: () => void): (() => void) => {
     const { t } = useTranslation();
     const animalType = useLocation().pathname.split('/')[1].toUpperCase() as AnimalType;
     const { data } = useAnimalDetailsV2(nftId, animalType as AnimalType);
-    const assetId = data?.assetId;
 
     const invalidateCache = useInvalidateQueryCache(duckDetailsQueryKey(nftId));
 
@@ -36,9 +35,9 @@ const useOnFarmingHandlers = (refetch?: () => void): (() => void) => {
             const { transaction, waitForTransaction } = await transactionService.invokeAuthService(
                 authService.animalFarmingClaim,
                 authType,
-                assetId,
                 extraFee,
-                animalType === AnimalType.CANINES ? AnimalType.CANINES : AnimalType.FELINES,
+                data as IAnimalDetailsLocked,
+                animalType,
             );
 
             await waitForTransaction();

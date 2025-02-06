@@ -2,7 +2,7 @@
 import { useHistory, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { useQueryClient } from 'react-query';
 
 import { ROUTES } from '$/constants';
@@ -23,15 +23,23 @@ import { PortfolioTabs, PortfolioType } from '$/pages/PortfolioPage/utils/types'
 import PortfolioModal from '../PortfolioModal';
 import TabEmptyData from '../TabEmptyData';
 import { itemsTabIsEmpty } from '../../utils/functions';
+import transactionService from '$/services/api/transaction';
+import { authService } from '$/services/authentication';
+import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
+import { AnimalCalls, AnimalType } from '$shared/types/animals';
+import { showSuccessMessage } from '$/services/utils';
+import { mutantClaimHandler } from '$/components/Cards/Animal';
 
 type Props = {
     userAddress: string;
     nftType: PortfolioType;
+    authType: string;
 };
 
-const TabTemplate = ({ userAddress, nftType }: Props): JSX.Element => {
+const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => {
+    const { data: extraFee } = useOracleStaticValue('extraFee');
     const queryClient = useQueryClient();
-    const claimedNftsId = useRecoilValue(claimedNftsIdAtom);
+    const [claimedNftsId, setClaimedNftsId] = useRecoilState(claimedNftsIdAtom);
     const previousNftType = useRecoilValue(previousNftTypeAtom);
     const [claimedPreviousIds, setClaimedPreviousIds] = useState('');
     const setPortfolioIsFetched = useSetRecoilState(isPortfolioFetchedAtom);
@@ -64,7 +72,45 @@ const TabTemplate = ({ userAddress, nftType }: Props): JSX.Element => {
         history.push(newUrl);
     };
 
+    const onClick = async (animal) => {
+        const animalType = nftType as AnimalType;
+        const asset = AnimalCalls[animalType].farmingAsset;
+        const canClaimDefault = Object.values(AnimalType).includes(animalType) && animal?.farmingParams;
+        const canClaimMutant = canClaimDefault && mutantClaimHandler(animal.onFarming, animal?.farmingParams);
+        if ((canClaimDefault && animal.farmingParams?.toClaim > 0) || canClaimMutant) {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.animalFarmingClaim,
+                authType,
+                extraFee,
+                animal,
+                tab === 'on-farming-vegg' ? undefined : animalType,
+            );
+
+            await waitForTransaction();
+            showSuccessMessage(t, 'portfolio.successfully_claimed_asset', { asset });
+            console.log('está batendo aqui');
+            console.log(claimedNftsId, animal.assetId);
+            setClaimedNftsId(animal.assetId);
+        } else if (
+            animalType === AnimalType.DUCKS &&
+            animal?.veggFarmingParams &&
+            animal.veggFarmingParams?.toClaim > 0
+        ) {
+            const { waitForTransaction } = await transactionService.invokeAuthService(
+                authService.farmingVeggClaim,
+                authType,
+                animal.assetId,
+                extraFee,
+            );
+
+            await waitForTransaction();
+            showSuccessMessage(t, 'portfolio.successfully_claimed_vegg');
+            setClaimedNftsId(animal.assetId);
+        }
+    };
+
     useEffect(() => {
+        console;
         setPortfolioIsFetched(isFetched);
 
         if (data) {
@@ -114,7 +160,12 @@ const TabTemplate = ({ userAddress, nftType }: Props): JSX.Element => {
                         }
                         if (Array.isArray(pageItem)) {
                             return pageItem?.map((item) => (
-                                <PortfolioCardComponent key={item.assetId} params={item} nftType={nftTypeToRender} />
+                                <PortfolioCardComponent
+                                    key={item.assetId}
+                                    params={item}
+                                    nftType={nftTypeToRender}
+                                    onClick={onClick}
+                                />
                             ));
                         }
                     })()}

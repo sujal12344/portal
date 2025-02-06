@@ -1,12 +1,12 @@
 import { ReactNode, SyntheticEvent } from 'react';
 import { TFunction } from 'react-i18next';
 
-import { AnimalCalls, AnimalType, IAnimalDetailsV2 } from '$shared/types/animals';
+import { AnimalCalls, AnimalType, IAnimalDetailsLocked, IAnimalDetailsV2 } from '$shared/types/animals';
 
 import { checkTooLittleToClaim } from '$/utils/ducks';
 
 interface IGetButtonText {
-    animalType?: AnimalType;
+    animalType: AnimalType;
     onSale?: boolean;
     onFarming?: boolean;
     claim: number;
@@ -15,7 +15,7 @@ interface IGetButtonText {
 }
 
 export const getButtonText = (data: IGetButtonText): ReactNode => {
-    const { animalType = AnimalType.DUCKS, onSale, onFarming, claim, buttonText = '', t } = data;
+    const { animalType, onSale, onFarming, claim, buttonText = '', t } = data;
 
     switch (true) {
         case Boolean(buttonText): {
@@ -29,6 +29,8 @@ export const getButtonText = (data: IGetButtonText): ReactNode => {
         case onFarming: {
             if (checkTooLittleToClaim(claim)) {
                 return t('portfolio.cards.on_farming');
+            } else if (animalType === AnimalType.MUTANTS) {
+                return t('mutantpage.main_tab.on_farming.claim_btn');
             }
 
             return t('portfolio.cards.claim', { claim: claim.toFixed(4), asset: AnimalCalls[animalType].farmingAsset });
@@ -45,7 +47,7 @@ interface IGetButtonDisabled {
     onFarming?: boolean;
     withoutLink?: boolean;
     toClaim?: number;
-    onClick?: (...args: IAnimalDetailsV2[]) => void;
+    onClick?: (...args: IAnimalDetailsLocked[]) => void;
 }
 
 export const getButtonDisabled = (data: IGetButtonDisabled): boolean => {

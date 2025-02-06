@@ -1698,16 +1698,24 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    animalFarmingClaim = async (authType, assetId, extraFee, animal: AnimalType) => {
-        const dappAnimalMap = this.dappAnimalFarming[animal];
+    animalFarmingClaim = async (
+        authType,
+        extraFee,
+        animal: { assetId: string; locks: Array<{ dApp: string }> },
+        animalType: AnimalType | undefined,
+    ) => {
+        const dappAnimalMap =
+            animalType === undefined ? VEGG_FARMING_DAPP_ADDRESS : this.dappAnimalFarming[animalType].dapp;
+        const duckHouseType = animalType === AnimalType.DUCKS ? ducksService.getDuckHouseByLock(animal.locks) : null;
+
         const txOptions = {
-            dApp: dappAnimalMap.dapp,
+            dApp: duckHouseType ? typeHouse(duckHouseType.type) : dappAnimalMap,
             call: {
-                function: 'claimReward',
+                function: duckHouseType ? 'claimDuckRewards' : 'claimReward',
                 args: [
                     {
                         type: 'string',
-                        value: assetId,
+                        value: animal.assetId,
                     },
                 ],
             },

@@ -38,7 +38,7 @@ const CosmeticItem: FC<IProps> = ({
     isMutant,
     isMutantFarming,
 }) => {
-
+    if (group === 'helmet' || group === 'mask') return null;
     const { t } = useTranslation();
     const { isOpen, ref, setOpen } = useToggleOpen();
     const handleSelectClick = useEffectiveCallback(() => {
