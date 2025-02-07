@@ -140,7 +140,13 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             grownFrom,
         };
 
-        if (!isMirroredBreedable && parents.length === 0) {
+        if (
+            typeof isMirroredBreedable === 'boolean' &&
+            !isMirroredBreedable &&
+            parents.length === 0 &&
+            generation !== 'G' &&
+            generation !== 'J'
+        ) {
             duckProps.isMirroredBreedable = false;
         }
 

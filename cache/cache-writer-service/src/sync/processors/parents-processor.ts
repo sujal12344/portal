@@ -100,6 +100,8 @@ export async function processMirroredAnimal(animal: DuckProps, parentData) {
                     await ducksRepository.setMirroredDuckAsSterile(animal.assetId);
                 }
             }
+        } else {
+            await ducksRepository.removeMirroredDuckProps(animal.assetId);
         }
         return;
     } catch (error) {

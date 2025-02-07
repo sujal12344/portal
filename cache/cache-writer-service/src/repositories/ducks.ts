@@ -155,6 +155,10 @@ const ducksRepository = {
         await DuckPropsModel.updateOne({ assetId }, { $set: { isMirroredBreedable: false } }, { upsert: true }).exec();
     },
 
+    removeMirroredDuckProps: async (assetId: string): Promise<void> => {
+        await DuckPropsModel.updateOne({ assetId }, { $unset: { isMirroredBreedable: '' } }, { upsert: true }).exec();
+    },
+
     removeOne: async (assetId: string): Promise<void> => {
         await DuckPropsModel.updateOne({ assetId }, { $set: { excluded: true } }).exec();
     },
