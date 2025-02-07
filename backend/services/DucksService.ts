@@ -67,7 +67,6 @@ class BackendDucksService extends CommonDucksService {
             details?: boolean;
         },
         sort?: Sort,
-        fetchNode = false,
     ): Promise<{ data: EnrichedDuck[] | Duck[] | veggEnrichedDuck[]; pagination: Pagination }> => {
         console.log(filters);
         const { unlocked, on, rentedByMe, size, page } = filters ?? {};
@@ -78,7 +77,7 @@ class BackendDucksService extends CommonDucksService {
         );
 
         if (filters.details && !rentedByMe) {
-            const eggPrdInfo = await this.productionService.addEggProductionAlternate(data, fetchNode);
+            const eggPrdInfo = await this.productionService.addEggProductionAlternate(data);
             const allInfo = await this.productionService.addVEggProductionAlternate(eggPrdInfo as EnrichedDuck[]);
 
             return {

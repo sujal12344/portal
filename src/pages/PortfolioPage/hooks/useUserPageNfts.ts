@@ -47,15 +47,15 @@ const useUserPageNfts = (
     const fetchNfts = () => {
         switch (nftType) {
             case AnimalType.DUCKS:
-                return ducksService.fetchUserPageDucksV2(userAddress, !!options?.claimedNftsId, unlocked);
+                return ducksService.fetchUserPageDucksV2(userAddress);
             case AnimalType.TURTLES:
-                return turtlesService.fetchUserPageTurtleV2(userAddress, !!options?.claimedNftsId, unlocked);
+                return turtlesService.fetchUserPageTurtleV2(userAddress);
             case AnimalType.CANINES:
-                return caninesService.fetchUserPageCanineV2(userAddress, !!options?.claimedNftsId, unlocked);
+                return caninesService.fetchUserPageCanineV2(userAddress);
             case AnimalType.FELINES:
-                return felinesService.fetchUserPageFelinesV2(userAddress, !!options?.claimedNftsId, unlocked);
+                return felinesService.fetchUserPageFelinesV2(userAddress);
             case AnimalType.MUTANTS:
-                return mutantsService.fetchUserPageMutantsV2(userAddress, !!options?.claimedNftsId, unlocked);
+                return mutantsService.fetchUserPageMutantsV2(userAddress);
             case PortfolioTabs.DUCKLING:
                 return babyDuckService.fetchBabyDucksForAddress(userAddress);
             case PortfolioTabs.REBIRTH:
@@ -125,11 +125,11 @@ const useUserPageNfts = (
                 });
             case 'ALL-CLASSES':
                 return Promise.all<Promise<AllAnimalProps[]>>([
-                    ducksService.fetchUserPageDucksV2(userAddress, !!options?.claimedNftsId, unlocked),
-                    turtlesService.fetchUserPageTurtleV2(userAddress, !!options?.claimedNftsId, unlocked),
-                    caninesService.fetchUserPageCanineV2(userAddress, !!options?.claimedNftsId, unlocked),
-                    felinesService.fetchUserPageFelinesV2(userAddress, !!options?.claimedNftsId, unlocked),
-                    mutantsService.fetchUserPageMutantsV2(userAddress, !!options?.claimedNftsId, unlocked),
+                    ducksService.fetchUserPageDucksV2(userAddress),
+                    turtlesService.fetchUserPageTurtleV2(userAddress),
+                    caninesService.fetchUserPageCanineV2(userAddress),
+                    felinesService.fetchUserPageFelinesV2(userAddress),
+                    mutantsService.fetchUserPageMutantsV2(userAddress),
                 ]).then((results) => results.flat());
         }
     };

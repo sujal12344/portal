@@ -79,11 +79,7 @@ class FrontendTurtleService extends CommonTurtlesService {
         return turtles;
     };
 
-    fetchUserPageTurtleV2 = async (
-        address: addressId,
-        fetchNode = false,
-        unlocked = false,
-    ): Promise<ITurtleDetailsLocked[]> => {
+    fetchUserPageTurtleV2 = async (address: addressId, unlocked = false): Promise<ITurtleDetailsLocked[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -91,7 +87,7 @@ class FrontendTurtleService extends CommonTurtlesService {
             const { data } = await this.helperService.http.get(
                 urlString(`${API_URL}/v2/addresses/${address}/turtles/locked`),
                 {
-                    params: { size: 200_000, fetchNode, unlocked },
+                    params: { size: 200_000, unlocked },
                 },
             );
 

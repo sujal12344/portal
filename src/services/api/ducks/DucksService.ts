@@ -183,11 +183,7 @@ class FrontendDucksService extends CommonDucksService {
         return result.data;
     };
 
-    fetchUserPageDucksV2 = async (
-        address: addressId,
-        fetchNode = false,
-        unlocked = false,
-    ): Promise<IDuckDetailsLocked[]> => {
+    fetchUserPageDucksV2 = async (address: addressId, unlocked = false): Promise<IDuckDetailsLocked[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -195,7 +191,7 @@ class FrontendDucksService extends CommonDucksService {
             const { data } = await this.helperService.http.get<any>(
                 urlString(`${API_URL}/v2/addresses/${address}/ducks/locked`),
                 {
-                    params: { size: 200_000, fetchNode, unlocked },
+                    params: { size: 200_000, unlocked },
                 },
             );
             const { data: result } = data;

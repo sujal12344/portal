@@ -65,11 +65,7 @@ class FrontendCaninesService extends CommonCaninesService {
         return canines;
     };
 
-    fetchUserPageCanineV2 = async (
-        address: addressId,
-        fetchNode = false,
-        unlocked = false,
-    ): Promise<IAnimalDetailsLocked[]> => {
+    fetchUserPageCanineV2 = async (address: addressId, unlocked = false): Promise<IAnimalDetailsLocked[]> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -77,7 +73,7 @@ class FrontendCaninesService extends CommonCaninesService {
             const { data } = await this.helperService.http.get(
                 urlString(`${API_URL}/v2/addresses/${address}/canines/locked`),
                 {
-                    params: { size: 200_000, fetchNode, unlocked },
+                    params: { size: 200_000, unlocked },
                 },
             );
 

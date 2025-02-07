@@ -35,15 +35,9 @@ addressDucksRouter.get('/:address/ducks/locked', addressGuard, async (req, res) 
     const details: boolean = parseDetails(req);
     const unlocked = parseUnlocked(req);
     const sort = parseSort(req);
-    const fetchNode = Boolean(req.query.fetchNode);
 
     try {
-        const ducks = await ducksService.fetchDucksOnAddress(
-            address,
-            { on, page, size, details, unlocked },
-            sort,
-            fetchNode,
-        );
+        const ducks = await ducksService.fetchDucksOnAddress(address, { on, page, size, details, unlocked }, sort);
 
         return res.status(200).json({ data: ducks, error: null });
     } catch (error) {

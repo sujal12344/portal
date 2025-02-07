@@ -57,7 +57,7 @@ class FrontendMutantService extends CommonMutantsService {
         return data;
     };
 
-    fetchUserPageMutantsV2 = async (address: addressId, fetchNode = false, unlocked = false): Promise<any> => {
+    fetchUserPageMutantsV2 = async (address: addressId, unlocked = false): Promise<any> => {
         if (!isAddress(address)) {
             return [];
         }
@@ -65,7 +65,7 @@ class FrontendMutantService extends CommonMutantsService {
             const { data } = await this.helperService.http.get(
                 urlString(`${API_URL}/v2/addresses/${address}/mutants/locked`),
                 {
-                    params: { size: 200_000, fetchNode, unlocked },
+                    params: { size: 200_000, unlocked },
                 },
             );
 
