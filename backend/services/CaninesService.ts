@@ -49,11 +49,10 @@ class BackendCaninesService extends CommonCaninesService {
             unlocked?: boolean;
             rentedByMe?: boolean;
             details?: boolean;
-            newurl?: boolean;
         },
         sort?: Sort,
     ): Promise<{ data: EnrichedCanine[] | Canine[]; pagination: Pagination }> => {
-        const { unlocked, on, rentedByMe, size, page, newurl } = filters ?? {};
+        const { unlocked, on, rentedByMe, size, page } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersCanines(
             address,
             { on, unlocked, rentedByMe, page, size },
@@ -61,9 +60,8 @@ class BackendCaninesService extends CommonCaninesService {
         );
 
         if (!rentedByMe) {
-            const eggPrdInfo = newurl
-                ? await this.farmingService.addFarmingProductionAlternate(data)
-                : await this.farmingService.addFarmingProduction(data);
+            const eggPrdInfo = await this.farmingService.addFarmingProductionAlternate(data);
+
             return {
                 data: eggPrdInfo as EnrichedCanine[],
                 pagination,
@@ -79,7 +77,7 @@ class BackendCaninesService extends CommonCaninesService {
     fetchCaninesOnSale = async (filters?: Pagination) => {
         const { page, size } = filters;
         const { data } = await cacheService.fetchCaninesOnSale({ page, size });
-        const eggPrdInfo = await this.farmingService.addFarmingProduction(data);
+        const eggPrdInfo = await this.farmingService.addFarmingProductionAlternate(data);
         return eggPrdInfo;
     };
 }

@@ -363,65 +363,6 @@ abstract class CommonProductionService {
         });
         return Promise.all(ducksWithEggProduction);
     };
-    //Do we really use egg production here? Maybe we should not query it
-    addEggProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
-        ducks: Duck[],
-    ): Promise<Array<EnrichedDuck>> => {
-        const globalData = await this.farmingService.fetchGlobalData();
-        const height = await this.helperService.getBlockchainHeight();
-        const ducksWithEggProduction = ducks.map(async (duck) => {
-            //TODO THIS NEEDS TO STAY BECAUSE THE STATS NEEDS TO BE QUERIES FROM THE STAKING OWNER, IN THIS CASE THE HOUSE
-            const owner = this.farmingService.getDuckOwnerForFarming(duck);
-
-            const { estimatedBasePower, global, toClaim, globalInterest, assetInterest, claimed } =
-                await this.farmingService.fetchFarmingPower(
-                    duck.assetId,
-                    duck.name,
-                    duck.basePower,
-                    duck.farmingPower,
-                    owner,
-                    duck.oldRarity,
-                    globalData.globalStaked,
-                    globalData.globalLastCheck,
-                    height,
-                );
-
-            if (!duck.farmingPower) {
-                const estimatedFarmingPower = calculateFpWithBasePower(estimatedBasePower as number, duck.oldRarity);
-                const eggProduction = this.calcEggProduction(estimatedFarmingPower, global);
-                return {
-                    ...duck,
-                    eggProduction,
-                    farmingParams: {
-                        estimatedFarmingPower,
-                        lastCheckFarmedAmount: globalInterest,
-                        globalFarmingPower: global,
-                        stakedBefore: !!duck.basePower,
-                        toClaim,
-                        claimed,
-                        globalInterest,
-                        assetInterest,
-                    },
-                };
-            } else {
-                const eggProduction = this.calcEggProduction(duck.farmingPower, global);
-                return {
-                    ...duck,
-                    eggProduction,
-                    farmingParams: {
-                        lastCheckFarmedAmount: globalInterest,
-                        globalFarmingPower: global,
-                        stakedBefore: !!duck.basePower,
-                        toClaim,
-                        claimed,
-                        globalInterest,
-                        assetInterest,
-                    },
-                };
-            }
-        });
-        return Promise.all(ducksWithEggProduction);
-    };
 
     addAnimalRarity = async <T extends { issuer: addressId; name: string }>(
         nfts: T[],

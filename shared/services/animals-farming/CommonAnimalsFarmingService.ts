@@ -115,54 +115,6 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
         return Promise.all(animalWithEggProduction);
     };
 
-    addFarmingProduction = async <T extends { rarity: number; assetId: string; name: string }>(
-        animal: Feline[] | Canine[],
-    ): Promise<Array<EnrichedFeline | EnrichedCanine>> => {
-        const globalData = await this.fetchGlobalData();
-        const animalWithEggProduction = animal.map(async (animal) => {
-            const owner = animal.locks?.some((lock) => lock.dApp === this.DAPP_ADDRESS) ? animal.owner : undefined;
-            const { estimatedBasePower, global, toClaim, globalInterest, claimed } = await this.fetchFarmingPower(
-                animal.assetId,
-                animal.name,
-                animal.basePower,
-                animal.farmingPower,
-                owner,
-                animal.rarity,
-                globalData.globalStaked,
-                globalData.globalLastCheck,
-            );
-
-            if (!animal.basePower) {
-                const estimatedFarmingPower = calculateFpWithBasePower(estimatedBasePower as number, animal.rarity);
-                return {
-                    ...animal,
-                    farmingParams: {
-                        estimatedFarmingPower,
-                        lastCheckFarmedAmount: globalInterest,
-                        globalFarmingPower: global,
-                        stakedBefore: !!animal.basePower,
-                        toClaim,
-                        claimed,
-                    },
-                };
-            } else {
-                const farmingPower = calculateFpWithBasePower(animal.basePower, animal.rarity);
-                return {
-                    ...animal,
-                    farmingPower,
-                    farmingParams: {
-                        lastCheckFarmedAmount: globalInterest,
-                        globalFarmingPower: global,
-                        stakedBefore: !!animal.basePower,
-                        toClaim,
-                        claimed,
-                    },
-                };
-            }
-        });
-        return Promise.all(animalWithEggProduction);
-    };
-
     addFarmingProductionOne = async <T extends { rarity: number; assetId: string; name: string }>(
         animal: IAnimalDetailsV2,
     ): Promise<IAnimalDetailsV2> => {

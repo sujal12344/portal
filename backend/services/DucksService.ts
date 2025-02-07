@@ -65,13 +65,12 @@ class BackendDucksService extends CommonDucksService {
             unlocked?: boolean;
             rentedByMe?: boolean;
             details?: boolean;
-            newurl?: boolean;
         },
         sort?: Sort,
         fetchNode = false,
     ): Promise<{ data: EnrichedDuck[] | Duck[] | veggEnrichedDuck[]; pagination: Pagination }> => {
         console.log(filters);
-        const { unlocked, on, rentedByMe, size, page, newurl } = filters ?? {};
+        const { unlocked, on, rentedByMe, size, page } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersDucks(
             address,
             { on, unlocked, rentedByMe, page, size },
@@ -79,13 +78,9 @@ class BackendDucksService extends CommonDucksService {
         );
 
         if (filters.details && !rentedByMe) {
-            const eggPrdInfo = newurl
-                ? await this.productionService.addEggProductionAlternate(data, fetchNode)
-                : await this.productionService.addEggProduction(data);
+            const eggPrdInfo = await this.productionService.addEggProductionAlternate(data, fetchNode);
+            const allInfo = await this.productionService.addVEggProductionAlternate(eggPrdInfo as EnrichedDuck[]);
 
-            const allInfo = newurl
-                ? await this.productionService.addVEggProductionAlternate(eggPrdInfo as EnrichedDuck[])
-                : await this.productionService.addVEggProduction(eggPrdInfo as EnrichedDuck[]);
             return {
                 data: allInfo,
                 pagination,
