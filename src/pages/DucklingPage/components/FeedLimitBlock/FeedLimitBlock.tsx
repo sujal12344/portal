@@ -19,6 +19,8 @@ import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
 import classes from './FeedLimitBlock.module.scss';
 import { max } from 'date-fns';
+import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
+import { IArtefactV2 } from '$shared/types/items';
 
 interface Props {
     maxToFeed: number;
@@ -29,43 +31,42 @@ interface Props {
 const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded }: Props): JSX.Element => {
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
-    const { data } = useArtefactUser(userAddress);
+    const { data } = useArtefactUserV2(userAddress);
     const [selectFeedLimit, setSelectedFeedLimit] = useState<string | undefined>();
     const invalidateQueryCache = useInvalidateQueryCache(maxToFeedWithSignatureQueryKey(userAddress));
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const isFeed = /^ART-FEED\d+$/;
-    const userAllFeedLimits: IArtefact[] | undefined = data?.filter((item: IArtefact) => isFeed.test(item.type));
+    const userAllFeedLimits: IArtefactV2[] | undefined = data?.filter((item) => isFeed.test(item.name));
 
     const result = userAllFeedLimits?.reduce(
         (acc, item) => {
-            // eslint-disable-next-line no-param-reassign
-            acc.typeCountMap[item.type] = (acc.typeCountMap[item.type] || 0) + 1;
+            acc.typeCountMap[item.name] = (acc.typeCountMap[item.name] || 0) + 1;
 
-            if (!acc.uniqueItemsMap.has(item.type)) {
-                acc.uniqueItemsMap.set(item.type, item);
+            if (!acc.uniqueItemsMap.has(item.name)) {
+                acc.uniqueItemsMap.set(item.name, item);
             }
 
             return acc;
         },
         {
             typeCountMap: {} as { [key: string]: number },
-            uniqueItemsMap: new Map<string, IArtefact>(),
+            uniqueItemsMap: new Map<string, IArtefactV2>(),
         },
     );
 
     const userFeedLimits = result
         ? Array.from(result.uniqueItemsMap.values()).sort(
-              (a, b) => Number(a.type.split('ART-FEED')[1]) - Number(b.type.split('ART-FEED')[1]),
+              (a, b) => Number(a.name.split('ART-FEED')[1]) - Number(b.name.split('ART-FEED')[1]),
           )
         : [];
 
     const amountOfEachFeed = result
         ? Object.keys(result.typeCountMap)
               .map((key) => ({
-                  type: key,
+                  name: key,
                   count: result.typeCountMap[key],
               }))
-              .sort((a, b) => Number(a.type.split('ART-FEED')[1]) - Number(b.type.split('ART-FEED')[1]))
+              .sort((a, b) => Number(a.name.split('ART-FEED')[1]) - Number(b.name.split('ART-FEED')[1]))
         : [];
 
     const useFeed = useEffectiveCallback(async () => {
