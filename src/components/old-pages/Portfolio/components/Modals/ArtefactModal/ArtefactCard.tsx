@@ -1,13 +1,13 @@
 import { useMemo, VFC } from 'react';
 
-import type { IArtefact } from '$shared/types';
+import type { IArtefactV2 } from '$shared/types';
 
-import { AbstractArtefact } from '$/components/Cards';
+import AbstractArtefactV2 from '$/components/Cards/Artefact/AbstractArtefactV2';
 
 interface Props {
-    artefact: IArtefact;
+    artefact: IArtefactV2;
     disableForm: boolean;
-    onSelect: (artefact: IArtefact) => Promise<void>;
+    onSelect: (artefact: IArtefactV2) => Promise<void>;
     isPageWithNoParams?: boolean;
 }
 
@@ -21,7 +21,7 @@ const ArtefactCard: VFC<Props> = ({ artefact, disableForm, onSelect, isPageWithN
     }, [artefact, disableForm, onSelect]);
 
     return (
-        <AbstractArtefact
+        <AbstractArtefactV2
             withoutLink
             key={artefact.assetId}
             disabled={disableForm}

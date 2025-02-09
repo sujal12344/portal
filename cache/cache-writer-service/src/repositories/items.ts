@@ -1,4 +1,11 @@
-import { ItemPropsModel, ItemsProps, PerchesModel, VPerchesModel } from '../../../cache-common/models';
+import {
+    ItemPropsModel,
+    ItemsBoosterModel,
+    ItemsProps,
+    PerchesModel,
+    VPerchesModel,
+} from '../../../cache-common/models';
+import { ItemsBooster } from '../../../cache-common/models/items-booster';
 import MergedItemsModel from '../../../cache-common/models/mergedItems';
 
 const itemsRepository = {
@@ -20,6 +27,14 @@ const itemsRepository = {
             { $set: data },
             { upsert: true },
         ).exec();
+    },
+
+    upsertItemsBooster: async (data: { name: string; value: number }): Promise<void> => {
+        await ItemsBoosterModel.updateOne({ name: data.name }, { $set: data }, { upsert: true }).exec();
+    },
+
+    getItemBoosterByName: async (name: string): Promise<ItemsBooster | null> => {
+        return ItemsBoosterModel.findOne({ name }).exec();
     },
 
     saveMergedItems: async (

@@ -251,6 +251,7 @@
             "can_breed": "Может размножаться",
             "rebirths_turtles": "Перерождения черепах"
         },
+        "artefact_boost_text": "увеличивает мощность фермы на {{boostValue}}",
         "no_empty_perches": "Нет пустых насестов...",
         "no_free_mantles": "Нет свободных мантий",
         "buy_a_perch": "Насест",

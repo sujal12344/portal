@@ -59,14 +59,14 @@ export const getItem = async (assetId: string): Promise<Internal.ItemEntity | un
     return item as unknown as Internal.ItemEntity;
 };
 
-export const getOneItemData = async (assetId: string): Promise<Nft> => {
-    const item = await itemsRepository.getOneItemData(assetId);
+export const getOneItemData = async (assetId: string): Promise<Internal.ItemEntity | undefined> => {
+    const item = await itemsRepository.getItems([assetId]);
 
     if (!item) {
         throw new NotFoundException(`Cannot find item with assetId ${assetId}`);
     }
 
-    return item;
+    return item as unknown as Internal.ItemEntity;
 };
 
 export const getItemsOnSale = async (pagination?: Pagination, sort?: Sort): Promise<Paged<External.ArtefactEntity>> => {

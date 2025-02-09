@@ -15,6 +15,7 @@ export interface TurtleConnection {
         | 'RIGHT_WING'
         | 'PET'
         | 'TAIL';
+    boostValue: number;
     connectedAt: Date;
 }
 
@@ -22,6 +23,7 @@ const turtleConnectionSchema = new Schema<TurtleConnection>({
     animalId: { type: Schema.Types.String, index: true },
     assetId: { type: Schema.Types.String, index: true },
     type: { type: Schema.Types.String, index: true },
+    boostValue: { type: Schema.Types.Number },
     connectedAt: { type: Schema.Types.Date },
 });
 turtleConnectionSchema.index({ animalId: 1, assetId: 1 }, { unique: true });

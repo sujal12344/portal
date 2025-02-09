@@ -16,7 +16,8 @@ import Remove from './Remove';
 interface IProps {
     group: Lowercase<DuckConnectionType>;
     name?: NftName;
-    assetId?: string;
+    assetId?: assetId;
+    boostValue?: number;
     availableItems: AssetDetails[];
     isLocked?: boolean;
     disabled?: boolean;
@@ -37,6 +38,7 @@ const CosmeticItem: FC<IProps> = ({
     isOwner,
     isMutant,
     isMutantFarming,
+    boostValue,
 }) => {
     if (group === 'helmet' || group === 'mask') return null;
     const { t } = useTranslation();
@@ -52,6 +54,7 @@ const CosmeticItem: FC<IProps> = ({
 
         setOpen(!isOpen);
     });
+
     const handleSelectOnEnterPress = useSubmitOnEnterPress(handleSelectClick);
 
     return (
@@ -86,8 +89,9 @@ const CosmeticItem: FC<IProps> = ({
                         )}
                     </>
                 ) : null}
-                {assetId && name ? (
+                {assetId && name && boostValue ? (
                     <>
+                        <span className={st.boostText}>+{boostValue / 10}%</span>
                         <img src={artefactService.getItemImage(name)} alt={group} />
                     </>
                 ) : (

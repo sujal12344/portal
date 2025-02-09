@@ -22,7 +22,7 @@ import DuckListModalTemplate from './DuckListModalTemplate';
 const DuckCard = ({ duck }: { duck: IDuckDetailsV2 }) => {
     const { artefact } = usePageData();
     const artefactId = artefact?.assetId ?? '';
-    const type = artefact?.type ?? 'ART-HOUSE';
+    const name = artefact?.name ?? 'ART-HOUSE';
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
     const { data: perches = {} } = usePerches();
@@ -41,7 +41,7 @@ const DuckCard = ({ duck }: { duck: IDuckDetailsV2 }) => {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.stakeDuckIntoHouse,
                 authType,
-                type,
+                name,
                 artefactId,
                 duck.assetId,
                 isJackpot(duck) ? jackpotPerchColor(perches) : duck.name.split('-')[2][1],

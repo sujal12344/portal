@@ -13,8 +13,10 @@ export const getTagsParams = ({
     data: ITurtleDetailsV2;
     parameters: IAnimalsParamsFromGenotype;
 }): TTagsTurtleData => {
-    const { assetId, issueNumber, canBreed, name, basePower } = data;
+    const { assetId, issueNumber, canBreed, name, basePower, connections } = data;
     const { bgColor, generationName, generationNumber } = parameters;
+    const woredItemsBoost = connections.reduce((acc, item) => acc + item.boostValue, 0) || 0;
+
     return {
         assetId,
         bgColor,
@@ -23,7 +25,7 @@ export const getTagsParams = ({
         generationName,
         generationNumber,
         name,
-        farmingPower: basePower,
+        farmingPower: basePower * (1 + woredItemsBoost / 100),
         farmingColor: getFPColor(basePower),
     };
 };

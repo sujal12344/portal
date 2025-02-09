@@ -1,23 +1,26 @@
 import { useDispatch } from 'react-redux';
 
-import type { IArtefact, IAuctionBidForAsset } from '$shared/types';
 import { int } from '$shared/utils';
 
-import useBidsForAsset from '$/hooks/auctions/useBidsForAsset';
 import { useEggBalance, useWavesBalance } from '$/hooks/balances';
 import { useEggPrice, useWavesPrice } from '$/hooks/exchangers/prices';
-import useArtefact from '$/hooks/items/useArtefact';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { updateBalances } from '$/store/actions/auth.actions';
 
 import usePageParams from './usePageParams';
+import useArtefactV2 from '$/hooks/items/useArtefactV2';
+import { IArtefactV2 } from '$shared/types/items';
+import { IAssetAuctionBidDataV2 } from '$shared/types/auctions';
+import { ArtefactCooldown, ArtefactType } from '$shared/types';
+import useArtefactCooldown from './useArtefactCooldown';
 
 type PageData = {
     wavesPrice: number;
     eggPrice: number;
-    artefact: IArtefact | undefined;
-    bids: IAuctionBidForAsset[];
+    artefact: IArtefactV2 | undefined;
+    artefactCooldown: ArtefactCooldown | undefined;
+    bids: IAssetAuctionBidDataV2[];
     eggBalance: integer;
     wavesBalance: integer;
     updatePageData: () => Promise<void>;
@@ -25,7 +28,6 @@ type PageData = {
     artefactIsLoading: boolean;
     wavesPriceIsLoading: boolean;
     eggPriceIsLoading: boolean;
-    bidsIsLoading: boolean;
     eggBalanceIsLoading: boolean;
     wavesBalanceIsLoading: boolean;
 };
@@ -43,8 +45,8 @@ const usePageData = (): PageData => {
 
     const { data: wavesPrice = DEFAULTS.PRICE, isLoading: wavesPriceIsLoading } = useWavesPrice();
     const { data: eggPrice = DEFAULTS.PRICE, isLoading: eggPriceIsLoading } = useEggPrice();
-    const { data: artefact, isLoading: artefactIsLoading, refetch: refetchArtefact } = useArtefact(nftId);
-    const { data: bids = DEFAULTS.BIDS, isLoading: bidsIsLoading, refetch: refetchBids } = useBidsForAsset(nftId);
+    const { data: artefact, isLoading: artefactIsLoading, refetch: refetchArtefact } = useArtefactV2(nftId);
+    const { data: artefactCooldown } = useArtefactCooldown(nftId, artefact?.name as ArtefactType);
     const {
         data: eggBalance = DEFAULTS.BALANCE,
         isLoading: eggBalanceIsLoading,
@@ -57,7 +59,7 @@ const usePageData = (): PageData => {
     } = useWavesBalance();
 
     const updatePageData = useEffectiveCallback(async () => {
-        await Promise.all([refetchArtefact(), refetchBids(), refetchEggBalance(), refetchWavesBalance()]);
+        await Promise.all([refetchArtefact(), refetchEggBalance(), refetchWavesBalance()]);
         dispatch(updateBalances(userAddress));
     });
 
@@ -65,7 +67,7 @@ const usePageData = (): PageData => {
         wavesPrice,
         eggPrice,
         artefact,
-        bids,
+        bids: artefact?.auction?.bids || [],
         eggBalance,
         wavesBalance,
         updatePageData,
@@ -73,15 +75,14 @@ const usePageData = (): PageData => {
             artefactIsLoading ||
             wavesPriceIsLoading ||
             eggPriceIsLoading ||
-            bidsIsLoading ||
             eggBalanceIsLoading ||
             wavesBalanceIsLoading,
         artefactIsLoading,
         wavesPriceIsLoading,
         eggPriceIsLoading,
-        bidsIsLoading,
         eggBalanceIsLoading,
         wavesBalanceIsLoading,
+        artefactCooldown,
     };
 };
 

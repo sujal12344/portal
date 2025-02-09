@@ -38,8 +38,8 @@ const ArtefactPage = (): JSX.Element => {
     }, [placeBid, showStartAuction, setShowPlaceBidPanel, setShowStartAuctionPanel]);
 
     const artefactImageUrl = useMemo(
-        () => (artefact?.type ? artefactService.getItemImage(artefact.type) : ''),
-        [artefact?.type],
+        () => (artefact?.name ? artefactService.getItemImage(artefact.name) : ''),
+        [artefact?.name],
     );
     const peteId = artefact?.assetId || '';
     const peteIssuer = artefact?.issuer || '';
@@ -63,25 +63,25 @@ const ArtefactPage = (): JSX.Element => {
         );
     }
 
-    const { type, title } = artefact;
+    const { name } = artefact;
+
+    const itemTitleKey = `artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.title`;
 
     return (
         <div className="duck-page night-theme">
             <ContentWrapper>
                 <div className="duck-page__row">
                     <div className="duck-page__card-col">
-                        {type && (
-                            <div className="duck-page__image-wrapper">
-                                <img
-                                    className="duck-page__image"
-                                    style={{ backgroundColor: `#${DUCK_COLORS.U}` }}
-                                    src={artefactImageUrl}
-                                    alt={title}
-                                    width="460px"
-                                />
-                                <Tags />
-                            </div>
-                        )}
+                        <div className="duck-page__image-wrapper">
+                            <img
+                                className="duck-page__image"
+                                style={{ backgroundColor: `#${DUCK_COLORS.U}` }}
+                                src={artefactImageUrl}
+                                alt={itemTitleKey}
+                                width="460px"
+                            />
+                            <Tags />
+                        </div>
                     </div>
                     <div className="duck-page__info-col">
                         <div className="duck-page__info-col-container pb-4 pr-2">

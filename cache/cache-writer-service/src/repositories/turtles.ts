@@ -75,6 +75,7 @@ const turtlesRepository = {
         animalId: string;
         assetId: string;
         type: string;
+        boostValue: number;
         connectedAt: Date;
     }): Promise<void> => {
         await TurtleConnectionModel.updateOne(

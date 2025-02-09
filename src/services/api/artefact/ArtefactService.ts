@@ -13,7 +13,9 @@ import auctionService from '../auctions';
 import { duckHouseService, megaDuckHouseService, xmasStbleService } from '../duck-houses';
 import helperService from '../helper';
 import wearablesService from '../wearables';
+import { AxiosError } from 'axios';
 import { getAddress } from '$shared/domain/constants';
+import { ICachedMarketplaceItemV2 } from '$shared/types/marketplaces';
 
 class FrontendArtefactService extends CommonArtefactService {
     APP_URL = APP_URL;
@@ -45,7 +47,6 @@ class FrontendArtefactService extends CommonArtefactService {
         lootBox: getAddress('LOOT_BOXES_DAPP'),
         booster: getAddress('ACCOUNT_BOOSTER_DAPP'),
     };
-
     AUCTION_DAPP = getAddress('AUCTION_DAPP');
 
     fetchCosmeticsOnAddressByGroup = async (
@@ -76,10 +77,10 @@ class FrontendArtefactService extends CommonArtefactService {
         );
     };
 
-    getArtefactTags = (artefact: IArtefact | undefined | null): string[] => {
+    getArtefactTags = (artefact: IArtefact | IArtefactV2 | ICachedMarketplaceItemV2 | undefined | null): string[] => {
         const tags: string[] = [];
 
-        if (!artefact) {
+        if (!artefact || !('isStaked' in artefact && 'onSale' in artefact)) {
             return tags;
         }
         const { isStaked, owner, onSale } = artefact;
@@ -99,23 +100,27 @@ class FrontendArtefactService extends CommonArtefactService {
         return tags;
     };
 
-    getArtefactTagsV2 = (artefact: IArtefactV2 | undefined | null): string[] => {
-        const tags: string[] = [];
+    fetchOneArtefactDetails = async (nftId: assetId) => {
+        try {
+            const { data } = await this.helperService.http.get<{ entity: IArtefactV2; error: unknown }>(
+                urlString(`${API_URL}/v2/items/${nftId}`),
+                {},
+            );
 
-        if (!artefact) {
-            return tags;
+            const item = data.entity;
+            return {
+                ...item,
+                onSale: item.lockedIn === this.AUCTION_DAPP,
+                isStaked: !!item.lockedIn && item.lockedIn !== this.AUCTION_DAPP,
+            };
+        } catch (error: unknown) {
+            if (error instanceof AxiosError) {
+                throw new Error(`[ERROR][FETCH ONE ARTEFACT DETAILS]: ${error.message}`);
+            } else {
+                console.error(error);
+                throw new Error('[ERROR][FETCH ONE ARTEFACT DETAILS]: unknown error');
+            }
         }
-        const { lockedIn = '' } = artefact;
-
-        if (Object.values(this.STAKED_CONTRACTS).includes(lockedIn)) {
-            tags.push('is_active');
-        }
-
-        if (this.AUCTION_DAPP === lockedIn) {
-            tags.push('on_sale');
-        }
-
-        return tags;
     };
 
     fetchUserArtefacts = async (userAddress: string, onlyAvailable = false): Promise<IArtefactV2[]> => {
@@ -133,10 +138,18 @@ class FrontendArtefactService extends CommonArtefactService {
 
             const { data: result } = data;
 
-            return result;
-        } catch (err) {
-            console.error('[FETCH USER ARTEFACTS][ERROR]', err);
-            return [];
+            return result.map((item) => ({
+                ...item,
+                onSale: item.lockedIn === this.AUCTION_DAPP,
+                isStaked: !!item.lockedIn && item.lockedIn !== this.AUCTION_DAPP,
+            }));
+        } catch (error: unknown) {
+            if (error instanceof AxiosError) {
+                throw new Error(`[ERROR][FETCH USER ARTEFACTS]: ${error.message}`);
+            } else {
+                console.error(error);
+                throw new Error('[ERROR][FETCH USER ARTEFACTS]: unknown error');
+            }
         }
     };
 }

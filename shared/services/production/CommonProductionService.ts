@@ -232,35 +232,6 @@ abstract class CommonProductionService {
         return Promise.all(ducksWithEggProduction);
     };
 
-    addVEggProduction = async (ducks: Array<EnrichedDuck>): Promise<Array<veggEnrichedDuck>> => {
-        const globalData = await this.veggFarmingService.fetchGlobalData();
-        const ducksWithEggProduction = ducks.map(async (duck) => {
-            if (duck.veggFarmingPower && duck.owner) {
-                const { global, toClaim, globalInterest, assetInterest, claimed } =
-                    await this.veggFarmingService.fetchFarmingPower(
-                        duck.assetId,
-                        duck.veggFarmingPower || 0,
-                        duck.owner,
-                        globalData.globalStaked,
-                        globalData.globalLastCheck,
-                    );
-                return {
-                    ...duck,
-                    veggFarmingParams: {
-                        globalFarmingPower: global,
-                        stakedBefore: true,
-                        toClaim,
-                        globalInterest,
-                        assetInterest,
-                        claimed,
-                    },
-                };
-            }
-            return duck;
-        });
-        return Promise.all(ducksWithEggProduction);
-    };
-
     addVEggProductionOne = async <T extends { oldRarity: number; assetId: string; name: string }>(
         duck: IDuckDetailsV2,
     ): Promise<IDuckDetailsV2> => {
@@ -326,7 +297,12 @@ abstract class CommonProductionService {
                 );
 
             if (!duck.farmingPower) {
-                const estimatedFarmingPower = calculateFpWithBasePower(estimatedBasePower as number, duck.oldRarity);
+                const woredItemsBoost = duck.connections?.reduce((acc, item) => acc + item.boostValue, 0) || 0;
+                const estimatedFarmingPower = calculateFpWithBasePower(
+                    estimatedBasePower as number,
+                    duck.oldRarity,
+                    woredItemsBoost,
+                );
                 const eggProduction = this.calcEggProduction(estimatedFarmingPower, global);
                 return {
                     ...duck,
@@ -407,7 +383,12 @@ abstract class CommonProductionService {
                 undefined,
             );
         if (!duck.farmingPower) {
-            const estimatedFarmingPower = calculateFpWithBasePower(estimatedBasePower as number, duck.oldRarity);
+            const woredItemsBoost = duck.connections?.reduce((acc, item) => acc + item.boostValue, 0) || 0;
+            const estimatedFarmingPower = calculateFpWithBasePower(
+                estimatedBasePower as number,
+                duck.oldRarity,
+                woredItemsBoost,
+            );
             const eggProduction = this.calcEggProduction(estimatedFarmingPower, global);
             return {
                 ...duck,
@@ -473,7 +454,7 @@ abstract class CommonProductionService {
                 globalLastCheck,
                 undefined,
             );
-            const editedFp = calculateFpWithBasePower(estimatedBasePower as number, rarity);
+            const editedFp = calculateFpWithBasePower(estimatedBasePower as number, rarity, 0);
             const eggProduction = this.calcEggProduction(editedFp, global);
             return {
                 ...nft,

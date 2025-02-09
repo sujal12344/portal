@@ -40,6 +40,8 @@ import {
     TURTLE_COLORS_ITEMS,
     TURTLE_GENES_ITEMS,
 } from './config';
+import { ICachedMarketplaceItem } from '$shared/types';
+import { ICachedMarketplaceItemV2 } from '$shared/types/marketplaces';
 
 interface IProps {
     className?: string;
@@ -68,6 +70,12 @@ const Sidebar: FC<IProps> = ({ className }) => {
         }
     };
 
+    function isCachedMarketplaceItem(
+        item: ICachedMarketplaceItem | ICachedMarketplaceItemV2,
+    ): item is ICachedMarketplaceItem {
+        return peteService.isPete(item.issuer);
+    }
+
     const { data: { items } = {}, data: { petes } = {} } = useMarketplaceOffers();
 
     const allItems = useMemo(() => [...(items ?? []), ...(petes ?? [])], [items, petes]);
@@ -76,8 +84,8 @@ const Sidebar: FC<IProps> = ({ className }) => {
         const uniqueItems = [...uniqueItemsMap.values()];
 
         return uniqueItems.map((item) => ({
-            name: peteService.isPete(item.issuer) ? item.type : item.name,
-            title: peteService.isPete(item.issuer)
+            name: isCachedMarketplaceItem(item) ? item.type : item.name,
+            title: isCachedMarketplaceItem(item)
                 ? t(item.type)
                 : t(`artefacts.types.${item.name.replace('-', '_').toLocaleLowerCase()}.title`),
         }));

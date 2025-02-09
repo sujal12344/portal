@@ -37,7 +37,7 @@ const useCancelAuction = (): {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.cancelAuction,
                 authType,
-                item?.auctionId,
+                item?.auction?.auctionId,
             );
             await waitForTransaction();
             await invalidateQueryCache(

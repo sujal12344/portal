@@ -7,13 +7,18 @@ import { assertInt } from '$shared/utils';
 import usePageData from '../hooks/usePageData';
 import { fixedCurrency } from '../utils';
 import PriceLabel from './PriceLabel';
+import { CryptoCurrencyType } from '$shared/types';
 
 const BuyoutPrice = (): JSX.Element => {
     const { artefact: item } = usePageData();
-    const itemInstantPrice = useMemo(() => assertInt(item?.instantPrice, 0), [item?.instantPrice]);
+    const itemInstantPrice = useMemo(() => assertInt(item?.auction?.instantPrice, 0), [item?.auction?.instantPrice]);
     const buyoutPrice = useMemo(
-        () => fixedCurrency(toEggs(itemInstantPrice), item?.eggSell ? 'EGG' : 'WAVES'),
-        [itemInstantPrice, item?.eggSell],
+        () =>
+            fixedCurrency(
+                toEggs(itemInstantPrice),
+                (item?.auction?.currency as CryptoCurrencyType | undefined) ?? 'WAVES',
+            ),
+        [itemInstantPrice, item?.auction?.currency],
     );
 
     return <PriceLabel label={<Trans i18nKey="duckpage.auction.buyout_price" />}>{buyoutPrice}</PriceLabel>;

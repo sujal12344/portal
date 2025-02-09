@@ -9,6 +9,7 @@ export type {
     WithBids,
     IAuctionBidWithAssetId,
     IAssetAuctionBidDataValue,
+    IAssetAuctionBidDataV2,
     IAssetAuctionBidDataItem,
     IAuctionBidForAsset,
     IAuctionSellEggItem,
@@ -114,7 +115,7 @@ export type {
 } from './collective-farms';
 export type { AssetBalanceResponse, AddressAssetBalance, AddressWavesBalance } from './balances';
 export type { DuxplorerCollectiveStat } from './duxplorer';
-export type { IArtefact, ILootBox, DirectMarketItemData } from './items';
+export type { IArtefact, IArtefactV2, ILootBox, DirectMarketItemData } from './items';
 export type { RebirthProps } from './rebirths';
 export type {
     IUpdateAssetInfoTransaction,

@@ -82,7 +82,7 @@ const Footer = (): JSX.Element | null => {
     }
 
     if (isOwnedByCurrentAddress) {
-        const isContainable = artefactService.isContainable(item.type);
+        const isContainable = artefactService.isContainable(item.name);
         const isStaked = item.isStaked;
 
         if (isContainable) {

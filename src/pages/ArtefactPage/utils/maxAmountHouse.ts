@@ -1,12 +1,11 @@
-import { IArtefact } from '$shared/types';
-
 import { duckHouseService, megaDuckHouseService, xmasStbleService } from '$/services/api/duck-houses';
+import { IArtefactV2 } from '$shared/types/items';
 
-const maxAmountHouse = (artefact: IArtefact) => {
-    if (artefact.type === 'ART-HOUSE') {
+const maxAmountHouse = (artefact: IArtefactV2) => {
+    if (artefact.name === 'ART-HOUSE') {
         return duckHouseService.getMaxAmount();
     }
-    if (artefact.type === 'ART-XMAS_STBLE') {
+    if (artefact.name === 'ART-XMAS_STBLE') {
         return xmasStbleService.getMaxAmount();
     }
     return megaDuckHouseService.getMaxAmount();

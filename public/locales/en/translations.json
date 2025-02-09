@@ -343,6 +343,7 @@
             "can_breed": "Can breed",
             "rebirths_turtles": "Rebirths Turtles"
         },
+        "artefact_boost_text": "increases farming power by {{boostValue}}",
         "no_empty_perches": "There are no empty perches...",
         "no_free_mantles": "There are no free mantles...",
         "buy_a_perch": "Perch",

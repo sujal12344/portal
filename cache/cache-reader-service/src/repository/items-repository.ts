@@ -31,10 +31,11 @@ const projectItem = () => ({
         type: '$nft.type',
         name: '$nft.name',
         originTransactionId: '$nft.originTransactionId',
+        lockedIn: '$lock.dApp',
         owner: 1,
+        boostValue: '$booster.value',
         level: '$props.level',
         available: '$props.available',
-        lockedIn: '$lock.dApp',
         auction: 1,
     },
 });
@@ -56,6 +57,7 @@ export const projectMarketItem = (): PipelineStage => ({
             status: '$auction.status',
             bids: '$auction.bids',
         },
+        boostValue: '$booster.value',
     },
 });
 
@@ -92,6 +94,7 @@ const getItemsForUser = (
         },
         { $match },
         ...joinSingle({ from: 'items-props', on: '$assetId=items-props.assetId', to: 'props' }),
+        ...joinSingle({ from: 'items-booster', on: '$nft.name=items-booster.name', to: 'booster' }),
         projectItem(),
         ...order(sort),
         ...paginateNew(pagination),
@@ -209,27 +212,29 @@ const itemsRepository = {
             return [];
         }
 
-        return NftsModel.aggregate([
+        return NftOwnershipModel.aggregate([
             {
                 $match: {
                     assetId: { $in: assetIds as any },
-                    type: { $in: ['MANTLE', 'ARTEFACT', 'ACCESS', 'PETE'] as any },
                 },
             },
-            ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
+            ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
+            { $match: { 'nft.type': { $in: ['MANTLE', 'ARTEFACT', 'ACCESS', 'PETE'] } } },
+            ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
+            {
+                $addFields: {
+                    lock: { $arrayElemAt: ['$locks', 0] },
+                },
+            },
             ...joinSingle({ from: 'items-props', on: '$assetId=items-props.assetId', to: 'props' }),
             ...joinSingle({ from: 'auctions', on: '$assetId=auctions.assetId', to: 'auction' }),
-            ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
-            ...joinSingle({ from: 'item-connections', on: '$assetId=item-connections.assetId', to: 'connection' }),
+            ...joinSingle({ from: 'items-booster', on: '$nft.name=items-booster.name', to: 'booster' }),
             projectItem(),
             ...order(sort),
             ...paginateNew(pagination),
         ]).exec();
     },
-
-    getOneItemData: async (assetId: string): Promise<Nft> =>
-        NftsModel.findOne({ assetId, type: { $in: ['MANTLE', 'ARTEFACT', 'ACCESS', 'PETE'] } }).exec(),
 
     getItemsOnSale: async (sort?: Sort, pagination?: Pagination): Promise<Internal.ItemEntityProperPagination[]> => {
         const { page, size } = pagination ?? {};
@@ -242,6 +247,15 @@ const itemsRepository = {
             { $match: { 'ownership.owner': { $ne: '' } } },
             ...joinActiveAuction({ assetIdField: '$assetId', to: 'auction' }),
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
+            {
+                $lookup: {
+                    from: 'items-booster',
+                    localField: 'nft.name',
+                    foreignField: 'name',
+                    as: 'booster',
+                },
+            },
+            { $unwind: { path: '$booster', preserveNullAndEmptyArrays: true } },
             projectMarketItem(),
             ...order(sort),
             ...paginateNew({ page, size }),

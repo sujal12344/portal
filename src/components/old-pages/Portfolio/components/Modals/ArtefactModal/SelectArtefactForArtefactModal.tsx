@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react';
 import { Trans } from 'react-i18next';
 import { Alert, Modal, ModalBody, ModalHeader } from 'reactstrap';
 
-import type { IArtefact } from '$shared/types';
+import type { IArtefactV2 } from '$shared/types';
 
 import { CardsContainer } from '$/components/Cards';
 
@@ -11,10 +11,10 @@ import classes from './styles.module.css';
 
 interface Props {
     isOpen: boolean;
-    artefact: IArtefact;
-    artefacts: IArtefact[];
+    artefact: IArtefactV2;
+    artefacts: IArtefactV2[];
     disableForm: boolean;
-    onSelect: (dupliArtefact: IArtefact, artefact: IArtefact) => Promise<void>;
+    onSelect: (dupliArtefact: IArtefactV2, artefact: IArtefactV2) => Promise<void>;
     onClose: () => void;
     isPageWithNoParams?: boolean;
 }
@@ -30,7 +30,7 @@ const SelectArtefactForArtefactModal = ({
 }: Props): JSX.Element => {
     const { type } = artefact;
     const select = useCallback(
-        (selectedArtefact: IArtefact) => onSelect(artefact, selectedArtefact),
+        (selectedArtefact: IArtefactV2) => onSelect(artefact, selectedArtefact),
         [onSelect, artefact],
     );
 
@@ -56,7 +56,7 @@ const SelectArtefactForArtefactModal = ({
                     <Trans i18nKey="common.choose_artefact" />
                 </span>
                 <CardsContainer>
-                    {arrayArtifacts.map((artefact: IArtefact) => (
+                    {arrayArtifacts.map((artefact: IArtefactV2) => (
                         <ArtefactCard
                             artefact={artefact}
                             key={artefact.assetId}

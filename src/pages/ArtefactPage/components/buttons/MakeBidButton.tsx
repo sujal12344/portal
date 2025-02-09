@@ -33,7 +33,7 @@ const MakeBidButton = (): JSX.Element => {
     const makeBid = useEffectiveCallback(async () => {
         if (disabledBidPrice) return;
 
-        const startPriceNumber = item?.startPrice ? item.startPrice : int(0);
+        const startPriceNumber = item?.auction?.startPrice ? item.auction?.startPrice : int(0);
         const bidPriceNumber = parseFloat(bidPrice);
 
         if (
@@ -41,7 +41,7 @@ const MakeBidButton = (): JSX.Element => {
             Number.isNaN(bidPriceNumber) ||
             bidPriceNumber > MAX_SUM ||
             toEggs(startPriceNumber) > bidPriceNumber ||
-            item?.auctionId == null
+            item?.auction?.auctionId == null
         ) {
             setBidPriceInvalid(true);
 
@@ -52,10 +52,10 @@ const MakeBidButton = (): JSX.Element => {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.placeBid,
                 authType,
-                item?.auctionId,
+                item?.auction?.auctionId,
                 item?.assetId,
                 toEggsInt(bidPriceNumber),
-                item?.eggSell ?? true,
+                item?.auction?.currency === 'EGG',
             );
             await waitForTransaction();
             await invalidateQueryCache(

@@ -8,6 +8,8 @@ import { log } from '../../services/logger';
 import nftsRepository from '../../repositories/nfts';
 import { adaptAnimalRepository } from '../../utils/adaptAnimalRepository';
 import type { ParsedTransaction } from '../../types';
+import axios from 'axios';
+import itemsRepository from '../../repositories/items';
 
 const DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('DUCK_HOUSE_DAPP_ADDRESS');
 const MEGA_DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('MEGA_DUCK_HOUSE_DAPP_ADDRESS');
@@ -28,11 +30,21 @@ const processNftConnections = async (transactions: ParsedTransaction[]) => {
                 .then(async ({ args, payments }) => {
                     const [assetId] = args as [string];
                     const [{ assetId: animalId }] = payments;
+                    let boostValue;
+
+                    if (transaction.invokeMethod.dApp === DUCK_HOUSE_DAPP_ADDRESS) {
+                        boostValue = 300;
+                    } else if (transaction.invokeMethod.dApp === MEGA_DUCK_HOUSE_DAPP_ADDRESS) {
+                        boostValue = 150;
+                    } else {
+                        boostValue = 50;
+                    }
 
                     await ducksRepository.upsertConnection({
                         assetId,
                         animalId,
                         type: 'HOUSE',
+                        boostValue,
                         connectedAt: transaction.timestamp,
                     });
                 });
@@ -53,11 +65,12 @@ const processNftConnections = async (transactions: ParsedTransaction[]) => {
                     const [, , artefactName] = key.match(REGEXP.ITEM.WORN);
                     const type = (await nftsRepository.getNftByAssetId(animalId)).type;
                     const { repository } = adaptAnimalRepository(type);
-                    console.log('repository', repository, type, artefactName, assetId);
+                    const { value: boostValue } = await itemsRepository.getItemBoosterByName(artefactName);
                     await repository.upsertConnection({
                         assetId,
                         animalId,
                         type: getConnectionTypeByName(artefactName),
+                        boostValue,
                         connectedAt: transaction.timestamp,
                     });
                 });
@@ -71,11 +84,12 @@ const processNftConnections = async (transactions: ParsedTransaction[]) => {
                         const [, , artefactName] = key.match(REGEXP.ITEM.WORN);
                         const type = (await nftsRepository.getNftByAssetId(animalId)).type;
                         const { repository } = adaptAnimalRepository(type);
-
+                        const { value: boostValue } = await itemsRepository.getItemBoosterByName(artefactName);
                         await repository.upsertConnection({
                             assetId,
                             animalId,
                             type: getConnectionTypeByName(artefactName),
+                            boostValue,
                             connectedAt: transaction.timestamp,
                         });
                     }

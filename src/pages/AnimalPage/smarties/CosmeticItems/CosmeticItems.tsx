@@ -12,7 +12,7 @@ import useAuth from '$/hooks/useAuth';
 import { useRouteParams } from '$/hooks/react-router';
 import useCosmeticItemsByGroup from '$/hooks/items/useCosmeticItemsByGroup';
 import { toLower } from '$/utils/functional';
-import { useAnimalConnections, useAnimalDetailsV2 } from '$/hooks/animals';
+import { useAnimalDetailsV2 } from '$/hooks/animals';
 
 import st from './CosmeticItems.module.scss';
 import Item from './Item';
@@ -26,8 +26,7 @@ const CosmeticItems = ({ animalType }: { animalType: AnimalType }): JSX.Element 
     const { userAddress } = useAuth();
     const { nftId } = useRouteParams(ROUTES[animalType]);
     const { data: animalDetails, isLoading } = useAnimalDetailsV2(nftId, animalType);
-
-    const { data: animalConnections = DEFAULT_CONNECTIONS } = useAnimalConnections(nftId, animalType);
+    const animalConnections = animalDetails?.connections ?? DEFAULT_CONNECTIONS;
     const { data: usersCosmetics = DEFAULT_USER_COSMETICS } = useCosmeticItemsByGroup(userAddress);
     const incompatibleItems = ['ART-POMP', 'ART-XHAT'];
     usersCosmetics.HEAD = usersCosmetics.HEAD?.filter((item) => !incompatibleItems.includes(item.name));

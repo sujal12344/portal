@@ -15,9 +15,10 @@ export interface AuctionDetails {
 export interface AuctionData {
     assetId: string;
     auctionId: auctionId;
-    bids: IAssetAuctionBidDataValue[];
+    bids: IAssetAuctionBidDataV2[];
     instantPrice: eggint | wavesint;
     startPrice: eggint | wavesint;
+    description: string;
     finalPrice?: eggint | wavesint;
     startedAt: timestamp;
     status: AuctionStatusType;
@@ -60,6 +61,14 @@ export interface IAssetAuctionBidDataValue {
     author: addressId;
     amount: stringed<eggint>;
     status: BidStatusType;
+}
+
+export interface IAssetAuctionBidDataV2 {
+    bidId: string;
+    auctionId: string;
+    author: string;
+    amount: number;
+    status: string;
 }
 
 export interface IAssetAuctionBidDataItem {

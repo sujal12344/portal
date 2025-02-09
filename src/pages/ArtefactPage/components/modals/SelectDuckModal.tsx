@@ -4,7 +4,7 @@ import { Alert, Modal, ModalBody, ModalHeader } from 'reactstrap';
 import { useRecoilState } from 'recoil';
 
 import { WEARABLE_ITEM_GROUP } from '$shared/constants';
-import { IArtefact } from '$shared/types';
+import { IArtefact, IArtefactV2 } from '$shared/types';
 import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 
 import { CardsContainer } from '$/components/Cards';
@@ -26,7 +26,7 @@ import usePageData from '../../hooks/usePageData';
 import { duckListModalTypeAtom } from '../../state/modals';
 import st from '../artefacts.module.css';
 
-const DuckCard = ({ duck, artefact }: { duck: IDuckDetailsV2; artefact: IArtefact }): JSX.Element => {
+const DuckCard = ({ duck, artefact }: { duck: IDuckDetailsV2; artefact: IArtefactV2 }): JSX.Element => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { data: potionFee } = useOracleStaticValue('potionFee');
     const { userAddress, authType } = useAuth();
@@ -149,7 +149,7 @@ const SelectDuckModal = (): JSX.Element => {
                 </div>
                 <CardsContainer>
                     {ducklist.map((duck) => (
-                        <DuckCard duck={duck} key={duck.assetId} artefact={artefact as IArtefact} />
+                        <DuckCard duck={duck} key={duck.assetId} artefact={artefact as IArtefactV2} />
                     ))}
                 </CardsContainer>
 

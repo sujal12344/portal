@@ -25,5 +25,6 @@ export interface Connection {
     duckId: duckId;
     assetId: assetId;
     type: DuckConnectionType;
+    boostValue: number;
     item: Nft;
 }

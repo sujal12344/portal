@@ -71,6 +71,7 @@ const ducksRepository = {
         animalId: string;
         assetId: string;
         type: string;
+        boostValue: number;
         connectedAt: Date;
     }): Promise<void> => {
         await DuckConnectionModel.updateOne(

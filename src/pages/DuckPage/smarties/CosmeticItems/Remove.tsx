@@ -31,7 +31,8 @@ const Remove: FC<IProps> = ({ name }) => {
         setSelectedValue(value);
         setCloseButton(false);
     };
-    const roboDuckItem = items === undefined ? ({} as IArtefactV2) : items.find((item) => item.name === 'ART-ROBODUCK');
+    const roboDuckItem =
+        items === undefined ? ({} as IArtefactV2) : items.find((item) => (item.name as string) === 'ART-ROBODUCK');
 
     const roboDuckId = roboDuckItem?.assetId || '';
     const nameItem = name;

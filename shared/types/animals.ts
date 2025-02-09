@@ -82,13 +82,6 @@ export const AnimalCalls: Record<AnimalType, AnimalTypeProps> = {
     },
 };
 
-export interface AnimalConnection {
-    animalId: string;
-    assetId: string;
-    type: string;
-    item: Nft;
-}
-
 /** @deprecated */
 export interface IAnimalDetails {
     assetId: string;
@@ -258,6 +251,7 @@ export interface AnimalConnection {
     animalId: string;
     assetId: string;
     type: string;
+    boostValue: number;
     item: Nft;
 }
 

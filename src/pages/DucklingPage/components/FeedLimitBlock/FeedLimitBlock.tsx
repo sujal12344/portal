@@ -2,13 +2,10 @@ import { useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
-import { IArtefact } from '$shared/types';
-
 import LinearBlock from '$/components/LinearBlock';
 import Button from '$/components/common/Button';
 import ROUTES from '$/constants/routes';
 import { maxToFeedWithSignatureQueryKey } from '$/hooks/baby-ducks/useMaxToFeedWithSignature';
-import useArtefactUser from '$/hooks/items/useArtefactUser';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -18,7 +15,6 @@ import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 
 import classes from './FeedLimitBlock.module.scss';
-import { max } from 'date-fns';
 import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 import { IArtefactV2 } from '$shared/types/items';
 

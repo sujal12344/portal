@@ -36,6 +36,7 @@ export interface DuckConnection {
     duckId: string;
     assetId: string;
     type: string;
+    boostValue: number;
     item: Nft;
 }
 

@@ -13,6 +13,7 @@ import useAuctionHandlers from './hooks/useAuctionHandlers';
 import useItemOwnership from './hooks/useItemOwnership';
 import usePageData from './hooks/usePageData';
 import { isPlaceBidPanelOpenedAtom } from './state/view-states';
+import { getAddress } from '$shared/domain/constants';
 import st from './ArtefactPage.module.scss';
 import useAuth from '$/hooks/useAuth';
 import useFetchAccountBoosters from '$/hooks/users/useFetchAccountBoosters';
@@ -38,8 +39,12 @@ const SidePanel = (): JSX.Element | null => {
         return <PlaceBidPanel />;
     }
 
-    const { assetId, title, onSale, auctionDescription, description } = item;
-    let itemDescription = <Trans i18nKey={description} />;
+    const { assetId, onSale, auction, name, boostValue } = item;
+
+    const itemTitleKey = `artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.title`;
+    const itemDescriptionKey = `artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.description`;
+    let itemDescription = <Trans i18nKey={itemDescriptionKey} />;
+
     if (item?.name.includes('ART-FEED') && accountBoosters?.some((boost) => boost === 'ART-XSOCK')) {
         const feedNumber = Number(item.name.match(/\d+/)?.[0]);
         if (feedNumber) {
@@ -66,7 +71,7 @@ const SidePanel = (): JSX.Element | null => {
             <div className="main-info main-info-double-footer">
                 <div className="main-info__header">
                     <h2 className="main-info__title">
-                        <Trans i18nKey={title} />
+                        <Trans i18nKey={itemTitleKey} />
                     </h2>
 
                     <div className="main-info__header-buttons">
@@ -96,7 +101,11 @@ const SidePanel = (): JSX.Element | null => {
                     </a>
                 </div>
 
-                {auctionDescription && <div className="main-info__description">{auctionDescription}</div>}
+                {boostValue && (
+                    <Trans i18nKey={`portfolio.artefact_boost_text`} values={{ boostValue: `${boostValue / 10}%` }} />
+                )}
+
+                {auction && <div className="main-info__description">{auction.description}</div>}
 
                 {onSale && !isOwnedByCurrentAddress && (
                     <div className="main-info__prices">

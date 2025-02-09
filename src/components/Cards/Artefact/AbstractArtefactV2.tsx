@@ -12,12 +12,14 @@ import { Card } from '../Card';
 import { getButtonDisabled } from '../Duck/config';
 import st from './Artefact.module.scss';
 import { IArtefactV2 } from '$shared/types/items';
+import { WithUsdAuctionData } from '$/pages/MarketplaceRental/types';
+import { ICachedMarketplaceItemV2 } from '$shared/types/marketplaces';
 import useFetchAccountBoosters from '$/hooks/users/useFetchAccountBoosters';
 import useAuth from '$/hooks/useAuth';
 
 interface IProps {
     isAuth?: boolean;
-    artefact: IArtefactV2 | null;
+    artefact: IArtefactV2 | (ICachedMarketplaceItemV2 & WithUsdAuctionData) | null;
     footerButtonText?: ReactNode;
     withoutLink?: boolean;
     footer?: TDuckCardFooter;
@@ -40,11 +42,11 @@ const AbstractArtefact: FC<IProps> = ({
     num,
     isPageWithNoParams,
 }) => {
-    const { assetId, name } = artefact ?? {};
+    const { assetId, name, boostValue } = artefact ?? {};
     const { t } = useTranslation();
+    const tags = useMemo(() => artefactService.getArtefactTags(artefact), [artefact]);
     const { userAddress } = useAuth();
     const { data: accountBoosters } = useFetchAccountBoosters(userAddress || '');
-    const tags = useMemo(() => artefactService.getArtefactTagsV2(artefact), [artefact]);
 
     let imgName: string | undefined = name;
     const defaultFooter = useMemo(() => {
@@ -78,7 +80,6 @@ const AbstractArtefact: FC<IProps> = ({
     );
 
     if (itemTitle === itemTitleKey) return null;
-
     if (artefact?.name.includes('ART-FEED') && accountBoosters?.some((boost) => boost === 'ART-XSOCK')) {
         const feedNumber = Number(artefact.name.match(/\d+/)?.[0]);
         if (feedNumber) {
@@ -121,6 +122,11 @@ const AbstractArtefact: FC<IProps> = ({
             </Title>
 
             <p className={st.text}>{itemDescription}</p>
+            {boostValue && (
+                <p className={st.boosterValueText}>
+                    {t(`portfolio.artefact_boost_text`, { boostValue: `${boostValue / 10}%` })}
+                </p>
+            )}
         </Card>
     );
 };

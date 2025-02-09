@@ -16,7 +16,7 @@ import UseShakeItButton from './UseShakeItButton';
 
 const UseButton = (): JSX.Element | null => {
     const { userAddress } = useAuth();
-    const { artefact: item } = usePageData();
+    const { artefact: item, artefactCooldown } = usePageData();
 
     if (!item) return null;
 
@@ -24,13 +24,13 @@ const UseButton = (): JSX.Element | null => {
         case item.owner !== userAddress:
             return null;
 
-        case artefactService.isInCooldown(item):
-            return <CooldownButton artefact={item} />;
+        case typeof artefactCooldown !== 'undefined' && artefactCooldown.isInCooldown:
+            return <CooldownButton artefactCooldown={artefactCooldown?.estimatedCooldownTime as number} />;
 
-        case artefactService.isStakeable(item.type):
+        case artefactService.isStakeable(item.name):
             return <StakeButton artefact={item} />;
 
-        case artefactService.isBreeding(item.type) && !(item.type === 'ART-FIXGENE' || item.type === 'ART-FREEGENE'):
+        case artefactService.isBreeding(item.name) && !(item.type === 'ART-FIXGENE' || item.type === 'ART-FREEGENE'):
             return (
                 <Link
                     to={generatePath(ROUTES.DUCKLINGS, {
@@ -43,18 +43,14 @@ const UseButton = (): JSX.Element | null => {
                 </Link>
             );
 
-        case artefactService.isUsableOnAccount(item.type):
+        case artefactService.isUsableOnAccount(item.name):
             return <UseItemOnAccountButton artefact={item} />;
 
-        case Object.keys(SHAKEABLE_ITEMS_GROUP).includes(item.type):
+        case Object.keys(SHAKEABLE_ITEMS_GROUP).includes(item.name):
             return <UseShakeItButton />;
     }
 
-    return null; /* (
-        <ActionButton color="secondary" disabled>
-            <Trans i18nKey="artefact.use" />
-        </ActionButton>
-    ); */
+    return null;
 };
 
 export default UseButton;

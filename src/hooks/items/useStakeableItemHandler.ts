@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { IArtefact } from '$shared/types';
+import type { IArtefact, IArtefactV2 } from '$shared/types';
 
 import { userWavesBalanceQueryKey } from '$/hooks/balances';
 import artefactService from '$/services/api/artefact';
@@ -15,7 +15,8 @@ import useEffectiveCallback from '../useEffectiveCallback';
 import useInvalidateQueryCache from '../useInvalidateQueryCache';
 import { artefactQueryKey } from './useArtefact';
 
-const useStakeableItemHandler = ({ assetId, type, isStaked }: IArtefact): (() => Promise<void>) => {
+const useStakeableItemHandler = (artefact: IArtefactV2): (() => Promise<void>) => {
+    const { assetId, name, isStaked } = artefact;
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
     const invalidateQueryCache = useInvalidateQueryCache(
@@ -24,7 +25,7 @@ const useStakeableItemHandler = ({ assetId, type, isStaked }: IArtefact): (() =>
     );
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
-    const isStakeable = useMemo(() => artefactService.isStakeable(type), [type]);
+    const isStakeable = useMemo(() => artefactService.isStakeable(name), [name]);
 
     const activate = useEffectiveCallback(async () => {
         try {
@@ -47,7 +48,7 @@ const useStakeableItemHandler = ({ assetId, type, isStaked }: IArtefact): (() =>
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.unstakeItem,
                 authType,
-                type,
+                name,
                 extraFee,
             );
             await waitForTransaction();

@@ -99,8 +99,12 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
             fetchGlobalData,
         );
         if (!animal.farmingPower) {
+            const woredItemsBoost = animal.connections?.reduce((acc, item) => acc + item.boostValue, 0) || 0;
             const estimatedFarmingPower = Math.floor(
-                Math.floor(((animal.basePower ?? (estimatedBasePower as number)) / 100) * Math.floor(animal.oldRarity)),
+                Math.floor(
+                    ((animal.basePower ?? (estimatedBasePower as number)) / 100) * Math.floor(animal.oldRarity),
+                ) *
+                    (1 + woredItemsBoost / 100),
             );
             return {
                 ...animal,
@@ -142,8 +146,10 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
             );
 
             if (!mutant.farmingPower) {
+                const woredItemsBoost = mutant.connections?.reduce((acc, item) => acc + item.boostValue, 0) || 0;
                 const estimatedFarmingPower = Math.floor(
-                    Math.floor(((estimatedBasePower as number) / 100) * Math.floor(mutant.oldRarity)),
+                    Math.floor(((estimatedBasePower as number) / 100) * Math.floor(mutant.oldRarity)) *
+                        (1 + woredItemsBoost / 100),
                 );
                 return {
                     ...mutant,

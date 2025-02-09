@@ -324,6 +324,7 @@
             "can_breed": "Puede reproducirse",
             "rebirths_turtles": "Renacimientos de tortugas"
         },
+        "artefact_boost_text": "aumenta el poder de farming en {{boostValue}}",
         "no_empty_perches": "No hay perchas vacías...",
         "no_free_mantles": "No hay mantos vacíos...",
         "buy_a_perch": "Percha",

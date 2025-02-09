@@ -1,16 +1,16 @@
 import { Trans } from 'react-i18next';
 
-import type { IArtefact } from '$shared/types';
+import type { ArtefactCooldown } from '$shared/types';
 
 import ActionButton from './ActionButton';
 
 interface Props {
-    artefact: IArtefact;
+    artefactCooldown: number;
 }
 
-const CooldownButton = ({ artefact }: Props): JSX.Element => (
+const CooldownButton = ({ artefactCooldown = 0 }: Props): JSX.Element => (
     <ActionButton color="secondary" disabled>
-        <Trans i18nKey="artefact.cooldown" values={{ cooldown: artefact.cooldown }} />
+        <Trans i18nKey="artefact.cooldown" values={{ cooldown: artefactCooldown }} />
     </ActionButton>
 );
 

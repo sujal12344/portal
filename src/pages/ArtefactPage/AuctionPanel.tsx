@@ -1,5 +1,5 @@
 import { ChangeEvent, useCallback } from 'react';
-import { Trans } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { Alert } from 'reactstrap';
 import { useRecoilState, useRecoilValue } from 'recoil';
 
@@ -22,6 +22,7 @@ import { fixedCurrency } from './utils';
 const AuctionPanel = (): JSX.Element | null => {
     const { artefact: item } = usePageData();
     const { data: feeAmount } = useOracleStaticValue('marketPlaceFeeArtefacts');
+    const { t } = useTranslation();
     const [initialPrice, setInitialPrice] = useRecoilState(initialPriceAtom);
     const [initialPriceInvalid, setInitialPriceInvalid] = useRecoilState(initialPriceInvalidAtom);
     const [instantPrice, setInstantPrice] = useRecoilState(instantPriceAtom);
@@ -61,7 +62,8 @@ const AuctionPanel = (): JSX.Element | null => {
         return null;
     }
 
-    const { title } = item;
+    const { name } = item;
+    const itemTitleKey = `artefacts.types.${name?.replaceAll('-', '_')?.toLowerCase()}.title`;
 
     return (
         <div className="main-info">
@@ -71,7 +73,7 @@ const AuctionPanel = (): JSX.Element | null => {
                 </h2>
             </div>
             <div className="main-info__address">
-                <Trans i18nKey="common.for" /> {title}
+                <Trans i18nKey="common.for" /> {t(itemTitleKey)}
             </div>
             <div className="send-block">
                 <Alert color="info text-center" style={{ fontSize: '16px' }}>

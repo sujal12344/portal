@@ -17,12 +17,13 @@ interface IProps {
     group: Lowercase<DuckConnectionType>;
     name?: NftName;
     assetId?: assetId;
+    boostValue?: number;
     availableItems: AssetDetails[];
     isLocked?: boolean;
     disabled?: boolean;
 }
 
-const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableItems, disabled }) => {
+const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableItems, disabled, boostValue }) => {
     if (group === 'helmet' || group === 'mask') return null;
     const { t } = useTranslation();
     const { isOpen, ref, setOpen } = useToggleOpen();
@@ -59,12 +60,10 @@ const CosmeticItem: FC<IProps> = ({ group, name, assetId, isLocked, availableIte
                         )}
                     </>
                 ) : null}
-                {assetId && name ? (
+                {assetId && name && boostValue ? (
                     <>
+                        <span className={st.boostText}>+{boostValue / 10}%</span>
                         <img src={artefactService.getItemImage(name)} alt={group} />
-                        {/* <Button size="small" className={st.cancel} color="white" disabled={isLocked}> */}
-                        {/*    <Icon item={icoCancel} /> */}
-                        {/* </Button> */}
                     </>
                 ) : (
                     <span className={cn(st.selectText, { [st.isOpen]: isOpen })}>

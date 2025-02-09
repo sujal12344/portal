@@ -2,7 +2,7 @@ import { Trans } from 'react-i18next';
 import { generatePath } from 'react-router';
 import { useHistory } from 'react-router-dom';
 
-import type { IArtefact } from '$shared/types';
+import type { IArtefact, IArtefactV2 } from '$shared/types';
 
 import { ROUTES } from '$/constants';
 import useUsableItemHandler from '$/hooks/items/useUsableItemHandler';
@@ -12,7 +12,7 @@ import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import ActionButton from './ActionButton';
 
 interface Props {
-    artefact: IArtefact;
+    artefact: IArtefactV2;
 }
 
 const UseItemOnAccountButton = ({ artefact }: Props): JSX.Element => {

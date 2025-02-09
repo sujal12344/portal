@@ -3,10 +3,11 @@ import { getWearableItemGroups } from '$shared/domain/items';
 import { AssetDetails } from '$shared/types';
 import { AnimalConnection } from '$shared/types/animals';
 import { AnimalsConnectionType, DuckConnectionType } from '$shared/types/connections';
+import { DuckConnection } from '$shared/types/ducks';
 import { useMemo } from 'react';
 
 const useConnections = (
-    animalConnection: AnimalConnection[],
+    animalConnection: Array<DuckConnection | AnimalConnection>,
     userCosmetics: Partial<Record<AnimalsConnectionType, AssetDetails[]>>,
     allowedItems: DuckConnectionType[] | string[],
 ) => {
@@ -45,6 +46,7 @@ const useConnections = (
                         name: connection.item?.name,
                         assetId: connection.assetId,
                         availableItems,
+                        boostValue: connection.boostValue,
                     };
                 }
 

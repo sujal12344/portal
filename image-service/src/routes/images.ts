@@ -544,7 +544,6 @@ imageRoutes.get('/items/:assetId.:type', async (req: any, res: any) => {
     const { assetId, type } = req.params;
     const { name } = req.query;
     let item;
-
     try {
         if (name) {
             item = { name };
@@ -552,6 +551,7 @@ imageRoutes.get('/items/:assetId.:type', async (req: any, res: any) => {
             item = await cacheService.fetchItem(assetId);
         }
         const svgBody = generator.generateItem(item.name);
+        console.log(svgBody);
         await render(svgBody, type, res);
     } catch (e) {
         return res.status(404).send(e.message);

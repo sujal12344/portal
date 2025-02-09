@@ -160,7 +160,7 @@ export const selectModalTexts = (
             header = t(`portfolio.modals.select.select_shake`, { item: t(`artefacts.types.${artefactName}.title`) });
             description = t(`portfolio.modals.select.select_shake_description`);
         }
-        if (artefact && STAKEABLE_ITEMS.includes(artefact.name as ArtefactType)) {
+        if (artefact && STAKEABLE_ITEMS.includes(artefact.name)) {
             header = t(`portfolio.modals.select.stake_item`, { item: t(`artefacts.types.${artefactName}.title`) });
         }
         if (artefact && WEARABLE_ITEM_GROUP[artefact.name]) {

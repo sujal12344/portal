@@ -71,6 +71,7 @@ const caninesRepository = {
         animalId: string;
         assetId: string;
         type: string;
+        boostValue: number;
         connectedAt: Date;
     }): Promise<void> => {
         await CanineConnectionModel.updateOne(

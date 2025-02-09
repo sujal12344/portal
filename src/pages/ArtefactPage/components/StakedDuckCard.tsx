@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import type { IArtefact } from '$shared/types';
+import type { ArtefactType, IArtefact } from '$shared/types';
 
 import { ducksForDuckhouseQueryKey } from '$/hooks/duck/useDucksForDuckhouse';
 import { duckHouseQueryCacheKey } from '$/hooks/items/useDuckHouseDucks';
@@ -13,9 +13,10 @@ import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import DuckV2 from '$/components/Cards/DuckV2';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
+import { IArtefactV2 } from '$shared/types/items';
 
 interface Props {
-    duckHouse: IArtefact;
+    duckHouse: IArtefactV2;
     duck: IDuckDetailsLocked;
 }
 const StakedDuckCard = ({ duckHouse, duck }: Props): JSX.Element => {
@@ -37,7 +38,7 @@ const StakedDuckCard = ({ duckHouse, duck }: Props): JSX.Element => {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.unstakeDuckFromHouse,
                 authType,
-                duckHouse.type,
+                duckHouse.name,
                 duck.assetId,
                 extraFee,
             );

@@ -15,6 +15,7 @@ export interface CanineConnection {
         | 'RIGHT_WING'
         | 'PET'
         | 'TAIL';
+    boostValue: number;
     connectedAt: Date;
 }
 
@@ -22,6 +23,7 @@ const canineConnectionSchema = new Schema<CanineConnection>({
     animalId: { type: Schema.Types.String, index: true },
     assetId: { type: Schema.Types.String, index: true },
     type: { type: Schema.Types.String, index: true },
+    boostValue: { type: Schema.Types.Number, index: true },
     connectedAt: { type: Schema.Types.Date },
 });
 canineConnectionSchema.index({ animalId: 1, assetId: 1 }, { unique: true });

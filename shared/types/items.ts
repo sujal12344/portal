@@ -1,4 +1,5 @@
 import type { ArtefactDetails, ArtefactType, ItemGroupType } from './artefacts';
+import { AuctionData } from './auctions';
 
 export interface ILootBox {
     boxId: lootBoxId;
@@ -30,11 +31,15 @@ export interface IArtefactV2 {
     createdAt: Date;
     issueHeight: number;
     issuer: string;
-    name: string;
+    name: ArtefactType & string;
     originTransactionId: string;
     owner: string;
     type: string;
+    boostValue?: number;
+    auction?: AuctionData;
     lockedIn?: string;
+    isStaked: boolean;
+    onSale: boolean;
 }
 export interface DirectMarketItemData {
     itemType: ArtefactType;

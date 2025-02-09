@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { IArtefact } from '$shared/types';
+import type { IArtefactV2 } from '$shared/types';
 
 import artefactService from '$/services/api/artefact';
 import transactionService from '$/services/api/transaction';
@@ -15,7 +15,8 @@ import useEffectiveCallback from '../useEffectiveCallback';
 import useInvalidateQueryCache from '../useInvalidateQueryCache';
 import { artefactQueryKey } from './useArtefact';
 
-const useStakeableDuckHouseHandler = ({ assetId, type, isStaked }: IArtefact): (() => Promise<void>) => {
+const useStakeableDuckHouseHandler = (artefact: IArtefactV2, isStaked: boolean): (() => Promise<void>) => {
+    const { assetId, name } = artefact;
     const { t } = useTranslation();
     const { authType, userAddress } = useAuth();
     const invalidateQueryCache = useInvalidateQueryCache(
@@ -24,14 +25,14 @@ const useStakeableDuckHouseHandler = ({ assetId, type, isStaked }: IArtefact): (
     );
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
-    const isContainable = useMemo(() => artefactService.isContainable(type), [type]);
+    const isContainable = useMemo(() => artefactService.isContainable(name), [name]);
 
     const activate = useEffectiveCallback(async () => {
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.stakeDuckHouse,
                 authType,
-                type,
+                name,
                 assetId,
                 extraFee,
             );
@@ -48,7 +49,7 @@ const useStakeableDuckHouseHandler = ({ assetId, type, isStaked }: IArtefact): (
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.unstakeDuckHouse,
                 authType,
-                type,
+                name,
                 assetId,
                 extraFee,
             );

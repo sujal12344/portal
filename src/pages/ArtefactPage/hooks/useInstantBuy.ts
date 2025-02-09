@@ -36,10 +36,10 @@ const useInstantBuy = (): {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.instantBuy,
                 authType,
-                item?.auctionId ?? '',
+                item?.auction?.auctionId ?? '',
                 item?.assetId ?? '',
-                item?.instantPrice ?? Infinity,
-                item?.eggSell ?? false,
+                item?.auction?.instantPrice ?? Infinity,
+                item?.auction?.currency === 'EGG',
             );
             await waitForTransaction();
             await invalidateQueryCache(

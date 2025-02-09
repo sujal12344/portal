@@ -1,13 +1,14 @@
 import { Trans } from 'react-i18next';
 
-import type { IArtefact } from '$shared/types';
+import type { IArtefactV2 } from '$shared/types';
 
 import useStakeableItemHandler from '$/hooks/items/useStakeableItemHandler';
 
 import ActionButton from './ActionButton';
+import artefactService from '$/services/api/artefact';
 
 interface Props {
-    artefact: IArtefact;
+    artefact: IArtefactV2;
 }
 
 const StakeButton = ({ artefact }: Props): JSX.Element | null => {

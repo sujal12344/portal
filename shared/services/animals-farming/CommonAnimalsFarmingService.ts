@@ -84,8 +84,13 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
                 claimedKey,
             );
 
+            const woredItemsBoost = animal.connections?.reduce((acc, item) => acc + item.boostValue, 0) || 0;
             if (!animal.basePower) {
-                const estimatedFarmingPower = calculateFpWithBasePower(estimatedBasePower as number, animal.rarity);
+                const estimatedFarmingPower = calculateFpWithBasePower(
+                    estimatedBasePower as number,
+                    animal.rarity,
+                    woredItemsBoost,
+                );
                 return {
                     ...animal,
                     farmingParams: {
@@ -98,7 +103,7 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
                     },
                 };
             } else {
-                const farmingPower = calculateFpWithBasePower(animal.basePower, animal.rarity);
+                const farmingPower = calculateFpWithBasePower(animal.basePower, animal.rarity, woredItemsBoost);
                 return {
                     ...animal,
                     farmingPower,
@@ -131,7 +136,12 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
             globalData.globalLastCheck,
         );
         if (!animal.farmingPower) {
-            const estimatedFarmingPower = calculateFpWithBasePower(estimatedBasePower as number, animal.rarity);
+            const woredItemsBoost = animal.connections?.reduce((acc, item) => acc + item.boostValue, 0) || 0;
+            const estimatedFarmingPower = calculateFpWithBasePower(
+                estimatedBasePower as number,
+                animal.rarity,
+                woredItemsBoost,
+            );
             return {
                 ...animal,
                 farmingParams: {

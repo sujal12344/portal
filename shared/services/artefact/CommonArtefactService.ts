@@ -34,6 +34,7 @@ import type {
 } from './data-types';
 
 const LOOT_BOXES_DAPP_ADDRESS = getAddress('LOOT_BOXES_DAPP');
+const AUCTION_DAPP = getAddress('AUCTION_DAPP');
 
 abstract class CommonArtefactService extends AbstractDataFetcher {
     protected DAPP_ADDRESS = LOOT_BOXES_DAPP_ADDRESS;
@@ -346,7 +347,7 @@ abstract class CommonArtefactService extends AbstractDataFetcher {
 
     getArtefactImageUrl = (type: string): string => `${this.APP_URL}/ducks/artefacts/${getUrlToSVGWithTimeStamp(type)}`;
 
-    getItemImage = (name: string): string => `${this.helperService.API_URL}/v1/images/${name}.svg`;
+    getItemImage = (name = ''): string => `${this.helperService.API_URL}/v1/images/${name}.svg`;
 
     getItemImageByAssetId = (assetId: string): string => `${this.IMAGES_SERVICE_URL}/api/items/${assetId}.svg`;
 

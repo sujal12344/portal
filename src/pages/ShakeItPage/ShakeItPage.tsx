@@ -48,7 +48,7 @@ const ShakeItPage: FC = () => {
     });
     const { authType, userAddress } = useAuth();
     const { nftId } = useRouteParams(ROUTES.SHAKEIT);
-    const shakeableItemImg = artefactService.getItemImageByAssetId(nftId);
+    const shakeableItemImg = artefactService.getItemImage(state.item?.name);
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { t } = useTranslation();
     useEffect(() => {
@@ -63,7 +63,6 @@ const ShakeItPage: FC = () => {
             }
             const nftDetails = await artefactService.getArtefactDetails(nftId);
             const shakeIt = await shakeItService.getShakeItByAssetOnAddress(userAddress, nftId);
-
             if (!shakeIt || shakeIt.status === 'finish') {
                 setState((prevState) => ({
                     ...prevState,
@@ -169,7 +168,7 @@ const ShakeItPage: FC = () => {
             <ContentWrapper noRightMargin>
                 <div className="duck-page__row">
                     <div className="duck-page__card-col">
-                        <img className="duck-page__image" src={shakeableItemImg} alt="ART-SNW_GLBES" />
+                        <img className="duck-page__image" src={shakeableItemImg} alt={state.item?.name} />
                     </div>
                     <div className="col rebirth-right-col">
                         <div className="rebirth-right-col__inner">

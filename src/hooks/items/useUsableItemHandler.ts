@@ -14,7 +14,7 @@ import useOracleStaticValue from '../oracle/useOracleStaticValue';
 
 interface Artefact {
     assetId: artefactId;
-    type: ArtefactType;
+    name: ArtefactType;
 }
 
 interface HandlerParams<A extends Artefact> {
@@ -47,7 +47,7 @@ const useFeedLimitHandler = <A extends Artefact>(artefact: A, params?: HandlerPa
 };
 
 const useUsableItemHandler = <A extends Artefact>(artefact: A, params?: HandlerParams<A>): (() => void) => {
-    const { type } = artefact;
+    const { name } = artefact;
     const feedLimitHandler = useFeedLimitHandler(artefact, params);
     const artFeeds = [
         'ART-FEED5',
@@ -60,7 +60,7 @@ const useUsableItemHandler = <A extends Artefact>(artefact: A, params?: HandlerP
         'ART-FEED500',
     ];
 
-    if (artFeeds.some((artFeed) => artFeed === type)) {
+    if (artFeeds.some((artFeed) => artFeed === name)) {
         return feedLimitHandler;
     }
 

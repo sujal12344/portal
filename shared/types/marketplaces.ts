@@ -212,6 +212,15 @@ export interface ICachedMarketplaceItem {
     auction: ICachedMarketplaceAuction;
 }
 
+export interface ICachedMarketplaceItemV2 {
+    assetId: string;
+    auction: ICachedMarketplaceAuction;
+    name: ArtefactType;
+    issuer: string;
+    owner: string;
+    boostValue: number;
+}
+
 export interface ICachedMarketplace {
     _id: string;
     ducks: ICachedMarketplaceDuckV2[];
@@ -221,7 +230,7 @@ export interface ICachedMarketplace {
     felines: ICachedMarketplaceAnimalV2[];
     updatedAt: string;
     __v: number;
-    items: ICachedMarketplaceItem[];
+    items: ICachedMarketplaceItem[] | ICachedMarketplaceItemV2[];
     petes: ICachedMarketplaceItem[];
 }
 export interface ICachedRentalMarketplaceV2 {

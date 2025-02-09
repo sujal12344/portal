@@ -22,6 +22,7 @@ export { default as DucklingPropsModel, type DucklingsProps } from './ducklings-
 export { PerchesModel, VPerchesModel } from './perches';
 export type { Perch, Perch as VPerch } from './perches';
 export { default as ItemPropsModel, type ItemsProps } from './items-props';
+export { default as ItemsBoosterModel } from './items-booster';
 export { default as DirectMarketProductModel, type DirectMarketProduct } from './direct-market-products';
 export { default as TransactionDetailsModel, type TransactionDetails } from './transactions-details';
 export { default as RentalDucksModel, type RentalDucks } from './rental-ducks';

@@ -14,11 +14,13 @@ import artefactService from '$/services/api/artefact';
 import peteService from '$/services/api/pete';
 
 import { useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';
-import { EDealTypes } from '../../types';
+import { EDealTypes, WithUsdAuctionData } from '../../types';
 import { enrichAssetData } from '../../utils';
 import EmptyIssue from '../EmptyIssue';
 import st from './TabOffers.module.scss';
 import getFooterConfig from './config';
+import AbstractArtefactV2 from '$/components/Cards/Artefact/AbstractArtefactV2';
+import { ICachedMarketplaceItem, ICachedMarketplaceItemV2 } from '$shared/types/marketplaces';
 
 const ArtefactOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
@@ -72,6 +74,12 @@ const ArtefactOffers = (): JSX.Element => {
         instantBuy(data);
     });
 
+    const isPeteItem = (
+        item: ICachedMarketplaceItem | ICachedMarketplaceItemV2,
+    ): item is ICachedMarketplaceItem & WithUsdAuctionData => {
+        return peteService.isPete(item.issuer);
+    };
+
     if (isOffersLoading || !eggPrice || !wavesPrice) {
         return <Spinner className={st.spinner} />;
     }
@@ -84,8 +92,7 @@ const ArtefactOffers = (): JSX.Element => {
         <>
             <CardsContainer className={st.cardsContainer}>
                 {artefactsOnPage.map((item) => {
-                    const { assetId, auction, auctionId } = item;
-                    const { currency, instantPrice } = auction || {};
+                    const { currency, instantPrice } = item.auction || {};
                     const eggSell = currency !== 'WAVES';
 
                     const footer = getFooterConfig({
@@ -100,10 +107,10 @@ const ArtefactOffers = (): JSX.Element => {
                         handleInstantBuy,
                     });
 
-                    return peteService.isPete(item.issuer) ? (
+                    return isPeteItem(item) ? (
                         <PeteCard
                             isAuth
-                            key={assetId}
+                            key={item.assetId}
                             nft={peteService.formatPeteData({
                                 assetDetails: item,
                                 auctionDetails: item.auction,
@@ -111,19 +118,15 @@ const ArtefactOffers = (): JSX.Element => {
                                 type: 'PETE',
                             })}
                             footer={footer}
-                            onClick={handleClick({ auctionId, instantPrice, eggSell })}
+                            onClick={handleClick({ auctionId: item.auction.auctionId, instantPrice, eggSell })}
                         />
                     ) : (
-                        <AbstractArtefact
+                        <AbstractArtefactV2
                             isAuth
-                            key={assetId}
-                            artefact={artefactService.formatArtefactData({
-                                assetDetails: item,
-                                auctionDetails: item.auction,
-                                owner: item.owner,
-                            })}
+                            key={item.assetId}
+                            artefact={item}
                             footer={footer}
-                            onClick={handleClick({ auctionId, instantPrice, eggSell })}
+                            onClick={handleClick({ auctionId: item.auction.auctionId, instantPrice, eggSell })}
                         />
                     );
                 })}

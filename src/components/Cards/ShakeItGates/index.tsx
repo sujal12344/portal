@@ -15,7 +15,7 @@ interface IProps {
 
 const ShakeItGates: FC<IProps> = ({ assetId, type }) => {
     const { t } = useTranslation();
-    const shakeableItemImg = artefactService.getItemImageByAssetId(assetId);
+    const shakeableItemImg = artefactService.getItemImage(type);
     let background = st.defaultBackground;
 
     switch (type) {
