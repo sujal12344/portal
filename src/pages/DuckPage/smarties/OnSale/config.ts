@@ -37,27 +37,16 @@ export const getCancelOptions = (t: TFunction): TSwalOptions => ({
     title: t('common.are_you_sure'),
     text: t('duckpage.confirm_auction_cancel'),
     icon: 'info',
-    buttons: {
-        cancel: {
-            text: t('common.cancel'),
-            value: null,
-            visible: true,
-            className: '',
-            closeModal: true,
-        },
-        confirm: {
-            text: t('duckpage.confirm_auction_cancel_btn'),
-            value: true,
-            visible: true,
-            className: 'bg-success',
-            closeModal: false,
-        },
+    showCancelButton: true,
+    cancelButtonText: t('common.cancel'),
+    confirmButtonText: t('duckpage.confirm_auction_cancel_btn'),
+    customClass: {
+        confirmButton: 'bg-success',
+        cancelButton: 'bg-danger',
     },
 });
 
 export const getCanceledOptions = (t: TFunction): TSwalOptions => ({
     text: t('duckpage.auction.canceled'),
-    buttons: {
-        cancel: t('common.cancel'),
-    },
+    cancelButtonText: t('common.cancel'),
 });

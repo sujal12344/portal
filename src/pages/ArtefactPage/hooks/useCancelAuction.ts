@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { useRecoilState } from 'recoil';
 
-import swal from '@sweetalert/with-react';
+import Swal from 'sweetalert2';
+import withReactContent from 'sweetalert2-react-content';
 
 import { bidsForAssetQueryKey } from '$/hooks/auctions/useBidsForAsset';
 import { userWavesBalanceQueryKey } from '$/hooks/balances/useBalance';
@@ -54,35 +55,26 @@ const useCancelAuction = (): {
     });
 
     const tryCancelAuction = useEffectiveCallback(async () => {
-        const res = await swal({
+        const swal = withReactContent(Swal);
+        const res = await swal.fire({
             title: t('common.are_you_sure'),
             text: t('duckpage.confirm_auction_cancel'),
             icon: 'info',
-            buttons: {
-                cancel: {
-                    text: t('common.cancel'),
-                    value: null,
-                    visible: true,
-                    className: '',
-                    closeModal: true,
-                },
-                confirm: {
-                    text: t('duckpage.confirm_auction_cancel_btn'),
-                    value: true,
-                    visible: true,
-                    className: 'bg-success',
-                    closeModal: false,
-                },
+            showCancelButton: true,
+            confirmButtonText: t('duckpage.confirm_auction_cancel_btn'),
+            cancelButtonText: t('common.cancel'),
+            customClass: {
+                confirmButton: 'bg-success',
+                cancelButton: '',
             },
         });
 
-        if (res) {
+        if (res.isConfirmed) {
             await cancelAuction();
-            swal({
+            swal.fire({
                 text: t('duckpage.auction.canceled'),
-                buttons: {
-                    cancel: t('common.cancel'),
-                },
+                icon: 'success',
+                confirmButtonText: t('common.ok'),
             });
         } else {
             swal.close();

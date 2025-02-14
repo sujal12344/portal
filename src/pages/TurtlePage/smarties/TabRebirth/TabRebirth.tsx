@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
 import { useHistory, useParams } from 'react-router-dom';
 
-import swal from '@sweetalert/with-react';
+import Swal from 'sweetalert2';
+import withReactContent from 'sweetalert2-react-content';
 
 import { toEggs } from '$shared/domain/amounts';
 import { AnimalType } from '$shared/types/animals';
@@ -46,41 +47,29 @@ const TabRebirth: FC = () => {
         if (!assetId) {
             return;
         }
-        const confirmed = await swal({
+        const swal = withReactContent(Swal);
+        const confirmed = await swal.fire({
             title: t('common.are_you_sure'),
-            type: 'info',
             icon: 'info',
-            buttons: {
-                confirm: {
-                    text:
-                        rebirthPrice === 0
-                            ? t('turtlepage.rebirth_tab.btn_free_text', {
-                                  showEggPrice,
-                                  showWavesPrice,
-                                  showSpicePrice,
-                                  rebirthSpentCoupuns,
-                              })
-                            : t('turtlepage.rebirth_tab.btn_text', {
-                                  showEggPrice,
-                                  showWavesPrice,
-                                  showSpicePrice,
-                                  rebirthSpentCoupuns,
-                              }),
-                    value: true,
-                    visible: true,
-                    className: 'bg-success',
-                    closeModal: false,
-                },
-                cancel: {
-                    text: t('common.cancel'),
-                    value: null,
-                    visible: true,
-                    closeModal: true,
-                },
-            },
+            showCancelButton: true,
+            confirmButtonText:
+                rebirthPrice === 0
+                    ? t('turtlepage.rebirth_tab.btn_free_text', {
+                          showEggPrice,
+                          showWavesPrice,
+                          showSpicePrice,
+                          rebirthSpentCoupuns,
+                      })
+                    : t('turtlepage.rebirth_tab.btn_text', {
+                          showEggPrice,
+                          showWavesPrice,
+                          showSpicePrice,
+                          rebirthSpentCoupuns,
+                      }),
+            cancelButtonText: t('common.cancel'),
         });
 
-        if (!confirmed) {
+        if (!confirmed.isConfirmed) {
             swal.close();
             return;
         }

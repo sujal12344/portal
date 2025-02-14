@@ -34,7 +34,7 @@ export const getSuccessClaimMessage = ({ transaction, t, animalType }: IGetSucce
     const animalName = animalType.toLowerCase();
     return {
         title: `Hooray!`,
-        content: (
+        html: (
             <div>
                 {t(`${animalName}_page.main_tab.on_farming.successfully_claimed_asset`)}
                 <br />
@@ -45,14 +45,6 @@ export const getSuccessClaimMessage = ({ transaction, t, animalType }: IGetSucce
         ),
         type: 'success',
         icon: 'success',
-        buttons: {
-            confirm: {
-                text: t('common.close'),
-                value: true,
-                visible: true,
-                className: 'bg-success',
-                closeModal: true,
-            },
-        },
+        confirmButtonText: t('common.close'),
     };
 };

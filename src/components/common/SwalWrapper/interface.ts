@@ -1,25 +1,12 @@
 export interface SwalWrapperInterface {
     title?: string;
-    content?: JSX.Element;
+    html?: JSX.Element | string;
     type?: string;
     icon?: string;
-    buttons?: {
-        confirm?: {
-            text?: string;
-            value?: boolean;
-            visible?: boolean;
-            className?: string;
-            closeModal?: boolean;
-        };
-        cancel?: {
-            text?: string;
-            value?: null;
-            visible?: boolean;
-            className?: string;
-            closeModal?: boolean;
-        };
-    };
-    className?: 'swal-modal-footer-blue-center' | string;
+    showCancelButton?: boolean;
+    confirmButtonText?: string;
+    cancelButtonText?: string;
+    customClass?: { confirmButton?: string; cancelButton?: string };
 }
 
 export interface SwalWrapperExtendedInterface extends SwalWrapperInterface {}

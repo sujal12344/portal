@@ -2,7 +2,8 @@ import { FC, useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
 
-import swal from '@sweetalert/with-react';
+import Swal from 'sweetalert2';
+import withReactContent from 'sweetalert2-react-content';
 
 import { IArtefact, ILastBlockHeader } from '$shared/types';
 import { ShakesItProps } from '$shared/types/shakesIt';
@@ -131,30 +132,19 @@ const ShakeItPage: FC = () => {
 
             const shakeIt = await shakeItService.getShakeItByAssetOnAddress(userAddress, nftId);
             if (shakeIt) {
+                const swal = withReactContent(Swal);
                 OpenSwalWrapper(SwalType.Simple, {
                     title: 'Congratulations',
-                    content: ShakeItPreview(shakeIt),
-                    buttons: {
-                        cancel: {
-                            text: 'Close',
-                            value: 'close',
-                            visible: true,
-                            className: '',
-                            closeModal: true,
-                        },
-                    },
-                }).then((value) => {
-                    switch (value) {
-                        case 'close': {
-                            const pathToRedirect = generatePath(ROUTES.NEW_FARM_ITEMS, {
-                                address: userAddress,
-                            });
-                            window.location.replace(pathToRedirect);
-                            break;
-                        }
-
-                        default:
-                            swal('Congratulations');
+                    html: ShakeItPreview(shakeIt),
+                    confirmButtonText: 'Close',
+                })?.then((value) => {
+                    if (value.isConfirmed) {
+                        const pathToRedirect = generatePath(ROUTES.NEW_FARM_ITEMS, {
+                            address: userAddress,
+                        });
+                        window.location.replace(pathToRedirect);
+                    } else {
+                        swal.fire('Congratulations');
                     }
                 });
             }

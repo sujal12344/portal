@@ -131,7 +131,7 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
                     title: t('breeding.hatching_success_message', {
                         animalType: singularize(t(`animals.${animalType}`)),
                     }),
-                    content: (
+                    html: (
                         <AnimalPreview
                             name={animalData.name}
                             assetId={animalData.assetId}

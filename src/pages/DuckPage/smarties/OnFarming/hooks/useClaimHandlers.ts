@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 
-import swal from '@sweetalert/with-react';
+import Swal from 'sweetalert2';
+import withReactContent from 'sweetalert2-react-content';
 
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import { duckDetailsQueryKey } from '$/hooks/duck/useDuckDetails';
@@ -30,6 +31,7 @@ const useOnFarmingHandlers = (): (() => void) => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     return useEffectiveCallback(async () => {
+        const swal = withReactContent(Swal);
         try {
             if (house) {
                 const { transaction, waitForTransaction } = await transactionService.invokeAuthService(
@@ -41,7 +43,7 @@ const useOnFarmingHandlers = (): (() => void) => {
                 );
                 await waitForTransaction();
                 await invalidateCache();
-                await swal(getSuccessClaimMessage({ transaction, t }));
+                await swal.fire(getSuccessClaimMessage({ transaction, t }));
             } else {
                 const { transaction, waitForTransaction } = await transactionService.invokeAuthService(
                     authService.farmingClaim,
@@ -52,7 +54,7 @@ const useOnFarmingHandlers = (): (() => void) => {
 
                 await waitForTransaction();
                 await invalidateCache();
-                await swal(getSuccessClaimMessage({ transaction, t }));
+                await swal.fire(getSuccessClaimMessage({ transaction, t }));
             }
         } catch (err) {
             showError(err, t);

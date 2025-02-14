@@ -1,35 +1,28 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-
-import swal from '@sweetalert/with-react';
+import Swal from 'sweetalert2';
+import withReactContent from 'sweetalert2-react-content';
 
 import Preloader from '$/components/common/Preloader';
 
 import { SwalType, SwalWrapperExtendedInterface, SwalWrapperInterface } from './interface';
 import './SwalWrapper.scss';
 
+const swal = withReactContent(Swal);
+
 function OpenSwalWrapper(
     type: SwalType = SwalType.Simple,
     data: SwalWrapperExtendedInterface | Record<string, any> = {},
 ) {
     if (type === SwalType.Simple) {
-        return swal(data);
+        return swal.fire(data as any);
     }
     if (type === SwalType.ClaimLoader) {
         const swalData: SwalWrapperInterface = {
-            content: <Preloader />,
+            html: <Preloader />,
             title: 'Loading...',
-            buttons: {
-                cancel: {
-                    text: 'Close',
-                    value: null,
-                    visible: true,
-                    className: '',
-                    closeModal: true,
-                },
-            },
-            className: 'swal-modal-footer-blue-center',
+            confirmButtonText: 'Close',
         };
-        return swal(swalData);
+        return swal.fire(swalData as any);
     }
 }
 

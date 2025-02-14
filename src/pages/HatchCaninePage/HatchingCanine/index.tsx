@@ -67,7 +67,7 @@ const HatchingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock }) => {
             if (canineData) {
                 OpenSwalWrapper(SwalType.Simple, {
                     title: t('canine_incubator.hatching.success_message'),
-                    content: (
+                    html: (
                         <AnimalPreview
                             name={canineData.name}
                             assetId={canineData.assetId}

@@ -55,20 +55,13 @@ const TurnIntoDuckFreeGene = ({ item }: Props): JSX.Element | null => {
         if (animalData) {
             OpenSwalWrapper(SwalType.Simple, {
                 title: t('incubator.hatching.success_message'),
-                content: <DuckPreview name={animalData.name} assetId={animalData.assetId} duckImg={animalImage} />,
-                buttons: {
-                    cancel: {
-                        text: 'Close',
-                        value: 'close',
-                        visible: true,
-                        className: '',
-                        closeModal: true,
-                    },
-                },
+                html: <DuckPreview name={animalData.name} assetId={animalData.assetId} duckImg={animalImage} />,
+                showCancelButton: false,
+                confirmButtonText: t('common.close'),
                 className: 'swal-modal-footer-blue-center',
-            }).then((value) => {
-                switch (value) {
-                    case 'close': {
+            })?.then((value) => {
+                switch (value.isConfirmed) {
+                    case true: {
                         const pathToRedirect = generatePath(ROUTES.DUCK_NO_TAB, {
                             nftId: animalData.assetId,
                         });

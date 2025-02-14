@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
 import { useHistory } from 'react-router-dom';
 
-import swal from '@sweetalert/with-react';
+import Swal from 'sweetalert2';
+import withReactContent from '@sweetalert/with-react';
 
 import { toEggs } from '$shared/domain/amounts';
 import { AnimalType } from '$shared/types/animals';
@@ -38,34 +39,27 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const handleReborn = useEffectiveCallback(async () => {
+        const swal = withReactContent(Swal);
         if (!assetId) {
             return;
         }
-        const confirmed = await swal({
+        const confirmed = await swal.fire({
             title: t('common.are_you_sure'),
             type: 'info',
             icon: 'info',
-            buttons: {
-                confirm: {
-                    text:
-                        rebirthPrice === 0
-                            ? t('duckpage.rebirth_tab.btn_free_text', { rebirthSpentCoupuns })
-                            : t('duckpage.rebirth_tab.btn_text', { rebirthPrice, rebirthSpentCoupuns }),
-                    value: true,
-                    visible: true,
-                    className: 'bg-success',
-                    closeModal: false,
-                },
-                cancel: {
-                    text: t('common.cancel'),
-                    value: null,
-                    visible: true,
-                    closeModal: true,
-                },
+            confirmButtonText:
+                rebirthPrice === 0
+                    ? t('duckpage.rebirth_tab.btn_free_text', { rebirthSpentCoupuns })
+                    : t('duckpage.rebirth_tab.btn_text', { rebirthPrice, rebirthSpentCoupuns }),
+            showCancelButton: true,
+            cancelButtonText: t('common.cancel'),
+            customClass: {
+                confirmButton: 'bg-success',
+                cancelButton: 'bg-danger',
             },
         });
 
-        if (!confirmed) {
+        if (!confirmed.isConfirmed) {
             swal.close();
             return;
         }

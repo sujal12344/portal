@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Redirect, useLocation, useParams } from 'react-router-dom';
 
-import swal from '@sweetalert/with-react';
+import Swal from 'sweetalert2';
+import withReactContent from 'sweetalert2-react-content';
 
 import { DUCK_COLORS } from '$shared/constants';
 import { ILastBlockHeader, RebirthProps } from '$shared/types';
@@ -118,25 +119,19 @@ const RebirthPage = (): JSX.Element => {
             }
 
             if (rebirthData?.win) {
+                const swal = withReactContent(Swal);
                 OpenSwalWrapper(SwalType.Simple, {
                     title: 'Congratulations',
-                    content: (
+                    html: (
                         <RebirthPreview prize={rebirthData?.win} rebirthDetails={rebirthData} rebirthType={basePath} />
                     ),
-                    buttons: {
-                        cancel: {
-                            text: 'Close',
-                            value: 'close',
-                            visible: true,
-                            closeModal: true,
-                        },
-                    },
-                }).then((value) => {
-                    if (value === 'close') {
+                    confirmButtonText: 'Close',
+                })?.then((value) => {
+                    if (value.isConfirmed) {
                         const pathToRedirect = getUrl(ROUTES.NEW_FARM_REBIRTH, { address: userAddress });
                         window.location.replace(pathToRedirect);
                     } else {
-                        swal('Congratulations');
+                        swal.fire('Congratulations');
                     }
                 });
             }

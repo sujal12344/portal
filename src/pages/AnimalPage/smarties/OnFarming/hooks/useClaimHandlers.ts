@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { useLocation, useParams } from 'react-router-dom';
 
-import swal from '@sweetalert/with-react';
+import Swal from 'sweetalert2';
+import withReactContent from 'sweetalert2-react-content';
 
 import { AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
 
@@ -31,6 +32,7 @@ const useOnFarmingHandlers = (refetch?: () => void): (() => void) => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     return useEffectiveCallback(async () => {
+        const swal = withReactContent(Swal);
         try {
             const { transaction, waitForTransaction } = await transactionService.invokeAuthService(
                 authService.animalFarmingClaim,
@@ -42,7 +44,7 @@ const useOnFarmingHandlers = (refetch?: () => void): (() => void) => {
 
             await waitForTransaction();
             await invalidateCache();
-            await swal(getSuccessClaimMessage({ transaction, t, animalType }));
+            await swal.fire(getSuccessClaimMessage({ transaction, t, animalType }));
             if (refetch) refetch();
         } catch (err) {
             showError(err, t);

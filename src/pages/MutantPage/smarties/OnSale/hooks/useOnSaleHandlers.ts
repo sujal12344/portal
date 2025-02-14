@@ -3,7 +3,8 @@ import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
 import { useHistory, useLocation, useParams } from 'react-router-dom';
 
-import swal from '@sweetalert/with-react';
+import Swal from 'sweetalert2';
+import withReactContent from 'sweetalert2-react-content';
 
 import { AnimalType } from '$shared/types/animals';
 
@@ -70,11 +71,12 @@ const useOnSaleHandlers = (): TUseOnSaleHandlers => {
     });
 
     const handleRemove = useEffectiveCallback(async () => {
-        const confirmed = await swal(getCancelOptions(t));
+        const swal = withReactContent(Swal);
+        const confirmed = await swal.fire(getCancelOptions(t));
 
-        if (confirmed) {
+        if (confirmed.isConfirmed) {
             await cancelAuction();
-            swal(getCanceledOptions(t));
+            swal.fire(getCanceledOptions(t));
         } else {
             swal.close();
         }

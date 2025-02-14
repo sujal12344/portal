@@ -63,9 +63,7 @@ const HatchingTurtle: FC<Props> = ({ turtle, updatePageData, lastBlock }) => {
             if (turtleData) {
                 OpenSwalWrapper(SwalType.Simple, {
                     title: t('turtle_incubator.hatching.success_message'),
-                    content: (
-                        <TurtlePreview name={turtleData.name} assetId={turtleData.assetId} turtleImg={turtleImage} />
-                    ),
+                    html: <TurtlePreview name={turtleData.name} assetId={turtleData.assetId} turtleImg={turtleImage} />,
                 });
                 refetchHatching();
             }

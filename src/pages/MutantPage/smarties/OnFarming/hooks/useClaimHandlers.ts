@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 
-import swal from '@sweetalert/with-react';
+import Swal from 'sweetalert2';
+import withReactContent from 'sweetalert2-react-content';
 
 import { duckDetailsQueryKey } from '$/hooks/duck/useDuckDetails';
 import useMutantDetails from '$/hooks/mutant/useMutantDetailsV2';
@@ -35,10 +36,10 @@ const useClaimHandlers = (): (() => void) => {
                 data?.assetId,
                 extraFee,
             );
-
+            const swal = withReactContent(Swal);
             await waitForTransaction();
             await invalidateCache();
-            await swal(getSuccessClaimMessage({ transaction, t }));
+            await swal.fire(getSuccessClaimMessage({ transaction, t }));
         } catch (err) {
             showError(err, t);
         }

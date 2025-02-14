@@ -76,7 +76,7 @@ const HatchedAnimalCard: FC<IProps> = ({
         if (animalData && animalProps) {
             OpenSwalWrapper(SwalType.Simple, {
                 title: t('breeding.hatching_success_message', { animalType: singularize(t(`animals.${animalType}s`)) }),
-                content: (
+                html: (
                     <AnimalPreview
                         name={animalData.name}
                         assetId={animalData.assetId}
@@ -84,19 +84,11 @@ const HatchedAnimalCard: FC<IProps> = ({
                         color={animalProps.colors}
                     />
                 ),
-                buttons: {
-                    cancel: {
-                        text: 'Close',
-                        value: 'close',
-                        visible: true,
-                        className: '',
-                        closeModal: true,
-                    },
-                },
+                confirmButtonText: t('common.close'),
                 className: 'swal-modal-footer-blue-center',
-            }).then((value) => {
-                switch (value) {
-                    case 'close': {
+            })?.then((value) => {
+                switch (value.isConfirmed) {
+                    case true: {
                         const pathToRedirect = generatePath(ROUTES[`${animalType.toUpperCase()}_NO_TAB`], {
                             nftId: animalData.assetId,
                         });

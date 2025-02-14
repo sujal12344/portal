@@ -62,7 +62,7 @@ const HatchingDuck: FC<Props> = ({ duck, updatePageData, lastBlock }) => {
             if (duckData) {
                 OpenSwalWrapper(SwalType.Simple, {
                     title: t('incubator.hatching.success_message'),
-                    content: <DuckPreview name={duckData.name} assetId={duckData.assetId} duckImg={duckImage} />,
+                    html: <DuckPreview name={duckData.name} assetId={duckData.assetId} duckImg={duckImage} />,
                 });
             }
         } catch (e) {

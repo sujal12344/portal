@@ -1,5 +1,5 @@
 // Sweet Alert
-import swal from 'sweetalert';
+import swal from 'sweetalert2';
 
 /**
  * @deprecated
@@ -9,7 +9,9 @@ const Swal = (props) => {
     const handleClick = (e) => {
         e.preventDefault();
         // pass swal reference so is possible to chain popups
-        swal(props.options).then((p) => props.callback(p, swal));
+        Swal.fire(props.options).then((res) => {
+            props.callback(res, swal);
+        });
     };
 
     const { callback, ...rest } = props;

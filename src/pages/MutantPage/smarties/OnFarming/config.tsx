@@ -26,7 +26,7 @@ interface IGetSuccessClaimMessage {
 
 export const getSuccessClaimMessage = ({ transaction, t }: IGetSuccessClaimMessage): TSwalOptions => ({
     title: `Hooray!`,
-    content: (
+    html: (
         <div>
             {t('mutantpage.farming.successfully_claimed_rewards')}
             <br />
@@ -37,13 +37,5 @@ export const getSuccessClaimMessage = ({ transaction, t }: IGetSuccessClaimMessa
     ),
     type: 'success',
     icon: 'success',
-    buttons: {
-        confirm: {
-            text: t('common.close'),
-            value: true,
-            visible: true,
-            className: 'bg-success',
-            closeModal: true,
-        },
-    },
+    confirmButtonText: t('common.close'),
 });
