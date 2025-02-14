@@ -20,19 +20,21 @@ import EmptyIssue from '../EmptyIssue';
 import UnusedItemTooltip from '../UnusedItemTooltip';
 import st from './TabOffers.module.scss';
 import getFooterConfig from './config';
+import { useTranslation } from 'react-i18next';
 
 const TurtleOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
     const history = useHistory();
     const location = useLocation();
+    const { t } = useTranslation();
     const searchParams = new URLSearchParams(location.search);
     const animalType = searchParams.get('itemType') as string;
 
     const { currentParam: dealType } = useFilters('dealType');
     const { currentParam: strategy } = useFilters('strategy');
 
-    const eggPrice = usePrice('EGG/USDT');
-    const wavesPrice = usePrice('WAVES/USDT');
+    const { price: eggPrice, error: eggError } = usePrice('EGG/USDT');
+    const { price: wavesPrice, error: wavesError } = usePrice('WAVES/USDT');
     const { isLoading: isOffersLoading, data: { turtles } = {} } = useMarketplaceOffers();
     const { instantBuy } = useInstantBuy();
 
@@ -68,7 +70,7 @@ const TurtleOffers = (): JSX.Element => {
         },
     );
 
-    if (isOffersLoading || !eggPrice || !wavesPrice) {
+    if (isOffersLoading || (!eggPrice && !eggError) || (!wavesPrice && !wavesError)) {
         return <Spinner className={st.spinner} />;
     }
 
@@ -78,6 +80,7 @@ const TurtleOffers = (): JSX.Element => {
 
     return (
         <>
+            {(wavesError || eggError) && <span style={{ margin: '10px' }}>{t('marketplace.exchange_error')}</span>}
             <CardsContainer className={st.cardsContainer}>
                 {offersOnPage.map((item) => {
                     const { assetId, strategy: itemStrategy } = item;

@@ -1,5 +1,7 @@
 import express from 'express';
 import processNftClear from '../sync/processors/clear-nft-processor';
+import excludedProcessor from '../sync/processors/nft-excluded-processors';
+import nftsDistributionProcessor from '../sync/processors/nfts-distribution-processor';
 
 const nftsRouter = express.Router();
 
@@ -9,6 +11,28 @@ nftsRouter.patch('/clear-nfts', async (req, res) => {
         await processNftClear();
 
         return res.status(200).json({ message: 'NFTs cleared' });
+    } catch (err) {
+        res.status(500).json(err);
+    }
+});
+
+nftsRouter.patch('/excluded', async (req, res) => {
+    try {
+        console.log('START - Excluding NFTs');
+        await excludedProcessor();
+        return res.status(200).json({ message: 'NFTs excluded' });
+    } catch (err) {
+        res.status(500).json(err);
+    }
+});
+
+nftsRouter.patch('/distribution', async (req, res) => {
+    const { fetchAll, type, names } = req.body;
+
+    try {
+        console.log('START - Processing NFT locks');
+        await nftsDistributionProcessor(fetchAll, type, names);
+        return res.status(200).json({ message: 'NFT distribution processed' });
     } catch (err) {
         res.status(500).json(err);
     }

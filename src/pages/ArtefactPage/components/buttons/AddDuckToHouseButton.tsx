@@ -24,7 +24,7 @@ const AddDuckToHouseButton = ({ artefact }: Props): JSX.Element => {
 
     return (
         <ActionButton color="primary" onClick={handler} disabled={stakedDucks?.length >= maxAmount}>
-            <Trans i18nKey={`artefact.add-duck-to-${artefact.type}`} />
+            <Trans i18nKey={`artefact.add-duck-to-${artefact.name}`} />
         </ActionButton>
     );
 };

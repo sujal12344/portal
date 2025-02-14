@@ -85,7 +85,7 @@ const SidePanel = (): JSX.Element | null => {
                     <Tooltip
                         target={itemDescription}
                         position="top"
-                        isHideTooltip={!accountBoosters?.some((boost) => boost === 'ART-XSOCK')}
+                        isHideTooltip={!accountBoosters?.some((boost) => boost === 'ART-XSOCK') || name !== 'ART-XSOCK'}
                     >
                         {
                             <>

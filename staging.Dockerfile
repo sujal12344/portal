@@ -32,7 +32,7 @@ RUN apt-get update \
 RUN npm install pm2 -g && pm2 install pm2-logrotate
 COPY yarn.lock /app/
 COPY ./src /app/src
-COPY --from=build-stage-vite /app/dist/ /app/build
+COPY --from=build-stage-vite /app/build/ /app/build
 COPY ./backend /app/backend
 COPY ./shared /app/shared
 WORKDIR /app/backend

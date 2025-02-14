@@ -111,10 +111,11 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             assetProduction: 0,
         },
     );
-    const eggProductionTotal = 40 * 30.4;
-    const percentageUserFarm = fixFloat(stats.globalFarmingPower / stats.totalFarmingPower, { maxDecimals: 2 }) || 0;
+    const eggProductionTotal = 40 * 30.25;
+    const percentageUserFarm =
+        fixFloat((stats.totalFarmingPower * 100) / stats.globalFarmingPower, { maxDecimals: 2 }) || 0;
     const ducksEggProduction = percentageUserFarm
-        ? fixFloat(eggProductionTotal / percentageUserFarm, { maxDecimals: 2 })
+        ? fixFloat(stats.totalFarmingPower / (stats.globalFarmingPower / eggProductionTotal), { maxDecimals: 2 })
         : 0;
 
     return [

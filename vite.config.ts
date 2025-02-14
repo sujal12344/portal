@@ -22,6 +22,9 @@ export default defineConfig({
     optimizeDeps: {
         exclude: ['chunk-CZHYHOZ6'], // Exclude the problematic dependency
     },
+    build: {
+        outDir: 'build',
+    },
     server: {
         // this ensures that the browser opens upon server start
         open: true,

@@ -18,6 +18,7 @@ import EmptyIssue from '../EmptyIssue';
 import RentedItemTooltip from '../RentedItemTooltip';
 import DuckFooter from './DuckFooter';
 import st from './TabOffers.module.scss';
+import { useTranslation } from 'react-i18next';
 
 const tabs = [
     {
@@ -31,8 +32,9 @@ const tabs = [
 ];
 
 const DuckOffers = (): JSX.Element => {
-    const eggPrice = usePrice('EGG/USDT');
-    const wavesPrice = usePrice('WAVES/USDT');
+    const { t } = useTranslation();
+    const { price: eggPrice, error: eggError } = usePrice('EGG/USDT');
+    const { price: wavesPrice, error: wavesError } = usePrice('WAVES/USDT');
     const { currentParam: activeTab, handleChangeParam: setActiveTab } = useFilters('activeTab');
 
     const { isLoading: isOffersLoading, data: { ducks: offersOnPage, pagination } = {} } = useMarketplaceRentalOffers();
@@ -52,7 +54,7 @@ const DuckOffers = (): JSX.Element => {
         successModalOpened,
     } = useDuckRentHandlers();
 
-    if (isOffersLoading || !eggPrice || !wavesPrice) {
+    if (isOffersLoading || (!eggPrice && !eggError) || (!wavesPrice && !wavesError)) {
         return <Spinner className={st.spinner} />;
     }
 
@@ -78,6 +80,7 @@ const DuckOffers = (): JSX.Element => {
 
     return (
         <>
+            {(wavesError || eggError) && <span style={{ margin: '10px' }}>{t('marketplace.exchange_error')}</span>}
             {isAuth && (
                 <div className={st.tabButtons}>
                     <TabsMenu

@@ -19,12 +19,20 @@ pricesRouter.get('/prices/:ofAsset/:inAsset?', async (req, res) => {
         return httpClientErrorHandler(new BadRequestException(`${inAsset} is unsupported asset`), res);
     }
     try {
-        const price = ofAsset === inAsset ? DECIMALS[inAsset] : await exchangersService.getPrice(ofAsset, inAsset);
-
-        res.status(200).json({
-            price,
-            decimals: DECIMALS[inAsset],
-        });
+        if (ofAsset === inAsset) {
+            res.status(200).json({
+                price: DECIMALS[inAsset],
+                decimals: DECIMALS[inAsset],
+                error: null,
+            });
+        } else {
+            const { price, error } = await exchangersService.getPrice(ofAsset, inAsset);
+            res.status(200).json({
+                price,
+                decimals: DECIMALS[inAsset],
+                error,
+            });
+        }
     } catch (e) {
         logError(e, '[ERROR][GET PRICE]');
         httpClientErrorHandler(e, res);

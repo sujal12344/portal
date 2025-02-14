@@ -3,13 +3,13 @@ import itemsRepository from '../../repositories/items';
 
 import type { ParsedTransaction } from '../../types';
 
-const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
+const WEARABLES_DAPP_ADDRESS = configService.getValue('WEARABLES_DAPP_ADDRESS');
 
 const processItemFpBoost = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
-        if (transaction.sender === LOOT_BOXES_DAPP_ADDRESS && transaction.height === 3482292) {
+        if (transaction.sender === WEARABLES_DAPP_ADDRESS) {
             const boosters = transaction.stateUpdates.dataEntries.filter((data) => data.key.startsWith('boost_ART-'));
-            if (boosters) {
+            if (boosters.length > 0) {
                 boosters.map(async (booster) => {
                     if (booster.key.includes('ART-XSCARF')) {
                         return itemsRepository.upsertItemsBooster({

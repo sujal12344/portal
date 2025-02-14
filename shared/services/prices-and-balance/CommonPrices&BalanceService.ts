@@ -236,22 +236,23 @@ abstract class CommonPricesBalanceService {
     async getAssetPrice(ofAssetName: keyof Assets, inAssetName?: keyof Assets) {
         let price = 0;
         let decimals = 1;
+        let error: string | null = null;
 
         try {
             if (inAssetName) {
                 ({
-                    data: { price, decimals },
+                    data: { price, decimals, error },
                 } = await this.helperService.http.get(`${this.API_URL}/v1/prices/${ofAssetName}/${inAssetName}`));
             } else {
                 ({
-                    data: { price, decimals },
+                    data: { price, decimals, error },
                 } = await this.helperService.http.get(`${this.API_URL}/v1/prices/${ofAssetName}`));
             }
         } catch (error: any) {
             log('[ERROR] getAssetPrice', ofAssetName, inAssetName, this.API_URL ?? '', error.message);
         }
 
-        return { price, decimals };
+        return { price, decimals, error };
     }
 
     /**

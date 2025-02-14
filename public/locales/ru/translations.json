@@ -1208,6 +1208,7 @@
         "waves": "WAVES",
         "can_breed": "Может скрещиваться",
         "sterile": "Стерильная",
+        "exchange_error": "Не удается загрузить значения в долларах, попробуйте позже",
         "duck_item": {
             "sell_for": "Продать за",
             "initial_price": "Начальная цена",
@@ -2040,23 +2041,23 @@
                 "title": "Катана",
                 "description": ""
             },
-            "art_saber-grn": {
+            "art_saber_grn": {
                 "title": "Зеленый световой меч",
                 "description": "Выбор Стражей Джедаев."
             },
-            "art_saber-red": {
+            "art_saber_red": {
                 "title": "Красный световой меч",
                 "description": "Выбор в основном неправильно понятых парней."
             },
-            "art_saber-yel": {
+            "art_saber_yel": {
                 "title": "Желтый световой меч",
                 "description": "Выбор более мирных решений."
             },
-            "art_saber-pur": {
+            "art_saber_pur": {
                 "title": "Фиолетовый световой меч",
                 "description": "У вас может появиться фиолетовый меч"
             },
-            "art_saber-blu": {
+            "art_saber_blu": {
                 "title": "Синий световой меч",
                 "description": "Выбор Консуляров Джедаев"
             },

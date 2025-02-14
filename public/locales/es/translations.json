@@ -1756,6 +1756,7 @@
         "can_breed": "Puede reproducirse",
         "esterile": "Estéril",
         "colour": "Color",
+        "exchange_error": "No se pueden cargar los valores en dólares, intente nuevamente más tarde",
         "duck_item": {
             "sell_for": "Vender por",
             "initial_price": "Precio inicial",
@@ -2654,23 +2655,23 @@
                 "title": "Katana",
                 "description": ""
             },
-            "art_saber-grn": {
+            "art_saber_grn": {
                 "title": "Sable Laser Verde",
                 "description": "Elección de los guardianes Jedi"
             },
-            "art_saber-red": {
+            "art_saber_red": {
                 "title": "Sable Laser Rojo",
                 "description": "Elección de chicos incomprendidos"
             },
-            "art_saber-yel": {
+            "art_saber_yel": {
                 "title": "Sable Laser Amarillo",
                 "description": "Elección de Jedi centinelas"
             },
-            "art_saber-pur": {
+            "art_saber_pur": {
                 "title": "Sable Laser Morado",
                 "description": "Es posible que se ponga morado"
             },
-            "art_saber-blu": {
+            "art_saber_blu": {
                 "title": "Sable Laser Azul",
                 "description": "Elección de Jedi consulares"
             },

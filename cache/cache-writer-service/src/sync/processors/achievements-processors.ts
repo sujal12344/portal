@@ -68,7 +68,7 @@ async function proccessMutantsAchievements(currentHeight: number, forUpdate: boo
         .setup({ currentHeight }, forUpdate)
         .then(() => console.log('=== All mutants achievements have been given ==='));
 }
-async function processAchievements() {
+async function processAchievements(fullRefetch = false) {
     console.log('=== Starting Achievements Processor ===');
 
     const currentHeight = await blockchainCursor.setup({
@@ -76,7 +76,7 @@ async function processAchievements() {
     });
     const refetchAchievementsIsEnabled = await flagsRepository.getFlagStatus('REFETCH_ACHIEVEMENTS');
 
-    if (refetchAchievementsIsEnabled) {
+    if (refetchAchievementsIsEnabled || fullRefetch) {
         console.log('Refetch flag is Enabled! Starting a full achievements update');
         await Promise.all([
             ducksRepository.removeAllAchievements(),

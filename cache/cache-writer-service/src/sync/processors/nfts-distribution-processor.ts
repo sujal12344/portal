@@ -1,6 +1,5 @@
 import axios from 'axios';
 import { configService } from '../../../../cache-common/ConfigService';
-import { AnimalPrefixes } from '../../../../cache-common/types';
 import nftsRepository from '../../repositories/nfts';
 
 const NODE_URL = configService.getValue('SYNC_NODE_URL');
@@ -47,31 +46,39 @@ const WRONG_OWNERS = [
 // FInd assetId -> assetId owner is the farmingDapp -> Checks all issuerDapps -> find the id in duckhouse dapp
 // the id have the _duck_house sufix linked -> gets their value -> then the key with the previous value is the owner.
 
-async function fetchNftOwnerData(nftId: string) {
+async function fetchNftDistributionData(nftId: string, nftName: string) {
     try {
         const distributionUrl = `${NODE_URL}/assets/${nftId}/distribution`;
         const animalOwnerData = await axios.get(distributionUrl);
         const owner = Object.keys(animalOwnerData.data)[0];
         if (owner) {
             if (owner === DUCK_FARMING_DAPP_ADDRESS) {
+                if (nftName === 'ART-POTION') {
+                    return 'BURNED';
+                }
+
                 const duckFarmingUrl = `${NODE_URL}/addresses/data/${DUCK_FARMING_DAPP_ADDRESS}?matches=.%2A(${nftId}_owner)$`;
                 const response = await axios.get(duckFarmingUrl);
-                const farmingOwner = response.data[0].value;
+                const farmingOwner = response.data[0]?.value;
                 for (const houseAddress of HOUSE_DAPPS) {
                     if (farmingOwner === houseAddress) {
                         const houseUrl = `${NODE_URL}/addresses/data/${houseAddress}?matches=.%2A(${nftId}_duck_house)$`;
                         const response = await axios.get(houseUrl);
-                        const duckOnHouse = response.data[0].value;
+                        const duckOnHouse = response.data[0]?.value;
+
+                        await nftsRepository.lock({ assetId: nftId, dApp: houseAddress }); //lock house in house dapp
+                        await nftsRepository.lock({ assetId: duckOnHouse, dApp: houseAddress }); // lock duck in house dapp
 
                         const houseOwnerUrl = `${NODE_URL}/addresses/data/${houseAddress}?matches=.%2A(${duckOnHouse}_owner)$`;
                         const responseHouseOwner = await axios.get(houseOwnerUrl);
-                        const duckOnHouseOwner = responseHouseOwner.data[0].value;
+                        const duckOnHouseOwner = responseHouseOwner.data[0]?.value;
 
                         return duckOnHouseOwner;
                     }
                 }
 
                 if (farmingOwner) {
+                    await nftsRepository.lock({ assetId: nftId, dApp: DUCK_FARMING_DAPP_ADDRESS });
                     return farmingOwner;
                 }
             }
@@ -82,7 +89,8 @@ async function fetchNftOwnerData(nftId: string) {
                     const response = await axios.get(url);
                     const farmingOwner = response.data[0];
                     if (farmingOwner) {
-                        return farmingOwner.value;
+                        await nftsRepository.lock({ assetId: nftId, dApp: address }); //lock classes in staking dapps
+                        return farmingOwner?.value;
                     }
                 }
             }
@@ -92,15 +100,19 @@ async function fetchNftOwnerData(nftId: string) {
                 const response = await axios.get(url);
                 const rentOwner = response.data[0];
                 if (rentOwner) {
-                    return rentOwner.value;
+                    await nftsRepository.lock({ assetId: nftId, dApp: RENT_DAPP_ADDRESS });
+
+                    return rentOwner?.value;
                 }
             }
             if (owner === AUCTION_DAPP_ADDRESS) {
                 const url = `${NODE_URL}/addresses/data/${owner}?matches=.%2A(_lockedNFT)$`;
                 const response = await axios.get(url);
-                const auctionOwner = response.data.find((item) => item.value === nftId);
+                const auctionOwner = response.data.find((item) => item?.value === nftId);
 
                 if (auctionOwner) {
+                    await nftsRepository.lock({ assetId: nftId, dApp: AUCTION_DAPP_ADDRESS });
+
                     return auctionOwner.key.split('_')[1];
                 }
             }
@@ -109,7 +121,13 @@ async function fetchNftOwnerData(nftId: string) {
                 const response = await axios.get(url);
                 const huntOwner = response.data[0];
                 if (huntOwner) {
-                    return huntOwner.value;
+                    const unlockResponse = await axios.get(
+                        `${NODE_URL}/addresses/data/${owner}?matches=.%2A(duck_${nftId}_unlockTime)$`,
+                    );
+                    const lockedTill = unlockResponse.data[0].value || null;
+                    await nftsRepository.lock({ assetId: nftId, dApp: HUNT_DAPP_ADDRESS, lockedTill });
+
+                    return huntOwner?.value;
                 }
             }
 
@@ -118,6 +136,8 @@ async function fetchNftOwnerData(nftId: string) {
                 const response = await axios.get(url);
                 const gameOwner = response.data[0]; // just wars for now i think
                 if (gameOwner) {
+                    await nftsRepository.lock({ assetId: nftId, dApp: GAME_DAPP_ADDRESS });
+
                     return gameOwner.key.split('_')[1];
                 }
             }
@@ -125,7 +145,8 @@ async function fetchNftOwnerData(nftId: string) {
                 if (owner === houseAddress) {
                     const houseOwnerUrl = `${NODE_URL}/addresses/data/${houseAddress}?matches=.%2A(${nftId}_owner)$`;
                     const responseHouseOwner = await axios.get(houseOwnerUrl);
-                    const houseOwner = responseHouseOwner.data[0].value;
+                    const houseOwner = responseHouseOwner.data[0]?.value;
+                    await nftsRepository.lock({ assetId: nftId, dApp: houseAddress }); //lock house in house dapp
 
                     return houseOwner;
                 }
@@ -133,8 +154,10 @@ async function fetchNftOwnerData(nftId: string) {
             if (owner === ACCOUNT_BOOSTER_DAPP_ADDRESS) {
                 const url = `${NODE_URL}/addresses/data/${owner}?matches=.%2A(_owner)$`;
                 const response = await axios.get(url);
-                const accountBoosterOwner = response.data[0];
+                const accountBoosterOwner = response.data.find((booster) => booster?.value === nftId);
                 if (accountBoosterOwner) {
+                    await nftsRepository.lock({ assetId: nftId, dApp: ACCOUNT_BOOSTER_DAPP_ADDRESS });
+
                     return accountBoosterOwner.key.split('_')[1];
                 }
             }
@@ -143,14 +166,14 @@ async function fetchNftOwnerData(nftId: string) {
         }
         return 'BURNED';
     } catch (error) {
-        console.error(`Error fetching nft owner data`, error);
+        console.error(`Error fetching nft distribution data for the NFT: ${nftId}`, error);
         return '';
     }
 }
 
-async function proccessOwner(nftIdWithoutOwner: { assetId: string }) {
-    const nftId = nftIdWithoutOwner.assetId;
-    const nftOwner = await fetchNftOwnerData(nftId);
+async function proccessOwner(nftWithoutOwner: { assetId: string; name: string }) {
+    const nftId = nftWithoutOwner.assetId;
+    const nftOwner = await fetchNftDistributionData(nftId, nftWithoutOwner.name);
 
     if (nftOwner) {
         try {
@@ -161,33 +184,33 @@ async function proccessOwner(nftIdWithoutOwner: { assetId: string }) {
     }
 }
 
-const fetchNftsOwnerProcessor = async () => {
-    console.log('Starting sync owner processor for all Animals');
+const nftsDistributionProcessor = async (fetchAll = false, type = '', names = []) => {
+    console.log('Starting sync distribution processor for all Nfts');
+    if (fetchAll) {
+        console.log('Full resync activated');
+    }
 
     try {
-        const [nftsWithoutOwner] = await Promise.all([nftsRepository.getNftsWithWrongOwner(WRONG_OWNERS)]);
-        const allNfts = [...nftsWithoutOwner.map(({ assetId }) => ({ assetId }))];
+        const [nftsWithoutOwner] = await Promise.all([
+            nftsRepository.getNftsWithWrongOwner(fetchAll ? [] : WRONG_OWNERS, type, names),
+        ]);
+        const allNfts = [...nftsWithoutOwner.map(({ assetId, name }) => ({ assetId, name }))];
 
-        for (const nft of allNfts) {
+        console.log('Refetch amount:', allNfts.length);
+
+        for (let i = 0; i < allNfts.length; i++) {
             try {
-                await proccessOwner(nft);
+                await proccessOwner(allNfts[i]);
+                if ((i + 1) % 100 === 0) {
+                    console.log(`Processed ${i + 1} NFTs`);
+                }
             } catch (err) {
-                console.error(`Error on fetch Owner for nft ${nft.assetId}`, err);
+                console.error(`Error on fetch Distribution for nft ${allNfts[i].assetId}`, err);
             }
         }
     } catch (err) {
-        console.error('ERROR on fetch Owner for nft', err);
+        console.error('ERROR on fetch Distribution for nft', err);
     }
 };
 
-const nftsOwnerProcessor = async () => {
-    console.log('=== NFT Owner Processor ===');
-    try {
-        await Promise.all([fetchNftsOwnerProcessor()]);
-        console.log('=== All NFTS Owner are defined');
-    } catch (err) {
-        console.error('ERROR on fetch Owner for NFTS', err);
-    }
-};
-
-export default nftsOwnerProcessor;
+export default nftsDistributionProcessor;

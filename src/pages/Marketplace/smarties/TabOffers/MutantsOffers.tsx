@@ -4,7 +4,7 @@ import { useHistory, useLocation } from 'react-router-dom';
 import { IMutantDetailsV2 } from '$shared/types/mutants';
 import { AnimalType } from '$shared/types/animals';
 
-import { CardsContainer } from '$/components/Cards';
+import { Animal, CardsContainer } from '$/components/Cards';
 import Mutant from '$/components/Cards/Mutant';
 import CollapsablePagination from '$/components/common/CollapsablePagination';
 import Spinner from '$/components/common/Spinner';
@@ -21,16 +21,18 @@ import EmptyIssue from '../EmptyIssue';
 import UnusedItemTooltip from '../UnusedItemTooltip';
 import st from './TabOffers.module.scss';
 import getFooterConfig from './config';
+import { useTranslation } from 'react-i18next';
 
 const MutantsOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
     const history = useHistory();
     const location = useLocation();
+    const { t } = useTranslation();
     const { currentParam: dealType } = useFilters('dealType');
     const { currentParam: strategy } = useFilters('strategy');
 
-    const eggPrice = usePrice('EGG/USDT');
-    const wavesPrice = usePrice('WAVES/USDT');
+    const { price: eggPrice, error: eggError } = usePrice('EGG/USDT');
+    const { price: wavesPrice, error: wavesError } = usePrice('WAVES/USDT');
     const { isLoading: isOffersLoading, data: { mutants } = {} } = useMarketplaceOffers();
     const { instantBuy } = useInstantBuy();
     const searchParams = new URLSearchParams(location.search);
@@ -69,7 +71,7 @@ const MutantsOffers = (): JSX.Element => {
         },
     );
 
-    if (isOffersLoading || !eggPrice || !wavesPrice) {
+    if (isOffersLoading || (!eggPrice && !eggError) || (!wavesPrice && !wavesError)) {
         return <Spinner className={st.spinner} />;
     }
 
@@ -79,6 +81,7 @@ const MutantsOffers = (): JSX.Element => {
 
     return (
         <>
+            {(wavesError || eggError) && <span style={{ margin: '10px' }}>{t('marketplace.exchange_error')}</span>}
             <CardsContainer className={st.cardsContainer}>
                 {offersOnPage.map((item) => {
                     const { assetId, strategy: itemStrategy } = item;
@@ -98,15 +101,16 @@ const MutantsOffers = (): JSX.Element => {
                     });
 
                     return (
-                        <Mutant
+                        <Animal
                             isAuth
                             key={assetId}
                             params={item as unknown as IMutantDetailsV2}
                             footer={footer}
                             overlay={<UnusedItemTooltip {...itemStrategy} />}
+                            animalType={AnimalType.MUTANTS}
                         >
                             <CardContent data={itemStrategy} />
-                        </Mutant>
+                        </Animal>
                     );
                 })}
             </CardsContainer>

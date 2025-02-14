@@ -79,8 +79,27 @@ const nftsRepository = {
         );
     },
 
-    getNftsWithWrongOwner: async (owners: string[]) => {
-        return await NftOwnershipModel.find({ owner: { $in: owners } }).exec();
+    getNftsWithWrongOwner: async (owners: string[], type: string = '', names: string[] = []) => {
+        return await NftOwnershipModel.aggregate([
+            {
+                $lookup: {
+                    from: 'nfts',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'nft',
+                },
+            },
+            {
+                $unwind: { path: '$nft' },
+            },
+            {
+                $match: {
+                    ...(owners.length > 0 && { owner: { $in: owners } }),
+                    ...(type && { 'nft.type': type }),
+                    ...(names.length > 0 && { 'nft.name': { $in: names } }),
+                },
+            },
+        ]).exec();
     },
 
     setOwner: async (assetId: string, owner: string): Promise<void> => {

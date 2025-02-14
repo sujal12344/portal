@@ -24,9 +24,9 @@ class PriceDetector {
 
     protected subscribe(
         onData?: (vendor: string, response: { amountCoins: string; priceImpact: number }) => void,
+        onError?: (error: Error) => void,
     ): void {
         const pair = `${this.ofAsset}/${this.inAsset}` as const;
-
         this.close = this.exchangeSubscriber.subscribe({
             onData: (vendor: string, response: ExchangeResponse) => {
                 if (response.type !== 'data') {
@@ -55,7 +55,9 @@ class PriceDetector {
                 }
             },
             onError: () => {
-                throw new Error(`[ERROR][EXCHANGER] Could not connect to exchange service for pair ${pair}`);
+                const error = new Error(`[ERROR][EXCHANGER] Could not connect to exchange service for pair ${pair}`);
+                console.error(error);
+                onError?.(error);
             },
         });
     }
@@ -71,8 +73,12 @@ class PriceDetector {
             toAssetId: getAssetId(this.inAsset),
             slippageTolerance: 0.1,
         });
-        this.initPromise = new Promise((resolve) => {
-            this.subscribe(() => resolve());
+
+        this.initPromise = new Promise((resolve, reject) => {
+            this.subscribe(
+                () => resolve(),
+                (error) => reject(error),
+            );
         });
     }
 

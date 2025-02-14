@@ -1909,6 +1909,7 @@
         "can_breed": "Can breed",
         "sterile": "Sterile",
         "color": "Color",
+        "exchange_error": "Unable to load dollar values, try again later",
         "duck_item": {
             "sell_for": "Sell for",
             "initial_price": "Initial price",
@@ -2835,23 +2836,23 @@
                 "title": "Katana",
                 "description": ""
             },
-            "art_saber-grn": {
+            "art_saber_grn": {
                 "title": "Green lightsaber",
                 "description": "Jedi Guardians choice"
             },
-            "art_saber-red": {
+            "art_saber_red": {
                 "title": "Red lightsaber",
                 "description": "Choice of mostly misunderstood guys"
             },
-            "art_saber-yel": {
+            "art_saber_yel": {
                 "title": "Yellow lightsaber",
                 "description": "Jedi Sentinels choice"
             },
-            "art_saber-pur": {
+            "art_saber_pur": {
                 "title": "Purple lightsaber",
                 "description": "You might get purple"
             },
-            "art_saber-blu": {
+            "art_saber_blu": {
                 "title": "Blue lightsaber",
                 "description": "Jedi Consulars choice"
             },

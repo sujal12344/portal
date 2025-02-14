@@ -68,7 +68,6 @@ class BackendDucksService extends CommonDucksService {
         },
         sort?: Sort,
     ): Promise<{ data: EnrichedDuck[] | Duck[] | veggEnrichedDuck[]; pagination: Pagination }> => {
-        console.log(filters);
         const { unlocked, on, rentedByMe, size, page } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersDucks(
             address,

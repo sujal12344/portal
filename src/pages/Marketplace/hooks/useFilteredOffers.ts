@@ -25,7 +25,7 @@ const useFilteredOffers = (items: TFilteredOffers[] | undefined): TFilteredOffer
 
     const isAuction = dealType === EDealTypes.AUCTION;
 
-    const toEggs = usePrice('WAVES/EGG');
+    const { price: toEggs } = usePrice('WAVES/EGG');
     const filteredByStrategy = useMemo(
         () =>
             items?.filter(({ strategy }) => {

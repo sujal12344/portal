@@ -122,7 +122,7 @@ const AbstractArtefact: FC<IProps> = ({
             </Title>
 
             <p className={st.text}>{itemDescription}</p>
-            {boostValue && (
+            {!!boostValue && (
                 <p className={st.boosterValueText}>
                     {t(`portfolio.artefact_boost_text`, { boostValue: `${boostValue / 10}%` })}
                 </p>

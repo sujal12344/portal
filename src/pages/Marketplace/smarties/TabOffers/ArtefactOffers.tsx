@@ -21,17 +21,19 @@ import st from './TabOffers.module.scss';
 import getFooterConfig from './config';
 import AbstractArtefactV2 from '$/components/Cards/Artefact/AbstractArtefactV2';
 import { ICachedMarketplaceItem, ICachedMarketplaceItemV2 } from '$shared/types/marketplaces';
+import { useTranslation } from 'react-i18next';
 
 const ArtefactOffers = (): JSX.Element => {
     const { userAddress } = useAuth();
     const history = useHistory();
     const location = useLocation();
+    const { t } = useTranslation();
     const searchParams = new URLSearchParams(location.search);
     const animalType = searchParams.get('itemType') as string;
     const artefactTypes = searchParams.getAll('artefactTypes') as string[];
     const { currentParam: dealType } = useFilters('dealType');
-    const eggPrice = usePrice('EGG/USDT');
-    const wavesPrice = usePrice('WAVES/USDT');
+    const { price: eggPrice, error: eggError } = usePrice('EGG/USDT');
+    const { price: wavesPrice, error: wavesError } = usePrice('WAVES/USDT');
     const { isLoading: isOffersLoading, data: { items } = {}, data: { petes } = {} } = useMarketplaceOffers();
     const allItems = useMemo(() => [...(items ?? []), ...(petes ?? [])], [items, petes]);
     const { instantBuy } = useInstantBuy();
@@ -80,7 +82,7 @@ const ArtefactOffers = (): JSX.Element => {
         return peteService.isPete(item.issuer);
     };
 
-    if (isOffersLoading || !eggPrice || !wavesPrice) {
+    if (isOffersLoading || (!eggPrice && !eggError) || (!wavesPrice && !wavesError)) {
         return <Spinner className={st.spinner} />;
     }
 
@@ -90,6 +92,7 @@ const ArtefactOffers = (): JSX.Element => {
 
     return (
         <>
+            {(wavesError || eggError) && <span style={{ margin: '10px' }}>{t('marketplace.exchange_error')}</span>}
             <CardsContainer className={st.cardsContainer}>
                 {artefactsOnPage.map((item) => {
                     const { currency, instantPrice } = item.auction || {};

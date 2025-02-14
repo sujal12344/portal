@@ -88,8 +88,7 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
 
             await waitForTransaction();
             showSuccessMessage(t, 'portfolio.successfully_claimed_asset', { asset });
-            console.log('está batendo aqui');
-            console.log(claimedNftsId, animal.assetId);
+
             setClaimedNftsId(animal.assetId);
         } else if (
             animalType === AnimalType.DUCKS &&
@@ -110,7 +109,6 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
     };
 
     useEffect(() => {
-        console;
         setPortfolioIsFetched(isFetched);
 
         if (data) {

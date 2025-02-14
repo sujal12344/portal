@@ -5,7 +5,7 @@ import { sendMessage } from '../services/telegram';
 import processAchievements from './processors/achievements-processors';
 import processNftClear from './processors/clear-nft-processor';
 import issueNumberProcessor from './processors/issue-number-processor';
-import nftsOwnerProcessor from './processors/nft-owner-processor';
+import nftsDistributionProcessor from './processors/nfts-distribution-processor';
 import parentsProcessor from './processors/parents-processor';
 import processUpdateNft from './processors/update-nft-processor';
 import replaceStolenProcessor from './security-processors/replace-stolen-processors';
@@ -16,7 +16,7 @@ export default async function continuosProcesses() {
         processUpdateNft,
         issueNumberProcessor,
         replaceStolenProcessor,
-        nftsOwnerProcessor,
+        nftsDistributionProcessor,
         parentsProcessor,
         processAchievements,
     ];

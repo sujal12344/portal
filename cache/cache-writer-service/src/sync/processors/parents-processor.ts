@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { configService } from '../../../../cache-common/ConfigService';
-import { CanineProps, DuckProps, FelineProps, TurtleProps } from '../../../../cache-common/models';
+import { CanineProps, DuckProps, DuckPropsModel, FelineProps, TurtleProps } from '../../../../cache-common/models';
 import caninesRepository from '../../repositories/canine';
 import ducksRepository from '../../repositories/ducks';
 import felinesRepository from '../../repositories/feline';
@@ -61,7 +61,7 @@ const processDuckling = async (duck: DuckProps, ducklingData: Array<{ key: strin
     }
 };
 
-export async function proccessAnimal(
+async function proccessAnimal(
     animal: DuckProps | TurtleProps | CanineProps | FelineProps,
     parentData,
     repository,
@@ -87,8 +87,11 @@ export async function proccessAnimal(
     }
 }
 
-export async function processMirroredAnimal(animal: DuckProps, parentData) {
+async function processMirroredAnimal(animal: DuckProps, parentData, resetMirrorred: boolean) {
     try {
+        if (resetMirrorred) {
+            await DuckPropsModel.updateMany({}, { $unset: { isMirroredBreedable: '' } });
+        }
         const mirroredData = parentData.find(
             (data) => data.key.includes(LOOT_BOXES_DAPP_ADDRESS) && data.value === animal.assetId,
         );
@@ -109,7 +112,7 @@ export async function processMirroredAnimal(animal: DuckProps, parentData) {
     }
 }
 
-async function parentsToDuckProcessor() {
+export async function parentsToDuckProcessor(resetMirrored: boolean) {
     console.log('=== Parents To Ducks Processor ===');
     try {
         const [ducks, parentData, ducklingData, mirroredData] = await Promise.all([
@@ -124,7 +127,7 @@ async function parentsToDuckProcessor() {
                 return {
                     ...processDuckling(duck, ducklingData),
                     ...proccessAnimal(duck, parentData, ducksRepository, true),
-                    ...processMirroredAnimal(duck, mirroredData),
+                    ...processMirroredAnimal(duck, mirroredData, resetMirrored),
                 };
             }),
         ).then(() => {
@@ -135,7 +138,7 @@ async function parentsToDuckProcessor() {
     }
 }
 
-async function parentsToTurtleProcessor() {
+export async function parentsToTurtleProcessor() {
     console.log('=== Parents To Turtle Processor ===');
     try {
         const [turtles, parentData] = await Promise.all([
@@ -155,7 +158,7 @@ async function parentsToTurtleProcessor() {
     }
 }
 
-async function parentsToCanineProcessor() {
+export async function parentsToCanineProcessor() {
     console.log('=== Parents To Canines Processor ===');
     try {
         const [canines, parentData] = await Promise.all([
@@ -173,7 +176,7 @@ async function parentsToCanineProcessor() {
         console.error('ERROR Canines offspring updated', error);
     }
 }
-async function parentsToFelineProcessor() {
+export async function parentsToFelineProcessor() {
     console.log('=== Parents To Felines Processor ===');
     try {
         const [felines, parentData] = await Promise.all([
@@ -193,10 +196,10 @@ async function parentsToFelineProcessor() {
     }
 }
 
-async function parentsProcessor() {
+async function parentsProcessor(resetMirrored = false) {
     console.log('=== Parents Processor ===');
     try {
-        await parentsToDuckProcessor(),
+        await parentsToDuckProcessor(resetMirrored),
             await parentsToTurtleProcessor(),
             await parentsToCanineProcessor(),
             await parentsToFelineProcessor(),

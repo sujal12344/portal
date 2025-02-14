@@ -10,6 +10,8 @@ import nftsRouter from './nfts';
 import parentsRouter from './parents';
 import apiRouter from './router';
 import basePowerRouter from './turtles-basePower';
+import { achievementsRouter } from './achievements';
+import { fpBoostersRouter } from './fp-boost';
 const port = process.env.PORT || configService.getValue('WRITER_PORT') || 8006;
 
 const app = express();
@@ -21,6 +23,8 @@ app.use(healthRouter);
 app.use('/nfts', nftsRouter);
 app.use('/parents', parentsRouter);
 app.use('/basepower', basePowerRouter);
+app.use('/achievements', achievementsRouter);
+app.use('/fp-boost', fpBoostersRouter);
 
 app.get('*', (req, res) => {
     console.log(`Proxying request to ${req.url}`);

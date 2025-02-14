@@ -35,7 +35,7 @@ RUN apt-get update \
 ENV NODE_OPTIONS="--max-old-space-size=4000"
 RUN npm install pm2 -g && pm2 install pm2-logrotate
 COPY yarn.lock /app/
-COPY --from=build-stage-vite /app/dist/ /app/build
+COPY --from=build-stage-vite /app/build/ /app/build
 COPY ./src /app/src
 COPY ./backend /app/backend
 COPY ./shared /app/shared

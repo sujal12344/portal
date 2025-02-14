@@ -19,10 +19,11 @@ export interface IUseAnimalParams {
     name: string;
 }
 
-const animalParamsQueryKey = (cacheTs: number | undefined, assetId = '') => [
+const animalParamsQueryKey = (assetId = '', connections: string, locks: string) => [
     'animal-params',
     assetId,
-    String(cacheTs || ''),
+    connections,
+    locks,
 ];
 
 const useAnimalParams = (
@@ -31,7 +32,7 @@ const useAnimalParams = (
     shelf?: number | undefined,
     options: { cacheTs?: number } = {},
 ): IAnimalsParamsFromGenotype | undefined => {
-    const { assetId, name, connections, locks } = details ?? {};
+    const { assetId, name, connections = [], locks = [] } = details ?? {};
     const { cacheTs } = options;
     let animalTypeWithMtnt;
     let animalService;
@@ -62,7 +63,7 @@ const useAnimalParams = (
     }
     if (animalService) {
         const { data } = useQuery(
-            animalParamsQueryKey(cacheTs, assetId),
+            animalParamsQueryKey(assetId, String(connections), String(locks)),
             () =>
                 (animalService as AllAnimalServices).getAnimalParameters(name, assetId, connections, locks, {
                     cacheTs,

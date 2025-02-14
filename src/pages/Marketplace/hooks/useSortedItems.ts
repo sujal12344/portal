@@ -33,8 +33,8 @@ const useSortedItems = <T extends SomeAsset | SomeDuck>(items: T[] | undefined =
     const { currentParam } = useSorts('orderBy');
     const { currentParam: orderByAsc } = useSorts('orderByAsc');
 
-    const eggPrice = usePrice('EGG/USDT');
-    const wavesPrice = usePrice('WAVES/USDT');
+    const { price: eggPrice } = usePrice('EGG/USDT');
+    const { price: wavesPrice } = usePrice('WAVES/USDT');
 
     const paramToSort = sortCases[currentParam];
 
