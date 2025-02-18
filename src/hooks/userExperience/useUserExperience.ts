@@ -4,18 +4,22 @@ import couponsService from '$/services/api/coupons';
 
 import useAuth from '../useAuth';
 
-const useUserExperience = (): number => {
+const useUserExperience = (): { experience: number; rank: number | null } => {
     const [userExperience, setUserExperience] = useState(0);
+    const [rank, setRank] = useState<number | null>(null);
     const { userAddress } = useAuth();
+
     useEffect(() => {
         const getData = async () => {
             const data = await couponsService.helperService.getUserExperience(userAddress);
-            setUserExperience(data);
+            setUserExperience(data.experience);
+            setRank(data.rank);
         };
 
         getData();
     }, [userAddress]);
-    return userExperience;
+
+    return { experience: userExperience, rank };
 };
 
 export default useUserExperience;

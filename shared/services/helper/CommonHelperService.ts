@@ -278,18 +278,37 @@ abstract class CommonHelperService {
         return int(blockchainHeight.height);
     }, 40_000);
 
-    getUserExperience = async (address: addressId) => {
-        const { data: experience } = await this.http.get(
-            `${this.NODE_URL}/addresses/data/${COUPONS_DAPP_ADDRESS}?matches=.%2A${address}_experience`,
-            headersJson,
-        );
-
-        if (experience === undefined || experience.length === 0) {
-            return 0;
+    getUserExperience = async (address: addressId): Promise<{ experience: number; rank: number | null }> => {
+        try {
+            const { data: experienceData } = await this.http.get<{ key: string; value: number }[]>(
+                `${this.NODE_URL}/addresses/data/${COUPONS_DAPP_ADDRESS}?matches=.%2A_experience`,
+                headersJson,
+            );
+    
+            if (!experienceData || experienceData.length === 0) {
+                return { experience: 0, rank: null };
+            }
+    
+            // Extract experience values and sort in descending order
+            const sortedUsers = experienceData
+                .map(user => ({ address: user.key.split('_')[0], experience: user.value }))
+                .sort((a, b) => b.experience - a.experience);
+    
+            // Find rank of the current user
+            const userIndex = sortedUsers.findIndex(user => user.address === address);
+            const rank = userIndex !== -1 ? userIndex + 1 : null;
+    
+            // Get current user's experience
+            const userExperience = sortedUsers.find(user => user.address === address)?.experience ?? 0;
+    
+            return { experience: userExperience, rank };
+        } catch (error) {
+            console.error(`[ERROR][getUserExperience]: ${error}`);
+            return { experience: 0, rank: null };
         }
-
-        return experience[0].value;
     };
+    
+    
 
     getDaysPassed = (startTimer: number) => {
         const timestampMs: number = new Date().getTime();
