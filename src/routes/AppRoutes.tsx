@@ -62,6 +62,7 @@ const Calculator = lazy(() => import('../pages/CalculatorPage/BreedingCalculator
 const ItemMergingPage = lazy(() => import('../pages/ItemMergingPage'));
 const MarketplaceStatistics = lazy(() => import('../pages/Statistics/components/MarketplaceStatistics'));
 const MutantPage = lazy(() => import('../pages/MutantPage'));
+const MutantsPlayground = lazy(() => import('$/pages/MutantsPlayground'));
 
 export const withProps = (Component, props) => (routeProps) => <Component {...routeProps} {...props} />;
 
@@ -103,6 +104,7 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.WARS_STATS_DETAILS} component={StatisticsStatsDetails} />
                     <Route path={ROUTES.WARS_STATS_PLAYERS_DETAILS} component={StatsPlayerDetails} />
                     <Route path={ROUTES.BREEDING_CALCULATOR} component={Calculator} />
+                    <Route path={ROUTES.MUTANTS_PLAYGROUND} component={MutantsPlayground} />
                     <Route path={ROUTES.MARKETPLACE_STATISTICS} component={MarketplaceStatistics} />
                     <Route path={ROUTES.COLLECTIVE_FARMS} component={CollectiveFarms} />
                     <Route path={ROUTES.DUCK} component={DuckPage} />

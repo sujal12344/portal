@@ -1,0 +1,98 @@
+.container {
+    display: flex;
+    flex-direction: row;
+    min-height: 90vh;
+    width: 95vw;
+}
+
+.geneControls {
+    min-width: 40%;
+}
+
+.imageWrapper {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.mutantContainer {
+    display: flex;
+    justify-content: center;
+    user-select: none;
+}
+
+.mutantImage {
+    width: 600px;
+    height: 600px;
+    z-index: 1;
+}
+
+.cosmeticImage {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    z-index: 2;
+}
+
+.backgroundBlur {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 150px;
+    width: 150px;
+    flex-shrink: 0;
+    backdrop-filter: blur(100px);
+    border-radius: 100%;
+    box-shadow: 0 0 50px 200px rgba(255, 255, 150, 0.2);
+    background: rgba(255, 255, 150, 0.2);
+}
+
+.gene {
+    font-size: 24px;
+    text-align: center;
+    color: white;
+}
+
+@media (max-width: 1024px) {
+    .container {
+        flex-direction: column;
+        justify-content: center;
+        justify-items: center;
+        height: auto;
+        width: 100%;
+        padding-left: 5px;
+        padding-right: 5px;
+        padding-bottom: 20px;
+    }
+
+    .geneControls,
+    .imageWrapper {
+        width: 100%;
+    }
+}
+
+@media (max-width: 748px) {
+    .backgroundBlur {
+        width: 100px;
+        height: 100px;
+        box-shadow: 0 0 50px 150px rgba(255, 255, 150, 0.2);
+    }
+    .mutantImage {
+        width: 400px;
+        height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .backgroundBlur {
+        width: 50px;
+        height: 50px;
+        box-shadow: 0 0 50px 150px rgba(255, 255, 150, 0.2);
+    }
+}

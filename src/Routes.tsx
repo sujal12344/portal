@@ -23,7 +23,6 @@ const Routes = ({ location }) => (
 
             <Route path="/w2/promo/fight/farms" component={DuckWarsRoutes} />
             <Route path="/w2/choose-collective-farm" component={DuckWarsRoutes} />
-
             <Route path={ROUTES.FIGHT} component={AppRoutes} />
             <Route path={ROUTES.CHOOSE_COLLECTIVE_FARM} component={AppRoutes} />
             <Route path={ROUTES.CHOOSE_DUCK} component={AppRoutes} />
@@ -41,6 +40,7 @@ const Routes = ({ location }) => (
             <Route path={ROUTES.PETE} component={AppRoutes} />
             <Route path={ROUTES.BREEDING} component={AppRoutes} />
             <Route path={ROUTES.MUTANT} component={AppRoutes} />
+            <Route path={ROUTES.MUTANTS_PLAYGROUND} component={AppRoutes} />
             <Route path={ROUTES.OLD_MARKETPLACE} component={AppRoutes} />
             <Route path={ROUTES.MARKETPLACE} component={AppRoutes} />
             <Route path={ROUTES.COLLECTIVE_FARMS} component={AppRoutes} />

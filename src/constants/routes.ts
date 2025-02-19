@@ -38,6 +38,7 @@ const ROUTES = {
     CANINES_BREEDING: '/breeding/canines',
     FELINES_BREEDING: '/breeding/felines',
     BREEDING_CALCULATOR: '/breeding-calculator',
+    MUTANTS_PLAYGROUND: '/mutants-playground',
     COLLECTIVE_FARMS: '/collective-farms',
     GUIDE: '/guide/:tab?',
     RAFFLE: '/raffle',

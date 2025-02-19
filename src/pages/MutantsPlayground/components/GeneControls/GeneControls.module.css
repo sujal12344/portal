@@ -1,0 +1,84 @@
+.mainContainer {
+    color: white;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    justify-self: right;
+}
+
+.title {
+    margin-bottom: 20px;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.geneContainer {
+    width: 100%;
+    font-size: 20px;
+    border: #353b47 1px solid;
+    height: 100%;
+    width: 100%;
+}
+
+.buttonSection {
+    display: flex;
+    margin-top: 10px;
+    gap: 10px;
+    flex-direction: row;
+    width: 100%;
+}
+
+.buttonSection button {
+    padding: 12px;
+    width: 100%;
+    border-radius: 20px;
+    color: white;
+    border: none;
+    font-size: 20px;
+}
+
+.inputSection {
+    display: flex;
+    padding: 20px;
+    flex-direction: column;
+    margin-bottom: 20px;
+    width: 100%;
+    border-bottom: #353b47 1px solid;
+}
+
+.geneInput {
+    width: 100%;
+    background-color: #353b47;
+    border: none;
+    border-radius: 20px;
+    padding: 16px;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.animalTypes {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.defaultButton {
+    border-radius: none !important;
+}
+
+.lastButton {
+    border-bottom-right-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.firstButton {
+    border-bottom-left-radius: 20px;
+    border-top-left-radius: 20px;
+}
+
+.description {
+    font-size: 18px;
+    font-weight: normal;
+}

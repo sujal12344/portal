@@ -1,0 +1,32 @@
+.geneSelection {
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-wrap: wrap;
+    width: 70%;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.geneButton {
+    width: 50px;
+    height: 50px;
+    padding-left: 50px;
+    padding-right: 50px;
+}
+
+@media (max-width: 768px) {
+    .geneSelection {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .geneButton {
+        width: 40px;
+        height: 40px;
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+}

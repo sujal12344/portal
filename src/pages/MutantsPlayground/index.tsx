@@ -1,0 +1,43 @@
+import { FC, useEffect, useState } from 'react';
+import { getMutant } from './utils/getPlaygroundImages';
+import { useHistory } from 'react-router';
+import GeneControls from './components/GeneControls';
+import st from './MutantPlayground.module.css';
+import getRandomGenes from './utils/getRandomGenes';
+
+const MutantPlayground: FC = () => {
+    const [gene, setGene] = useState<string>(() => {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('gene') || getRandomGenes();
+    });
+    const history = useHistory();
+    const [currentCosmetic, setCurrentCosmetic] = useState<string[]>([]);
+    const mutantImage = getMutant(gene, currentCosmetic);
+    const hasMutantImage = mutantImage !== undefined;
+
+    useEffect(() => {
+        if (gene) {
+            history.push(`?gene=${gene}`);
+        }
+    }, [gene, history]);
+
+    return (
+        <div className={st.container}>
+            <div className={st.imageWrapper}>
+                <div className={st.mutantContainer}>
+                    {hasMutantImage ? (
+                        <img className={st.mutantImage} src={mutantImage} alt="mutant" />
+                    ) : (
+                        <div className={st.mutantImage}></div>
+                    )}
+                </div>
+                <div className={st.backgroundBlur}></div>
+            </div>
+            <div className={st.geneControls}>
+                <GeneControls gene={gene || ''} setGene={setGene} setCurrentCosmetic={setCurrentCosmetic} />
+            </div>
+        </div>
+    );
+};
+
+export default MutantPlayground;
