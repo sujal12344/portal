@@ -1,4 +1,4 @@
-name: Build and deploy staging
+name: DANGER DONT RUN
 
 on: [workflow_dispatch]
 
