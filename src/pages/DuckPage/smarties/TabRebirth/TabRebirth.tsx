@@ -4,7 +4,6 @@ import { generatePath } from 'react-router';
 import { useHistory } from 'react-router-dom';
 
 import Swal from 'sweetalert2';
-import withReactContent from '@sweetalert/with-react';
 
 import { toEggs } from '$shared/domain/amounts';
 import { AnimalType } from '$shared/types/animals';
@@ -39,13 +38,11 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const handleReborn = useEffectiveCallback(async () => {
-        const swal = withReactContent(Swal);
         if (!assetId) {
             return;
         }
-        const confirmed = await swal.fire({
+        const confirmed = await Swal.fire({
             title: t('common.are_you_sure'),
-            type: 'info',
             icon: 'info',
             confirmButtonText:
                 rebirthPrice === 0
@@ -54,13 +51,12 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
             showCancelButton: true,
             cancelButtonText: t('common.cancel'),
             customClass: {
-                confirmButton: 'bg-success',
                 cancelButton: 'bg-danger',
             },
         });
 
         if (!confirmed.isConfirmed) {
-            swal.close();
+            Swal.close();
             return;
         }
         try {
@@ -75,10 +71,10 @@ const TabRebirth: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
             );
 
             await waitForTransaction();
-            swal.close();
+            Swal.close();
             history.replace(generatePath(ROUTES.REBIRTH, { nftId: assetId }));
         } catch (e) {
-            swal.close();
+            Swal.close();
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
     });

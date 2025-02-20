@@ -4,7 +4,6 @@ import { generatePath } from 'react-router';
 import { useHistory, useParams } from 'react-router-dom';
 
 import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 
 import { toEggs } from '$shared/domain/amounts';
 import { AnimalType } from '$shared/types/animals';
@@ -47,8 +46,7 @@ const TabRebirth: FC = () => {
         if (!assetId) {
             return;
         }
-        const swal = withReactContent(Swal);
-        const confirmed = await swal.fire({
+        const confirmed = await Swal.fire({
             title: t('common.are_you_sure'),
             icon: 'info',
             showCancelButton: true,
@@ -67,10 +65,13 @@ const TabRebirth: FC = () => {
                           rebirthSpentCoupuns,
                       }),
             cancelButtonText: t('common.cancel'),
+            customClass: {
+                cancelButton: 'bg-danger',
+            },
         });
 
         if (!confirmed.isConfirmed) {
-            swal.close();
+            Swal.close();
             return;
         }
 
@@ -85,10 +86,10 @@ const TabRebirth: FC = () => {
             );
 
             await waitForTransaction();
-            swal.close();
+            Swal.close();
             history.replace(generatePath(ROUTES.REBIRTH_TURTLE, { nftId: assetId }));
         } catch (e) {
-            swal.close();
+            Swal.close();
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
     });

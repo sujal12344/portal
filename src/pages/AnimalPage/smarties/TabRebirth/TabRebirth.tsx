@@ -3,9 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
 import { useHistory, useParams } from 'react-router-dom';
 
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
-
 import { AnimalType } from '$shared/types/animals';
 
 import Button from '$/components/common/Button';
@@ -23,6 +20,7 @@ import LockedIfBusy from '../../components/LockedIfBusy';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import RebirthOutcomes from '../RebirthOutcomes/RebirthOutcomes';
 import st from './TabRebirth.module.scss';
+import Swal from 'sweetalert2';
 
 type TabRebirthProps = {
     animal: AnimalType;
@@ -56,8 +54,7 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
         if (!assetId) {
             return;
         }
-        const swal = withReactContent(Swal);
-        const confirmed = await swal.fire({
+        const confirmed = await Swal.fire({
             title: t('common.are_you_sure'),
             icon: 'info',
             confirmButtonText: t(`${animalName}_page.rebirth_tab.btn_text`, {
@@ -66,12 +63,12 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
             showCancelButton: true,
             cancelButtonText: t('common.cancel'),
             customClass: {
-                confirmButton: 'bg-success',
+                cancelButton: 'bg-danger',
             },
         });
 
         if (!confirmed.isConfirmed) {
-            swal.close();
+            Swal.close();
             return;
         }
 
@@ -87,10 +84,10 @@ const TabRebirth: FC<TabRebirthProps> = ({ animal }: { animal: AnimalType }) => 
             );
 
             await waitForTransaction();
-            swal.close();
+            Swal.close();
             history.replace(generatePath(ROUTES[`REBIRTH_${animal}`], { nftId: assetId }));
         } catch (e) {
-            swal.close();
+            Swal.close();
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }
     });
