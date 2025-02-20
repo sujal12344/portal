@@ -46,21 +46,29 @@ class DuckImageGenerator extends AnimalImageGenerator {
 
     protected getAnimalStyles(): string {
         if (this.isStaked && STYLES.includes(`${this.genotype}_PERCHED.css`)) {
-            return readFile(getStylesPath, `${this.genotype}_PERCHED`);
+            return readFile(getStylesPath, `${this.genotype}_PERCHED`).concat(
+                ...Object.values(this.items).map(getStyles).join('\n'),
+            );
         }
         if (this.isStaked && STYLES.includes(`${this.genotype}_ON_PERCH.css`)) {
-            return readFile(getStylesPath, `${this.genotype}_ON_PERCH`);
+            return readFile(getStylesPath, `${this.genotype}_ON_PERCH`).concat(
+                ...Object.values(this.items).map(getStyles).join('\n'),
+            );
         }
 
         if (STYLES.includes(`${this.genotype}.css`)) {
-            return readFile(getStylesPath, this.genotype);
+            return readFile(getStylesPath(this.genotype)).concat(
+                ...Object.values(this.items).map(getStyles).join('\n'),
+            );
         }
 
         if (this.genotype in JACKPOT_ALIAS) {
             return readFile(getStylesPath, JACKPOT_ALIAS[this.genotype]);
         }
         if (this.isVPerched && STYLES.includes(`${this.genotype}_ON_VPERCH.css`)) {
-            return readFile(getStylesPath, `${this.genotype}_ON_VPERCH`);
+            return readFile(getStylesPath, `${this.genotype}_ON_VPERCH`).concat(
+                ...Object.values(this.items).map(getStyles).join('\n'),
+            );
         }
         if (this.isVPerched && STYLES.includes(`${this.genotype}_VPERCHED.css`)) {
             return readFile(getStylesPath, `${this.genotype}_VPERCHED`);
