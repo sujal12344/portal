@@ -94,10 +94,7 @@ export const getGenesisGene = (duck: { name: string }): string => {
 };
 
 export const haveSimilarGenes = (duck1: { name: string }, duck2: { name: string }): boolean => {
-    for (const i of [5, 6, 7, 8, 9, 10, 11, 12]) {
-        if (duck1[i] === duck2[i]) {
-            return true;
-        }
-    }
-    return false;
+    const genotype1 = duck1.name.split('-')[1];
+    const genotype2 = duck2.name.split('-')[1];
+    return genotype1.split('').some((gene, ind) => genotype2[ind] === gene);
 };

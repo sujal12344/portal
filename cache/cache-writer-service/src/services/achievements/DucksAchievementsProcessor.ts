@@ -26,7 +26,7 @@ class DucksAchievementsProcessor extends AnimalsAchievementsProcessor {
     private static _instance: DucksAchievementsProcessor;
     achievementsPermissison = ducksAchievementsPermission;
     repository = ducksRepository;
-    FINISHED_GENES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'Z'];
+    FINISHED_GENES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L'];
     COLORS = ['R', 'G', 'B', 'Y'];
 
     static getInstance(): DucksAchievementsProcessor {

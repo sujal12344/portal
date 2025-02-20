@@ -3,7 +3,6 @@ import { configService } from '../../../../cache-common/ConfigService';
 import { getGenesisGene, haveSimilarGenes, isGenesis, isJackpot } from '../../domain/ducks';
 import { findDataEntryByKey } from '../../domain/filters';
 import type { AchievementsPermissions, AnimalsRepository, LocalCacheAnimal, ParsedStateUpdate } from '../../types';
-import { blockchainCursor, nftsBlockchainCursor } from '../locator';
 import AchievementsLocalCache from './AchievementsLocalCache';
 import AchievementsUpdater from './AchievementsUpdater';
 
@@ -159,44 +158,10 @@ abstract class AnimalsAchievementsProcessor {
         this.metGenerations.set(generation, (this.metGenerations.get(generation) ?? 1) + 1);
     };
 
-    protected processLastTrain = async (
-        finishedGenesisMap: Map<string, Array<{ assetId: string; issueNumber: number }>>,
-        forUpdate = false,
-    ): Promise<void> => {
-        if (
-            (nftsBlockchainCursor.height !== blockchainCursor.height && !forUpdate) ||
-            !this.achievementsPermissison.lasttrain
-        ) {
-            return;
-        }
-        const achievementsUpdater = new AchievementsUpdater(this.repository);
-
-        for (const genesisAssets of finishedGenesisMap.values()) {
-            const sortedAssets = [...genesisAssets].sort((a, b) => b.issueNumber - a.issueNumber);
-            const lastTrainAssets = sortedAssets.slice(0, 10);
-
-            lastTrainAssets.forEach((animal) => {
-                achievementsUpdater.add(animal.assetId, 'lasttrain');
-            });
-        }
-
-        await achievementsUpdater.update();
-    };
-
     protected constructor() {}
-
-    protected filterBrokenAnimals = (animals: LocalCacheAnimal[], ignoreFile?): LocalCacheAnimal[] => {
-        const ENV_TYPE = process.env.NODE_ENV || 'production';
-
-        if (ignoreFile) {
-            return animals.filter((animal) => !ignoreFile[ENV_TYPE].includes(animal.assetId));
-        }
-        return animals;
-    };
 
     setup = async (
         { currentHeight }: { currentHeight: number },
-        forUpdate?: boolean,
         ignoreFile?: { production: string[]; development: string[] },
     ): Promise<void> => {
         const animalsCache = await this.repository.getUntilHeight(currentHeight);
@@ -220,9 +185,16 @@ abstract class AnimalsAchievementsProcessor {
                 }
                 this.updateProps(animal);
             }
-
-            await this.processLastTrain(finishedGenesisMap, forUpdate);
         }
+    };
+
+    protected filterBrokenAnimals = (animals: LocalCacheAnimal[], ignoreFile?): LocalCacheAnimal[] => {
+        const ENV_TYPE = process.env.NODE_ENV || 'production';
+
+        if (ignoreFile) {
+            return animals.filter((animal) => !ignoreFile[ENV_TYPE].includes(animal.assetId));
+        }
+        return animals;
     };
 
     processNewAnimal = async (animal: LocalCacheAnimal): Promise<void> => {
@@ -349,6 +321,22 @@ abstract class AnimalsAchievementsProcessor {
         await achievementsUpdater.update();
     };
 
+    updateLastTrainAnimals = async (lastTrainAnimalsMap) => {
+        const achievementsUpdater = new AchievementsUpdater(this.repository);
+        for (const key of Object.keys(lastTrainAnimalsMap)) {
+            try {
+                lastTrainAnimalsMap[key] = lastTrainAnimalsMap[key].slice(-10);
+                for (const animal of lastTrainAnimalsMap[key]) {
+                    achievementsUpdater.add(animal.assetId, 'lasttrain');
+                    this.updateProps(animal);
+                    await achievementsUpdater.update();
+                }
+            } catch (err) {
+                console.error('[ERROR][UPDATE LAST TRAIN]:', err);
+            }
+        }
+    };
+
     processUpdateExistingAnimals = async (
         animals: LocalCacheAnimal[],
         ignoreFile?: { production: string[]; development: string[] },
@@ -434,7 +422,7 @@ abstract class AnimalsAchievementsProcessor {
                 if (!this.metGenerations.has(animal.generation) && this.achievementsPermissison.generation1) {
                     achievementsUpdater.add(animal.assetId, 'generation1');
                 }
-                if (this.isRarityDestroyerForExisting(animal) && this.achievementsPermissison.destroyer) {
+                if (this.isRarityDestroyer(animal) && this.achievementsPermissison.destroyer) {
                     achievementsUpdater.add(animal.assetId, 'destroyer');
                 }
 
@@ -488,6 +476,20 @@ abstract class AnimalsAchievementsProcessor {
             await achievementsUpdater.update();
             this.previousWasJackpot = isJackpotAnimal;
         });
+
+        if (this.achievementsPermissison.lasttrain) {
+            const lastTrainAnimalsMap = allAnimals
+                .filter((animal) => animal.generation === 'G' && this.FINISHED_GENES.includes(animal.genesTemplate[1]))
+                .reduce((acc, animal) => {
+                    if (!acc[animal.genesTemplate]) {
+                        acc[animal.genesTemplate] = [];
+                    }
+                    acc[animal.genesTemplate].push(animal);
+                    return acc;
+                }, {});
+
+            await this.updateLastTrainAnimals(lastTrainAnimalsMap);
+        }
     };
 }
 

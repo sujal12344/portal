@@ -196,7 +196,7 @@ export const genesisDucks = {
     },
 };
 
-export const genesisGenesDucks = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'Z'];
+export const genesisGenesDucks = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Z'];
 
 export const possibleGenes = [
     ...genesisGenesDucks,
