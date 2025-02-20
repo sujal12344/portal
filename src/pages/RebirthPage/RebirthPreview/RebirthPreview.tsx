@@ -168,6 +168,11 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
                         itemImg = getStakingItemUrl(itemNameArr[itemNameArr.length - 1], AnimalType.FELINES);
                         return { itemName, itemImg };
                     }
+                    if (perchName === 'GARAGE') {
+                        itemName = itemNameArr?.join(' ')?.toUpperCase() ?? prize.toUpperCase();
+                        itemImg = getStakingItemUrl(itemNameArr[itemNameArr.length - 1], AnimalType.EAGLES);
+                        return { itemName, itemImg };
+                    }
                     return null;
                 } catch (error) {
                     return null;

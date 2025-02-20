@@ -2,11 +2,12 @@ import { ANIMAL_PREFIXES } from '$shared/enums';
 import { AnimalType } from '$shared/types/animals';
 import { CANINE_COLORS } from './canines';
 import { DUCK_COLORS } from './ducks';
+import { EAGLE_COLORS } from './eagles';
 import { FELINE_COLORS } from './felines';
 import { MUTANT_COLORS } from './mutants';
 import { TURTLE_COLORS } from './turtles';
 
-const ANIMAL_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
+export const ANIMAL_GENERATIONS = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
 
 export const ANIMAL_GENERATION_NAMES: Record<
     (typeof ANIMAL_GENERATIONS)[number],
@@ -86,6 +87,11 @@ export const ANIMAL_PROPERTIES = [
         stakingItem: 'mutariums',
         animalType: 'MUTANT',
     },
+    {
+        colors: EAGLE_COLORS,
+        stakingItem: 'garages',
+        animalType: 'EAGLE',
+    },
 ];
 
 export const ANIMAL_TYPE_BY_PREFIX = {
@@ -94,4 +100,5 @@ export const ANIMAL_TYPE_BY_PREFIX = {
     [ANIMAL_PREFIXES.CANI]: AnimalType.CANINES,
     [ANIMAL_PREFIXES.FELI]: AnimalType.FELINES,
     [ANIMAL_PREFIXES.MTNT]: AnimalType.MUTANTS,
+    [ANIMAL_PREFIXES.EAGL]: AnimalType.EAGLES,
 };

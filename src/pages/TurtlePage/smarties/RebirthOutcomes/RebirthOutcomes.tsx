@@ -49,10 +49,6 @@ const genesisTurtleImg = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS_TURTLE'
 
 const RebirthOutcomes = (): JSX.Element => {
     const { t } = useTranslation();
-    // comment
-    const isThanksgivingEventEnabled = useFeatureFlag('THANKSGIVING_EVENT_ENABLED');
-
-    const NEW_OUTCOMES: OutcomeChances = isThanksgivingEventEnabled ? THANKSGIVING_OUTCOME : {};
 
     return (
         <div className={classes.items}>
@@ -141,7 +137,6 @@ const RebirthOutcomes = (): JSX.Element => {
                     title={t('turtlepage.rebirth_tab.chances.turtle_genesis')}
                     img={genesisTurtleImg}
                     chance="6%"
-                    newChance={NEW_OUTCOMES.GENESIS}
                 />
             </RebirthOutcomeWrapper>
 

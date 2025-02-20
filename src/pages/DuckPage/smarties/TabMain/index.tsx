@@ -38,7 +38,6 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
     // const marketPrice = useMarketPrice();
     const marketPrice = 0;
 
-    const isRentEnabled = useFeatureFlag('RENT_ENABLED');
     if (!data || !parameters) {
         return null;
     }
@@ -62,7 +61,7 @@ const TabMain: FC<DuckTabsProps> = ({ data }: DuckTabsProps) => {
                     <Title as="h2" size="h3" className={st.title}>
                         {t('duckpage.main_tab.actions.title')}
                     </Title>
-                    {getActions({ isRentEnabled, isOwnedByCurrentAddress, data, marketPrice, nftId, t }).map((item) => {
+                    {getActions({ isOwnedByCurrentAddress, data, marketPrice, nftId, t }).map((item) => {
                         const {
                             hidden,
                             id,

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { MUTANT_COLORS } from '$shared/constants/mutants';
 import { isBirthdayEvent } from '$shared/domain/events';
-import { AnimalType } from '$shared/types/animals';
+import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 import { IMutantDetailsLocked } from '$shared/types/mutants';
 
 import AnimalTags from '$/components/animal/AnimalTags';
@@ -84,22 +84,16 @@ const Mutant: FC<IProps> = (props) => {
     const [cacheTs, setCacheTs] = useState(0);
     const { t } = useTranslation();
 
-    const {
-        bgColor,
-        color = '',
-        animalDetails,
-        generationName,
-        generationNumber,
-    } = useAnimalParamsV2(params, AnimalType.MUTANTS, undefined, { cacheTs }) || {};
+    const { data } = useAnimalParamsV2(params, AnimalType.MUTANTS, undefined, { cacheTs }) || {};
     const href = to || getUrl(ROUTES.MUTANT, { nftId: assetId, tab: EMutantTabs.MAIN });
-    const { name: title, image } = animalDetails || {};
+    const { name: title, image } = data?.animalDetails || {};
     const farmData = farmingParams?.estimatedFarmingPower;
     const tagsParams = {
         assetId,
-        bgColor,
         animalNumber: issueNumber,
-        generationName,
-        generationNumber,
+        bgColor: data?.bgColor,
+        generationName: data?.generationName,
+        generationNumber: data?.generationNumber,
         name,
         farmingPower: farmingPower || farmData || 0,
         farmingColor: getFPColor(farmData),
@@ -117,9 +111,7 @@ const Mutant: FC<IProps> = (props) => {
         setCacheTs(Date.now());
     });
     const Component = withoutAuth ? CardTemplate : Card;
-    const bg = isBirthdayEvent()
-        ? `center / cover url("/turtles/birthday-bg/${color}.svg")`
-        : `#${MUTANT_COLORS[color]}`;
+    const bg = data?.color ? `#${MUTANT_COLORS[data.color]}` : '';
 
     const defaultFooter = {
         buttonSize,

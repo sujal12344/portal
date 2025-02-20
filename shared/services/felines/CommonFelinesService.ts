@@ -1,4 +1,4 @@
-import { FELINE_COLORS, FELINE_GENERATION_NAMES, FelineColorNames, Felines } from '$shared/constants/felines';
+import { FELINE_COLORS, FelineColorNames, Felines } from '$shared/constants/felines';
 import { getAddress } from '$shared/domain/constants';
 import CommonAnimalsService from '../animals/CommonAnimalsService';
 
@@ -11,8 +11,6 @@ abstract class CommonFelinesService extends CommonAnimalsService {
     ANIMAL_PATH = 'felines';
 
     ANIMAL_CONSTANT = Felines;
-
-    ANIMAL_GENERATION_NAMES = FELINE_GENERATION_NAMES;
 
     ANIMAL_COLORS = FELINE_COLORS;
 

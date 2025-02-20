@@ -21,6 +21,7 @@ import collectRewards from './collect-rewards';
 import { collectFarmingReward } from './collective-farms-oracle';
 import InGameNumbers from './in-game-numbers';
 import { loadLastPurchasesLog } from './last-purchases-log';
+import eaglesService from '../services/EaglesService';
 // TODO: Maybe find a solution to this cron?
 let marketplaceUpdateInProgress = false;
 let marketplaceUpdateStartedTs = 0;
@@ -60,6 +61,7 @@ const updateMarketplaceJob = new CronJob('*/2 * * * *', async () => {
         const mutants = await mutantsService.fetchMutantsOnSale({ size: 200_000 });
         const canines = await caninesService.fetchCaninesOnSale({ size: 200_000 });
         const felines = await felinesService.fetchFelinesOnSale({ size: 200_000 });
+        const eagles = await eaglesService.fetchEaglesOnSale({ size: 200_000 });
         const items = await artefactService.fetchArtefactsOnSale({ size: 200_000 });
         const petesDetails = await peteService.fetchPeteDetailsForAddress(AUCTION_DAPP_ADDRESS).then((petes) =>
             petes.map((pete) => {
@@ -75,12 +77,21 @@ const updateMarketplaceJob = new CronJob('*/2 * * * *', async () => {
             }),
         );
 
-        const allNfts = [...items, ...ducks, ...turtles, ...canines, ...felines, ...petesDetails, ...mutants];
+        const allNfts = [
+            ...items,
+            ...ducks,
+            ...turtles,
+            ...canines,
+            ...felines,
+            ...eagles,
+            ...petesDetails,
+            ...mutants,
+        ];
         log(`\x1b[32m$${`(UMJ) Marketplace update, got ${allNfts.length} auctions`}\x1b[0m`);
 
         const petes = petesDetails.filter((item) => item.issuer === PETE_DAPP_ADDRESS);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        return MarketplaceModel.set({ ducks, items, turtles, petes, canines, felines, mutants } as any);
+        return MarketplaceModel.set({ ducks, items, turtles, petes, canines, felines, eagles, mutants } as any);
     } catch (e) {
         log(`\x1b[31m$${'(UMJ) [ERROR] updateMarketplaceJob'}\x1b[0m`);
         console.error(e);

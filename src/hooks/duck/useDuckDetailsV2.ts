@@ -1,6 +1,6 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import { ONE_SECOND } from '$shared/constants';
+import { ONE_MINUTE } from '$shared/constants';
 import type { WithHuntParams } from '$shared/types';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
 import { WithRentalParams } from '$shared/types/hunt';
@@ -8,12 +8,20 @@ import { WithRentalParams } from '$shared/types/hunt';
 import ducksService from '$/services/api/ducks';
 import { isAssetId } from '$/utils/assets';
 
-const duckDetailsQueryKey = (nftId: duckId): string[] => ['duck-details-v2', nftId];
+const duckDetailsQueryKey = (nftId: duckId, refetchQuery?: string): string[] => [
+    'duck-details-v2',
+    nftId,
+    refetchQuery || '',
+];
 
-const useDuckDetails = (nftId: string): UseQueryResult<IDuckDetailsLocked & WithHuntParams & WithRentalParams> =>
-    useQuery(duckDetailsQueryKey(nftId), () => ducksService.fetchOneDuckDetailsV2(nftId), {
+const useDuckDetails = (
+    nftId: string,
+    refetchQuery?: string | number,
+): UseQueryResult<IDuckDetailsLocked & WithHuntParams & WithRentalParams> =>
+    useQuery(duckDetailsQueryKey(nftId, String(refetchQuery)), () => ducksService.fetchOneDuckDetailsV2(nftId), {
         enabled: isAssetId(nftId),
-        staleTime: 10 * ONE_SECOND,
+        staleTime: 10 * ONE_MINUTE,
+        keepPreviousData: !!refetchQuery,
     });
 
 export default useDuckDetails;

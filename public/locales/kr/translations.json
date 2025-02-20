@@ -155,7 +155,7 @@
         "error_during_hatch": "부하 중에 오류가 발생했습니다:",
         "no_ducks_yet": "이 사용자는 아직 오리가 없습니다...",
         "not_enough_egg": "자리를 사기에는 EGG가 충분하지 않습니다",
-        "perch_bought": "축하합니다! 새 자리를 구입하셨습니다!",
+        "stakeItem_bought": "축하합니다! 새 자리를 구입하셨습니다!",
         "sent_to_farming": "{{duckName}}을(를) 성공적으로 농업에 보냈습니다!",
         "sent_to_duck_hunt": "{{duckName}}을(를) 오리 사냥에 성공적으로 보냈습니다!",
         "sent_to_wars": "{{duckName}}을(를) 오리 전쟁에 성공적으로 보냈습니다!",

@@ -8,14 +8,7 @@ export { default as NftOwnershipModel, type NftOwnership } from './nft-ownership
 export { default as LockedNftsModel, type LockedNft } from './locked-nfts';
 export { default as DuckPropsModel, type DuckProps } from './duck-props';
 export { default as TurtlePropsModel, type TurtleProps } from './turtle-props';
-export { default as MutantPropsModel, type MutantProps } from './mutant-props';
-export { default as CaninePropsModel, type CanineProps } from './canine-props';
-export { default as CanineConnectionModel, type CanineConnection } from './canine-connections';
-export { default as FelinePropsModel, type FelineProps } from './feline-props';
-export { default as FelineConnectionModel, type FelineConnection } from './feline-connections';
 export { default as DuckConnectionModel, type DuckConnection } from './duck-connections';
-export { default as TurtleConnectionModel, type TurtleConnection } from './turtle-connections';
-export { default as MutantConnectionModel, type MutantConnection } from './mutant-connections';
 export { default as AuctionModel, type Auction } from './auctions';
 export { default as BidModel, type Bid } from './bids';
 export { default as DucklingPropsModel, type DucklingsProps } from './ducklings-props';
@@ -32,3 +25,11 @@ export { default as RebirthsModel } from './rebirths';
 export { default as shakeItModel } from './shakeIt';
 export { default as BoostersModel, type Booster } from './boosters';
 export { default as RichlistModel } from './richlist';
+export { MutantPropsModel, CaninePropsModel, EaglePropsModel, FelinePropsModel } from './animal-props';
+export {
+    CanineConnectionModel,
+    FelineConnectionModel,
+    MutantConnectionModel,
+    TurtleConnectionModel,
+    EagleConnectionModel,
+} from './animal-connections';

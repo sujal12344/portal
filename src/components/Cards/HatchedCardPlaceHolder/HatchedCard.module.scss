@@ -45,6 +45,7 @@
 }
 .imgTurtle {
     scale: 1.2;
+    filter: grayscale(1) invert(0.1);
 }
 .imgCani {
     top: 20px;
@@ -57,4 +58,9 @@
 }
 .imgMtnt {
     scale: 0.7;
+}
+.imgEagl {
+    top: 20px;
+    scale: 1.05;
+    filter: contrast(0.7);
 }

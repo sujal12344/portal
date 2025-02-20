@@ -31,6 +31,7 @@ const SelectAnimalModal = ({ path }: { path: string }): JSX.Element => {
         isLoading: loading,
         refetch: fetchAnimalsCanBreed,
     } = useFetchAnimalsToBreeding(animalName, userAddress, selectedShelf);
+
     const selectableAnimal = animalsToBreeding?.filter(({ assetId }) =>
         selectedShelf === 1 ? selectedSecondAnimal?.assetId !== assetId : selectedFirstAnimal?.assetId !== assetId,
     );

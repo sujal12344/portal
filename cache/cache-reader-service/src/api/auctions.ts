@@ -1,6 +1,6 @@
 import express from 'express';
 
-import { apiEntityResolver, apiListResolver, apiResolver, isSort } from '../domain/api';
+import { apiEntityResolver, apiListResolver, isSort } from '../domain/api';
 import { getAuction, getAuctions, getNftsAuctions } from '../services/auctions-services';
 import getQueryParams from '../utils/getQueryParams';
 

@@ -1,0 +1,24 @@
+import express from 'express';
+
+import { httpClientErrorHandler } from '$shared/domain/exceptions';
+import { logError } from '$shared/services/log';
+
+import cacheService from '../../../services/CacheService';
+import { parseSort } from '../../../utils';
+
+const manyEaglesRouter = express.Router();
+
+manyEaglesRouter.get('/locked-on/:addressId', (req, res) => {
+    const { addressId } = req.params;
+    const sort = parseSort(req);
+
+    return cacheService.fetchLockedOnAddressesEagles([addressId], { size: 200_0000 }, sort).then(
+        (data) => res.status(200).json({ data }),
+        (error) => {
+            logError(error, '[ERROR][GET LOCKED EAGLES]', addressId);
+            httpClientErrorHandler(error, res);
+        },
+    );
+});
+
+export default manyEaglesRouter;

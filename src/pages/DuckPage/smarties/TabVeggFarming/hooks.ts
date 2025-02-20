@@ -17,16 +17,15 @@ import { EDuckTabs } from '$/types/duck';
 import { ETurtleTabs } from '$/types/turtle';
 import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
-
-import { useImageCacheReset } from '../../hooks';
+import { useSetRecoilState } from 'recoil';
+import { duckPageRefetchAtom } from '../../config';
 
 const useVeggFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () => void } => {
     const history = useHistory();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
-    const imageCacheReset = useImageCacheReset();
-
+    const setTs = useSetRecoilState(duckPageRefetchAtom);
     const { data, data: { assetId, name } = {} } = useDuckDetailsV2(nftId);
     const { data: vPerchPrice } = useOracleStaticValue('veggPerchFee');
 
@@ -53,7 +52,7 @@ const useVeggFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: (
             );
 
             await waitForTransaction();
-            imageCacheReset();
+            setTs(Date.now());
             await queryClient.invalidateQueries(['duck-details', nftId]);
 
             if (isDuck) {
@@ -84,7 +83,7 @@ const useVeggFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: (
             await waitForTransaction();
             await handleSend();
 
-            showSuccessMessage(t, 'portfolio.perch_bought');
+            showSuccessMessage(t, 'portfolio.stakeItem_bought');
         } catch (err) {
             showError(err, t);
         }

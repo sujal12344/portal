@@ -22,9 +22,10 @@ import { getActions, getStatistics } from './config';
 
 interface PropsTabMain {
     animal: AnimalType;
+    refetchParameters: () => Promise<void>;
 }
 
-const TabMain: FC<PropsTabMain> = ({ animal }) => {
+const TabMain: FC<PropsTabMain> = ({ animal, refetchParameters }) => {
     const { nftId } = useRouteParams(ROUTES[animal]);
     const { t, i18n } = useTranslation();
     const { data, data: { onFarming, onSale } = {}, refetch } = useAnimalDetailsV2(nftId, animal);
@@ -32,11 +33,12 @@ const TabMain: FC<PropsTabMain> = ({ animal }) => {
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
 
     useEffect(() => {
-        setTimeout(() => {
-            refetch();
+        setTimeout(async () => {
+            await refetch();
+            await refetchParameters();
         }, 1200);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [data?.onFarming]);
 
     if (!data || !parameters) {
         return null;

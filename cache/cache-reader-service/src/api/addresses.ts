@@ -1,6 +1,6 @@
 import express from 'express';
 
-import { apiEntityResolver, apiListResolver, apiResolver, isSort } from '../domain/api';
+import { apiEntityResolver, apiListResolver, isSort } from '../domain/api';
 import { getUsersCanines } from '../services/canines-services';
 import { getUsersDucklings } from '../services/ducklings-services';
 import { getUsersDucks } from '../services/ducks-services';
@@ -10,6 +10,7 @@ import keysService from '../services/keys-service';
 import { getUsersMutants } from '../services/mutants-service';
 import { getUsersTurtles } from '../services/turtles-services';
 import getQueryParams from '../utils/getQueryParams';
+import { getUsersEagles } from '../services/eagles-services';
 import { getUsersHasAnimalType } from '../services/nfts-services';
 
 const addressesRouter = express.Router();
@@ -183,7 +184,7 @@ addressesRouter.get('/addresses/:address/felines', (req, res) => {
     const { address } = req.params;
 
     return apiListResolver(() => {
-        const { on, unlocked, rentedByMe, sort, size, page } = getQueryParams(req.query, {
+        const { on, unlocked, sort, size, page } = getQueryParams(req.query, {
             on: { type: 'string[]' },
             unlocked: { type: 'boolean' },
             rentedByMe: { type: 'boolean' },
@@ -194,6 +195,24 @@ addressesRouter.get('/addresses/:address/felines', (req, res) => {
         });
 
         return getUsersFelines(address, { on, unlocked }, sort, { page, size });
+    }, res);
+});
+
+addressesRouter.get('/addresses/:address/eagles', (req, res) => {
+    const { address } = req.params;
+
+    return apiListResolver(() => {
+        const { on, unlocked, sort, size, page } = getQueryParams(req.query, {
+            on: { type: 'string[]' },
+            unlocked: { type: 'boolean' },
+            rentedByMe: { type: 'boolean' },
+            includeExtinct: { type: 'boolean' },
+            sort: { type: isSort },
+            size: { type: 'number' },
+            page: { type: 'number' },
+        });
+
+        return getUsersEagles(address, { on, unlocked }, sort, { page, size });
     }, res);
 });
 

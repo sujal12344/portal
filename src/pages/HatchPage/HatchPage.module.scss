@@ -153,6 +153,10 @@ h5.text {
     scale: 3.4;
 }
 
+.iconWhite {
+    filter: invert(1);
+}
+
 .hatchedCardsCount {
     padding: 0 $default-padding;
     text-align: center;
@@ -196,5 +200,17 @@ h5.text {
             background: var(--color-blue);
             color: var(--color-white);
         }
+    }
+}
+
+.white {
+    p {
+        color: white;
+    }
+}
+
+.black {
+    p {
+        color: black;
     }
 }

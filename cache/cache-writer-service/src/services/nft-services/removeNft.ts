@@ -1,8 +1,10 @@
 import boosterRepository from '../../repositories/boosters';
 import caninesRepository from '../../repositories/canine';
 import ducksRepository from '../../repositories/ducks';
+import eaglesRepository from '../../repositories/eagles';
 import felinesRepository from '../../repositories/feline';
 import itemsRepository from '../../repositories/items';
+import mutantsRepository from '../../repositories/mutants';
 import nftsRepository from '../../repositories/nfts';
 import localCache from '../local-cache';
 
@@ -14,6 +16,8 @@ const removeNft = async (assetId: string): Promise<void> => {
     await boosterRepository.removeOne(assetId);
     await caninesRepository.removeOne(assetId);
     await felinesRepository.removeOne(assetId);
+    await mutantsRepository.removeOne(assetId);
+    await eaglesRepository.removeOne(assetId);
 
     localCache.removeNft(assetId);
 };

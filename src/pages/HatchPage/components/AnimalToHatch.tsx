@@ -6,10 +6,11 @@ import { ROUTES } from '$/constants';
 import { animalsEnum } from '$/hooks/animals/useAnimalParams';
 
 import st from '../HatchPage.module.scss';
+import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 
 const AnimalToHatch = ({ pathname }: { pathname: string }): JSX.Element => {
     const { t } = useTranslation();
-
+    const isEagleEnabled = useFeatureFlag('EAGLE_ENABLED');
     const links = [
         {
             type: animalsEnum.DUCK,
@@ -31,26 +32,35 @@ const AnimalToHatch = ({ pathname }: { pathname: string }): JSX.Element => {
             url: ROUTES.HATCH_FELINE,
             title: t('header.hatch_feline'),
         },
+        {
+            type: animalsEnum.EAGLE,
+            url: ROUTES.HATCH_EAGLE,
+            title: t('header.hatch_eagle'),
+        },
     ];
 
     return (
         <div className={st.routesContainer}>
             <h5>Select an animal to hatch</h5>
             <div className={st.linksContainer}>
-                {links.map(({ url, title }) => (
-                    <Link
-                        to={url}
-                        key={title}
-                        className={cn(
-                            { [st.active]: pathname === url },
-                            st.hatchLinks,
-                            'hatch-page-animal-links-event',
-                            { 'hatch-page-animal-links-event-active': pathname === url },
-                        )}
-                    >
-                        {title}
-                    </Link>
-                ))}
+                {links.map(({ url, title }) => {
+                    if (!isEagleEnabled && url === ROUTES.HATCH_EAGLE) return;
+
+                    return (
+                        <Link
+                            to={url}
+                            key={title}
+                            className={cn(
+                                { [st.active]: pathname === url },
+                                st.hatchLinks,
+                                'hatch-page-animal-links-event',
+                                { 'hatch-page-animal-links-event-active': pathname === url },
+                            )}
+                        >
+                            {title}
+                        </Link>
+                    );
+                })}
             </div>
         </div>
     );

@@ -12,6 +12,7 @@
 .locked {
     opacity: 0.4;
 }
+
 .jackpotLocked {
     opacity: 0.9;
 }
@@ -37,10 +38,12 @@
         opacity: 0.3;
         display: none;
     }
+
     .removeText {
         opacity: 0.3;
         display: none;
     }
+
     .cancel {
         display: none;
         color: $color-red;
@@ -210,30 +213,16 @@
     left: 30%;
 }
 
-.mutantCosmeticItem {
+.white {
+    color: white;
+}
+
+.cosmeticItem {
     background: rgba(255, 255, 255, 0.7) !important;
     color: black;
 }
 
-.mutantItemName {
-    color: white;
-}
-
-.mutantSelectText {
+.removeText,
+.selectText {
     color: rgba(0, 0, 0, 0.7);
-}
-
-.mutantRemoveText {
-    color: rgba(0, 0, 0, 0.7);
-}
-
-.mutantFarmingItem {
-    opacity: 0.4;
-    background: rgba(12, 12, 12, 0.25) !important;
-    color: inherit;
-}
-
-.mutantFarmingItemName {
-    opacity: 0.4;
-    color: inherit;
 }

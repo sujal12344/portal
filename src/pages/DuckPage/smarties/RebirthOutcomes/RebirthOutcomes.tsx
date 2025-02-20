@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 
 import { ROUTES } from '$/constants';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
-import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import { useRouteParams } from '$/hooks/react-router';
 import artefactService from '$/services/api/artefact';
 import staticsService from '$/services/statics';
@@ -12,26 +11,6 @@ import { fixFloat } from '$/utils/formatNumber';
 import RebirthOutcome from '../../components/RebirthOutcome';
 import RebirthOutcomeWrapper from '../../components/RebirthOutcomeWrapper';
 import classes from './RebirthOutcomes.module.css';
-
-type OutcomeChances = {
-    GENESIS?: string;
-    PERCH?: string;
-    GLASSES?: string;
-    SUIT?: string;
-    DUCKLING_2?: string;
-    DUCKLING_10?: string;
-    DUCKLING_20?: string;
-};
-
-const THANKSGIVING_OUTCOME: OutcomeChances = {
-    GENESIS: '4%',
-    PERCH: '40%',
-    GLASSES: '10%',
-    SUIT: '10%',
-    DUCKLING_2: '17%',
-    DUCKLING_10: '7%',
-    DUCKLING_20: '2%',
-};
 
 const feedLimit5Img = artefactService.getItemImage('ART-FEED5');
 const feedLimit10Img = artefactService.getItemImage('ART-FEED10');
@@ -62,9 +41,7 @@ const RebirthOutcomes = (): JSX.Element => {
     const { t } = useTranslation();
     const { nftId } = useRouteParams(ROUTES.DUCK);
     const { data: { rarity = 0 } = {} } = useDuckDetailsV2(nftId);
-    const isThanksgivingEventEnabled = useFeatureFlag('THANKSGIVING_EVENT_ENABLED');
     const rarityBasedChance = useMemo(() => `${calculateBasedOnRarity({ rarity, min: 0.1, max: 0.2 })}%`, [rarity]);
-    const NEW_OUTCOMES: OutcomeChances = isThanksgivingEventEnabled ? THANKSGIVING_OUTCOME : {};
     const MUTARIUM_D_OUTCOMES_BY_RARITY = rarity > 50 ? `${(11 + 5 + 6).toString()}%` : '6%';
     return (
         <div className={classes.items}>
@@ -83,12 +60,7 @@ const RebirthOutcomes = (): JSX.Element => {
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.glasses')}
-                    img={imgGlasses}
-                    chance="11.6%"
-                    newChance={NEW_OUTCOMES.GLASSES}
-                />
+                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.glasses')} img={imgGlasses} chance="11.6%" />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
                 <RebirthOutcome
@@ -130,12 +102,7 @@ const RebirthOutcomes = (): JSX.Element => {
                 />
             </RebirthOutcomeWrapper>
             <RebirthOutcomeWrapper>
-                <RebirthOutcome
-                    title={t('duckpage.rebirth_tab.chances.genesis')}
-                    img={imgGenesis}
-                    chance="4%"
-                    newChance={NEW_OUTCOMES.GENESIS}
-                />
+                <RebirthOutcome title={t('duckpage.rebirth_tab.chances.genesis')} img={imgGenesis} chance="4%" />
             </RebirthOutcomeWrapper>
             {rarity < 50 && (
                 <RebirthOutcomeWrapper>
@@ -195,19 +162,16 @@ const RebirthOutcomes = (): JSX.Element => {
                     title={t('duckpage.rebirth_tab.chances.duckling', { level: 10 })}
                     img="ducks/ducklings/duckling-1.svg"
                     chance="17%"
-                    newChance={NEW_OUTCOMES.DUCKLING_2}
                 />
                 <RebirthOutcome
                     title={t('duckpage.rebirth_tab.chances.duckling', { level: 20 })}
                     img="ducks/ducklings/duckling-2.svg"
                     chance="7%"
-                    newChance={NEW_OUTCOMES.DUCKLING_10}
                 />
                 <RebirthOutcome
                     title={t('duckpage.rebirth_tab.chances.duckling', { level: 40 })}
                     img="ducks/ducklings/duckling-3.svg"
                     chance="2%"
-                    newChance={NEW_OUTCOMES.DUCKLING_20}
                 />
             </RebirthOutcomeWrapper>
         </div>

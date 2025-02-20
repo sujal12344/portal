@@ -284,31 +284,29 @@ abstract class CommonHelperService {
                 `${this.NODE_URL}/addresses/data/${COUPONS_DAPP_ADDRESS}?matches=.%2A_experience`,
                 headersJson,
             );
-    
+
             if (!experienceData || experienceData.length === 0) {
                 return { experience: 0, rank: null };
             }
-    
+
             // Extract experience values and sort in descending order
             const sortedUsers = experienceData
-                .map(user => ({ address: user.key.split('_')[0], experience: user.value }))
+                .map((user) => ({ address: user.key.split('_')[0], experience: user.value }))
                 .sort((a, b) => b.experience - a.experience);
-    
+
             // Find rank of the current user
-            const userIndex = sortedUsers.findIndex(user => user.address === address);
+            const userIndex = sortedUsers.findIndex((user) => user.address === address);
             const rank = userIndex !== -1 ? userIndex + 1 : null;
-    
+
             // Get current user's experience
-            const userExperience = sortedUsers.find(user => user.address === address)?.experience ?? 0;
-    
+            const userExperience = sortedUsers.find((user) => user.address === address)?.experience ?? 0;
+
             return { experience: userExperience, rank };
         } catch (error) {
             console.error(`[ERROR][getUserExperience]: ${error}`);
             return { experience: 0, rank: null };
         }
     };
-    
-    
 
     getDaysPassed = (startTimer: number) => {
         const timestampMs: number = new Date().getTime();

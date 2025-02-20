@@ -1,4 +1,4 @@
-import { useQuery } from 'react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 
 import { AnimalConnection, AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 import { ONE_HOUR } from '$shared/constants';
@@ -11,6 +11,7 @@ import turtlesService from '$/services/api/turtles';
 import { NftLocks } from '$shared/types/assets';
 import { DuckConnection } from '$shared/types/ducks';
 import { AllAnimalServices } from '$/types/animal';
+import eaglesService from '$/services/api/eagles';
 
 export interface IUseAnimalParams {
     assetId: string;
@@ -19,11 +20,12 @@ export interface IUseAnimalParams {
     name: string;
 }
 
-const animalParamsQueryKey = (assetId = '', connections: string, locks: string) => [
+const animalParamsQueryKey = (assetId = '', connections: string, locks: string, refetchQuery?: string) => [
     'animal-params',
     assetId,
     connections,
     locks,
+    refetchQuery || '',
 ];
 
 const useAnimalParams = (
@@ -31,15 +33,18 @@ const useAnimalParams = (
     animalsType?: AnimalType,
     shelf?: number | undefined,
     options: { cacheTs?: number } = {},
-): IAnimalsParamsFromGenotype | undefined => {
+): UseQueryResult<IAnimalsParamsFromGenotype> => {
     const { assetId, name, connections = [], locks = [] } = details ?? {};
     const { cacheTs } = options;
     let animalTypeWithMtnt;
     let animalService;
+
     if (animalsType === AnimalType.MUTANTS && shelf) {
         if (shelf === 1) animalTypeWithMtnt = AnimalType.DUCKS;
         else if (shelf === 2) animalTypeWithMtnt = AnimalType.TURTLES;
-    } else animalTypeWithMtnt = animalsType;
+    } else {
+        animalTypeWithMtnt = animalsType;
+    }
 
     switch (animalTypeWithMtnt) {
         case AnimalType.DUCKS:
@@ -54,28 +59,25 @@ const useAnimalParams = (
         case AnimalType.FELINES:
             animalService = felinesService;
             break;
-        case AnimalType.MUTANTS: {
+        case AnimalType.MUTANTS:
             animalService = mutantsService;
             break;
-        }
+        case AnimalType.EAGLES:
+            animalService = eaglesService;
+            break;
         default:
             throw new Error('Unknown animal type');
     }
-    if (animalService) {
-        const { data } = useQuery(
-            animalParamsQueryKey(assetId, String(connections), String(locks)),
-            () =>
-                (animalService as AllAnimalServices).getAnimalParameters(name, assetId, connections, locks, {
-                    cacheTs,
-                }),
-            {
-                enabled: (!!assetId || !!name) && !!animalsType,
-                staleTime: ONE_HOUR,
-            },
-        );
 
-        return data;
-    }
+    return useQuery(
+        animalParamsQueryKey(assetId, String(connections), String(locks), String(cacheTs)),
+        () => (animalService as AllAnimalServices).getAnimalParameters(name, assetId, connections, locks),
+        {
+            enabled: (!!assetId || !!name) && !!animalsType,
+            staleTime: ONE_HOUR,
+            keepPreviousData: !!cacheTs,
+        },
+    );
 };
 
 export default useAnimalParams;

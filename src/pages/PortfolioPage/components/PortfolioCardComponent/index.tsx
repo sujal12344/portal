@@ -28,6 +28,7 @@ const PortfolioCardComponent = ({
         case AnimalType.CANINES:
         case AnimalType.FELINES:
         case AnimalType.MUTANTS:
+        case AnimalType.EAGLES:
             return (
                 <Animal
                     params={params}

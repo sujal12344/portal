@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { FELINE_GENERATION_NAMES } from '$shared/constants/felines';
 import { getAddress } from '$shared/domain/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import CommonAnimalsBreedingService from '$shared/services/animals-breeding/CommonAnimalsBreedingService';
@@ -15,8 +14,6 @@ const FELINES_INCUBATOR_DAPP = getAddress('FELINES_INCUBATOR_DAPP');
 const FELINES_BREEDER_DAPP = getAddress('FELINES_BREEDER_DAPP');
 
 class FrontendFelineBreedingService extends CommonAnimalsBreedingService {
-    GENERATION_NAMES = FELINE_GENERATION_NAMES;
-
     DAPP_ADDRESS = FELINES_BREEDER_DAPP;
 
     INCUBATOR_DAPP_ADDRESS = FELINES_INCUBATOR_DAPP;

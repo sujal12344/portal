@@ -111,7 +111,7 @@ const MutantPage: FC<Props> = ({ withoutHeader }) => {
                         <div className={st.tagsContainer}>
                             <AnimalTags data={tagsParams} className={st.tags} tagClassName={st.tag} size="medium" />
                         </div>
-                        <CosmeticItems animalType={AnimalType.MUTANTS} />
+                        <CosmeticItems animalType={AnimalType.MUTANTS} animalDetails={data} />
                     </div>
 
                     <div className={st.content}>

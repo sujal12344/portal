@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import cn from 'classnames';
 
 import type { AssetDetails } from '$shared/types';
-import { AnimalConnection, AnimalType } from '$shared/types/animals';
+import { AllAnimalProps, AnimalConnection, AnimalType } from '$shared/types/animals';
 import { AnimalsConnectionType } from '$shared/types/connections';
 import { isJackpot } from '$shared/domain/animals';
 import { getWearableItemGroups } from '$shared/domain/items';
@@ -12,52 +12,32 @@ import useAuth from '$/hooks/useAuth';
 import { useRouteParams } from '$/hooks/react-router';
 import useCosmeticItemsByGroup from '$/hooks/items/useCosmeticItemsByGroup';
 import { toLower } from '$/utils/functional';
-import { useAnimalDetailsV2 } from '$/hooks/animals';
-
 import st from './CosmeticItems.module.scss';
 import Item from './Item';
+import { getTextColorForBackground } from '$/components/Cards/EmptyStakingItem/utils';
 import useConnections from '../../hooks/useConnections';
 
 const DEFAULT_CONNECTIONS: AnimalConnection[] = [];
 const DEFAULT_USER_COSMETICS: Partial<Record<AnimalsConnectionType, AssetDetails[]>> = {};
 
-const CosmeticItems = ({ animalType }: { animalType: AnimalType }): JSX.Element | null => {
+const CosmeticItems = ({
+    animalDetails,
+    animalType,
+}: {
+    animalDetails: AllAnimalProps;
+    animalType: AnimalType;
+}): JSX.Element | null => {
     const forbiddenCombinationHeadTypes = ['HEAD', 'HELMET', 'MASK'];
     const { userAddress } = useAuth();
-    const { nftId } = useRouteParams(ROUTES[animalType]);
-    const { data: animalDetails, isLoading } = useAnimalDetailsV2(nftId, animalType);
+
     const animalConnections = animalDetails?.connections ?? DEFAULT_CONNECTIONS;
     const { data: usersCosmetics = DEFAULT_USER_COSMETICS } = useCosmeticItemsByGroup(userAddress);
     const incompatibleItems = ['ART-POMP', 'ART-XHAT'];
     usersCosmetics.HEAD = usersCosmetics.HEAD?.filter((item) => !incompatibleItems.includes(item.name));
 
     const isMutant = animalType === AnimalType.MUTANTS;
-
-    const connections = useMemo(() => {
-        const allowedItems = ['PET', 'BACK', 'TAIL', 'ACCESSORY', 'HEAD', 'HELMET', 'MASK'];
-
-        return getWearableItemGroups()
-            .filter((item) => allowedItems.includes(item))
-            .map((groupName) => {
-                const group = toLower(groupName);
-                const connection = animalConnections.find(({ type }) => type === groupName);
-                const availableItems = usersCosmetics[groupName] ?? [];
-
-                if (connection) {
-                    return {
-                        group,
-                        name: connection.item?.name,
-                        assetId: connection.assetId,
-                        availableItems,
-                    };
-                }
-
-                return {
-                    group,
-                    availableItems,
-                };
-            });
-    }, [animalConnections, usersCosmetics]);
+    const allowedItems = ['PET', 'BACK', 'TAIL', 'ACCESSORY', 'HEAD', 'HELMET', 'MASK'];
+    const connections = useConnections(animalConnections, usersCosmetics, allowedItems);
 
     const isLocked = animalDetails?.onSale || (!isMutant && animalDetails?.onFarming);
     const isMutantFarming = (isMutant && animalDetails?.onFarming) || false;
@@ -76,10 +56,6 @@ const CosmeticItems = ({ animalType }: { animalType: AnimalType }): JSX.Element 
 
     const isOwner = animalDetails?.owner === userAddress;
 
-    if (isLoading || !animalDetails) {
-        return <></>;
-    }
-
     return (
         <div
             className={cn(st.cosmeticItemsList, {
@@ -96,7 +72,7 @@ const CosmeticItems = ({ animalType }: { animalType: AnimalType }): JSX.Element 
                             key={item.group}
                             isLocked={isLocked}
                             disabled={hasForbiddenCombination(item.group)}
-                            className={isMutant ? st.mutantItemName : undefined}
+                            className={st[getTextColorForBackground(animalType)]}
                             isOwner={isOwner}
                             isMutant={isMutant}
                             isMutantFarming={isMutantFarming}

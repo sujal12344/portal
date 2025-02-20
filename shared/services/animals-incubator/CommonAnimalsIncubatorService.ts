@@ -3,7 +3,14 @@ import { isAddress } from '$shared/domain/guards';
 import { AnimalCalls, AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
 import { int, urlString, withCache } from '$shared/utils';
 import AbstractDataFetcher from '../AbstractDataFetcher';
-import { AnimalId, GenotypeAmount, HatchingFinishHeight, HatchingStatus, LastAnimalPrice } from './data-types';
+import {
+    AnimalAmount,
+    AnimalId,
+    GenotypeAmount,
+    HatchingFinishHeight,
+    HatchingStatus,
+    LastAnimalPrice,
+} from './data-types';
 
 abstract class CommonAnimalsIncubatorService extends AbstractDataFetcher {
     protected abstract DAPP_ADDRESS: addressId;
@@ -43,6 +50,11 @@ abstract class CommonAnimalsIncubatorService extends AbstractDataFetcher {
             return res;
         }, []);
     };
+
+    fetchAnimalAmount = withCache(async () => {
+        const animalAmount = await this.fetchDataByKey<AnimalAmount>(`${this.ANIMAL_KEY}_amount`);
+        return animalAmount?.value || 0;
+    }, 60_000);
 
     fetchLastAnimalHatchPrice = async (): Promise<eggint> => {
         const lastPrice = await this.fetchDataByKey<LastAnimalPrice>(`${this.ANIMAL_KEY}_last_price`);

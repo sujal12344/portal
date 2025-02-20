@@ -165,6 +165,12 @@ ImageRoutes.get('/battlegrounds/:filename', (req, res) => {
     res.redirect(urlString(`${IMAGES_SERVICE_URL}/api/battlegrounds/${filename}`, { ...req.query } as any));
 });
 
+ImageRoutes.get('/garages/:filename', (req, res) => {
+    const { filename } = req.params;
+
+    res.redirect(urlString(`${IMAGES_SERVICE_URL}/api/garages/${filename}`, { ...req.query } as any));
+});
+
 ImageRoutes.get('/images/:filename', async (req, res) => {
     const { filename } = req.params;
 

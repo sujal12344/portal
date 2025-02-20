@@ -18,6 +18,7 @@ export type Assets = {
     LATAM: string;
     EGGPOINT: string;
     DUXPLORER: string;
+    PUZZLE: string;
 };
 
 export const ASSET: RecordByEnv<Assets> = {
@@ -38,6 +39,7 @@ export const ASSET: RecordByEnv<Assets> = {
         LATAM: '3pR8ATgoDzGC6NYMbxPgekGpyDRREKVTMhZB2w4762SZ',
         EGGPOINT: 'FNMf6j59bWuJVbeG3ScygjncusccrCcAEbXYtB7C9Rth',
         DUXPLORER: '45CYij99p2V8sdiRszj9oq5Z2E8GqbFmQ8MakUbaJ8Nw',
+        PUZZLE: 'Cca5C1DNTnJaPCEJFViGxGFATXtaRsSAUNRtVcgSEuEt',
     },
     PRODUCTION: {
         OLD_EGG: 'JCGDtrVy64cCJ1wCKfCaiNQMnyYwii71TbE5QeAHfxgF',
@@ -56,6 +58,7 @@ export const ASSET: RecordByEnv<Assets> = {
         LATAM: '5JQ8yUY4vnB19s4bXSGVYsNEyA9Bag6jbMtVEgFHvYM7',
         EGGPOINT: '6pHc1PyBcXyS74eBEo95V3ecQvhAypL9RfsUUKtHDUq2',
         DUXPLORER: 'usUeJwSpvghP5FR6jE9X4fUJbgXyxXnAezSgbzoMA8K',
+        PUZZLE: 'HEB8Qaw9xrWpWs8tHsiATYGBWDBtP2S7kcPALrMu43AS',
     },
     TEST: {
         OLD_EGG: '53bLXGQhnMxAoiWnza2SJQRp7hNQZVHnyrRziLmwdVjb',
@@ -74,6 +77,7 @@ export const ASSET: RecordByEnv<Assets> = {
         LATAM: '3pR8ATgoDzGC6NYMbxPgekGpyDRREKVTMhZB2w4762SZ',
         EGGPOINT: 'FNMf6j59bWuJVbeG3ScygjncusccrCcAEbXYtB7C9Rth',
         DUXPLORER: '45CYij99p2V8sdiRszj9oq5Z2E8GqbFmQ8MakUbaJ8Nw',
+        PUZZLE: 'Cca5C1DNTnJaPCEJFViGxGFATXtaRsSAUNRtVcgSEuEt',
     },
 };
 
@@ -94,4 +98,5 @@ export const DECIMAL: Record<keyof Assets, integer> = {
     LATAM: 1e8 as integer,
     EGGPOINT: 1e8 as integer,
     DUXPLORER: 1e8 as integer,
+    PUZZLE: 1e8 as integer,
 };

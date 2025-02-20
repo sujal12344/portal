@@ -1,4 +1,5 @@
 import { configService } from '../../../../cache-common/ConfigService';
+import { AnimalPrefixes } from '../../../../cache-common/types';
 
 import { getInvocation } from '../../domain/updates';
 import caninesRepository from '../../repositories/canine';
@@ -14,6 +15,7 @@ const MUTANT_BREEDING_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDING_DAP
 const START_MTNT_HATCHING_METHOD_NAME = 'startMutantHatching';
 const CANINES_BREEDER_DAPP_ADDRESS = configService.getValue('CANINES_BREEDER_DAPP_ADDRESS');
 const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAPP_ADDRESS');
+const EAGLES_BREEDER_DAPP_ADDRESS = configService.getValue('EAGLES_BREEDER_DAPP_ADDRESS');
 
 const START_DUCK_BREEDING_METHOD_NAME = 'startDuckBreeding';
 const START_TRTL_BREEDING_METHOD_NAME = 'startTRTLBreeding';
@@ -34,7 +36,7 @@ const processBreeding = async (transactions: ParsedTransaction[]) => {
             await saveBreeding({
                 asset1Id: payments[0].assetId,
                 asset2Id: payments[1].assetId,
-                assetType: 'DUCK',
+                assetType: AnimalPrefixes.DUCK,
                 issueHeight,
                 timestamp,
                 transactionId,
@@ -52,7 +54,7 @@ const processBreeding = async (transactions: ParsedTransaction[]) => {
             await saveBreeding({
                 asset1Id: payments[1].assetId,
                 asset2Id: payments[2].assetId,
-                assetType: 'TRTL',
+                assetType: AnimalPrefixes.TRTL,
                 issueHeight,
                 timestamp,
                 transactionId,
@@ -69,7 +71,7 @@ const processBreeding = async (transactions: ParsedTransaction[]) => {
             await saveBreeding({
                 asset1Id: payments[1].assetId,
                 asset2Id: payments[2].assetId,
-                assetType: 'MTNT',
+                assetType: AnimalPrefixes.MTNT,
                 issueHeight,
                 timestamp,
                 transactionId,
@@ -87,7 +89,7 @@ const processBreeding = async (transactions: ParsedTransaction[]) => {
             await saveBreeding({
                 asset1Id: payments[1].assetId,
                 asset2Id: payments[2].assetId,
-                assetType: 'FELI',
+                assetType: AnimalPrefixes.FELI,
                 issueHeight,
                 timestamp,
                 transactionId,
@@ -105,6 +107,25 @@ const processBreeding = async (transactions: ParsedTransaction[]) => {
             await saveBreeding({
                 asset1Id: payments[1].assetId,
                 asset2Id: payments[2].assetId,
+                assetType: AnimalPrefixes.CANI,
+                issueHeight,
+                timestamp,
+                transactionId,
+            });
+        }
+
+        const startEagleBreedTransaction = ifInvokedBy(EAGLES_BREEDER_DAPP_ADDRESS)
+            .methods(START_ANIMAL_BREEDING_METHOD_NAME)
+            .get();
+
+        if (startEagleBreedTransaction) {
+            const { payments } = startEagleBreedTransaction;
+            const { id: transactionId, height: issueHeight, timestamp } = transaction;
+
+            await saveBreeding({
+                asset1Id: payments[1].assetId,
+                asset2Id: payments[2].assetId,
+                assetType: AnimalPrefixes.EAGL,
                 issueHeight,
                 timestamp,
                 transactionId,

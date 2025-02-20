@@ -1,6 +1,5 @@
-import { NftsModel } from '../../../cache-common/models';
-import CanineConnectionModel, { CanineConnection } from '../../../cache-common/models/canine-connections';
-import CaninePropsModel, { CanineProps } from '../../../cache-common/models/canine-props';
+import { CanineConnectionModel, CaninePropsModel, NftsModel } from '../../../cache-common/models';
+import { AnimalProps } from '../../../cache-common/models/animal-props';
 import { LocalCacheAnimal } from '../types';
 
 const caninesRepository = {
@@ -42,7 +41,6 @@ const caninesRepository = {
                     genesTemplate: '$props.genesTemplate',
                     issueNumber: '$props.issueNumber',
                     parents: '$props.parents',
-                    grownFrom: '$props.grownFrom',
                 },
             },
         ]).exec();
@@ -92,7 +90,7 @@ const caninesRepository = {
         issueNumber,
         achievements = [],
         parents = [],
-    }: { assetId: string } & Partial<CanineProps>): Promise<void> => {
+    }: { assetId: string } & Partial<AnimalProps>): Promise<void> => {
         await CaninePropsModel.updateOne(
             { assetId },
             {
@@ -119,7 +117,7 @@ const caninesRepository = {
         generation,
         genesTemplate,
         issueNumber,
-    }: { assetId: string } & Partial<CanineProps>): Promise<void> => {
+    }: { assetId: string } & Partial<AnimalProps>): Promise<void> => {
         await CaninePropsModel.updateOne(
             { assetId },
             {
@@ -169,7 +167,7 @@ const caninesRepository = {
         await CaninePropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
     },
 
-    getNoParents: async (): Promise<CanineProps[]> => {
+    getNoParents: async (): Promise<AnimalProps[]> => {
         const canines = await CaninePropsModel.find({
             $or: [
                 { offspring: null, generation: { $nin: ['O', 'J'] } },
@@ -185,7 +183,7 @@ const caninesRepository = {
         await CaninePropsModel.deleteMany({ assetId: { $in: assetIds } }).exec();
     },
 
-    getAllCaninesProps: async (filter = {}): Promise<CanineProps[]> => {
+    getAllCaninesProps: async (filter = {}): Promise<AnimalProps[]> => {
         return CaninePropsModel.find(filter).exec();
     },
 

@@ -1,5 +1,6 @@
 import caninesRepository from '../repositories/canine';
 import ducksRepository from '../repositories/ducks';
+import eaglesRepository from '../repositories/eagles';
 import felinesRepository from '../repositories/feline';
 import mutantsRepository from '../repositories/mutants';
 import turtlesRepository from '../repositories/turtles';
@@ -53,4 +54,5 @@ export type AnimalsRepository =
     | typeof turtlesRepository
     | typeof caninesRepository
     | typeof felinesRepository
-    | typeof mutantsRepository;
+    | typeof mutantsRepository
+    | typeof eaglesRepository;

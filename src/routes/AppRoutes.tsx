@@ -30,6 +30,7 @@ const HatchDuck = lazy(() => import('../pages/HatchDuckPage'));
 const HatchTurtle = lazy(() => import('../pages/HatchTurtlePage'));
 const HatchCanine = lazy(() => import('../pages/HatchCaninePage'));
 const HatchFeline = lazy(() => import('../pages/HatchFelinePage'));
+const HatchEagle = lazy(() => import('../pages/HatchEaglePage'));
 const Settings = lazy(() => import('../pages/SettingsPage'));
 const Referrals = lazy(() => import('../pages/ReferralsPage'));
 const Rebirth = lazy(() => import('../pages/RebirthPage/Rebirth'));
@@ -112,6 +113,7 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.MUTANT} component={MutantPage} />
                     <Route path={ROUTES.CANINE} component={withProps(AnimalPage, { animal: AnimalType.CANINES })} />
                     <Route path={ROUTES.FELINE} component={withProps(AnimalPage, { animal: AnimalType.FELINES })} />
+                    <Route path={ROUTES.EAGLE} component={withProps(AnimalPage, { animal: AnimalType.EAGLES })} />
                     <Route path={ROUTES.ITEM_CRAFTING} component={ItemMergingPage} />
                     <Route path={ROUTES.GUIDE} component={Guide} />
                     <Route path={ROUTES.ONBOARDING} component={Onboarding} />
@@ -119,6 +121,7 @@ const AppRoutes = (): JSX.Element => {
                     <Route path={ROUTES.HATCH_TURTLE} component={HatchTurtle} />
                     <Route path={ROUTES.HATCH_CANINE} component={HatchCanine} />
                     <Route path={ROUTES.HATCH_FELINE} component={HatchFeline} />
+                    <Route path={ROUTES.HATCH_EAGLE} component={HatchEagle} />
                     <Route path={ROUTES.SETTINGS} component={Settings} />
                     <Route path={ROUTES.REFERRALS} component={Referrals} />
                     <Route path={ROUTES.BALANCE} component={Balance} />

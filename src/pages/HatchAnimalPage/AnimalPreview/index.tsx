@@ -22,6 +22,7 @@ interface Props {
 const AnimalPreview: FC<Props> = ({ name, assetId, animalImg, color, description, diedParents = [] }) => {
     const bgColor = `#${color[name[name.length - 1]]}`;
     const isMutant = name.startsWith('MTNT');
+
     return (
         <div className={st.imageContainer}>
             <img

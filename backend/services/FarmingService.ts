@@ -6,7 +6,7 @@ import helperService from './HelperService';
 class BackendFarmingService extends CommonFarmingService {
     protected helperService = helperService;
 
-    FARMING_CALCULATION_VALUE = Number(process.env.FARMING_CALCULATION_VALUE);
+    FARMING_CALCULATION_VALUE = process.env.NODE_ENV === 'production' ? 3750000 : 2500000;
 
     fetchFarmStats = async () => {
         const result = await fetchFarmStats();

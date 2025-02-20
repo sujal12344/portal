@@ -1,13 +1,11 @@
-// import { getAddress } from '$shared/domain/constants';
+import { getAddress } from '$shared/domain/constants';
 import type { CacheApi } from '$shared/types';
 
 import { assetIdAsFloat } from '../utils';
 
-// const EAGLES_FARMING_DAPP = getAddress('EAGLES_FARMING_DAPP');
+const EAGLES_FARMING_DAPP = getAddress('EAGLES_FARMING_DAPP');
 
-const FARMING_SCS = [
-    /*EAGLES_FARMING_DAPP*/
-];
+const FARMING_SCS = [EAGLES_FARMING_DAPP];
 
 export const getEagleParam = (id: string): string => (assetIdAsFloat(id) > 0.5 ? '1' : '2');
 

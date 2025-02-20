@@ -34,8 +34,17 @@
     scale: 2.4;
 }
 
+.imgTrtl {
+    scale: 3;
+    filter: grayscale(1) invert(0.1);
+}
+
 .imgCanine {
     filter: contrast(1.3) brightness(1.2);
+}
+
+.imgEagl {
+    filter: contrast(0.7);
 }
 
 .img,

@@ -1,5 +1,5 @@
-import { MutantConnectionModel, NftsModel } from '../../../cache-common/models';
-import MutantPropsModel, { MutantProps } from '../../../cache-common/models/mutant-props';
+import { MutantConnectionModel, MutantPropsModel, NftsModel } from '../../../cache-common/models';
+import { AnimalProps } from '../../../cache-common/models/animal-props';
 import { LocalCacheAnimal } from '../types';
 
 const mutantsRepository = {
@@ -38,7 +38,6 @@ const mutantsRepository = {
                     genesTemplate: '$props.genesTemplate',
                     issueNumber: '$props.issueNumber',
                     parents: '$props.parents',
-                    grownFrom: '$props.grownFrom',
                 },
             },
         ]).exec();
@@ -56,7 +55,7 @@ const mutantsRepository = {
         achievements = [],
         parents = [],
         description,
-    }: { assetId: string } & Partial<MutantProps>): Promise<void> => {
+    }: { assetId: string } & Partial<AnimalProps>): Promise<void> => {
         await MutantPropsModel.updateOne(
             { assetId },
             {
@@ -95,7 +94,7 @@ const mutantsRepository = {
         await MutantPropsModel.deleteMany({ assetId: { $in: assetIds } }).exec();
     },
 
-    getAllMutantsProps: async (filter?): Promise<MutantProps[]> => {
+    getAllMutantsProps: async (filter?): Promise<AnimalProps[]> => {
         return MutantPropsModel.find(filter).exec();
     },
 
@@ -171,7 +170,7 @@ const mutantsRepository = {
         }
     },
 
-    getMutantsWithoutBasePower: async (): Promise<MutantProps[]> => {
+    getMutantsWithoutBasePower: async (): Promise<AnimalProps[]> => {
         const turtles = await MutantPropsModel.find({ basePower: { $exists: false } }).exec();
         return turtles;
     },

@@ -14,7 +14,7 @@ function useDiscountedPrice(price: integer | undefined | null, calculateHalf?: b
 function useDiscountedPrice(price: integer | undefined | null, calculateHalf?: boolean): Partial<PriceDetails> {
     const { data: coupons } = useCoupons();
 
-    if (price == null) {
+    if (!price) {
         return {};
     }
 

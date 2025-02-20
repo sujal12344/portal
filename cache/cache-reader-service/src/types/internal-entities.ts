@@ -62,8 +62,8 @@ export interface DuckProps {
     parents: string[];
     offspring?: string;
     grownFrom?: string;
-    ducksWithSameGenotype: number;
-    ducksWithSameGenesTemplate: number;
+    animalWithSameGenotype: number;
+    animalWithSameGenesTemplate: number;
     excluded: boolean;
     productivity?: number;
     basePower?: number;
@@ -83,32 +83,14 @@ export interface TurtleProps {
     achievements: string[];
     parents: string[];
     offspring?: string;
-    turtlesWithSameGenotype: number;
-    turtlesWithSameGenesTemplate: number;
+    animalWithSameGenotype: number;
+    animalWithSameGenesTemplate: number;
     excluded: boolean;
     productivity?: number;
     basePower?: number;
 }
 
-export interface MutantProps {
-    assetId: string;
-    genotype: string;
-    genesTemplate: string;
-    generation: string;
-    description: string;
-    color: string;
-    issueNumber: number;
-    achievements: string[];
-    parents: string[];
-    mutantsWithSameGenotype: number;
-    mutantsWithSameGenesTemplate: number;
-    excluded: boolean;
-    productivity?: number;
-    basePower?: number;
-    farmingPower?: number;
-}
-
-export interface CanineProps {
+export interface AnimalProps {
     assetId: string;
     genotype: string;
     genesTemplate: string;
@@ -119,26 +101,8 @@ export interface CanineProps {
     achievements: string[];
     parents: string[];
     offspring?: string;
-    caninesWithSameGenotype: number;
-    caninesWithSameGenesTemplate: number;
-    excluded: boolean;
-    productivity?: number;
-    basePower?: number;
-    farmingPower?: number;
-}
-
-export interface FelineProps {
-    assetId: string;
-    genotype: string;
-    genesTemplate: string;
-    generation: string;
-    color: string;
-    issueNumber: number;
-    achievements: string[];
-    parents: string[];
-    offspring?: string;
-    felinesWithSameGenotype: number;
-    felinesWithSameGenesTemplate: number;
+    animalWithSameGenotype: number;
+    animalWithSameGenesTemplate: number;
     excluded: boolean;
     productivity?: number;
     basePower?: number;
@@ -171,34 +135,13 @@ export interface TurtleEntityProperPagination {
     metadata: Metadata[];
 }
 
-export interface MutantEntity extends NftEntity, MutantProps {
+export interface AnimalEntity extends NftEntity, AnimalProps {
     auction: AuctionEntity;
     connections: ConnectionEntity[];
     locks: NftLockEntity[];
 }
-
-export interface MutantEntityProperPagination {
-    data: MutantEntity[];
-    metadata: Metadata[];
-}
-export interface CanineEntity extends NftEntity, CanineProps {
-    auction: AuctionEntity;
-    connections: ConnectionEntity[];
-    locks: NftLockEntity[];
-}
-
-export interface CanineEntityProperPagination {
-    data: CanineEntity[];
-    metadata: Metadata[];
-}
-export interface FelineEntity extends NftEntity, FelineProps {
-    auction: AuctionEntity;
-    connections: ConnectionEntity[];
-    locks: NftLockEntity[];
-}
-
-export interface FelineEntityProperPagination {
-    data: FelineEntity[];
+export interface AnimalEntityProperPagination {
+    data: AnimalEntity[];
     metadata: Metadata[];
 }
 

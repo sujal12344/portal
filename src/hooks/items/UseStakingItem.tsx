@@ -13,10 +13,26 @@ import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import { authAddressSelector } from '$/store/selectors';
 
 import { useAnimalDetailsV2, useAnimalParams } from '../animals';
+import eaglesFarmingService from '$/services/api/eagles-farming/instance';
 
 export const useStakingItem = (animalType: AnimalType): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
-    const animalFarmingService = animalType === AnimalType.CANINES ? caninesFarmingService : felinesFarmingService;
+    let animalFarmingService;
+
+    switch (animalType) {
+        case AnimalType.CANINES:
+            animalFarmingService = caninesFarmingService;
+            break;
+        case AnimalType.FELINES:
+            animalFarmingService = felinesFarmingService;
+            break;
+        case AnimalType.EAGLES:
+            animalFarmingService = eaglesFarmingService;
+            break;
+        default:
+            throw new Error(`Unsupported animal type: ${animalType}`);
+    }
+
     return useQuery(['StakingItem', address], () => animalFarmingService.getEmptyFarmingItem(address), {
         staleTime: Infinity,
     });

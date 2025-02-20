@@ -3,8 +3,6 @@ export { default as createNewNft } from './createNewNft';
 export { default as lockNft } from './lockNft';
 export { default as removeNft } from './removeNft';
 export { default as getDucksParents } from './getDucksParents';
-export { default as getTurtlesParents } from './getTurtlesParents';
-export { default as getMutantsParents } from './getMutantsParents';
 export { default as setDucksParentingRelations } from './setDucksParentingRelations';
 export { default as setTurtlesParentingRelations } from './setTurtlesParentingRelations';
 export { default as setMutantsParentingRelations } from './setTurtlesParentingRelations';

@@ -43,19 +43,20 @@ class CacheService {
     fetchTurtle = async (turtleId: turtleId): Promise<CacheApi.Turtle> =>
         this.get<CacheApi.Turtle>(`/v1/turtles/${turtleId}`);
 
-    fetchCanines = async (canineId: animalId): Promise<CacheApi.Duck> =>
-        this.get<CacheApi.Duck>(`/v1/canines/${canineId}`);
+    fetchCanines = async (canineId: animalId): Promise<CacheApi.Animal> =>
+        this.get<CacheApi.Animal>(`/v1/canines/${canineId}`);
 
-    fetchFelines = async (felinesId: animalId): Promise<CacheApi.Duck> =>
-        this.get<CacheApi.Duck>(`/v1/felines/${felinesId}`);
+    fetchFelines = async (felinesId: animalId): Promise<CacheApi.Animal> =>
+        this.get<CacheApi.Animal>(`/v1/felines/${felinesId}`);
 
     fetchDuckling = async (ducklingId: ducklingId): Promise<CacheApi.Duckling> =>
         this.get<CacheApi.Duckling>(`/v1/ducklings/${ducklingId}`);
 
-    fetchMutant = async (mutantId: string): Promise<CacheApi.Mutant> =>
+    fetchMutant = async (mutantId: animalId): Promise<CacheApi.Mutant> =>
         this.get<CacheApi.Mutant>(`/v1/mutants/${mutantId}`);
 
-    fetchEagle = async (eagleId: string): Promise<CacheApi.Eagle> => this.get<CacheApi.Eagle>(`/v1/eagles/${eagleId}`);
+    fetchEagle = async (eagleId: animalId): Promise<CacheApi.Animal> =>
+        this.get<CacheApi.Animal>(`/v1/eagles/${eagleId}`);
 
     fetchItem = async (itemId: string): Promise<CacheApi.Nft> => this.get<CacheApi.Item>(`/v1/items/nft/${itemId}`);
 }

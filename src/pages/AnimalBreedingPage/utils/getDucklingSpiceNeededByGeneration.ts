@@ -1,4 +1,4 @@
-import { DUCK_GENERATION_NAMES, SPICE_DECIMALS } from '$shared/constants';
+import { ANIMAL_GENERATION_NAMES, SPICE_DECIMALS } from '$shared/constants';
 
 const getDucklingSpiceNeededByGeneration = (firstAnimal: string, secondAnimal: string): integer => {
     const firstGeneration = firstAnimal.split('-')[2][0];
@@ -6,8 +6,8 @@ const getDucklingSpiceNeededByGeneration = (firstAnimal: string, secondAnimal: s
 
     if (!firstGeneration || !secondGeneration) return 0 as integer;
 
-    const firstGenNumber = DUCK_GENERATION_NAMES[firstGeneration].number;
-    const secondGenNumber = DUCK_GENERATION_NAMES[secondGeneration].number;
+    const firstGenNumber = ANIMAL_GENERATION_NAMES[firstGeneration].number;
+    const secondGenNumber = ANIMAL_GENERATION_NAMES[secondGeneration].number;
 
     const nextGenNumber = Math.max(firstGenNumber, secondGenNumber) + 1;
 

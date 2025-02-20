@@ -1,5 +1,6 @@
 import { getAddress } from '$shared/domain/constants';
 import CommonAnimalsFarmingService from '$shared/services/animals-farming';
+import { isDevEnv } from '$shared/utils';
 
 import helperService from '../helper';
 
@@ -10,7 +11,7 @@ class FrontendCaninesBreedingService extends CommonAnimalsFarmingService {
 
     FARMING_ITEM_NAME = 'perches';
 
-    FARMING_CALCULATION_VALUE = Number(import.meta.env.VITE_FARMING_CALCULATION_VALUE);
+    FARMING_CALCULATION_VALUE = !isDevEnv() ? 3750000 : 2500000;
 
     protected helperService = helperService;
 }

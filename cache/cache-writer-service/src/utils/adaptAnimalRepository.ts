@@ -1,6 +1,7 @@
 import { configService } from '../../../cache-common/ConfigService';
 import caninesRepository from '../repositories/canine';
 import ducksRepository from '../repositories/ducks';
+import eaglesRepository from '../repositories/eagles';
 import felinesRepository from '../repositories/feline';
 import mutantsRepository from '../repositories/mutants';
 import turtlesRepository from '../repositories/turtles';
@@ -9,6 +10,7 @@ import DucksAchievementsProcessor from '../services/achievements/DucksAchievemen
 import FelinesAchievementsProcessor from '../services/achievements/FelinesAchievementsProcessor';
 import MutantsAchievementsProcessor from '../services/achievements/MutantsAchievementsProcessor';
 import TurtlesAchievementsProcessor from '../services/achievements/TurtleAchievementsProcessor';
+import EaglesAchievementsProcessor from '../services/achievements/EaglesAchievementsProcessor';
 import { AnimalsRepository } from '../types';
 
 const DUCKS_INCUBATOR_DAPP_ADDRESS = configService.getValue('INCUBATOR_DAPP_ADDRESS');
@@ -21,6 +23,8 @@ const FELINES_INCUBATOR_DAPP_ADDRESS = configService.getValue('FELINES_INCUBATOR
 const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAPP_ADDRESS');
 const MUTANT_BREEDER_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDER_DAPP_ADDRESS');
 const MUTANT_INCUBATOR_DAPP_ADDRESS = configService.getValue('MUTANT_INCUBATOR_DAPP_ADDRESS');
+const EAGLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('EAGLES_INCUBATOR_DAPP_ADDRESS');
+const EAGLES_BREEDER_DAPP_ADDRESS = configService.getValue('EAGLES_BREEDER_DAPP_ADDRESS');
 
 const responseAnimalRepository = (
     incubator: string,
@@ -32,7 +36,8 @@ const responseAnimalRepository = (
         | TurtlesAchievementsProcessor
         | MutantsAchievementsProcessor
         | CaninesAchievementsProcessor
-        | FelinesAchievementsProcessor,
+        | FelinesAchievementsProcessor
+        | EaglesAchievementsProcessor,
 ) => {
     return {
         incubatorDappAddress: incubator,
@@ -73,6 +78,12 @@ const animalConfig = {
         breederDappAddress: MUTANT_BREEDER_DAPP_ADDRESS,
         repository: mutantsRepository,
         achievementsProcessor: MutantsAchievementsProcessor.getInstance(),
+    },
+    EAGL: {
+        incubatorDappAddress: EAGLES_INCUBATOR_DAPP_ADDRESS,
+        breederDappAddress: EAGLES_BREEDER_DAPP_ADDRESS,
+        repository: eaglesRepository,
+        achievementsProcessor: EaglesAchievementsProcessor.getInstance(),
     },
 };
 

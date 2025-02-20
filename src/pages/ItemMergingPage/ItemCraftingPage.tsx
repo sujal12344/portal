@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Duckling } from '$shared/types';
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 import { isGenesis, isJackpot } from '$shared/domain/ducks';
-import { Assets, DUCK_GENERATION_NAMES } from '$shared/constants';
+import { Assets, ANIMAL_GENERATION_NAMES } from '$shared/constants';
 import { toAsset } from '$shared/domain/amounts';
 import { getAssetNameById } from '$shared/domain/constants';
 
@@ -53,7 +53,7 @@ const ItemCraftPage = (): JSX.Element => {
         () =>
             selectedDucks.reduce((acc, item): number => {
                 const generation = item.genotype.split('-')[1];
-                return acc + DUCK_GENERATION_NAMES[generation].number;
+                return acc + ANIMAL_GENERATION_NAMES[generation].number;
             }, 0),
         [selectedDucks],
     );

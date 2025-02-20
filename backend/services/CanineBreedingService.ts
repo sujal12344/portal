@@ -1,4 +1,3 @@
-import { CANINE_GENERATION_NAMES } from '$shared/constants/canines';
 import { getAddress } from '$shared/domain/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import CommonAnimalsBreedingService from '$shared/services/animals-breeding/CommonAnimalsBreedingService';
@@ -14,8 +13,6 @@ const CANINES_BREEDER_DAPP = getAddress('CANINES_BREEDER_DAPP');
 const CANINES_INCUBATOR_DAPP_ADDRESS = getAddress('CANINES_INCUBATOR_DAPP');
 
 class BackendCanineBreedingService extends CommonAnimalsBreedingService {
-    GENERATION_NAMES = CANINE_GENERATION_NAMES;
-
     DUXPLORER_URL = DUXPLORER_URL;
 
     helperService = helperService;

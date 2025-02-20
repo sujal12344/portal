@@ -20,7 +20,6 @@ const RewardFooter = (): JSX.Element => {
     const setNearestEgg = useSetRecoilState(nearestEggAtom);
     const setError = useSetRecoilState(rewardErrorAtom);
     const invalidateQueryCache = useInvalidateQueryCache(currentUserHuntStats());
-    const isRewardShareEnabled = useFeatureFlag('REWARD_SHARE_ENABLED');
 
     const close = useEffectiveCallback(async () => {
         await invalidateQueryCache();
@@ -43,7 +42,7 @@ const RewardFooter = (): JSX.Element => {
 
     return (
         <footer className={classes.footer}>
-            {isRewardShareEnabled && <RewardShare />}
+            <RewardShare />
             <Button color="white" fluid onClick={close}>
                 Continue
             </Button>

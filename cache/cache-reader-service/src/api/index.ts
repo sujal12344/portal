@@ -16,6 +16,7 @@ import rentalDucksRouter from './rental-ducks';
 import statisticsRouter from './statistics';
 import transactionsRouter from './transactions';
 import turtlesRouter from './turtles';
+import eaglesRouter from './eagles';
 
 const apiRouter = express.Router();
 
@@ -30,6 +31,7 @@ apiRouter.use('/api/v1', auctionsRouter);
 apiRouter.use('/api/v1', itemsRouter);
 apiRouter.use('/api/v1', ducksRouter);
 apiRouter.use('/api/v1', mutantsRouter);
+apiRouter.use('/api/v1', eaglesRouter);
 apiRouter.use('/api/v1', rentalDucksRouter);
 apiRouter.use('/api/v1', turtlesRouter);
 apiRouter.use('/api/v1', caninesRouter);

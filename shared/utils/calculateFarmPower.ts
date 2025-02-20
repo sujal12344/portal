@@ -24,4 +24,4 @@ export const uniqueGenesFromMutants = (turtleGene, duckGene) => {
 };
 
 export const calculateFpWithBasePower = (basePower: number, rarity: number, woredItemsBoost: number) =>
-    Math.floor((basePower / 100) * rarity * (1 + woredItemsBoost / 100));
+    Math.floor((basePower / 100) * rarity * (1 + woredItemsBoost / 1000));

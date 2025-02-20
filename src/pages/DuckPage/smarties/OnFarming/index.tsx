@@ -23,9 +23,7 @@ export interface IProps {
     owner: string;
 }
 const OnFarming: FC<IProps> = ({ data, toClaim, owner }) => {
-    // const { nftId } = useRouteParams(ROUTES.DUCK);
     const { t } = useTranslation();
-
     const handleClaim = useClaimHandler();
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(owner);
     const handleUnstake = useUnstakeHandler();

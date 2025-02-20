@@ -26,6 +26,7 @@ import veggFarmingService from '$/services/api/vegg-farming';
 import caninesFarmingService from '$/services/api/canines-farming/instance';
 import felinesFarmingService from '$/services/api/felines-farming/instance';
 import mutantsFarmingService from '$/services/api/mutants-farming';
+import eaglesService from '$/services/api/eagles';
 
 export const nftsUserPageQueryKey = (
     nftType: PortfolioType | 'ALL-CLASSES',
@@ -41,7 +42,6 @@ const useUserPageNfts = (
         claimedNftsId?: string;
         claimedPreviousIds?: string;
     },
-    unlocked = false,
 ): UseQueryResult<unknown[]> => {
     const { claimedNftsId = '', claimedPreviousIds = '' } = options || {};
     const fetchNfts = () => {
@@ -56,6 +56,8 @@ const useUserPageNfts = (
                 return felinesService.fetchUserPageFelinesV2(userAddress);
             case AnimalType.MUTANTS:
                 return mutantsService.fetchUserPageMutantsV2(userAddress);
+            case AnimalType.EAGLES:
+                return eaglesService.fetchUserPageEagleV2(userAddress);
             case PortfolioTabs.DUCKLING:
                 return babyDuckService.fetchBabyDucksForAddress(userAddress);
             case PortfolioTabs.REBIRTH:
@@ -136,7 +138,7 @@ const useUserPageNfts = (
 
     return useQuery(nftsUserPageQueryKey(nftType, userAddress, options?.claimedNftsId), fetchNfts, {
         staleTime: ONE_HOUR,
-        keepPreviousData: !(claimedNftsId !== claimedPreviousIds && claimedNftsId && claimedPreviousIds),
+        keepPreviousData: !(claimedNftsId !== claimedPreviousIds && claimedNftsId),
         placeholderData: () => {
             const queryData = queryClient.getQueryData(
                 nftsUserPageQueryKey(nftType, userAddress, options?.claimedPreviousIds),

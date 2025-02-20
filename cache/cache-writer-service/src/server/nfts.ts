@@ -1,6 +1,6 @@
 import express from 'express';
-import processNftClear from '../sync/processors/clear-nft-processor';
-import excludedProcessor from '../sync/processors/nft-excluded-processors';
+import processNftClear from '../sync/processors/cron-processors/clear-nft-processor';
+import excludedProcessor from '../sync/processors/cron-processors/nft-excluded-processors';
 import nftsDistributionProcessor from '../sync/processors/nfts-distribution-processor';
 
 const nftsRouter = express.Router();

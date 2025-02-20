@@ -11,7 +11,7 @@ import { BreedingProvider, ClaimProvider } from './context';
 const AnimalBreedingPage = (): JSX.Element => {
     const { url } = useRouteMatch();
     const { location } = useHistory();
-    const mutantIsEnabled = useFeatureFlag('MUTANT_ENABLED');
+    const eagleIsEnabled = useFeatureFlag('EAGLE_ENABLED');
 
     if (location.pathname === ROUTES.BREEDING) {
         return <Redirect to={ROUTES.DUCK_BREEDING} />;
@@ -21,7 +21,7 @@ const AnimalBreedingPage = (): JSX.Element => {
         <div className={st.mainContainer}>
             <BreedingProvider>
                 <ClaimProvider>
-                    <LeftTabContent url={url} isMutantEnabled={mutantIsEnabled} />
+                    <LeftTabContent url={url} isClassEnabled={eagleIsEnabled} />
                 </ClaimProvider>
                 <MiddleTabContent />
             </BreedingProvider>

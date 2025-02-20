@@ -1,7 +1,7 @@
 import { FC, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { DUCK_GENERATION_NAMES } from '$shared/constants';
+import { ANIMAL_GENERATION_NAMES } from '$shared/constants';
 
 import type { TagTheme } from '$/types/ui/tags';
 import Title from '$/components/common/Title';
@@ -47,7 +47,7 @@ const DucklingCard: FC<IProps> = (props) => {
 
     const tags = useMemo(() => {
         const res: Array<{ color: TagTheme; title: string }> = [];
-        const { name } = DUCK_GENERATION_NAMES[generation ?? 'G'];
+        const { name } = ANIMAL_GENERATION_NAMES[generation ?? 'G'];
 
         res.push({ color: 'yellow', title: name });
 

@@ -4,9 +4,9 @@ import NotFoundException from '../exceptions/NotFoundException';
 import caninesRepository from '../repository/canines-repository';
 import type { External, Internal, Paged, Pagination, Sort, UserAnimalsFilters } from '../types';
 
-const convertCanineProps = (canineProps: Internal.CanineProps): External.AnimalProps => ({
+const convertCanineProps = (canineProps: Internal.AnimalProps): External.AnimalProps => ({
     assetId: canineProps.assetId,
-    rarity: canineProps.generation === 'J' ? 100 : calculateRarity(canineProps.caninesWithSameGenesTemplate),
+    rarity: canineProps.generation === 'J' ? 100 : calculateRarity(canineProps.animalWithSameGenotype),
     canBreed: !canineProps.offspring && canineProps.generation !== 'J',
     offspring: canineProps.offspring,
     parents: canineProps.parents,
@@ -18,7 +18,7 @@ const convertCanineProps = (canineProps: Internal.CanineProps): External.AnimalP
     farmingPower: canineProps.farmingPower,
 });
 
-const convertCanine = (canine: Internal.CanineEntity): External.AnimalEntity => ({
+const convertCanine = (canine: Internal.AnimalEntity): External.AnimalEntity => ({
     ...convertCanineProps(canine),
     assetId: canine.assetId,
     issueHeight: canine.issueHeight,
@@ -40,7 +40,7 @@ export const getOneCanine = async (assetId: string) => {
         throw new NotFoundException(`Canine with assetId ${assetId} cannot be found`);
     }
 
-    return convertCanine(canine as unknown as Internal.CanineEntity);
+    return convertCanine(canine as unknown as Internal.AnimalEntity);
 };
 
 export const getUsersCanines = async (

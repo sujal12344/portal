@@ -5,10 +5,9 @@ import mutantsRepository from '../repository/mutants-repository';
 import type { External, Internal, Paged, Pagination, Sort } from '../types';
 import { UserMutantsFilters } from '../types/mutants-api';
 
-const convertMutantProps = (mutantProps: Internal.MutantProps): External.MutantProps => ({
+const convertMutantProps = (mutantProps: Exclude<Internal.AnimalProps, 'canBreed'>): External.MutantProps => ({
     assetId: mutantProps.assetId,
-    oldRarity: mutantProps.generation === 'J' ? 100 : calculateRarity(mutantProps.mutantsWithSameGenotype),
-    rarity: mutantProps.generation === 'J' ? 100 : calculateRarity(mutantProps.mutantsWithSameGenesTemplate),
+    rarity: mutantProps.generation === 'J' ? 100 : calculateRarity(mutantProps.animalWithSameGenotype),
     parents: mutantProps.parents,
     issueNumber: mutantProps.issueNumber,
     achievements: mutantProps.achievements,
@@ -18,7 +17,7 @@ const convertMutantProps = (mutantProps: Internal.MutantProps): External.MutantP
     farmingPower: mutantProps.farmingPower,
 });
 
-const convertMutant = (mutant: Internal.MutantEntity): External.MutantEntity => ({
+const convertMutant = (mutant: Internal.AnimalEntity): External.MutantEntity => ({
     ...convertMutantProps(mutant),
     assetId: mutant.assetId,
     issueHeight: mutant.issueHeight,
@@ -48,7 +47,7 @@ export const getOneMutant = async (assetId: string) => {
         throw new NotFoundException(`Mutant with assetId ${assetId} cannot be found`);
     }
 
-    return convertMutant(mutant as unknown as Internal.MutantEntity);
+    return convertMutant(mutant as unknown as Internal.AnimalEntity);
 };
 
 export const getUsersMutants = async (

@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { ANIMAL_GENERATION_NAMES } from '$shared/constants';
 import { isAddress } from '$shared/domain/guards';
 import { Worlds } from '$shared/enums';
 import { AssetDetails, WithRarityParams } from '$shared/types';
@@ -41,8 +42,8 @@ abstract class CommonAnimalsService {
     abstract API_URL: string;
     abstract ANIMAL_ACRONYM: string;
     abstract ANIMAL_PATH: string;
+    protected ANIMAL_GENERATION_NAMES = ANIMAL_GENERATION_NAMES;
     abstract ANIMAL_CONSTANT: { [key: string]: { name: string; unique?: boolean } | string[] };
-    abstract ANIMAL_GENERATION_NAMES: { [key: string]: { name: string; number: number; color: string } };
     abstract ANIMAL_COLORS: { [key: string]: string };
     abstract ANIMAL_COLORS_NAMES: { [key: string]: string };
     abstract INCUBATOR_DAPP_ADDRESS: string;
@@ -130,18 +131,14 @@ abstract class CommonAnimalsService {
         name: string,
         connections: Omit<AnimalConnection, 'animalId'>[],
         locks: NftLocks[],
-        params: { filter?: 'grayscale'; cacheTs?: number } = {},
+        params: { filter?: 'grayscale' } = {},
     ) => {
-        return urlString(
-            `${this.IMAGES_SERVICE_URL}/api${params.cacheTs ? '/uncached' : ''}/${this.ANIMAL_PATH}/${assetId}.svg`,
-            {
-                filter: params.filter,
-                name,
-                connections: JSON.stringify(connections),
-                locks: JSON.stringify(locks),
-            },
-            params.cacheTs ? `t=${params.cacheTs}` : '',
-        );
+        return urlString(`${this.IMAGES_SERVICE_URL}/api/${this.ANIMAL_PATH}/${assetId}.svg`, {
+            filter: params.filter,
+            name,
+            connections: JSON.stringify(connections),
+            locks: JSON.stringify(locks),
+        });
     };
 
     getOneAnimal = async (callerAddress: addressId, hatchTxId: txId): Promise<AssetDetails & WithRarityParams> => {
@@ -224,7 +221,6 @@ abstract class CommonAnimalsService {
         assetId: string,
         connections: Omit<AnimalConnection, 'animalId'>[],
         locks: NftLocks[],
-        { cacheTs }: { cacheTs?: number } = {},
     ): IAnimalsParamsFromGenotype => {
         const [, genoType, generationColor] = name.split('-');
         const generation = generationColor[0];
@@ -238,7 +234,7 @@ abstract class CommonAnimalsService {
             : { name: generation, number: 'N/A', color: 'bg-inverse' };
 
         const animalDetails = {
-            image: this.getAnimalImageByData(assetId, name, connections, locks, { cacheTs }),
+            image: this.getAnimalImageByData(assetId, name, connections, locks),
             name: this.getAnimalNameFromGene(genoType),
         };
         const fullColor = this.ANIMAL_COLORS[color];
@@ -326,6 +322,7 @@ abstract class CommonAnimalsService {
                 },
             },
         );
+
         const { data: result } = data;
         return result.data.filter(
             (animal: IAnimalDetailsV2) => animal.canBreed && (forMutants || !this.isLastGeneration(animal.name)),

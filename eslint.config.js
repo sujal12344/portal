@@ -33,6 +33,8 @@ export default tseslint.config({
         'src/services/utils.js',
         'src/components/old-pages/Portfolio/misc.js',
         'dev-mongo/**/*',
+        'cache/**/*',
+        'health-check',
     ],
     rules: {
         // '@typescript-eslint/no-unsafe-argument': 'error', // Need be integrated in a separated branch

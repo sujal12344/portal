@@ -1,4 +1,4 @@
-import { CANINE_COLORS, CANINE_GENERATION_NAMES, CanineColorNames, Canines } from '$shared/constants/canines';
+import { CANINE_COLORS, CanineColorNames, Canines } from '$shared/constants/canines';
 import { getAddress } from '$shared/domain/constants';
 import CommonAnimalsService from '../animals';
 
@@ -16,8 +16,6 @@ abstract class CommonCaninesService extends CommonAnimalsService {
     ANIMAL_COLORS = CANINE_COLORS;
 
     ANIMAL_COLORS_NAMES = CanineColorNames;
-
-    ANIMAL_GENERATION_NAMES = CANINE_GENERATION_NAMES;
 
     INCUBATOR_DAPP_ADDRESS = CANINES_INCUBATOR_DAPP_ADDRESS;
 

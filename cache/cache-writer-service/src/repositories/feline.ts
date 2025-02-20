@@ -1,6 +1,5 @@
-import { NftsModel } from '../../../cache-common/models';
-import FelineConnectionModel, { FelineConnection } from '../../../cache-common/models/feline-connections';
-import FelinePropsModel, { FelineProps } from '../../../cache-common/models/feline-props';
+import { FelineConnectionModel, FelinePropsModel, NftsModel } from '../../../cache-common/models';
+import { AnimalProps } from '../../../cache-common/models/animal-props';
 import { LocalCacheAnimal } from '../types';
 
 const felinesRepository = {
@@ -53,7 +52,6 @@ const felinesRepository = {
                     genesTemplate: '$props.genesTemplate',
                     issueNumber: '$props.issueNumber',
                     parents: '$props.parents',
-                    grownFrom: '$props.grownFrom',
                 },
             },
         ]).exec();
@@ -92,7 +90,7 @@ const felinesRepository = {
         issueNumber,
         achievements = [],
         parents = [],
-    }: { assetId: string } & Partial<FelineProps>): Promise<void> => {
+    }: { assetId: string } & Partial<AnimalProps>): Promise<void> => {
         await FelinePropsModel.updateOne(
             { assetId },
             {
@@ -119,7 +117,7 @@ const felinesRepository = {
         generation,
         genesTemplate,
         issueNumber,
-    }: { assetId: string } & Partial<FelineProps>): Promise<void> => {
+    }: { assetId: string } & Partial<AnimalProps>): Promise<void> => {
         await FelinePropsModel.updateOne(
             { assetId },
             {
@@ -169,7 +167,7 @@ const felinesRepository = {
         await FelinePropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
     },
 
-    getNoParents: async (): Promise<FelineProps[]> => {
+    getNoParents: async (): Promise<AnimalProps[]> => {
         const felines = await FelinePropsModel.find({
             $or: [
                 { offspring: null, generation: { $nin: ['O', 'J'] } },
@@ -185,7 +183,7 @@ const felinesRepository = {
         await FelinePropsModel.deleteMany({ assetId: { $in: assetIds } }).exec();
     },
 
-    getAllFelinesProps: async (filter = {}): Promise<FelineProps[]> => {
+    getAllFelinesProps: async (filter = {}): Promise<AnimalProps[]> => {
         return FelinePropsModel.find(filter).exec();
     },
 

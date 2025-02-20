@@ -42,6 +42,7 @@ const PETE_ASSET_ID = getAssetID('PETE');
 const WAVES_ASSET_ID = null;
 const EGG_ASSET_ID = getAssetID('EGG');
 const SPICE_ASSET_ID = getAssetID('SPICE');
+const PUZZLE_ASSET_ID = getAssetID('PUZZLE');
 const OLD_EGG_ASSET_ID = getAssetID('OLD_EGG');
 
 const AUCTION_DAPP_ADDRESS = getAddress('AUCTION_DAPP');
@@ -51,11 +52,13 @@ const DUCK_BREEDER_DAPP_ADDRESS = getAddress('DUCK_BREEDER_DAPP');
 const TURTLES_BREEDER_DAPP_ADDRESS = getAddress('TURTLES_BREEDER_DAPP');
 const CANINES_BREEDER_DAPP_ADDRESS = getAddress('CANINES_BREEDER_DAPP');
 const FELINES_BREEDER_DAPP_ADDRESS = getAddress('FELINES_BREEDER_DAPP');
+const EAGLES_BREEDER_DAPP_ADDRESS = getAddress('EAGLES_BREEDER_DAPP');
 const DUCK_FARMING_DAPP_ADDRESS = getAddress('DUCK_FARMING_DAPP');
 const VEGG_FARMING_DAPP_ADDRESS = getAddress('VEGG_FARMING_DAPP');
 const TURTLES_FARMING_DAPP_ADDRESS = getAddress('TURTLES_FARMING_DAPP');
 const CANINES_FARMING_DAPP_ADDRESS = getAddress('CANINES_FARMING_DAPP');
 const FELINES_FARMING_DAPP_ADDRESS = getAddress('FELINES_FARMING_DAPP');
+const EAGLES_FARMING_DAPP_ADDRESS = getAddress('EAGLES_FARMING_DAPP');
 const GAME_DAPP_ADDRESS = getAddress('GAME_DAPP');
 const HUNT_ADDRESS = getAddress('HUNT_DAPP');
 const DUCK_INCUBATOR_DAPP_ADDRESS = getAddress('DUCK_INCUBATOR_DAPP');
@@ -77,6 +80,7 @@ const AMM_DAPP_LAYER_2_ADDRESS = getAddress('AMM_DAPP_LAYER_2_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = getAddress('TURTLES_INCUBATOR_DAPP');
 const CANINES_INCUBATOR_DAPP_ADDRESS = getAddress('CANINES_INCUBATOR_DAPP');
 const FELINES_INCUBATOR_DAPP_ADDRESS = getAddress('FELINES_INCUBATOR_DAPP');
+const EAGLES_INCUBATOR_DAPP_ADDRESS = getAddress('EAGLES_INCUBATOR_DAPP');
 const PETE_DAPP_ADDRESS = getAddress('PETE_DAPP_ADDRESS');
 const MUTANT_BREEDER_DAPP_ADDRESS = getAddress('MUTANTS_BREEDER_DAPP');
 const LEASE_DAPP_ADDRESS = getAddress('LEASING_ADDRESS');
@@ -108,6 +112,10 @@ class AuthenticationService {
             dapp: FELINES_INCUBATOR_DAPP_ADDRESS,
             asset: PETE_ASSET_ID,
         },
+        [ANIMAL_PREFIXES.EAGL]: {
+            dapp: EAGLES_INCUBATOR_DAPP_ADDRESS,
+            asset: PUZZLE_ASSET_ID,
+        },
     };
     dappAnimalBreeder: DappAnimalMap = {
         [ANIMAL_PREFIXES.DUCK]: {
@@ -125,6 +133,10 @@ class AuthenticationService {
         [ANIMAL_PREFIXES.FELI]: {
             dapp: FELINES_BREEDER_DAPP_ADDRESS,
             asset: PETE_ASSET_ID,
+        },
+        [ANIMAL_PREFIXES.EAGL]: {
+            dapp: EAGLES_BREEDER_DAPP_ADDRESS,
+            asset: PUZZLE_ASSET_ID,
         },
     };
     dappAnimalFarming: DappAnimalMap = {
@@ -148,6 +160,10 @@ class AuthenticationService {
             dapp: MUTANTS_FARMING_DAPP,
             asset: PETE_ASSET_ID,
         },
+        [AnimalType.EAGLES]: {
+            dapp: EAGLES_FARMING_DAPP_ADDRESS,
+            asset: PUZZLE_ASSET_ID,
+        },
     };
     dappAnimalRebirth: DappAnimalMap = {
         [AnimalType.DUCKS]: {
@@ -165,6 +181,10 @@ class AuthenticationService {
         },
         [AnimalType.FELINES]: {
             dapp: FELINE_REBIRTH_DAPP_ADDRESS,
+            asset: PETE_ASSET_ID,
+        },
+        [AnimalType.EAGLES]: {
+            dapp: 'EAGLE_REBIRTH_DAPP_ADDRESS',
             asset: PETE_ASSET_ID,
         },
     };
@@ -1259,11 +1279,18 @@ class AuthenticationService {
         return this.doSign(authType, txOptions);
     };
 
-    breedCanines = async (authType, firstCanineId: duckId, secondCanineId: duckId, breedPrice: integer, extraFee) => {
+    breedDefault = async (
+        authType,
+        firstAssetId: assetId,
+        secondAssetId: assetId,
+        breedPrice: integer,
+        extraFee,
+        animalPrefix: ANIMAL_PREFIXES,
+    ) => {
         const txOptions = {
-            dApp: CANINES_BREEDER_DAPP_ADDRESS,
+            dApp: this.dappAnimalBreeder[animalPrefix].dapp,
             call: {
-                function: 'startBreeding',
+                function: animalPrefix === ANIMAL_PREFIXES.TURTLE ? 'startTRTLBreeding' : 'startBreeding',
                 args: [
                     {
                         type: 'string',
@@ -1277,46 +1304,11 @@ class AuthenticationService {
                     amount: extraFee,
                 },
                 {
-                    assetId: firstCanineId,
+                    assetId: firstAssetId,
                     amount: 1,
                 },
                 {
-                    assetId: secondCanineId,
-                    amount: 1,
-                },
-                {
-                    assetId: EGG_ASSET_ID,
-                    amount: breedPrice,
-                },
-            ]),
-        };
-
-        return this.doSign(authType, txOptions);
-    };
-
-    breedFelines = async (authType, firstFelineId: duckId, secondFelineId: duckId, breedPrice: integer, extraFee) => {
-        const txOptions = {
-            dApp: FELINES_BREEDER_DAPP_ADDRESS,
-            call: {
-                function: 'startBreeding',
-                args: [
-                    {
-                        type: 'string',
-                        value: await getReferrerAddress(),
-                    },
-                ],
-            },
-            payment: payment([
-                {
-                    assetId: WAVES_ASSET_ID,
-                    amount: extraFee,
-                },
-                {
-                    assetId: firstFelineId,
-                    amount: 1,
-                },
-                {
-                    assetId: secondFelineId,
+                    assetId: secondAssetId,
                     amount: 1,
                 },
                 {
@@ -3685,26 +3677,11 @@ class AuthenticationService {
     private getMarketSignData = async (assetId: string, animalType?: AnimalType) => {
         let assetData;
 
-        switch (animalType) {
-            case AnimalType.DUCKS:
-                assetData = (await axios.get(`${API_URL}/v2/ducks/${assetId}`)).data.entity;
-                break;
-            case AnimalType.TURTLES:
-                assetData = (await axios.get(`${API_URL}/v2/turtles/${assetId}`)).data.entity;
-                break;
-            case AnimalType.MUTANTS:
-                assetData = (await axios.get(`${API_URL}/v2/mutants/${assetId}`)).data.entity;
-                break;
-            case AnimalType.CANINES:
-                assetData = (await axios.get(`${API_URL}/v2/canines/${assetId}`)).data.entity;
-                break;
-            case AnimalType.FELINES:
-                assetData = (await axios.get(`${API_URL}/v2/felines/${assetId}`)).data.entity;
-                break;
-            default:
-                //TODO PUTTING BACK THIS URL AS IT WAS WRONGLY REFACTORED WITHOUT CARING ABOUT ITEMS
-                console.log('hitting default');
-                assetData = (await axios.get(`${API_URL}/v1/ducks/nft/${assetId}`)).data;
+        if (animalType && Object.values(AnimalType).includes(animalType)) {
+            assetData = (await axios.get(`${API_URL}/v2/${animalType.toLowerCase()}s/${assetId}`)).data.entity;
+        } else {
+            console.log('hitting default');
+            assetData = (await axios.get(`${API_URL}/v1/ducks/nft/${assetId}`)).data;
         }
 
         /* REFACTOR: there's 3 options to follow:

@@ -51,6 +51,8 @@ abstract class CommonOracleService extends AbstractDataFetcher<AllData> {
         mutariumFee: 'static_mutariumFee',
         canineWavesRebirthPrice: 'static_canineWavesRebirthPrice',
         felinePeteRebirthPrice: 'static_felinePeteRebirthPrice',
+        eaglePerchFee: 'static_eaglePerchFee',
+        eagleIncubationFee: 'static_eagleIncubationFee',
     } as const);
 }
 

@@ -228,6 +228,7 @@ export interface ICachedMarketplace {
     turtles: ICachedMarketplaceTurtleV2[];
     canines: ICachedMarketplaceAnimalV2[];
     felines: ICachedMarketplaceAnimalV2[];
+    eagles: ICachedMarketplaceAnimalV2[];
     updatedAt: string;
     __v: number;
     items: ICachedMarketplaceItem[] | ICachedMarketplaceItemV2[];

@@ -332,18 +332,14 @@ abstract class CommonMutantsService {
         name: string,
         connections: Omit<AnimalConnection, 'animalId'>[],
         locks: NftLocks[],
-        params: { filter?: 'grayscale'; cacheTs?: number } = {},
+        params: { filter?: 'grayscale' } = {},
     ) => {
-        return urlString(
-            `${this.IMAGES_SERVICE_URL}/api${params.cacheTs ? '/uncached' : ''}/mutants/${assetId}.svg`,
-            {
-                filter: params.filter,
-                name,
-                connections: JSON.stringify(connections),
-                locks: JSON.stringify(locks),
-            },
-            params.cacheTs ? `t=${params.cacheTs}` : '',
-        );
+        return urlString(`${this.IMAGES_SERVICE_URL}/api/mutants/${assetId}.svg`, {
+            filter: params.filter,
+            name,
+            connections: JSON.stringify(connections),
+            locks: JSON.stringify(locks),
+        });
     };
 
     getMutantParametersFromGenotype = (
@@ -388,7 +384,6 @@ abstract class CommonMutantsService {
         assetId: string,
         connections: Omit<AnimalConnection, 'animalId'>[],
         locks: NftLocks[],
-        { cacheTs }: { cacheTs?: number } = {},
     ): IAnimalsParamsFromGenotype => {
         const [, genoType, generationColor] = name.split('-');
         const generation = generationColor[0];
@@ -402,7 +397,7 @@ abstract class CommonMutantsService {
             : { name: generation, number: 'N/A', color: 'bg-inverse' };
 
         const animalDetails = {
-            image: this.getAnimalImageByData(assetId, name, connections, locks, { cacheTs }),
+            image: this.getAnimalImageByData(assetId, name, connections, locks),
             name: this.getMutantNameFromGene(genoType),
         };
         const fullColor = MUTANT_COLORS[color];

@@ -256,8 +256,11 @@ class FrontendDucksService extends CommonDucksService {
         return data;
     };
 
-    getAnimalParametersFromGenotype = async (assetId: animalId): Promise<IAnimalsParamsFromGenotype> => {
-        const duckParameters = await this.getDuckParametersFromGenotype(assetId);
+    getAnimalParametersFromGenotype = (
+        name: string,
+        { assetId, cacheTs }: { assetId?: string; cacheTs?: number } = {},
+    ): IAnimalsParamsFromGenotype => {
+        const duckParameters = this.getDuckParametersFromGenotype(name, { cacheTs, assetId });
 
         const { duckDetails, ...rest } = duckParameters;
 

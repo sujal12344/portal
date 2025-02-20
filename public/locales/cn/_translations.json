@@ -25,7 +25,7 @@
         "no_ducks_yet": "你账户中没有任何鸭子...",
         "title": "农场",
         "not_enough_egg": "可用购买栖息地的EGG代币不足",
-        "perch_bought": "恭喜你成功购买了一个栖息地！",
+        "stakeItem_bought": "恭喜你成功购买了一个栖息地！",
         "sent_to_farming": "你成功地将{{duckName}}送去挖矿咯！",
         "referral_link_copied": "邀请链接已复制",
         "successfully_claimed_egg": "提取EGG代币成功！",

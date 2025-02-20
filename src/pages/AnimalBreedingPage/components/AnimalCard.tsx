@@ -1,17 +1,17 @@
 import { ANIMAL_PROPERTIES, DUCK_COLORS, TURTLE_COLORS } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
-import { AnimalColorsProps, AnimalType } from '$shared/types/animals';
+import { AnimalColorsProps, AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
 import { Card } from '$/components/Cards/Card';
 import AnimalTags from '$/components/animal/AnimalTags';
 import Title from '$/components/common/Title';
 import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
-import useAnimalParams from '$/hooks/animals/useAnimalParams';
-
 import st from '../AnimalBreedingPage.module.scss';
-import useDucksHouseTags from '../utils/useDucksHouseTags';
-import useFetchOneAnimalDetails from '../utils/useFetchOneAnimalDetails';
+import useAnimalParamsV2 from '$/hooks/animals/useAnimalParamsV2';
+import { hasFarmingPower } from '$/components/Cards/Animal/typeGuards';
+import { ITurtleDetailsLocked } from '$shared/types/turtles';
+import { ANIMAL_PREFIXES } from '$shared/enums';
 
 type AnimalCardProps = {
     animal;
@@ -25,49 +25,49 @@ const mutantsCardsColors = (shelf: number | undefined) =>
     shelf === 1 ? { colors: DUCK_COLORS } : { colors: TURTLE_COLORS };
 
 const AnimalCard = ({ animal, path, selectAnimal, text, shelf }: AnimalCardProps): JSX.Element => {
-    const { data } = useFetchOneAnimalDetails(path, animal.assetId, shelf);
-    const house = useDucksHouseTags(animal);
-
     const animalProps =
         (ANIMAL_PROPERTIES.find(
             ({ animalType: type }) => singularize(path).toUpperCase() === type,
         ) as AnimalColorsProps) ?? mutantsCardsColors(shelf);
 
-    const {
-        bgColor,
-        color = '',
-        animalDetails,
-        generationName,
-        generationNumber,
-    } = useAnimalParams(
-        { assetId: animal.assetId, name: animal.name },
-        animalProps.animalType ?? AnimalType.MUTANTS,
-        shelf,
-    ) || {};
+    const { data } =
+        useAnimalParamsV2(
+            { assetId: animal.assetId, name: animal.name, connections: animal.connections, locks: animal.locks },
+            animalProps.animalType ?? AnimalType.MUTANTS,
+            shelf,
+        ) || {};
+
+    let farmingPower = 0;
+
+    if (animal.type !== ANIMAL_PREFIXES.TURTLE) {
+        const fpParams = animal;
+        if (hasFarmingPower(fpParams)) {
+            farmingPower = fpParams?.farmingPower;
+        } else {
+            farmingPower = fpParams.farmingParams?.estimatedFarmingPower || 0;
+        }
+    } else {
+        farmingPower = (animal as ITurtleDetailsLocked).basePower; // turtle always have basePower stored.
+    }
 
     const tagsParams = {
         assetId: animal.assetId,
-        bgColor,
-        animalNumber: data?.issueNumber,
-        generationName,
-        generationNumber,
+        animalNumber: animal?.issueNumber,
+        bgColor: data?.bgColor,
+        generationName: data?.generationName,
+        generationNumber: data?.generationNumber,
         name: animal.name,
         rarity: animal.rarity,
         rarityColor: getRarityColor(animal.rarity),
-        farmingPower:
-            data?.farmingPower ||
-            data?.farmingParams?.estimatedFarmingPower ||
-            ((path === 'turtles' || (path === 'mutants' && shelf === 2)) && data?.basePower) ||
-            0,
-        farmingColor: getFPColor(data?.farmingPower),
-        canBreed: data?.canBreed,
-        houseType: house ?? null,
-        stakedBefore: Boolean(data?.basePower),
+        farmingPower,
+        farmingColor: getFPColor(animal?.farmingPower),
+        canBreed: animal?.canBreed,
+        stakedBefore: Boolean(animal?.basePower),
     };
 
-    const bg = isBirthdayEvent()
-        ? `center/cover/url("/${path}/birthday-bg/${color}.svg")`
-        : `#${path === 'mutants' ? mutantsCardsColors(shelf).colors[color] : animalProps.colors[color]}`;
+    const bg = data?.color
+        ? `#${path === 'mutants' ? mutantsCardsColors(shelf).colors[data.color] : animalProps.colors[data.color]}`
+        : '';
 
     const buttonText = { text: text ?? 'Select' };
 
@@ -76,14 +76,14 @@ const AnimalCard = ({ animal, path, selectAnimal, text, shelf }: AnimalCardProps
             isPageWithNoParams
             background={bg}
             className={st.animalCard}
-            cover={<img src={animalDetails?.image} alt={animal.name} loading="lazy" />}
+            cover={<img src={data?.animalDetails?.image} alt={animal.name} loading="lazy" />}
             footer={buttonText}
             {...(selectAnimal && {
                 onClick: () => selectAnimal(animal),
             })}
         >
             <Title as="h3" size="h2" className={st.title}>
-                {animalDetails?.name}
+                {data?.animalDetails?.name}
             </Title>
             <AnimalTags data={tagsParams} className={st.tags} />
         </Card>

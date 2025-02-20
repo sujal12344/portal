@@ -37,18 +37,18 @@ const EmptyStakingItem: FC<IProps> = ({ hideFooter, color, onClick, num, animalT
             footer={{
                 hidden: hideFooter,
                 text: t(`${stakingItem}.select_${animalName}`),
-                buttonClassName: st[getTextColorForBackground(bgColor)],
+                buttonClassName: st[getTextColorForBackground(animalType)],
             }}
             onClick={onClick}
         >
             <Title as="h3" size="h2" className={st.titleContainer}>
-                <span style={{ color: getTextColorForBackground(bgColor) }}>
+                <span style={{ color: getTextColorForBackground(animalType) }}>
                     {t(`${singularize(animalProperties?.stakingItem as string, true)}.name`)}
                 </span>
                 {num !== undefined && num > 1 && <p className={st.number}>{num}x</p>}
             </Title>
 
-            <p className={st.text} style={{ color: getTextColorForBackground(bgColor) }}>
+            <p className={st.text} style={{ color: getTextColorForBackground(animalType) }}>
                 {t(`${singularize(animalProperties?.stakingItem as string, true)}.put_${animalName}`)}
             </p>
         </Card>

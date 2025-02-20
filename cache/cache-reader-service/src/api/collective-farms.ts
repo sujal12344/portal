@@ -9,7 +9,7 @@ collectionFarmsRouter.get('/api/v1/collective-farms/rewards/:address/payments', 
         const response = await collectiveFarmsServices.getRewardsForUser(req.params.address);
         res.json(response);
     } catch (e) {
-        res.status(404).json({});
+        res.status(404).json({ error: e });
     }
 });
 
@@ -18,7 +18,7 @@ collectionFarmsRouter.get('/api/v1/collective-farms/rewards/:address', async (re
         const response = await collectiveFarmsServices.getTotalRewardsForUser(req.params.address);
         res.json(response);
     } catch (e) {
-        res.status(404).json({});
+        res.status(404).json({ error: e });
     }
 });
 
@@ -27,7 +27,7 @@ collectionFarmsRouter.get('/api/v1/collective-farms', async (req, res) => {
         const response = await collectiveFarmsServices.getCollectiveFarms();
         res.json(response);
     } catch (e) {
-        res.status(404).json({});
+        res.status(404).json({ error: e });
     }
 });
 

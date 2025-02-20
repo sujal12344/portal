@@ -1,99 +1,48 @@
 import { ReactNode } from 'react';
 import { TFunction } from 'react-i18next';
 
-import { DUCK_GENERATION_NAMES, TURTLE_GENERATION_NAMES } from '$shared/constants';
-import { CANINE_GENERATION_NAMES } from '$shared/constants/canines';
-import { FELINE_GENERATION_NAMES } from '$shared/constants/felines';
 import { IDuckParamsFromGenotype } from '$shared/types';
 import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
+import canineShadow from '$/assets/svg/canine-shadow.svg';
+import felineShadow from '$/assets/svg/feline-shadow.svg';
+import eagleShadow from '$/assets/svg/eagle-shadow.svg';
 
 import '@/styles/app/common/utils.scss';
 import imageShelf from './utils/ImageShelf';
 import titleShelf from './utils/TitleShelf';
+import { ANIMAL_GENERATION_NAMES } from '$shared/constants';
 
-const parentType: Record<AnimalType, (t: TFunction<'translation', undefined>, shelf: number, animal) => ReactNode> = {
-    [AnimalType.DUCKS]: (t, shelf, duck: IDuckParamsFromGenotype) => (
-        <>
-            <h4>{duck ? duck.duckDetails?.name : `${t('breeding_calculator.duck')} ${shelf}`}</h4>
-            <img
-                src={duck ? duck.duckDetails?.image : '/ducks/hatched.svg'}
-                alt={`${shelf === 1 ? 'first' : 'second'} duck`}
-            />
-            {duck && DUCK_GENERATION_NAMES[duck.generation] && (
-                <span className={DUCK_GENERATION_NAMES[duck.generation].color}>
-                    {DUCK_GENERATION_NAMES[duck.generation].name}
-                </span>
-            )}
-        </>
-    ),
-    [AnimalType.TURTLES]: (t, shelf, turtle: IAnimalsParamsFromGenotype) => (
-        <>
-            <h4>{turtle ? turtle.animalDetails?.name : `${t('breeding_calculator.turtle')} ${shelf}`}</h4>
-            <img
-                src={turtle ? turtle.animalDetails?.image : turtleShadow}
-                alt={`${shelf === 1 ? 'first' : 'second'} turtle`}
-                style={{ transform: 'scale(1.35)' }}
-            />
-            {turtle && TURTLE_GENERATION_NAMES[turtle.generation] && (
-                <span className={TURTLE_GENERATION_NAMES[turtle.generation].color}>
-                    {TURTLE_GENERATION_NAMES[turtle.generation].name}
-                </span>
-            )}
-        </>
-    ),
-    [AnimalType.CANINES]: (t, shelf, canine: IAnimalsParamsFromGenotype) => (
-        <>
-            <h4>{canine ? canine.animalDetails?.name : `${t('breeding_calculator.canine')} ${shelf}`}</h4>
-            <img
-                src={canine ? canine.animalDetails?.image : '/img/svgIcons/question-mark.svg'}
-                alt={`${shelf === 1 ? 'first' : 'second'} canine`}
-                style={
-                    !canine?.animalDetails?.image
-                        ? {
-                              filter: 'invert(1)',
-                              padding: '40px',
-                              border: '4px solid black',
-                              borderRadius: '100%',
-                              transform: 'scale(0.8)',
-                          }
-                        : {}
-                }
-            />
-            {canine && CANINE_GENERATION_NAMES[canine.generation] && (
-                <span className={CANINE_GENERATION_NAMES[canine.generation].color}>
-                    {CANINE_GENERATION_NAMES[canine.generation].name}
-                </span>
-            )}
-        </>
-    ),
-    [AnimalType.FELINES]: (t, shelf, feline: IAnimalsParamsFromGenotype) => (
-        <>
-            <h4>{feline ? feline.animalDetails?.name : `${t('breeding_calculator.feline')} ${shelf}`}</h4>
-            <img
-                src={feline ? feline.animalDetails?.image : '/img/svgIcons/question-mark.svg'}
-                alt={`${shelf === 1 ? 'first' : 'second'} feline`}
-                style={
-                    !feline?.animalDetails?.image
-                        ? {
-                              filter: 'invert(1)',
-                              padding: '40px',
-                              border: '4px solid black',
-                              borderRadius: '100%',
-                              transform: 'scale(0.8)',
-                          }
-                        : {}
-                }
-            />
-            {feline && FELINE_GENERATION_NAMES[feline.generation] && (
-                <span className={FELINE_GENERATION_NAMES[feline.generation].color}>
-                    {FELINE_GENERATION_NAMES[feline.generation].name}
-                </span>
-            )}
-        </>
-    ),
-    [AnimalType.MUTANTS]: (t, shelf, animal: IDuckParamsFromGenotype | IAnimalsParamsFromGenotype) => (
+const renderAnimal = (
+    t: TFunction<'translation', undefined>,
+    shelf: number,
+    animal: IAnimalsParamsFromGenotype | undefined,
+    type: string,
+    shadow: string,
+) => (
+    <>
+        <h4>{animal ? animal.animalDetails?.name : `${t(`breeding_calculator.${type}`)} ${shelf}`}</h4>
+        <img
+            src={animal ? animal.animalDetails?.image : shadow}
+            alt={`${shelf === 1 ? 'first' : 'second'} ${type}`}
+            style={type === 'turtle' ? { transform: 'scale(1.35)' } : {}}
+        />
+        {animal && ANIMAL_GENERATION_NAMES[animal.generation] && (
+            <span className={ANIMAL_GENERATION_NAMES[animal.generation].color}>
+                {ANIMAL_GENERATION_NAMES[animal.generation].name}
+            </span>
+        )}
+    </>
+);
+
+const parentType = {
+    [AnimalType.DUCKS]: (t, shelf, duck) => renderAnimal(t, shelf, duck, 'duck', '/ducks/hatched.svg'),
+    [AnimalType.TURTLES]: (t, shelf, turtle) => renderAnimal(t, shelf, turtle, 'turtle', turtleShadow),
+    [AnimalType.CANINES]: (t, shelf, canine) => renderAnimal(t, shelf, canine, 'canine', canineShadow),
+    [AnimalType.FELINES]: (t, shelf, feline) => renderAnimal(t, shelf, feline, 'feline', felineShadow),
+    [AnimalType.EAGLES]: (t, shelf, eagle) => renderAnimal(t, shelf, eagle, 'eagle', eagleShadow),
+    [AnimalType.MUTANTS]: (t, shelf, animal: IAnimalsParamsFromGenotype | undefined) => (
         <>
             {titleShelf(t, shelf, animal)}
             {imageShelf(t, shelf, animal)}

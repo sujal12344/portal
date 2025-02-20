@@ -62,7 +62,7 @@ const HatchingFeline: FC<Props> = ({ animal, updatePageData, lastBlock }) => {
             await waitForTransaction();
 
             const felineData = await felinesService.getOneAnimal(address, txId);
-            const felineImage = felinesService.getAnimalImageByAssetId(felineData.assetId);
+            const felineImage = felinesService.getAnimalImageByData(felineData.assetId, felineData.name, [], []);
             updatePageData();
 
             if (felineData) {

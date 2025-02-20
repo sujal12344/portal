@@ -39,6 +39,7 @@ import {
     PRICE_ITEMS,
     TURTLE_COLORS_ITEMS,
     TURTLE_GENES_ITEMS,
+    EAGLE_GENES_ITEMS,
 } from './config';
 import { ICachedMarketplaceItem } from '$shared/types';
 import { ICachedMarketplaceItemV2 } from '$shared/types/marketplaces';
@@ -53,15 +54,15 @@ const Sidebar: FC<IProps> = ({ className }) => {
     const { currentParam } = useFilters('itemType');
     const [isOpened, setOpen] = useState(false);
 
-    const COLORS_ITEMS_BACKGROUND = () => {
+    const colorsItemsBackground = () => {
         switch (true) {
             case currentParam === EItemTypes.DUCKS:
                 return COLORS_ITEMS;
             case currentParam === EItemTypes.TURTLES:
                 return TURTLE_COLORS_ITEMS;
             case currentParam === EItemTypes.CANINES:
-                return ANIMAL_COLORS_ITEMS;
             case currentParam === EItemTypes.FELINES:
+            case currentParam === EItemTypes.EAGLES:
                 return ANIMAL_COLORS_ITEMS;
             case currentParam === EItemTypes.MUTANTS:
                 return MUTANT_COLORS_ITEMS;
@@ -114,6 +115,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
             { condition: (e) => e === EItemTypes.MUTANTS, handle: MUTANT_GENES_ITEMS },
             { condition: (e) => e === EItemTypes.CANINES, handle: CANINE_GENES_ITEMS },
             { condition: (e) => e === EItemTypes.FELINES, handle: FELINE_GENES_ITEMS },
+            { condition: (e) => e === EItemTypes.EAGLES, handle: EAGLE_GENES_ITEMS },
         ];
         const result = conditions.find((element) => element.condition(elementType));
         return result ? result.handle : GENES_ITEMS;
@@ -199,7 +201,7 @@ const Sidebar: FC<IProps> = ({ className }) => {
                                 className={st.section}
                                 paramName="colors"
                                 title={t('marketplace.color')}
-                                items={COLORS_ITEMS_BACKGROUND()}
+                                items={colorsItemsBackground()}
                             />
 
                             {currentParam !== EItemTypes.MUTANTS && (

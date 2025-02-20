@@ -4,7 +4,7 @@ import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
 
-import { AnimalType } from '$shared/types/animals';
+import { AnimalCalls, AnimalType } from '$shared/types/animals';
 
 import { ROUTES } from '$/constants';
 import { useAnimalDetailsV2 } from '$/hooks/animals';
@@ -19,17 +19,16 @@ import { ETurtleTabs } from '$/types/turtle';
 import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
 
-import { useImageCacheReset } from '../../hooks';
+import { OracleData } from '$shared/services/oracle';
 
 const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; handleBuyAndSend: () => void } => {
     const history = useHistory();
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
-    const imageCacheReset = useImageCacheReset();
     const animalName = animalType.toLowerCase();
     const { data, data: { assetId, name } = {} } = useAnimalDetailsV2(nftId, animalType);
-    const { data: price } = useOracleStaticValue(`${animalName}PerchFee` as 'caninePerchFee' | 'felinePerchFee');
+    const { data: price } = useOracleStaticValue(`${animalName}PerchFee` as keyof OracleData);
     const { data: stakingItemPrice } = useStakingItemPrice(Number(price));
     const { stakingItemColorLetter } = useContext(StakingItemContext);
 
@@ -53,7 +52,6 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
             );
 
             await waitForTransaction();
-            imageCacheReset();
             await queryClient.invalidateQueries([`${animalType.toLowerCase()}-details`, nftId]);
 
             history.push(getUrl(ROUTES[animalType], { nftId, tab: ETurtleTabs.MAIN }));
@@ -82,7 +80,9 @@ const useFarmingHandlers = (animalType: AnimalType): { handleSend: () => void; h
             await waitForTransaction();
             await handleSend();
 
-            showSuccessMessage(t, 'portfolio.perch_bought');
+            showSuccessMessage(t, 'portfolio.stakeItem_bought', {
+                stakingItem: t(`stake_items.${AnimalCalls[animalType].stakeItem}`),
+            });
         } catch (err) {
             showError(err, t);
         }

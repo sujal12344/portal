@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
-import { AllAnimalProps, AnimalColorsProps, AnimalType } from '$shared/types/animals';
+import { AllAnimalProps, AnimalColorsProps, AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 import AnimalTags from '$/components/animal/AnimalTags';
 import { Props as ButtonProps } from '$/components/common/Button';
@@ -26,6 +26,7 @@ import { hasFarmingPower, hasMutantToClaim, hasToClaimDefault } from './typeGuar
 import { ITurtleDetailsLocked } from '$shared/types/turtles';
 import { IMutantDetailsLocked } from '$shared/types/mutants';
 import { IDuckDetailsLocked } from '$shared/types/ducks';
+import { getTextColorForBackground } from '../EmptyStakingItem/utils';
 
 export interface IProps {
     isAuth?: boolean;
@@ -92,17 +93,11 @@ const Animal: FC<IProps> = (props) => {
     const [cacheTs, setCacheTs] = useState(0);
     const { t } = useTranslation();
 
-    const {
-        bgColor,
-        color = '',
-        animalDetails,
-        generationName,
-        generationNumber,
-    } = useAnimalParamsV2(params as IUseAnimalParams, animalType, undefined, { cacheTs }) || {};
+    const { data } = useAnimalParamsV2(params as IUseAnimalParams, animalType, undefined, { cacheTs }) || {};
 
     const animalProps = ANIMAL_PROPERTIES.find(({ animalType: type }) => type === animalType) as AnimalColorsProps;
     const href = to || getUrl(ROUTES[animalType], { nftId: assetId, tab: EAnimalTabs.MAIN });
-    const { name: title, image } = animalDetails || {};
+    const { name: title, image } = data?.animalDetails || {};
     const animalNumber = issueNumber;
 
     let farmingPower = 0;
@@ -132,10 +127,10 @@ const Animal: FC<IProps> = (props) => {
 
     const tagsParams = {
         assetId,
-        bgColor,
+        bgColor: data?.bgColor,
         animalNumber,
-        generationName,
-        generationNumber,
+        generationName: data?.generationName,
+        generationNumber: data?.generationNumber,
         name,
         farmingPower,
         farmingColor: getFPColor(farmingPower),
@@ -160,15 +155,7 @@ const Animal: FC<IProps> = (props) => {
         setCacheTs(Date.now());
     });
     const Component = withoutAuth ? CardTemplate : Card;
-    let bg = '';
-    switch (true) {
-        case isBirthdayEvent():
-            bg = `center / cover url("/animals/birthday-bg/${color}.svg")`;
-            break;
-        default:
-            bg = `#${animalProps.colors[color]}`;
-            break;
-    }
+    const bg = data?.color ? `#${animalProps.colors[data.color]}` : '';
 
     const defaultFooter = {
         buttonSize,
@@ -181,6 +168,7 @@ const Animal: FC<IProps> = (props) => {
             buttonText,
             t,
         }),
+        buttonClassName: st[getTextColorForBackground(animalType)],
     };
 
     return (
@@ -204,7 +192,7 @@ const Animal: FC<IProps> = (props) => {
             {...(!withoutLink && { to: href })}
             {...(onClick && { onClick: getOnClick({ onFarming, claim, onClick: clickHandler }) })}
         >
-            <Title as="h3" size="h2" className={st.title}>
+            <Title as="h3" size="h2" className={cn(st.title, st[getTextColorForBackground(animalType)])}>
                 {title}
             </Title>
             <AnimalTags data={tagsParams} className={st.tags} />

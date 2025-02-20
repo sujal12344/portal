@@ -29,9 +29,7 @@ interface IProps {
 const SidebarNav: FC<IProps> = ({ className }) => {
     const { isAuth, userAddress } = useAuth();
     const { isTablet } = useWindowSize();
-    const isRentEnabled = useFeatureFlag('RENT_ENABLED');
     const isPoolEnabled = useFeatureFlag('POOL_ENABLED');
-    const isStatisticsEnabled = useFeatureFlag('STATISTICS_ENABLED');
 
     return (
         <nav className={className}>
@@ -44,14 +42,14 @@ const SidebarNav: FC<IProps> = ({ className }) => {
                 />
             )}
             <SidebarNavItem path={ROUTES.MARKETPLACE_OFFERS} textKey="sidebar.nav.marketplace" icon={icoMarketplace} />
-            {isRentEnabled && (
+            {
                 <SidebarNavItem
                     path={ROUTES.MARKETPLACE_RENT}
                     textKey="sidebar.nav.marketplace_rent"
                     icon={icoRentalplace}
                     imageClassName={st.rentalplaceImage}
                 />
-            )}
+            }
             {isAuth && <SidebarNavItem path={ROUTES.MARKETPLACE_BIDS} textKey="sidebar.nav.my_bids" icon={icoMyBids} />}
             {isAuth && (
                 <SidebarNavItem
@@ -73,9 +71,11 @@ const SidebarNav: FC<IProps> = ({ className }) => {
                 imageClassName={st.craftingIcon}
             />
             {isPoolEnabled && <SidebarNavItem path={ROUTES.POOL} textKey="sidebar.nav.pool" icon={icoPool} />}
-            {isStatisticsEnabled && (
+
+            {/*commented because this seems not used for months, but not sure it we really need delete it.
+             {isStatisticsEnabled && (  
                 <SidebarNavItem path={ROUTES.STATISTICS} textKey="sidebar.nav.statistics" icon={icoPool} isBeta />
-            )}
+            )} */}
             <SidebarNavItem
                 path={ROUTES.COLLECTIVE_FARMS}
                 textKey="header.collective_farms"

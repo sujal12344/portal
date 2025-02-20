@@ -1,4 +1,3 @@
-import { TURTLE_GENERATION_NAMES } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { AnimalBreedingDataMatch } from '$shared/types/animals';
 import { getAddress } from '../../domain/constants';
@@ -16,8 +15,6 @@ abstract class CommonTurtlesBreedingService extends CommonAnimalsBreedingService
     protected INCUBATOR_DAPP_ADDRESS = TURTLES_INCUBATOR_DAPP_ADDRESS;
 
     protected abstract DUXPLORER_URL: string;
-
-    protected GENERATION_NAMES = TURTLE_GENERATION_NAMES;
 
     protected abstract assetsService: CommonAssetsService;
 

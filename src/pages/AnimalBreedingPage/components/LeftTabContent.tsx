@@ -21,10 +21,10 @@ import useArtefactUserV2 from '$/hooks/items/useArtefactUserV2';
 
 type LeftTabContentProps = {
     url: string;
-    isMutantEnabled: boolean;
+    isClassEnabled: boolean;
 };
 
-const LeftTabContent = ({ url, isMutantEnabled }: LeftTabContentProps): JSX.Element => {
+const LeftTabContent = ({ url, isClassEnabled }: LeftTabContentProps): JSX.Element => {
     const location = useLocation();
     const { userAddress } = useAuth();
     const path = location.pathname.split('/')[2] || '';
@@ -48,7 +48,7 @@ const LeftTabContent = ({ url, isMutantEnabled }: LeftTabContentProps): JSX.Elem
         </p>
     );
 
-    if (!isMutantEnabled && url.includes('mutants')) {
+    if (!isClassEnabled && url.includes('eagles')) {
         return <Redirect to={ROUTES.DUCK_BREEDING} />;
     }
 
@@ -76,7 +76,7 @@ const LeftTabContent = ({ url, isMutantEnabled }: LeftTabContentProps): JSX.Elem
                     {Object.values(AnimalType).map((animal) => {
                         const animalName = `${animal}s`.toLowerCase();
 
-                        if (!isMutantEnabled && animal === AnimalType.MUTANTS) return null;
+                        if (!isClassEnabled && animal === AnimalType.EAGLES) return null;
 
                         return (
                             <Link key={animal} className={st.breedingLinks} to={`${url}/${animalName}`}>

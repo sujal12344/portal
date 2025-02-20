@@ -12,11 +12,10 @@ import rebirthOutcomes from './config';
 const RebirthOutcomes = ({ animal }: { animal: AnimalType }): JSX.Element => {
     const { t } = useTranslation();
     // const translationType = animal.toLowerCase();
-    const isThanksgivingEventEnabled = useFeatureFlag('THANKSGIVING_EVENT_ENABLED');
 
     return (
         <div className={classes.items}>
-            {rebirthOutcomes(isThanksgivingEventEnabled)[animal].map((item) => (
+            {rebirthOutcomes[animal].map((item) => (
                 <RebirthOutcomeWrapper key={`${item.title}-${item.chance}-${animal}`}>
                     <RebirthOutcome
                         title={t(

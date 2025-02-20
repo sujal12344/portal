@@ -4,16 +4,26 @@ import { IDuckDetailsLocked } from './ducks';
 import { IMutantDetailsLocked } from './mutants';
 import { ITurtleDetailsLocked } from './turtles';
 
-export type ContractAnimalType = 'duck' | 'turtle' | 'mutant' | 'cani' | 'felines';
+export type ContractAnimalType = 'duck' | 'turtle' | 'mutant' | 'cani' | 'felines' | 'eagles';
 
 export enum AnimalBreedingDataMatch {
     DUCK = 'duckling',
     TURTLE = 'turtle',
     CANINE = 'canine',
     FELINE = 'feline',
+    EAGLE = 'eagle',
 }
 
-type AnimalTypeAcronyms = 'DUCK' | 'TRTL' | 'CANI' | 'FELI' | 'MTNT';
+export enum StakingItemName {
+    DUCK = 'perches',
+    TURTLE = 'beaches',
+    CANINE = 'dockings',
+    FELINE = 'battlegrounds',
+    MUTANTS = 'mutariums',
+    EAGLE = 'garages',
+}
+
+type AnimalTypeAcronyms = 'DUCK' | 'TRTL' | 'CANI' | 'FELI' | 'MTNT' | 'EAGL';
 
 export interface HatchingAnimalsParams {
     txId: txId;
@@ -29,6 +39,7 @@ export enum AnimalType {
     MUTANTS = 'MUTANT',
     CANINES = 'CANINE',
     FELINES = 'FELINE',
+    EAGLES = 'EAGLE',
 }
 
 type AnimalTypeProps = {
@@ -36,6 +47,7 @@ type AnimalTypeProps = {
     dapp: string;
     sc_call: ContractAnimalType;
     farmingAsset: string;
+    stakeItem: string;
 };
 
 export interface AnimalProps {
@@ -55,30 +67,42 @@ export const AnimalCalls: Record<AnimalType, AnimalTypeProps> = {
         dapp: getAddress('DUCK_INCUBATOR_DAPP'),
         sc_call: 'duck',
         farmingAsset: 'EGG',
+        stakeItem: 'perches',
     },
     [AnimalType.TURTLES]: {
         acronym: 'TRTL',
         dapp: getAddress('TURTLES_INCUBATOR_DAPP'),
         sc_call: 'turtle',
         farmingAsset: 'SPICE',
+        stakeItem: 'beaches',
     },
     [AnimalType.MUTANTS]: {
         acronym: 'MTNT',
         dapp: getAddress('MUTANTS_BREEDER_DAPP'),
         sc_call: 'mutant',
         farmingAsset: 'Rewards',
+        stakeItem: 'mutariums',
     },
     [AnimalType.CANINES]: {
         acronym: 'CANI',
         dapp: getAddress('CANINES_INCUBATOR_DAPP'),
         sc_call: 'cani',
         farmingAsset: 'WAVES',
+        stakeItem: 'dockings',
     },
     [AnimalType.FELINES]: {
         acronym: 'FELI',
         dapp: getAddress('FELINES_INCUBATOR_DAPP'),
         sc_call: 'felines',
         farmingAsset: 'PETE',
+        stakeItem: 'battlegrounds',
+    },
+    [AnimalType.EAGLES]: {
+        acronym: 'EAGL',
+        dapp: getAddress('EAGLES_INCUBATOR_DAPP'),
+        sc_call: 'eagles',
+        farmingAsset: 'PUZZLE',
+        stakeItem: 'garages',
     },
 };
 

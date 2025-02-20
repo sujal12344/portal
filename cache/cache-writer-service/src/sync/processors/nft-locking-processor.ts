@@ -7,6 +7,7 @@ import { findDataEntryByKey, findDataEntryByMatch } from '../../domain/filters';
 import { checkScriptInvocation, getInvocation } from '../../domain/updates';
 import caninesRepository from '../../repositories/canine';
 import ducksRepository from '../../repositories/ducks';
+import eaglesRepository from '../../repositories/eagles';
 import felinesRepository from '../../repositories/feline';
 import mutantsRepository from '../../repositories/mutants';
 import turtlesRepository from '../../repositories/turtles';
@@ -26,6 +27,7 @@ const VEGG_FARMING_DAPP_ADDRESS = configService.getValue('VEGG_FARMING_DAPP_ADDR
 const TURTLES_FARMING_DAPP_ADDRESS = configService.getValue('TURTLES_FARMING_DAPP_ADDRESS');
 const CANINES_FARMING_DAPP_ADDRESS = configService.getValue('CANINES_FARMING_DAPP_ADDRESS');
 const FELINES_FARMING_DAPP_ADDRESS = configService.getValue('FELINES_FARMING_DAPP_ADDRESS');
+const EAGLES_FARMING_DAPP_ADDRESS = configService.getValue('EAGLES_FARMING_DAPP_ADDRESS');
 const DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('DUCK_HOUSE_DAPP_ADDRESS');
 const MEGA_DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('MEGA_DUCK_HOUSE_DAPP_ADDRESS');
 const XMAS_STBLE_DAPP_ADDRESS = configService.getValue('XMAS_STBLE_DAPP_ADDRESS');
@@ -185,6 +187,7 @@ const processNftsLocks = async (transactions: ParsedTransaction[]) => {
                 [MUTANT_FARMING_DAPP_ADDRESS]: mutantsRepository,
                 [CANINES_FARMING_DAPP_ADDRESS]: caninesRepository,
                 [FELINES_FARMING_DAPP_ADDRESS]: felinesRepository,
+                [EAGLES_FARMING_DAPP_ADDRESS]: eaglesRepository,
             };
 
             if (hasInvocationOf(VEGG_FARMING_DAPP_ADDRESS).methods('stakeNFT')) {

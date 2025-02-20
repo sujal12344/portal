@@ -68,7 +68,7 @@ const imgGenesisTurtle = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS_TURTLE'
 
 const newOutcomes = (thanskgivingEnabled: boolean): OutcomeChances => (thanskgivingEnabled ? THANKSGIVING_OUTCOME : {});
 
-const rebirthOutcomesDucks = (thanskgivingEnabled = false): OutcomesProps[] => [
+const rebirthOutcomesDucks: OutcomesProps[] = [
     {
         title: 'docking_a',
         img: dockingA,
@@ -149,14 +149,12 @@ const rebirthOutcomesDucks = (thanskgivingEnabled = false): OutcomesProps[] => [
         img: 'ducks/ducklings/duckling-2.svg',
         chance: '4%',
         level: 20,
-        newChance: newOutcomes(thanskgivingEnabled).GENESIS,
     },
     {
         title: 'duckling',
         img: 'ducks/ducklings/duckling-3.svg',
         chance: '5%',
         level: 40,
-        newChance: newOutcomes(thanskgivingEnabled).GENESIS,
     },
     {
         title: 'art_potion',
@@ -174,7 +172,7 @@ const rebirthOutcomesDucks = (thanskgivingEnabled = false): OutcomesProps[] => [
         chance: '3%',
     },
 ];
-const rebirthOutcomesTurtles = (thanskgivingEnabled = false): OutcomesProps[] => [
+const rebirthOutcomesTurtles: OutcomesProps[] = [
     {
         title: 'docking_a',
         img: dockingA,
@@ -255,14 +253,12 @@ const rebirthOutcomesTurtles = (thanskgivingEnabled = false): OutcomesProps[] =>
         img: 'ducks/ducklings/duckling-2.svg',
         chance: '4%',
         level: 20,
-        newChance: newOutcomes(thanskgivingEnabled).GENESIS,
     },
     {
         title: 'duckling',
         img: 'ducks/ducklings/duckling-3.svg',
         chance: '5%',
         level: 40,
-        newChance: newOutcomes(thanskgivingEnabled).GENESIS,
     },
     {
         title: 'art_potion',
@@ -280,7 +276,7 @@ const rebirthOutcomesTurtles = (thanskgivingEnabled = false): OutcomesProps[] =>
         chance: '3%',
     },
 ];
-const rebirthOutcomesCanines = (thanskgivingEnabled = false): OutcomesProps[] => [
+const rebirthOutcomesCanines: OutcomesProps[] = [
     {
         title: 'docking_a',
         img: dockingA,
@@ -376,14 +372,12 @@ const rebirthOutcomesCanines = (thanskgivingEnabled = false): OutcomesProps[] =>
         img: 'ducks/ducklings/duckling-2.svg',
         chance: '4%',
         level: 20,
-        newChance: newOutcomes(thanskgivingEnabled).GENESIS,
     },
     {
         title: 'duckling',
         img: 'ducks/ducklings/duckling-3.svg',
         chance: '5%',
         level: 40,
-        newChance: newOutcomes(thanskgivingEnabled).GENESIS,
     },
     {
         title: 'art_potion',
@@ -401,7 +395,7 @@ const rebirthOutcomesCanines = (thanskgivingEnabled = false): OutcomesProps[] =>
         chance: '3%',
     },
 ];
-const rebirthOutcomesFelines = (thanskgivingEnabled = false): OutcomesProps[] => [
+const rebirthOutcomesFelines: OutcomesProps[] = [
     {
         title: 'battleground_a',
         img: battlegroundA,
@@ -502,14 +496,12 @@ const rebirthOutcomesFelines = (thanskgivingEnabled = false): OutcomesProps[] =>
         img: 'ducks/ducklings/duckling-2.svg',
         chance: '4%',
         level: 20,
-        newChance: newOutcomes(thanskgivingEnabled).GENESIS,
     },
     {
         title: 'duckling',
         img: 'ducks/ducklings/duckling-3.svg',
         chance: '5%',
         level: 40,
-        newChance: newOutcomes(thanskgivingEnabled).GENESIS,
     },
     {
         title: 'art_mutarium_d',
@@ -523,14 +515,13 @@ const rebirthOutcomesFelines = (thanskgivingEnabled = false): OutcomesProps[] =>
     },
 ];
 
-const rebirthOutcomes: (thanksgivingEnabled: boolean) => Record<AnimalType, OutcomesProps[]> = (
-    thanksgivingEnabled = false,
-) => ({
-    [AnimalType.DUCKS]: rebirthOutcomesDucks(thanksgivingEnabled),
-    [AnimalType.TURTLES]: rebirthOutcomesTurtles(thanksgivingEnabled),
-    [AnimalType.CANINES]: rebirthOutcomesCanines(thanksgivingEnabled),
-    [AnimalType.FELINES]: rebirthOutcomesFelines(thanksgivingEnabled),
+const rebirthOutcomes: Record<AnimalType, OutcomesProps[]> = {
+    [AnimalType.DUCKS]: rebirthOutcomesDucks,
+    [AnimalType.TURTLES]: rebirthOutcomesTurtles,
+    [AnimalType.CANINES]: rebirthOutcomesCanines,
+    [AnimalType.FELINES]: rebirthOutcomesFelines,
+    [AnimalType.EAGLES]: [],
     [AnimalType.MUTANTS]: [],
-});
+};
 
 export default rebirthOutcomes;

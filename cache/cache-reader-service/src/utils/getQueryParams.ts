@@ -120,12 +120,7 @@ const getQueryParams = <Fields extends Record<string, FieldProps>>(
         }
 
         if (type === 'JSON') {
-            let parse;
-            try {
-                parse = JSON.parse(value as string);
-            } catch (error) {
-                parse = value;
-            }
+            const parse = typeof value === 'string' ? JSON.parse(value) : value;
             return {
                 ...result,
                 [fieldName]: parse,

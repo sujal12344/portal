@@ -2,13 +2,20 @@ import { FC, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
-import { CANINE_COLORS, DUCK_COLORS, FELINE_COLORS, MUTANT_COLORS, TURTLE_COLORS } from '$shared/constants';
+import {
+    CANINE_COLORS,
+    DUCK_COLORS,
+    EAGLE_COLORS,
+    FELINE_COLORS,
+    MUTANT_COLORS,
+    TURTLE_COLORS,
+} from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import type { AssetDetails, ILastBlockHeader, NftName, WithRarityParams } from '$shared/types';
 import { AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
-import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -27,6 +34,7 @@ import felinesService from '$/services/api/felines';
 import mutantsService from '$/services/api/mutants';
 
 import st from '../AnimalBreedingPage.module.scss';
+import eaglesService from '$/services/api/eagles';
 
 interface State {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -86,6 +94,11 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
                 handleAnimalType = ANIMAL_PREFIXES.FELI;
                 color = FELINE_COLORS;
                 break;
+            case AnimalType.EAGLES:
+                animalService = eaglesService;
+                handleAnimalType = ANIMAL_PREFIXES.EAGL;
+                color = EAGLE_COLORS;
+                break;
             case AnimalType.MUTANTS:
                 authentication = authService.finishMutantHatching;
                 animalService = mutantsService;
@@ -104,7 +117,7 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
                 handleAnimalType,
                 true,
             );
-            OpenSwalWrapper(SwalType.ClaimLoader);
+            openSwalWrapper(SwalType.ClaimLoader);
             const { fetchDetails } = await waitForTransaction();
 
             animalData = await animalService.getOneBreedingAnimal(address, txId);
@@ -127,7 +140,7 @@ const HatchingBreedingAnimal: FC<Props> = ({ animal, updatePageData, lastBlock, 
             }
 
             if (animalData) {
-                OpenSwalWrapper(SwalType.Simple, {
+                openSwalWrapper(SwalType.Simple, {
                     title: t('breeding.hatching_success_message', {
                         animalType: singularize(t(`animals.${animalType}`)),
                     }),

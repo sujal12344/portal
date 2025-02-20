@@ -1,7 +1,7 @@
 import { getAddress } from '$shared/domain/constants';
 import CommonFelinesService from '$shared/services/felines/CommonFelinesService';
 import { Pagination, Sort } from '$shared/types';
-import { EnrichedFeline, Feline } from '$shared/types/cache-api';
+import { Animal, EnrichedAnimal } from '$shared/types/cache-api';
 import { API_URL, APP_URL, IMAGES_SERVICE_URL } from '../constants';
 import assetsService from './AssetsService';
 import auctionService from './AuctionService';
@@ -51,7 +51,7 @@ class BackendFelinesService extends CommonFelinesService {
             details?: boolean;
         },
         sort?: Sort,
-    ): Promise<{ data: EnrichedFeline[] | Feline[]; pagination: Pagination }> => {
+    ): Promise<{ data: Animal[]; pagination: Pagination }> => {
         const { unlocked, on, rentedByMe, size, page } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersFelines(
             address,
@@ -62,7 +62,7 @@ class BackendFelinesService extends CommonFelinesService {
         if (!rentedByMe) {
             const eggPrdInfo = await this.farmingService.addFarmingProductionAlternate(data);
             return {
-                data: eggPrdInfo as EnrichedFeline[],
+                data: eggPrdInfo as EnrichedAnimal[],
                 pagination,
             };
         }

@@ -31,12 +31,11 @@ import MutantsAchievementsProcessor from '../achievements/MutantsAchievementsPro
 import TurtlesAchievementsProcessor from '../achievements/TurtleAchievementsProcessor';
 import { sendMessage } from '../telegram';
 import getAnimalsParents from './getAnimalsParents';
-import getMutantsParents from './getMutantsParents';
-import getTurtlesParents from './getTurtlesParents';
 import setAnimalParentingRelations from './setAnimalParentingRelations';
 import setMutantsParentingRelations from './setMutantsParentingRelations';
 import { updateParentsAnimals } from './setOffsprigRelations';
 import setTurtlesParentingRelations from './setTurtlesParentingRelations';
+import { AnimalPrefixes } from '../../../../cache-common/types';
 import { DuckProps } from '../../../../cache-common/models';
 
 const DUCK_INCUBATOR_DAPP_ADDRESS = configService.getValue('DUCK_INCUBATOR_DAPP_ADDRESS');
@@ -191,7 +190,9 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             .get();
         const startHatchingTxId = finishDuckHatching?.args[0]?.toString();
 
-        const parents = startHatchingTxId ? await getTurtlesParents(transaction, startHatchingTxId) : [];
+        const parents = startHatchingTxId
+            ? await getAnimalsParents(transaction, startHatchingTxId, TURTLES_BREEDER_DAPP_ADDRESS, AnimalPrefixes.TRTL)
+            : [];
 
         const basePower = calculateTurtleBasePower(genotype);
 
@@ -240,7 +241,9 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         const issueNumber = (await mutantsRepository.getLastIssuedNumber()) + 1;
         const finishMutantHatching = ifInvokedBy(MUTANT_BREEDING_DAPP_ADDRESS).methods('finishMutantHatching').get();
         const startHatchingTxId = finishMutantHatching?.args[0]?.toString();
-        const parents = startHatchingTxId ? await getMutantsParents(transaction, startHatchingTxId) : [];
+        const parents = startHatchingTxId
+            ? await getAnimalsParents(transaction, startHatchingTxId, TURTLES_BREEDER_DAPP_ADDRESS, AnimalPrefixes.MTNT)
+            : [];
 
         await mutantsRepository.upsertMutantProps({
             assetId,
@@ -288,6 +291,10 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             if (animal === 'FELI') {
                 localCache.lastIssuedFelineNumber += 1;
                 issueNumber = localCache.lastIssuedFelineNumber;
+            }
+            if (animal === 'EAGL') {
+                localCache.lastIssuedEagleNumber += 1;
+                issueNumber = localCache.lastIssuedEagleNumber;
             }
         } else {
             issueNumber = animalResponse.issueNumber;

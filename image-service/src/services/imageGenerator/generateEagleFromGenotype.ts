@@ -35,18 +35,18 @@ ${contents}
 const generateEagleFromGenotype = (
     eagleGenotype: string,
     options: {
-        stakeItemColor?: string;
+        garageColor?: string;
         world?: Worlds;
         items?: DuckConnections;
         grayscale?: boolean;
     } = {},
 ): string => {
-    const { stakeItemColor, grayscale } = options;
+    const { garageColor, grayscale } = options;
 
     try {
         const stakeItemProperties = new StakeItemImageGenerator({
             animalGenotype: eagleGenotype,
-            stakingItemColor: stakeItemColor,
+            stakingItemColor: garageColor,
             animalPath: AnimalPaths.EAGLE,
         }).getProperties();
 

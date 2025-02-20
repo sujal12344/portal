@@ -12,3 +12,4 @@ export { default as generateFelineFromGenotype } from './generateFelinesFromGeno
 export { default as generateEagleFromGenotype } from './generateEagleFromGenotype';
 export { default as getDocking } from './getDocking';
 export { default as getBattleground } from './getBattleground';
+export { default as getGarage } from './getGarage';

@@ -32,6 +32,7 @@ export enum EItemTypes {
     CANINES = 'canines',
     FELINES = 'felines',
     MUTANTS = 'mutants',
+    EAGLES = 'eagles',
     ITEMS = 'items',
     STORE = 'store',
 }

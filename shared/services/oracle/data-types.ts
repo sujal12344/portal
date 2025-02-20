@@ -32,6 +32,7 @@ export type ExtraFeeRemove = ContractIntegerData<'static_extraFeeRemove'>;
 export type TurtleIncubationFee = ContractIntegerData<'static_turtleIncubationFee'>;
 export type CanineIncubationFee = ContractIntegerData<'static_canineIncubationFee'>;
 export type FelineIncubationFee = ContractIntegerData<'static_felineIncubationFee'>;
+export type EagleIncubationFee = ContractIntegerData<'static_eagleIncubationFee'>;
 export type TurtleSpiceRebirthPrice = ContractIntegerData<'static_turtleSpiceRebirthPrice'>;
 export type TurtleWavesRebirthPrice = ContractIntegerData<'static_turtleWavesRebirthPrice'>;
 export type TurtleEggRebirthPrice = ContractIntegerData<'static_turtleEggRebirthPrice'>;
@@ -42,6 +43,7 @@ export type PerchPrice = ContractIntegerData<'static_perchFee'>;
 export type MutariumPrice = ContractIntegerData<'static_mutariumFee'>;
 export type PerchPriceCanine = ContractIntegerData<'static_caninePerchFee'>;
 export type PerchPriceFeline = ContractIntegerData<'static_felinePerchFee'>;
+export type PerchPriceEagle = ContractIntegerData<'static_eaglePerchFee'>;
 export type AllData =
     | AccBoosterAddress
     | AuctionsAddress
@@ -75,6 +77,7 @@ export type AllData =
     | TurtleIncubationFee
     | CanineIncubationFee
     | FelineIncubationFee
+    | EagleIncubationFee
     | TurtleSpiceRebirthPrice
     | TurtleWavesRebirthPrice
     | TurtleEggRebirthPrice
@@ -84,7 +87,8 @@ export type AllData =
     | PerchPrice
     | MutariumPrice
     | PerchPriceCanine
-    | PerchPriceFeline;
+    | PerchPriceFeline
+    | PerchPriceEagle;
 
 type GetKey<T> = T extends `static_${infer K}` ? K : never;
 

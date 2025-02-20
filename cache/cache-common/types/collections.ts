@@ -1,3 +1,5 @@
+import { AnimalPrefixes } from './nfts';
+
 export interface IOneContractStateKey {
     contract: string;
     key: string;
@@ -50,7 +52,7 @@ export type AppConfig = {
 };
 
 export interface IBreeding {
-    assetType: 'DUCK' | 'TRTL' | 'CANI' | 'FELI' | 'MTNT';
+    assetType: AnimalPrefixes;
     asset1Id: string;
     asset2Id: string;
     timestamp: Date;
@@ -59,7 +61,7 @@ export interface IBreeding {
 }
 
 export interface IHatches {
-    assetType: 'DUCK' | 'TRTL' | 'FELI' | 'CANI' | 'MTNT';
+    assetType: AnimalPrefixes;
     assetId: string;
     timestamp: Date;
     issueHeight: number;
@@ -67,7 +69,7 @@ export interface IHatches {
 }
 
 export interface IRebirths {
-    assetType: 'DUCK' | 'TRTL' | 'FELI' | 'CANI';
+    assetType: AnimalPrefixes;
     assetId: string;
     timestamp: Date;
     issueHeight: number;

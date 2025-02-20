@@ -16,8 +16,8 @@ import { showSuccessMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
 import { EDuckTabs } from '$/types/duck';
 import showError from '$/utils/showError';
-
-import { useImageCacheReset } from '../../hooks';
+import { useSetRecoilState } from 'recoil';
+import { duckPageRefetchAtom } from '../../config';
 
 const useHuntHandlers = (): { handleSend: () => void; handleBuyAndSend: () => void } => {
     const history = useHistory();
@@ -25,8 +25,7 @@ const useHuntHandlers = (): { handleSend: () => void; handleBuyAndSend: () => vo
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
-    const imageCacheReset = useImageCacheReset();
-
+    const setTs = useSetRecoilState(duckPageRefetchAtom);
     const { data: { assetId, name } = { assetId: '' } } = useDuckDetailsV2(nftId);
 
     const authType = useSelector(authTypeSelector);
@@ -42,9 +41,7 @@ const useHuntHandlers = (): { handleSend: () => void; handleBuyAndSend: () => vo
             );
 
             await waitForTransaction();
-            imageCacheReset();
-            await queryClient.invalidateQueries(['duck-details', nftId]);
-
+            setTs(Date.now());
             history.replace(generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
 
             showSuccessMessage(t, 'portfolio.sent_to_duck_hunt', { duckName: name });
@@ -68,7 +65,7 @@ const useHuntHandlers = (): { handleSend: () => void; handleBuyAndSend: () => vo
             );
 
             await waitForTransaction();
-            imageCacheReset();
+            setTs(Date.now());
             await queryClient.invalidateQueries(['duck-details', nftId]);
             history.replace(generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
 

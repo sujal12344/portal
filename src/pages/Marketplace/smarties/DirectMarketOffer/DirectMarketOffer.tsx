@@ -34,7 +34,7 @@ const DirectMarketOffer = ({ itemType }: Props): JSX.Element => {
     const { price, assetName: priceAssetName, growPercentage } = useDirectMarketItemPrice(itemType);
     const buy = useDirectBuy(itemType);
     const buyMultiple = useBatchBuy(itemType, selectedValue as integer);
-    const type = useMemo(() => itemType.replace('-', '_').toLowerCase(), [itemType]);
+    const type = useMemo(() => itemType.replaceAll('-', '_').toLowerCase(), [itemType]);
     const title = useMemo(() => t(`artefacts.types.${type}.title`), [t, type]);
     let description = <Trans i18nKey={`artefacts.types.${type}.description`} />;
 

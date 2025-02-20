@@ -36,7 +36,7 @@ const Strategies: FC<IProps> = ({ className }) => {
                         guide: (
                             <ExternalLink
                                 className={st.externalLink}
-                                href={getUrl(ROUTES.GUIDE, { tab: GuideEnum.DUCKS })}
+                                href={getUrl(ROUTES.GUIDE, { tab: GuideEnum.ANIMALS })}
                             />
                         ),
                     }}

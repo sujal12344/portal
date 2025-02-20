@@ -8,6 +8,7 @@ import { singularize } from '$shared/utils';
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
 import canineShadow from '$/assets/svg/canine-shadow.svg';
 import felineShadow from '$/assets/svg/feline-shadow.svg';
+import eagleShadow from '$/assets/svg/eagle-shadow.svg';
 import { CardTemplate } from '$/components/Cards/Card';
 
 import st from '../AnimalBreedingPage.module.scss';
@@ -53,6 +54,9 @@ const AnimalBreedingCard = ({
             break;
         case 'felines':
             cardTemplateImage = felineShadow;
+            break;
+        case 'eagles':
+            cardTemplateImage = eagleShadow;
             break;
         case 'mutants':
             cardTemplateImage = shelf === 1 ? '/ducks/hatched.svg' : turtleShadow;
@@ -100,6 +104,7 @@ const AnimalBreedingCard = ({
                         [st.scaledCard]: path === 'mutants' && shelf === 2,
                         [st.canineCard]: path === 'canines',
                         [st.felineCard]: path === 'felines',
+                        [st.eagleCard]: path === 'eagles',
                     })}
                 />
             )}

@@ -18,7 +18,9 @@ import { EDuckTabs } from '$/types/duck';
 import getUrl from '$/utils/getUrl';
 import showError from '$/utils/showError';
 
-import { useCollectiveFarm, useImageCacheReset } from '../../hooks';
+import { useCollectiveFarm } from '../../hooks';
+import { useSetRecoilState } from 'recoil';
+import { duckPageRefetchAtom } from '../../config';
 
 type TUseWars = {
     currentFarm: CollectiveFarmBalance | undefined;
@@ -38,7 +40,7 @@ const useWars = (): TUseWars => {
     const { data: { assetId = '', name } = {} } = useDuckDetailsV2(nftId);
 
     const authType = useSelector(authTypeSelector);
-    const imageCacheReset = useImageCacheReset();
+    const setTs = useSetRecoilState(duckPageRefetchAtom);
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
     const { currentFarm, setCurrentFarm, handleChangeFarm } = useCollectiveFarm();
@@ -60,7 +62,7 @@ const useWars = (): TUseWars => {
             );
 
             await waitForTransaction();
-            imageCacheReset();
+            setTs(Date.now());
             handleChangeFarm();
 
             history.push(getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));

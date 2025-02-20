@@ -85,7 +85,6 @@ export interface TurtleProps {
 
 export interface MutantProps {
     assetId: string;
-    oldRarity: number;
     rarity: number;
     issueNumber: number;
     achievements: string[];
@@ -105,7 +104,6 @@ export interface AnimalProps {
     parents: string[];
     genotype: string;
     offspring?: string;
-    grownFrom?: string;
     productivity?: number;
     basePower?: number;
     farmingPower?: number;

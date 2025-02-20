@@ -12,4 +12,5 @@ export * from './farms';
 export * from './canine';
 export * from './feline';
 export * from './mutants';
+export * from './eagles';
 export * from './animals';

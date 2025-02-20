@@ -8,7 +8,7 @@ import { DUCK_COLORS } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
 // import { RentalDuckStatus } from '$shared/types/marketplaces';
 import { getAddress } from '$shared/domain/constants';
-import { AnimalType } from '$shared/types/animals';
+import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 
 import { Props as ButtonProps } from '$/components/common/Button';
@@ -98,17 +98,10 @@ const DuckV2: FC<IProps> = (props) => {
     const [cacheTs, setCacheTs] = useState(0);
     const { t } = useTranslation();
 
-    const {
-        bgColor,
-        color = '',
-        animalDetails,
-        generationName,
-        generationNumber,
-        genoType,
-    } = useAnimalParamsV2(params, AnimalType.DUCKS, undefined, { cacheTs }) || {};
+    const { data } = useAnimalParamsV2(params, AnimalType.DUCKS, undefined, { cacheTs }) || {};
 
     const href = to || getUrl(ROUTES.DUCK, { nftId: assetId, tab: EDuckTabs.MAIN });
-    const { name: title, image } = animalDetails || {};
+    const { name: title, image } = data?.animalDetails || {};
     let huntData;
     const fp = farmingPower || farmingParams?.estimatedFarmingPower;
     if (!withoutExtra) {
@@ -133,11 +126,11 @@ const DuckV2: FC<IProps> = (props) => {
 
     const tagsParams = {
         assetId,
-        bgColor,
+        bgColor: data?.bgColor,
         canBreed,
         duckNumber: params.issueNumber,
-        generationName,
-        generationNumber,
+        generationName: data?.generationName,
+        generationNumber: data?.generationNumber,
         name,
         rarity: oldRarity,
         rarityColor: getRarityColor(oldRarity),
@@ -170,7 +163,12 @@ const DuckV2: FC<IProps> = (props) => {
     });
 
     const Component = withoutAuth ? CardTemplate : Card;
-    const bg = isBirthdayEvent() ? `center / cover url("/ducks/birthday-bg/${color}.svg")` : `#${DUCK_COLORS[color]}`;
+    const bg =
+        data && isBirthdayEvent()
+            ? `center / cover url("/ducks/birthday-bg/${data.color}.svg")`
+            : data
+              ? `#${DUCK_COLORS[data.color]}`
+              : '';
 
     const defaultFooter = {
         buttonSize,
@@ -204,10 +202,10 @@ const DuckV2: FC<IProps> = (props) => {
             secondSectionClassName={secondSectionClassName}
             isAuth={isAuth}
             background={bg}
-            coverClassName={cn({ [st.video]: genoType === 'WWWWWZOE' }, imageClassName)}
+            coverClassName={cn({ [st.video]: data?.genoType === 'WWWWWZOE' }, imageClassName)}
             cover={
                 <>
-                    <DuckCoverContent genoType={genoType} image={image} title={title} />
+                    <DuckCoverContent genoType={data?.genoType} image={image} title={title} />
                     {overlay}
                 </>
             }
@@ -215,7 +213,11 @@ const DuckV2: FC<IProps> = (props) => {
             footer={footer || defaultFooter}
             {...{
                 secondSection:
-                    genoType === 'WWWWSXSR' ? <DuckSoundPlayer audioSrc="/audio/duck_WWWWSXSR.mp3" /> : secondSection,
+                    data?.genoType === 'WWWWSXSR' ? (
+                        <DuckSoundPlayer audioSrc="/audio/duck_WWWWSXSR.mp3" />
+                    ) : (
+                        secondSection
+                    ),
             }}
             {...(!withoutLink && { to: href })}
             {...(onClick && {

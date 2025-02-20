@@ -1,14 +1,14 @@
-// import stakeitemAImage from '../../assets/eagles/parts/stakeItems/A/styles.css';
-// import stakeitemAStyles from '../../assets/eagles/stakeItems/A/styles.css';
+import garageAImage from '../../assets/eagles/garages/A/styles.css';
+import garageAStyles from '../../assets/eagles/garages/A/styles.css';
 
-// import stakeitemBImage from '../../assets/eagles/stakeItems/B/image.svg';
-// import stakeitemBStyles from '../../assets/eagles/stakeItems/B/styles.css';
+import garageBImage from '../../assets/eagles/garages/B/image.svg';
+import garageBStyles from '../../assets/eagles/garages/B/styles.css';
 
-// import stakeitemCImage from '../../assets/eagles/stakeItems/C/image.svg';
-// import stakeitemCStyles from '../../assets/eagles/stakeItems/C/styles.css';
+import garageCImage from '../../assets/eagles/garages/C/image.svg';
+import garageCStyles from '../../assets/eagles/garages/C/styles.css';
 
-// import stakeitemDImage from '../../assets/eagles/stakeItems/D/image.svg';
-// import stakeitemDStyles from '../../assets/eagles/stakeItems/D/styles.css';
+import garageDImage from '../../assets/eagles/garages/D/image.svg';
+import garageDStyles from '../../assets/eagles/garages/D/styles.css';
 
 import eagleOnHeadA from '../../assets/eagles/parts/on-head/A.svg';
 import eagleOnHeadB from '../../assets/eagles/parts/on-head/B.svg';
@@ -65,24 +65,24 @@ import eagleStylesB from '../../assets/styles/EAGL-B.css';
 import eagleStylesC from '../../assets/styles/EAGL-C.css';
 import eagleStylesD from '../../assets/styles/EAGL-D.css';
 
-// export const STAKEITEMS = {
-//     A: {
-//         styles: stakeitemAStyles,
-//         image: stakeitemAImage,
-//     },
-//     B: {
-//         styles: stakeitemBStyles,
-//         image: stakeitemBImage,
-//     },
-//     C: {
-//         styles: stakeitemCStyles,
-//         image: stakeitemCImage,
-//     },
-//     D: {
-//         styles: stakeitemDStyles,
-//         image: stakeitemDImage,
-//     },
-// };
+export const garageS = {
+    A: {
+        styles: garageAStyles,
+        image: garageAImage,
+    },
+    B: {
+        styles: garageBStyles,
+        image: garageBImage,
+    },
+    C: {
+        styles: garageCStyles,
+        image: garageCImage,
+    },
+    D: {
+        styles: garageDStyles,
+        image: garageDImage,
+    },
+};
 
 export const EAGLE_PARAMETER = {
     onHead: {

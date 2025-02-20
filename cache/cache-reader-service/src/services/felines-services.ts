@@ -4,9 +4,9 @@ import NotFoundException from '../exceptions/NotFoundException';
 import felinesRepository from '../repository/felines-repository';
 import type { External, Internal, Paged, Pagination, Sort, UserAnimalsFilters } from '../types';
 
-const convertFelineProps = (felineProps: Internal.FelineProps): External.AnimalProps => ({
+const convertFelineProps = (felineProps: Internal.AnimalProps): External.AnimalProps => ({
     assetId: felineProps.assetId,
-    rarity: felineProps.generation === 'J' ? 100 : calculateRarity(felineProps.felinesWithSameGenesTemplate),
+    rarity: felineProps.generation === 'J' ? 100 : calculateRarity(felineProps.animalWithSameGenotype),
     canBreed: !felineProps.offspring && felineProps.generation !== 'J',
     offspring: felineProps.offspring,
     parents: felineProps.parents,
@@ -18,7 +18,7 @@ const convertFelineProps = (felineProps: Internal.FelineProps): External.AnimalP
     farmingPower: felineProps.farmingPower,
 });
 
-const convertFeline = (feline: Internal.FelineEntity): External.AnimalEntity => ({
+const convertFeline = (feline: Internal.AnimalEntity): External.AnimalEntity => ({
     ...convertFelineProps(feline),
     assetId: feline.assetId,
     issueHeight: feline.issueHeight,
@@ -40,7 +40,7 @@ export const getOneFeline = async (assetId: string) => {
         throw new NotFoundException(`Feline with assetId ${assetId} cannot be found`);
     }
 
-    return convertFeline(feline as unknown as Internal.FelineEntity);
+    return convertFeline(feline as unknown as Internal.AnimalEntity);
 };
 
 export const getUsersFelines = async (

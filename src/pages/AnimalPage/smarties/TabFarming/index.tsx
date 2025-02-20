@@ -22,10 +22,11 @@ import { TRANSACTION_FEE } from '../../config';
 import { useOwnedByCurrentAddress } from '../../hooks';
 import ListStakingItems from '../StakingItem/ListStakingItem/listStakingItem';
 import st from './TabFarming.module.scss';
-import GUIDE_TEXT from './config';
+import guideText from './config';
 import useFarmingHandlers from './hooks';
 import useAuth from '$/hooks/useAuth';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
+import { OracleData } from '$shared/services/oracle';
 
 type TabFarmingProps = {
     animal: AnimalType;
@@ -40,10 +41,10 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
     useEffect(() => {
         changeNftId(nftId);
     }, [changeNftId, nftId]);
-    const { data: price } = useOracleStaticValue(`${animalName}PerchFee` as 'caninePerchFee' | 'felinePerchFee');
+    const { data: price } = useOracleStaticValue(`${animalName}PerchFee` as keyof OracleData);
     const { data: stakingItemPrice } = useStakingItemPrice(Number(price));
     const isOwnedByCurrentAddress = useOwnedByCurrentAddress(animal);
-    const discountedPrice = useDiscountedPrice(price);
+    const discountedPrice = useDiscountedPrice(price as integer | undefined);
     const { handleSend, handleBuyAndSend } = useFarmingHandlers(animal);
     const stakingItemPriceFormatting = Number(stakingItemPrice) / 1e8;
     const priceWithCuppon = Number(discountedPrice.spentCoupons) / 1e8;
@@ -84,7 +85,7 @@ const TabFarming: FC<TabFarmingProps> = ({ animal, data }: TabFarmingProps) => {
                 </Title>
 
                 <BulletList
-                    items={GUIDE_TEXT(animalName, stakingItemPriceFormatting, priceWithCuppon)}
+                    items={guideText(animalName, stakingItemPriceFormatting, priceWithCuppon)}
                     className={st.list}
                 />
 

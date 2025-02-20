@@ -4,7 +4,6 @@ import { Trans, useTranslation } from 'react-i18next';
 import { generatePath, useLocation } from 'react-router';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
-import { IArtefact } from '$shared/types';
 import { AnimalColorsProps, AnimalType, HatchingAnimalsParams } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
@@ -12,17 +11,18 @@ import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';
 import canineShadow from '$/assets/svg/canine-shadow.svg';
 import felineShadow from '$/assets/svg/feline-shadow.svg';
 import mutantShadow from '$/assets/svg/mutant-shadow.svg';
+import eagleShadow from '$/assets/svg/eagle-shadow.svg';
 import Swal from '$/components/Swal';
 import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
 import { ROUTES } from '$/constants';
-import useArtefactUser from '$/hooks/items/useArtefactUser';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useFreeGene from '$/hooks/useFreeGene';
 import { claimContext } from '$/pages/AnimalBreedingPage/context';
 import AnimalPreview from '$/pages/HatchAnimalPage/AnimalPreview';
 import { showSuccessMessage } from '$/services/utils';
+import questionMark from '$/assets/svg/tooltip.svg';
 
 import { Card } from '../Card';
 import st from './HatchedAnimalCard.module.scss';
@@ -124,7 +124,7 @@ const HatchedAnimalCard: FC<IProps> = ({
             />
         ),
         [AnimalType.TURTLES]: (
-            <img src={turtleShadow} alt="Turtle Cover" className={cn(st.img, imgClassName)} style={{ scale: '3' }} />
+            <img src={turtleShadow} alt="Turtle Cover" className={cn(st.img, imgClassName, st.imgTrtl)} />
         ),
         [AnimalType.MUTANTS]: (
             <img src={mutantShadow} alt="Mutant Cover" className={cn(st.img, st.imgBigger, imgClassName)} />
@@ -139,6 +139,10 @@ const HatchedAnimalCard: FC<IProps> = ({
         [AnimalType.FELINES]: (
             <img src={felineShadow} alt="Feline Cover" className={cn(st.img, st.imgBigger, imgClassName)} />
         ),
+        [AnimalType.EAGLES]: (
+            <img src={eagleShadow} alt="Eagle Cover" className={cn(st.img, st.imgBigger, st.imgEagl, imgClassName)} />
+        ),
+        default: <img src={questionMark} alt="Question Mark" className={cn(st.img, st.tooltipImg, imgClassName)} />,
     };
 
     return (
@@ -146,7 +150,7 @@ const HatchedAnimalCard: FC<IProps> = ({
             <Card
                 isAuth
                 className={cn(st.card, className)}
-                cover={ImageCover[animalTypeUpper]}
+                cover={ImageCover[animalTypeUpper] || ImageCover.default}
                 footer={{
                     text: <Trans i18nKey={`${animalType}_incubator.claim.claim_btn_ready`} />,
                     className: st.footer,

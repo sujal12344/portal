@@ -2,9 +2,7 @@ import { AnyObject, PipelineStage } from 'mongoose';
 
 import {
     LockedNftsModel,
-    Nft,
     NftOwnershipModel,
-    NftsModel,
     Perch,
     PerchesModel,
     VPerch,
@@ -13,7 +11,7 @@ import {
 
 import { totalSizeOf } from '../domain/api';
 import type { Internal, Pagination, Sort } from '../types';
-import { join, joinSingle, order, paginateNew, rebase } from '../utils/aggregate-helpers';
+import { join, joinSingle, order, paginateNew } from '../utils/aggregate-helpers';
 import { joinActiveAuction } from './canines-repository/utils';
 import { configService } from '../../../cache-common/ConfigService';
 import { ItemEntityProperPagination } from '../types/internal-entities';

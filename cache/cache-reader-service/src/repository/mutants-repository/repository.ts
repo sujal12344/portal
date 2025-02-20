@@ -8,7 +8,6 @@ import {
 
 import { configService } from '../../../../cache-common/ConfigService';
 import type { Internal, Pagination, Sort } from '../../types';
-import { MutantProps } from '../../types/internal-entities';
 import { UserMutantsFilters } from '../../types/mutants-api';
 import { join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
 import { exists, isAddress } from '../../utils/guards';
@@ -22,6 +21,7 @@ import {
     rebaseNftWithLocks,
     userMutantsFilters,
 } from './utils';
+import { AnimalProps } from '../../types/internal-entities';
 
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 
@@ -30,7 +30,7 @@ const mutantsRepository = {
         assetIds: string[],
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.MutantEntityProperPagination[]> => {
+    ): Promise<Internal.AnimalEntityProperPagination[]> => {
         if (assetIds.length === 0) {
             return [];
         }
@@ -40,9 +40,9 @@ const mutantsRepository = {
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             ...joinSingle({ from: 'mutant-props', on: '$assetId=mutant-props.assetId', to: 'props' }),
             ...joinSingle({ from: 'auctions', on: '$assetId=auctions.assetId', to: 'auction' }),
-            ...countMutantsWithSameProp({ to: 'mutantsWithSameGenotype', path: 'props', propField: 'genotype' }),
+            ...countMutantsWithSameProp({ to: 'animalWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countMutantsWithSameProp({
-                to: 'mutantsWithSameGenesTemplate',
+                to: 'animalWithSameGenesTemplate',
                 path: 'props',
                 propField: 'genesTemplate',
             }),
@@ -59,7 +59,7 @@ const mutantsRepository = {
             }) as any;
     },
 
-    getAllMutants: async (): Promise<MutantProps[]> => {
+    getAllMutants: async (): Promise<AnimalProps[]> => {
         return MutantPropsModel.find({
             color: { $exists: true },
             description: { $exists: true },
@@ -75,7 +75,7 @@ const mutantsRepository = {
         filters?: UserMutantsFilters,
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.MutantEntityProperPagination[]> => {
+    ): Promise<Internal.AnimalEntityProperPagination[]> => {
         if (!addressId || !isAddress(addressId)) {
             return [];
         }
@@ -88,9 +88,9 @@ const mutantsRepository = {
             rebase('$nft', { ownership: { owner: '$owner' } }),
             ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
             ...joinSingle({ from: 'mutant-props', on: '$assetId=mutant-props.assetId', to: 'props' }),
-            ...countMutantsWithSameProp({ to: 'mutantsWithSameGenotype', path: 'props', propField: 'genotype' }),
+            ...countMutantsWithSameProp({ to: 'animalWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countMutantsWithSameProp({
-                to: 'mutantsWithSameGenesTemplate',
+                to: 'animalWithSameGenesTemplate',
                 path: 'props',
                 propField: 'genotype',
             }),
@@ -105,7 +105,7 @@ const mutantsRepository = {
     getMutantsOnSale: async (
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.MutantEntityProperPagination[]> => {
+    ): Promise<Internal.AnimalEntityProperPagination[]> => {
         const { page, size } = pagination ?? {};
 
         return LockedNftsModel.aggregate([
@@ -116,9 +116,9 @@ const mutantsRepository = {
             { $match: { 'ownership.owner': { $ne: '' } } },
             ...joinActiveAuction({ assetIdField: '$assetId', to: 'auction' }),
             ...joinSingle({ from: 'mutant-props', on: '$assetId=mutant-props.assetId', to: 'props' }),
-            ...countMutantsWithSameProp({ to: 'mutantsWithSameGenotype', path: 'props', propField: 'genotype' }),
+            ...countMutantsWithSameProp({ to: 'animalWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countMutantsWithSameProp({
-                to: 'mutantsWithSameGenesTemplate',
+                to: 'animalWithSameGenesTemplate',
                 path: 'props',
                 propField: 'genesTemplate',
             }),
@@ -138,7 +138,7 @@ const mutantsRepository = {
         assetIds?: string[];
         lockedOn?: string;
         includeExtinct?: boolean;
-    }): Promise<Internal.MutantProps[]> => {
+    }): Promise<Internal.AnimalProps[]> => {
         const { assetIds = [], lockedOn } = filters;
         const assetIdsFilter = lockedOn
             ? assetIds.concat((await mutantsRepository.getLockedOnDappMutants(lockedOn)).map(({ assetId }) => assetId))
@@ -146,8 +146,8 @@ const mutantsRepository = {
 
         return MutantPropsModel.aggregate([
             ...when(assetIdsFilter.length > 0, { $match: { assetId: { $in: assetIdsFilter as any } } }),
-            ...countMutantsWithSameProp({ to: 'mutantsWithSameGenotype', propField: 'genotype' }),
-            ...countMutantsWithSameProp({ to: 'mutantsWithSameGenesTemplate', propField: 'genesTemplate' }),
+            ...countMutantsWithSameProp({ to: 'animalWithSameGenotype', propField: 'genotype' }),
+            ...countMutantsWithSameProp({ to: 'animalWithSameGenesTemplate', propField: 'genesTemplate' }),
         ]);
     },
 
@@ -155,7 +155,7 @@ const mutantsRepository = {
         toDApps: string[],
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.MutantEntityProperPagination[]> => {
+    ): Promise<Internal.AnimalEntityProperPagination[]> => {
         return LockedNftsModel.aggregate([
             { $match: { dApp: { $in: toDApps as any } } },
             ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
@@ -164,9 +164,9 @@ const mutantsRepository = {
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             { $match: { 'ownership.owner': { $ne: '' } } },
             ...joinSingle({ from: 'mutant-props', on: '$assetId=mutant-props.assetId', to: 'props' }),
-            ...countMutantsWithSameProp({ to: 'mutantsWithSameGenotype', path: 'props', propField: 'genotype' }),
+            ...countMutantsWithSameProp({ to: 'animalWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countMutantsWithSameProp({
-                to: 'mutantsWithSameGenesTemplate',
+                to: 'animalWithSameGenesTemplate',
                 path: 'props',
                 propField: 'genesTemplate',
             }),

@@ -1,6 +1,9 @@
 import DECIMALS from '$shared/domain/decimals';
 import feedIcon from '$/assets/svg/FEED.svg';
 import duckIcon from '$/assets/svg/duck.svg';
+import canineIcon from '$/assets/svg/canineIcon.svg';
+import felineIcon from '$/assets/svg/felineIcon.svg';
+import eagleIcon from '$/assets/svg/eagleIcon.svg';
 import eggWithInfoIcon from '$/assets/svg/egg-with-info.svg';
 import eggIcon from '$/assets/svg/egg.svg';
 import mutantIcon from '$/assets/svg/mutantBreedingIcon.svg';
@@ -11,10 +14,12 @@ import veggWithInfoIcon from '$/assets/svg/vegg-with-info.svg';
 import veggIcon from '$/assets/svg/vegg.svg';
 import icoWaves from '$/assets/svg/waves.svg';
 import peteService from '$/services/api/pete';
+import puzzleIcon from '$/assets/svg/puzzle_logo.png';
 import { fixFloat, separateThousands } from '$/utils/formatNumber';
 import { allMutantFarmData } from '$/pages/PortfolioPage/utils/functions';
 import { AnimalType } from '$shared/types/animals';
 import ducklingIcon from '$/assets/svg/duckling.svg';
+import { PortfolioTabs } from '$/pages/PortfolioPage/utils/types';
 
 interface typeReward {
     SPICE: number;
@@ -77,7 +82,7 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
     const toClaimVegg = (Number(toClaimVeggs) / 1e8).toFixed(2);
     const shareVeggFarmingPower = (Number(veggFarmingPower) / Number(globalVeggFarmingPower)) * 100;
     const totalFeedNeededDucklings =
-        nftType === 'ducklings'
+        nftType === PortfolioTabs.DUCKLING
             ? nfts.reduce((acc, nft) => {
                   const totalFeed = acc + (nft.feedNeeded - nft.growth);
                   return totalFeed;
@@ -120,35 +125,35 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
 
     return [
         {
-            isVisible: nftType === 'ducklings',
+            isVisible: nftType === PortfolioTabs.DUCKLING,
             icon: ducklingIcon,
             value: `${nfts.length}`,
             tooltipText: 'portfolio.tooltips.ducklings_count',
             title: 'animals.ducklings',
         },
         {
-            isVisible: nftType === 'ducklings',
+            isVisible: nftType === PortfolioTabs.DUCKLING,
             icon: spiceIcon,
             value: `${totalFeedNeededDucklings.toFixed(2)}`,
             tooltipText: 'portfolio.tooltips.total_feed_needed_text',
             title: 'portfolio.tooltips.total_feed_needed',
         },
         {
-            isVisible: nftType === 'turtles',
+            isVisible: nftType === AnimalType.TURTLES,
             icon: turtleIcon,
             value: `${nfts.length}`,
             tooltipText: 'portfolio.tooltips.turtles_count',
             title: 'animals.turtles',
         },
         {
-            isVisible: nftType === 'turtles',
+            isVisible: nftType === AnimalType.TURTLES,
             icon: spiceIcon,
             value: separateThousands(Number((availableToClaimTurtle / DECIMALS.SPICE).toFixed(2))),
             tooltipText: 'portfolio.tooltips.spice_to_claim',
             title: 'portfolio.spice_to_claim',
         },
         {
-            isVisible: nftType === 'turtles',
+            isVisible: nftType === AnimalType.TURTLES,
             value: separateThousands(Number(turtleData.totalFarmingPower)),
             tooltipText: 'portfolio.tooltips.spice_farming_power',
             tooltipValues: { share: percentageTurtleUserFarm, globalTurtleFarmPower: turtleData.totalFarmingPower },
@@ -156,21 +161,21 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             title: 'portfolio.farming_power',
         },
         {
-            isVisible: nftType === 'canines',
-            icon: duckIcon,
+            isVisible: nftType === AnimalType.CANINES,
+            icon: canineIcon,
             value: nfts.length,
             tooltipText: 'portfolio.tooltips.canines_count',
             title: 'animals.canines',
         },
         {
-            isVisible: nftType === 'canines',
+            isVisible: nftType === AnimalType.CANINES,
             icon: icoWaves,
             value: stats.toClaim.toFixed(2),
             tooltipText: 'portfolio.tooltips.waves_to_claim_canines',
             title: 'portfolio.waves_to_claim',
         },
         {
-            isVisible: nftType === 'canines',
+            isVisible: nftType === AnimalType.CANINES,
             value: separateThousands(stats.totalFarmingPower),
             tooltipText: 'portfolio.tooltips.waves_farming_power',
             tooltipValues: {
@@ -181,21 +186,21 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             title: 'portfolio.farming_power',
         },
         {
-            isVisible: nftType === 'felines',
-            icon: duckIcon,
+            isVisible: nftType === AnimalType.FELINES,
+            icon: felineIcon,
             value: nfts.length,
             tooltipText: 'portfolio.tooltips.felines_count',
             title: 'animals.felines',
         },
         {
-            isVisible: nftType === 'felines',
+            isVisible: nftType === AnimalType.FELINES,
             icon: peteService.getPeteImage(),
             value: stats.toClaim.toFixed(2),
-            tooltipText: 'portfolio.tooltips.waves_to_claim_felines',
+            tooltipText: 'portfolio.tooltips.pete_to_claim_felines',
             title: 'portfolio.pete_to_claim',
         },
         {
-            isVisible: nftType === 'felines',
+            isVisible: nftType === AnimalType.FELINES,
             value: separateThousands(stats.totalFarmingPower),
             tooltipText: 'portfolio.tooltips.pete_farming_power',
             tooltipValues: { share: percentageUserFarm, globalTurtleFarmPower: stats.globalFarmingPower },
@@ -203,21 +208,43 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             title: 'portfolio.farming_power',
         },
         {
-            isVisible: nftType === 'ducks',
+            isVisible: nftType === AnimalType.EAGLES,
+            icon: eagleIcon,
+            value: nfts.length,
+            tooltipText: 'portfolio.tooltips.eagles_count',
+            title: 'animals.eagles',
+        },
+        {
+            isVisible: nftType === AnimalType.EAGLES,
+            icon: puzzleIcon,
+            value: stats.toClaim.toFixed(2),
+            tooltipText: 'portfolio.tooltips.puzzle_to_claim_eagles',
+            title: 'portfolio.puzzle_to_claim',
+        },
+        {
+            isVisible: nftType === AnimalType.EAGLES,
+            value: separateThousands(stats.totalFarmingPower),
+            tooltipText: 'portfolio.tooltips.pete_farming_power',
+            tooltipValues: { share: percentageUserFarm, globalTurtleFarmPower: stats.globalFarmingPower },
+            icon: puzzleIcon,
+            title: 'portfolio.farming_power',
+        },
+        {
+            isVisible: nftType === AnimalType.DUCKS,
             icon: duckIcon,
             value: nfts.length,
             tooltipText: 'portfolio.tooltips.ducks_count',
             title: 'portfolio.ducks_number',
         },
         {
-            isVisible: nftType === 'ducks' && tab !== 'on-vegg-farming',
+            isVisible: nftType === AnimalType.DUCKS && tab !== 'on-vegg-farming',
             icon: eggWithInfoIcon,
             value: stats.toClaim.toFixed(2),
             tooltipText: 'portfolio.tooltips.egg_to_claim',
             title: 'portfolio.egg_to_claim',
         },
         {
-            isVisible: nftType === 'ducks' && tab !== 'on-vegg-farming',
+            isVisible: nftType === AnimalType.DUCKS && tab !== 'on-vegg-farming',
             value: separateThousands(ducksEggProduction),
             tooltipText: 'portfolio.tooltips.farming_power',
             icon: eggIcon,
@@ -243,14 +270,14 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             },
         },
         {
-            isVisible: nftType === 'mutants',
+            isVisible: nftType === AnimalType.MUTANTS,
             icon: mutantIcon,
             value: nfts.length,
             tooltipText: 'portfolio.tooltips.mutants_count',
             title: 'portfolio.mutants_number',
         },
         {
-            isVisible: nftType === 'mutants',
+            isVisible: nftType === AnimalType.MUTANTS,
             icon: eggWithInfoIcon,
             value:
                 allMutantsDataFarming.totalToClaim.EGG === 0
@@ -260,7 +287,7 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             title: 'portfolio.egg_to_claim',
         },
         {
-            isVisible: nftType === 'mutants',
+            isVisible: nftType === AnimalType.MUTANTS,
             icon: veggWithInfoIcon,
             value:
                 allMutantsDataFarming.totalToClaim.VEGG === 0
@@ -270,7 +297,7 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             title: 'portfolio.vegg_to_claim',
         },
         {
-            isVisible: nftType === 'mutants',
+            isVisible: nftType === AnimalType.MUTANTS,
             icon: spiceIcon,
             value:
                 allMutantsDataFarming.totalToClaim.SPICE === 0
@@ -280,7 +307,7 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             title: 'portfolio.spice_to_claim',
         },
         {
-            isVisible: nftType === 'mutants',
+            isVisible: nftType === AnimalType.MUTANTS,
             icon: feedIcon,
             value:
                 allMutantsDataFarming.totalToClaim.FEED <= 0 ? 0 : Math.floor(allMutantsDataFarming.totalToClaim.FEED),
@@ -288,7 +315,7 @@ export const getItems = ({ nfts, nftType, tab, turtleData, availableToClaimTurtl
             title: 'portfolio.feed_to_claim',
         },
         {
-            isVisible: nftType === 'mutants',
+            isVisible: nftType === AnimalType.MUTANTS,
             value: allMutantsDataFarming.userMutantsFarmingPower,
             tooltipText: 'portfolio.tooltips.mutants_farming_power',
             tooltipValues: {

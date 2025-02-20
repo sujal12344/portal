@@ -100,7 +100,7 @@ const TurtlePage: FC<Props> = ({ withoutHeader }) => {
                             />
                         </div>
 
-                        <CosmeticItems animalType={AnimalType.TURTLES} />
+                        <CosmeticItems animalType={AnimalType.TURTLES} animalDetails={data} />
                     </div>
 
                     <div className={st.content}>

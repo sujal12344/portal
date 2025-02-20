@@ -36,6 +36,7 @@ const TURTLE_ASSET_ID = getAssetID('TURTLE');
 const LATAM_ASSET_ID = getAssetID('LATAM');
 const EGGPOINT_ASSET_ID = getAssetID('EGGPOINT');
 const DUXPLORER_ASSET_ID = getAssetID('DUXPLORER');
+const PUZZLE_ASSET_ID = getAssetID('PUZZLE');
 
 export const TOKEN_INFO: Record<keyof Assets, TokenInfo> = {
     WAVES: {
@@ -134,6 +135,12 @@ export const TOKEN_INFO: Record<keyof Assets, TokenInfo> = {
         title: 'EGG',
         cover: '/static/img/token/egg.svg',
     },
+    PUZZLE: {
+        assetId: PUZZLE_ASSET_ID,
+        decimals: DECIMALS.PUZZLE,
+        title: 'PUZZLE',
+        cover: '/static/img/token/puzzle.png',
+    },
 };
 
 const createTokenBalance =
@@ -161,6 +168,7 @@ const TOKEN_BALANCE: Record<keyof Assets, (balance: integer, price?: number) => 
     LATAM: createTokenBalance('LATAM'),
     EGGPOINT: createTokenBalance('EGGPOINT'),
     DUXPLORER: createTokenBalance('DUXPLORER'),
+    PUZZLE: createTokenBalance('PUZZLE'),
 };
 
 abstract class CommonPricesBalanceService {
@@ -209,7 +217,6 @@ abstract class CommonPricesBalanceService {
             const { data: staticState } = await fetchData(`addresses/data/${pool}?matches=static_.*?`);
             const balances = await this.getAssetBalances(pool);
             const balancesMap = balances.reduce((acc, asset) => {
-                // eslint-disable-next-line no-param-reassign
                 acc[asset.assetId] = asset.balance;
                 return acc;
             }, Object.create(null));
@@ -381,6 +388,8 @@ abstract class CommonPricesBalanceService {
     getSpicesBalance = this.getAssetBalanceNumber(SPICE_ASSET_ID);
 
     getPeteBalance = this.getAssetBalanceNumber(PETE_ASSET_ID);
+
+    getPuzzleBalance = this.getAssetBalanceNumber(PUZZLE_ASSET_ID);
 
     getXTNBalance = this.getAssetBalanceNumber(XTN_ASSET_ID);
 

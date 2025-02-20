@@ -1,4 +1,3 @@
-import { DUCK_GENERATION_NAMES } from '$shared/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { AnimalBreedingDataMatch } from '$shared/types/animals';
 import { getAddress } from '../../domain/constants';
@@ -13,8 +12,6 @@ abstract class CommonBreedingService extends CommonAnimalsBreedingService {
     protected DAPP_ADDRESS = DUCK_BREEDER_DAPP_ADDRESS;
 
     protected INCUBATOR_DAPP_ADDRESS = DUCK_INCUBATOR_DAPP_ADDRESS;
-
-    protected GENERATION_NAMES = DUCK_GENERATION_NAMES;
 
     protected ANIMAL_PREFIXES = ANIMAL_PREFIXES.DUCK;
 

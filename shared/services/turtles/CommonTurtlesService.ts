@@ -1,5 +1,5 @@
-import { TURTLE_COLORS } from '$shared/constants';
-import { TURTLE_GENERATION_NAMES, TurtleColorNames, Turtles } from '$shared/constants/turtles';
+import { ANIMAL_GENERATION_NAMES, TURTLE_COLORS } from '$shared/constants';
+import { TurtleColorNames, Turtles } from '$shared/constants/turtles';
 import { getAddress } from '$shared/domain/constants';
 import { isAddress } from '$shared/domain/guards';
 import { Worlds } from '$shared/enums';
@@ -126,18 +126,14 @@ abstract class CommonTurtlesService {
         name: string,
         connections: Omit<AnimalConnection, 'animalId'>[],
         locks: NftLocks[],
-        params: { filter?: 'grayscale'; cacheTs?: number } = {},
+        params: { filter?: 'grayscale' } = {},
     ) => {
-        return urlString(
-            `${this.IMAGES_SERVICE_URL}/api${params.cacheTs ? '/uncached' : ''}/turtles/${assetId}.svg`,
-            {
-                filter: params.filter,
-                name,
-                connections: JSON.stringify(connections),
-                locks: JSON.stringify(locks),
-            },
-            params.cacheTs ? `t=${params.cacheTs}` : '',
-        );
+        return urlString(`${this.IMAGES_SERVICE_URL}/api/turtles/${assetId}.svg`, {
+            filter: params.filter,
+            name,
+            connections: JSON.stringify(connections),
+            locks: JSON.stringify(locks),
+        });
     };
 
     getOneAnimal = async (callerAddress: addressId, hatchTxId: txId): Promise<AssetDetails & WithRarityParams> => {
@@ -194,8 +190,8 @@ abstract class CommonTurtlesService {
             name: generationName,
             number: generationNumber,
             color: bgColor,
-        } = TURTLE_GENERATION_NAMES.hasOwnProperty(generation)
-            ? TURTLE_GENERATION_NAMES[generation]
+        } = ANIMAL_GENERATION_NAMES.hasOwnProperty(generation)
+            ? ANIMAL_GENERATION_NAMES[generation]
             : { name: generation, number: 'N/A', color: 'bg-inverse' };
 
         const animalDetails = {
@@ -225,7 +221,6 @@ abstract class CommonTurtlesService {
         assetId: string,
         connections: Omit<AnimalConnection, 'animalId'>[],
         locks: NftLocks[],
-        { cacheTs }: { cacheTs?: number } = {},
     ): IAnimalsParamsFromGenotype => {
         const [, genoType, generationColor] = name.split('-');
         const generation = generationColor[0];
@@ -234,12 +229,12 @@ abstract class CommonTurtlesService {
             name: generationName,
             number: generationNumber,
             color: bgColor,
-        } = TURTLE_GENERATION_NAMES.hasOwnProperty(generation)
-            ? TURTLE_GENERATION_NAMES[generation]
+        } = ANIMAL_GENERATION_NAMES.hasOwnProperty(generation)
+            ? ANIMAL_GENERATION_NAMES[generation]
             : { name: generation, number: 'N/A', color: 'bg-inverse' };
 
         const animalDetails = {
-            image: this.getAnimalImageByData(assetId, name, connections, locks, { cacheTs }),
+            image: this.getAnimalImageByData(assetId, name, connections, locks),
             name: this.getAnimalNameFromGene(genoType),
         };
         const fullColor = TURTLE_COLORS[color];
@@ -311,7 +306,7 @@ abstract class CommonTurtlesService {
     };
 
     isLastGeneration = (name: string) =>
-        this.getAnimalGeneration(name) === Object.keys(TURTLE_GENERATION_NAMES).sort().reverse()[0];
+        this.getAnimalGeneration(name) === Object.keys(ANIMAL_GENERATION_NAMES).sort().reverse()[0];
     addAchievements = async <T extends { assetId: assetId }>(nfts: T[]): Promise<Array<T & WithAchievements>> => {
         const achievements = await this.scanService.fetchAchievementsForTurtles(nfts);
         return nfts.map((nft) => ({

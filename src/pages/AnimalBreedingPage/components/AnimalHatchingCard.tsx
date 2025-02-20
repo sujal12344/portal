@@ -12,6 +12,7 @@ import { usePageData as useTurtlePageData } from '$/pages/HatchTurtlePage/hooks'
 import { breedingContext, claimContext } from '../context';
 import { usePageData as useMutantPageData } from '../smarties/useMutantPageData';
 import HatchingBreedingAnimal from './HatchingBreedingAnimal';
+import useEaglePageData from '$/pages/HatchEaglePage/hooks/usePageData';
 
 const TagBreeding = ({ lastBlock, breeding, updatePageData, refetchBreeding, path }): JSX.Element => {
     const hasValueToShow = () => lastBlock && breeding && breeding.length > 0;
@@ -149,6 +150,34 @@ const FelineHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: bool
     );
 };
 
+const EagleHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: boolean }): JSX.Element => {
+    const { setUpdatePageData } = useContext(claimContext);
+    const {
+        breedingEagles = [],
+        lastBlock: eagleLastBlock,
+        updatePageData: felinesUpdatePageData,
+        refetchBreeding,
+    } = useEaglePageData();
+
+    useEffect(() => {
+        setUpdatePageData(felinesUpdatePageData);
+        (async () => {
+            refetchBreeding();
+        })();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [onRefetch]);
+
+    return (
+        <TagBreeding
+            breeding={breedingEagles}
+            lastBlock={eagleLastBlock}
+            updatePageData={felinesUpdatePageData}
+            path={path}
+            refetchBreeding={refetchBreeding}
+        />
+    );
+};
+
 const MutantHatchingCard = ({ path, onRefetch }: { path: string; onRefetch: boolean }): JSX.Element => {
     const {
         breedingMutants = [],
@@ -184,6 +213,7 @@ const AnimalHatchingCard = ({ path }: { path: string }): JSX.Element | null => {
         canines: <CanineHatchingCard path={path} onRefetch={refetchBreedingCards} />,
         felines: <FelineHatchingCard path={path} onRefetch={refetchBreedingCards} />,
         mutants: <MutantHatchingCard path={path} onRefetch={refetchBreedingCards} />,
+        eagles: <EagleHatchingCard path={path} onRefetch={refetchBreedingCards} />,
     };
     return cardByType[path];
 };

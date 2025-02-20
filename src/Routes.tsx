@@ -48,12 +48,14 @@ const Routes = ({ location }) => (
             <Route path={ROUTES.TURTLE} component={AppRoutes} />
             <Route path={ROUTES.CANINE} component={AppRoutes} />
             <Route path={ROUTES.FELINE} component={AppRoutes} />
+            <Route path={ROUTES.EAGLE} component={AppRoutes} />
             <Route path={ROUTES.GUIDE} component={AppRoutes} />
             <Route path={ROUTES.ONBOARDING} component={AppRoutes} />
             <Route path={ROUTES.HATCH_DUCK} component={AppRoutes} />
             <Route path={ROUTES.HATCH_TURTLE} component={AppRoutes} />
             <Route path={ROUTES.HATCH_CANINE} component={AppRoutes} />
             <Route path={ROUTES.HATCH_FELINE} component={AppRoutes} />
+            <Route path={ROUTES.HATCH_EAGLE} component={AppRoutes} />
             <Route path={ROUTES.SETTINGS} component={AppRoutes} />
             <Route path={ROUTES.REFERRALS} component={AppRoutes} />
             <Route path={ROUTES.BALANCE} component={AppRoutes} />

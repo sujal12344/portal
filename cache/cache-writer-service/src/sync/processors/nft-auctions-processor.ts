@@ -4,14 +4,24 @@ import { getNumberValue } from '../../domain/converters';
 import { findDataEntryByKey } from '../../domain/filters';
 import { getInvocation } from '../../domain/updates';
 import auctionsRepository from '../../repositories/auctions';
+import CaninesAchievementsProcessor from '../../services/achievements/CaninesAchievementsProcessor';
 import DucksAchievementsProcessor from '../../services/achievements/DucksAchievementsProcessor';
+import EaglesAchievementsProcessor from '../../services/achievements/EaglesAchievementsProcessor';
+import FelinesAchievementsProcessor from '../../services/achievements/FelinesAchievementsProcessor';
+import MutantsAchievementsProcessor from '../../services/achievements/MutantsAchievementsProcessor';
+import TurtlesAchievementsProcessor from '../../services/achievements/TurtleAchievementsProcessor';
 import { log } from '../../services/logger';
 import type { ParsedTransaction } from '../../types';
 
 const EGG_ASSET_ID = configService.getValue('EGG_ASSET_ID');
 const AUCTION_DAPP_ADDRESS = configService.getValue('AUCTION_DAPP_ADDRESS');
 
-const achievementsProcessor = DucksAchievementsProcessor.getInstance();
+const ducksAchievementsProcessor = DucksAchievementsProcessor.getInstance();
+const turtlesAchievementsProcessor = TurtlesAchievementsProcessor.getInstance();
+const caninesAchievementsProcessor = CaninesAchievementsProcessor.getInstance();
+const felinesAchievementsProcessor = FelinesAchievementsProcessor.getInstance();
+const mutantsAchievementsProcessor = MutantsAchievementsProcessor.getInstance();
+const eaglesAchievementsProcessor = EaglesAchievementsProcessor.getInstance();
 
 const processNftAuctions = async (transactions: ParsedTransaction[]) => {
     for (const transaction of transactions) {
@@ -47,7 +57,12 @@ const processNftAuctions = async (transactions: ParsedTransaction[]) => {
                         startedAt: getNumberValue(startedAtEntry),
                         status: 'open',
                     });
-                    achievementsProcessor.processNftAuctionInit(auctionId, assetId, currency);
+                    ducksAchievementsProcessor.processNftAuctionInit(auctionId, assetId, currency);
+                    turtlesAchievementsProcessor.processNftAuctionInit(auctionId, assetId, currency);
+                    caninesAchievementsProcessor.processNftAuctionInit(auctionId, assetId, currency);
+                    felinesAchievementsProcessor.processNftAuctionInit(auctionId, assetId, currency);
+                    mutantsAchievementsProcessor.processNftAuctionInit(auctionId, assetId, currency);
+                    eaglesAchievementsProcessor.processNftAuctionInit(auctionId, assetId, currency);
                 });
 
             await ifInvokedBy(AUCTION_DAPP_ADDRESS)
@@ -64,7 +79,12 @@ const processNftAuctions = async (transactions: ParsedTransaction[]) => {
                     const [auctionId] = args as [string];
 
                     await auctionsRepository.instantBuy(auctionId);
-                    await achievementsProcessor.processNftSell(auctionId, transaction.stateUpdates);
+                    await ducksAchievementsProcessor.processNftSell(auctionId, transaction.stateUpdates);
+                    await turtlesAchievementsProcessor.processNftSell(auctionId, transaction.stateUpdates);
+                    await caninesAchievementsProcessor.processNftSell(auctionId, transaction.stateUpdates);
+                    await felinesAchievementsProcessor.processNftSell(auctionId, transaction.stateUpdates);
+                    await mutantsAchievementsProcessor.processNftSell(auctionId, transaction.stateUpdates);
+                    await eaglesAchievementsProcessor.processNftSell(auctionId, transaction.stateUpdates);
                 });
 
             await ifInvokedBy(AUCTION_DAPP_ADDRESS)
@@ -97,7 +117,12 @@ const processNftAuctions = async (transactions: ParsedTransaction[]) => {
                     const [auctionId, bidId] = args as [string, string];
 
                     await auctionsRepository.acceptAuctionBid(auctionId, bidId);
-                    await achievementsProcessor.processNftSell(auctionId, transaction.stateUpdates);
+                    await ducksAchievementsProcessor.processNftSell(auctionId, transaction.stateUpdates);
+                    await turtlesAchievementsProcessor.processNftSell(auctionId, transaction.stateUpdates);
+                    await caninesAchievementsProcessor.processNftSell(auctionId, transaction.stateUpdates);
+                    await felinesAchievementsProcessor.processNftSell(auctionId, transaction.stateUpdates);
+                    await mutantsAchievementsProcessor.processNftSell(auctionId, transaction.stateUpdates);
+                    await eaglesAchievementsProcessor.processNftSell(auctionId, transaction.stateUpdates);
                 });
 
             await ifInvokedBy(AUCTION_DAPP_ADDRESS)

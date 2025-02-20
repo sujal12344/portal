@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { ANIMAL_GENERATION_NAMES } from '$shared/constants';
 import { isAddress } from '$shared/domain/guards';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import { AnimalBreedingDataMatch, HatchingAnimalsParams, PossibleAnimal } from '$shared/types/animals';
@@ -21,7 +22,7 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
     protected abstract INCUBATOR_DAPP_ADDRESS: string;
     protected abstract ANIMAL_PREFIXES: ANIMAL_PREFIXES;
     protected abstract ANIMAL_BREEDING_DATA_MATCH: AnimalBreedingDataMatch;
-    protected GENERATION_NAMES: Record<string, { name: string; number: string | number; color: string }> = {};
+    protected GENERATION_NAMES = ANIMAL_GENERATION_NAMES;
     protected abstract DUXPLORER_URL: string;
     protected abstract assetsService: CommonAssetsService;
     protected abstract transactionService: CommonTransactionService;

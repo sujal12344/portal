@@ -7,6 +7,8 @@ import { WithRentalParams } from '$shared/types/hunt';
 import { getRarityColor } from '$/components/old-pages/Portfolio/misc';
 import { TFarmsWithStats } from '$/hooks/farms';
 import { TTagsData } from '$/types/ui/tags';
+import { atom } from 'recoil';
+import { IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 export interface DuckTabsProps {
     data: IDuckDetailsV2 & WithHuntParams & WithRentalParams & IDuckDetailsLocked;
@@ -25,7 +27,7 @@ export const getTagsParams = ({
     parameters,
 }: {
     data: IDuckDetailsV2 & WithHuntParams & WithRentalParams;
-    parameters: IDuckParameters;
+    parameters: IAnimalsParamsFromGenotype;
 }): TTagsData => {
     const { assetId, canBreed, name, rarity, hunt, huntPower, locks } = data;
     const { bgColor, generationName, generationNumber } = parameters;
@@ -64,3 +66,8 @@ export const getTagsParams = ({
         houseType: house,
     };
 };
+
+export const duckPageRefetchAtom = atom<number | undefined>({
+    key: 'duck-page.refetch-duck-data',
+    default: undefined,
+});

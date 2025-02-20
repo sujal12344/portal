@@ -1,8 +1,9 @@
-import { CanineProps, DucklingsProps, DuckProps, FelineProps, Nft, TurtleProps } from '../../../../cache-common/models';
-import { MutantProps } from '../../../../cache-common/models/mutant-props';
+import { DucklingsProps, DuckProps, Nft, TurtleProps } from '../../../../cache-common/models';
+import { AnimalProps } from '../../../../cache-common/models/animal-props';
 import caninesRepository from '../../repositories/canine';
 import ducklingsRepository from '../../repositories/ducklings';
 import ducksRepository from '../../repositories/ducks';
+import eaglesRepository from '../../repositories/eagles';
 import felinesRepository from '../../repositories/feline';
 import mutantsRepository from '../../repositories/mutants';
 import nftsRepository from '../../repositories/nfts';
@@ -14,9 +15,10 @@ const getAllNfts = async (): Promise<{
     nfts: Nft[];
     ducklings: DucklingsProps[];
     turtles: TurtleProps[];
-    mutants: MutantProps[];
-    canines: CanineProps[];
-    felines: FelineProps[];
+    mutants: AnimalProps[];
+    canines: AnimalProps[];
+    felines: AnimalProps[];
+    eagles: AnimalProps[];
 }> => {
     const threeDaysAgo = calculateNFTCleaningDate();
     const filter = {
@@ -30,8 +32,9 @@ const getAllNfts = async (): Promise<{
     const mutants = await mutantsRepository.getAllMutantsProps(filter);
     const canines = await caninesRepository.getAllCaninesProps(filter);
     const felines = await felinesRepository.getAllFelinesProps(filter);
+    const eagles = await eaglesRepository.getAllEaglesProps(filter);
 
-    return { ducks, nfts, ducklings, turtles, canines, felines, mutants };
+    return { ducks, nfts, ducklings, turtles, canines, felines, mutants, eagles };
 };
 
 export default getAllNfts;

@@ -1,6 +1,6 @@
 export type ItemType = 'MANTLE' | 'ARTEFACT' | 'ACCESS' | 'PETE' | 'MUTARIUM';
 
-export type NftType = ItemType | 'DUCK' | 'DUCKLING' | 'TRTL' | 'CANI' | 'FELI' | 'MTNT';
+export type NftType = ItemType | 'DUCK' | 'DUCKLING' | 'TRTL' | 'CANI' | 'FELI' | 'MTNT' | 'EAGL';
 
 type DuckName = `DUCK-${string}-${string}`;
 type TurtleName = `TRTL-${string}-${string}`;
@@ -31,6 +31,18 @@ export type BoosterType = BoosterTuple[number];
 
 export enum AnimalPrefixes {
     DUCK = 'DUCK',
+    TRTL = 'TRTL',
+    CANI = 'CANI',
+    FELI = 'FELI',
+    MTNT = 'MTNT',
+    EAGL = 'EAGL',
+}
+
+export enum AllNftType {
+    ACCESS = 'ACCESS',
+    DUCK = 'DUCK',
+    BABY = 'DUCKLING',
+    ART = 'ARTEFACT',
     TRTL = 'TRTL',
     CANI = 'CANI',
     FELI = 'FELI',

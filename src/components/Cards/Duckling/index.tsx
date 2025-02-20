@@ -2,8 +2,6 @@ import { FC, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { generatePath } from 'react-router';
 
-import { DUCK_GENERATION_NAMES } from '$shared/constants';
-
 import CardTags from '$/components/Cards/CardTags';
 import Tag from '$/components/common/Tag';
 import Title from '$/components/common/Title';
@@ -14,6 +12,7 @@ import { omitZeros } from '$/utils/formatNumber';
 
 import { Card } from '../Card';
 import st from './Duckling.module.scss';
+import { ANIMAL_GENERATION_NAMES } from '$shared/constants';
 
 interface IProps {
     isPageWithNoParams?: boolean;
@@ -43,7 +42,7 @@ const DucklingCard: FC<IProps> = (props) => {
 
     const tags = useMemo(() => {
         const res: Array<{ color: TagTheme; title: string }> = [];
-        const { name } = DUCK_GENERATION_NAMES[generation ?? 'G'];
+        const { name } = ANIMAL_GENERATION_NAMES[generation ?? 'G'];
 
         res.push({ color: 'yellow', title: name });
 

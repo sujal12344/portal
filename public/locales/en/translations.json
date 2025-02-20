@@ -3,16 +3,18 @@
         "farm": "Farm",
         "marketplace": "Marketplace",
         "my_bids": "My bids",
-        "hatch_duck": "Hatch a duck",
-        "hatch_turtle": "Hatch a turtle",
-        "hatch_canine": "Hatch a canine",
-        "hatch_feline": "Hatch a feline",
-        "hatch_duckling": "Hatch a duckling",
+        "hatch_duck": "Hatch a Duck",
+        "hatch_turtle": "Hatch a Turtle",
+        "hatch_canine": "Hatch a Canine",
+        "hatch_feline": "Hatch a Feline",
+        "hatch_eagle": "Hatch an Eagle",
+        "hatch_duckling": "Hatch a Duckling",
         "breeding": "Ducks Breeding",
         "turtles_breeding": "Turtles Breeding",
         "canines_breeding": "Canines Breeding",
         "felines_breeding": "Felines Breeding",
         "mutants_breeding": "Mutants Breeding",
+        "eagles_breeding": "Eagles Breeding",
         "collective_farms": "Collective Farms",
         "guide": "Guide",
         "balance": "Balance",
@@ -228,7 +230,7 @@
         "error_during_hatch": "An error occurred during hatch:",
         "no_ducks_yet": "This user has no ducks yet...",
         "not_enough_egg": "Not enough EGG to buy a perch",
-        "perch_bought": "Congratulations! You have bought a new perch!",
+        "stakeItem_bought": "Congratulations! You have bought a new {{stakeItem}}!",
         "mutarium_bought": "Congratulations! You have bought a new mutarium!",
         "sent_to_farming": "You have successfully sent {{duckName}} to farming!",
         "sent_to_duck_hunt": "You have successfully sent {{duckName}} to Duck Hunt!",
@@ -250,6 +252,7 @@
         "pete_to_claim": "PETE to claim",
         "vegg_to_claim": "VEGG to claim",
         "feed_to_claim": "FEED to claim",
+        "puzzle_to_claim": "PUZZLE to claim",
         "ducks_number": "Ducks",
         "turtles_number": "Turtles",
         "mutants_number": "Mutants",
@@ -341,7 +344,13 @@
             "+reborn": "Reborn",
             "in_games": "In Games",
             "can_breed": "Can breed",
-            "rebirths_turtles": "Rebirths Turtles"
+            "turtle_on_sale": "On sale",
+            "ducks_idle": "Idle",
+            "rebirths_turtles": "Rebirths Turtles",
+            "mutant": "Mutants",
+            "mutant_on_farming": "On Farming",
+            "mutant_on_sale": "On Sale",
+            "animal_on_sale": "On sale"
         },
         "artefact_boost_text": "increases farming power by {{boostValue}}",
         "no_empty_perches": "There are no empty perches...",
@@ -382,6 +391,7 @@
             "spice_farming_power": "The total farming power from all your turtles on a beach combined. The global turtle farm power is {{globalTurtleFarmPower}}. And your share is {{share}}% .",
             "waves_farming_power": "The total farming power from all your canines on a docking combined. The global canine farm power is {{globalCanineFarmPower}}. And your share is {{share}}% .",
             "pete_farming_power": "The total farming power from all your felines on a battleground combined. The global feline farm power is {{globalFelineFarmPower}}. And your share is {{share}}% .",
+            "puzzle_farming_power": "The total farming power from all your eagles on a garage combined. The global eagle farm power is {{globalFelineFarmPower}}. And your share is {{share}}% .",
             "mutants_farming_power": "The total farming power from all your mutants on a mutarium combined. The global mutant farm power is {{globalMutantFarmPower}}. And your share is {{share}}% .",
             "farming_power": "The number of EGG that can be farmed by your ducks on perches (per month). Total possible EGG to farm per month: {{perMonthProduction}}. And your share is {{share}}% ",
             "farming_power_vegg": "The total farming power from all your ducks on a vperch combined. The global duck farm power is {{globalDuckFarmPowerVegg}}. And your share is {{share}}% .",
@@ -389,6 +399,7 @@
             "egg_to_claim": "Total number of EGG that can be claimed now from your ducks",
             "waves_to_claim_canines": "Total number of WAVES that can be claimed now from your canines",
             "pete_to_claim_felines": "Total number of PETE that can be claimed now from your felines",
+            "puzzle_to_claim_eagles": "Total number of PUZZLE that can be claimed now from your eagles",
             "vegg_to_claim": "Total number of VEGG that can be claimed now from your ducks",
             "spice_to_claim_mutant": "Total number of SPICE that can be claimed now from your mutants",
             "egg_to_claim_mutant": "Total number of EGG that can be claimed now from your mutants",
@@ -404,6 +415,7 @@
             "mutants_count": "Total number of mutants at your farm",
             "canines_count": "Total number of canines at your farm",
             "felines_count": "Total number of felines at your farm",
+            "eagles_count": "Total number of eagles at your farm",
             "farm_capitalization": "Approximate cost of all ducks at your farm. Market prices are counted as median price for the last 20 trades on the marketplace by rarity, genes, achievement and breed status",
             "boosters": {
                 "art_xsock": {
@@ -559,6 +571,23 @@
             "hatch": "Hatch a felines for ",
             "buy": "Buy a Feline for {{peteValue}} PETE",
             "buy_with_cpn": "Buy a Feline using a coupon for {{peteValue}} PETE"
+        }
+    },
+    "hatch_eagle": {
+        "p1": "eagles are unique NFTs, collectible items serving as a source of passive or active income. Each eagle has a set of genes determining their farming power.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-eagles#breeding-how-to-get-a-unique-eagle",
+        "p2_white": "There are 4 first-generation eagles available in the incubator, all of which have 8 genes of one kind. The probability of each eagles hatching is 25%. The background color also plays a role and is selected randomly.",
+        "p3": "There are 4 first-generation eagles available in the incubator:",
+        "links": {
+            "about_eagles": {
+                "title": "About eagles",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-eagles"
+            }
+        },
+        "buttons": {
+            "hatch": "Hatch an eagle for ",
+            "buy": "Buy an Eagle for {{puzzleValue}} PUZZLE",
+            "buy_with_cpn": "Buy an Eagle using a coupon for {{puzzleValue}} PUZZLE"
         }
     },
     "hatch_duckling": {
@@ -738,6 +767,28 @@
             "claim_btn_in_progress": "Raising a feline..."
         }
     },
+    "eagle_incubator": {
+        "title": "Incubator",
+        "description": "Here you can create a new genesis eagle",
+        "alert": "You are able to use your EGG tokens to create a genesis NFT-eagle. You can now randomly get one of 4 eagles (Brokie Duck, Vibing Duck, Ō Sensei or Cough Duck) on one of 4 different backgrounds. In the following weeks the next types of genesis eagles will be unlocked.",
+        "hatching": {
+            "success_message": "Hooray, you have claimed your eagle!",
+            "hatch_confirmation": "Hatch an eagle",
+            "available_balance": "Available balance",
+            "start_hatch_btn": "Yes, hatch please!",
+            "confirmation_text": "You will have to send {{eaglePrice}} EGG tokens to hatch a new eagle. The hatching process takes 2 blocks (about 2 minutes). Would you like to start hatching?",
+            "hatching_started_title": "Hatching started!",
+            "hatching_started_text": "Hey, a new eagle is on the way! Just two minutes and it gonna be ready for claiming.",
+            "hatching_canceled_title": "Cancelled",
+            "hatching_canceled_text": "We got you, you don't need a new eagle yet :)",
+            "hatch_btn_text": "Hatch an Eagle for {{lastEaglePriceFormatted}} EGG",
+            "loading": "Loading..."
+        },
+        "claim": {
+            "claim_btn_ready": "Claim the eagle",
+            "claim_btn_in_progress": "Raising an eagle..."
+        }
+    },
     "incubator": {
         "title": "Incubator",
         "description": "Here you can create a new genesis duck",
@@ -906,11 +957,14 @@
         "canines": "Canines",
         "feline": "Feline",
         "felines": "Felines",
+        "eagle": "Eagle",
+        "eagles": "Eagles",
         "duck_description": "Select 2 ducks to check your probability of getting a new unique duck.",
         "turtle_description": "Select 2 turtles to check your probability of getting a new unique turtle.",
         "mutant_description": "Select 1 turtle, select 1 duck to check your probability of getting a new unique mutant.",
         "canine_description": "Select 2 canines to check your probability of getting a new unique canine.",
-        "feline_description": "Select 2 felines to check your probability of getting a new unique feline."
+        "feline_description": "Select 2 felines to check your probability of getting a new unique feline.",
+        "eagle_description": "Select 2 eagles to check your probability of getting a new unique eagle."
     },
     "genotype_probabilty_table": {
         "genotype": "Genotype",
@@ -956,6 +1010,12 @@
         "put_feline": "Put a feline in it to farm PETE",
         "select_feline": "Select a Feline",
         "select_feline_alt": "Empty battleground with a color"
+    },
+    "garages": {
+        "name": "Garage",
+        "put_eagle": "Put a eagle in it to farm PUZZLE",
+        "select_eagle": "Select a Eagle",
+        "select_eagle_alt": "Empty garage with a color"
     },
     "ar_glasses": {
         "ar_glasses": "Ar Glasses",
@@ -1551,9 +1611,6 @@
                 "art_potion": "Potion"
             },
             "btn_text": "Burn for {{showWavesPrice}} Waves"
-        },
-        "farming": {
-            "removed_from_farming": "You have removed the cani from farming."
         }
     },
     "feline_page": {
@@ -1587,6 +1644,7 @@
                 "without_battleground_text": "Cost of the battleground is {{eggValue}} EGG and {{vEggsValue}} vEGG. The battleground cannot be sold, but can be used on another feline."
             },
             "button_text": "Send to Farming",
+            "transaction_fee": "Transaction fee {{value}} EGG.",
             "automatically_purchase": "Transaction fee {{value}} EGG.",
             "insufficient_funds_text": "You need {{value}} EGG."
         },
@@ -1613,6 +1671,48 @@
                 "art_mutarium_g": "Mutarium G",
                 "art_free_gene": "Free Gene Artefact",
                 "art_fix_gene": "Fix Gene Artefact"
+            },
+            "btn_text": "Burn for {{showWavesPrice}} PUZZLE"
+        }
+    },
+    "eagle_page": {
+        "full_guide_link": "Full Guide",
+        "main_tab": {
+            "on_farming": {
+                "claim_btn": "Claim {{value}} PUZZLE",
+                "removed_from_farming": "You have removed the eagle from farming.",
+                "successfully_claimed_asset": "You have successfully claimed PUZZLE!"
+            },
+            "actions": {
+                "farming": "Farming PUZZLE"
+            }
+        },
+        "farming_tab": {
+            "title": "Send to farming: <span>{{value}} Farming Power</span>",
+            "button_free_text": "Send to farming",
+            "rules": {
+                "title": "Rules",
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "To generate rewards, <span>you need a garage of the same color as the background of the eagle that costs {{dockingValue}} EGG and {{vEggsValue}} vEGG</span>. The garage cannot be sold, but can be used with another feline.",
+                "text_2": "<span>Eagle Farm Power is fixed</span>, depending on amount of unique genes.",
+                "text_3": "<span>50%</span> from all spent <span>PUZZLE</span> is used as staking reward for eagles.",
+                "text_4": "The <span>share of the eagle</span> depends on it's farming power.",
+                "text_5": "You can claim <span>PUZZLE</span> at any time."
+            },
+            "garage": {
+                "with_garage_title": "You have an available garage.",
+                "with_garage_select": "Select garage color: ",
+                "without_garage_title": "You have no garage.",
+                "without_garage_text": "Cost of the garage is {{eggValue}} EGG and {{vEggsValue}} vEGG. The garage cannot be sold, but can be used on another eagle."
+            },
+            "button_text": "Send to Farming",
+            "automatically_purchase": "Transaction fee {{value}} EGG.",
+            "insufficient_funds_text": "You need {{value}} EGG.",
+            "transaction_fee": "Transaction fee {{value}} EGG."
+        },
+        "rebirth_tab": {
+            "text": "Burn the Feline for a chance to get one of the following rewards. The rebirth cannot be reversed.",
+            "chances": {
             },
             "btn_text": "Burn for {{showWavesPrice}} PETE"
         }
@@ -1966,14 +2066,14 @@
             "brokie": "O (Brokie Duck)",
             "gym": "P (Gym Duck)",
             "duxplorer": "Z (Duxplorer Nerd)",
-            "earth": "Earthshield Protector",
-            "aqua": "Aquaflow Sentinel",
-            "flame": "Flameheart Guardian",
-            "wind": "Windwhisper Warden",
-            "wood": "Arbor Shell Defender",
-            "gold": "Aurelian Tortoisescale",
-            "ice": "Glaciradiantus",
-            "radiation": "Plutortoise",
+            "earth": "A (Earthshield Protector)",
+            "aqua": "B (Aquaflow Sentinel)",
+            "flame": "C (Flameheart Guardian)",
+            "wind": "D (Windwhisper Warden)",
+            "wood": "E (Arbor Shell Defender)",
+            "gold": "F (Aurelian Tortoisescale)",
+            "ice": "G (Glaciradiantus)",
+            "radiation": "H (Plutortoise)",
             "caracol": "A (Caracol Knight)",
             "lynx": "B (Lynx Squire)",
             "cat": "C (Cat Peasant)",
@@ -1982,7 +2082,12 @@
             "shepherd": "B (Shepherd Prototype)",
             "shiba": "C (Shiba Machina)",
             "chihuahua": "D (Chihuahua Cyclotron)",
-            "beaglebyte": "E (Beaglebyte Prime)"
+            "beaglebyte": "E (Beaglebyte Prime)",
+            "dalmatian": "F (Quantum Dalmatian)",
+            "ratty": "A (Ratty Rocky)",
+            "blackie": "B (Blackie Beaks)",
+            "wild": "C (Wild Birdie)",
+            "chip": "D (Chip Feathers)"
         },
         "has_achievements": {
             "title": "Has Achievements",
@@ -2021,6 +2126,7 @@
             "ducks": "Ducks",
             "canines": "Canines",
             "felines": "Felines",
+            "eagles": "Eagles",
             "items": "Items",
             "store": "Store",
             "turtles": "Turtles",
@@ -2172,6 +2278,7 @@
             "mutants_breeding": "Mutants Breeding",
             "canines_breeding": "Canine Breeding",
             "felines_breeding": "Feline Breeding",
+            "eagles_breeding": "Eagle Breeding",
             "hatch_duckling": "Hatch a Duckling",
             "breeding": "Breeding",
             "marketplace": "Marketplace",
@@ -2186,6 +2293,7 @@
             "breeding_calculator": "Breeding Calculator"
         }
     },
+  
     "achievement": {
         "pioneer": "Pioneer",
         "lasttrain": "Last Train",
@@ -3191,7 +3299,8 @@
         "beach": "Beach",
         "mutarium": "Mutarium",
         "docking": "Docking",
-        "battleground": "Battleground"
+        "battleground": "Battleground",
+        "garage": "Garage"
     },
     "item_crafting": {
         "subtitle": "Select a item to be crafted",
@@ -3351,6 +3460,9 @@
     },
     "felines": {
         "hatch_success": "You just successfully hatched a feline!"
+    },
+    "eagles": {
+        "hatch_success": "You just successfully hatched a eagle!"
     },
     "ducklings": {
         "feed": "Feed {{ducklingName}}",
@@ -3665,7 +3777,7 @@
     },
     "guide_page": {
         "accordion": {
-            "ducks": {
+            "animals": {
                 "title": "1. Animals",
                 "text": "The Arkimals Metaverse features unique NFT animals: Ducks, Turtles, Canines, and Felines. Ducks are the main characters, valued for their rarity, farming power, and abilities. Turtles are adorable pets that generate SPICE tokens. Canines and Felines serve as collectibles, offering both passive and active income through their farming power.",
                 "links": {
@@ -3684,6 +3796,10 @@
                     "about_felines": {
                         "title": "Everything about felines",
                         "link": "https://waves-ducks-1.gitbook.io/guides/felines"
+                    },
+                    "about_eagles": {
+                        "title": "Everything about eagles",
+                        "link": "https://waves-ducks-1.gitbook.io/guides/eagles"
                     }
                 }
             },
@@ -3776,6 +3892,22 @@
                 "share_token": {
                     "title": "Collective farm share tokens",
                     "text": "Special kind of tokens that entitles you to regular payouts in EGG. You get them as a reward for winning in Duck Wars or when investing directly in one of the collective farms."
+                },
+                "vEGG":{
+                    "title": "vEGG",
+                    "text": "vEGG is an in-game version of EGG tokens. It's not a tradeable asset, but it can be used to cover most of the in-game expenses."
+                },
+                "SPICE": {
+                    "title": "SPICE",
+                    "text": "Turtles have the unique advantage of earning SPICE. This SPICE can be used to feed Ducklings or traded on the free market. SPICE can also be earned in the AR Hunt."
+                },
+                "PETE": {
+                    "title": "PETE",
+                    "text": "PETE is a meme-token which fuels our Feline-farming through staking."
+                },
+                "PUZZLE":{
+                    "title": "PUZZLE",
+                    "text": "PUZZLE is a meme-token which fuels our Eagle-farming through staking."
                 }
             },
             "monetization": {
@@ -4334,12 +4466,31 @@
             "pay": "Pay"
         }
     },
+    "animals_parts":{
+        "hair": "Hair",
+        "eyes": "Eyes",
+        "eyebrows": "Eyebrows",
+        "face": "Face",
+        "body": "Body",
+        "right_wing": "Right Wing",
+        "left_wing": "Left Wing",
+        "tail": "Tail"
+    },
     "animals": {
         "ducks": "Ducks",
         "turtles": "Turtles",
         "mutants": "Mutants",
         "canines": "Canines",
         "felines": "Felines",
-        "ducklings": "Ducklings"
+        "ducklings": "Ducklings",
+        "eagles": "Eagles"
+    },
+    "stake_items": {
+        "perch": "Perch",
+        "beach": "Beach",
+        "docking": "Docking",
+        "battleground": "Battleground",
+        "mutarium": "Mutarium",
+        "garage": "Garage"
     }
 }

@@ -9,15 +9,14 @@ import { authService } from '$/services/authentication';
 import { authTypeSelector } from '$/store/selectors';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import showError from '$/utils/showError';
-
-import { useImageCacheReset } from '../../../hooks';
+import { duckPageRefetchAtom } from '$/pages/DuckPage/config';
+import { useSetRecoilState } from 'recoil';
 
 const useWarsTabHandlers = (): { handleUnstake: () => void } => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const { data: { assetId } = {}, refetch } = useDuckDetailsV2(nftId);
-    const imageCacheReset = useImageCacheReset();
-
+    const setTs = useSetRecoilState(duckPageRefetchAtom);
     const authType = useSelector(authTypeSelector);
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
@@ -31,7 +30,7 @@ const useWarsTabHandlers = (): { handleUnstake: () => void } => {
             );
 
             await waitForTransaction();
-            imageCacheReset();
+            setTs(Date.now());
             await refetch();
         } catch (err) {
             showError(err, t);

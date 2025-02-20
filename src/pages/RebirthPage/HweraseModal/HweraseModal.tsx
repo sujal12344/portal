@@ -22,7 +22,7 @@ const HweraseModal = ({ isOpen, onClose, animalType, hweraseId, finishRebirth }:
     const { t } = useTranslation();
     const translationType = animalType.toLowerCase();
 
-    const availablePrizesNames = rebirthOutcomes(false)[AnimalType.CANINES].map((item) => ({
+    const availablePrizesNames = rebirthOutcomes[AnimalType.CANINES].map((item) => ({
         ...item,
         code: generateHweraseCodeByPrizeUrl(item.img, item.level),
         title: t(`${translationType}_page.rebirth_tab.chances.${item.title}`),

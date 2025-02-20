@@ -36,7 +36,6 @@ const CosmeticItem: FC<IProps> = ({
     disabled,
     className,
     isOwner,
-    isMutant,
     isMutantFarming,
     boostValue,
 }) => {
@@ -64,7 +63,6 @@ const CosmeticItem: FC<IProps> = ({
                 tabIndex={-1}
                 className={cn(st.cosmeticItem, {
                     [st.mutantFarmingItem]: isMutantFarming,
-                    [st.mutantCosmeticItem]: isMutant && !isMutantFarming,
                 })}
                 onClick={handleSelectClick}
                 onKeyPress={handleSelectOnEnterPress}
@@ -76,7 +74,6 @@ const CosmeticItem: FC<IProps> = ({
                             <span
                                 className={cn(st.removeText, {
                                     [st.isOpen]: isOpen,
-                                    [st.mutantRemoveText]: isMutant,
                                 })}
                             >
                                 {t('cosmetic.remove')}
@@ -99,7 +96,6 @@ const CosmeticItem: FC<IProps> = ({
                         <span
                             className={cn(st.selectText, {
                                 [st.isOpen]: isOpen,
-                                [st.mutantSelectText]: isMutant,
                             })}
                         >
                             {disabled ? t('cosmetic.blocked') : t('cosmetic.select')}
@@ -112,14 +108,7 @@ const CosmeticItem: FC<IProps> = ({
                     </div>
                 )}
             </div>
-            <p
-                className={cn(st.itemName, {
-                    [st.mutantItemName]: isMutant,
-                    [st.mutantFarmingItemName]: isMutantFarming,
-                })}
-            >
-                {t(`cosmetic.${group}`)}
-            </p>
+            <p className={st.itemName}>{t(`cosmetic.${group}`)}</p>
         </div>
     );
 };

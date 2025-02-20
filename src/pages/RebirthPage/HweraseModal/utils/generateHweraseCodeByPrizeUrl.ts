@@ -1,3 +1,4 @@
+import { StakingItemName } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
 const generateHweraseCodeByPrizeUrl = (url: string, level?: number): string => {
@@ -6,14 +7,12 @@ const generateHweraseCodeByPrizeUrl = (url: string, level?: number): string => {
         .replace(/\.svg.*/, '')
         .replace(/\//g, '_');
 
-    if (code.includes('perch') || code.includes('beach') || code.includes('docking') || code.includes('battleground')) {
-        const codeArr = code.split('_');
-        code = `${singularize(codeArr[0])}_${codeArr[1]}`;
-    }
-
     if (code.includes('mutarium')) {
         const codeArr = code.split('_');
         code = `ART-${singularize(codeArr[0])}-${codeArr[1]}`.toUpperCase();
+    } else if (Object.values(StakingItemName).some((item) => code.includes(item))) {
+        const codeArr = code.split('_');
+        code = `${singularize(codeArr[0])}_${codeArr[1]}`;
     }
 
     if (code.includes('duckling') && level) {

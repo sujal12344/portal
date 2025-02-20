@@ -11,8 +11,8 @@ import CollectiveFarmsContent from './components/CollectiveFarmsContent';
 import CollectiveFarmsItem from './components/CollectiveFarmsItem';
 import DucklingsContent from './components/DucklingsContent';
 import DucklingsItem from './components/DucklingsItem';
-import DucksContent from './components/DucksContent';
-import DucksItem from './components/DucksItem';
+import DucksContent from './components/AnimalsContent';
+import AnimalsItem from './components/AnimalsItem';
 import MonetizationContent from './components/MonetizationContent';
 import MonetizationItem from './components/MonetizationItem';
 import PlayAndEarnContent from './components/PlayAndEarnContent';
@@ -24,14 +24,14 @@ import GuideEnum from './config';
 const content = {
     [GuideEnum.PLAY_AND_EARN]: <PlayAndEarnContent />,
     [GuideEnum.TOKENS]: <TokensContent />,
-    [GuideEnum.DUCKS]: <DucksContent />,
+    [GuideEnum.ANIMALS]: <DucksContent />,
     [GuideEnum.MONETIZATION]: <MonetizationContent />,
     [GuideEnum.DUCKLINGS]: <DucklingsContent />,
     [GuideEnum.COLLECTIVE_FARMS]: <CollectiveFarmsContent />,
 };
 
 const getItems = ({ activeId, handleClick }) => [
-    { id: GuideEnum.DUCKS, item: <DucksItem activeId={activeId} onClick={handleClick} /> },
+    { id: GuideEnum.ANIMALS, item: <AnimalsItem activeId={activeId} onClick={handleClick} /> },
     { id: GuideEnum.TOKENS, item: <TokensItem activeId={activeId} onClick={handleClick} /> },
     { id: GuideEnum.MONETIZATION, item: <MonetizationItem activeId={activeId} onClick={handleClick} /> },
     { id: GuideEnum.DUCKLINGS, item: <DucklingsItem activeId={activeId} onClick={handleClick} /> },
@@ -40,7 +40,7 @@ const getItems = ({ activeId, handleClick }) => [
 ];
 
 const Guide: FC<WithTranslation> = () => {
-    const { tab = GuideEnum.DUCKS } = useParams<{ tab: GuideEnum }>();
+    const { tab = GuideEnum.ANIMALS } = useParams<{ tab: GuideEnum }>();
     const history = useHistory();
 
     const handleClick = useEffectiveCallback(({ currentTarget: { id } }: SyntheticEvent<HTMLButtonElement>) => {

@@ -3,16 +3,18 @@
         "farm": "Granja",
         "marketplace": "Mercado",
         "my_bids": "Mis ofertas",
-        "hatch_duck": "Incubar un pato",
+        "hatch_duck": "Incubar un Pato",
         "hatch_turtle": "Incubar una Tortuga",
-        "hatch_canine": "Incubar un canino",
-        "hatch_feline": "Incubar un felino",
+        "hatch_canine": "Incubar un Canino",
+        "hatch_feline": "Incubar un Felino",
+        "hatch_eagle": "Incubar un Águila",
         "hatch_duckling": "Incubar un Patito",
         "breeding": "Cria de Patos",
         "turtles_breeding": "Cría de Tortugas",
         "canines_breeding": "Cría Caninos",
         "felines_breeding": "Cría Felinos",
         "mutants_breeding": "Cria Mutantes",
+        "eagles_breeding": "Cria Águilas",
         "collective_farms": "Granjas Colectivas",
         "guide": "Guía",
         "balance": "Balance",
@@ -213,7 +215,7 @@
         "error_during_hatch": "Se produjo un error durante la eclosión:",
         "no_ducks_yet": "Este usuario no tiene patos todavía...",
         "not_enough_egg": "No hay suficiente EGG para comprar una percha",
-        "perch_bought": "¡Felicidades! ¡Has comprado una percha nueva!",
+        "stakeItem_bought": "¡Felicidades! ¡Has comprado una {{stakeItem}} nueva!",
         "sent_to_farming": "Has enviado correctamente {{duckName}} al farming!",
         "sent_to_duck_hunt": "Has enviado correctamente {{duckName}} a Duck Hunt!",
         "sent_to_wars": "Has enviado correctamente {{duckName}} a Duck Wars!",
@@ -232,6 +234,7 @@
         "vegg_to_claim": "VEGG para reclamar",
         "waves_to_claim": "WAVES para reclamar",
         "pete_to_claim": "PETE para reclamar",
+        "puzzle_to_claim": "PUZZLE para reclamar",
         "ducks_number": "Patos",
         "turtles_number": "Tortugas",
         "ducks_price": "Capitalización",
@@ -322,7 +325,10 @@
             "+reborn": "Renacido",
             "in_games": "En juegos",
             "can_breed": "Puede reproducirse",
-            "rebirths_turtles": "Renacimientos de tortugas"
+            "turtle_on_sale": "En Venta",
+            "ducks_idle": "Inactiva",
+            "rebirths_turtles": "Tortugas Renacimientos",
+            "animal_on_sale": "En Venta"
         },
         "artefact_boost_text": "aumenta el poder de farming en {{boostValue}}",
         "no_empty_perches": "No hay perchas vacías...",
@@ -362,12 +368,14 @@
             "waves_farming_power": "El poder agrícola total de todos tus caninos en un muelle combinados. El poder agrícola global de caninos es {{globalCanineFarmPower}}. Y tu participación es {{share}}%.",
             "mutants_farming_power": "El poder total de cultivo de todos tus mutantes en un mutarium combinado. El poder global de cultivo de mutantes es {{globalMutantFarmPower}}. Y tu participación es {{share}}%.",
             "pete_farming_power": "El poder agrícola total de todos tus felinos en un campo de batalla combinados. El poder agrícola global de felinos es {{globalFelineFarmPower}}. Y tu participación es {{share}}%.",
+            "puzzle_farming_power": "El poder agrícola total de todos tus águilas en una cochera combinados. El poder agrícola global de águilas es {{globalFelineFarmPower}}. Y tu participación es {{share}}%.",
             "farming_power": "El número de EGG que pueden ser cultivados por tus patos en perchas (por mes). Total posible de EGG a cultivar por mes: {{perMonthProduction}}. Y tu participación es {{share}}%.",
             "farming_power_vegg": "El poder agrícola total de todos tus patos en una vpercha combinados. El poder agrícola global de patos es {{globalDuckFarmPowerVegg}}. Y tu participación es {{share}}%.",
             "spice_to_claim": "Número total de SPICE que pueden ser reclamados ahora de tus tortugas",
             "egg_to_claim": "Número total de EGG que pueden ser reclamados ahora de tus patos",
             "waves_to_claim_canines": "Número total de WAVES que pueden ser reclamados ahora de tus caninos",
             "pete_to_claim_felines": "Número total de PETE que pueden ser reclamados ahora de tus felinos",
+            "puzzle_to_claim_felines": "Número total de PUZZLE que pueden ser reclamados ahora de tus águilas",
             "vegg_to_claim": "Número total de VEGG que pueden ser reclamados ahora de tus patos",
             "total_feed_needed": "Total de alimento necesario",
             "total_feed_needed_text": "Cantidad total de especia necesaria para evolucionar todos tus patitos",
@@ -378,6 +386,7 @@
             "turtles_count": "Número total de tortugas en tu granja",
             "canines_count": "Número total de caninos en tu granja",
             "felines_count": "Número total de felinos en tu granja",
+            "eagles_count": "Número total de águila en tu granja",
             "farm_capitalization": "Costo aproximado de todos los patos en tu granja. Los precios de mercado se calculan como el precio medio de las últimas 20 transacciones en el mercado por rareza, genes, logro y estado de cría",
             "boosters": {
                 "art_xsock": {
@@ -535,6 +544,23 @@
             "buy": "Comprar un Felino por {{PeteValue}} PETE"
         }
     },
+    "hatch_eagle": {
+        "p1": "Las águilas son NFT únicos, artículos coleccionables que sirven como una fuente de ingresos pasivos o activos. Cada águila tiene un conjunto de genes que determinan su poder de cultivo.",
+        "p2_pink": "https://waves-ducks-1.gitbook.io/guides/everything-about-eagles#breeding-how-to-get-a-unique-eagle",
+        "p2_white": "Hay 4 águilas de primera generación disponibles en la incubadora, todas tienen 8 genes de un solo tipo. La probabilidad de que cada águila eclosione es del 25%. El color de fondo también juega un papel y se selecciona aleatoriamente.",
+        "p3": "Hay 4 águilas de primera generación disponibles en la incubadora:",
+        "links": {
+            "about_eagles": {
+                "title": "Sobre las águilas",
+                "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-eagles"
+            }
+        },
+        "buttons": {
+            "hatch": "Incubar un águila por ",
+            "buy": "Comprar un águila por {{puzzleValue}} PUZZLE",
+            "buy_with_cpn": "Comprar un águila usando un cupón por {{puzzleValue}} PUZZLE"
+        }
+    },
     "hatch_duckling": {
         "steps": {
             "0": "Un patito se puede convertir en un valioso pato NFT, que requiere menos EGG que para incubar",
@@ -684,6 +710,28 @@
             "claim_btn_in_progress": "Criando una felino..."
         }
     },
+    "eagle_incubator": {
+        "title": "Incubadora",
+        "description": "Aquí puedes crear un nuevo águila génesis",
+        "alert": "Puedes usar tus tokens EGG para crear un águila NFT génesis. Ahora puedes obtener aleatoriamente uno de los 4 águilas (Brokie Duck, Vibing Duck, Ō Sensei o Cough Duck) en uno de los 4 fondos diferentes. En las próximas semanas se desbloquearán los siguientes tipos de águilas génesis.",
+        "hatching": {
+            "success_message": "¡Hurra, has reclamado tu águila!",
+            "hatch_confirmation": "Incubar un águila",
+            "available_balance": "Saldo disponible",
+            "start_hatch_btn": "¡Sí, incuba por favor!",
+            "confirmation_text": "Tendrás que enviar {{eaglePrice}} tokens EGG para incubar un nuevo águila. El proceso de incubación toma 2 bloques (aproximadamente 2 minutos). ¿Te gustaría comenzar la incubación?",
+            "hatching_started_title": "¡Incubación iniciada!",
+            "hatching_started_text": "¡Hey, un nuevo águila está en camino! Solo dos minutos y estará listo para reclamar.",
+            "hatching_canceled_title": "Cancelado",
+            "hatching_canceled_text": "Te entendemos, aún no necesitas un nuevo águila :)",
+            "hatch_btn_text": "Incubar un Águila por {{lastEaglePriceFormatted}} EGG",
+            "loading": "Cargando..."
+        },
+        "claim": {
+            "claim_btn_ready": "Reclamar el águila",
+            "claim_btn_in_progress": "Criando un águila..."
+        }
+    },
     "incubator": {
         "title": "Incubadora",
         "description": "Aquí puedes crear un nuevo pato génesis.",
@@ -770,14 +818,20 @@
         "ducks": "Patos",
         "turtle": "Tortuga",
         "turtles": "Tortugas",
+        "mutant": "Mutante",
+        "mutants": "Mutantes",
         "canine": "Canino",
         "canines": "Caninos",
         "feline": "Felino",
         "felines": "Felinos",
+        "eagle": "Águila",
+        "eagles": "Águilas",
         "duck_description": "Selecciona 2 patos para verificar tu probabilidad de obtener un nuevo pato único.",
         "turtle_description": "Selecciona 2 tortugas para verificar tu probabilidad de obtener una nueva tortuga única.",
-        "canine_description": "Selecciona 2 caninos para verificar tu probabilidad de obtener un nuevo canino única.",
-        "feline_description": "Selecciona 2 felinos para verificar tu probabilidad de obtener un nuevo felino única."
+        "mutant_description": "Selecciona 1 tortuga y 1 pato para verificar tu probabilidad de obtener un nuevo mutante único.",
+        "canine_description": "Selecciona 2 caninos para verificar tu probabilidad de obtener un nuevo canino único.",
+        "feline_description": "Selecciona 2 felinos para verificar tu probabilidad de obtener un nuevo felino único.",
+        "eagle_description": "Selecciona 2 águilas para verificar tu probabilidad de obtener una nueva águila única."
     },
     "genotype_probabilty_table": {
         "genotype": "Genotipo",
@@ -823,6 +877,12 @@
         "put_feline": "Pon un felino para cultivar PETE",
         "select_feline": "Selecciona un Felino",
         "select_feline_alt": "Campo de batalla vacío con un color"
+    },
+    "garage": {
+        "name": "Cochera",
+        "put_eagle": "Pon un felino para cultivar PUZZLE",
+        "select_eagle": "Selecciona una Águila",
+        "select_eagle_alt": "Cochera vacía con un color"
     },
     "ar_glasses": {
         "ar_glasses": "Gafas Ar",
@@ -1417,7 +1477,7 @@
             "on_farming": {
                 "claim_btn": "Reclamar {{value}} PETE",
                 "removed_from_farming": "Has quitado al feline de la granja.",
-                "successfully_claimed_asset": "¡Has reclamado Waves con éxito!"
+                "successfully_claimed_asset": "¡Has reclamado PETE con éxito!"
             },
             "actions": {
                 "farming": "Farming PETE"
@@ -1445,7 +1505,7 @@
             "insufficient_funds_text": "Necesitas {{value}} EGG."
         },
         "rebirth_tab": {
-            "text": "Quema el Canino para tener la oportunidad de obtener una de las siguientes recompensas. El renacimiento no se puede revertir.",
+            "text": "Quema el Felino para tener la oportunidad de obtener una de las siguientes recompensas. El renacimiento no se puede revertir.",
             "chances": {
                 "battleground_a": "Campo de Batalla A",
                 "battleground_b": "Campo de Batalla B",
@@ -1469,6 +1529,46 @@
                 "art_fix_gene": "Artefacto de gen fijo"
             },
             "btn_text": "Quemar {{showWavesPrice}} PETE"
+        }
+    },
+    "eagle_page": {
+        "full_guide_link": "Guía Completa",
+        "button_free_text": "Enviar para farming",
+        "main_tab": {
+            "on_farming": {
+                "claim_btn": "Reclamar {{value}} PUZZLE",
+                "removed_from_farming": "Has quitado el águila de la granja.",
+                "successfully_claimed_asset": "¡Has reclamado PUZZLE con éxito!"
+            },
+            "actions": {
+                "farming": "Farming PUZZLE"
+            }
+        },
+        "farming_tab": {
+            "title": "Enviar a la granja: <span>{{value}} Poder de Cultivo</span>",
+            "rules": {
+                "title": "Reglas",
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "Para generar recompensas, <span>necesitas una cochera del mismo color que el fondo del águila que cuesta {{dockingValue}} EGG y {{vEggsValue}} vEGG</span>. La dockinga no se puede vender, pero se puede usar con otra águila.",
+                "text_2": "<span>El Poder de Cultivo del Águila es fijo</span>, dependiendo de la cantidad de genes únicos.",
+                "text_3": "<span>50%</span> de todo el <span>PUZZLE</span> gastado se usa como recompensa de staking para los águila.",
+                "text_4": "La <span>participación del águila</span> depende de su poder de cultivo.",
+                "text_5": "Puedes reclamar <span>PUZZLE</span> en cualquier momento."
+            },
+            "garage": {
+                "with_garage_title": "Tienes un cochera disponible.",
+                "with_garage_select": "Selecciona el color de la cochera: ",
+                "without_garage_title": "No tienes cochera.",
+                "without_garage_text": "El costo de la cochera es de {{eggValue}} EGG y {{vEggsValue}} vEGG. El cochera no se puede vender, pero se puede usar en otra águila."
+            },
+            "button_text": "Enviar a la Granja",
+            "automatically_purchase": "Tarifa de transacción {{value}} EGG.",
+            "insufficient_funds_text": "Necesitas {{value}} EGG."
+        },
+        "rebirth_tab": {
+            "text": "Quema el Águila para tener la oportunidad de obtener una de las siguientes recompensas. El renacimiento no se puede revertir.",
+            "chances": {},
+            "btn_text": "Quemar {{showWavesPrice}} PUZZLE"
         }
     },
     "shakeIt": {
@@ -1808,32 +1908,37 @@
             "brokie": "O (Pato Quebrado)",
             "gym": "P (Pato Maromba)",
             "duxplorer": "Z (Nerd Duxplorador)",
-            "earth": "Protector de Escudo Terrestre",
-            "aqua": "Centinela de Flujo Acuático",
-            "flame": "Guardián de Corazón de Llama",
-            "wind": "Custodio del Susurro del Viento",
-            "wood": "Defensor de Caparazón de Árbol",
-            "gold": "Escama de Tortuga Aureliana",
-            "ice": "Glacirradiantus",
-            "radiation": "Plutortuga",
+            "earth": "A (Protector de Escudo Terrestre)",
+            "aqua": "B (Centinela de Flujo Acuático)",
+            "flame": "C (Guardián de Corazón de Llama)",
+            "wind": "D (Guardián de Susurros del Viento)",
+            "wood": "E (Defensor de Caparazón de Árbol)",
+            "gold": "F (Escama de Tortuga Aurelia)",
+            "ice": "G (Glacirradiante)",
+            "radiation": "H (Plutortuga)",
             "caracol": "A (Caballero Caracol)",
             "lynx": "B (Escudero Lince)",
-            "cat": "C (Gato Campesino)",
+            "cat": "C (Aldeano Gato)",
             "tiger": "D (Barón Tigre)",
-            "bulldog": "A (Bulldog Cifrador)",
+            "bulldog": "A (Encriptador Bulldog)",
             "shepherd": "B (Prototipo Pastor)",
-            "shiba": "C (Shiba Máquina)",
-            "chihuahua": "D (Chihuahua Ciclótron)",
-            "beaglebyte": "E (Beaglebyte Prime)"
+            "shiba": "C (Shiba Machina)",
+            "chihuahua": "D (Ciclotrón Chihuahua)",
+            "beaglebyte": "E (Beaglebyte Prime)",
+            "dalmatian": "F (Dálmata Cuántico)",
+            "ratty": "A (Ratty Rocoso)",
+            "blackie": "B (Blackie Picos)",
+            "wild": "C (Pájaro Salvaje)",
+            "chip": "D (Plumas de Chip)"
         },
         "has_achievements": {
             "title": "Tiene logros",
             "yes": "Sí",
             "no": "No"
         },
-        "Bids": "Ofertas",
-        "description": "Todos los ducks, tortugas y artículos a la venta",
-        "trading_chat": "Los comerciantes chatean en Telegram",
+        "bids": "Ofertas",
+        "description": "Todos los patos, tortugas y artículos en venta",
+        "trading_chat": "Chat de comerciantes en Telegram",
         "trading_chat_link": "https://t.me/ducks_market?ref=wavesducks.com",
         "tabs": {
             "offers": "Ofertas",
@@ -1850,48 +1955,50 @@
             "speed": "Velocidad",
             "weight": "Peso",
             "control": "Control",
-            "eggs_per_day": "EGGs por día",
-            "egg_production": "Producción de EGGs",
+            "eggs_per_day": "Huevos por día",
+            "egg_production": "Producción de huevos",
             "generation": "Generación",
             "color": "Color de fondo",
             "name": "Nombre",
             "genes": "Genes",
-            "hatch_date": "Fecha de incubación",
-            "farm_power": "Poder de farming"
+            "hatch_date": "Fecha de eclosión",
+            "farm_power": "Poder agrícola"
         },
         "things": {
-            "Ducks": "Ducks",
-            "turtles": "Tortugas",
+            "ducks": "Patos",
             "canines": "Caninos",
             "felines": "Felinos",
+            "eagles": "Águilas",
             "items": "Artículos",
-            "store": "Tienda"
+            "store": "Tienda",
+            "turtles": "Tortugas",
+            "mutants": "Mutantes"
         },
-        "budget": "Presupuesto <Yellow>{{from}}</Yellow> a <Yellow>{{to}}</Yellow> Waves",
-        "farmPower": "Poder de farming <yellow>{{from}}</yellow> a <yellow>{{to}}</yelllow>",
-        "rarity": "Rareza <yellow>{{de}}</yellow> a <yellow>{{to}}</yellow>",
+        "budget": "Presupuesto <yellow>{{from}}</yellow> a <yellow>{{to}}</yellow> Waves",
+        "farmPower": "Poder agrícola <yellow>{{from}}</yellow> a <yellow>{{to}}</yellow>",
+        "rarity": "Rareza <yellow>{{from}}</yellow> a <yellow>{{to}}</yellow>",
         "strategy": "Estrategia",
-        "estrategies": {
+        "strategies": {
             "just_to_have": {
-                "title": "Sólo para tener",
-                "content": "<blue>Ducks en esencia</blue>, seleccionados según tu presupuesto y preferencias. Descubre más sobre juegos y estrategias en nuestra <guide>Guía</guide>"
+                "title": "Solo para tener",
+                "content": "<blue>Patos en su esencia</blue>, seleccionados según tu presupuesto y preferencias. Descubre más sobre juegos y estrategias en nuestra <guide>Guía</guide>"
             },
             "farming": {
-                "title": "farming",
-                "content": "<blue>Estrategia de ingresos pasivos</blue> donde al colocar un pato en un nido en una granja recibes recompensas regulares. El tamaño de la recompensa depende de la <magenta>rareza, los genes y el número total</magenta > de patos en la cría.<br /><guide>Guía</guide>"
+                "title": "Agricultura",
+                "content": "<blue>Estrategia de ingresos pasivos</blue> donde, colocando un pato en un posadero en una granja, recibes recompensas regulares. El tamaño de la recompensa depende de la <magenta>rareza, los genes y el número total</magenta> de patos en la granja.<br /><guide>Guía</guide>"
             },
-            "ducks wars ": {
-                "title": "ducks wars",
-                "content": "<blue>Juego de cartas táctico</blue>. La <magenta>rareza, generación, logros</magenta> y <magenta>genes</magenta> del pato le dan al jugador diferentes cartas y amplificación de daño. Los patos pueden ser automáticamente alquilado a otros jugadores.<br /><guide>Guía</guide>",
+            "duck_wars": {
+                "title": "Guerras de Patos",
+                "content": "<blue>Juego de cartas táctico</blue>. La <magenta>rareza, generación, logros</magenta> y <magenta>genes</magenta> del pato otorgan diferentes cartas y amplificación de daño. Los patos pueden alquilarse automáticamente a otros jugadores.<br /><guide>Guía</guide>",
                 "maximize_reward": "Maximizar recompensa/mes"
             },
             "collection": {
-                "títle": "Colección",
-                "content": "<blue>Estrategia para crear una colección</blue> de patos raros y únicos creados en colaboración con los jugadores y artistas más populares de WavesDucks."
+                "title": "Colección",
+                "content": "<blue>Estrategia en crear una colección</blue> de patos raros y únicos hechos en colaboración con los jugadores y artistas más populares de WavesDucks."
             },
-            "Duck Hunt": {
-                "title": "Duck Hunt",
-                "content": "<blue>Busca recompensas</blue> ocultas a tu alrededor en AR. Necesitarás un dispositivo móvil con GPS para <magenta>localizar y capturar Golden EGGs</magenta>, que parecen ser en tu ubicación del mundo real.<br /><guide>Guía</guide>"
+            "duck_hunt": {
+                "title": "Caza de Patos",
+                "content": "<blue>Caza de recompensas</blue> ocultas a tu alrededor en AR. Necesitarás un dispositivo móvil con GPS para <magenta>localizar y capturar Huevos Dorados</magenta>, que aparecen como si estuvieran en tu ubicación real.<br /><guide>Guía</guide>"
             }
         },
         "deal_type": {
@@ -1905,14 +2012,14 @@
         "price": "Precio",
         "empty_issue": "No se encontraron patos que coincidan con los parámetros seleccionados.",
         "empty_issue_animals": "No se encontraron {{animalType}} que coincidan con los parámetros seleccionados.",
-        "reset_filters_text": "Restablecer filtros y volver a intentarlo",
+        "reset_filters_text": "Restablece los filtros e inténtalo de nuevo",
         "reset_filters": "Restablecer filtros",
         "card_content": {
             "farming": {
-                "title": "Poder de farming",
-                "value": "{{valor}} EGG/mes"
+                "title": "Poder agrícola",
+                "value": "{{value}} HUEVO/mes"
             },
-            "duck hunt": {
+            "duckhunt": {
                 "per_day": "Por día"
             }
         },
@@ -1920,22 +2027,22 @@
             "farming": {
                 "title": "Recompra estimada",
                 "value": "{{value}} meses",
-                "duck": "Duck",
-                "duck_with_perch": "Duck + Nido",
-                "unused_perch": "Tienes un nido sin usar de este color, por lo que necesitarás menos inversiones",
-                "unused_suit": "Tienes una suite sin usar, por lo que necesitarás menos inversiones",
-                "glasses": "Gafas AR para enviar a pato a un juego incluidas en el precio "
+                "duck": "Pato",
+                "duck_with_perch": "Pato + Posadero",
+                "unused_perch": "Tienes un posadero sin usar de este color, por lo que necesitarás menos inversiones",
+                "unused_suit": "Tienes un traje sin usar, por lo que necesitarás menos inversiones",
+                "glasses": "Gafas AR para enviar el pato a un juego incluidas en el precio"
             },
             "est_reward": "Recompensa estimada/mes",
             "earning_token": "Token de ganancia",
-            "duck hunt": {
+            "duck_hunt": {
                 "total": "Total",
-                "duck_with_glasses": "Duck + Gafas"
+                "duck_with_glasses": "Pato + Gafas"
             },
-            "buyback": "Recompra estimada en {{value}} mes"
+            "buyback": "Recompra estimada en {{value}} meses"
         },
         "connection_type": {
-            "back": "Atrás",
+            "back": "Espalda",
             "head": "Cabeza",
             "helmet": "Casco",
             "mask": "Máscara",
@@ -1946,10 +2053,10 @@
             "top": "Ropa exterior",
             "tail": "Cola",
             "pet": "Mascota",
-            "consumable": "Consumable"
+            "consumable": "Consumible"
         },
         "cataloguePlacement": "Catálogo",
-        "uniqueGenes": "Genes Únicos"
+        "uniqueGenes": "Genes únicos"
     },
     "settings": {
         "address": "Dirección de billetera",
@@ -2003,27 +2110,29 @@
         "text": "Pon un pato para enviarlo a Duck Wars"
     },
     "sidebar": {
-        "Welcome": "Bienvenido",
+        "welcome": "Bienvenido",
         "nav": {
             "portfolio": "Mi granja",
             "turtle_farm": "Mi granja de tortugas",
-            "hatch_duck": "Incubar un pato",
+            "hatch_duck": "Incubar un animal",
             "hatch_turtle": "Incubar una tortuga",
             "turtles_breeding": "Cría de tortugas",
-            "canines_breeding": "Cría caninos",
-            "felines_breeding": "Cría felinos",
-            "hatch_duckling": "Cría un Patito",
+            "mutants_breeding": "Cría de mutantes",
+            "canines_breeding": "Cría de caninos",
+            "felines_breeding": "Cría de felinos",
+            "eagles_breeding": "Cría de águilas",
+            "hatch_duckling": "Incubar un patito",
             "breeding": "Cría",
-            "market": "Mercado",
+            "marketplace": "Mercado",
             "my_bids": "Mis ofertas",
             "store": "Tienda",
             "buy_egg": "Obtener EGG",
             "guide": "Guía",
-            "play_and_earn": "Juega y gana",
+            "play_and_earn": "Jugar y ganar",
             "raffle": "Rifa",
             "marketplace_rent": "Alquiler",
-            "pool": "Pool",
-            "breeding_calculator": "Calculadora de Cría"
+            "pool": "Piscina",
+            "breeding_calculator": "Calculadora de cría"
         }
     },
     "achievement": {
@@ -3023,13 +3132,16 @@
         }
     },
     "turtles": {
-        "hatch_success": "¡Acabas de incubar con éxito una turtle!"
+        "hatch_success": "¡Acabas de incubar con éxito una tortuga!"
     },
     "canines": {
-        "hatch_success": "¡Acabas de incubar con éxito una canino!"
+        "hatch_success": "¡Acabas de incubar con éxito un canino!"
     },
     "felines": {
         "hatch_success": "¡Acabas de incubar con éxito una felino!"
+    },
+    "eagles": {
+        "hatch_success": "¡Acabas de incubar con éxito una águila!"
     },
     "ducklings": {
         "feed": "Alimentar {{ducklingName}}",
@@ -3342,21 +3454,29 @@
     },
     "guide_page": {
         "accordion": {
-            "ducks": {
-                "title": "1. patos",
-                "text": "Los patos son NFT únicos y los personajes principales del metaverso de Arkimals. Son objetos coleccionables y una fuente de recompensas. Cada pato tiene un conjunto de genes que determinan su rareza, poder de ferming y habilidades dentro de los mundos del Metaverso.",
-                "buttons": {
-                    "hatch": "Incubar un pato",
-                    "buy": "Comprar un pato"
-                },
+            "animals": {
+                "title": "1. Animales",
+                "text": "El Metaverso de Arkimals presenta animales NFT únicos: Patos, Tortugas, Caninos y Felinos. Los patos son los personajes principales, valorados por su rareza, poder de farming y habilidades. Las tortugas son adorables mascotas que generan tokens SPICE. Los caninos y felinos sirven como coleccionables, ofreciendo ingresos tanto pasivos como activos a través de su poder de farming.",
                 "links": {
                     "about_ducks": {
                         "title": "Todo sobre los patos",
                         "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks"
                     },
-                    "get_strong_duck": {
-                        "title": "Cómo obtener un pato fuerte",
-                        "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-ducks/how-to-get-strong-duck"
+                    "about_turtles": {
+                        "title": "Todo sobre las tortugas",
+                        "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-turtles"
+                    },
+                    "about_canines": {
+                        "title": "Todo sobre los caninos",
+                        "link": "https://waves-ducks-1.gitbook.io/guides/canines"
+                    },
+                    "about_felines": {
+                        "title": "Todo sobre los felinos",
+                        "link": "https://waves-ducks-1.gitbook.io/guides/felines"
+                    },
+                    "about_eagles": {
+                        "title": "Todo sobre las águilas",
+                        "link": "https://waves-ducks-1.gitbook.io/guides/everything-about-eagles"
                     }
                 }
             },
@@ -3446,6 +3566,22 @@
                 "share_token": {
                     "title": "Tokens de participación en granjas colectivas",
                     "text": "Es un tipo especial de tokens que le dan derecho a pagos regulares en EGG. Los obtienes como recompensa por ganar en Duck Wars o al invertir directamente en una de las granjas colectivas."
+                },
+                "vEGG": {
+                    "title": "vEGG",
+                    "text": "vEGG es una versión en el juego de los tokens EGG. No es un activo comercializable, pero se puede usar para cubrir la mayoría de los gastos en el juego."
+                },
+                "SPICE": {
+                    "title": "SPICE",
+                    "text": "Las tortugas tienen la ventaja única de ganar SPICE. Este SPICE se puede usar para alimentar a los patitos o comerciar en el mercado libre. SPICE también se puede ganar en la Caza AR."
+                },
+                "PETE": {
+                    "title": "PETE",
+                    "text": "PETE es un meme-token que alimenta nuestra agricultura de felinos a través del staking."
+                },
+                "PUZZLE": {
+                    "title": "PUZZLE",
+                    "text": "PUZZLE es un meme-token que alimenta nuestra agricultura de águilas a través del staking."
                 }
             },
             "monetization": {
@@ -4004,12 +4140,31 @@
             "pay": "Pagar"
         }
     },
+    "animals_parts": {
+        "hair": "Pelo",
+        "eyes": "Ojos",
+        "eyebrows": "Cejas",
+        "face": "Cara",
+        "body": "Cuerpo",
+        "right_wing": "Ala derecha",
+        "left_wing": "Ala izquierda",
+        "tail": "Cola"
+    },
     "animals": {
         "ducks": "Patos",
         "turtles": "Tortugas",
         "mutants": "Mutantes",
         "canines": "Caninos",
         "felines": "Felinos",
-        "ducklings": "Patitos"
+        "ducklings": "Patitos",
+        "eagles": "Águilas"
+    },
+    "stake_items": {
+        "perch": "Percha",
+        "beach": "Playa",
+        "docking": "Atraque",
+        "battleground": "Campo de batalla",
+        "mutarium": "Mutarium",
+        "garage": "Cochera"
     }
 }

@@ -12,6 +12,7 @@ import IndexedSet from '../structures/IndexedSet';
 import { unique } from '../utils/lists';
 import { getShareTokensForCF } from './collective-farm-services';
 import { fetchCollectiveFarmAddresses } from './node-services';
+import eaglesRepository from '../repositories/eagles';
 
 class LocalCache {
     protected _knownAddresses: Record<addressId, addressId>;
@@ -21,29 +22,35 @@ class LocalCache {
     lastIssuedMutantNumber: number = 0;
     lastIssuedFelineNumber: number = 0;
     lastIssuedCanineNumber: number = 0;
+    lastIssuedEagleNumber: number = 0;
     collectiveFarmAddresses: addressId[] = [];
 
     protected indexedNfts = new IndexedSet<{ owner: addressId; name: NftName; assetId: nftId }>();
 
     collectiveFarmByShareAssetId = new Map<assetId, addressId>();
     dAppsToCache = [
+        configService.getValue('DUCK_INCUBATOR_DAPP_ADDRESS'),
+        configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS'),
         configService.getValue('CANINES_INCUBATOR_DAPP_ADDRESS'),
         configService.getValue('FELINES_INCUBATOR_DAPP_ADDRESS'),
+        configService.getValue('EAGLES_INCUBATOR_DAPP_ADDRESS'),
+        configService.getValue('DUCK_BREEDER_DAPP_ADDRESS'),
         configService.getValue('FELINES_BREEDER_DAPP_ADDRESS'),
         configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS'),
         configService.getValue('CANINES_BREEDER_DAPP_ADDRESS'),
         configService.getValue('FELINES_BREEDER_DAPP_ADDRESS'),
-        configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS'),
+        configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS'),
+        configService.getValue('EAGLES_BREEDER_DAPP_ADDRESS'),
+        configService.getValue('DUCK_FARMING_DAPP_ADDRESS'),
         configService.getValue('TURTLES_FARMING_DAPP_ADDRESS'),
         configService.getValue('CANINES_FARMING_DAPP_ADDRESS'),
         configService.getValue('FELINES_FARMING_DAPP_ADDRESS'),
+        configService.getValue('MUTANT_FARMING_DAPP_ADDRESS'),
+        configService.getValue('EAGLES_FARMING_DAPP_ADDRESS'),
         configService.getValue('ORACLE_ADDRESS'),
-        configService.getValue('DUCK_INCUBATOR_DAPP_ADDRESS'),
         configService.getValue('LOOT_BOXES_DAPP_ADDRESS'),
         configService.getValue('AUCTION_DAPP_ADDRESS'),
         configService.getValue('COUPONS_DAPP_ADDRESS'),
-        configService.getValue('DUCK_BREEDER_DAPP_ADDRESS'),
-        configService.getValue('DUCK_FARMING_DAPP_ADDRESS'),
         configService.getValue('VEGG_FARMING_DAPP_ADDRESS'),
         configService.getValue('REFERRAL_DAPP_ADDRESS'),
         configService.getValue('DUCK_REBIRTH_DAPP_ADDRESS'),
@@ -66,20 +73,20 @@ class LocalCache {
         configService.getValue('RENT_DAPP_ADDRESS'),
         configService.getValue('HUNT_MULTIPLIERS_DAPP_ADDRESS'),
         configService.getValue('PETE_DAPP_ADDRESS'),
-        configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS'),
-        configService.getValue('MUTANT_FARMING_DAPP_ADDRESS'),
     ];
 
     issuingDApps = [
+        configService.getValue('DUCK_INCUBATOR_DAPP_ADDRESS'),
         configService.getValue('CANINES_INCUBATOR_DAPP_ADDRESS'),
         configService.getValue('FELINES_INCUBATOR_DAPP_ADDRESS'),
-        configService.getValue('FELINES_BREEDER_DAPP_ADDRESS'),
-        configService.getValue('DUCK_INCUBATOR_DAPP_ADDRESS'),
+        configService.getValue('EAGLES_INCUBATOR_DAPP_ADDRESS'),
         configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS'),
         configService.getValue('DUCK_BREEDER_DAPP_ADDRESS'),
         configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS'),
         configService.getValue('CANINES_BREEDER_DAPP_ADDRESS'),
         configService.getValue('FELINES_BREEDER_DAPP_ADDRESS'),
+        configService.getValue('FELINES_BREEDER_DAPP_ADDRESS'),
+        configService.getValue('EAGLES_BREEDER_DAPP_ADDRESS'),
         configService.getValue('BABY_DUCKS_DAPP_ADDRESS'),
         configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS'),
         configService.getValue('DUCK_REBIRTH_DAPP_ADDRESS'),
@@ -100,6 +107,7 @@ class LocalCache {
         configService.getValue('TURTLES_FARMING_DAPP_ADDRESS'),
         configService.getValue('CANINES_FARMING_DAPP_ADDRESS'),
         configService.getValue('FELINES_FARMING_DAPP_ADDRESS'),
+        configService.getValue('EAGLES_FARMING_DAPP_ADDRESS'),
         configService.getValue('GAME_DAPP_ADDRESS'),
         configService.getValue('NEW_HUNT_DAPP_ADDRESS'),
         configService.getValue('WEARABLES_DAPP_ADDRESS'),
@@ -119,12 +127,14 @@ class LocalCache {
             lastIssuedCanineNumber,
             lastIssuedFelineNumber,
             lastIssuedMutantNumber,
+            lastIssuedEagleNumber,
         ] = await Promise.all([
             ducksRepository.getLastIssuedNumber(),
             turtlesRepository.getLastIssuedNumber(),
             caninesRepository.getLastIssuedNumber(),
             felinesRepository.getLastIssuedNumber(),
             mutantsRepository.getLastIssuedNumber(),
+            eaglesRepository.getLastIssuedNumber(),
         ]);
 
         this.lastIssuedDuckNumber = lastIssuedDuckNumber;
@@ -132,6 +142,7 @@ class LocalCache {
         this.lastIssuedCanineNumber = lastIssuedCanineNumber;
         this.lastIssuedFelineNumber = lastIssuedFelineNumber;
         this.lastIssuedMutantNumber = lastIssuedMutantNumber;
+        this.lastIssuedEagleNumber = lastIssuedEagleNumber;
     }
 
     async setup({ currentNftHeight }: { currentNftHeight: number }): Promise<void> {

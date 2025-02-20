@@ -4,10 +4,10 @@ import { NftLocks } from '$shared/types/assets';
 import { DuckConnection, IDuckDetailsLocked } from '$shared/types/ducks';
 import { RentalDuckStatus, RentalplaceView } from '$shared/types/marketplaces';
 import {
+    ANIMAL_GENERATION_NAMES,
     DUCKLINGS_FIRST_LAP_START_TS,
     DUCKLINGS_LAP_LENGTH_TS,
     DUCK_COLORS,
-    DUCK_GENERATION_NAMES,
     DuckColorNames,
     Ducks,
 } from '../../constants';
@@ -671,18 +671,14 @@ abstract class CommonDucksService {
         name: string,
         connections: Omit<DuckConnection, 'duckId'>[],
         locks: NftLocks[],
-        params: { filter?: 'grayscale'; cacheTs?: number } = {},
+        params: { filter?: 'grayscale' } = {},
     ) => {
-        return urlString(
-            `${this.IMAGES_SERVICE_URL}/api${params.cacheTs ? '/uncached' : ''}/ducks/${assetId}.svg`,
-            {
-                filter: params.filter,
-                name,
-                connections: JSON.stringify(connections),
-                locks: JSON.stringify(locks),
-            },
-            params.cacheTs ? `t=${params.cacheTs}` : '',
-        );
+        return urlString(`${this.IMAGES_SERVICE_URL}/api/ducks/${assetId}.svg`, {
+            filter: params.filter,
+            name,
+            connections: JSON.stringify(connections),
+            locks: JSON.stringify(locks),
+        });
     };
 
     /**
@@ -746,7 +742,7 @@ abstract class CommonDucksService {
     };
 
     isLastGeneration = (name: string) =>
-        this.getDuckGeneration(name) === Object.keys(DUCK_GENERATION_NAMES).sort().reverse()[0];
+        this.getDuckGeneration(name) === Object.keys(ANIMAL_GENERATION_NAMES).sort().reverse()[0];
 
     getDuckName = async (duckId: duckId) => {
         const duck = await this.assetsService.fetchAssetDetails(duckId);
@@ -781,8 +777,8 @@ abstract class CommonDucksService {
             name: generationName,
             number: generationNumber,
             color: bgColor,
-        } = DUCK_GENERATION_NAMES.hasOwnProperty(generation)
-            ? DUCK_GENERATION_NAMES[generation]
+        } = ANIMAL_GENERATION_NAMES.hasOwnProperty(generation)
+            ? ANIMAL_GENERATION_NAMES[generation]
             : { name: generation, number: 'N/A', color: 'bg-inverse' };
 
         const duckDetails = {
@@ -812,7 +808,6 @@ abstract class CommonDucksService {
         assetId: string,
         connections: Omit<DuckConnection, 'duckId'>[],
         locks: NftLocks[],
-        { cacheTs }: { cacheTs?: number } = {},
     ): IAnimalsParamsFromGenotype => {
         const [, genoType, generationColor] = name.split('-');
         const generation = generationColor[0];
@@ -821,12 +816,12 @@ abstract class CommonDucksService {
             name: generationName,
             number: generationNumber,
             color: bgColor,
-        } = DUCK_GENERATION_NAMES.hasOwnProperty(generation)
-            ? DUCK_GENERATION_NAMES[generation]
+        } = ANIMAL_GENERATION_NAMES.hasOwnProperty(generation)
+            ? ANIMAL_GENERATION_NAMES[generation]
             : { name: generation, number: 'N/A', color: 'bg-inverse' };
 
         const animalDetails = {
-            image: this.getAnimalImageByData(assetId, name, connections, locks, { cacheTs }),
+            image: this.getAnimalImageByData(assetId, name, connections, locks),
             name: this.getDuckNameFromGene(genoType),
         };
         const fullColor = DUCK_COLORS[color];

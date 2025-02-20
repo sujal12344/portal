@@ -44,6 +44,7 @@ import BullQueues from './game/bullmq/BullQueues';
 import BullBoard from './game/bullmq/monitor/BullBoard';
 import banRequests from './middlewares/ban-requests';
 import connectGameMongoose from './models/game-mongo';
+import eaglesRouter from './api/eagles';
 
 const startApp = async (): Promise<void> => {
     const app = express();
@@ -72,6 +73,7 @@ const startApp = async (): Promise<void> => {
     app.use('/api', mutantsRouter);
     app.use('/api', caninesRouter);
     app.use('/api', felinesRouter);
+    app.use('/api', eaglesRouter);
     app.use('/api', itemsRouter);
     app.use('/api', ducklingsRoutes);
     app.use('/api', transactionsRouter);

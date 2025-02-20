@@ -1,4 +1,5 @@
 import { configService } from '../../../../cache-common/ConfigService';
+import { AnimalPrefixes } from '../../../../cache-common/types';
 
 import { checkScriptInvocation } from '../../domain/updates';
 import { saveHatches } from '../../services/hatches';
@@ -7,11 +8,11 @@ import type { ParsedTransaction } from '../../types';
 const DUCK_INCUBATOR_DAPP_ADDRESS = configService.getValue('DUCK_INCUBATOR_DAPP_ADDRESS');
 const TURTLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('TURTLES_INCUBATOR_DAPP_ADDRESS');
 const MUTANT_BREEDING_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS');
-
-const FINISH_MTNT_HATCHING_METHOD_NAME = 'finishMutantHatching';
 const FELINES_INCUBATOR_DAPP_ADDRESS = configService.getValue('FELINES_INCUBATOR_DAPP_ADDRESS');
 const CANINES_INCUBATOR_DAPP_ADDRESS = configService.getValue('CANINES_INCUBATOR_DAPP_ADDRESS');
+const EAGLES_INCUBATOR_DAPP_ADDRESS = configService.getValue('EAGLES_INCUBATOR_DAPP_ADDRESS');
 
+const FINISH_MTNT_HATCHING_METHOD_NAME = 'finishMutantHatching';
 const FINISH_DUCK_HATCHING_METHOD_NAME = 'finishDuckHatching';
 const FINISH_TRTL_HATCHING_METHOD_NAME = 'finishTRTLHatching';
 const FINISH_ANIMAL_HATCHING_METHOD_NAME = 'finishHatching';
@@ -29,7 +30,7 @@ const processHatches = async (transactions: ParsedTransaction[]) => {
 
             await saveHatches({
                 assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
-                assetType: 'DUCK',
+                assetType: AnimalPrefixes.DUCK,
                 issueHeight,
                 timestamp,
                 transactionId,
@@ -45,7 +46,7 @@ const processHatches = async (transactions: ParsedTransaction[]) => {
 
             await saveHatches({
                 assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
-                assetType: 'TRTL',
+                assetType: AnimalPrefixes.TRTL,
                 issueHeight,
                 timestamp,
                 transactionId,
@@ -59,7 +60,7 @@ const processHatches = async (transactions: ParsedTransaction[]) => {
 
             await saveHatches({
                 assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
-                assetType: 'MTNT',
+                assetType: AnimalPrefixes.MTNT,
                 issueHeight,
                 timestamp,
                 transactionId,
@@ -73,7 +74,7 @@ const processHatches = async (transactions: ParsedTransaction[]) => {
 
             await saveHatches({
                 assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
-                assetType: 'FELI',
+                assetType: AnimalPrefixes.FELI,
                 issueHeight,
                 timestamp,
                 transactionId,
@@ -88,7 +89,23 @@ const processHatches = async (transactions: ParsedTransaction[]) => {
 
             await saveHatches({
                 assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
-                assetType: 'CANI',
+                assetType: AnimalPrefixes.CANI,
+                issueHeight,
+                timestamp,
+                transactionId,
+            });
+        }
+
+        const finishEaglHatchingTransaction = hasInvocationOf(EAGLES_INCUBATOR_DAPP_ADDRESS).methods(
+            FINISH_ANIMAL_HATCHING_METHOD_NAME,
+        );
+
+        if (finishEaglHatchingTransaction) {
+            const { id: transactionId, height: issueHeight, timestamp, nftsTransfers, stateUpdates } = transaction;
+
+            await saveHatches({
+                assetId: nftsTransfers.all()[0]?.asset ?? stateUpdates.assets[0]?.after.assetId,
+                assetType: AnimalPrefixes.EAGL,
                 issueHeight,
                 timestamp,
                 transactionId,

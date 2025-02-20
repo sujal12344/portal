@@ -28,7 +28,7 @@ const caninesRepository = {
         assetIds: string[],
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.CanineEntityProperPagination[]> => {
+    ): Promise<Internal.AnimalEntityProperPagination[]> => {
         if (assetIds.length === 0) {
             return [];
         }
@@ -38,9 +38,9 @@ const caninesRepository = {
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             ...joinSingle({ from: 'canine-props', on: '$assetId=canine-props.assetId', to: 'props' }),
             ...joinSingle({ from: 'auctions', on: '$assetId=auctions.assetId', to: 'auction' }),
-            ...countCaninesWithSameProp({ to: 'caninesWithSameGenotype', path: 'props', propField: 'genotype' }),
+            ...countCaninesWithSameProp({ to: 'animalWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countCaninesWithSameProp({
-                to: 'caninesWithSameGenesTemplate',
+                to: 'animalWithSameGenesTemplate',
                 path: 'props',
                 propField: 'genesTemplate',
             }),
@@ -62,7 +62,7 @@ const caninesRepository = {
         filters?: UserAnimalsFilters,
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.CanineEntityProperPagination[]> => {
+    ): Promise<Internal.AnimalEntityProperPagination[]> => {
         if (!addressId || !isAddress(addressId)) {
             return [];
         }
@@ -75,9 +75,9 @@ const caninesRepository = {
             rebase('$nft', { ownership: { owner: '$owner' } }),
             ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
             ...joinSingle({ from: 'canine-props', on: '$assetId=canine-props.assetId', to: 'props' }),
-            ...countCaninesWithSameProp({ to: 'caninesWithSameGenotype', path: 'props', propField: 'genotype' }),
+            ...countCaninesWithSameProp({ to: 'animalWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countCaninesWithSameProp({
-                to: 'caninesWithSameGenesTemplate',
+                to: 'animalWithSameGenesTemplate',
                 path: 'props',
                 propField: 'genesTemplate',
             }),
@@ -92,7 +92,7 @@ const caninesRepository = {
     getCaninesOnSale: async (
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.CanineEntityProperPagination[]> => {
+    ): Promise<Internal.AnimalEntityProperPagination[]> => {
         const { page, size } = pagination ?? {};
 
         return LockedNftsModel.aggregate([
@@ -103,9 +103,9 @@ const caninesRepository = {
             { $match: { 'ownership.owner': { $ne: '' } } },
             ...joinActiveAuction({ assetIdField: '$assetId', to: 'auction' }),
             ...joinSingle({ from: 'canine-props', on: '$assetId=canine-props.assetId', to: 'props' }),
-            ...countCaninesWithSameProp({ to: 'caninesWithSameGenotype', path: 'props', propField: 'genotype' }),
+            ...countCaninesWithSameProp({ to: 'animalWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countCaninesWithSameProp({
-                to: 'caninesWithSameGenesTemplate',
+                to: 'animalWithSameGenesTemplate',
                 path: 'props',
                 propField: 'genesTemplate',
             }),
@@ -125,7 +125,7 @@ const caninesRepository = {
         assetIds?: string[];
         lockedOn?: string;
         includeExtinct?: boolean;
-    }): Promise<Internal.CanineProps[]> => {
+    }): Promise<Internal.AnimalProps[]> => {
         const { assetIds = [], lockedOn } = filters;
         const assetIdsFilter = lockedOn
             ? assetIds.concat((await caninesRepository.getLockedOnDappCanines(lockedOn)).map(({ assetId }) => assetId))
@@ -133,8 +133,8 @@ const caninesRepository = {
 
         return CaninePropsModel.aggregate([
             ...when(assetIdsFilter.length > 0, { $match: { assetId: { $in: assetIdsFilter as any } } }),
-            ...countCaninesWithSameProp({ to: 'caninesWithSameGenotype', propField: 'genotype' }),
-            ...countCaninesWithSameProp({ to: 'caninesWithSameGenesTemplate', propField: 'genesTemplate' }),
+            ...countCaninesWithSameProp({ to: 'animalWithSameGenotype', propField: 'genotype' }),
+            ...countCaninesWithSameProp({ to: 'animalWithSameGenesTemplate', propField: 'genesTemplate' }),
         ]);
     },
 
@@ -142,7 +142,7 @@ const caninesRepository = {
         toDApps: string[],
         sort?: Sort,
         pagination?: Pagination,
-    ): Promise<Internal.CanineEntityProperPagination[]> => {
+    ): Promise<Internal.AnimalEntityProperPagination[]> => {
         return LockedNftsModel.aggregate([
             { $match: { dApp: { $in: toDApps as any } } },
             ...joinSingle({ from: 'nfts', on: '$assetId=nfts.assetId', to: 'nft' }),
@@ -151,9 +151,9 @@ const caninesRepository = {
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             { $match: { 'ownership.owner': { $ne: '' } } },
             ...joinSingle({ from: 'canine-props', on: '$assetId=canine-props.assetId', to: 'props' }),
-            ...countCaninesWithSameProp({ to: 'caninesWithSameGenotype', path: 'props', propField: 'genotype' }),
+            ...countCaninesWithSameProp({ to: 'animalWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countCaninesWithSameProp({
-                to: 'caninesWithSameGenesTemplate',
+                to: 'animalWithSameGenesTemplate',
                 path: 'props',
                 propField: 'genesTemplate',
             }),

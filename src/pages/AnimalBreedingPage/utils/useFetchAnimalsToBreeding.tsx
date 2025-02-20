@@ -8,6 +8,7 @@ import caninesService from '$/services/api/canines/instance';
 import ducksService from '$/services/api/ducks';
 import felinesService from '$/services/api/felines/instance';
 import turtlesService from '$/services/api/turtles';
+import eaglesService from '$/services/api/eagles';
 
 const useFetchAnimalsToBreeding = (
     animalType: AnimalType,
@@ -27,6 +28,9 @@ const useFetchAnimalsToBreeding = (
             break;
         case AnimalType.FELINES:
             animals = felinesService.fetchFreeAnimalsBreeding(address);
+            break;
+        case AnimalType.EAGLES:
+            animals = eaglesService.fetchFreeAnimalsBreeding(address);
             break;
         case AnimalType.MUTANTS:
             if (shelf === 1) {

@@ -4,6 +4,7 @@ import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/mis
 import { TTagsAnimalData } from '$/types/ui/tags';
 import { hasEstimatedFarmingPower, hasFarmingPower } from '$/components/Cards/Animal/typeGuards';
 import { ITurtleDetailsLocked } from '$shared/types/turtles';
+import { atom } from 'recoil';
 
 export const TRANSACTION_FEE = 0.0075;
 
@@ -42,3 +43,8 @@ export const getTagsParams = ({
         rarityColor: getRarityColor(rarity),
     };
 };
+
+export const animalPageRefetchAtom = atom<number | undefined>({
+    key: 'animal-page.refetch-animal-data',
+    default: undefined,
+});

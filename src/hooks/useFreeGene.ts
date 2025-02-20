@@ -30,6 +30,8 @@ import useAuth from './useAuth';
 import useEffectiveCallback from './useEffectiveCallback';
 import useInvalidateQueryCache from './useInvalidateQueryCache';
 import { IArtefactV2 } from '$shared/types/items';
+import eaglesBreedingService from '$/services/api/eagles-breeding/instance';
+import eaglesService from '$/services/api/eagles';
 
 type Props = {
     turnAnimalIntoAnimalFreeGene: () => Promise<
@@ -93,8 +95,12 @@ const useFreeGene = (
                 animalBreedingService = mutantsBreedingService;
                 animalService = mutantsService;
                 break;
+            case animalType === AnimalType.EAGLES:
+                animalPrefix = ANIMAL_PREFIXES.EAGL;
+                animalBreedingService = eaglesBreedingService;
+                animalService = eaglesService;
+                break;
         }
-        // TODO: ADD EAGLE HERE
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.applyFreeGeneArtefact,

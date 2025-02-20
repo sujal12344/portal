@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { TURTLE_COLORS } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
-import { AnimalType } from '$shared/types/animals';
+import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 import { ITurtleDetailsLocked, ITurtleDetailsV2 } from '$shared/types/turtles';
 
 import { Props as ButtonProps } from '$/components/common/Button';
@@ -70,25 +70,18 @@ const Turtle: FC<IProps> = (props) => {
     const [cacheTs, setCacheTs] = useState(0);
     const { t } = useTranslation();
 
-    const {
-        bgColor,
-        color = '',
-        animalDetails,
-        generationName,
-        generationNumber,
-    } = useAnimalParamsV2(params, AnimalType.TURTLES, undefined, { cacheTs }) || {};
-
+    const { data } = useAnimalParamsV2(params, AnimalType.TURTLES, undefined, { cacheTs }) || {};
     const href = to || getUrl(ROUTES.TURTLE, { nftId: assetId, tab: ETurtleTabs.MAIN });
-    const { name: title, image } = animalDetails || {};
+    const { name: title, image } = data?.animalDetails || {};
     const woredItemsBoost = params.connections?.reduce((acc, item) => acc + item.boostValue, 0) || 0;
 
     const achievementsData = params?.achievements;
     const tagsParams = {
         assetId,
-        bgColor,
         animalNumber: params?.issueNumber,
-        generationName,
-        generationNumber,
+        bgColor: data?.bgColor,
+        generationName: data?.generationName,
+        generationNumber: data?.generationNumber,
         name,
         farmingPower: params?.basePower * (1 + woredItemsBoost / 100),
         farmingColor: getFPColor(params?.basePower),
@@ -101,9 +94,7 @@ const Turtle: FC<IProps> = (props) => {
         setCacheTs(Date.now());
     });
     const Component = withoutAuth ? CardTemplate : Card;
-    const bg = isBirthdayEvent()
-        ? `center / cover url("/turtles/birthday-bg/${color}.svg")`
-        : `#${TURTLE_COLORS[color]}`;
+    const bg = data?.color ? `#${TURTLE_COLORS[data.color]}` : '';
 
     const defaultFooter = {
         buttonSize,

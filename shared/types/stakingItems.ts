@@ -12,14 +12,7 @@ export type Beaches = {
     S: 'S';
 };
 
-export type Dockings = {
-    A: 'A';
-    B: 'B';
-    C: 'C';
-    D: 'D';
-};
-
-export type Battlegrounds = {
+export type DefaultStakeColors = {
     A: 'A';
     B: 'B';
     C: 'C';
@@ -37,9 +30,10 @@ export type Mutariums = {
 export type ItemMap = {
     perches: Perches;
     beaches: Beaches;
-    dockings: Dockings;
-    battlegrounds: Battlegrounds;
+    dockings: DefaultStakeColors;
+    battlegrounds: DefaultStakeColors;
     mutariums: Mutariums;
+    garages: DefaultStakeColors;
 };
 
 export type ItemName<T extends keyof ItemMap> = keyof ItemMap[T] & string;

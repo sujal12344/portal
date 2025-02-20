@@ -10,18 +10,29 @@ interface IProps {
     centerText?: boolean;
     topText?: string | ReactNode;
     topTextClassName?: string;
+    titleClassName?: string;
+    bottomTextClassName?: string;
     bottomText?: string | ReactNode;
 }
 
-const BuyoutButton: FC<IProps> = ({ leftText, centerText, children, topText, topTextClassName, bottomText }) => (
+const BuyoutButton: FC<IProps> = ({
+    leftText,
+    centerText,
+    children,
+    topText,
+    topTextClassName,
+    bottomText,
+    bottomTextClassName,
+    titleClassName,
+}) => (
     <span className={cn(st.content, { [st.leftText]: leftText, [st.centerText]: centerText })}>
         {topText && <span className={cn(st.topText, topTextClassName)}>{topText}</span>}
 
-        <Title as="span" size="h3" className={st.title}>
+        <Title as="span" size="h3" className={cn(st.title, titleClassName)}>
             {children}
         </Title>
 
-        {bottomText && <span className={st.bottomText}>{bottomText}</span>}
+        {bottomText && <span className={cn(st.bottomText, bottomTextClassName)}>{bottomText}</span>}
     </span>
 );
 

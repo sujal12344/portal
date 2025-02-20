@@ -1,6 +1,6 @@
 import { ContractIntegerData } from '$shared/types';
 import { IAnimalDetailsV2 } from '$shared/types/animals';
-import { Canine, EnrichedCanine, EnrichedFeline, Feline } from '$shared/types/cache-api';
+import { Animal, EnrichedAnimal } from '$shared/types/cache-api';
 import { IFarmingEntriesV2, IFarmingGlobalsV2, IFarmingParamsV2 } from '$shared/types/farms';
 import { calculateFpWithBasePower } from '$shared/utils/calculateFarmPower';
 import { getKeyPart } from '../../domain/contract-data';
@@ -47,8 +47,8 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
     };
 
     addFarmingProductionAlternate = async <T extends { rarity: number; assetId: string; name: string }>(
-        animals: Feline[] | Canine[],
-    ): Promise<Array<EnrichedFeline | EnrichedCanine>> => {
+        animals: Animal[],
+    ): Promise<EnrichedAnimal[]> => {
         const globalData = await this.fetchGlobalData();
         const keys: string[] = [];
 

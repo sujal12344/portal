@@ -14,8 +14,6 @@ import { authService } from '$/services/authentication';
 import { showSuccessMessage } from '$/services/utils';
 import showError from '$/utils/showError';
 
-import { useImageCacheReset } from '../../../hooks';
-
 const useInvokeUnstake = (animalId: animalId, animalType: AnimalType) => {
     const { authType } = useAuth();
     const { data: animal } = useAnimalDetailsV2(animalId, animalType);
@@ -44,14 +42,12 @@ const useOnFarmingHandlers = (animalType: AnimalType): (() => Promise<void>) => 
     const { nftId } = useRouteParams(ROUTES[animalType]);
     const { t } = useTranslation();
     const invokeUnstake = useInvokeUnstake(nftId, animalType);
-    const imageCacheReset = useImageCacheReset();
 
     return useEffectiveCallback(async () => {
         try {
             await invokeUnstake();
-            imageCacheReset();
 
-            showSuccessMessage(t, `${animalType.toLowerCase()}_page.farming.removed_from_farming`);
+            showSuccessMessage(t, `${animalType.toLowerCase()}_page.on_farming.removed_from_farming`);
         } catch (err) {
             showError(err, t);
         }

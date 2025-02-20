@@ -85,7 +85,6 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
                 animal,
                 tab === 'on-farming-vegg' ? undefined : animalType,
             );
-
             await waitForTransaction();
             showSuccessMessage(t, 'portfolio.successfully_claimed_asset', { asset });
 

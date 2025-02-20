@@ -57,7 +57,7 @@ const HatchingTurtle: FC<Props> = ({ turtle, updatePageData, lastBlock }) => {
             await waitForTransaction();
 
             const turtleData = await turtlesService.getOneAnimal(address, txId);
-            const turtleImage = await turtlesService.getAnimalImageByAssetId(turtleData.assetId);
+            const turtleImage = turtlesService.getAnimalImageByData(turtleData.assetId, turtleData.name, [], []);
             updatePageData();
 
             if (turtleData) {

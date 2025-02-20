@@ -16,8 +16,8 @@ import { showSuccessMessage } from '$/services/utils';
 import showError from '$/utils/showError';
 import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 import ducksService from '$/services/api/ducks';
-
-import { useImageCacheReset } from '../../../hooks';
+import { duckPageRefetchAtom } from '$/pages/DuckPage/config';
+import { useSetRecoilState } from 'recoil';
 
 const useInvokeUnstake = (duckId: duckId) => {
     const { authType, userAddress } = useAuth();
@@ -58,13 +58,12 @@ const useOnFarmingHandlers = (): (() => Promise<void>) => {
     const { nftId } = useRouteParams(ROUTES.DUCK);
     const { t } = useTranslation();
     const invokeUnstake = useInvokeUnstake(nftId);
-    const imageCacheReset = useImageCacheReset();
+    const setTs = useSetRecoilState(duckPageRefetchAtom);
 
     return useEffectiveCallback(async () => {
         try {
             await invokeUnstake();
-            imageCacheReset();
-
+            setTs(Date.now());
             showSuccessMessage(t, 'duckpage.farming.removed_from_farming');
         } catch (err) {
             showError(err, t);

@@ -1,4 +1,5 @@
 import { configService } from '../../../../cache-common/ConfigService';
+import { AnimalPrefixes } from '../../../../cache-common/types';
 
 import { getInvocation } from '../../domain/updates';
 import { saveRebirths } from '../../services/rebirths';
@@ -22,7 +23,7 @@ const processRebirths = async (transactions: ParsedTransaction[]) => {
 
             await saveRebirths({
                 assetId: payments[0].assetId,
-                assetType: 'DUCK',
+                assetType: AnimalPrefixes.DUCK,
                 issueHeight,
                 timestamp,
                 transactionId,
@@ -39,7 +40,7 @@ const processRebirths = async (transactions: ParsedTransaction[]) => {
 
             await saveRebirths({
                 assetId: payments[0].assetId,
-                assetType: 'TRTL',
+                assetType: AnimalPrefixes.TRTL,
                 issueHeight,
                 timestamp,
                 transactionId,
@@ -56,7 +57,7 @@ const processRebirths = async (transactions: ParsedTransaction[]) => {
 
             await saveRebirths({
                 assetId: payments[0].assetId,
-                assetType: 'CANI',
+                assetType: AnimalPrefixes.CANI,
                 issueHeight,
                 timestamp,
                 transactionId,
@@ -73,7 +74,7 @@ const processRebirths = async (transactions: ParsedTransaction[]) => {
 
             await saveRebirths({
                 assetId: payments[0].assetId,
-                assetType: 'FELI',
+                assetType: AnimalPrefixes.FELI,
                 issueHeight,
                 timestamp,
                 transactionId,

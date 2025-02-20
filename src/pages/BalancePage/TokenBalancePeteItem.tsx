@@ -16,6 +16,8 @@ import TokenBalanceItemControls from './TokenBalanceItemControls';
 import ClaimPeteButton from './buttons/ClaimPeteButton';
 import PeteStakeButton from './buttons/PeteStakeButton';
 import { useBalance, useIsMobile } from './hooks';
+import icoPuzzle from '$/assets/svg/puzzle_logo.png';
+import icoPete from '$/assets/svg/DUCK-GGGGGGGG.svg';
 
 interface Props {
     assetName: keyof Assets;
@@ -33,18 +35,18 @@ const TokenBalancePeteItem = ({ assetName }: Props): JSX.Element => {
 
     const mainControls = <TokenBalanceItemControls isWaves={isWaves} isEgg={isEgg} />;
     const unstaked = 0;
-    const peteImg = peteService.getPeteImage();
     const { data: staked } = usePeteStakedToken(userAddress);
     const { data: claimValue } = usePeteClaimStakedToken(userAddress);
     const claimValueFormated = claimValue ? claimValue / 1e8 : 0;
     return (
         <BalanceItemTemplate
             title={title}
-            cover={peteImg}
+            cover={icoPete}
             balance={balance}
             price={price}
             mainControls={!isMobile && mainControls}
             isLoading={isFetching}
+            className={classes.icoPete}
         >
             <div className={classes.row}>
                 <Detail id="staked" title={t('balance.details.staked')} tooltip={t('balance.tooltips.staked')}>

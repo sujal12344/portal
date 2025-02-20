@@ -6,7 +6,14 @@ import breedingService from '$/services/api/breeding';
 import canineBreedingService from '$/services/api/canines-breeding';
 import felineBreedingService from '$/services/api/feline-breeding';
 import turtlesBreedingService from '$/services/api/turtles-breeding';
+import eaglesBreedingService from '$/services/api/eagles-breeding/instance';
 
+export const breedingEaglesQueryKey = (address: addressId): string[] => ['breeding-eagles', address];
+
+export const useBreedingEagles = (address: addressId): UseQueryResult<HatchingAnimalsParams[]> =>
+    useQuery(breedingEaglesQueryKey(address), () => eaglesBreedingService.fetchBreedingAnimalsParams(address), {
+        staleTime: Infinity,
+    });
 export const breedingCaninesQueryKey = (address: addressId): string[] => ['breeding-canines', address];
 
 export const useBreedingCanines = (address: addressId): UseQueryResult<HatchingAnimalsParams[]> =>

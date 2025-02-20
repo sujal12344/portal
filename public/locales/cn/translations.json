@@ -80,7 +80,7 @@
         "error_during_hatch": "孵化过程出现错误：",
         "no_ducks_yet": "你账户中没有任何鸭子...",
         "not_enough_egg": "可用购买栖息地的EGG代币不足",
-        "perch_bought": "恭喜你成功购买了一个栖息地！",
+        "stakeItem_bought": "恭喜你成功购买了一个栖息地！",
         "sent_to_farming": "你成功地将{{duckName}}送去挖矿咯！",
         "sent_to_wars": "You have successfully sent {{duckName}} to Duck Wars!",
         "duck_cloned": "You have successfully cloned {{duckName}}!",

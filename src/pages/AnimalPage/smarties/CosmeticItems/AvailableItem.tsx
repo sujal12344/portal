@@ -8,12 +8,12 @@ import { authService } from '$/services/authentication';
 import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import { useRouteParams } from '$/hooks/react-router';
 import useAuth from '$/hooks/useAuth';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
-import { duckConnectionsQueryKey } from '$/hooks/duck/useDuckСonnections';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import st from './CosmeticItems.module.scss';
+import { useSetRecoilState } from 'recoil';
+import { animalPageRefetchAtom } from '../../config';
 
 interface Props {
     assetId: assetId;
@@ -22,23 +22,23 @@ interface Props {
 
 const AvailableItem = ({ name, assetId }: Props): JSX.Element => {
     const { authType } = useAuth();
-    const { nftId: duckId } = useRouteParams(ROUTES.DUCK);
+    const { nftId: animalId } = useRouteParams(ROUTES.DUCK);
     const { t } = useTranslation();
-    const invalidateQueryCache = useInvalidateQueryCache(duckConnectionsQueryKey(duckId));
     const { data: extraFee } = useOracleStaticValue('extraFee');
+    const setTs = useSetRecoilState(animalPageRefetchAtom);
 
     const selectItem = useEffectiveCallback(async () => {
         try {
             const { waitForTransaction } = await transactionService.invokeAuthService(
                 authService.wearItemToDuck,
                 authType,
-                duckId,
+                animalId,
                 assetId,
                 extraFee,
             );
             await waitForTransaction();
-            await invalidateQueryCache();
             showSuccessMessage(t, 'Worn successfully!');
+            setTs(new Date().getTime());
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
         }

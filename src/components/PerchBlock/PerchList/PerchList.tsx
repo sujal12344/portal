@@ -48,7 +48,7 @@ const PerchList: FC = () => {
 
             await waitForTransaction();
 
-            showSuccessMessage(t, 'portfolio.perch_bought');
+            showSuccessMessage(t, 'portfolio.stakeItem_bought', { stakeItem: t('stake_items.perch') });
         } catch (err) {
             showError(err, t);
         }

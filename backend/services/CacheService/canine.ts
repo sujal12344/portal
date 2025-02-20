@@ -46,13 +46,13 @@ export const fetchCaninesConnections = async (filters: {
 
 export const fetchUsersCanines = async (
     address: addressId,
-    filters: CacheApi.UserCaninesFilters = {},
+    filters: CacheApi.UserAnimalsFilters = {},
     sorts: Sort = 'createdAt:DESC',
-): Promise<Paged<CacheApi.Canine>> => {
+): Promise<Paged<CacheApi.Animal>> => {
     if (!isAddress(address)) {
         throw new BadRequestException(`${address} is not a valid mainnet address`);
     }
-    const result = getPaginated<CacheApi.Canine>(`/v1/addresses/${address}/canines`, {
+    const result = getPaginated<CacheApi.Animal>(`/v1/addresses/${address}/canines`, {
         ...filters,
         sort: sorts,
     });
@@ -61,23 +61,23 @@ export const fetchUsersCanines = async (
 
 export const fetchLockedOnAddressesCanines = async (
     addresses: addressId[],
-    filters: CacheApi.CaninesFilters = {},
+    filters: CacheApi.AnimalsFilters = {},
     sorts: Sort = 'createdAt:DESC',
-): Promise<Paged<CacheApi.Canine>> => {
+): Promise<Paged<CacheApi.Animal>> => {
     if (!addresses.every(isAddress)) {
         throw new BadRequestException(`One of the requested addresses is no a valid mainnet address`, {
             meta: { addresses },
         });
     }
 
-    return getPaginated<CacheApi.Canine>('/v1/canines', { ...filters, lockedOn: addresses, sort: sorts });
+    return getPaginated<CacheApi.Animal>('/v1/canines', { ...filters, lockedOn: addresses, sort: sorts });
 };
 
-export const fetchCanine = async (animalId: animalId): Promise<CacheApi.Canine> =>
-    get<CacheApi.Canine>(`/v1/canines/${animalId}`);
+export const fetchCanine = async (animalId: animalId): Promise<CacheApi.Animal> =>
+    get<CacheApi.Animal>(`/v1/canines/${animalId}`);
 
-export const fetchCaninesOnSale = async (filters: Pagination = {}): Promise<Paged<CacheApi.Canine>> => {
-    const caninesOnSale = await getPaginated<CacheApi.Canine>(`/v1/canines/on-sale`, {
+export const fetchCaninesOnSale = async (filters: Pagination = {}): Promise<Paged<CacheApi.Animal>> => {
+    const caninesOnSale = await getPaginated<CacheApi.Animal>(`/v1/canines/on-sale`, {
         ...filters,
     });
     return caninesOnSale;

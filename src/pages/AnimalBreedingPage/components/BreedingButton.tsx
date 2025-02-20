@@ -27,6 +27,8 @@ import { breedingContext } from '../context';
 import getDucklingSpiceNeededByGeneration from '../utils/getDucklingSpiceNeededByGeneration';
 import selectButtonText from '../utils/selectButtonText';
 import useFetchAnimalsToBreeding from '../utils/useFetchAnimalsToBreeding';
+import { ANIMAL_TYPE_BY_PREFIX } from '$shared/constants';
+import { ANIMAL_PREFIXES } from '$shared/enums';
 
 const BreedingButton = ({ path }: { path: string }): JSX.Element => {
     const { t } = useTranslation();
@@ -81,19 +83,6 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
                         transaction = await waitForTransaction();
                     }
                     break;
-                case 'turtles':
-                    {
-                        const { waitForTransaction } = await transactionService.invokeAuthService(
-                            authService.breedTurtles,
-                            authType,
-                            selectedFirstAnimal.assetId,
-                            selectedSecondAnimal.assetId,
-                            animalPrices.discountedPrice as integer,
-                            extraFee,
-                        );
-                        transaction = await waitForTransaction();
-                    }
-                    break;
                 case 'mutants':
                     {
                         const { waitForTransaction } = await transactionService.invokeAuthService(
@@ -108,30 +97,28 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
                         transaction = await waitForTransaction();
                     }
                     break;
-                case 'felines':
+                default:
                     {
-                        const { waitForTransaction } = await transactionService.invokeAuthService(
-                            authService.breedFelines,
-                            authType,
-                            selectedFirstAnimal.assetId,
-                            selectedSecondAnimal.assetId,
-                            animalPrices.discountedPrice as integer,
-                            extraFee,
+                        const animalPrefix = Object.entries(ANIMAL_TYPE_BY_PREFIX).find(
+                            ([key, value]) => value === singularize(path).toUpperCase(),
                         );
-                        transaction = await waitForTransaction();
-                    }
-                    break;
-                case 'canines':
-                    {
-                        const { waitForTransaction } = await transactionService.invokeAuthService(
-                            authService.breedCanines,
-                            authType,
-                            selectedFirstAnimal.assetId,
-                            selectedSecondAnimal.assetId,
-                            animalPrices.discountedPrice as integer,
-                            extraFee,
-                        );
-                        transaction = await waitForTransaction();
+                        console.log(extraFee);
+                        try {
+                            if (!animalPrefix) throw new Error('Animal prefix not found');
+
+                            const { waitForTransaction } = await transactionService.invokeAuthService(
+                                authService.breedDefault,
+                                authType,
+                                selectedFirstAnimal.assetId,
+                                selectedSecondAnimal.assetId,
+                                animalPrices.discountedPrice as integer,
+                                extraFee,
+                                animalPrefix[0] as ANIMAL_PREFIXES,
+                            );
+                            transaction = await waitForTransaction();
+                        } catch (e) {
+                            console.error(e);
+                        }
                     }
                     break;
             }

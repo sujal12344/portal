@@ -5,6 +5,7 @@ import { HatchingTurtlesParams } from '$shared/types';
 import caninesIncubatorService from '$/services/api/canines-incubator';
 import felinesIncubatorService from '$/services/api/felines-incubator';
 import turtlesIncubatorService from '$/services/api/turtles-incubator';
+import eaglesIncubatorService from '$/services/api/eagles-incubator';
 
 const hatchingTurtlesQueryKey = (address: addressId): string[] => ['hatching-turtles', address];
 
@@ -24,5 +25,12 @@ export const hatchingFelinesQueryKey = (address: addressId): string[] => ['hatch
 
 export const useHatchingFelines = (address: addressId): UseQueryResult<[]> =>
     useQuery(hatchingFelinesQueryKey(address), () => felinesIncubatorService.fetchHatchingAnimalParams(address), {
+        cacheTime: 0,
+    });
+
+export const hatchingEaglesQueryKey = (address: addressId): string[] => ['hatching-eagles', address];
+
+export const useHatchingEagles = (address: addressId): UseQueryResult<[]> =>
+    useQuery(hatchingFelinesQueryKey(address), () => eaglesIncubatorService.fetchHatchingAnimalParams(address), {
         cacheTime: 0,
     });

@@ -35,6 +35,8 @@ import { showErrorMessage, showSuccessMessage } from '$/services/utils';
 import Gene from './Gene';
 import classes from './Modal.module.css';
 import { IArtefactV2 } from '$shared/types/items';
+import eaglesService from '$/services/api/eagles';
+import eaglesBreedingService from '$/services/api/eagles-breeding';
 
 interface Props {
     activeBreedingTx: txId;
@@ -100,6 +102,11 @@ const ApplyFixGeneModalContent = ({
             animalService = mutantsService;
             animalBreedingService = mutantsBreedingService;
             break;
+        case animalType === AnimalType.EAGLES:
+            animalPrefix = ANIMAL_PREFIXES.EAGL;
+            animalBreedingService = eaglesBreedingService;
+            animalService = eaglesService;
+            break;
     }
 
     const onClose = () => {
@@ -146,7 +153,7 @@ const ApplyFixGeneModalContent = ({
         const parent = fromParent === 0 ? 1 : 2;
 
         if (!activeBreedingTx) return;
-        if (!parent || !fixedGenePosition || !fixGeneItem) {
+        if (typeof fixedGenePosition !== 'number' || !fixGeneItem) {
             throw new Error('You need to pick a gene or item error');
         }
         setIsLoading(true);
@@ -219,7 +226,6 @@ const ApplyFixGeneModalContent = ({
         if (showAnimal) {
             setIsLoading(false);
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [showAnimal]);
     if (showAnimal && animalProps) {
         return (

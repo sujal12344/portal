@@ -11,13 +11,8 @@ const Header = (): JSX.Element => {
     const { animal, setAnimal, setIsRotated, isRotated } = useContext(breedingContext);
     const { t } = useTranslation();
 
-    const buttonsTitle = [
-        t('breeding_calculator.ducks'),
-        t('breeding_calculator.turtles'),
-        t('breeding_calculator.mutants'),
-        t('breeding_calculator.canines'),
-        t('breeding_calculator.felines'),
-    ];
+    const buttonsTitle = (() =>
+        Object.values(AnimalType).map((type) => t(`breeding_calculator.${type.toLowerCase()}s`)))();
 
     const handleChangeCalculator = (animal: AnimalType) => {
         setIsRotated(animal);

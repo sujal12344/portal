@@ -13,6 +13,7 @@ import { useLocation } from 'react-router';
 import { PortfolioTabs } from '$/pages/PortfolioPage/utils/types';
 import useTurtleStatsData from '$/pages/PortfolioPage/hooks/useTurtleStatsData';
 import useTurtleFarmingStats from '$/pages/TurtlePage/hooks/useFarmingStats';
+import { singularize } from '$shared/utils';
 
 type Props = {
     userAddress: string;
@@ -20,7 +21,8 @@ type Props = {
 
 const UserNftData = ({ userAddress }: Props): JSX.Element | null => {
     const { tab } = useRouteParams(ROUTES.NEW_FARM);
-    const nftType = useLocation().pathname.split('/')[3];
+    const location = useLocation();
+    const nftType = singularize(location.pathname.split('/')[3]).toUpperCase();
     const { data: accountBoosters } = useFetchAccountBoosters(userAddress || '');
     const { data: turtleData } = useTurtleStatsData(userAddress);
     const { data: availableToClaimTurtle = 0 } = useTurtleFarmingStats();
@@ -49,6 +51,7 @@ const UserNftData = ({ userAddress }: Props): JSX.Element | null => {
                             value={value}
                             tooltipText={tooltipText}
                             title={title}
+                            nftType={nftType}
                             {...(tooltipValues && { tooltipValues })}
                         />
                     ))}

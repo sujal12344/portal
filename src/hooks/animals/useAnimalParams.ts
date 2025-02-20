@@ -8,6 +8,7 @@ import ducksService from '$/services/api/ducks';
 import felinesService from '$/services/api/felines/instance';
 import mutantsService from '$/services/api/mutants';
 import turtlesService from '$/services/api/turtles';
+import eaglesService from '$/services/api/canines/instance';
 
 interface IUseAnimalParams {
     assetId: string;
@@ -20,6 +21,7 @@ export enum animalsEnum {
     MUTANT = 'mutant',
     CANINE = 'canines',
     FELINE = 'felines',
+    EAGLE = 'eagles',
 }
 
 const fetchAnimalParams = async (
@@ -30,21 +32,16 @@ const fetchAnimalParams = async (
 ): Promise<IAnimalsParamsFromGenotype | undefined> => {
     if (name)
         switch (animalsType) {
-            case AnimalType.DUCKS: {
-                const duckParameters = ducksService.getDuckParametersFromGenotype(name, { assetId, cacheTs });
-                const { duckDetails, ...rest } = duckParameters;
-                const animalParameters = {
-                    ...rest,
-                    animalDetails: duckDetails,
-                };
-                return animalParameters;
-            }
+            case AnimalType.DUCKS:
+                return ducksService.getAnimalParametersFromGenotype(name, { assetId, cacheTs });
             case AnimalType.TURTLES:
                 return turtlesService.getAnimalParametersFromGenotype(name, { assetId, cacheTs });
             case AnimalType.CANINES:
                 return caninesService.getAnimalParametersFromGenotype(name, { assetId, cacheTs }, animalsEnum.CANINE);
             case AnimalType.FELINES:
                 return felinesService.getAnimalParametersFromGenotype(name, { assetId, cacheTs }, animalsEnum.FELINE);
+            case AnimalType.EAGLES:
+                return eaglesService.getAnimalParametersFromGenotype(name, { assetId, cacheTs }, animalsEnum.EAGLE);
             case AnimalType.MUTANTS: {
                 const mutantParameters = mutantsService.getMutantParametersFromGenotype(name, { assetId, cacheTs });
                 const { mutantInfo, ...rest } = mutantParameters;

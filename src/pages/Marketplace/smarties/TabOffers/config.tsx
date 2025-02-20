@@ -18,6 +18,7 @@ import CardFooterButton from '../../components/CardFooterButton';
 import icoEgg from '../../img/egg.svg';
 import { EDealTypes, EStrategies } from '../../types';
 import st from './TabOffers.module.scss';
+import cn from 'classnames';
 
 interface IGetFooterConfig {
     isArtefact: boolean;
@@ -95,10 +96,10 @@ const getFooterConfig = ({
 
     const instantPriceText = getPrice(instantPrice, eggSell, 2, true) || '—';
     const instantPriceDollarsText = formatCurrency(instantPriceReal * assetPriceInUsd);
+    const isWhiteText = animalType === AnimalType.EAGLES || animalType === AnimalType.MUTANTS;
 
     if (dealType === EDealTypes.INSTANT) {
         const to = getUrl(ROUTES.DUCK, { nftId: assetId, tab: EDuckTabs.MAIN });
-
         switch (strategy) {
             case EStrategies.FARMING:
                 return {
@@ -199,7 +200,15 @@ const getFooterConfig = ({
             default:
                 return {
                     disabled,
-                    text: <CardFooterButton bottomText={instantPriceDollarsText}>{instantPriceText}</CardFooterButton>,
+                    text: (
+                        <CardFooterButton
+                            bottomText={instantPriceDollarsText}
+                            bottomTextClassName={cn({ [st.whiteText]: isWhiteText })}
+                            titleClassName={cn({ [st.whiteText]: isWhiteText })}
+                        >
+                            {instantPriceText}
+                        </CardFooterButton>
+                    ),
                     onClick: () => handleInstantBuy({ auctionId, assetId, instantPrice, eggSell, animalType }),
                 };
         }
@@ -212,7 +221,10 @@ const getFooterConfig = ({
             <CardFooterButton
                 leftText
                 topText={<Trans i18nKey="marketplace.initial_price" />}
+                topTextClassName={cn({ [st.whiteText]: isWhiteText })}
                 bottomText={formatCurrency(startPriceReal * assetPriceInUsd)}
+                bottomTextClassName={cn({ [st.whiteText]: isWhiteText })}
+                titleClassName={cn({ [st.whiteText]: isWhiteText })}
             >
                 {getPrice(startPrice, eggSell, 2, true) || '—'}
             </CardFooterButton>
@@ -229,7 +241,10 @@ const getFooterConfig = ({
                 <CardFooterButton
                     leftText
                     topText={<Trans i18nKey="marketplace.buyout_price" />}
+                    topTextClassName={cn({ [st.whiteText]: isWhiteText })}
                     bottomText={instantPriceDollarsText}
+                    bottomTextClassName={cn({ [st.whiteText]: isWhiteText })}
+                    titleClassName={cn({ [st.whiteText]: isWhiteText })}
                 >
                     {instantPriceText}
                 </CardFooterButton>

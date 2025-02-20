@@ -56,7 +56,7 @@ const HatchingDuck: FC<Props> = ({ duck, updatePageData, lastBlock }) => {
             await waitForTransaction();
 
             const duckData = await ducksService.getOneDuck(address, txId);
-            const duckImage = await ducksService.getAnimalImageByAssetId(duckData.assetId);
+            const duckImage = await ducksService.getAnimalImageByData(duckData.assetId, duckData.name, [], []);
             updatePageData();
 
             if (duckData) {

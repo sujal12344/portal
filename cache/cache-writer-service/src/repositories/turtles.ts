@@ -3,7 +3,6 @@ import {
     NftsModel,
     TurtleConnectionModel,
     TurtlePropsModel,
-    type TurtleConnection,
     type TurtleProps,
 } from '../../../cache-common/models';
 import type { LocalCacheAnimal } from '../types';

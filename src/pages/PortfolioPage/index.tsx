@@ -51,6 +51,12 @@ const Portfolio = (): JSX.Element => {
                     )}
                 />
                 <Route
+                    path={ROUTES.NEW_FARM_EAGLES}
+                    render={() => (
+                        <TabTemplate userAddress={userAddress} authType={authType} nftType={AnimalType.EAGLES} />
+                    )}
+                />
+                <Route
                     path={ROUTES.NEW_FARM_DUCKLINGS}
                     render={() => (
                         <TabTemplate userAddress={userAddress} authType={authType} nftType={PortfolioTabs.DUCKLING} />

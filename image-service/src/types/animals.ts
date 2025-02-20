@@ -13,28 +13,22 @@ export enum StakingItemName {
     CANINE = 'dockings',
     FELINE = 'battlegrounds',
     MUTANTS = 'mutariums',
-    EAGLE = 'stakeItem',
+    EAGLE = 'garages',
 }
 
-export const AnimalSubPaths: Record<AnimalPaths, { stakingItemPath: `/${AnimalPaths}/${StakingItemName}` }> = {
-    [AnimalPaths.DUCK]: {
-        stakingItemPath: `/${AnimalPaths.DUCK}/${StakingItemName.DUCK}`,
-    },
-    [AnimalPaths.TURTLE]: {
-        stakingItemPath: `/${AnimalPaths.TURTLE}/${StakingItemName.TURTLE}`,
-    },
-    [AnimalPaths.CANINE]: {
-        stakingItemPath: `/${AnimalPaths.CANINE}/${StakingItemName.CANINE}`,
-    },
-    [AnimalPaths.FELINE]: {
-        stakingItemPath: `/${AnimalPaths.FELINE}/${StakingItemName.FELINE}`,
-    },
-    [AnimalPaths.MUTANTS]: {
-        stakingItemPath: `/${AnimalPaths.MUTANTS}/${StakingItemName.MUTANTS}`,
-    },
-    [AnimalPaths.EAGLE]: {
-        stakingItemPath: `/${AnimalPaths.EAGLE}/${StakingItemName.EAGLE}`,
-    },
-};
+export const AnimalSubPaths: Record<AnimalPaths, { stakingItemPath: `/${AnimalPaths}/${StakingItemName}` }> =
+    Object.keys(AnimalPaths).reduce(
+        (acc, key) => {
+            const animalPathKey = key as keyof typeof AnimalPaths;
+            const stakingItemNameKey = key as keyof typeof StakingItemName;
+
+            acc[AnimalPaths[animalPathKey]] = {
+                stakingItemPath: `/${AnimalPaths[animalPathKey]}/${StakingItemName[stakingItemNameKey]}`,
+            };
+
+            return acc;
+        },
+        {} as Record<AnimalPaths, { stakingItemPath: `/${AnimalPaths}/${StakingItemName}` }>,
+    );
 
 export type FileNames = 'image.svg' | 'back.svg' | 'front.svg' | 'styles.css';

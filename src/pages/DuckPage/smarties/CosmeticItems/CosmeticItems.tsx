@@ -5,27 +5,21 @@ import { isJackpot } from '$shared/domain/animals';
 import { AnimalConnection } from '$shared/types/animals';
 import { getWearableItemGroups } from '$shared/domain/items';
 
-import { ROUTES } from '$/constants';
 import useCosmeticItemsByGroup from '$/hooks/items/useCosmeticItemsByGroup';
 import useConnections from '$/pages/AnimalPage/hooks/useConnections';
-import { useRouteParams } from '$/hooks/react-router';
 import useAuth from '$/hooks/useAuth';
-import useDuckDetailsV2 from '$/hooks/duck/useDuckDetailsV2';
 
 import st from './CosmeticItems.module.scss';
 import Item from './Item';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 
 const DEFAULT_CONNECTIONS: AnimalConnection[] = [];
 const DEFAULT_USER_COSMETICS: Partial<Record<DuckConnectionType, AssetDetails[]>> = {};
 
-const CosmeticItems = (): JSX.Element | null => {
+const CosmeticItems = ({ duckDetails }: { duckDetails: IDuckDetailsLocked }): JSX.Element | null => {
     const forbiddenCombinationHeadTypes = ['HEAD', 'HELMET', 'MASK'];
     const { userAddress } = useAuth();
-    const { nftId } = useRouteParams(ROUTES.DUCK);
-    const {
-        data: { name = '', owner, onSale, onFarming, inWars, inHunt, inRental, connections: duckConnections } = {},
-        isLoading,
-    } = useDuckDetailsV2(nftId);
+    const { name = '', owner, onSale, onFarming, inWars, inHunt, inRental, connections: duckConnections } = duckDetails;
     const { data: usersCosmetics = DEFAULT_USER_COSMETICS } = useCosmeticItemsByGroup(userAddress);
     const animalConnections = duckConnections ?? DEFAULT_CONNECTIONS;
 
@@ -38,7 +32,7 @@ const CosmeticItems = (): JSX.Element | null => {
         forbiddenCombinationHeadTypes.includes(duckItemType.toUpperCase()),
     );
 
-    if (!isOwned || isLoading) {
+    if (!isOwned) {
         return null;
     }
     const hasForbiddenCombination = (typeGroup: string) => {

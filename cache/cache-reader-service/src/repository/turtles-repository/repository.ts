@@ -140,8 +140,8 @@ const turtlesRepository = {
 
         return TurtlePropsModel.aggregate([
             ...when(assetIdsFilter.length > 0, { $match: { assetId: { $in: assetIdsFilter as any } } }),
-            ...countTurtlesWithSameProp({ to: 'turtlesWithSameGenotype', propField: 'genotype' }),
-            ...countTurtlesWithSameProp({ to: 'turtlesWithSameGenesTemplate', propField: 'genesTemplate' }),
+            ...countTurtlesWithSameProp({ to: 'animalWithSameGenotype', propField: 'genotype' }),
+            ...countTurtlesWithSameProp({ to: 'animalWithSameGenesTemplate', propField: 'genesTemplate' }),
         ]);
     },
 

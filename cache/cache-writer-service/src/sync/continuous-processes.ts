@@ -2,12 +2,12 @@ import localCache from '../services/local-cache';
 import sentryLoggerService from '../services/logger';
 import '../services/logger/sentry';
 import { sendMessage } from '../services/telegram';
-import processAchievements from './processors/achievements-processors';
-import processNftClear from './processors/clear-nft-processor';
-import issueNumberProcessor from './processors/issue-number-processor';
+import processAchievements from './processors/cron-processors/achievements-processors';
+import processNftClear from './processors/cron-processors/clear-nft-processor';
+import issueNumberProcessor from './processors/cron-processors/issue-number-processor';
+import parentsProcessor from './processors/cron-processors/parents-processor';
+import processUpdateNft from './processors/cron-processors/update-nft-processor';
 import nftsDistributionProcessor from './processors/nfts-distribution-processor';
-import parentsProcessor from './processors/parents-processor';
-import processUpdateNft from './processors/update-nft-processor';
 import replaceStolenProcessor from './security-processors/replace-stolen-processors';
 
 export default async function continuosProcesses() {

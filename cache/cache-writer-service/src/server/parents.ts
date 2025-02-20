@@ -4,7 +4,7 @@ import {
     parentsToDuckProcessor,
     parentsToFelineProcessor,
     parentsToTurtleProcessor,
-} from '../sync/processors/parents-processor';
+} from '../sync/processors/cron-processors/parents-processor';
 
 const parentsRouter = express.Router();
 

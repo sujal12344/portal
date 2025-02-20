@@ -14,15 +14,15 @@ import { showSuccessMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
 import showError from '$/utils/showError';
 
-import { useImageCacheReset } from '../../../hooks';
+import { duckPageRefetchAtom } from '$/pages/DuckPage/config';
+import { useSetRecoilState } from 'recoil';
 
 const useDuckHuntHandlers = (): { handleUnlock: () => void; handleRequestUnlock: () => void; loading: boolean } => {
     const { t } = useTranslation();
     const { nftId } = useParams<{ nftId: string }>();
     const { userAddress, requireSignature, publicKey } = useAuth();
     const [loading, setLoading] = useState(false);
-    const imageCacheReset = useImageCacheReset();
-
+    const setTs = useSetRecoilState(duckPageRefetchAtom);
     const { data: { assetId, inHunt } = {}, refetch } = useDuckDetailsV2(nftId);
     const { data: extraFee } = useOracleStaticValue('extraFee');
 
@@ -50,7 +50,7 @@ const useDuckHuntHandlers = (): { handleUnlock: () => void; handleRequestUnlock:
             );
 
             await waitForTransaction();
-            imageCacheReset();
+            setTs(Date.now());
             await refetch();
         } catch (err) {
             showError(err, t);

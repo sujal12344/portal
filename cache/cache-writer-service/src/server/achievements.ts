@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import processAchievements from '../sync/processors/achievements-processors';
+import processAchievements from '../sync/processors/cron-processors/achievements-processors';
 
 export const achievementsRouter = Router();
 

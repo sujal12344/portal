@@ -6,7 +6,6 @@ import Title from '$/components/common/Title';
 import { formatCurrency } from '$/services/utils';
 
 import classes from './BalancePage.module.scss';
-
 interface Props {
     cover?: string;
     title: string;
@@ -16,15 +15,16 @@ interface Props {
     isLoading?: boolean;
     mainControls: ReactNode;
     children?: ReactNode;
+    className?: string;
 }
 
 const BalanceItemTemplate = (props: Props): JSX.Element => {
-    const { cover, title, balance, price, tags, mainControls, isLoading, children } = props;
+    const { cover, title, balance, price, tags, mainControls, isLoading, children, className } = props;
 
     return (
         <div className={cn(classes.item, { [classes.loading]: isLoading }, 'balance-page-item-event')}>
             <p className={classes.title}>
-                {cover && <img src={cover} className={classes.ico} alt="cover" />}
+                {cover && <img src={cover} className={cn(classes.ico, className)} alt="cover" />}
                 {title}
             </p>
 

@@ -8,6 +8,7 @@ export * from './turtles';
 export * from './canines';
 export * from './felines';
 export * from './mutants';
+export * from './eagles';
 export * from './requests';
 export * from './common';
 export * from './achievements';

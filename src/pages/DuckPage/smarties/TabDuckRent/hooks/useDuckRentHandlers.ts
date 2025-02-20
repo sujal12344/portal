@@ -4,7 +4,7 @@ import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
 import { generatePath } from 'react-router';
 import { useHistory, useParams } from 'react-router-dom';
-import { useRecoilState } from 'recoil';
+import { useRecoilState, useSetRecoilState } from 'recoil';
 
 import { ONE_DAY } from '$shared/constants';
 
@@ -19,9 +19,8 @@ import { showSuccessMessage } from '$/services/utils';
 import { authTypeSelector } from '$/store/selectors';
 import { EDuckTabs } from '$/types/duck';
 import showError from '$/utils/showError';
-
-import { useImageCacheReset } from '../../../hooks';
 import { rentDurationAtom, rentRatioAtom } from '../state';
+import { duckPageRefetchAtom } from '$/pages/DuckPage/config';
 
 const useDuckRentHandlers = (): {
     handleSend: () => void;
@@ -37,7 +36,7 @@ const useDuckRentHandlers = (): {
     const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
-    const imageCacheReset = useImageCacheReset();
+    const setTs = useSetRecoilState(duckPageRefetchAtom);
     const [loading, setLoading] = useState(false);
 
     const { data: { assetId, name } = { assetId: '' } } = useDuckDetailsV2(nftId);
@@ -57,8 +56,7 @@ const useDuckRentHandlers = (): {
 
             await waitForTransaction();
 
-            imageCacheReset();
-            await queryClient.invalidateQueries(['duck-details', nftId]);
+            setTs(Date.now());
 
             history.replace(generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
             showSuccessMessage(t, 'duckpage.rent_tab.sent_to_rental', { duckName: name });
@@ -87,8 +85,7 @@ const useDuckRentHandlers = (): {
             );
 
             await waitForTransaction();
-            imageCacheReset();
-            await queryClient.invalidateQueries(['duck-details', nftId]);
+            setTs(Date.now());
             history.replace(generatePath(ROUTES.DUCK, { nftId, tab: EDuckTabs.MAIN }));
 
             showSuccessMessage(t, 'duckpage.rent_tab.sent_to_rental');

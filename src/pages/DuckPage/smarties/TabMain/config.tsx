@@ -31,7 +31,6 @@ interface IGetActions {
     marketPrice: number;
     nftId: string;
     t: TFunction;
-    isRentEnabled: boolean;
 }
 
 type TGetActions = Array<{
@@ -47,14 +46,7 @@ type TGetActions = Array<{
     subtitle?: string | ReactNode;
 }>;
 
-export const getActions = ({
-    isRentEnabled,
-    isOwnedByCurrentAddress,
-    data,
-    marketPrice,
-    nftId,
-    t,
-}: IGetActions): TGetActions => {
+export const getActions = ({ isOwnedByCurrentAddress, data, marketPrice, nftId, t }: IGetActions): TGetActions => {
     const {
         inWars = false,
         onFarming = false,
@@ -136,7 +128,7 @@ export const getActions = ({
         },
         {
             id: 'rent',
-            hidden: !isOwnedByCurrentAddress || !isRentEnabled,
+            hidden: !isOwnedByCurrentAddress,
             href: getUrl(ROUTES.DUCK, { nftId, tab: EDuckTabs.RENT }),
             icon: icoRent,
             mod: st.btnRent,

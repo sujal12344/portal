@@ -1,7 +1,46 @@
+export const Eagles = {
+    AAAAAAAA: { name: 'Ratty Rocky' },
+    BBBBBBBB: { name: 'Blackie Beaks' },
+    CCCCCCCC: { name: 'Wild Birdie' },
+    DDDDDDDD: { name: 'Chip Feathers' },
+    A: ['Ra', 't', 'ty', ' ', 'Ro', 'c', 'k', 'y'],
+    B: ['Bl', 'a', 'ck', 'e', ' ', 'Be', 'a', 'ks'],
+    C: ['W', 'i', 'ld', ' ', 'Bi', 'r', 'di', 'e'],
+    D: ['Ch', 'i', 'p', ' ', 'Fe', 'a', 'the', 'rs'],
+};
+
 export const EAGLE_COLORS = {
-    A: '000',
-    B: '000',
-    C: '000',
-    D: '000',
-    U: '000',
+    A: '2F4F4F',
+    B: '40466c',
+    C: '654c30',
+    D: '373737',
+    U: 'E6D4EF',
+};
+
+export const EAGLE_CURRENT_GENESIS = ['AAAAAAAA', 'BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD'];
+
+export const genesisGenesFelines = ['A', 'B', 'C', 'D', 'E'];
+
+export const EagleColorNames = {
+    B: 'Blue',
+    R: 'Red',
+    Y: 'Yellow',
+    G: 'Green',
+    J: 'Jackpot',
+    U: 'Purple',
+};
+
+export const genesisEagles = {
+    A: {
+        languageTag: 'marketplace.has_genes.ratty',
+    },
+    B: {
+        languageTag: 'marketplace.has_genes.blackie',
+    },
+    C: {
+        languageTag: 'marketplace.has_genes.wild',
+    },
+    D: {
+        languageTag: 'marketplace.has_genes.chip',
+    },
 };

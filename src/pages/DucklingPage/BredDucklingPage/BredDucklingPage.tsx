@@ -1,7 +1,7 @@
 import { generatePath } from 'react-router';
 import { Redirect } from 'react-router-dom';
 
-import { DUCK_GENERATION_NAMES } from '$shared/constants';
+import { ANIMAL_GENERATION_NAMES } from '$shared/constants';
 
 import Preloader from '$/components/common/Preloader';
 import Tag from '$/components/common/Tag';
@@ -59,7 +59,7 @@ const BredDucklingPage = (): JSX.Element => {
                             blacklisted={blacklisted}
                             tags={
                                 <Tag size="medium" theme="yellow">
-                                    {DUCK_GENERATION_NAMES[generation]?.name}
+                                    {ANIMAL_GENERATION_NAMES[generation]?.name}
                                 </Tag>
                             }
                         />

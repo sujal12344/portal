@@ -1,6 +1,7 @@
 import useDiscountedPrice, { PriceDetails } from '../balances/useDiscountedPrice';
 import useOracleStaticValue from '../oracle/useOracleStaticValue';
 import useCanineIncubationPrice from './useCanineIncubationPrice';
+import useEagleIncubationPrice from './useEagleIncubationPrice';
 import useFelineIncubationPrice from './useFelineIncubationPrice';
 import useTurtleIncubationPrice from './useTurtleIncubationPrice';
 
@@ -9,6 +10,7 @@ type Props = {
     turtle: Partial<PriceDetails>;
     canine: Partial<PriceDetails>;
     feline: Partial<PriceDetails>;
+    eagle: Partial<PriceDetails>;
 };
 
 const useAllBreedingDiscountedPrices = (): Props => {
@@ -16,6 +18,7 @@ const useAllBreedingDiscountedPrices = (): Props => {
     const turtleIncubationPrice = useTurtleIncubationPrice();
     const canineIncubationPrice = useCanineIncubationPrice();
     const felineIncubationPrice = useFelineIncubationPrice();
+    const eagleIncubationPrice = useEagleIncubationPrice();
     const calculateHalf = true;
 
     return {
@@ -23,6 +26,7 @@ const useAllBreedingDiscountedPrices = (): Props => {
         turtle: useDiscountedPrice(turtleIncubationPrice, calculateHalf),
         canine: useDiscountedPrice(canineIncubationPrice),
         feline: useDiscountedPrice(felineIncubationPrice),
+        eagle: useDiscountedPrice(eagleIncubationPrice),
     };
 };
 

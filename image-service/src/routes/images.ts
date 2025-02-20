@@ -201,7 +201,7 @@ const generateEaglesImage = async (eagleName: string, params: ParsedQs): Promise
     const grayscale = params.grayscale?.toString().toLowerCase() === 'true';
     const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
 
-    let stakeItemColor = null;
+    let garageColor = null;
     const genotype = eagleName.split('.')[0].toUpperCase();
 
     if (genotype.length !== 8) {
@@ -209,7 +209,7 @@ const generateEaglesImage = async (eagleName: string, params: ParsedQs): Promise
     }
     if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
         if (params.color && EAGLE_COLORS[params.color as string].toUpperCase()) {
-            stakeItemColor = (params.color as any).toUpperCase();
+            garageColor = (params.color as any).toUpperCase();
         } else {
             throw new Error('Bad color type for perch');
         }
@@ -222,7 +222,7 @@ const generateEaglesImage = async (eagleName: string, params: ParsedQs): Promise
     }
 
     return generator.generateEagleFromGenotype(genotype, {
-        stakeItemColor,
+        garageColor,
         items,
         grayscale,
     });
@@ -496,11 +496,14 @@ imageRoutes.get('/eagles/:assetId.:type', async (req: any, res: any) => {
         const { name: eagleName, connections: eagleConnections, exists } = eagles;
         const grayscale = exists === false || req.query.filter === 'grayscale';
         const genotype = eagleName.split('-')[1];
-        const items = eagleConnections.reduce((res, { item, type }) => ({ ...res, [type]: item.name }), {});
-        const stakeItemColor = onFarmingEagles(eagles) && getEagleColor(eagles);
+        const items = eagleConnections.reduce(
+            (res: DuckConnections, { item, type }) => ({ ...res, [type]: item.name }),
+            {},
+        );
+        const garageColor = onFarmingEagles(eagles) && getEagleColor(eagles);
 
         const svgBody = generator.generateEagleFromGenotype(genotype, {
-            stakeItemColor,
+            garageColor,
             items,
             grayscale,
         });
@@ -604,6 +607,13 @@ imageRoutes.get('/battlegrounds/:color.:type', async (req, res) => {
     const { color, type } = req.params;
 
     const svgBody = generator.getBattleground(color);
+    await render(svgBody, type, res);
+});
+
+imageRoutes.get('/garages/:color.:type', async (req, res) => {
+    const { color, type } = req.params;
+
+    const svgBody = generator.getGarage(color);
     await render(svgBody, type, res);
 });
 

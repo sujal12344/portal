@@ -1,4 +1,11 @@
-import { DUCK_GENERATION_NAMES, genesisCanines, genesisDucks, genesisFelines, genesisTurtles } from '$shared/constants';
+import {
+    ANIMAL_GENERATION_NAMES,
+    genesisCanines,
+    genesisDucks,
+    genesisEagles,
+    genesisFelines,
+    genesisTurtles,
+} from '$shared/constants';
 import { ARTEFACT_TYPE } from '$shared/enums';
 
 import { EItemTypes } from '../../types';
@@ -86,7 +93,8 @@ export const MUTANT_COLORS_ITEMS = [
         title: 'marketplace.background_colors.galact',
     },
 ];
-export const GENERATIONS_ITEMS = Object.entries(DUCK_GENERATION_NAMES)
+
+export const GENERATIONS_ITEMS = Object.entries(ANIMAL_GENERATION_NAMES)
     .sort()
     .map(([name, { name: title }]) => ({ name, title }));
 
@@ -126,6 +134,11 @@ export const FELINE_GENES_ITEMS = Object.entries(genesisFelines).map(([name, { l
 }));
 
 export const CANINE_GENES_ITEMS = Object.entries(genesisCanines).map(([name, { languageTag: title }]) => ({
+    name,
+    title,
+}));
+
+export const EAGLE_GENES_ITEMS = Object.entries(genesisEagles).map(([name, { languageTag: title }]) => ({
     name,
     title,
 }));

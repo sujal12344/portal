@@ -1,6 +1,6 @@
 import { atom } from 'recoil';
 
-import { GENERATIONS } from '$shared/constants';
+import { ANIMAL_GENERATIONS } from '$shared/constants';
 import { getItemGroups } from '$shared/domain/items';
 import { ARTEFACT_TYPE } from '$shared/enums';
 
@@ -40,7 +40,7 @@ export const DEFAULT_FILTERS = {
     farmingPowerTo: MAX_FARM_POWER_TO,
     colors: ['G', 'Y', 'R', 'B', 'U', 'A', 'B', 'C', 'D'],
     dealType: EDealTypes.INSTANT,
-    generations: GENERATIONS,
+    generations: ANIMAL_GENERATIONS,
     hasAchievements: ['yes', 'no'],
     itemType: EItemTypes.DUCKS,
     rarityFrom: 0,

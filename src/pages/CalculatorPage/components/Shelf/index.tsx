@@ -1,7 +1,6 @@
 import { Dispatch, SetStateAction, useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { IDuckParamsFromGenotype } from '$shared/types';
 import { AnimalCalls, AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 import useAnimalServiceByType from '$/pages/AnimalPage/hooks/useAnimalServiceByType';
@@ -15,7 +14,7 @@ import styles from './styles.module.scss';
 const Shelf = ({ shelf, setShelf }: { shelf: number; setShelf: Dispatch<SetStateAction<string[]>> }): JSX.Element => {
     const { animal, isRotated } = useContext(breedingContext);
     const [inputGenesis, setInputGenesis] = useState('');
-    const [animalDetails, setAnimalDetails] = useState<IDuckParamsFromGenotype | IAnimalsParamsFromGenotype>();
+    const [animalDetails, setAnimalDetails] = useState<IAnimalsParamsFromGenotype>();
     const { t } = useTranslation();
 
     const formatterGenesis = (value: string) => {
@@ -30,22 +29,20 @@ const Shelf = ({ shelf, setShelf }: { shelf: number; setShelf: Dispatch<SetState
             const formattedGenotype = `${AnimalCalls[animal].acronym}-${inputGenesis}`;
 
             if (animal === AnimalType.DUCKS) {
-                const duck = animalService.getDuckParametersFromGenotype(formattedGenotype) as IDuckParamsFromGenotype;
+                const duck = animalService.getAnimalParametersFromGenotype(formattedGenotype);
                 setAnimalDetails(duck);
             } else if (animal === AnimalType.MUTANTS && shelf === 1) {
-                const duck = ducksService.getDuckParametersFromGenotype(
+                const duck = ducksService.getAnimalParametersFromGenotype(
                     `${AnimalCalls['DUCK'].acronym}-${inputGenesis}`,
-                ) as IDuckParamsFromGenotype;
+                );
                 setAnimalDetails(duck);
             } else if (animal === AnimalType.MUTANTS && shelf === 2) {
                 const turtle = turtlesService.getAnimalParametersFromGenotype(
                     `${AnimalCalls['TURTLE'].acronym}-${inputGenesis}`,
-                ) as IAnimalsParamsFromGenotype;
+                );
                 setAnimalDetails(turtle);
             } else {
-                const animalInfo = animalService.getAnimalParametersFromGenotype(
-                    formattedGenotype,
-                ) as IAnimalsParamsFromGenotype;
+                const animalInfo = animalService.getAnimalParametersFromGenotype(formattedGenotype);
                 setAnimalDetails(animalInfo);
             }
         }
