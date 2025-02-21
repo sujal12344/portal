@@ -132,7 +132,7 @@ export default class LapWorker {
     private async activateLap(): Promise<void> {
         basicLog(`LAPWORKER: START ACTIVATE_LAP ${Date.now()}`);
         const todayStartDate = new Date();
-        todayStartDate.setUTCHours(13, 0, 0, 0);
+        todayStartDate.setUTCHours(10, 0, 0, 0);
 
         let nextLap = await GameModel.findOne({ startDate: todayStartDate }, {}, { sort: { startDate: 1 } }).exec();
 
