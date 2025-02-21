@@ -103,7 +103,7 @@ abstract class CommonPeteService extends AbstractDataFetcher {
         if (!nft) {
             return tags;
         }
-        const { isStaked, owner, onSale } = nft;
+        const { isStaked, onSale } = nft;
 
         if (isStaked) {
             tags.push('is_active');
@@ -126,12 +126,10 @@ abstract class CommonPeteService extends AbstractDataFetcher {
 
         let auctionDetails: AuctionDetails | null | undefined;
         let owner: addressId | undefined;
-        let createdAt = '';
         let auction: Auction | undefined;
         if (itemDetails) {
             owner = itemDetails.owner;
             auctionDetails = itemDetails.auctionDetails;
-            createdAt = itemDetails.createdAt;
             if ('auction' in itemDetails) {
                 auction = itemDetails.auction;
             }

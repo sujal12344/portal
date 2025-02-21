@@ -1,6 +1,6 @@
 import { ITEM_GROUP, WEARABLE_ITEM_GROUP } from '../constants';
 import type { ArtefactDetails, DuckConnectionType, ItemGroupType } from '../types';
-import { keys, unique } from '../utils';
+import { unique } from '../utils';
 
 export const getItemGroupByType = (type: `ART-${string}`): ItemGroupType => ITEM_GROUP[type];
 

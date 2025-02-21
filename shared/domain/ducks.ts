@@ -1,6 +1,5 @@
 import { IDuckDetailsV2 } from '$shared/types/ducks';
 import { DucklingAdjectives, DucklingsDescription } from '../constants';
-import type { IDuckDetails } from '../types';
 import { capitalize } from '../utils';
 import { getAddress } from './constants';
 
