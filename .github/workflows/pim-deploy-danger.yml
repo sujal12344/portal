@@ -206,7 +206,6 @@ jobs:
     name: Deploy on staging
     needs:
       [
-        check-changes,
         build-web-kaniko,
         build-scan-kaniko,
         build-cache-writer-kaniko,
@@ -215,14 +214,7 @@ jobs:
         build-images-kaniko,
       ]
     if: |
-      ${{ success() && !cancelled() && (
-        needs.check-changes.outputs.web-has-changes == 'true' ||
-        needs.check-changes.outputs.scan-has-changes == 'true' ||
-        needs.check-changes.outputs.cache-writer-has-changes == 'true' ||
-        needs.check-changes.outputs.cache-reader-has-changes == 'true' ||
-        needs.check-changes.outputs.hunt-has-changes == 'true' ||
-        needs.check-changes.outputs.images-has-changes == 'true'
-      )}}
+      ${{ success() && !cancelled()}}
     runs-on: waves
     container:
       image: tkhoa2711/debian-curl
@@ -232,7 +224,6 @@ jobs:
       repository-projects: write
     steps:
       - name: Stop web tag
-        #if: needs.check-changes.outputs.web-has-changes == 'true'
         uses: appleboy/ssh-action@master
         continue-on-error: true
         with:
@@ -249,7 +240,6 @@ jobs:
             docker stop staging-web
 
       - name: Stop scan tag
-        if: needs.check-changes.outputs.scan-has-changes == 'true'
         uses: appleboy/ssh-action@master
         continue-on-error: true
         with:
@@ -266,7 +256,6 @@ jobs:
             docker stop staging-scan
 
       - name: Stop cache-writer tag
-        if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
         uses: appleboy/ssh-action@master
         continue-on-error: true
         with:
@@ -283,7 +272,6 @@ jobs:
             docker stop staging-cache-writer
 
       - name: Stop cache-reader tag
-        if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
         uses: appleboy/ssh-action@master
         continue-on-error: true
         with:
@@ -300,7 +288,6 @@ jobs:
             docker stop staging-cache-reader
 
       - name: Stop hunt tag
-        #if: needs.check-changes.outputs.hunt-has-changes == 'true'
         uses: appleboy/ssh-action@master
         continue-on-error: true
         with:
@@ -317,7 +304,6 @@ jobs:
             docker stop staging-hunt
 
       - name: Stop images tag
-        if: needs.check-changes.outputs.images-has-changes == 'true'
         uses: appleboy/ssh-action@master
         continue-on-error: true
         with:
@@ -414,7 +400,6 @@ jobs:
 
       - name: Delete web tag
         uses: dev-drprasad/delete-tag-and-release@v0.2.1
-        if: needs.check-changes.outputs.web-has-changes == 'true'
         with:
           tag_name: web/staging/current
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -422,7 +407,6 @@ jobs:
 
       - name: Bump version and push version tag
         uses: mathieudutour/github-tag-action@v6.2
-        if: needs.check-changes.outputs.web-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: web/staging/current
@@ -430,7 +414,6 @@ jobs:
 
       - name: Bump version and push version tag
         uses: mathieudutour/github-tag-action@v6.2
-        if: needs.check-changes.outputs.web-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: web/staging/v${{ github.run_number }}
@@ -438,7 +421,6 @@ jobs:
 
       - name: Delete scan tag
         uses: dev-drprasad/delete-tag-and-release@v0.2.1
-        if: needs.check-changes.outputs.scan-has-changes == 'true'
         with:
           tag_name: scan/staging/current
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -446,7 +428,6 @@ jobs:
 
       - name: Bump version and push version tag
         uses: mathieudutour/github-tag-action@v6.2
-        if: needs.check-changes.outputs.scan-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: scan/staging/current
@@ -454,7 +435,6 @@ jobs:
 
       - name: Bump version and push version tag
         uses: mathieudutour/github-tag-action@v6.2
-        if: needs.check-changes.outputs.scan-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: scan/staging/v${{ github.run_number }}
@@ -462,7 +442,6 @@ jobs:
 
       - name: Delete cache-writer tag
         uses: dev-drprasad/delete-tag-and-release@v0.2.1
-        if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
         with:
           tag_name: cache-writer/staging/current
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -470,7 +449,6 @@ jobs:
 
       - name: Bump version and push version tag
         uses: mathieudutour/github-tag-action@v6.2
-        if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: cache-writer/staging/current
@@ -478,7 +456,6 @@ jobs:
 
       - name: Bump version and push version tag
         uses: mathieudutour/github-tag-action@v6.2
-        if: needs.check-changes.outputs.cache-writer-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: cache-writer/staging/v${{ github.run_number }}
@@ -486,7 +463,6 @@ jobs:
 
       - name: Delete cache-reader tag
         uses: dev-drprasad/delete-tag-and-release@v0.2.1
-        if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
         with:
           tag_name: cache-reader/staging/current
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -494,7 +470,6 @@ jobs:
 
       - name: Bump version and push version tag
         uses: mathieudutour/github-tag-action@v6.2
-        if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: cache-reader/staging/current
@@ -502,7 +477,6 @@ jobs:
 
       - name: Bump version and push version tag
         uses: mathieudutour/github-tag-action@v6.2
-        if: needs.check-changes.outputs.cache-reader-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: cache-reader/staging/v${{ github.run_number }}
@@ -510,7 +484,6 @@ jobs:
 
       - name: Delete hunt tag
         uses: dev-drprasad/delete-tag-and-release@v0.2.1
-        if: needs.check-changes.outputs.hunt-has-changes == 'true'
         with:
           tag_name: hunt/staging/current
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -518,7 +491,6 @@ jobs:
 
       - name: Bump version and push version tag
         uses: mathieudutour/github-tag-action@v6.2
-        if: needs.check-changes.outputs.hunt-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: hunt/staging/current
@@ -526,7 +498,6 @@ jobs:
 
       - name: Bump version and push version tag
         uses: mathieudutour/github-tag-action@v6.2
-        if: needs.check-changes.outputs.hunt-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: hunt/staging/v${{ github.run_number }}
@@ -534,7 +505,6 @@ jobs:
 
       - name: Delete images tag
         uses: dev-drprasad/delete-tag-and-release@v0.2.1
-        if: needs.check-changes.outputs.images-has-changes == 'true'
         with:
           tag_name: images/staging/current
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -542,7 +512,6 @@ jobs:
 
       - name: Bump version and push version tag
         uses: mathieudutour/github-tag-action@v6.2
-        if: needs.check-changes.outputs.images-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: images/staging/current
@@ -550,7 +519,6 @@ jobs:
 
       - name: Bump version and push version tag
         uses: mathieudutour/github-tag-action@v6.2
-        if: needs.check-changes.outputs.images-has-changes == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: images/staging/v${{ github.run_number }}
