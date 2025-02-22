@@ -32,7 +32,6 @@
         "./shared"
     ],
     "exclude": [
-        "src/**/*.test.ts",
-        "shared/**/*.test.ts"
+        "**/*.test.ts"
     ]
 }
