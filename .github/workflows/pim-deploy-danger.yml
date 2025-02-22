@@ -21,7 +21,7 @@ jobs:
         uses: mathieudutour/github-tag-action@v6.2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: staging/v${{ github.run_number }}
+          custom_tag: staging/v-special${{ github.run_number }}
           tag_prefix:
 
   build-web-kaniko:
@@ -416,7 +416,7 @@ jobs:
         uses: mathieudutour/github-tag-action@v6.2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: web/staging/v${{ github.run_number }}
+          custom_tag: web/staging/v-special${{ github.run_number }}
           tag_prefix:
 
       - name: Delete scan tag
@@ -437,7 +437,7 @@ jobs:
         uses: mathieudutour/github-tag-action@v6.2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: scan/staging/v${{ github.run_number }}
+          custom_tag: scan/staging/v-special${{ github.run_number }}
           tag_prefix:
 
       - name: Delete cache-writer tag
@@ -458,7 +458,7 @@ jobs:
         uses: mathieudutour/github-tag-action@v6.2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: cache-writer/staging/v${{ github.run_number }}
+          custom_tag: cache-writer/staging/v-special${{ github.run_number }}
           tag_prefix:
 
       - name: Delete cache-reader tag
@@ -479,7 +479,7 @@ jobs:
         uses: mathieudutour/github-tag-action@v6.2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: cache-reader/staging/v${{ github.run_number }}
+          custom_tag: cache-reader/staging/v-special${{ github.run_number }}
           tag_prefix:
 
       - name: Delete hunt tag
@@ -500,7 +500,7 @@ jobs:
         uses: mathieudutour/github-tag-action@v6.2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: hunt/staging/v${{ github.run_number }}
+          custom_tag: hunt/staging/v-special${{ github.run_number }}
           tag_prefix:
 
       - name: Delete images tag
@@ -521,5 +521,5 @@ jobs:
         uses: mathieudutour/github-tag-action@v6.2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: images/staging/v${{ github.run_number }}
+          custom_tag: images/staging/v-special${{ github.run_number }}
           tag_prefix:
