@@ -30,6 +30,7 @@ RUN apt-get update \
   --no-install-recommends \
   && rm -rf /var/lib/apt/lists/*
 RUN npm install pm2 -g && pm2 install pm2-logrotate
+COPY tsconfig.json /app/
 COPY yarn.lock /app/
 COPY ./src /app/src
 COPY --from=build-stage-vite /app/build/ /app/build

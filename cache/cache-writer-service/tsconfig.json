@@ -15,5 +15,8 @@
         "esModuleInterop": true,
         "moduleResolution": "node"
     },
-    "include": ["./src", "src/**/*.json", "../cache-common", "../cache-common/config.json"]
+    "include": ["./src", "src/**/*.json", "../cache-common", "../cache-common/config.json"],
+    "exclude": [
+        "**/*.test.ts"
+    ]
 }
