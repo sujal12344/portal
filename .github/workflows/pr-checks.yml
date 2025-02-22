@@ -132,7 +132,7 @@ jobs:
         run: cd ./image-service && npx npx tsc -p ./tsconfig.json --noEmit
 
   Tests-project:
-    name: test in project
+    name: Test in project
     runs-on: checks
     container:
       image: tkhoa2711/debian-curl
