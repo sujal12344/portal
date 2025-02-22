@@ -39,6 +39,7 @@ COPY --from=build-stage-vite /app/build/ /app/build
 COPY ./src /app/src
 COPY ./backend /app/backend
 COPY ./shared /app/shared
+COPY tsconfig.json /app/
 WORKDIR /app/backend
 RUN yarn --prod
 

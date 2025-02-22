@@ -3,3 +3,4 @@ scan/app/market/*.json
 
 backend/**/*.test.ts
 backend/testing
+**/*.test.ts
