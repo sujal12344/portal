@@ -105,7 +105,6 @@ export interface LivenessCheck {
 
 export enum BoosterType {
     Snowball = 'ART-SNOWBALL',
-    Gingerbread = 'ART-GNGR_BREAD',
 }
 
 export interface HuntBooster {

@@ -8,14 +8,14 @@ export type UserBoost = ContractIntegerData<`${addressId}_user_external_boost`>;
 export type DuckBoost = ContractIntegerData<`${duckId}_duck_external_boost`>;
 export type ArtefactAmount = ContractIntegerData<'global_artAmount'>;
 
-export type CosmeticItemBasePrice = ContractIntegerData<`direct_cosmetic_${ArtefactType}`>;
-export type CosmeticItemMaxQuantity = ContractIntegerData<`direct_cosmetic_${ArtefactType}_max_sales`>;
-export type CosmeticItemOnSale = ContractBooleanData<`direct_cosmetic_${ArtefactType}_sale`>;
-export type CosmeticItemGrowPercentage = ContractIntegerData<`direct_cosmetic_${ArtefactType}_growing_percentage`>;
-export type CosmeticItemIsSold = ContractBooleanData<`direct_cosmetic_${ArtefactType}_sold`>;
-export type CosmeticItemLastPrice = ContractIntegerData<`direct_cosmetic_${ArtefactType}_last_price`>;
-export type CosmeticItemStartTs = ContractIntegerData<`direct_cosmetic_${ArtefactType}_startTs`>;
-export type CosmeticItemEndTs = ContractIntegerData<`direct_cosmetic_${ArtefactType}_endTs`>;
+type CosmeticItemBasePrice = ContractIntegerData<`direct_cosmetic_${ArtefactType}`>;
+type CosmeticItemMaxQuantity = ContractIntegerData<`direct_cosmetic_${ArtefactType}_max_sales`>;
+type CosmeticItemOnSale = ContractBooleanData<`direct_cosmetic_${ArtefactType}_sale`>;
+type CosmeticItemGrowPercentage = ContractIntegerData<`direct_cosmetic_${ArtefactType}_growing_percentage`>;
+type CosmeticItemIsSold = ContractBooleanData<`direct_cosmetic_${ArtefactType}_sold`>;
+type CosmeticItemLastPrice = ContractIntegerData<`direct_cosmetic_${ArtefactType}_last_price`>;
+type CosmeticItemStartTs = ContractIntegerData<`direct_cosmetic_${ArtefactType}_startTs`>;
+type CosmeticItemEndTs = ContractIntegerData<`direct_cosmetic_${ArtefactType}_endTs`>;
 export type CosmeticItemData =
     | CosmeticItemBasePrice
     | CosmeticItemMaxQuantity

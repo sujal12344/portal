@@ -7,7 +7,6 @@ export enum EMutantTabs {
     FARMING = 'farming',
     TRADE = 'trade',
     SEND = 'send',
-    MAKE_A_BID = 'make-a-bid',
 }
 
 export type TMutantCardFooter = {

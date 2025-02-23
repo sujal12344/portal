@@ -91,7 +91,6 @@ export type WithRentalParams = {
 };
 
 export enum RewardTypesEnum {
-    EGG = '$EGG',
     SPICE = '$SPICE',
     DUCK = 'DUCK',
     ITEM = 'ITEM',

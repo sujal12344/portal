@@ -18,7 +18,6 @@ interface IUseAnimalParams {
 export enum animalsEnum {
     DUCK = 'duck',
     TURTLE = 'turtles',
-    MUTANT = 'mutant',
     CANINE = 'canines',
     FELINE = 'felines',
     EAGLE = 'eagles',
