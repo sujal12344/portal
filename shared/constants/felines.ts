@@ -4,13 +4,15 @@ export const Felines = {
     BBBBBBBB: { name: 'Lynx Squire' },
     CCCCCCCC: { name: 'Cat Peasant' },
     DDDDDDDD: { name: 'Tiger Baron' },
+    EEEEEEEE: { name: 'Lion Lord' },
     A: ['Ca', 'ra', 'c', 'ol', ' ', 'Kn', 'ig', 'ht'],
     B: ['L', 'y', 'nx', '', 'Sq', 'ui', 'r', 'e'],
     C: ['C', 'a', 't', ' ', 'Pe', 'a', 'sa', 'nt'],
     D: ['T', 'i', 'g', 'er', ' ', 'Ba', 'r', 'on'],
+    E: ['L', 'i', 'o', 'n', ' ', 'Lo', 'r', 'd'],
 };
 
-export const FELINE_CURRENT_GENESIS = ['AAAAAAAA', 'BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD'];
+export const FELINE_CURRENT_GENESIS = ['BBBBBBBB', 'CCCCCCCC', 'DDDDDDDD', 'EEEEEEEE'];
 
 export const genesisFelines = {
     A: {
@@ -24,6 +26,9 @@ export const genesisFelines = {
     },
     D: {
         languageTag: 'marketplace.has_genes.tiger',
+    },
+    E: {
+        languageTag: 'marketplace.has_genes.lion',
     },
 };
 
