@@ -7,7 +7,6 @@ import Overlay from '$/components/Overlay';
 import ExternalLink from '$/components/common/ExternalLink';
 import Icon from '$/components/common/Icon';
 import Logo from '$/components/layout/Logo';
-import { ROUTES } from '$/constants';
 
 import Slider from '../../components/Slider';
 import SlidesEnum from '../../constants';
@@ -55,6 +54,7 @@ const slides = {
 
 const OnboardingPageContent = (): JSX.Element => {
     const { handleClose } = useOnboarding();
+    const guideLink = 'https://arkimals.gitbook.io/guides';
 
     return (
         <Overlay isShown onClose={noop} className={st.overlay}>
@@ -62,7 +62,7 @@ const OnboardingPageContent = (): JSX.Element => {
                 <Logo />
 
                 <div className={st.right}>
-                    <ExternalLink href={ROUTES.GUIDE} className={cn(st.button, st.link)}>
+                    <ExternalLink href={guideLink} className={cn(st.button, st.link)}>
                         To a Full Guide
                     </ExternalLink>
 

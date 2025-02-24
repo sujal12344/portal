@@ -2,11 +2,11 @@ import cn from 'classnames';
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
 
-import icoLogo from '$/assets/sprite/logo.svg';
+import icoLogo from './img/logo.svg';
 import Icon from '$/components/common/Icon';
 import ROUTES from '$/constants/routes';
 
-import logoText from './img/logo-text.png';
+import logoText from './img/logo-text.svg';
 import st from './Logo.module.scss';
 
 interface IProps {

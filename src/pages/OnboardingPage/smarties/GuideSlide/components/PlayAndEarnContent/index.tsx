@@ -1,9 +1,9 @@
 import GuideContent from '../../../../components/GuideContent';
-import imgTractor from './assets/tractor.svg';
+import imgDuckWar from './assets/chooseDuckPic.png';
 
 const PlayAndEarnContent = (): JSX.Element => (
     <GuideContent
-        imgSrc={imgTractor}
+        imgSrc={imgDuckWar}
         prosKey="onboarding.slides.guide.play_and_earn.content.pros"
         consKey="onboarding.slides.guide.play_and_earn.content.cons"
     />

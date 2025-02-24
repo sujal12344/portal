@@ -1834,21 +1834,6 @@
             "max_eggs_supply": "max eggs supply",
             "hunt_opened_eggs": "Opened eggs"
         },
-        "staked": {
-            "feline": {
-                "locked": "Locked PETE",
-                "locked_fp": "PETE / FP"
-            },
-            "canine": {
-                "locked": "Locked WAVES",
-                "locked_fp": "WAVES / FP"
-            },
-            "buttons": {
-                "claim_pete": "Claim PETE",
-                "claim_waves": "Claim WAVES",
-                "transfer": "Transfer Rewards"
-            }
-        },
         "marketplace": {
             "all_time": "All Time",
             "last_month": "Last Month",
@@ -4065,7 +4050,7 @@
         },
         "slides": {
             "welcome": {
-                "title": "Welcome to Waves.Ducks",
+                "title": "Welcome to Arkimals!",
                 "text": "Don’t know where to start? With the help of our community, we’ve prepared a short guide on choosing your first duck.",
                 "nav": {
                     "title": "Navigation",
@@ -4182,7 +4167,7 @@
                         "links": {
                             "farming": {
                                 "title": "Farming: how to produce EGGs",
-                                "link": "https://help.wavesducks.com/en/articles/5824780-farming-how-to-produce-eggs"
+                                "link": "https://arkimals.gitbook.io/guides/farming-how-to-produce-eggs"
                             }
                         }
                     },
@@ -4194,6 +4179,7 @@
                 "play_and_earn": {
                     "item": {
                         "title": "2. Play and Earn",
+                        "text": "Earn vEGG by winning battles in Duck Wars. The more you win, the more you earn.",
                         "buttons": {
                             "duck_wars": {
                                 "title": "Duck Wars <span>Earn $vEGG</span>",
@@ -4206,6 +4192,10 @@
                                 "link": "https://waves-ducks-1.gitbook.io/guides/duck-wars-how-to-get-rewards-for-battles"
                             }
                         }
+                    },
+                    "content": {
+                        "pros": "The more you win, the more you earn. The game is also quite exciting and you can play it with your friends.",
+                        "cons": "There is None."
                     }
                 },
                 "move_and_earn": {

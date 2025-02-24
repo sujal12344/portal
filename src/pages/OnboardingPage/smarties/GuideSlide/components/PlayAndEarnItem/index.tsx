@@ -49,7 +49,7 @@ const PlayAndEarnItem: FC<Props> = ({ activeId, onClick }) => {
                     </Text>
 
                     <Text transparent block as="p" size="small">
-                        <Trans i18nKey="onboarding.slides.guide.play_and_earn.item.buttons.duck_wars.text" />
+                        <Trans i18nKey="onboarding.slides.guide.play_and_earn.item.buttons.duck_wars.description" />
                     </Text>
                 </div>
             </Button>
