@@ -1,13 +1,14 @@
-import { genesisDucks, genesisCanines, genesisFelines, genesisTurtles } from '$shared/constants';
+import { genesisDucks, genesisCanines, genesisFelines, genesisTurtles, genesisEagles } from '$shared/constants';
 
 const animalParameters = {
     D: Object.keys(genesisDucks),
     T: Object.keys(genesisTurtles),
     F: Object.keys(genesisFelines),
     C: Object.keys(genesisCanines),
+    E: Object.keys(genesisEagles),
 };
 
-const animalGenes = ['D', 'T', 'F', 'C'];
+const animalGenes = ['D', 'T', 'F', 'C', 'E'];
 export const GENE_LENGTH = 16;
 
 const getRandomGenes = (): string => {

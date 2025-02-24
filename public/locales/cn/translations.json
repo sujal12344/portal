@@ -1467,5 +1467,17 @@
         "step_1": "Step 1",
         "step_2": "Step 2",
         "step_3": "Step 3"
+    },
+    "mutants_playground": {
+        "title": "Mutants Playground",
+        "subtitle": "Build your own custom Mutant",
+        "buttons": {
+            "clear": "Clear",
+            "random": "Random",
+            "generate": "Generate"
+        },
+        "item_select": {
+            "title": "Select items"
+        }
     }
 }

@@ -5,12 +5,14 @@ import Button from '$/components/common/Button';
 import GeneSelection from '../GeneSelection';
 import getRandomGenes, { GENE_LENGTH } from '../../utils/getRandomGenes';
 import ItemSelect from '../ItemSelect';
+import { useTranslation } from 'react-i18next';
 
 const GeneControls: FC<{
     gene: string;
     setGene: (gene: string) => void;
-    setCurrentCosmetic: (cosmetic: string[]) => void;
-}> = ({ gene, setGene, setCurrentCosmetic }) => {
+    cosmetics: { selectedCosmetics: string[]; setSelectedCosmetics: (cosmetic: string[]) => void };
+}> = ({ gene, setGene, cosmetics: { selectedCosmetics, setSelectedCosmetics } }) => {
+    const { t } = useTranslation();
     const animalButtons = Object.values(AnimalType).filter((item) => item !== AnimalType.MUTANTS);
     const [selectedAnimal, setSelectedAnimal] = useState<string>('DUCK');
     const [currentSelection, setCurrentSelection] = useState<string>(gene);
@@ -25,11 +27,11 @@ const GeneControls: FC<{
         switch (action) {
             case 'random':
                 changeGene(randomGene);
-                setCurrentCosmetic([]);
+                setSelectedCosmetics([]);
                 break;
             case 'clear':
                 changeGene('');
-                setCurrentCosmetic([]);
+                setSelectedCosmetics([]);
                 break;
             case 'generate':
                 changeGene(currentSelection);
@@ -40,8 +42,8 @@ const GeneControls: FC<{
     return (
         <div className={st.mainContainer}>
             <div className={st.title}>
-                <p>Mutants Playground</p>
-                <p className={st.description}>Build your own custom Mutant</p>
+                <p>{t('mutants_playground.title')}</p>
+                <p className={st.description}>{t('mutants_playground.subtitle')}</p>
             </div>
 
             <div className={st.geneContainer}>
@@ -56,16 +58,16 @@ const GeneControls: FC<{
                     />
                     <div className={st.buttonSection}>
                         <Button color="darkGray" onClick={() => onButtonClick('clear')}>
-                            Clear
+                            {t('mutants_playground.buttons.clear')}
                         </Button>
                         <Button color="darkGray" onClick={() => onButtonClick('random')}>
-                            Random
+                            {t('mutants_playground.buttons.random')}
                         </Button>
                         <Button
                             disabled={currentSelection.length !== GENE_LENGTH}
                             onClick={() => onButtonClick('generate')}
                         >
-                            Generate
+                            {t('mutants_playground.buttons.generate')}
                         </Button>
                     </div>
                 </div>
@@ -93,7 +95,7 @@ const GeneControls: FC<{
                     setCurrentSelection={setCurrentSelection}
                     currentSelection={currentSelection}
                 />
-                <ItemSelect setCurrentCosmetic={setCurrentCosmetic} />
+                <ItemSelect setSelectedCosmetics={setSelectedCosmetics} selectedCosmetics={selectedCosmetics} />
             </div>
         </div>
     );

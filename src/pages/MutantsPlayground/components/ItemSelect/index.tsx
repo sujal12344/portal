@@ -4,24 +4,28 @@ import Button from '$/components/common/Button';
 import st from './ItemSelect.module.css';
 import Modal from '$/components/common/Modal';
 import getCosmetics from './getCosmetics';
+import { useTranslation } from 'react-i18next';
 
-const ItemSelect: FC<{ setCurrentCosmetic: (cosmetic: string[]) => void }> = ({ setCurrentCosmetic }) => {
+const ItemSelect: FC<{ setSelectedCosmetics: (cosmetic: string[]) => void; selectedCosmetics: string[] }> = ({
+    setSelectedCosmetics,
+    selectedCosmetics,
+}) => {
+    const { t } = useTranslation();
     const [isShown, setShown] = useState<boolean>(false);
-    const [selectedItems, setSelectedItems] = useState<string[]>([]);
     const itemList = getCosmetics();
     const uniqueItems = Object.entries(itemList).flatMap(([category, items]) =>
         items.map((item) => ({ ...item, category })),
     );
     const handleSelect = (item: string) => {
-        setSelectedItems((prevItems) => [...prevItems, item]);
-        setCurrentCosmetic(selectedItems);
+        const newItems = [...selectedCosmetics, item];
+        setSelectedCosmetics(newItems);
         setShown(false);
     };
 
     return (
         <div className={st.itemSelect}>
             <Modal isShown={isShown} onClose={() => setShown(false)} className={st.modal}>
-                <h1>Select Items</h1>
+                <h1>{t('mutants_playground.item_select.title')}</h1>
                 <div className={st.items}>
                     {uniqueItems.map((item) => {
                         if (item.category == 'HEAD') {
@@ -38,7 +42,7 @@ const ItemSelect: FC<{ setCurrentCosmetic: (cosmetic: string[]) => void }> = ({ 
                     })}
                 </div>
             </Modal>
-            <Button onClick={() => setShown(true)}>Select Item</Button>
+            <Button onClick={() => setShown(true)}>{t('mutants_playground.item_select.title')}</Button>
         </div>
     );
 };

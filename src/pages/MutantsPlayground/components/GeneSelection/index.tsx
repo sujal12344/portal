@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { genesisDucks, genesisCanines, genesisFelines, genesisTurtles } from '$shared/constants';
+import { genesisDucks, genesisCanines, genesisFelines, genesisTurtles, genesisEagles } from '$shared/constants';
 import { toLower } from 'ramda';
 import { GENE_LENGTH } from '../../utils/getRandomGenes';
 import Button from '$/components/common/Button';
@@ -10,6 +10,7 @@ const animalParameters = {
     turtle: Object.keys(genesisTurtles),
     feline: Object.keys(genesisFelines),
     canine: Object.keys(genesisCanines),
+    eagle: Object.keys(genesisEagles),
 };
 
 const animalGene = {
@@ -17,6 +18,7 @@ const animalGene = {
     TURTLE: 'T',
     FELINE: 'F',
     CANINE: 'C',
+    EAGLE: 'E',
 };
 
 const GeneSelection: FC<{

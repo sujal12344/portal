@@ -3273,5 +3273,17 @@
         "battleground": "Поле боя",
         "mutarium": "Мутариум",
         "garage": "Гараж"
+    },
+    "mutants_playground": {
+        "title": "Mutants Playground",
+        "subtitle": "Build your own custom Mutant",
+        "buttons": {
+            "clear": "Clear",
+            "random": "Random",
+            "generate": "Generate"
+        },
+        "item_select": {
+            "title": "Select items"
+        }
     }
 }

@@ -11,8 +11,8 @@ const MutantPlayground: FC = () => {
         return params.get('gene') || getRandomGenes();
     });
     const history = useHistory();
-    const [currentCosmetic, setCurrentCosmetic] = useState<string[]>([]);
-    const mutantImage = getMutant(gene, currentCosmetic);
+    const [selectedCosmetics, setSelectedCosmetics] = useState<string[]>([]);
+    const mutantImage = getMutant(gene, selectedCosmetics);
     const hasMutantImage = mutantImage !== undefined;
 
     useEffect(() => {
@@ -34,7 +34,11 @@ const MutantPlayground: FC = () => {
                 <div className={st.backgroundBlur}></div>
             </div>
             <div className={st.geneControls}>
-                <GeneControls gene={gene || ''} setGene={setGene} setCurrentCosmetic={setCurrentCosmetic} />
+                <GeneControls
+                    gene={gene || ''}
+                    setGene={setGene}
+                    cosmetics={{ selectedCosmetics, setSelectedCosmetics }}
+                />
             </div>
         </div>
     );
