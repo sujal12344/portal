@@ -486,6 +486,21 @@
             "max_eggs_supply": "最大蛋供应量",
             "hunt_opened_eggs": "已打开的蛋"
         },
+        "staked": {
+            "feline": {
+                "locked": "已锁定的 PETE",
+                "locked_fp": "PETE / FP"
+            },
+            "canine": {
+                "locked": "已锁定的 WAVES",
+                "locked_fp": "WAVES / FP"
+            },
+            "buttons": {
+                "claim_pete": "领取 PETE",
+                "claim_waves": "领取 WAVES",
+                "transfer": "转移奖励"
+            }
+        },
         "marketplace": {
             "all_time": "所有时间",
             "last_month": "上个月",

@@ -52,6 +52,7 @@ export type Addresses = {
     FELINES_INCUBATOR_DAPP: string;
     CANINES_FARMING_DAPP: string;
     FELINES_FARMING_DAPP: string;
+    CANINE_NODE_DAPP: string;
 };
 
 const ADDRESS: RecordByEnv<Addresses> = {
@@ -105,6 +106,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         PETE_DAPP_ADDRESS: '3N2PjXqef29HexCE7PeGZa9eRjS2jVeaFe4',
         LEASING_ADDRESS: '3Mx9X6Dpj3thXL2So77C4DG9AmBM4WX8Mvw',
         COLLECTIVE_FARMS_MASTER: '3N6hCjxTRqj7PpGbaiUn8XjUoUMFVX8Coaz',
+        CANINE_NODE_DAPP: '3N84hPmiD3t3TzXyWLSEPNiV9zBUUPjhknA',
     },
     PRODUCTION: {
         ORACLE: '3PJgZ6AK1WVCpdCmEZpesHmaKvrQDdXG5og',
@@ -158,6 +160,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         PETE_DAPP_ADDRESS: '3PBf2jd3ZEPX7NHQvVarscTjLQ8bk43uAfn',
         CF_AMM_DAPP: '3P2A54fWwUktfGVDpNdGaDPdgGbfA3LR1aV',
         LEASING_ADDRESS: '3PA1KvFfq9VuJjg45p2ytGgaNjrgnLSgf4r',
+        CANINE_NODE_DAPP: '3PGZMJGVbWM8taptaK8sbxE2Ja7k54HKUJS',
     },
     TEST: {
         ORACLE: '3MxZNnLG9EBcb4yExxNwcFq9vcyMb7DcGT9',
@@ -209,6 +212,7 @@ const ADDRESS: RecordByEnv<Addresses> = {
         LEASING_ADDRESS: '3Mx9X6Dpj3thXL2So77C4DG9AmBM4WX8Mvw',
         PETE_DAPP_ADDRESS: '3N2PjXqef29HexCE7PeGZa9eRjS2jVeaFe4',
         COLLECTIVE_FARMS_MASTER: '3N6hCjxTRqj7PpGbaiUn8XjUoUMFVX8Coaz',
+        CANINE_NODE_DAPP: '3N84hPmiD3t3TzXyWLSEPNiV9zBUUPjhknA',
     },
 };
 

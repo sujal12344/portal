@@ -17,6 +17,7 @@ import FarmStatistics from './components/FarmStatsistics';
 import CraftStatistics from './components/CraftStatistics';
 import WalletsStatistics from './components/WalletsStatistics';
 import DappsList from './components/DappsList';
+import StakedStatistics from './components/StakedStatistics';
 import RankingStatistics from './components/Ranking';
 interface IParams {
     option: string;
@@ -33,6 +34,7 @@ const statisticsTabs = [
     { key: 'WALLETS', label: 'Wallets', component: WalletsStatistics },
     { key: 'DAPPS_LIST', label: 'Dapps', component: DappsList },
     { key: 'RANKING', label: 'Ranking', component: RankingStatistics }, // Add this
+    { key: 'STAKED', label: 'Staked', component: StakedStatistics },
 ];
 
 const Pool: FC = () => {

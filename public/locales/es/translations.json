@@ -1684,6 +1684,21 @@
             "max_eggs_supply": "Suministro máximo de huevos",
             "hunt_opened_eggs": "Huevos abiertos"
         },
+        "staked": {
+            "feline": {
+                "locked": "PETE bloqueado",
+                "locked_fp": "PETE / FP"
+            },
+            "canine": {
+                "locked": "WAVES bloqueadas",
+                "locked_fp": "WAVES / FP"
+            },
+            "buttons": {
+                "claim_pete": "Reclamar PETE",
+                "claim_waves": "Reclamar WAVES",
+                "transfer": "Transferir"
+            }
+        },
         "marketplace": {
             "all_time": "Todo el tiempo",
             "last_month": "El mes pasado",
@@ -4167,17 +4182,5 @@
         "battleground": "Campo de batalla",
         "mutarium": "Mutarium",
         "garage": "Cochera"
-    },
-    "mutants_playground": {
-        "title": "Mutants Playground",
-        "subtitle": "Build your own custom Mutant",
-        "buttons": {
-            "clear": "Clear",
-            "random": "Random",
-            "generate": "Generate"
-        },
-        "item_select": {
-            "title": "Select items"
-        }
     }
 }

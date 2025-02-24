@@ -1529,6 +1529,21 @@
             "max_eggs_supply": "Максимальный запас яиц",
             "hunt_opened_eggs": "Открытые яйца"
         },
+        "staked": {
+            "feline": {
+                "locked": "Заблокированные PETE",
+                "locked_fp": "PETE / FP"
+            },
+            "canine": {
+                "locked": "Заблокированные WAVES",
+                "locked_fp": "WAVES / FP"
+            },
+            "buttons": {
+                "claim_pete": "Получить PETE",
+                "claim_waves": "Получить WAVES",
+                "transfer": "Перевести награды"
+            }
+        },
         "marketplace": {
             "all_time": "За всё время",
             "last_month": "Последний месяц",

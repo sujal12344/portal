@@ -84,6 +84,7 @@ const EAGLES_INCUBATOR_DAPP_ADDRESS = getAddress('EAGLES_INCUBATOR_DAPP');
 const PETE_DAPP_ADDRESS = getAddress('PETE_DAPP_ADDRESS');
 const MUTANT_BREEDER_DAPP_ADDRESS = getAddress('MUTANTS_BREEDER_DAPP');
 const LEASE_DAPP_ADDRESS = getAddress('LEASING_ADDRESS');
+const CANINE_NODE_ADDRESS = getAddress('CANINE_NODE_DAPP');
 
 const payment = (
     payments: Array<{
@@ -1685,6 +1686,45 @@ class AuthenticationService {
                     amount: extraFee,
                 },
             ],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    claimRewardPete = async (authType) => {
+        const txOptions = {
+            dApp: FELINES_FARMING_DAPP_ADDRESS,
+            call: {
+                function: 'claimRewardPete',
+                args: [],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    claimAndLiquidateLP = async (authType) => {
+        const txOptions = {
+            dApp: CANINE_NODE_ADDRESS,
+            call: {
+                function: 'claimAndLiquidateLPAndUnits',
+                args: [],
+            },
+            payment: [],
+        };
+
+        return this.doSign(authType, txOptions);
+    };
+
+    transferRewardsToCanineStaking = async (authType) => {
+        const txOptions = {
+            dApp: CANINE_NODE_ADDRESS,
+            call: {
+                function: 'transferRewardsToCanineStaking',
+                args: [],
+            },
+            payment: [],
         };
 
         return this.doSign(authType, txOptions);
