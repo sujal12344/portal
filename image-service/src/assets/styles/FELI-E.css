@@ -25,54 +25,56 @@
     stroke-miterlimit: 10;
 }
 
-.FELI-E-st4 {
-    fill: #a38d7e;
-}
-
-.FELI-E-st5 {
+.FELI-E-st6 {
     fill: #171d26;
 }
 
-.FELI-E-st6 {
+.FELI-E-st7 {
     fill: #a48350;
 }
 
-.FELI-E-st7 {
+.FELI-E-st8 {
     fill: #3d5070;
+}
 
-    .FELI-E-st10 {
-        fill: #e89005;
-    }
+.FELI-E-st9 {
+    fill: #774d15;
+}
 
-    .FELI-E-st11 {
-        fill: #ffb448;
-    }
+.FELI-E-st10 {
+    fill: #e89005;
+}
 
-    .FELI-E-st12 {
-        fill: #f47400;
-    }
+.FELI-E-st11 {
+    fill: #ffb448;
+}
 
-    .FELI-E-st13 {
-        fill: #ffffff;
-    }
+.FELI-E-st12 {
+    fill: #f47400;
+}
 
-    .FELI-E-st14 {
-        fill: #8bacd0;
-    }
+.FELI-E-st13 {
+    fill: #ffffff;
+}
 
-    .FELI-E-st15 {
-        fill: #ffc197;
-    }
+.FELI-E-st14 {
+    fill: #8bacd0;
+}
 
-    .FELI-E-st16 {
-        fill: #e7cf9a;
-    }
+.FELI-E-st15 {
+    fill: #ffc197;
+}
 
-    .FELI-E-st17 {
-        opacity: 0.5;
-        fill: #726853;
-    }
+.FELI-E-st16 {
+    fill: #e7cf9a;
+}
 
+.FELI-E-st17 {
+    opacity: 0.5;
+    fill: #726853;
+}
+
+.FELI-E-st18 {
     fill: #d6a580;
 }
 
@@ -320,6 +322,17 @@
 
 .FELI-E-st73 {
     opacity: 0.6;
+    fill: #ffc197;
+}
+
+.FELI-E-st74 {
+    opacity: 0.68;
+    fill: #726853;
+}
+
+.FELI-E-st75 {
+    opacity: 0.6;
+    fill: #e7cf9a;
 }
 
 .FELI-E-st76 {
