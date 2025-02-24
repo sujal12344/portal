@@ -137,7 +137,11 @@ const HatchedAnimalCard: FC<IProps> = ({
             />
         ),
         [AnimalType.FELINES]: (
-            <img src={felineShadow} alt="Feline Cover" className={cn(st.img, st.imgBigger, imgClassName)} />
+            <img
+                src={felineShadow}
+                alt="Feline Cover"
+                className={cn(st.img, st.imgBigger, st.imgFeline, imgClassName)}
+            />
         ),
         [AnimalType.EAGLES]: (
             <img src={eagleShadow} alt="Eagle Cover" className={cn(st.img, st.imgBigger, st.imgEagl, imgClassName)} />
