@@ -93,7 +93,7 @@ const ducksRepository = {
         issueNumber,
         achievements = [],
         parents = [],
-        isMirroredBreedable,
+        mirrorDuckCanBreed,
     }: { assetId: string } & Partial<DuckProps>): Promise<void> => {
         await DuckPropsModel.updateOne(
             { assetId },
@@ -109,7 +109,7 @@ const ducksRepository = {
                     issueNumber,
                     achievements,
                     parents,
-                    isMirroredBreedable,
+                    mirrorDuckCanBreed,
                 },
             },
             { upsert: true },
@@ -146,18 +146,14 @@ const ducksRepository = {
     setParentingRelations: async (assetId: string, offspring: string): Promise<void> => {
         await DuckPropsModel.updateOne(
             { assetId },
-            { $set: { offspring }, $unset: { isMirroredBreedable: '' } },
+            { $set: { offspring }, $unset: { mirrorDuckCanBreed: '' } },
             { upsert: true },
         ).exec();
         await DuckPropsModel.updateOne({ assetId: offspring }, { $addToSet: { parents: assetId } }).exec();
     },
 
-    setMirroredDuckAsSterile: async (assetId: string): Promise<void> => {
-        await DuckPropsModel.updateOne({ assetId }, { $set: { isMirroredBreedable: false } }, { upsert: true }).exec();
-    },
-
-    removeMirroredDuckProps: async (assetId: string): Promise<void> => {
-        await DuckPropsModel.updateOne({ assetId }, { $unset: { isMirroredBreedable: '' } }, { upsert: true }).exec();
+    upsetMirrorDuckCanBreed: async (assetId: string, mirrorDuckCanBreed): Promise<void> => {
+        await DuckPropsModel.updateOne({ assetId }, { $set: { mirrorDuckCanBreed } }, { upsert: true }).exec();
     },
 
     removeOne: async (assetId: string): Promise<void> => {
@@ -264,10 +260,7 @@ const ducksRepository = {
             { assetId: { $in: [parent1, parent2] } },
             { $set: { offspring, offspringIsDuckling: isDuckling } },
         ).exec();
-        await DuckPropsModel.updateOne(
-            { assetId: offspring },
-            { $set: { parents, isMirroredBreedable: false } },
-        ).exec();
+        await DuckPropsModel.updateOne({ assetId: offspring }, { $set: { parents, mirrorDuckCanBreed: false } }).exec();
     },
 
     updateMutantOffspring: async (offspring: string, parent: string): Promise<void> => {

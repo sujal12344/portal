@@ -19,7 +19,7 @@ export interface DuckProps {
     veggBasePower?: number;
     farmingPower?: number;
     veggFarmingPower?: number;
-    isMirroredBreedable?: boolean;
+    mirrorDuckCanBreed?: boolean;
 }
 
 const { Types } = Schema;
@@ -43,7 +43,7 @@ const duckPropSchema = new Schema<DuckProps>({
     veggBasePower: { type: Types.Number },
     farmingPower: { type: Types.Number },
     veggFarmingPower: { type: Types.Number },
-    isMirroredBreedable: { type: Types.Boolean },
+    mirrorDuckCanBreed: { type: Types.Boolean },
 });
 
 const DuckPropsModel = model<DuckProps>('DuckProps', duckPropSchema, 'duck-props');

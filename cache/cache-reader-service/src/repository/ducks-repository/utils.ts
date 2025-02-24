@@ -96,7 +96,7 @@ export const projectDuck = (): PipelineStage => ({
         generation: '$props.generation',
         color: '$props.color',
         offspring: '$props.offspring',
-        isMirroredBreedable: '$props.isMirroredBreedable',
+        mirrorDuckCanBreed: '$props.mirrorDuckCanBreed',
         parents: '$props.parents',
         issueNumber: '$props.issueNumber',
         achievements: '$props.achievements',

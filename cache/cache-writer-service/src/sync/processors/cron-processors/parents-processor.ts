@@ -91,21 +91,19 @@ export async function proccessAnimal(
 async function processMirroredAnimal(animal: DuckProps, parentData, resetMirrorred: boolean) {
     try {
         if (resetMirrorred) {
-            await DuckPropsModel.updateMany({}, { $unset: { isMirroredBreedable: '' } });
+            await DuckPropsModel.updateMany({}, { $unset: { mirrorDuckCanBreed: '' } });
         }
         const mirroredData = parentData.find(
             (data) => data.key.includes(LOOT_BOXES_DAPP_ADDRESS) && data.value === animal.assetId,
         );
-        if (!['G', 'J'].includes(animal.generation) && animal.parents.length === 0) {
-            if (mirroredData) {
-                const childrenData = parentData.find((data) => data.key.includes(`${animal.assetId}_children`));
-                const mirroredIsSterile = childrenData.value === 1;
-                if (mirroredIsSterile) {
-                    await ducksRepository.setMirroredDuckAsSterile(animal.assetId);
-                }
+        if (mirroredData) {
+            const childrenData = parentData.find((data) => data.key.includes(`${animal.assetId}_children`));
+            const childrenValue = Number(childrenData?.value) as 0 | 1;
+            if (typeof childrenValue === 'number') {
+                await ducksRepository.upsetMirrorDuckCanBreed(animal.assetId, !Boolean(childrenValue));
             }
         } else {
-            await ducksRepository.removeMirroredDuckProps(animal.assetId);
+            await DuckPropsModel.updateOne({ assetId: animal.assetId }, { mirrorDuckCanBreed: '' });
         }
         return;
     } catch (error) {
@@ -128,12 +126,16 @@ export async function parentsToDuckProcessor(resetMirrored: boolean) {
                 return {
                     ...processDuckling(duck, ducklingData),
                     ...proccessAnimal(duck, parentData, ducksRepository, true),
-                    ...processMirroredAnimal(duck, mirroredData, resetMirrored),
                 };
             }),
-        ).then(() => {
-            console.log('=== All Ducks offspring updated ===');
-        });
+        );
+        console.log('=== All Ducks offspring updated ===');
+        await Promise.all(
+            ducks
+                .filter((duck) => duck.parents.length === 0 && duck.generation !== 'G' && duck.generation !== 'J')
+                .map((duck) => processMirroredAnimal(duck, mirroredData, resetMirrored)),
+        );
+        console.log(' === All mirrored can breed updated ===');
     } catch (error) {
         console.error('ERROR Ducks offspring updated', error);
     }

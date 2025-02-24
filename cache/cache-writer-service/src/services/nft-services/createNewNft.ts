@@ -120,13 +120,13 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
                   : [];
 
         const copyDuck = ifInvokedBy(LOOT_BOXES_DAPP_ADDRESS).methods('copyDuck').get();
-        let isMirroredBreedable;
+        let mirrorDuckCanBreed;
 
         if (copyDuck) {
             const mirroredDuckHasChildren = transaction.stateUpdates.dataEntries.find((data) =>
                 data.key.endsWith('_children'),
             );
-            isMirroredBreedable = Number(mirroredDuckHasChildren.value) === 0;
+            mirrorDuckCanBreed = !Boolean(Number(mirroredDuckHasChildren.value)); // 0 = can breed 1 = sterile
         }
 
         const duckProps: { assetId: string } & Partial<DuckProps> = {
@@ -140,13 +140,12 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         };
 
         if (
-            typeof isMirroredBreedable === 'boolean' &&
-            !isMirroredBreedable &&
+            typeof mirrorDuckCanBreed === 'boolean' &&
             parents.length === 0 &&
             generation !== 'G' &&
             generation !== 'J'
         ) {
-            duckProps.isMirroredBreedable = false;
+            duckProps.mirrorDuckCanBreed = mirrorDuckCanBreed;
         }
 
         await ducksRepository.upsertDuckProps(duckProps);
