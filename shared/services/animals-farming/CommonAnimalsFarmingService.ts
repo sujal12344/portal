@@ -166,18 +166,6 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
             };
         }
     };
-    //TODO: we should refactor this and fully use the cache service to determine the ducks, not go to the database itself anymore.
-    //TODO: this is not very performant, especially since we have got all the ducks in the database
-    fetchAnimalByAddress: (address: addressId) => Promise<FarmingEntries[]> = async (address: addressId) => {
-        const farmingAnimals = await this.fetchDataMatch<OriginalCaller>(`.*_original_caller`);
-        const animals = farmingAnimals.filter(({ value }) => value === address).map(({ key }) => key.split('_')[0]);
-        let entries: FarmingEntries[] = [];
-        for (const animal of animals) {
-            const matches = await this.fetchDataMatch<FarmingEntries>(`address_.*_asset_${animal}.*?`);
-            entries = [...entries, ...matches];
-        }
-        return entries;
-    };
 
     fetchFarmingEntriesOfAnimal = async (animalId: animalId, address: addressId) => {
         const farmingPower = await this.fetchDataMatch<FarmingPower>(
@@ -198,7 +186,7 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
             `total_staked`,
             'global_lastCheck_interest',
         ]);
-        //Optimialisation; query it 1 time outside the method, and then pass it to the method
+
         const global = farmingPower.find((entry) => entry.key === 'total_staked')?.value;
         const globalInterest = farmingPower.find((entry) => entry.key === 'global_lastCheck_interest')?.value;
         return {
@@ -348,7 +336,7 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
             return this.farmingGlobalsCache.data;
         }
         const totalResponse = await this.fetchDataByKeys<FarmingGlobals>(['global_lastCheck_interest', 'total_staked']);
-
+        //Optimialisation; query it 1 time outside the method, and then pass it to the method
         const totalValues = {
             globalStaked: int(0),
             globalLastCheck: int(0),

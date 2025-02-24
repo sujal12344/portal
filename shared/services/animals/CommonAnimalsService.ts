@@ -51,10 +51,6 @@ abstract class CommonAnimalsService {
     abstract FARMING_DAPP_ADDRESS: string;
     abstract DAPPS_CONTRACTS: { farming: string; auction: string; rental: string };
 
-    calcFarmingProduction = (farmingPower: number, globalFarmingPower: number): string => {
-        return (((40 * 30.4) / globalFarmingPower) * farmingPower).toFixed(4);
-    };
-
     isAnimal = <T extends { name: string }>({ name }: T) => name.indexOf(`${this.ANIMAL_ACRONYM}-`) === 0;
 
     getAnimalNameFromGene = (geneString: string) => {
@@ -293,10 +289,6 @@ abstract class CommonAnimalsService {
         }
 
         return animalOnFarmingDetails.map((duck) => ({ ...duck, onSale: false, onFarming: true }));
-    };
-
-    getAnimalFp = (name: string) => {
-        return this.helperService.getAnimalFarmPower(name);
     };
 
     getAnimalGeneration = (name: string) => {

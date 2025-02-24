@@ -120,7 +120,6 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
 
         return this.assetsService.fetchAssetDetails(animalNftId?.value ?? '');
     };
-
     // have to batched because there is a limit of 2048 length of API request of the node
     getNftsChildren = async (nfts: Array<{ assetId: assetId }>): Promise<Map<assetId, boolean>> => {
         const filteredNfts = nfts.filter(({ assetId }) => !this.hasChildrenCache.has(assetId));
@@ -191,7 +190,6 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
         }
         return _genes;
     };
-
     /**
      * Given two different duck genotypes, calculates the different possible breeds
      * and probabilities of the resulting ducks.
@@ -235,7 +233,6 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
         () => this.fetchDataMatch<GenotypeAmount<ANIMAL_PREFIXES>>('stats_.*?_amount'),
         60_000,
     );
-
     /**
      * Calculates the total probability to get each rarity.
      *
@@ -255,7 +252,6 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
             buckets[bucket.rarity] = bucket;
         }
     };
-
     /**
      * @param {Set} mergedGenotypesWithCount
      * @returns An object including two lists:
@@ -299,28 +295,6 @@ abstract class CommonAnimalsBreedingService extends AbstractDataFetcher {
             rarities: genotypeRarities,
             buckets: rarityBuckets,
         };
-    };
-
-    /**
-   * Reduce the genes string to the unordered version format:
-   - 3A2C3F
-   * @param {*} genes The 8 letter genes string
-   * @returns The newly reduced genes string
-   */
-    reduceToGenesFamily = (genes: string): string => {
-        const counts = {};
-        Array.from(genes).forEach((gene: string) => {
-            counts[gene] = (counts[gene] || 0) + 1;
-        });
-
-        let genFamily = '';
-        Object.keys(counts)
-            .sort()
-            .forEach((key) => {
-                genFamily += counts[key] + key;
-            });
-
-        return genFamily;
     };
 }
 
