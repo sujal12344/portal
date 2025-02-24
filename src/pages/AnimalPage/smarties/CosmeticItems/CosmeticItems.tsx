@@ -32,8 +32,9 @@ const CosmeticItems = ({
 
     const animalConnections = animalDetails?.connections ?? DEFAULT_CONNECTIONS;
     const { data: usersCosmetics = DEFAULT_USER_COSMETICS } = useCosmeticItemsByGroup(userAddress);
-    const incompatibleItems = ['ART-POMP', 'ART-XHAT'];
+    const incompatibleItems = ['ART-POMP', 'ART-XHAT', 'ART-XSCARF'];
     usersCosmetics.HEAD = usersCosmetics.HEAD?.filter((item) => !incompatibleItems.includes(item.name));
+    usersCosmetics.ACCESSORY = usersCosmetics.ACCESSORY?.filter((item) => !incompatibleItems.includes(item.name));
 
     const isMutant = animalType === AnimalType.MUTANTS;
     const allowedItems = ['PET', 'BACK', 'TAIL', 'ACCESSORY', 'HEAD', 'HELMET', 'MASK'];
