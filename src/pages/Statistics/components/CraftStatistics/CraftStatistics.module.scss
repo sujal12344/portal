@@ -17,58 +17,17 @@
 
     .nftDataContainer {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
         gap: 10px;
     }
 
-    .container {
-        background: #23a5dd;
-        border-radius: 8px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 15px 20px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        transition:
-            transform 0.2s ease-in-out,
-            box-shadow 0.2s ease-in-out;
+    .label {
+        color: white;
     }
-
-    .container:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-    }
-
-    ._title_1h9hr_10 {
-        font-size: 14px;
-        line-height: 20px;
-        color: #ffffff; /* White font color */
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 5px;
-    }
-
-    .value {
-        font-weight: 600;
+    h3.label {
         font-size: 20px;
-        line-height: 28px;
-        color: #ffffff;
-        margin-top: 10px;
     }
-}
-
-@media (max-width: 768px) {
-    .mainContainer {
-        .nftDataContainer {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-    }
-}
-
-@media (max-width: 1280px) and (min-width: 769px) {
-    .mainContainer {
-        .nftDataContainer {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
+    h5.label {
+        font-size: 16px;
     }
 }

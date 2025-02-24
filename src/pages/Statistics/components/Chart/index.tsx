@@ -101,7 +101,7 @@ const Chart: React.FC<IVolumeChart> = ({ timeSeries }) => {
         },
         chart: {
             type: 'spline',
-            backgroundColor: '#242c3d',
+            backgroundColor: '#1e2637',
             borderRadius: 12,
             reflow: true,
             zoomType: 'x',

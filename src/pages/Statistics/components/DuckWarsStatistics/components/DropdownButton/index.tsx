@@ -4,8 +4,8 @@ import { Link, generatePath } from 'react-router-dom';
 import { Dropdown, DropdownItem, DropdownMenu, DropdownToggle } from 'reactstrap';
 
 import { ROUTES } from '$/constants';
-
-import st from '../../DuckWarsStatistics.module.css';
+import cn from 'classnames';
+import st from '../../DuckWarsStatistics.module.scss';
 
 interface Props {
     lapid: string;
@@ -17,17 +17,17 @@ const DropdownButton: FC<Props> = ({ lapid }) => {
     const toggle = () => setDropdownOpen(!dropdownOpen);
     return (
         <Dropdown isOpen={dropdownOpen} toggle={toggle} direction="left">
-            <DropdownToggle caret className={st.dropdownButton}>
+            <DropdownToggle caret className={cn(st.dropdownButton, 'statistics-wars-dropdown-button-event')}>
                 {t('statistics.wars.actions')}
             </DropdownToggle>
-            <DropdownMenu className={st.dropdownMenu}>
+            <DropdownMenu className={cn(st.dropdownMenu, 'statistics-wars-dropdown-menu-event')}>
                 <Link
                     className={st.link}
                     to={generatePath(ROUTES.WARS_STATS_DETAILS, {
                         lapid,
                     })}
                 >
-                    <DropdownItem className={st.dropdownItem}>
+                    <DropdownItem className={cn(st.dropdownItem, 'statistics-wars-dropdown-item-event')}>
                         {t('statistics.wars.actionsButton.details')}
                     </DropdownItem>
                 </Link>
@@ -37,7 +37,7 @@ const DropdownButton: FC<Props> = ({ lapid }) => {
                         lapid,
                     })}
                 >
-                    <DropdownItem className={st.dropdownItem}>
+                    <DropdownItem className={cn(st.dropdownItem, 'statistics-wars-dropdown-item-event')}>
                         {t('statistics.wars.actionsButton.players')}
                     </DropdownItem>
                 </Link>

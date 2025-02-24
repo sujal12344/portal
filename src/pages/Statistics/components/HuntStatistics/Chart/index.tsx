@@ -33,7 +33,7 @@ const Chart: React.FC<IVolumeHunt> = ({ huntOpenedEggs }) => {
         },
         chart: {
             type: 'spline',
-            backgroundColor: '#242c3d',
+            backgroundColor: '#1e2637',
             borderRadius: 12,
             reflow: true,
             zoomType: 'x',

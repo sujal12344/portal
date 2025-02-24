@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 
 import useFarmStats from '$/hooks/farms/useFarmStats';
 
-import st from './FarmStatistics.module.css';
-import TotalItem from './TotalItem';
+import st from '../../Statistics.module.scss';
+import TotalItem from '../TotalItem';
 
 const FarmStatistics: FC = () => {
     const { t } = useTranslation();

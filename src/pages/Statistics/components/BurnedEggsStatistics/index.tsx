@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import useBurnedAmm from '$/hooks/amm/useBurnedAmm';
 import useBurnedEggs from '$/hooks/burned-eggs/useBurnedEggs';
 
-import st from './Statistics.module.css';
-import TotalItem from './TotalItem';
+import st from '../../Statistics.module.scss';
+import TotalItem from '../TotalItem';
 
 const BurnedEggsStatistics: FC = () => {
     const { t } = useTranslation();

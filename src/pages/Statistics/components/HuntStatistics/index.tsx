@@ -4,10 +4,10 @@ import { useTranslation } from 'react-i18next';
 
 import { AdminHuntCaughtEggsStatsForCalendar } from '$/types/duck';
 
-import TotalItem from '../../../Pool/components/Statistics/TotalItem';
+import TotalItem from '../TotalItem';
 import useHuntOpenedEggs from '../../hooks/useHuntOpenedEggs';
 import Chart from './Chart';
-import st from './Statistics.module.css';
+import st from '../../Statistics.module.scss';
 
 const HuntStatistics: FC = () => {
     const { t } = useTranslation();
@@ -40,18 +40,9 @@ const HuntStatistics: FC = () => {
         <div className={st.container}>
             <h2 className={st.label}>{t('statistics.total_item.hunt_opened_eggs')}</h2>
             <div className={st.totals}>
-                <div className={st.totalItemContainer}>
-                    <div className={st.totalItemTitle}>{t('statistics.all_time')}</div>
-                    <div className={st.totalItemValue}>{allTimeCount.toFixed(0)}</div>
-                </div>
-                <div className={st.totalItemContainer}>
-                    <div className={st.totalItemTitle}>{t('statistics.last_month')}</div>
-                    <div className={st.totalItemValue}>{lastMonthCount.toFixed(0)}</div>
-                </div>
-                <div className={st.totalItemContainer}>
-                    <div className={st.totalItemTitle}>{t('statistics.hunt.last_payment')}</div>
-                    <div className={st.totalItemValue}>{String(lastPayment)}</div>
-                </div>
+                <TotalItem title={t('statistics.all_time')} value={allTimeCount.toFixed(0)} />
+                <TotalItem title={t('statistics.last_month')} value={lastMonthCount.toFixed(0)} />
+                <TotalItem title={t('statistics.hunt.last_payment')} value={String(lastPayment)} />
             </div>
             <div className={st.main}>
                 <Chart huntOpenedEggs={dataForChart} />

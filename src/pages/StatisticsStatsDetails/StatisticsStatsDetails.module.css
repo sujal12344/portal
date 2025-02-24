@@ -3,13 +3,6 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: #2376b5;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
 }
 
 .buttonComeBack {
@@ -19,12 +12,12 @@
 }
 
 .link {
-    color: #ffffff;
+    color: white;
     text-decoration: none;
 }
 
 .link:hover {
-    color: #ffffff;
+    color: white;
     text-decoration: none;
 }
 
@@ -104,106 +97,5 @@
 
     .totalItemMobile > * {
         margin-top: 5px;
-    }
-}
-
-.statsTable {
-    width: 100%;
-    overflow-x: auto;
-    margin-bottom: 20px;
-}
-
-.pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 20px;
-}
-
-.pageButton {
-    background-color: #23a5dd;
-    color: #ffffff;
-    border: none;
-    border-radius: 4px;
-    padding: 10px 20px;
-    margin: 0 5px;
-    cursor: pointer;
-    transition: background-color 0.2s ease-in-out;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.pageButton:hover {
-    background-color: #1e90ff;
-}
-
-.pageButton:disabled {
-    background-color: #ccc;
-    opacity: 0.5;
-    cursor: not-allowed;
-    box-shadow: none;
-}
-
-.paginationText {
-    color: #ffffff; /* White font color */
-    margin: 0 10px;
-}
-
-.table {
-    background-color: #1464a1;
-    color: #ffffff;
-    border-collapse: collapse;
-    width: 100%;
-    margin-bottom: 20px;
-}
-
-.table th,
-.table td {
-    border: 1px solid #ddd;
-    padding: 8px;
-    text-align: center;
-}
-
-.table th {
-    background-color: #2376b5;
-    color: white;
-}
-
-.table tr:nth-child(even) {
-    background-color: #1e90ff;
-}
-
-.table tr:hover {
-    background-color: #23a5dd;
-}
-
-.table td {
-    color: #ffffff;
-}
-
-@media screen and (max-width: 768px) {
-    .statsTable {
-        font-size: 12pt;
-        max-width: 90%;
-        text-wrap: wrap;
-        overflow-y: auto;
-    }
-
-    .tdOverflow,
-    .tdOverflowDate {
-        overflow-x: auto;
-    }
-
-    .tdOverflow {
-        max-width: 90px;
-    }
-
-    .tdOverflowDate {
-        max-width: 80px;
-    }
-
-    .sticky-header th {
-        position: sticky;
-        top: 0;
-        z-index: 1;
     }
 }

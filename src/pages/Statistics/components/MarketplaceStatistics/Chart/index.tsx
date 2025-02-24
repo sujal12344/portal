@@ -66,7 +66,7 @@ const Chart: React.FC<IVolumeChartMarketplace> = ({ items, petes, ducks, turtles
         },
         chart: {
             type: 'spline',
-            backgroundColor: '#242c3d',
+            backgroundColor: '#1e2637',
             borderRadius: 12,
             reflow: true,
             zoomType: 'x',

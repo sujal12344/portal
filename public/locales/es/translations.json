@@ -2066,6 +2066,8 @@
         "btn": "Ir a Waves Exchange"
     },
     "common": {
+        "previous": "Anterior",
+        "next": "Siguiente",
         "breed_later": "Reproducir más tarde",
         "can_breed": "Puede reproducirse",
         "esterile": "Estéril",

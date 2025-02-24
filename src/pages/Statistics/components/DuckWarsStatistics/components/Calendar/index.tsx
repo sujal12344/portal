@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import st from '../../DuckWarsStatistics.module.css';
+import st from '../../DuckWarsStatistics.module.scss';
 
 interface CalendarProps {
     onSelect: (date: Date) => void;

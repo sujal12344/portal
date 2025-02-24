@@ -7,7 +7,7 @@ import { Lap } from '$shared/types/warsStats';
 import Button from '$/components/common/Button';
 
 import useDuckWarsStats from '../../hooks/useDuckWarsStats';
-import st from './DuckWarsStatistics.module.css';
+import st from './DuckWarsStatistics.module.scss';
 import DropdownButton from './components/DropdownButton';
 import Calendar from './components/Calendar';
 
@@ -75,12 +75,14 @@ const DuckWarsStatistics: FC = () => {
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                 />
-                <Button className={st.calendarButton} onClick={() => setShowCalendar(true)}>
-                    {selectedDate ? formatDateToUTC(selectedDate) : t('Select Date')}
-                </Button>
-                <Button className={st.clearButton} onClick={handleClearFilters}>
-                    {t('Clear Filters')}
-                </Button>
+                <div>
+                    <Button className={st.calendarButton} onClick={() => setShowCalendar(true)}>
+                        {selectedDate ? formatDateToUTC(selectedDate) : t('Select Date')}
+                    </Button>
+                    <Button className={st.clearButton} onClick={handleClearFilters}>
+                        {t('Clear Filters')}
+                    </Button>
+                </div>
             </div>
             {showCalendar && (
                 <Calendar
@@ -93,11 +95,11 @@ const DuckWarsStatistics: FC = () => {
                 />
             )}
             <div className={st.statsTable}>
-                {data.status === 'loading' ? (
-                    <Spinner color="dark">Loading...</Spinner>
-                ) : filteredRows.length === 0 ? (
+                {data.status === 'loading' && <Spinner color="dark">Loading...</Spinner>}
+                {data.status !== 'loading' && filteredRows.length === 0 && (
                     <div className={st.noData}>{t('No data available')}</div>
-                ) : (
+                )}
+                {data.status !== 'loading' && filteredRows.length > 0 && (
                     <Table bordered responsive hover variant="dark">
                         <thead className="sticky-header">
                             <tr>
@@ -109,7 +111,10 @@ const DuckWarsStatistics: FC = () => {
                         </thead>
                         <tbody>
                             {paginatedRows.map((row, i) => (
-                                <tr key={`${row.getId()}-${i + 1}-${new Date().getDate()}`}>
+                                <tr
+                                    key={`${row.getId()}-${i + 1}-${new Date().getDate()}`}
+                                    className="statistics-wars-table-row-event"
+                                >
                                     <td className={st.tdOverflowDate}>{formatDateToUTC(new Date(row.startDate))}</td>
                                     <td className={st.tdOverflowDate}>{formatDateToUTC(new Date(row.endDate))}</td>
                                     <td className={st.tdOverflow}>{row.getId()}</td>

@@ -1,24 +1,49 @@
+$gridSpan: 3;
+
 .mainContainer {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(200px, 1fr));
     gap: 10px;
     padding: 0 20px;
+
+    .searchInput {
+        grid-column: span $gridSpan;
+        padding: 10px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+    }
 }
 
-.searchInput {
-    grid-column: span 2;
-    padding: 10px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-    margin-bottom: 20px;
+.mobileContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 20px;
+    .searchInput {
+        width: 100%;
+        padding: 10px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        margin-bottom: 10px;
+    }
+}
+
+.item {
+    span {
+        font-size: 16px;
+    }
 }
 
 .pagination {
-    grid-column: span 2;
+    grid-column: span $gridSpan;
     display: flex;
     justify-content: center;
     align-items: center;
     margin-top: 20px;
+    span {
+        width: min-content;
+    }
 }
 
 .pageButton {
@@ -44,7 +69,13 @@
     box-shadow: none;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 768px) {
+    .mainContainer {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+}
+
+@media (max-width: 426px) {
     .mainContainer {
         grid-template-columns: 1fr;
     }

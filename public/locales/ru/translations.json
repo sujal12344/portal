@@ -1615,6 +1615,8 @@
         "btn": "Перейти на Waves Exchange"
     },
     "common": {
+        "previous": "Предыдущий",
+        "next": "Следующий",
         "breed_later": "Последнее поколение",
         "can_breed": "Может размножаться",
         "sterile": "Стерильная",

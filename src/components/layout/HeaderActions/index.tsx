@@ -8,7 +8,6 @@ import { isDevEnv } from '$shared/utils';
 
 import icoClose from '$/assets/svg/close.svg';
 import icoSearch from '$/assets/svg/search.svg';
-import icoRanking from '$/assets/svg/ranking.svg';
 import Input from '$/components/common/Input';
 import BalanceWidget from '$/components/layout/BalanceWidget';
 import Notifier from '$/components/layout/Notifier';
@@ -88,11 +87,6 @@ const HeaderActions: FC<IProps> = ({ className, widgetClassName }) => {
                 <img src={icoSearch} alt="search" className={cn(st.ico, st.icoSearch)} />
                 <img src={icoClose} alt="close" className={cn(st.ico, st.icoClose)} />
             </button>
-
-            <Link to="/statistics" className={cn(st.action, st.statisticsBtn, 'header-actions-item-event')}>
-                <img src={icoRanking} alt="statistics" className={cn(st.ico, st.icoStatistics)} />
-            </Link>
-
             {eventIsEnabled && (
                 <button
                     type="button"

@@ -119,6 +119,7 @@ body {
         filter: saturate(2) contrast(1.2) !important;
     }
 }
+
 .duckling-card-event {
     background-color: #0c457c !important;
 }
@@ -216,6 +217,26 @@ body {
 
 .pool-item-event .highcharts-background {
     fill: $lightBgColor !important;
+}
+
+.statistics-item-event {
+    background-color: $lightBgColor !important;
+
+    & > h5 {
+        opacity: 0.8 !important;
+    }
+}
+
+.statistics-wars-table-row-event:hover {
+    background-color: $lightBgColor !important;
+}
+.statistics-wars-dropdown-button-event,
+.statistics-wars-dropdown-menu-event {
+    background-color: $darkBarBgColor !important;
+}
+
+.statistics-wars-dropdown-item-event:hover {
+    background-color: $darkerBgColor !important;
 }
 
 .cfpage-item-event {

@@ -1,47 +1,50 @@
-import React, { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
+import { Nav, NavItem } from 'reactstrap';
+
+import { EGG_DECIMALS } from '$shared/constants';
 
 import st from './Statistics.module.scss';
-import Header from './components/Header';
-import TotalItem from './components/MarketplaceStatistics/TotalItem';
-import useEggsData from './hooks/useEggsData';
-
-// Import all statistics components
-import Statistics from './components/Statistics';
-import MarketplaceStatistics from './components/MarketplaceStatistics';
 import BurnedEggsStatistics from './components/BurnedEggsStatistics';
-import HuntStatistics from './components/HuntStatistics';
 import DuckWarsStatistics from './components/DuckWarsStatistics';
 import FarmStatistics from './components/FarmStatsistics';
+import Header from './components/Header';
+import HuntStatistics from './components/HuntStatistics';
+import MarketplaceStatistics from './components/MarketplaceStatistics';
+import TotalItem from './components/TotalItem';
+import Statistics from './components/Statistics';
+import useEggsData from './hooks/useEggsData';
 import CraftStatistics from './components/CraftStatistics';
 import WalletsStatistics from './components/WalletsStatistics';
 import DappsList from './components/DappsList';
 import StakedStatistics from './components/StakedStatistics';
 import RankingStatistics from './components/Ranking';
+import { useHistory } from 'react-router-dom';
+
 interface IParams {
     option: string;
 }
 
 const statisticsTabs = [
-    { key: 'NFT', label: 'NFT', component: Statistics },
-    { key: 'MARKETPLACE', label: 'Marketplace', component: MarketplaceStatistics },
-    { key: 'BURNED', label: 'Burned', component: BurnedEggsStatistics },
-    { key: 'HUNT', label: 'Hunt', component: HuntStatistics },
-    { key: 'DUCK_WARS', label: 'Wars', component: DuckWarsStatistics },
-    { key: 'FARM', label: 'Farms', component: FarmStatistics },
-    { key: 'CRAFT', label: 'Item Crafting', component: CraftStatistics },
-    { key: 'WALLETS', label: 'Wallets', component: WalletsStatistics },
-    { key: 'DAPPS_LIST', label: 'Dapps', component: DappsList },
-    { key: 'RANKING', label: 'Ranking', component: RankingStatistics }, // Add this
-    { key: 'STAKED', label: 'Staked', component: StakedStatistics },
+    { key: 'nft', label: 'NFT', component: Statistics },
+    { key: 'marketplace', label: 'Marketplace', component: MarketplaceStatistics },
+    { key: 'burned', label: 'Burned', component: BurnedEggsStatistics },
+    { key: 'hunt', label: 'Hunt', component: HuntStatistics },
+    { key: 'duck_wars', label: 'Wars', component: DuckWarsStatistics },
+    { key: 'farm', label: 'Farms', component: FarmStatistics },
+    { key: 'craft', label: 'Item Crafting', component: CraftStatistics },
+    { key: 'wallets', label: 'Wallets', component: WalletsStatistics },
+    { key: 'dapps_list', label: 'Dapps', component: DappsList },
+    { key: 'ranking', label: 'Ranking', component: RankingStatistics },
 ];
 
 const Pool: FC = () => {
     const { t } = useTranslation();
     const { option } = useParams<IParams>();
-    const [activeTab, setActiveTab] = useState(option || 'NFT');
+    const history = useHistory();
     const { data: eggsData } = useEggsData();
+    const [activeTab, setActiveTab] = useState(option || 'nft');
 
     useEffect(() => {
         if (option) {
@@ -49,7 +52,10 @@ const Pool: FC = () => {
         }
     }, [option]);
 
-    const ActiveComponent = statisticsTabs.find((tab) => tab.key === activeTab)?.component || (() => null);
+    const handleTabChange = (key: string) => {
+        setActiveTab(key);
+        history.push(`/statistics/${key}`);
+    };
 
     return (
         <div className={st.pool}>
@@ -68,20 +74,27 @@ const Pool: FC = () => {
                 </div>
             </div>
 
-            <nav className={st.customNav}>
-                {statisticsTabs.map((tab) => (
-                    <div
-                        key={tab.key}
-                        className={activeTab === tab.key ? st.customNavItemSelected : st.customNavItem}
-                        onClick={() => setActiveTab(tab.key)}
+            <Nav tabs className={st.customNav} justified>
+                {statisticsTabs.map(({ key, label }) => (
+                    <NavItem
+                        key={key}
+                        className={activeTab === key ? st.customNavItemSelected : st.customNavItem}
+                        fluid
+                        color="default"
+                        onClick={() => handleTabChange(key)}
+                        disabled={false}
                     >
-                        {tab.label}
-                    </div>
+                        {label}
+                    </NavItem>
                 ))}
-            </nav>
+            </Nav>
 
             <div className={st.contentInfo}>
-                <ActiveComponent />
+                {statisticsTabs.map(({ key, component: Component }) => {
+                    if (key !== activeTab) return null;
+
+                    return <Component key={key} />;
+                })}
             </div>
         </div>
     );

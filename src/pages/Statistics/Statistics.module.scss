@@ -1,158 +1,149 @@
-$primary-color: #1464a1;
-$secondary-color: #2376b5;
-$accent-color: #23a5dd;
-$text-color: #ffffff;
-
-.pool {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: $primary-color;
-    color: $text-color;
-}
-
 .containerCent {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.label {
-    font-size: 28px;
-    font-weight: 600;
-    margin-bottom: 20px;
-    color: $text-color;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1%;
 }
 
 .totalsCent {
     display: flex;
-    justify-content: center;
-    gap: 30px;
+    gap: 20px;
+    width: 30%;
+}
+
+.totalsCent > * {
+    width: 250px;
 }
 
 .customNav {
-    display: flex;
-    background-color: $secondary-color;
-    border-radius: 8px;
-    overflow: hidden;
-    margin-bottom: 30px;
+    margin-top: 10px;
+    color: rgb(225, 225, 225);
+}
+
+.customNavItemSelected {
+    border: 1px solid #dee2e6;
+    border-radius: 2px 2px 0 0;
+    background-color: #dee2e6;
+    color: rgb(25, 25, 25);
 }
 
 .customNavItem,
+.customNavItemLast,
 .customNavItemSelected {
-    flex: 1;
-    padding: 15px 10px;
-    text-align: center;
+    width: 100%;
+    padding: 10px 5px;
     cursor: pointer;
-    transition: all 0.3s ease;
-    font-weight: 500;
-    color: $text-color;
 }
 
 .customNavItem {
+    border-right: 1px solid #dee2e648;
+    transition: 0.3s ease-in-out;
+
     &:hover {
-        background-color: rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.132);
+        // transition: .2s ease-in-out;
     }
 }
 
-.customNavItemSelected {
-    background-color: $accent-color;
-}
-
 .contentInfo {
-    background-color: $secondary-color;
-    padding: 20px;
-    border-radius: 8px;
-}
-
-.nftContent {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-}
-
-.animalGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-}
-
-.animalCard {
-    background-color: rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    padding: 20px;
-}
-
-.animalTitle {
-    font-size: 20px;
-    font-weight: 600;
-    margin-bottom: 15px;
-    color: $text-color;
-}
-
-.animalCode {
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.7);
-    margin-left: 5px;
-}
-
-.statSection {
-    margin-bottom: 20px;
-}
-
-.statTitle {
-    font-size: 16px;
-    font-weight: 500;
-    margin-bottom: 10px;
-    color: rgba(255, 255, 255, 0.9);
-}
-
-.statGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-}
-
-.statItem {
-    background-color: rgba(0, 0, 0, 0.2);
-    border-radius: 6px;
-    padding: 10px;
-    text-align: center;
-}
-
-.statLabel {
-    display: block;
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.7);
-    margin-bottom: 5px;
-}
-
-.statValue {
-    font-size: 18px;
-    font-weight: 600;
+    margin-top: 20px;
+    span,
+    p,
+    h3,
+    h5,
+    h6 {
+        width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 }
 
 @media (max-width: 768px) {
     .totalsCent {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .customNav {
-        flex-wrap: wrap;
-    }
-
-    .customNavItem,
-    .customNavItemSelected {
-        flex-basis: 50%;
-    }
-
-    .statGrid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 480px) {
-    .statGrid {
+@media (max-width: 750px) {
+    .totalsCent {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .totalsCent > * {
+        margin-top: 5px;
+    }
+
+    .label {
+        margin-right: 6%;
+    }
+}
+
+@media (max-width: 1250px) {
+    .main {
         grid-template-columns: 1fr;
     }
+}
+
+.container {
+    margin-bottom: 200px;
+}
+
+.headerButton {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 5%;
+}
+
+.button {
+    width: 25%;
+    margin: 0 2%;
+}
+
+// TEMPLATE FOR ITEM CONTAINERS
+
+.totals {
+    display: grid;
+    justify-content: space-between;
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-top: 10px;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    color: rgb(225, 225, 225);
+}
+
+.label {
+    color: white;
+    font-size: 20px;
+}
+
+.main {
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-top: 10px;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr;
+}
+@media (max-width: 1250px) {
+    .main {
+        grid-template-columns: 1fr;
+    }
+}
+
+.container {
+    margin-bottom: 200px;
+}
+
+.label {
+    margin-left: 20px;
+    font-size: 18px;
+    margin-top: 20px;
+    margin-bottom: 10px;
 }

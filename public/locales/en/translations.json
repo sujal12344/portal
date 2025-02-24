@@ -2224,6 +2224,8 @@
         "btn": "Go to Waves Exchange"
     },
     "common": {
+        "previous": "Previous",
+        "next": "Next",
         "breed_later": "Breed later",
         "can_breed": "Can breed",
         "sterile": "Sterile",
