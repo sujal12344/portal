@@ -101,7 +101,7 @@ jobs:
         run: cd ./image-service && yarn
 
       - name: Run eslint
-        run: cd ./image-service/src && npx eslint . --color
+        run: cd ./image-service && npx eslint . --color
 
   image-typescript-needs-fixing:
     name: Image typescript
