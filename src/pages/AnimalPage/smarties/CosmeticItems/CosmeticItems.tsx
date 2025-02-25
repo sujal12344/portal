@@ -40,8 +40,8 @@ const CosmeticItems = ({
     const allowedItems = ['PET', 'BACK', 'TAIL', 'ACCESSORY', 'HEAD', 'HELMET', 'MASK'];
     const connections = useConnections(animalConnections, usersCosmetics, allowedItems);
 
-    const isLocked = animalDetails?.onSale || (!isMutant && animalDetails?.onFarming);
     const isMutantFarming = (isMutant && animalDetails?.onFarming) || false;
+    const isLocked = animalDetails?.onSale || (!isMutant && animalDetails?.onFarming) || isMutantFarming;
     const animalTypesFromAnimalConnections = animalConnections.map(({ type }) => type);
     const animalHasItemForbiddenCombination = animalTypesFromAnimalConnections.some((animalItemType) =>
         forbiddenCombinationHeadTypes.includes(animalItemType.toUpperCase()),
