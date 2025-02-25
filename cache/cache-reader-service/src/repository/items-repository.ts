@@ -226,6 +226,7 @@ const itemsRepository = {
             },
             ...joinSingle({ from: 'items-props', on: '$assetId=items-props.assetId', to: 'props' }),
             ...joinSingle({ from: 'auctions', on: '$assetId=auctions.assetId', to: 'auction' }),
+            { $match: { 'auction.status': 'open' } },
             ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
             ...joinSingle({ from: 'items-booster', on: '$nft.name=items-booster.name', to: 'booster' }),
             projectItem(),
