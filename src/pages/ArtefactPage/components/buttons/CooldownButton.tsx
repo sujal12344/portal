@@ -1,7 +1,5 @@
 import { Trans } from 'react-i18next';
 
-import type { ArtefactCooldown } from '$shared/types';
-
 import ActionButton from './ActionButton';
 
 interface Props {

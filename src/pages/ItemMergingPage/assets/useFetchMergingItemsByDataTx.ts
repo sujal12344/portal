@@ -8,7 +8,7 @@ import { BLOCKCHAIN_URL } from '$/constants';
 import { PropsType, RecipeDataProps, SmartContractDataProps } from './types';
 
 const useFetchMergingItemsByDataTx = (): { data: RecipeDataProps[] | []; isFetched: boolean } => {
-    const { data, isFetched } = useQuery(['merging-items', 'available'], () =>
+    const { data, isFetched } = useQuery(['merging-items', 'available'], async () =>
         helperService.http.get(`${BLOCKCHAIN_URL}/addresses/data/${getAddress('LOOT_BOXES_DAPP')}`, {
             params: { matches: '.*(merge_).*' },
         }),

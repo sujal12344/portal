@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
 import perchImg from '$/assets/svg/perch.svg';
-import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import artefactService from '$/services/api/artefact';
 import staticsService from '$/services/statics';
 
@@ -9,25 +8,6 @@ import RebirthOutcome from '../../components/RebirthOutcome';
 import RebirthOutcomeWrapper from '../../components/RebirthOutcomeWrapper';
 import classes from './RebirthOutcomes.module.css';
 
-type OutcomeChances = {
-    GENESIS?: string;
-    PERCH?: string;
-    GLASSES?: string;
-    SUIT?: string;
-    DUCKLING_2?: string;
-    DUCKLING_10?: string;
-    DUCKLING_20?: string;
-};
-
-const THANKSGIVING_OUTCOME: OutcomeChances = {
-    GENESIS: '4%',
-    PERCH: '40%',
-    GLASSES: '10%',
-    SUIT: '10%',
-    DUCKLING_2: '17%',
-    DUCKLING_10: '7%',
-    DUCKLING_20: '2%',
-};
 const feedLimit5Img = artefactService.getItemImage('ART-FEED5');
 const feedLimit10Img = artefactService.getItemImage('ART-FEED10');
 const feedLimit15Img = artefactService.getItemImage('ART-FEED15');

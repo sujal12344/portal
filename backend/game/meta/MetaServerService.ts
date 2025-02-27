@@ -1,5 +1,5 @@
 import { isAddress } from '$shared/domain/guards';
-// TODO: CHECK IF IS IT FOR THE LEGACY GAME METARACE, AND IF IS IT, REMOVE FROM THE CODE
+
 export const AVAILABLE_HOSTS =
     process.env.NODE_ENV === 'production'
         ? [
@@ -20,15 +20,15 @@ const GAME_SERVER_HOST = process.env.GAME_SERVER_HOST || 'localhost';
 const servers: string[] =
     process.env.NODE_ENV === 'development' && !process.env.IS_STAGING
         ? [`${GAME_SERVER_HOST}:8000`]
-        : Array.apply(null, Array(parseInt(GAME_SERVER_INSTANCES as any, 10) || 1)).map(
+        : [...Array(parseInt(GAME_SERVER_INSTANCES.toString(), 10) || 1)].map(
               (_, idx) => `${AVAILABLE_HOSTS[idx].host}`,
           );
 
-console.log('Servers:', servers);
+console.info('Servers:', servers);
 
 if (process.env.GAME_SERVER_HOST) {
-    console.log('Available game servers:');
-    servers.forEach((server) => console.log(server));
+    console.info('Available game servers:');
+    servers.forEach((server) => console.info(server));
 }
 
 export default class MetaServerService {

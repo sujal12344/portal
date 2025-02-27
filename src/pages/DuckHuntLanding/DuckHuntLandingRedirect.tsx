@@ -9,7 +9,7 @@ import geoIpService from '$/services/api/geo-ip';
 const DuckHuntLandingRedirect = (): JSX.Element => {
     const { data: countryCode = '', isLoading } = useQuery(
         'user-country-code',
-        () => geoIpService.getUserCountryCode(),
+        async () => geoIpService.getUserCountryCode(),
         { staleTime: Infinity },
     );
 

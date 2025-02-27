@@ -33,7 +33,7 @@ const createUserBalance =
     (): UseQueryResult<wavesint> => {
         const authAddress = useSelector(authAddressSelector);
 
-        return useQuery(queryKey(authAddress), () => getter(authAddress), { staleTime: ONE_MINUTE });
+        return useQuery(queryKey(authAddress), async () => getter(authAddress), { staleTime: ONE_MINUTE });
     };
 
 const createTokenDetailBalance =

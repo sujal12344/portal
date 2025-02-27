@@ -8,7 +8,7 @@ import { Context, ParamContext, RouteHandler, RouteMiddleware, RouteParameters }
 import { log } from '../utils';
 
 type UwsHandler = (res: uws.HttpResponse, req: uws.HttpRequest) => void;
-//eslint-disable-next-line @typescript-eslint/no-unused-vars
+
 export const bodyExtractor = async <C extends ParamContext>(res: uws.HttpResponse): Promise<Buffer> => {
     if (res.extractedBody) {
         return res.extractedBody;

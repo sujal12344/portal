@@ -16,7 +16,7 @@ const useRopeEggPriceWithSignature = (
 ): UseQueryResult<IRopeEggPriceWithSignature> =>
     useQuery(
         useRopeEggPriceWithSignatureQueryKey(address, eggId),
-        () => duckHuntService.fetchRopeEggPriceWithSignature({ address, eggId }),
+        async () => duckHuntService.fetchRopeEggPriceWithSignature({ address, eggId }),
         {
             enabled: !options.deferred && !!eggId,
             cacheTime: 0,

@@ -7,6 +7,6 @@ import artefactService from '$/services/api/artefact';
 export const artefactQueryKey = (nftId: assetId): string[] => ['items', nftId];
 
 const useArtefact = (nftId: nftId): UseQueryResult<IArtefact> =>
-    useQuery(artefactQueryKey(nftId), () => artefactService.getArtefactDetails(nftId), { staleTime: Infinity });
+    useQuery(artefactQueryKey(nftId), async () => artefactService.getArtefactDetails(nftId), { staleTime: Infinity });
 
 export default useArtefact;

@@ -1,4 +1,4 @@
 export type KnownReferrers = {
-    address: addressId;
+    address: string;
     trustworthy?: boolean;
 };

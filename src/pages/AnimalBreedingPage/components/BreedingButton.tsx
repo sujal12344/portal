@@ -100,9 +100,8 @@ const BreedingButton = ({ path }: { path: string }): JSX.Element => {
                 default:
                     {
                         const animalPrefix = Object.entries(ANIMAL_TYPE_BY_PREFIX).find(
-                            ([key, value]) => value === singularize(path).toUpperCase(),
+                            ([_, value]) => value === singularize(path).toUpperCase(),
                         );
-                        console.log(extraFee);
                         try {
                             if (!animalPrefix) throw new Error('Animal prefix not found');
 

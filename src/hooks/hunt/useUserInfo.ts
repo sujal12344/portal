@@ -9,7 +9,7 @@ export default function useUserInfo(): UseQueryResult<UserInfo> {
     const { isAuth, userAddress } = useAuth();
     const isSkillTreeEnabled = useFeatureFlag('SKILL_TREE_ENABLED');
 
-    return useQuery('hunt-user-info', () => userService.getUserInfo(userAddress), {
+    return useQuery('hunt-user-info', async () => userService.getUserInfo(userAddress), {
         enabled: isAuth && isSkillTreeEnabled,
         placeholderData: userService.getDefaultUserInfo(userAddress),
         staleTime: Infinity,

@@ -3,7 +3,7 @@ import { isDevEnv } from '$shared/utils';
 
 import type { ApproximateDistance, LongLat } from '$/types';
 
-export const getLocation = (): Promise<GeolocationPosition> =>
+export const getLocation = async (): Promise<GeolocationPosition> =>
     new Promise((resolve, reject) => {
         if (!navigator.geolocation) {
             return reject(new Error('getLocation: Geolocation is not supported'));

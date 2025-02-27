@@ -2,7 +2,6 @@ import { Document, Model, model, Schema } from 'mongoose';
 import { IPlayerType } from './IPlayerType';
 
 // TODO: Maybe referencing through 'this' could help eliminate this suppression
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 export interface IPlayerDocument extends IPlayerType, Document {}
 export interface IPlayerModel extends Model<IPlayerDocument> {

@@ -6,7 +6,6 @@ import { ICollectiveFarmReward } from '../collective-farms/ICollectiveFarmReward
 import { cacheMongoose } from '../index';
 
 // TODO: Maybe referencing through 'this' could help eliminate this suppression
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const TTL = 10 * 60e3;
 
@@ -54,7 +53,6 @@ FarmSchema.statics.getFarmMap = async (): Promise<{ [key: string]: void }> => {
 
     return farms.reduce(
         (acc, farm) => {
-            // eslint-disable-next-line no-param-reassign
             acc[farm.contract] = undefined;
             return acc;
         },
@@ -78,7 +76,6 @@ export default FarmModel;
 export const getCollectiveFarmsObject = async (): Promise<Record<addressId, IFarmDocument>> => {
     const allFarms = await FarmModel.find({ active: true });
     return allFarms.reduce((acc, farm) => {
-        // eslint-disable-next-line no-param-reassign
         acc[farm.contract] = farm;
         return acc;
     }, {});

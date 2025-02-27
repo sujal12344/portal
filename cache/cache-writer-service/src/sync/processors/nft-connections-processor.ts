@@ -8,7 +8,6 @@ import { log } from '../../services/logger';
 import nftsRepository from '../../repositories/nfts';
 import { adaptAnimalRepository } from '../../utils/adaptAnimalRepository';
 import type { ParsedTransaction } from '../../types';
-import axios from 'axios';
 import itemsRepository from '../../repositories/items';
 
 const DUCK_HOUSE_DAPP_ADDRESS = configService.getValue('DUCK_HOUSE_DAPP_ADDRESS');

@@ -28,7 +28,6 @@ const useHuntBoosters = (): {
         totalCount: data?.length ?? 0,
         boosters:
             data?.reduce((countByType, item) => {
-                // eslint-disable-next-line no-param-reassign
                 countByType[item.name] = (countByType[item.name] || 0) + 1;
                 return countByType;
             }, {} as TUserBoosters) ?? {},

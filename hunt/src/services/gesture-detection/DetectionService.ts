@@ -34,7 +34,6 @@ export class DetectionService implements IGestureDetectionService {
 
     init = async (): Promise<void> => {
         if (!this.initializationPromise) {
-            //eslint-disable-next-line no-async-promise-executor
             this.initializationPromise = new Promise(async (resolve) => {
                 await tf.setBackend('cpu');
                 const model = handPoseDetection.SupportedModels.MediaPipeHands;

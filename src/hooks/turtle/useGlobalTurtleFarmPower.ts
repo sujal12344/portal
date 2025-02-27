@@ -10,7 +10,7 @@ export const globalFarmPowerQueryKey = (): string => 'GlobalTurtleFarmPower';
 const useGlobalTurtleFarmPower = (): UseQueryResult<IFarmingGlobals> =>
     useQuery<IFarmingGlobals>(
         globalFarmPowerQueryKey(),
-        () => turtlesService.turtleFarmingService.fetchFarmingGlobals(),
+        async () => turtlesService.turtleFarmingService.fetchFarmingGlobals(),
         {
             staleTime: ONE_MINUTE,
         },

@@ -21,8 +21,7 @@ export type RouteParameters<Route extends string> = string extends Route
                 ? { [P in ParamName]?: string }
                 : { [P in GetRouteParameter<Rest>]: string }) &
               (Rest extends `${GetRouteParameter<Rest>}${infer Next}` ? RouteParameters<Next> : unknown)
-        : // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-          {};
+        : {};
 
 export type QueryMap = {
     get(key: string): string | null;
@@ -37,7 +36,7 @@ export type ParamContext<Params extends RouteParameters<''> = RouteParameters<''
 };
 
 export type Context<R extends string = string> = ParamContext<RouteParameters<R>>;
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+
 export type RouteHandler<R extends string, C extends Context<R> = Context<R>, NC extends C = C> = (
     context: C,
     res: uws.HttpResponse,

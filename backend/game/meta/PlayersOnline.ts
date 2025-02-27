@@ -5,7 +5,7 @@ const PLAYERS_ONLINE_KEY = 'PLAYERS_ONLINE';
 export default class PlayersOnline {
     public static reset(): Promise<void> {
         return new Promise((resolve, reject) => {
-            redisClient.set(PLAYERS_ONLINE_KEY, '0', (err, _reply) => {
+            redisClient.set(PLAYERS_ONLINE_KEY, '0', (err) => {
                 if (err) reject(err);
                 else resolve();
             });

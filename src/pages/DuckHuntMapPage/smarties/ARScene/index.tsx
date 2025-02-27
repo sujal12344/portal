@@ -45,10 +45,10 @@ const ARScene = ({ egg }: Props): JSX.Element => {
         setIsARSceneOpened(false);
     });
 
-    const openEgg = useEffectiveCallback((image: string) =>
+    const openEgg = useEffectiveCallback(async (image: string) =>
         duckHuntService
             .sendScreenshot({ address: userAddress, eggId, image, signature })
-            .then(() =>
+            .then(async () =>
                 duckHuntService
                     .openGoldenEgg({
                         eggId,

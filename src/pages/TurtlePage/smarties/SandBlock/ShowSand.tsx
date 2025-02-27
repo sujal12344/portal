@@ -4,7 +4,7 @@ import RockImage from '$/assets/svg/beaches/R.svg';
 import SandImage from '$/assets/svg/beaches/S.svg';
 import imgPerch from '$/assets/svg/perch.svg';
 
-const showSand = (sandColorLetter: string): JSX.Element => {
+const ShowSand = ({ sandColorLetter }: { sandColorLetter: string }): JSX.Element => {
     if (sandColorLetter === 'S') {
         return <img src={SandImage} alt="" />;
     }
@@ -20,4 +20,4 @@ const showSand = (sandColorLetter: string): JSX.Element => {
     return <img src={imgPerch} alt="" />;
 };
 
-export default showSand;
+export default ShowSand;

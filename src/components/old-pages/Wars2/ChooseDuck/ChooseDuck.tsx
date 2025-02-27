@@ -47,7 +47,7 @@ const ChooseDuck = (): JSX.Element => {
     const [playerState, setPlayerState] = useState<IPlayerState | null>(null);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const auth = useSelector((state) => (state as any).auth, shallowEqual);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const wars = useSelector((state) => (state as { wars: WarsState }).wars, shallowEqual) as WarsState;
     const [refreshLaps, setRefreshLaps] = useState<number>(0);
 
@@ -61,7 +61,7 @@ const ChooseDuck = (): JSX.Element => {
 
     const toggleAutoSelect = () => {
         if (!playerState || !wars?.farm?.contract) return;
-        GameApiService.toggleAutoSelectFarm(playerState.autoSelectFarm ? null : wars.farm.contract).then(() =>
+        GameApiService.toggleAutoSelectFarm(playerState.autoSelectFarm ? null : wars.farm.contract).then(async () =>
             GameApiService.fetchPlayerState().then(setPlayerState),
         );
     };
@@ -72,13 +72,13 @@ const ChooseDuck = (): JSX.Element => {
                 const params = ducksService.getDuckParametersFromGenotype(duck.name, {
                     assetId: duck.assetId,
                 });
-                // eslint-disable-next-line no-param-reassign
+
                 duck.backgroundColor = `#${DUCK_COLORS[params.color]}`;
-                // eslint-disable-next-line no-param-reassign
+
                 duck.backgroundImage = `url(${params.duckDetails.image})`;
-                // eslint-disable-next-line no-param-reassign
+
                 duck.rarity = +duck.rarity.toFixed(1);
-                // eslint-disable-next-line no-param-reassign
+
                 duck.name = duck.name.split('DUCK-')[1];
             });
             setDucks(ducksData.sort(ducksOrderBy));
@@ -98,22 +98,18 @@ const ChooseDuck = (): JSX.Element => {
             GameApiService.tryChooseDuck(duck.assetId).then(onDuckSelected, (error) => {
                 fetchDucks();
                 if (error.response.data.error === WarsResponseMessage.AlreadyTaken) {
-                    // eslint-disable-next-line no-alert
                     alert('This duck has already been chosen.');
                 } else if (error.response.data.error === WarsResponseMessage.AnotherRented) {
-                    // eslint-disable-next-line no-alert
                     alert(
                         'You previously chose a duck and left the game. Wait until the game has ended to choose another one!',
                     );
                 } else {
-                    // eslint-disable-next-line no-alert, no-lonely-if
                     if (window.confirm('Something went wrong whilst trying to choose a duck. Reload the page?')) {
                         window.location.reload();
                     }
                 }
             });
         } else {
-            // eslint-disable-next-line no-alert
             alert(
                 `You have been suspended from the game for a limited period of 30 minutes. This occurs when you left a previously active game. Suspension time left: ${calculateSuspensionTime(
                     suspendedTime,
@@ -282,8 +278,8 @@ const ChooseDuck = (): JSX.Element => {
                                 role="dialog"
                                 tabIndex={-1}
                                 className="choose-duck__ducks__card"
-                                onClick={() => tryChooseDuck(duck)}
-                                onKeyPress={() => tryChooseDuck(duck)}
+                                onClick={async () => tryChooseDuck(duck)}
+                                onKeyPress={async () => tryChooseDuck(duck)}
                             >
                                 {!duck.rentedBy?.length ? null : (
                                     <div className="choose-duck__locked">

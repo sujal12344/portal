@@ -16,7 +16,7 @@ const useActiveBreedingList = (): UseQueryResult<BiMap<txId, ducklingId>> => {
 
     return useQuery(
         activeBreedingListQueryKey(userAddress),
-        () => breedingService.fetchActiveBreedingList(userAddress),
+        async () => breedingService.fetchActiveBreedingList(userAddress),
         { staleTime: Infinity },
     );
 };

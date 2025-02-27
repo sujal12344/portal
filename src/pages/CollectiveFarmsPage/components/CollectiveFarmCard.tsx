@@ -24,7 +24,7 @@ export interface ICollectiveFarmType {
     participants: number;
     contract: string;
     cover: string;
-    // eslint-disable-next-line camelcase
+
     locked_investments: boolean;
 }
 
@@ -48,11 +48,10 @@ const CollectiveFarmCard: FC<IProps> = (props) => {
                     <Link className="link-unstyled text-white" to={collectiveFarmLink}>
                         <h3
                             className="card-title text-white link-unstyled"
-                            // eslint-disable-next-line react/no-danger
                             dangerouslySetInnerHTML={{ __html: props.farm.title }}
                         />
                     </Link>
-                    {/* eslint-disable-next-line react/no-danger */}
+                    {}
                     <p className="card-text" dangerouslySetInnerHTML={{ __html: props.farm.description }} />
                     <div className="collective-farms__card--divider" />
 

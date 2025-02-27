@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import type { HatchingDuckParams } from '$shared/types';
 
 import { HatchedCard, HatchingCard } from '$/components/Cards';
-import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -52,7 +52,7 @@ const HatchingDuck: FC<Props> = ({ duck, updatePageData, lastBlock }) => {
                 txId,
                 extraFee,
             );
-            OpenSwalWrapper(SwalType.ClaimLoader);
+            openSwalWrapper(SwalType.ClaimLoader);
             await waitForTransaction();
 
             const duckData = await ducksService.getOneDuck(address, txId);
@@ -60,7 +60,7 @@ const HatchingDuck: FC<Props> = ({ duck, updatePageData, lastBlock }) => {
             updatePageData();
 
             if (duckData) {
-                OpenSwalWrapper(SwalType.Simple, {
+                openSwalWrapper(SwalType.Simple, {
                     title: t('incubator.hatching.success_message'),
                     html: <DuckPreview name={duckData.name} assetId={duckData.assetId} duckImg={duckImage} />,
                 });

@@ -1,7 +1,5 @@
 import { useTranslation } from 'react-i18next';
 
-import type { ArtefactType, IArtefact } from '$shared/types';
-
 import { ducksForDuckhouseQueryKey } from '$/hooks/duck/useDucksForDuckhouse';
 import { duckHouseQueryCacheKey } from '$/hooks/items/useDuckHouseDucks';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';

@@ -21,7 +21,6 @@ function useAppConfig<
     K4 extends keyof AppConfigs[K1][K2][K3],
 >(key1: K1, key2: K2, key3: K3, key4: K4): AppConfigs[K1][K2][K3][K4];
 function useAppConfig<Keys extends [keyof AppConfigs, ...string[]]>(...keys: Keys): Get<Keys, AppConfigs> {
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
     return useMemo(() => appConfigs.getConfig(...keys), [keys]);
 }

@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable react-hooks/rules-of-hooks */
+
 import cn from 'classnames';
 import { FC, ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -8,7 +8,6 @@ import vegg from '$/assets/svg/vegg.svg';
 import pete from '$/assets/svg/DUCK-GGGGGGGG.svg';
 import TokenItem from './TokenItem';
 import st from './TokensContent.module.scss';
-import { Ducks } from '$shared/constants/ducks';
 
 const TokensContent: FC = () => (
     <div className={st.tokens}>

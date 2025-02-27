@@ -9,7 +9,7 @@ import { API_URL } from '$/constants';
 const assetQuantityKey = ['asset-quantity-key'];
 
 const useEggsData = (): UseQueryResult<EggsData> =>
-    useQuery(assetQuantityKey, () => helperService.http.get(`${API_URL}/v1/statistics/eggs`), {
+    useQuery(assetQuantityKey, async () => helperService.http.get(`${API_URL}/v1/statistics/eggs`), {
         staleTime: ONE_HOUR,
         select: (response) => response.data,
     });

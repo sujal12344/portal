@@ -9,7 +9,7 @@ export const addressFarmPowerQueryKey = (userAddress: string): string[] => ['use
 const useAddressTurtleFarmPower = (userAddress: string): UseQueryResult<number> =>
     useQuery<number>(
         addressFarmPowerQueryKey(userAddress),
-        () => turtlesService.turtleFarmingService.getAddressFarmPower(userAddress),
+        async () => turtlesService.turtleFarmingService.getAddressFarmPower(userAddress),
         { staleTime: ONE_MINUTE },
     );
 

@@ -24,7 +24,7 @@ const useChanceToGetTurtle = (
                 ({ genotype }) => genotype,
                 await turtlesBreedingService
                     .getPossibleAnimals(firstTurtleName, secondTurtleName)
-                    .then((turtles) => productionService.addAnimalRarity(turtles)), // TODO: turtles
+                    .then(async (turtles) => productionService.addAnimalRarity(turtles)), // TODO: turtles
             ),
         { staleTime: Infinity },
     );

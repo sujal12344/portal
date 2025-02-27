@@ -181,7 +181,7 @@ export const selectModalTexts = (
     return { header, description };
 };
 
-export const selectButtonText = (t, artefact: IArtefactV2, count?: number, animalType?: AnimalType) => {
+export const selectButtonText = (t, artefact: IArtefactV2, count?: number) => {
     if (count && count > 1) {
         return t('artefact.more');
     }

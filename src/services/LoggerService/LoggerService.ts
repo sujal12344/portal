@@ -54,6 +54,7 @@ const loggerService = {
                 },
             },
         });
+        // eslint-disable-next-line no-console
         console.log('Sentry is enabled');
     },
     captureException: (exception): string | void =>

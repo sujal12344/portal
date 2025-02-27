@@ -1,6 +1,5 @@
 import { ANIMAL_PROPERTIES, DUCK_COLORS, TURTLE_COLORS } from '$shared/constants';
-import { isBirthdayEvent } from '$shared/domain/events';
-import { AnimalColorsProps, AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import { AnimalColorsProps, AnimalType } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
 import { Card } from '$/components/Cards/Card';

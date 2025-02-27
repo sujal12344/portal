@@ -60,7 +60,7 @@ export class ShotsService {
             ContentType: 'image/jpeg',
             Bucket: S3_BUCKET,
         };
-        //eslint-disable-next-line no-async-promise-executor
+
         return new Promise<S3.PutObjectOutput>(async (resolve, reject) => {
             this.s3Bucket.putObject(data, function (err, response) {
                 if (err) {
@@ -97,7 +97,7 @@ export class ShotsService {
             ContentType: 'image/jpeg',
             Bucket: S3_BUCKET,
         };
-        //eslint-disable-next-line no-async-promise-executor
+
         return new Promise(async (resolve, reject) => {
             this.s3Bucket.putObject(data, function (err, response) {
                 if (err) {

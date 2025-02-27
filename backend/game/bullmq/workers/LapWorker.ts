@@ -1,4 +1,3 @@
-/* eslint-disable no-underscore-dangle */
 import { MAX_ROUND, ROUND_DURATION } from '$shared/constants';
 import { getAddress, getAssetID } from '$shared/domain/constants';
 import { basicLog } from '$shared/services/log/logging';
@@ -77,7 +76,6 @@ export default class LapWorker {
         farmsStats: {},
     };
 
-    // eslint-disable-next-line no-useless-constructor
     private constructor() {}
 
     private async initLapWorker() {
@@ -108,16 +106,20 @@ export default class LapWorker {
             removeOnFail: 5000,
         });
 
-        await BullQueues.lapQueue.add(LapAction.CALCULATE_POOL_REWARDS, { autoRun: true } as any, {
-            repeat: {
-                pattern: '30 2 * * *',
+        await BullQueues.lapQueue.add(
+            LapAction.CALCULATE_POOL_REWARDS,
+            { autoRun: true },
+            {
+                repeat: {
+                    pattern: '30 2 * * *',
+                },
+                removeOnComplete: 1000,
+                removeOnFail: 5000,
             },
-            removeOnComplete: 1000,
-            removeOnFail: 5000,
-        });
+        );
     }
 
-    private async setUpLapWorker(job: Job): Promise<any> {
+    private async setUpLapWorker(job: Job): Promise<void> {
         if (job.name === LapAction.ACTIVATE_LAP) {
             await this.activateLap();
         } else if (job.name === LapAction.FINISH_LAP) {
@@ -303,7 +305,7 @@ export default class LapWorker {
     }
 
     private async executePayout(
-        lapId: any,
+        lapId: string | number,
         farmsHasRewards: { [key: string]: IReward[] },
         winnerAddress: string,
     ): Promise<void> {

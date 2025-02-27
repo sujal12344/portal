@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { Trans } from 'react-i18next';
 import { Modal } from 'reactstrap';
 
-import { IArtefact } from '$shared/types';
 import { AnimalType } from '$shared/types/animals';
 
 import Button from '$/components/common/Button';

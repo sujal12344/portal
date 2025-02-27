@@ -149,10 +149,10 @@ export default class FightRoom extends Room<FightGameplaySchema> {
             }
             const dbPlayer = await PlayerModel.findOne(
                 { address },
-                // eslint-disable-next-line no-underscore-dangle
+
                 { [`state.${this.gameDocument._id}`]: true },
             ).exec();
-            // eslint-disable-next-line no-underscore-dangle
+
             const playerFarm = dbPlayer.state[this.gameDocument._id].selectedFarm;
             this.state.players[client.sessionId] = new GameplayPlayerSchema(address, playerFarm, playerDuck);
             await PlayersOnline.incr();
@@ -279,7 +279,6 @@ export default class FightRoom extends Room<FightGameplaySchema> {
             if (this.isSignStage) {
                 await this.onSignError(WarsSignError.NotSigned);
             } else {
-                // eslint-disable-next-line no-lonely-if
                 if (!this.hasOpponentBeenSuspended && !this.state.winner && !this.isConnectionProblem) {
                     await this.onLeaveActiveGame(player.id);
                 }
@@ -865,7 +864,6 @@ export default class FightRoom extends Room<FightGameplaySchema> {
         } else if (player1.model.hp < player2.model.hp) {
             this.state.winner = player2.sessionId;
         } else {
-            // eslint-disable-next-line no-lonely-if
             if (player1.model.duck.issueHeight > player2.model.duck.issueHeight) {
                 this.state.winner = player2.sessionId;
             } else if (player1.model.duck.issueHeight < player2.model.duck.issueHeight) {

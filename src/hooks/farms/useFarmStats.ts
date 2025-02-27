@@ -7,6 +7,6 @@ import farmingService from '$/services/api/farming';
 export const farmStatsKey = (): string[] => ['farm-stats-key'];
 
 const useFarmStats = (): UseQueryResult<FarmStats[]> =>
-    useQuery(farmStatsKey(), () => farmingService.fetchFarmStats(), { staleTime: Infinity });
+    useQuery(farmStatsKey(), async () => farmingService.fetchFarmStats(), { staleTime: Infinity });
 
 export default useFarmStats;

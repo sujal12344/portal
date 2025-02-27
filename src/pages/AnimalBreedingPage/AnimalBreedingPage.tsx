@@ -2,7 +2,6 @@ import { Redirect, useHistory, useRouteMatch } from 'react-router';
 
 import { ROUTES } from '$/constants';
 import useFeatureFlag from '$/hooks/features/useFeatureFlag';
-
 import st from './AnimalBreedingPage.module.scss';
 import LeftTabContent from './components/LeftTabContent';
 import MiddleTabContent from './components/MiddleTabContent';

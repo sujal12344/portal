@@ -12,7 +12,7 @@ import { IDuckDetailsV2 } from '$shared/types/ducks';
 import { singularize } from '$shared/utils';
 
 import Preloader from '$/components/common/Preloader';
-import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
 import ContentWrapper from '$/components/layout/ContentWrapper';
 import { ROUTES } from '$/constants';
@@ -22,7 +22,6 @@ import caninesService from '$/services/api/canines';
 import ducksService from '$/services/api/ducks';
 import felinesService from '$/services/api/felines';
 import helperService from '$/services/api/helper';
-import oracleService from '$/services/api/oracle';
 import rebirthService from '$/services/api/rebirth';
 import rebirthCanineService from '$/services/api/rebirth-canine';
 import rebirthFelineService from '$/services/api/rebirth-feline';
@@ -97,7 +96,7 @@ const RebirthPage = (): JSX.Element => {
                 artefactId,
                 code,
             );
-            OpenSwalWrapper(SwalType.ClaimLoader);
+            openSwalWrapper(SwalType.ClaimLoader);
             setClaimedResult(true);
             showSuccessMessage(t, 'common.loading');
             await waitForTransaction();
@@ -120,14 +119,14 @@ const RebirthPage = (): JSX.Element => {
 
             if (rebirthData?.win) {
                 const swal = withReactContent(Swal);
-                OpenSwalWrapper(SwalType.Simple, {
+                openSwalWrapper(SwalType.Simple, {
                     title: 'Congratulations',
                     html: (
                         <RebirthPreview prize={rebirthData?.win} rebirthDetails={rebirthData} rebirthType={basePath} />
                     ),
                     confirmButtonText: 'Close',
                 })?.then((value) => {
-                    if (value.isConfirmed) {
+                    if (value?.isConfirmed) {
                         const pathToRedirect = getUrl(ROUTES.NEW_FARM_REBIRTH, { address: userAddress });
                         window.location.replace(pathToRedirect);
                     } else {
@@ -327,7 +326,7 @@ const RebirthPage = (): JSX.Element => {
                         )}
                         <div className="rebirth-page-buttons-container">
                             {canBeClaimed && !claimedResult && (
-                                <Button className="finish-rebirth-btn" onClick={() => finishRebirth()}>
+                                <Button className="finish-rebirth-btn" onClick={async () => finishRebirth()}>
                                     <Trans i18nKey="rebirth.claim_btn_text" />
                                 </Button>
                             )}
@@ -342,7 +341,7 @@ const RebirthPage = (): JSX.Element => {
                             {hasItem.hwescue && canBeClaimed && !claimedResult && (
                                 <Button
                                     className="finish-rebirth-btn"
-                                    onClick={() => finishRebirth(artHwrescue?.assetId)}
+                                    onClick={async () => finishRebirth(artHwrescue?.assetId)}
                                 >
                                     <Trans i18nKey="rebirth.claim_using" />
                                     <Trans
@@ -353,7 +352,7 @@ const RebirthPage = (): JSX.Element => {
                             {hasItem.double && canBeClaimed && !claimedResult && (
                                 <Button
                                     className="finish-rebirth-btn"
-                                    onClick={() => finishRebirth(artDouble?.assetId)}
+                                    onClick={async () => finishRebirth(artDouble?.assetId)}
                                 >
                                     <Trans i18nKey="rebirth.claim_using" />
                                     <Trans

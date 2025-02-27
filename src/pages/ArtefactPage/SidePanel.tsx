@@ -13,7 +13,6 @@ import useAuctionHandlers from './hooks/useAuctionHandlers';
 import useItemOwnership from './hooks/useItemOwnership';
 import usePageData from './hooks/usePageData';
 import { isPlaceBidPanelOpenedAtom } from './state/view-states';
-import { getAddress } from '$shared/domain/constants';
 import st from './ArtefactPage.module.scss';
 import useAuth from '$/hooks/useAuth';
 import useFetchAccountBoosters from '$/hooks/users/useFetchAccountBoosters';

@@ -11,7 +11,7 @@ const Header = ({ nftId }: Props): JSX.Element => {
 
     return (
         <ToggleBlock title={givenName} size="max">
-            {/* eslint-disable-next-line react/no-danger */}
+            {}
             <span dangerouslySetInnerHTML={{ __html: description }} />
         </ToggleBlock>
     );

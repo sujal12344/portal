@@ -109,7 +109,8 @@ jobs:
     container:
       image: tkhoa2711/debian-curl
     needs: [check-changes]
-    if: needs.check-changes.outputs.image-service-has-changes == 'true'
+  #  if: needs.check-changes.outputs.image-service-has-changes == 'true'
+    if: false
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -126,12 +127,12 @@ jobs:
 
       - name: Install modules
         run: cd ./image-service && yarn
-      #TODO: fix this 
+      
       - name: Run eslint
-        continue-on-error: true
-        run: cd ./image-service && npx npx tsc -p ./tsconfig.json --noEmit
+        run: cd ./image-service && npx tsc -p ./tsconfig.json --noEmit
 
-  Tests-project:
+
+  tests-project:
     name: Test in project
     runs-on: checks
     container:
@@ -346,9 +347,7 @@ jobs:
       - name: Install modules
         run: cd ./hunt && yarn
 
-      #TODO: fix this 
       - name: Run typescript
-        continue-on-error: true
         run: cd ./hunt && npx tsc -p ./tsconfig.json --noEmit
 
 

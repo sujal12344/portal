@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { getAddress } from '$shared/domain/constants';
 import { ANIMAL_PREFIXES } from '$shared/enums';
 import CommonAnimalsBreedingService from '$shared/services/animals-breeding/CommonAnimalsBreedingService';

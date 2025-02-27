@@ -1,7 +1,7 @@
 import { AuctionModel } from '../../../cache-common/models';
 
-import type { AuctionsFilters, Internal, Pagination, Sort } from '../types';
-import { join, order, paginateNew, when } from '../utils/aggregate-helpers';
+import type { AuctionsFilters, Internal, Sort } from '../types';
+import { join, order, when } from '../utils/aggregate-helpers';
 
 const auctionsRepository = {
     getAuctions: async (

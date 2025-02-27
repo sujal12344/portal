@@ -8,9 +8,9 @@ import ROUTES from '$/constants/routes';
 import CONFIG from '$/pages/QRHuntingLanding/configs';
 import { QrHuntContextProvider } from '$/pages/QRHuntingLanding/QrHuntContext';
 
-const DuckHuntLanding = lazy(() => import('../pages/DuckHuntLanding'));
-const MainPage = lazy(() => import('../pages/QRHuntingLanding/MainPage'));
-const CodeRedeemPage = lazy(() => import('../pages/QRHuntingLanding/CodeRedeemPage'));
+const DuckHuntLanding = lazy(async () => import('../pages/DuckHuntLanding'));
+const MainPage = lazy(async () => import('../pages/QRHuntingLanding/MainPage'));
+const CodeRedeemPage = lazy(async () => import('../pages/QRHuntingLanding/CodeRedeemPage'));
 
 const EventsRouter = (): JSX.Element => (
     <Suspense fallback={<PageLoader />}>

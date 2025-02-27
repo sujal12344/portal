@@ -374,11 +374,13 @@ const MOVES_CARDS: GameplayMove[] = [
         ]),
     },
 ];
-const MOVES_CARDS_MAP: { [key: string]: GameplayMove } = MOVES_CARDS.reduce((acc, move) => {
-    // eslint-disable-next-line no-param-reassign
-    acc[move.key] = move;
-    return acc;
-}, {} as any);
+const MOVES_CARDS_MAP: Record<string, GameplayMove> = MOVES_CARDS.reduce(
+    (acc, move) => {
+        acc[move.key] = move;
+        return acc;
+    },
+    {} as Record<string, GameplayMove>,
+);
 
 type GeneKey = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'K' | 'L' | 'M' | 'N' | 'O' | 'T' | 'Z';
 
@@ -439,13 +441,15 @@ const getDuckGenes = (duck: GameplayPlayerDuck): { [key: string]: number } =>
     duck.name
         .split('-')[1]
         .split('')
-        .reduce((acc, gene) => {
-            // eslint-disable-next-line no-param-reassign
-            if (!acc[gene]) acc[gene] = 0;
-            // eslint-disable-next-line no-param-reassign
-            acc[gene] += 1;
-            return acc;
-        }, {} as any);
+        .reduce(
+            (acc, gene) => {
+                if (!acc[gene]) acc[gene] = 0;
+
+                acc[gene] += 1;
+                return acc;
+            },
+            {} as Record<string, number>,
+        );
 const getDuckGeneration = (duck: GameplayPlayerDuck): string => duck.name.split('-')[2][0];
 
 export const getCardsByGene = (duck: GameplayPlayerDuck): GameplayMove[] => {

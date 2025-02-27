@@ -4,14 +4,13 @@ import PeteCard from '$/components/Cards/PeteCard/PeteCard';
 import EmptyStakingItem from '$/components/Cards/EmptyStakingItem';
 import { reduceListItemsArtifacts, reduceListItemsWar, selectButtonText } from '../../../utils/functions';
 import AbstractArtefactV2 from '$/components/Cards/Artefact/AbstractArtefactV2';
-import { useRecoilState, useSetRecoilState } from 'recoil';
+import { useSetRecoilState } from 'recoil';
 import {
     claimedNftsIdAtom,
     portfolioAnimalModalConfigsAtom,
     portfolioModalAtom,
     portfolioMoreModalAtom,
 } from '$/pages/PortfolioPage/utils/atoms';
-import { ARTEFACT_TYPE } from '$shared/enums';
 import { useTranslation } from 'react-i18next';
 import { WEARABLE_ITEM_GROUP } from '$shared/constants';
 import { IArtefactV2 } from '$shared/types/items';
@@ -21,7 +20,6 @@ import useAuth from '$/hooks/useAuth';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import { CONTAINABLE_ITEMS, MATERIAL_ITEMS, STAKEABLE_ITEMS } from '$shared/services/artefact';
 import { ArtefactType } from '$shared/types';
-import useInvalidateQueryCache from '$/hooks/useInvalidateQueryCache';
 
 const PortfolioItemCard = ({
     itemType,
@@ -314,7 +312,7 @@ const PortfolioItemCard = ({
                                     key={artefactId}
                                     artefact={artefact}
                                     num={count}
-                                    onMantleUpgraded={() => console.log('SHOULD CREATE THIS LATER')}
+                                    onMantleUpgraded={() => null} // add here a show success message (component)
                                     onClick={() =>
                                         onClick
                                             ? onClick()

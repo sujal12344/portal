@@ -15,25 +15,25 @@ const peteStakedNftQueyKey = (addressId: addressId): string[] => ['peteStakedNft
 const peteNFTClaimQueryKey = (addressId: addressId): string[] => ['peteNFTClaim', addressId];
 
 const usePete = (nftId: nftId): UseQueryResult<IPete> =>
-    useQuery(peteQueryKey(nftId), () => peteService.getPeteDetails(nftId), { staleTime: 120000 });
+    useQuery(peteQueryKey(nftId), async () => peteService.getPeteDetails(nftId), { staleTime: 120000 });
 
 export const usePeteStakedToken = (addressId: addressId): UseQueryResult<number> =>
-    useQuery(peteStakedTokenQueryKey(addressId), () => peteService.getPeteStakedToken(addressId), {
+    useQuery(peteStakedTokenQueryKey(addressId), async () => peteService.getPeteStakedToken(addressId), {
         staleTime: 120000,
     });
 
 export const usePeteClaimStakedToken = (addressId: addressId): UseQueryResult<number> =>
-    useQuery(peteToClaimTokenQueryKey(addressId), () => peteService.getPeteClaimAvaliable(addressId), {
+    useQuery(peteToClaimTokenQueryKey(addressId), async () => peteService.getPeteClaimAvaliable(addressId), {
         staleTime: 120000,
     });
 
 export const usePeteStakedNft = (addressId: addressId): UseQueryResult<PeteStakedNft[]> =>
-    useQuery(peteStakedNftQueyKey(addressId), () => peteService.getUserPeteStakedNft(addressId), {
+    useQuery(peteStakedNftQueyKey(addressId), async () => peteService.getUserPeteStakedNft(addressId), {
         staleTime: 120000,
     });
 
 export const usePeteClaimNFTAvailable = (addressId: addressId): UseQueryResult<number> =>
-    useQuery(peteNFTClaimQueryKey(addressId), () => peteService.getNFTAvailableClaimPete(addressId), {
+    useQuery(peteNFTClaimQueryKey(addressId), async () => peteService.getNFTAvailableClaimPete(addressId), {
         staleTime: 120000,
     });
 

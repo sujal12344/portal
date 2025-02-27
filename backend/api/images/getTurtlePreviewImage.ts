@@ -24,11 +24,10 @@ const imagesPromises = [];
 const __dirname = path.resolve();
 
 for (const filename of Object.keys(ACHIEVEMENT_TYPES)) {
-    imagesPromises.push(
-        imageToBase64(path.resolve(__dirname, `../build/ducks/achievements/${filename}.png`)).then(
-            (img) => (achievementsBody[filename] = img),
-        ),
-    );
+    const projectRoot = path.resolve(__dirname, '../');
+    const filePath = path.join(projectRoot, 'build/ducks/achievements', `${filename}.png`);
+
+    imagesPromises.push(imageToBase64(filePath).then((img) => (achievementsBody[filename] = img)));
 }
 
 export const getTurtlePreviewImage = async (id: string, auctionId?: string): Promise<string | void | Buffer> => {

@@ -2,7 +2,6 @@ import { PipelineStage } from 'mongoose';
 import {
     BreedingsModel,
     HatchesModel,
-    NftOwnership,
     NftOwnershipModel,
     RebirthsModel,
     RichlistModel,

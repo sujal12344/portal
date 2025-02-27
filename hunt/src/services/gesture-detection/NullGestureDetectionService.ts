@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import type IGestureDetectionService from './inteface';
 
 class NullGestureDetectionService implements IGestureDetectionService {

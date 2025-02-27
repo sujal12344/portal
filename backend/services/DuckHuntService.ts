@@ -54,7 +54,7 @@ class BackendDuckHuntService extends CommonThirdPartyService {
             return null;
         }
     };
-
+    // TODO: REMOVE ANY
     fetchHuntUserInfo = async ({
         address,
         authSignature,

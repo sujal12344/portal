@@ -43,7 +43,7 @@ const TournamentContent: FC<TournamentContentProps> = ({ wars, playerState, upda
 
     const toggleAutoSelect = () => {
         if (!playerState || !wars?.farm?.contract) return;
-        GameApiService.toggleAutoSelectFarm(playerState.autoSelectFarm ? null : wars.farm.contract).then(() =>
+        GameApiService.toggleAutoSelectFarm(playerState.autoSelectFarm ? null : wars.farm.contract).then(async () =>
             GameApiService.fetchPlayerState().then(updatePlayerState),
         );
     };

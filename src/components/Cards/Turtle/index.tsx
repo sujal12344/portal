@@ -3,8 +3,7 @@ import { FC, ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { TURTLE_COLORS } from '$shared/constants';
-import { isBirthdayEvent } from '$shared/domain/events';
-import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import { AnimalType } from '$shared/types/animals';
 import { ITurtleDetailsLocked, ITurtleDetailsV2 } from '$shared/types/turtles';
 
 import { Props as ButtonProps } from '$/components/common/Button';

@@ -74,7 +74,6 @@ class VotingPowerService {
 
         for (const batch of batches) {
             try {
-                // eslint-disable-next-line no-await-in-loop
                 success.push(await this.updateVotingPower(seed, batch));
             } catch (e) {
                 failure.push(...batch);

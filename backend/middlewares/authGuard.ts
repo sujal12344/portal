@@ -24,7 +24,6 @@ const authGuard = <T>(req: Request<T>, res: Response, next: NextFunction): any =
 
     const address = verifyAuthentication(signature, publicKey, t);
     if (address) {
-        // eslint-disable-next-line no-param-reassign
         res.locals.address = address;
         return next();
     }
@@ -37,7 +36,6 @@ export const optionalAuthGuard: Handler = (req, res, next) => {
     const { s: signature, k: publicKey, address } = req.query as any;
 
     if (address && (!signature || !publicKey)) {
-        // eslint-disable-next-line no-param-reassign
         res.locals.address = address;
         return next();
     }

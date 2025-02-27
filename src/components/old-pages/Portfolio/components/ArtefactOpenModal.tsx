@@ -75,7 +75,7 @@ const ArtefactOpenModalBody: FC<Props> = ({ onOpen, afterOpen, txId, boxId, addr
 };
 
 class ArtefactOpenModal {
-    public static fire(props: Props): Promise<void | (typeof Swal & ReactSweetAlert)> {
+    public static async fire(props: Props): Promise<void | (typeof Swal & ReactSweetAlert)> {
         const curtain = document.createElement('div');
         curtain.classList.add('lootbox-curtain');
 

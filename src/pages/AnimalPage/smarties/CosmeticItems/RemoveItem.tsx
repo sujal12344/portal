@@ -12,7 +12,7 @@ import Button from '$/components/common/Button';
 
 import st from './CosmeticItems.module.scss';
 import { animalPageRefetchAtom } from '../../config';
-import { useRecoilState, useSetRecoilState } from 'recoil';
+import { useRecoilState } from 'recoil';
 
 interface Props {
     roboDuckId: assetId;
@@ -26,7 +26,7 @@ const RemoveItem = ({ roboDuckId, nameItem, userChoice, closeButton }: Props): J
     const { t } = useTranslation();
     const { data: extraFee } = useOracleStaticValue('extraFee');
     const { data: extraFeeRemove } = useOracleStaticValue('extraFeeRemove');
-    const [ts, setTs] = useRecoilState(animalPageRefetchAtom);
+    const [, setTs] = useRecoilState(animalPageRefetchAtom);
     const extraFeeForRemove = extraFeeRemove || 0;
     const extraFeeRemoveUi = (extraFeeForRemove / 100000000).toFixed(0);
     const removeItem = useEffectiveCallback(async () => {
@@ -44,9 +44,7 @@ const RemoveItem = ({ roboDuckId, nameItem, userChoice, closeButton }: Props): J
                 );
                 await waitForTransaction();
                 showSuccessMessage(t, 'Removed successfully!');
-                console.log('Antes de setTs:', ts);
                 setTs(new Date().getTime());
-                console.log('Depois de setTs:', Date.now());
             } catch (e) {
                 transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
             }
@@ -54,7 +52,7 @@ const RemoveItem = ({ roboDuckId, nameItem, userChoice, closeButton }: Props): J
     });
 
     return (
-        <Button size="small" fluid disabled={closeButton === true} onClick={() => removeItem()}>
+        <Button size="small" fluid disabled={closeButton === true} onClick={async () => removeItem()}>
             <span className={st.removeButtonText}>
                 {userChoice === 'true'
                     ? t('cosmetic.remove_price_true')

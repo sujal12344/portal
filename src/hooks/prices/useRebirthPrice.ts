@@ -8,7 +8,7 @@ import rebirthService from '$/services/api/rebirth';
 const rebirthPriceQueryKey = (): string[] => ['rebirth-price'];
 
 const useRebirthPrice = (): eggint => {
-    const { data: rebirthPrice } = useQuery(rebirthPriceQueryKey(), () => rebirthService.getRebirthPrice(), {
+    const { data: rebirthPrice } = useQuery(rebirthPriceQueryKey(), async () => rebirthService.getRebirthPrice(), {
         staleTime: Infinity,
     });
 
@@ -16,7 +16,7 @@ const useRebirthPrice = (): eggint => {
 };
 
 export const useRebirthSpentCoupons = (): eggint => {
-    const { data: rebirthPrice } = useQuery(rebirthPriceQueryKey(), () => rebirthService.getRebirthPrice(), {
+    const { data: rebirthPrice } = useQuery(rebirthPriceQueryKey(), async () => rebirthService.getRebirthPrice(), {
         staleTime: Infinity,
     });
     return useDiscountedPrice(rebirthPrice ?? int(0)).spentCoupons;

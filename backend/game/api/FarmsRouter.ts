@@ -34,7 +34,7 @@ FarmsRouter.patch('/:gid/:farmContract', async (req, res) => {
             ]);
         }
         res.status(204);
-    } catch (e) {
+    } catch (_) {
         res.status(422);
     } finally {
         res.json(null);

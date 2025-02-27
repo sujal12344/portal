@@ -104,7 +104,7 @@ const createEventRouter = (eventType: QR_HUNT_EVENT): Router => {
                     },
                 });
             }
-        } catch (e) {
+        } catch (_) {
             return res.status(400).json({
                 error: {
                     code: QR_HUNT_ERROR_CODE.VERIFICATION_CODE_EXPIRED,

@@ -15,7 +15,7 @@ class HuntWebSocketService extends PubSub<HuntObjects> {
 
     isClosed = (): boolean => this.instance?.readyState !== WebSocket.OPEN;
 
-    open(): Promise<WebSocket> {
+    async open(): Promise<WebSocket> {
         return new Promise((resolve) => {
             this.instance = new WebSocket(`${HUNT_WEB_SOCKET_URL}/live`);
             this.instance.onmessage = (event) => {
@@ -33,7 +33,7 @@ class HuntWebSocketService extends PubSub<HuntObjects> {
         this.instance?.close(1000, 'Thanks for all the fish!');
     };
 
-    reopen(): Promise<WebSocket> {
+    async reopen(): Promise<WebSocket> {
         this.close();
         return this.open();
     }

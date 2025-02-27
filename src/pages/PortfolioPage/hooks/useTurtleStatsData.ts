@@ -1,5 +1,5 @@
 import turtlesFarmingService from '$/services/api/turtles-farming';
-import { ONE_HOUR, ONE_SECOND } from '$shared/constants';
+import { ONE_HOUR } from '$shared/constants';
 import { useQuery, UseQueryResult } from 'react-query';
 
 export type TurtleStatsProps = { globalFarmingPower: number; totalFarmingPower: number };

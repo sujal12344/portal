@@ -23,7 +23,7 @@ const FarmCard: FC<FarmCardProps> = ({ button, farm, rowsFn, onClick, actionComp
             <div className={classes.cover} style={{ backgroundImage: `url(${farm.cover})` }} />
 
             <div className={classes.title}>
-                {/* eslint-disable-next-line react/no-danger */}
+                {}
                 <div dangerouslySetInnerHTML={{ __html: farm.title }} />
 
                 <a rel="noreferrer noopener" href={communityLink} target="_blank">

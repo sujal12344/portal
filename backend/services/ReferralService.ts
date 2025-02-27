@@ -3,6 +3,8 @@ import CommonReferralService from '$shared/services/referrals';
 import ReferralModel, { Referral } from '../models/mongo/referral';
 import helperService from './HelperService';
 
+// TODO: REMOVE ANY
+
 class ReferralService extends CommonReferralService {
     helperService = helperService;
 

@@ -35,14 +35,13 @@ const BidItemButton = ({ auction }: Props): JSX.Element => {
 
         try {
             for (const { bidId } of myBids) {
-                // eslint-disable-next-line no-await-in-loop
                 const { waitForTransaction } = await transactionService.invokeAuthService(
                     authService.cancelBid,
                     authType,
                     auctionId,
                     bidId,
                 );
-                // eslint-disable-next-line no-await-in-loop
+
                 await waitForTransaction();
             }
             await invalidateQueryCache();

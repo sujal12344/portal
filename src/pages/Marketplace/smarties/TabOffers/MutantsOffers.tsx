@@ -5,7 +5,6 @@ import { IMutantDetailsV2 } from '$shared/types/mutants';
 import { AnimalType } from '$shared/types/animals';
 
 import { Animal, CardsContainer } from '$/components/Cards';
-import Mutant from '$/components/Cards/Mutant';
 import CollapsablePagination from '$/components/common/CollapsablePagination';
 import Spinner from '$/components/common/Spinner';
 import { ROUTES } from '$/constants';

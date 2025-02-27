@@ -39,7 +39,6 @@ export default class DuckWorker {
 
     private GAME_DAPP_ADDRESS = getAddress('GAME_DAPP');
 
-    // eslint-disable-next-line no-useless-constructor
     private constructor() {}
 
     private async initDuckWorker() {
@@ -86,7 +85,7 @@ export default class DuckWorker {
             );
     }
 
-    private async setUpDuckWorker(job: Job): Promise<any> {
+    private async setUpDuckWorker(job: Job): Promise<void> {
         if (job.name === DuckAction.SYNC_GAME_DUCKS) {
             await this.syncGameDucks();
         } else if (job.name === DuckAction.CLEAN_STUCK_DUCKS) {
@@ -98,9 +97,8 @@ export default class DuckWorker {
 
     private async syncGameDucks() {
         basicLog('DUCKWORKER: START SYNC_GAME_DUCKS');
-        const activeGameId: string | null = await GameModel.findOne({ isActive: true }, { _id: true }).then(
-            // eslint-disable-next-line no-underscore-dangle
-            (game) => (game ? game._id : null),
+        const activeGameId: string | null = await GameModel.findOne({ isActive: true }, { _id: true }).then((game) =>
+            game ? game._id : null,
         );
         if (!activeGameId) {
             basicLog('DUCKWORKER: NO ACTIVE GAME, SKIP SYNC_GAME_DUCKS');
@@ -134,6 +132,7 @@ export default class DuckWorker {
                         status: item.value,
                     };
                 } catch (e) {
+                    console.error('[ERROR][DUCKWORKER: START GAME DUCKS]', e);
                     return null;
                 }
             })

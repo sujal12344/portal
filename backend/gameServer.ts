@@ -84,17 +84,17 @@ connectGameMongoose().then(
                 expressBasicAuth({ users: { monitor: 'MjCh3cc4raokNYmO' }, challenge: true }),
                 bullBoard.serverAdapter.getRouter(),
             );
-            console.log(`Bull dashboard available at http://localhost:${PORT}${bullBoard.PATH}`);
+            console.info(`Bull dashboard available at http://localhost:${PORT}${bullBoard.PATH}`);
             Sentry.setupExpressErrorHandler(app);
             app.listen(PORT, () => {
-                console.log(`Ducks game server is listening on http://localhost:${PORT}`);
+                console.info(`Ducks game server is listening on http://localhost:${PORT}`);
             });
         } else {
-            gameServer.onShutdown(() => console.log('server is down'));
+            gameServer.onShutdown(() => console.info('server is down'));
             Sentry.setupExpressErrorHandler(app);
             gameServer.listen(PORT).then(() => {
-                console.log(`redis: connected ${process.env.REDIS_URL}`);
-                console.log(`Ducks game server is listening on http://localhost:${PORT}`);
+                console.info(`redis: connected ${process.env.REDIS_URL}`);
+                console.info(`Ducks game server is listening on http://localhost:${PORT}`);
             });
         }
     },

@@ -135,7 +135,7 @@ adminRouter.get('/admin/wars/ip/:lastIp', adminHuntAuthGuard, async (req, res) =
 
 adminRouter.get('/admin/wars/rounds/:winner', adminHuntAuthGuard, async (req, res) => {
     const { winner } = req.params;
-    console.log('ROUNDS INFO', winner);
+    console.info('ROUNDS INFO', winner);
     try {
         const aggregate = await warsService.getRoundsByWinner(winner);
         const data = {

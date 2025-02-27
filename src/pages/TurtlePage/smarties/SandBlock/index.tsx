@@ -18,7 +18,7 @@ const SandBlock: FC = () => {
     return (
         <ContentBlock>
             <div className={st.perchImageContainer} style={{ backgroundColor }}>
-                {ShowSand(sandColorLetter)}
+                <ShowSand sandColorLetter={sandColorLetter} />
             </div>
 
             <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasSands })}>

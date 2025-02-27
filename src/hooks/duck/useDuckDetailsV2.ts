@@ -18,7 +18,7 @@ const useDuckDetails = (
     nftId: string,
     refetchQuery?: string | number,
 ): UseQueryResult<IDuckDetailsLocked & WithHuntParams & WithRentalParams> =>
-    useQuery(duckDetailsQueryKey(nftId, String(refetchQuery)), () => ducksService.fetchOneDuckDetailsV2(nftId), {
+    useQuery(duckDetailsQueryKey(nftId, String(refetchQuery)), async () => ducksService.fetchOneDuckDetailsV2(nftId), {
         enabled: isAssetId(nftId),
         staleTime: 10 * ONE_MINUTE,
         keepPreviousData: !!refetchQuery,

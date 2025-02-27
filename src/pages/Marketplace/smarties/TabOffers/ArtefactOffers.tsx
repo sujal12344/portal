@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
-import { AbstractArtefact, CardsContainer } from '$/components/Cards';
+import { CardsContainer } from '$/components/Cards';
 import PeteCard from '$/components/Cards/PeteCard/PeteCard';
 import CollapsablePagination from '$/components/common/CollapsablePagination';
 import Spinner from '$/components/common/Spinner';
@@ -10,7 +10,6 @@ import usePrice from '$/hooks/exchangers/usePrice';
 import { useMarketplaceOffers } from '$/hooks/marketplace';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
-import artefactService from '$/services/api/artefact';
 import peteService from '$/services/api/pete';
 
 import { useFilters, useInstantBuy, usePaginationData, useSortedItems } from '../../hooks';

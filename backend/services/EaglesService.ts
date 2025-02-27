@@ -53,7 +53,7 @@ class BackendEaglesService extends CommonEaglesService {
         },
         sort?: Sort,
     ): Promise<{ data: EnrichedAnimal[] | Animal[]; pagination: Pagination }> => {
-        const { unlocked, on, rentedByMe, size, page, newurl } = filters ?? {};
+        const { unlocked, on, rentedByMe, size, page } = filters ?? {};
         const { data, pagination } = await cacheService.fetchUsersEagles(
             address,
             { on, unlocked, rentedByMe, page, size },

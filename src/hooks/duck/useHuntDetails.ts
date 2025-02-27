@@ -10,7 +10,7 @@ const duckHuntDetailsQueryKey = (nftId: duckId): string[] => ['duck-hunt-details
 
 /** @deprecated */
 const useDuckHuntDetails = (nftId: string): UseQueryResult<WithHuntParams> =>
-    useQuery(duckHuntDetailsQueryKey(nftId), () => ducksService.fetchOneDuckHuntDetails(nftId), {
+    useQuery(duckHuntDetailsQueryKey(nftId), async () => ducksService.fetchOneDuckHuntDetails(nftId), {
         enabled: isAssetId(nftId),
         staleTime: 2 * ONE_SECOND,
     });

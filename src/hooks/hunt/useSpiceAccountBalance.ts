@@ -10,7 +10,7 @@ const HUNT_TRANSFER_ADDRESS = getAddress('HUNT_TRANSFER_ADDRESS');
 const useSpiceAccountBalance = (): UseQueryResult<integer> =>
     useQuery(
         'duck-hunt-spice-account-balance',
-        () => priceAndBalanceService.getAssetBalance(SPICE_ASSET_ID, HUNT_TRANSFER_ADDRESS),
+        async () => priceAndBalanceService.getAssetBalance(SPICE_ASSET_ID, HUNT_TRANSFER_ADDRESS),
         { cacheTime: 0 },
     );
 

@@ -14,7 +14,7 @@ const Rules: FC = () => {
                     <Trans i18nKey="fight.rules_title" />
                 </h2>
                 <br />
-                {/* eslint-disable-next-line react/no-danger */}
+                {}
                 <div dangerouslySetInnerHTML={{ __html: t('fight.rules_text') }} />
                 <div className={classes.action__container}>
                     <Link to="/promo/fight" className={`${classes.action} btn btn-primary btn-lg`}>

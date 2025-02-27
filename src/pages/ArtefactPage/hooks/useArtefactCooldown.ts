@@ -6,7 +6,7 @@ import { ArtefactCooldown, ArtefactType } from '$shared/types';
 export const artefactQueryKey = (nftId: assetId, name: ArtefactType): string[] => ['items-stake-cooldown', nftId, name];
 
 const useArtefactCooldown = (nftId: assetId, name: ArtefactType): UseQueryResult<ArtefactCooldown> =>
-    useQuery(artefactQueryKey(nftId, name), () => accountBoosterService.getCooldown(nftId, name), {
+    useQuery(artefactQueryKey(nftId, name), async () => accountBoosterService.getCooldown(nftId, name), {
         staleTime: Infinity,
     });
 

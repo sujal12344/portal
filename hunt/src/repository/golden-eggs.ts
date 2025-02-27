@@ -214,7 +214,6 @@ const goldenEggRepository = {
             }
 
             if (egg.openedEggLocation == null) {
-                //eslint-disable-next-line no-unsafe-optional-chaining
                 const { coordinates } = egg.virtualLocationsMultiPoint?.coordinates.reduce(
                     (res: { minimalDistance: number; coordinates: readonly [number, number] }, coordinates) => {
                         const distance = geolib.getDistance(

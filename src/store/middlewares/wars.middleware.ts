@@ -29,7 +29,7 @@ import {
 const warsMiddleware: Middleware = (store) => (next) => async (action: any) => {
     const result = next(action);
     const auth = store.getState().auth;
-    const fetchAvailableGame = (silent = false) =>
+    const fetchAvailableGame = async (silent = false) =>
         GameApiService.fetchAvailableGame().then(
             (payload) => store.dispatch(loadGameDataSuccess(payload, silent)),
             (error) => store.dispatch(loadGameDataError(error.response?.data || { error: 'fight.game_server_error' })),
@@ -53,15 +53,13 @@ const warsMiddleware: Middleware = (store) => (next) => async (action: any) => {
             );
             break;
         case CHANGE_FARM:
-            // eslint-disable-next-line no-underscore-dangle
             GameApiService.chooseFarm(store.getState().wars._id, action.payload.contract)
                 .then(() => reachGoalOnce('CHOSE_FARM', auth.address, action.payload.contract))
                 .then(() => store.dispatch(cleanupGameplay()))
-                .then(() => fetchAvailableGame())
+                .then(async () => fetchAvailableGame())
                 .then(() => history.push(ROUTES.FIGHT));
             break;
         case LOAD_LEADERBOARD:
-            // eslint-disable-next-line no-underscore-dangle
             GameApiService.fetchLeaderboardData(store.getState().wars._id).then((payload) =>
                 store.dispatch({ type: LOAD_LEADERBOARD_SUCCESS, payload }),
             );
@@ -69,7 +67,7 @@ const warsMiddleware: Middleware = (store) => (next) => async (action: any) => {
         case INIT_GAMEPLAY: {
             store.dispatch({ type: START_MATCHMAKING });
             const state = store.getState();
-            // eslint-disable-next-line no-underscore-dangle
+
             await GameplayService.joinGame(state.wars.server, state.wars._id).then(async (patch) => {
                 GameplayService.fightRoom.onMessage(GameplayEvents.START_GAME, () => {
                     // store.dispatch({ type: GAMEPLAY_STARTING });
@@ -77,13 +75,13 @@ const warsMiddleware: Middleware = (store) => (next) => async (action: any) => {
                 });
                 GameplayService.fightRoom.onMessage(GameplayEvents.SIGN_ERROR, async (message: string) => {
                     await initiateCleanup();
-                    // eslint-disable-next-line no-alert
+
                     alert(message);
                 });
 
                 GameplayService.fightRoom.onMessage(GameplayEvents.LEFT_GAME_IN_PROGRESS, async (message: string) => {
                     await initiateCleanup();
-                    // eslint-disable-next-line no-alert
+
                     alert(message);
                 });
 

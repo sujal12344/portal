@@ -12,8 +12,7 @@ const migrateDb = async (): Promise<void> => {
     const client = cacheMongoose.getClient();
 
     return migrateMongo.up(client.db(), client).then((migrated) => {
-        // eslint-disable-next-line no-console
-        migrated.forEach((fileName) => console.log('Migrated:', fileName));
+        migrated.forEach((fileName) => console.info('Migrated:', fileName));
     });
 
     //    migrateMongo.down(client.db(), client).then((migrated) => {

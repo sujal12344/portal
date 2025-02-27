@@ -17,7 +17,6 @@ const RoundButton = (
     ref: ForwardedRef<HTMLButtonElement>,
 ): JSX.Element => {
     const ImageWrapper = useCallback(
-        // eslint-disable-next-line react/no-unused-prop-types
         ({ className, children }: { className: string; children: ReactNode }) => (
             <button ref={ref} type="button" className={className} onClick={disabled ? noop : onClick}>
                 {children}

@@ -6,7 +6,6 @@ import telegramImg from '../../static/telegram.svg';
 import keepermobileImg from '../../static/keepermobile.svg';
 import metaMaskImg from '../../static/metamask.svg';
 import mobileKeeperNotInstalledImg from '../../static/mobilekeepernotinstalled.svg';
-import notInstalledKeeperImg from '../../static/notinstalledkeeper.svg';
 import TextBox from '../TextBox/TextBox';
 import './LinkSection.scss';
 
@@ -26,7 +25,6 @@ const LinkSection = ({
     path,
     returnUrl,
     mobileKeeper,
-    wavesKeeper,
     doLogin,
     startKeeperLogin,
     startMMLogin,

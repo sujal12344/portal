@@ -3,8 +3,7 @@ import { FC, ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MUTANT_COLORS } from '$shared/constants/mutants';
-import { isBirthdayEvent } from '$shared/domain/events';
-import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
+import { AnimalType } from '$shared/types/animals';
 import { IMutantDetailsLocked } from '$shared/types/mutants';
 
 import AnimalTags from '$/components/animal/AnimalTags';
@@ -13,7 +12,6 @@ import Title from '$/components/common/Title';
 import Achievements from '$/components/duck/Achievements';
 import { getFPColor, getRarityColor } from '$/components/old-pages/Portfolio/misc';
 import ROUTES from '$/constants/routes';
-import { useAnimalParams } from '$/hooks/animals';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import { EMutantTabs, TMutantCardFooter } from '$/types/mutant';
 import getUrl from '$/utils/getUrl';

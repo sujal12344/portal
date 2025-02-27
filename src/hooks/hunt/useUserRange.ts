@@ -11,7 +11,7 @@ export const userRangeQueryKey = (userAddress: string): string[] => ['user-range
 
 const useUserRange = (): UseQueryResult<RangeInfo> => {
     const { userAddress } = useAuth();
-    return useQuery(userRangeQueryKey(userAddress), () => duckHuntService.fetchUserRange(userAddress), {
+    return useQuery(userRangeQueryKey(userAddress), async () => duckHuntService.fetchUserRange(userAddress), {
         staleTime: 5 * ONE_MINUTE,
     });
 };

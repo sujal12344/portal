@@ -2,8 +2,6 @@ import { useTranslation } from 'react-i18next';
 
 import { AnimalType } from '$shared/types/animals';
 
-import useFeatureFlag from '$/hooks/features/useFeatureFlag';
-
 import RebirthOutcome from '../../components/RebirthOutcome';
 import RebirthOutcomeWrapper from '../../components/RebirthOutcomeWrapper';
 import classes from './RebirthOutcomes.module.css';

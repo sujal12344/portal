@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
 import { generatePath } from 'react-router';
 import { useHistory, useParams } from 'react-router-dom';
@@ -33,7 +32,6 @@ const useDuckRentHandlers = (): {
     const [ratio, setRatio] = useRecoilState(rentRatioAtom);
     const history = useHistory();
     const { data: glassesPrice } = useDappStatic(duckHuntService, 'accessItemPrice');
-    const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const setTs = useSetRecoilState(duckPageRefetchAtom);

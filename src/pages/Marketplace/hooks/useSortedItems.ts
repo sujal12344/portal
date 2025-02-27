@@ -42,11 +42,15 @@ const useSortedItems = <T extends SomeAsset | SomeDuck>(items: T[] | undefined =
     const byCardsLength = sort(ascend(sortCases.cardsLength), byPriceWithPerch);
 
     const getUsdPrice = (item: T) => {
-        return item.auction.instantPrice
-            ? item.auction.currency !== 'WAVES'
-                ? (item.auction.instantPrice / EGG_DECIMALS) * eggPrice
-                : (item.auction.instantPrice / WAVES_DECIMALS) * wavesPrice
-            : 0;
+        if (item.auction.instantPrice) {
+            if (item.auction.currency !== 'WAVES') {
+                return (item.auction.instantPrice / EGG_DECIMALS) * eggPrice;
+            } else {
+                return (item.auction.instantPrice / WAVES_DECIMALS) * wavesPrice;
+            }
+        } else {
+            return 0;
+        }
     };
 
     if (isDevEnv()) return sort(orderByAsc ? ascend(paramToSort) : descend(paramToSort), byCardsLength);
@@ -55,7 +59,13 @@ const useSortedItems = <T extends SomeAsset | SomeDuck>(items: T[] | undefined =
         const priceA = currentParam === 'buyoutPrice' ? getUsdPrice(a) : paramToSort(a);
         const priceB = currentParam === 'buyoutPrice' ? getUsdPrice(b) : paramToSort(b);
 
-        return priceA < priceB ? -1 : priceA > priceB ? 1 : 0;
+        if (priceA < priceB) {
+            return -1;
+        } else if (priceA > priceB) {
+            return 1;
+        } else {
+            return 0;
+        }
     });
 
     return orderByAsc ? sortedItems : sortedItems.reverse();
