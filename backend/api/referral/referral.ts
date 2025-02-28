@@ -56,7 +56,7 @@ referralsRouter.post('/referrer', authGuard, async (req, res) => {
                 msg: 'User is a collective farm!',
             });
         }
-        console.info('[STORING REFERRER]', body, address, userInfo, referrer);
+        console.log('[STORING REFERRER]', body, address, userInfo, referrer);
 
         referralService.insertReferral({ address: body.user, referrer: body.referrer });
 

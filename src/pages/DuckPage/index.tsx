@@ -1,5 +1,5 @@
 import cn from 'classnames';
-import { FC } from 'react';
+import { FC, useMemo, useState } from 'react';
 import { Redirect, Route, Switch } from 'react-router-dom';
 
 import { DUCK_COLORS } from '$shared/constants';
@@ -41,6 +41,7 @@ interface Props {
 const DuckPage: FC<Props> = ({ withoutHeader }) => {
     const { nftId } = useRouteParams(ROUTES.DUCK);
     const ts = useRecoilValue(duckPageRefetchAtom);
+    console.log(ts);
     const { isLoading, data } = useDuckDetailsV2(nftId, ts);
     const { data: parameters } = useAnimalParamsV2(data as IUseAnimalParams, AnimalType.DUCKS, undefined, {
         cacheTs: ts,

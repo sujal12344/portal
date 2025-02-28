@@ -37,7 +37,7 @@ export const useChangeHuntUserSetting = (): UseMutationResult<void, unknown, Par
             return duckHuntService.updateDeviceSettings(settings);
         },
         {
-            onSuccess: async () => invalidateQueryCache(),
+            onSuccess: () => invalidateQueryCache(),
             onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);
             },

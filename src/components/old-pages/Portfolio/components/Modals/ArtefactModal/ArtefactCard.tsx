@@ -17,7 +17,7 @@ const ArtefactCard: VFC<Props> = ({ artefact, disableForm, onSelect, isPageWithN
             return;
         }
 
-        return async () => onSelect(artefact);
+        return () => onSelect(artefact);
     }, [artefact, disableForm, onSelect]);
 
     return (

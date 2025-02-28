@@ -8,7 +8,7 @@ import { DUCK_COLORS } from '$shared/constants';
 import { isBirthdayEvent } from '$shared/domain/events';
 // import { RentalDuckStatus } from '$shared/types/marketplaces';
 import { getAddress } from '$shared/domain/constants';
-import { AnimalType } from '$shared/types/animals';
+import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 
 import { Props as ButtonProps } from '$/components/common/Button';
@@ -163,14 +163,12 @@ const DuckV2: FC<IProps> = (props) => {
     });
 
     const Component = withoutAuth ? CardTemplate : Card;
-    let bg = '';
-    if (data) {
-        if (isBirthdayEvent()) {
-            bg = `center / cover url("/ducks/birthday-bg/${data.color}.svg")`;
-        } else {
-            bg = `#${DUCK_COLORS[data.color]}`;
-        }
-    }
+    const bg =
+        data && isBirthdayEvent()
+            ? `center / cover url("/ducks/birthday-bg/${data.color}.svg")`
+            : data
+              ? `#${DUCK_COLORS[data.color]}`
+              : '';
 
     const defaultFooter = {
         buttonSize,

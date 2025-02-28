@@ -8,7 +8,7 @@ import mutantsService from '../../services/MutantsService';
 import turtlesService from '../../services/TurtlesService';
 import { escapeHtml } from '../common';
 
-const indexPath = path.resolve(__dirname, '../../build/index.html');
+const indexPath = path.resolve(__dirname, '../build/index.html');
 const indexFileContent = fs.readFileSync(indexPath, { encoding: 'utf8' });
 
 const getDomain = () =>
@@ -197,7 +197,7 @@ const sendIndex = async (req, res) => {
             return sendFile(_pageParams);
         }
         return sendFile(defaultPageParams);
-    } catch (_) {
+    } catch (e) {
         return sendFile(defaultPageParams);
     }
 };

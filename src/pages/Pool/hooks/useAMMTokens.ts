@@ -17,7 +17,7 @@ const AMMTokens = async () => {
     const adressesPool = fecthPools.data[0].value.split(',');
     const poolArray: Array<{ address: string; details: AMMDetails }> = [];
 
-    const tokenRequests = adressesPool.map(async (address) =>
+    const tokenRequests = adressesPool.map((address) =>
         helperService.http.get(`${NODE_URL}/addresses/data/${address}?matches=static_.*`),
     );
 

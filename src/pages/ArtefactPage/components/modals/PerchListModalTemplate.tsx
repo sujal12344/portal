@@ -10,7 +10,7 @@ import { perchListModalTypeAtom } from '../../state/modals';
 
 interface Props {
     // ducks: IDuckDetails[] | undefined;
-
+    // eslint-disable-next-line react/no-unused-prop-types
     type?: PERCH_LIST_MODAL_TYPE;
 
     children: ReactNode;

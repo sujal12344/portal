@@ -5,7 +5,7 @@ import { SESSION_TTL } from '$shared/constants';
 import AuthDataSignStore from './AuthDataSignStore';
 import authService from './instance';
 
-async function delay(ms: number): Promise<void> {
+function delay(ms: number): Promise<void> {
     return new Promise<void>((resolve) => setTimeout(resolve, ms));
 }
 

@@ -14,7 +14,7 @@ export default function useSkillResetPrice({ currentLevel, resetTimes }: Props):
 
     return useQuery(
         skillResetKey(currentLevel, resetTimes),
-        async () => userService.resetSkillsMath(currentLevel ?? 0, resetTimes ?? 0),
+        () => userService.resetSkillsMath(currentLevel ?? 0, resetTimes ?? 0),
         {
             staleTime: 10000,
             enabled,

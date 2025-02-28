@@ -6,7 +6,7 @@ import { authAddressSelector } from '$/store/selectors';
 
 const useGlasses = (): UseQueryResult<number> => {
     const address = useSelector(authAddressSelector);
-    return useQuery(['glasses', address], async () => duckHuntService.fetchAvailableItemsNumber(address), {
+    return useQuery(['glasses', address], () => duckHuntService.fetchAvailableItemsNumber(address), {
         staleTime: Infinity,
     });
 };

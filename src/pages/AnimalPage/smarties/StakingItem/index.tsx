@@ -12,7 +12,7 @@ import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 
 import ContentBlock from '../../../DuckPage/components/ContentBlock';
 import st from './DockingBlock.module.scss';
-import ShowDocking from './ShowStakingItem';
+import showDocking from './ShowStakingItem';
 
 const StakingItemBlock = ({ animalType }: { animalType: AnimalType }): JSX.Element => {
     const { t } = useTranslation();
@@ -31,7 +31,7 @@ const StakingItemBlock = ({ animalType }: { animalType: AnimalType }): JSX.Eleme
     return (
         <ContentBlock>
             <div className={st.perchImageContainer} style={{ backgroundColor }}>
-                <ShowDocking colorLetter={stakingItemColorLetter} animalType={animalType} />
+                {showDocking(stakingItemColorLetter, animalType)}
             </div>
 
             <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasStakingItems })}>

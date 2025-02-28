@@ -2,8 +2,8 @@ import { calculateFpWithBasePower, uniqueGenesFromMutants } from './calculateFar
 
 describe('uniqueGenesFromMutants', () => {
     it('should return the correct number of unique genes', () => {
-        const turtleGene = ['A', 'B', 'C'];
-        const duckGene = ['B', 'C', 'D'];
+        const turtleGene = ['gene1', 'gene2', 'gene3'];
+        const duckGene = ['gene2', 'gene3', 'gene4'];
         const uniqueGenes = uniqueGenesFromMutants(turtleGene, duckGene);
         expect(uniqueGenes).toBe(4);
     });
@@ -16,8 +16,8 @@ describe('uniqueGenesFromMutants', () => {
     });
 
     it('should handle arrays with duplicate genes', () => {
-        const turtleGene = ['A', 'B', 'C', 'D'];
-        const duckGene = ['B', 'C', 'D', 'D'];
+        const turtleGene = ['gene1', 'gene2', 'gene2', 'gene3'];
+        const duckGene = ['gene2', 'gene3', 'gene4', 'gene4'];
         const uniqueGenes = uniqueGenesFromMutants(turtleGene, duckGene);
         expect(uniqueGenes).toBe(4);
     });

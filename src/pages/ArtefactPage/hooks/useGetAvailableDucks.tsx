@@ -14,7 +14,8 @@ const useGetAvailableDucks = (): Array<IDuckDetailsV2 & IDuckDetailsLocked> => {
             const allDucks = await ducksService.fetchFreeDucks(userAddress, true);
             setAvailableDucks(allDucks);
         } catch (err) {
-            console.error(err);
+            // eslint-disable-next-line no-console
+            console.log(err);
         }
     };
     useEffect(() => {

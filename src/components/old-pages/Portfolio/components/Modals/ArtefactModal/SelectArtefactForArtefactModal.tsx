@@ -30,7 +30,7 @@ const SelectArtefactForArtefactModal = ({
 }: Props): JSX.Element => {
     const { type } = artefact;
     const select = useCallback(
-        async (selectedArtefact: IArtefactV2) => onSelect(artefact, selectedArtefact),
+        (selectedArtefact: IArtefactV2) => onSelect(artefact, selectedArtefact),
         [onSelect, artefact],
     );
 

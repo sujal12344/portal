@@ -16,7 +16,7 @@ const DuckCard: VFC<Props> = ({ duck, disableForm, onSelect }) => {
             return;
         }
 
-        return async () => onSelect(duck);
+        return () => onSelect(duck);
     }, [duck, disableForm, onSelect]);
 
     return (

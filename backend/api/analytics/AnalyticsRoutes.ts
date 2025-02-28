@@ -10,7 +10,7 @@ AnalyticsRoutes.get('/in-game-numbers', async (req, res) => {
 });
 
 AnalyticsRoutes.get('/last-purchases', (req, res) => {
-    lastPurchasesLogModel.find({}, (error, data) => {
+    lastPurchasesLogModel.find({}, (error, data: any) => {
         res.status(200).json(data);
     });
 });

@@ -18,7 +18,7 @@ class StatsService {
 
         return ducks.reduce((acc, dailyLimit) => acc + dailyLimit, defaultDailyLimit + userHatchingValue);
     };
-
+    //eslint-disable-next-line @typescript-eslint/no-unused-vars
     async getUserTotalCapacity(address: string, deviceId?: string): Promise<number> {
         const freeLimit = appConfigService.getDefaultCapacityLimitPerDevice();
         const userHatchingValue = userService.getHatchingValue(address);

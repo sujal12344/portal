@@ -1,5 +1,6 @@
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
 import { useHistory, useLocation, useParams } from 'react-router-dom';
 
@@ -21,6 +22,7 @@ import { duckPageRefetchAtom } from '../../config';
 
 const useFarmingHandlers = (): { handleSend: () => void; handleBuyAndSend: () => void } => {
     const history = useHistory();
+    const queryClient = useQueryClient();
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();
     const setTs = useSetRecoilState(duckPageRefetchAtom);

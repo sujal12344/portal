@@ -6,7 +6,7 @@ import { AnimalType } from '$shared/types/animals';
 
 import Button from '$/components/common/Button';
 import Spinner from '$/components/common/Spinner';
-import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
 import { ROUTES } from '$/constants';
 import useActiveBreedingList from '$/hooks/baby-ducks/useActiveBreedingList';
@@ -53,14 +53,14 @@ const TurnIntoDuckFreeGene = ({ item }: Props): JSX.Element | null => {
         const { animalData, animalImage } = result;
 
         if (animalData) {
-            openSwalWrapper(SwalType.Simple, {
+            OpenSwalWrapper(SwalType.Simple, {
                 title: t('incubator.hatching.success_message'),
                 html: <DuckPreview name={animalData.name} assetId={animalData.assetId} duckImg={animalImage} />,
                 showCancelButton: false,
                 confirmButtonText: t('common.close'),
                 className: 'swal-modal-footer-blue-center',
             })?.then((value) => {
-                switch (value?.isConfirmed) {
+                switch (value.isConfirmed) {
                     case true: {
                         const pathToRedirect = generatePath(ROUTES.DUCK_NO_TAB, {
                             nftId: animalData.assetId,
@@ -70,7 +70,7 @@ const TurnIntoDuckFreeGene = ({ item }: Props): JSX.Element | null => {
                     }
 
                     default:
-                        openSwalWrapper(SwalType.ClaimLoader);
+                        OpenSwalWrapper(SwalType.ClaimLoader);
                 }
             });
         }

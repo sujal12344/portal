@@ -6,7 +6,6 @@ import { IPlayerType } from '../game/models/player/IPlayerType';
 import assetsService from './AssetsService';
 import helperService from './HelperService';
 
-// TODO: REMOVE ANY
 class BackendWarsService extends CommonWarsService {
     helperService = helperService;
 

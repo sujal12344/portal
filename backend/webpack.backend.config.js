@@ -8,7 +8,7 @@ module.exports = {
     entry: './index.ts',
     target: 'node',
     output: {
-        path: path.resolve(__dirname, 'bundles'),
+        path: path.resolve(__dirname),
         filename: 'bundle.js',
     },
     resolve: {

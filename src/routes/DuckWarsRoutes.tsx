@@ -5,7 +5,7 @@ import PageLoader from '$/components/common/PageLoader';
 import DuckWarsBase from '$/components/layout/DuckWarsBase';
 
 const ChooseCollectiveFarmPage = lazy(
-    async () => import('../components/old-pages/Wars2/ChooseCollectiveFarmNew/ChooseCollectiveFarm'),
+    () => import('../components/old-pages/Wars2/ChooseCollectiveFarmNew/ChooseCollectiveFarm'),
 );
 
 const DuckWarsRoutes = (): JSX.Element => (

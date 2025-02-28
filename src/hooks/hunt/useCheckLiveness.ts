@@ -13,13 +13,9 @@ function useCheckLiveness({
 }): UseQueryResult<LivenessCheck> {
     const { userAddress } = useAuth();
 
-    return useQuery(
-        checkLivenessQueryKey(userAddress),
-        async () => duckHuntService.checkLiveness({ address: userAddress }),
-        {
-            enabled: !!userAddress && isLivenessVerificationEnabled,
-        },
-    );
+    return useQuery(checkLivenessQueryKey(userAddress), () => duckHuntService.checkLiveness({ address: userAddress }), {
+        enabled: !!userAddress && isLivenessVerificationEnabled,
+    });
 }
 
 export default useCheckLiveness;

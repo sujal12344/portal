@@ -1,3 +1,4 @@
+/* eslint-disable no-underscore-dangle */
 import { Client, matchMaker, Room } from '@colyseus/core';
 import http from 'http';
 
@@ -105,6 +106,7 @@ export default class MatchmakingRoom extends Room<MatchmakingRoomSchema> {
 
     private async createGame(players: IPlayerQueueItem[]): Promise<void> {
         players.forEach((player) => {
+            // eslint-disable-next-line no-param-reassign
             player.opponentFound = true;
             this._playersQueue.delete(player.sessionId);
         });

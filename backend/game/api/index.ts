@@ -163,6 +163,7 @@ ApiRouter.get('/leaderboard/:gid', authGuard, async (req, res) => {
 
     const playerIdx = leaderboard.findIndex((item) => item.address === address);
 
+    // eslint-disable-next-line no-param-reassign
     leaderboard.forEach((item, idx) => (item.position = idx + 1));
 
     if (playerIdx === -1) {

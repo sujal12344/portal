@@ -11,7 +11,7 @@ const lockedDucksQueryKey = (authAddress: addressId): string[] => ['duck-hunt-lo
 const useLockedDucks = (): UseQueryResult<IDuckDetails[]> => {
     const address = useSelector(authAddressSelector);
 
-    return useQuery(lockedDucksQueryKey(address), async () => ducksService.fetchDuckHuntLockedDucks(address));
+    return useQuery(lockedDucksQueryKey(address), () => ducksService.fetchDuckHuntLockedDucks(address));
 };
 
 export default useLockedDucks;

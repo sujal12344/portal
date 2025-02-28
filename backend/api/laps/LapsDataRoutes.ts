@@ -5,7 +5,7 @@ import PlayerModel from '../../game/models/player';
 const LapsDataRoutes = express.Router();
 
 LapsDataRoutes.get('/:farmContract/ducks', async (req, res) => {
-    const farmContract = req.params.farmContract.trim();
+    const farmContract = (req.params.farmContract as any).trim();
     const data = await GameModel.aggregate([
         { $match: { farmsStats: { $exists: true } } },
         {
@@ -40,7 +40,7 @@ LapsDataRoutes.get('/:farmContract/ducks', async (req, res) => {
 
 LapsDataRoutes.get('/laps', async (req, res) => {
     const items = await GameModel.find(
-        { startDate: { $lte: Date.now() } },
+        { startDate: { $lte: Date.now() as any } },
         {
             startDate: true,
             endDate: true,

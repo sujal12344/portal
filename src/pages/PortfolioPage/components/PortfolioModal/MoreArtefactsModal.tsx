@@ -1,7 +1,8 @@
 import { useRecoilState, useRecoilValue } from 'recoil';
 import { nftsAtom, portfolioAnimalModalConfigsAtom, portfolioMoreModalAtom } from '../../utils/atoms';
+import { AllAnimalProps } from '$shared/types/animals';
 import { CardsContainer } from '$/components/Cards';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { Modal, ModalHeader, ModalBody } from 'reactstrap';
 import st from './PortfolioModal.module.scss';
 import { IArtefactV2 } from '$shared/types/items';

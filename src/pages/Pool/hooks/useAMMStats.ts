@@ -172,7 +172,7 @@ export const useAMMStats = ({
         }
     });
 
-    useQuery(AMMStatsQueryKey(), async () => fetchData(), { staleTime: 5000, refetchInterval: 10000 });
+    useQuery(AMMStatsQueryKey(), () => fetchData(), { staleTime: 5000, refetchInterval: 10000 });
 
     useEffect(() => {
         const availableToClaim = calculateTotalRewardValue();

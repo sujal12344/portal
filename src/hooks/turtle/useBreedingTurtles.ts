@@ -8,7 +8,7 @@ export const breedingTurtlesQueryKey = (address: addressId): string[] => ['breed
 
 //TODO: Can this not be removed in favor for the src/hooks/animals/useBreedingTurtles?
 const useBreedingTurtles = (address: addressId): UseQueryResult<HatchingTurtlesParams[]> =>
-    useQuery(breedingTurtlesQueryKey(address), async () => turtlesBreedingService.fetchBreedingAnimalsParams(address), {
+    useQuery(breedingTurtlesQueryKey(address), () => turtlesBreedingService.fetchBreedingAnimalsParams(address), {
         staleTime: Infinity,
     });
 

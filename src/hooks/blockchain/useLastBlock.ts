@@ -10,7 +10,7 @@ export const lastBlockQueryKey = (): string[] => ['blockchain-last-block'];
 const useLastBlock = (options: { enabled?: boolean } = {}): UseQueryResult<ILastBlockHeader> => {
     const { enabled = true } = options;
 
-    return useQuery(lastBlockQueryKey(), async () => helperService.getBlockchainLastBlockHeader(), {
+    return useQuery(lastBlockQueryKey(), () => helperService.getBlockchainLastBlockHeader(), {
         staleTime: 30 * ONE_SECOND,
         enabled,
     });

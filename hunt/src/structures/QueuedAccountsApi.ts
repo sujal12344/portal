@@ -7,7 +7,7 @@ class QueuedAccountsApi extends AccountsApi {
 
     override async fetchState(address: string): Promise<StateData[]> {
         this.grpcUri = configService.getValue('API_GRPC_URL');
-
+        //eslint-disable-next-line no-async-promise-executor
         const promise = new Promise<StateData[]>(async (resolve) => {
             this.queue.push(() => promise);
             if (this.queue.length > 1) {

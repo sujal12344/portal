@@ -84,6 +84,7 @@ const auth: Middleware = (store) => (next) => (action) => {
                     });
                 })
                 .catch((e) => {
+                    // eslint-disable-next-line no-alert
                     alert(
                         `Looks like your device does not support current authorization method. Please use email authorization. Debug: ${e?.message?.toString()}`,
                     );

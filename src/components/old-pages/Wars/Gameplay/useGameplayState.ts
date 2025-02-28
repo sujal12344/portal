@@ -9,6 +9,7 @@ const useGameplayState = (): Gameplay => {
 
     useEffect(() => {
         const unsubscribe = GameplayService.subscribeForState((state) => {
+            console.log('gameplayState - 3', state);
             setGameplayState({ ...state });
         });
 

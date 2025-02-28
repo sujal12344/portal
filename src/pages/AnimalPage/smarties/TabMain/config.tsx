@@ -4,7 +4,7 @@ import { ReactNode } from 'react';
 import { TFunction, Trans } from 'react-i18next';
 import { generatePath } from 'react-router-dom';
 
-import { AllAnimalProps, AnimalType } from '$shared/types/animals';
+import { AllAnimalProps, AnimalType, IAnimalDetailsLocked, IAnimalDetailsV2 } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
 import { Props as ButtonProps } from '$/components/common/Button';

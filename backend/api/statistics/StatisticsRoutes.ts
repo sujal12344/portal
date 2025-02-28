@@ -62,7 +62,7 @@ StatisticsRoutes.get('/statistics/eggs', async (req, res) => {
             try {
                 const response = await axios.get(`${NODE_URL}/assets/balance/${address}/${EGG_ASSET_ID}`);
                 return response.data.balance || 0;
-            } catch (_) {
+            } catch (error) {
                 return 0;
             }
         }),
@@ -90,7 +90,7 @@ StatisticsRoutes.get('/statistics/eggs-circ', async (req, res) => {
             try {
                 const response = await axios.get(`${NODE_URL}/assets/balance/${address}/${EGG_ASSET_ID}`);
                 return response.data.balance || 0;
-            } catch (_) {
+            } catch (error) {
                 return 0;
             }
         }),

@@ -10,7 +10,7 @@ import { ShakesItProps } from '$shared/types/shakesIt';
 
 import Timer from '$/components/Timer/Timer';
 import Button from '$/components/common/Button';
-import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
 import ContentWrapper from '$/components/layout/ContentWrapper';
 import { ROUTES } from '$/constants';
@@ -121,7 +121,7 @@ const ShakeItPage: FC = () => {
                 state.shakeIt?.initTx,
                 extraFee,
             );
-            openSwalWrapper(SwalType.ClaimLoader);
+            OpenSwalWrapper(SwalType.ClaimLoader);
             setState((prevState) => ({
                 ...prevState,
                 claimedResult: true,
@@ -133,12 +133,12 @@ const ShakeItPage: FC = () => {
             const shakeIt = await shakeItService.getShakeItByAssetOnAddress(userAddress, nftId);
             if (shakeIt) {
                 const swal = withReactContent(Swal);
-                openSwalWrapper(SwalType.Simple, {
+                OpenSwalWrapper(SwalType.Simple, {
                     title: 'Congratulations',
-                    html: <ShakeItPreview shakeItResult={shakeIt} />,
+                    html: ShakeItPreview(shakeIt),
                     confirmButtonText: 'Close',
                 })?.then((value) => {
-                    if (value?.isConfirmed) {
+                    if (value.isConfirmed) {
                         const pathToRedirect = generatePath(ROUTES.NEW_FARM_ITEMS, {
                             address: userAddress,
                         });

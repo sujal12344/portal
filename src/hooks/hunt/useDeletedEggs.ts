@@ -19,7 +19,7 @@ const useDeletedEggs = (): UseMutationResult<AdminEgg[], unknown, addressId | st
             return duckHuntService.fetchDeletedEggs(userAddressOrDeviceId, { publicKey, signature, timestamp });
         },
         {
-            onSuccess: async (_, userAddressOrDeviceId) =>
+            onSuccess: (_, userAddressOrDeviceId) =>
                 queryClient.invalidateQueries(deletedEggsQueryKey(userAddressOrDeviceId)),
             onError: (e: Error) => {
                 showErrorMessage(null, e?.message, e);

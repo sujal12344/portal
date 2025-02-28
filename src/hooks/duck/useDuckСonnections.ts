@@ -8,7 +8,7 @@ import ducksService from '$/services/api/ducks';
 export const duckConnectionsQueryKey = (nftId: duckId): string[] => ['duck-connections', nftId];
 
 const useDuckConnections = (nftId: duckId): UseQueryResult<AnimalConnection[]> =>
-    useQuery(duckConnectionsQueryKey(nftId), async () => ducksService.fetchAnimalConnections(nftId), {
+    useQuery(duckConnectionsQueryKey(nftId), () => ducksService.fetchAnimalConnections(nftId), {
         staleTime: 20 * ONE_SECOND,
     });
 

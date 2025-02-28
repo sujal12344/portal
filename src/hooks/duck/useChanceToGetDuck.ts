@@ -24,7 +24,7 @@ const useChanceToGetDuck = (
                 ({ genotype }) => genotype,
                 await breedingService
                     .getPossibleAnimals(firstDuckName, secondDuckName)
-                    .then(async (ducks) => productionService.addRarityClean(ducks, { newDucks: true })),
+                    .then((ducks) => productionService.addRarityClean(ducks, { newDucks: true })),
             ),
         { staleTime: Infinity },
     );

@@ -17,6 +17,7 @@ import ContentBlock from '../../../DuckPage/components/ContentBlock';
 import Header from '../../../DuckPage/components/Header';
 import LockedIfBusy from '../../../DuckPage/components/LockedIfBusy';
 import { TRANSACTION_FEE } from '../../config';
+import { useOwnedByCurrentAddress } from '../../hooks';
 import ListMutariums from '../MutariumBlock/ListMutariums/listMutariums';
 import st from './TabFarming.module.scss';
 import GUIDE_TEXT from './config';

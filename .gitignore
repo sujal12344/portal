@@ -25,7 +25,7 @@ yarn-debug.log*
 yarn-error.log*
 
 /backend/node_modules
-/backend/bundles
+
 /backend/bundle.js
 /backend/gameServer.js
 /backend/gameWorker.js

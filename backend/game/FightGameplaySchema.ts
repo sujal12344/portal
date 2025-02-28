@@ -1,3 +1,4 @@
+// eslint-disable-next-line max-classes-per-file
 import { ArraySchema, MapSchema, Schema, type } from '@colyseus/schema';
 
 import type {
@@ -337,6 +338,7 @@ export class AvailableMovesSchema extends Schema {
                 moveToFreeze.isFrozen = true;
             }
         } else {
+            // eslint-disable-next-line no-lonely-if
             if (frozenMove) {
                 const frozenMoveIdx = this.moves.findIndex((move) => move.isFrozen === true);
 

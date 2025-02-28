@@ -1,3 +1,4 @@
+/* eslint-disable no-var */
 type CustomBinaryData = { type: 'binary'; key: string; value: string };
 type CustomStringData = { type: 'string'; key: string; value: string };
 type CustomIntegerData = { type: 'integer'; key: string; value: number };

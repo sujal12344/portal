@@ -8,7 +8,7 @@ import auctionService from '$/services/api/auctions';
 export const marketplaceOffersQueryKey = ['marketplace-offers'];
 
 const useMarketplaceOffers = (): UseQueryResult<ICachedMarketplace> =>
-    useQuery(marketplaceOffersQueryKey, async () => auctionService.fetchCachedMarketplace(), {
+    useQuery(marketplaceOffersQueryKey, () => auctionService.fetchCachedMarketplace(), {
         staleTime: ONE_MINUTE,
     });
 

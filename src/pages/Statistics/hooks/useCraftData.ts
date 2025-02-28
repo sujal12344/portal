@@ -10,7 +10,7 @@ import { API_URL } from '$/constants';
 const mergedItemsKey = ['merged-items-key'];
 
 const useCraftData = (): UseQueryResult<CraftData> =>
-    useQuery(mergedItemsKey, async () => helperService.http.get(urlString(`${API_URL}/v1/statistics/craft`)), {
+    useQuery(mergedItemsKey, () => helperService.http.get(urlString(`${API_URL}/v1/statistics/craft`)), {
         staleTime: ONE_HOUR,
         select: (response) => response.data,
     });

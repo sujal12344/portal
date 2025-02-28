@@ -35,7 +35,7 @@ const DuckList: FC<DuckListProps> = ({ ducks, onDuckSelect, fetchDucks, children
             () => onDuckSelect(duck),
             () => {
                 fetchDucks();
-
+                // eslint-disable-next-line no-alert
                 alert('Duck has been already chosen');
             },
         );

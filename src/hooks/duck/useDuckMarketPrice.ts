@@ -17,7 +17,7 @@ const useDuckMarketPrice = (params: IUseDuckMarketPrice): UseQueryResult<IMarket
 
     return useQuery(
         ['duck-market-price', nftId],
-        async () => scanService.fetchDuckMarketPrice(rarity, canBreed, hasAchievements, genes),
+        () => scanService.fetchDuckMarketPrice(rarity, canBreed, hasAchievements, genes),
         { staleTime: Infinity },
     );
 };

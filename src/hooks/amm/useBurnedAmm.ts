@@ -7,6 +7,6 @@ import AMMPoolService from '$/services/api/AMM-pool';
 const ammKey = (): string[] => ['amm-pool'];
 
 const useBurnedAmm = (): UseQueryResult<IDappAddress[]> =>
-    useQuery(ammKey(), async () => AMMPoolService.fetchAmmPool(), { staleTime: Infinity });
+    useQuery(ammKey(), () => AMMPoolService.fetchAmmPool(), { staleTime: Infinity });
 
 export default useBurnedAmm;

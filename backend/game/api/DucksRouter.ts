@@ -119,7 +119,7 @@ DucksRouter.get('/fighter', authGuard, async (req, res) => {
             { stats: false },
         ).lean();
         res.json(availableDucks);
-    } catch (_) {
+    } catch (e) {
         res.status(400);
         res.send(null);
     }
@@ -216,7 +216,6 @@ DucksRouter.get('/stats/overall', authGuard, async (req, res) => {
     try {
         const ducksStats = await getOverallDucksStats(address);
         res.json(ducksStats);
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (e) {
         res.status(500);
         res.json(null);
@@ -276,6 +275,7 @@ async function getOverallDucksStats(address: string): Promise<IDucksStatsItem[]>
     const response = duckStatsRaw.map((duckStatsItem) => Object.assign(duckStatsItem, duckStatsItem._id));
     response.forEach((duckStatsItem) => {
         if (lapsDates.get(duckStatsItem.lapId) > lastOldRewardsLapStartedAt) {
+            // eslint-disable-next-line no-param-reassign
             duckStatsItem.earned = duckStatsItem.calculatedReward || 0;
         }
     });

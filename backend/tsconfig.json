@@ -6,7 +6,6 @@
             "ES2019",
             "DOM"
         ],
-        "outDir": "build",
         "sourceMap": true,
         "allowJs": true,
         "moduleResolution": "Node",
@@ -18,7 +17,6 @@
         "emitDecoratorMetadata": true,
         "skipLibCheck": true,
         "resolveJsonModule": true,
-        // "noEmit": true,
         "paths": {
             "$shared/*": [
                 "./shared/*"

@@ -21,7 +21,7 @@ class FrontendCollectiveFarmService extends CommonCollectiveFarmService {
             });
     }, ONE_HOUR);
 
-    getCollectiveFarmRewards = async (address: string): Promise<ICollectiveFarmReward[]> => {
+    getCollectiveFarmRewards = (address: string): Promise<ICollectiveFarmReward[]> => {
         const { http, API_URL } = this.helperService;
 
         return http

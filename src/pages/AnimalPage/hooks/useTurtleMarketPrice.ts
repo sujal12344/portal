@@ -17,7 +17,7 @@ const useTurtleMarketPrice = (params: IUseDuckMarketPrice): UseQueryResult<IMark
 
     return useQuery(
         ['turtle-market-price', nftId],
-        async () => scanService.fetchDuckMarketPrice(rarity, canBreed, hasAchievements, genes),
+        () => scanService.fetchDuckMarketPrice(rarity, canBreed, hasAchievements, genes),
         { staleTime: Infinity },
     );
 };

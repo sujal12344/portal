@@ -23,7 +23,7 @@ export default function useUserSkills(): UseQueryResult<ActivatedSkills> {
     const { isAuth, userAddress } = useAuth();
     const isSkillTreeEnabled = useFeatureFlag('SKILL_TREE_ENABLED');
 
-    return useQuery(activatedSkillsQueryKey(userAddress), async () => userService.getActivatedSkills(userAddress), {
+    return useQuery(activatedSkillsQueryKey(userAddress), () => userService.getActivatedSkills(userAddress), {
         enabled: isAuth && isSkillTreeEnabled,
         refetchOnMount: false,
         placeholderData: initialData,

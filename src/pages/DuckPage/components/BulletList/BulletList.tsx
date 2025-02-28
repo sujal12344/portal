@@ -1,3 +1,7 @@
+import { isValidElement, useMemo } from 'react';
+
+import { toString } from '$/utils/functional';
+
 import st from './BulletList.module.scss';
 
 interface IProps<I> {
@@ -6,7 +10,19 @@ interface IProps<I> {
     getItemKey?: (item: I) => string | number;
 }
 
-const BulletList = <I,>({ className, items }: IProps<I>): JSX.Element | null => {
+const BulletList = <I,>({ className, items, getItemKey }: IProps<I>): JSX.Element | null => {
+    const toKey = useMemo(() => {
+        if (getItemKey) {
+            return getItemKey;
+        }
+
+        if (isValidElement(items[0])) {
+            return (item) => item.key;
+        }
+
+        return toString;
+    }, [getItemKey, items]);
+
     if (items.length === 0) {
         return null;
     }

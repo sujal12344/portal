@@ -1,6 +1,7 @@
 import { QueryClient, useQuery, UseQueryResult } from 'react-query';
 
 import { ONE_HOUR } from '$shared/constants';
+import { IDuckDetailsLocked } from '$shared/types/ducks';
 import { AllAnimalProps, AnimalType } from '$shared/types/animals';
 
 import ducksService from '$/services/api/ducks';
@@ -43,7 +44,7 @@ const useUserPageNfts = (
     },
 ): UseQueryResult<unknown[]> => {
     const { claimedNftsId = '', claimedPreviousIds = '' } = options || {};
-    const fetchNfts = async () => {
+    const fetchNfts = () => {
         switch (nftType) {
             case AnimalType.DUCKS:
                 return ducksService.fetchUserPageDucksV2(userAddress);

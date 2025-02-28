@@ -17,7 +17,7 @@ import { useAnimalDetailsV2, useAnimalParams } from '../animals';
 export const usePlataform = (animalType: AnimalType): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
     const animalFarmingService = animalType === AnimalType.CANINES ? caninesFarmingService : felinesFarmingService;
-    return useQuery(['plataform', address], async () => animalFarmingService.getEmptyFarmingItem(address), {
+    return useQuery(['plataform', address], () => animalFarmingService.getEmptyFarmingItem(address), {
         staleTime: Infinity,
     });
 };
@@ -26,7 +26,7 @@ export const usePlataformPrice = (price: number): UseQueryResult<eggint> => {
     const address = useSelector(authAddressSelector);
     return useQuery(
         ['plataform-price', address, price],
-        async () => pricesAndBalanceService.getPerchPriceForUser(address, price),
+        () => pricesAndBalanceService.getPerchPriceForUser(address, price),
         {
             staleTime: Infinity,
         },

@@ -4,7 +4,7 @@ import C from '$/assets/svg/mutarium/C.svg';
 import D from '$/assets/svg/mutarium/D.svg';
 import G from '$/assets/svg/mutarium/G.svg';
 
-const ShowMutarium = ({ mutariumColorLetter }: { mutariumColorLetter: string }): JSX.Element => {
+const ShowMutarium = (mutariumColorLetter: string): JSX.Element => {
     if (mutariumColorLetter === 'A') {
         return <img src={A} alt="Mutarium A" />;
     }

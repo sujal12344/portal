@@ -2,6 +2,8 @@ import { FC, useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Spinner, Table } from 'reactstrap';
 
+import { Lap } from '$shared/types/warsStats';
+
 import Button from '$/components/common/Button';
 
 import useDuckWarsStats from '../../hooks/useDuckWarsStats';
@@ -15,13 +17,14 @@ const DuckWarsStatistics: FC = () => {
     const { t } = useTranslation();
     const data = useDuckWarsStats();
     const { data: duckWarsRowData = [] } = data;
+    const [rows, setRows] = useState<Lap[] | null>(null);
     const [currentPage, setCurrentPage] = useState(1);
     const [searchTerm, setSearchTerm] = useState('');
     const [showCalendar, setShowCalendar] = useState(false);
     const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
     const filteredRows = useMemo(() => {
-        return duckWarsRowData
+        return (rows || duckWarsRowData)
             .filter((row) => {
                 const matchesSearch = row.getId().toLowerCase().includes(searchTerm.toLowerCase());
                 const matchesDate = selectedDate
@@ -33,7 +36,7 @@ const DuckWarsStatistics: FC = () => {
             .sort((a, b) => {
                 return a.startDate < b.startDate ? 1 : -1;
             });
-    }, [duckWarsRowData, searchTerm, selectedDate]);
+    }, [rows, duckWarsRowData, searchTerm, selectedDate]);
 
     const formatDateToUTC = (date: Date): string => {
         const pad = (num: number): string => (num < 10 ? '0' : '') + num;

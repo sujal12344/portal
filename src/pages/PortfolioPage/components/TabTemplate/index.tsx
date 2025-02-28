@@ -141,7 +141,7 @@ const TabTemplate = ({ userAddress, nftType, authType }: Props): JSX.Element => 
             <UserData userAddress={address} />
             <DynamicFilters />
             {isEmpty ? (
-                <TabEmptyData currentRoute={itemType} isError={isError} />
+                <TabEmptyData currentRoute={itemType} data={data} isError={isError} />
             ) : (
                 <div className={st.cardsContainer}>
                     {(() => {

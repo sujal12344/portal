@@ -56,6 +56,7 @@ class UserPageService {
     getUserPageHistory = async (address: string): Promise<IUserPageHistory[]> => {
         const collectiveFarms = await collectiveFarmService.getCollectiveFarms();
         const collectiveFarmsByContract = collectiveFarms.reduce((acc, farm) => {
+            // eslint-disable-next-line no-param-reassign
             acc[farm.contract] = farm;
             return acc;
         }, {});
@@ -94,7 +95,7 @@ class UserPageService {
             let neededPayment;
             if (['claimReward', 'unstakeNFT', 'unstakeJackpot'].indexOf(tx.call['function']) !== -1) {
                 params.timestamp = `${new Date(tx.timestamp)}`; // !!!!
-
+                // eslint-disable-next-line no-await-in-loop
                 const transactionDetails = await transactionService.getInvokeScriptTransactionInfo(tx.id);
                 if (!transactionDetails) {
                     throw new Error('Something very wrong happened');
@@ -112,12 +113,12 @@ class UserPageService {
                 }
             } else {
                 params.timestamp = tx.timestamp;
-                neededPayment = tx.payment.find(
+                neededPayment = tx.payment.filter(
                     (transfer) =>
                         transfer.assetId === EGG_ASSET_ID ||
                         transfer.assetId === OLD_EGG_ASSET_ID ||
                         transfer.assetId === null,
-                );
+                )[0];
             }
             if (neededPayment) {
                 params.amount = -neededPayment.amount;
@@ -142,7 +143,7 @@ class UserPageService {
                 id: payment.id,
                 amount: payment.amount / 1e8,
                 token: 'EGG',
-                operation: `Dividends from ${farms?.find((f) => f.contract === payment.collectiveFarm)?.title}`,
+                operation: `Dividends from ${farms?.filter((f) => f.contract === payment.collectiveFarm)[0]?.title}`,
                 date: new Date(payment.timestamp),
                 img: '/ducks/egg-token.svg',
             });
@@ -153,7 +154,7 @@ class UserPageService {
             if (farm) {
                 result.push({
                     id: mt.id,
-                    amount: mt.transfers.find((t) => t.recipient === address)?.amount || 0,
+                    amount: mt.transfers.filter((t) => t.recipient === address)[0].amount,
                     token: farm.title,
                     operation: `Winning reward`,
                     date: new Date(mt.timestamp),
@@ -185,6 +186,7 @@ class UserPageService {
         let allTxs: ITransactions[] = [];
         const methods = this.getMethodsForHistory();
         do {
+            // eslint-disable-next-line no-await-in-loop
             const { data: txs } = await axios.get(
                 urlString(`${DATA_SERVICE_URL}/transactions/invoke-script`, {
                     sender: address,

@@ -17,7 +17,7 @@ const SandBlock: FC = () => {
     return (
         <ContentBlock>
             <div className={st.perchImageContainer} style={{ backgroundColor }}>
-                <ShowMutarium mutariumColorLetter={mutariumColorLetter} />
+                {ShowMutarium(mutariumColorLetter)}
             </div>
 
             <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasMutariums })}>

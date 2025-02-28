@@ -1,35 +1,22 @@
-import globals from "globals";
-import tseslint from "typescript-eslint";
-import { fixupPluginRules } from "@eslint/compat";
-import unusedImports from 'eslint-plugin-unused-imports'
+import tseslint from 'typescript-eslint';
 
-/** @type {import('eslint').Linter.Config[]} */
-export default [
-    {
-        plugins: {
-            'unused-imports': fixupPluginRules(unusedImports)
-        }
+export default tseslint.config({
+    plugins: {
+        '@typescript-eslint': tseslint.plugin,
     },
-    { files: ["**/*.{js,mjs,cjs,ts}"] },
-    { languageOptions: { globals: globals.browser } },
-    ...tseslint.configs.recommended,
-    { ignores: ['tsconfig.json', 'migrations', 'node_modules', 'build', '**/*.test.*', '*.mjs', '*.js', 'bundles'] },
-    {
-        rules: {
-            'no-console': ['warn', { allow: ["warn", "info", "error"] }],
-            'no-debugger': 'warn',
-            "@typescript-eslint/no-explicit-any": "warn",
-            '@typescript-eslint/no-unused-vars': [
-                'warn',
-                {
-                    argsIgnorePattern: '^_',
-                    varsIgnorePattern: '^_',
-                    caughtErrorsIgnorePattern: '^_',
-                    ignoreRestSiblings: true,
-                },
-            ],
-            "unused-imports/no-unused-imports": "error",
-
-        }
-    }
-];
+    languageOptions: {
+        parser: tseslint.parser,
+        parserOptions: {
+            projectService: true,
+            tsconfigRootDir: import.meta.dirname,
+        },
+    },
+    ignores: ['*.js', '*.mjs', 'migrations/*.js'],
+    rules: {
+        '@typescript-eslint/no-unsafe-argument': 'error',
+        '@typescript-eslint/no-unsafe-assignment': 'error',
+        '@typescript-eslint/no-unsafe-call': 'error',
+        '@typescript-eslint/no-unsafe-member-access': 'error',
+        '@typescript-eslint/no-unsafe-return': 'error',
+    },
+});

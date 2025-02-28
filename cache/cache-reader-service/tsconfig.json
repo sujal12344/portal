@@ -1,23 +1,21 @@
 {
     "compilerOptions": {
-        "target": "ES2022",
+        "target": "ES2016",
         "module": "commonjs",
         "outDir": "build",
         "sourceMap": true,
-        "lib": ["ES2022", "ES2020", "DOM"],
+        "lib": ["ES2016", "ES2020", "DOM"],
+        //            "strict": true,
         "resolveJsonModule": true,
         "experimentalDecorators": true,
         "emitDecoratorMetadata": true,
         "skipDefaultLibCheck": true,
-        "skipLibCheck": true,
         "allowSyntheticDefaultImports": true,
         "esModuleInterop": true,
-        "strict": true,
-        "noEmit": false,
         "moduleResolution": "node"
     },
     "include": ["src/**/*.ts", "src/**/types.d.ts", "src/**/*.json", "src/**/*.proto", "../cache-common/config.json"],
     "exclude": [
-        "**/*.test.ts",
+        "**/*.test.ts"
     ]
 }

@@ -33,7 +33,7 @@ export const parseNumber = (query: string | ParsedQs | Array<string | ParsedQs>)
     return num;
 };
 
-export const err = (e: unknown): { message: string } | undefined => {
+export const err = (e: any): { message: string } | undefined => {
     if (!e) {
         return;
     }
@@ -41,8 +41,8 @@ export const err = (e: unknown): { message: string } | undefined => {
         return { message: e };
     }
     return {
-        ...(typeof e === 'object' && e !== null ? e : {}),
-        message: (e as { message: string }).message,
+        ...e,
+        message: e.message,
     };
 };
 

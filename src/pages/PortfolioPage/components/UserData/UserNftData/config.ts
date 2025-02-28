@@ -21,6 +21,13 @@ import { AnimalType } from '$shared/types/animals';
 import ducklingIcon from '$/assets/svg/duckling.svg';
 import { PortfolioTabs } from '$/pages/PortfolioPage/utils/types';
 
+interface typeReward {
+    SPICE: number;
+    EGG: number;
+    FEED: number;
+    VEGG: number;
+}
+
 interface IGetItems {
     nfts: any[];
     nftType: string;

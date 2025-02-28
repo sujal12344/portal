@@ -16,6 +16,7 @@ import { getStatistics } from './config';
 import useClaimHandler from './hooks/useClaimHandlers';
 
 const OnFarmingVegg: FC<{ owner: string }> = ({ owner }) => {
+    console.log('OnFarmingVegg triggered ');
     const { nftId } = useRouteParams(ROUTES.DUCK);
     const { t } = useTranslation();
 

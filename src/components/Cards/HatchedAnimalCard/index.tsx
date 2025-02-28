@@ -13,7 +13,7 @@ import felineShadow from '$/assets/svg/feline-shadow.svg';
 import mutantShadow from '$/assets/svg/mutant-shadow.svg';
 import eagleShadow from '$/assets/svg/eagle-shadow.svg';
 import Swal from '$/components/Swal';
-import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
 import { ROUTES } from '$/constants';
 import useAuth from '$/hooks/useAuth';
@@ -74,7 +74,7 @@ const HatchedAnimalCard: FC<IProps> = ({
         const { animalData, animalImage } = result;
 
         if (animalData && animalProps) {
-            openSwalWrapper(SwalType.Simple, {
+            OpenSwalWrapper(SwalType.Simple, {
                 title: t('breeding.hatching_success_message', { animalType: singularize(t(`animals.${animalType}s`)) }),
                 html: (
                     <AnimalPreview
@@ -87,7 +87,7 @@ const HatchedAnimalCard: FC<IProps> = ({
                 confirmButtonText: t('common.close'),
                 className: 'swal-modal-footer-blue-center',
             })?.then((value) => {
-                switch (value?.isConfirmed) {
+                switch (value.isConfirmed) {
                     case true: {
                         const pathToRedirect = generatePath(ROUTES[`${animalType.toUpperCase()}_NO_TAB`], {
                             nftId: animalData.assetId,
@@ -97,7 +97,7 @@ const HatchedAnimalCard: FC<IProps> = ({
                     }
 
                     default:
-                        openSwalWrapper(SwalType.ClaimLoader);
+                        OpenSwalWrapper(SwalType.ClaimLoader);
                 }
             });
 

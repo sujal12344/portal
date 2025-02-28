@@ -12,7 +12,7 @@ const useTurtleHatchPrice = (): eggint => {
     const { data: coupons } = useCoupons();
     const { data: lastTurtleHatchPrice } = useQuery(
         turtleHatchPriceQueryKey(),
-        async () => turtlesIncubatorService.fetchLastAnimalHatchPrice(),
+        () => turtlesIncubatorService.fetchLastAnimalHatchPrice(),
         { staleTime: Infinity },
     );
 

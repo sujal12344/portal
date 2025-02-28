@@ -12,7 +12,7 @@ interface UseCommonCollectiveFarms {
 const useCommonCollectiveFarms = (): UseCommonCollectiveFarms => {
     const { isLoading, data: farms = [] } = useQuery(
         'common-collective-farms-data',
-        async () => pricesBalanceService.getCommonCollectiveFarms(),
+        () => pricesBalanceService.getCommonCollectiveFarms(),
         { staleTime: Infinity },
     );
 

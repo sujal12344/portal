@@ -8,7 +8,7 @@ import type { HatchingAnimalsParams } from '$shared/types/animals';
 
 import HatchedAnimalCard from '$/components/Cards/HatchedAnimalCard';
 import HatchingAnimalCard from '$/components/Cards/HatchingAnimalCard';
-import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -58,7 +58,7 @@ const HatchingFeline: FC<Props> = ({ animal, updatePageData, lastBlock }) => {
                 ANIMAL_PREFIXES.FELI,
                 false,
             );
-            openSwalWrapper(SwalType.ClaimLoader);
+            OpenSwalWrapper(SwalType.ClaimLoader);
             await waitForTransaction();
 
             const felineData = await felinesService.getOneAnimal(address, txId);
@@ -66,7 +66,7 @@ const HatchingFeline: FC<Props> = ({ animal, updatePageData, lastBlock }) => {
             updatePageData();
 
             if (felineData) {
-                openSwalWrapper(SwalType.Simple, {
+                OpenSwalWrapper(SwalType.Simple, {
                     title: t('feline_incubator.hatching.success_message'),
                     html: (
                         <AnimalPreview

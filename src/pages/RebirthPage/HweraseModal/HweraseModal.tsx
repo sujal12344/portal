@@ -45,7 +45,7 @@ const HweraseModal = ({ isOpen, onClose, animalType, hweraseId, finishRebirth }:
                             code={artefact.code}
                             url={artefact.img}
                             title={artefact.title}
-                            onClick={async () => finishRebirth(hweraseId, artefact.code)}
+                            onClick={() => finishRebirth(hweraseId, artefact.code)}
                             t={t}
                         />
                     ))}

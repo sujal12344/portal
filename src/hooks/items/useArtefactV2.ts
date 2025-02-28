@@ -6,8 +6,6 @@ import { IArtefactV2 } from '$shared/types/items';
 export const artefactQueryKey = (nftId: assetId): string[] => ['items', nftId];
 
 const useArtefactV2 = (nftId: nftId): UseQueryResult<IArtefactV2> =>
-    useQuery(artefactQueryKey(nftId), async () => artefactService.fetchOneArtefactDetails(nftId), {
-        staleTime: Infinity,
-    });
+    useQuery(artefactQueryKey(nftId), () => artefactService.fetchOneArtefactDetails(nftId), { staleTime: Infinity });
 
 export default useArtefactV2;

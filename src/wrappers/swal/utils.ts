@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import Swal, { SweetAlertOptions, SweetAlertResult } from 'sweetalert2';
 
-export const sweetSuccess = async <T = any>(
+export const sweetSuccess = <T = any>(
     options: SweetAlertOptions,
 ): Promise<SweetAlertResult<T extends Promise<infer U> ? U : T>> =>
     Swal.fire<T>({
@@ -9,7 +9,7 @@ export const sweetSuccess = async <T = any>(
         icon: 'success',
     });
 
-export const sweetError = async <T = any>(
+export const sweetError = <T = any>(
     options: SweetAlertOptions,
 ): Promise<SweetAlertResult<T extends Promise<infer U> ? U : T>> =>
     Swal.fire<T>({
@@ -17,7 +17,7 @@ export const sweetError = async <T = any>(
         icon: 'error',
     });
 
-export const sweetWarning = async <T = any>(
+export const sweetWarning = <T = any>(
     options: SweetAlertOptions,
 ): Promise<SweetAlertResult<T extends Promise<infer U> ? U : T>> =>
     Swal.fire<T>({

@@ -77,7 +77,7 @@ const useAnimalParams = (
 
     const { data } = useQuery(
         animalParamsQueryKey(cacheTs, assetId),
-        async () => fetchAnimalParams(animalTypeWithMtnt, assetId, cacheTs, name),
+        () => fetchAnimalParams(animalTypeWithMtnt, assetId, cacheTs, name),
         {
             enabled: (!!assetId || !!name) && !!animalsType,
             staleTime: ONE_HOUR,

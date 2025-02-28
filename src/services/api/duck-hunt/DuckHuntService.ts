@@ -112,7 +112,7 @@ class FrontendDuckHuntService extends CommonThirdPartyService {
             },
             headersJson,
         );
-
+        // eslint-disable-next-line no-underscore-dangle
         return response.data.result.value._2.value;
     };
 

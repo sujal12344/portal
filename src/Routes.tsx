@@ -4,16 +4,16 @@ import { Route, Switch, withRouter } from 'react-router-dom';
 import PageLoader from '$/components/common/PageLoader';
 import ROUTES from '$/constants/routes';
 
-const LoginRoutes = lazy(async () => import('./routes/LoginRoutes'));
-const DuckWarsRoutes = lazy(async () => import('./routes/DuckWarsRoutes'));
-const AppRoutes = lazy(async () => import('./routes/AppRoutes'));
-const DuckHuntRoutes = lazy(async () => import('./routes/DuckHuntRoutes'));
-const LandingRoutes = lazy(async () => import('./routes/LandingRoutes'));
-const EventsRouter = lazy(async () => import('./routes/EventsRouter'));
-const OtherUserViewerPage = lazy(async () => import('./pages/OtherUserViewerPage'));
-const ReferralPage = lazy(async () => import('./pages/ReferralPage'));
-const MainLandingPage = lazy(async () => import('./pages/LandingMain'));
-const PrivacyPolicyPage = lazy(async () => import('./pages/PrivacyPolicyPage'));
+const LoginRoutes = lazy(() => import('./routes/LoginRoutes'));
+const DuckWarsRoutes = lazy(() => import('./routes/DuckWarsRoutes'));
+const AppRoutes = lazy(() => import('./routes/AppRoutes'));
+const DuckHuntRoutes = lazy(() => import('./routes/DuckHuntRoutes'));
+const LandingRoutes = lazy(() => import('./routes/LandingRoutes'));
+const EventsRouter = lazy(() => import('./routes/EventsRouter'));
+const OtherUserViewerPage = lazy(() => import('./pages/OtherUserViewerPage'));
+const ReferralPage = lazy(() => import('./pages/ReferralPage'));
+const MainLandingPage = lazy(() => import('./pages/LandingMain'));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 
 const Routes = ({ location }) => (
     <Suspense fallback={<PageLoader />}>

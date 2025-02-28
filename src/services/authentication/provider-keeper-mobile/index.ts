@@ -174,7 +174,7 @@ export class ProviderKeeperMobile implements Provider {
         return this;
     }
 
-    async login({ useSession = false }: { useSession?: boolean } = {}): Promise<UserData> {
+    login({ useSession = false }: { useSession?: boolean } = {}): Promise<UserData> {
         if (typeof this.loginPromise === 'undefined') {
             this.loginPromise = new Promise((resolve, reject) => {
                 const loginReject = (err: unknown) => {
@@ -257,13 +257,13 @@ export class ProviderKeeperMobile implements Provider {
         };
     }
 
-    async logout(): Promise<void> {
+    logout(): Promise<void> {
         if (typeof this.session === 'undefined') {
             return Promise.resolve();
         }
 
         return this.ensureClient()
-            .then(async (client) =>
+            .then((client) =>
                 client.disconnect({
                     topic: this.session!.topic,
                     reason: getSdkError('USER_DISCONNECTED'),

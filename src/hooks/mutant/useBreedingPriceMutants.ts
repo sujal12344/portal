@@ -7,7 +7,7 @@ import mutantsBreedingService from '$/services/api/mutants-breeding';
 export const breedingPriceMutantsQueryKey = (): string[] => ['breeding-price-mutants'];
 
 const useBreedingPriceMutants = (): UseQueryResult<IMuntantBreedingPrice> =>
-    useQuery(breedingPriceMutantsQueryKey(), async () => mutantsBreedingService.getMutantBreedingPrice(), {
+    useQuery(breedingPriceMutantsQueryKey(), () => mutantsBreedingService.getMutantBreedingPrice(), {
         staleTime: Infinity,
     });
 

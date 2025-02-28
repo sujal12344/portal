@@ -19,7 +19,7 @@ interface PerchPriceData {
 }
 export const usePerches = (): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
-    return useQuery(['perches', address], async () => farmingService.getEmptyPerches(address), { staleTime: Infinity });
+    return useQuery(['perches', address], () => farmingService.getEmptyPerches(address), { staleTime: Infinity });
 };
 
 export const usePerchPrice = (): UseQueryResult<PerchPriceData | null> => {

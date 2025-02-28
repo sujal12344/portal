@@ -17,7 +17,7 @@ const useHuntOpenedEggs = (): UseQueryResult<AdminHuntCaughtEggsStatsForCalendar
     const from = dayjs(currentFrom.getTime()).format(DATE);
     const to = dayjs(currentTo.getTime()).format(DATE);
 
-    return useQuery(huntOpenedEggsKey, async () => duckHuntService.fetchOpenedEggsCalendar({ from, to }), {
+    return useQuery(huntOpenedEggsKey, () => duckHuntService.fetchOpenedEggsCalendar({ from, to }), {
         staleTime: ONE_HOUR,
         refetchOnMount: false,
     });

@@ -15,6 +15,7 @@ interface Props {
 }
 
 const CalendarCells = ({ currentMonth, caughtEggs, rewards, onDayClick }: Props): JSX.Element => {
+    // eslint-disable-next-line no-underscore-dangle
     const getCaughtEggs = (date) => caughtEggs.find((caughtEgg) => date.isSame(caughtEgg._id, 'day'));
     const getReward = (date) => rewards.find((reward) => date.isSame(reward.date, 'day'));
 

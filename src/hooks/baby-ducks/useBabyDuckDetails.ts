@@ -11,7 +11,7 @@ export const babyDuckQueryKey = (ducklingId: ducklingId): string[] => ['baby-duc
 const useBabyDuckDetails = (
     ducklingId: ducklingId,
 ): UseQueryResult<Duckling> => // current accepts duckling txId too
-    useQuery(babyDuckQueryKey(ducklingId), async () => babyDuckService.fetchBabyDuckDetails(ducklingId), {
+    useQuery(babyDuckQueryKey(ducklingId), () => babyDuckService.fetchBabyDuckDetails(ducklingId), {
         staleTime: ONE_SECOND,
         refetchOnMount: false,
     });

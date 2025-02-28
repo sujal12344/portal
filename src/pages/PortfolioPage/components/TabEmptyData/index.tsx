@@ -11,11 +11,12 @@ import { AnimalType } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
 type Props = {
+    data: any[] | undefined;
     isError: boolean;
     currentRoute: string;
 };
 
-const TabEmptyData = ({ isError, currentRoute }: Props): JSX.Element => {
+const TabEmptyData = ({ data, isError, currentRoute }: Props): JSX.Element => {
     const { t } = useTranslation();
     const nftType = `portfolio.tabs.${currentRoute.replace('-', '_')}`;
     const title = t(`portfolio.no_tab_amount`, { data: t(nftType).toLowerCase().replaceAll('!', '') });

@@ -32,7 +32,7 @@ const useMarketplaceRentalOffers = (): UseQueryResult<ICachedRentalMarketplaceV2
 
     return useQuery(
         getMarketplaceOffersQueryKey({ userAddress, ...filters, ...sort, currentPage }),
-        async () => auctionService.fetchCachedMarketplaceRental(userAddress, filters, sort, currentPage),
+        () => auctionService.fetchCachedMarketplaceRental(userAddress, filters, sort, currentPage),
         {
             staleTime: ONE_MINUTE,
         },

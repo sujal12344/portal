@@ -1,13 +1,13 @@
 import cn from 'classnames';
 import { Link } from 'react-router-dom';
-import { useRecoilValue } from 'recoil';
+import { useRecoilValue, useSetRecoilState } from 'recoil';
 
 import { AllAnimalProps, AnimalType } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 
 import { useRouteParams } from '$/hooks/react-router';
 import { ROUTES } from '$/constants';
-import { nftsAtom } from '$/pages/PortfolioPage/utils/atoms';
+import { lockedFilterAtom, nftsAtom } from '$/pages/PortfolioPage/utils/atoms';
 
 import { lockedInItems } from '../utils';
 import st from '../../DynamicFilters.module.scss';

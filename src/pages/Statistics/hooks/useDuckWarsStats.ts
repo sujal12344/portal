@@ -8,7 +8,7 @@ import gameStatsService from '$/services/api/game-stats';
 const duckWarsStatsKey = ['duck-wars-stats'];
 
 const useDuckWarsStats = (): UseQueryResult<Lap[]> =>
-    useQuery(duckWarsStatsKey, async () => gameStatsService.getLaps(), {
+    useQuery(duckWarsStatsKey, () => gameStatsService.getLaps(), {
         staleTime: ONE_HOUR,
     });
 

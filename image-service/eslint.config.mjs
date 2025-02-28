@@ -1,62 +1,50 @@
-import { dirname } from 'path';
-import { fileURLToPath } from 'url';
-import tseslint from "typescript-eslint";
-import importEslint from 'eslint-plugin-import';
+import globals from 'globals';
+import pluginJs from '@eslint/js';
+import tseslint from 'typescript-eslint';
 import tsParser from '@typescript-eslint/parser';
-import { fixupPluginRules } from "@eslint/compat";
-import unusedImports from "eslint-plugin-unused-imports";
-import globals from 'globals'
+import unusedImports from 'eslint-plugin-unused-imports';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
-
-export default tseslint.config(
+/** @type {import('eslint').Linter.Config[]} */
+export default [
     {
         plugins: {
             '@typescript-eslint': tseslint.plugin,
-            'unused-imports': fixupPluginRules(unusedImports),
-            'import': importEslint,
+            'unused-imports': unusedImports,
+            'js': pluginJs,
         },
-    },
-    {
         languageOptions: {
             globals: globals.browser,
             parser: tsParser,
-            // parserOptions: {
-            //     project: './tsconfig.json',
-            //     projectService: true,
-            //     tsconfigRootDir: __dirname,
-            // },
-        }
+            parserOptions: {
+                project: './tsconfig.json',
+                projectService: true,
+                tsconfigRootDir: __dirname,
+            },
+        },
     },
-    { files: ["**/*.{js,mjs,cjs,ts}"] },
+    { files: ['**/*.{js,mjs,cjs,ts}'] },
     {
-        ignores: [
-            '*.js',
-            '*.mjs',
-            'node_modules',
-            'dist',
-        ]
+        ignores: ['*.js', '*.mjs', 'node_modules', 'build', '*.d.ts'],
     },
     {
         rules: {
-            'no-undef': 'off',
-            'no-console': ['warn', { allow: ['error', 'warn', 'info'] }],
             'no-debugger': 'warn',
             '@typescript-eslint/no-explicit-any': 'warn',
-            'no-param-reassign': 'error',
-            'prefer-const': 'warn',
-            // 'new-cap': 'warn',
-            'no-nested-ternary': 'warn',
-            "unused-imports/no-unused-imports": "error",
-            "unused-imports/no-unused-vars": [
-                "warn",
+            'unused-imports/no-unused-imports': 'error',
+            'unused-imports/no-unused-vars': [
+                'error',
                 {
-                    "vars": "all",
-                    "varsIgnorePattern": "^_",
-                    "args": "after-used",
-                    "argsIgnorePattern": "^_",
+                    vars: 'all',
+                    varsIgnorePattern: '^_',
+                    args: 'after-used',
+                    argsIgnorePattern: '^_',
                 },
-            ]
-        }
-    });
+            ],
+        },
+    },
+];

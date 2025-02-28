@@ -18,7 +18,7 @@ export default class PlayerFighterLimiter {
 
     private static async createRPM(key: string): Promise<void> {
         return new Promise((resolve, reject) => {
-            redisClient.set(key, '1', 'EX', 60, (err) => {
+            redisClient.set(key, '1', 'EX', 60, (err, _value) => {
                 if (err) return reject(err);
                 return resolve(void 0);
             });
@@ -27,7 +27,7 @@ export default class PlayerFighterLimiter {
 
     private static incrementRPM(key: string): Promise<void> {
         return new Promise((resolve, reject) => {
-            redisClient.incrby(key, 1, (err) => {
+            redisClient.incrby(key, 1, (err, _value) => {
                 if (err) return reject(err);
                 return resolve(void 0);
             });

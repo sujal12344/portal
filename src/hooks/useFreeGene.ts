@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ANIMAL_PREFIXES } from '$shared/enums';
+import { IArtefact } from '$shared/types';
 import { AnimalType } from '$shared/types/animals';
 
 import { activeBreedingListQueryKey } from '$/hooks/baby-ducks/useActiveBreedingList';

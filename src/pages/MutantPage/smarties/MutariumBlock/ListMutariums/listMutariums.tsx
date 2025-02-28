@@ -51,7 +51,7 @@ const ListMutariums: FC = () => {
                 <div key={index}>
                     <SelectedButton value={index} selectedValue={selectedValue} handleButtonClick={handleButtonClick}>
                         <div className={cn(st.perchImageContainer)} style={{ backgroundColor: mutariumColor }}>
-                            <ShowMutarium mutariumColorLetter={index} />
+                            {ShowMutarium(index)}
                         </div>
                     </SelectedButton>
                 </div>
@@ -77,7 +77,7 @@ const ListMutariums: FC = () => {
     return (
         <ContentBlock>
             <div className={st.perchImageContainer} style={{ backgroundColor }}>
-                <ShowMutarium mutariumColorLetter={mutariumColorLetter} />
+                {ShowMutarium(mutariumColorLetter)}
             </div>
 
             <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasMutariums })}>

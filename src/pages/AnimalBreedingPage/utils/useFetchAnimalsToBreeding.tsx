@@ -44,7 +44,7 @@ const useFetchAnimalsToBreeding = (
             break;
     }
 
-    return useQuery(['animal-to-breeding-query-key', animalType, shelf], async () => animals, {
+    return useQuery(['animal-to-breeding-query-key', animalType, shelf], () => animals, {
         staleTime: Infinity,
     });
 };

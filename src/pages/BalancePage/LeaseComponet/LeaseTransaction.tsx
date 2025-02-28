@@ -135,7 +135,7 @@ const LeaseTransaction = ({ balance, cover }: LeaseTransactionProps): JSX.Elemen
                                             <span>{lease.amount / 1e8}</span>
                                         </div>
                                     </div>
-                                    <button onClick={async () => cancelLease(lease.id)} type="button">
+                                    <button onClick={() => cancelLease(lease.id)} type="button">
                                         {t('balance.leasing.button_cancel')}
                                     </button>
                                 </div>

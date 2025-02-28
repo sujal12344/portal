@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 import { isDevEnv } from '$shared/utils';
 
 let sessionUnificationEnabled = false;

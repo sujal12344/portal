@@ -26,8 +26,10 @@ LapsRouter.get('/duckling/rewards/:address', async (req, res) => {
         { $project: { reward: '$stats.v.earned', lapId: '$stats.k' } },
     ]);
     const rewardMap = aggregationData.reduce((acc, { reward, lapId }) => {
+        // eslint-disable-next-line no-param-reassign
         if (!reward) reward = 0;
 
+        // eslint-disable-next-line no-param-reassign
         acc[lapId] = Math.trunc(reward * 1e8);
 
         return acc;
@@ -66,8 +68,10 @@ LapsRouter.get('/v2/duckling/rewards/:address', async (req, res) => {
     }
     const calculatedRewardsMap = {} as any;
     const rewardMap = aggregationData.reduce((acc, { reward, lapId, calculatedReward }) => {
+        // eslint-disable-next-line no-param-reassign
         if (!reward) reward = 0;
 
+        // eslint-disable-next-line no-param-reassign
         acc[lapId] = Math.trunc(reward * 1e8);
         calculatedRewardsMap[lapId] = calculatedReward;
 
@@ -137,8 +141,10 @@ LapsRouter.get('/v3/duckling/rewards/:address', async (req, res) => {
     }
     const calculatedRewardsMap = {} as any;
     const rewardMap = aggregationData.reduce((acc, { reward, lapId, calculatedReward }) => {
+        // eslint-disable-next-line no-param-reassign
         if (!reward) reward = 0;
 
+        // eslint-disable-next-line no-param-reassign
         acc[lapId] = Math.trunc(reward * 1e8);
         calculatedRewardsMap[lapId] = calculatedReward;
 

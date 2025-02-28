@@ -1,6 +1,6 @@
 import TaskButton from '$/components/TaskButton/TaskButton';
 import UserExperience from '$/components/UserExperience/UserExperience';
-import { Tooltip } from 'reactstrap';
+import { Tooltip, UncontrolledTooltip } from 'reactstrap';
 
 import st from '../UserData.module.scss';
 import ClaimRewardsButton from './ClaimRewardsButton';

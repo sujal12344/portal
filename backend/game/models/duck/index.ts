@@ -7,6 +7,7 @@ import { WarsResponseMessage } from '$shared/enums';
 import { getCacheData, redisClient, removeCachedData, setCacheData } from '../../../cache';
 
 // TODO: Maybe referencing through 'this' could help eliminate this suppression
+/* eslint-disable @typescript-eslint/no-use-before-define */
 
 export interface IDuckDocument extends IDuckType, Document {}
 interface IDuckModel extends Model<IDuckDocument> {

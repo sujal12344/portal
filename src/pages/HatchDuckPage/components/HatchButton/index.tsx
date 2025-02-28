@@ -50,7 +50,7 @@ const HatchButton: FC<Props> = ({ updatePageData }) => {
                 );
             } catch (e) {
                 showErrorMessage(t, (e as Error).message.toString());
-
+                // eslint-disable-next-line no-console
                 console.error(e);
                 swal(t('common.smth_went_wrong'), t('incubator.hatching.hatching_canceled_text'), 'error');
             }

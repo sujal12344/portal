@@ -14,7 +14,7 @@ const initialState = {
     connectedProviders: {},
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// eslint-disable-next-line default-param-last, @typescript-eslint/no-explicit-any
 const authReducer: Reducer<any, any> = (state = initialState, action) => {
     switch (action.type) {
         case FINISH_LOGIN: {

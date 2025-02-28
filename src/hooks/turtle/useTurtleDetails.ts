@@ -9,7 +9,7 @@ import { isAssetId } from '$/utils/assets';
 const turtleDetailsQueryKey = (nftId: turtleId): string[] => ['turtle-details', nftId];
 
 const useTurtleDetailsV2 = (nftId: string): UseQueryResult<ITurtlesDetails> =>
-    useQuery(turtleDetailsQueryKey(nftId), async () => turtlesService.fetchOneTurtleDetails(nftId), {
+    useQuery(turtleDetailsQueryKey(nftId), () => turtlesService.fetchOneTurtleDetails(nftId), {
         enabled: isAssetId(nftId),
         staleTime: 20 * ONE_SECOND,
     });

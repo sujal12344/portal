@@ -17,14 +17,10 @@ function useFeatureFlag(
     featureKey: FeatureKey,
     { defaultValue, withLoading }: { defaultValue?: boolean; withLoading?: true } = {},
 ): boolean | Return {
-    const { data = defaultFeatures, isLoading } = useQuery(
-        ['features'],
-        async () => featuresService.getActiveFeatures(),
-        {
-            staleTime: 20000,
-            refetchOnMount: false,
-        },
-    );
+    const { data = defaultFeatures, isLoading } = useQuery(['features'], () => featuresService.getActiveFeatures(), {
+        staleTime: 20000,
+        refetchOnMount: false,
+    });
 
     return useMemo(() => {
         if (isLoading && defaultValue != null) {

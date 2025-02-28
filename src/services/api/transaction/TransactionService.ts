@@ -67,7 +67,7 @@ class TransactionService extends CommonTransactionService {
         txIds: string[],
         timeout = 30000,
     ): Promise<(CacheApi.TransactionStatus | undefined)[]> =>
-        Promise.all(txIds.map(async (txId) => this.waitForTx(txId, timeout)));
+        Promise.all(txIds.map((txId) => this.waitForTx(txId, timeout)));
 
     /**
      * Get a list of mass-transfer transactions by applying filters
@@ -105,7 +105,7 @@ class TransactionService extends CommonTransactionService {
 
                 return {
                     tx: transaction,
-                    fetchDetails: async () => this.fetchTransaction(transaction.id),
+                    fetchDetails: () => this.fetchTransaction(transaction.id),
                 };
             },
         };

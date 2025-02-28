@@ -69,7 +69,7 @@ export const useChangeUserAnnouncement = (): UseMutationResult<
             return userAnnouncementsService.set(userAddress, announcementKey, isViewed);
         },
         {
-            onSuccess: async () => invalidateQueryCache(),
+            onSuccess: () => invalidateQueryCache(),
         },
     );
 };
@@ -78,11 +78,7 @@ export const useViewAllUserAnnouncements = (): UseMutationResult<UserAnnouncemen
     const { userAddress } = useAuth();
     const invalidateQueryCache = useInvalidateQueryCache(['user', userAddress, 'announcements']);
 
-    return useMutation(
-        userAnnouncementsQueryKey(userAddress),
-        async () => userAnnouncementsService.viewAll(userAddress),
-        {
-            onSuccess: async () => invalidateQueryCache(),
-        },
-    );
+    return useMutation(userAnnouncementsQueryKey(userAddress), () => userAnnouncementsService.viewAll(userAddress), {
+        onSuccess: () => invalidateQueryCache(),
+    });
 };

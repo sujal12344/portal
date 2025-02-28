@@ -17,7 +17,7 @@ const useMutantMarketPrice = (params: IUseDuckMarketPrice): UseQueryResult<IMark
 
     return useQuery(
         ['mutant-market-price', nftId],
-        async () => scanService.fetchDuckMarketPrice(rarity, canBreed, hasAchievements, genes),
+        () => scanService.fetchDuckMarketPrice(rarity, canBreed, hasAchievements, genes),
         { staleTime: Infinity },
     );
 };

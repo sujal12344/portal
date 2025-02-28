@@ -3,6 +3,16 @@ import { AnimalType } from '$shared/types/animals';
 import artefactService from '$/services/api/artefact';
 import staticsService from '$/services/statics';
 
+type OutcomeChances = {
+    GENESIS?: string;
+    PERCH?: string;
+    GLASSES?: string;
+    SUIT?: string;
+    DUCKLING_2?: string;
+    DUCKLING_10?: string;
+    DUCKLING_20?: string;
+};
+
 type OutcomesProps = {
     title: string;
     img: string;
@@ -11,6 +21,15 @@ type OutcomesProps = {
     level?: number;
 };
 
+const THANKSGIVING_OUTCOME: OutcomeChances = {
+    GENESIS: '4%',
+    PERCH: '40%',
+    GLASSES: '10%',
+    SUIT: '10%',
+    DUCKLING_2: '17%',
+    DUCKLING_10: '7%',
+    DUCKLING_20: '2%',
+};
 // const perchB = artefactService.getStakingItemImage('perches', 'B');
 // const perchg = artefactService.getStakingItemImage('perches', 'G');
 // const perchR = artefactService.getStakingItemImage('perches', 'R');
@@ -46,6 +65,8 @@ const fixGene = artefactService.getItemImage('ART-FIXGENE');
 const potion = artefactService.getItemImage('ART-POTION');
 const imgGenesis = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS');
 const imgGenesisTurtle = staticsService.get('REBIRTH_OUTCOMES', 'GENESIS_TURTLE');
+
+const newOutcomes = (thanskgivingEnabled: boolean): OutcomeChances => (thanskgivingEnabled ? THANKSGIVING_OUTCOME : {});
 
 const rebirthOutcomesDucks: OutcomesProps[] = [
     {

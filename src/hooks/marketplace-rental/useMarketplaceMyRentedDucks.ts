@@ -13,7 +13,7 @@ const useMarketplaceMyRentedDucks = (): UseQueryResult<ICachedRentalMarketplaceV
     const { userAddress } = useAuth();
     return useQuery(
         getMarketplaceMyRentedDucksKey(),
-        async () => auctionService.fetchCachedMarketplaceRentalMyDucks(userAddress),
+        () => auctionService.fetchCachedMarketplaceRentalMyDucks(userAddress),
         {
             staleTime: ONE_MINUTE,
         },

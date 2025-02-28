@@ -40,7 +40,7 @@ const ChooseCollectiveFarm = (): JSX.Element => {
 
     const toggleAutoSelect = () => {
         if (!playerState || !wars?.farm?.contract) return;
-        GameApiService.toggleAutoSelectFarm(playerState.autoSelectFarm ? null : wars.farm.contract).then(async () =>
+        GameApiService.toggleAutoSelectFarm(playerState.autoSelectFarm ? null : wars.farm.contract).then(() =>
             GameApiService.fetchPlayerState().then(setPlayerState),
         );
     };

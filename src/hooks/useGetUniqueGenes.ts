@@ -7,6 +7,7 @@ import useChanceToGetDuck from './duck/useChanceToGetDuck';
 import useChanceToGetTurtle from './duck/useChanceToGetTurtle';
 import useChanceToGetMutant from './mutant/useChanceToGetMutant';
 
+/* eslint-disable react-hooks/rules-of-hooks */
 const useGetUniqueGenes = (firstGenotype: string, secondGenotype: string): Record<string, number> => {
     let genotypes: Array<
         (PossibleDuck & WithRarityParams) | (PossibleTurtle & WithFarmPowerParams) | PossibleMutant | PossibleAnimal

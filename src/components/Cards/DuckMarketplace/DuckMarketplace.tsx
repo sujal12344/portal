@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable react-hooks/rules-of-hooks */
 import { FC, ReactNode, useState } from 'react';
 import cn from 'classnames';
 
@@ -97,6 +99,9 @@ const MarketplaceDuck: FC<IProps> = (props) => {
     } else if (!withoutExtra) {
         const { data } = useDuckHuntDetailsV2(assetId);
         huntData = data?.hunt;
+    } else {
+        // eslint-disable-next-line no-console
+        console.log(`Duck without extra`);
     }
 
     const tagsParams = {

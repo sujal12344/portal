@@ -26,7 +26,7 @@ const useConnections = (
                 }
                 return undefined;
             })
-            .find((item) => item);
+            .filter((item) => item)[0];
 
         const groups = wearableItemGroups
             .filter((item) => allowedItems.includes(item))

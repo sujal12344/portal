@@ -48,6 +48,7 @@ const InputWithIcon = forwardRef<HTMLInputElement, Props>((props, ref) => {
     };
 
     const onInputChange = (e: SyntheticEvent<HTMLInputElement>) => {
+        // eslint-disable-next-line no-param-reassign
         e.currentTarget.style.width = getComputedWidth(e.currentTarget.value.length);
 
         onChange?.(e);

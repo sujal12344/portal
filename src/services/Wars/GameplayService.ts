@@ -142,7 +142,7 @@ export default class GameplayService {
             // );
         } catch (e) {
             console.error(e);
-
+            // eslint-disable-next-line no-alert
             if (window.confirm(`Something went wrong. Reload the page? Debug Error: ${JSON.stringify(e)}`)) {
                 window.location.reload();
             }
@@ -152,7 +152,7 @@ export default class GameplayService {
         this.fightRoom.onLeave((code) => {
             if (this.fightRoom?.state?.winner || code === 1000 || code === 4000) return;
             log(`Connection error. code: `, code);
-
+            // eslint-disable-next-line no-alert
             if (window.confirm(`Something went wrong. Reload the page? Debug Leave event: ${code}`)) {
                 window.location.reload();
             }

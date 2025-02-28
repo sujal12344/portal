@@ -42,7 +42,7 @@ export const useStakingItemPrice = (price: number): UseQueryResult<eggint> => {
     const address = useSelector(authAddressSelector);
     return useQuery(
         ['StakingItem-price', address, price],
-        async () => pricesAndBalanceService.getPerchPriceForUser(address, price),
+        () => pricesAndBalanceService.getPerchPriceForUser(address, price),
         {
             staleTime: Infinity,
         },

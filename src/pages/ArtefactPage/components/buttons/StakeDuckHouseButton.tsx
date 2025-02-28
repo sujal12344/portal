@@ -7,6 +7,7 @@ import useStakeableDuckHouseHandler from '$/hooks/items/useStakeableDuckHouseHan
 
 import ActionButton from './ActionButton';
 import useAuth from '$/hooks/useAuth';
+import artefactService from '$/services/api/artefact';
 
 interface Props {
     artefact: IArtefactV2;

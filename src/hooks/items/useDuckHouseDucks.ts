@@ -1,6 +1,6 @@
 import { useQuery, UseQueryResult } from 'react-query';
 
-import type { ArtefactType } from '$shared/types';
+import type { ArtefactType, AssetDetails } from '$shared/types';
 
 import artefactService from '$/services/api/artefact';
 import { duckHouseService, megaDuckHouseService, xmasStbleService } from '$/services/api/duck-houses';

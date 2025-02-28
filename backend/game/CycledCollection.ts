@@ -1,3 +1,5 @@
+/* eslint-disable no-param-reassign */
+
 export class CycledCollection<T> {
     private cursor = 0;
 
@@ -14,7 +16,7 @@ export class CycledCollection<T> {
             }
             list.push(this.moves[this.cursor]);
             this.cursor += 1;
-
+            // eslint-disable-next-line no-param-reassign
             count -= 1;
         }
 

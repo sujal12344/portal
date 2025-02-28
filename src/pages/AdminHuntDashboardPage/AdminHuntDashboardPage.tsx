@@ -78,7 +78,7 @@ const AdminHuntDashboardPage = (): JSX.Element => {
     });
 
     const onUnblockUser = useEffectiveCallback(({ userAddress }) => {
-        unblockUser({ date, userAddress }).then(async () => invalidateQueryCache());
+        unblockUser({ date, userAddress }).then(() => invalidateQueryCache());
     });
 
     const onSubmitBlockUser = useEffectiveCallback(
@@ -95,7 +95,7 @@ const AdminHuntDashboardPage = (): JSX.Element => {
                     },
                     reason,
                 },
-            }).then(async () => invalidateQueryCache());
+            }).then(() => invalidateQueryCache());
         },
     );
 
@@ -104,13 +104,14 @@ const AdminHuntDashboardPage = (): JSX.Element => {
 
     const onSubmit = useEffectiveCallback(() => {
         setIsSubmitModalOpen(false);
-        submitReward({ date }).then(async () => invalidateQueryCache());
+        submitReward({ date }).then(() => invalidateQueryCache());
     });
 
     const onPayClick = useEffectiveCallback(() => {
         setIsPayModalOpen(false);
         if (eggReward) {
-            payReward({ huntEggRewardId: eggReward._id }).then(async () => invalidateQueryCache());
+            // eslint-disable-next-line no-underscore-dangle
+            payReward({ huntEggRewardId: eggReward._id }).then(() => invalidateQueryCache());
         }
     });
 

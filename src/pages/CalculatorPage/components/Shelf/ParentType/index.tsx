@@ -1,5 +1,7 @@
+import { ReactNode } from 'react';
 import { TFunction } from 'react-i18next';
 
+import { IDuckParamsFromGenotype } from '$shared/types';
 import { AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 import turtleShadow from '$/assets/svg/turtles/turtle-shadow.svg';

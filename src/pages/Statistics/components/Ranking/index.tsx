@@ -33,6 +33,7 @@ const Ranking: FC = () => {
 
             try {
                 const address = getAddress('COUPONS_DAPP');
+                console.log('COUPONS_DAPP address:', address);
 
                 if (!address) {
                     throw new Error('COUPONS_DAPP address not found');
@@ -40,8 +41,10 @@ const Ranking: FC = () => {
 
                 // Using NODE_URL from your URL configuration
                 const apiUrl = `${NODE_URL}/addresses/data/${address}?matches=.*(experience).*`;
+                console.log('Fetching from:', apiUrl);
 
                 const response = await fetch(apiUrl);
+                console.log('API Response status:', response.status);
 
                 if (!response.ok) {
                     const errorText = await response.text();
@@ -50,6 +53,7 @@ const Ranking: FC = () => {
                 }
 
                 const data: ApiResponse[] = await response.json();
+                console.log('Raw API response:', data);
 
                 if (!Array.isArray(data)) {
                     throw new Error('Invalid API response format: expected array');
@@ -58,7 +62,9 @@ const Ranking: FC = () => {
                 const formattedData = data
                     .filter((item): item is ApiResponse => {
                         const isValid = item.key && typeof item.value === 'number';
-
+                        if (!isValid) {
+                            console.log('Filtered out invalid item:', item);
+                        }
                         return !!isValid;
                     })
                     .map((item) => ({
@@ -71,6 +77,7 @@ const Ranking: FC = () => {
                         rank: index + 1,
                     }));
 
+                console.log('Formatted data:', formattedData);
                 setRankingData(formattedData);
             } catch (error) {
                 const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';

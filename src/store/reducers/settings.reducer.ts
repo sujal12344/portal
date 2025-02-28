@@ -19,6 +19,7 @@ const initialSettings = {
 };
 
 const settingsReducer: Reducer<any, any> = (
+    // eslint-disable-next-line default-param-last
     state = initialSettings,
     action: { type: string; name: string; value: string },
 ) => {

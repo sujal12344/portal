@@ -70,7 +70,7 @@ const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType }: ListStaking
                 <div key={index}>
                     <SelectedButton value={index} selectedValue={selectedValue} handleButtonClick={handleButtonClick}>
                         <div className={cn(st.perchImageContainer)} style={{ backgroundColor: stakingitemColor }}>
-                            <ShowStakingItem colorLetter={index} animalType={animalType} />
+                            {ShowStakingItem(index, animalType)}
                         </div>
                     </SelectedButton>
                 </div>
@@ -112,7 +112,7 @@ const ListStakingItems: FC<ListStakingItemsProps> = ({ animalType }: ListStaking
     return (
         <ContentBlock>
             <div className={st.perchImageContainer} style={{ backgroundColor }}>
-                <ShowStakingItem colorLetter={stakingItemColorLetter} animalType={animalType} />
+                {ShowStakingItem(stakingItemColorLetter, animalType)}
             </div>
 
             <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasStakingItems })}>

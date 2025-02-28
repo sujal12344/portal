@@ -31,7 +31,7 @@ const SelectDuckForArtefactModal = ({
     onClose,
 }: Props): JSX.Element => {
     const { type } = artefact;
-    const select = useCallback(async (duck: IDuckDetailsV2) => onSelect(artefact, duck), [onSelect, artefact]);
+    const select = useCallback((duck: IDuckDetailsV2) => onSelect(artefact, duck), [onSelect, artefact]);
     const forbiddenCombinationHeadTypes = ['HEAD', 'HELMET', 'MASK'];
 
     const availableDucks = useMemo(() => {

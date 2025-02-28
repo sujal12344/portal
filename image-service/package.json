@@ -44,7 +44,6 @@
     "devDependencies": {
         "@typescript-eslint/eslint-plugin": "^8.25.0",
         "@typescript-eslint/parser": "^8.25.0",
-        "@eslint/compat": "^1.2.7",
         "eslint": "^9.21.0",
         "eslint-config-prettier": "^8.5.0",
         "eslint-plugin-import": "^2.25.4",

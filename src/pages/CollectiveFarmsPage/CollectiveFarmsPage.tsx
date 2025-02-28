@@ -190,15 +190,16 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
                 collectiveFarms.map((farm) => {
                     const userBalance = balancesMap.get(farm.shareAssetId) || 0;
                     if (this.props.auth.address) {
+                        // eslint-disable-next-line no-param-reassign
                         farm.user = {
                             shareTokens: userBalance,
                             totalEarned: rewardsByCollectiveFarmMap.get(farm.contract) || '',
                             sharePercentage: ((userBalance / farm.totalLiquidity) * 100).toFixed(3),
                         };
-
+                        // eslint-disable-next-line no-param-reassign
                         farm.payments = paymentsByCollectiveFarms.get(farm.contract);
                     }
-
+                    // eslint-disable-next-line no-param-reassign
                     farm.ducks = {
                         capitalization: '...',
                         eggProduction: '...',
@@ -228,6 +229,7 @@ class CollectiveFarmsPage extends React.Component<ICollectiveFarmsPageProps, ICo
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const updatedCollectiveFarms: any = [];
             for (const farm of collectiveFarms) {
+                // eslint-disable-next-line no-await-in-loop
                 const ducks = await ducksService.fetchUserDuckOnFarming(farm.contract);
                 const eggProduction = ducks.reduce((acc, duck) => acc + parseFloat(duck.eggProduction ?? '0'), 0);
                 farm.ducks = {

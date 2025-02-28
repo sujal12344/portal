@@ -29,6 +29,7 @@ const SettingsPage: FC = ({ i18n }: Ti18n) => {
                     }
                 }
             } catch (e) {
+                // eslint-disable-next-line no-console
                 console.info(`Cant find navigator language`, navigator);
             }
         }

@@ -1,4 +1,3 @@
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const sdk = require('api')('@wyre-hub/v4#41d27lb5edq3i');
 import { getAssetID } from '$shared/domain/constants';
 import { Estimated } from '$shared/services/prices-and-balance/types';
@@ -9,7 +8,6 @@ import { v4 as uuid } from 'uuid';
 import { IPaymentLogStatus, IPaymentType } from '../api/payment-log/PaymentLogRoutes';
 import { APP_URL } from '../constants';
 import paymentsLogRepository from '../repository/paymentsLog';
-import customLog from '$shared/utils/customLog';
 
 const USDT_ASSET_ID = getAssetID('USDT');
 const EGG_ASSET_ID = getAssetID('EGG');
@@ -114,7 +112,7 @@ export class PaymentService {
             await broadcast(transferTx, NODE_URL);
             await waitForTx(transferTx.id, { apiBase: NODE_URL });
         } catch (e) {
-            console.error('[ERROR][TRANSFER EGG]', e, transfer);
+            console.log('[ERROR][TRANSFER EGG]', e, transfer);
             throw new Error(e);
         }
     }
@@ -127,7 +125,7 @@ export class PaymentService {
             subscribeTo: owner,
             notifyTarget: webhook,
         }).catch((err) => {
-            customLog('[ERROR][SUBSCRIBE WEBHOOK]', 'red', err);
+            console.log('[ERROR][SUBSCRIBE WEBHOOK]', err);
         });
     }
 
@@ -146,7 +144,7 @@ export class PaymentService {
         if (fromAssetId === toAssetId) {
             return Promise.resolve(1);
         }
-        console.info('ROUTING_SWOPFI_URLROUTING_SWOPFI_URL', amount);
+        console.log('ROUTING_SWOPFI_URLROUTING_SWOPFI_URL', amount);
         return axios
             .get<Estimated>(
                 urlString(`${ROUTING_SWOPFI_URL}/v1/estimated`, {

@@ -45,15 +45,14 @@ import BullBoard from './game/bullmq/monitor/BullBoard';
 import banRequests from './middlewares/ban-requests';
 import connectGameMongoose from './models/game-mongo';
 import eaglesRouter from './api/eagles';
-import customLog from '$shared/utils/customLog';
 
 const startApp = async (): Promise<void> => {
     const app = express();
-    const port = Number(process.env.PORT) || 8000;
+    const port = process.env.PORT || 8000;
 
     app.use(banRequests);
     app.get(['/index.html', '/'], IndexRoutes);
-    const staticPath = path.resolve(__dirname, '../../build/');
+    const staticPath = path.resolve(__dirname, '../build/');
     app.use(cors({ allowedHeaders: '*', methods: '*', origin: '*' }));
     app.use(express.static(staticPath));
 
@@ -99,16 +98,16 @@ const startApp = async (): Promise<void> => {
     app.use(healthRouter);
 
     if (process.env.NODE_ENV === 'development') {
-        customLog('Starting in development mode', 'brightGreen');
-        const { createServer } = await import('http');
-        const { Server } = await import('@colyseus/core');
-        const basicAuth = (await import('express-basic-auth')).default;
-        const { monitor } = await import('@colyseus/monitor');
-        const { WebSocketTransport } = await import('@colyseus/ws-transport');
-        const FightRoom = (await import('./game/FightRoom')).default;
-        const MatchmakingRoom = (await import('./game/MatchmakingRoom')).default;
-        const GameApiRouter = (await import('./game/api/index')).default;
-        const DuckModel = (await import('./game/models/duck/index')).default;
+        console.log('Starting in development mode');
+        const { createServer } = require('http');
+        const { Server } = require('@colyseus/core');
+        const basicAuth = require('express-basic-auth');
+        const { monitor } = require('@colyseus/monitor');
+        const { WebSocketTransport } = require('@colyseus/ws-transport');
+        const FightRoom = require('./game/FightRoom').default;
+        const MatchmakingRoom = require('./game/MatchmakingRoom').default;
+        const GameApiRouter = require('./game/api/index').default;
+        const DuckModel = require('./game/models/duck/index').default;
 
         const gameServer = new Server({
             transport: new WebSocketTransport({
@@ -122,13 +121,13 @@ const startApp = async (): Promise<void> => {
 
         app.use('/api/game', GameApiRouter);
         app.use('/colyseus/monitor', basicAuth({ users: { monitor: '7Ld64Dyr9pd6kIZq' }, challenge: true }), monitor());
-        customLog(`Colyseus monitor dashboard available at http://localhost:${port}/colyseus/monitor`, 'green');
+        console.log(`Colyseus monitor dashboard available at http://localhost:${port}/colyseus/monitor`);
         app.use(
             bullBoard.PATH,
             basicAuth({ users: { monitor: 'MjCh3cc4raokNYmO' }, challenge: true }),
             bullBoard.serverAdapter.getRouter(),
         );
-        customLog(`Bull dashboard available at http://localhost:${port}${bullBoard.PATH}`, 'green');
+        console.log(`Bull dashboard available at http://localhost:${port}${bullBoard.PATH}`);
 
         gameServer.define('MatchmakingRoom', MatchmakingRoom);
         gameServer.define('FightRoom', FightRoom);
@@ -137,7 +136,7 @@ const startApp = async (): Promise<void> => {
             () => {
                 app.get('*', IndexRoutes);
                 gameServer.listen(port).then(() => {
-                    customLog(`Ducks backend at http://localhost:${port}`, 'green');
+                    console.log(`Ducks backend at http://localhost:${port}`);
                 });
             },
             (e) => {
@@ -145,15 +144,15 @@ const startApp = async (): Promise<void> => {
             },
         );
 
-        await import('./game/bullmq/index');
+        require('./game/bullmq/index');
         // balanceTest();
     } else {
-        customLog('Starting in production mode', 'green');
+        console.log('Starting in production mode');
         connectGameMongoose().catch(console.error);
         app.get('*', IndexRoutes);
         Sentry.setupExpressErrorHandler(app);
         app.listen(port, () => {
-            customLog(`Ducks backend prd at http://localhost:${port}`, 'green');
+            console.log(`Ducks backend prd at http://localhost:${port}`);
         });
     }
 };

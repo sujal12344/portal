@@ -2,6 +2,8 @@ import { Trans } from 'react-i18next';
 
 import Text from '$/components/common/Text';
 
+import st from './TabFarming.module.scss';
+
 const GUIDE_TEXT = (animal: string, dockingPrice: number, duckingPriceWithCuppon: number): JSX.Element[] => [
     <Trans
         key="1"

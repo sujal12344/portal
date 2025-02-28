@@ -59,6 +59,7 @@ function LoginPage(props: {
     const startMMLogin = (e) => {
         e.preventDefault();
         actions.startMMLogin();
+        console.log('here');
     };
 
     const startTelegramLogin = (e) => {

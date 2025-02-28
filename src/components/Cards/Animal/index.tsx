@@ -3,7 +3,8 @@ import { FC, ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ANIMAL_PROPERTIES } from '$shared/constants';
-import { AllAnimalProps, AnimalColorsProps, AnimalType } from '$shared/types/animals';
+import { isBirthdayEvent } from '$shared/domain/events';
+import { AllAnimalProps, AnimalColorsProps, AnimalType, IAnimalsParamsFromGenotype } from '$shared/types/animals';
 
 import AnimalTags from '$/components/animal/AnimalTags';
 import { Props as ButtonProps } from '$/components/common/Button';

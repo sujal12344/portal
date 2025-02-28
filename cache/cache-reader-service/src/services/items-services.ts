@@ -1,5 +1,6 @@
 import { withFallbackPaging } from '../domain/api';
 import NotFoundException from '../exceptions/NotFoundException';
+import { Nft } from '../../../cache-common/models';
 import itemsRepository from '../repository/items-repository';
 import type { Internal, External, ItemsFilters, Paged, Pagination, Sort } from '../types';
 

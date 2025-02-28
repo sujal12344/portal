@@ -9,7 +9,7 @@ import './SwalWrapper.scss';
 
 const swal = withReactContent(Swal);
 
-async function openSwalWrapper(
+function OpenSwalWrapper(
     type: SwalType = SwalType.Simple,
     data: SwalWrapperExtendedInterface | Record<string, any> = {},
 ) {
@@ -26,4 +26,4 @@ async function openSwalWrapper(
     }
 }
 
-export default openSwalWrapper;
+export default OpenSwalWrapper;

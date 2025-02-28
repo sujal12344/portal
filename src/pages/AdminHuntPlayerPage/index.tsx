@@ -109,8 +109,16 @@ const AdminHuntPlayerPage = (): JSX.Element => {
                 {data?.eggsCalendar?.map((date) => (
                     <div className={st.tableRow} key={date.date}>
                         <div className={st.td}>
-                            <Link to={`${ROUTES.ADMIN_HUNT_CAUGHT_EGGS}/?addressId=${address}&date=${date._id}`}>
-                                {date._id}
+                            <Link
+                                to={`${ROUTES.ADMIN_HUNT_CAUGHT_EGGS}/?addressId=${address}&date=${
+                                    // eslint-disable-next-line no-underscore-dangle
+                                    date._id
+                                }`}
+                            >
+                                {
+                                    // eslint-disable-next-line no-underscore-dangle
+                                    date._id
+                                }
                             </Link>
                         </div>
                         <div className={st.td}>

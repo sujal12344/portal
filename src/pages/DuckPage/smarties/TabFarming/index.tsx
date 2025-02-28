@@ -25,6 +25,11 @@ import st from './TabFarming.module.scss';
 import pricesAndBalanceService from '$/services/api/prices-and-balance';
 import useAuth from '$/hooks/useAuth';
 
+interface IAsset {
+    assetId: string;
+    assetValue: number;
+}
+
 const TabFarming: FC<{ owner: string }> = ({ owner }) => {
     const { nftId } = useParams<{ nftId: string }>();
     const { t } = useTranslation();

@@ -3,6 +3,7 @@ import { Model, Schema } from 'mongoose';
 import { cacheMongoose } from '../../../models/mongo';
 
 // TODO: Maybe referencing through 'this' could help eliminate this suppression
+/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const lru: { ttl: number; data: any[] } = {
     ttl: 0,
@@ -22,6 +23,7 @@ interface IMarketplace {
     updatedAt: number;
 }
 
+// eslint-disable-next-line no-undef
 interface IMarketplaceDocument extends IMarketplace, Document {}
 
 interface IMarketplaceModel extends Model<IMarketplaceDocument> {
