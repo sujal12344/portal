@@ -35,6 +35,7 @@ export default tseslint.config({
         'dev-mongo/**/*',
         'cache/**/*',
         'health-check',
+        '**/*.test.*',
     ],
     rules: {
         // '@typescript-eslint/no-unsafe-argument': 'error', // Need be integrated in a separated branch
