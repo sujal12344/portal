@@ -25,7 +25,6 @@ const useEagleHatchPrice = (): eggint => {
     );
 
     const { lastEagleHatchPrice, eagleAmount } = eagleData || {};
-    console.log('lastEagleHatchPrice', lastEagleHatchPrice, eagleAmount);
     if (eagleAmount === 0) {
         return 1.05e9 as integer; // first eagle price
     }
