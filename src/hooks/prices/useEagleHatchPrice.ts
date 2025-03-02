@@ -18,7 +18,7 @@ const useEagleHatchPrice = (): eggint => {
                 eaglesIncubatorService.fetchLastAnimalHatchPrice(),
                 eaglesIncubatorService.fetchAnimalAmount(),
             ]);
-            return { lastEagleHatchPrice, eagleAmount: 0 };
+            return { lastEagleHatchPrice, eagleAmount };
         },
         { staleTime: Infinity },
     );
