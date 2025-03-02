@@ -16,7 +16,7 @@ const HatchEaglePage = (): JSX.Element => {
     const { hatchingEagles = [], lastBlock = {}, updatePageData, buyEagle } = usePageData();
     const eagleHatchPrice = useEagleHatchPrice();
     const isEagleEnabled = useFeatureFlag('EAGLE_ENABLED');
-
+    console.log('isEagleEnabled', isEagleEnabled, eagleHatchPrice);
     if (!isEagleEnabled) {
         return <Redirect to={ROUTES.HATCH_DUCK} />;
     }
