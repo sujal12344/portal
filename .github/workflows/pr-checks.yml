@@ -27,7 +27,7 @@ jobs:
   check-changes:
     name: Changes
     runs-on: checks
-    if: github.event.pull_request.draft == false
+    if: github.event.pull_request.draft != true 
     needs: [fail_if_pull_request_is_draft]
     container:
       image: tkhoa2711/debian-curl
