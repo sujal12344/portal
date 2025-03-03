@@ -103,7 +103,7 @@ const SelectDuckModal = (): JSX.Element => {
     const [currentModelType, setCurrentModelType] = useRecoilState(duckListModalTypeAtom);
     const availableDucks = useGetAvailableDucks();
     const forbiddenCombinationHeadTypes = ['HEAD', 'HELMET', 'MASK'];
-    const lowerCaseType = artefact?.type?.replace('-', '_').toLowerCase();
+    const lowerCaseType = artefact?.name?.replace('-', '_').toLowerCase();
 
     const isOpen = Object.values(DUCK_LIST_MODAL_TYPE).some((modal) => modal === currentModelType);
     const onCloseModal = () => setCurrentModelType(DUCK_LIST_MODAL_TYPE.NONE);
@@ -113,21 +113,22 @@ const SelectDuckModal = (): JSX.Element => {
         currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY
     ) {
         const artefactType = Object.entries(WEARABLE_ITEM_GROUP).find((item) => item[0] === artefact?.type);
-        ducklist = availableDucks.filter((duck: IDuckDetailsV2) =>
-            duck.connections?.every(
-                (con) =>
-                    artefactType &&
-                    artefactType[1] !== con.type &&
-                    !(
-                        forbiddenCombinationHeadTypes.includes(con.type) &&
-                        forbiddenCombinationHeadTypes.includes(artefactType[1])
-                    ),
-            ) &&
-            !duck.name.endsWith('-JU') &&
-            currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY
-                ? !duck.genotype.split('-')[1].startsWith('G')
-                : null,
+        ducklist = availableDucks.filter(
+            (duck: IDuckDetailsV2) =>
+                duck.connections?.every(
+                    (con) =>
+                        artefactType &&
+                        artefactType[1] !== con.type &&
+                        !(
+                            forbiddenCombinationHeadTypes.includes(con.type) &&
+                            forbiddenCombinationHeadTypes.includes(artefactType[1])
+                        ),
+                ) && !duck.name.endsWith('-JU'),
         );
+
+        if (currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY) {
+            ducklist = ducklist.filter((duck) => !duck.genotype.split('-')[1].startsWith('G'));
+        }
     } else if (currentModelType === DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_POTION) {
         ducklist = availableDucks.filter((duck) => duck.farmingParams?.stakedBefore);
     }

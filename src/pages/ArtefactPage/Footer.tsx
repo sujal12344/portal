@@ -129,6 +129,18 @@ const Footer = (): JSX.Element | null => {
             );
         }
 
+        if (isMirror) {
+            return (
+                <div className="price-card">
+                    <SelectDuckButton
+                        transKey="artefact.modal.select_duck_to_copy.title"
+                        modelType={DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY}
+                    />
+                    <OpenAuctionPanelButton />
+                </div>
+            );
+        }
+
         if (isUsableOnDuck) {
             return (
                 <div className="price-card">
@@ -138,18 +150,6 @@ const Footer = (): JSX.Element | null => {
                     />
                     <OpenAuctionPanelButton />
                     {craftButton}
-                </div>
-            );
-        }
-
-        if (isMirror) {
-            return (
-                <div className="price-card">
-                    <SelectDuckButton
-                        transKey="artefact.modal.select_duck_to_copy.title"
-                        modelType={DUCK_LIST_MODAL_TYPE.SELECT_DUCK_TO_COPY}
-                    />
-                    <OpenAuctionPanelButton />
                 </div>
             );
         }
