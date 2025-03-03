@@ -18,12 +18,14 @@ import startDataStateSync from './sync/data-state-sync';
 import startMainCacheSync from './sync/main-sync';
 import { startNftsSync } from './sync/nfts-sync';
 import startTransactionsSync from './sync/transactions-sync';
+import EaglesAchievementsProcessor from './services/achievements/EaglesAchievementsProcessor';
 
 const ducksAchievementsProcessor = DucksAchievementsProcessor.getInstance();
 const turtlesAchievementsProcessor = TurtlesAchievementsProcessor.getInstance();
 const caninesAchievementsProcessor = CaninesAchievementsProcessor.getInstance();
 const felinesAchievementsProcessor = FelinesAchievementsProcessor.getInstance();
 const mutantsAchievementsProcessor = MutantsAchievementsProcessor.getInstance();
+const eaglesAchievementsProcessor = EaglesAchievementsProcessor.getInstance();
 const ducklingsProcessor = DucklingsProcessor.getInstance();
 const recoveryBlocksCount = 100;
 
@@ -47,6 +49,7 @@ const startSync = async () => {
         caninesAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
         felinesAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
         mutantsAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
+        eaglesAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
     ]);
     await Promise.all([
         ducklingsProcessor.setup({ currentHeight: currentNftHeight }),
