@@ -26,7 +26,6 @@ const EGG_ASSET_ID = getAssetID('EGG');
 const SPICE_ASSET_ID = getAssetID('SPICE');
 const OLD_EGG_ASSET_ID = getAssetID('OLD_EGG');
 const BTC_ASSET_ID = getAssetID('BTC');
-const USDT_ASSET_ID = getAssetID('USDT');
 const ETH_ASSET_ID = getAssetID('ETH');
 const PETE_ASSET_ID = getAssetID('PETE');
 const STREET_ASSET_ID = getAssetID('STREET');
@@ -38,7 +37,7 @@ const EGGPOINT_ASSET_ID = getAssetID('EGGPOINT');
 const DUXPLORER_ASSET_ID = getAssetID('DUXPLORER');
 const PUZZLE_ASSET_ID = getAssetID('PUZZLE');
 
-export const TOKEN_INFO: Record<keyof Assets, TokenInfo> = {
+export const TOKEN_INFO: Record<Exclude<keyof Assets, 'USDT'>, TokenInfo> = {
     WAVES: {
         assetId: null,
         decimals: DECIMALS.WAVES,
@@ -50,12 +49,6 @@ export const TOKEN_INFO: Record<keyof Assets, TokenInfo> = {
         decimals: DECIMALS.OLD_EGG,
         title: 'OLD_EGG',
         cover: '/static/img/token/egg.svg',
-    },
-    USDT: {
-        assetId: USDT_ASSET_ID,
-        decimals: DECIMALS.USDT,
-        title: 'USDT',
-        cover: '/static/img/token/usdt.svg',
     },
     XTN: {
         assetId: XTN_ASSET_ID,
@@ -151,11 +144,10 @@ const createTokenBalance =
         price,
     });
 
-const TOKEN_BALANCE: Record<keyof Assets, (balance: integer, price?: number) => TokenBalance> = {
+const TOKEN_BALANCE: Record<Exclude<keyof Assets, 'USDT'>, (balance: integer, price?: number) => TokenBalance> = {
     WAVES: createTokenBalance('WAVES'),
     EGG: createTokenBalance('EGG'),
     OLD_EGG: createTokenBalance('OLD_EGG'),
-    USDT: createTokenBalance('USDT'),
     XTN: createTokenBalance('XTN'),
     ETH: createTokenBalance('ETH'),
     BTC: createTokenBalance('BTC'),
@@ -192,7 +184,6 @@ abstract class CommonPricesBalanceService {
     MANTLE_PRICE: eggint = int(1e8);
 
     getTokenDetail = (asset: keyof Assets) => TOKEN_BALANCE[asset];
-
     /**
      * Returns the balance of an asset
      * @param {string} address
@@ -261,7 +252,6 @@ abstract class CommonPricesBalanceService {
 
         return { price, decimals, error };
     }
-
     /**
      * Returns the price of the egg price in dollars
      * @return Promise<number>
@@ -270,7 +260,6 @@ abstract class CommonPricesBalanceService {
         const { decimals, price } = await this.getAssetPrice('EGG');
         return price / decimals;
     };
-
     /**
      * Returns the price of the waves price in dollars
      * @return Promise<number>
@@ -314,7 +303,7 @@ abstract class CommonPricesBalanceService {
     getEggToAssetPrice = (amount: number, fromAssetId: string) =>
         this.getAssetToAssetPrice(amount, fromAssetId, ASSET.PRODUCTION.EGG);
     getAssetToDollarPrice = async (toAsset: keyof Assets) => {
-        const { decimals, price } = await this.getAssetPrice('USDT', toAsset);
+        const { decimals, price } = await this.getAssetPrice(toAsset);
         return price / decimals;
     };
 
@@ -341,7 +330,6 @@ abstract class CommonPricesBalanceService {
             return acc + amount;
         }, 0);
     };
-
     /**
      * Returns the balance of an asset
      * @param {string} assetId
@@ -375,7 +363,6 @@ abstract class CommonPricesBalanceService {
 
         return balance;
     };
-
     getAssetBalanceNumber =
         (assetId: assetId) =>
         async (address: addressId): Promise<integer> =>
@@ -392,8 +379,6 @@ abstract class CommonPricesBalanceService {
     getPuzzleBalance = this.getAssetBalanceNumber(PUZZLE_ASSET_ID);
 
     getXTNBalance = this.getAssetBalanceNumber(XTN_ASSET_ID);
-
-    getUSDTBalance = this.getAssetBalanceNumber(USDT_ASSET_ID);
 
     getDuxplorerCollectiveJsonData = async (): Promise<DuxplorerCollectiveStat[]> =>
         (await this.helperService.http.get(`${this.DUXPLORER_URL}/collective2/json`)).data;
@@ -595,9 +580,11 @@ abstract class CommonPricesBalanceService {
     calculateTurtleHatchPrice = (lastTurtlePrice: eggint): integer => {
         return this.couponsService.calculateDiscountedPrice(int(lastTurtlePrice), int(0));
     };
+
     calculateAnimalHatchPrice = (lastanimalPrice: eggint): integer => {
         return this.couponsService.calculateDiscountedPrice(int(lastanimalPrice), int(0));
     };
+
     calculatedTurtleHatchSpentCoupons = (lastTurtlePrice: eggint, availableCoupons: integer): integer => {
         return this.couponsService.calculateSpentCoupons(int(lastTurtlePrice + 2e6), availableCoupons);
     };

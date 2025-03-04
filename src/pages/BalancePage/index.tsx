@@ -10,7 +10,6 @@ const BalancePage: FC = () => (
         <TokenBalanceItem assetName="EGG" />
         <TokenBalanceItem assetName="WAVES" />
         <TokenBalanceItem assetName="SPICE" />
-        <TokenBalanceItem assetName="USDT" />
         <TokenBalancePeteItem assetName="PETE" />
         <TokenBalanceItem assetName="PUZZLE" />
 
