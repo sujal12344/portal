@@ -11,7 +11,7 @@ import {
 
 import { totalSizeOf } from '../domain/api';
 import type { Internal, Pagination, Sort } from '../types';
-import { join, joinSingle, order, paginateNew } from '../utils/aggregate-helpers';
+import { join, lookupAuction, joinSingle, order, paginateNew } from '../utils/aggregate-helpers';
 import { joinActiveAuction } from './canines-repository/utils';
 import { configService } from '../../../cache-common/ConfigService';
 import { ItemEntityProperPagination } from '../types/internal-entities';
@@ -225,8 +225,7 @@ const itemsRepository = {
                 },
             },
             ...joinSingle({ from: 'items-props', on: '$assetId=items-props.assetId', to: 'props' }),
-            ...joinSingle({ from: 'auctions', on: '$assetId=auctions.assetId', to: 'auction' }),
-            ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
+            ...lookupAuction(),
             ...joinSingle({ from: 'items-booster', on: '$nft.name=items-booster.name', to: 'booster' }),
             projectItem(),
             ...order(sort),

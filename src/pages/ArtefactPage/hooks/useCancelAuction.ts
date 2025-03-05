@@ -26,7 +26,6 @@ const useCancelAuction = (): {
     const { authType, userAddress } = useAuth();
     const { artefact: item } = usePageData();
     const invalidateQueryCache = useInvalidateQueryCache();
-
     const [disabledCancelAuctionBtn, setDisabledCancelAuctionBtn] = useRecoilState(disabledCancelAuctionBtnAtom);
 
     const cancelAuction = useEffectiveCallback(async () => {
@@ -74,7 +73,7 @@ const useCancelAuction = (): {
             swal.fire({
                 text: t('duckpage.auction.canceled'),
                 icon: 'success',
-                confirmButtonText: t('common.ok'),
+                confirmButtonText: 'OK',
             });
         } else {
             swal.close();

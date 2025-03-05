@@ -8,7 +8,7 @@ import {
 
 import { configService } from '../../../../cache-common/ConfigService';
 import type { Internal, Pagination, Sort, UserAnimalsFilters } from '../../types';
-import { join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
+import { join, lookupAuction, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
 import { exists, isAddress } from '../../utils/guards';
 import {
     countTurtlesWithSameProp,
@@ -61,10 +61,9 @@ const turtlesRepository = {
             { $match: { assetId: { $in: assetIds as any }, type: 'TRTL' } },
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             ...joinSingle({ from: 'turtle-props', on: '$assetId=turtle-props.assetId', to: 'props' }),
-            ...joinSingle({ from: 'auctions', on: '$assetId=auctions.assetId', to: 'auction' }),
+            ...lookupAuction(),
             ...joinTurtleConnections({ assetIdField: '$assetId' }),
             ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
-            ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
             projectTurtle(),
             ...order(sort),
             ...paginateNew(pagination),

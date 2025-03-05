@@ -9,7 +9,7 @@ import {
 import { configService } from '../../../../cache-common/ConfigService';
 import type { Internal, Pagination, Sort } from '../../types';
 import { UserMutantsFilters } from '../../types/mutants-api';
-import { join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
+import { join, lookupAuction, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
 import { exists, isAddress } from '../../utils/guards';
 import {
     countMutantsWithSameProp,
@@ -39,7 +39,7 @@ const mutantsRepository = {
             { $match: { assetId: { $in: assetIds as any }, type: 'MTNT' } },
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             ...joinSingle({ from: 'mutant-props', on: '$assetId=mutant-props.assetId', to: 'props' }),
-            ...joinSingle({ from: 'auctions', on: '$assetId=auctions.assetId', to: 'auction' }),
+            ...lookupAuction(),
             ...countMutantsWithSameProp({ to: 'animalWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countMutantsWithSameProp({
                 to: 'animalWithSameGenesTemplate',
@@ -48,7 +48,6 @@ const mutantsRepository = {
             }),
             ...joinMutantConnections({ assetIdField: '$assetId' }),
             ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
-            ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
             projectMutant(),
             ...order(sort),
             ...paginateNew(pagination),

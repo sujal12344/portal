@@ -109,3 +109,61 @@ export const paginateNew = (pagination: Pagination | undefined): PipelineStage[]
         },
     ];
 };
+
+export const joinAuctionData = () => {
+    return [
+        ...join({ from: 'auctions', on: '$assetId=auctions.assetId', to: 'auction' }),
+        { $unwind: { path: '$auction', preserveNullAndEmptyArrays: true } },
+
+        {
+            $lookup: {
+                from: 'bids',
+                localField: 'auction.auctionId',
+                foreignField: 'auctionId',
+                as: 'auction.bids',
+            },
+        },
+        {
+            $group: {
+                _id: '$_id',
+                doc: { $first: '$$ROOT' },
+                auctions: { $push: '$auction' },
+            },
+        },
+
+        {
+            $addFields: {
+                'doc.auction': {
+                    $filter: {
+                        input: '$auctions',
+                        as: 'item',
+                        cond: { $ne: ['$$item', null] },
+                    },
+                },
+            },
+        },
+        { $replaceRoot: { newRoot: '$doc' } },
+    ];
+};
+
+export const lookupAuction = () => {
+    return [
+        {
+            $lookup: {
+                from: 'auctions',
+                localField: 'assetId',
+                foreignField: 'assetId',
+                as: 'auction',
+            },
+        },
+        {
+            $addFields: {
+                auction: { $reverseArray: '$auction' },
+            },
+        },
+        {
+            $unset: ['auction._id', 'auction.__v'],
+        },
+        unwrapRelation('auction'),
+    ];
+};

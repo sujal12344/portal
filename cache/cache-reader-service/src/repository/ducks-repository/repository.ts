@@ -10,7 +10,16 @@ import {
 
 import { totalSizeOf } from '../../domain/api';
 import type { Internal, Pagination, Sort, UserDucksFilters } from '../../types';
-import { groupBy, join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
+import {
+    groupBy,
+    join,
+    lookupAuction,
+    joinSingle,
+    order,
+    paginateNew,
+    rebase,
+    when,
+} from '../../utils/aggregate-helpers';
 import { exists, isAddress } from '../../utils/guards';
 import {
     countDucksWithSameProp,
@@ -59,12 +68,11 @@ const ducksRepository = {
             { $match: { assetId: { $in: assetIds as any }, type: 'DUCK' } },
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             ...joinSingle({ from: 'duck-props', on: '$assetId=duck-props.assetId', to: 'props' }),
-            ...joinSingle({ from: 'auctions', on: '$assetId=auctions.assetId', to: 'auction' }),
+            ...lookupAuction(),
             ...countDucksWithSameProp({ to: 'animalWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countDucksWithSameProp({ to: 'animalWithSameGenesTemplate', path: 'props', propField: 'genesTemplate' }),
             ...joinDuckConnections({ assetIdField: '$assetId' }),
             ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
-            ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
             projectDuck(),
             ...order(sort),
             ...paginateNew(pagination),

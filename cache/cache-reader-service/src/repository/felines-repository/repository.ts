@@ -8,7 +8,7 @@ import {
 
 import { configService } from '../../../../cache-common/ConfigService';
 import type { Internal, Pagination, Sort, UserAnimalsFilters } from '../../types';
-import { join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
+import { join, lookupAuction, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
 import { exists, isAddress } from '../../utils/guards';
 import {
     countFelinesWithSameProp,
@@ -37,7 +37,7 @@ const felinesRepository = {
             { $match: { assetId: { $in: assetIds as any }, type: 'FELI' } },
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             ...joinSingle({ from: 'feline-props', on: '$assetId=feline-props.assetId', to: 'props' }),
-            ...joinSingle({ from: 'auctions', on: '$assetId=auctions.assetId', to: 'auction' }),
+            ...lookupAuction(),
             ...countFelinesWithSameProp({ to: 'animalWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countFelinesWithSameProp({
                 to: 'animalWithSameGenesTemplate',
@@ -46,7 +46,6 @@ const felinesRepository = {
             }),
             ...joinFelineConnections({ assetIdField: '$assetId' }),
             ...join({ from: 'locked-nfts', on: '$assetId=locked-nfts.assetId', to: 'locks' }),
-            ...join({ from: 'bids', on: '$auction.auctionId=bids.auctionId', to: 'auction.bids' }),
             projectFeline(),
             ...order(sort),
             ...paginateNew(pagination),

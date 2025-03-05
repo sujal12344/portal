@@ -8,7 +8,7 @@ import {
 
 import { configService } from '../../../../cache-common/ConfigService';
 import type { Internal, Pagination, Sort, UserAnimalsFilters } from '../../types';
-import { join, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
+import { join, joinAuctionData, joinSingle, order, paginateNew, rebase, when } from '../../utils/aggregate-helpers';
 import { exists, isAddress } from '../../utils/guards';
 import {
     countEaglesWithSameProp,
@@ -37,7 +37,7 @@ const eaglesRepository = {
             { $match: { assetId: { $in: assetIds as any }, type: 'EAGL' } },
             ...joinSingle({ from: 'nft-ownerships', on: '$assetId=nft-ownerships.assetId', to: 'ownership' }),
             ...joinSingle({ from: 'eagle-props', on: '$assetId=eagle-props.assetId', to: 'props' }),
-            ...joinSingle({ from: 'auctions', on: '$assetId=auctions.assetId', to: 'auction' }),
+            ...joinAuctionData(),
             ...countEaglesWithSameProp({ to: 'animalWithSameGenotype', path: 'props', propField: 'genotype' }),
             ...countEaglesWithSameProp({
                 to: 'animalWithSameGenesTemplate',

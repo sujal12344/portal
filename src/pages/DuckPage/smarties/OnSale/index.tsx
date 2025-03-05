@@ -36,7 +36,7 @@ const OnSale: FC = () => {
     const { data: duckData } = useDuckDetailsV2(animalType === AnimalType.DUCKS ? nftId : '');
     const { data: turtleData } = useTurtleDetailsV2(animalType === AnimalType.TURTLES ? nftId : '');
     const { data: animalData } = useAnimalDetailsV2(
-        animalType === AnimalType.CANINES || animalType === AnimalType.FELINES ? nftId : '',
+        animalType !== AnimalType.DUCKS && animalType !== AnimalType.TURTLES ? nftId : '',
         animalType,
     );
     const onSale = duckData?.onSale || turtleData?.onSale || animalData?.onSale;
