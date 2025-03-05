@@ -127,7 +127,7 @@ const mutantsRepository = {
         assetId: string;
         type: string;
         boostValue: number;
-        connectedAt: Date;
+        connectedAt?: Date;
     }): Promise<void> => {
         await MutantConnectionModel.updateOne(
             { animalId: connection.animalId, assetId: connection.assetId },

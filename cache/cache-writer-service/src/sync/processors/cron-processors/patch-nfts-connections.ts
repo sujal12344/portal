@@ -31,17 +31,16 @@ const patchNftsConnections = async () => {
         connectedNfts.map(async ({ key, value }) => {
             const itemType = key.replace(/^[^_]*(_.*)"/, '$1');
             const animalId = key.split('_')[0];
-            const connectedAt = new Date();
             const assetId = value as string;
 
-            await upsertConnections(assetId, animalId, itemType, connectedAt);
+            await upsertConnections(assetId, animalId, itemType);
         });
     } catch (error) {
         console.error('nft not found', error);
     }
 };
 
-const upsertConnections = async (assetId: string, animalId: string, itemType: string, connectedAt: Date) => {
+const upsertConnections = async (assetId: string, animalId: string, itemType: string) => {
     try {
         const assetIds = [assetId, animalId];
         const nftsData = await NftsModel.find({ assetId: { $in: assetIds } }).exec();
@@ -64,7 +63,7 @@ const upsertConnections = async (assetId: string, animalId: string, itemType: st
 
         const repository = connectionsModelMap[animalType as AnimalPrefixes];
 
-        await repository.upsertConnection({ assetId, animalId, type: itemType, connectedAt, boostValue });
+        await repository.upsertConnection({ assetId, animalId, type: itemType, boostValue });
     } catch (error) {
         console.error('Some data not found', error, `itemId: ${assetId}, animalId: ${animalId}`);
     }

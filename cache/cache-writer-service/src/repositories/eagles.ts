@@ -69,7 +69,8 @@ const eaglesRepository = {
         animalId: string;
         assetId: string;
         type: string;
-        connectedAt: Date;
+        boostValue: number;
+        connectedAt?: Date;
     }): Promise<void> => {
         await EagleConnectionModel.updateOne(
             { animalId: connection.animalId, assetId: connection.assetId },

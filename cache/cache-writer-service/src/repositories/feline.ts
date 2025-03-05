@@ -70,7 +70,7 @@ const felinesRepository = {
         assetId: string;
         type: string;
         boostValue: number;
-        connectedAt: Date;
+        connectedAt?: Date;
     }): Promise<void> => {
         await FelineConnectionModel.updateOne(
             { animalId: connection.animalId, assetId: connection.assetId },
