@@ -76,7 +76,7 @@ export enum EHuntEggRewardStatus {
 export type AdminHuntDailyCaughtEggsReward = {
     _id: string;
     date: Date;
-    eggIds: string[];
+    paidEggs: string[];
     cheats: ICheat[];
     status: EHuntEggRewardStatus;
     submittedAdminAddress: string;
