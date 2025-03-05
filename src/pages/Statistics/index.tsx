@@ -37,6 +37,7 @@ const statisticsTabs = [
     { key: 'wallets', label: 'Wallets', component: WalletsStatistics },
     { key: 'dapps_list', label: 'Dapps', component: DappsList },
     { key: 'ranking', label: 'Ranking', component: RankingStatistics },
+    { key: 'staked', label: 'Staked', component: StakedStatistics },
 ];
 
 const Pool: FC = () => {

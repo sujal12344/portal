@@ -1896,6 +1896,25 @@
         },
         "wallets": {
             "users_with_nft": "Number of users who own NFTs"
+        },
+        "experience_ranking": {
+            "title": "Players Experience",
+            "error": "Erro on loading ranking data, try again later"
+        },
+        "staked": {
+            "canine": {
+                "locked": "Locked WAVES",
+                "locked_fp": "WAVES / FP"
+            },
+            "feline": {
+                "locked": "Locked PETE",
+                "locked_fp": "PETE / FP"
+            },
+            "buttons": {
+                "transfer": "Transfer Rewards",
+                "claim_pete": "Claim PETE",
+                "claim_and_liquidate": "Claim and Liquidate"
+            }
         }
     },
     "pool": {

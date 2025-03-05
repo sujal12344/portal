@@ -41,30 +41,20 @@ const Ranking: FC = () => {
 
                 // Using NODE_URL from your URL configuration
                 const apiUrl = `${NODE_URL}/addresses/data/${address}?matches=.*(experience).*`;
-                console.log('Fetching from:', apiUrl);
 
                 const response = await fetch(apiUrl);
-                console.log('API Response status:', response.status);
 
                 if (!response.ok) {
                     const errorText = await response.text();
                     console.error('API Error Response:', errorText);
-                    throw new Error(`HTTP error! Status: ${response.status}`);
                 }
 
                 const data: ApiResponse[] = await response.json();
-                console.log('Raw API response:', data);
-
-                if (!Array.isArray(data)) {
-                    throw new Error('Invalid API response format: expected array');
-                }
 
                 const formattedData = data
                     .filter((item): item is ApiResponse => {
                         const isValid = item.key && typeof item.value === 'number';
-                        if (!isValid) {
-                            console.log('Filtered out invalid item:', item);
-                        }
+
                         return !!isValid;
                     })
                     .map((item) => ({
@@ -77,7 +67,6 @@ const Ranking: FC = () => {
                         rank: index + 1,
                     }));
 
-                console.log('Formatted data:', formattedData);
                 setRankingData(formattedData);
             } catch (error) {
                 const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
@@ -100,17 +89,14 @@ const Ranking: FC = () => {
 
     return (
         <div className={st.tableContainer}>
-            <h2 className={st.title}>{t('User Experience Ranking')}</h2>
+            <h2 className={st.title}>{t('statistics.experience_ranking.title')}</h2>
 
             <div className={st.statsTable}>
-                {loading && <Spinner color="dark">Loading...</Spinner>}
+                {loading && <Spinner color="dark">{t('common.loading')}...</Spinner>}
                 {error && (
                     <div className={st.error} style={{ color: 'red', padding: '1rem' }}>
-                        Error loading ranking data: {error}
+                        {t('statistics.experience_ranking.error')}
                     </div>
-                )}
-                {!loading && !error && rankingData.length === 0 && (
-                    <div className={st.noData}>{t('No ranking data available')}</div>
                 )}
                 {!loading && !error && rankingData.length > 0 && (
                     <Table bordered responsive hover variant="dark">
@@ -141,7 +127,7 @@ const Ranking: FC = () => {
                         onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
                         disabled={currentPage === 1}
                     >
-                        Previous
+                        {t('common.previous')}
                     </Button>
                     <span>{`Page ${currentPage} of ${totalPages}`}</span>
                     <Button
@@ -149,7 +135,7 @@ const Ranking: FC = () => {
                         onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
                         disabled={currentPage === totalPages}
                     >
-                        Next
+                        {t('common.next')}
                     </Button>
                 </div>
             )}
