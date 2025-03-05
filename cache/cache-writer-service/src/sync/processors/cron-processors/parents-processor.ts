@@ -15,6 +15,7 @@ const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAP
 const CANINES_BREEDER_DAPP_ADDRESS = configService.getValue('CANINES_BREEDER_DAPP_ADDRESS');
 const FELINES_BREEDER_DAPP_ADDRESS = configService.getValue('FELINES_BREEDER_DAPP_ADDRESS');
 const EAGLES_BREEDER_DAPP_ADDRESS = configService.getValue('EAGLES_BREEDER_DAPP_ADDRESS');
+const MUTANTS_BREEDER_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS');
 
 const NODE_URL = configService.getValue('NODE_URL');
 
@@ -35,6 +36,7 @@ async function fetchData(endpoint: string, breederDapp: string) {
 
 export const fetchParentData = (breederDapp: string) => fetchData('parent%7C_di', breederDapp);
 export const fetchChildrenData = (breederDapp: string) => fetchData(`_children`, breederDapp);
+export const fetchMutantChildrenData = () => fetchData(`_children`, MUTANTS_BREEDER_DAPP_ADDRESS);
 export const fetchDucklingData = () => fetchData('parent%7C_duckling', DUCK_BREEDER_DAPP_ADDRESS);
 
 const processDuckling = async (duck: DuckProps, ducklingData: Array<{ key: string; value: string }>) => {
@@ -72,6 +74,7 @@ export async function proccessAnimal(
     parentData: StateData[],
     childrenData: StateData[],
     repository: Exclude<AnimalsRepository, typeof mutantsRepository>,
+    mutantChildrenData?: StateData[],
     isDuck = false,
 ) {
     try {
@@ -96,7 +99,13 @@ export async function proccessAnimal(
                 !isDuck,
             );
         }
-        const children = childrenData.find((data) => data.key.includes(`${animal.assetId}_children`));
+
+        let children;
+        if (animal.generation === 'O') {
+            children = mutantChildrenData.find((data) => data.key.includes(`${animal.assetId}_children`));
+        } else {
+            children = childrenData.find((data) => data.key.includes(`${animal.assetId}_children`));
+        }
         const canBreed = animal.generation !== 'J' && !Number(children?.value); // 0 = true; 1 = false
 
         await repository.upsertCanBreed(animal.assetId, canBreed);
@@ -108,18 +117,19 @@ export async function proccessAnimal(
 export async function parentsToDuckProcessor() {
     console.log('=== Parents To Ducks Processor ===');
     try {
-        const [ducks, parentData, ducklingData, childrenData] = await Promise.all([
+        const [ducks, parentData, ducklingData, childrenData, mutantChildrenData] = await Promise.all([
             ducksRepository.getAllDuckProps(),
             fetchParentData(DUCK_BREEDER_DAPP_ADDRESS),
             fetchDucklingData(),
             fetchChildrenData(DUCK_BREEDER_DAPP_ADDRESS),
+            fetchMutantChildrenData(),
         ]);
 
         await Promise.all(
             ducks.map((duck) => {
                 return {
                     ...processDuckling(duck, ducklingData),
-                    ...proccessAnimal(duck, parentData, childrenData, ducksRepository, true),
+                    ...proccessAnimal(duck, parentData, childrenData, ducksRepository, mutantChildrenData, true),
                 };
             }),
         );
@@ -132,15 +142,16 @@ export async function parentsToDuckProcessor() {
 export async function parentsToTurtleProcessor() {
     console.log('=== Parents To Turtle Processor ===');
     try {
-        const [turtles, parentData, childrenData] = await Promise.all([
+        const [turtles, parentData, childrenData, mutantChildrenData] = await Promise.all([
             turtlesRepository.getAllTurtlesProps(),
             fetchParentData(TURTLES_BREEDER_DAPP_ADDRESS),
             fetchChildrenData(TURTLES_BREEDER_DAPP_ADDRESS),
+            fetchMutantChildrenData(),
         ]);
 
         await Promise.all(
             turtles.map((turtle) => {
-                return proccessAnimal(turtle, parentData, childrenData, turtlesRepository);
+                return proccessAnimal(turtle, parentData, childrenData, turtlesRepository, mutantChildrenData);
             }),
         ).then(() => {
             console.log('=== All Turtles data updated ===');
