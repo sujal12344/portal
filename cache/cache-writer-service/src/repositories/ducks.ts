@@ -281,7 +281,7 @@ const ducksRepository = {
     },
 
     addFarmingPower: async (assetId: string, farmingPower: number): Promise<void> => {
-        await DuckPropsModel.updateOne({ assetId }, { $set: { farmingPower } }).exec();
+        await DuckPropsModel.updateOne({ assetId }, { $set: { farmingPower } }, { upsert: true }).exec();
     },
 
     removeFarmingPower: async (assetId: string): Promise<void> => {

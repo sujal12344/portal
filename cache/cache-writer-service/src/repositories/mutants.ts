@@ -180,7 +180,7 @@ const mutantsRepository = {
     },
 
     addFarmingPower: async (assetId: string, farmingPower: number): Promise<void> => {
-        await MutantPropsModel.updateOne({ assetId }, { $set: { farmingPower } }).exec();
+        await MutantPropsModel.updateOne({ assetId }, { $set: { farmingPower } }, { upsert: true }).exec();
     },
 
     removeFarmingPower: async (assetId: string): Promise<void> => {

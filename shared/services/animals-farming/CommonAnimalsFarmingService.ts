@@ -103,10 +103,8 @@ abstract class CommonAnimalsFarmingService extends AbstractDataFetcher {
                     },
                 };
             } else {
-                const farmingPower = calculateFpWithBasePower(animal.basePower, animal.rarity, woredItemsBoost);
                 return {
                     ...animal,
-                    farmingPower,
                     farmingParams: {
                         lastCheckFarmedAmount: globalInterest,
                         globalFarmingPower: global,

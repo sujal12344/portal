@@ -276,7 +276,7 @@ const eaglesRepository = {
     },
 
     addFarmingPower: async (assetId: string, farmingPower: number): Promise<void> => {
-        await EaglePropsModel.updateOne({ assetId }, { $set: { farmingPower } }).exec();
+        await EaglePropsModel.updateOne({ assetId }, { $set: { farmingPower } }, { upsert: true }).exec();
     },
 
     removeFarmingPower: async (assetId: string): Promise<void> => {

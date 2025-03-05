@@ -280,7 +280,7 @@ const caninesRepository = {
     },
 
     addFarmingPower: async (assetId: string, farmingPower: number): Promise<void> => {
-        await CaninePropsModel.updateOne({ assetId }, { $set: { farmingPower } }).exec();
+        await CaninePropsModel.updateOne({ assetId }, { $set: { farmingPower } }, { upsert: true }).exec();
     },
 
     removeFarmingPower: async (assetId: string): Promise<void> => {

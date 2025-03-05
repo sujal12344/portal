@@ -19,6 +19,7 @@ import processRental from './processors/rental-processor';
 import processShakeIt from './processors/shakeIt-processor';
 import processItemsFpBoost from './processors/processItemFpBoost';
 import processTransactionData from './processors/transaction-data-processor';
+import processNftsClaim from './processors/nft-claim-processor';
 
 const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
     if (value.update === 'append') {
@@ -41,6 +42,7 @@ const processUpdate = async (value: BlockchainUpdated): Promise<void> => {
                 processNftsUpdate(transactions),
                 processCraftNft(transactions),
                 processItemsFpBoost(transactions),
+                processNftsClaim(transactions),
             ]);
             await nftsBlockchainCursor.setHeight(value.height);
             console.log('nft height process update', value.height);
