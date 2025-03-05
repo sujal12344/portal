@@ -38,7 +38,7 @@ const CosmeticItems = ({
 
     const isMutant = animalType === AnimalType.MUTANTS;
     const allowedItems = ['PET', 'BACK', 'TAIL', 'ACCESSORY', 'HEAD', 'HELMET', 'MASK'];
-    const connections = useConnections(animalConnections, usersCosmetics, allowedItems);
+    const connections = useConnections(animalType, animalConnections, usersCosmetics, allowedItems);
 
     const isMutantFarming = (isMutant && animalDetails?.onFarming) || false;
     const isLocked = animalDetails?.onSale || (!isMutant && animalDetails?.onFarming) || isMutantFarming;
