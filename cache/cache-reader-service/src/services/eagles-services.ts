@@ -7,7 +7,7 @@ import type { External, Internal, Paged, Pagination, Sort, UserAnimalsFilters } 
 const convertEagleProps = (eagleProps: Internal.AnimalProps): External.AnimalProps => ({
     assetId: eagleProps.assetId,
     rarity: eagleProps.generation === 'J' ? 100 : calculateRarity(eagleProps.animalWithSameGenesTemplate),
-    canBreed: !eagleProps.offspring && eagleProps.generation !== 'J',
+    canBreed: eagleProps.canBreed,
     offspring: eagleProps.offspring,
     parents: eagleProps.parents,
     issueNumber: eagleProps.issueNumber,

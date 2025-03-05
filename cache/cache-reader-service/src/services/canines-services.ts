@@ -7,7 +7,7 @@ import type { External, Internal, Paged, Pagination, Sort, UserAnimalsFilters } 
 const convertCanineProps = (canineProps: Internal.AnimalProps): External.AnimalProps => ({
     assetId: canineProps.assetId,
     rarity: canineProps.generation === 'J' ? 100 : calculateRarity(canineProps.animalWithSameGenotype),
-    canBreed: !canineProps.offspring && canineProps.generation !== 'J',
+    canBreed: canineProps.canBreed,
     offspring: canineProps.offspring,
     parents: canineProps.parents,
     issueNumber: canineProps.issueNumber,

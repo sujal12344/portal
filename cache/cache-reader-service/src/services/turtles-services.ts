@@ -5,7 +5,7 @@ import type { External, Internal, Paged, Pagination, Sort, UserAnimalsFilters } 
 
 const convertTurtleProps = (turtleProps: Internal.TurtleProps): External.TurtleProps => ({
     assetId: turtleProps.assetId,
-    canBreed: !turtleProps.offspring && turtleProps.generation !== 'J',
+    canBreed: turtleProps.canBreed,
     offspring: turtleProps.offspring,
     parents: turtleProps.parents,
     issueNumber: turtleProps.issueNumber,

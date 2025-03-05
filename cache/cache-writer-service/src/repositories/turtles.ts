@@ -96,6 +96,7 @@ const turtlesRepository = {
         achievements = [],
         parents = [],
         basePower,
+        canBreed,
     }: { assetId: string } & Partial<TurtleProps>): Promise<void> => {
         await TurtlePropsModel.updateOne(
             { assetId },
@@ -111,6 +112,7 @@ const turtlesRepository = {
                     achievements,
                     parents,
                     basePower,
+                    canBreed,
                 },
             },
             { upsert: true },
@@ -142,7 +144,11 @@ const turtlesRepository = {
     },
 
     setParentingRelations: async (assetId: string, offspring: string): Promise<void> => {
-        await TurtlePropsModel.updateOne({ assetId }, { $set: { offspring } }, { upsert: true }).exec();
+        await TurtlePropsModel.updateOne(
+            { assetId },
+            { $set: { offspring, canBreed: false } },
+            { upsert: true },
+        ).exec();
         await TurtlePropsModel.updateOne({ assetId: offspring }, { $addToSet: { parents: assetId } }).exec();
     },
 
@@ -173,8 +179,22 @@ const turtlesRepository = {
         await TurtlePropsModel.bulkWrite(updateParams);
     },
 
-    updateOffspring: async (parent1: string, parent2: string, offspring: string, parents: string[]): Promise<void> => {
-        await TurtlePropsModel.updateMany({ assetId: { $in: [parent1, parent2] } }, { $set: { offspring } }).exec();
+    upsertCanBreed: async (assetId: string, canBreed): Promise<void> => {
+        await TurtlePropsModel.updateOne({ assetId }, { $set: { canBreed } }, { upsert: true }).exec();
+    },
+
+    updateOffspring: async (
+        parent1: string,
+        parent2: string,
+        offspring: string,
+        parents: string[],
+        canBreed?: boolean,
+    ): Promise<void> => {
+        const updateFields: { offspring: string; canBreed?: boolean } = { offspring };
+        if (canBreed !== undefined) {
+            updateFields.canBreed = canBreed;
+        }
+        await TurtlePropsModel.updateMany({ assetId: { $in: [parent1, parent2] } }, { $set: updateFields }).exec();
         await TurtlePropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
     },
 

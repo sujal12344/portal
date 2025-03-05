@@ -146,7 +146,6 @@ export interface PossibleMutant {
 export type TTagsMutantData = {
     assetDetails?: AssetDetails;
     bgColor?: string;
-    canBreed?: boolean;
     mutantNumber?: number | null;
     generationName?: string;
     generationNumber?: string;

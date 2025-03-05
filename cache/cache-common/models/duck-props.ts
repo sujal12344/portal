@@ -19,7 +19,7 @@ export interface DuckProps {
     veggBasePower?: number;
     farmingPower?: number;
     veggFarmingPower?: number;
-    mirrorDuckCanBreed?: boolean;
+    canBreed: boolean;
 }
 
 const { Types } = Schema;
@@ -33,6 +33,7 @@ const duckPropSchema = new Schema<DuckProps>({
     issueNumber: { type: Types.Number, index: true, sparse: true, unique: false },
     achievements: [{ type: Types.String, index: true, default: [] }],
     parents: [{ type: Types.String, index: true, default: [] }],
+    canBreed: { type: Types.Boolean, index: true, default: true },
     offspring: { type: Types.String, index: true, sparse: true },
     offspringIsDuckling: { type: Types.Boolean, default: false },
     grownFrom: { type: Types.String, required: false, index: true, sparse: true },
@@ -43,7 +44,6 @@ const duckPropSchema = new Schema<DuckProps>({
     veggBasePower: { type: Types.Number },
     farmingPower: { type: Types.Number },
     veggFarmingPower: { type: Types.Number },
-    mirrorDuckCanBreed: { type: Types.Boolean },
 });
 
 const DuckPropsModel = model<DuckProps>('DuckProps', duckPropSchema, 'duck-props');

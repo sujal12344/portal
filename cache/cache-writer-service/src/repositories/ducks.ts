@@ -93,7 +93,7 @@ const ducksRepository = {
         issueNumber,
         achievements = [],
         parents = [],
-        mirrorDuckCanBreed,
+        canBreed,
     }: { assetId: string } & Partial<DuckProps>): Promise<void> => {
         await DuckPropsModel.updateOne(
             { assetId },
@@ -109,7 +109,7 @@ const ducksRepository = {
                     issueNumber,
                     achievements,
                     parents,
-                    mirrorDuckCanBreed,
+                    canBreed,
                 },
             },
             { upsert: true },
@@ -144,16 +144,12 @@ const ducksRepository = {
     },
 
     setParentingRelations: async (assetId: string, offspring: string): Promise<void> => {
-        await DuckPropsModel.updateOne(
-            { assetId },
-            { $set: { offspring }, $unset: { mirrorDuckCanBreed: '' } },
-            { upsert: true },
-        ).exec();
+        await DuckPropsModel.updateOne({ assetId }, { $set: { offspring, canBreed: false } }, { upsert: true }).exec();
         await DuckPropsModel.updateOne({ assetId: offspring }, { $addToSet: { parents: assetId } }).exec();
     },
 
-    upsetMirrorDuckCanBreed: async (assetId: string, mirrorDuckCanBreed): Promise<void> => {
-        await DuckPropsModel.updateOne({ assetId }, { $set: { mirrorDuckCanBreed } }, { upsert: true }).exec();
+    upsertCanBreed: async (assetId: string, canBreed): Promise<void> => {
+        await DuckPropsModel.updateOne({ assetId }, { $set: { canBreed } }, { upsert: true }).exec();
     },
 
     removeOne: async (assetId: string): Promise<void> => {
@@ -255,12 +251,17 @@ const ducksRepository = {
         offspring: string,
         parents: string[],
         isDuckling = false,
+        canBreed?: boolean,
     ): Promise<void> => {
-        await DuckPropsModel.updateMany(
-            { assetId: { $in: [parent1, parent2] } },
-            { $set: { offspring, offspringIsDuckling: isDuckling } },
-        ).exec();
-        await DuckPropsModel.updateOne({ assetId: offspring }, { $set: { parents, mirrorDuckCanBreed: false } }).exec();
+        const updateFields: { offspring: string; offspringIsDuckling; canBreed?: boolean } = {
+            offspring,
+            offspringIsDuckling: isDuckling,
+        };
+        if (canBreed !== undefined) {
+            updateFields.canBreed = canBreed;
+        }
+        await DuckPropsModel.updateMany({ assetId: { $in: [parent1, parent2] } }, { $set: updateFields }).exec();
+        await DuckPropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
     },
 
     updateMutantOffspring: async (offspring: string, parent: string): Promise<void> => {

@@ -1,7 +1,8 @@
 import express from 'express';
-import {
+import parentsProcessor, {
     parentsToCanineProcessor,
     parentsToDuckProcessor,
+    parentsToEagleProcessor,
     parentsToFelineProcessor,
     parentsToTurtleProcessor,
 } from '../sync/processors/cron-processors/parents-processor';
@@ -9,11 +10,10 @@ import {
 const parentsRouter = express.Router();
 
 parentsRouter.patch('/parents-to-ducks', async (req, res) => {
-    const { resetMirrored } = req.body;
     try {
         console.log('START - PARENTS TO DUCKS PROCESSOR');
 
-        await parentsToDuckProcessor(resetMirrored);
+        await parentsToDuckProcessor();
 
         return res.status(200).json({ message: 'Parents to ducks processor finished successfully!' });
     } catch (err) {
@@ -52,6 +52,30 @@ parentsRouter.patch('/parents-to-felines', async (req, res) => {
         await parentsToFelineProcessor();
 
         return res.status(200).json({ message: 'Parents to felines processor finished successfully!' });
+    } catch (err) {
+        res.status(500).json(err);
+    }
+});
+
+parentsRouter.patch('/parents-to-eagles', async (req, res) => {
+    try {
+        console.log('START - PARENTS TO EAGLES PROCESSOR');
+
+        await parentsToEagleProcessor();
+
+        return res.status(200).json({ message: 'Parents to eagles processor finished successfully!' });
+    } catch (err) {
+        res.status(500).json(err);
+    }
+});
+
+parentsRouter.patch('/all-parents', async (req, res) => {
+    try {
+        console.log('START - PARENTS PROCESSOR');
+
+        await parentsProcessor();
+
+        return res.status(200).json({ message: 'Parents processor finished successfully!' });
     } catch (err) {
         res.status(500).json(err);
     }

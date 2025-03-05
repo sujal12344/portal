@@ -9,10 +9,7 @@ const convertDuckProps = (duckProps: Internal.DuckProps): External.DuckProps => 
     assetId: duckProps.assetId,
     oldRarity: duckProps.generation === 'J' ? 100 : calculateRarity(duckProps.animalWithSameGenotype),
     rarity: duckProps.generation === 'J' ? 100 : calculateRarity(duckProps.animalWithSameGenesTemplate),
-    canBreed:
-        typeof duckProps.mirrorDuckCanBreed === 'boolean'
-            ? duckProps.mirrorDuckCanBreed
-            : !duckProps.offspring && duckProps.generation !== 'J',
+    canBreed: duckProps.canBreed,
     offspring: duckProps.offspring,
     parents: duckProps.parents,
     issueNumber: duckProps.issueNumber,

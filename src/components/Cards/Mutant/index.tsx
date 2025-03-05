@@ -42,7 +42,6 @@ export interface IProps {
     imageClassName?: string;
     footer?: TMutantCardFooter;
     footerEl?: ReactNode;
-    canBreed?: boolean;
 }
 function claimHandler(onFarming, farmingData) {
     if (onFarming && farmingData) {

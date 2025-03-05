@@ -90,6 +90,7 @@ const felinesRepository = {
         issueNumber,
         achievements = [],
         parents = [],
+        canBreed,
     }: { assetId: string } & Partial<AnimalProps>): Promise<void> => {
         await FelinePropsModel.updateOne(
             { assetId },
@@ -104,6 +105,7 @@ const felinesRepository = {
                     issueNumber,
                     achievements,
                     parents,
+                    canBreed,
                 },
             },
             { upsert: true },
@@ -135,7 +137,11 @@ const felinesRepository = {
     },
 
     setParentingRelations: async (assetId: string, offspring: string): Promise<void> => {
-        await FelinePropsModel.updateOne({ assetId }, { $set: { offspring } }, { upsert: true }).exec();
+        await FelinePropsModel.updateOne(
+            { assetId },
+            { $set: { offspring, canBreed: false } },
+            { upsert: true },
+        ).exec();
         await FelinePropsModel.updateOne({ assetId: offspring }, { $addToSet: { parents: assetId } }).exec();
     },
 
@@ -162,8 +168,22 @@ const felinesRepository = {
         await FelinePropsModel.bulkWrite(updateParams);
     },
 
-    updateOffspring: async (parent1: string, parent2: string, offspring: string, parents: string[]): Promise<void> => {
-        await FelinePropsModel.updateMany({ assetId: { $in: [parent1, parent2] } }, { $set: { offspring } }).exec();
+    upsertCanBreed: async (assetId: string, canBreed): Promise<void> => {
+        await FelinePropsModel.updateOne({ assetId }, { $set: { canBreed } }, { upsert: true }).exec();
+    },
+
+    updateOffspring: async (
+        parent1: string,
+        parent2: string,
+        offspring: string,
+        parents: string[],
+        canBreed?: boolean,
+    ): Promise<void> => {
+        const updateFields: { offspring: string; canBreed?: boolean } = { offspring };
+        if (canBreed !== undefined) {
+            updateFields.canBreed = canBreed;
+        }
+        await FelinePropsModel.updateMany({ assetId: { $in: [parent1, parent2] } }, { $set: updateFields }).exec();
         await FelinePropsModel.updateOne({ assetId: offspring }, { $set: { parents } }).exec();
     },
 

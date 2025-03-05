@@ -70,7 +70,7 @@ export interface DuckProps {
     veggBasePower?: number;
     farmingPower?: number;
     veggFarmingPower?: number;
-    mirrorDuckCanBreed?: boolean;
+    canBreed: boolean;
 }
 
 export interface TurtleProps {
@@ -88,6 +88,7 @@ export interface TurtleProps {
     excluded: boolean;
     productivity?: number;
     basePower?: number;
+    canBreed: boolean;
 }
 
 export interface AnimalProps {
@@ -107,6 +108,7 @@ export interface AnimalProps {
     productivity?: number;
     basePower?: number;
     farmingPower?: number;
+    canBreed: boolean;
 }
 
 export interface Metadata {

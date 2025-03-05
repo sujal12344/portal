@@ -119,15 +119,9 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
                   ? await getAnimalsParents(transaction, startHatchingTxId, breederDappAddress, animal)
                   : [];
 
-        const copyDuck = ifInvokedBy(LOOT_BOXES_DAPP_ADDRESS).methods('copyDuck').get();
-        let mirrorDuckCanBreed;
-
-        if (copyDuck) {
-            const mirroredDuckHasChildren = transaction.stateUpdates.dataEntries.find((data) =>
-                data.key.endsWith('_children'),
-            );
-            mirrorDuckCanBreed = !Boolean(Number(mirroredDuckHasChildren.value)); // 0 = can breed 1 = sterile
-        }
+        const canBreed =
+            generation !== 'J' &&
+            !Number(transaction.stateUpdates.dataEntries.find((data) => data.key.endsWith('_children')).value); // 0 = can breed 1 = sterile
 
         const duckProps: { assetId: string } & Partial<DuckProps> = {
             assetId,
@@ -137,16 +131,8 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             genesTemplate,
             issueNumber,
             grownFrom,
+            canBreed,
         };
-
-        if (
-            typeof mirrorDuckCanBreed === 'boolean' &&
-            parents.length === 0 &&
-            generation !== 'G' &&
-            generation !== 'J'
-        ) {
-            duckProps.mirrorDuckCanBreed = mirrorDuckCanBreed;
-        }
 
         await ducksRepository.upsertDuckProps(duckProps);
         await setDucksParentingRelations(parents, assetId);
@@ -193,6 +179,10 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             ? await getAnimalsParents(transaction, startHatchingTxId, TURTLES_BREEDER_DAPP_ADDRESS, AnimalPrefixes.TRTL)
             : [];
 
+        const canBreed =
+            generation !== 'J' &&
+            !Number(transaction.stateUpdates.dataEntries.find((data) => data.key.endsWith('_children')).value);
+
         const basePower = calculateTurtleBasePower(genotype);
 
         await turtlesRepository.upsertTurtleProps({
@@ -203,6 +193,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             genesTemplate,
             issueNumber,
             basePower,
+            canBreed,
         });
         await setTurtlesParentingRelations(parents, assetId);
 
@@ -309,6 +300,10 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             ? await getAnimalsParents(transaction, startHatchingTxId, breederDappAddress, animal)
             : [];
 
+        const canBreed =
+            generation !== 'J' &&
+            !Number(transaction.stateUpdates.dataEntries.find((data) => data.key.endsWith('_children')).value);
+
         if ('upsertProps' in repository) {
             await repository.upsertProps({
                 assetId,
@@ -317,6 +312,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
                 generation,
                 genesTemplate,
                 issueNumber,
+                canBreed,
             });
         }
 

@@ -9,6 +9,7 @@ export interface TurtleProps {
     issueNumber: number;
     achievements: string[];
     parents: string[];
+    canBreed: boolean;
     offspring?: string;
     excluded?: boolean;
     productivity?: number;
@@ -27,6 +28,7 @@ const turtlePropSchema = new Schema<TurtleProps>({
     issueNumber: { type: Types.Number, index: true, unique: false, sparse: true },
     achievements: [{ type: Types.String, index: true, default: [] }],
     parents: [{ type: Types.String, index: true, default: [] }],
+    canBreed: { type: Types.Boolean, default: true, index: true },
     offspring: { type: Types.String, index: true, sparse: true },
     excluded: { type: Types.Boolean, default: false },
     productivity: { type: Types.Number },

@@ -13,12 +13,11 @@ import AbstractDataFetcher from '../AbstractDataFetcher';
 import type CommonAssetsService from '../assets';
 import CommonHelperService from '../helper';
 import type CommonTransactionService from '../transaction';
-import type { BreedingMutant, Children, GenotypeAmount, MutantId, MutantsMinted } from './data-types';
+import type { BreedingMutant, GenotypeAmount, MutantId, MutantsMinted } from './data-types';
 
 //const MUTANTS_INCUBATOR_DAPP_ADDRESS = getAddress('MUTANTS_INCUBATOR_DAPP');
 const MUTANTS_BREEDER_DAPP_ADDRESS = getAddress('MUTANTS_BREEDER_DAPP');
 
-const getNftChildrenKey = (nftId) => `asset_${nftId}_children`;
 const EGG_BASE = 200000000;
 const SPICE_BASE = 1000000000;
 abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
@@ -29,7 +28,6 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
     protected abstract transactionService: CommonTransactionService;
 
     private genotypeFamilies = new Cache({ ttl: 60_000 });
-    private hasChildrenCache = new Map<assetId, boolean>();
 
     fetchActiveBreedingList = async (address: addressId): Promise<BiMap<txId, ducklingId>> => {
         const entries = await this.fetchDataMatch<BreedingMutant>(`${address}_.*?_status`);
@@ -126,38 +124,6 @@ abstract class CommonMutantsBreedingService extends AbstractDataFetcher {
         });
 
         return this.assetsService.fetchAssetDetails(mutantNftId?.value ?? '');
-    };
-
-    // have to batched because there is a limit of 2048 length of API request of the node
-    getNftsChildren = async (nfts: Array<{ assetId: assetId }>): Promise<Map<assetId, boolean>> => {
-        const filteredNfts = nfts.filter(({ assetId }) => !this.hasChildrenCache.has(assetId));
-
-        const children = await this.fetchDataByKeys<Children>(
-            filteredNfts.map((nft) => getNftChildrenKey(nft.assetId)),
-        );
-
-        children.forEach(({ key, value }) => {
-            const assetId = getKeyPart(key, 1);
-
-            this.hasChildrenCache.set(assetId, value > 0);
-        });
-
-        return this.hasChildrenCache;
-    };
-
-    addCanBreed = async <T extends { assetId: assetId; name: string }>(
-        nfts: T[],
-    ): Promise<Array<T & { canBreed?: boolean }>> => {
-        try {
-            const haveChildren = await this.getNftsChildren(nfts);
-
-            return nfts.map((nft) => ({
-                ...nft,
-                canBreed: nft.name && isJackpot(nft) ? false : !haveChildren.get(nft.assetId),
-            }));
-        } catch (e) {
-            return nfts;
-        }
     };
 
     generateGeneCombinations(parent1: string, parent2: string): string[] {
