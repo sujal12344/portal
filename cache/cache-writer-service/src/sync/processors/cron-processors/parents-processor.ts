@@ -205,15 +205,15 @@ export async function parentsToFelineProcessor() {
 export async function parentsToEagleProcessor() {
     console.log('=== Parents To Eagles Processor ===');
     try {
-        const [felines, parentData, childrenData] = await Promise.all([
+        const [eagles, parentData, childrenData] = await Promise.all([
             eaglesRepository.getAllEaglesProps(),
             fetchParentData(EAGLES_BREEDER_DAPP_ADDRESS),
             fetchChildrenData(EAGLES_BREEDER_DAPP_ADDRESS),
         ]);
 
         await Promise.all(
-            felines.map((eagle) => {
-                return proccessAnimal(eagle, parentData, childrenData, felinesRepository);
+            eagles.map((eagle) => {
+                return proccessAnimal(eagle, parentData, childrenData, eaglesRepository);
             }),
         ).then(() => {
             console.log('=== All Eagles data updated ===');
