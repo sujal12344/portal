@@ -8,6 +8,8 @@ import utc from 'dayjs/plugin/utc';
 import CalendarCell from './CalendarCell';
 import styles from './HuntCaughtEggsCalendar.module.css';
 
+dayjs.extend(utc);
+
 interface Props {
     currentMonth: Date;
     caughtEggs: AdminHuntCaughtEggsStatsForCalendar[];
