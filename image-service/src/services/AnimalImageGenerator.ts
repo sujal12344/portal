@@ -32,6 +32,20 @@ export const getStyles = (name: string): string | undefined =>
 const getItem = (name: string): string | undefined =>
     ITEMS.includes(`${name}.svg`) ? readFile(getItemPath, name) : undefined;
 
+const mapItems = (obj: Record<string, string>): Record<string, string> => {
+    // Standardizes the json format of object.items
+    const result: Record<string, string> = {};
+
+    Object.entries(obj).forEach(([key, value]) => {
+        const match = key.match(/_(\w+)$/);
+        if (match) {
+            const normalizedKey = match[1];
+            result[normalizedKey] = value;
+        }
+    });
+
+    return result;
+};
 abstract class AnimalImageGenerator {
     protected genotype: string;
 
@@ -78,7 +92,7 @@ abstract class AnimalImageGenerator {
         this.perchColor = this.isVPerched ? 'P' : (options.perchColor ?? null);
         this.stakingItemProperties = !isInWorld ? options.stakingItemProperties : { styles: '', front: '', back: '' };
 
-        this.items = options.items ?? {};
+        this.items = mapItems(options.items) ?? {};
         this.grayscale = options.grayscale;
     }
 
@@ -118,6 +132,7 @@ abstract class AnimalImageGenerator {
     }
 
     protected getRightWing(): string {
+        console.log(this.items);
         if ('RIGHT_WING' in this.items) {
             return getItem(this.items.RIGHT_WING) ?? this.ANIMAL_PARAMETER.rightWing[this.geneParts[6]];
         }
@@ -203,7 +218,6 @@ abstract class AnimalImageGenerator {
     getComputedBodyParts(): string {
         const world = WORLD[this.world];
         const worldPart = ITEM_PARTS[world];
-
         return `
             ${worldPart?.tail || this.getTail()}
             ${worldPart?.leftWing || this.getLeftWing()}
