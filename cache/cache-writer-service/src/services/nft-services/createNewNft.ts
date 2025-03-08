@@ -44,7 +44,6 @@ const DUCK_BREEDER_DAPP_ADDRESS = configService.getValue('DUCK_BREEDER_DAPP_ADDR
 const TURTLES_BREEDER_DAPP_ADDRESS = configService.getValue('TURTLES_BREEDER_DAPP_ADDRESS');
 const BREEDING_BABY_DUCKS_DAPP_ADDRESS = configService.getValue('BREEDING_BABY_DUCKS_DAPP_ADDRESS');
 const MUTANT_BREEDING_DAPP_ADDRESS = configService.getValue('MUTANT_BREEDING_DAPP_ADDRESS');
-const LOOT_BOXES_DAPP_ADDRESS = configService.getValue('LOOT_BOXES_DAPP_ADDRESS');
 
 const ducksAchievementsProcessor = DucksAchievementsProcessor.getInstance();
 const turtlesAchievementsProcessor = TurtlesAchievementsProcessor.getInstance();
@@ -121,7 +120,9 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
 
         const canBreed =
             generation !== 'J' &&
-            !Number(transaction.stateUpdates.dataEntries.find((data) => data.key.endsWith('_children')).value); // 0 = can breed 1 = sterile
+            !Number(
+                transaction.stateUpdates.dataEntries.find((data) => data.key.endsWith(`${assetId}_children`))?.value,
+            ); // 0 = can breed 1 = sterile
 
         const duckProps: { assetId: string } & Partial<DuckProps> = {
             assetId,
@@ -181,7 +182,9 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
 
         const canBreed =
             generation !== 'J' &&
-            !Number(transaction.stateUpdates.dataEntries.find((data) => data.key.endsWith('_children')).value);
+            !Number(
+                transaction.stateUpdates.dataEntries.find((data) => data.key.endsWith(`${assetId}_children`))?.value,
+            );
 
         const basePower = calculateTurtleBasePower(genotype);
 
@@ -302,7 +305,9 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
 
         const canBreed =
             generation !== 'J' &&
-            !Number(transaction.stateUpdates.dataEntries.find((data) => data.key.endsWith('_children')).value);
+            !Number(
+                transaction.stateUpdates.dataEntries.find((data) => data.key.endsWith(`${assetId}_children`))?.value,
+            );
 
         if ('upsertProps' in repository) {
             await repository.upsertProps({
