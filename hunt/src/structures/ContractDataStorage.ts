@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import type { IDataStateApi } from 'waves-grpc-services-client';
 
 import { ONE_SECOND } from '../constants';

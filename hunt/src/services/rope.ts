@@ -105,7 +105,6 @@ const calcRopeStatusAndPrice = (
     const currentDistance =
         egg?.currentDistance ||
         Math.min(
-            //eslint-disable-next-line no-unsafe-optional-chaining
             ...egg.virtualLocationsMultiPoint?.coordinates.map((coordinates) =>
                 geolib.getDistance(
                     {
