@@ -44,14 +44,14 @@ const StakedStatistics: FC = () => {
             <div className={st.container}>
                 <p className={st.title}>{t('animals.canines')}</p>
                 <TotalItem title={t('statistics.staked.canine.locked')} value={String(stats.canine.global)} />
-                <TotalItem title={t('statistics.staked.feline.locked_fp')} value={String(stats.canine.globalFp)} />
+                <TotalItem title={t('statistics.staked.canine.locked_fp')} value={String(stats.canine.globalFp)} />
                 <div className={st.canineButtons}>
                     <Button
                         color="darkGray"
                         onClick={async () => handleClaimAndLiquidate()}
                         disabled={stats.wavesBalance < 1500000}
                     >
-                        {t('statistics.staked.buttons.claim_pete')}
+                        {t('statistics.staked.buttons.claim_and_liquidate')}
                     </Button>
                     <Button color="darkGray" onClick={async () => handleTransferRewards()}>
                         {t('statistics.staked.buttons.transfer')}
