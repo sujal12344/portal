@@ -169,7 +169,7 @@ class MutantImageGenerator {
             const gene = geneParts[index + 1]?.toUpperCase();
 
             if (!gene) {
-                console.error(`Undefined gene at index ${index + 1}`);
+                console.warn(`Undefined gene at index ${index + 1}`);
                 return [];
             }
 

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import express from 'express';
 import type { ParsedQs } from 'qs';
 
@@ -20,6 +19,7 @@ import * as generator from '../services/imageGenerator';
 import { render } from '../utils';
 import { EAGLE_COLORS } from '$shared/constants/eagles';
 import { getEagleColor, onFarmingEagles } from '../domain/eagles';
+import { parseBoolean, parseString } from '../utils/parsers';
 
 const WORLD = {
     [getAddress('HUNT_DAPP')]: Worlds.Hunt,
@@ -31,7 +31,6 @@ const imageRoutes = express.Router();
 const generateDucksImage = async (duckName: string, params: ParsedQs): Promise<string> => {
     const grayscale = params.grayscale?.toString().toLowerCase() === 'true';
     const items: DuckConnections = wearablesService.collect(params.items?.toString().split(',') ?? []);
-
     let perchColor = null;
     const genotype = duckName.split('.')[0].toUpperCase();
 
@@ -39,15 +38,15 @@ const generateDucksImage = async (duckName: string, params: ParsedQs): Promise<s
         throw new Error('Filename is not 8 genes');
     }
 
-    if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
+    if (parseBoolean(params.onPerch)) {
         if (params.color && DUCK_COLORS[params.color as string].toUpperCase()) {
-            perchColor = (params.color as any).toUpperCase();
+            perchColor = (params.color as string).toUpperCase();
         } else {
             throw new Error('Bad color type for perch');
         }
     }
 
-    if (params.onVPerch && (params.onVPerch as any).toLowerCase() === 'true') {
+    if (parseBoolean(params.onVPerch)) {
         // TODO: VPerches are ALWAYS pink for now, so we dont have to check if color exists in duck colors. We just say it is pink
         // example url http://localhost:8010/api/images/DUCK-LLLLLLLL-GG.svg?onVPerch=true
         perchColor = 'P';
@@ -87,9 +86,9 @@ const generateTurtleImage = async (turtleName: string, params: ParsedQs): Promis
         throw new Error('Filename is not 8 genes');
     }
 
-    if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
+    if (parseBoolean(params.onPerch)) {
         if (params.color && TURTLE_COLORS[params.color as string].toUpperCase()) {
-            beachColor = (params.color as any).toUpperCase();
+            beachColor = parseString(params.color);
         } else {
             throw new Error('Bad color type for perch');
         }
@@ -118,9 +117,9 @@ const generateCaninesImage = async (canineName: string, params: ParsedQs): Promi
     if (genotype.length !== 8) {
         throw new Error('Filename is not 8 genes');
     }
-    if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
+    if (parseBoolean(params.onPerch)) {
         if (params.color && CANINE_COLORS[params.color as string].toUpperCase()) {
-            dockingColor = (params.color as any).toUpperCase();
+            dockingColor = parseString(params.color);
         } else {
             throw new Error('Bad color type for perch');
         }
@@ -149,9 +148,9 @@ const generateFelinesImage = async (felineName: string, params: ParsedQs): Promi
     if (genotype.length !== 8) {
         throw new Error('Filename is not 8 genes');
     }
-    if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
+    if (parseBoolean(params.onPerch)) {
         if (params.color && FELINE_COLORS[params.color as string].toUpperCase()) {
-            battlegroundColor = (params.color as any).toUpperCase();
+            battlegroundColor = parseString(params.color);
         } else {
             throw new Error('Bad color type for perch');
         }
@@ -176,9 +175,9 @@ const generateMutantImage = async (mutantName: string, params: ParsedQs): Promis
 
     let mutariumColor = null;
     const genotype = mutantName.split('.')[0];
-    if (params.onFarming && (params.onFarming as any).toLowerCase() === 'true') {
+    if (parseBoolean(params.onFarming)) {
         if (params.color && MUTANT_COLORS[params.color as string].toUpperCase()) {
-            mutariumColor = (params.color as any).toUpperCase();
+            mutariumColor = parseString(params.color);
         } else {
             throw new Error(`Bad color type for Mutariums ${mutariumColor}`);
         }
@@ -207,9 +206,9 @@ const generateEaglesImage = async (eagleName: string, params: ParsedQs): Promise
     if (genotype.length !== 8) {
         throw new Error('Filename is not 8 genes');
     }
-    if (params.onPerch && (params.onPerch as any).toLowerCase() === 'true') {
+    if (parseBoolean(params.onPerch)) {
         if (params.color && EAGLE_COLORS[params.color as string].toUpperCase()) {
-            garageColor = (params.color as any).toUpperCase();
+            garageColor = parseString(params.color);
         } else {
             throw new Error('Bad color type for perch');
         }
@@ -285,7 +284,7 @@ const determinePerchColor = (animal) => {
     return onFarming(animal) ? getDuckColor(animal) : isVeggFarming;
 };
 
-imageRoutes.get('/ducks/:assetId.:type', async (req: any, res: any) => {
+imageRoutes.get('/ducks/:assetId.:type', async (req: express.Request, res: express.Response) => {
     const { assetId, type } = req.params;
     const { name, connections, locks } = req.query;
 
@@ -294,8 +293,8 @@ imageRoutes.get('/ducks/:assetId.:type', async (req: any, res: any) => {
         if (name && connections && locks) {
             duck = {
                 name,
-                connections: JSON.parse(connections),
-                locks: JSON.parse(locks),
+                connections: JSON.parse(connections as string),
+                locks: JSON.parse(locks as string),
                 exists: true,
             };
         } else {
@@ -329,7 +328,7 @@ imageRoutes.get('/ducks/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
-imageRoutes.get('/turtles/:assetId.:type', async (req: any, res: any) => {
+imageRoutes.get('/turtles/:assetId.:type', async (req: express.Request, res: express.Response) => {
     const { assetId, type } = req.params;
     const { name, connections, locks } = req.query;
 
@@ -339,8 +338,8 @@ imageRoutes.get('/turtles/:assetId.:type', async (req: any, res: any) => {
         if (name && connections && locks) {
             turtle = {
                 name,
-                connections: JSON.parse(connections),
-                locks: JSON.parse(locks),
+                connections: JSON.parse(connections as string),
+                locks: JSON.parse(locks as string),
                 exists: true,
             };
         } else {
@@ -366,7 +365,7 @@ imageRoutes.get('/turtles/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
-imageRoutes.get('/mutants/:assetId.:type', async (req: any, res: any) => {
+imageRoutes.get('/mutants/:assetId.:type', async (req: express.Request, res: express.Response) => {
     const { assetId, type } = req.params;
     const { name, connections, locks } = req.query;
 
@@ -375,8 +374,8 @@ imageRoutes.get('/mutants/:assetId.:type', async (req: any, res: any) => {
         if (name && connections) {
             mutant = {
                 name,
-                connections: JSON.parse(connections),
-                locks: JSON.parse(locks),
+                connections: JSON.parse(connections as string),
+                locks: JSON.parse(locks as string),
             };
         } else {
             mutant = await cacheService.fetchMutant(assetId);
@@ -400,7 +399,7 @@ imageRoutes.get('/mutants/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
-imageRoutes.get('/felines/:assetId.:type', async (req: any, res: any) => {
+imageRoutes.get('/felines/:assetId.:type', async (req: express.Request, res: express.Response) => {
     const { assetId, type } = req.params;
     const { name, connections, locks } = req.query;
 
@@ -410,8 +409,8 @@ imageRoutes.get('/felines/:assetId.:type', async (req: any, res: any) => {
         if (name && connections && locks) {
             felines = {
                 name,
-                connections: JSON.parse(connections),
-                locks: JSON.parse(locks),
+                connections: JSON.parse(connections as string),
+                locks: JSON.parse(locks as string),
                 exists: true,
             };
         } else {
@@ -437,7 +436,7 @@ imageRoutes.get('/felines/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
-imageRoutes.get('/canines/:assetId.:type', async (req: any, res: any) => {
+imageRoutes.get('/canines/:assetId.:type', async (req: express.Request, res: express.Response) => {
     const { assetId, type } = req.params;
     const { name, connections, locks } = req.query;
 
@@ -447,8 +446,8 @@ imageRoutes.get('/canines/:assetId.:type', async (req: any, res: any) => {
         if (name && connections && locks) {
             canines = {
                 name,
-                connections: JSON.parse(connections),
-                locks: JSON.parse(locks),
+                connections: JSON.parse(connections as string),
+                locks: JSON.parse(locks as string),
                 exists: true,
             };
         } else {
@@ -474,7 +473,7 @@ imageRoutes.get('/canines/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
-imageRoutes.get('/eagles/:assetId.:type', async (req: any, res: any) => {
+imageRoutes.get('/eagles/:assetId.:type', async (req: express.Request, res: express.Response) => {
     const { assetId, type } = req.params;
     const { name, connections, locks } = req.query;
 
@@ -484,8 +483,8 @@ imageRoutes.get('/eagles/:assetId.:type', async (req: any, res: any) => {
         if (name && connections && locks) {
             eagles = {
                 name,
-                connections: JSON.parse(connections),
-                locks: JSON.parse(locks),
+                connections: JSON.parse(connections as string),
+                locks: JSON.parse(locks as string),
                 exists: true,
             };
         } else {
@@ -514,7 +513,7 @@ imageRoutes.get('/eagles/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
-imageRoutes.get('/ducklings/:assetId.:type', async (req: any, res: any) => {
+imageRoutes.get('/ducklings/:assetId.:type', async (req: express.Request, res: express.Response) => {
     const { assetId, type } = req.params;
     const { name, growth, feedNeeded } = req.query;
 
@@ -543,7 +542,7 @@ imageRoutes.get('/ducklings/:assetId.:type', async (req: any, res: any) => {
     }
 });
 
-imageRoutes.get('/items/:assetId.:type', async (req: any, res: any) => {
+imageRoutes.get('/items/:assetId.:type', async (req: express.Request, res: express.Response) => {
     const { assetId, type } = req.params;
     const { name } = req.query;
     let item;
@@ -617,7 +616,7 @@ imageRoutes.get('/garages/:color.:type', async (req, res) => {
     await render(svgBody, type, res);
 });
 
-imageRoutes.get('/images/:name.:type', async (req: any, res: any) => {
+imageRoutes.get('/images/:name.:type', async (req: express.Request, res: express.Response) => {
     const { name, type } = req.params;
     let svgBody = '';
 
