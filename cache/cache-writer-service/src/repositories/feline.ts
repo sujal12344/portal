@@ -57,8 +57,15 @@ const felinesRepository = {
         ]).exec();
     },
 
-    addAchievements: async (assetId, achievements: string[]): Promise<void> => {
-        await FelinePropsModel.updateOne({ assetId }, { $addToSet: { achievements } }).exec();
+    addAchievements: async (assetId, achievements: string[], insert = false): Promise<void> => {
+        if (insert) {
+            await FelinePropsModel.updateOne(
+                { assetId },
+                { $addToSet: { achievements: { $each: achievements } } },
+            ).exec();
+        } else {
+            await FelinePropsModel.updateOne({ assetId }, { $set: { achievements } }).exec();
+        }
     },
 
     removeAllAchievements: async (): Promise<void> => {

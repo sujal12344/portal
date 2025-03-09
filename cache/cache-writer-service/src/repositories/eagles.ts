@@ -29,7 +29,7 @@ const eaglesRepository = {
 
     getUntilHeight: async (height: number): Promise<LocalCacheAnimal[]> => {
         return NftsModel.aggregate([
-            { $match: { type: 'FELI', issueHeight: { $lt: height } } },
+            { $match: { type: 'EAGL', issueHeight: { $lt: height } } },
             {
                 $lookup: {
                     from: 'eagle-props',
@@ -57,8 +57,15 @@ const eaglesRepository = {
         ]).exec();
     },
 
-    addAchievements: async (assetId, achievements: string[]): Promise<void> => {
-        await EaglePropsModel.updateOne({ assetId }, { $addToSet: { achievements } }).exec();
+    addAchievements: async (assetId, achievements: string[], insert = false): Promise<void> => {
+        if (insert) {
+            await EaglePropsModel.updateOne(
+                { assetId },
+                { $addToSet: { achievements: { $each: achievements } } },
+            ).exec();
+        } else {
+            await EaglePropsModel.updateOne({ assetId }, { $set: { achievements } }).exec();
+        }
     },
 
     removeAllAchievements: async (): Promise<void> => {

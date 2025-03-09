@@ -12,6 +12,7 @@ import MutantsAchievementsProcessor from '../services/achievements/MutantsAchiev
 import TurtlesAchievementsProcessor from '../services/achievements/TurtleAchievementsProcessor';
 import EaglesAchievementsProcessor from '../services/achievements/EaglesAchievementsProcessor';
 import { AnimalsRepository } from '../types';
+import { AnimalPrefixes } from '../../../cache-common/types';
 
 const DUCKS_INCUBATOR_DAPP_ADDRESS = configService.getValue('INCUBATOR_DAPP_ADDRESS');
 const DUCKS_BREEDER_DAPP_ADDRESS = configService.getValue('BREEDER_DAPP_ADDRESS');
@@ -49,37 +50,37 @@ const responseAnimalRepository = (
 };
 
 const animalConfig = {
-    DUCK: {
+    [AnimalPrefixes.DUCK]: {
         incubatorDappAddress: DUCKS_INCUBATOR_DAPP_ADDRESS,
         breederDappAddress: DUCKS_BREEDER_DAPP_ADDRESS,
         repository: ducksRepository,
         achievementsProcessor: DucksAchievementsProcessor.getInstance(),
     },
-    TRTL: {
+    [AnimalPrefixes.TRTL]: {
         incubatorDappAddress: TURTLES_INCUBATOR_DAPP_ADDRESS,
         breederDappAddress: TURTLES_BREEDER_DAPP_ADDRESS,
         repository: turtlesRepository,
         achievementsProcessor: TurtlesAchievementsProcessor.getInstance(),
     },
-    CANI: {
+    [AnimalPrefixes.CANI]: {
         incubatorDappAddress: CANINES_INCUBATOR_DAPP_ADDRESS,
         breederDappAddress: CANINES_BREEDER_DAPP_ADDRESS,
         repository: caninesRepository,
         achievementsProcessor: CaninesAchievementsProcessor.getInstance(),
     },
-    FELI: {
+    [AnimalPrefixes.FELI]: {
         incubatorDappAddress: FELINES_INCUBATOR_DAPP_ADDRESS,
         breederDappAddress: FELINES_BREEDER_DAPP_ADDRESS,
         repository: felinesRepository,
         achievementsProcessor: FelinesAchievementsProcessor.getInstance(),
     },
-    MTNT: {
+    [AnimalPrefixes.MTNT]: {
         incubatorDappAddress: MUTANT_INCUBATOR_DAPP_ADDRESS,
         breederDappAddress: MUTANT_BREEDER_DAPP_ADDRESS,
         repository: mutantsRepository,
         achievementsProcessor: MutantsAchievementsProcessor.getInstance(),
     },
-    EAGL: {
+    [AnimalPrefixes.EAGL]: {
         incubatorDappAddress: EAGLES_INCUBATOR_DAPP_ADDRESS,
         breederDappAddress: EAGLES_BREEDER_DAPP_ADDRESS,
         repository: eaglesRepository,
@@ -89,6 +90,10 @@ const animalConfig = {
 
 export const adaptAnimalRepository = (animalType: string) => {
     const animalTypeUpper = animalType.toUpperCase();
+    if (!Object.values(AnimalPrefixes).includes(animalTypeUpper as AnimalPrefixes)) {
+        console.error(`Unknown animal type: ${animalType}`);
+        return;
+    }
 
     for (const key in animalConfig) {
         if (animalTypeUpper.includes(key)) {
@@ -102,6 +107,4 @@ export const adaptAnimalRepository = (animalType: string) => {
             );
         }
     }
-
-    throw new Error(`Unknown animal type: ${animalType}`);
 };

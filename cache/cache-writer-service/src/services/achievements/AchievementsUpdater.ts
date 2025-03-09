@@ -12,7 +12,17 @@ class AchievementsUpdater {
         this.record.set(assetId, [...(this.record.get(assetId) ?? []), ...achievements]);
     }
 
+    async insert() {
+        // insert new achievements but keep the previous ones
+        for (const [assetId, achievements] of this.record.entries()) {
+            if (achievements.length > 0) {
+                await this.repository.addAchievements(assetId, achievements, true);
+            }
+        }
+    }
+
     async update() {
+        // update achievements, removing the old ones
         for (const [assetId, achievements] of this.record.entries()) {
             if (achievements.length > 0) {
                 await this.repository.addAchievements(assetId, achievements);

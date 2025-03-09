@@ -59,8 +59,15 @@ const ducksRepository = {
         ]).exec();
     },
 
-    addAchievements: async (assetId, achievements: string[]): Promise<void> => {
-        await DuckPropsModel.updateOne({ assetId }, { $addToSet: { achievements } }).exec();
+    addAchievements: async (assetId, achievements: string[], insert = false): Promise<void> => {
+        if (insert) {
+            await DuckPropsModel.updateOne(
+                { assetId },
+                { $addToSet: { achievements: { $each: achievements } } },
+            ).exec();
+        } else {
+            await DuckPropsModel.updateOne({ assetId }, { $set: { achievements } }).exec();
+        }
     },
 
     removeAllAchievements: async (): Promise<void> => {

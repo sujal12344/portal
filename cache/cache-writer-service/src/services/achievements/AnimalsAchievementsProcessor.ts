@@ -285,7 +285,7 @@ abstract class AnimalsAchievementsProcessor {
             });
         }
 
-        await achievementsUpdater.update();
+        await achievementsUpdater.insert();
         this.previousWasJackpot = isJackpotAnimal;
         this.updateProps(animal);
         this.animalsCache.add(animal);
@@ -329,7 +329,7 @@ abstract class AnimalsAchievementsProcessor {
                 for (const animal of lastTrainAnimalsMap[key]) {
                     achievementsUpdater.add(animal.assetId, 'lasttrain');
                     this.updateProps(animal);
-                    await achievementsUpdater.update();
+                    await achievementsUpdater.insert();
                 }
             } catch (err) {
                 console.error('[ERROR][UPDATE LAST TRAIN]:', err);
@@ -432,7 +432,7 @@ abstract class AnimalsAchievementsProcessor {
             }
 
             if (this.achievementsPermissison.guard) {
-                animal.parents.forEach((assetId) => {
+                animal?.parents?.forEach((assetId) => {
                     const parent = this.animalsCache.get(assetId);
                     if (!parent) {
                         return;

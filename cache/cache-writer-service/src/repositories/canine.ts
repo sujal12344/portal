@@ -57,8 +57,15 @@ const caninesRepository = {
         return null;
     },
 
-    addAchievements: async (assetId, achievements: string[]): Promise<void> => {
-        await CaninePropsModel.updateOne({ assetId }, { $addToSet: { achievements } }).exec();
+    addAchievements: async (assetId, achievements: string[], insert = false): Promise<void> => {
+        if (insert) {
+            await CaninePropsModel.updateOne(
+                { assetId },
+                { $addToSet: { achievements: { $each: achievements } } },
+            ).exec();
+        } else {
+            await CaninePropsModel.updateOne({ assetId }, { $set: { achievements } }).exec();
+        }
     },
 
     removeAllAchievements: async (): Promise<void> => {

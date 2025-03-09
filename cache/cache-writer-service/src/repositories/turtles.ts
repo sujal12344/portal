@@ -62,8 +62,15 @@ const turtlesRepository = {
         ]).exec();
     },
 
-    addAchievements: async (assetId, achievements: string[]): Promise<void> => {
-        await TurtlePropsModel.updateOne({ assetId }, { $addToSet: { achievements } }).exec();
+    addAchievements: async (assetId, achievements: string[], insert = false): Promise<void> => {
+        if (insert) {
+            await TurtlePropsModel.updateOne(
+                { assetId },
+                { $addToSet: { achievements: { $each: achievements } } },
+            ).exec();
+        } else {
+            await TurtlePropsModel.updateOne({ assetId }, { $set: { achievements } }).exec();
+        }
     },
 
     removeAllAchievements: async (): Promise<void> => {

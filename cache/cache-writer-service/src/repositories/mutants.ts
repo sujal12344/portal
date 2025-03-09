@@ -78,8 +78,15 @@ const mutantsRepository = {
             .catch((e) => console.log('Error upserting mutant with ' + assetId, e));
     },
 
-    addAchievements: async (assetId, achievements: string[]): Promise<void> => {
-        await MutantPropsModel.updateOne({ assetId }, { $addToSet: { achievements } }).exec();
+    addAchievements: async (assetId, achievements: string[], insert = false): Promise<void> => {
+        if (insert) {
+            await MutantPropsModel.updateOne(
+                { assetId },
+                { $addToSet: { achievements: { $each: achievements } } },
+            ).exec();
+        } else {
+            await MutantPropsModel.updateOne({ assetId }, { $set: { achievements } }).exec();
+        }
     },
 
     removeAllAchievements: async (): Promise<void> => {
