@@ -78,8 +78,7 @@ const Header = (props: IProps): ReactElement => {
                 }
             }, 3000);
         } catch (e) {
-            // eslint-disable-next-line no-console
-            console.log('Error while sending Intercom data');
+            console.error('Error while sending Intercom data');
         }
     });
 

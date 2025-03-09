@@ -312,16 +312,15 @@ const RebirthPreview: React.FC<IRebirthPreview> = ({ rebirthType, prize, rebirth
         };
 
         const getPrize = async (prize, resultWin, giftDouble) => {
-            console.log(prize, resultWin);
             const functionsList = [
                 async (prize) => prizeGenesisFromOtherIncubator(prize, resultWin),
-                (prize) => prizeGenesisAnimal(prize, resultWin),
-                (prize) => prizeGenesisTurtle(prize, resultWin),
+                async (prize) => prizeGenesisAnimal(prize, resultWin),
+                async (prize) => prizeGenesisTurtle(prize, resultWin),
                 (prize) => prizeDucklingRebirth(prize, giftDouble),
                 (prize) => prizeARRebirth(prize),
                 (prize) => prizeJackpotRebirth(prize),
                 (prize) => prizeStakeItem(prize),
-                (prize) => prizeJackpot(prize),
+                async (prize) => prizeJackpot(prize),
                 (prize) => prizeRebirth(prize, staticsService.get, null, 'REBIRTH_OUTCOMES'),
                 (prize) => prizeRebirth(prize, staticsService.get, '_', 'REBIRTH_OUTCOMES'),
                 (prize) => prizeRebirth(prize, artefactService.getItemImage, '!', null),

@@ -1,17 +1,12 @@
-import { useMemo } from 'react';
 import cn from 'classnames';
 
 import type { AssetDetails } from '$shared/types';
 import { AllAnimalProps, AnimalConnection, AnimalType } from '$shared/types/animals';
 import { AnimalsConnectionType } from '$shared/types/connections';
 import { isJackpot } from '$shared/domain/animals';
-import { getWearableItemGroups } from '$shared/domain/items';
 
-import { ROUTES } from '$/constants';
 import useAuth from '$/hooks/useAuth';
-import { useRouteParams } from '$/hooks/react-router';
 import useCosmeticItemsByGroup from '$/hooks/items/useCosmeticItemsByGroup';
-import { toLower } from '$/utils/functional';
 import st from './CosmeticItems.module.scss';
 import Item from './Item';
 import { getTextColorForBackground } from '$/components/Cards/EmptyStakingItem/utils';

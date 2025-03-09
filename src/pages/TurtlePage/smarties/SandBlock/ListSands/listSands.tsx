@@ -12,7 +12,7 @@ import { useTurtleDetailsV2 } from '$/hooks/turtle';
 import ContentBlock from '$/pages/DuckPage/components/ContentBlock';
 
 import SelectedButton from '../SelectButton/SelectButton';
-import showSand from '../ShowSand';
+import ShowSand from '../ShowSand';
 import st from './listSands.module.scss';
 
 const ListSands: FC = () => {
@@ -53,7 +53,7 @@ const ListSands: FC = () => {
                 <div key={index}>
                     <SelectedButton value={index} selectedValue={selectedValue} handleButtonClick={handleButtonClick}>
                         <div className={cn(st.perchImageContainer)} style={{ backgroundColor: sandColor }}>
-                            {showSand(index)}
+                            <ShowSand sandColorLetter={index} />
                         </div>
                     </SelectedButton>
                 </div>
@@ -81,7 +81,7 @@ const ListSands: FC = () => {
     return (
         <ContentBlock>
             <div className={st.perchImageContainer} style={{ backgroundColor }}>
-                {showSand(sandColorLetter)}
+                <ShowSand sandColorLetter={sandColorLetter} />
             </div>
 
             <Title as="p" size="h2" className={cn(st.perchTitle, { [st.noPerchText]: !userHasSands })}>

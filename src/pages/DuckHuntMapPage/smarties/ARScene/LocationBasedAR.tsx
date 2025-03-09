@@ -24,7 +24,6 @@ const LocationBasedAR = ({ arVideoRef, threexRef, onError }: Props): null => {
     const orientationControlsRef = useRef<any>();
 
     useEffect(() => {
-        // eslint-disable-next-line no-param-reassign
         threexRef.current = new THREEx.LocationBased(scene, camera);
         threexRef.current.setGpsOptions({ gpsMinAccuracy: 50_000 });
     }, [threexRef, scene, camera]);

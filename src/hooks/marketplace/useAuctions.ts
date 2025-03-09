@@ -8,7 +8,7 @@ import cacheService from '$/services/api/cache';
 const auctionsMarketplaceQueryKey = ['auctions-marketplace'];
 
 const useAuctions = (auctionIds: string[]): UseQueryResult<AuctionEntity[]> =>
-    useQuery(auctionsMarketplaceQueryKey, () => cacheService.fetchAuctions(auctionIds), {
+    useQuery(auctionsMarketplaceQueryKey, async () => cacheService.fetchAuctions(auctionIds), {
         staleTime: ONE_MINUTE,
     });
 

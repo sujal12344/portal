@@ -11,7 +11,6 @@ const showError = (err: unknown, t: TFunction): void => {
     if (isObj && checkMessage(err) && !String(err?.message).includes('User rejection')) {
         showErrorMessage(t, err?.message);
     } else {
-        // eslint-disable-next-line no-console
         console.error(err);
     }
 };

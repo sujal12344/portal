@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import type { HatchingTurtlesParams } from '$shared/types';
 
 import { HatchedTurtleCard, HatchingTurtleCard } from '$/components/Cards';
-import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
 import useOracleStaticValue from '$/hooks/oracle/useOracleStaticValue';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
@@ -53,7 +53,7 @@ const HatchingTurtle: FC<Props> = ({ turtle, updatePageData, lastBlock }) => {
                 txId,
                 extraFee,
             );
-            OpenSwalWrapper(SwalType.ClaimLoader);
+            openSwalWrapper(SwalType.ClaimLoader);
             await waitForTransaction();
 
             const turtleData = await turtlesService.getOneAnimal(address, txId);
@@ -61,7 +61,7 @@ const HatchingTurtle: FC<Props> = ({ turtle, updatePageData, lastBlock }) => {
             updatePageData();
 
             if (turtleData) {
-                OpenSwalWrapper(SwalType.Simple, {
+                openSwalWrapper(SwalType.Simple, {
                     title: t('turtle_incubator.hatching.success_message'),
                     html: <TurtlePreview name={turtleData.name} assetId={turtleData.assetId} turtleImg={turtleImage} />,
                 });

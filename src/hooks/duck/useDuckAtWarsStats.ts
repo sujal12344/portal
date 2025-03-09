@@ -6,9 +6,11 @@ import type { IDuckType, IDuckWarsStats } from '$shared/types/games';
 import gameService from '$/services/api/game';
 
 export const useDuckAtWarsStats = (assetId: string): UseQueryResult<IDuckWarsStats> =>
-    useQuery(['duck-wars-stats', assetId], () => gameService.fetchDuckAtWarsStats(assetId), { staleTime: ONE_MINUTE });
+    useQuery(['duck-wars-stats', assetId], async () => gameService.fetchDuckAtWarsStats(assetId), {
+        staleTime: ONE_MINUTE,
+    });
 
 export const useDuckAtWarsDetails = (assetId: string): UseQueryResult<IDuckType | null> =>
-    useQuery(['duck-wars-details', assetId], () => gameService.fetchDuckAtWarsDetails(assetId), {
+    useQuery(['duck-wars-details', assetId], async () => gameService.fetchDuckAtWarsDetails(assetId), {
         staleTime: ONE_MINUTE,
     });

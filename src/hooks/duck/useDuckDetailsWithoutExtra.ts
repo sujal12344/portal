@@ -10,7 +10,7 @@ import { isAssetId } from '$/utils/assets';
 const duckDetailsQueryKey = (nftId: duckId): string[] => ['duck-details-without-extra', nftId];
 /** @deprecated */
 const useDuckDetailsWithoutExtra = (nftId: string): UseQueryResult<IDuckDetails & WithHuntParams & WithRentalParams> =>
-    useQuery(duckDetailsQueryKey(nftId), () => ducksService.fetchOneDuckDetailsWithoutExtra(nftId), {
+    useQuery(duckDetailsQueryKey(nftId), async () => ducksService.fetchOneDuckDetailsWithoutExtra(nftId), {
         enabled: isAssetId(nftId),
         staleTime: 10 * ONE_SECOND,
     });

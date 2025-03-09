@@ -7,7 +7,6 @@ import StakedDuckCard from './StakedDuckCard';
 import st from './artefacts.module.css';
 import useAuth from '$/hooks/useAuth';
 import { IArtefactV2 } from '$shared/types/items';
-import { ArtefactType } from '$shared/types';
 
 interface Props {
     item: IArtefactV2;

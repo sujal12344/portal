@@ -5,7 +5,7 @@ import artefactService from '$/services/api/artefact';
 
 import st from './ShakeItPreview.module.scss';
 
-const ShakeItPreview = (shakeItResult: ShakesItProps) => {
+const ShakeItPreview = ({ shakeItResult }: { shakeItResult: ShakesItProps }) => {
     const winList: string[] = [
         shakeItResult.win0,
         shakeItResult.win1,

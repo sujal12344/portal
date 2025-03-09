@@ -12,7 +12,7 @@ const FARMING_DAPPS = {
 };
 const URL = NODE_URL;
 const CANINE_NODE_DAPP = getAddress('CANINE_NODE_DAPP');
-console.log(CANINE_NODE_DAPP);
+
 const useStakedStats = () => {
     const [stats, setStats] = useState({
         canine: { global: 0, globalFp: 0 },
@@ -23,7 +23,7 @@ const useStakedStats = () => {
     useEffect(() => {
         const calculateValues = (data: Map<string, DataItem>, token: string) => {
             let farmingPower = 0;
-            let globalToken = Number(data.get(`global_${token}_balance`));
+            const globalToken = Number(data.get(`global_${token}_balance`));
             const decimals = token === 'PETE' ? PETE_DECIMALS : WAVES_DECIMALS;
             data.forEach((value, key) => {
                 if (key.includes('farmingPower')) farmingPower += Number(value);

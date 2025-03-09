@@ -18,7 +18,7 @@ class FrontendScanService extends CommonScanService {
         const batchedNfts = chunkUpBy(50, ducks);
 
         const results = await Promise.all(
-            batchedNfts.map((batch) => {
+            batchedNfts.map(async (batch) => {
                 const idsWithSeparator = batch.map((nft) => nft.assetId).join(',');
 
                 return this.helperService.http.get<Record<duckId, DuckAchievements>>(
@@ -42,7 +42,7 @@ class FrontendScanService extends CommonScanService {
         const batchedNfts = chunkUpBy(50, turtles);
 
         const results = await Promise.all(
-            batchedNfts.map((batch) => {
+            batchedNfts.map(async (batch) => {
                 const idsWithSeparator = batch.map((nft) => nft.assetId).join(',');
 
                 return this.helperService.http.get<Record<duckId, DuckAchievements>>(
@@ -66,7 +66,7 @@ class FrontendScanService extends CommonScanService {
         const batchedNfts = chunkUpBy(50, mutants);
 
         const results = await Promise.all(
-            batchedNfts.map((batch) => {
+            batchedNfts.map(async (batch) => {
                 const idsWithSeparator = batch.map((nft) => nft.assetDetails.assetId).join(',');
 
                 return this.helperService.http.get<Record<string, MutantAchievements>>(

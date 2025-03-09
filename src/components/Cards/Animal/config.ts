@@ -1,7 +1,7 @@
 import { ReactNode, SyntheticEvent } from 'react';
 import { TFunction } from 'react-i18next';
 
-import { AnimalCalls, AnimalType, IAnimalDetailsLocked, IAnimalDetailsV2 } from '$shared/types/animals';
+import { AnimalCalls, AnimalType, IAnimalDetailsLocked } from '$shared/types/animals';
 
 import { checkTooLittleToClaim } from '$/utils/ducks';
 

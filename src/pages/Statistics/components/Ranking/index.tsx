@@ -33,7 +33,6 @@ const Ranking: FC = () => {
 
             try {
                 const address = getAddress('COUPONS_DAPP');
-                console.log('COUPONS_DAPP address:', address);
 
                 if (!address) {
                     throw new Error('COUPONS_DAPP address not found');

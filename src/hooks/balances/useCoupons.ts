@@ -10,7 +10,7 @@ export const couponsQueryKey = (address: addressId): string[] => ['coupons', add
 const useCoupons = (): UseQueryResult<integer> => {
     const { userAddress } = useAuth();
 
-    return useQuery(couponsQueryKey(userAddress), () => couponsService.fetchAvailableCoupons(userAddress), {
+    return useQuery(couponsQueryKey(userAddress), async () => couponsService.fetchAvailableCoupons(userAddress), {
         staleTime: ONE_MINUTE,
     });
 };

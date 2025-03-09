@@ -41,8 +41,7 @@ const NewsCard: FC<Props> = ({
     id,
     imgUrl,
     // TODO: check what to do with expireDateTime
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    expireDateTime,
+
     releaseDateTime,
     title,
     text,

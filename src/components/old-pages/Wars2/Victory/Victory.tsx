@@ -21,7 +21,6 @@ const Victory: FC<VictoryProps> = (props) => {
 
     useEffect(() => {
         dispatch(loadGameData(true));
-        // eslint-disable-next-line no-underscore-dangle
     }, [dispatch, wars._id]);
 
     return (

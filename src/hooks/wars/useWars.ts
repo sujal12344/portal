@@ -8,7 +8,7 @@ import { authAddressSelector } from '$/store/selectors';
 
 const useWars = (): UseQueryResult<WarsState> => {
     const authAddress = useSelector(authAddressSelector);
-    return useQuery(['wars', authAddress], () => GameApiService.fetchAvailableGame(authAddress));
+    return useQuery(['wars', authAddress], async () => GameApiService.fetchAvailableGame(authAddress));
 };
 
 export default useWars;

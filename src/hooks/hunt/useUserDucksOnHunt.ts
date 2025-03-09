@@ -12,7 +12,7 @@ export const userDucksOnHuntQueryKey = (authAddress: addressId): string[] => ['d
 const useUserDucksOnHunt = (): UseQueryResult<Array<AssetDetails & WithHuntParams>> => {
     const address = useSelector(authAddressSelector);
 
-    return useQuery(userDucksOnHuntQueryKey(address), () => duckHuntService.fetchDucksOnAddress(address), {
+    return useQuery(userDucksOnHuntQueryKey(address), async () => duckHuntService.fetchDucksOnAddress(address), {
         staleTime: ONE_MINUTE,
     });
 };

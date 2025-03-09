@@ -88,7 +88,7 @@ const TournamentAside: FC<TournamentAsideProps> = ({ wars, playerState }) => {
 
             return;
         }
-        // eslint-disable-next-line no-underscore-dangle
+
         reachGoalOnce('CLICKED_PLAY_IN_WARS', wars._id, wars.farm.contract);
 
         setIsBusy(true);

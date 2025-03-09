@@ -37,13 +37,13 @@ const Result: FC<ResultProps> = ({ auth, wars }) => {
     useEffect(() => {
         document.fullscreenElement
             ?.requestFullscreen()
-            ?.then(() => document?.exitFullscreen?.())
+            ?.then(async () => document?.exitFullscreen?.())
             .catch(() => void 0);
-        // eslint-disable-next-line no-underscore-dangle
+
         reachGoalOnce('FINISHED_FIGHT', auth.address, wars._id);
-        // eslint-disable-next-line no-underscore-dangle
+
         if (wars.outcome?.isWin) reachGoalOnce('WIN_FIGHT', auth.address, wars._id);
-        setTimeout(() => GameplayService.signGameProcess(false, auth.type).then(), 300);
+        setTimeout(async () => GameplayService.signGameProcess(false, auth.type).then(), 300);
         // eslint-disable-next-line
     }, []);
 

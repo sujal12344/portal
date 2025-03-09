@@ -47,19 +47,20 @@ $gridSpan: 3;
 }
 
 .pageButton {
-    background-color: #23a5dd;
+    background-color: #235edd;
     color: #ffffff;
     border: none;
     border-radius: 4px;
     padding: 10px 20px;
     margin: 0 5px;
+    max-width: 200px;
     cursor: pointer;
     transition: background-color 0.2s ease-in-out;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .pageButton:hover {
-    background-color: #1e90ff; /* Slightly darker blue on hover */
+    background-color: #0b40f0; /* Slightly darker blue on hover */
 }
 
 .pageButton:disabled {

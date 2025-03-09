@@ -7,7 +7,7 @@ import auctionService from '$/services/api/auctions';
 const useMarketplaceDucks = (): UseQueryResult<ICachedMarketplaceDuck[]> =>
     useQuery(
         'duck-hunt-marketplace-ducks',
-        () =>
+        async () =>
             auctionService
                 .fetchCachedMarketplace()
                 .then(({ ducks }) => ducks?.filter(({ auction }) => auction.currency !== 'WAVES') ?? []),

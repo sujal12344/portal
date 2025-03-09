@@ -17,7 +17,7 @@ export const mantlesQueryKey = (address: addressId): string[] => ['mantles', add
 const useMantles = (): UseQueryResult<TMantle[]> => {
     const address = useSelector(authAddressSelector);
 
-    return useQuery(mantlesQueryKey(address), () => warsService.getFreeMantles(address), { staleTime: Infinity });
+    return useQuery(mantlesQueryKey(address), async () => warsService.getFreeMantles(address), { staleTime: Infinity });
 };
 
 export default useMantles;

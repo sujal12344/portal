@@ -1,9 +1,7 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 import { Nav, NavItem } from 'reactstrap';
-
-import { EGG_DECIMALS } from '$shared/constants';
 
 import st from './Statistics.module.scss';
 import BurnedEggsStatistics from './components/BurnedEggsStatistics';
@@ -18,9 +16,9 @@ import useEggsData from './hooks/useEggsData';
 import CraftStatistics from './components/CraftStatistics';
 import WalletsStatistics from './components/WalletsStatistics';
 import DappsList from './components/DappsList';
-import StakedStatistics from './components/StakedStatistics';
 import RankingStatistics from './components/Ranking';
 import { useHistory } from 'react-router-dom';
+import StakedStatistics from './components/StakedStatistics';
 
 interface IParams {
     option: string;

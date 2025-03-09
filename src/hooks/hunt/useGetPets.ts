@@ -11,7 +11,7 @@ const lockedDucksQueryKey = (authAddress: addressId): string[] => ['pets-bonusse
 const useGetPets = (): UseQueryResult<IPets> => {
     const address = useSelector(authAddressSelector);
 
-    return useQuery(lockedDucksQueryKey(address), () => ducksService.fetchPetsBonusses(address));
+    return useQuery(lockedDucksQueryKey(address), async () => ducksService.fetchPetsBonusses(address));
 };
 
 export default useGetPets;

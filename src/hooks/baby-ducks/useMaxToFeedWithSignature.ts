@@ -14,9 +14,13 @@ const useMaxToFeedWithSignature = (
     address: addressId,
     options: { deferred } = { deferred: false },
 ): UseQueryResult<IMaxToFeedWithSignature> =>
-    useQuery(maxToFeedWithSignatureQueryKey(address), () => babyDuckService.fetchMaxToFeedWithSignature(address), {
-        enabled: !options.deferred,
-        staleTime: ONE_MINUTE,
-    });
+    useQuery(
+        maxToFeedWithSignatureQueryKey(address),
+        async () => babyDuckService.fetchMaxToFeedWithSignature(address),
+        {
+            enabled: !options.deferred,
+            staleTime: ONE_MINUTE,
+        },
+    );
 
 export default useMaxToFeedWithSignature;

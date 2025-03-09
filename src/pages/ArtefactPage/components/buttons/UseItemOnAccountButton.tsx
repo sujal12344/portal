@@ -2,7 +2,7 @@ import { Trans } from 'react-i18next';
 import { generatePath } from 'react-router';
 import { useHistory } from 'react-router-dom';
 
-import type { IArtefact, IArtefactV2 } from '$shared/types';
+import type { IArtefactV2 } from '$shared/types';
 
 import { ROUTES } from '$/constants';
 import useUsableItemHandler from '$/hooks/items/useUsableItemHandler';

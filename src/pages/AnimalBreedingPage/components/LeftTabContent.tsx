@@ -3,7 +3,6 @@ import { Trans, useTranslation } from 'react-i18next';
 import { Link, Redirect, useLocation } from 'react-router-dom';
 import { Modal, ModalBody } from 'reactstrap';
 
-import { IArtefact } from '$shared/types';
 import { AnimalType } from '$shared/types/animals';
 import { singularize } from '$shared/utils';
 import { BreedingLinks } from '$shared/utils/links';

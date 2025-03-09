@@ -58,7 +58,7 @@ const getInitialState = (): WarsState => ({
 });
 
 export const initialWarsState: WarsState = getInitialState();
-// eslint-disable-next-line default-param-last
+
 export default function warsReduces(state: WarsState = initialWarsState, action: WarsAction): WarsState {
     switch (action.type) {
         case LOAD_GAME_DATA: {

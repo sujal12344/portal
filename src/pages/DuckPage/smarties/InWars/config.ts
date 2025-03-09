@@ -45,8 +45,8 @@ const getStatsValues = (stats): TGetStatsValues => {
 interface IGetStatistics {
     t: TFunction;
     stats?: IDuckWarsStats['stats'];
-    currentFarm: CollectiveFarmBalance;
-    selectFarm: CollectiveFarmBalance;
+    currentFarm?: CollectiveFarmBalance;
+    selectFarm?: CollectiveFarmBalance;
     lvl: number | undefined;
 }
 

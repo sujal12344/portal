@@ -52,7 +52,7 @@ const RemoveItem = ({ roboDuckId, nameItem, userChoice, closeButton }: Props): J
     });
 
     return (
-        <Button size="small" fluid disabled={closeButton === true} onClick={() => removeItem()}>
+        <Button size="small" fluid disabled={closeButton === true} onClick={async () => removeItem()}>
             <span className={st.removeButtonText}>
                 {userChoice === 'true'
                     ? t('cosmetic.remove_price_true')

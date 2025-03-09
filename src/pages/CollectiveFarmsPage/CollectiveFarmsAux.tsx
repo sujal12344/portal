@@ -17,7 +17,7 @@ import Title from '$/components/common/Title';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';
 import transactionService from '$/services/api/transaction';
 import useAuth from '$/hooks/useAuth';
-import OpenSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
+import openSwalWrapper from '$/components/common/SwalWrapper/SwalWrapper';
 import { SwalType } from '$/components/common/SwalWrapper/interface';
 
 import useBuyWithCrypto from '../Pool/hooks';
@@ -36,7 +36,6 @@ interface IProps {
     setUpdatePageData: (loaded: boolean, collectiveFarms) => void;
 }
 
-// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
 const CollectiveFarmAux: FC<IProps> = ({
     loaded,
     collectiveFarms,
@@ -154,16 +153,15 @@ const CollectiveFarmAux: FC<IProps> = ({
                 collectiveFarms.map((farm) => {
                     const userBalance = balancesMap.get(farm.shareAssetId) || 0;
                     if (authType && userAddress) {
-                        // eslint-disable-next-line no-param-reassign
                         farm.user = {
                             shareTokens: userBalance,
                             totalEarned: rewardsByCollectiveFarmMap.get(farm.contract) || '',
                             sharePercentage: ((userBalance / farm.totalLiquidity) * 100).toFixed(3),
                         };
-                        // eslint-disable-next-line no-param-reassign
+
                         farm.payments = paymentsByCollectiveFarms.get(farm.contract);
                     }
-                    // eslint-disable-next-line no-param-reassign
+
                     farm.ducks = {
                         capitalization: '...',
                         eggProduction: '...',
@@ -179,7 +177,6 @@ const CollectiveFarmAux: FC<IProps> = ({
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const updatedCollectiveFarms: any = [];
             for (const farm of collectiveFarms) {
-                // eslint-disable-next-line no-await-in-loop
                 const ducks = await ducksService.fetchUserDuckOnFarming(farm.contract);
                 const eggProduction = ducks.reduce((acc, duck) => acc + parseFloat(duck.eggProduction ?? '0'), 0);
                 farm.ducks = {
@@ -207,7 +204,7 @@ const CollectiveFarmAux: FC<IProps> = ({
 
             showSuccessMessage(t, 'Trade successfully!');
 
-            OpenSwalWrapper(SwalType.Simple, {
+            openSwalWrapper(SwalType.Simple, {
                 title: t(`collective_farms.invested_title`),
                 text: t(`collective_farms.invested_text`, {
                     farmName,

@@ -7,7 +7,6 @@ import Text from '$/components/common/Text';
 import Title from '$/components/common/Title';
 import { ROUTES } from '$/constants';
 import { useDuckParams } from '$/hooks/duck';
-import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import { useRouteParams } from '$/hooks/react-router';
 
 import Header from '../../components/Header';

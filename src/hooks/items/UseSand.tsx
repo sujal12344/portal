@@ -12,14 +12,14 @@ import { useTurtleDetailsV2, useTurtleParams } from '../turtle';
 
 export const useSand = (): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
-    return useQuery(['sand', address], () => farmingTurtlesService.getEmptySands(address), {
+    return useQuery(['sand', address], async () => farmingTurtlesService.getEmptySands(address), {
         staleTime: Infinity,
     });
 };
 // TODO: PRICE NEEDS TO BE READED FROM ORACLE
 export const useSandPrice = (price = 2e8): UseQueryResult<eggint> => {
     const address = useSelector(authAddressSelector);
-    return useQuery(['sand-price', address], () => pricesAndBalanceService.getBeachPriceForUser(address, price), {
+    return useQuery(['sand-price', address], async () => pricesAndBalanceService.getBeachPriceForUser(address, price), {
         staleTime: Infinity,
     });
 };

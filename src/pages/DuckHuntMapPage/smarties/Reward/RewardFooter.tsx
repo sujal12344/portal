@@ -3,7 +3,6 @@ import { useSetRecoilState } from 'recoil';
 import Button from '$/components/common/Button';
 import Text from '$/components/common/Text';
 import { ROUTES } from '$/constants';
-import useFeatureFlag from '$/hooks/features/useFeatureFlag';
 import { currentUserHuntStats } from '$/hooks/hunt/useCurrentUserHuntStats';
 import useAuth from '$/hooks/useAuth';
 import useEffectiveCallback from '$/hooks/useEffectiveCallback';

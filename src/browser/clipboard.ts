@@ -1,4 +1,4 @@
-const copyText = (text: string): Promise<void> => {
+const copyText = async (text: string): Promise<void> => {
     if (navigator.clipboard && window.isSecureContext) {
         return Promise.resolve(navigator.clipboard.writeText(text)).catch((e) => {
             throw new Error(e);

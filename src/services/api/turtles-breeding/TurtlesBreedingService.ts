@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import CommonTurtlesBreedingService from '$shared/services/turtles-breeding';
 
 import { DUXPLORER_URL } from '$/constants';

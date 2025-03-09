@@ -14,7 +14,7 @@ interface IProps {
 
 const Selection: FC<IProps> = ({ content }) => {
     const { t } = useTranslation();
-    console.log(content);
+
     if (!content.length) {
         return (
             <div className={st.emptySelection}>

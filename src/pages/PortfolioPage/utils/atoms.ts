@@ -1,6 +1,6 @@
 import { atom } from 'recoil';
 
-import { AllAnimalProps, AnimalType } from '$shared/types/animals';
+import { AnimalType } from '$shared/types/animals';
 import { ModalConfigsFilterActions, PortfolioTabs, PortfolioType } from '$/pages/PortfolioPage/utils/types';
 
 type PortfolioAnimalModalConfigsAtomProps = {

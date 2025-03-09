@@ -3,10 +3,9 @@ import { useTranslation } from 'react-i18next';
 import IsolatedScroll from 'react-isolated-scroll';
 import { Link } from 'react-router-dom';
 
-import { IArtefact, NftName } from '$shared/types';
+import { NftName } from '$shared/types';
 
 import ROUTES from '$/constants/routes';
-import useArtefactUser from '$/hooks/items/useArtefactUser';
 import useAuth from '$/hooks/useAuth';
 
 import st from './CosmeticItems.module.scss';

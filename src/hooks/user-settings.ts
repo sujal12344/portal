@@ -11,7 +11,7 @@ const userSettingsQueryKey = (address: string): string[] => ['user-settings', ad
 export const useUserSettings = (): UseQueryResult<Partial<UserSettings>> => {
     const { userAddress } = useAuth();
 
-    return useQuery(userSettingsQueryKey(userAddress), () => userSettingsService.getAll(userAddress), {
+    return useQuery(userSettingsQueryKey(userAddress), async () => userSettingsService.getAll(userAddress), {
         staleTime: Infinity,
     });
 };
@@ -22,9 +22,9 @@ export const useChangeUserSetting = (): UseMutationResult<Partial<UserSettings>,
 
     return useMutation(
         userSettingsQueryKey(userAddress),
-        (settings) => userSettingsService.set(userAddress, settings),
+        async (settings) => userSettingsService.set(userAddress, settings),
         {
-            onSuccess: () => invalidateQueryCache(),
+            onSuccess: async () => invalidateQueryCache(),
         },
     );
 };

@@ -1,6 +1,6 @@
 import { getAddress } from '$shared/domain/constants';
 import { CollectiveFarmBalance } from '$shared/services/prices-and-balance';
-import { IDuckParameters, IDuckType, type WithHuntParams } from '$shared/types';
+import { IDuckType, type WithHuntParams } from '$shared/types';
 import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 import { WithRentalParams } from '$shared/types/hunt';
 
@@ -20,7 +20,7 @@ export const TRANSACTION_FEE = 0.0075;
 export const getCurrentFarmData = (
     farms: CollectiveFarmBalance[] | TFarmsWithStats[],
     farmContract: IDuckType['farmContract'] | undefined,
-): CollectiveFarmBalance => farms.filter(({ contract }) => contract === farmContract)[0];
+): CollectiveFarmBalance | undefined => farms.find(({ contract }) => contract === farmContract);
 
 export const getTagsParams = ({
     data,

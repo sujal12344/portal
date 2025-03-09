@@ -8,7 +8,7 @@ const artefactUserQueryKey = (): string => 'UserOwnedItems';
 
 /** @deprecated */
 const useArtefactUser = (userAddress: string): UseQueryResult<IArtefact[]> =>
-    useQuery(artefactUserQueryKey(), () => artefactService.fetchArtefactDetailsForAddress(userAddress), {
+    useQuery(artefactUserQueryKey(), async () => artefactService.fetchArtefactDetailsForAddress(userAddress), {
         staleTime: Infinity,
     });
 

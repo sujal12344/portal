@@ -55,7 +55,7 @@ export class UserService {
             },
             headersJson,
         );
-        // eslint-disable-next-line no-underscore-dangle
+
         return response.data.result.value._2.value;
     }
 
@@ -67,7 +67,7 @@ export class UserService {
             },
             headersJson,
         );
-        // eslint-disable-next-line no-underscore-dangle
+
         return response.data.result.value._2.value;
     }
 }

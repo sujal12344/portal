@@ -8,7 +8,7 @@ import statisticsService from '$/services/api/statistics';
 const nftStatisticsQueryKey = (): string[] => ['statistics', 'nfts'];
 
 const useNftStatistics = (): UseQueryResult<NftStatistic[]> =>
-    useQuery(nftStatisticsQueryKey(), () => statisticsService.fetchNftStatistics(), {
+    useQuery(nftStatisticsQueryKey(), async () => statisticsService.fetchNftStatistics(), {
         staleTime: ONE_HOUR,
         refetchOnMount: false,
     });

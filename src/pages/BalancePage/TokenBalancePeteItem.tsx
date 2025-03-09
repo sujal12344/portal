@@ -5,7 +5,6 @@ import { getAssetID } from '$shared/domain/constants';
 
 import { usePeteClaimStakedToken, usePeteStakedToken } from '$/hooks/pete/usePete';
 import useAuth from '$/hooks/useAuth';
-import peteService from '$/services/api/pete';
 import { toFixed8 } from '$/utils/formatNumber';
 
 import BalanceItemTemplate from './BalanceItemTemplate';
@@ -16,7 +15,6 @@ import TokenBalanceItemControls from './TokenBalanceItemControls';
 import ClaimPeteButton from './buttons/ClaimPeteButton';
 import PeteStakeButton from './buttons/PeteStakeButton';
 import { useBalance, useIsMobile } from './hooks';
-import icoPuzzle from '$/assets/svg/puzzle_logo.png';
 import icoPete from '$/assets/svg/DUCK-GGGGGGGG.svg';
 
 interface Props {

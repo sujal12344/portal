@@ -16,7 +16,6 @@ const RoundLink = (
     ref: ForwardedRef<HTMLAnchorElement>,
 ): JSX.Element => {
     const ImageWrapper = useCallback(
-        // eslint-disable-next-line react/no-unused-prop-types
         ({ className, children }: { className: string; children: ReactNode }) => (
             <Link ref={ref} to={to} className={className}>
                 {children}

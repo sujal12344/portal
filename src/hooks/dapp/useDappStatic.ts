@@ -5,7 +5,7 @@ export const dappStaticQueryKey = <K>(dapp: { getStatic: (key: K) => Promise<unk
 ];
 
 const useDappStatic = <K, T>(dapp: { getStatic: (key: K) => Promise<T> } | null, key: K): UseQueryResult<T> =>
-    useQuery(dappStaticQueryKey(dapp, key), () => dapp?.getStatic(key), {
+    useQuery(dappStaticQueryKey(dapp, key), async () => dapp?.getStatic(key), {
         enabled: dapp != null,
         staleTime: Infinity,
     });

@@ -8,8 +8,12 @@ import artefactService from '$/services/api/artefact';
 const cosmeticItemsByGroupQueryKey = (addressId: addressId): string[] => ['cosmetic-items', addressId];
 
 const useCosmeticItemsByGroup = (addressId: addressId): UseQueryResult<Record<DuckConnectionType, AssetDetails[]>> =>
-    useQuery(cosmeticItemsByGroupQueryKey(addressId), () => artefactService.fetchCosmeticsOnAddressByGroup(addressId), {
-        staleTime: 20 * ONE_SECOND,
-    });
+    useQuery(
+        cosmeticItemsByGroupQueryKey(addressId),
+        async () => artefactService.fetchCosmeticsOnAddressByGroup(addressId),
+        {
+            staleTime: 20 * ONE_SECOND,
+        },
+    );
 
 export default useCosmeticItemsByGroup;

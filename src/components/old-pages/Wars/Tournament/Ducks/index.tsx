@@ -26,15 +26,14 @@ const Ducks: FC = () => {
         ? null
         : ducksStats.reduce(
               (acc, duck) => {
-                  // eslint-disable-next-line no-param-reassign
                   acc.wins += duck.wins || 0;
-                  // eslint-disable-next-line no-param-reassign
+
                   acc.draw += duck.draw || 0;
-                  // eslint-disable-next-line no-param-reassign
+
                   acc.games += duck.games || 0;
-                  // eslint-disable-next-line no-param-reassign
+
                   acc.loses += duck.loses || 0;
-                  // eslint-disable-next-line no-param-reassign
+
                   acc.earned += duck.earned || 0;
                   return acc;
               },

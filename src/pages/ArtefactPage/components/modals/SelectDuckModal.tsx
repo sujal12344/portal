@@ -4,7 +4,7 @@ import { Alert, Modal, ModalBody, ModalHeader } from 'reactstrap';
 import { useRecoilState } from 'recoil';
 
 import { WEARABLE_ITEM_GROUP } from '$shared/constants';
-import { IArtefact, IArtefactV2 } from '$shared/types';
+import { IArtefactV2 } from '$shared/types';
 import { IDuckDetailsLocked, IDuckDetailsV2 } from '$shared/types/ducks';
 
 import { CardsContainer } from '$/components/Cards';

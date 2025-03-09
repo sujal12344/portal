@@ -13,7 +13,9 @@ import useDuckDetailsV2 from '../duck/useDuckDetailsV2';
 
 export const useVPerches = (): UseQueryResult<Record<string, number>> => {
     const address = useSelector(authAddressSelector);
-    return useQuery(['vperches', address], () => veggFarmingService.getEmptyPerches(address), { staleTime: Infinity });
+    return useQuery(['vperches', address], async () => veggFarmingService.getEmptyPerches(address), {
+        staleTime: Infinity,
+    });
 };
 
 export const useVPerchPrice = (): UseQueryResult<eggint> => {

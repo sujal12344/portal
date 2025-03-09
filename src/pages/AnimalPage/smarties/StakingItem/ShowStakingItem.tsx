@@ -34,7 +34,7 @@ const animalStakingItemColors = {
     },
 };
 
-const ShowDocking = (colorLetter: string, animalType: AnimalType): JSX.Element => (
+const ShowDocking = ({ colorLetter, animalType }: { colorLetter: string; animalType: AnimalType }): JSX.Element => (
     <img src={animalStakingItemColors[animalType][colorLetter]} alt="staking Item" />
 );
 

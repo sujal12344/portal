@@ -119,7 +119,6 @@ const TradeModal: FC<Props> = ({ isOpen, setIsOpen }) => {
     const minimumToReceive = tradeData.toCount - tradeData.toCount * (Math.abs(Number(minToReceivePercentage)) / 100);
 
     const onTrade = useEffectiveCallback(async () => {
-        console.log(tradeData);
         await trade(
             getAssetID(tradeData.cryptoTo),
             Math.ceil(minimumToReceive * DECIMALS[tradeData.cryptoTo]),

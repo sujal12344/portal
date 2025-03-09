@@ -16,7 +16,7 @@ const useCollectiveFarmsBalance = (): UseQueryResult<CollectiveFarmBalance[]> =>
     const authAddress = useSelector(authAddressSelector);
     return useQuery(
         collectiveFarmsBalanceQueryKey(authAddress),
-        () => pricesBalanceService.getUserCollectiveFarmsBalance(authAddress),
+        async () => pricesBalanceService.getUserCollectiveFarmsBalance(authAddress),
         { staleTime: Infinity },
     );
 };

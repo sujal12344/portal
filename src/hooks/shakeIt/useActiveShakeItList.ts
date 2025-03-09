@@ -13,7 +13,7 @@ const activeShakeItListQueryKey = (userAddress: addressId): string[] => ['user',
 const useActiveShakeItList = (): UseQueryResult<BiMap<txId, string>> => {
     const { userAddress } = useAuth();
 
-    return useQuery(activeShakeItListQueryKey(userAddress), () => shakeItService.getShakes(userAddress), {
+    return useQuery(activeShakeItListQueryKey(userAddress), async () => shakeItService.getShakes(userAddress), {
         staleTime: TEN_MINUTES,
     });
 };

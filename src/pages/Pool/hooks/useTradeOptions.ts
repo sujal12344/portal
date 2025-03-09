@@ -25,7 +25,7 @@ export const useTradeOptions = ({ amm }: TradeOptions): { pending: boolean; opti
         const decPos = numS.indexOf('.');
         const substrLength = decPos === -1 ? numS.length : 1 + decPos + digits;
         const trimmedResult = numS.substr(0, substrLength);
-        // eslint-disable-next-line no-restricted-globals
+
         const finalResult = isNaN(trimmedResult) ? 0 : trimmedResult;
 
         return parseFloat(finalResult);

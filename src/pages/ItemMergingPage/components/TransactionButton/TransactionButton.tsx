@@ -86,7 +86,6 @@ const TransactionButton = ({
         if (
             (ducklingPercentage !== undefined && summedSelectedBabyDucksValue === 0) ||
             (ducklingPercentage !== undefined && ducklingPercentage > summedSelectedBabyDucksValue) ||
-            // eslint-disable-next-line no-extra-boolean-cast
             (!!item.genValue && (ducks?.length || 0) < 1)
         ) {
             showErrorMessage(t, 'item_crafting.check_ducks');

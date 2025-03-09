@@ -43,6 +43,6 @@ const assetsDetails = async ({ assets }: TokensDetails) => {
 };
 
 const useAssetsDetails = (assets: string[]): UseQueryResult<AssetDetails[] | null> =>
-    useQuery(['assetsDetails', assets], () => assetsDetails({ assets }));
+    useQuery(['assetsDetails', assets], async () => assetsDetails({ assets }));
 
 export default useAssetsDetails;

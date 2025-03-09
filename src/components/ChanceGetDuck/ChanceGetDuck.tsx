@@ -134,7 +134,7 @@ const ChanceGetDuck = ({ data }: Props): JSX.Element => {
             enabled: true,
             formatter() {
                 // @ts-expect-error auto-switched from ts-ignore
-                // eslint-disable-next-line react/no-this-in-sfc
+
                 const { y, rarity } = this.series.data[this.point.index].options;
                 return `Probability to get ${rarity}%: <b>${y}%</b>`;
             },

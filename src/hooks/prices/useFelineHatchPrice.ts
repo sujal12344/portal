@@ -12,7 +12,7 @@ const useFelineHatchPrice = (): eggint => {
     const { data: coupons } = useCoupons();
     const { data: lastFelineHatchPrice } = useQuery(
         felineHatchPriceQueryKey(),
-        () => felinesIncubatorService.fetchLastAnimalHatchPrice(),
+        async () => felinesIncubatorService.fetchLastAnimalHatchPrice(),
         { staleTime: Infinity },
     );
 

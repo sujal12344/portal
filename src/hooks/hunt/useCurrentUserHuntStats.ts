@@ -10,7 +10,7 @@ export const currentUserHuntStats = (): string[] => ['hunt-stats', 'current-user
 const useCurrentUserHuntStats = (): UseQueryResult<HuntUserStats> => {
     const { userAddress } = useAuth();
 
-    return useQuery(currentUserHuntStats(), () => duckHuntService.fetchUserStats(userAddress));
+    return useQuery(currentUserHuntStats(), async () => duckHuntService.fetchUserStats(userAddress));
 };
 
 export default useCurrentUserHuntStats;
