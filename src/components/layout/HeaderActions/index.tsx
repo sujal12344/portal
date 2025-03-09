@@ -12,6 +12,7 @@ import Input from '$/components/common/Input';
 import BalanceWidget from '$/components/layout/BalanceWidget';
 import Notifier from '$/components/layout/Notifier';
 import ROUTES from '$/constants/routes';
+import icoStatistics from '$/assets/svg/ranking.svg';
 import { useEventBackgroundHasAnimations, useHandleToggleFileAnimations } from '$/hooks/features/useEventStyles';
 import { authSelector } from '$/store/selectors';
 
@@ -87,6 +88,9 @@ const HeaderActions: FC<IProps> = ({ className, widgetClassName }) => {
                 <img src={icoSearch} alt="search" className={cn(st.ico, st.icoSearch)} />
                 <img src={icoClose} alt="close" className={cn(st.ico, st.icoClose)} />
             </button>
+            <Link to="/statistics" className={cn(st.action, st.statisticsBtn, 'header-actions-item-event')}>
+                <img src={icoStatistics} alt="statistics" className={cn(st.ico, st.icoStatistics)} />
+            </Link>
             {eventIsEnabled && (
                 <button
                     type="button"

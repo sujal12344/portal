@@ -25,6 +25,7 @@ $field-height: 40px;
 }
 
 .searchBtn,
+.statisticsBtn,
 .loginBtn {
     background-color: $color-dark-gray;
     color: $color-white;
@@ -44,7 +45,8 @@ $field-height: 40px;
     }
 }
 
-.searchBtn {
+.searchBtn,
+.statisticsBtn {
     @include f-center();
     @include circle($field-height);
     position: relative;
@@ -55,10 +57,12 @@ $field-height: 40px;
     will-change: opacity;
 }
 
-.icoSearch {
+.icoSearch,
+.statisticsBtn {
     .isShowSearch & {
         opacity: 0;
     }
+
     filter: invert(1);
 }
 
@@ -69,6 +73,7 @@ $field-height: 40px;
     .isShowSearch & {
         opacity: 1;
     }
+
     width: 24px;
     height: 24px;
 }
