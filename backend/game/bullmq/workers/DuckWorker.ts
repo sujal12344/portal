@@ -171,6 +171,7 @@ export default class DuckWorker {
         )
             .lean()
             .exec();
+
         const duckDetailsMap = new Map<string, IDuckType>(ducksExists.map((duck) => [duck.assetId, duck]));
         const ducksExistsMap = ducksExists.reduce((acc, { assetId }) => {
             const account = acc;

@@ -19,6 +19,7 @@ import pricesAndBalanceService from '../../../services/Prices&BalanceService';
 import BullQueues from '../BullQueues';
 import { LapAction } from '../QueueActions';
 import { redisOptsFromUrl } from '../utils/redisOptions';
+import { isDevEnv } from '$shared/utils';
 
 interface Transfer {
     amount: number;
@@ -541,11 +542,12 @@ export default class LapWorker {
     }
 
     private async createNewGame(): Promise<IGameDocument> {
-        // a new game starts every day at 10:00:00, ends next day at 2:00:00
+        // a new game starts every day at 10:00:00, ends next day at 2:00:00 in production mode or 09:40:00 in dev mode
         const startDate = new Date();
         startDate.setUTCHours(10, 0, 0, 0);
-
-        const endDate = new Date(startDate.getTime() + 16 * 60 * 60 * 1000);
+        const ttfth = 23 * 60 * 60 * 1000 + 40 * 60 * 1000; // 23:40h
+        const sth = 16 * 60 * 60 * 1000; // 16h
+        const endDate = new Date(startDate.getTime() + (isDevEnv() ? ttfth : sth));
 
         const game = this.baseGame;
         game.startDate = startDate.toISOString();

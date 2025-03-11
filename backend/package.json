@@ -61,6 +61,7 @@
         "express-basic-auth": "^1.2.0",
         "express-http-proxy": "^1.6.3",
         "image-to-base64": "^2.2.0",
+        "ioredis": "^5.5.0",
         "migrate-mongo": "^9.0.0",
         "mongoose": "^6.0.4",
         "nodemon-webpack-plugin": "^4.5.2",

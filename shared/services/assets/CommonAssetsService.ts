@@ -32,7 +32,6 @@ abstract class CommonAssetsService {
 
             return true;
         });
-
         const responses = await this.helperService.fetchBatchesSequentially(
             chunkUpBy(100, filteredNftIds),
             (nftIdsChunk) =>

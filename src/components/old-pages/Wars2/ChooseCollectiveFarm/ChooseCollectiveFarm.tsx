@@ -146,7 +146,7 @@ const ChooseCollectiveFarm = (): JSX.Element => {
                             checked={!!playerState.autoSelectFarm}
                             onChange={toggleAutoSelect}
                         />
-                        <span>
+                        <span style={{ color: '#222426' }}>
                             <Trans i18nKey="fight.auto_farm_select" />
                         </span>
                     </label>
