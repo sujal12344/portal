@@ -43,6 +43,32 @@ const mutantsRepository = {
         ]).exec();
     },
 
+    processAnimalProps: async ({
+        assetId,
+        color,
+        genotype,
+        generation,
+        genesTemplate,
+        issueNumber,
+        description,
+    }: { assetId: string } & Partial<AnimalProps>): Promise<void> => {
+        await MutantPropsModel.updateOne(
+            { assetId },
+            {
+                $set: {
+                    assetId,
+                    color,
+                    genotype,
+                    generation,
+                    genesTemplate,
+                    issueNumber,
+                    description,
+                },
+            },
+            { upsert: true },
+        ).exec();
+    },
+
     upsertMutantProps: async ({
         assetId,
         generation,

@@ -1,6 +1,6 @@
 import axios, { AxiosError } from 'axios';
 import { configService } from '../../../../../cache-common/ConfigService';
-import { Nft } from '../../../../../cache-common/models';
+import { Nft, NftsModel } from '../../../../../cache-common/models';
 import {
     getDuckColor,
     getDuckGeneration,
@@ -9,6 +9,7 @@ import {
     isDuck,
     isEagle,
     isFeline,
+    isMutant,
     isTurtle,
 } from '../../../domain/ducks';
 import { getNftType } from '../../../domain/nfts';
@@ -19,6 +20,9 @@ import nftsRepository from '../../../repositories/nfts';
 import turtlesRepository from '../../../repositories/turtles';
 import { sendMessage } from '../../../services/telegram';
 import eaglesRepository from '../../../repositories/eagles';
+import { AnimalPrefixes } from '../../../../../cache-common/types';
+import mutantsRepository from '../../../repositories/mutants';
+import { getGenesMutantTemplate } from '../../../domain/mutants';
 
 const BATCH_SIZE = 100;
 
@@ -47,26 +51,68 @@ function getAssetId(str) {
     return null;
 }
 
+async function processNftsWithNoProps() {
+    const noPropsNfts = await nftsRepository.getNftsWithNoProps();
+
+    if (noPropsNfts.length === 0) {
+        console.log('All nfts have props');
+        return;
+    }
+    const assetIds = noPropsNfts.map((nft) => nft.assetId);
+
+    for (let i = 0; i < assetIds.length; i += BATCH_SIZE) {
+        const batch = assetIds.slice(i, i + BATCH_SIZE);
+        console.log('Processing batch:', batch);
+        await processBatch(batch);
+    }
+}
+
 async function processAnimal({ animal, repository, lastIssuedNumber }) {
-    const genesTemplate = getGenesTemplate(animal.name);
-    const color = getDuckColor(animal.name);
-    const generation = getDuckGeneration(animal.name);
-    const genotype = `${genesTemplate}-${color}`;
-    const issueNumber = lastIssuedNumber + 1;
+    if (isMutant({ name: animal.name })) {
+        const genesTemplate = getGenesMutantTemplate(animal.description);
+        const color = getDuckColor(animal.description);
+        const generation = getDuckGeneration(animal.description);
+        const genotype = `${genesTemplate}-${generation}`;
+        const issueNumber = lastIssuedNumber + 1;
+        const props = {
+            assetId: animal.assetId,
+            color,
+            genotype,
+            generation,
+            genesTemplate,
+            issueNumber,
+            description: animal.description,
+        };
 
-    await repository({
-        assetId: animal.assetId,
-        color,
-        genotype,
-        generation,
-        genesTemplate,
-        issueNumber,
-    });
+        await repository(props);
 
-    return {
-        name: animal.name,
-        assetId: animal.assetId,
-    };
+        return {
+            name: animal.description,
+            assetId: animal.assetId,
+        };
+    } else {
+        const genesTemplate = getGenesTemplate(animal.name);
+        const color = getDuckColor(animal.name);
+        const generation = getDuckGeneration(animal.name);
+        const genotype = `${genesTemplate}-${generation}`;
+        const issueNumber = lastIssuedNumber + 1;
+
+        const props = {
+            assetId: animal.assetId,
+            color,
+            genotype,
+            generation,
+            genesTemplate,
+            issueNumber,
+        };
+
+        await repository(props);
+
+        return {
+            name: animal.name,
+            assetId: animal.assetId,
+        };
+    }
 }
 
 async function processCreateNft(process) {
@@ -140,6 +186,13 @@ const processBatch = async (batch) => {
                         lastIssuedNumber: await felinesRepository.getLastIssuedNumber(),
                     });
                 }
+                if (isMutant({ name })) {
+                    await processAnimal({
+                        animal: process,
+                        repository: mutantsRepository.processAnimalProps,
+                        lastIssuedNumber: await mutantsRepository.getLastIssuedNumber(),
+                    });
+                }
                 if (isEagle({ name })) {
                     await processAnimal({
                         animal: process,
@@ -166,23 +219,23 @@ const processBatch = async (batch) => {
 
 const processUpdateNft = async () => {
     const nfts = await nftsRepository.getAllNftProps({
-        type: { $in: ['DUCK', 'TRTL', 'MTNT', 'CANINE', 'FELINE'] },
+        type: { $in: Object.values(AnimalPrefixes) },
     });
 
     const urls = {
         duck: `${NODE_URL}/addresses/data/${DUCK_BREEDER_DAPP_ADDRESS}?matches=.%2A(_children).%2A`,
         turtle: `${NODE_URL}/addresses/data/${TURTLES_BREEDER_DAPP_ADDRESS}?matches=.%2A(_children).%2A`,
-        //mutant: `${NODE_URL}/addresses/data/${MUTANT_BREEDING_DAPP_ADDRESS}?matches=.%2A(_children).%2A`,
+        mutant: `${NODE_URL}/addresses/data/${MUTANT_BREEDING_DAPP_ADDRESS}?matches=.%2A(_children).%2A`,
         canine: `${NODE_URL}/addresses/data/${CANINES_BREEDER_DAPP_ADDRESS}?matches=.%2A(_children).%2A`,
         feline: `${NODE_URL}/addresses/data/${FELINES_BREEDER_DAPP_ADDRESS}?matches=.%2A(_children).%2A`,
         eagle: `${NODE_URL}/addresses/data/${EAGLES_BREEDER_DAPP_ADDRESS}?matches=.%2A(_children).%2A`,
     };
 
-    const [responseDuck, responseTurtle, /**responseMutant,**/ responseCanine, responseFeline, responseEagle] =
+    const [responseDuck, responseTurtle, responseMutant, responseCanine, responseFeline, responseEagle] =
         await Promise.all([
             axios.get<Array<AssetResponse>>(urls.duck),
             axios.get<Array<AssetResponse>>(urls.turtle),
-            //axios.get<Array<AssetResponse>>(urls.mutant),
+            axios.get<Array<AssetResponse>>(urls.mutant),
             axios.get<Array<AssetResponse>>(urls.canine),
             axios.get<Array<AssetResponse>>(urls.feline),
             axios.get<Array<AssetResponse>>(urls.eagle),
@@ -192,7 +245,7 @@ const processUpdateNft = async () => {
     if (
         responseDuck?.data ||
         responseTurtle?.data ||
-        //responseMutant?.data ||
+        responseMutant?.data ||
         responseCanine?.data ||
         responseFeline?.data ||
         responseEagle?.data
@@ -201,17 +254,31 @@ const processUpdateNft = async () => {
 
         const arrayDuck = responseDuck.data?.filter((value) => !nftsAssetIds.includes(getAssetId(value.key))) || [];
         const arrayTurtle = responseTurtle.data?.filter((value) => !nftsAssetIds.includes(getAssetId(value.key))) || [];
-        //const arrayMutant = responseMutant.data?.filter((value) => !nftsAssetIds.includes(getAssetId(value.key))) || [];
+        const arrayMutant = responseMutant.data?.filter((value) => !nftsAssetIds.includes(getAssetId(value.key))) || [];
         const arrayCanine = responseCanine.data?.filter((value) => !nftsAssetIds.includes(getAssetId(value.key))) || [];
         const arrayFeline = responseFeline.data?.filter((value) => !nftsAssetIds.includes(getAssetId(value.key))) || [];
         const arrayEagle = responseEagle.data?.filter((value) => !nftsAssetIds.includes(getAssetId(value.key))) || [];
 
         console.log(
-            `Duck: ${arrayDuck.length} \nTurtle: ${arrayTurtle.length} \nMutant: arrayMutant.length \nCanine: ${arrayCanine.length} \nFeline: ${arrayFeline.length} \nEagle: ${arrayEagle.length}`,
+            `Duck: ${arrayDuck.length} \n
+            Turtle: ${arrayTurtle.length} \n
+            Mutant: ${arrayMutant.length} \n
+            Canine: ${arrayCanine.length} \n
+            Feline: ${arrayFeline.length} \n
+            Eagle: ${arrayEagle.length}`,
         );
 
-        const arrayAssetIds = [...arrayDuck, ...arrayTurtle, /** ...arrayMutant,*/ ...arrayCanine, ...arrayFeline];
-        const uniqueAssetIds = Array.from(new Set(arrayAssetIds.map((value) => getAssetId(value.key))));
+        const arrayAssetIds = [...arrayDuck, ...arrayTurtle, ...arrayMutant, ...arrayCanine, ...arrayFeline];
+        const uniqueAssetIds = Array.from(
+            new Set(arrayAssetIds.map((value) => getAssetId(value.key)).filter((id) => id !== null)),
+        );
+
+        if (uniqueAssetIds.length === 0) {
+            console.log("No nfts need to be updated. Checking Nfts that don't have props");
+            await processNftsWithNoProps();
+            console.log('Nfts props updated');
+            return;
+        }
 
         for (let i = 0; i < uniqueAssetIds.length; i += BATCH_SIZE) {
             const batch = uniqueAssetIds.slice(i, i + BATCH_SIZE);

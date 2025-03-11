@@ -9,11 +9,15 @@ import parentsProcessor from './processors/cron-processors/parents-processor';
 import processUpdateNft from './processors/cron-processors/update-nft-processor';
 import nftsDistributionProcessor from './processors/nfts-distribution-processor';
 import replaceStolenProcessor from './security-processors/replace-stolen-processors';
+import farmingPowerProcessors from './processors/cron-processors/farming-power-processor';
+import basePowerProcessors from './processors/cron-processors/base-power-processor';
 
 export default async function continuosProcesses() {
     const processes = [
         processNftClear,
         processUpdateNft,
+        basePowerProcessors,
+        farmingPowerProcessors,
         issueNumberProcessor,
         replaceStolenProcessor,
         nftsDistributionProcessor,

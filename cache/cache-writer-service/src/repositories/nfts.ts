@@ -1,7 +1,7 @@
 import { Types } from 'mongoose';
 import { LockedNftsModel, NftOwnershipModel, NftsModel, type LockedNft, type Nft } from '../../../cache-common/models';
 import BlacklistedNftsModel, { BlacklistedNft } from '../../../cache-common/models/blacklisted-nfts';
-import type { NftName } from '../../../cache-common/types';
+import { AnimalPrefixes, type NftName } from '../../../cache-common/types';
 
 const nftsRepository = {
     getForCache: (): Promise<Array<{ assetId: nftId; owner: addressId; name: NftName }>> => {
@@ -176,6 +176,88 @@ const nftsRepository = {
         await NftsModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec();
         await NftOwnershipModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec();
         await LockedNftsModel.updateOne({ assetId: blacklistedId }, { $set: { assetId: newAssetId } }).exec();
+    },
+
+    getNftsWithNoProps: async () => {
+        return NftsModel.aggregate([
+            {
+                $match: {
+                    type: { $in: Object.values(AnimalPrefixes) },
+                },
+            },
+            {
+                $lookup: {
+                    from: 'duck-props',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'duckMatch',
+                },
+            },
+            {
+                $lookup: {
+                    from: 'turtle-props',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'turtleMatch',
+                },
+            },
+            {
+                $lookup: {
+                    from: 'canine-props',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'canineMatch',
+                },
+            },
+            {
+                $lookup: {
+                    from: 'feline-props',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'felineMatch',
+                },
+            },
+            {
+                $lookup: {
+                    from: 'mutant-props',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'mutantMatch',
+                },
+            },
+            {
+                $lookup: {
+                    from: 'eagle-props',
+                    localField: 'assetId',
+                    foreignField: 'assetId',
+                    as: 'eagleMatch',
+                },
+            },
+            {
+                $match: {
+                    $expr: {
+                        $and: [
+                            { $eq: [{ $size: '$duckMatch' }, 0] },
+                            { $eq: [{ $size: '$turtleMatch' }, 0] },
+                            { $eq: [{ $size: '$canineMatch' }, 0] },
+                            { $eq: [{ $size: '$felineMatch' }, 0] },
+                            { $eq: [{ $size: '$mutantMatch' }, 0] },
+                            { $eq: [{ $size: '$eagleMatch' }, 0] },
+                        ],
+                    },
+                },
+            },
+            {
+                $project: {
+                    duckMatch: 0,
+                    turtleMatch: 0,
+                    canineMatch: 0,
+                    felineMatch: 0,
+                    mutantMatch: 0,
+                    eagleMatch: 0,
+                },
+            },
+        ]).exec();
     },
 };
 

@@ -48,63 +48,64 @@ const responseAnimalRepository = (
         achievementsProcessor,
     };
 };
-
-const animalConfig = {
-    [AnimalPrefixes.DUCK]: {
+const animalConfig = [
+    {
+        type: AnimalPrefixes.DUCK,
         incubatorDappAddress: DUCKS_INCUBATOR_DAPP_ADDRESS,
         breederDappAddress: DUCKS_BREEDER_DAPP_ADDRESS,
         repository: ducksRepository,
         achievementsProcessor: DucksAchievementsProcessor.getInstance(),
     },
-    [AnimalPrefixes.TRTL]: {
+    {
+        type: AnimalPrefixes.TRTL,
         incubatorDappAddress: TURTLES_INCUBATOR_DAPP_ADDRESS,
         breederDappAddress: TURTLES_BREEDER_DAPP_ADDRESS,
         repository: turtlesRepository,
         achievementsProcessor: TurtlesAchievementsProcessor.getInstance(),
     },
-    [AnimalPrefixes.CANI]: {
+    {
+        type: AnimalPrefixes.CANI,
         incubatorDappAddress: CANINES_INCUBATOR_DAPP_ADDRESS,
         breederDappAddress: CANINES_BREEDER_DAPP_ADDRESS,
         repository: caninesRepository,
         achievementsProcessor: CaninesAchievementsProcessor.getInstance(),
     },
-    [AnimalPrefixes.FELI]: {
+    {
+        type: AnimalPrefixes.FELI,
         incubatorDappAddress: FELINES_INCUBATOR_DAPP_ADDRESS,
         breederDappAddress: FELINES_BREEDER_DAPP_ADDRESS,
         repository: felinesRepository,
         achievementsProcessor: FelinesAchievementsProcessor.getInstance(),
     },
-    [AnimalPrefixes.MTNT]: {
+    {
+        type: AnimalPrefixes.MTNT,
         incubatorDappAddress: MUTANT_INCUBATOR_DAPP_ADDRESS,
         breederDappAddress: MUTANT_BREEDER_DAPP_ADDRESS,
         repository: mutantsRepository,
         achievementsProcessor: MutantsAchievementsProcessor.getInstance(),
     },
-    [AnimalPrefixes.EAGL]: {
+    {
+        type: AnimalPrefixes.EAGL,
         incubatorDappAddress: EAGLES_INCUBATOR_DAPP_ADDRESS,
         breederDappAddress: EAGLES_BREEDER_DAPP_ADDRESS,
         repository: eaglesRepository,
         achievementsProcessor: EaglesAchievementsProcessor.getInstance(),
     },
-};
+];
 
-export const adaptAnimalRepository = (animalType: string) => {
-    const animalTypeUpper = animalType.toUpperCase();
-    if (!Object.values(AnimalPrefixes).includes(animalTypeUpper as AnimalPrefixes)) {
-        console.error(`Unknown animal type: ${animalType}`);
-        return;
-    }
-
-    for (const key in animalConfig) {
-        if (animalTypeUpper.includes(key)) {
-            const { incubatorDappAddress, breederDappAddress, repository, achievementsProcessor } = animalConfig[key];
+export const adaptAnimalRepository = (animalPrefixes: AnimalPrefixes) => {
+    for (const animal of animalConfig) {
+        if (animalPrefixes === animal.type) {
+            const { incubatorDappAddress, breederDappAddress, repository, achievementsProcessor } = animal;
             return responseAnimalRepository(
                 incubatorDappAddress,
                 breederDappAddress,
                 repository,
-                key,
+                animalPrefixes,
                 achievementsProcessor,
             );
         }
     }
+
+    throw new Error(`Unknown animal type: ${animalPrefixes}`);
 };

@@ -74,14 +74,14 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
     await nftsRepository.setOwner(assetId, owner);
 
     if (isDuck({ name })) {
-        const { breederDappAddress, animal } = adaptAnimalRepository(name);
+        const { breederDappAddress, animal } = adaptAnimalRepository(type as AnimalPrefixes);
         const genesTemplate = getGenesTemplate(name);
         const color = getDuckColor(name);
         const generation = getDuckGeneration(name);
         const genotype = `${genesTemplate}-${generation}`;
         const animalResponse = await ducksRepository.getOneAnimal(assetId);
         let issueNumber: number;
-        console.log('printing debug data', animalResponse, assetId, localCache.lastIssuedDuckNumber);
+
         if (!animalResponse) {
             localCache.lastIssuedDuckNumber += 1;
             issueNumber = localCache.lastIssuedDuckNumber;
@@ -135,6 +135,8 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             canBreed,
         };
 
+        console.log('NEW DUCK PROPS CREATED:', duckProps);
+
         await ducksRepository.upsertDuckProps(duckProps);
         await setDucksParentingRelations(parents, assetId);
 
@@ -187,6 +189,16 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             );
 
         const basePower = calculateTurtleBasePower(genotype);
+
+        console.log('NEW TURTLE PROPS CREATED:', {
+            assetId,
+            color,
+            genotype,
+            generation,
+            genesTemplate,
+            issueNumber,
+            canBreed,
+        });
 
         await turtlesRepository.upsertTurtleProps({
             assetId,
@@ -272,7 +284,7 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
         const generation = getDuckGeneration(name);
         const genotype = `${genesTemplate}-${generation}`;
         const { breederDappAddress, incubatorDappAddress, repository, animal, achievementsProcessor } =
-            adaptAnimalRepository(name);
+            adaptAnimalRepository(type as AnimalPrefixes);
         const animalResponse = 'getOneAnimal' in repository && (await repository.getOneAnimal(assetId));
         let issueNumber: number;
 
@@ -308,6 +320,16 @@ const createNewNft = async (transaction: ParsedTransaction, assetStateUpdate: As
             !Number(
                 transaction.stateUpdates.dataEntries.find((data) => data.key.endsWith(`${assetId}_children`))?.value,
             );
+
+        console.log('NEW ANIMAL PROPS CREATED:', {
+            assetId,
+            color,
+            genotype,
+            generation,
+            genesTemplate,
+            issueNumber,
+            canBreed,
+        });
 
         if ('upsertProps' in repository) {
             await repository.upsertProps({

@@ -3,9 +3,9 @@ import { blockchainCursor } from '../../../services/locator';
 import { fetchBlockchainHeight } from '../../../services/node-services';
 import { adaptAnimalRepository } from '../../../utils/adaptAnimalRepository';
 
-async function processAnimalsAchievements(currentHeight: number, animalType?: string) {
+async function processAnimalsAchievements(currentHeight: number, animalPrefixes?: string) {
     console.log('=== Starting Generic Animals Achievements Processor ===');
-    if (!animalType || !Object.values(AnimalPrefixes).includes(animalType as AnimalPrefixes)) {
+    if (!animalPrefixes || !Object.values(AnimalPrefixes).includes(animalPrefixes as AnimalPrefixes)) {
         for (const prefix of Object.values(AnimalPrefixes)) {
             const repo = adaptAnimalRepository(prefix);
 
@@ -18,7 +18,7 @@ async function processAnimalsAchievements(currentHeight: number, animalType?: st
         return;
     }
 
-    const repository = adaptAnimalRepository(animalType);
+    const repository = adaptAnimalRepository(animalPrefixes as AnimalPrefixes);
 
     const animals = await repository.repository.getUntilHeight(currentHeight);
     await repository.achievementsProcessor.processUpdateExistingAnimals(animals);
@@ -27,13 +27,13 @@ async function processAnimalsAchievements(currentHeight: number, animalType?: st
         .then(() => console.log(`=== All ${repository.animal} achievements have been given ===`));
 }
 
-async function processAchievements(animalType?: string) {
+async function processAchievements(animalPrefixes?: string) {
     // accept db nfts type of each animal
     console.log('=== Starting Achievements Processor ===');
     const currentHeight = await blockchainCursor.setup({
         getDefaultHeight: async () => (await fetchBlockchainHeight()) - 3,
     });
-    await processAnimalsAchievements(currentHeight, animalType);
+    await processAnimalsAchievements(currentHeight, animalPrefixes);
 }
 
 export default processAchievements;
