@@ -7,6 +7,7 @@ import {
     NftsModel,
     TurtlePropsModel,
 } from '../../../../../cache-common/models';
+import { AnimalPrefixes } from '../../../../../cache-common/types';
 
 const issueNumberAnimalProcessor = async (type: string, model) => {
     console.log('Starting issue number processor - animal type:', type);
@@ -19,21 +20,33 @@ const issueNumberAnimalProcessor = async (type: string, model) => {
             .sort({ createdAt: 1, assetId: 1 })
             .exec();
 
-        let issueNumber = 1;
+        const bulkOps = [];
 
-        for (const document of nftsCollection) {
-            if (type !== 'MTNT') {
-                const update = await model.updateOne(
-                    { assetId: document.assetId },
-                    { $set: { issueNumber: issueNumber } },
-                );
-                if (update.acknowledged && update.matchedCount) {
-                    issueNumber++;
-                }
-            } else {
-                const mutantNumber = document.name.split('-')[1];
-                await model.updateOne({ assetId: document.assetId }, { $set: { issueNumber: mutantNumber } });
+        if (type !== AnimalPrefixes.MTNT) {
+            let issueNumber = 1;
+            for (const document of nftsCollection) {
+                bulkOps.push({
+                    updateOne: {
+                        filter: { assetId: document.assetId },
+                        update: { $set: { issueNumber: issueNumber } },
+                    },
+                });
+                issueNumber++;
             }
+        } else {
+            for (const document of nftsCollection) {
+                const mutantNumber = document.name.split('-')[1];
+                bulkOps.push({
+                    updateOne: {
+                        filter: { assetId: document.assetId },
+                        update: { $set: { issueNumber: mutantNumber } },
+                    },
+                });
+            }
+        }
+
+        if (bulkOps.length > 0) {
+            await model.bulkWrite(bulkOps);
         }
 
         console.log('Sequential numbers assigned successfully.');
@@ -48,12 +61,12 @@ const issueNumberAnimalProcessor = async (type: string, model) => {
 
 const issueNumberProcessor = async () => {
     try {
-        await issueNumberAnimalProcessor('DUCK', DuckPropsModel);
-        await issueNumberAnimalProcessor('TRTL', TurtlePropsModel);
-        await issueNumberAnimalProcessor('MTNT', MutantPropsModel);
-        await issueNumberAnimalProcessor('CANI', CaninePropsModel);
-        await issueNumberAnimalProcessor('FELI', FelinePropsModel);
-        await issueNumberAnimalProcessor('EAGL', EaglePropsModel);
+        await issueNumberAnimalProcessor(AnimalPrefixes.DUCK, DuckPropsModel);
+        await issueNumberAnimalProcessor(AnimalPrefixes.TRTL, TurtlePropsModel);
+        await issueNumberAnimalProcessor(AnimalPrefixes.MTNT, MutantPropsModel);
+        await issueNumberAnimalProcessor(AnimalPrefixes.CANI, CaninePropsModel);
+        await issueNumberAnimalProcessor(AnimalPrefixes.FELI, FelinePropsModel);
+        await issueNumberAnimalProcessor(AnimalPrefixes.EAGL, EaglePropsModel);
     } catch (error) {
         return { success: false, error: error.message };
     }

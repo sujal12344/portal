@@ -3,6 +3,7 @@ import processNftClear from '../sync/processors/cron-processors/clear-nft-proces
 import excludedProcessor from '../sync/processors/cron-processors/nft-excluded-processors';
 import nftsDistributionProcessor from '../sync/processors/nfts-distribution-processor';
 import patchNftsConnections from '../sync/processors/cron-processors/patch-nfts-connections';
+import issueNumberProcessor from '../sync/processors/cron-processors/issue-number-processor';
 
 const nftsRouter = express.Router();
 
@@ -44,6 +45,16 @@ nftsRouter.patch('/connections', async (req, res) => {
         console.log('START - Processing NFT Connections');
         await patchNftsConnections();
         return res.status(200).json({ message: 'NFT connections processed' });
+    } catch (err) {
+        res.status(500).json(err);
+    }
+});
+
+nftsRouter.patch('/issue-number', async (req, res) => {
+    try {
+        console.log('START - Processing NFT numbers');
+        await issueNumberProcessor();
+        return res.status(200).json({ message: 'NFT numbers processed' });
     } catch (err) {
         res.status(500).json(err);
     }

@@ -145,7 +145,7 @@ class LocalCache {
         this.lastIssuedEagleNumber = lastIssuedEagleNumber;
     }
 
-    async setup({ currentNftHeight }: { currentNftHeight: number }): Promise<void> {
+    async setup(): Promise<void> {
         const [dapps, collectiveFarmAddresses, nftCache] = await Promise.all([
             DappModel.find({}).lean(),
             fetchCollectiveFarmAddresses(),
@@ -169,6 +169,7 @@ class LocalCache {
             lastIssuedCanineNumber,
             lastIssuedFelineNumber,
             lastIssuedMutantNumber,
+            lastIssuedEagleNumber,
         ] = await Promise.all([
             getShareTokensForCF(collectiveFarmAddresses),
             ducksRepository.getLastIssuedNumber(),
@@ -176,13 +177,14 @@ class LocalCache {
             caninesRepository.getLastIssuedNumber(),
             felinesRepository.getLastIssuedNumber(),
             mutantsRepository.getLastIssuedNumber(),
+            eaglesRepository.getLastIssuedNumber(),
         ]);
         this.lastIssuedDuckNumber = lastIssuedDuckNumber;
         this.lastIssuedTurtleNumber = lastIssuedTurtleNumber;
         this.lastIssuedCanineNumber = lastIssuedCanineNumber;
         this.lastIssuedFelineNumber = lastIssuedFelineNumber;
         this.lastIssuedMutantNumber = lastIssuedMutantNumber;
-
+        this.lastIssuedEagleNumber = lastIssuedEagleNumber;
         tokens.forEach((collectiveFarm, tokenId) => this.collectiveFarmByShareAssetId.set(tokenId, collectiveFarm));
         nftCache.forEach((nft) => this.indexedNfts.add(nft));
     }

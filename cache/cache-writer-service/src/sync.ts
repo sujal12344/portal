@@ -42,7 +42,7 @@ const startSync = async () => {
         txsBlockchainCursor.setup({ getDefaultHeight: () => FIRST_EGG_BLOCK }),
     ]);
 
-    await localCache.setup({ currentNftHeight });
+    await localCache.setup();
     await Promise.all([
         ducksAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
         turtlesAchievementsProcessor.setup({ currentHeight: currentNftHeight }),
