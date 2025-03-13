@@ -131,8 +131,8 @@ class FrontendMutantService extends CommonMutantsService {
 
     fetchOneAnimalDetailsV2 = async (nftId: string): Promise<IAnimalDetailsLocked> => {
         const [mutant] = await Promise.all([this.getOneMutantDetailsV2(nftId, true)]);
-        //UGLY PARSING BECAUSE YET ANOTHER FAILED REFACTORING WAS DONE
-        const fixedFeline = { ...mutant, rarity: mutant.oldRarity, offspring: null, grownFrom: null };
+
+        const fixedFeline = { ...mutant, offspring: null, grownFrom: null };
         return fixedFeline;
     };
 

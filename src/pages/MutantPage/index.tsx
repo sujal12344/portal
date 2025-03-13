@@ -64,8 +64,8 @@ const MutantPage: FC<Props> = ({ withoutHeader }) => {
         stakedBefore: !!data.basePower,
         farmingColor: getFPColor(data.farmingPower),
         withoutGeneration: false,
-        rarity: data.oldRarity,
-        rarityColor: getRarityColor(data.oldRarity),
+        rarity: data.rarity,
+        rarityColor: getRarityColor(data.rarity),
         description: data.name,
         isMutant: true,
     };

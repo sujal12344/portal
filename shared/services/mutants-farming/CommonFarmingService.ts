@@ -86,7 +86,7 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
         return combinedResult;
     };
 
-    addFarmingProductionOne = async <T extends { oldRarity: number; assetId: string; name: string }>(
+    addFarmingProductionOne = async <T extends { rarity: number; assetId: string; name: string }>(
         animal: IMutantDetailsV2,
     ): Promise<IMutantDetailsV2> => {
         const fetchGlobalData = await this.fetchGlobalData();
@@ -101,9 +101,7 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
         if (!animal.farmingPower) {
             const woredItemsBoost = animal.connections?.reduce((acc, item) => acc + item.boostValue, 0) || 0;
             const estimatedFarmingPower = Math.floor(
-                Math.floor(
-                    ((animal.basePower ?? (estimatedBasePower as number)) / 100) * Math.floor(animal.oldRarity),
-                ) *
+                Math.floor(((animal.basePower ?? (estimatedBasePower as number)) / 100) * Math.floor(animal.rarity)) *
                     (1 + woredItemsBoost / 100),
             );
             return {
@@ -131,7 +129,7 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
         }
     };
 
-    addFarmingProduction = async <T extends { oldRarity: number; assetId: string; name: string }>(
+    addFarmingProduction = async <T extends { rarity: number; assetId: string; name: string }>(
         mutants: Mutant[],
     ): Promise<EnrichedMutant[]> => {
         const globalData = await this.fetchGlobalData();
@@ -148,7 +146,7 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
             if (!mutant.farmingPower) {
                 const woredItemsBoost = mutant.connections?.reduce((acc, item) => acc + item.boostValue, 0) || 0;
                 const estimatedFarmingPower = Math.floor(
-                    Math.floor(((estimatedBasePower as number) / 100) * Math.floor(mutant.oldRarity)) *
+                    Math.floor(((estimatedBasePower as number) / 100) * Math.floor(mutant.rarity)) *
                         (1 + woredItemsBoost / 100),
                 );
                 return {
@@ -179,7 +177,7 @@ abstract class CommonMutantsFarmingService extends AbstractDataFetcher {
     };
 
     //TODO: Implement this method
-    //addFarmingProductionAlternate = async <T extends { oldRarity: number; assetId: string; name: string }>(
+    //addFarmingProductionAlternate = async <T extends { rarity: number; assetId: string; name: string }>(
     //    mutant: Mutant[],
     //): Promise<Array<EnrichedMutant[]>> => {};
 

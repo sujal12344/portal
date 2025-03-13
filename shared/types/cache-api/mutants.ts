@@ -3,7 +3,6 @@ import { Auction } from './auctions';
 import { CommonNft, Connection, Lock } from './common';
 
 export interface Mutant extends CommonNft {
-    oldRarity: number;
     rarity: number;
     canBreed: boolean;
     offspring?: string;

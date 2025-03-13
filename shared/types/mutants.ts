@@ -69,7 +69,7 @@ export interface IMutantDetails {
 
 export interface IMutantDetailsV2 {
     assetId: string;
-    oldRarity: number;
+    rarity: number;
     canBreed: boolean;
     parents: string[];
     issueNumber: number;

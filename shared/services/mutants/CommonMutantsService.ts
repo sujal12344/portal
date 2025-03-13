@@ -118,7 +118,6 @@ abstract class CommonMutantsService {
         //rarity in api is actually huntpower, and olrarity is actually rarity
         const animalDetails: IMutantDetailsLocked = {
             ...animal,
-            rarity: animal.oldRarity,
             // achievements: achievements.achievements.a,
             // issueNumber: achievements.achievements.n,
             onFarming: animal.locks.some(
