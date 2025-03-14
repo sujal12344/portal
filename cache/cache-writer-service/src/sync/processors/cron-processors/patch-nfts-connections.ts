@@ -1,14 +1,18 @@
 import axios from 'axios';
 import { configService } from '../../../../../cache-common/ConfigService';
 import { StateData } from '../../../types';
-import { ItemsBoosterModel, NftsModel } from '../../../../../cache-common/models';
+import {
+    CanineConnectionModel,
+    DuckConnectionModel,
+    EagleConnectionModel,
+    FelineConnectionModel,
+    ItemsBoosterModel,
+    MutantConnectionModel,
+    NftsModel,
+    TransactionDetailsModel,
+    TurtleConnectionModel,
+} from '../../../../../cache-common/models';
 import { AnimalPrefixes } from '../../../../../cache-common/types';
-import ducksRepository from '../../../repositories/ducks';
-import turtlesRepository from '../../../repositories/turtles';
-import caninesRepository from '../../../repositories/canine';
-import eaglesRepository from '../../../repositories/eagles';
-import felinesRepository from '../../../repositories/feline';
-import mutantsRepository from '../../../repositories/mutants';
 
 const WEARABLES_DAPP_ADDRESS = configService.getValue('WEARABLES_DAPP_ADDRESS');
 const NODE_URL = configService.getValue('NODE_URL');
@@ -27,45 +31,119 @@ const fetchData = async (): Promise<StateData[]> => {
 
 const patchNftsConnections = async () => {
     try {
+        const connectionTransactions = await TransactionDetailsModel.find(
+            { 'invoke.dApp': WEARABLES_DAPP_ADDRESS },
+            { invoke: 1, timestamp: 1 },
+        ).lean();
+
         const connectedNfts = await fetchData();
-        connectedNfts.map(async ({ key, value }) => {
-            const itemType = key.replace(/^[^_]*(_.*)"/, '$1');
+        const nftsConnection = connectedNfts.map(({ key, value }) => {
+            const itemType = key.split('_').slice(1, 3).join('_');
             const animalId = key.split('_')[0];
             const assetId = value as string;
 
-            await upsertConnections(assetId, animalId, itemType);
+            const transaction = connectionTransactions.find((tx) => {
+                const payments = tx.invoke.payments || [];
+                const hasAsset = payments.some((p) => p.assetId === assetId);
+                const hasAnimal = payments.some((p) => p.assetId === animalId);
+                return hasAsset && hasAnimal;
+            });
+
+            return {
+                itemType,
+                animalId,
+                assetId,
+                connectedAt: transaction ? transaction.timestamp : null,
+            };
         });
+
+        await upsertConnections(nftsConnection);
     } catch (error) {
         console.error('nft not found', error);
     }
 };
 
-const upsertConnections = async (assetId: string, animalId: string, itemType: string) => {
+const upsertConnections = async (nftsConnection) => {
     try {
-        const assetIds = [assetId, animalId];
-        const nftsData = await NftsModel.find({ assetId: { $in: assetIds } }).exec();
-        if (nftsData.length !== 2) return; // simple check to avoid fetch data for testenv
-        const animalType = nftsData.find((data) =>
-            Object.values(AnimalPrefixes).includes(data.type as AnimalPrefixes),
-        ).type;
-        const itemName = nftsData.find((data) => data.type === 'ARTEFACT').name;
-        const itemBoosterData = await ItemsBoosterModel.findOne({ name: itemName }).exec();
-        const boostValue = itemBoosterData.value;
+        console.log(`Starting bulk upsert for ${nftsConnection.length} connections...`);
 
-        const connectionsModelMap = {
-            [AnimalPrefixes.DUCK]: ducksRepository,
-            [AnimalPrefixes.TRTL]: turtlesRepository,
-            [AnimalPrefixes.CANI]: caninesRepository,
-            [AnimalPrefixes.FELI]: felinesRepository,
-            [AnimalPrefixes.MTNT]: mutantsRepository,
-            [AnimalPrefixes.EAGL]: eaglesRepository,
+        // Create a unique set of assetIds and animalIds to fetch all required data at once
+        const assetIds = [...new Set(nftsConnection.flatMap(({ assetId, animalId }) => [assetId, animalId]))];
+
+        // Fetch corresponding NFT data from the database
+        const nftsData = await NftsModel.find({ assetId: { $in: assetIds } }).exec();
+        if (nftsData.length < 2) {
+            console.warn('Insufficient NFT data found. Skipping upsert.');
+            return;
+        }
+
+        const nftsMap = new Map(nftsData.map((data) => [data.assetId, data]));
+
+        // Fetch all item names that need boost values
+        const itemNames = [...new Set(nftsData.filter((data) => data.type === 'ARTEFACT').map((data) => data.name))];
+
+        // Fetch item booster data in a single query
+        const itemBoosters = await ItemsBoosterModel.find({ name: { $in: itemNames } }).exec();
+        const itemBoostersMap = new Map(itemBoosters.map((item) => [item.name, item.value]));
+
+        // Group bulk operations by animal type
+        const bulkOperationsByType = nftsConnection.reduce((acc, { assetId, animalId, itemType, connectedAt }) => {
+            const animalNFT = nftsMap.get(animalId);
+            const itemNFT = nftsMap.get(assetId);
+
+            if (!animalNFT || !itemNFT || itemNFT.type !== 'ARTEFACT') {
+                console.warn(`Skipping invalid connection: assetId=${assetId}, animalId=${animalId}`);
+                return acc;
+            }
+
+            const itemBoosterValue = itemBoostersMap.get(itemNFT.name) || 0; // Default to 0 if no booster found
+
+            const idField = animalNFT.type === AnimalPrefixes.DUCK ? 'duckId' : 'animalId';
+
+            const op = {
+                updateOne: {
+                    filter: { assetId, [idField]: animalId },
+                    update: { $set: { type: itemType, connectedAt, boostValue: itemBoosterValue } },
+                    upsert: true,
+                },
+            };
+
+            // Group the operations by animalType
+            if (!acc[animalNFT.type]) {
+                acc[animalNFT.type] = [];
+            }
+            acc[animalNFT.type].push(op);
+            return acc;
+        }, {});
+
+        if (Object.keys(bulkOperationsByType).length === 0) {
+            console.warn('No valid operations to process. Exiting.');
+            return;
+        }
+
+        const repositories = {
+            [AnimalPrefixes.DUCK]: DuckConnectionModel,
+            [AnimalPrefixes.TRTL]: TurtleConnectionModel,
+            [AnimalPrefixes.CANI]: CanineConnectionModel,
+            [AnimalPrefixes.FELI]: FelineConnectionModel,
+            [AnimalPrefixes.MTNT]: MutantConnectionModel,
+            [AnimalPrefixes.EAGL]: EagleConnectionModel,
         };
 
-        const repository = connectionsModelMap[animalType as AnimalPrefixes];
-
-        await repository.upsertConnection({ assetId, animalId, type: itemType, boostValue });
+        // For each group, execute bulkWrite on the corresponding repository
+        for (const [animalType, operations] of Object.entries(bulkOperationsByType)) {
+            const repository = repositories[animalType];
+            if (!repository) {
+                console.error(`Repository not found for animalType: ${animalType}`);
+                continue;
+            }
+            await repository.bulkWrite(operations);
+            console.log(
+                `Successfully upserted ${(operations as any).length} connections for animalType ${animalType}.`,
+            );
+        }
     } catch (error) {
-        console.error('Some data not found', error, `itemId: ${assetId}, animalId: ${animalId}`);
+        console.error('Some data not found', error);
     }
 };
 
