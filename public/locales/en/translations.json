@@ -1564,18 +1564,18 @@
             }
         },
         "farming_tab": {
-                    "title": "Send to farming: <span>{{value}} Farming Power</span>",
-                    "button_free_text": "Send to farming",
-                    "insufficient_funds_text": "You need {{value}} EGG.",
-                    "rules": {
-                        "title": "Rules",
-                        "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                        "text_1": "To generate rewards, <span>you need a docking of the same color as the background of the canine that costs {{dockingValue}} EGG and {{vEggsValue}} vEGG</span>. The docking cannot be sold, but can be used with another canine.",
-                        "text_2": "<span>Farm Power depends on when you send them to Farming for the first time as well as the number of unique genes and rarity.</span>",
-                        "text_3": "<span>50%</span> from all spent <span>WAVES</span> is used as staking reward for canines.",
-                        "text_4": "The <span>share of the canine</span> depends on it's farming power.",
-                        "text_5": "You can claim <span>WAVES</span> at any time."
-                    },
+            "title": "Send to farming: <span>{{value}} Farming Power</span>",
+            "button_free_text": "Send to farming",
+            "insufficient_funds_text": "You need {{value}} EGG.",
+            "rules": {
+                "title": "Rules",
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "To generate rewards, <span>you need a docking of the same color as the background of the canine that costs {{dockingValue}} EGG and {{vEggsValue}} vEGG</span>. The docking cannot be sold, but can be used with another canine.",
+                "text_2": "<span>Farm Power depends on when you send them to Farming for the first time as well as the number of unique genes and rarity.</span>",
+                "text_3": "<span>50%</span> from all spent <span>WAVES</span> is used as staking reward for canines.",
+                "text_4": "The <span>share of the canine</span> depends on it's farming power.",
+                "text_5": "You can claim <span>WAVES</span> at any time."
+            },
             "docking": {
                 "with_docking_title": "You have an available docking.",
                 "with_docking_select": "Select docking color: ",
@@ -1627,17 +1627,17 @@
             }
         },
         "farming_tab": {
-                    "title": "Send to farming: <span>{{value}} Farming Power</span>",
-                    "button_free_text": "Send to farming",
-                    "rules": {
-                        "title": "Rules",
-                        "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                        "text_1": "To generate rewards, <span>you need a battleground of the same color as the background of the feline that costs {{dockingValue}} EGG and {{vEggsValue}} vEGG</span>. The battleground cannot be sold, but can be used with another feline.",
-                        "text_2": "<span>Farm Power depends on when you send them to Farming for the first time as well as the number of unique genes and rarity.</span>",
-                        "text_3": "<span>50%</span> from all spent <span>PETE</span> is used as staking reward for felines.",
-                        "text_4": "The <span>share of the feline</span> depends on it's farming power.",
-                        "text_5": "You can claim <span>PETE</span> at any time."
-                    },
+            "title": "Send to farming: <span>{{value}} Farming Power</span>",
+            "button_free_text": "Send to farming",
+            "rules": {
+                "title": "Rules",
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "To generate rewards, <span>you need a battleground of the same color as the background of the feline that costs {{dockingValue}} EGG and {{vEggsValue}} vEGG</span>. The battleground cannot be sold, but can be used with another feline.",
+                "text_2": "<span>Farm Power depends on when you send them to Farming for the first time as well as the number of unique genes and rarity.</span>",
+                "text_3": "<span>50%</span> from all spent <span>PETE</span> is used as staking reward for felines.",
+                "text_4": "The <span>share of the feline</span> depends on it's farming power.",
+                "text_5": "You can claim <span>PETE</span> at any time."
+            },
             "battleground": {
                 "with_battleground_title": "You have an available battleground.",
                 "with_battleground_select": "Select battleground color: ",
@@ -1713,8 +1713,7 @@
         },
         "rebirth_tab": {
             "text": "Burn the Feline for a chance to get one of the following rewards. The rebirth cannot be reversed.",
-            "chances": {
-            },
+            "chances": {},
             "btn_text": "Burn for {{showWavesPrice}} PETE"
         }
     },
@@ -2088,6 +2087,7 @@
             "duxplorer": "Z (Duxplorer Nerd)",
             "earth": "A (Earthshield Protector)",
             "aqua": "B (Aquaflow Sentinel)",
+            "lunar": "I (Lunar Turturem)",
             "flame": "C (Flameheart Guardian)",
             "wind": "D (Windwhisper Warden)",
             "wood": "E (Arbor Shell Defender)",
@@ -2316,7 +2316,6 @@
             "breeding_calculator": "Breeding Calculator"
         }
     },
-  
     "achievement": {
         "pioneer": "Pioneer",
         "lasttrain": "Last Train",
@@ -2669,7 +2668,7 @@
     "artefacts": {
         "upgrade_level": "Upgrade mantle level",
         "mantle_upgraded": "Mantle level upgraded",
-        "art_feed_with_boost_description":"Adds <span>+{{value}}</span> to your feed limit" ,
+        "art_feed_with_boost_description": "Adds <span>+{{value}}</span> to your feed limit",
         "landing": {
             "intro_desc": "Get limited quantity artefacts for maximized returns",
             "how_it_works": "There are a total of 300 loot boxes available for purchase, each coming with 1 of 10 artefacts inside. The artefacts possess significant profit-boosting powers and being of limited supply, increase in value over time. All artefacts can be sold to other players.",
@@ -3916,7 +3915,7 @@
                     "title": "Collective farm share tokens",
                     "text": "Special kind of tokens that entitles you to regular payouts in EGG. You get them as a reward for winning in Duck Wars or when investing directly in one of the collective farms."
                 },
-                "vEGG":{
+                "vEGG": {
                     "title": "vEGG",
                     "text": "vEGG is an in-game version of EGG tokens. It's not a tradeable asset, but it can be used to cover most of the in-game expenses."
                 },
@@ -3928,7 +3927,7 @@
                     "title": "PETE",
                     "text": "PETE is a meme-token which fuels our Feline-farming through staking."
                 },
-                "PUZZLE":{
+                "PUZZLE": {
                     "title": "PUZZLE",
                     "text": "PUZZLE is a meme-token which fuels our Eagle-farming through staking."
                 }
@@ -4494,7 +4493,7 @@
             "pay": "Pay"
         }
     },
-    "animals_parts":{
+    "animals_parts": {
         "hair": "Hair",
         "eyes": "Eyes",
         "eyebrows": "Eyebrows",

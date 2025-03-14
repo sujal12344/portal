@@ -18,6 +18,7 @@
         "collective_farms": "Granjas Colectivas",
         "guide": "Guía",
         "balance": "Balance",
+        "lunar": "Lunar Turturem",
         "referrals": "Referencias",
         "history": "Historia",
         "settings": "Ajustes",
@@ -1418,17 +1419,17 @@
             }
         },
         "farming_tab": {
-                    "title": "Enviar a la granja: <span>{{value}} Poder de Cultivo</span>",
-                    "button_free_text": "Enviar para farming",
-                    "rules": {
-                        "title": "Reglas",
-                        "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                        "text_1": "Para generar recompensas, <span>necesitas una dockinga del mismo color que el fondo del canino que cuesta {{dockingValue}} EGG y {{vEggsValue}} vEGG</span>. La dockinga no se puede vender, pero se puede usar con otro canino.",
-                        "text_2": "<span>El Poder de Cultivo depende de cuándo los envíes a Farming por primera vez, así como de la cantidad de genes únicos y rareza.</span>",
-                        "text_3": "<span>50%</span> de todo el <span>WAVES</span> gastado se usa como recompensa de staking para los caninos.",
-                        "text_4": "La <span>participación del canino</span> depende de su poder de cultivo.",
-                        "text_5": "Puedes reclamar <span>WAVES</span> en cualquier momento."
-                    },
+            "title": "Enviar a la granja: <span>{{value}} Poder de Cultivo</span>",
+            "button_free_text": "Enviar para farming",
+            "rules": {
+                "title": "Reglas",
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "Para generar recompensas, <span>necesitas una dockinga del mismo color que el fondo del canino que cuesta {{dockingValue}} EGG y {{vEggsValue}} vEGG</span>. La dockinga no se puede vender, pero se puede usar con otro canino.",
+                "text_2": "<span>El Poder de Cultivo depende de cuándo los envíes a Farming por primera vez, así como de la cantidad de genes únicos y rareza.</span>",
+                "text_3": "<span>50%</span> de todo el <span>WAVES</span> gastado se usa como recompensa de staking para los caninos.",
+                "text_4": "La <span>participación del canino</span> depende de su poder de cultivo.",
+                "text_5": "Puedes reclamar <span>WAVES</span> en cualquier momento."
+            },
             "rebirth_tab": {
                 "text": "Quema el Canino para tener la oportunidad de obtener una de las siguientes recompensas. El renacimiento no se puede revertir.",
                 "chances": {
@@ -1485,16 +1486,16 @@
             }
         },
         "farming_tab": {
-                    "title": "Enviar a la granja: <span>{{value}} Poder de Cultivo</span>",
-                    "rules": {
-                        "title": "Reglas",
-                        "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
-                        "text_1": "Para generar recompensas, <span>necesitas una dockinga del mismo color que el fondo del felino que cuesta {{dockingValue}} EGG y {{vEggsValue}} vEGG</span>. La dockinga no se puede vender, pero se puede usar con otro felino.",
-                        "text_2": "<span>El Poder de Cultivo depende de cuándo los envíes a Farming por primera vez, así como de la cantidad de genes únicos y rareza.</span>",
-                        "text_3": "<span>50%</span> de todo el <span>PETE</span> gastado se usa como recompensa de staking para los felinos.",
-                        "text_4": "La <span>participación del felino</span> depende de su poder de cultivo.",
-                        "text_5": "Puedes reclamar <span>PETE</span> en cualquier momento."
-                    },
+            "title": "Enviar a la granja: <span>{{value}} Poder de Cultivo</span>",
+            "rules": {
+                "title": "Reglas",
+                "guide_link": "https://waves-ducks-1.gitbook.io/guides/farming-how-to-produce-eggs",
+                "text_1": "Para generar recompensas, <span>necesitas una dockinga del mismo color que el fondo del felino que cuesta {{dockingValue}} EGG y {{vEggsValue}} vEGG</span>. La dockinga no se puede vender, pero se puede usar con otro felino.",
+                "text_2": "<span>El Poder de Cultivo depende de cuándo los envíes a Farming por primera vez, así como de la cantidad de genes únicos y rareza.</span>",
+                "text_3": "<span>50%</span> de todo el <span>PETE</span> gastado se usa como recompensa de staking para los felinos.",
+                "text_4": "La <span>participación del felino</span> depende de su poder de cultivo.",
+                "text_5": "Puedes reclamar <span>PETE</span> en cualquier momento."
+            },
             "battleground": {
                 "with_battleground_title": "Tienes un campo de batalla disponible.",
                 "with_battleground_select": "Selecciona el color del campo de batalla: ",

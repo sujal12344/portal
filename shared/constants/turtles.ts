@@ -6,18 +6,18 @@ export const Turtles = {
     BBBBBBBB: { name: 'Aquaflow Sentinel' },
     CCCCCCCC: { name: 'Flameheart Guardian' },
     DDDDDDDD: { name: 'Windwhisper Warden' },
-    EEEEEEEE: { name: 'Arbor Shell Defender' },
     FFFFFFFF: { name: 'Aurelian Tortoisescale' },
     GGGGGGGG: { name: 'Glaciradiantus' },
     HHHHHHHH: { name: 'Plutortoise' },
+    IIIIIIII: { name: 'Lunar Turturem' },
     A: ['Ear', 'ths', 'hie', 'ld', ' ', 'Pro', 'tec', 'tor'],
     B: ['Aq', 'ua', 'fl', 'ow', ' ', 'Sent', 'in', 'el'],
     C: ['Fla', 'me', 'hea', 'rt', ' ', 'Gu', 'ard', 'ian'],
     D: ['Win', 'dwh', 'isp', 'er', ' ', 'War', 'de', 'n'],
-    E: ['Ar', 'bor', ' She', 'll', ' ', 'Def', 'en', 'der'],
     F: ['Au', 're', 'li', 'an', ' ', 'Torto', 'ise', 'scale'],
     G: ['Gl', 'a', 'ci', 'ra', 'di', 'an', 't', 'us'],
     H: ['P', 'l', 'ut', 'or', 'to', 'i', 's', 'e'],
+    I: ['Lu', 'nar', ' ', 'Tur', 'tu', 'rem'],
 };
 
 export const genesisTurtles = {
@@ -45,17 +45,14 @@ export const genesisTurtles = {
     H: {
         languageTag: 'marketplace.has_genes.radiation',
     },
+    I: {
+        languageTag: 'marketplace.has_genes.lunar',
+    },
 };
 
-export const genesisGenesTurtles = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+export const genesisGenesTurtles = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
 
-export const TURTLE_CURRENT_GENESIS = [
-    //'DDDDDDDD',
-    'EEEEEEEE',
-    'FFFFFFFF',
-    'GGGGGGGG',
-    'HHHHHHHH',
-];
+export const TURTLE_CURRENT_GENESIS = ['FFFFFFFF', 'GGGGGGGG', 'HHHHHHHH', 'IIIIIIII'];
 
 export const TURTLE_COLORS = {
     R: 'b9b9b9',
