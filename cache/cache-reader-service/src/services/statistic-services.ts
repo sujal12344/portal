@@ -1,6 +1,6 @@
+import { AnimalPrefixes } from '../../../cache-common/types';
 import statisticsRepository from '../repository/statistics-repository';
 import { IStatistics, StatisticsTimeSeriesResult } from '../types/statistics';
-import { ANIMAL_PREFIXES } from '../utils/animal_prefixes';
 
 class StatisticsServices {
     async getTotalValues(from: Date, to: Date) {
@@ -36,24 +36,24 @@ class StatisticsServices {
     }
 
     async getNftStatistics(from: Date, to: Date) {
-        const totalValues = Object.values(ANIMAL_PREFIXES).map((animalPrefix) =>
+        const totalValues = Object.values(AnimalPrefixes).map((animalPrefix) =>
             statisticsRepository.getTotalValuesInternal(from, to, animalPrefix),
         );
         const lastMonth = new Date(to);
         lastMonth.setMonth(to.getMonth() - 1);
 
-        const totalValuesLastMonth = Object.values(ANIMAL_PREFIXES).map((animalPrefix) =>
+        const totalValuesLastMonth = Object.values(AnimalPrefixes).map((animalPrefix) =>
             statisticsRepository.getTotalValuesInternal(lastMonth, to, animalPrefix),
         );
 
-        const timeSeries = Object.values(ANIMAL_PREFIXES).map((animalPrefix) =>
+        const timeSeries = Object.values(AnimalPrefixes).map((animalPrefix) =>
             statisticsRepository.getTimeSeriesInternal(from, to, animalPrefix),
         );
         const dataTotalValues = await Promise.all<IStatistics>(totalValues);
         const dataTotalValuesLastMonth = await Promise.all<IStatistics>(totalValuesLastMonth);
         const dataTimeSeries = await Promise.all<StatisticsTimeSeriesResult>(timeSeries);
 
-        const nftStatistics = Object.values(ANIMAL_PREFIXES).map((animalPrefix, i) => ({
+        const nftStatistics = Object.values(AnimalPrefixes).map((animalPrefix, i) => ({
             type: animalPrefix,
             totalValues: dataTotalValues[i],
             totalValuesLastMonth: dataTotalValuesLastMonth[i],
