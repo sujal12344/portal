@@ -31,7 +31,15 @@ const useRenderItem = (
     const filterProps = (item: AllAnimalProps) => {
         const filterParams = searchParams.getAll('filterBy');
         if (filterParams.length === 0) return true;
-        return filterParams.every((param) => (Array.isArray(item[param]) ? item[param].length !== 0 : item[param]));
+
+        const adjustedParams = filterParams.map((param) => {
+            if (param === 'sterile') {
+                return !item.canBreed;
+            }
+            return Array.isArray(item[param]) ? item[param].length !== 0 : item[param];
+        });
+
+        return adjustedParams.every((value) => value);
     };
 
     const filterRebirthClass = (item) => {

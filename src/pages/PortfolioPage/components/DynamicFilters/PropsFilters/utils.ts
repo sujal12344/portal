@@ -8,6 +8,7 @@ export const filterItemsDefault = {
     canBreed: 'portfolio.filters.can_breed',
     achievements: 'portfolio.filters.achievements',
     connections: 'portfolio.filters.used_items',
+    sterile: 'portfolio.filters.sterile',
 };
 
 export const lockedInDefault = ['portfolio.filters.on_farming', 'portfolio.filters.on_sale', 'portfolio.filters.idle'];
