@@ -70,6 +70,10 @@ const ducksRepository = {
         }
     },
 
+    bulkWriteAchievements: async (bulkUpdate: never[]): Promise<void> => {
+        await DuckPropsModel.bulkWrite(bulkUpdate);
+    },
+
     removeAllAchievements: async (): Promise<void> => {
         await DuckPropsModel.updateMany({}, { $set: { achievements: [] } }).exec();
     },

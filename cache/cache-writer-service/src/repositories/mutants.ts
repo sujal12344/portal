@@ -115,6 +115,10 @@ const mutantsRepository = {
         }
     },
 
+    bulkWriteAchievements: async (bulkUpdate: never[]): Promise<void> => {
+        await MutantPropsModel.bulkWrite(bulkUpdate);
+    },
+
     removeAllAchievements: async (): Promise<void> => {
         await MutantPropsModel.updateMany({}, { $set: { achievements: [] } }).exec();
     },

@@ -46,6 +46,7 @@ const LogProcesses = async (
 ) => {
     sendMessage({ text: `SYNCING DATA STARTED ${process.env.NODE_ENV}` });
     for (const p of processes) {
+        const startTime = Date.now();
         sendMessage({ text: `SYNCING DATA STARTED ${process.env.NODE_ENV} ${p.name}` });
         try {
             await p();
@@ -59,7 +60,9 @@ const LogProcesses = async (
                 console.error(`Error sending message to telegram: ${e}`);
             }
         }
-        sendMessage({ text: `SYNCING DATA FINISHED ${process.env.NODE_ENV} ${p.name}` });
+        sendMessage({
+            text: `SYNCING DATA FINISHED ${process.env.NODE_ENV} ${p.name} in ${(Date.now() - startTime) / 1000} seconds`,
+        });
     }
     await sendMessage({ text: `SYNCING DATA FINISHED ${process.env.NODE_ENV}` });
 };

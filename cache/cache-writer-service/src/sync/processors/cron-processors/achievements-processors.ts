@@ -4,12 +4,13 @@ import { fetchBlockchainHeight } from '../../../services/node-services';
 import { adaptAnimalRepository } from '../../../utils/adaptAnimalRepository';
 
 async function processAnimalsAchievements(currentHeight: number, animalPrefixes?: string) {
-    console.log('=== Starting Generic Animals Achievements Processor ===');
     if (!animalPrefixes || !Object.values(AnimalPrefixes).includes(animalPrefixes as AnimalPrefixes)) {
+        console.log('=== Starting Generic Animals Achievements Processor ===');
         for (const prefix of Object.values(AnimalPrefixes)) {
             const repo = adaptAnimalRepository(prefix);
 
             const animals = await repo.repository.getUntilHeight(currentHeight);
+            console.log(`=== fetching ${repo.animal} achievements`);
             await repo.achievementsProcessor.processUpdateExistingAnimals(animals);
             await repo.achievementsProcessor
                 .setup({ currentHeight })
@@ -24,7 +25,7 @@ async function processAnimalsAchievements(currentHeight: number, animalPrefixes?
     await repository.achievementsProcessor.processUpdateExistingAnimals(animals);
     await repository.achievementsProcessor
         .setup({ currentHeight })
-        .then(() => console.log(`=== All ${repository.animal} achievements have been given ===`));
+        .then(() => console.log(`=== All achievements from ${repository.animal} have been given ===`));
 }
 
 async function processAchievements(animalPrefixes?: string) {

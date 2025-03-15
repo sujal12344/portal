@@ -68,6 +68,10 @@ const eaglesRepository = {
         }
     },
 
+    bulkWriteAchievements: async (bulkUpdate: never[]): Promise<void> => {
+        await EaglePropsModel.bulkWrite(bulkUpdate);
+    },
+
     removeAllAchievements: async (): Promise<void> => {
         await EaglePropsModel.updateMany({}, { $set: { achievements: [] } }).exec();
     },

@@ -68,6 +68,10 @@ const caninesRepository = {
         }
     },
 
+    bulkWriteAchievements: async (bulkUpdate: never[]): Promise<void> => {
+        await CaninePropsModel.bulkWrite(bulkUpdate);
+    },
+
     removeAllAchievements: async (): Promise<void> => {
         await CaninePropsModel.updateMany({}, { $set: { achievements: [] } }).exec();
     },

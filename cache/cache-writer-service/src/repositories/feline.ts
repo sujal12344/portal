@@ -68,6 +68,10 @@ const felinesRepository = {
         }
     },
 
+    bulkWriteAchievements: async (bulkUpdate: never[]): Promise<void> => {
+        await FelinePropsModel.bulkWrite(bulkUpdate);
+    },
+
     removeAllAchievements: async (): Promise<void> => {
         await FelinePropsModel.updateMany({}, { $set: { achievements: [] } }).exec();
     },

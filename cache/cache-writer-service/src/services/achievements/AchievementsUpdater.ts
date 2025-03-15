@@ -12,22 +12,32 @@ class AchievementsUpdater {
         this.record.set(assetId, [...(this.record.get(assetId) ?? []), ...achievements]);
     }
 
-    async insert() {
-        // insert new achievements but keep the previous ones
-        for (const [assetId, achievements] of this.record.entries()) {
-            if (achievements.length > 0) {
-                await this.repository.addAchievements(assetId, achievements, true);
-            }
+    addMany(assetId: string, achievements: string[]) {
+        if (achievements.length > 0) {
+            this.record.set(assetId, [...(this.record.get(assetId) ?? []), ...achievements]);
         }
     }
 
-    async update() {
-        // update achievements, removing the old ones
+    async insert() {
+        // insert new achievements but keep the previous ones
         for (const [assetId, achievements] of this.record.entries()) {
             if (achievements.length > 0) {
                 await this.repository.addAchievements(assetId, achievements);
             }
         }
+    }
+
+    async update() {
+        const operations = [];
+        for (const [assetId, achievements] of this.record.entries()) {
+            operations.push({
+                updateOne: {
+                    filter: { assetId },
+                    update: { $set: { achievements } },
+                },
+            });
+        }
+        await this.repository.bulkWriteAchievements(operations);
     }
 }
 

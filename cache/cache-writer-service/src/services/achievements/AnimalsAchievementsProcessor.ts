@@ -67,20 +67,34 @@ abstract class AnimalsAchievementsProcessor {
         return this.getAssetsByGenotype(animal).length;
     };
 
-    protected isFirstAnimalEver = ({ issueNumber }: LocalCacheAnimal) => issueNumber === 1;
-
-    protected isAnniversaryAnimal = ({ issueNumber }: LocalCacheAnimal) => issueNumber % 100 === 0;
-
-    protected isMillesimalAnimal = ({ issueNumber }: LocalCacheAnimal) => issueNumber % 1000 === 0;
-
-    protected isAnniversaryAnimalByColor = ({ color }: LocalCacheAnimal) => {
-        const issueNumberByColor = this.animalsCountByColor.get(color) + 1;
-        this.animalsCountByColor.set(color, issueNumberByColor);
-
-        return issueNumberByColor % 100 === 0;
+    protected isFirstAnimalEver = ({ issueNumber }: LocalCacheAnimal) => {
+        if (issueNumber === 1 && this.achievementsPermissison.first) {
+            return 'first';
+        }
     };
 
-    protected createdOnXmas = (animal: LocalCacheAnimal): boolean => {
+    protected isAnniversaryAnimal = ({ issueNumber }: LocalCacheAnimal) => {
+        if (issueNumber % 100 === 0 && this.achievementsPermissison.total100) {
+            return 'total100';
+        }
+    };
+
+    protected isMillesimalAnimal = ({ issueNumber }: LocalCacheAnimal) => {
+        if (issueNumber % 1000 === 0 && this.achievementsPermissison.millesimal) {
+            return 'millesimal';
+        }
+    };
+
+    protected isAnniversaryAnimalByColor = ({ color, generation }: LocalCacheAnimal): string | undefined => {
+        const issueNumberByColor = (this.animalsCountByColor.get(color) ?? 0) + 1;
+        this.animalsCountByColor.set(color, issueNumberByColor);
+
+        if (!isJackpot({ generation }) && issueNumberByColor % 100 === 0 && this.achievementsPermissison.color100) {
+            return 'color100';
+        }
+    };
+
+    protected createdOnXmas = (animal: LocalCacheAnimal): string | undefined => {
         const startYear = 2021; // First Christmas event with achievement.
         const animalIssueDate = new Date(animal.createdAt);
         const xmasStartDate = animalIssueDate.getUTCMonth() === 11 && animalIssueDate.getUTCDate() === 24;
@@ -94,57 +108,139 @@ abstract class AnimalsAchievementsProcessor {
             ((xmasStartDate || xmasEndDate) && isAfterStartYear) ||
             ((OrthodoxXmasStartDate || OrthodoxXmasEndDate) && isAfterOrthodoxStartYear)
         ) {
-            const start = new Date(animalIssueDate);
-            const end = new Date(animalIssueDate);
-            start.setUTCHours(0, 0, 0, 0);
-            end.setUTCHours(23, 59, 59, 999);
-
-            return start <= animalIssueDate && animalIssueDate <= end;
+            let eventYear = animalIssueDate.getUTCFullYear();
+            if (eventYear === 2021 && this.achievementsPermissison.xmasrage) {
+                return 'xmasrage';
+            } else if (eventYear !== 2022 && this.achievementsPermissison.xmas) {
+                if (animalIssueDate.getUTCMonth() === 0) eventYear = eventYear - 1;
+                return `xmas${String(eventYear).slice(-2)}`;
+            }
         }
-        return false;
     };
 
-    protected createdOnStValentinesDay = (animal: LocalCacheAnimal): boolean => {
+    protected createdOnStValentinesDay = (animal: LocalCacheAnimal): string | undefined => {
         const [start, end] = stValentineInterval;
         const animalIssueDate = new Date(animal.createdAt.getTime());
         animalIssueDate.setFullYear(2022);
 
-        return start <= animalIssueDate && animalIssueDate <= end;
+        if (start <= animalIssueDate && animalIssueDate <= end && this.achievementsPermissison.valentine) {
+            return 'valentine';
+        }
     };
 
-    protected createdOnHalloween = (animal: LocalCacheAnimal): boolean => {
-        const startYear = 2023; // First haloween event with achievement (not sure).
+    protected createdOnHalloween = (animal: LocalCacheAnimal): string | undefined => {
+        const startYear = 2023; // First Halloween event with achievement.
         const animalIssueDate = new Date(animal.createdAt);
         const isHalloweenDay = animalIssueDate.getUTCMonth() === 9 && animalIssueDate.getUTCDate() === 31;
-        const isHallowen24Exception = animalIssueDate.getUTCMonth() === 10 && animalIssueDate.getUTCDate() === 1;
+        const isHalloween24Exception = animalIssueDate.getUTCMonth() === 10 && animalIssueDate.getUTCDate() === 1;
         const isAfterStartYear = animalIssueDate.getUTCFullYear() >= startYear;
 
-        if ((isHalloweenDay && isAfterStartYear) || (animalIssueDate.getFullYear() === 2024 && isHallowen24Exception)) {
-            const start = new Date(animalIssueDate);
-            const end = new Date(animalIssueDate);
-            start.setUTCHours(0, 0, 0, 0);
-            end.setUTCHours(23, 59, 59, 999);
-
-            return start <= animalIssueDate && animalIssueDate <= end;
+        if (
+            (isHalloweenDay && isAfterStartYear) ||
+            (animalIssueDate.getFullYear() === 2024 && isHalloween24Exception)
+        ) {
+            if (this.achievementsPermissison.hween) {
+                const eventYear = String(animalIssueDate.getUTCFullYear()).slice(-2);
+                return `hween${eventYear}`;
+            }
         }
-        return false;
     };
 
-    protected grownFromDuckling = (animal: LocalCacheAnimal): boolean => animal.createdAt < spiceIntegrationTime;
-
-    protected isRarityDestroyer = (animal: LocalCacheAnimal): boolean => {
-        return this.getAssetsByGenotype(animal).length === 1;
+    protected isOneStep = (): string | undefined => {
+        if (this.previousWasJackpot && this.achievementsPermissison.onestep) {
+            return 'onestep';
+        }
     };
 
-    protected isRarityDestroyerForExisting = (animal: LocalCacheAnimal): boolean => {
-        return this.getAssetsByGenotype(animal).length === 2;
+    protected lastIsOneStep = (animal: LocalCacheAnimal): LocalCacheAnimal => {
+        if (isJackpot(animal)) {
+            const previousAnimal = this.animalsCache.getLast();
+            if (previousAnimal && this.achievementsPermissison.onestep) {
+                return previousAnimal;
+            }
+        }
     };
 
-    protected satisfiesMultiGen = (animal: LocalCacheAnimal): boolean => {
+    protected lastAndNextAreOneStep = (
+        animal: LocalCacheAnimal,
+        arr: LocalCacheAnimal[],
+        index: number,
+    ): { previous: boolean; next: boolean } => {
+        if (isJackpot(animal) && this.achievementsPermissison.onestep) {
+            const previousAnimal = arr[index - 1];
+            const nextAnimal = arr[index + 1];
+
+            return { previous: !!previousAnimal, next: !!nextAnimal };
+        }
+    };
+
+    protected grownFromDuckling = (animal: LocalCacheAnimal): string | undefined => {
+        if ((isGenesis(animal), animal.createdAt < spiceIntegrationTime && this.achievementsPermissison.grownup)) {
+            return 'grownup';
+        }
+    };
+
+    protected isRarityDestroyer = (animal: LocalCacheAnimal): string => {
+        if (
+            !isGenesis(animal) &&
+            !isJackpot(animal) &&
+            this.achievementsPermissison.destroyer &&
+            this.getAssetsByGenotype(animal).length === 1
+        ) {
+            return 'destroyer';
+        }
+    };
+
+    protected satisfiesMultiGen = (animal: LocalCacheAnimal): string => {
         const genesCount = this.getGenesCount(animal);
         const assetsWithSameGenesAmount = this.metGenesAmount.get(genesCount) ?? 0;
 
-        return genesCount >= 3 && assetsWithSameGenesAmount <= 5;
+        if (
+            !isGenesis(animal) &&
+            !isJackpot(animal) &&
+            this.achievementsPermissison.multigen &&
+            genesCount >= 3 &&
+            assetsWithSameGenesAmount <= 5
+        ) {
+            return 'multigen';
+        }
+    };
+
+    protected isGenotype1 = (animal: LocalCacheAnimal): string | undefined => {
+        if (isGenesis(animal) && this.sameGenotypeQuantity(animal) === 0 && this.achievementsPermissison.genotype1) {
+            return 'genotype1';
+        }
+    };
+
+    protected isPioneer = (animal: LocalCacheAnimal): string | undefined => {
+        if (isGenesis(animal) && this.sameGenotypeQuantity(animal) < 50 && this.achievementsPermissison.pioneer) {
+            return 'pioneer';
+        }
+    };
+
+    protected isGeneration1 = (animal: LocalCacheAnimal): string | undefined => {
+        if (
+            !isGenesis(animal) &&
+            !isJackpot(animal) &&
+            !this.metGenerations.has(animal.generation) &&
+            this.achievementsPermissison.generation1
+        ) {
+            return 'generation1';
+        }
+    };
+
+    protected isGuardAnimal = (animal: LocalCacheAnimal) => {
+        if (this.achievementsPermissison.guard) {
+            animal.parents.forEach((assetId) => {
+                const parent = this.animalsCache.get(assetId);
+                if (!parent) {
+                    return;
+                }
+                if (!haveSimilarGenes(animal, parent)) {
+                    return 'guard';
+                }
+            });
+        }
     };
 
     protected updateProps = ({ assetId, name, genesTemplate, generation }: LocalCacheAnimal): void => {
@@ -199,92 +295,28 @@ abstract class AnimalsAchievementsProcessor {
 
     processNewAnimal = async (animal: LocalCacheAnimal): Promise<void> => {
         const isJackpotAnimal = isJackpot(animal);
-        const isGenesisAnimal = isGenesis(animal);
         const achievementsUpdater = new AchievementsUpdater(this.repository);
+        const achievements = [
+            this.isFirstAnimalEver(animal),
+            this.isAnniversaryAnimal(animal),
+            this.isMillesimalAnimal(animal),
+            this.createdOnXmas(animal),
+            this.createdOnStValentinesDay(animal),
+            this.createdOnHalloween(animal),
+            this.grownFromDuckling(animal),
+            this.isOneStep(),
+            this.isAnniversaryAnimalByColor(animal),
+            this.isGenotype1(animal),
+            this.isPioneer(animal),
+            this.isGeneration1(animal),
+            this.isRarityDestroyer(animal),
+            this.satisfiesMultiGen(animal),
+            this.isGuardAnimal(animal),
+        ].filter((achievement): achievement is string => Boolean(achievement)); // TypeScript agora sabe que só há strings
 
-        if (this.isFirstAnimalEver(animal) && this.achievementsPermissison.first) {
-            achievementsUpdater.add(animal.assetId, 'first');
-        }
+        await achievementsUpdater.add(this.lastIsOneStep(animal).assetId, 'onestep');
 
-        if (this.isAnniversaryAnimal(animal) && this.achievementsPermissison.total100) {
-            achievementsUpdater.add(animal.assetId, 'total100');
-        }
-
-        if (this.isMillesimalAnimal(animal) && this.achievementsPermissison.millesimal) {
-            achievementsUpdater.add(animal.assetId, 'millesimal');
-        }
-
-        if (this.createdOnXmas(animal)) {
-            let eventYear = animal.createdAt.getUTCFullYear();
-            if (eventYear === 2021 && this.achievementsPermissison.xmasrage) {
-                achievementsUpdater.add(animal.assetId, `xmasrage`);
-            } else if (eventYear !== 2022 && this.achievementsPermissison.xmas) {
-                if (animal.createdAt.getUTCMonth() == 0) eventYear = eventYear - 1;
-                achievementsUpdater.add(animal.assetId, `xmas${String(eventYear).slice(-2)}`);
-            }
-        }
-
-        if (this.createdOnStValentinesDay(animal) && this.achievementsPermissison.valentine) {
-            achievementsUpdater.add(animal.assetId, 'valentine');
-        }
-
-        if (this.createdOnHalloween(animal) && this.achievementsPermissison.hween) {
-            const eventYear = String(animal.createdAt.getUTCFullYear()).slice(-2);
-            achievementsUpdater.add(animal.assetId, `hween${eventYear}`);
-        }
-
-        if (isGenesis(animal) && this.grownFromDuckling(animal) && this.achievementsPermissison.grownup) {
-            achievementsUpdater.add(animal.assetId, 'grownup');
-        }
-
-        if (this.previousWasJackpot && this.achievementsPermissison.onestep) {
-            achievementsUpdater.add(animal.assetId, 'onestep');
-        }
-
-        if (isJackpotAnimal) {
-            const previousAnimal = this.animalsCache.getLast();
-            if (previousAnimal && this.achievementsPermissison.onestep) {
-                achievementsUpdater.add(previousAnimal.assetId, 'onestep');
-            }
-        } else if (this.isAnniversaryAnimalByColor(animal) && this.achievementsPermissison.color100) {
-            achievementsUpdater.add(animal.assetId, 'color100');
-        }
-
-        if (isGenesisAnimal) {
-            const sameGenotypeQuantity = this.sameGenotypeQuantity(animal);
-
-            if (sameGenotypeQuantity === 0 && this.achievementsPermissison.genotype1) {
-                achievementsUpdater.add(animal.assetId, 'genotype1');
-            }
-            if (sameGenotypeQuantity < 50 && this.achievementsPermissison.pioneer) {
-                achievementsUpdater.add(animal.assetId, 'pioneer');
-            }
-        }
-
-        if (!isGenesisAnimal && !isJackpotAnimal) {
-            if (!this.metGenerations.has(animal.generation) && this.achievementsPermissison.generation1) {
-                achievementsUpdater.add(animal.assetId, 'generation1');
-            }
-            if (this.isRarityDestroyer(animal) && this.achievementsPermissison.destroyer) {
-                achievementsUpdater.add(animal.assetId, 'destroyer');
-            }
-            if (this.satisfiesMultiGen(animal) && this.achievementsPermissison.multigen) {
-                achievementsUpdater.add(animal.assetId, 'multigen');
-            }
-        }
-
-        if (this.achievementsPermissison.guard) {
-            animal.parents.forEach((assetId) => {
-                const parent = this.animalsCache.get(assetId);
-                if (!parent) {
-                    return;
-                }
-                if (!haveSimilarGenes(animal, parent)) {
-                    achievementsUpdater.add(parent.assetId, 'guard');
-                }
-            });
-        }
-
+        await achievementsUpdater.addMany(animal.assetId, achievements);
         await achievementsUpdater.insert();
         this.previousWasJackpot = isJackpotAnimal;
         this.updateProps(animal);
@@ -344,6 +376,7 @@ abstract class AnimalsAchievementsProcessor {
         const filteredAnimals = this.filterBrokenAnimals(animals, ignoreFile);
         this.animalsCache.add(...filteredAnimals);
         const allAnimals = this.animalsCache.getAll().reverse();
+        const achievementsUpdater = new AchievementsUpdater(this.repository);
 
         const fetchBidData = await axios.get(
             `${NODE_URL}/addresses/data/${AUCTION_DAPP_ADDRESS}?matches=.%2A(_bid_.*_data).%2A`,
@@ -354,93 +387,36 @@ abstract class AnimalsAchievementsProcessor {
         const bidData = fetchBidData.data;
         const eggSellData = fetchEggSell.data;
 
-        allAnimals.map(async (animal, index, arr) => {
-            const achievementsUpdater = new AchievementsUpdater(this.repository);
+        for (const animal of allAnimals) {
             const isJackpotAnimal = isJackpot(animal);
-            const isGenesisAnimal = isGenesis(animal);
 
-            if (this.isFirstAnimalEver(animal) && this.achievementsPermissison.first) {
-                achievementsUpdater.add(animal.assetId, 'first');
-            }
+            const achievements = [
+                this.isFirstAnimalEver(animal),
+                this.isAnniversaryAnimal(animal),
+                this.isMillesimalAnimal(animal),
+                this.createdOnXmas(animal),
+                this.createdOnStValentinesDay(animal),
+                this.createdOnHalloween(animal),
+                this.grownFromDuckling(animal),
+                this.isAnniversaryAnimalByColor(animal),
+                this.isGenotype1(animal),
+                this.isPioneer(animal),
+                this.isGeneration1(animal),
+                this.isRarityDestroyer(animal),
+                this.satisfiesMultiGen(animal),
+                this.isGuardAnimal(animal),
+            ].filter((achievement): achievement is string => Boolean(achievement));
 
-            if (this.isAnniversaryAnimal(animal) && this.achievementsPermissison.total100) {
-                achievementsUpdater.add(animal.assetId, 'total100');
-            }
+            achievementsUpdater.addMany(animal.assetId, achievements);
 
-            if (this.isMillesimalAnimal(animal) && this.achievementsPermissison.millesimal) {
-                achievementsUpdater.add(animal.assetId, 'millesimal');
-            }
-
-            if (this.createdOnXmas(animal)) {
-                let eventYear = animal.createdAt.getUTCFullYear();
-                if (eventYear === 2021 && this.achievementsPermissison.xmasrage) {
-                    achievementsUpdater.add(animal.assetId, `xmasrage`);
-                } else if (eventYear !== 2022 && this.achievementsPermissison.xmas) {
-                    if (animal.createdAt.getUTCMonth() == 0) eventYear = eventYear - 1;
-                    achievementsUpdater.add(animal.assetId, `xmas${String(eventYear).slice(-2)}`);
+            const onestep = this.lastAndNextAreOneStep(animal, allAnimals, allAnimals.indexOf(animal));
+            if (onestep) {
+                if (onestep.previous) {
+                    achievementsUpdater.add(allAnimals[allAnimals.indexOf(animal) - 1].assetId, 'onestep');
                 }
-            }
-
-            if (this.createdOnStValentinesDay(animal) && this.achievementsPermissison.valentine) {
-                achievementsUpdater.add(animal.assetId, 'valentine');
-            }
-
-            if (this.createdOnHalloween(animal) && this.achievementsPermissison.hween) {
-                const eventYear = String(animal.createdAt.getUTCFullYear()).slice(-2);
-                achievementsUpdater.add(animal.assetId, `hween${eventYear}`);
-            }
-
-            if (isGenesis(animal) && this.grownFromDuckling(animal) && this.achievementsPermissison.grownup) {
-                achievementsUpdater.add(animal.assetId, 'grownup');
-            }
-
-            if (isJackpotAnimal) {
-                const previousAnimal = arr[index - 1];
-                const nextAnimal = arr[index + 1];
-                if (previousAnimal && this.achievementsPermissison.onestep) {
-                    achievementsUpdater.add(previousAnimal.assetId, 'onestep');
+                if (onestep.next) {
+                    achievementsUpdater.add(allAnimals[allAnimals.indexOf(animal) + 1].assetId, 'onestep');
                 }
-                if (nextAnimal && this.achievementsPermissison.onestep) {
-                    achievementsUpdater.add(nextAnimal.assetId, 'onestep');
-                }
-            } else if (this.isAnniversaryAnimalByColor(animal) && this.achievementsPermissison.color100) {
-                achievementsUpdater.add(animal.assetId, 'color100');
-            }
-
-            if (isGenesisAnimal) {
-                const sameGenotypeQuantity = this.sameGenotypeQuantity(animal);
-
-                if (sameGenotypeQuantity === 0 && this.achievementsPermissison.genotype1) {
-                    achievementsUpdater.add(animal.assetId, 'genotype1');
-                }
-                if (sameGenotypeQuantity < 50 && this.achievementsPermissison.pioneer) {
-                    achievementsUpdater.add(animal.assetId, 'pioneer');
-                }
-            }
-
-            if (!isGenesisAnimal && !isJackpotAnimal) {
-                if (!this.metGenerations.has(animal.generation) && this.achievementsPermissison.generation1) {
-                    achievementsUpdater.add(animal.assetId, 'generation1');
-                }
-                if (this.isRarityDestroyer(animal) && this.achievementsPermissison.destroyer) {
-                    achievementsUpdater.add(animal.assetId, 'destroyer');
-                }
-
-                if (this.satisfiesMultiGen(animal) && this.achievementsPermissison.multigen) {
-                    achievementsUpdater.add(animal.assetId, 'multigen');
-                }
-            }
-
-            if (this.achievementsPermissison.guard) {
-                animal?.parents?.forEach((assetId) => {
-                    const parent = this.animalsCache.get(assetId);
-                    if (!parent) {
-                        return;
-                    }
-                    if (!haveSimilarGenes(animal, parent)) {
-                        achievementsUpdater.add(parent.assetId, 'guard');
-                    }
-                });
             }
 
             if (this.achievementsPermissison.waves1000) {
@@ -470,12 +446,12 @@ abstract class AnimalsAchievementsProcessor {
                     }
                 });
             }
-
+            await achievementsUpdater.add(animal.assetId);
             this.updateProps(animal);
 
-            await achievementsUpdater.update();
             this.previousWasJackpot = isJackpotAnimal;
-        });
+        }
+        await achievementsUpdater.update();
 
         if (this.achievementsPermissison.lasttrain) {
             const lastTrainAnimalsMap = allAnimals

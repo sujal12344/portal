@@ -73,6 +73,10 @@ const turtlesRepository = {
         }
     },
 
+    bulkWriteAchievements: async (bulkUpdate: never[]): Promise<void> => {
+        await TurtlePropsModel.bulkWrite(bulkUpdate);
+    },
+
     removeAllAchievements: async (): Promise<void> => {
         await TurtlePropsModel.updateMany({}, { $set: { achievements: [] } }).exec();
     },
