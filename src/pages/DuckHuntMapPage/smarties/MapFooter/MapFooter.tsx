@@ -19,13 +19,21 @@ const MapFooter = (): JSX.Element | null => {
     }
 
     return (
-        <div className={classes.mapFooter}>
-            <ShowDucksButton />
-            {isBoostersEnabled ? <BoosterButton /> : <RechargeButton />}
-            <StartARButton />
-            <LeaderboardButton />
-            <TasksButton />
-        </div>
+        <>
+            <div className={classes.rightButtons}>
+                <LeaderboardButton />
+                <TasksButton />
+            </div>
+            <div className={classes.mapFooter}>
+                <ShowDucksButton />
+                {isBoostersEnabled ? <BoosterButton /> : <RechargeButton />}
+                <StartARButton />
+                <div className={classes.desktopOnly}>
+                    <LeaderboardButton />
+                    <TasksButton />
+                </div>
+            </div>
+        </>
     );
 };
 
