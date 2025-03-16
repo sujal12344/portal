@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
@@ -31,8 +31,12 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded }: Props): JSX.Element =
     const [selectFeedLimit, setSelectedFeedLimit] = useState<string | undefined>();
     const invalidateQueryCache = useInvalidateQueryCache(maxToFeedWithSignatureQueryKey(userAddress));
     const { data: extraFee } = useOracleStaticValue('extraFee');
-    const isFeed = /^ART-FEED\d+$/;
-    const userAllFeedLimits: IArtefactV2[] | undefined = data?.filter((item) => isFeed.test(item.name));
+    const [userAllFeedLimits, setUserAllFeedLimits] = useState<IArtefactV2[] | undefined>(undefined);
+
+    useEffect(() => {
+        const isFeed = /^ART-FEED\d+$/;
+        setUserAllFeedLimits(data?.filter((item) => isFeed.test(item.name)));
+    }, [data]);
 
     const result = userAllFeedLimits?.reduce(
         (acc, item) => {
@@ -75,6 +79,16 @@ const FeedLimitBlock = ({ maxToFeed, growth, feedNeeded }: Props): JSX.Element =
             );
             await waitForTransaction();
             await invalidateQueryCache();
+
+            const usedFeed = userFeedLimits?.find((item) => item.assetId === selectFeedLimit);
+            if (!usedFeed) return;
+
+            const updatedUserFeedLimits = userAllFeedLimits?.filter((item) => item.assetId !== selectFeedLimit);
+            setUserAllFeedLimits(updatedUserFeedLimits);
+
+            const nextFeed = updatedUserFeedLimits?.find((item) => item.name === usedFeed.name);
+            setSelectedFeedLimit(nextFeed?.assetId ?? undefined);
+
             showSuccessMessage(t, 'Used successfully!');
         } catch (e) {
             transactionService.handleException(e, ({ message }) => showErrorMessage(t, message, e));
