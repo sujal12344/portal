@@ -4350,6 +4350,18 @@
             "skills_reset_failure": "Something went wrong. Please contact customer support for details",
             "level_up_success": "You have suceesfully bought a new level",
             "level_up_failure": "Something went wrong. Please contact customer support for details"
+        },
+        "pets": {
+            "bonuses": {
+                "additional_limit": "Additional Limit",
+                "additional_capacity": "Additional Capacity",
+                "additional_range_pinguin": "Additional Range Penguin",
+                "additional_range_sledge": "Additional Range Sledge",
+                "additional_range_bunny": "Additional Range Bunny",
+                "additional_steal": "Additional Steal",
+                "easter_egg_catch_bonus": "Easter Egg Catch Bonus",
+                "no_bonus": "No Pet Bonuses"
+            }
         }
     },
     "duck_hunt_landing": {
